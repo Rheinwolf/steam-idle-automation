@@ -17,6 +17,30 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **So wie du willst:** Was angezeigt wird, welche Meldungen kommen, wie oft nachgesehen wird und die Sprache sind einstellbar, mit empfohlenen Werten.
 - **Noch nicht auf einem echten Steam Deck ausprobiert:** Getestet wurde gegen den echten Teil des PC-Programms und eine nachgestellte Steam-Oberfläche. Bitte melde, was auf deinem Deck nicht stimmt.
 
+## [4.3.4] – 2026-12-23
+
+### Neu – Fehlende Karten beim Tauschbot
+- **Fehlende Karten beim Tauschbot:** Die Abzeichen-Liste zeigt, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat. Öffnest du einen Satz, steht bei jeder fehlenden Karte der Bestand und der Preis in Guthaben. Das wird nur angezeigt und verlinkt, das Programm verschickt nie ein Tauschangebot.
+- **Schonend für die Seite:** Eine Abfrage reicht für alle Spiele und gilt 6 Stunden. Sie läuft nur, wenn du sie willst, ohne Anmeldung und ohne Kontodaten. Filter, Grenzen und automatisches Nachsehen sind einstellbar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Neu – Durchspielzeit, Steam Deck und ProtonDB als Filter
+- **In der Store-Suche:** zwei neue Spalten, *Durchspielzeit* und *ProtonDB* (wie gut ein Spiel unter Linux und auf dem Steam Deck läuft). Beide lassen sich sortieren, im Formular filtern und in die Suchzeile tippen, zum Beispiel `deck:verified beat<=10` oder `proton:gold`. Der Knopf *Durchspielzeiten und ProtonDB laden* fragt die Spiele der aktuellen Suche ab.
+- **In den Sammlungs-Regeln:** Durchspielzeit, der davon gespielte Anteil, Tage seit dem letzten Spielen und ProtonDB sind neue Bedingungen. „Steam Deck geprüft und unter 10 Stunden“ ist damit eine einzige Regel. Neue Vorlagen sind unter anderem *Gemeistert* (100 % Achievements und länger gespielt, als das Durchspielen dauert) und *Abgebrochen* (angefangen, nicht fertig und monatelang nicht angerührt).
+- **Rücksicht auf andere Seiten:** ProtonDB wird Spiel für Spiel gefragt, und nur für Spiele, die alle anderen Bedingungen erfüllen. Antworten bleiben gespeichert. Solange eine Note fehlt, ist das Schreiben der Sammlungen gesperrt, damit kein Spiel aus Versehen herausfällt. Durchspielzeiten kommen von IGDB mit deinem eigenen kostenlosen Schlüssel oder aus selbst eingetragenen Zeiten.
+
+## [4.3.2] – 2026-12-23
+
+### Neu – Mehr für Karten und Markt
+- **Höchstes Kaufgebot:** Das Inventar zeigt, was jemand für einen Gegenstand sofort zahlen würde. *An Kaufgebote verkaufen* verkauft gleich zu diesem Preis, aber nur ab einem Anteil des günstigsten Angebots, den du festlegst (Standard 70 %).
+- **Neue Preise für eigene Angebote:** Das Programm rechnet neue Preise nach deiner Preisregel aus und zeigt alt und neu nebeneinander. Geändert wird nur, was du bestätigst. Du legst fest, wie weit ein Preis fallen darf und ab welchem Alter und welchem Unterschied er angefasst wird.
+- **Booster-Packs:** Ein neuer Reiter zeigt, für welche Spiele du Packs herstellen kannst, wie viele Edelsteine sie kosten und ob es sich lohnt. Herstellen und Öffnen geht direkt dort, nach Vorschau und deinem Ja. Weil sich beides nicht umkehren lässt, ist es aus, bis du es erlaubst.
+- **Nur mit Beispieldaten getestet:** Nichts davon lief bisher an einem echten Steam-Konto. Fang mit einem billigen Gegenstand an.
+
+### Behoben – Inventar, Karten und Markt erkennen deine Anmeldung wieder
+- **„Nicht angemeldet“, obwohl du es bist:** Steam vergibt für seine Community-Seiten eine eigene Anmeldung. Das Programm holt sie sich jetzt selbst über sein Anmeldefenster; vorher schickte es die Anmeldung des Stores, die Steam dort ablehnt. Das Karten-Farmen und die Zählung der Sale-Gegenstände im Event-Helfer hatten dieselbe Ursache. Hat das Programm noch kein gespeichertes Anmeldefenster, melde dich einmal neu an.
+
 ## [4.3.1] – 2026-12-23
 
 ### Neu – Push-Meldungen aufs Handy

@@ -19,6 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import collection_rules as cr, collections_tidy as ct, config as cfg
 from ..cleanup import steam_is_running
+from ..collection_extras import Run, progress_text
 from ..collection_text import CHOICES, RuleText
 from ..collections_job import NoCollections, Review, Row, Tidier
 from ..i18n import steam_language
@@ -121,7 +122,7 @@ class RuleEditor(MessageBoxBase):
     """One rule. ``count(rule, answer)`` tells how many games it would give right now."""
 
     def __init__(self, win, text: RuleText, rule: Optional[dict],
-                 count: Callable[[dict, Callable[[int, int], None]], None]) -> None:
+                 count: Callable[[dict, Callable[[int, int, int], None]], None]) -> None:
         super().__init__(win)
         self.win, self.t, self.text, self.count = win, win.t, text, count
         self.base, t = rule or NEW_RULE, win.t
@@ -263,9 +264,10 @@ class RuleEditor(MessageBoxBase):
         if made is not None:
             self.count({**made, "on": True}, self._counted)
 
-    def _counted(self, games: int, collections: int) -> None:
+    def _counted(self, games: int, collections: int, waiting: int) -> None:
         if not self.closed:
-            self.fits.setText(self.t("cr_fits", n=games, c=collections))
+            self.fits.setText(self.t("cr_fits", n=games, c=collections)
+                              + (" " + self.t("cr_fits_open", n=waiting) if waiting else ""))
 
     def validate(self) -> bool:
         self.result_rule, error = self.read(self.name.text())
@@ -276,14 +278,19 @@ class RuleEditor(MessageBoxBase):
 
 class CollectionsDialog(ToolDialog):
     progress = Signal(int, int)         # from the worker thread
+    extra_progress = Signal(int, int)
 
     def __init__(self, win, job: Tidier) -> None:
         super().__init__(win, "coll_title", "coll_hint", 1280, 900)
         t, self.job = self.t, job
         self.busy = False
+        self.run: Optional[Run] = None      # playthrough times and ProtonDB ratings on their way
+        self.finished.connect(lambda _c: self.run and self.run.stop())
         self.waiting: list[Callable[[], None]] = []
         self.review: Optional[Review] = None
         self.progress.connect(lambda done, total: self.status.setText(t("cr_loading", done=done, total=total)))
+
+        self.extra_progress.connect(self._extra_moved)
 
         # what the app builds in
         builtin = QVBoxLayout()
@@ -390,7 +397,7 @@ class CollectionsDialog(ToolDialog):
     def _option(self, key: str, value: Any) -> None:
         if getattr(self.s, key) != value:
             self.win.set_option(key, value)
-            self.preview()
+            self._changed()
 
     # -- own rules -------------------------------------------------------------------------------
     def _rules(self) -> list[dict]:
@@ -410,6 +417,11 @@ class CollectionsDialog(ToolDialog):
     def _store(self, rules: list[dict], select: int) -> None:
         self.win.set_option("collections_auto_rules", cr.normalize_auto_rules(rules))
         self._draw_rules(select)
+        self._changed()
+
+    def _changed(self) -> None:
+        if self.run is not None:
+            self.run.stop()                             # other rules may need other games
         self.preview()
 
     def _free_name(self, name: str) -> str:
@@ -499,10 +511,35 @@ class CollectionsDialog(ToolDialog):
             return
         review = self.review = self.job.review()
         self.preview_table.set_rows(review.rows)
-        self.retry_btn.setVisible(bool(review.locked))
+        self.retry_btn.setVisible(bool(review.locked) and self.run is None)
         self.write_btn.setEnabled(not review.locked)
         self.status.setText("\n".join(review.lines))
         self._show_games()
+        self._load_extras()
+
+    def _load_extras(self) -> None:
+        """Playthrough times and ProtonDB ratings come beside the preview, which is drawn again at the end."""
+        todo = self.job.todo() if self.run is None else {}
+        if not todo:
+            return
+        run = self.run = Run(todo)
+        self.retry_btn.hide()
+
+        def moved(done: int, total: int) -> None:
+            with contextlib.suppress(RuntimeError):      # the dialog is gone
+                self.extra_progress.emit(done, total)
+
+        def loaded(_answer: Any) -> None:
+            self.run = None
+            self.job.extras.done(run)
+            if not self.closed and not self.busy:
+                self.preview()
+
+        in_background(self.win, lambda: self.job.extras.fetch(run, moved), loaded)
+
+    def _extra_moved(self, done: int, total: int) -> None:
+        if self.run is not None and not self.busy and self.review is not None:
+            self.status.setText("\n".join([*self.review.lines, progress_text(self.t, self.run, done, total)]))
 
     def _show_games(self) -> None:
         rows: list[Row] = self.preview_table.selected()
@@ -520,7 +557,7 @@ class CollectionsDialog(ToolDialog):
         self.job.forget()
         self.preview()
 
-    def count(self, rule: dict, answer: Callable[[int, int], None]) -> None:
+    def count(self, rule: dict, answer: Callable[[int, int, int], None]) -> None:
         def run() -> None:
             if self.job.needs([rule])[1]:
                 self._load(run, False, True)

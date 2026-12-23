@@ -9,8 +9,16 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 
 ## 🛒 Inventar & Markt (4.0.4)
 - **Inventar & Markt** (neben den Sammelkarten): alle deine Steam-Gegenstände mit dem günstigsten Angebot, dem Betrag nach Steams Gebühren, ihrem Edelstein-Wert und dem Hinweis, ob Verkaufen oder Edelsteine mehr bringt. Bei Abzeichen siehst du, welche Karten fehlen und was sie kosten. Deine eigenen Angebote werden mit dem günstigsten verglichen.
+- **Fehlende Karten beim Tauschbot:** Die Abzeichen-Liste zeigt, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat. Öffnest du einen Satz, steht bei jeder fehlenden Karte der Bestand und der Preis in Guthaben. Das wird nur angezeigt und verlinkt, das Programm verschickt nie ein Tauschangebot. Eine Abfrage reicht für alle Spiele und gilt 6 Stunden. Sie läuft nur, wenn du sie willst, ohne Anmeldung und ohne Kontodaten. Filter, Grenzen und automatisches Nachsehen sind einstellbar (`market_trade_*`). (4.3.4)
 - **Verkauft wird nur nach deinem Ja:** Es ist ausgeschaltet, bis du es erlaubst. Dann siehst du die genaue Liste mit Preisen und bestätigst sie, und Steam fragt noch einmal in der eigenen Handy-App. Ein Exemplar jedes Gegenstands und alle Glanzkarten bleiben, teure Sachen gehen nur einzeln, es gibt eine Tagesgrenze, und ein Verkauf ohne Antwort wird nie wiederholt.
 - **Einstellbar:** Preisregel, niedrigster Preis, Pausen, Grenzen und mehr (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Mit Beispieldaten getestet, noch nicht mit einem echten Verkauf bei Steam.
+
+### Mehr für Karten und Markt (4.3.2)
+- **Höchstes Kaufgebot:** Das Inventar zeigt, was jemand für einen Gegenstand sofort zahlen würde. *An Kaufgebote verkaufen* verkauft gleich zu diesem Preis, aber nur ab einem Anteil des günstigsten Angebots, den du festlegst (Standard 70 %).
+- **Neue Preise für eigene Angebote:** Das Programm rechnet neue Preise nach deiner Preisregel aus und zeigt alt und neu nebeneinander. Geändert wird nur, was du bestätigst. Du legst fest, wie weit ein Preis fallen darf und ab welchem Alter und welchem Unterschied er angefasst wird.
+- **Booster-Packs:** Ein neuer Reiter zeigt, für welche Spiele du Packs herstellen kannst, wie viele Edelsteine sie kosten und ob es sich lohnt. Herstellen und Öffnen geht direkt dort, nach Vorschau und deinem Ja. Weil sich beides nicht umkehren lässt, ist es aus, bis du es erlaubst.
+- **Nur mit Beispieldaten getestet:** Nichts davon lief bisher an einem echten Steam-Konto. Fang mit einem billigen Gegenstand an.
+- **„Nicht angemeldet“, obwohl du es bist:** Steam vergibt für seine Community-Seiten eine eigene Anmeldung. Das Programm holt sie sich jetzt selbst über sein Anmeldefenster; vorher schickte es die Anmeldung des Stores, die Steam dort ablehnt. Das Karten-Farmen und die Zählung der Sale-Gegenstände im Event-Helfer hatten dieselbe Ursache. Hat das Programm noch kein gespeichertes Anmeldefenster, melde dich einmal neu an.
 
 ## 💖 Wunschliste und Schnäppchen-Alarm (3.1.9)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
@@ -41,8 +49,9 @@ Baut zusätzliche Steam-Sammlungen nach Regeln, die du ankreuzt: Genre, Spielzei
 
 ### Sammlungen füllen sich nach Regeln von selbst (3.9.6)
 - **„Alle Demos“, „alle mit 100 % Achievements“, „alles ab 90 % Bewertung“:** In *🏷 Sammlungen aufräumen* hält jede Regel eine Steam-Sammlung gefüllt – oder je eine pro Genre, Haupt-Tag, Bewertung, Art, Erscheinungsjahr oder Entwickler.
-- **Vorlagen und Regel-Editor:** 11 fertige Regeln unter *Aus Vorlage* oder eigene aus 23 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
+- **Vorlagen und Regel-Editor:** 16 fertige Regeln unter *Aus Vorlage* oder eigene aus 28 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
 - **Nichts ohne Vorschau und Backup:** Die Vorschau nennt jedes Spiel, das dazukommt (＋) oder rausfliegt (−), geschrieben werden nur geänderte Sammlungen, und das Backup wird vorher mit dem Original verglichen. Solange Store-Daten fehlen, ist das Schreiben gesperrt. Deine eigenen Sammlungen bleiben unberührt.
+- **In den Sammlungs-Regeln (4.3.3):** Durchspielzeit, der davon gespielte Anteil, Tage seit dem letzten Spielen und ProtonDB sind neue Bedingungen. „Steam Deck geprüft und unter 10 Stunden“ ist damit eine einzige Regel. Neue Vorlagen sind unter anderem *Gemeistert* (100 % Achievements und länger gespielt, als das Durchspielen dauert) und *Abgebrochen* (angefangen, nicht fertig und monatelang nicht angerührt). ProtonDB wird Spiel für Spiel gefragt, und nur für Spiele, die alle anderen Bedingungen erfüllen. Antworten bleiben gespeichert. Solange eine Note fehlt, ist das Schreiben der Sammlungen gesperrt, damit kein Spiel aus Versehen herausfällt. Durchspielzeiten kommen von IGDB mit deinem eigenen kostenlosen Schlüssel oder aus selbst eingetragenen Zeiten.
 
 ## 🧹 Steam-Reste
 Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstallierter Spiele (standardmäßig an, `cleanup_steam_leftovers`). Knöpfe *Steam-Reste jetzt aufräumen* und *Steam neu starten*.
@@ -77,6 +86,8 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
+
+**In der Store-Suche (4.3.3):** zwei neue Spalten, *Durchspielzeit* und *ProtonDB* (wie gut ein Spiel unter Linux und auf dem Steam Deck läuft). Beide lassen sich sortieren, im Formular filtern und in die Suchzeile tippen, zum Beispiel `deck:verified beat<=10` oder `proton:gold`. Der Knopf *Durchspielzeiten und ProtonDB laden* fragt die Spiele der aktuellen Suche ab.
 
 ## 🔎 Suche in jeder Spalte (3.0.2)
 Jede Tabelle hat ein Suchfeld pro Spalte: Text, `!wort` (ohne), `>20`, `<5`, `5..10`, `a | b` (oder).

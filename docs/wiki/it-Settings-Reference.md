@@ -208,7 +208,25 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (4.0.4) |
 | `market_price_hours` | 12 | Usa un prezzo per (ore) (4.0.4) |
 | `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (4.0.4) |
-| `market_destroy_enabled` | off | Consenti gemme e medaglie (non annullabile) (4.0.4) |
+| `market_destroy_enabled` | off | Consenti gemme, medaglie e pacchetti (non annullabile) (4.0.4) |
+| `market_orders_with_prices` | off | «Ottieni prezzi» chiede anche l’ordine d’acquisto più alto (4.3.2) |
+| `market_order_min_percent` | 70 | Vendi a un ordine d’acquisto solo da questa quota dell’offerta più economica (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quanti livelli di prezzo degli ordini d’acquisto usare (4.3.2) |
+| `market_reprice_raise` | on | I nuovi prezzi possono anche salire (4.3.2) |
+| `market_reprice_max_drop` | 50 | Non abbassare mai un prezzo di più di (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignora variazioni di prezzo più piccole (centesimi) (4.3.2) |
+| `market_reprice_min_days` | 0 | Solo inserzioni vecchie almeno questi giorni (4.3.2) |
+| `market_booster_keep` | 0 | Pacchetti di ogni gioco che restano chiusi (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemme da conservare (4.3.2) |
+| `market_booster_untradable` | off | Usa anche gemme che danno un pacchetto non scambiabile (4.3.2) |
+| `market_booster_max` | 10 | Pacchetti creati in una volta al massimo (0 = senza limite) (4.3.2) |
+| `market_trade_bot` | on | Mostra le carte mancanti presso il bot di scambio (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | L'elenco delle medaglie mostra: `all` tutte le medaglie, `some` solo con carte presso il bot, `complete` solo se il bot ha tutte le carte mancanti (4.3.4) |
+| `market_trade_max_missing` | 0 | Con questo filtro: carte mancanti al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_max_credits` | 0 | Con questo filtro: crediti per carta al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_auto` | off | Controlla il bot a ogni caricamento delle medaglie (4.3.4) |
+| `market_trade_details` | on | "Carte mancanti" legge anche la pagina del gioco presso il bot (4.3.4) |
+| `market_trade_hours` | 6 | Usa le scorte del bot per (ore) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -218,6 +236,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
 | `collections_auto_rules` | [] | regole automatiche personali per le raccolte (3.9.6) |
 | `collections_min_size` | 2 | raccolta più piccola delle regole integrate (3.9.6) |
+| `store_search_facts_limit` | 200 | giochi interrogati per clic su “Carica tempi e ProtonDB” nella ricerca del negozio (4.3.3) |
+| `proton_cache_days` | 30 | giorni prima di chiedere di nuovo a ProtonDB per un gioco (4.3.3) |
+| `proton_pause_ms` | 300 | pausa tra due domande a ProtonDB in millisecondi (4.3.3) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono

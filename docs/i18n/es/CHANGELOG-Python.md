@@ -10,6 +10,24 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Pruebas:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
+## [4.3.4] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Corregido – Lista de cachés
+- Un clic en los nombres de etiquetas o de Workshop en la lista de cachés vuelve a mostrar para qué sirve la caché, en lugar de nada.
+- **Pruebas:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
 ## [4.3.1] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

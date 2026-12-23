@@ -17,6 +17,30 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Zoals jij wilt:** wat er te zien is, welke meldingen komen, hoe vaak er gekeken wordt en de taal zijn instelbaar, met aanbevolen waarden.
 - **Nog niet op een echte Steam Deck geprobeerd:** getest met het echte deel van het pc-programma en een nagebootst Steam-scherm. Meld wat er op jouw Deck niet klopt.
 
+## [4.3.4] – 2026-12-23
+
+### Toegevoegd – Ontbrekende kaarten bij de ruilbot
+- **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod.
+- **Licht voor de site:** één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nieuw – Uitspeeltijd, Steam Deck en ProtonDB als filter
+- **In de winkelzoekfunctie:** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
+- **In de collectieregels:** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt).
+- **Rekening houden met andere sites:** ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
+
+## [4.3.2] – 2026-12-23
+
+### Nieuw – Meer voor kaarten en markt
+- **Hoogste kooporder:** de inventaris toont wat iemand nu meteen voor een voorwerp zou betalen. *Aan kooporders verkopen* verkoopt direct voor die prijs, maar alleen vanaf een deel van het goedkoopste aanbod dat jij instelt (standaard 70 %).
+- **Nieuwe prijzen voor je eigen aanbiedingen:** het programma berekent nieuwe prijzen volgens jouw prijsregel en toont oud en nieuw naast elkaar. Alleen wat je bevestigt wordt gewijzigd. Je stelt in hoever een prijs mag dalen en vanaf welke leeftijd en welk verschil hij wordt aangepast.
+- **Boosterpakketten:** een nieuw tabblad toont voor welke spellen je pakketten kunt maken, hoeveel edelstenen ze kosten en of het loont. Maken en openen kan daar meteen, na een voorbeeld en jouw ja. Omdat geen van beide ongedaan te maken is, staat het uit tot je het toestaat.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+
+### Opgelost – Inventaris, kaarten en markt herkennen je aanmelding weer
+- **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
+
 ## [4.3.1] – 2026-12-23
 
 ### Nieuw – Pushberichten naar de telefoon

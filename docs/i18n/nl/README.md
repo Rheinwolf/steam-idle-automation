@@ -305,6 +305,9 @@ steam-idle serve playtime
 | 4.2.9 | Na een update komt het venster gemaximaliseerd en op zijn monitor terug, ook als het geminimaliseerd was | ✅ |
 | 4.3.0 | Het pictogram naast de klok staat er zolang het programma draait | ✅ |
 | 4.3.1 | Pushberichten naar de telefoon, ook als de app dicht is, plus een alarm als de pc stilvalt | ✅ |
+| 4.3.2 | Kaartenmarkt: hoogste kooporder, nieuwe prijzen voor eigen aanbiedingen, boosterpakketten maken en openen, community-aanmelding hersteld | ✅ |
+| 4.3.3 | Uitspeeltijd, Steam Deck en ProtonDB in de winkelzoekfunctie en de collectieregels, sjablonen “Gemeesterd” en “Gestopt” | ✅ |
+| 4.3.4 | Badges tonen welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft, met link (er worden geen ruilaanbiedingen verstuurd) | ✅ |
 | 4.3.5 | Steam Deck: een Decky-plugin toont de idle-status in de Spelmodus en start of stopt de pc | ✅ |
 
 ## Community

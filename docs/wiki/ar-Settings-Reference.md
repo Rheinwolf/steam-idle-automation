@@ -208,7 +208,25 @@
 | `market_backoff_minutes` | 5 | الانتظار بعد «طلبات كثيرة جدًا» (دقائق) (4.0.4) |
 | `market_price_hours` | 12 | مدة استخدام السعر (ساعات) (4.0.4) |
 | `market_currency` | 3 | العملة ما دامت المحفظة غير معروفة (4.0.4) |
-| `market_destroy_enabled` | off | السماح بالجواهر والشارات (لا يمكن التراجع) (4.0.4) |
+| `market_destroy_enabled` | off | السماح بالجواهر والشارات وحزم البطاقات (لا يمكن التراجع) (4.0.4) |
+| `market_orders_with_prices` | off | «جلب الأسعار» يسأل أيضًا عن أعلى طلب شراء (4.3.2) |
+| `market_order_min_percent` | 70 | البيع لطلب شراء فقط ابتداءً من هذه النسبة من أرخص عرض (%، 0 = دائمًا) (4.3.2) |
+| `market_order_levels` | 1 | عدد مستويات أسعار طلبات الشراء المستخدمة (4.3.2) |
+| `market_reprice_raise` | on | يمكن أن تكون الأسعار الجديدة أعلى أيضًا (4.3.2) |
+| `market_reprice_max_drop` | 50 | عدم خفض السعر أبدًا بأكثر من (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | تجاهل تغييرات السعر الأصغر (سنت) (4.3.2) |
+| `market_reprice_min_days` | 0 | فقط العروض التي مضى عليها هذا العدد من الأيام على الأقل (4.3.2) |
+| `market_booster_keep` | 0 | حزم كل لعبة التي تبقى مغلقة (4.3.2) |
+| `market_booster_gems_keep` | 0 | الجواهر التي يُحتفظ بها (4.3.2) |
+| `market_booster_untradable` | off | استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا (4.3.2) |
+| `market_booster_max` | 10 | أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد) (4.3.2) |
+| `market_trade_bot` | on | عرض البطاقات الناقصة لدى بوت التبادل (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | تعرض قائمة الشارات: `all` كل الشارات, `some` فقط ما له بطاقات لدى البوت, `complete` فقط إذا كانت كل البطاقات الناقصة لدى البوت (4.3.4) |
+| `market_trade_max_missing` | 0 | مع هذا المرشح: أقصى عدد للبطاقات الناقصة (0 = لا يهم) (4.3.4) |
+| `market_trade_max_credits` | 0 | مع هذا المرشح: أقصى رصيد لكل بطاقة (0 = لا يهم) (4.3.4) |
+| `market_trade_auto` | off | سؤال البوت عند كل تحميل للشارات (4.3.4) |
+| `market_trade_details` | on | «البطاقات الناقصة» يقرأ أيضًا صفحة اللعبة لدى البوت (4.3.4) |
+| `market_trade_hours` | 6 | مدة استخدام مخزون البوت (ساعات) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -218,6 +236,9 @@
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
 | `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
+| `store_search_facts_limit` | 200 | عدد الألعاب المستعلم عنها بنقرة واحدة على «تحميل أوقات الإنهاء وProtonDB» في بحث المتجر (4.3.3) |
+| `proton_cache_days` | 30 | الأيام قبل سؤال ProtonDB مجددًا عن لعبة (4.3.3) |
+| `proton_pause_ms` | 300 | التوقف بين سؤالين لـ ProtonDB بالمللي ثانية (4.3.3) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف

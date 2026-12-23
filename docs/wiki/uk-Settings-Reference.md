@@ -208,7 +208,25 @@
 | `market_backoff_minutes` | 5 | Очікування після «забагато запитів» (хвилини) (4.0.4) |
 | `market_price_hours` | 12 | Використовувати ціну протягом (годин) (4.0.4) |
 | `market_currency` | 3 | Валюта, поки гаманець невідомий (4.0.4) |
-| `market_destroy_enabled` | off | Дозволити самоцвіти та значки (незворотно) (4.0.4) |
+| `market_destroy_enabled` | off | Дозволити самоцвіти, значки та набори карток (незворотно) (4.0.4) |
+| `market_orders_with_prices` | off | «Отримати ціни» також запитує найвищий запит на купівлю (4.3.2) |
+| `market_order_min_percent` | 70 | Продавати за запитом лише від цієї частки найдешевшої пропозиції (%, 0 = завжди) (4.3.2) |
+| `market_order_levels` | 1 | Скільки цінових рівнів запитів використовувати (4.3.2) |
+| `market_reprice_raise` | on | Нові ціни можуть бути й вищими (4.3.2) |
+| `market_reprice_max_drop` | 50 | Ніколи не знижувати ціну більше ніж на (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Пропускати менші зміни ціни (копійки) (4.3.2) |
+| `market_reprice_min_days` | 0 | Лише лоти, старші за стільки днів (4.3.2) |
+| `market_booster_keep` | 0 | Набори кожної гри, що лишаються закритими (4.3.2) |
+| `market_booster_gems_keep` | 0 | Скільки самоцвітів залишити (4.3.2) |
+| `market_booster_untradable` | off | Використовувати й самоцвіти, що дають необмінюваний набір (4.3.2) |
+| `market_booster_max` | 10 | Не більше наборів за один раз (0 = без обмежень) (4.3.2) |
+| `market_trade_bot` | on | Показувати відсутні картки в бота обміну (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Список значків показує: `all` усі значки, `some` лише з картками в бота, `complete` лише якщо бот має всі відсутні картки (4.3.4) |
+| `market_trade_max_missing` | 0 | З цим фільтром: відсутніх карток не більше (0 = байдуже) (4.3.4) |
+| `market_trade_max_credits` | 0 | З цим фільтром: кредитів за картку не більше (0 = байдуже) (4.3.4) |
+| `market_trade_auto` | off | Запитувати бота під час кожного завантаження значків (4.3.4) |
+| `market_trade_details` | on | «Картки, яких бракує» також читає сторінку гри в бота (4.3.4) |
+| `market_trade_hours` | 6 | Використовувати запас бота протягом (годин) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -218,6 +236,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок у колекціях |
 | `collections_auto_rules` | [] | власні автоправила для колекцій (3.9.6) |
 | `collections_min_size` | 2 | найменша колекція вбудованих правил (3.9.6) |
+| `store_search_facts_limit` | 200 | скільки ігор запитує одне клацання по «Завантажити час проходження і ProtonDB» у пошуку в крамниці (4.3.3) |
+| `proton_cache_days` | 30 | через скільки днів знову питати ProtonDB про гру (4.3.3) |
+| `proton_pause_ms` | 300 | пауза між двома запитами до ProtonDB у мілісекундах (4.3.3) |
 | `cleanup_steam_leftovers` | увімк. | залишки Steam |
 
 ## Пульт з телефона

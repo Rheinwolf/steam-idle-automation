@@ -208,7 +208,25 @@
 | `market_backoff_minutes` | 5 | “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट) (4.0.4) |
 | `market_price_hours` | 12 | एक मूल्य का उपयोग (घंटे) (4.0.4) |
 | `market_currency` | 3 | वॉलेट अज्ञात होने पर मुद्रा (4.0.4) |
-| `market_destroy_enabled` | off | रत्न और बैज की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_destroy_enabled` | off | रत्न, बैज और बूस्टर पैक की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_orders_with_prices` | off | “मूल्य लाएँ” सबसे ऊँचा खरीद ऑर्डर भी पूछे (4.3.2) |
+| `market_order_min_percent` | 70 | खरीद ऑर्डर को तभी बेचें जब वह सबसे सस्ते प्रस्ताव के इस हिस्से तक हो (%, 0 = हमेशा) (4.3.2) |
+| `market_order_levels` | 1 | खरीद ऑर्डर के कितने मूल्य स्तर उपयोग हों (4.3.2) |
+| `market_reprice_raise` | on | नए मूल्य अधिक भी हो सकते हैं (4.3.2) |
+| `market_reprice_max_drop` | 50 | मूल्य कभी इससे अधिक न घटाएँ (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | इससे छोटे मूल्य बदलाव छोड़ें (सेंट) (4.3.2) |
+| `market_reprice_min_days` | 0 | केवल कम से कम इतने दिन पुरानी लिस्टिंग (4.3.2) |
+| `market_booster_keep` | 0 | हर गेम के बूस्टर पैक जो बंद रहें (4.3.2) |
+| `market_booster_gems_keep` | 0 | बचाकर रखे जाने वाले रत्न (4.3.2) |
+| `market_booster_untradable` | off | वे रत्न भी उपयोग करें जिनसे गैर-व्यापार योग्य पैक बनता है (4.3.2) |
+| `market_booster_max` | 10 | एक बार में अधिकतम बूस्टर पैक (0 = कोई सीमा नहीं) (4.3.2) |
+| `market_trade_bot` | on | ट्रेड बॉट पर मौजूद कम पड़ रहे कार्ड दिखाएँ (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | बैज सूची दिखाती है: `all` सभी बैज, `some` केवल जिनके कार्ड बॉट के पास हैं, `complete` केवल जब बॉट के पास सभी कम पड़ रहे कार्ड हों (4.3.4) |
+| `market_trade_max_missing` | 0 | इस फ़िल्टर के साथ: अधिकतम कम कार्ड (0 = कोई भी) (4.3.4) |
+| `market_trade_max_credits` | 0 | इस फ़िल्टर के साथ: प्रति कार्ड अधिकतम क्रेडिट (0 = कोई भी) (4.3.4) |
+| `market_trade_auto` | off | हर बार बैज लोड होने पर बॉट से भी पूछें (4.3.4) |
+| `market_trade_details` | on | “छूटे हुए कार्ड” बॉट का गेम पेज भी पढ़ता है (4.3.4) |
+| `market_trade_hours` | 6 | बॉट के स्टॉक का उपयोग (घंटे) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -218,6 +236,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
 | `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |
+| `store_search_facts_limit` | 200 | स्टोर खोज में “पूरा करने का समय और ProtonDB लोड करें” के एक क्लिक पर पूछे जाने वाले गेम (4.3.3) |
+| `proton_cache_days` | 30 | किसी गेम के लिए ProtonDB से दोबारा पूछने तक के दिन (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB से दो सवालों के बीच का विराम, मिलीसेकंड में (4.3.3) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट

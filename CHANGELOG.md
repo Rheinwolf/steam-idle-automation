@@ -17,6 +17,30 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Your way:** what is shown, which messages come, how often it looks and the language can be set, with recommended values.
 - **Not tried on a real Steam Deck yet:** it was tested against the real PC program part and an imitated Steam screen. Please report what looks wrong on your Deck.
 
+## [4.3.4] – 2026-12-23
+
+### Added – Missing cards at the trade bot
+- **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer.
+- **Easy on the site:** one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Added – Playthrough time, Steam Deck and ProtonDB as filters
+- **In the store search:** two new columns, *Playthrough time* and *ProtonDB* (how well a game runs on Linux and the Steam Deck). Both can be sorted, filtered in the form and typed into the search line, for example `deck:verified beat<=10` or `proton:gold`. The button *Load playthrough times and ProtonDB* asks for the games of the current search.
+- **In the collection rules:** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months).
+- **Careful with other sites:** ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
+
+## [4.3.2] – 2026-12-23
+
+### Added – More for cards and market
+- **Highest buy order:** the inventory shows what someone would pay for an item right now. *Sell to buy orders* sells at once at that price, but only from a share of the cheapest offer that you set (default 70 %).
+- **New prices for your own listings:** the program works out new prices by your price rule and shows old and new side by side. Only what you confirm is changed. You set how far a price may fall, from which age and from which difference it is touched.
+- **Booster packs:** a new tab shows for which games you can make packs, how many gems they cost and whether that pays off. Make and open packs right there, after a preview and your yes. Because neither can be undone, both are off until you allow them.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+
+### Fixed – Inventory, cards and market recognise your login again
+- **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
+
 ## [4.3.1] – 2026-12-23
 
 ### New – Push messages to the phone

@@ -17,6 +17,30 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Do seu jeito:** o que aparece, quais avisos chegam, a frequência e o idioma são ajustáveis, com valores recomendados.
 - **Ainda não testado em um Steam Deck real:** foi testado com a parte real do programa do PC e uma tela do Steam imitada. Avise o que estiver errado no seu Deck.
 
+## [4.3.4] – 2026-12-23
+
+### Adicionado – Cartas que faltam no bot de trocas
+- **Cartas que faltam no bot de trocas:** a lista de insígnias mostra quais cartas que faltam o bot do SteamCardExchange tem em estoque. Ao abrir um conjunto, cada carta que falta mostra o estoque e o preço em créditos. Isso só é mostrado e vinculado, o programa nunca envia uma proposta de troca.
+- **Leve para o site:** uma única consulta serve para todos os jogos e vale por 6 horas. Ela só é feita quando você pede, sem login e sem dados da conta. Filtro, limites e consulta automática são ajustáveis (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Novo – Duração, Steam Deck e ProtonDB como filtros
+- **Na busca da loja:** duas novas colunas, o tempo para zerar um jogo e *ProtonDB* (quão bem um jogo roda no Linux e no Steam Deck). Ambas podem ser ordenadas, filtradas no formulário e digitadas na linha de busca, por exemplo `deck:verified beat<=10` ou `proton:gold`. O botão *Carregar tempos e ProtonDB* consulta os jogos da busca atual.
+- **Nas regras de coleções:** o tempo para zerar, a parte já jogada, os dias desde a última partida e ProtonDB são novas condições, então “verificado no Steam Deck e menos de 10 horas” é uma única regra. Entre os novos modelos estão *Dominados* (100 % das conquistas e mais tempo jogado do que leva para zerar) e *Abandonados* (começado, não terminado e parado há meses).
+- **Cuidado com outros sites:** o ProtonDB é consultado um jogo por vez e só para jogos que cumprem todas as outras condições. As respostas ficam salvas. Enquanto faltar uma nota, a gravação das coleções fica bloqueada, para que nenhum jogo saia por engano. Os tempos vêm do IGDB com a sua própria chave gratuita ou dos tempos que você digitou.
+
+## [4.3.2] – 2026-12-23
+
+### Novo – Mais para cartas e mercado
+- **Maior ordem de compra:** o inventário mostra quanto alguém pagaria agora por um item. *Vender para ordens de compra* vende na hora por esse preço, mas só a partir de uma parte da oferta mais barata que você define (padrão 70 %).
+- **Preços novos para suas ofertas:** o programa calcula preços novos pela sua regra e mostra o antigo e o novo lado a lado. Só muda o que você confirma. Você define quanto um preço pode cair e a partir de que idade e de que diferença ele é alterado.
+- **Pacotes de cartas:** uma nova aba mostra para quais jogos você pode criar pacotes, quantas gemas custam e se vale a pena. Você cria e abre ali mesmo, depois de uma prévia e do seu sim. Como nada disso pode ser desfeito, fica desligado até você permitir.
+- **Testado só com dados de exemplo:** nada disso foi experimentado ainda em uma conta Steam real. Comece com um item barato.
+
+### Corrigido – Inventário, cartas e mercado reconhecem seu login de novo
+- **“Não conectado” mesmo estando:** o Steam emite um login próprio para as páginas da comunidade. Agora o programa busca esse login sozinho pela janela de login; antes ele enviava o da loja, que o Steam recusa ali. A coleta de cartas e a contagem dos itens de promoção no ajudante de eventos tinham a mesma causa. Se o programa ainda não tem uma janela de login salva, entre mais uma vez.
+
 ## [4.3.1] – 2026-12-23
 
 ### Novo – Mensagens push no celular

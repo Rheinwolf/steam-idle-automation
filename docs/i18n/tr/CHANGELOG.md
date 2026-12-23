@@ -17,6 +17,30 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **İstediğin gibi:** neyin gösterileceği, hangi bildirimlerin geleceği, ne sıklıkla bakılacağı ve dil, önerilen değerlerle ayarlanabilir.
 - **Henüz gerçek bir Steam Deck'te denenmedi:** bilgisayar programının gerçek parçası ve taklit bir Steam ekranıyla test edildi. Deck'inde yanlış görünenleri lütfen bildir.
 
+## [4.3.4] – 2026-12-23
+
+### Eklendi – Takas botundaki eksik kartlar
+- **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
+- **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak
+- **Mağaza aramasında:** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
+- **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
+- **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
+
+## [4.3.2] – 2026-12-23
+
+### Yeni – Kartlar ve pazar için daha fazlası
+- **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
+- **Kendi ilanların için yeni fiyatlar:** program yeni fiyatları senin kuralına göre hesaplar, eskiyi ve yeniyi yan yana gösterir. Yalnızca onayladıkların değişir. Bir fiyatın ne kadar düşebileceğini, hangi yaştan ve hangi farktan itibaren değişeceğini sen belirlersin.
+- **Deste paketleri:** yeni bir sekme hangi oyunlar için paket yapabileceğini, kaç mücevhere mal olduklarını ve buna değip değmediğini gösterir. Önizleme ve onayından sonra paketleri orada yapıp açabilirsin. İkisi de geri alınamadığı için sen izin verene kadar kapalıdır.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
+### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
+- **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
 ## [4.3.1] – 2026-12-23
 
 ### Yeni – Telefona anlık bildirimler

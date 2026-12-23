@@ -208,7 +208,25 @@
 | `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (4.0.4) |
 | `market_price_hours` | 12 | 가격 사용 시간 (시간) (4.0.4) |
 | `market_currency` | 3 | 지갑을 모를 때의 통화 (4.0.4) |
-| `market_destroy_enabled` | off | 보석과 배지 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_destroy_enabled` | off | 보석, 배지, 부스터 팩 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_orders_with_prices` | off | “가격 가져오기”에서 최고 구매 주문도 조회 (4.3.2) |
+| `market_order_min_percent` | 70 | 최저가의 이 비율 이상인 구매 주문에만 판매 (%, 0 = 항상) (4.3.2) |
+| `market_order_levels` | 1 | 사용할 구매 주문 가격 단계 수 (4.3.2) |
+| `market_reprice_raise` | on | 새 가격은 더 높아질 수도 있음 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 가격을 이보다 많이 내리지 않음 (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | 더 작은 가격 변경은 건너뜀 (1/100 단위) (4.3.2) |
+| `market_reprice_min_days` | 0 | 최소 이 일수가 지난 등록만 (4.3.2) |
+| `market_booster_keep` | 0 | 게임별로 열지 않고 남길 부스터 팩 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 남겨 둘 보석 (4.3.2) |
+| `market_booster_untradable` | off | 교환 불가 팩이 되는 보석도 사용 (4.3.2) |
+| `market_booster_max` | 10 | 한 번에 만들 최대 부스터 팩 (0 = 제한 없음) (4.3.2) |
+| `market_trade_bot` | on | 교환 봇에 있는 부족한 카드 표시 (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | 배지 목록에 표시: `all` 모든 배지, `some` 교환 봇에 카드가 있는 배지만, `complete` 부족한 카드가 모두 봇에 있는 배지만 (4.3.4) |
+| `market_trade_max_missing` | 0 | 이 필터에서 부족한 카드 최대 수 (0 = 상관없음) (4.3.4) |
+| `market_trade_max_credits` | 0 | 이 필터에서 카드당 최대 크레딧 (0 = 상관없음) (4.3.4) |
+| `market_trade_auto` | off | 배지를 불러올 때마다 교환 봇도 확인 (4.3.4) |
+| `market_trade_details` | on | “없는 카드”에서 봇의 게임 페이지도 읽기 (4.3.4) |
+| `market_trade_hours` | 6 | 봇 재고 사용 시간 (시간) (4.3.4) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -218,6 +236,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
 | `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
 | `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |
+| `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

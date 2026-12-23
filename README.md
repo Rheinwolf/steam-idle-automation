@@ -317,6 +317,9 @@ steam-idle serve playtime
 | 4.2.9 | After an update the window comes back maximized and on its monitor, even if it was minimized | ✅ |
 | 4.3.0 | The icon next to the clock is there as long as the program runs | ✅ |
 | 4.3.1 | Push messages to the phone, even when the phone app is closed, plus an alarm when the PC falls silent | ✅ |
+| 4.3.2 | Card market: highest buy order, new prices for own listings, making and opening booster packs, community login repaired | ✅ |
+| 4.3.3 | Playthrough time, Steam Deck and ProtonDB in the store search and the collection rules, templates “Mastered” and “Abandoned” | ✅ |
+| 4.3.4 | Badges show which missing cards the bot of SteamCardExchange has in stock, with a link (no trade offers are sent) | ✅ |
 | 4.3.5 | Steam Deck: a Decky plugin shows the idle status in Game Mode and starts or stops the PC | ✅ |
 
 ## For developers

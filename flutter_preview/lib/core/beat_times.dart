@@ -405,10 +405,12 @@ class BeatTimes {
   // -- all in one ---------------------------------------------------------------------
 
   /// Cached and own times, plus what IGDB has to be asked for. Never throws for a failed question.
+  /// [show] false: these are not the games of the library, so its column stays as it is.
   static Future<BeatResult> refresh(Iterable<int> appids, String dataDir, Map<String, Object> options,
       {String clientId = '',
       String secret = '',
       bool force = false,
+      bool show = true,
       BeatPost? post,
       double? now,
       Duration wait = pause,
@@ -428,7 +430,7 @@ class BeatTimes {
         await fetchTimes(stale, clientId, secret, post: post, now: t, wait: wait, store: (batch) {
           times.addAll(batch);
           try {
-            CacheStore.save(CacheDir.file(dataDir, cacheFile), encodeCache(times));
+            CacheStore.save(CacheDir.file(dataDir, cacheFile), encodeCache({...loadCache(dataDir), ...batch})); // another window may have saved
           } catch (e) {
             log?.call('[beat] cache not saved: $e');
           }
@@ -439,7 +441,9 @@ class BeatTimes {
       }
     }
     final base = {for (final a in ids) a: baseHours(a, times, own, options)};
-    if (options['beat_column'] == true) {
+    if (!show) {
+      // nothing to do
+    } else if (options['beat_column'] == true) {
       setShown(base, times);
     } else {
       setShown(const {});

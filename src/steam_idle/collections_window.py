@@ -15,6 +15,7 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Any, Callable, Optional
 
 from . import catalog, collection_rules as cr, collections_tidy, config as cfg, savegames
+from .collection_extras import Extras, Run, progress_text
 from .collection_text import CHOICES, RuleText
 from .i18n import steam_language
 
@@ -60,7 +61,8 @@ class CollectionsWindowMixin:
         installed = installed_appids(steam)
         language = steam_language(t.language)
         state: dict[str, Any] = {"plan": None, "existing": [], "tags": None, "busy": False, "store": {},
-                                 "loaded": False, "locked": "", "closed": False, "rows": {}, "waiting": []}
+                                 "loaded": False, "locked": "", "closed": False, "rows": {}, "waiting": [], "run": None}
+        extras = Extras(self.settings, games, folder)
 
         win = tk.Toplevel(self.root)
         win.title(t("coll_title"))
@@ -71,6 +73,11 @@ class CollectionsWindowMixin:
         def on_destroy(event: tk.Event) -> None:
             if event.widget is win:
                 state["closed"] = True
+                stop_run()
+
+        def stop_run() -> None:
+            if state["run"] is not None:
+                state["run"].stop()
         win.bind("<Destroy>", on_destroy)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
@@ -137,6 +144,7 @@ class CollectionsWindowMixin:
             self.settings.collections_auto_rules = cr.normalize_auto_rules(rules)
             self._save_settings(self.settings)
             draw_rules(select)
+            stop_run()                                   # other rules may need other games
             preview()
 
         def free_name(name: str) -> str:
@@ -271,8 +279,8 @@ class CollectionsWindowMixin:
             for c in state["existing"]:
                 if not c.own:
                     mine.setdefault(c.name, set()).update(c.added)
-            return cr.Facts(store=state["store"], installed=installed, mine=mine, label=self._cr_text.label,
-                            tag_name=self._cr_text.tag)
+            return extras.add_to(cr.Facts(store=state["store"], installed=installed, mine=mine,
+                                          label=self._cr_text.label, tag_name=self._cr_text.tag))
 
         def show() -> None:
             if state["closed"]:
@@ -320,8 +328,13 @@ class CollectionsWindowMixin:
             if not self._ss_tag_names().tags and any(r["on"] and r["split"] == "tag" for r in active):
                 missing = len(games)                     # the collections would be called "#19", "#122" …
             state["locked"] = t("cr_missing", n=missing) if missing else ""
-            if missing:
+            hints, open_text = extras.notes(t, active, facts()) if not missing else ([], "")
+            state["locked"] = state["locked"] or open_text
+            load_extras()
+            if state["locked"]:
                 lines.append(state["locked"])
+            lines += hints
+            if state["locked"] and state["run"] is None:
                 retry_btn.pack(side="left", padx=(8, 0))
             else:
                 retry_btn.pack_forget()
@@ -329,9 +342,32 @@ class CollectionsWindowMixin:
                 n = cr.missing_achievements(games)
                 if n:
                     lines.append(t("cr_ach_missing", n=n))
-            write_btn.configure(state="disabled" if missing else "normal")
+            write_btn.configure(state="disabled" if state["locked"] else "normal")
+            state["lines"] = lines
             status.set("\n".join(lines))
             show_games()
+
+        def load_extras() -> None:
+            """Playthrough times and ProtonDB ratings come beside the preview, which is drawn again at the end."""
+            todo = extras.todo(auto_rules(), facts()) if state["run"] is None else {}
+            if not todo:
+                return
+            run = state["run"] = Run(todo)
+
+            def moved(done: int, total: int) -> None:
+                if state["run"] is run and not state["closed"] and not state["busy"]:
+                    status.set("\n".join([*state["lines"], progress_text(t, run, done, total)]))
+
+            def loaded() -> None:
+                state["run"] = None
+                extras.done(run)
+                if not state["closed"] and not state["busy"]:
+                    show()
+
+            def work() -> None:
+                extras.fetch(run, lambda done, total: self.events.put(("call", lambda: moved(done, total))))
+                self.events.put(("call", loaded))
+            threading.Thread(target=work, name="collection-facts", daemon=True).start()
 
         def load(then: Callable[[], None], want_tags: bool, want_store: bool) -> None:
             """Fetch what is missing in a thread, then call ``then`` (on the Tk thread)."""
@@ -395,6 +431,7 @@ class CollectionsWindowMixin:
             if not any((state["tags"] or {}).values()):
                 state["tags"] = None
             state["loaded"] = False
+            extras.again()
             preview()
 
         def steam_closed() -> bool:
@@ -471,14 +508,15 @@ class CollectionsWindowMixin:
             messagebox.showinfo(t("title"), t("coll_done_restore", n=n), parent=win)
             show()
 
-        def count(rule: dict, answer: Callable[[int, int], None]) -> None:
+        def count(rule: dict, answer: Callable[[int, int, int], None]) -> None:
             """How many games and collections ``rule`` gives right now (loads store data when needed)."""
             def run() -> None:
                 if cr.needs_store([rule]) and not state["loaded"]:
                     load(run, False, True)
                     return
-                found = cr.build_auto(games, [rule], facts())
-                answer(len({a for c in found for a in c.added}), len(found))
+                now = facts()
+                found = cr.build_auto(games, [rule], now)
+                answer(len({a for c in found for a in c.added}), len(found), extras.waiting(rule, now))
             run()
         ctx = {"count": count}
 
@@ -695,9 +733,9 @@ class CollectionsWindowMixin:
                 return
             fits.set("…")
 
-            def answer(n: int, c: int) -> None:
+            def answer(n: int, c: int, waiting: int) -> None:
                 if dlg.winfo_exists():
-                    fits.set(t("cr_fits", n=n, c=c))
+                    fits.set(t("cr_fits", n=n, c=c) + (" " + t("cr_fits_open", n=waiting) if waiting else ""))
             ctx["count"]({**made, "on": True}, answer)
 
         def save() -> None:

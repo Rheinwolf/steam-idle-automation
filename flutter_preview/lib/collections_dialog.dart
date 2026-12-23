@@ -10,24 +10,32 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'core/family.dart' show famT;
+import 'core/beat_times_texts.dart';
 import 'core/catalog.dart';
+import 'core/collection_extras.dart';
 import 'core/collection_rules.dart';
 import 'core/collection_rules_texts.dart';
 import 'core/collections_tidy.dart';
+import 'core/game_facts.dart';
+import 'core/game_facts_texts.dart';
 import 'core/l10n.dart';
+import 'core/protondb.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 import 'theme.dart';
 
 /// Text of the auto rules (same texts as the Python app); fills named placeholders.
 String crT(String key, [Map<String, Object?> args = const {}]) {
-  var s = tr(kCrDe[key] ?? kSsDe[key] ?? key);
+  var s = tr(kFactsDe[key] ?? kCrDe[key] ?? kSsDe[key] ?? kBeatDe[key] ?? key);
   args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
   return s;
 }
 
 const Map<String, String> _opText = {
   '>=': '≥', '<=': '≤', '=': '=', //
+};
+const Map<String, String> _opKey = {
+  '<|': 'cr_op_less_none', //
 };
 
 /// Everything the window needs from the app (so tests can hand in fakes).
@@ -48,6 +56,9 @@ class CollectionsHost {
     this.loadStore = collLoadStore,
     this.mainTags = CollectionsTidy.mainTags,
     this.refreshTags,
+    required this.facts,
+    this.played = const {},
+    this.fetchFacts,
   });
   final String folder; // Steam's cloudstorage folder of the account
   final String dataDir;
@@ -65,6 +76,9 @@ class CollectionsHost {
       {Map<int, CatalogApp> known, bool Function()? shouldStop, void Function(int, int)? onProgress}) loadStore;
   final Future<Map<int, String>> Function(List<int> ids, String dataDir, String language) mainTags;
   final Future<void> Function(String language)? refreshTags;
+  final FactOptions facts; // for playthrough times and ProtonDB
+  final Map<int, int> played; // AppID -> last started (Unix time)
+  final FactFetch? fetchFacts;
 
   // -- texts of a rule ---------------------------------------------------------------------------
   String tagName(int id) => tagNames.tags[id] ?? kCollGenres[id] ?? '#$id';
@@ -85,6 +99,7 @@ class CollectionsHost {
         'name' => crT('ss_sort_name'),
         'dev' => crT('ss_sort_dev'),
         'pub' => crT('ss_sort_pub'),
+        'proton' => crT('ss_sort_proton'),
         _ => crT('cr_f_$name'),
       };
 
@@ -96,15 +111,18 @@ class CollectionsHost {
         'year' => crT('cr_f_year'),
         'dev' => crT('ss_sort_dev'),
         'deck' => crT('ss_sort_deck'),
+        'beat' => crT('cr_f_beat'),
+        'proton' => crT('ss_sort_proton'),
         _ => crT('cr_split_$split'),
       };
 
-  String opText(String op) => _opText[op] ?? crT('cr_op_$op');
+  String opText(String op) => _opText[op] ?? crT(_opKey[op] ?? 'cr_op_$op');
 
   String valueName(String field, Object? value) => switch (field) {
         'kind' => crT('ss_row_kind_$value'),
         'platform' => crT('ss_plat_$value'),
         'deck' => crT('cr_deck_$value'),
+        'proton' => crT('proton_$value'),
         'cat' => tagNames.catName(value as int),
         _ => tagName(value as int),
       };
@@ -116,6 +134,7 @@ class CollectionsHost {
       'pt_over10': 'Über 10 Stunden', //
     };
     if (playtime.containsKey(key)) return tr(playtime[key]!);
+    if (key.startsWith('proton_')) return crT(key);
     if (key == 'kind_no_store') return crT('ss_row_kind_no_store');
     if (key.startsWith('kind_') && key != 'kind_other') return crT('ss_$key');
     return crT('cr_$key');
@@ -188,6 +207,11 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
   CollectionPlan? _plan;
   List<_Row> _rows = [];
   int _selected = -1; // auto rule
+  late final CollExtras _extras =
+      CollExtras(h.games, h.dataDir, h.facts, played: h.played, fetchFacts: h.fetchFacts);
+  bool _extrasRead = false;
+  FactRun? _run; // playthrough times and ProtonDB ratings on their way
+  String _runText = '';
   String _open = ''; // name of the collection whose games are listed
 
   CollectionsHost get h => widget.host;
@@ -203,6 +227,7 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
   @override
   void dispose() {
     _closed = true;
+    _run?.stop();
     _prefix.dispose();
     _min.dispose();
     super.dispose();
@@ -227,6 +252,11 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
       _selected = _auto.isEmpty ? -1 : select.clamp(0, _auto.length - 1);
     });
     h.save({'collections_auto_rules': _auto});
+    _changed();
+  }
+
+  void _changed() {
+    _run?.stop(); // other rules may need other games
     unawaited(_preview());
   }
 
@@ -243,7 +273,9 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
     for (final c in _existing.where((c) => !c.own)) {
       (mine[c.name] ??= {}).addAll(c.added);
     }
-    return CollFacts(store: _store, installed: h.installed, mine: mine, label: h.label, tagName: h.tagName);
+    final facts = CollFacts(store: _store, installed: h.installed, mine: mine, label: h.label, tagName: h.tagName);
+    _extras.addTo(facts);
+    return facts;
   }
 
   /// Fetches what is missing; several callers share one run.
@@ -297,15 +329,38 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
     final tags = _chosen.contains(CollectionsTidy.ruleTag), store = collNeedsStore(_auto);
     if (_busy || (tags && _tags == null) || (store && !_loaded)) await _load(tags: tags, store: store);
     if (mounted) await _show();
+    if (mounted) _loadExtras();
+  }
+
+  /// Playthrough times and ProtonDB ratings come beside the preview, which is drawn again at the end.
+  void _loadExtras() {
+    if (_run != null || _busy) return;
+    final todo = _extras.todo(_auto, _facts);
+    if (todo.isEmpty) return;
+    final run = _run = FactRun(todo);
+    void text(int done, int total) =>
+        _set(() => _runText = crT('fx_loading', {'done': done, 'total': total == 0 ? run.protonCount : total}));
+    text(0, run.protonCount);
+    unawaited(() async {
+      await _extras.fetch(run, text);
+      _run = null;
+      _runText = '';
+      if (mounted) await _preview();
+    }());
   }
 
   Future<void> _retry() async {
+    _extras.again();
     if (_tags != null && _tags!.isEmpty) _tags = null;
     _loaded = false;
     await _preview();
   }
 
   Future<void> _show() async {
+    if (!_extrasRead) {
+      _extrasRead = true;
+      await _extras.load();
+    }
     final ex = await CollectionsTidy.read(h.folder);
     if (!mounted) return;
     _existing = ex;
@@ -333,9 +388,10 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
     // without tag names the collections would be called "#19", "#122" …
     if (h.tagNames.tags.isEmpty && _auto.any((r) => r['on'] == true && r['split'] == 'tag')) missing = h.games.length;
     final noAch = collNeedsAchievements(_auto) ? collMissingAchievements(h.games) : 0;
+    final (hints, open) = missing > 0 ? (const <String>[], '') : _extras.notes(crT, _auto, _facts);
     setState(() {
       _plan = plan;
-      _locked = missing > 0 ? crT('cr_missing', {'n': missing}) : '';
+      _locked = missing > 0 ? crT('cr_missing', {'n': missing}) : open;
       _rows = [
         for (final c in wanted)
           if (!old.containsKey(c.cid))
@@ -355,6 +411,7 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
           '${mine.length}',
         ]),
         if (_locked.isNotEmpty) _locked,
+        ...hints,
         if (noAch > 0) crT('cr_ach_missing', {'n': noAch}),
       ].join('\n');
     });
@@ -456,11 +513,12 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
     if (mounted) await _show();
   }
 
-  /// How many games and collections [rule] gives right now (loads store data when needed).
-  Future<(int, int)> _count(CollRule rule) async {
+  /// How many games and collections [rule] gives right now, and how many games it cannot decide yet
+  /// (loads store data when needed).
+  Future<(int, int, int)> _count(CollRule rule) async {
     if (collNeedsStore([rule])) await _load(store: true);
-    final found = collBuildAuto(h.games, [rule], _facts);
-    return ({for (final c in found) ...c.added}.length, found.length);
+    final facts = _facts, found = collBuildAuto(h.games, [rule], facts);
+    return ({for (final c in found) ...c.added}.length, found.length, _extras.waiting(rule, facts));
   }
 
   Future<void> _edit(int? index) async {
@@ -617,7 +675,7 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
                   key: const ValueKey('coll_preview'),
                   onPressed: _busy ? null : () => unawaited(_preview()),
                   child: Text(tr('Vorschau'))),
-              if (_locked.isNotEmpty)
+              if (_locked.isNotEmpty && _run == null)
                 OutlinedButton(
                     key: const ValueKey('coll_retry'),
                     onPressed: _busy ? null : () => unawaited(_retry()),
@@ -626,7 +684,8 @@ class _CollectionsDialogState extends State<CollectionsDialog> {
             const SizedBox(height: 8),
             _box(250, _previewList()),
             const SizedBox(height: 6),
-            Text(_status, key: const ValueKey('coll_status'), style: _cell(_locked.isEmpty ? p.muted : p.warning, 11.5)),
+            Text(_runText.isEmpty ? _status : '$_status\n$_runText',
+                key: const ValueKey('coll_status'), style: _cell(_locked.isEmpty ? p.muted : p.warning, 11.5)),
           ]),
         ),
       ),
@@ -730,7 +789,7 @@ class CollRuleDialog extends StatefulWidget {
   final CollectionsHost host;
   final AppPalette palette;
   final CollRule? rule;
-  final Future<(int, int)> Function(CollRule rule) count;
+  final Future<(int, int, int)> Function(CollRule rule) count;
 
   @override
   State<CollRuleDialog> createState() => _CollRuleDialogState();
@@ -744,7 +803,7 @@ class _Cond {
 }
 
 class _CollRuleDialogState extends State<CollRuleDialog> {
-  static const _picked = {'kind', 'platform', 'deck', 'genre'}; // chosen from chips instead of typed
+  static const _picked = {'kind', 'platform', 'deck', 'proton', 'genre'}; // chosen from chips instead of typed
   late final CollRule _base = widget.rule ??
       {
         'name': '', 'on': true, 'match': 'all', 'split': '', 'min': 1, 'limit': 0, 'by': 'name',
@@ -846,8 +905,10 @@ class _CollRuleDialogState extends State<CollRuleDialog> {
     final (rule, error) = _read(_name.text.trim().isEmpty ? '?' : _name.text);
     setState(() => _fits = rule == null ? error : '…');
     if (rule == null) return;
-    final (n, c) = await widget.count({...rule, 'on': true});
-    if (mounted && run == _run) setState(() => _fits = crT('cr_fits', {'n': n, 'c': c}));
+    final (n, c, open) = await widget.count({...rule, 'on': true});
+    if (!mounted || run != _run) return;
+    setState(() => _fits =
+        crT('cr_fits', {'n': n, 'c': c}) + (open > 0 ? ' ${crT('cr_fits_open', {'n': open})}' : ''));
   }
 
   void _save() {
@@ -896,6 +957,7 @@ class _CollRuleDialogState extends State<CollRuleDialog> {
         'kind' => kCollKinds,
         'platform' => kCollPlatforms,
         'deck' => kCollDecks,
+        'proton' => kProtonTiers,
         'genre' => kCollGenres.keys,
         _ => const <Object>[],
       },
