@@ -9,6 +9,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Novo – Playlists e só jogos pagos
+- **Playlists:** coloque até 32 jogos favoritos em uma lista com nome, aperte um botão e eles rodam até você parar. Quantas listas quiser; um clique direito em um jogo o adiciona a uma delas.
+- **Só jogos pagos:** o tempo de jogo usa então só os jogos que têm preço, no Steam ou informado por você. Jogos grátis, títulos sem preço e jogos emprestados da família ficam de fora.
+- **Você decide:** em vez de rodar até você parar, uma lista também pode ir até um número de horas por jogo. Ordem, jogos ao mesmo tempo e lista de exclusão são ajustados em cada lista. Dá para trocar enquanto os jogos rodam.
+
 ## [4.5.0] – 2026-12-23
 
 ### Melhorado – A nova janela está fluida

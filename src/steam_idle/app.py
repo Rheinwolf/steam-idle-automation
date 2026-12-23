@@ -97,6 +97,7 @@ from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
 from .update_auto_ui import AutoUpdateMixin
+from .playlists_ui import PlaylistsMixin
 from .slot_share_ui import SlotShareMixin
 from .limit_watch_ui import LimitWatchMixin
 from .stop_all_ui import StopAllMixin
@@ -107,7 +108,7 @@ from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
 from . import give_way
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -451,7 +452,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -886,23 +887,27 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             value=self._pt_order_labels.get(cur_pt_order, self._pt_order_labels[PT_ORDER_LEAST_LEFT])
         )
         self.pt_order_bar = ttk.Frame(lib)
-        ttk.Label(self.pt_order_bar, text=t("playtime_order") + ":", style="Muted.TLabel").pack(side="left")
+        # v4.5.1: whole library, paid games or a playlist
+        self._build_playlist_bar(self.pt_order_bar).pack(side="left", padx=(0, 18))
+        order_part = ttk.Frame(self.pt_order_bar)
+        order_part.pack(side="left")
+        button_rows.wrap(self.pt_order_bar)
+        ttk.Label(order_part, text=t("playtime_order") + ":", style="Muted.TLabel").pack(side="left")
         self.pt_order_combo = ttk.Combobox(
-            self.pt_order_bar,
+            order_part,
             values=list(self._pt_order_labels.values()),
-            width=40,
+            width=36,
             textvariable=self.vars["playtime_order"],
             state="readonly",
         )
         self.pt_order_combo.pack(side="left", padx=(6, 8))
         self.pt_order_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_pt_order_changed())
         self.btn_pt_reshuffle = ttk.Button(
-            self.pt_order_bar,
+            order_part,
             text=t("ach_order_reshuffle"),
             style="Compact.TButton",
             command=self.on_reshuffle_playtime,
         )
-        self.pt_order_hint_lbl = ttk.Label(self.pt_order_bar, text=t("hint_pt_order"), style="Muted.TLabel")
         self._update_pt_order_controls()
 
         self.lib_vtable: VirtualTable = VirtualTable(
@@ -2006,10 +2011,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if not hasattr(self, "btn_pt_reshuffle"):
             return
         self.btn_pt_reshuffle.pack_forget()
-        self.pt_order_hint_lbl.pack_forget()
         if self._selected_pt_order() == PT_ORDER_RANDOM:
             self.btn_pt_reshuffle.pack(side="left", padx=(0, 8))
-        self.pt_order_hint_lbl.pack(side="left", padx=(4, 0))
 
     def _apply_live_pt_order(self) -> None:
         if self.playtime_scheduler is not None:
@@ -2155,8 +2158,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if use_pt and (self.games is not None or pt_active):
             snap = self.playtime_snapshot if pt_active else None
             slots = self.playtime_scheduler.parallel_limit if pt_active and not s.slot_share \
-                else slot_share.playtime_slots(s)
-            pt = playtime_load(self.games, self.done, s, snap, pt_active and snap is not None,
+                else slot_share.playtime_slots(playlists.view(s))
+            pt = playtime_load(self.games, self.done, playlists.view(s), snap, pt_active and snap is not None,
                                self.eta_stats, slots=slots)
         return free, ach, pt, pool, running, free_conf, ach_conf
 
@@ -2318,7 +2321,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         running = snap.running if snap and active else []
         waiting_standby = bool(active and snap and snap.waiting_for_games)
         limit = (sched.parallel_limit if active
-                 else (self.settings.achievements_max_parallel if is_ach_view else slot_share.playtime_slots(self.settings)))
+                 else (self.settings.achievements_max_parallel if is_ach_view else slot_share.playtime_slots(playlists.view(self.settings))))
         if waiting_standby:
             self.card_vars["card_running"].set(t("standby_card_value"))
             self.card_vars["card_queue"].set("0")
@@ -2352,7 +2355,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     )
                 else:
                     eta = estimate_playtime_eta(
-                        self.games, self.done, self.settings, snap if active else None,
+                        self.games, self.done, playlists.view(self.settings), snap if active else None,
                         active, self.eta_stats, effective_parallel=eff_parallel, inflow=inflow,
                     )
             eta_val, eta_sub = self._format_eta_card(eta)
@@ -2789,6 +2792,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             )
             menu.add_command(label=t("beat_ctx_own"), command=lambda aid=appid, nm=name: self._ask_own_time(aid, nm))
             menu.add_command(label=t("beat_ctx_lookup"), command=lambda nm=name: self._beat_lookup(nm))
+            self._playlist_menu(menu, appid)
             menu.add_separator()
         menu.add_command(
             label=t("lib_ctx_ach_view"),
@@ -4115,7 +4119,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 est = estimate_achievements_eta(self.games, self.ach_done, self.settings, snap if active else None,
                                                 active, self.eta_stats)
             else:
-                est = estimate_playtime_eta(self.games, self.done, self.settings, snap if active else None,
+                est = estimate_playtime_eta(self.games, self.done, playlists.view(self.settings), snap if active else None,
                                             active, self.eta_stats)
         return self._format_eta_card(est)
 
@@ -4156,7 +4160,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self.games is None:   # v3.9.9: right after an update the games already run
             playtime["active"] = 0 if pt_active else self._takeover_count("playtime")
             achievements["active"] = 0 if ach_active else self._takeover_count("achievements")
-        playtime.update({"running": bool(pt_active or self._takeover_count("playtime")), "slots": slot_share.playtime_slots(s),
+        playtime.update({"running": bool(pt_active or self._takeover_count("playtime")), "slots": slot_share.playtime_slots(playlists.view(s)),
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
         achievements.update({"running": bool(ach_active or self._takeover_count("achievements")), "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
@@ -4196,7 +4200,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                                        tripwire=self._tripwire.status(), steam_events=self._event_desk.status())
         if appid and self.games is not None:
             pt_view, ach_view = self._remote_views()
-            target = float(self.settings.skip_above_hours or 0)
+            target = float(playlists.view(self.settings).skip_above_hours or 0)
             for mode, view, run in (("playtime", pt_view, self.playtime_snapshot if self.playtime_scheduler else None),
                                     ("achievements", ach_view, self.ach_snapshot if self.ach_scheduler else None)):
                 row = next((r for r in view.rows if r.appid == appid), None)
@@ -4234,7 +4238,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self.games is None:
             return remote_server.page([], offset, limit)
         pt_view, ach_view = self._remote_views()
-        target = float(self.settings.skip_above_hours or 0)
+        target = float(playlists.view(self.settings).skip_above_hours or 0)
         if list_name == "achievements":
             rows = [self._remote_game(r, target) for r in ach_view.rows
                     if hit(r.name, r.appid) and (flt == "all" or achievement_tab_of(r.state) == flt)]
@@ -5204,7 +5208,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         added_ach = 0
         if (self.playtime_scheduler is not None and not self._pipeline_owns_playtime
                 and self.playtime_scheduler.fixed_seconds is None):
-            sel_p = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
+            sel_p = select_games(games, self.done, playlists.view(self.settings), random_seed=self._pt_random_seed)
             new_p = self.playtime_scheduler.enqueue_games(sel_p.todo)
             added_pt = len(new_p)
             # Waiting games get their fresh playtime (so nothing runs past the target)
@@ -5792,6 +5796,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._family_rules(merged, announce=not silent)
                 self._rank_next = 0.0       # new numbers: look at the total again
                 self._refresh_price_targets(merged)
+                self._playlist_loaded(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
                     self._append(self.t("loaded_detail", count=len(merged), **counts))
@@ -7725,14 +7730,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         load()
 
     def _show_list(self, games: list[Game]) -> None:
-        sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
+        s = playlists.view(self.settings)
+        sel = select_games(games, self.done, s, random_seed=self._pt_random_seed)
         win = tk.Toplevel(self.root)
         win.title(self.t("list_title"))
         win.geometry("700x520")
         win.configure(bg=PANEL)
-        endless = is_endless_mode(self.settings)
+        endless = is_endless_mode(s)
         summary = self.t("list_summary", todo=len(sel.todo),
-                         duration=self.t("endless_label") if endless else format_duration(self.t, sel.estimated_hours(self.settings)),
+                         duration=self.t("endless_label") if endless else format_duration(self.t, sel.estimated_hours(s)),
                          done=len(sel.skipped[SKIP_DONE]), excluded=len(sel.skipped[SKIP_EXCLUDED]),
                          playtime=len(sel.skipped[SKIP_PLAYTIME]))
         ttk.Label(win, text=summary, padding=12, justify="left").pack(fill="x")
@@ -7743,7 +7749,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             tree.heading(col, text=self.t("col_" + col), anchor=anchor)
             tree.column(col, width=width, anchor=anchor)
         for game in sel.todo:  # already sorted: closest to the target first
-            secs = run_seconds(game, self.settings)
+            secs = run_seconds(game, s)
             tree.insert("", "end", values=(game.appid, game.name, f"{game.playtime_hours:.1f}",
                                            self.t("endless_label") if secs <= 0 else format_clock(secs)))
         scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
@@ -7786,7 +7792,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         extra.setdefault("slot_pool", self.slot_pool)
         extra.setdefault("allow_achievements", False)
         extra.setdefault("on_job_done", self._on_job_done)
-        sched = Scheduler(games, self.settings, self.done, log=self._log_ui_only,
+        sched = Scheduler(games, playlists.view(self.settings), self.done, log=self._log_ui_only,
                           on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
         sched.playtime_seed = self._pt_random_seed
         return sched
@@ -7857,7 +7863,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self._account_blocked():
             self._start_wishes.pop("playtime", None)
             return
-        if price_target.per_game(self.settings.target_mode) and not price_target.is_active() \
+        if self._playlist_waits(games, dll):
+            return
+        s = playlists.view(self.settings)       # v4.5.1: a playlist brings its own goal and places
+        if price_target.per_game(s.target_mode) and not price_target.is_active() \
                 and not getattr(self, "_start_waits_for_prices", False):
             # price or combined target: wait for the prices instead of starting with none
             self._start_waits_for_prices = True
@@ -7868,20 +7877,23 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             return
         self._start_waits_for_prices = False
         self._start_wishes.pop("playtime", None)
-        sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
+        sel = select_games(games, self.done, s, random_seed=self._pt_random_seed)
         watch = bool(self.settings.watch_for_new_games)
         if not sel.todo and not watch and not self._handed_over(MODE_IDLE):
             self._end_takeover("playtime")
-            self._append(self.t("nothing"))
-            self.status.set(self.t("nothing"))
+            text = self.t("nothing") if playlists.active(self.settings) is None \
+                else self.t("pl_nothing", name=playlists.label(self.t, self.settings))
+            self._append(text)
+            self.status.set(text)
             return
         self._set_view_mode("playtime")
         autostart.mark_running("playtime")
         self._playtime_was_standby = not sel.todo
-        s = self.settings
         if not sel.todo:
             self._append(self.t("standby_started_playtime"))
             self.status.set(self.t("standby_started_playtime"))
+        elif playlists.active(self.settings) is not None:
+            self._append(playlists.start_text(self.t, s, len(sel.todo), slot_share.playtime_slots(s)))
         elif is_endless_mode(s):
             self._append(self.t("started_endless", todo=len(sel.todo), parallel=slot_share.playtime_slots(s)))
         elif s.skip_above_hours > 0 and s.hours_per_game <= 0:

@@ -41,6 +41,21 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
 - 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
 
+## Oynatma listeleri ve yalnızca ücretli oyunlar (4.5.1)
+
+Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve siz durdurana kadar çalışırlar. Steam aynı anda 32 oyundan fazlasını saymaz.
+
+- **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
+- **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
+- **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
+- **Ne çalışsın:** *Tüm kütüphane* / *Yalnızca ücretli oyunlar* / *Oynatma listeleri* → *Listeleri düzenle …* → *Şimdi başlat*
+- **Ne kadar süre:**
+  - siz durdurana kadar
+  - her oyun X saate ulaşana kadar
+  - oyun başına X saat, sonra dur
+  - ayarlardaki hedef
+- **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
+
 ## 33. oyunu kendin başlatıyorsun (4.4.2)
 
 - **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.

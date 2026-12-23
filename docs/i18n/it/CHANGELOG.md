@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Novità – Playlist e solo giochi a pagamento
+- **Playlist:** metti fino a 32 giochi preferiti in una lista con un nome, premi un pulsante e girano finché non li fermi. Quante liste vuoi; con un clic destro su un gioco lo aggiungi a una.
+- **Solo giochi a pagamento:** il tempo di gioco prende allora solo i giochi che hanno un prezzo, su Steam o inserito da te. I giochi gratuiti, i titoli senza prezzo e quelli in prestito dalla famiglia restano fuori.
+- **Decidi tu:** invece di girare finché non la fermi, una lista può anche arrivare a un numero di ore per gioco. Ordine, giochi contemporanei e lista di esclusione si regolano per ogni lista. Puoi cambiare mentre i giochi girano.
+
 ## [4.5.0] – 2026-12-23
 
 ### Migliorato – La nuova finestra è fluida

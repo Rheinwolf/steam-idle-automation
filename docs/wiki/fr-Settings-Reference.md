@@ -136,6 +136,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `slot_share_total` | 32 | Places pour les deux modes réunis (1–32) |
 | `slot_share_pick` | `most_left` | Quel jeu laisse sa place : `most_left` = Le plus loin de son objectif / `least_left` = Le plus proche de son objectif / `newest` = Démarré en dernier / `longest_run` = En marche depuis le plus longtemps |
 | `slot_share_same_game` | activé | Si le jeu en attente tourne déjà, il utilise sa propre place |
+| `playlist_active` | `""` | Ce qui tourne (4.5.1): `""` = Toute la bibliothèque / `@paid` = Jeux payants uniquement / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (jusqu'à votre arrêt) / `total` (jusqu'à X h par jeu au total) / `each` (X h par jeu, puis arrêt) / `app` (objectif des paramètres), `hours`, `parallel` (Jeux en même temps (0 = automatique)), `order` = `list` (comme dans cette liste) / `app` (comme choisi au-dessus de la bibliothèque), `excluded` (Lancer aussi les jeux de la liste d'exclusion) |
+| `playlist_paid` | `goal: app` | Jeux payants uniquement: `goal`, `hours`, `parallel`, `unsold` (Aussi les jeux que Steam ne vend plus (prix inconnu)) |
 | `slot_share_resume` | `first` | Reprise des jeux en pause : `first` = en premier, avant tous les autres / `queue` = dans l'ordre normal |
 | `slot_share_batch` | 1 | Laisser la place dès que ce nombre de jeux attend |
 | `slot_share_wait_minutes` | 60 | … ou après ce nombre de minutes d'attente (0 = jamais) |

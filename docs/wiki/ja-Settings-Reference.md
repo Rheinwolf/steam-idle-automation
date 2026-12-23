@@ -136,6 +136,9 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
+| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
+| `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |

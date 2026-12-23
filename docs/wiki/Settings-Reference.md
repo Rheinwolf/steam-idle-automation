@@ -136,6 +136,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_total` | 32 | Places for both modes together (1–32) |
 | `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
+| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (until you stop it) / `total` (until every game has X h) / `each` (X h per game, then stop) / `app` (target from the settings), `hours`, `parallel` (Games at the same time (0 = automatic)), `order` = `list` (as in this list) / `app` (as chosen above the library), `excluded` (Also run games from the exclusion list) |
+| `playlist_paid` | `goal: app` | Paid games only: `goal`, `hours`, `parallel`, `unsold` (Also games Steam no longer sells (price unknown)) |
 | `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
 | `slot_share_batch` | 1 | Make room once this many games wait |
 | `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |

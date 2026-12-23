@@ -136,6 +136,9 @@
 | `slot_share_total` | 32 | 两种模式合计的位置数（1–32） |
 | `slot_share_pick` | `most_left` | 由哪个游戏让出位置：`most_left` = 离目标最远的 / `least_left` = 离目标最近的 / `newest` = 最后启动的 / `longest_run` = 运行时间最长的 |
 | `slot_share_same_game` | 开 | 如果等待的游戏本身正在挂机，则使用它自己的位置 |
+| `playlist_active` | `""` | 运行内容 (4.5.1): `""` = 整个库 / `@paid` = 仅付费游戏 / `id` = 播放列表 |
+| `playlists` | `[]` | 播放列表: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款游戏达到 X 小时) / `each` (每款游戏 X 小时后停止) / `app` (设置中的目标), `hours`, `parallel` (同时运行数（0 = 自动）), `order` = `list` (按此列表) / `app` (按库上方所选), `excluded` (也运行排除列表中的游戏) |
+| `playlist_paid` | `goal: app` | 仅付费游戏: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的游戏（价格未知）) |
 | `slot_share_resume` | `first` | 暂停的游戏如何继续：`first` = 最先，优先于其他游戏 / `queue` = 按正常顺序 |
 | `slot_share_batch` | 1 | 等待的游戏达到此数量时让出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待这么多分钟后（0 = 从不） |

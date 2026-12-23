@@ -41,6 +41,21 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
 
+## Playlists et jeux payants uniquement (4.5.1)
+
+Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils tournent jusqu'à ce que vous les arrêtiez. Steam ne compte pas plus de 32 jeux à la fois.
+
+- **Playlists :** mets jusqu'à 32 jeux préférés dans une liste à ton nom, appuie sur un bouton, et ils tournent jusqu'à ce que tu les arrêtes. Autant de listes que tu veux ; un clic droit sur un jeu l'y ajoute.
+- **Jeux payants uniquement :** le temps de jeu ne prend alors que les jeux qui ont un prix, sur Steam ou saisi par toi. Les jeux gratuits, les titres sans prix et les jeux empruntés à la famille restent dehors.
+- **À toi de choisir :** au lieu de tourner jusqu'à l'arrêt, une liste peut aussi aller jusqu'à un nombre d'heures par jeu. L'ordre, le nombre de jeux simultanés et la liste d'exclusion se règlent pour chaque liste. Tu peux changer pendant que des jeux tournent.
+- **Ce qui tourne :** *Toute la bibliothèque* / *Jeux payants uniquement* / *Playlists* → *Modifier les playlists …* → *Lancer maintenant*
+- **Combien de temps :**
+  - jusqu'à votre arrêt
+  - jusqu'à X h par jeu au total
+  - X h par jeu, puis arrêt
+  - objectif des paramètres
+- **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
+
 ## Tu lances toi-même un 33e jeu (4.4.2)
 
 - **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.

@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.5.1] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
 ## [4.5.0] – 2026-12-23
 
 ### Improved – The new window runs smoothly

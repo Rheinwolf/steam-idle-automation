@@ -41,6 +41,21 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz.
 - Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.
 
+## Playlists und nur bezahlte Spiele (4.5.1)
+
+In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und sie laufen, bis du sie stoppst. Mehr als 32 Spiele gleichzeitig zählt Steam nicht.
+
+- **Playlists:** Pack bis zu 32 Lieblingsspiele in eine Liste mit eigenem Namen, drück einen Knopf, und sie laufen, bis du sie stoppst. So viele Listen, wie du willst; ein Rechtsklick auf ein Spiel legt es in eine hinein.
+- **Nur bezahlte Spiele:** Die Spielzeit nimmt dann nur Spiele, die einen Preis haben, bei Steam oder von dir eingetragen. Gratis-Spiele, Titel ohne Preis und aus der Familie geliehene Spiele bleiben draußen.
+- **Du entscheidest:** Statt zu laufen, bis du stoppst, kann eine Liste auch bis zu einer Stundenzahl je Spiel gehen. Reihenfolge, Spiele gleichzeitig und Ausschlussliste sind je Liste einstellbar. Umschalten geht auch, während Spiele laufen.
+- **Was läuft:** *Ganze Bibliothek* / *Nur bezahlte Spiele* / *Playlists* → *Playlists bearbeiten …* → *Das jetzt starten*
+- **Wie lange:**
+  - bis du stoppst
+  - bis jedes Spiel X h hat
+  - X h je Spiel, dann Schluss
+  - Ziel aus den Einstellungen
+- **Auch Spiele von der Ausschlussliste laufen lassen:** Vorsicht: Auf dieser Liste stehen Online-Spiele mit Cheat-Schutz, zum Beispiel Counter-Strike 2. Sie bleiben draußen, solange du es nicht anders willst.
+
 ## Du startest selbst ein 33. Spiel (4.4.2)
 
 - **Du startest selbst ein 33. Spiel:** Steam zählt höchstens 32 Spiele gleichzeitig. Belegt das Idlen alle und du startest noch eins, sagen dir das jetzt eine Windows-Benachrichtigung, die Handy-App und das Protokoll, denn dein eigenes Spiel bekommt dann womöglich keine Spielzeit.

@@ -41,6 +41,21 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - Se il gioco in attesa è già in esecuzione, usa il proprio posto.
 - Tutti i 32 posti sono occupati: un gioco avviato da te non conta tempo. Abbassa il numero o attiva la pausa mentre giochi.
 
+## Playlist e solo giochi a pagamento (4.5.1)
+
+Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano finché non li fermi. Steam non conta più di 32 giochi insieme.
+
+- **Playlist:** metti fino a 32 giochi preferiti in una lista con un nome, premi un pulsante e girano finché non li fermi. Quante liste vuoi; con un clic destro su un gioco lo aggiungi a una.
+- **Solo giochi a pagamento:** il tempo di gioco prende allora solo i giochi che hanno un prezzo, su Steam o inserito da te. I giochi gratuiti, i titoli senza prezzo e quelli in prestito dalla famiglia restano fuori.
+- **Decidi tu:** invece di girare finché non la fermi, una lista può anche arrivare a un numero di ore per gioco. Ordine, giochi contemporanei e lista di esclusione si regolano per ogni lista. Puoi cambiare mentre i giochi girano.
+- **Cosa gira:** *Tutta la libreria* / *Solo giochi a pagamento* / *Playlist* → *Modifica playlist …* → *Avvia adesso*
+- **Quanto a lungo:**
+  - finché non lo fermi
+  - finché ogni gioco ha X h
+  - X h per gioco, poi stop
+  - obiettivo delle impostazioni
+- **Avvia anche i giochi della lista di esclusione:** Attenzione: quella lista contiene giochi online con anti-cheat, come Counter-Strike 2. Restano fuori se non decidi diversamente.
+
 ## Avvii tu un 33º gioco (4.4.2)
 
 - **Avvii tu un 33º gioco:** Steam conta al massimo 32 giochi alla volta. Se l'idle li occupa tutti e ne avvii un altro, ora ti avvisano una notifica di Windows, l'app del telefono e il registro, perché il tuo gioco potrebbe non ricevere tempo di gioco.

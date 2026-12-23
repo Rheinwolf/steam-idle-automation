@@ -136,6 +136,9 @@
 | `slot_share_total` | 32 | 두 모드를 합친 자리 수 (1–32) |
 | `slot_share_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
 | `slot_share_same_game` | 켜짐 | 기다리는 게임이 이미 실행 중이면 자기 자리를 사용 |
+| `playlist_active` | `""` | 실행 대상 (4.5.1): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `id` = 플레이리스트 |
+| `playlists` | `[]` | 플레이리스트: `name`, `games` (≤ 32), `goal` = `endless` (중지할 때까지) / `total` (각 게임이 X시간이 될 때까지) / `each` (게임당 X시간 후 중지) / `app` (설정의 목표), `hours`, `parallel` (동시 실행 수(0 = 자동)), `order` = `list` (이 목록 순서대로) / `app` (라이브러리 위에서 고른 순서), `excluded` (제외 목록의 게임도 실행) |
+| `playlist_paid` | `goal: app` | 유료 게임만: `goal`, `hours`, `parallel`, `unsold` (Steam에서 더 이상 팔지 않는 게임도 포함(가격 알 수 없음)) |
 | `slot_share_resume` | `first` | 일시 정지된 게임 재개: `first` = 가장 먼저, 다른 게임보다 앞서 / `queue` = 일반 순서대로 |
 | `slot_share_batch` | 1 | 이 수만큼 게임이 기다리면 자리 내주기 |
 | `slot_share_wait_minutes` | 60 | … 또는 이만큼 기다린 뒤(분, 0 = 안 함) |

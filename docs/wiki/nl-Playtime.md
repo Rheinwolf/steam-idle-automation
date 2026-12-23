@@ -41,6 +41,21 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
 - Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
 
+## Playlists en alleen betaalde games (4.5.1)
+
+In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien tot je ze stopt. Steam telt niet meer dan 32 games tegelijk.
+
+- **Playlists:** zet maximaal 32 favoriete games in een lijst met een eigen naam, druk op één knop en ze draaien tot je ze stopt. Zoveel lijsten als je wilt; met een rechtsklik op een game voeg je die toe.
+- **Alleen betaalde games:** de speeltijd neemt dan alleen games met een prijs, op Steam of door jou ingevuld. Gratis games, titels zonder prijs en uit de familie geleende games blijven buiten.
+- **Jij beslist:** in plaats van te draaien tot je stopt, kan een lijst ook tot een aantal uren per game gaan. Volgorde, games tegelijk en de uitsluitlijst stel je per lijst in. Wisselen kan ook terwijl er games draaien.
+- **Wat draait:** *Hele bibliotheek* / *Alleen betaalde games* / *Playlists* → *Playlists bewerken …* → *Nu starten*
+- **Hoe lang:**
+  - tot je stopt
+  - tot elke game X u heeft
+  - X u per game, dan stoppen
+  - doel uit de instellingen
+- **Ook games van de uitsluitingslijst draaien:** Let op: op die lijst staan onlinegames met anti-cheat, zoals Counter-Strike 2. Ze blijven weg tenzij je het anders wilt.
+
 ## Je start zelf een 33e spel (4.4.2)
 
 - **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.

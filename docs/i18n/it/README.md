@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 4.4.8 | App per iPhone: ogni scheda e ogni gioco apre una pagina, design iOS 27, attività in tempo reale, widget, Siri; stesse pagine su Android | ✅ |
 | 4.4.9 | L'app per iPhone ora si chiama *Idle Remote*, demo senza PC, pronta per TestFlight e AltStore PAL | ✅ |
 | 4.5.0 | Nuova finestra fluida del programma Python: temi, pagine ed elenchi rispondono subito, i giochi in corso sono verdi | ✅ |
+| 4.5.1 | Playlist con al massimo 32 giochi preferiti che girano finché non le fermi, e una modalità solo per giochi a pagamento | ✅ |
 
 ## Comunità
 

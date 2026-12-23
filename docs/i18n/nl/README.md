@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 4.4.8 | iPhone-app: elke kaart en elk spel opent een pagina, iOS 27-ontwerp, live-activiteit, widgets, Siri; dezelfde pagina's op Android | ✅ |
 | 4.4.9 | iPhone-app heet nu *Idle Remote*, demo zonder pc, voorbereid op TestFlight en AltStore PAL | ✅ |
 | 4.5.0 | Soepel nieuw venster van het Python-programma: thema’s, pagina’s en lijsten reageren meteen, actieve games zijn groen | ✅ |
+| 4.5.1 | Playlists met maximaal 32 favoriete games die draaien tot je ze stopt, en een modus voor alleen betaalde games | ✅ |
 
 ## Community
 

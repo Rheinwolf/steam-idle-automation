@@ -16,6 +16,7 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
+from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS
 from .stop_all import PARTS as _STOP_PARTS
 
 APP_NAME = "Steam Idle Automation"
@@ -685,6 +686,10 @@ class Settings:
     stop_quit_wait_seconds: int = 15      # what games get to end cleanly before they are killed
     stop_quit_resume: bool = True         # the next autostart carries on with what ran
     stop_quit_server: bool = True         # also ends a server mode that runs on its own
+    # v4.5.1: playlists and "paid games only" (playlists.py explains every key)
+    playlists: list = field(default_factory=list)
+    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
+    playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -1442,8 +1447,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, limit_watch, rank_hunter, stop_all
-    for key, value in (*stop_all.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import family, licence, limit_watch, playlists, rank_hunter, stop_all
+    for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

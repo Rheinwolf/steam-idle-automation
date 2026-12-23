@@ -324,6 +324,7 @@ steam-idle serve playtime
 | 4.4.8 | iPhone 应用：每张卡片和每款游戏都能打开页面，iOS 27 设计、实时活动、小组件、Siri；Android 上有同样的页面 | ✅ |
 | 4.4.9 | iPhone 应用现名 *Idle Remote*，无需电脑的演示，已为 TestFlight 和 AltStore PAL 做好准备 | ✅ |
 | 4.5.0 | Python 程序的新窗口更流畅：主题、页面和列表立即响应，正在运行的游戏显示为绿色 | ✅ |
+| 4.5.1 | 最多 32 个喜欢的游戏的播放列表，一直运行到您停止，以及仅付费游戏模式 | ✅ |
 
 ## 社区
 

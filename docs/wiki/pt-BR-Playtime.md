@@ -41,6 +41,21 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - Se o jogo em espera já está em execução, ele usa a própria vaga.
 - Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.
 
+## Playlists e só jogos pagos (4.5.1)
+
+Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam até você parar. A Steam não conta mais de 32 jogos ao mesmo tempo.
+
+- **Playlists:** coloque até 32 jogos favoritos em uma lista com nome, aperte um botão e eles rodam até você parar. Quantas listas quiser; um clique direito em um jogo o adiciona a uma delas.
+- **Só jogos pagos:** o tempo de jogo usa então só os jogos que têm preço, no Steam ou informado por você. Jogos grátis, títulos sem preço e jogos emprestados da família ficam de fora.
+- **Você decide:** em vez de rodar até você parar, uma lista também pode ir até um número de horas por jogo. Ordem, jogos ao mesmo tempo e lista de exclusão são ajustados em cada lista. Dá para trocar enquanto os jogos rodam.
+- **O que roda:** *Biblioteca inteira* / *Só jogos pagos* / *Playlists* → *Editar playlists …* → *Iniciar agora*
+- **Por quanto tempo:**
+  - até você parar
+  - até cada jogo ter X h
+  - X h por jogo e parar
+  - meta das configurações
+- **Rodar também jogos da lista de exclusão:** Cuidado: essa lista contém jogos online com antitrapaça, como Counter-Strike 2. Eles ficam de fora, a menos que você queira diferente.
+
 ## Você mesmo inicia um 33º jogo (4.4.2)
 
 - **Você mesmo inicia um 33º jogo:** o Steam conta no máximo 32 jogos ao mesmo tempo. Se o idle ocupar todos e você iniciar mais um, agora uma notificação do Windows, o app do celular e o registro avisam, pois o seu próprio jogo pode não receber tempo de jogo.

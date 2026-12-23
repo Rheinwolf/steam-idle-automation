@@ -136,6 +136,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `slot_share_total` | 32 | Posti per entrambe le modalità insieme (1–32) |
 | `slot_share_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
 | `slot_share_same_game` | sì | Se il gioco in attesa è già in esecuzione, usa il proprio posto |
+| `playlist_active` | `""` | Cosa gira (4.5.1): `""` = Tutta la libreria / `@paid` = Solo giochi a pagamento / `id` = Playlist |
+| `playlists` | `[]` | Playlist: `name`, `games` (≤ 32), `goal` = `endless` (finché non lo fermi) / `total` (finché ogni gioco ha X h) / `each` (X h per gioco, poi stop) / `app` (obiettivo delle impostazioni), `hours`, `parallel` (Giochi insieme (0 = automatico)), `order` = `list` (come in questa lista) / `app` (come scelto sopra la libreria), `excluded` (Avvia anche i giochi della lista di esclusione) |
+| `playlist_paid` | `goal: app` | Solo giochi a pagamento: `goal`, `hours`, `parallel`, `unsold` (Anche giochi che Steam non vende più (prezzo ignoto)) |
 | `slot_share_resume` | `first` | I giochi in pausa riprendono: `first` = per primi, prima di tutti gli altri / `queue` = nell'ordine normale |
 | `slot_share_batch` | 1 | Fai posto quando attendono tanti giochi |
 | `slot_share_wait_minutes` | 60 | … o dopo tanti minuti di attesa (0 = mai) |
