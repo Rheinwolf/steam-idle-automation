@@ -14,7 +14,8 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam mağaza verisi önbellekleri; `free_cache.json` ve `appdetails_cache.json` okunabilir biçimde, satır başına bir kayıt olarak kaydedilir (3.3.8) |
 | `steam_catalog.json` (3.6.2) | tüm önbellekler, kendi klasöründe (varsayılan `<veri klasörü>\cache`, ayarlardan değiştirilebilir); 3.6.2'de yeni: `steam_catalog.json` = Steam'deki her uygulama ve başarım sayısı |
 | `steam_cache.db` (3.7.4) | tüm önbellekler önbellek klasöründe tek bir SQLite dosyasında (katalog, profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri); yukarıdaki JSON önbellekleri bir kez devralınır ve sonra silinir. *Ayarlar → Önbellek yönetimi*: yenile, sil, JSON olarak dışa aktar, yalnızca bellek |
-| `cover_cache/` (4.1.1) | Oyun resimleri (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Oyun resimleri (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Oyun listesi, Steam Ailesi, İstek listesi, Envanter, Pazar fiyatları, Takas botunun stoku, En yeni mod sürümleri |
 | `store_pictures.db` (4.1.7) | Tüm Steam mağazasının resimleri, yalnızca siz açtıysanız |
 | `family.json` (4.1.2) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Değişiklik günlüğü, GitHub'dan yüklenir |

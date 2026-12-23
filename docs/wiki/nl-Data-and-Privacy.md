@@ -14,7 +14,8 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens; `free_cache.json` en `appdetails_cache.json` worden leesbaar opgeslagen, één item per regel (3.3.8) |
 | `steam_catalog.json` (3.6.2) | alle caches, in een eigen map (standaard `<gegevensmap>\cache`, te wijzigen in de instellingen); nieuw in 3.6.2: `steam_catalog.json` = elke app op Steam met zijn aantal prestaties |
 | `steam_cache.db` (3.7.4) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
-| `cover_cache/` (4.1.1) | Spelafbeeldingen (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Spelafbeeldingen (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Spellenlijst, Steam-gezin, Verlanglijst, Inventaris, Marktprijzen, Voorraad van de ruilbot, Nieuwste modversies |
 | `store_pictures.db` (4.1.7) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
 | `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Wijzigingen, geladen van GitHub |

@@ -471,6 +471,14 @@ double marketNow() => DateTime.now().millisecondsSinceEpoch / 1000;
 /// Prices and buy orders already asked for, in the cache database next to the other caches.
 class MarketPriceBook {
   MarketPriceBook(this.path) {
+    _read();
+  }
+
+  int _seen = 0;
+
+  void _read() {
+    _seen = CacheStore.generation(path);
+    entries.clear();
     final raw = CacheStore.load(path)?['prices'];
     if (raw is Map) {
       raw.forEach((k, v) {
@@ -482,7 +490,13 @@ class MarketPriceBook {
   final String path;
   final Map<String, Map<String, dynamic>> entries = {};
 
+  /// The cache overview refreshed or deleted the prices: what was in memory does not come back.
+  void _lookAgain() {
+    if (_seen != CacheStore.generation(path)) _read();
+  }
+
   MarketPrice? get(String hash, int currency, num hours, {double? now}) {
+    _lookAgain();
     final e = entries['$currency|$hash'];
     if (e == null) return null;
     final time = marketDouble(e['time'], 0);
@@ -500,6 +514,7 @@ class MarketPriceBook {
       });
 
   MarketOrders? orders(String hash, int currency, num hours, {double? now}) {
+    _lookAgain();
     final e = entries['$currency|$hash'];
     if (e == null || e['orders_time'] == null) return null;
     final time = marketDouble(e['orders_time'], 0);

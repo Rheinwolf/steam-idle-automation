@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'core/achievement_view.dart';
 import 'core/ach_extras.dart';
 import 'core/ach_extras_texts.dart';
 import 'core/l10n.dart';
@@ -28,6 +29,22 @@ class ExtrasRunner extends ChangeNotifier {
   String note = '';
 
   ExtrasCache get cache => _cache ??= ExtrasCache(_path());
+
+  /// v4.5.7: how many percent of all players have each achievement, asked at most every [days].
+  /// Without an answer the old numbers are better than none.
+  Future<Map<String, double>> ratesOf(int appid, num days,
+      {Future<Map<String, double>> Function(int appid) fetch = AchievementView.fetchGlobalPercentages}) async {
+    final now = DateTime.now().millisecondsSinceEpoch / 1000, book = cache;
+    if (!book.ratesFresh(appid, days, now)) {
+      final fresh = await fetch(appid);
+      if (fresh.isNotEmpty) {
+        book.putRates(appid, fresh, now);
+        if (!running) book.save();
+        return fresh;
+      }
+    }
+    return book.rates[appid]?.$2 ?? const {};
+  }
 
   @visibleForTesting
   void useCache(ExtrasCache value) => _cache = value;

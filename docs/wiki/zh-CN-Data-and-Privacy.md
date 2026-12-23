@@ -14,7 +14,8 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店数据缓存;`free_cache.json` 和 `appdetails_cache.json` 以易读格式保存,每行一条(3.3.8) |
 | `steam_catalog.json` (3.6.2) | 所有缓存，放在独立文件夹（默认 `<数据文件夹>\cache`，可在设置中更改）；3.6.2 新增：`steam_catalog.json` = Steam 上每个应用及其成就数量 |
 | `steam_cache.db` (3.7.4) | 缓存文件夹中的一个 SQLite 文件包含所有缓存（目录、个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）；上面的 JSON 缓存会被接管一次，然后删除。*设置 → 缓存管理*：刷新、删除、导出为 JSON、仅内存 |
-| `cover_cache/` (4.1.1) | 游戏图片 (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | 游戏图片 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 游戏列表, Steam 家庭, 愿望单, 库存, 市场价格, 交换机器人的库存, 模组最新版本 |
 | `store_pictures.db` (4.1.7) | 整个 Steam 商店的图片，仅在你开启后 |
 | `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |

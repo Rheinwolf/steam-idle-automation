@@ -298,39 +298,19 @@ void main() {
       }
     });
 
-    test('CoverCache supports off/owned/all modes, refreshStuckImages generation bump & clearDiskCache', () async {
-      final tmp = await Directory.systemTemp.createTemp('steam_idle_covercache_test_');
-      try {
-        final cc = CoverCache.instance;
-        cc.configure(dataDir: tmp.path, mode: CoverCache.modeOwned);
-        expect(cc.mode, CoverCache.modeOwned);
-
-        // Seed a fake cached cover file on disk and verify stats & clearDiskCache
-        final cacheDir = await Directory('${CacheDir.of(tmp.path)}${Platform.pathSeparator}cover_cache').create(recursive: true);
-        final f1 = File('${cacheDir.path}${Platform.pathSeparator}620.jpg');
-        await f1.writeAsBytes(List<int>.filled(1024, 42));
-
-        final st1 = await cc.stats();
-        expect(st1.fileCount, 1);
-        expect(st1.totalBytes, 1024);
-
-        final genBefore = cc.generation.value;
-        await cc.refreshStuckImages();
-        expect(cc.generation.value, genBefore + 1);
-
-        final cleared = await cc.clearDiskCache();
-        expect(cleared.fileCount, 1);
-        final st2 = await cc.stats();
-        expect(st2.fileCount, 0);
-
-        cc.configure(dataDir: tmp.path, mode: CoverCache.modeAll);
-        expect(cc.mode, CoverCache.modeAll);
-        cc.configure(dataDir: tmp.path, mode: CoverCache.modeOff);
-        expect(cc.mode, CoverCache.modeOff);
-      } finally {
-        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
-        await tmp.delete(recursive: true);
+    test('CoverCache supports off/owned/all modes, refreshStuckImages bumps the generation', () async {
+      final cc = CoverCache.instance;
+      for (final mode in [CoverCache.modeOff, CoverCache.modeAll, CoverCache.modeOwned]) {
+        cc.configure(mode: mode);
+        expect(cc.mode, mode);
       }
+      cc.configure(mode: 'nonsense');
+      expect(cc.mode, CoverCache.modeOwned);
+      final genBefore = cc.generation.value;
+      await cc.refreshStuckImages();
+      expect((cc.generation.value, cc.reload), (genBefore + 1, false));
+      await cc.refreshStuckImages(forceAllVisible: true);
+      expect((cc.generation.value, cc.reload), (genBefore + 2, true));
     });
 
     test('DebugLogger showDebugInWindow filter & safe Settings summary header work cleanly', () async {

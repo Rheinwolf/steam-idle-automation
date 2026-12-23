@@ -135,6 +135,20 @@ bool tradeFits(MarketBadge badge, BotGame? game, Map<String, Object> o, [(int, i
 /// The last list and the pages already read, in the cache database next to the other caches.
 class TradeStockBook {
   TradeStockBook(this.path) {
+    _read();
+  }
+
+  int _seen = 0;
+
+  /// The cache overview refreshed or deleted it: what was in memory does not come back.
+  void _lookAgain() {
+    if (_seen != CacheStore.generation(path)) _read();
+  }
+
+  void _read() {
+    _seen = CacheStore.generation(path);
+    games = {};
+    pages.clear();
     final raw = CacheStore.load(path) ?? const <String, dynamic>{};
     final when = raw['time'], list = raw['games'], read = raw['pages'];
     time = when is num ? when.toDouble() : 0;
@@ -171,9 +185,13 @@ class TradeStockBook {
     return age >= 0 && age < hours * 3600;
   }
 
-  bool fresh(num hours, {double? now}) => games.isNotEmpty && _young(time, hours, now);
+  bool fresh(num hours, {double? now}) {
+    _lookAgain();
+    return games.isNotEmpty && _young(time, hours, now);
+  }
 
   List<BotCard>? cards(int appid, num hours, {double? now}) {
+    _lookAgain();
     final page = pages[appid];
     return page != null && page.$2.isNotEmpty && _young(page.$1, hours, now) ? page.$2 : null;
   }

@@ -316,6 +316,50 @@ void main() {
     await state(o, PicState.error);
   });
 
+  test('v4.5.7: single files come into the one stock, and only then they go', () async {
+    options['spic_on'] = false;
+    final old = Directory('${CacheDir.of()}/cover_cache')..createSync(recursive: true);
+    final other = Uint8List.fromList([..._jpeg, 9]);
+    for (var i = 1; i <= 120; i++) {
+      File('${old.path}/$i.jpg').writeAsBytesSync(_jpeg);
+    }
+    File('${old.path}/5.jpg').writeAsBytesSync(other);
+    File('${old.path}/300.jpg').writeAsStringSync('torn');
+    File('${old.path}/7.jpg.abc.tmp').writeAsStringSync('half');
+    File('${old.path}/mine.txt').writeAsStringSync('of the user');
+    File('${old.path}/pictures.json').writeAsStringSync(jsonEncode({
+      '5': {'src': 'sgdb', 'by': 'Ada'},
+      '6': {'src': 'none', 't': 1, 'at': 's'},
+      '400': {'src': 'none', 't': 77, 'at': 'sg:any:00'},
+    }));
+    final o = make();
+    expect(await o.read(5), other, reason: 'shown before it is taken over');
+    await until(o, () => !File('${old.path}/pictures.json').existsSync());
+    await pumpEventQueue();
+    expect([for (final f in old.listSync()) f.uri.pathSegments.last], ['mine.txt']);
+    expect(await o.overview(), containsPair('rows', 120));
+    expect(await o.read(5), other);
+    expect(await o.notes(), {
+      5: {'src': 'sgdb', 'by': 'Ada'},
+      400: {'src': 'none', 't': 77, 'at': 'sg:any:00'},
+    });
+    expect(steam.asked, isEmpty);
+
+    options = {...options, 'spic_on': true, 'spic_scope': 'library'};
+    library = [5, 6, 500];
+    await state(o, PicState.done);
+    expect(steam.apps, [500], reason: 'what the lists have is not loaded again');
+    await o.lookAgain();
+    expect(await o.notes(), {5: {'src': 'sgdb', 'by': 'Ada'}});
+    await o.keep(5, _jpeg);
+    expect(await o.notes(), isEmpty, reason: 'another picture, another author');
+    var told = 0;
+    o.onEmptied = () => told++;
+    await o.delete();
+    expect((await o.read(5), told), (null, 1));
+    expect(await o.overview(), isEmpty);
+  });
+
   test('settings: nonsense is repaired', () {
     final o = normalizeStorePictures({
       'spic_on': 'yes', 'spic_size': 'giant', 'spic_parallel': 99, 'spic_cap_gb': '-3', 'spic_folder': ' x ',

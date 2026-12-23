@@ -1,41 +1,22 @@
 import 'dart:async';
 import 'dart:collection';
-import 'dart:io';
+import 'dart:io' show HttpClient, HttpHeaders;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
 import 'debug_log.dart';
-import 'cache_dir.dart';
 import 'picture_finder.dart';
 
-class CoverCacheStats {
-  const CoverCacheStats({
-    required this.fileCount,
-    required this.totalBytes,
-    required this.failedCount,
-    required this.dirPath,
-  });
-
-  final int fileCount;
-  final int totalBytes;
-  final int failedCount;
-  final String dirPath;
-
-  String get sizeLabel {
-    if (totalBytes < 1024) return '$totalBytes B';
-    if (totalBytes < 1024 * 1024) return '${(totalBytes / 1024).toStringAsFixed(1)} KB';
-    return '${(totalBytes / (1024 * 1024)).toStringAsFixed(2)} MB';
-  }
-}
-
-/// Crash-safe, concurrency-limited Steam header cover cache stored under
-/// `Documents/Steam Idle Automation/cover_cache/`.
+/// The pictures in the lists: what is on the screen first, a few downloads at a time.
+///
+/// v4.5.7: everything lies in the one stock of pictures (`store_pictures.db`, [stock]) that the
+/// Python app and the loader for the whole store use, too; nothing is loaded twice.
 ///
 /// Modes:
-/// - `off`: never writes images to disk (ephemeral RAM-only)
-/// - `owned`: persists covers on disk for the user's owned library games only
-/// - `all`: persists covers on disk for both owned games and Free Packages
+/// - `off`: a picture fetched for a list only stays in memory
+/// - `owned`: those of the user's own games are kept in the stock
+/// - `all`: all of them are kept
 class CoverCache {
   CoverCache._();
 
@@ -50,8 +31,8 @@ class CoverCache {
   /// v4.1.1: games without a picture at Steam's fixed address.
   late PictureFinder finder = PictureFinder(fetch: _fetch);
 
-  /// v4.1.7: the pictures of the whole store, when they were loaded in advance.
-  Future<Uint8List?> Function(int appid)? archive;
+  PictureStock? get stock => finder.stock;
+  set stock(PictureStock? value) => finder.stock = value;
 
   int _ramLimit = 64 << 20, _ramSize = 0;
 
@@ -69,15 +50,16 @@ class CoverCache {
   PictureFetch? fetchOverride;
 
   String _mode = modeOwned;
-  Directory? _cacheDir;
   int _inFlight = 0;
   final Queue<_CoverJob> _queue = Queue<_CoverJob>();
-  final Map<int, File?> _diskResolved = {};
   final LinkedHashMap<int, Uint8List> _ramBytes = LinkedHashMap<int, Uint8List>();
   final Set<int> _failed = {};
 
   /// Bumped whenever the user clicks "Refresh stuck images" or clears cache.
   final ValueNotifier<int> generation = ValueNotifier<int>(0);
+
+  /// The last [generation] wants the pictures from Steam once more, not only from the stock.
+  bool reload = false;
 
   HttpClient _client = HttpClient()
     ..connectionTimeout = const Duration(seconds: 6)
@@ -90,40 +72,20 @@ class CoverCache {
   String _pictureKey = '';
 
   /// Without [options] and [key] the picture sources stay as they are.
-  void configure({required String dataDir, required String mode, Map<String, Object>? options, String? key}) {
-    final normalized = (mode == modeOff || mode == modeOwned || mode == modeAll) ? mode : modeOwned;
-    final newDirPath = dataDir.isNotEmpty
-        ? '${CacheDir.of(dataDir)}${Platform.pathSeparator}cover_cache'
-        : '${Directory.systemTemp.path}${Platform.pathSeparator}steam_idle_v2_covers';
-    final changedDir = _cacheDir?.path != newDirPath;
+  void configure({required String mode, Map<String, Object>? options, String? key}) {
     if (options != null) _pictureOptions = options;
     if (key != null) _pictureKey = key;
-    if (finder.configure(options: _pictureOptions, key: _pictureKey, folder: newDirPath)) _failed.clear();
-    _mode = normalized;
-    _cacheDir = Directory(newDirPath);
-    if (changedDir) {
-      _diskResolved.clear();
-    }
-    DebugLogger.instance.debug('cover', 'configured mode=$_mode dir=$newDirPath');
+    if (finder.configure(options: _pictureOptions, key: _pictureKey)) _failed.clear();
+    _mode = const {modeOff, modeOwned, modeAll}.contains(mode) ? mode : modeOwned;
+    DebugLogger.instance.debug('cover', 'configured mode=$_mode');
   }
 
-  bool _shouldPersistToDisk(bool isOwned) {
+  bool _keeps(bool isOwned) {
     if (_mode == modeAll) return true;
     if (_mode == modeOwned) return isOwned;
     return false;
   }
 
-  Future<Directory> _ensureDir() async {
-    _cacheDir ??= Directory(
-      '${Directory.systemTemp.path}${Platform.pathSeparator}steam_idle_v2_covers',
-    );
-    if (!await _cacheDir!.exists()) {
-      await _cacheDir!.create(recursive: true);
-    }
-    return _cacheDir!;
-  }
-
-  File? getCachedFileSync(int appid) => _diskResolved[appid];
   Uint8List? getCachedBytesSync(int appid) => _ramBytes[appid];
 
   void _putRam(int appid, Uint8List bytes) {
@@ -143,54 +105,22 @@ class CoverCache {
     _ramSize = 0;
   }
 
-  Future<Uint8List?> _fromArchive(int appid) async {
-    final bytes = await archive?.call(appid);
+  Future<Uint8List?> _fromStock(int appid) async {
+    final bytes = await stock?.read(appid);
     if (bytes != null) _putRam(appid, bytes);
     return bytes;
   }
 
-  Future<({File? file, Uint8List? bytes})> fetch(
-    int appid, {
-    required bool isOwned,
-    bool forceRefresh = false,
-  }) async {
-    if (appid <= 0) return (file: null, bytes: null);
-    if (!forceRefresh && _failed.contains(appid)) return (file: null, bytes: await _fromArchive(appid));
-
+  Future<Uint8List?> fetch(int appid, {required bool isOwned, bool forceRefresh = false}) async {
+    if (appid <= 0) return null;
     if (!forceRefresh) {
-      final cachedFile = _diskResolved[appid];
-      if (cachedFile != null) return (file: cachedFile, bytes: null);
-      final ram = _ramBytes[appid];
-      if (ram != null) return (file: null, bytes: ram);
+      final have = _ramBytes[appid] ?? await _fromStock(appid);
+      if (have != null || _failed.contains(appid)) return have;
     }
-
-    final persist = _shouldPersistToDisk(isOwned);
-    File? diskFile;
-    if (persist) {
-      final dir = await _ensureDir();
-      diskFile = File('${dir.path}${Platform.pathSeparator}$appid.jpg');
-      if (!forceRefresh && await diskFile.exists()) {
-        final len = await diskFile.length();
-        if (len > 256) {
-          _diskResolved[appid] = diskFile;
-          return (file: diskFile, bytes: null);
-        }
-      }
-    }
-    if (!forceRefresh) {
-      final stored = await _fromArchive(appid);
-      if (stored != null) return (file: null, bytes: stored);
-    }
-
-    final completer = Completer<({File? file, Uint8List? bytes})>();
-    _queue.add(_CoverJob(
-      appid: appid,
-      diskFile: diskFile,
-      persist: persist,
-      completer: completer,
-    ));
+    final job = _CoverJob(appid, _keeps(isOwned));
+    _queue.add(job);
     _pump();
-    return completer.future;
+    return job.done.future;
   }
 
   /// Retries all stuck / failed images immediately and refreshes Flutter's decoded image cache.
@@ -198,15 +128,8 @@ class CoverCache {
     final retried = _failed.length;
     _failed.clear();
     finder.forgetMissing();
-    if (forceAllVisible) {
-      _clearRam();
-      _diskResolved.clear();
-    }
-    try {
-      PaintingBinding.instance.imageCache.clear();
-      PaintingBinding.instance.imageCache.clearLiveImages();
-    } catch (_) {}
-    generation.value++;
+    if (forceAllVisible) _clearRam();
+    _showAgain(reload: forceAllVisible);
     DebugLogger.instance.info(
       'cover',
       'Cover cache refreshed (cleared $retried failed entries, forceAll=$forceAllVisible, gen=${generation.value})',
@@ -214,61 +137,21 @@ class CoverCache {
     return retried;
   }
 
-  /// Deletes all `.jpg` files inside the `cover_cache` folder and resets memory maps.
-  Future<CoverCacheStats> clearDiskCache() async {
-    var removedFiles = 0;
-    var removedBytes = 0;
-    final dir = _cacheDir;
-    if (dir != null && await dir.exists()) {
-      await for (final entity in dir.list(followLinks: false)) {
-        if (entity is! File) continue;
-        try {
-          final size = await entity.length();
-          await entity.delete();
-          if (!entity.path.endsWith('.jpg')) continue; // the notes of the finder
-          removedBytes += size;
-          removedFiles++;
-        } catch (_) {}
-      }
-    }
-    _diskResolved.clear();
+  /// The stock was emptied: forget what was shown from it.
+  void forget() {
     _clearRam();
     _failed.clear();
     finder.forgetAll();
+    _showAgain();
+  }
+
+  void _showAgain({bool reload = false}) {
+    this.reload = reload;
     try {
       PaintingBinding.instance.imageCache.clear();
       PaintingBinding.instance.imageCache.clearLiveImages();
     } catch (_) {}
     generation.value++;
-    DebugLogger.instance.info('cover', 'Cleared disk cover cache: $removedFiles files ($removedBytes B)');
-    return CoverCacheStats(
-      fileCount: removedFiles,
-      totalBytes: removedBytes,
-      failedCount: 0,
-      dirPath: dir?.path ?? '',
-    );
-  }
-
-  Future<CoverCacheStats> stats() async {
-    final dir = _cacheDir;
-    var count = 0;
-    var bytes = 0;
-    if (dir != null && await dir.exists()) {
-      try {
-        await for (final entity in dir.list(followLinks: false)) {
-          if (entity is File && entity.path.endsWith('.jpg')) {
-            count++;
-            bytes += await entity.length();
-          }
-        }
-      } catch (_) {}
-    }
-    return CoverCacheStats(
-      fileCount: count,
-      totalBytes: bytes,
-      failedCount: _failed.length,
-      dirPath: dir?.path ?? '',
-    );
   }
 
   void close() {
@@ -283,7 +166,7 @@ class CoverCache {
     while (_inFlight < _maxConcurrent && _queue.isNotEmpty) {
       final job = _queue.removeFirst();
       if (_failed.contains(job.appid)) {
-        job.completer.complete((file: null, bytes: null));
+        job.done.complete(null);
         continue;
       }
       _inFlight++;
@@ -330,44 +213,32 @@ class CoverCache {
       await _deliver(job, bytes);
     } catch (e) {
       DebugLogger.instance.debug('cover', 'not saved appid=${job.appid} err=$e');
-      if (!job.completer.isCompleted) job.completer.complete((file: null, bytes: bytes));
+      if (!job.done.isCompleted) job.done.complete(bytes);
     }
   }
 
   Future<void> _deliver(_CoverJob job, Uint8List? bytes) async {
     if (bytes == null) {
-      final stored = await _fromArchive(job.appid); // offline, perhaps
+      final stored = await _fromStock(job.appid); // offline, perhaps
       if (stored == null) _failed.add(job.appid);
-      job.completer.complete((file: null, bytes: stored));
+      job.done.complete(stored);
       return;
     }
-    if (job.persist && job.diskFile != null) {
-      await job.diskFile!.writeAsBytes(bytes, flush: false);
-      _diskResolved[job.appid] = job.diskFile!;
-      job.completer.complete((file: job.diskFile!, bytes: null));
-    } else {
-      _putRam(job.appid, bytes);
-      job.completer.complete((file: null, bytes: bytes));
-    }
-    DebugLogger.instance.debug('cover', 'loaded appid=${job.appid} bytes=${bytes.length} persisted=${job.persist}');
+    _putRam(job.appid, bytes);
+    job.done.complete(bytes);
+    if (job.keep) await stock?.keep(job.appid, bytes, finder.author(job.appid));
+    DebugLogger.instance.debug('cover', 'loaded appid=${job.appid} bytes=${bytes.length} kept=${job.keep}');
   }
 }
 
 class _CoverJob {
-  _CoverJob({
-    required this.appid,
-    required this.diskFile,
-    required this.persist,
-    required this.completer,
-  });
-
+  _CoverJob(this.appid, this.keep);
   final int appid;
-  final File? diskFile;
-  final bool persist;
-  final Completer<({File? file, Uint8List? bytes})> completer;
+  final bool keep;
+  final Completer<Uint8List?> done = Completer();
 }
 
-/// Drop-in safe Steam cover widget with fast scroll debounce, Documents disk cache,
+/// Drop-in safe Steam cover widget with fast scroll debounce, the shared stock of pictures,
 /// and instant retry when the user clicks "Refresh stuck images".
 class SteamCoverImage extends StatefulWidget {
   const SteamCoverImage({
@@ -396,7 +267,6 @@ class SteamCoverImage extends StatefulWidget {
 }
 
 class _SteamCoverImageState extends State<SteamCoverImage> {
-  File? _file;
   Uint8List? _bytes;
   Timer? _debounce;
 
@@ -412,7 +282,6 @@ class _SteamCoverImageState extends State<SteamCoverImage> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.appid != widget.appid || oldWidget.isOwned != widget.isOwned) {
       _debounce?.cancel();
-      _file = null;
       _bytes = null;
       _scheduleLoad();
     }
@@ -422,19 +291,13 @@ class _SteamCoverImageState extends State<SteamCoverImage> {
     if (!mounted) return;
     _debounce?.cancel();
     setState(() {
-      _file = null;
       _bytes = null;
     });
-    _scheduleLoad(forceRefresh: true);
+    _scheduleLoad(forceRefresh: CoverCache.instance.reload);
   }
 
   void _scheduleLoad({bool forceRefresh = false}) {
     if (!forceRefresh) {
-      final f = CoverCache.instance.getCachedFileSync(widget.appid);
-      if (f != null) {
-        _file = f;
-        return;
-      }
       final b = CoverCache.instance.getCachedBytesSync(widget.appid);
       if (b != null) {
         _bytes = b;
@@ -447,12 +310,7 @@ class _SteamCoverImageState extends State<SteamCoverImage> {
         isOwned: widget.isOwned,
         forceRefresh: forceRefresh,
       );
-      if (mounted && (res.file != null || res.bytes != null)) {
-        setState(() {
-          _file = res.file;
-          _bytes = res.bytes;
-        });
-      }
+      if (mounted && res != null) setState(() => _bytes = res);
     });
   }
 
@@ -469,18 +327,7 @@ class _SteamCoverImageState extends State<SteamCoverImage> {
     final h = widget.height;
     final cw = (w * 2).round().clamp(64, 460);
     Widget inner;
-    if (_file != null) {
-      inner = Image.file(
-        _file!,
-        width: w,
-        height: h,
-        cacheWidth: cw,
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-        filterQuality: FilterQuality.low,
-        errorBuilder: (_, _, _) => _placeholder(w, h),
-      );
-    } else if (_bytes != null) {
+    if (_bytes != null) {
       inner = Image.memory(
         _bytes!,
         width: w,
