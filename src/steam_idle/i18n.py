@@ -3364,6 +3364,12 @@ from .i18n_store_pictures import TEXTS as _STORE_PICTURES_TEXTS  # noqa: E402
 for _lang, _texts in _STORE_PICTURES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.2.6: moving every folder of the program, also in their own file (all 17 languages)
+from .i18n_folders import TEXTS as _FOLDERS_TEXTS  # noqa: E402
+
+for _lang, _texts in _FOLDERS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.4: update window with the change log, also in their own file (all 17 languages)
 from .i18n_updates import TEXTS as _UPDATES_TEXTS  # noqa: E402
 
