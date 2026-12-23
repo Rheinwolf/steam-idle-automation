@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.6.2] – 2026-12-24
+
+### Behoben
+- **Paketsuche:** Nachdem ihr Cache einmal geleert worden war, brach das Laden bis zum nächsten Start sofort ab. Behoben.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [4.5.9] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

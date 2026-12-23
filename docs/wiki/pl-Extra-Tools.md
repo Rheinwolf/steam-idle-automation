@@ -107,5 +107,10 @@ Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany
 - **Program nigdy nie płaci:** tylko napełnia koszyk. Zakup kończysz samodzielnie na stronie Steam.
 - **Uczciwa uwaga:** wczytywanie pakietów i cen sprawdzono na prawdziwym Steam. Napełnianie koszyka zalogowanego konta sprawdzono dotąd tylko na symulowanym Steam.
 
+- **Katalog pakietów:** w opcjach pamięci podręcznej pod katalogiem Steam jest nowy blok. *Zapisuj cały katalog pakietów w pamięci podręcznej* pyta Steam o każdy istniejący numer pakietu i zapisuje odpowiedzi w `steam_cache.db`: nazwę, cenę, zawartość i zniżkę wszystkiego, co jest w sklepie, oraz to, co Steam ujawnia o pakietach spoza sklepu. O wielu z nich Steam mówi tylko, że istnieją. (4.6.2)
+- **W twoim tempie:** uruchamiasz go, wstrzymujesz i odświeżasz osobno od całej reszty. Pierwsze przejście trwa około pięciu do sześciu godzin; po przerwie lub ponownym uruchomieniu idzie dalej od tego samego miejsca. Jest wyłączony, dopóki go nie włączysz, i sam wybierasz, ile ma wczytać.
+- **Sam pozostaje aktualny:** pakiety wymienione na liście zmian Steam są sprawdzane ponownie w ciągu kilku minut. Do tego dochodzą krótkie przejścia według reguły w tabeli pamięci podręcznych i pełne co 30 dni. Odświeżanie nigdy niczego nie usuwa.
+- **Wyszukiwarka pakietów w zestawie:** dopóki katalog jest włączony, wyszukiwarka pakietów korzysta z jego listy i nie wczytuje własnej.
+
 ## 🔎 Szukanie w każdej kolumnie (3.0.2)
 Każda tabela ma pole wyszukiwania w każdej kolumnie: tekst, `!słowo` (bez), `>20`, `<5`, `5..10`, `a | b` (lub).

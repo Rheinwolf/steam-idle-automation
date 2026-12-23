@@ -9,6 +9,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.2] – 2026-12-24
+
+### Novo – Todos os pacotes da Steam no cache
+- **Catálogo de pacotes:** as opções de cache têm um novo bloco abaixo do catálogo da Steam. *Guardar o catálogo inteiro de pacotes no cache* pergunta à Steam por cada número de pacote que existe e guarda as respostas em `steam_cache.db`: nome, preço, conteúdo e desconto de tudo o que está na loja, além do que a Steam revela sobre pacotes fora da loja. De muitos deles a Steam só diz que existem.
+- **No seu ritmo:** você inicia, pausa e atualiza separadamente de todo o resto. A primeira passagem leva cerca de cinco a seis horas; depois de uma pausa ou de reiniciar, ela continua do mesmo ponto. Fica desligado até você ligar, e você escolhe quanto é carregado.
+- **Continua em dia sozinho:** os pacotes citados na lista de mudanças da Steam são consultados de novo em poucos minutos. Além disso, há passagens curtas conforme a regra da tabela de caches e uma completa a cada 30 dias. Atualizar nunca apaga nada.
+- **Busca de pacotes incluída:** enquanto o catálogo está ligado, a busca de pacotes usa a lista dele e não carrega mais uma própria.
+
 ## [4.5.9] – 2026-12-23
 
 ### Adicionado – Controle pelo celular fora de casa, sem VPN

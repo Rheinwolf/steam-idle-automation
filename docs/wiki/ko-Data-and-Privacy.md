@@ -19,6 +19,7 @@
 | `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
 | `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |
+| `steam_packages` / `steam_cache.db` (4.6.2) | 패키지 카탈로그: Steam의 모든 패키지: 이름, 가격, 내용, 상점 밖의 것도 포함. 새로 고침은 가격과 변경 사항만 물어보고 아무것도 삭제하지 않습니다. |
 | `own_games.json` (4.1.5) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |

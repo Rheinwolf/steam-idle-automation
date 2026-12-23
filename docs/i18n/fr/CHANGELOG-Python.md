@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.6.2] – 2026-12-24
+
+### Corrigé
+- **Réglages dans la nouvelle fenêtre :** les options placées sous un bloc *Avancé* replié disparaissaient avec lui, par exemple le tableau des caches. Elles sont de nouveau visibles.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [4.5.9] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

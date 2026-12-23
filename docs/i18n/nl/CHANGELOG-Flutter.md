@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.6.2] – 2026-12-24
+
+### Opgelost
+- **Pakketzoeker:** nadat de cache ervan één keer was geleegd, stopte het laden meteen, tot de volgende start. Opgelost.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [4.5.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

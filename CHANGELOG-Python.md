@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.6.2] – 2026-12-24
+
+### Fixed
+- **Settings in the new window:** options below a folded *Advanced* block disappeared with it, for example the cache table. They are visible again.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [4.5.9] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

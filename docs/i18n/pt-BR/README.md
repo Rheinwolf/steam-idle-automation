@@ -333,6 +333,7 @@ steam-idle serve playtime
 | 4.5.7 | Um só arquivo de imagens para todas as janelas; jogos, lista de desejos, inventário e preços visíveis logo ao iniciar; todos os caches em uma tabela | ✅ |
 | 4.5.8 | Conectar uma pasta de dados antiga depois de um Windows novo: reconhecida e mesclada, nada é sobrescrito | ✅ |
 | 4.5.9 | Controle pelo celular fora de casa sem VPN: por uma caixa postal na sua própria conta gratuita da Cloudflare; o Tailscale continua como opção com ajuda passo a passo | ✅ |
+| 4.6.2 | Catálogo de pacotes: cada pacote da Steam no banco de dados do cache, mantido em dia pela lista de mudanças da Steam | ✅ |
 
 ## Comunidade
 

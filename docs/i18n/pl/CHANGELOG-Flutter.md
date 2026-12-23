@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.6.2] – 2026-12-24
+
+### Naprawiono
+- **Wyszukiwarka pakietów:** po jednorazowym opróżnieniu jej pamięci podręcznej wczytywanie od razu się przerywało, aż do następnego uruchomienia. Naprawiono.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [4.5.9] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

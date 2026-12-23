@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.6.2] – 2026-12-24
+
+### Opgelost
+- **Instellingen in het nieuwe venster:** opties onder een ingeklapt blok *Geavanceerd* verdwenen mee, bijvoorbeeld de cachetabel. Ze zijn weer zichtbaar.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [4.5.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

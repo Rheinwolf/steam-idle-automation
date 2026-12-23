@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.2] – 2026-12-24
+
+### Nieuw – Elk Steam-pakket in de cache
+- **Pakkettencatalogus:** de cache-opties hebben een nieuw blok onder de Steam-catalogus. *De hele pakkettencatalogus cachen* vraagt Steam naar elk pakketnummer dat bestaat en bewaart de antwoorden in `steam_cache.db`: naam, prijs, inhoud en korting van alles in de winkel, plus wat Steam prijsgeeft over pakketten buiten de winkel. Van veel daarvan zegt Steam alleen dat ze bestaan.
+- **In je eigen tempo:** je start, pauzeert en ververst hem los van al het andere. De eerste ronde duurt ongeveer vijf tot zes uur; na een pauze of herstart gaat hij op dezelfde plek verder. Hij staat uit tot je hem aanzet, en jij kiest hoeveel er wordt geladen.
+- **Blijft vanzelf actueel:** pakketten die in de wijzigingenlijst van Steam staan, worden binnen enkele minuten opnieuw opgevraagd. Daarnaast zijn er korte rondes volgens de regel in de cachetabel en elke 30 dagen een volledige. Verversen wist nooit iets.
+- **Pakketzoeker inbegrepen:** zolang de catalogus aanstaat, gebruikt de pakketzoeker zijn lijst en laadt hij geen eigen lijst meer.
+
 ## [4.5.9] – 2026-12-23
 
 ### Toegevoegd – Telefoonbediening onderweg, zonder VPN

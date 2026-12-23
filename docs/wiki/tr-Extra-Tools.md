@@ -107,5 +107,10 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
 - **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
 
+- **Paket kataloğu:** önbellek seçeneklerinde Steam kataloğunun altında yeni bir blok var. *Tüm paket kataloğunu önbelleğe al* Steam'e var olan her paket numarasını sorar ve yanıtları `steam_cache.db` içinde saklar: mağazadaki her şeyin adı, fiyatı, içeriği ve indirimi, ayrıca Steam'in mağaza dışındaki paketler hakkında açıkladıkları. Bunların çoğu için Steam yalnızca var olduklarını söyler. (4.6.2)
+- **Kendi hızında:** onu diğer her şeyden ayrı başlatır, duraklatır ve yenilersin. İlk geçiş yaklaşık beş altı saat sürer; bir aradan veya yeniden başlatmadan sonra aynı yerden devam eder. Sen açana kadar kapalıdır ve ne kadar yükleneceğini sen seçersin.
+- **Kendiliğinden güncel kalır:** Steam'in değişiklik listesinde adı geçen paketler birkaç dakika içinde yeniden sorulur. Buna ek olarak önbellek tablosundaki kurala göre kısa geçişler ve her 30 günde bir tam geçiş vardır. Yenilemek hiçbir şeyi silmez.
+- **Paket araması dahil:** katalog açık olduğu sürece paket araması onun listesini kullanır ve artık kendi listesini yüklemez.
+
 ## 🔎 Her sütunda arama (3.0.2)
 Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).

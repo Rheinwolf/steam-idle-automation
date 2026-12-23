@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.6.2] – 2026-12-24
+
+### Düzeltildi
+- **Yeni pencerede ayarlar:** kapalı bir *Gelişmiş* bloğunun altındaki seçenekler onunla birlikte kayboluyordu, örneğin önbellek tablosu. Yeniden görünüyorlar.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [4.5.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
