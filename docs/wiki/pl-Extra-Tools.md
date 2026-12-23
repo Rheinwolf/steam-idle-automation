@@ -12,6 +12,13 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Sprzedaż tylko po twoim „tak”:** jest wyłączona, dopóki na nią nie pozwolisz. Potem widzisz dokładną listę z cenami i ją potwierdzasz, a Steam pyta jeszcze raz we własnej aplikacji na telefon. Zostaje jeden egzemplarz każdego przedmiotu i wszystkie karty foliowane, drogie przedmioty są wystawiane tylko pojedynczo, jest dzienny limit, a sprzedaż bez odpowiedzi nigdy nie jest powtarzana.
 - **Do ustawienia:** reguła ceny, najniższa cena, przerwy, limity i więcej (`market_*`, `cards_order`, `cards_warmup_*` w `config.json`). Sprawdzone na przykładowych danych, jeszcze nie przy prawdziwej sprzedaży na Steam.
 
+### Więcej dla kart i rynku (4.3.2)
+- **Najwyższe zlecenie kupna:** ekwipunek pokazuje, ile ktoś zapłaciłby za przedmiot od razu. *Sprzedaj zleceniom kupna* sprzedaje natychmiast po tej cenie, ale tylko od ustawionej przez ciebie części najtańszej oferty (domyślnie 70 %).
+- **Nowe ceny twoich ofert:** program wylicza nowe ceny według twojej reguły i pokazuje starą i nową obok siebie. Zmienia się tylko to, co potwierdzisz. Ustawiasz, o ile cena może spaść oraz od jakiego wieku i jakiej różnicy jest zmieniana.
+- **Zestawy kart:** nowa karta pokazuje, dla których gier możesz tworzyć zestawy, ile klejnotów kosztują i czy to się opłaca. Tworzysz i otwierasz je od razu tam, po podglądzie i twoim „tak”. Ponieważ żadnej z tych czynności nie da się cofnąć, są wyłączone, dopóki na nie nie pozwolisz.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+- **„Nie zalogowano”, choć jesteś zalogowany:** Steam wydaje osobne logowanie dla stron społeczności. Program pobiera je teraz sam przez swoje okno logowania; wcześniej wysyłał logowanie sklepu, które Steam tam odrzuca. Zdobywanie kart i liczenie przedmiotów z wyprzedaży w pomocniku wydarzeń miały tę samą przyczynę. Jeśli program nie ma jeszcze zapisanego okna logowania, zaloguj się jeszcze raz.
+
 ## 💖 Lista życzeń i alarm promocji (3.1.9)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

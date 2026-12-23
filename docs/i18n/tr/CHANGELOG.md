@@ -9,6 +9,17 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.3.2] – 2026-12-23
+
+### Yeni – Kartlar ve pazar için daha fazlası
+- **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
+- **Kendi ilanların için yeni fiyatlar:** program yeni fiyatları senin kuralına göre hesaplar, eskiyi ve yeniyi yan yana gösterir. Yalnızca onayladıkların değişir. Bir fiyatın ne kadar düşebileceğini, hangi yaştan ve hangi farktan itibaren değişeceğini sen belirlersin.
+- **Deste paketleri:** yeni bir sekme hangi oyunlar için paket yapabileceğini, kaç mücevhere mal olduklarını ve buna değip değmediğini gösterir. Önizleme ve onayından sonra paketleri orada yapıp açabilirsin. İkisi de geri alınamadığı için sen izin verene kadar kapalıdır.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
+### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
+- **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
 ## [4.2.6] – 2026-12-22
 
 ### Yeni – Tüm klasörler için tek yer
