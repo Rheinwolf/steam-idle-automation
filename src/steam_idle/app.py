@@ -82,6 +82,7 @@ from .steamworks import SteamworksError, find_dll
 from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
+from .push_ui import PushMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .free_live import finds_first
@@ -395,12 +396,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "folders_group", "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "ai_group", "cli_group"],
+         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -439,7 +440,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -502,6 +503,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
+        self._push_init()
         self._spic_init()
         self._folders_init()
         self._other_watch = other_device.Watcher()
@@ -1638,6 +1640,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
         self._build_events_group(inner)
+        self._build_push_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -3073,6 +3076,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
             self._event_desk.stop()
         else:
             self._event_desk.tick(now)
+            self._push_tick(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4212,6 +4216,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
 
     def _remote_do(self, action: str, body: dict) -> dict:
         t, s = self.t, self.settings
+        pushed = self.phone_push.action(action)
+        if pushed is not None:
+            return pushed
         if action == "playtime_start":
             if self.playtime_scheduler is None:
                 dll = self._dll()
@@ -4290,7 +4297,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
                                 s.remote_token, s.remote_pair_secret, s.itad_key,
-                                s.igdb_client_secret, s.sgdb_key))
+                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
@@ -4798,6 +4805,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._spic_apply()
         self._accounts_apply()
         self._events_apply()
+        self._push_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -13587,6 +13595,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
                 self._free_scan_thread.join(timeout=3)
         else:
             self._closing = True
+        self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
         self._spic_close()
         self._fl_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
@@ -13949,6 +13958,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Store
         self._spic_apply()
         self._accounts_apply()
         self._events_apply()
+        self._push_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
