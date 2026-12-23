@@ -450,7 +450,7 @@ class OverviewPage(QWidget):
 
     def _look_for_gpu(self) -> None:
         """Windows needs several hundred calls to name the libraries of a program, and after each of them the window
-        waits for Python's lock. Once a second and in the window that was the hanging of v4.5.0."""
+        waits for Python's lock. So: rarely, and on a thread."""
         now = time.monotonic()
         if now < self._next_gpu:
             return
