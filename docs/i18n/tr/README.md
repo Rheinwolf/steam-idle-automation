@@ -327,6 +327,7 @@ steam-idle serve playtime
 | 2.0.8 | Sen durdurana kadar çalışan, en fazla 32 favori oyunluk listeler ve yalnızca ücretli oyunlar için bir mod | ✅ |
 | 2.0.9 | PC aydınlatması (RGB): klavye, fare ve fanlar pencerenin dönen ışığını gösterir | ✅ |
 | 2.1.0 | Oynama süresi listesi Tümü, Açık, Biten ve Atlanan sekmeleriyle, her zaman canlı | ✅ |
+| 2.1.1 | Yeni oyun başına fiyatla ucuz oyun paketi araması; işaretli oyunlar birlikte Steam sepetine gider | ✅ |
 
 ## Topluluk
 

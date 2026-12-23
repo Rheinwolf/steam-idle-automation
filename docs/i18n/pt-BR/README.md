@@ -327,6 +327,7 @@ steam-idle serve playtime
 | 2.0.8 | Playlists com até 32 jogos favoritos que rodam até você parar, e um modo só para jogos pagos | ✅ |
 | 2.0.9 | Iluminação do PC (RGB): teclado, mouse e ventoinhas mostram a luz giratória da janela | ✅ |
 | 2.1.0 | Lista de tempo de jogo com as abas Todos, Abertos, Concluídos e Pulados, sempre ao vivo | ✅ |
+| 2.1.1 | Busca por pacotes de jogos baratos com o preço por jogo novo; os jogos marcados vão juntos para o carrinho da Steam | ✅ |
 
 ## Comunidade
 

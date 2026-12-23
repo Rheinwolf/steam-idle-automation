@@ -320,6 +320,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `store_search_facts_limit` | 200 | giochi interrogati per clic su “Carica tempi e ProtonDB” nella ricerca del negozio (1.9.0) |
 | `proton_cache_days` | 30 | giorni prima di chiedere di nuovo a ProtonDB per un gioco (1.9.0) |
 | `proton_pause_ms` | 300 | pausa tra due domande a ProtonDB in millisecondi (1.9.0) |
+| `bundles_auto` | sì | Ricarica da solo quando l'elenco è troppo vecchio (2.1.1) |
+| `bundles_cache_hours` | 24 | Troppo vecchio dopo (ore) (2.1.1) |
+| `bundles_full_days` | 14 | Ripassa tutti i numeri dopo (giorni) (2.1.1) |
+| `bundles_pause_ms` | 500 | Pausa tra due domande (ms) (2.1.1) |
+| `bundles_limit` | 5000 | Righe mostrate al massimo (0 = tutte, consigliato 5000) (2.1.1) |
+| `bundles_double` | store | Doppio clic (2.1.1) |
+| `cart_max_items` | 50 | Al massimo per clic (2.1.1) |
+| `cart_batch` | 10 | Inviati insieme (2.1.1) |
+| `cart_pause_ms` | 1000 | Pausa tra due invii (ms) (2.1.1) |
+| `cart_confirm` | sì | Mostra prima l'elenco con i prezzi di oggi (2.1.1) |
+| `cart_warn_total` | 50 | Chiedi ancora oltre (€, 0 = mai) (2.1.1) |
+| `cart_unmark` | sì | Poi togli i segni (2.1.1) |
+| `cart_open` | browser | Dopo (2.1.1) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono

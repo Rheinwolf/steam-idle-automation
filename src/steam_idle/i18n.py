@@ -3609,6 +3609,12 @@ from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
 for _lang, _texts in _GAME_FACTS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v2.1.1: cheap game packs and the Steam cart, also in their own file (all 17 languages)
+from .i18n_bundles import TEXTS as _BUNDLES_TEXTS  # noqa: E402
+
+for _lang, _texts in _BUNDLES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v1.9.1: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 

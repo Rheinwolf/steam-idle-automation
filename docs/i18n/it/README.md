@@ -327,6 +327,7 @@ steam-idle serve playtime
 | 2.0.8 | Playlist con al massimo 32 giochi preferiti che girano finché non le fermi, e una modalità solo per giochi a pagamento | ✅ |
 | 2.0.9 | Illuminazione del PC (RGB): tastiera, mouse e ventole mostrano la luce rotante della finestra | ✅ |
 | 2.1.0 | Elenco del tempo di gioco con le schede Tutti, Mancanti, Completati e Saltati, sempre in diretta | ✅ |
+| 2.1.1 | Ricerca di pacchetti di giochi economici con il prezzo per gioco nuovo; i giochi segnati vanno insieme nel carrello di Steam | ✅ |
 
 ## Comunità
 

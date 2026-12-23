@@ -190,6 +190,7 @@ class AppConfig {
     this.saveTab = const {},
     this.cheats = const {},
     this.storeSearch = const {},
+    this.packs = const {},
     this.freeFilter = const {},
     this.freeLive = kLiveDefaults,
     this.collectionsRules = const ['tag', 'playtime'],
@@ -522,6 +523,9 @@ class AppConfig {
 
   /// v1.4.9: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
+
+  /// v2.1.1: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
+  final Map<String, dynamic> packs;
   /// v1.5.1: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
   /// v1.8.4: new free packages from Steam's list of changes (see free_live.dart).
@@ -1006,6 +1010,10 @@ class ConfigStore {
             cheats: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('cheats_')) key: value
+            },
+            packs: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('bundles_') || key.startsWith('cart_')) key: value
             },
             storeSearch: {
               for (final MapEntry(:key, :value) in raw.entries)

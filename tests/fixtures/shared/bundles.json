@@ -1,0 +1,1103 @@
+{
+ "items": [
+  {
+   "item_type": 1,
+   "id": 66335,
+   "success": 1,
+   "visible": true,
+   "name": "EDGE&TRIGGER",
+   "included_appids": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "49",
+    "original_price_in_cents": "499",
+    "included_game_count": 4,
+    "active_discounts": [
+     {
+      "discount_amount": "1",
+      "discount_end_date": 1767000000
+     }
+    ]
+   },
+   "reviews": {
+    "summary_filtered": {
+     "review_count": 13488,
+     "percent_positive": 88
+    }
+   }
+  },
+  {
+   "item_type": 2,
+   "id": 232,
+   "success": 1,
+   "visible": true,
+   "name": "Valve Pack",
+   "included_appids": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "1000",
+    "original_price_in_cents": "2000",
+    "included_game_count": 5,
+    "price_before_bundle_discount": "5000",
+    "must_purchase_as_set": true
+   },
+   "reviews": {
+    "summary_filtered": {
+     "review_count": 900000,
+     "percent_positive": 97
+    }
+   }
+  },
+  {
+   "item_type": 2,
+   "id": 300,
+   "success": 1,
+   "visible": true,
+   "name": "Loose Bundle",
+   "included_appids": [
+    30,
+    31,
+    32,
+    33
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "400",
+    "original_price_in_cents": "800",
+    "included_game_count": 4,
+    "price_before_bundle_discount": "800",
+    "active_discounts": [
+     {
+      "discount_amount": "1",
+      "discount_end_date": 1766000000
+     }
+    ]
+   },
+   "reviews": {
+    "summary_filtered": {
+     "review_count": 50,
+     "percent_positive": 60
+    }
+   }
+  },
+  {
+   "item_type": 2,
+   "id": 301,
+   "success": 1,
+   "visible": true,
+   "name": "Zebra Minis",
+   "included_appids": [
+    40,
+    41,
+    42
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "147",
+    "original_price_in_cents": "147",
+    "included_game_count": 3,
+    "price_before_bundle_discount": "14700"
+   }
+  },
+  {
+   "item_type": 2,
+   "id": 302,
+   "success": 1,
+   "visible": true,
+   "name": "Adults Night",
+   "included_appids": [
+    50,
+    51
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "98",
+    "original_price_in_cents": "98",
+    "included_game_count": 2
+   },
+   "content_descriptorids": [
+    1,
+    3
+   ]
+  },
+  {
+   "item_type": 1,
+   "id": 303,
+   "success": 1,
+   "visible": true,
+   "name": "Single Thing",
+   "included_appids": [
+    60
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "99",
+    "original_price_in_cents": "99",
+    "included_game_count": 1
+   }
+  },
+  {
+   "item_type": 2,
+   "id": 304,
+   "success": 1,
+   "visible": true,
+   "name": "Äpfel und Birnen",
+   "included_appids": [
+    10,
+    11,
+    70,
+    71
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "400",
+    "original_price_in_cents": "400",
+    "included_game_count": 4
+   },
+   "reviews": {
+    "summary_filtered": {
+     "review_count": 100,
+     "percent_positive": 82
+    }
+   }
+  },
+  {
+   "item_type": 1,
+   "id": 305,
+   "success": 1,
+   "visible": true,
+   "name": "Free one",
+   "included_appids": [
+    1,
+    2,
+    3
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "0",
+    "original_price_in_cents": "0",
+    "included_game_count": 3
+   }
+  },
+  {
+   "item_type": 1,
+   "id": 306,
+   "success": 1,
+   "visible": true,
+   "name": "In a box",
+   "included_appids": [
+    1,
+    2,
+    3
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "999",
+    "original_price_in_cents": "999",
+    "included_game_count": 3,
+    "requires_shipping": true
+   }
+  },
+  {
+   "item_type": 1,
+   "id": 307,
+   "success": 1,
+   "visible": true,
+   "name": "Nothing inside",
+   "included_appids": [
+    1
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "999",
+    "original_price_in_cents": "999",
+    "included_game_count": 0
+   }
+  },
+  {
+   "item_type": 2,
+   "id": 308,
+   "success": 15,
+   "visible": false
+  },
+  {
+   "item_type": 2,
+   "id": 309,
+   "success": 1,
+   "visible": false,
+   "name": "Hidden",
+   "included_appids": [
+    1,
+    2
+   ],
+   "best_purchase_option": {
+    "final_price_in_cents": "100",
+    "original_price_in_cents": "100",
+    "included_game_count": 2
+   }
+  },
+  {
+   "item_type": 0,
+   "id": 310,
+   "success": 1,
+   "visible": true,
+   "name": "A game",
+   "included_appids": [],
+   "best_purchase_option": {
+    "final_price_in_cents": "100",
+    "original_price_in_cents": "100",
+    "included_game_count": 1
+   }
+  }
+ ],
+ "packs": {
+  "sub:66335": [
+   "EDGE&TRIGGER",
+   49,
+   499,
+   90,
+   4,
+   [
+    10,
+    11,
+    12,
+    13
+   ],
+   0,
+   1767000000,
+   88,
+   13488,
+   0
+  ],
+  "bundle:232": [
+   "Valve Pack",
+   1000,
+   5000,
+   80,
+   5,
+   [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   1,
+   0,
+   97,
+   900000,
+   0
+  ],
+  "bundle:300": [
+   "Loose Bundle",
+   400,
+   800,
+   50,
+   4,
+   [
+    30,
+    31,
+    32,
+    33
+   ],
+   0,
+   1766000000,
+   60,
+   50,
+   0
+  ],
+  "bundle:301": [
+   "Zebra Minis",
+   147,
+   14700,
+   99,
+   3,
+   [
+    40,
+    41,
+    42
+   ],
+   0,
+   0,
+   -1,
+   0,
+   0
+  ],
+  "bundle:302": [
+   "Adults Night",
+   98,
+   98,
+   0,
+   2,
+   [
+    50,
+    51
+   ],
+   0,
+   0,
+   -1,
+   0,
+   1
+  ],
+  "sub:303": [
+   "Single Thing",
+   99,
+   99,
+   0,
+   1,
+   [
+    60
+   ],
+   0,
+   0,
+   -1,
+   0,
+   0
+  ],
+  "bundle:304": [
+   "Äpfel und Birnen",
+   400,
+   400,
+   0,
+   4,
+   [
+    10,
+    11,
+    70,
+    71
+   ],
+   0,
+   0,
+   82,
+   100,
+   0
+  ]
+ },
+ "now": 1766500000,
+ "searches": [
+  {
+   "query": {},
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:301",
+    "bundle:300",
+    "bundle:304",
+    "bundle:232"
+   ]
+  },
+  {
+   "query": {
+    "adult": true
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:302",
+    "bundle:301",
+    "bundle:300",
+    "bundle:304",
+    "bundle:232"
+   ]
+  },
+  {
+   "query": {
+    "owned": "new"
+   },
+   "owned": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "keys": [
+    "bundle:301",
+    "bundle:300",
+    "bundle:304",
+    "bundle:232"
+   ]
+  },
+  {
+   "query": {
+    "owned": "none"
+   },
+   "owned": [
+    10,
+    20
+   ],
+   "keys": [
+    "bundle:301",
+    "bundle:300"
+   ]
+  },
+  {
+   "query": {
+    "owned": "any",
+    "min_games": null
+   },
+   "owned": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "keys": [
+    "bundle:301",
+    "sub:303",
+    "bundle:300",
+    "bundle:304",
+    "bundle:232",
+    "sub:66335"
+   ]
+  },
+  {
+   "query": {
+    "max_price": 4.0
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:301",
+    "bundle:300",
+    "bundle:304"
+   ]
+  },
+  {
+   "query": {
+    "max_per_game": 1.0
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:301",
+    "bundle:300",
+    "bundle:304"
+   ]
+  },
+  {
+   "query": {
+    "max_per_game": 1.0
+   },
+   "owned": [
+    20,
+    30
+   ],
+   "keys": [
+    "sub:66335",
+    "bundle:301",
+    "bundle:300",
+    "bundle:304"
+   ]
+  },
+  {
+   "query": {
+    "min_discount": 50,
+    "sort": "discount",
+    "desc": true
+   },
+   "owned": [],
+   "keys": [
+    "bundle:301",
+    "sub:66335",
+    "bundle:232",
+    "bundle:300"
+   ]
+  },
+  {
+   "query": {
+    "min_reviews": 80,
+    "min_votes": 100,
+    "sort": "reviews",
+    "desc": true
+   },
+   "owned": [],
+   "keys": [
+    "bundle:232",
+    "sub:66335",
+    "bundle:304"
+   ]
+  },
+  {
+   "query": {
+    "kind": "sub",
+    "min_games": null
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "sub:303"
+   ]
+  },
+  {
+   "query": {
+    "text": "minis"
+   },
+   "owned": [],
+   "keys": [
+    "bundle:301"
+   ]
+  },
+  {
+   "query": {
+    "text": "-pack bundle"
+   },
+   "owned": [],
+   "keys": [
+    "bundle:300"
+   ]
+  },
+  {
+   "query": {
+    "text": "app:10",
+    "owned": "any"
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:304"
+   ]
+  },
+  {
+   "query": {
+    "text": "-app:10"
+   },
+   "owned": [],
+   "keys": [
+    "bundle:301",
+    "bundle:300",
+    "bundle:232"
+   ]
+  },
+  {
+   "query": {
+    "sort": "ends"
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:301",
+    "bundle:304",
+    "bundle:232"
+   ]
+  },
+  {
+   "query": {
+    "sort": "name"
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:300",
+    "bundle:232",
+    "bundle:301",
+    "bundle:304"
+   ]
+  },
+  {
+   "query": {
+    "sort": "name",
+    "desc": true
+   },
+   "owned": [],
+   "keys": [
+    "bundle:304",
+    "bundle:301",
+    "bundle:232",
+    "bundle:300",
+    "sub:66335"
+   ]
+  },
+  {
+   "query": {
+    "sort": "new",
+    "desc": true
+   },
+   "owned": [
+    30
+   ],
+   "keys": [
+    "bundle:232",
+    "sub:66335",
+    "bundle:304",
+    "bundle:301",
+    "bundle:300"
+   ]
+  },
+  {
+   "query": {
+    "sort": "votes",
+    "desc": true
+   },
+   "owned": [],
+   "keys": [
+    "bundle:232",
+    "sub:66335",
+    "bundle:304",
+    "bundle:300",
+    "bundle:301"
+   ]
+  },
+  {
+   "query": {
+    "kind": "nonsense",
+    "owned": 7,
+    "sort": "?",
+    "min_games": -3,
+    "max_price": "x",
+    "text": null
+   },
+   "owned": [],
+   "keys": [
+    "sub:66335",
+    "bundle:301",
+    "bundle:300",
+    "bundle:304",
+    "bundle:232"
+   ]
+  }
+ ],
+ "presets": {
+  "per_game": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 2,
+   "max_price": null,
+   "max_per_game": null,
+   "min_discount": null,
+   "min_reviews": null,
+   "min_votes": null,
+   "sort": "per_new",
+   "desc": false
+  },
+  "most": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 5,
+   "max_price": 10.0,
+   "max_per_game": null,
+   "min_discount": null,
+   "min_reviews": null,
+   "min_votes": null,
+   "sort": "new",
+   "desc": true
+  },
+  "under1": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 2,
+   "max_price": 1.0,
+   "max_per_game": null,
+   "min_discount": null,
+   "min_reviews": null,
+   "min_votes": null,
+   "sort": "new",
+   "desc": true
+  },
+  "under5": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 3,
+   "max_price": 5.0,
+   "max_per_game": null,
+   "min_discount": null,
+   "min_reviews": null,
+   "min_votes": null,
+   "sort": "new",
+   "desc": true
+  },
+  "good": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 2,
+   "max_price": null,
+   "max_per_game": 2.0,
+   "min_discount": null,
+   "min_reviews": 80,
+   "min_votes": 100,
+   "sort": "per_new",
+   "desc": false
+  },
+  "deals": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 2,
+   "max_price": null,
+   "max_per_game": null,
+   "min_discount": 90,
+   "min_reviews": null,
+   "min_votes": null,
+   "sort": "discount",
+   "desc": true
+  },
+  "ending": {
+   "text": "",
+   "kind": "any",
+   "owned": "new",
+   "adult": false,
+   "min_games": 2,
+   "max_price": null,
+   "max_per_game": null,
+   "min_discount": 50,
+   "min_reviews": null,
+   "min_votes": null,
+   "sort": "ends",
+   "desc": false
+  }
+ },
+ "cart": {
+  "marks": [
+   [
+    "app",
+    500,
+    "Cheap",
+    49
+   ],
+   [
+    "app",
+    501,
+    "Gratis",
+    0
+   ],
+   [
+    "app",
+    502,
+    "Later",
+    0
+   ],
+   [
+    "app",
+    503,
+    "No price",
+    0
+   ],
+   [
+    "app",
+    504,
+    "Mine",
+    99
+   ],
+   [
+    "app",
+    20,
+    "Portal",
+    97
+   ],
+   [
+    "app",
+    505,
+    "There",
+    199
+   ],
+   [
+    "app",
+    506,
+    "Twice",
+    49
+   ],
+   [
+    "bundle",
+    232,
+    "Valve Pack",
+    900
+   ],
+   [
+    "sub",
+    66335,
+    "EDGE&TRIGGER",
+    49
+   ],
+   [
+    "sub",
+    305,
+    "Free one",
+    0
+   ],
+   [
+    "bundle",
+    999,
+    "Gone",
+    100
+   ],
+   [
+    "app",
+    508,
+    "Late one",
+    88
+   ]
+  ],
+  "owned": [
+   504
+  ],
+  "in_cart": [
+   "sub:9006"
+  ],
+  "limit": 3,
+  "answer": [
+   {
+    "item_type": 0,
+    "id": 500,
+    "appid": 500,
+    "success": 1,
+    "name": "Cheap",
+    "purchase_options": [
+     {
+      "packageid": 9001,
+      "final_price_in_cents": "49",
+      "included_game_count": 1
+     },
+     {
+      "packageid": 9002,
+      "final_price_in_cents": "999",
+      "included_game_count": 1
+     }
+    ]
+   },
+   {
+    "item_type": 0,
+    "id": 501,
+    "appid": 501,
+    "success": 1,
+    "name": "Gratis",
+    "purchase_options": [],
+    "is_free": true
+   },
+   {
+    "item_type": 0,
+    "id": 502,
+    "appid": 502,
+    "success": 1,
+    "name": "Later",
+    "purchase_options": [],
+    "is_coming_soon": true
+   },
+   {
+    "item_type": 0,
+    "id": 503,
+    "appid": 503,
+    "success": 1,
+    "name": "No price",
+    "purchase_options": []
+   },
+   {
+    "item_type": 0,
+    "id": 504,
+    "appid": 504,
+    "success": 1,
+    "name": "Mine",
+    "purchase_options": [
+     {
+      "packageid": 9004,
+      "final_price_in_cents": "99",
+      "included_game_count": 1
+     }
+    ]
+   },
+   {
+    "item_type": 0,
+    "id": 20,
+    "appid": 20,
+    "success": 1,
+    "name": "Portal",
+    "purchase_options": [
+     {
+      "packageid": 9005,
+      "final_price_in_cents": "97",
+      "included_game_count": 1
+     }
+    ]
+   },
+   {
+    "item_type": 0,
+    "id": 505,
+    "appid": 505,
+    "success": 1,
+    "name": "There",
+    "purchase_options": [
+     {
+      "packageid": 9006,
+      "final_price_in_cents": "199",
+      "included_game_count": 1
+     }
+    ]
+   },
+   {
+    "item_type": 0,
+    "id": 506,
+    "appid": 506,
+    "success": 1,
+    "name": "Twice",
+    "purchase_options": [
+     {
+      "packageid": 9001,
+      "final_price_in_cents": "49",
+      "included_game_count": 1
+     }
+    ]
+   },
+   {
+    "item_type": 2,
+    "id": 232,
+    "success": 1,
+    "visible": true,
+    "name": "Valve Pack",
+    "included_appids": [
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "best_purchase_option": {
+     "final_price_in_cents": "1000",
+     "original_price_in_cents": "2000",
+     "included_game_count": 5,
+     "price_before_bundle_discount": "5000",
+     "must_purchase_as_set": true
+    },
+    "reviews": {
+     "summary_filtered": {
+      "review_count": 900000,
+      "percent_positive": 97
+     }
+    }
+   },
+   {
+    "item_type": 1,
+    "id": 66335,
+    "success": 1,
+    "visible": true,
+    "name": "EDGE&TRIGGER",
+    "included_appids": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "best_purchase_option": {
+     "final_price_in_cents": "49",
+     "original_price_in_cents": "499",
+     "included_game_count": 4,
+     "active_discounts": [
+      {
+       "discount_amount": "1",
+       "discount_end_date": 1767000000
+      }
+     ]
+    },
+    "reviews": {
+     "summary_filtered": {
+      "review_count": 13488,
+      "percent_positive": 88
+     }
+    }
+   },
+   {
+    "item_type": 1,
+    "id": 305,
+    "success": 1,
+    "visible": true,
+    "name": "Free one",
+    "included_appids": [
+     1,
+     2,
+     3
+    ],
+    "best_purchase_option": {
+     "final_price_in_cents": "0",
+     "original_price_in_cents": "0",
+     "included_game_count": 3
+    }
+   },
+   {
+    "item_type": 0,
+    "id": 508,
+    "appid": 508,
+    "success": 1,
+    "name": "Late one",
+    "purchase_options": [
+     {
+      "packageid": 9008,
+      "final_price_in_cents": "88",
+      "included_game_count": 1
+     }
+    ]
+   }
+  ],
+  "lines": [
+   [
+    "app:500",
+    "sub:9001",
+    49
+   ],
+   [
+    "bundle:232",
+    "bundle:232",
+    1000
+   ],
+   [
+    "sub:66335",
+    "sub:66335",
+    49
+   ]
+  ],
+  "left_out": [
+   [
+    "app:501",
+    "free"
+   ],
+   [
+    "app:502",
+    "soon"
+   ],
+   [
+    "app:503",
+    "gone"
+   ],
+   [
+    "app:504",
+    "owned"
+   ],
+   [
+    "app:20",
+    "in_bundle"
+   ],
+   [
+    "app:505",
+    "in_cart"
+   ],
+   [
+    "app:506",
+    "in_cart"
+   ],
+   [
+    "sub:305",
+    "free"
+   ],
+   [
+    "bundle:999",
+    "gone"
+   ],
+   [
+    "app:508",
+    "limit"
+   ]
+  ],
+  "total": 1098,
+  "dearer": [
+   "bundle:232"
+  ]
+ }
+}

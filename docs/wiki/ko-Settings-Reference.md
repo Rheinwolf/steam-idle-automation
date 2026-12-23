@@ -320,6 +320,19 @@
 | `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (1.9.0) |
 | `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (1.9.0) |
 | `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (1.9.0) |
+| `bundles_auto` | 켜짐 | 목록이 오래되면 자동으로 다시 불러오기 (2.1.1) |
+| `bundles_cache_hours` | 24 | 오래됨 기준(시간) (2.1.1) |
+| `bundles_full_days` | 14 | 모든 번호를 다시 훑는 간격(일) (2.1.1) |
+| `bundles_pause_ms` | 500 | 질문 사이 간격(ms) (2.1.1) |
+| `bundles_limit` | 5000 | 최대 표시 행 수(0 = 전부, 권장 5000) (2.1.1) |
+| `bundles_double` | store | 두 번 클릭 (2.1.1) |
+| `cart_max_items` | 50 | 클릭당 최대 (2.1.1) |
+| `cart_batch` | 10 | 함께 보내는 수 (2.1.1) |
+| `cart_pause_ms` | 1000 | 전송 사이 간격(ms) (2.1.1) |
+| `cart_confirm` | 켜짐 | 먼저 오늘 가격의 목록 보기 (2.1.1) |
+| `cart_warn_total` | 50 | 이 금액을 넘으면 한 번 더 묻기(€, 0 = 안 함) (2.1.1) |
+| `cart_unmark` | 켜짐 | 그 뒤 표시 지우기 (2.1.1) |
+| `cart_open` | browser | 그 뒤 (2.1.1) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

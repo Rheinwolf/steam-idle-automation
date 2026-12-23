@@ -224,7 +224,7 @@ class StorePageTest(unittest.TestCase):
         self.assertTrue(page.table.isColumnHidden(at["dev"]))
         page.list.search.boxes[at["price"]].setText("0")
         page.panel.change("store_search_columns", ["appid", "name", "dev"])
-        self.assertEqual([k for k in page.keys if not page.table.isColumnHidden(at[k])], ["appid", "name", "dev"])
+        self.assertEqual([k for k in page.keys if not page.table.isColumnHidden(at[k])], ["mark", "appid", "name", "dev"])
         self.assertEqual(page.list.search.boxes[at["price"]].text(), "")
         page.panel.cheap.setText("99999")
         page.panel.cheap.editingFinished.emit()
@@ -267,7 +267,7 @@ class StorePageTest(unittest.TestCase):
             self.page.activate(hit)
         self.assertEqual([c.args[0] for c in opened.call_args_list],
                          ["https://store.steampowered.com/app/20/", "https://steamdb.info/app/20/"])
-        self.assertEqual(len([a for a in self.page.row_menu(hit).actions() if a.text()]), 8)
+        self.assertEqual(len([a for a in self.page.row_menu(hit).actions() if a.text()]), 10)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "hits.csv"
             self.page.write_csv(path)

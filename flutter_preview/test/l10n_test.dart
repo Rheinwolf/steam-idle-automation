@@ -99,6 +99,12 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('ss_options')));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const ValueKey('ss_sort')), findsOneWidget);
+      // v2.1.1: the packs with their options
+      await tester.tap(find.byKey(const ValueKey('store_packs')));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.byKey(const ValueKey('bd_options')));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const ValueKey('bd_results')), findsOneWidget);
       // v1.9.3: the inventory without a login
       await tester.tap(find.byIcon(Icons.inventory_2_rounded).first);
       await tester.pump(const Duration(milliseconds: 400));
@@ -128,6 +134,8 @@ void main() {
         expect(Directionality.of(tester.element(find.text(tr('🌐 Sprache:')))), TextDirection.rtl);
       }
       await tester.pump(const Duration(seconds: 5));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 5)); // the pack list waits this long at most before it asks again
     });
   }
 

@@ -320,6 +320,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `store_search_facts_limit` | 200 | jeux interrogés par clic sur « Charger les durées et ProtonDB » dans la recherche du magasin (1.9.0) |
 | `proton_cache_days` | 30 | jours avant de réinterroger ProtonDB pour un jeu (1.9.0) |
 | `proton_pause_ms` | 300 | pause entre deux questions à ProtonDB en millisecondes (1.9.0) |
+| `bundles_auto` | activé | Recharger tout seul quand la liste est trop vieille (2.1.1) |
+| `bundles_cache_hours` | 24 | Trop vieille après (heures) (2.1.1) |
+| `bundles_full_days` | 14 | Reparcourir tous les numéros après (jours) (2.1.1) |
+| `bundles_pause_ms` | 500 | Pause entre deux questions (ms) (2.1.1) |
+| `bundles_limit` | 5000 | Lignes affichées au plus (0 = toutes, recommandé 5000) (2.1.1) |
+| `bundles_double` | store | Double-clic (2.1.1) |
+| `cart_max_items` | 50 | Au plus par clic (2.1.1) |
+| `cart_batch` | 10 | Envoyés ensemble (2.1.1) |
+| `cart_pause_ms` | 1000 | Pause entre deux envois (ms) (2.1.1) |
+| `cart_confirm` | activé | Montrer d'abord la liste avec les prix du jour (2.1.1) |
+| `cart_warn_total` | 50 | Redemander au-delà de (€, 0 = jamais) (2.1.1) |
+| `cart_unmark` | activé | Retirer les marques ensuite (2.1.1) |
+| `cart_open` | browser | Ensuite (2.1.1) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

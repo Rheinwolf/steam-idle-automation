@@ -320,6 +320,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `store_search_facts_limit` | 200 | juegos consultados por clic en «Cargar tiempos y ProtonDB» en la búsqueda de la tienda (1.9.0) |
 | `proton_cache_days` | 30 | días hasta volver a preguntar a ProtonDB por un juego (1.9.0) |
 | `proton_pause_ms` | 300 | pausa entre dos preguntas a ProtonDB en milisegundos (1.9.0) |
+| `bundles_auto` | sí | Cargar de nuevo por sí solo cuando la lista sea antigua (2.1.1) |
+| `bundles_cache_hours` | 24 | Antigua tras (horas) (2.1.1) |
+| `bundles_full_days` | 14 | Recorrer todos los números de nuevo tras (días) (2.1.1) |
+| `bundles_pause_ms` | 500 | Pausa entre dos preguntas (ms) (2.1.1) |
+| `bundles_limit` | 5000 | Filas mostradas como máximo (0 = todas, recomendado 5000) (2.1.1) |
+| `bundles_double` | store | Doble clic (2.1.1) |
+| `cart_max_items` | 50 | Como máximo por clic (2.1.1) |
+| `cart_batch` | 10 | Enviados juntos (2.1.1) |
+| `cart_pause_ms` | 1000 | Pausa entre dos envíos (ms) (2.1.1) |
+| `cart_confirm` | sí | Mostrar antes la lista con los precios de hoy (2.1.1) |
+| `cart_warn_total` | 50 | Preguntar otra vez a partir de (€, 0 = nunca) (2.1.1) |
+| `cart_unmark` | sí | Quitar las marcas después (2.1.1) |
+| `cart_open` | browser | Después (2.1.1) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil

@@ -320,6 +320,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `store_search_facts_limit` | 200 | jogos consultados por clique em “Carregar tempos e ProtonDB” na busca da loja (1.9.0) |
 | `proton_cache_days` | 30 | dias até perguntar de novo ao ProtonDB sobre um jogo (1.9.0) |
 | `proton_pause_ms` | 300 | pausa entre duas perguntas ao ProtonDB em milissegundos (1.9.0) |
+| `bundles_auto` | sim | Carregar de novo sozinho quando a lista estiver velha (2.1.1) |
+| `bundles_cache_hours` | 24 | Velha depois de (horas) (2.1.1) |
+| `bundles_full_days` | 14 | Percorrer todos os números de novo após (dias) (2.1.1) |
+| `bundles_pause_ms` | 500 | Pausa entre duas perguntas (ms) (2.1.1) |
+| `bundles_limit` | 5000 | Linhas mostradas no máximo (0 = todas, recomendado 5000) (2.1.1) |
+| `bundles_double` | store | Clique duplo (2.1.1) |
+| `cart_max_items` | 50 | No máximo por clique (2.1.1) |
+| `cart_batch` | 10 | Enviados juntos (2.1.1) |
+| `cart_pause_ms` | 1000 | Pausa entre dois envios (ms) (2.1.1) |
+| `cart_confirm` | sim | Mostrar antes a lista com os preços de hoje (2.1.1) |
+| `cart_warn_total` | 50 | Perguntar de novo acima de (€, 0 = nunca) (2.1.1) |
+| `cart_unmark` | sim | Tirar as marcas depois (2.1.1) |
+| `cart_open` | browser | Depois (2.1.1) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular

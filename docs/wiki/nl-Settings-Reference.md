@@ -320,6 +320,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (1.9.0) |
 | `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (1.9.0) |
 | `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (1.9.0) |
+| `bundles_auto` | aan | Vanzelf opnieuw laden als de lijst te oud is (2.1.1) |
+| `bundles_cache_hours` | 24 | Te oud na (uren) (2.1.1) |
+| `bundles_full_days` | 14 | Alle nummers opnieuw doorlopen na (dagen) (2.1.1) |
+| `bundles_pause_ms` | 500 | Pauze tussen twee vragen (ms) (2.1.1) |
+| `bundles_limit` | 5000 | Hoogstens zoveel rijen (0 = alle, aanbevolen 5000) (2.1.1) |
+| `bundles_double` | store | Dubbelklik (2.1.1) |
+| `cart_max_items` | 50 | Hoogstens per klik (2.1.1) |
+| `cart_batch` | 10 | Samen verstuurd (2.1.1) |
+| `cart_pause_ms` | 1000 | Pauze tussen twee porties (ms) (2.1.1) |
+| `cart_confirm` | aan | Eerst de lijst met de prijzen van vandaag tonen (2.1.1) |
+| `cart_warn_total` | 50 | Nog eens vragen boven (€, 0 = nooit) (2.1.1) |
+| `cart_unmark` | aan | Daarna de markeringen verwijderen (2.1.1) |
+| `cart_open` | browser | Daarna (2.1.1) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

@@ -320,6 +320,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `store_search_facts_limit` | 200 | mağaza aramasında “Bitirme sürelerini ve ProtonDB'yi yükle” düğmesine bir tıklamayla sorulan oyun sayısı (1.9.0) |
 | `proton_cache_days` | 30 | ProtonDB'ye bir oyunun yeniden sorulmasına kadar geçen gün (1.9.0) |
 | `proton_pause_ms` | 300 | ProtonDB'ye iki soru arasındaki bekleme, milisaniye (1.9.0) |
+| `bundles_auto` | açık | Liste eskiyince kendiliğinden yeniden yükle (2.1.1) |
+| `bundles_cache_hours` | 24 | Şu kadar saat sonra eski (2.1.1) |
+| `bundles_full_days` | 14 | Tüm numaraları şu kadar gün sonra yeniden tara (2.1.1) |
+| `bundles_pause_ms` | 500 | İki soru arasındaki ara (ms) (2.1.1) |
+| `bundles_limit` | 5000 | En fazla gösterilen satır (0 = hepsi, önerilen 5000) (2.1.1) |
+| `bundles_double` | store | Çift tık (2.1.1) |
+| `cart_max_items` | 50 | Tıklama başına en fazla (2.1.1) |
+| `cart_batch` | 10 | Birlikte gönderilen (2.1.1) |
+| `cart_pause_ms` | 1000 | İki gönderim arasındaki ara (ms) (2.1.1) |
+| `cart_confirm` | açık | Önce bugünkü fiyatlarla listeyi göster (2.1.1) |
+| `cart_warn_total` | 50 | Şu tutarın üstünde bir kez daha sor (€, 0 = hiç) (2.1.1) |
+| `cart_unmark` | açık | Sonra işaretleri kaldır (2.1.1) |
+| `cart_open` | browser | Sonrasında (2.1.1) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası
