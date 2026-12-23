@@ -955,6 +955,21 @@ class Settings:
     morning_phone: bool = True             # message on the phone
     morning_push_names: bool = False       # game names in what passes through the ntfy server
     morning_desktop: bool = False          # message on the PC
+    # v4.5.3: keyboard, mouse, fans … show the running light of the window (see rgb_sync.py)
+    rgb_sync: bool = False
+    rgb_source: str = "auto"               # auto · openrgb · windows (Dynamic Lighting)
+    rgb_host: str = "127.0.0.1"            # where the SDK server of OpenRGB runs
+    rgb_port: int = 6742
+    rgb_effect: str = "app"                # app (like the window) · loop · comet · pulse · static
+    rgb_colors: str = "app"                # app (like the window) · design · accent · rainbow
+    rgb_spread: str = "device"             # device = a full lap on each · chain = one lap across all · same = one colour
+    rgb_when: str = "always"               # always · window (only while it is in front) · games (only while one runs)
+    rgb_brightness: int = 100              # percent, 5-100
+    rgb_seconds: int = 0                   # seconds per lap, 0 = like the window
+    rgb_reverse: bool = False              # other way round
+    rgb_fps: int = 30                      # pictures per second, 5-60
+    rgb_restore: bool = True               # put the old lighting back afterwards
+    rgb_skip: list[str] = field(default_factory=list)      # names of devices that are left alone
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -1367,6 +1382,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     from . import tripwire
     for key, value in tripwire.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import rgb_sync
+    for key, value in rgb_sync.options_from(settings).items():
         setattr(settings, key, value)
     from . import morning_report
     for key, value in morning_report.options_from(settings).items():

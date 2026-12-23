@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | 見張り番：Steam がプレイ時間を加算しないときや時間が違うときに、アプリが自分で気づく | ✅ |
 | 4.3.8 | 統計ページにランキングハンター: 総プレイ時間、次の目標までのリアルタイムカウントダウン、自分の称号 | ✅ |
 | 4.3.9 | 毎朝スマホにレポート：昨日からの時間、新しい無料ゲーム、実績、エラー | ✅ |
+| 4.5.3 | PCの照明（RGB）：キーボード、マウス、ファンがウィンドウの周回ライトを表示 | ✅ |
 
 ## コミュニティ
 
@@ -326,4 +327,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 法的拘束力を持つのは英語のライセンス文のみです。
 
-配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -315,6 +315,7 @@ steam-idle serve playtime
 | 4.3.7 | سلك الإنذار: يلاحظ التطبيق بنفسه إذا لم يُضف Steam وقت لعب أو أظهر ساعات مختلفة | ✅ |
 | 4.3.8 | صياد الترتيب في صفحة الإحصاءات: إجمالي وقت اللعب وعد تنازلي مباشر حتى الهدف التالي ولقب خاص بك | ✅ |
 | 4.3.9 | تقرير كل صباح على الهاتف: الساعات والألعاب المجانية الجديدة والإنجازات والأخطاء منذ الأمس | ✅ |
+| 4.5.3 | إضاءة الحاسوب (RGB): لوحة المفاتيح والفأرة والمراوح تعرض الضوء الدائر للنافذة | ✅ |
 
 ## المجتمع
 
@@ -328,6 +329,6 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – النص الإنجليزي للترخيص هو وحده الملزم قانونيًا.
 
-يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
 
 </div>

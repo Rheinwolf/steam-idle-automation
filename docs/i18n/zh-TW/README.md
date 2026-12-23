@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | 絆線：當 Steam 沒有增加遊戲時間或顯示的時數不同時，應用程式會自動發現 | ✅ |
 | 4.3.8 | 統計頁面新增排名獵人:總遊戲時間、距下一目標的即時倒數、專屬頭銜 | ✅ |
 | 4.3.9 | 每天早上手機收到一份報告：自昨天以來的時數、新的免費遊戲、成就和錯誤 | ✅ |
+| 4.5.3 | 電腦燈光（RGB）：鍵盤、滑鼠和風扇顯示視窗的環繞燈光 | ✅ |
 
 ## 社群
 
@@ -326,4 +327,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——僅英文授權條款具有法律效力。
 
-封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

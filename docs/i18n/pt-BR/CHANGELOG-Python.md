@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.5.3] – 2026-12-23
+
+### Novo – A iluminação do PC nas cores da janela
+- **Teclado, mouse, ventoinhas e memória participam:** mostram as mesmas cores em movimento da luz giratória da janela, no mesmo ritmo. Um cometa lento desliza de lâmpada em lâmpada em vez de pular.
+- **Dois caminhos, nada para instalar:** pelo OpenRGB, se você já o usa (ligue nele o “SDK Server”), senão pela iluminação dinâmica do Windows, que só funciona enquanto a janela está na frente.
+- **A iluminação antiga volta:** ao desligar a opção, ao fechar o programa e, após uma falha, na próxima inicialização. As cores nunca são gravadas na memória dos dispositivos.
+- **Desligado de fábrica, com muitas opções:** efeito, cores, direção, velocidade, brilho, uma luz por todos os dispositivos ou uma volta completa em cada um, só enquanto há jogos rodando e uma caixa para cada dispositivo. Nas duas janelas.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

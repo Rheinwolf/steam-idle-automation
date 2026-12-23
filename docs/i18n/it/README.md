@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | Allarme: l'app si accorge da sola se Steam non aggiunge tempo di gioco o mostra ore diverse | ✅ |
 | 4.3.8 | Cacciatore di classifica nella pagina delle statistiche: tempo di gioco totale, conto alla rovescia in diretta fino al prossimo obiettivo, titolo personale | ✅ |
 | 4.3.9 | Ogni mattina un rapporto sul telefono: ore, nuovi giochi gratis, achievement ed errori da ieri | ✅ |
+| 4.5.3 | Illuminazione del PC (RGB): tastiera, mouse e ventole mostrano la luce rotante della finestra | ✅ |
 
 ## Comunità
 
@@ -326,4 +327,4 @@ Questo progetto è pensato solo per il **tuo** account Steam. Accumulare tempo d
 
 [MIT](../../../LICENSE) – solo il testo inglese della licenza è giuridicamente vincolante.
 
-Il programma Python pronto contiene anche PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e viene quindi distribuito secondo i termini della GPLv3. Il codice sorgente in questo repository resta MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Il programma Python pronto contiene anche PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e viene quindi distribuito secondo i termini della GPLv3. Il codice sorgente in questo repository resta MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -85,6 +85,7 @@ from .events_ui import EventsMixin
 from .push_ui import PushMixin
 from .tripwire_ui import TripwireMixin
 from .morning_ui import MorningMixin
+from .rgb_ui import RgbMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .free_live import finds_first
@@ -397,11 +398,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
+    1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
          "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group"],
+    3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
         ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -442,7 +443,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -508,6 +509,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._push_init()
         self._tripwire_init()
         self._morning_init()
+        self._rgb_init()
         self._spic_init()
         self._folders_init()
         self._other_watch = other_device.Watcher()
@@ -1658,6 +1660,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_push_group(inner)
         self._build_tripwire_group(inner)
         self._build_morning_group(inner)
+        self._build_rgb_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -3096,6 +3099,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._push_tick(now)
             self._morning.tick(now)
         self._tripwire.tick(now)
+        self._rgb_tick()
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -4830,6 +4834,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._push_apply()
         self._tripwire_apply()
         self._morning_apply()
+        self._rgb_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
@@ -13647,6 +13652,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._free_scan_thread.join(timeout=3)
         else:
             self._closing = True
+        if self._rgb is not None:               # the old lighting comes back
+            self._rgb.close()
         if self.phone_push is not None:         # closed before the window was complete
             self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
         self._spic_close()
@@ -14057,6 +14064,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._push_apply()
         self._tripwire_apply()
         self._morning_apply()
+        self._rgb_apply()
         self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))

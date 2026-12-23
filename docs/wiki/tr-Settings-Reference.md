@@ -39,6 +39,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
+| `rgb_sync` (4.5.3) | kapalı | Python: PC aydınlatmasını uygulamayla eşitle |
+| `rgb_source` | `auto` | Bağlantı: `auto` = Otomatik: OpenRGB, yoksa Windows, `openrgb` = Yalnızca OpenRGB, `windows` = Yalnızca Windows dinamik aydınlatması |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB sunucusunun adresi / OpenRGB sunucusunun bağlantı noktası |
+| `rgb_effect` | `app` | Efekt: `app` = Penceredeki gibi, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Renkler: `app` = Penceredeki gibi, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Işığın dağılımı: `device` = Her cihaz tam bir tur gösterir, `chain` = Tek bir ışık tüm cihazlardan geçer, `same` = Tüm lambalar aynı renkte |
+| `rgb_when` | `always` | PC ne zaman ışıldasın: `always` = Her zaman, `window` = Yalnızca bu pencere öndeyken, `games` = Yalnızca oyunlar çalışırken |
+| `rgb_brightness` | 100 | Parlaklık (yüzde), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Tur başına saniye (0 = penceredeki gibi) / Saniyedeki görüntü (30 önerilir) |
+| `rgb_reverse` / `rgb_restore` | kapalı / açık | Ters yönde dönsün / Sonra eski aydınlatmayı geri getir |
+| `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / açık | Python: Kayma hissi: `direct` = Hemen başlar, yumuşak biter (önerilir), `soft` = Yumuşak başlar ve biter / Çizilen satırları hazır tut (daha akıcı kaydırma, önerilir) (4.1.5) |

@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | चौकीदार: Steam समय न जोड़े या अलग घंटे दिखाए तो ऐप खुद पहचान लेता है | ✅ |
 | 4.3.8 | आँकड़ों के पेज पर रैंक शिकारी: कुल खेल समय, अगले लक्ष्य तक लाइव उलटी गिनती, अपना खिताब | ✅ |
 | 4.3.9 | हर सुबह फ़ोन पर रिपोर्ट: कल से अब तक के घंटे, नए मुफ़्त गेम, उपलब्धियाँ और त्रुटियाँ | ✅ |
+| 4.5.3 | पीसी की रोशनी (RGB): कीबोर्ड, माउस और पंखे विंडो की घूमती रोशनी दिखाते हैं | ✅ |
 
 ## समुदाय
 
@@ -326,4 +327,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – केवल अंग्रेज़ी लाइसेंस पाठ ही कानूनी रूप से बाध्यकारी है।
 
-तैयार Python प्रोग्राम में PySide6 (LGPLv3) और PySide6-Fluent-Widgets (GPLv3) भी शामिल हैं, इसलिए वह GPLv3 की शर्तों पर वितरित होता है। इस रिपॉज़िटरी का स्रोत कोड MIT ही रहता है। QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+तैयार Python प्रोग्राम में PySide6 (LGPLv3) और PySide6-Fluent-Widgets (GPLv3) भी शामिल हैं, इसलिए वह GPLv3 की शर्तों पर वितरित होता है। इस रिपॉज़िटरी का स्रोत कोड MIT ही रहता है। QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

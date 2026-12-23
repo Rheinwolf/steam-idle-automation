@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.5.3] – 2026-12-23
+
+### Neu – PC-Beleuchtung in den Farben des Fensters
+- **Tastatur, Maus, Lüfter und Arbeitsspeicher machen mit:** Sie zeigen dieselben wandernden Farben wie der farbige Umlauf des Fensters, im selben Takt. Ein langsamer Komet gleitet von Lampe zu Lampe, statt zu springen.
+- **Zwei Wege, nichts zu installieren:** über OpenRGB, wenn du es schon nutzt (dort den „SDK Server“ einschalten), sonst über Windows Dynamic Lighting, das nur wirkt, solange das Fenster vorne ist.
+- **Die alte Beleuchtung kommt zurück:** beim Ausschalten, beim Beenden und nach einem Absturz beim nächsten Start. Die Farben werden nie in den Speicher der Geräte geschrieben.
+- **Ab Werk aus, mit vielen Optionen:** Effekt, Farben, Richtung, Tempo, Helligkeit, ein Licht durch alle Geräte oder eine ganze Runde auf jedem, nur solange Spiele laufen, und ein Haken für jedes Gerät. In beiden Fenstern.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

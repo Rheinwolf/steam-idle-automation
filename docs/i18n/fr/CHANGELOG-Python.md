@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.5.3] – 2026-12-23
+
+### Nouveau – L'éclairage du PC aux couleurs de la fenêtre
+- **Clavier, souris, ventilateurs et mémoire participent :** ils affichent les mêmes couleurs en mouvement que la lumière tournante de la fenêtre, au même rythme. Une comète lente glisse de lampe en lampe au lieu de sauter.
+- **Deux voies, rien à installer :** via OpenRGB si vous l'utilisez déjà (activez-y « SDK Server »), sinon via l'éclairage dynamique de Windows, qui n'agit que lorsque la fenêtre est au premier plan.
+- **L'ancien éclairage revient :** à la désactivation, à la fermeture du programme et, après un plantage, au démarrage suivant. Les couleurs ne sont jamais écrites dans la mémoire des appareils.
+- **Désactivé par défaut, avec de nombreuses options :** effet, couleurs, sens, vitesse, luminosité, une lumière à travers tous les appareils ou un tour complet sur chacun, seulement quand des jeux tournent, et une case par appareil. Dans les deux fenêtres.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

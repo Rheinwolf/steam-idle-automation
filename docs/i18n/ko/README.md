@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | 감시선: Steam이 플레이 시간을 더하지 않거나 시간이 다르면 앱이 스스로 알아챔 | ✅ |
 | 4.3.8 | 통계 페이지의 순위 사냥꾼: 총 플레이 시간, 다음 목표까지 실시간 카운트다운, 나만의 칭호 | ✅ |
 | 4.3.9 | 매일 아침 휴대폰으로 보고서: 어제 이후의 시간, 새 무료 게임, 도전 과제, 오류 | ✅ |
+| 4.5.3 | PC 조명(RGB): 키보드, 마우스, 팬이 창의 회전 조명을 보여 줌 | ✅ |
 
 ## 커뮤니티
 
@@ -326,4 +327,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.
 
-패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

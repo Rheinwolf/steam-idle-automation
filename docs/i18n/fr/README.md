@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | Fil d'alerte : l'application remarque seule si Steam n'ajoute pas de temps de jeu ou affiche d'autres heures | ✅ |
 | 4.3.8 | Chasseur de classement sur la page des statistiques : temps de jeu total, compte à rebours en direct jusqu'au prochain objectif, titre personnel | ✅ |
 | 4.3.9 | Chaque matin un rapport sur le téléphone : heures, nouveaux jeux gratuits, succès et erreurs depuis la veille | ✅ |
+| 4.5.3 | Éclairage du PC (RGB) : clavier, souris et ventilateurs affichent la lumière tournante de la fenêtre | ✅ |
 
 ## Communauté
 
@@ -326,4 +327,4 @@ Ce projet est destiné uniquement à **votre propre** compte Steam. Faire tourne
 
 [MIT](../../../LICENSE) – seul le texte anglais de la licence a valeur juridique.
 
-Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

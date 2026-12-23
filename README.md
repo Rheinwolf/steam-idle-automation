@@ -325,6 +325,7 @@ steam-idle serve playtime
 | 4.3.7 | Tripwire: the app notices by itself when Steam adds no playtime or shows other hours | ✅ |
 | 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
+| 4.5.3 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
 
 ## For developers
 
@@ -352,4 +353,4 @@ This project is meant for use with **your own** Steam account only. Idling playt
 
 [MIT](LICENSE) – translations of this README are provided for convenience; the English version is authoritative.
 
-The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

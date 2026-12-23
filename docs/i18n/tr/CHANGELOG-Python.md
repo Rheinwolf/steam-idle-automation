@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.5.3] – 2026-12-23
+
+### Yeni – PC aydınlatması pencerenin renklerinde
+- **Klavye, fare, fanlar ve bellek de katılıyor:** pencerenin dönen ışığıyla aynı hareketli renkleri aynı tempoda gösterirler. Yavaş bir kuyruklu yıldız atlamak yerine lambadan lambaya süzülür.
+- **İki yol, kurulacak bir şey yok:** zaten kullanıyorsan OpenRGB ile (orada “SDK Server”ı aç), yoksa yalnızca pencere öndeyken çalışan Windows dinamik aydınlatması ile.
+- **Eski aydınlatma geri gelir:** kapattığında, programdan çıktığında ve bir çökmeden sonra bir sonraki başlangıçta. Renkler asla cihazların belleğine yazılmaz.
+- **Varsayılan olarak kapalı, çok seçenekli:** efekt, renkler, yön, hız, parlaklık, tüm cihazlardan geçen tek ışık ya da her birinde tam tur, yalnızca oyunlar çalışırken ve her cihaz için bir onay kutusu. Her iki pencerede.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
 ## [4.3.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

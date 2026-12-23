@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, play_detect
+from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, morning_report, other_device, phone_push, play_detect, rgb_sync
 from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -294,6 +294,8 @@ def _family(key: str, label: str, hint: str = "") -> Field:
     return number(key, *family.LIMITS[key], label=label, hint=hint, needs=on("family_enabled"))
 
 
+_RGB_EFFECTS = (("app", "rgb_like_window"), *_pairs("qt_glow_style_", rgb_sync.EFFECTS[1:]))
+_RGB_COLORS = (("app", "rgb_like_window"), *_pairs("qt_glow_colors_", rgb_sync.COLORS[1:]))
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
@@ -610,6 +612,26 @@ GROUPS: tuple[Group, ...] = (
             choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),
         ), advanced=True),
     )),
+    Group("rgb", "rgb_title", "HIGHTLIGHT", (
+        Section(items=(
+            switch("rgb_sync"),
+            Part("rgb", ("rgb_search", "rgb_devices")),
+            choice("rgb_effect", _RGB_EFFECTS, needs=on("rgb_sync")),
+            choice("rgb_colors", _RGB_COLORS, needs=on("rgb_sync")),
+            choice("rgb_when", _pairs("rgb_when_", rgb_sync.WHEN), needs=on("rgb_sync")),
+            number("rgb_brightness", *rgb_sync.LIMITS["rgb_brightness"][1:], 5, needs=on("rgb_sync")),
+        ), hint="rgb_hint"),
+        Section(items=(
+            choice("rgb_source", _pairs("rgb_source_", rgb_sync.SOURCES), hint="rgb_source_hint"),
+            choice("rgb_spread", _pairs("rgb_spread_", rgb_sync.SPREADS)),
+            number("rgb_seconds", *rgb_sync.LIMITS["rgb_seconds"][1:]),
+            switch("rgb_reverse"),
+            number("rgb_fps", *rgb_sync.LIMITS["rgb_fps"][1:], 5),
+            switch("rgb_restore"),
+            Field("rgb_host", TEXT, needs=lambda s: s.rgb_source != "windows"),
+            number("rgb_port", *rgb_sync.LIMITS["rgb_port"][1:], needs=lambda s: s.rgb_source != "windows"),
+        ), advanced=True),
+    )),
     Group("program", "set_general", "APPLICATION", (
         Section(items=(
             choice("language", _LANGUAGES, hint="hint_language"),
@@ -882,7 +904,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "cache", "editor")),
-    ("set_area_program", ("look", "program", "updates", "security")),
+    ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "ai", "cli")),
 )
 

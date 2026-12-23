@@ -313,6 +313,7 @@ steam-idle serve playtime
 | 4.3.7 | 绊线：当 Steam 没有增加游戏时间或显示的时长不同时，应用会自动发现 | ✅ |
 | 4.3.8 | 统计页面新增排名猎人:总游戏时间、距下一目标的实时倒计时、专属头衔 | ✅ |
 | 4.3.9 | 每天早上手机收到一份报告：自昨天以来的时长、新的免费游戏、成就和错误 | ✅ |
+| 4.5.3 | 电脑灯光（RGB）：键盘、鼠标和风扇显示窗口的环绕灯光 | ✅ |
 
 ## 社区
 
@@ -326,4 +327,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——仅英文许可证文本具有法律效力。
 
-打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
