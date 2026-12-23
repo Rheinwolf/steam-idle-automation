@@ -3298,7 +3298,7 @@ from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.3: the icon next to the clock (all 17 languages)
+# v4.3.0: the icon next to the clock (all 17 languages)
 from .i18n_tray import TEXTS as _TRAY_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRAY_TEXTS.items():

@@ -1,4 +1,4 @@
-"""Texts of the icon next to the clock (v4.4.3) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the icon next to the clock (v4.3.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
 One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations

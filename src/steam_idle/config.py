@@ -628,7 +628,7 @@ class Settings:
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
-    tray_always: bool = True              # v4.4.3: the icon next to the clock is there as long as the program runs
+    tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
     remember_window: bool = True          # v3.5.5: reopen on the same monitor, spot, size and maximized/fullscreen
     tray_hint_shown: bool = False         # v3.5.5: the "still running next to the clock" bubble was shown once
     refund_guard: bool = True             # do not idle games that may still be refunded

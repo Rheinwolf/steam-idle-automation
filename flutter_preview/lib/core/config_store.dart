@@ -264,7 +264,7 @@ class AppConfig {
   /// v3.5.5: the minimize button also hides next to the clock (`minimize_to_tray`).
   final bool minimizeToTray;
 
-  /// v4.4.3: the icon next to the clock is there as long as the program runs (`tray_always`).
+  /// v4.3.0: the icon next to the clock is there as long as the program runs (`tray_always`).
   final bool trayAlways;
 
   /// v3.5.5: reopen on the same monitor, spot, size, maximized/fullscreen (`remember_window`).
