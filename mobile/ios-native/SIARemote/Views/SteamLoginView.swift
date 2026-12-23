@@ -9,6 +9,7 @@ struct SteamLoginView: View {
     @State private var mine = false
     @State private var wantOpen = false
     @State private var watching = false
+    @State private var round = 0
 
     var body: some View {
         let login = model.status?.free.login ?? ""
@@ -24,7 +25,7 @@ struct SteamLoginView: View {
             }
         }
         // also when another phone started it
-        .task(id: watching || login == "running") {
+        .task(id: "\(round) \(watching || login == "running")") {
             guard watching || login == "running" else { return }
             while !Task.isCancelled {
                 if await !ask() { watching = false; return }
@@ -101,7 +102,7 @@ struct SteamLoginView: View {
         first.state = "starting"
         info = first
         Task {
-            if await model.steamLoginAction("steam_login_start") { watching = true } else { info = nil; wantOpen = false }
+            if await model.steamLoginAction("steam_login_start") { watching = true; round += 1 } else { info = nil; wantOpen = false }
         }
     }
 
