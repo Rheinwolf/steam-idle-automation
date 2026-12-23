@@ -91,6 +91,7 @@ from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .free_live import finds_first
 from .free_live_tab import FreeLiveMixin
+from .catalog_memory_ui import CatalogMemoryMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
@@ -104,7 +105,7 @@ from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -448,7 +449,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RankUiMixin, PushMixin, PhoneLoginMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, ServerModeMixin, CatalogMemoryMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -479,6 +480,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         moved_caches = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
         # v3.7.4: all caches in steam_cache.db – or only in RAM ("nothing on the disk")
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
+        catalog_part.configure(self.settings)
         self._dlog = get_logger()
         self._show_debug_in_window_flag = False
         self._sync_log_secrets()
@@ -6070,6 +6072,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self.settings.catalog_cache and self._profile_scan_running:
             self._restart_profile_scan_soft()   # it began with the library only
         self._refresh_profile_status()
+        self._cmem_apply()      # the choice changed while it was read
 
     def _ensure_catalog(self) -> catalog.SteamCatalog:
         loader = self._catalog_loader
@@ -6175,6 +6178,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._catalog_status_var = tk.StringVar(value=self._catalog_status_text())
         put(ttk.Label(grp, textvariable=self._catalog_status_var, wraplength=820, justify="left"))
         hint(t("catalog_hint", folder=str(cfg.CACHE_DIR)))
+        self._cmem_build(grp, put, hint)
         self.vars["catalog_prices"] = tk.BooleanVar(value=s.catalog_prices)
         put(ttk.Checkbutton(grp, text=t("catalog_prices"), variable=self.vars["catalog_prices"],
                             command=self._on_catalog_prices_toggle))
@@ -6295,6 +6299,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                          ("cache_overview_reload_btn", self._refresh_cache_overview)):
             ttk.Button(all_row, text=t(key), command=cmd).pack(side="left", padx=(0, 8))
         all_row.pack(anchor="w", pady=(2, 6))
+        self._cmem_build_advanced(adv)
         delay_row = ttk.Frame(adv)
         ttk.Label(delay_row, text=t("profile_delay_label")).pack(side="left")
         self.vars["profile_page_delay"] = tk.StringVar(value=self._num_text(s.profile_page_delay))
@@ -6698,7 +6703,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 have = price_target.load_cache(folder / price_target.CACHE_FILE_NAME)
                 fresh = {a for a, p in have.items() if time.time() - p.fetched < price_target.CACHE_MAX_AGE
                          and (p.lowest is not None or not key.strip())}
-                todo = [a for a in cache_manager.catalog_price_apps(cat.apps, have) if a not in fresh]
+                todo = [a for a in cache_manager.catalog_price_apps(dict(cat.core), have) if a not in fresh]
                 dlog_info("cache", f"catalog prices: {len(todo)} apps ({source})")
                 for start in range(0, len(todo), cache_manager.CATALOG_PRICE_CHUNK):
                     if self._catalog_prices_stop or not self.settings.catalog_prices:
@@ -6816,6 +6821,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 if self.settings.catalog_cache:
                     self._restart_profile_scan_soft()
                 self._refresh_profile_status()
+                self._cmem_apply()      # the choice changed during the update
 
             self.events.put(("call", done))
 
@@ -6878,7 +6884,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             cat = self._ensure_catalog()
         if cat is not None and cat.apps:
             for appid, _pkg, name in catalog.free_candidates(cat, set(catalog.FREE_KINDS.values())):
-                e = cat.apps[appid]
+                e = cat.core[appid]
                 ach = e.achievements if e.achievements is not None else (0 if e.store_ach is False else None)
                 free.append((appid, name, ach))
         return achievement_potential(owned, free)

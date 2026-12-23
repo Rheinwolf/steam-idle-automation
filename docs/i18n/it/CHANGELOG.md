@@ -9,6 +9,11 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.5] – 2026-12-23
+
+### Migliorato – Meno memoria
+- **Le cache grandi stanno nella RAM una volta sola:** entrambi i programmi tenevano una seconda copia, come testo, dell'intero catalogo Steam e di tutti i prezzi. Non c'è più; al salvataggio si scrive solo ciò che è cambiato.
+
 ## [4.4.4] – 2026-12-23
 
 ### Aggiunto – Il cacciatore di classifica nella finestra classica

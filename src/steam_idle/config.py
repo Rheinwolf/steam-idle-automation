@@ -614,6 +614,9 @@ class Settings:
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_memory: str = "auto"             # v4.4.5: "full" = whole catalog in RAM · "part" = most of it stays in the file
+    catalog_memory_auto_gb: int = 24         # "auto": the whole catalog from this much built-in RAM on (2–1024)
+    catalog_memory_entries: int = 5000       # "part": full entries that stay in RAM (500–400000)
     catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
     profile_scan_scope: str = "catalog"      # v3.8.9: Steam-profile check: "library" only or library + "catalog"
     profile_page_delay: float = 2.0          # v3.8.9: seconds between two store pages of the profile check
@@ -1447,10 +1450,15 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
-    from . import cache_manager
+    from . import cache_manager, catalog_part
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    settings.catalog_memory = catalog_part.normalize_mode(settings.catalog_memory)
+    settings.catalog_memory_auto_gb = catalog_part.clamp(
+        settings.catalog_memory_auto_gb, catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, catalog_part.DEFAULT_AUTO_GB)
+    settings.catalog_memory_entries = catalog_part.clamp(
+        settings.catalog_memory_entries, catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, catalog_part.DEFAULT_ENTRIES)
     scope = str(settings.profile_scan_scope or "").strip().lower()
     settings.profile_scan_scope = scope if scope in PROFILE_SCAN_SCOPES else "catalog"
     try:
