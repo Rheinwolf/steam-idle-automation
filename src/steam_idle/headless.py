@@ -196,6 +196,7 @@ class Engine:
     def run(self) -> int:
         cfg.ensure_data_dir()
         cfg.set_cache_dir(self.settings.cache_dir)
+        cfg.set_log_dir(self.settings.log_dir)
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
         log = get_logger()
         self._sync_secrets()

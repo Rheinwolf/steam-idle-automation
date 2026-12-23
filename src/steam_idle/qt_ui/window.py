@@ -17,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
                                 qrouter, setTheme, setThemeColor, themeColor)
 
-from .. import __version__, autostart, control, update_tools, window_choice
+from .. import __version__, autostart, control, folder_desk, update_tools, window_choice
 from ..config import Settings, save_settings
 from ..library import Game
 from . import achievements_dialog, designs, scrolling
@@ -695,6 +695,13 @@ class MainWindow(FluentWindow):
         if self._save_timer.isActive():
             self._save_timer.stop()
             self._save()
+
+    def tell_moved(self, result) -> None:
+        """What became of the folders this start has finished moving (:mod:`part_folders`)."""
+        text = folder_desk.result_text(self.t, result)
+        self.live.engine.log(text)
+        bad = result.error is not None or bool(result.left)
+        QTimer.singleShot(1200, lambda: tell(self, text, error=bad, title=self.t("fold_title")))
 
     def open_classic(self) -> None:
         """Restart with the classic (Tk) window; it takes over the running games like a new version does."""
