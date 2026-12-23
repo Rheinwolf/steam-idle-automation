@@ -33,6 +33,10 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `autostart_resume` | sí | tras un reinicio, continuar los modos que estaban en marcha |
 | `autostart_minimized` | sí | iniciar minimizado al arrancar con el PC |
 | `autostart_delay` | 60 | segundos de espera tras iniciar sesión antes de continuar (0–900); también espera a Steam |
+| `start_order` | `staged` | `staged` = primero ventana y resumen, el resto uno a uno, `together` = todo a la vez (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: segundos de espera cuando ya está el resumen (0–120) |
+| `start_pause_seconds` | `2` | `staged`: segundos entre dos partes (0–60) |
+| `start_limit_seconds` | `90` | `staged`: seguir sin el resumen tras estos segundos (10–600) |
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |
@@ -48,6 +52,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stop_quit_server` | activado | Cerrar también un modo servidor en segundo plano |
 | `ui_window` | `qt` | Python (4.0.1): qué ventana se abre, `qt` (nueva, recomendada) o `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): diseño, colores propios y luz giratoria (lugar, estilo, colores, velocidad, ancho …) |
+| `rgb_sync` (4.5.2) | no | Python: Sincronizar la iluminación del PC con la aplicación. Experimental: aún no se ha probado con dispositivos RGB reales. Te funcione o no, cuéntanoslo en una incidencia de GitHub. |
+| `rgb_source` | `auto` | Conexión: `auto` = Automático: OpenRGB y, si no, Windows, `openrgb` = Solo OpenRGB, `windows` = Solo la iluminación dinámica de Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Dirección del servidor OpenRGB / Puerto del servidor OpenRGB |
+| `rgb_effect` | `app` | Efecto: `app` = Como en la ventana, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colores: `app` = Como en la ventana, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Cómo se reparte la luz: `device` = Cada dispositivo muestra una vuelta completa, `chain` = Una luz recorre todos los dispositivos, `same` = Todas las lámparas del mismo color |
+| `rgb_when` | `always` | Cuándo se ilumina el PC: `always` = Siempre, `window` = Solo mientras esta ventana está delante, `games` = Solo mientras hay juegos en marcha |
+| `rgb_brightness` | 100 | Brillo (por ciento), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Segundos por vuelta (0 = como en la ventana) / Imágenes por segundo (30 recomendado) |
+| `rgb_reverse` / `rgb_restore` | no / sí | Girar al revés / Restaurar después la iluminación anterior |
+| `rgb_skip` | [] | Dispositivos que participan: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
 | `review_top` | 8 | Resumen del año: Juegos en la lista de tareas (3–12) (Python, 4.4.1) |
@@ -132,6 +147,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `slot_share_total` | 32 | Plazas para ambos modos juntos (1–32) |
 | `slot_share_pick` | `most_left` | Qué juego deja sitio: `most_left` = El más alejado de su objetivo / `least_left` = El más cercano a su objetivo / `newest` = El último iniciado / `longest_run` = El que lleva más tiempo en marcha |
 | `slot_share_same_game` | sí | Si el juego en espera ya está en marcha, usa su propia plaza |
+| `playlist_active` | `""` | Qué se ejecuta (4.5.1): `""` = Toda la biblioteca / `@paid` = Solo juegos de pago / `id` = Listas de juegos |
+| `playlists` | `[]` | Listas de juegos: `name`, `games` (≤ 32), `goal` = `endless` (hasta que lo detengas) / `total` (hasta que cada juego tenga X h) / `each` (X h por juego y parar) / `app` (objetivo de los ajustes), `hours`, `parallel` (Juegos a la vez (0 = automático)), `order` = `list` (como en esta lista) / `app` (como se eligió sobre la biblioteca), `excluded` (Ejecutar también juegos de la lista de exclusión) |
+| `playlist_paid` | `goal: app` | Solo juegos de pago: `goal`, `hours`, `parallel`, `unsold` (También juegos que Steam ya no vende (precio desconocido)) |
 | `slot_share_resume` | `first` | Los juegos en pausa continúan: `first` = primero, antes que los demás / `queue` = en el orden normal |
 | `slot_share_batch` | 1 | Dejar sitio cuando esperen tantos juegos |
 | `slot_share_wait_minutes` | 60 | … o tras tantos minutos de espera (0 = nunca) |
@@ -323,6 +341,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_alarm_loud` | no | La alarma de desconexión puede sonar incluso entonces |
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
+| `phone_login` (4.4.6) | sí | Inicio de sesión en Steam con el móvil: Permitir iniciar sesión con el móvil |
+| `phone_login_keep` | sí | Guardar este inicio de sesión cifrado y renovarlo solo |
+| `phone_login_notify` | sí | Avisar al móvil cuando haga falta iniciar sesión |
+| `phone_login_minutes` | 5 | Esperar la confirmación (minutos) (1–30) |
+| `phone_login_name` | – | Nombre que Steam muestra para este PC (vacío = automático) |
 | `morning_enabled` (4.3.9) | sí | Informe de buenos días: Enviar el informe |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hora (0–23) / Minuto (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | En estos días |

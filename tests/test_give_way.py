@@ -147,7 +147,7 @@ class EndTest(unittest.TestCase):
             self.assertFalse(give_way._working)
 
     def test_the_process_ends_with_its_code(self):
-        code = "import sys; from steam_idle.qt_ui.main import end_process; print('saved'); end_process(3)"
+        code = "import sys; from steam_idle.window_choice import end_process; print('saved'); end_process(3)"
         env = dict(os.environ, PYTHONPATH=str(Path(give_way.__file__).parents[1]))
         done = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60)
         self.assertEqual((done.returncode, done.stdout.strip()), (3, "saved"))

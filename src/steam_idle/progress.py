@@ -48,7 +48,7 @@ ACH_TAB_DONE = "done"
 ACH_TAB_CHECKED = "checked"
 ACH_TAB_SKIPPED = "skipped"
 ACH_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_CHECKED, ACH_TAB_SKIPPED)
-# The Playtime table has the same tabs, only nothing to check there (v4.5.4).
+# The Playtime table has the same tabs, only nothing to check there (v4.5.3).
 PT_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_SKIPPED)
 _ACH_TAB_OF_STATE = {
     ROW_RUNNING: ACH_TAB_OPEN,

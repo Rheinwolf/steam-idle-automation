@@ -17,6 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import schedule
 from . import schedule_text
+from .click_away import ClickAway
 from .common import IntBox, ask, mnemonic_safe, plain, tell
 from .part_base import Part
 
@@ -179,6 +180,7 @@ class ScheduleRules(Part):
         self.state.setWordWrap(True)
         self.lay.addWidget(self.state)
         self.table = TableWidget(self)
+        ClickAway(self.table)
         self.table.setColumnCount(len(self.COLUMNS))
         self.table.setHorizontalHeaderLabels([plain(t("schedule_col_" + c)) for c in self.COLUMNS])
         self.table.verticalHeader().hide()

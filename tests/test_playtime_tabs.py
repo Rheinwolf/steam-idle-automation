@@ -1,4 +1,4 @@
-"""v4.5.4: the Playtime list has the tabs All / Open / Done / Skipped, and they follow the run live."""
+"""v4.5.3: the Playtime list has the tabs All / Open / Done / Skipped, and they follow the run live."""
 
 import os
 import sys

@@ -4,12 +4,63 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [4.5.4] – 2026-12-23
+## [4.5.3] – 2026-12-23
 
 ### Nuevo – Filtrar la lista de tiempo de juego
 - **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages. En la ventana clásica y en la nueva.
 - **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Nuevo – La iluminación del PC con los colores de la ventana
+- **Teclado, ratón, ventiladores y memoria participan:** muestran los mismos colores en movimiento que la luz giratoria de la ventana, al mismo ritmo. Un cometa lento se desliza de lámpara en lámpara en vez de saltar.
+- **Dos caminos, nada que instalar:** mediante OpenRGB si ya lo usas (activa allí «SDK Server»); si no, mediante la iluminación dinámica de Windows, que solo funciona mientras la ventana está delante.
+- **Vuelve la iluminación anterior:** al desactivarlo, al cerrar el programa y, tras un fallo, en el siguiente inicio. Los colores nunca se escriben en la memoria de los dispositivos.
+- **Desactivado de fábrica, con muchas opciones:** efecto, colores, dirección, velocidad, brillo, una luz por todos los dispositivos o una vuelta completa en cada uno, solo mientras hay juegos en marcha y una casilla por dispositivo. En ambas ventanas.
+- Experimental: aún no se ha probado con dispositivos RGB reales. Te funcione o no, cuéntanoslo en una incidencia de GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Mejorado – La nueva ventana va fluida
+- **Diseños y páginas:** un diseño nuevo ya no congela la ventana. Lo que ves cambia al instante y el resto le sigue. Las páginas y los menús se abren sin animación lenta, y los grupos grandes de ajustes se construyen poco a poco.
+- **Luz giratoria:** un cometa lento ahora se desliza de forma uniforme en lugar de avanzar a tirones.
+- **Listas:** todos los juegos en marcha se ven en verde. Un clic en un espacio vacío quita la selección, y esta sigue en su juego cuando la lista se acorta o se alarga. Intro abre el juego seleccionado, el menú del juego avisa si falta una licencia y se confirma la copia de un AppID.
+- **Pruebas:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Mejorado – Primero la ventana, después el resto
+- **La ventana ya no se queda colgada tras el inicio:** la página de ajustes, invisible, se construía en cada inicio y bloqueaba la ventana mientras se leía la biblioteca. Ahora eso ocurre al abrir la página. En una prueba con una biblioteca de 8 segundos, el bloqueo más largo bajó de 8 segundos a medio segundo (Linux).
+- **Uno tras otro:** primero van los juegos en marcha y el resumen. El inicio de sesión de Steam, el catálogo de Steam y la comprobación del perfil siguen uno a uno. La biblioteca tampoco espera ya hasta 20 segundos al navegador invisible que renueva la sesión. En los ajustes generales puedes elegir *Todo a la vez* y cambiar las pausas.
+- **Corregido – un inicio justo antes de una actualización se perdía:** si pulsabas Iniciar y el programa se reiniciaba para actualizarse mientras aún leía la biblioteca, la nueva versión no lo sabía. Ahora ella inicia los juegos. Tras una actualización, la biblioteca se lee una vez en lugar de dos.
+- **Corregido: la ventana cerrada ahora termina de verdad:** en un PC, el programa de la ventana clásica se quedaba invisible tras cerrarlo y mantenía 2 GB reservados durante horas. Ahora termina justo después de guardar, como la ventana nueva.
+- **Pruebas:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
 ## [4.4.5] – 2026-12-23
 

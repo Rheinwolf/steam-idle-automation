@@ -319,7 +319,14 @@ steam-idle serve playtime
 | 4.4.3 | Steam ログインを期限前に自動更新。期限が切れても待つのは Free Packages だけ | ✅ |
 | 4.4.4 | ランキングハンターをクラシックウィンドウにも追加、合計プレイ時間を統一、Steam の上限をあなたの言語で説明 | ✅ |
 | 4.4.5 | メモリを大幅に節約: Steam カタログは RAM に 1 つだけ、希望すれば使用中の部分だけ | ✅ |
-| 4.5.4 | プレイ時間リストに「すべて」「未完了」「完了」「スキップ」のタブ、常にリアルタイム | ✅ |
+| 4.4.6 | スマホから Steam にサインイン：1 回のタップで Steam アプリが開き、Free Packages が再開 | ✅ |
+| 4.4.7 | Python 版の起動を高速化：まずウィンドウ、概要、実行中のゲーム、残りは一つずつ | ✅ |
+| 4.4.8 | iPhone アプリ：どのカードもゲームもページが開く、iOS 27 デザイン、ライブアクティビティ、ウィジェット、Siri。Android にも同じページ | ✅ |
+| 4.4.9 | iPhoneアプリの名前が *Idle Remote* に、PCなしのデモ、TestFlightとAltStore PALの準備 | ✅ |
+| 4.5.0 | Python プログラムの新しいウィンドウがなめらかに：デザイン、ページ、リストがすぐに反応し、実行中のゲームは緑色で表示 | ✅ |
+| 4.5.1 | 止めるまで動く最大 32 本のプレイリストと、有料ゲームのみのモード | ✅ |
+| 4.5.2 | PCの照明（RGB）：キーボード、マウス、ファンがウィンドウの周回ライトを表示 | ✅ |
+| 4.5.3 | プレイ時間リストに「すべて」「未完了」「完了」「スキップ」のタブ、常にリアルタイム | ✅ |
 
 ## コミュニティ
 
@@ -333,4 +340,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 法的拘束力を持つのは英語のライセンス文のみです。
 
-配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

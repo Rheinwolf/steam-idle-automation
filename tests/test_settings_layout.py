@@ -12,9 +12,9 @@ from unittest import mock
 from steam_idle.app import SETTINGS_COLUMNS, settings_columns_for
 
 ALL_GROUPS = {"group_account", "accounts_group", "group_run", "stop_group", "other_device_group",
-              "schedule_group", "events_group", "tripwire_group", "morning_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
+              "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
               "folders_group", "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline",
-              "security_group", "push_group"}
+              "security_group", "push_group", "phone_login_group"}
 
 
 class SettingsColumnsTests(unittest.TestCase):

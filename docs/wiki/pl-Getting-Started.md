@@ -39,3 +39,9 @@ Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto
 - **Lista wykluczeń:** zostaw na niej gry z anty-cheatem.
 
 Szczegóły każdego pola: [Spis ustawień](pl-Settings-Reference).
+
+## Nowe okno działa płynnie (4.5.0)
+
+- **Motywy i strony:** nowy motyw nie zamraża już okna. To, co widzisz, zmienia się od razu, reszta podąża za tym. Strony i menu otwierają się bez wolnej animacji, a duże grupy ustawień budują się stopniowo.
+- **Biegnące światło:** wolna kometa sunie teraz równomiernie, zamiast poruszać się skokami.
+- **Listy:** wszystkie uruchomione gry są zielone. Kliknięcie w puste miejsce usuwa zaznaczenie, a zaznaczenie zostaje przy swojej grze, gdy lista się skraca lub wydłuża. Enter otwiera zaznaczoną grę, menu gry informuje o brakującej licencji, a skopiowanie AppID jest potwierdzane.

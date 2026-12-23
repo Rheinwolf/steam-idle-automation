@@ -15,7 +15,7 @@ The queue contains your whole library – bought games, free licenses, installed
 - games that may still be **refunded** (refund protection, see below),
 - games you skipped by right-click.
 
-- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window. (4.5.4)
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window. (4.5.3)
 - **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
 
 ## Target and limits
@@ -43,6 +43,21 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Off by default, everything adjustable:** the number of places, which game makes room (by default the one furthest from its target), from how many waiting games on, protection for almost finished games, how soon the place goes back and an extra limit for slow unlock runs. Several achievement games at once borrow that many places. Paused games continue first (`slot_share*` in `config.json`).
 - If the waiting game is idling itself, it uses its own place.
 - All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.
+
+## Playlists and paid games only (4.5.1)
+
+A playlist holds up to 32 favourites. One button starts them, and they run until you stop them. Steam counts no more than 32 games at once.
+
+- **Playlists:** put up to 32 favourite games into a named list, press one button, and they run until you stop them. As many lists as you like; a right-click on a game adds it to one.
+- **Paid games only:** Playtime then takes only games that have a price, on Steam or entered by you. Free games, titles without a price and games borrowed from the family stay out.
+- **Your choice:** instead of running until you stop them, a list can also go up to a number of hours per game. Order, games at the same time and the exclude list can be set for each list. You can switch while games are running.
+- **What runs:** *Whole library* / *Paid games only* / *Playlists* → *Edit playlists …* → *Start this now*
+- **How long:**
+  - until you stop it
+  - until every game has X h
+  - X h per game, then stop
+  - target from the settings
+- **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
 
 ## You start a 33rd game yourself (4.4.2)
 

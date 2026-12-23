@@ -59,6 +59,8 @@ steam-idle serve playtime
 
 Cała reszta pochodzi z ustawień; `steam-idle serve --help` wyświetla opcje na jedno uruchomienie. Gdy Steam się zamknie lub wyloguje, serwer robi pauzę, a potem sam działa dalej. *Ctrl+C* lub `steam-idle quit` kończy go porządnie.
 
+`steam-idle serve playtime --playlist "Name"` uruchamia playlistę po nazwie. `paid` bierze tylko płatne gry, `library` całą bibliotekę. (4.5.1)
+
 Automatyczny start w Linuksie: zapisz to jako `~/.config/systemd/user/steam-idle.service` i wykonaj `systemctl --user enable --now steam-idle`.
 
 ```ini

@@ -9,6 +9,46 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Nouveau – Playlists et jeux payants uniquement
+- **Playlists :** mets jusqu'à 32 jeux préférés dans une liste à ton nom, appuie sur un bouton, et ils tournent jusqu'à ce que tu les arrêtes. Autant de listes que tu veux ; un clic droit sur un jeu l'y ajoute.
+- **Jeux payants uniquement :** le temps de jeu ne prend alors que les jeux qui ont un prix, sur Steam ou saisi par toi. Les jeux gratuits, les titres sans prix et les jeux empruntés à la famille restent dehors.
+- **À toi de choisir :** au lieu de tourner jusqu'à l'arrêt, une liste peut aussi aller jusqu'à un nombre d'heures par jeu. L'ordre, le nombre de jeux simultanés et la liste d'exclusion se règlent pour chaque liste. Tu peux changer pendant que des jeux tournent.
+
+## [4.5.0] – 2026-12-23
+
+### Amélioré – La nouvelle fenêtre est fluide
+- Nouvelle fenêtre fluide du programme Python : thèmes, pages et listes réagissent aussitôt, les jeux en cours sont en vert.
+
+## [4.4.9] – 2026-12-23
+
+### Amélioré – App iPhone : nom, démo et AltStore
+- **Nouveau nom sur l'iPhone :** l'app s'appelle désormais *Idle Remote*. Ce n'est pas un produit officiel de Valve. Le programme PC et l'app Android gardent leur nom, vos PC associés restent.
+- **Essayer sans PC :** la démo, sur l'écran de départ ou dans *À propos*, ouvre toutes les pages avec un PC et des jeux inventés. Une bannière le signale, rien ne part vers Steam, et une seconde compte pour une minute.
+- **TestFlight et AltStore PAL sont préparés, mais pas encore ouverts.** Il faut un compte Apple payant et le contrôle de chaque version par Apple. D'ici là, installez avec Sideloadly comme avant. AltStore PAL n'existe que dans l'UE, au Japon et au Brésil.
+
+## [4.4.8] – 2026-12-23
+
+### Amélioré – Application iPhone avec tous les détails et un nouveau design
+- **Chaque carte s'ouvre:** Temps de jeu, succès, Free Packages, bibliothèque, heures totales, fil d'alerte et événements Steam ont désormais chacun leur page. Chaque jeu aussi, avec prix, durée de jeu, ProtonDB et ses succès. Les succès secrets restent cachés jusqu'à ce que vous les touchiez. L'application Android a les mêmes pages.
+- **Nouvelle apparence pour iOS 27:** Les jaquettes se remplissent de couleur depuis le bas jusqu'à l'objectif, de grands chiffres montrent d'un coup d'œil ce qui se passe, cartes et boutons sont en Liquid Glass. Les iPhone plus anciens, à partir d'iOS 17, ont du verre dépoli.
+- **En dehors de l'application aussi:** Activité en direct sur l'écran verrouillé et dans la Dynamic Island, widgets, boutons du centre de contrôle, Siri et Raccourcis, vibrations. Tout se désactive ou se règle dans les paramètres.
+- **En toute franchise:** Installés avec Sideloadly, les widgets n'afficheront probablement qu'une indication au lieu des chiffres, car le fichier non signé n'a pas l'autorisation d'Apple pour un dossier partagé. Les extras n'ont tourné que dans le simulateur d'Apple, pas sur un vrai iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Amélioré – La fenêtre d'abord, le reste ensuite
+- Démarrage plus rapide du programme Python : d'abord fenêtre, aperçu et jeux en cours, le reste un par un.
+
+## [4.4.6] – 2026-12-23
+
+### Nouveau – Connexion à Steam avec le téléphone
+- **Un appui au lieu d'aller au PC:** Quand la connexion à Steam a expiré, l'application du téléphone montre quel PC la demande. Un appui ouvre l'application officielle Steam, vous confirmez, et Free Packages reprend là où il s'était arrêté.
+- **Votre mot de passe reste chez Steam:** Il ne passe jamais par ce programme. Le lien ne circule que par la connexion chiffrée vers le téléphone, jamais par ntfy ni dans le journal. Ne confirmez que si vous venez d'appuyer vous-même.
+- **Se renouvelle toute seule:** Le PC conserve la connexion confirmée, chiffrée en AES-256, et la renouvelle sans navigateur. Cela peut être désactivé. Le message au téléphone, le temps d'attente et le nom affiché par Steam sont aussi réglables.
+- **En toute franchise:** L'obtention du lien auprès de Steam a été testée pour de vrai. Tout ce qui suit la confirmation n'a été testé qu'avec un Steam simulé.
+
 ## [4.4.5] – 2026-12-23
 
 ### Amélioré – Moins de mémoire

@@ -39,3 +39,9 @@ Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpia
 - **Lista de exclusión:** deja en ella los juegos con antitrampas.
 
 Detalles de cada campo: [Referencia de ajustes](es-Settings-Reference).
+
+## La nueva ventana va fluida (4.5.0)
+
+- **Diseños y páginas:** un diseño nuevo ya no congela la ventana. Lo que ves cambia al instante y el resto le sigue. Las páginas y los menús se abren sin animación lenta, y los grupos grandes de ajustes se construyen poco a poco.
+- **Luz giratoria:** un cometa lento ahora se desliza de forma uniforme en lugar de avanzar a tirones.
+- **Listas:** todos los juegos en marcha se ven en verde. Un clic en un espacio vacío quita la selección, y esta sigue en su juego cuando la lista se acorta o se alarga. Intro abre el juego seleccionado, el menú del juego avisa si falta una licencia y se confirma la copia de un AppID.

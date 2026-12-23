@@ -118,6 +118,16 @@ final class API: @unchecked Sendable {
     /// State and channel of the push messages (PC v4.3.1+).
     func push() async throws -> PushInfo { PushInfo(try await call("GET", "push")) }
 
+    /// Statistics, rank and schedules (PC v4.4.8+).
+    func details() async throws -> Details { Details(try await call("GET", "details")) }
+    func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
+    func achievements(_ appid: Int) async throws -> AchievementList {
+        let j = try await call("GET", "achievements?appid=\(appid)")
+        return AchievementList(items: J.ml(j["items"]).map(AchievementItem.init), error: J.s(j["error"]))
+    }
+    /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+    func steamLogin() async throws -> LoginInfo { LoginInfo(try await call("GET", "steam_login")) }
+
     func events(since: Int) async throws -> EventPage {
         let j = try await call("GET", "events?since=\(max(0, since))")
         return EventPage(seq: J.i(j["seq"]), events: J.ml(j["events"]).map(RemoteEvent.init))
@@ -170,6 +180,7 @@ final class API: @unchecked Sendable {
     }
 
     func once(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true, trustAny: Bool = false) async throws -> (JSON, String) {
+        if Demo.handles(baseURL) { return (try Demo.shared.answer(method, path, body), "") }
         guard let url = URL(string: "\(baseURL)/api/v1/\(path)") else { throw ApiError.offline("bad address") }
         let delegate = PinDelegate(expected: fp, trustAny: trustAny)
         let cfg = URLSessionConfiguration.ephemeral

@@ -319,7 +319,14 @@ steam-idle serve playtime
 | 4.4.3 | Steam-aanmelding vernieuwt zich op tijd; verloopt ze toch, dan wacht alleen Free Packages | ✅ |
 | 4.4.4 | Ranglijstjager ook in het klassieke venster, overal dezelfde totale speeltijd, de Steam-limiet uitgelegd in jouw taal | ✅ |
 | 4.4.5 | Veel minder geheugen: de Steam-catalogus staat nog maar één keer in het RAM, of alleen het actieve deel | ✅ |
-| 4.5.4 | Speeltijdlijst met de tabbladen Alle, Open, Klaar en Overgeslagen, altijd live | ✅ |
+| 4.4.6 | Bij Steam aanmelden vanaf de telefoon: één tik opent de Steam-app, Free Packages gaat verder | ✅ |
+| 4.4.7 | Snellere start van het Python-programma: eerst venster, overzicht en lopende spellen, de rest één voor één | ✅ |
+| 4.4.8 | iPhone-app: elke kaart en elk spel opent een pagina, iOS 27-ontwerp, live-activiteit, widgets, Siri; dezelfde pagina's op Android | ✅ |
+| 4.4.9 | iPhone-app heet nu *Idle Remote*, demo zonder pc, voorbereid op TestFlight en AltStore PAL | ✅ |
+| 4.5.0 | Soepel nieuw venster van het Python-programma: thema’s, pagina’s en lijsten reageren meteen, actieve games zijn groen | ✅ |
+| 4.5.1 | Playlists met maximaal 32 favoriete games die draaien tot je ze stopt, en een modus voor alleen betaalde games | ✅ |
+| 4.5.2 | Pc-verlichting (RGB): toetsenbord, muis en ventilatoren tonen het rondlopende licht van het venster | ✅ |
+| 4.5.3 | Speeltijdlijst met de tabbladen Alle, Open, Klaar en Overgeslagen, altijd live | ✅ |
 
 ## Community
 
@@ -333,4 +340,4 @@ Dit project is alleen bedoeld voor gebruik met **je eigen** Steam-account. Speel
 
 [MIT](../../../LICENSE) – alleen de Engelse licentietekst is juridisch bindend.
 
-Het kant-en-klare Python-programma bevat ook PySide6 (LGPLv3) en PySide6-Fluent-Widgets (GPLv3) en wordt daarom onder de voorwaarden van de GPLv3 verspreid. De broncode in deze repository blijft MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Het kant-en-klare Python-programma bevat ook PySide6 (LGPLv3) en PySide6-Fluent-Widgets (GPLv3) en wordt daarom onder de voorwaarden van de GPLv3 verspreid. De broncode in deze repository blijft MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

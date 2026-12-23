@@ -319,7 +319,14 @@ steam-idle serve playtime
 | 4.4.3 | Steam 登录会及时自动续期；如果过期，只有 Free Packages 等待 | ✅ |
 | 4.4.4 | 经典窗口也有排行猎手，总游戏时间处处一致，用你的语言解释 Steam 上限 | ✅ |
 | 4.4.5 | 内存占用大幅减少：Steam 目录在内存中只保留一份，也可以只保留活动部分 | ✅ |
-| 4.5.4 | 游戏时间列表新增“全部”“未完成”“已完成”“已跳过”选项卡，始终实时更新 | ✅ |
+| 4.4.6 | 用手机登录 Steam：点一下打开 Steam 应用，Free Packages 继续运行 | ✅ |
+| 4.4.7 | Python 程序启动更快：先窗口、概览和正在运行的游戏，其余逐个加载 | ✅ |
+| 4.4.8 | iPhone 应用：每张卡片和每款游戏都能打开页面，iOS 27 设计、实时活动、小组件、Siri；Android 上有同样的页面 | ✅ |
+| 4.4.9 | iPhone 应用现名 *Idle Remote*，无需电脑的演示，已为 TestFlight 和 AltStore PAL 做好准备 | ✅ |
+| 4.5.0 | Python 程序的新窗口更流畅：主题、页面和列表立即响应，正在运行的游戏显示为绿色 | ✅ |
+| 4.5.1 | 最多 32 个喜欢的游戏的播放列表，一直运行到您停止，以及仅付费游戏模式 | ✅ |
+| 4.5.2 | 电脑灯光（RGB）：键盘、鼠标和风扇显示窗口的环绕灯光 | ✅ |
+| 4.5.3 | 游戏时间列表新增“全部”“未完成”“已完成”“已跳过”选项卡，始终实时更新 | ✅ |
 
 ## 社区
 
@@ -333,4 +340,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——仅英文许可证文本具有法律效力。
 
-打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+打包好的 Python 程序还包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此按 GPLv3 条款分发。本仓库中的源代码仍为 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

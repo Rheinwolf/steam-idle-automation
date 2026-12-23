@@ -9,6 +9,46 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Yeni – Oynatma listeleri ve yalnızca ücretli oyunlar
+- **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
+- **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
+- **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
+
+## [4.5.0] – 2026-12-23
+
+### İyileştirildi – Yeni pencere akıcı çalışıyor
+- Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir.
+
+## [4.4.9] – 2026-12-23
+
+### İyileştirildi – iPhone uygulaması: ad, demo ve AltStore
+- **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
+- **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
+- **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
+
+## [4.4.8] – 2026-12-23
+
+### İyileştirildi – Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması
+- **Her kart açılıyor:** Oynama süresi, başarımlar, Free Packages, kütüphane, toplam saat, tuzak teli ve Steam etkinliklerinin artık kendi sayfaları var. Her oyunun da: fiyat, bitirme süresi, ProtonDB ve başarımlar. Gizli olanlar siz dokunana kadar kapalı kalır. Android uygulamasında da aynı sayfalar var.
+- **iOS 27 için yeni görünüm:** Kapaklar hedefe kadar alttan renkle dolar, büyük sayılar neler olduğunu bir bakışta gösterir, kartlar ve düğmeler Liquid Glass'tır. iOS 17'den itibaren eski iPhone'lar buzlu cam alır.
+- **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
+- **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
+
+## [4.4.7] – 2026-12-23
+
+### İyileştirildi – Önce pencere, sonra gerisi
+- Python programı daha hızlı başlıyor: önce pencere, genel bakış ve çalışan oyunlar, gerisi sırayla.
+
+## [4.4.6] – 2026-12-23
+
+### Yeni – Telefonla Steam girişi
+- **Bilgisayara gitmek yerine tek dokunuş:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuş resmi Steam uygulamasını açar, orada onaylarsınız ve Free Packages kaldığı yerden devam eder.
+- **Parolanız Steam'de kalır:** Bu programdan asla geçmez. Bağlantı telefona yalnızca şifreli bağlantıyla gider, asla ntfy üzerinden veya günlüğe gitmez. Yalnızca az önce kendiniz dokunduysanız onaylayın.
+- **Kendini yeniler:** Bilgisayar onaylanan girişi AES-256 ile şifreli saklar ve tarayıcı olmadan yeniler. Bu kapatılabilir. Telefona bildirim, bekleme süresi ve Steam'in gösterdiği ad da ayarlanabilir.
+- **Dürüst olmak gerekirse:** Steam'den bağlantı alma gerçekten test edildi. Onaydan sonraki her şey şimdiye kadar yalnızca taklit bir Steam ile test edildi.
+
 ## [4.4.5] – 2026-12-23
 
 ### İyileştirildi – Daha az bellek

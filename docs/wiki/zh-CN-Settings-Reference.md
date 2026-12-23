@@ -33,6 +33,10 @@
 | `autostart_resume` | 开 | 重启后继续之前运行的模式 |
 | `autostart_minimized` | 开 | 随电脑启动时最小化 |
 | `autostart_delay` | 60 | 登录后继续前等待的秒数（0–900）；也会等待 Steam |
+| `start_order` | `staged` | `staged` = 先窗口和概览，其余逐个加载，`together` = 全部同时加载 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：概览显示后等待的秒数 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：两部分之间的秒数 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：超过此秒数后没有概览也继续 (10–600) |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
@@ -48,6 +52,17 @@
 | `stop_quit_server` | 开 | 同时结束后台的服务器模式 |
 | `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
+| `rgb_sync` (4.5.2) | 关 | Python: 让电脑灯光与应用同步。实验性功能：尚未用真实的 RGB 设备测试。无论是否能用，请通过 GitHub Issue 告诉我们。 |
+| `rgb_source` | `auto` | 连接方式: `auto` = 自动：OpenRGB，否则 Windows, `openrgb` = 仅 OpenRGB, `windows` = 仅 Windows 动态照明 |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 服务器地址 / OpenRGB 服务器端口 |
+| `rgb_effect` | `app` | 效果: `app` = 与窗口相同, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 颜色: `app` = 与窗口相同, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 灯光如何分布: `device` = 每个设备显示完整一圈, `chain` = 一道光穿过所有设备, `same` = 所有灯珠颜色相同 |
+| `rgb_when` | `always` | 电脑何时亮起: `always` = 始终, `window` = 仅当此窗口位于最前面时, `games` = 仅当有游戏运行时 |
+| `rgb_brightness` | 100 | 亮度（百分比）, 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 每圈秒数（0 = 与窗口相同） / 每秒画面数（推荐 30） |
+| `rgb_reverse` / `rgb_restore` | 关 / 开 | 反方向运行 / 之后恢复原来的灯光 |
+| `rgb_skip` | [] | 参与的设备: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：列表和整个窗口的缩放百分比、带名称的菜单 |
 | `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 4.4.1) |
@@ -132,6 +147,9 @@
 | `slot_share_total` | 32 | 两种模式合计的位置数（1–32） |
 | `slot_share_pick` | `most_left` | 由哪个游戏让出位置：`most_left` = 离目标最远的 / `least_left` = 离目标最近的 / `newest` = 最后启动的 / `longest_run` = 运行时间最长的 |
 | `slot_share_same_game` | 开 | 如果等待的游戏本身正在挂机，则使用它自己的位置 |
+| `playlist_active` | `""` | 运行内容 (4.5.1): `""` = 整个库 / `@paid` = 仅付费游戏 / `id` = 播放列表 |
+| `playlists` | `[]` | 播放列表: `name`, `games` (≤ 32), `goal` = `endless` (直到您停止) / `total` (直到每款游戏达到 X 小时) / `each` (每款游戏 X 小时后停止) / `app` (设置中的目标), `hours`, `parallel` (同时运行数（0 = 自动）), `order` = `list` (按此列表) / `app` (按库上方所选), `excluded` (也运行排除列表中的游戏) |
+| `playlist_paid` | `goal: app` | 仅付费游戏: `goal`, `hours`, `parallel`, `unsold` (也包括 Steam 已下架的游戏（价格未知）) |
 | `slot_share_resume` | `first` | 暂停的游戏如何继续：`first` = 最先，优先于其他游戏 / `queue` = 按正常顺序 |
 | `slot_share_batch` | 1 | 等待的游戏达到此数量时让出位置 |
 | `slot_share_wait_minutes` | 60 | ……或等待这么多分钟后（0 = 从不） |
@@ -323,6 +341,11 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
+| `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
+| `phone_login_notify` | 开 | 需要登录时通知手机 |
+| `phone_login_minutes` | 5 | 等待确认（分钟） (1–30) |
+| `phone_login_name` | – | Steam 中显示的本机名称（留空 = 自动） |
 | `morning_enabled` (4.3.9) | 开 | 早安报告: 发送报告 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 小时（0–23） / 分钟（0–59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 发送日期 |

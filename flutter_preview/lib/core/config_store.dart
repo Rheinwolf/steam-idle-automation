@@ -14,6 +14,7 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_login.dart' show phoneLoginOptions;
 import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
 import 'protondb.dart';
@@ -26,6 +27,7 @@ import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
 import 'morning_report.dart';
 import 'other_device.dart';
+import 'playlists.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
@@ -96,6 +98,7 @@ class AppConfig {
     this.nameFilter = '',
     this.excluded = const {},
     // Playtime
+    this.playlists = const PlaylistState(),
     this.hoursPerGame = 12.0,
     this.skipAboveHours = 100.0,
     this.maxParallel = 30,
@@ -177,6 +180,7 @@ class AppConfig {
     this.events,
     this.morning,
     this.push = const {},
+    this.phoneLogin = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -322,6 +326,9 @@ class AppConfig {
   final List<int> extraAppIds;
   final String nameFilter;
   final Set<int> excluded;
+
+  /// v4.5.1: playlists and "paid games only" (see playlists.dart; same keys as Python).
+  final PlaylistState playlists;
 
   final double hoursPerGame;
   final double skipAboveHours;
@@ -488,6 +495,9 @@ class AppConfig {
 
   /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
   final Map<String, dynamic> push;
+
+  /// v4.4.6: Steam sign-in with the phone (see phone_login.dart; same keys as Python).
+  final Map<String, Object> phoneLogin;
 
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
@@ -894,6 +904,7 @@ class ConfigStore {
             extraAppIds: extra,
             nameFilter: (raw['name_filter'] ?? '').toString(),
             excluded: excl,
+            playlists: PlaylistState.from(raw),
             hoursPerGame: _toDouble(raw['hours_per_game'], 12.0).clamp(0.0, 10000.0),
             skipAboveHours: _toDouble(raw['skip_above_hours'], 100.0).clamp(0.0, 100000.0),
             maxParallel: _toInt(raw['max_parallel'], 30).clamp(1, 32),
@@ -975,6 +986,7 @@ class ConfigStore {
             events: EvOptions.fromConfig(raw),
             morning: MrOptions.fromConfig(raw),
             push: pushOptions(raw),
+            phoneLogin: phoneLoginOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

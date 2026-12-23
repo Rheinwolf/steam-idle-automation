@@ -9,6 +9,46 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Nowość – Playlisty i tylko płatne gry
+- **Playlisty:** włóż do 32 ulubionych gier na listę z własną nazwą, naciśnij jeden przycisk, a będą działać, dopóki ich nie zatrzymasz. List może być dowolnie wiele; kliknięcie gry prawym przyciskiem dodaje ją do jednej z nich.
+- **Tylko płatne gry:** czas gry obejmuje wtedy tylko gry, które mają cenę, na Steam lub wpisaną przez ciebie. Darmowe gry, tytuły bez ceny i gry pożyczone od rodziny zostają na zewnątrz.
+- **Ty decydujesz:** zamiast działać do zatrzymania, lista może też dojść do określonej liczby godzin na grę. Kolejność, liczbę gier naraz i listę wykluczeń ustawiasz osobno dla każdej listy. Możesz przełączać także wtedy, gdy gry działają.
+
+## [4.5.0] – 2026-12-23
+
+### Ulepszono – Nowe okno działa płynnie
+- Płynne nowe okno programu Python: motywy, strony i listy reagują od razu, uruchomione gry są zielone.
+
+## [4.4.9] – 2026-12-23
+
+### Ulepszono – Aplikacja na iPhone'a: nazwa, demo i AltStore
+- **Nowa nazwa na iPhonie:** aplikacja nazywa się teraz *Idle Remote*. Nie jest oficjalnym produktem Valve. Program na PC i aplikacja na Androida zachowują nazwy, a sparowane komputery zostają.
+- **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
+- **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
+
+## [4.4.8] – 2026-12-23
+
+### Ulepszono – Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem
+- **Każda karta się otwiera:** Czas gry, osiągnięcia, Free Packages, biblioteka, łączne godziny, czujka i wydarzenia Steam mają teraz własne strony. Każda gra też, z ceną, czasem przejścia, ProtonDB i osiągnięciami. Tajne pozostają zakryte, dopóki ich nie dotkniesz. Aplikacja na Androida ma te same strony.
+- **Nowy wygląd dla iOS 27:** Okładki wypełniają się kolorem od dołu aż do celu, duże liczby od razu pokazują, co się dzieje, a karty i przyciski są z Liquid Glass. Starsze iPhone'y od iOS 17 dostają matowe szkło.
+- **Także poza aplikacją:** Aktywność na żywo na ekranie blokady i w Dynamic Island, widżety, przełączniki w centrum sterowania, Siri i Skróty oraz wibracje. Wszystko można wyłączyć lub dostosować w ustawieniach.
+- **Uczciwie mówiąc:** Po instalacji przez Sideloadly widżety prawdopodobnie pokażą tylko wskazówkę zamiast liczb, bo niepodpisanemu plikowi brakuje zgody Apple na wspólny folder. Dodatki działały dotąd tylko w symulatorze Apple, nie na prawdziwym iPhonie.
+
+## [4.4.7] – 2026-12-23
+
+### Ulepszono – Najpierw okno, potem reszta
+- Szybszy start programu w Pythonie: najpierw okno, przegląd i uruchomione gry, reszta po kolei.
+
+## [4.4.6] – 2026-12-23
+
+### Nowość – Logowanie do Steam przez telefon
+- **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
+- **Hasło zostaje w Steam:** Nigdy nie przechodzi przez ten program. Link trafia na telefon tylko szyfrowanym połączeniem, nigdy przez ntfy ani do dziennika. Potwierdzaj tylko wtedy, gdy przed chwilą sam dotknąłeś przycisku.
+- **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
+- **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
+
 ## [4.4.5] – 2026-12-23
 
 ### Ulepszone – Mniej pamięci

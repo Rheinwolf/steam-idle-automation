@@ -331,7 +331,14 @@ steam-idle serve playtime
 | 4.4.3 | Steam sign-in renews itself in time; if it does run out, only Free Packages waits | ✅ |
 | 4.4.4 | Rank hunter in the classic window too, one total playtime everywhere, the Steam limit explained in your language | ✅ |
 | 4.4.5 | Much less memory: the Steam catalog lies in RAM only once, or only its active part if you like | ✅ |
-| 4.5.4 | Playtime list with the tabs All, Open, Done and Skipped, always live | ✅ |
+| 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
+| 4.4.7 | Quicker start of the Python program: window, overview and running games first, the rest one by one | ✅ |
+| 4.4.8 | iPhone app: every card and every game opens a page, iOS 27 design, Live Activity, widgets, Siri; same pages on Android | ✅ |
+| 4.4.9 | iPhone app is now called *Idle Remote*, demo without a PC, prepared for TestFlight and AltStore PAL | ✅ |
+| 4.5.0 | Smooth new window of the Python program: designs, pages and lists react at once, running games are green | ✅ |
+| 4.5.1 | Playlists of up to 32 favourite games that run until you stop them, and a mode for paid games only | ✅ |
+| 4.5.2 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
+| 4.5.3 | Playtime list with the tabs All, Open, Done and Skipped, always live | ✅ |
 
 ## For developers
 
@@ -359,4 +366,4 @@ This project is meant for use with **your own** Steam account only. Idling playt
 
 [MIT](LICENSE) – translations of this README are provided for convenience; the English version is authoritative.
 
-The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -33,6 +33,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
+| `start_order` | `staged` | `staged` = eerst venster en overzicht, de rest één voor één, `together` = alles tegelijk (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: seconden wachten zodra het overzicht er is (0–120) |
+| `start_pause_seconds` | `2` | `staged`: seconden tussen twee onderdelen (0–60) |
+| `start_limit_seconds` | `90` | `staged`: na zoveel seconden ook zonder overzicht doorgaan (10–600) |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
@@ -48,6 +52,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stop_quit_server` | aan | Ook een servermodus op de achtergrond afsluiten |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
+| `rgb_sync` (4.5.2) | uit | Python: Pc-verlichting met de app synchroniseren. Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue. |
+| `rgb_source` | `auto` | Verbinding: `auto` = Automatisch: OpenRGB, anders Windows, `openrgb` = Alleen OpenRGB, `windows` = Alleen dynamische verlichting van Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Adres van de OpenRGB-server / Poort van de OpenRGB-server |
+| `rgb_effect` | `app` | Effect: `app` = Zoals in het venster, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Kleuren: `app` = Zoals in het venster, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Hoe het licht verdeeld wordt: `device` = Elk apparaat toont een hele ronde, `chain` = Eén licht loopt door alle apparaten, `same` = Alle lampjes in dezelfde kleur |
+| `rgb_when` | `always` | Wanneer de pc oplicht: `always` = Altijd, `window` = Alleen zolang dit venster vooraan staat, `games` = Alleen zolang er games draaien |
+| `rgb_brightness` | 100 | Helderheid (procent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconden per ronde (0 = zoals in het venster) / Beelden per seconde (30 aanbevolen) |
+| `rgb_reverse` / `rgb_restore` | uit / aan | Andersom lopen / Daarna de oude verlichting terugzetten |
+| `rgb_skip` | [] | Apparaten die meedoen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom van de lijsten en van het hele venster in procent, menu met namen |
 | `review_top` | 8 | Jaaroverzicht: Spellen op de takenlijst (3–12) (Python, 4.4.1) |
@@ -132,6 +147,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `slot_share_total` | 32 | Plekken voor beide modi samen (1–32) |
 | `slot_share_pick` | `most_left` | Welk spel plaatsmaakt: `most_left` = Het verst van zijn doel / `least_left` = Het dichtst bij zijn doel / `newest` = Laatst gestart / `longest_run` = Draait het langst |
 | `slot_share_same_game` | aan | Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek |
+| `playlist_active` | `""` | Wat draait (4.5.1): `""` = Hele bibliotheek / `@paid` = Alleen betaalde games / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (tot je stopt) / `total` (tot elke game X u heeft) / `each` (X u per game, dan stoppen) / `app` (doel uit de instellingen), `hours`, `parallel` (Games tegelijk (0 = automatisch)), `order` = `list` (zoals in deze lijst) / `app` (zoals boven de bibliotheek gekozen), `excluded` (Ook games van de uitsluitingslijst draaien) |
+| `playlist_paid` | `goal: app` | Alleen betaalde games: `goal`, `hours`, `parallel`, `unsold` (Ook games die Steam niet meer verkoopt (prijs onbekend)) |
 | `slot_share_resume` | `first` | Gepauzeerde spellen gaan verder: `first` = als eerste, vóór alle andere / `queue` = in de normale volgorde |
 | `slot_share_batch` | 1 | Plaatsmaken zodra zoveel spellen wachten |
 | `slot_share_wait_minutes` | 60 | … of na zoveel minuten wachten (0 = nooit) |
@@ -323,6 +341,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `phone_login` (4.4.6) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
+| `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
+| `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |
+| `phone_login_minutes` | 5 | Op de bevestiging wachten (minuten) (1–30) |
+| `phone_login_name` | – | Naam die Steam voor deze pc toont (leeg = automatisch) |
 | `morning_enabled` (4.3.9) | aan | Goedemorgenrapport: Rapport versturen |
 | `morning_hour` / `morning_minute` | 8 / 0 | Uur (0–23) / Minuut (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | Op deze dagen |

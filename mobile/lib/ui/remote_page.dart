@@ -8,8 +8,10 @@ import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import '../version.dart';
+import 'detail_page.dart';
 import 'push_section.dart';
 import 'settings_page.dart';
+import 'steam_login_section.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -201,7 +203,7 @@ class _Overview extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: s.refresh,
       child: ListView(padding: const EdgeInsets.all(14), children: [
-        Section(title: t('sec_playtime'), running: pt.running, standby: pt.standby, children: [
+        Section(title: t('sec_playtime'), onTap: () => openDetail(context, s, Detail.playtime), running: pt.running, standby: pt.standby, children: [
           Kpis([
             (t('k_active'), '${pt.active} / ${pt.slots}'),
             (t('k_open'), '${pt.open}'),
@@ -213,7 +215,7 @@ class _Overview extends StatelessWidget {
               onStart: () => s.action('playtime_start'), onStop: () => s.action('playtime_stop')),
         ]),
         const SizedBox(height: 12),
-        Section(title: t('sec_achievements'), running: ach.running, standby: ach.standby, children: [
+        Section(title: t('sec_achievements'), onTap: () => openDetail(context, s, Detail.achievements), running: ach.running, standby: ach.standby, children: [
           Kpis([
             (t('k_active'), '${ach.active} / ${ach.slots}'),
             (t('k_open'), '${ach.openGames}'),
@@ -225,17 +227,19 @@ class _Overview extends StatelessWidget {
               onStart: () => _askAchievements(context), onStop: () => s.action('achievements_stop')),
         ]),
         const SizedBox(height: 12),
-        Section(title: t('sec_free'), running: fr.running, standby: fr.pauseReason.isNotEmpty, children: [
+        Section(title: t('sec_free'), onTap: () => openDetail(context, s, Detail.free), running: fr.running, standby: fr.pauseReason.isNotEmpty, children: [
           Kpis([(t('k_waiting'), '${fr.waiting}'), (t('k_claimed'), '${fr.claimed}'), (t('k_session'), '${fr.claimedSession}')]),
           if (fr.pauseReason.isNotEmpty)
             Note(fr.pauseReason + (fr.pauseUntil != null ? ' · ${t('free_pause_until', [time(fr.pauseUntil!)])}' : ''), color: Sia.warn),
           if (!fr.available) Note(t('free_no_session'), color: Sia.warn),
+          SteamLoginSection(key: ValueKey(s.openId), s: s),
           StartStop(running: fr.running, canStart: can('free_start') && fr.available, canStop: can('free_stop'),
               onStart: () => s.action('free_start'), onStop: () => s.action('free_stop')),
         ]),
         const SizedBox(height: 12),
         Section(
           title: t('sec_library'),
+          onTap: () => openDetail(context, s, Detail.library),
           tag: lib.loading ? t('lib_loading') : t('lib_titles', [lib.total]),
           children: [
             Note(t('lib_source', [lib.source.isNotEmpty ? lib.source : '–'])),
@@ -243,6 +247,20 @@ class _Overview extends StatelessWidget {
               FilledButton.tonal(onPressed: lib.loading ? null : () => s.action('library_reload'), child: Text(t('reload_library'))),
           ],
         ),
+        if (s.ping?.canDetails ?? false) ...[
+          const SizedBox(height: 12),
+          Section(title: t('d_hours'), tag: '', onTap: () => openDetail(context, s, Detail.rank), children: const []),
+        ],
+        if (st.tripwire != null && st.tripwire!['state'] != 'off') ...[
+          const SizedBox(height: 12),
+          Section(title: t('d_tripwire'), tag: '', onTap: () => openDetail(context, s, Detail.tripwire), children: [
+            Note(tripwireText(st.tripwire!), color: st.tripwire!['state'] == 'bad' ? Sia.bad : Sia.muted),
+          ]),
+        ],
+        if (st.events != null && st.events!['mode'] != 'off') ...[
+          const SizedBox(height: 12),
+          Section(title: t('d_events'), tag: '', onTap: () => openDetail(context, s, Detail.events), children: [Note(eventsText(st.events!))]),
+        ],
         const SizedBox(height: 16),
         Text('${t('active_title')} (${st.active.length})', key: ValueKey(locale), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -250,8 +268,7 @@ class _Overview extends StatelessWidget {
         for (final g in st.active)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: GameRow(g,
-                onTap: can('game_toggle') && g.mode != 'achievements' ? () => s.action('game_toggle', {'appid': g.appid}) : null),
+            child: GameRow(g, onTap: () => openGame(context, s, g)),
           ),
       ]),
     );
@@ -292,7 +309,6 @@ class _ListsState extends State<_Lists> {
   Widget build(BuildContext context) {
     final s = widget.s;
     final ls = s.lists;
-    final canToggle = s.ping?.can('game_toggle') ?? true;
     final advanced = isAdvancedQuery(ls.query);
     // Same search rules as the tables on the PC (shared code: column_filter.dart).
     final items = advanced ? ls.items.where((g) => cellMatches(ls.query, '${g.name} ${g.appid} ${gameLine(g)}')).toList() : ls.items;
@@ -360,8 +376,7 @@ class _ListsState extends State<_Lists> {
               final g = items[i];
               return Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: GameRow(g,
-                    onTap: canToggle && ls.list == GameList.playtime ? () => s.action('game_toggle', {'appid': g.appid}) : null),
+                child: GameRow(g, onTap: () => openGame(context, s, g)),
               );
             },
           ),

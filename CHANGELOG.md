@@ -9,6 +9,46 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.1] – 2026-12-23
+
+### Added – Playlists and paid games only
+- **Playlists:** put up to 32 favourite games into a named list, press one button, and they run until you stop them. As many lists as you like; a right-click on a game adds it to one.
+- **Paid games only:** Playtime then takes only games that have a price, on Steam or entered by you. Free games, titles without a price and games borrowed from the family stay out.
+- **Your choice:** instead of running until you stop them, a list can also go up to a number of hours per game. Order, games at the same time and the exclude list can be set for each list. You can switch while games are running.
+
+## [4.5.0] – 2026-12-23
+
+### Improved – The new window runs smoothly
+- Smooth new window of the Python program: designs, pages and lists react at once, running games are green.
+
+## [4.4.9] – 2026-12-23
+
+### Improved – iPhone app: name, demo and AltStore
+- **New name on the iPhone:** the app is now called *Idle Remote*. It is not an official product of Valve. PC program and Android app keep their names, and your paired PCs stay.
+- **Try it without a PC:** *Try the demo* on the start screen or under *About* opens every page with an invented PC and invented games. A banner says so, nothing goes to Steam, and one second counts as one minute.
+- **TestFlight and AltStore PAL are prepared, but not open yet.** They need a paid Apple account and Apple's check of each version. Until then install with Sideloadly as before. AltStore PAL is available in the EU, Japan and Brazil only.
+
+## [4.4.8] – 2026-12-23
+
+### Improved – iPhone app with every detail and a new design
+- **Every card opens:** playtime, achievements, Free Packages, library, total hours, tripwire and Steam events each have a page of their own now. So does every game, with price, playthrough time, ProtonDB and its achievements. Secret ones stay covered until you tap them. The Android app has the same pages.
+- **New look for iOS 27:** covers fill with colour from the bottom until the goal is reached, big figures say at a glance what is going on, and cards and buttons are Liquid Glass. Older iPhones from iOS 17 get frosted glass.
+- **Outside the app too:** Live Activity on the Lock Screen and in the Dynamic Island, widgets, switches in Control Center, Siri and Shortcuts, and vibration. Everything can be switched off or adjusted in the settings.
+- **Honest note:** installed with Sideloadly, the widgets will probably show only a hint instead of numbers, because the unsigned file lacks Apple's permission for a shared folder. So far the extras have only run in Apple's simulator, not on a real iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Improved – Window first, everything else after
+- Quicker start of the Python program: window, overview and running games first, the rest one by one.
+
+## [4.4.6] – 2026-12-23
+
+### Added – Steam sign-in with the phone
+- **One tap instead of a walk to the PC:** when Steam's sign-in has run out, the phone app shows which PC is asking. One tap opens the official Steam app, you approve there, and Free Packages goes on where it stopped.
+- **Your password stays with Steam:** it never passes through this program. The link travels only over the encrypted connection to your phone, never through ntfy and never into the log. Only approve when you have just tapped yourself.
+- **Renews itself:** the PC keeps the approved sign-in encrypted with AES-256 and renews it without a browser. You can switch that off, and also set the message to the phone, the waiting time and the name Steam shows.
+- **Honest note:** asking Steam for the link was tested for real. Everything after the approval has so far only been tested with a simulated Steam.
+
 ## [4.4.5] – 2026-12-23
 
 ### Improved – Less memory

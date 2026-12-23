@@ -33,6 +33,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
 | `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
+| `start_order` | `staged` | `staged` = window and overview first, the rest one by one, `together` = everything at once (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
+| `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
+| `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
@@ -48,6 +52,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stop_quit_server` | on | Also end a server mode running in the background |
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
+| `rgb_sync` (4.5.2) | off | Python: Sync the PC lighting with the app. Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue. |
+| `rgb_source` | `auto` | Connection: `auto` = Automatic: OpenRGB, otherwise Windows, `openrgb` = Only OpenRGB, `windows` = Only Windows Dynamic Lighting |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Address of the OpenRGB server / Port of the OpenRGB server |
+| `rgb_effect` | `app` | Effect: `app` = Like in the window, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colours: `app` = Like in the window, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | How the light is spread: `device` = Every device shows a full lap, `chain` = One light runs through all devices, `same` = All lamps in the same colour |
+| `rgb_when` | `always` | When the PC lights up: `always` = Always, `window` = Only while this window is in front, `games` = Only while games are running |
+| `rgb_brightness` | 100 | Brightness (percent), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Seconds per lap (0 = like in the window) / Pictures per second (30 recommended) |
+| `rgb_reverse` / `rgb_restore` | off / on | Run the other way round / Put the old lighting back afterwards |
+| `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
@@ -132,6 +147,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `slot_share_total` | 32 | Places for both modes together (1–32) |
 | `slot_share_pick` | `most_left` | Which game makes room: `most_left` = Furthest from its target / `least_left` = Closest to its target / `newest` = Started last / `longest_run` = Running the longest |
 | `slot_share_same_game` | on | If the waiting game is idling itself, it uses its own place |
+| `playlist_active` | `""` | What runs (4.5.1): `""` = Whole library / `@paid` = Paid games only / `id` = Playlists |
+| `playlists` | `[]` | Playlists: `name`, `games` (≤ 32), `goal` = `endless` (until you stop it) / `total` (until every game has X h) / `each` (X h per game, then stop) / `app` (target from the settings), `hours`, `parallel` (Games at the same time (0 = automatic)), `order` = `list` (as in this list) / `app` (as chosen above the library), `excluded` (Also run games from the exclusion list) |
+| `playlist_paid` | `goal: app` | Paid games only: `goal`, `hours`, `parallel`, `unsold` (Also games Steam no longer sells (price unknown)) |
 | `slot_share_resume` | `first` | Paused games continue: `first` = first, before all others / `queue` = in the normal order |
 | `slot_share_batch` | 1 | Make room once this many games wait |
 | `slot_share_wait_minutes` | 60 | … or after this many minutes of waiting (0 = never) |
@@ -323,6 +341,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
+| `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
+| `phone_login_notify` | on | Tell the phone when a sign-in is needed |
+| `phone_login_minutes` | 5 | Wait for the approval (minutes) (1–30) |
+| `phone_login_name` | – | Name Steam shows for this PC (empty = automatic) |
 | `morning_enabled` (4.3.9) | on | Good-morning report: Send the report |
 | `morning_hour` / `morning_minute` | 8 / 0 | Hour (0–23) / Minute (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | On these days |

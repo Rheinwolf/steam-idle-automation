@@ -33,6 +33,10 @@
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
+| `start_order` | `staged` | `staged` = 창과 개요 먼저, 나머지는 하나씩, `together` = 모두 한꺼번에 (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
+| `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
+| `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
@@ -48,6 +52,17 @@
 | `stop_quit_server` | 켬 | 백그라운드 서버 모드도 종료 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
+| `rgb_sync` (4.5.2) | 꺼짐 | Python: PC 조명을 앱과 동기화. 실험 기능: 아직 실제 RGB 기기로 테스트하지 않았습니다. 작동하든 안 하든 GitHub 이슈로 알려 주세요. |
+| `rgb_source` | `auto` | 연결: `auto` = 자동: OpenRGB, 없으면 Windows, `openrgb` = OpenRGB만, `windows` = Windows 동적 조명만 |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB 서버 주소 / OpenRGB 서버 포트 |
+| `rgb_effect` | `app` | 효과: `app` = 창과 같게, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 색상: `app` = 창과 같게, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 빛이 퍼지는 방식: `device` = 기기마다 한 바퀴 전체 표시, `chain` = 빛 하나가 모든 기기를 지나감, `same` = 모든 램프를 같은 색으로 |
+| `rgb_when` | `always` | PC가 빛나는 때: `always` = 항상, `window` = 이 창이 맨 앞에 있을 때만, `games` = 게임이 실행 중일 때만 |
+| `rgb_brightness` | 100 | 밝기(퍼센트), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 한 바퀴 시간(초, 0 = 창과 같게) / 초당 화면 수(30 권장) |
+| `rgb_reverse` / `rgb_restore` | 꺼짐 / 켜짐 | 반대 방향으로 돌기 / 끝나면 이전 조명으로 되돌리기 |
+| `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
@@ -132,6 +147,9 @@
 | `slot_share_total` | 32 | 두 모드를 합친 자리 수 (1–32) |
 | `slot_share_pick` | `most_left` | 자리를 내주는 게임: `most_left` = 목표에서 가장 먼 게임 / `least_left` = 목표에 가장 가까운 게임 / `newest` = 가장 나중에 시작한 게임 / `longest_run` = 가장 오래 실행 중인 게임 |
 | `slot_share_same_game` | 켜짐 | 기다리는 게임이 이미 실행 중이면 자기 자리를 사용 |
+| `playlist_active` | `""` | 실행 대상 (4.5.1): `""` = 전체 라이브러리 / `@paid` = 유료 게임만 / `id` = 플레이리스트 |
+| `playlists` | `[]` | 플레이리스트: `name`, `games` (≤ 32), `goal` = `endless` (중지할 때까지) / `total` (각 게임이 X시간이 될 때까지) / `each` (게임당 X시간 후 중지) / `app` (설정의 목표), `hours`, `parallel` (동시 실행 수(0 = 자동)), `order` = `list` (이 목록 순서대로) / `app` (라이브러리 위에서 고른 순서), `excluded` (제외 목록의 게임도 실행) |
+| `playlist_paid` | `goal: app` | 유료 게임만: `goal`, `hours`, `parallel`, `unsold` (Steam에서 더 이상 팔지 않는 게임도 포함(가격 알 수 없음)) |
 | `slot_share_resume` | `first` | 일시 정지된 게임 재개: `first` = 가장 먼저, 다른 게임보다 앞서 / `queue` = 일반 순서대로 |
 | `slot_share_batch` | 1 | 이 수만큼 게임이 기다리면 자리 내주기 |
 | `slot_share_wait_minutes` | 60 | … 또는 이만큼 기다린 뒤(분, 0 = 안 함) |
@@ -323,6 +341,11 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `phone_login` (4.4.6) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
+| `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
+| `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |
+| `phone_login_minutes` | 5 | 승인 대기 시간(분) (1–30) |
+| `phone_login_name` | – | Steam에 표시되는 이 PC의 이름(비우면 자동) |
 | `morning_enabled` (4.3.9) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |
 | `morning_hour` / `morning_minute` | 8 / 0 | 시 (0–23) / 분 (0–59) |
 | `morning_days` | [0,1,2,3,4,5,6] | 보낼 요일 |

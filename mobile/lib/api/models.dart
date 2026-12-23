@@ -101,6 +101,9 @@ class Ping {
   /// v4.3.1: the PC can send push messages through ntfy (an old PC cannot).
   bool get canPush => capabilities.contains('push');
 
+  /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
+  bool get canDetails => capabilities.contains('details');
+
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(
         app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']), tls: _b(j['tls'], false),
         capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),
@@ -117,6 +120,22 @@ class PushInfo {
         enabled: _b(j['enabled'], false), topic: _s(j['topic']), server: _s(j['server']),
         subscribe: _s(j['subscribe']), state: _s(j['state']), error: _s(j['error']),
       );
+}
+
+/// Answer of `GET /api/v1/steam_login` (v4.4.6). [url] is empty until Steam has answered and when the line is not encrypted.
+class LoginInfo {
+  const LoginInfo({this.login = '', this.state = 'idle', this.url = '', this.device = '', this.text = ''});
+  final String login, state, url, device, text;
+
+  bool get busy => !const ['idle', 'done', 'failed'].contains(state);
+
+  factory LoginInfo.fromJson(Map<String, dynamic> j) {
+    final url = _s(j['url']);
+    return LoginInfo(
+      login: _s(j['login']), state: _s(j['state'], 'idle'), device: _s(j['device']), text: _s(j['text']),
+      url: RegExp(r'^https://s\.team/q/\d{1,4}/\d{1,20}$').hasMatch(url) ? url : '', // only ever Steam's own sign-in
+    );
+  }
 }
 
 class Library {
@@ -151,11 +170,14 @@ class Achievements {
 class Free {
   const Free({
     this.running = false, this.available = true, this.waiting = 0, this.claimed = 0, this.skipped = 0,
-    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil,
+    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil, this.login = '',
   });
   final bool running, available;
   final int waiting, claimed, skipped, total, claimedSession;
   final String pauseReason;
+
+  /// v4.4.6: '' (older PC), off, ok, none, needed or running.
+  final String login;
   final int? pauseUntil;
 }
 
@@ -185,8 +207,13 @@ class Status {
   const Status({
     this.app = '', this.version = '', this.host = '', this.time = 0, this.library = const Library(),
     this.playtime = const Playtime(), this.achievements = const Achievements(), this.free = const Free(),
-    this.active = const [],
+    this.active = const [], this.playPaused = '', this.achPaused = '', this.tripwire, this.events,
   });
+  /// Why a running mode waits: own_play, other_device, schedule, steam or ''.
+  final String playPaused, achPaused;
+
+  /// `null` when the PC does not send them (old version or server mode).
+  final Map<String, dynamic>? tripwire, events;
   final String app, version, host;
   final int time;
   final Library library;
@@ -213,10 +240,13 @@ class Status {
       free: Free(
         running: _b(fr['running']), available: _b(fr['available'], true), waiting: _i(fr['waiting']),
         claimed: _i(fr['claimed']), skipped: _i(fr['skipped']), total: _i(fr['total']),
-        claimedSession: _i(fr['claimed_session']), pauseReason: _s(fr['pause_reason']),
+        claimedSession: _i(fr['claimed_session']), login: _s(fr['login']), pauseReason: _s(fr['pause_reason']),
         pauseUntil: fr['pause_until'] is num ? (fr['pause_until'] as num).toInt() : null,
       ),
       active: _ml(j['active']).map(Game.fromJson).toList(),
+      playPaused: _s(pt['paused']), achPaused: _s(ach['paused']),
+      tripwire: j['tripwire'] is Map ? _m(j['tripwire']) : null,
+      events: j['steam_events'] is Map ? _m(j['steam_events']) : null,
     );
   }
 }

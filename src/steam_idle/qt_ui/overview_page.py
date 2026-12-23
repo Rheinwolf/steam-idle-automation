@@ -18,12 +18,12 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel)
 
-from .. import beat_times, config as cfg, family, game_cheats, slot_share
+from .. import beat_times, config as cfg, family, game_cheats, licence, playlists, slot_share
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import gpu_guard, scrolling
+from . import gpu_guard, playlists_dialog, scrolling
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
@@ -117,6 +117,14 @@ class OverviewPage(QWidget):
         for mode, btn in self.run_buttons.items():
             btn.clicked.connect(lambda _c=False, m=mode: self.toggle_run(m))
             run.addWidget(btn)
+        self.what = ComboBox(self)               # v4.5.1: whole library, paid games or a playlist
+        self.what.setMinimumWidth(220)
+        self.what.currentIndexChanged.connect(self._what_changed)
+        self.what_pair = self._pair(CaptionLabel(plain(t("pl_what")), self), self.what)
+        run.addWidget(self.what_pair)
+        self.lists_btn = PushButton(FIF.MUSIC, plain(t("pl_manage")), self)
+        self.lists_btn.clicked.connect(lambda: playlists_dialog.open_playlists(win))
+        run.addWidget(self.lists_btn)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
         self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
@@ -547,17 +555,14 @@ class OverviewPage(QWidget):
         """Order list and number of games at once belong to the shown mode."""
         s, t = self.win.settings, self.win.t
         key, prefix, orders, random_order = ORDERS[self.mode]
-        for w in (self.order, self.slots):
-            w.blockSignals(True)
+        self.order.blockSignals(True)
         if self._mode_of_boxes != self.mode:
             self._mode_of_boxes = self.mode
             self.order.clear()
             self.order.addItems([t(prefix + o) for o in orders])
         value = getattr(s, key)
         self.order.setCurrentIndex(orders.index(value) if value in orders else 0)
-        self.slots.setValue(getattr(s, self._slots_key()))
-        for w in (self.order, self.slots):
-            w.blockSignals(False)
+        self.order.blockSignals(False)
         self.slots_label.setText(t("achievements_max_parallel") + ":")
         self.shuffle_btn.setVisible(value == random_order)
         for tab in ACH_TABS:
@@ -566,7 +571,36 @@ class OverviewPage(QWidget):
         self.tabs.setCurrentItem(self.model.tab)
         self.fast_btn.setVisible(self.mode == ACHIEVEMENTS)
         self.test_btn.setVisible(self.mode == PLAYTIME)
+        self.what_pair.setVisible(self.mode == PLAYTIME)
+        self.lists_btn.setVisible(self.mode == PLAYTIME)
+        self.sync_playlists()               # and the number of games at once
         self.retry_btn.setVisible(False)
+
+    def sync_playlists(self) -> None:
+        """The box shows the lists as they are now."""
+        s = self.win.settings
+        self.what.blockSignals(True)
+        self.what.clear()
+        for ident, text in playlists.choices(self.win.t, s):
+            self.what.addItem(plain(text), userData=ident)
+        self.what.setCurrentIndex(max(0, self.what.findData(s.playlist_active)))
+        self.what.blockSignals(False)
+        self._show_slots()
+
+    def _show_slots(self) -> None:
+        """A playlist brings its own number of games at once; then the box only shows it."""
+        s, value, own = self.win.settings, getattr(self.win.settings, self._slots_key()), False
+        chosen = playlists.active(s) if self.mode == PLAYTIME else None
+        if chosen is not None and (chosen["id"] != playlists.PAID or chosen["parallel"] > 0):
+            value, own = slot_share.playtime_slots(playlists.view(s)), True
+        self.slots.blockSignals(True)
+        self.slots.setValue(value)
+        self.slots.setEnabled(not own)
+        self.slots.blockSignals(False)
+
+    def _what_changed(self, _i: int) -> None:
+        playlists_dialog.choose(self.win, self.what.currentData() or "")
+        self.refresh()
 
     def _order_changed(self, i: int) -> None:
         key, _prefix, orders, _random = ORDERS[self.mode]
@@ -617,6 +651,12 @@ class OverviewPage(QWidget):
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
 
+        missing = licence.tip(t, row.appid)
+        if missing:
+            why = Action(FIF.INFO, mnemonic_safe(plain(missing)), menu)
+            why.setEnabled(False)
+            menu.addAction(why)
+            menu.addSeparator()
         if self.mode == ACHIEVEMENTS:
             add(FIF.CERTIFICATE, "lib_ctx_start_ach", lambda: self._start_single_achievements(row))
             if row.state in ("done", "checked"):
@@ -629,6 +669,7 @@ class OverviewPage(QWidget):
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
                 add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
                 add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
+                menu.addMenu(playlists_dialog.menu(self.win, menu, row.appid))
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.CERTIFICATE, "lib_ctx_ach_view", lambda: self.win.open_achievements(row.appid, row.name))
@@ -639,8 +680,12 @@ class OverviewPage(QWidget):
                 menu.addAction(Action(FIF.GAME, mnemonic_safe(plain(game_cheats.menu_label(t.language))), menu,
                                       triggered=lambda *_a: self.win.open_cheats(row.appid)))
             add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
-        add(FIF.COPY, "lib_ctx_copy_appid", lambda: QApplication.clipboard().setText(str(row.appid)), appid=row.appid)
+        add(FIF.COPY, "lib_ctx_copy_appid", lambda: self._copy(str(row.appid)), appid=row.appid)
         return menu
+
+    def _copy(self, appid: str) -> None:
+        QApplication.clipboard().setText(appid)
+        tell(self.win, self.win.t("free_copied_id", id_label=f"App {appid}"))
 
     def ask_own_time(self, row: Row) -> None:
         t, path = self.win.t, cfg.DATA_DIR / beat_times.OWN_FILE_NAME

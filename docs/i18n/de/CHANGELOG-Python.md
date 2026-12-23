@@ -4,12 +4,63 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.5.4] – 2026-12-23
+## [4.5.3] – 2026-12-23
 
 ### Neu – Spielzeit-Liste filtern
 - **Reiter über der Spielzeit-Liste:** *Alle*, *Offen*, *Fertig* und *Übersprungen*, jeweils mit der Zahl der Spiele, genau wie bei Achievements und Free Packages. Im klassischen und im neuen Fenster.
 - **Immer live:** Ein Spiel, das sein Ziel erreicht, wandert von selbst von *Offen* nach *Fertig*. Die gewählte Reihenfolge bleibt, und Spielzeit und Achievements merken sich jeweils ihren eigenen Reiter.
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Neu – PC-Beleuchtung in den Farben des Fensters
+- **Tastatur, Maus, Lüfter und Arbeitsspeicher machen mit:** Sie zeigen dieselben wandernden Farben wie der farbige Umlauf des Fensters, im selben Takt. Ein langsamer Komet gleitet von Lampe zu Lampe, statt zu springen.
+- **Zwei Wege, nichts zu installieren:** über OpenRGB, wenn du es schon nutzt (dort den „SDK Server“ einschalten), sonst über Windows Dynamic Lighting, das nur wirkt, solange das Fenster vorne ist.
+- **Die alte Beleuchtung kommt zurück:** beim Ausschalten, beim Beenden und nach einem Absturz beim nächsten Start. Die Farben werden nie in den Speicher der Geräte geschrieben.
+- **Ab Werk aus, mit vielen Optionen:** Effekt, Farben, Richtung, Tempo, Helligkeit, ein Licht durch alle Geräte oder eine ganze Runde auf jedem, nur solange Spiele laufen, und ein Haken für jedes Gerät. In beiden Fenstern.
+- Experimentell: noch nicht mit echten RGB-Geräten getestet. Ob es bei dir klappt oder nicht, schreib uns bitte ein GitHub-Issue.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Verbessert – Das neue Fenster läuft flüssig
+- **Designs und Seiten:** Ein neues Design friert das Fenster nicht mehr ein. Was du siehst, ändert sich sofort, der Rest folgt. Seiten und Menüs öffnen ohne langsame Animation, und große Gruppen von Einstellungen bauen sich nach und nach auf.
+- **Umlauf-Licht:** Ein langsamer Komet gleitet jetzt gleichmäßig, statt zu ruckeln.
+- **Listen:** Alle laufenden Spiele sind grün. Ein Klick ins Leere hebt die Markierung auf, und sie bleibt auf ihrem Spiel, wenn die Liste kürzer oder länger wird. Enter öffnet das markierte Spiel, das Spielmenü nennt eine fehlende Lizenz, und das Kopieren einer AppID wird bestätigt.
+- **Tests:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Verbessert – Erst das Fenster, dann der Rest
+- **Das Fenster hängt nach dem Start nicht mehr:** Die unsichtbare Einstellungsseite wurde bei jedem Start komplett aufgebaut und blockierte das Fenster, solange die Bibliothek gelesen wurde. Das passiert jetzt erst, wenn du die Seite öffnest. Im Test mit einer 8-Sekunden-Bibliothek sank der längste Hänger von 8 Sekunden auf eine halbe (Linux).
+- **Schön der Reihe nach:** Laufende Spiele und die Übersicht kommen zuerst. Steam-Anmeldung, Steam-Katalog und Profil-Prüfung folgen einzeln danach. Die Bibliothek wartet auch nicht mehr bis zu 20 Sekunden auf den unsichtbaren Browser, der die Anmeldung erneuert. Unter „Allgemein“ (neues Fenster) oder „Extras“ (klassisches Fenster) kannst du *Alles auf einmal* wählen und die Pausen einstellen.
+- **Behoben – Ein Start kurz vor einem Update ging verloren:** Wer auf Start drückte, während die Bibliothek noch gelesen wurde und das Programm für ein Update neu startete, stand danach ohne Lauf da. Jetzt startet ihn die neue Version. Nach einem Update wird die Bibliothek außerdem nur noch einmal statt zweimal gelesen.
+- **Behoben – das geschlossene Fenster endet jetzt wirklich:** Auf einem PC blieb das Programm des klassischen Fensters nach dem Schließen unsichtbar zurück und hielt stundenlang 2 GB reserviert. Es endet jetzt direkt nach dem Speichern, so wie das neue Fenster.
+- **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
 ## [4.4.5] – 2026-12-23
 

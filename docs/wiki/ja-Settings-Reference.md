@@ -33,6 +33,10 @@
 | `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
 | `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |
 | `autostart_delay` | 60 | サインイン後、再開までの待ち時間（秒、0–900）。Steam の起動も待つ |
+| `start_order` | `staged` | `staged` = まずウィンドウと概要、残りは一つずつ、`together` = すべて同時に (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`：概要の表示後に待つ秒数 (0–120) |
+| `start_pause_seconds` | `2` | `staged`：次の処理までの間隔、秒 (0–60) |
+| `start_limit_seconds` | `90` | `staged`：この秒数が過ぎたら概要なしで続行 (10–600) |
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
@@ -48,6 +52,17 @@
 | `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
+| `rgb_sync` (4.5.2) | オフ | Python: PCの照明をアプリと同期する。試験的な機能：実際のRGB機器ではまだテストされていません。動いた場合も動かない場合も、GitHubのIssueでお知らせください。 |
+| `rgb_source` | `auto` | 接続: `auto` = 自動：OpenRGB、なければWindows, `openrgb` = OpenRGBのみ, `windows` = Windowsの動的ライティングのみ |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGBサーバーのアドレス / OpenRGBサーバーのポート |
+| `rgb_effect` | `app` | 効果: `app` = ウィンドウと同じ, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | 色: `app` = ウィンドウと同じ, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | 光の広がり方: `device` = 各機器が1周分を表示, `chain` = 1つの光がすべての機器を通り抜ける, `same` = すべてのランプを同じ色に |
+| `rgb_when` | `always` | PCが光るとき: `always` = 常に, `window` = このウィンドウが手前にある間だけ, `games` = ゲームの実行中だけ |
+| `rgb_brightness` | 100 | 明るさ（パーセント）, 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | 1周の秒数（0 = ウィンドウと同じ） / 1秒あたりの画像数（推奨 30） |
+| `rgb_reverse` / `rgb_restore` | オフ / オン | 逆向きに回る / 終わったら元の照明に戻す |
+| `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
 | `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
@@ -132,6 +147,9 @@
 | `slot_share_total` | 32 | 両モード合計の枠数（1〜32） |
 | `slot_share_pick` | `most_left` | 枠を譲るゲーム：`most_left` = 目標から最も遠いもの / `least_left` = 目標に最も近いもの / `newest` = 最後に起動したもの / `longest_run` = 最も長く動作しているもの |
 | `slot_share_same_game` | オン | 待っているゲーム自体が動作中なら、自分の枠を使う |
+| `playlist_active` | `""` | 実行する対象 (4.5.1): `""` = ライブラリ全体 / `@paid` = 有料ゲームのみ / `id` = プレイリスト |
+| `playlists` | `[]` | プレイリスト: `name`, `games` (≤ 32), `goal` = `endless` (停止するまで) / `total` (各ゲームがX時間になるまで) / `each` (1本につきX時間で終了) / `app` (設定の目標に従う), `hours`, `parallel` (同時に動かす数（0 = 自動）), `order` = `list` (このリストの順) / `app` (ライブラリ上部で選んだ順), `excluded` (除外リストのゲームも動かす) |
+| `playlist_paid` | `goal: app` | 有料ゲームのみ: `goal`, `hours`, `parallel`, `unsold` (Steamで販売終了したゲームも含める（価格不明）) |
 | `slot_share_resume` | `first` | 一時停止したゲームの再開：`first` = 最初に（ほかのゲームより先） / `queue` = 通常の順番で |
 | `slot_share_batch` | 1 | この数のゲームが待ったら枠を空ける |
 | `slot_share_wait_minutes` | 60 | …またはこの分数だけ待った後（0＝なし） |
@@ -323,6 +341,11 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `phone_login` (4.4.6) | オン | スマホで Steam にサインイン： スマホでのサインインを許可 |
+| `phone_login_keep` | オン | このサインインを暗号化して保存し、自動で更新する |
+| `phone_login_notify` | オン | サインインが必要なときにスマホへ知らせる |
+| `phone_login_minutes` | 5 | 承認を待つ時間（分） (1–30) |
+| `phone_login_name` | – | Steam に表示されるこの PC の名前（空欄 = 自動） |
 | `morning_enabled` (4.3.9) | オン | おはようレポート: レポートを送る |
 | `morning_hour` / `morning_minute` | 8 / 0 | 時（0～23） / 分（0～59） |
 | `morning_days` | [0,1,2,3,4,5,6] | 送る曜日 |

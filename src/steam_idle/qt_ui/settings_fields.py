@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect
-from .. import pictures, price_target, rank_hunter as rh, setup_live, slot_share, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -303,6 +303,8 @@ def _family(key: str, label: str, hint: str = "") -> Field:
     return number(key, *family.LIMITS[key], label=label, hint=hint, needs=on("family_enabled"))
 
 
+_RGB_EFFECTS = (("app", "rgb_like_window"), *_pairs("qt_glow_style_", rgb_sync.EFFECTS[1:]))
+_RGB_COLORS = (("app", "rgb_like_window"), *_pairs("qt_glow_colors_", rgb_sync.COLORS[1:]))
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
@@ -632,6 +634,26 @@ GROUPS: tuple[Group, ...] = (
             choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),
         ), advanced=True),
     )),
+    Group("rgb", "rgb_title", "HIGHTLIGHT", (
+        Section(items=(
+            switch("rgb_sync"),
+            Part("rgb", ("rgb_search", "rgb_devices")),
+            choice("rgb_effect", _RGB_EFFECTS, needs=on("rgb_sync")),
+            choice("rgb_colors", _RGB_COLORS, needs=on("rgb_sync")),
+            choice("rgb_when", _pairs("rgb_when_", rgb_sync.WHEN), needs=on("rgb_sync")),
+            number("rgb_brightness", *rgb_sync.LIMITS["rgb_brightness"][1:], 5, needs=on("rgb_sync")),
+        ), hint="rgb_hint"),
+        Section(items=(
+            choice("rgb_source", _pairs("rgb_source_", rgb_sync.SOURCES), hint="rgb_source_hint"),
+            choice("rgb_spread", _pairs("rgb_spread_", rgb_sync.SPREADS)),
+            number("rgb_seconds", *rgb_sync.LIMITS["rgb_seconds"][1:]),
+            switch("rgb_reverse"),
+            number("rgb_fps", *rgb_sync.LIMITS["rgb_fps"][1:], 5),
+            switch("rgb_restore"),
+            Field("rgb_host", TEXT, needs=lambda s: s.rgb_source != "windows"),
+            number("rgb_port", *rgb_sync.LIMITS["rgb_port"][1:], needs=lambda s: s.rgb_source != "windows"),
+        ), advanced=True),
+    )),
     Group("program", "set_general", "APPLICATION", (
         Section(items=(
             choice("language", _LANGUAGES, hint="hint_language"),
@@ -648,6 +670,12 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("sto_title", (
+            choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
+        )),
+        Section(items=tuple(
+            number(key, *start_order.LIMITS[key][:2], 1, "sto_" + key.split("_")[1],
+                   needs=lambda s: s.start_order == start_order.STAGED) for key in start_order.LIMITS), advanced=True),
         Section("stopall_btn", (
             choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
             choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
@@ -830,6 +858,17 @@ GROUPS: tuple[Group, ...] = (
             Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
         ), advanced=True),
     )),
+    Group("phone_login", "pl_title", "VPN", (
+        Section(items=(
+            switch("phone_login", "pl_enable"),
+            switch("phone_login_keep", "pl_keep", needs=on("phone_login")),
+            switch("phone_login_notify", "pl_notify", needs=on("phone_login")),
+        ), hint="pl_hint"),
+        Section(items=(
+            number("phone_login_minutes", *phone_login.MINUTES[1:], 1, "pl_minutes", needs=on("phone_login")),
+            Field("phone_login_name", TEXT, "pl_name", clean=phone_login.clean_name, needs=on("phone_login")),
+        ), advanced=True),
+    )),
     Group("ai", "ai_group", "ROBOT", (
         Section(items=(
             switch("ai_enabled", "ai_enable"),
@@ -938,8 +977,8 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
-    ("set_area_program", ("look", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "ai", "cli")),
+    ("set_area_program", ("look", "rgb", "program", "updates", "security")),
+    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
 )
 
 

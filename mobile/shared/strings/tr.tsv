@@ -186,3 +186,160 @@ push_open	Kanalı ntfy'de aç
 push_copied	Kanal kopyalandı
 push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
 push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.
+ios_app_name	Idle Remote – Steam için
+ios_not_valve	Valve'ın resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır.
+ios_what_title	Bu uygulama ne yapar
+ios_what_text	Bu, kendi bilgisayarınızdaki ücretsiz Steam Idle Automation programının uzaktan kumandasıdır. Program, kimse oynamadan Steam'in oyun süresi saymasını sağlar, başarımları açabilir ve ücretsiz oyunları alabilir. Bu uygulama programın ne yaptığını gösterir, başlatır ve durdurur.
+ios_terms_text	Steam kuralları bu tür otomasyona izin vermez. Steam hesabınızı kısıtlayabilir. Kullanım riski size aittir.
+ios_demo_start	Demoyu dene
+ios_demo_hint	Tüm sayfaları uydurma bir bilgisayar ve hayalî oyunlarla gösterir. Steam'e veya gerçek bir bilgisayara hiçbir şey gönderilmez; bir saniye bir dakika sayılır.
+ios_demo_banner	Demo · uydurma veriler
+ios_demo_pc	Demo bilgisayar
+ios_demo_done	Tamam (yalnızca demoda)
+ios_privacy	Gizlilik politikası
+ios_source	GitHub'da kaynak kodu
+login_title	Telefonla Steam girişi
+login_plain	Telefonla giriş yalnızca şifreli bağlantıda çalışır. Bilgisayarda telefon kumandasının şifrelemesini açın.
+login_needed	“%1$s” Steam oturumunu kapatmış durumda, Free Packages bekliyor.
+login_none	“%1$s” Steam'e giriş yapmamış.
+login_open	Steam uygulamasında onayla
+login_again	Steam uygulamasını yeniden aç
+login_renew	Steam girişini yenile
+login_starting	Bilgisayar Steam'e soruyor…
+login_wait	Steam uygulamasındaki onayınız bekleniyor…
+login_check	Steam “%1$s” cihazını gösterir. Yalnızca buraya az önce kendiniz dokunduysanız onaylayın.
+login_scanned	Steam uygulamasında açıldı. Şimdi orada onaylayın.
+login_finishing	Onaylandı. Bilgisayar giriş yapıyor…
+login_done	Tamam, “%1$s” yeniden Steam'e giriş yaptı.
+login_offline	Bilgisayar şu anda Steam'e ulaşamıyor ve denemeye devam ediyor.
+login_noapp	Steam uygulaması açılmadı. Yükleyin, orada giriş yapın ve yeniden dokunun.
+d_store	Mağaza sayfası
+d_old_pc	Bilgisayarında hâlâ %1$s sürümü var. Tüm ayrıntıları burada görmek için güncelle.
+d_done_of	%1$d / %2$d tamamlandı
+d_of_n	/ %1$s
+d_games	oyun
+d_games_n	%1$d oyun
+d_hours	Toplam saat
+d_tripwire	Tuzak teli
+d_events	Steam etkinlikleri
+d_wait_own	Bekliyor: şu an kendin oynuyorsun
+d_wait_device	Bekliyor: hesabın başka bir cihazda oynuyor
+d_wait_schedule	Zaman planını bekliyor
+d_wait_steam	Steam bekleniyor
+d_tw_ok	Steam doğru sayıyor (%1$d oyun denetlendi)
+d_tw_bad	Steam beklenenden az sayıyor
+d_tw_no_key	Bilgisayarda bir Steam Web API anahtarı gerekiyor
+d_tw_error	Steam son denetime yanıt vermedi
+d_tw_wait	İlk denetim hâlâ sürüyor
+d_tw_off	Kapalı
+d_tw_idle	Oyunlar çalışınca denetler
+d_tw_hint	Bilgisayar kendi saatini Steam’in bildirdiği oyun süresiyle karşılaştırır. Aralarında fark oluşursa burada görürsün.
+d_ev_items	%1$d / %2$d eşya toplandı
+d_ev_none	Şu an etkinlik yok
+d_ev_dates	Tarihler
+d_rate	Saatte %1$d saat oyun süresi
+d_schedule	Zaman planı
+d_sched_on	Şu saate kadar izinli
+d_sched_off	Şu saate kadar ara
+d_stats	İstatistikler
+d_perfect	Tamamen bitirilenler
+d_started	Başlananlar
+d_ach_avg	Ortalama
+d_played_sub	%1$s oynandı, %2$s hiç açılmadı
+d_buckets	Süreye göre oyunlar
+d_buckets_unit	Oynanan saat
+d_nonstop	Aralıksız oynansa
+d_days_n	%1$s gün
+d_two_weeks	Son iki hafta
+d_avg	Oyun başına ortalama
+d_value	Kütüphanenin değeri
+d_regular	Normal fiyat
+d_now	Bugünkü fiyat
+d_lowest	En düşük fiyat
+d_shame	Hiç oynanmayanlar
+d_per_hour	Saat başına fiyat
+d_at_goal	Fiyat hedefindeki oyunlar
+d_top	En çok oynananlar
+d_closest	Fiyat hedefine yakın
+d_worst	En pahalı saatler
+d_more	Daha fazla göster
+d_less	Daha az göster
+d_per_day	günde yaklaşık %1$s saat
+d_goals	Sıradaki hedefler
+d_checked	Son denetim
+d_goal	Hedef
+d_left	Kalan
+d_price	Fiyat
+d_paid	Ödediğin
+d_zero_at	Fiyat hedefine ulaşma
+d_length	Bitirme süresi
+d_beat_main	Ana hikâye
+d_beat_extra	Hikâye ve ekstralar
+d_beat_full	Her şey
+d_own	Kendi değerin
+d_proton_native	Doğal olarak çalışıyor
+d_proton_platinum	Platin
+d_proton_gold	Altın
+d_proton_silver	Gümüş
+d_proton_bronze	Bronz
+d_proton_borked	Çalışmıyor
+d_reports	%1$d oyuncu bildirimi
+d_kind_free	Ücretsiz oyun
+d_kind_app	Program
+d_kind_family	Ailenden
+d_protected	%1$d tanesi Steam tarafından korunuyor ve açılamaz
+d_ach_all	Tümü
+d_ach_got	Kazanılan
+d_ach_open	Kalan
+d_ach_hidden	Gizli başarım
+d_ach_none	Burada başarım yok
+d_tap_reveal	Görmek için dokun
+lv_title	Kilit ekranı ve Dynamic Island
+lv_on	Bilgisayar çalışırken Canlı Etkinlik göster
+lv_button	Durdur düğmesi
+lv_clock	Sıradaki oyunun işleyen saati
+lv_hint	Uygulamayı açınca başlar ve sekiz saate kadar kalır. Saat kendiliğinden ilerler; diğer sayılar, iOS uygulamanın bakmasına izin verdiğinde güncellenir, genelde saatte birkaç kez.
+lv_sentence	%1$s yüzde %2$d noktasında, %3$d / %4$d oyun bitti.
+lv_left	Yaklaşık %1$s kaldı.
+lv_nothing	Şu an hiçbir şey çalışmıyor.
+lv_old	Saat %1$s itibarıyla
+ios_haptic_strength	Titreşim gücü
+w_title	İlerleme
+w_text	Bilgisayarının ne kadar ilerlediği ve hangi oyunların çalıştığı.
+w_choice	Ne gösterilsin
+w_covers	Kapakları göster
+w_open_once	Araç takımını doldurmak için uygulamayı bir kez aç.
+w_no_group	Ana ekran araç takımları bu iPhone’da boş kalır: uygulamanın bu kopyası ortak klasör olmadan imzalandı. Canlı Etkinlik, Siri ve Denetim Merkezi yine de çalışır.
+w_group_ok	Araç takımları hazır: ana ekranda boş bir yere basılı tut ve bu uygulamayı ara.
+in_part	Alan
+in_on	Açık
+in_no_pc	Henüz eşleştirilmiş bir bilgisayar yok. Önce uygulamayı açıp birini eşleştir.
+in_stop_all	Her şeyi durdur
+in_stop_all_text	Bilgisayarda oyun süresini, başarımları ve ücretsiz paketleri durdurur.
+in_switch_playtime	Oyun süresini aç veya kapat
+in_switch_free	Ücretsiz paketleri aç veya kapat
+in_start_text	Bilgisayarda oyun süresini, başarımları veya ücretsiz paketleri başlatır.
+in_start_sum	Başlat: %1$s
+in_stop_text	Bilgisayarda oyun süresini, başarımları veya ücretsiz paketleri durdurur.
+in_stop_sum	Durdur: %1$s
+in_status	Bilgisayarım ne durumda?
+in_status_text	Ne kadarının bittiğini, neyin çalıştığını ve ne kadar kaldığını söyler.
+in_slots	Aynı anda oyun sayısını ayarla
+in_slots_text	Aynı anda kaç oyunun süre topladığını değiştirir.
+in_number	Sayı
+in_game	Oyun
+in_open_game	Oyunu aç
+in_open_game_text	Bir oyunun sayfasını uygulamada açar.
+in_start_playtime	Oyun süresini başlat
+in_stop_playtime	Oyun süresini durdur
+say_status	%1$s ne durumda
+say_status2	%1$s durumu
+say_start	%1$s ile oyun süresini başlat
+say_start2	%1$s başlat
+say_stop	%1$s ile oyun süresini durdur
+say_stop_all	%1$s ile her şeyi durdur
+say_stop_all2	%1$s durdur
+say_game	%1$s içinde bir oyun aç
+lv_stop	Her şeyi durdur
+in_start	Başlat
+in_stop	Durdur

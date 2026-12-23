@@ -6,16 +6,17 @@ import io
 import sys
 from typing import Optional
 
-from PySide6.QtCore import QPoint, QRect, QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QKeySequence, QLinearGradient, QPainter, QPen, QPixmap, QShortcut
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
                                 MessageBox, NavigationDisplayMode, NavigationItemPosition, ScrollArea, SettingCard,
                                 SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
-                                qrouter, setTheme, setThemeColor, themeColor)
+                                qrouter, setTheme, themeColor)
+    from qfluentwidgets.common.style_sheet import styleSheetManager
 
 from .. import __version__, autostart, control, folder_desk, update_tools, window_choice
 from ..config import Settings, save_settings
@@ -33,6 +34,7 @@ from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
 from .media_page import MediaPage
 from .overview_page import OverviewPage
+from .restyle import Restyler
 from .saves_page import SavesPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
@@ -321,6 +323,30 @@ class LookSettingsPage(ScrollArea):
         self.win.set_option("qt_accent", color.name())
 
 
+class PageFrame(QObject):
+    """The card behind the pages, painted instead of styled: a style sheet on the parent of all pages makes Qt
+    style every widget of the program again when the theme changes (5,300 of them, 1.5 s in one go)."""
+
+    def __init__(self, stack: QWidget) -> None:
+        super().__init__(stack)
+        stack.setFrameShape(QFrame.Shape.NoFrame)
+        stack.layout().setContentsMargins(1, 1, 0, 0)       # the room of the border
+        stack.installEventFilter(self)
+
+    def eventFilter(self, stack, e) -> bool:  # noqa: N802
+        if e.type() != QEvent.Type.Paint:
+            return False
+        dark = isDarkTheme()
+        p = QPainter(stack)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(QColor(0, 0, 0, 46 if dark else 17))
+        p.setBrush(QColor(255, 255, 255, 8 if dark else 128))
+        # right and bottom edge lie outside: round corner and border only at the top left
+        p.drawRoundedRect(QRectF(0.5, 0.5, stack.width() + 20, stack.height() + 20), 10, 10)
+        p.end()
+        return True
+
+
 class MainWindow(FluentWindow):
     left = Signal()     # closed for good; hidden next to the clock does not count
     list_zoomed = Signal(int)
@@ -328,6 +354,12 @@ class MainWindow(FluentWindow):
 
     def __init__(self, settings: Settings, tr) -> None:
         super().__init__()
+        styleSheetManager.deregister(self.stackedWidget)      # the frame below draws it now
+        self.stackedWidget.setStyleSheet("")
+        self._frame = PageFrame(self.stackedWidget)
+        # A page that glides in is painted again for every step, all of it: on a large screen that crawled.
+        self.stackedWidget.setAnimationEnabled(False)
+        self.navigationInterface.panel.expandAni.setDuration(0)      # the same with the menu that opens
         self.settings = settings
         self.t = tr
         self.setWindowTitle(f"{tr('title')} v{__version__}")
@@ -336,6 +368,7 @@ class MainWindow(FluentWindow):
         self.setMinimumSize(min(900, room.width()), min(600, room.height()))
         self._wheel = 0.0            # part of a notch of Ctrl + wheel
         self._save_timer = QTimer(self, singleShot=True, interval=500)
+        self.restyler = Restyler(self)
         self._save_timer.timeout.connect(self._save)
         self._changed: set[str] = set()
         self.live = Live(settings, self)
@@ -353,6 +386,7 @@ class MainWindow(FluentWindow):
         self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
         self.live.free_login.connect(self._login_renewed)
         self.live.account.connect(self._account_news)
+        self.live.login_wanted.connect(lambda _x: self.steam_login.restore())
 
         self.overview = OverviewPage(self)
         self.free = FreePage(self)
@@ -370,6 +404,10 @@ class MainWindow(FluentWindow):
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
         self.glow.configure(settings)
+        rgb = self.live.engine.rgb           # the PC lighting follows the light in the window
+        rgb.phase = lambda: self.glow.phase if self.glow.running else None
+        QApplication.instance().applicationStateChanged.connect(
+            lambda state: setattr(rgb, "front", state == Qt.ApplicationState.ApplicationActive))
         self.live.line.connect(lambda line: self.log.ui_line(line[10:]))   # without its own time stamp
         self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
         self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))
@@ -377,6 +415,9 @@ class MainWindow(FluentWindow):
             for key in keys:
                 QShortcut(QKeySequence(key), self).activated.connect(lambda n=step: self.zoom_lists(n))
         QTimer.singleShot(50, self._begin)
+
+    def _updateStackedBackground(self) -> None:  # noqa: N802 (name of QFluentWidgets)
+        """Every page has the same card behind it; the original sets a new style after every change of the page."""
 
     # -- menu ---------------------------------------------------------------------
     def _build_menu(self) -> None:
@@ -495,7 +536,6 @@ class MainWindow(FluentWindow):
         self.live.start()
         self.overview.refresh()
         self.overview.load()
-        QTimer.singleShot(3000, self.steam_login.restore)
         self.background.sync()
         self.updates.begin()
         in_background(self, control.find_running, self._other_program)
@@ -643,12 +683,12 @@ class MainWindow(FluentWindow):
             update_tools.set_mode(self.settings, value)
             self._changed.add("update_auto_download")
         if attr in ("qt_theme", "qt_design"):
-            setTheme(THEMES.get(designs.mode(self.settings), Theme.AUTO))
+            self.restyler.set(theme=THEMES.get(designs.mode(self.settings), Theme.AUTO))
             self.apply_mica()
         elif attr in ("qt_bg1", "qt_bg2"):
             self.apply_mica()
         elif attr == "qt_accent":
-            setThemeColor(QColor(value))
+            self.restyler.set(color=value)
         elif attr == "qt_mica":
             self.apply_mica()
         elif attr == "qt_font_scale":

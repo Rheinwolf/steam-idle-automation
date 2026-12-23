@@ -319,7 +319,14 @@ steam-idle serve playtime
 | 4.4.3 | Steam 登入會及時自動續期；如果過期，只有 Free Packages 等待 | ✅ |
 | 4.4.4 | 經典視窗也有排行獵手，總遊戲時間處處一致，用你的語言說明 Steam 上限 | ✅ |
 | 4.4.5 | 記憶體用量大幅減少：Steam 目錄在記憶體中只保留一份，也可以只保留使用中的部分 | ✅ |
-| 4.5.4 | 遊戲時間清單新增「全部」「未完成」「已完成」「已跳過」選項卡，始終即時更新 | ✅ |
+| 4.4.6 | 用手機登入 Steam：點一下開啟 Steam 應用程式，Free Packages 繼續執行 | ✅ |
+| 4.4.7 | Python 程式啟動更快：先視窗、總覽和執行中的遊戲，其餘逐一載入 | ✅ |
+| 4.4.8 | iPhone App：每張卡片和每款遊戲都能打開頁面，iOS 27 設計、即時動態、小工具、Siri；Android 上有相同的頁面 | ✅ |
+| 4.4.9 | iPhone App 現名 *Idle Remote*，無需電腦的示範，已為 TestFlight 和 AltStore PAL 做好準備 | ✅ |
+| 4.5.0 | Python 程式的新視窗更流暢：主題、頁面和清單立即回應，執行中的遊戲顯示為綠色 | ✅ |
+| 4.5.1 | 最多 32 個喜歡的遊戲的播放清單，一直執行到您停止，以及僅付費遊戲模式 | ✅ |
+| 4.5.2 | 電腦燈光（RGB）：鍵盤、滑鼠和風扇顯示視窗的環繞燈光 | ✅ |
+| 4.5.3 | 遊戲時間清單新增「全部」「未完成」「已完成」「已跳過」選項卡，始終即時更新 | ✅ |
 
 ## 社群
 
@@ -333,4 +340,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE)——僅英文授權條款具有法律效力。
 
-封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+封裝好的 Python 程式還包含 PySide6 (LGPLv3) 和 PySide6-Fluent-Widgets (GPLv3)，因此依 GPLv3 條款散布。本儲存庫中的原始碼仍為 MIT。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

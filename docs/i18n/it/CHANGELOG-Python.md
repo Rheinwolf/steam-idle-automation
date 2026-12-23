@@ -4,12 +4,63 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.5.4] – 2026-12-23
+## [4.5.3] – 2026-12-23
 
 ### Novità – Filtrare l'elenco del tempo di gioco
 - **Schede sopra l'elenco del tempo di gioco:** *Tutti*, *Mancanti*, *Completati* e *Saltati*, ognuna con il numero di giochi, proprio come per Obiettivi e Free Packages. Nella finestra classica e in quella nuova.
 - **Sempre in diretta:** un gioco che raggiunge l'obiettivo passa da solo da *Mancanti* a *Completati*. L'ordine scelto resta, e tempo di gioco e obiettivi ricordano ciascuno la propria scheda.
 - **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Novità – L'illuminazione del PC nei colori della finestra
+- **Tastiera, mouse, ventole e memoria partecipano:** mostrano gli stessi colori in movimento della luce rotante della finestra, allo stesso ritmo. Una cometa lenta scivola da una lampada all'altra invece di saltare.
+- **Due strade, niente da installare:** tramite OpenRGB se lo usi già (attiva lì «SDK Server»), altrimenti tramite l'illuminazione dinamica di Windows, che funziona solo quando la finestra è in primo piano.
+- **Torna l'illuminazione precedente:** quando la disattivi, quando chiudi il programma e, dopo un arresto anomalo, all'avvio successivo. I colori non vengono mai scritti nella memoria dei dispositivi.
+- **Disattivata di serie, con molte opzioni:** effetto, colori, direzione, velocità, luminosità, una luce attraverso tutti i dispositivi o un giro completo su ognuno, solo mentre sono in corso dei giochi e una casella per ogni dispositivo. In entrambe le finestre.
+- Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Test:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Migliorato – La nuova finestra è fluida
+- **Temi e pagine:** un nuovo tema non blocca più la finestra. Ciò che vedi cambia subito, il resto segue. Pagine e menu si aprono senza animazioni lente, e i gruppi grandi di impostazioni si formano poco a poco.
+- **Luce rotante:** una cometa lenta ora scorre in modo uniforme invece di procedere a scatti.
+- **Elenchi:** tutti i giochi in corso sono verdi. Un clic nello spazio vuoto toglie la selezione, che resta sul suo gioco quando l’elenco si accorcia o si allunga. Invio apre il gioco selezionato, il menu del gioco segnala una licenza mancante e la copia di un AppID viene confermata.
+- **Test:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Migliorato – Prima la finestra, poi il resto
+- **La finestra non si blocca più dopo l'avvio:** la pagina delle impostazioni, invisibile, veniva costruita a ogni avvio e bloccava la finestra mentre si leggeva la libreria. Ora succede quando apri la pagina. In un test con una libreria da 8 secondi il blocco più lungo è sceso da 8 secondi a mezzo secondo (Linux).
+- **Uno dopo l'altro:** prima vengono i giochi in corso e la panoramica. Accesso a Steam, catalogo di Steam e controllo del profilo seguono uno alla volta. La libreria non aspetta più nemmeno fino a 20 secondi il browser invisibile che rinnova l'accesso. Nelle impostazioni generali puoi scegliere *Tutto insieme* e regolare le pause.
+- **Corretto – un avvio subito prima di un aggiornamento andava perso:** se premevi Avvia e il programma ripartiva per un aggiornamento mentre leggeva ancora la libreria, la nuova versione non ne sapeva nulla. Ora avvia lei i giochi. Dopo un aggiornamento la libreria viene letta una volta invece di due.
+- **Corretto – la finestra chiusa ora termina davvero:** su un PC il programma della finestra classica restava invisibile dopo la chiusura e teneva riservati 2 GB per ore. Ora termina subito dopo il salvataggio, come la nuova finestra.
+- **Test:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
 ## [4.4.5] – 2026-12-23
 

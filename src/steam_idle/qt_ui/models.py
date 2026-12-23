@@ -16,7 +16,7 @@ from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
 
 from .. import beat_times, column_filter, family
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
-from ..progress import ACH_TAB_ALL, ORDER, Row, achievement_tab_of
+from ..progress import ACH_TAB_ALL, ORDER, ROW_RUNNING, Row, achievement_tab_of
 from .rows import STATE_COLORS, progress_text, state_text
 
 COL_PLACE, COL_NAME, COL_APPID, COL_KIND, COL_OWNER, COL_PLAYED, COL_BEAT, COL_PROGRESS, COL_STATE = range(9)
@@ -25,6 +25,7 @@ COLUMN_KEYS = ("place", "name", "appid", "kind", "owner", "played", "beat", "pro
 CELL_ROLE = Qt.ItemDataRole.UserRole + 4       # (text, right aligned, colour or "", progress) in one call
 ROW_ROLE = Qt.ItemDataRole.UserRole + 5        # the Row itself
 PLACE_COLOR = "#8a8a8a"
+LIVE = "live"                                  # instead of a colour: this game runs right now, the row is green
 NO_SORT = -1                                   # the order in which the games are worked through
 
 
@@ -58,6 +59,11 @@ class LibraryModel(QAbstractTableModel):
 
     def rows(self) -> list[Row]:
         return self._rows
+
+    @staticmethod
+    def key(row: Row) -> int:
+        """Tells two rows apart, so that the mark stays on its game."""
+        return row.appid
 
     def set_filter(self, *, needle: Optional[str] = None, kinds: Optional[set[str]] = None,
                    tab: Optional[str] = None, queries: Optional[dict[int, str]] = None) -> None:
@@ -155,11 +161,12 @@ class LibraryModel(QAbstractTableModel):
         c = index.column()
         if c == COL_PLACE:                     # the place in the list as it is shown right now, not a value of the game
             place = f"{index.row() + 1:,}"
-            return ((place, True, PLACE_COLOR, 0.0) if role == CELL_ROLE else place if role == Qt.ItemDataRole.DisplayRole
+            return ((place, True, LIVE if r.state == ROW_RUNNING else PLACE_COLOR, 0.0) if role == CELL_ROLE else place if role == Qt.ItemDataRole.DisplayRole
                     else r if role == ROW_ROLE else None)
         if role == CELL_ROLE:   # the delegate paints from this: one call per cell instead of about ten
             return (self.text(r, c), c in (COL_APPID, COL_PLAYED, COL_BEAT),
-                    STATE_COLORS.get(r.state, "") if c == COL_STATE else "", r.fraction)
+                    LIVE if r.state == ROW_RUNNING else STATE_COLORS.get(r.state, "") if c == COL_STATE else "",
+                    r.fraction)
         if role == Qt.ItemDataRole.DisplayRole:
             return self.text(r, c)
         if role == ROW_ROLE:
