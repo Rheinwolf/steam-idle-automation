@@ -10,7 +10,8 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **La ventana ya no se queda colgada tras el inicio:** la página de ajustes, invisible, se construía en cada inicio y bloqueaba la ventana mientras se leía la biblioteca. Ahora eso ocurre al abrir la página. En una prueba con una biblioteca de 8 segundos, el bloqueo más largo bajó de 8 segundos a medio segundo (Linux).
 - **Uno tras otro:** primero van los juegos en marcha y el resumen. El inicio de sesión de Steam, el catálogo de Steam y la comprobación del perfil siguen uno a uno. La biblioteca tampoco espera ya hasta 20 segundos al navegador invisible que renueva la sesión. En los ajustes generales puedes elegir *Todo a la vez* y cambiar las pausas.
 - **Corregido – un inicio justo antes de una actualización se perdía:** si pulsabas Iniciar y el programa se reiniciaba para actualizarse mientras aún leía la biblioteca, la nueva versión no lo sabía. Ahora ella inicia los juegos. Tras una actualización, la biblioteca se lee una vez en lugar de dos.
-- **Pruebas:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
+- **Corregido: la ventana cerrada ahora termina de verdad:** en un PC, el programa de la ventana clásica se quedaba invisible tras cerrarlo y mantenía 2 GB reservados durante horas. Ahora termina justo después de guardar, como la ventana nueva.
+- **Pruebas:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
 
 ## [4.4.6] – 2026-12-23
 

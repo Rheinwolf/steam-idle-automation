@@ -10,7 +10,8 @@
 - **Pencere başlangıçtan sonra artık donmuyor:** görünmeyen ayarlar sayfası her başlangıçta kuruluyor ve kitaplık okunurken pencereyi kilitliyordu. Bu artık sayfayı açtığınızda oluyor. 8 saniyelik kitaplıkla yapılan testte en uzun donma 8 saniyeden yarım saniyeye indi (Linux).
 - **Sırayla:** önce çalışan oyunlar ve genel bakış gelir. Steam girişi, Steam kataloğu ve profil denetimi tek tek ardından gelir. Kitaplık, girişi yenileyen görünmez tarayıcıyı da artık 20 saniyeye kadar beklemiyor. Genel ayarlarda *Hepsi birden* seçilebilir ve aralar ayarlanabilir.
 - **Düzeltildi – güncellemeden hemen önceki başlatma kayboluyordu:** Başlat'a bastıktan sonra kitaplık hâlâ okunurken program güncelleme için yeniden başlarsa yeni sürümün bundan haberi olmuyordu. Artık oyunları yeni sürüm başlatıyor. Güncellemeden sonra kitaplık iki yerine bir kez okunuyor.
-- **Testler:** +18 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`)
+- **Düzeltildi – kapatılan pencere artık gerçekten sonlanıyor:** Bir bilgisayarda klasik pencerenin programı kapatıldıktan sonra görünmeden açık kaldı ve saatlerce 2 GB ayrılmış tuttu. Artık yeni pencere gibi kaydettikten hemen sonra sonlanıyor.
+- **Testler:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
 
 ## [4.4.6] – 2026-12-23
 
