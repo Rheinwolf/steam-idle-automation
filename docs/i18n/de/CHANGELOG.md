@@ -20,6 +20,11 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 ### Behoben – Inventar, Karten und Markt erkennen deine Anmeldung wieder
 - **„Nicht angemeldet“, obwohl du es bist:** Steam vergibt für seine Community-Seiten eine eigene Anmeldung. Das Programm holt sie sich jetzt selbst über sein Anmeldefenster; vorher schickte es die Anmeldung des Stores, die Steam dort ablehnt. Das Karten-Farmen und die Zählung der Sale-Gegenstände im Event-Helfer hatten dieselbe Ursache. Hat das Programm noch kein gespeichertes Anmeldefenster, melde dich einmal neu an.
 
+## [4.2.9] – 2026-12-23
+
+### Behoben – Das Fenster kommt so zurück, wie es war
+- **Nach einem Update im minimierten Zustand:** War das Fenster minimiert, als sich ein Update installierte, kam es klein statt maximiert zurück. Das Programm merkt sich jetzt, wie das Fenster vor dem Minimieren aussah.
+
 ## [4.2.8] – 2026-12-23
 
 ### Neu – Updates melden sich (Push)

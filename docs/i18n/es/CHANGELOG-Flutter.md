@@ -10,6 +10,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Pruebas:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
+## [4.2.9] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
 ## [4.2.8] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

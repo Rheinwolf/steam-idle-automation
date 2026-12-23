@@ -10,6 +10,13 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests :** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Corrigé – La fenêtre reste sur son écran
+- **Après une mise à jour, fenêtre réduite :** une petite fenêtre pouvait ensuite s'ouvrir sur l'écran principal. Elle est maintenant mise à sa place avant d'être réduite.
+- **Déplacée ou masquée :** une fenêtre agrandie déplacée vers un autre écran avec Win + Maj + flèche s'y ouvre la fois suivante, et une fenêtre masquée à côté de l'horloge garde sa dernière place.
+- **Tests :** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

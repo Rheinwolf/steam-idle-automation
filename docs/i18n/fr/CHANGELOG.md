@@ -20,6 +20,11 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 ### Corrigé – Inventaire, cartes et marché reconnaissent de nouveau votre connexion
 - **« Non connecté » alors que vous l'êtes :** Steam délivre une connexion distincte pour ses pages de communauté. Le programme la récupère maintenant lui-même par sa fenêtre de connexion ; avant, il envoyait celle du magasin, que Steam y refuse. L'obtention de cartes et le compte des objets de soldes dans l'assistant d'événements avaient la même cause. Si le programme n'a pas encore de fenêtre de connexion enregistrée, connectez-vous une nouvelle fois.
 
+## [4.2.9] – 2026-12-23
+
+### Corrigé – La fenêtre revient comme elle était
+- **Après une mise à jour, fenêtre réduite :** si la fenêtre était réduite lorsqu'une mise à jour s'installait, elle revenait petite au lieu d'agrandie. Le programme retient maintenant son aspect d'avant la réduction.
+
 ## [4.2.8] – 2026-12-23
 
 ### Nouveau – Les mises à jour s'annoncent (push)

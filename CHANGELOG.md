@@ -20,6 +20,11 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 ### Fixed – Inventory, cards and market recognise your login again
 - **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
 
+## [4.2.9] – 2026-12-23
+
+### Fixed – The window comes back the way it was
+- **After an update while minimized:** if the window was minimized when an update installed itself, it came back small instead of maximized. The program now remembers how the window looked before it was minimized.
+
 ## [4.2.8] – 2026-12-23
 
 ### Added – Updates are announced (push)

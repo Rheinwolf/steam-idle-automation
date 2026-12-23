@@ -10,6 +10,13 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Behoben – Das Fenster bleibt auf seinem Monitor
+- **Nach einem Update im minimierten Zustand:** Ein kleines Fenster konnte danach auf dem Hauptmonitor aufgehen. Es kommt jetzt erst an seinen Platz und wird dann minimiert.
+- **Verschoben oder versteckt:** Ein maximiertes Fenster, das mit Win + Umschalt + Pfeiltaste auf einen anderen Monitor verschoben wurde, öffnet sich beim nächsten Mal dort. Ein neben der Uhr verstecktes Fenster behält seinen letzten Platz.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

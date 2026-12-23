@@ -20,6 +20,11 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 ### Corretto – Inventario, carte e mercato riconoscono di nuovo il tuo accesso
 - **«Accesso non effettuato» anche se lo è:** Steam rilascia un accesso proprio per le pagine della comunità. Ora il programma se lo procura da solo tramite la sua finestra di accesso; prima inviava quello del negozio, che lì Steam rifiuta. La raccolta di carte e il conteggio degli oggetti dei saldi nell'aiuto per gli eventi avevano la stessa causa. Se il programma non ha ancora una finestra di accesso salvata, accedi ancora una volta.
 
+## [4.2.9] – 2026-12-23
+
+### Corretto – La finestra torna com'era
+- **Dopo un aggiornamento con la finestra ridotta a icona:** se la finestra era ridotta a icona quando si installava un aggiornamento, tornava piccola invece che ingrandita. Ora il programma ricorda com'era prima di essere ridotta a icona.
+
 ## [4.2.8] – 2026-12-23
 
 ### Novità – Gli aggiornamenti si annunciano (push)

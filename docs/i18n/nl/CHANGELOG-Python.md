@@ -10,6 +10,13 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster blijft op zijn monitor
+- **Na een update terwijl het geminimaliseerd was:** een klein venster kon daarna op de hoofdmonitor openen. Het wordt nu eerst op zijn plek gezet en dan geminimaliseerd.
+- **Verplaatst of verborgen:** een gemaximaliseerd venster dat met Win + Shift + pijltoets naar een andere monitor is verplaatst, opent daar de volgende keer, en een venster dat naast de klok is verborgen houdt zijn laatste plek.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

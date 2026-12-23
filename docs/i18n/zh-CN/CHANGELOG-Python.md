@@ -10,6 +10,13 @@
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.9] – 2026-12-23
+
+### 修复 – 窗口留在原来的显示器上
+- **最小化时更新之后：** 小窗口之后可能会在主显示器上打开。现在会先放回原位，再最小化。
+- **移动或隐藏：** 用 Win + Shift + 方向键移到另一台显示器的最大化窗口，下次会在那里打开；隐藏到时钟旁边的窗口也会保留最后的位置。
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

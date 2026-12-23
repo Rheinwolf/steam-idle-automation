@@ -10,6 +10,13 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Testy:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.9] – 2026-12-23
+
+### Naprawiono – Okno zostaje na swoim monitorze
+- **Po aktualizacji przy zminimalizowanym oknie:** małe okno mogło potem otworzyć się na głównym monitorze. Teraz najpierw trafia na swoje miejsce, a dopiero potem jest minimalizowane.
+- **Przeniesione lub ukryte:** zmaksymalizowane okno przeniesione na inny monitor skrótem Win + Shift + strzałka następnym razem otworzy się tam, a okno ukryte obok zegara zachowuje ostatnie miejsce.
+- **Testy:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

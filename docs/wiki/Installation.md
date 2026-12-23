@@ -63,6 +63,8 @@ Each program checks for a newer release on start (can be turned off: `check_upda
 
 **4.2.8 – Updates are announced (push):** **Told instead of asking:** new choice under *Settings → Updates → While it is running*: “As soon as a version comes out (push)”. The program keeps a line open to the free service ntfy.sh and is told once a version is ready. It still looks at GitHub itself, loads and checks everything there, and looks once a day in case a message got lost. It is off until you choose it, because ntfy.sh sees your IP address. **Every 5 minutes means every 5 minutes:** the fixed time with day, hour and minute is gone. If you had chosen it, the interval next to it now applies. **Only what counts:** the classic window hides update options that have no effect with your choice.
 
+**4.2.9 – The window comes back the way it was:** **After an update while minimized:** if the window was minimized when an update installed itself, it came back small instead of maximized. The program now remembers how the window looked before it was minimized. **Moved or hidden:** a maximized window that was moved to another monitor with Win + Shift + arrow key opens there next time, and a window hidden next to the clock keeps its latest place.
+
 ## Uninstall
 
 Windows: *Settings → Apps → Steam Idle Automation (…) → Uninstall*. Your settings and progress in `Documents/Steam Idle Automation` stay; delete that folder by hand if you want everything gone.

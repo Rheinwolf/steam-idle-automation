@@ -63,6 +63,8 @@ Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `c
 
 **4.2.8 – Updates melden zich (push):** **Bericht krijgen in plaats van vragen:** nieuwe keuze onder *Instellingen → Updates → Tijdens het draaien*: “Zodra er een versie uitkomt (push)”. Het programma houdt een lijn open met de gratis dienst ntfy.sh en krijgt bericht zodra een versie klaar is. Kijken, downloaden en controleren gebeurt nog steeds bij GitHub, en één keer per dag kijkt het zelf, voor het geval een bericht verloren ging. Uit totdat je het kiest, want ntfy.sh ziet je IP-adres. **Elke 5 minuten betekent elke 5 minuten:** het vaste tijdstip met dag, uur en minuut is weg. Had je dat gekozen, dan geldt nu de tussentijd die ernaast staat. **Alleen wat telt:** het klassieke venster verbergt update-opties die bij jouw keuze niets doen.
 
+**4.2.9 – Het venster komt terug zoals het was:** **Na een update terwijl het geminimaliseerd was:** was het venster geminimaliseerd toen een update werd geïnstalleerd, dan kwam het klein terug in plaats van gemaximaliseerd. Het programma onthoudt nu hoe het venster eruitzag voordat het werd geminimaliseerd. **Verplaatst of verborgen:** een gemaximaliseerd venster dat met Win + Shift + pijltoets naar een andere monitor is verplaatst, opent daar de volgende keer, en een venster dat naast de klok is verborgen houdt zijn laatste plek.
+
 ## Verwijderen
 
 Windows: *Instellingen → Apps → Steam Idle Automation (…) → Verwijderen*. Instellingen en voortgang in `Documenten/Steam Idle Automation` blijven; verwijder die map handmatig als je alles weg wilt.

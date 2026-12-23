@@ -20,6 +20,11 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 ### Opgelost – Inventaris, kaarten en markt herkennen je aanmelding weer
 - **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
 
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster komt terug zoals het was
+- **Na een update terwijl het geminimaliseerd was:** was het venster geminimaliseerd toen een update werd geïnstalleerd, dan kwam het klein terug in plaats van gemaximaliseerd. Het programma onthoudt nu hoe het venster eruitzag voordat het werd geminimaliseerd.
+
 ## [4.2.8] – 2026-12-23
 
 ### Nieuw – Updates melden zich (push)

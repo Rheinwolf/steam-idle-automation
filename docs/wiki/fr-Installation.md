@@ -63,6 +63,8 @@ Chaque programme cherche une nouvelle version au démarrage (désactivable : `ch
 
 **4.2.8 – Les mises à jour s'annoncent (push):** **Être prévenu au lieu de demander :** nouveau choix sous *Paramètres → Mises à jour → Pendant l'exécution* : « Dès qu'une version sort (push) ». Le programme garde une ligne ouverte vers le service gratuit ntfy.sh et est prévenu dès qu'une version est prête. Il vérifie, télécharge et contrôle toujours sur GitHub, et regarde lui-même une fois par jour au cas où un message se perdrait. Désactivé tant que vous ne le choisissez pas, car ntfy.sh voit votre adresse IP. **Toutes les 5 minutes veut dire toutes les 5 minutes :** l'heure fixe avec jour, heure et minute a disparu. Si vous l'aviez choisie, l'intervalle réglé à côté s'applique maintenant. **Seulement ce qui compte :** la fenêtre classique masque les options de mise à jour sans effet avec votre choix.
 
+**4.2.9 – La fenêtre revient comme elle était:** **Après une mise à jour, fenêtre réduite :** si la fenêtre était réduite lorsqu'une mise à jour s'installait, elle revenait petite au lieu d'agrandie. Le programme retient maintenant son aspect d'avant la réduction. **Déplacée ou masquée :** une fenêtre agrandie déplacée vers un autre écran avec Win + Maj + flèche s'y ouvre la fois suivante, et une fenêtre masquée à côté de l'horloge garde sa dernière place.
+
 ## Désinstaller
 
 Windows : *Paramètres → Applications → Steam Idle Automation (…) → Désinstaller*. Vos réglages et votre progression dans `Documents/Steam Idle Automation` restent ; supprimez ce dossier à la main pour tout effacer.

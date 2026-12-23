@@ -10,6 +10,13 @@
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
+## [4.2.9] – 2026-12-23
+
+### 修正 – 視窗留在原來的螢幕上
+- **最小化時更新之後：** 小視窗之後可能會在主螢幕上開啟。現在會先放回原位，再最小化。
+- **移動或隱藏：** 用 Win + Shift + 方向鍵移到另一個螢幕的最大化視窗，下次會在那裡開啟；隱藏到時鐘旁邊的視窗也會保留最後的位置。
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

@@ -20,6 +20,11 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 ### Corregido – Inventario, cromos y mercado vuelven a reconocer tu sesión
 - **«Sin sesión» aunque la tengas:** Steam da una sesión propia para sus páginas de la comunidad. El programa la obtiene ahora por sí mismo con su ventana de inicio de sesión; antes enviaba la de la tienda, que Steam rechaza allí. Conseguir cromos y el recuento de objetos de las rebajas en el ayudante de eventos tenían la misma causa. Si el programa aún no tiene guardada una ventana de inicio de sesión, inicia sesión una vez más.
 
+## [4.2.9] – 2026-12-23
+
+### Corregido – La ventana vuelve como estaba
+- **Tras una actualización con la ventana minimizada:** si la ventana estaba minimizada cuando se instalaba una actualización, volvía pequeña en lugar de maximizada. Ahora el programa recuerda cómo estaba antes de minimizarla.
+
 ## [4.2.8] – 2026-12-23
 
 ### Nuevo – Las actualizaciones avisan (push)
