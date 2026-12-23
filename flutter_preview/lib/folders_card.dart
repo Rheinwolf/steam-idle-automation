@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'core/cache_manager.dart' show describeBytes;
 import 'core/config_store.dart';
 import 'core/desktop_shell.dart';
+import 'core/folder_merge.dart';
 import 'core/folder_move.dart';
 import 'core/folder_texts.dart';
 import 'core/l10n.dart';
@@ -27,18 +28,53 @@ String foldError(MoveError e, {bool stays = true}) {
 String foldResult(MoveResult r) {
   final error = r.error;
   if (error != null) return foldError(error);
+  final joined = r.moved.where((m) => r.merged.contains(m.$1)).firstOrNull;
   return [
     if (r.files > 0) foldT('fold_done', {'files': r.files, 'size': describeBytes(r.size)}),
-    for (final (place, _, dst) in r.moved)
+    if (joined != null) foldT('fold_done_merge', {'path': joined.$3}), // the other places went along
+    for (final (place, _, dst) in r.moved.where((m) => !r.merged.contains(m.$1)))
       r.adopted.contains(place) ? foldT('fold_done_adopt', {'path': dst}) : '${foldT('fold_$place')}: $dst',
     if (r.left.isNotEmpty) foldT('fold_left', {'n': r.left.length, 'path': r.left.first}),
     if (r.both.isNotEmpty) foldT('fold_both', {'n': r.both.length, 'path': r.both.first}),
     for (final path in r.replaced) foldT('fold_replaced', {'path': path}),
+    if (r.lost.isNotEmpty) '\n${foldLost(r.lost)}',
   ].join('\n');
 }
 
+/// Secrets by what the person calls them; several belong together.
+const Map<String, String> _secrets = {
+  'ai_key': 'fold_secret_ai',
+  'free_sessionid': 'fold_secret_login',
+  'free_steam_login_secure': 'fold_secret_login',
+  'remote_token': 'fold_secret_phone',
+  'remote_pair_secret': 'fold_secret_phone',
+  'push_topic': 'fold_secret_push',
+  'push_token': 'fold_secret_push',
+};
+
+/// v4.5.8: what has to be typed in again after Windows was installed anew.
+String foldLost(List<String> lost) => foldT('fold_connect_lost', {
+      'list': {for (final k in lost) foldT(_secrets[k] ?? k).replaceAll(RegExp(r'[\s:]+$'), '')}.join(', '),
+    });
+
+String _names(Iterable<String> places, String between) => [for (final x in places) foldT('fold_$x')].join(between);
+
+/// What lies in the folder and what will happen to it.
+String foldFound(MovePlan plan, FoundFolder found) {
+  final used = found.used?.toIso8601String().substring(0, 16).replaceAll('T', ' ') ?? '?';
+  return [
+    foldT(found.places.contains(kData) ? 'fold_connect_ask' : 'fold_connect_caches',
+        {'path': found.root, 'places': _names(found.places, '; '), 'when': used, 'games': found.games}),
+    if (found.account.isNotEmpty) foldT('fold_connect_account', {'account': found.account}),
+    if (found.missing.isNotEmpty) foldT('fold_connect_missing', {'list': found.missing.join(', ')}),
+    if (found.lost.isNotEmpty) foldLost(found.lost),
+    if (plan.steps.any((s) => inCloud(s.dst))) foldT('fold_ask_cloud', {'path': found.root}),
+    if (plan.restart) foldT('fold_ask_restart'),
+  ].join('\n\n');
+}
+
 String foldProgress(MoveProgress p) =>
-    '${foldT(p.deleting ? 'fold_deleting' : 'fold_copying', {'done': p.files, 'total': p.totalFiles, 'percent': (100 * p.share).round()})}\n${p.name}';
+    '${foldT(p.deleting ? 'fold_deleting' : p.merging ? 'fold_merging' : 'fold_copying', {'done': p.files, 'total': p.totalFiles, 'percent': (100 * p.share).round()})}\n${p.name}';
 
 /// The question before a move. A place without files that only goes along is not worth a line.
 String foldQuestion(MovePlan plan, Map<String, (int, int)> sizes, Set<String> chosen) {
@@ -207,13 +243,10 @@ class FoldersCardState extends State<FoldersCard> {
     if (plan.restart && widget.tiedUp()) return _tell(foldT('fold_busy'));
     final taken = plan.taken();
     if (taken.isNotEmpty) {
-      final text = foldT('fold_taken', {'places': [for (final t in taken) foldT('fold_$t')].join(', ')});
-      final names = [for (final line in text.split('\n')) if (line.contains('=')) line.split('=').first.trim()];
-      final answer = await _dialog(text, [
-        ('cancel', names.length > 2 ? names[2] : tr('Abbrechen')),
-        (kReplace, names.length > 1 ? names[1] : kReplace),
-        (kAdopt, names.isEmpty ? kAdopt : names.first),
-      ]);
+      final both = await _threeWays('fold_merge_ask', taken, kMerge, 'one');
+      if (both == kMerge) return _join(() => mergePlan(plan, s), s);
+      if (both != 'one' || !mounted) return;
+      final answer = await _threeWays('fold_taken', taken, kAdopt, kReplace);
       if (answer != kAdopt && answer != kReplace) return;
       plan.answer(answer!);
     }
@@ -221,6 +254,41 @@ class FoldersCardState extends State<FoldersCard> {
     final sizes = {..._sizes, for (final step in plan.steps) if (_sizes[step.place] == null) step.place: measureStep(step)};
     final ok = await _dialog(foldQuestion(plan, sizes, _targets.keys.toSet()),
         [('cancel', tr('Abbrechen')), ('apply', foldT('fold_apply'))]);
+    if (ok == 'apply' && mounted) await _move(plan, s);
+  }
+
+  /// The answers stand in the text itself, one "Yes = …" per line.
+  Future<String?> _threeWays(String key, List<String> places, String yes, String no) {
+    final text = foldT(key, {'places': _names(places, ', ')});
+    final names = [for (final line in text.split('\n')) if (line.contains('=')) line.split('=').first.trim()];
+    return _dialog(text, [
+      ('cancel', names.length > 2 ? names[2] : tr('Abbrechen')),
+      (no, names.length > 1 ? names[1] : no),
+      (yes, names.isEmpty ? yes : names.first),
+    ]);
+  }
+
+  /// v4.5.8: the folder the program used before, for example after Windows was installed again.
+  Future<void> _connect() async {
+    final s = widget.settings();
+    final folder = await _askFolder(foldT('fold_connect'), Directory(s.data).parent.path);
+    if (folder != null && mounted) await _join(() => connectPlan(folder, s), s);
+  }
+
+  /// Says what was found, then merges.
+  Future<void> _join(Future<(MovePlan, FoundFolder)> Function() look, FolderSettings s) async {
+    final MovePlan plan;
+    final FoundFolder found;
+    try {
+      (plan, found) = await look();
+    } on MoveError catch (e) {
+      return _tell(foldError(e));
+    } on Exception catch (e) {
+      return _tell(foldError(MoveError('read', '', '$e')));
+    }
+    if (plan.restart && widget.tiedUp()) return _tell(foldT('fold_busy'));
+    if (!mounted) return;
+    final ok = await _dialog(foldFound(plan, found), [('cancel', tr('Abbrechen')), ('apply', foldT('fold_apply'))]);
     if (ok == 'apply' && mounted) await _move(plan, s);
   }
 
@@ -355,6 +423,10 @@ class FoldersCardState extends State<FoldersCard> {
             _busy ? null : () => setState(() => _targets.addAll({for (final x in kFolderPlaces) x: kStandard}))),
       ]),
       const SizedBox(height: 8),
+      _button('fold_connect', foldT('fold_connect'), _busy ? null : () => unawaited(_connect())),
+      const SizedBox(height: 4),
+      Text(foldT('fold_connect_hint'), style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
+      const SizedBox(height: 8),
       Wrap(spacing: 8, runSpacing: 6, children: [
         ElevatedButton(
           key: const ValueKey('fold_confirm'),
@@ -386,6 +458,7 @@ class FoldersCardState extends State<FoldersCard> {
       if (_advanced) ...[
         _choice('move_compare', s.compare, kMoveCompare),
         _choice('move_originals', s.originals, kMoveOriginals),
+        _choice('connect_settings', s.connect, kConnectSettings),
       ],
     ]);
   }

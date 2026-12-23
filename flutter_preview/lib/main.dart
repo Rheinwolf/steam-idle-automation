@@ -15157,6 +15157,7 @@ class _PreviewShellState extends State<PreviewShell>
         'log_dir': _userConfig.logDir,
         'move_compare': _userConfig.moveCompare,
         'move_originals': _userConfig.moveOriginals,
+        'connect_settings': _userConfig.connectSettings,
       });
 
   Future<void> _saveFolderOption(Map<String, Object> patch) async {

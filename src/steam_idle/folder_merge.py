@@ -86,7 +86,7 @@ def _ids(*lists: Any) -> list[int]:
 
 
 def _same_json(a: Any, b: Any) -> bool:
-    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+    return isinstance(a, bool) == isinstance(b, bool) and a == b
 
 
 def _rows(*lists: Any) -> list:
