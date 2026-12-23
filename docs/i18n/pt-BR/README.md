@@ -301,6 +301,7 @@ steam-idle serve playtime
 | 4.2.6 | Todas as pastas em uma visão geral: mover cada uma para seu próprio lugar, copiada e comparada com segurança | ✅ |
 | 4.2.7 | Novos pacotes grátis chegam ao vivo da lista de mudanças da Steam e vão para o começo da fila | ✅ |
 | 4.2.8 | As atualizações podem avisar por push em vez de serem procuradas; o horário fixo de busca acabou | ✅ |
+| 4.2.9 | Após uma atualização, a janela volta maximizada e no seu monitor, mesmo que estivesse minimizada | ✅ |
 
 ## Comunidade
 

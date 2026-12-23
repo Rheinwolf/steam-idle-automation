@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.2.9] – 2026-12-23
+
+### Behoben – Das Fenster bleibt auf seinem Monitor
+- **Nach einem Update im minimierten Zustand:** Ein kleines Fenster konnte danach auf dem Hauptmonitor aufgehen. Es kommt jetzt erst an seinen Platz und wird dann minimiert.
+- **Verschoben oder versteckt:** Ein maximiertes Fenster, das mit Win + Umschalt + Pfeiltaste auf einen anderen Monitor verschoben wurde, öffnet sich beim nächsten Mal dort. Ein neben der Uhr verstecktes Fenster behält seinen letzten Platz.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
 ## [4.2.8] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

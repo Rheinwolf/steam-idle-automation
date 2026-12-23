@@ -63,6 +63,8 @@ Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). 
 
 **4.2.8 – Güncellemeler kendini bildirir (push):** **Sormak yerine haber almak:** *Ayarlar → Güncellemeler → Çalışırken* altında yeni seçenek: “Yeni sürüm çıkar çıkmaz (push)”. Program, ücretsiz ntfy.sh hizmetine bir hat açık tutar ve bir sürüm hazır olunca haber alır. Bakma, indirme ve denetleme yine GitHub'da yapılır; bir ileti kaybolursa diye günde bir kez kendisi de bakar. ntfy.sh IP adresinizi gördüğü için siz seçene kadar kapalıdır. **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir. **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
 
+**4.2.9 – Pencere eski hâliyle geri geliyor:** **Simge durumundayken yapılan güncellemeden sonra:** bir güncelleme kurulurken pencere simge durumundaysa, ekranı kaplamak yerine küçük geri geliyordu. Program artık pencerenin simge durumuna küçültülmeden önceki hâlini hatırlıyor. **Taşınan veya gizlenen:** Win + Shift + ok tuşuyla başka bir monitöre taşınan, ekranı kaplayan pencere bir sonraki sefer orada açılır; saatin yanına gizlenen pencere de son yerini korur.
+
 ## Kaldırma
 
 Windows: *Ayarlar → Uygulamalar → Steam Idle Automation (…) → Kaldır*. `Belgeler/Steam Idle Automation` içindeki ayarlarınız ve ilerlemeniz kalır; her şeyin gitmesini istiyorsanız o klasörü elle silin.

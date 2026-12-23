@@ -301,6 +301,7 @@ steam-idle serve playtime
 | 4.2.6 | Todas las carpetas en una vista: mover cada una a su propio lugar, copiada y comparada con seguridad | ✅ |
 | 4.2.7 | Los paquetes gratuitos nuevos llegan en directo desde la lista de cambios de Steam y pasan al principio de la cola | ✅ |
 | 4.2.8 | Las actualizaciones pueden avisar por push en vez de buscarse; la hora fija de búsqueda ha desaparecido | ✅ |
+| 4.2.9 | Tras una actualización, la ventana vuelve maximizada y en su monitor, aunque estuviera minimizada | ✅ |
 
 ## Comunidad
 

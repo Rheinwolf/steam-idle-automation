@@ -9,6 +9,11 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.2.9] – 2026-12-23
+
+### 修正 – ウィンドウが元の状態で戻る
+- **最小化中の更新のあと:** 更新のインストール時にウィンドウが最小化されていると、最大化ではなく小さいサイズで戻っていました。最小化する前の状態を記憶するようになりました。
+
 ## [4.2.8] – 2026-12-23
 
 ### 追加 – アップデートを通知で受け取る（プッシュ）

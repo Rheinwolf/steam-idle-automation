@@ -63,6 +63,8 @@ Jedes Programm sucht beim Start nach einem neueren Release (abschaltbar: `check_
 
 **4.2.8 – Updates melden sich (Push):** **Bescheid bekommen statt nachfragen:** neue Auswahl unter *Einstellungen → Updates → Während es läuft*: „Sobald eine Version erscheint (Push)“. Das Programm hält eine Leitung zum kostenlosen Dienst ntfy.sh offen und bekommt Bescheid, sobald eine Version fertig ist. Nachgesehen, geladen und geprüft wird weiter bei GitHub, und einmal am Tag schaut es selbst nach, falls eine Nachricht verloren ging. Aus, bis du es wählst, denn ntfy.sh sieht deine IP-Adresse. **Alle 5 Minuten heißt alle 5 Minuten:** die feste Uhrzeit mit Tag, Stunde und Minute ist weg. Wer sie gewählt hatte, bekommt jetzt den Abstand, der daneben eingestellt ist. **Nur was zählt:** das klassische Fenster blendet Update-Optionen aus, die bei deiner Auswahl nichts bewirken.
 
+**4.2.9 – Das Fenster kommt so zurück, wie es war:** **Nach einem Update im minimierten Zustand:** War das Fenster minimiert, als sich ein Update installierte, kam es klein statt maximiert zurück. Das Programm merkt sich jetzt, wie das Fenster vor dem Minimieren aussah. **Verschoben oder versteckt:** Ein maximiertes Fenster, das mit Win + Umschalt + Pfeiltaste auf einen anderen Monitor verschoben wurde, öffnet sich beim nächsten Mal dort. Ein neben der Uhr verstecktes Fenster behält seinen letzten Platz.
+
 ## Deinstallieren
 
 Windows: *Einstellungen → Apps → Steam Idle Automation (…) → Deinstallieren*. Einstellungen und Fortschritt in `Dokumente/Steam Idle Automation` bleiben; lösche den Ordner von Hand, wenn alles weg soll.

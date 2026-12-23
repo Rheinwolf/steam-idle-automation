@@ -63,6 +63,8 @@ Cada programa busca una versión nueva al iniciarse (se puede desactivar: `check
 
 **4.2.8 – Las actualizaciones avisan (push):** **Recibir aviso en vez de preguntar:** nueva opción en *Ajustes → Actualizaciones → Mientras se ejecuta*: «En cuanto salga una versión (push)». El programa mantiene una línea abierta con el servicio gratuito ntfy.sh y recibe el aviso cuando una versión está lista. Sigue mirando, descargando y comprobando todo en GitHub, y mira por sí mismo una vez al día por si se pierde un mensaje. Está apagado hasta que lo elijas, porque ntfy.sh ve tu dirección IP. **Cada 5 minutos significa cada 5 minutos:** la hora fija con día, hora y minuto ha desaparecido. Si la habías elegido, ahora vale el intervalo que está al lado. **Solo lo que cuenta:** la ventana clásica oculta las opciones de actualización que no tienen efecto con tu elección.
 
+**4.2.9 – La ventana vuelve como estaba:** **Tras una actualización con la ventana minimizada:** si la ventana estaba minimizada cuando se instalaba una actualización, volvía pequeña en lugar de maximizada. Ahora el programa recuerda cómo estaba antes de minimizarla. **Movida u oculta:** una ventana maximizada que se movió a otro monitor con Win + Mayús + flecha se abre allí la próxima vez, y una ventana oculta junto al reloj conserva su último sitio.
+
 ## Desinstalar
 
 Windows: *Configuración → Aplicaciones → Steam Idle Automation (…) → Desinstalar*. Tus ajustes y progreso en `Documentos/Steam Idle Automation` se quedan; borra esa carpeta a mano si quieres eliminarlo todo.
