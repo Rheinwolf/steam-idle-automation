@@ -1,4 +1,4 @@
-"""Store search, page "Packs" (v4.5.5): every bundle and package with its price per game (rules in :mod:`bundles`)."""
+"""Store search, page "Packs" (v4.5.4): every bundle and package with its price per game (rules in :mod:`bundles`)."""
 from __future__ import annotations
 
 import contextlib

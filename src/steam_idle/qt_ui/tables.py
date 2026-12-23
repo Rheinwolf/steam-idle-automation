@@ -528,7 +528,7 @@ class ListTable(QWidget):
         delegate.no_picture = self.visible_rows.painted_without
 
     def show_marks(self, column: int) -> None:
-        """This column holds check marks (v4.5.5): a click, or the space bar on the chosen row, ticks it."""
+        """This column holds check marks (v4.5.4): a click, or the space bar on the chosen row, ticks it."""
         self.mark_column = column
         self.table.clicked.connect(lambda ix: self._mark(ix) if ix.column() == column else None)
         key = QShortcut(QKeySequence(Qt.Key.Key_Space), self.table, context=Qt.ShortcutContext.WidgetShortcut)

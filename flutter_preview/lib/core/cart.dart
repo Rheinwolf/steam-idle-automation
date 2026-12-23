@@ -4,7 +4,7 @@ import 'bundles.dart';
 import 'event_helper.dart' show EvHttp, evHttp;
 import 'other_device.dart' show odTokenFromLogin;
 
-/// v4.5.5: Marked games and packs together into the Steam cart – same rules as `cart.py` in the Python app.
+/// v4.5.4: Marked games and packs together into the Steam cart – same rules as `cart.py` in the Python app.
 ///
 /// The app only fills the cart. Paying is not built in anywhere: the last step is always the person's
 /// own click on Steam's page.

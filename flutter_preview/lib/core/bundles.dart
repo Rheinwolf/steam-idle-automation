@@ -4,7 +4,7 @@ import 'dart:io';
 import 'cache_store.dart';
 import 'event_helper.dart' show EvHttp;
 
-/// v4.5.5: Every bundle and package of the Steam store with its price per game – same rules, same cache
+/// v4.5.4: Every bundle and package of the Steam store with its price per game – same rules, same cache
 /// (`store_bundles` in `steam_cache.db`) and same options as `bundles.py` in the Python app.
 const String kBdCacheFile = 'store_bundles.json';
 const String kBundle = 'bundle', kSub = 'sub';

@@ -1,4 +1,4 @@
-// v4.5.5: cheap packs and the Steam cart – same rules as tests/test_bundles.py and tests/test_cart.py.
+// v4.5.4: cheap packs and the Steam cart – same rules as tests/test_bundles.py and tests/test_cart.py.
 // Steam is never asked; the cart lives in this file.
 import 'dart:convert';
 import 'dart:io';

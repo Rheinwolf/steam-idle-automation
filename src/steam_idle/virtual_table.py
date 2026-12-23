@@ -149,7 +149,7 @@ class VirtualTable(Generic[T]):
 
         The table fills it by itself; the formatter does not know it and it cannot be filtered.
 
-        ``mark_column`` (v4.5.5): a click into it, or the space bar, calls ``on_mark(rows, extend)``.
+        ``mark_column`` (v4.5.4): a click into it, or the space bar, calls ``on_mark(rows, extend)``.
         With Shift ``rows`` are all from the last click to this one, the clicked one last.
         """
         self.frame = ttk.Frame(parent)

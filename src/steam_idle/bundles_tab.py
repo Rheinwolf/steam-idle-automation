@@ -1,4 +1,4 @@
-"""Tab "Store search", second half (v4.5.5): cheap packs, marked rows and the Steam cart.
+"""Tab "Store search", second half (v4.5.4): cheap packs, marked rows and the Steam cart.
 
 A mixin of :class:`app.App` next to :class:`store_search_tab.StoreSearchTabMixin`. The rules are in
 :mod:`bundles` and :mod:`cart`, the words in :mod:`bundles_view`.

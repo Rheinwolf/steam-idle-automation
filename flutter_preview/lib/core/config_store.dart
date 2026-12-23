@@ -524,7 +524,7 @@ class AppConfig {
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
 
-  /// v4.5.5: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
+  /// v4.5.4: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
   final Map<String, dynamic> packs;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;

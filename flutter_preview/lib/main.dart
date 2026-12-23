@@ -589,7 +589,7 @@ class _PreviewShellState extends State<PreviewShell>
   Timer? _ssSaveTimer;
   final TextEditingController _ssTextCtrl = TextEditingController();
   final ScrollController _ssHScroll = ScrollController();
-  // v4.5.5: cheap packs, marked rows and the Steam cart
+  // v4.5.4: cheap packs, marked rows and the Steam cart
   bool _ssPacks = false;
   late final PackDesk _packs = PackDesk(
     save: _saveUiPref,

@@ -56,7 +56,7 @@ class StoreSearchTabMixin:
         self._ss_result: Optional[ss.Result] = None
         self._ss_facts = game_facts.GameFacts()
         self._ss_facts_stop: Optional[list[bool]] = None    # set while times and ratings are being loaded
-        tab = self._build_store_views(tab)      # v4.5.5: games | packs, and the cart below
+        tab = self._build_store_views(tab)      # v4.5.4: games | packs, and the cart below
         tab.columnconfigure(0, weight=1)
 
         top = ttk.Frame(tab)

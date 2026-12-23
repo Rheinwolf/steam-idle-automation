@@ -1081,7 +1081,7 @@ class Settings:
     store_search_mark_owned: bool = True   # owned apps in green
     store_search_cheap_max: float = 1.0    # "Many games for little money": highest price in euros
     store_search_tag_language: str = ""    # "" = the language of the app
-    # v4.5.5 cheap packs (bundles.py) and the Steam cart (cart.py)
+    # v4.5.4 cheap packs (bundles.py) and the Steam cart (cart.py)
     bundles_query: dict = field(default_factory=dict)      # the last search
     bundles_auto: bool = True              # load the list again when it is shown and too old
     bundles_cache_hours: int = 24          # too old after this many hours
