@@ -14,7 +14,7 @@
 
 ### 修复 – Qt
 - **新窗口（Qt）卡住的次数大大减少：** 窗口绘制时，后台工作会让路。
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 

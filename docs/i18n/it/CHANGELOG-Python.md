@@ -14,7 +14,7 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 ### Corretto – Qt
 - **La nuova finestra (Qt) si blocca molto meno spesso:** il lavoro in background si fa da parte mentre la finestra viene disegnata.
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 

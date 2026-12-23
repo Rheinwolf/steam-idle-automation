@@ -14,7 +14,7 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 ### Behoben – Qt
 - **Das neue Fenster (Qt) hängt viel seltener:** Arbeit im Hintergrund macht jetzt Platz, solange das Fenster zeichnet.
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 

@@ -14,7 +14,7 @@
 
 ### 수정 – Qt
 - **새 창(Qt)이 멈추는 일이 훨씬 줄어듦:** 창을 그리는 동안 백그라운드 작업이 양보합니다.
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 

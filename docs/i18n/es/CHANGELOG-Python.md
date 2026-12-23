@@ -14,7 +14,7 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 ### Corregido – Qt
 - **La ventana nueva (Qt) se bloquea mucho menos:** el trabajo en segundo plano cede el paso mientras la ventana se dibuja.
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 

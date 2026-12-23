@@ -641,6 +641,7 @@ class Live(QObject):
         super().__init__(parent)
         self.engine = QtEngine(settings, self._event)
         self._thread: Optional[threading.Thread] = None
+        self._give_way: list = []       # the links to Qt's loop, see start()
         self._asked: set[str] = set()       # views whose numbers are on the way
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
@@ -666,12 +667,15 @@ class Live(QObject):
     def start(self) -> None:
         if self._thread is None:
             loop = QAbstractEventDispatcher.instance()
-            loop.awake.connect(give_way.window_works)
-            loop.aboutToBlock.connect(give_way.window_rests)
+            self._give_way = [loop.awake.connect(give_way.window_works), loop.aboutToBlock.connect(give_way.window_rests)]
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
     def stop(self, wait: float = 0.0) -> None:
+        for link in self._give_way:         # nothing of Python may hang on Qt's loop when the process ends
+            QObject.disconnect(link)
+        self._give_way = []
+        give_way.window_rests()
         self.engine.request_stop()
         if self._thread is not None and wait > 0:
             self._thread.join(timeout=wait)

@@ -14,7 +14,7 @@
 
 ### 修正 – Qt
 - **新しいウィンドウ（Qt）が固まる回数が大幅に減少:** ウィンドウの描画中はバックグラウンドの処理が譲ります。
-- **Tests:** +28 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
 
 ## [4.4.2] – 2026-12-23
 
