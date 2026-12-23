@@ -100,6 +100,7 @@ import 'media_dialog.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'inventory_view.dart';
+import 'packs_view.dart';
 import 'market_dialog.dart';
 import 'theme.dart';
 import 'core/cache_dir.dart';
@@ -109,6 +110,9 @@ import 'ach_extras_view.dart';
 import 'core/ach_extras.dart';
 import 'core/ach_extras_texts.dart';
 import 'core/ach_potential.dart';
+import 'core/bundles.dart';
+import 'core/bundles_texts.dart';
+import 'core/cart.dart';
 import 'core/catalog.dart';
 import 'cheat_dialog.dart';
 import 'core/store_pictures.dart';
@@ -582,6 +586,16 @@ class _PreviewShellState extends State<PreviewShell>
   Timer? _ssSaveTimer;
   final TextEditingController _ssTextCtrl = TextEditingController();
   final ScrollController _ssHScroll = ScrollController();
+  // v4.5.5: cheap packs, marked rows and the Steam cart
+  bool _ssPacks = false;
+  late final PackDesk _packs = PackDesk(
+    save: _saveUiPref,
+    cachePath: () => CacheDir.file(_cacheDataDir, kBdCacheFile),
+    owned: () => {for (final g in _games) if (!g.isFamily) g.appid},
+    login: () => _userConfig.freeSteamLoginSecure,
+    country: () => _userConfig.priceCountry,
+    log: (text) => _addLog(text, tag: 'store_search'),
+  );
   LudManifest? _ludManifest;
   bool _ludBusy = false;
   List<String> _collRules = const ['tag', 'playtime'];
@@ -3614,6 +3628,7 @@ class _PreviewShellState extends State<PreviewShell>
     _ssSaveTimer?.cancel();
     _ssTextCtrl.dispose();
     _ssHScroll.dispose();
+    _packs.dispose();
     _cardFarmer?.stop();
     _playTimer?.cancel();
     _limitTimer?.cancel();
@@ -4442,7 +4457,7 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements': games('achievements', 'achievements', _achRunning),
       'free': one(_freeRunning || _freeLoopActive) + one(_freeWatchBusy),
       'cards': _cardFarmer == null ? 0 : math.max(1, _workerMgr.activeCountForOwner('cards')),
-      'tools': one(_marketDesk?.busy.isNotEmpty ?? false) + one(_keysBusy) + one(_licencesBusy) + FactRun.active.length +
+      'tools': one(_marketDesk?.busy.isNotEmpty ?? false) + one(_keysBusy) + one(_licencesBusy) + FactRun.active.length + _packs.active +
           _workerMgr.activeCountForOwner('test'),
       'events': one(_events.running),
       'pictures': one(_storePictures.running),
@@ -4556,6 +4571,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (parts.contains('cards')) _cardFarmer?.stop();
     if (parts.contains('tools')) {
       _marketDesk?.stop();
+      _packs.stop();
       for (final run in FactRun.active) {
         run.halt();
       }
@@ -9064,6 +9080,7 @@ class _PreviewShellState extends State<PreviewShell>
           _svtOpts = SaveTabOptions.fromConfig(userState.config.saveTab);
           _cheatOpts = cheatOptions(userState.config.cheats);
           _ssOpts = SsOptions.fromConfig(userState.config.storeSearch);
+          _packs.useConfig(userState.config.packs);
           _ssQuery = SsQuery.fromJson(_ssOpts.query);
           _ssTextCtrl.text = _ssQuery.text;
           _ssFormGen++;
@@ -14055,6 +14072,7 @@ class _PreviewShellState extends State<PreviewShell>
         'license_kinds_cache': 'Lizenzarten',
         'ludusavi_manifest': 'Ludusavi-Spielstandpfade',
         'steam_tags': 'Tag-Namen (Store-Suche)',
+        'store_bundles': 'Spielepakete',
         'workshop_details': 'Workshop-Namen und -Versionen',
         'ach_extras_cache': 'Freischaltzeiten und weltweite Quoten',
       }[doc] ??
@@ -14194,6 +14212,8 @@ class _PreviewShellState extends State<PreviewShell>
         _ludManifest = null;
       case 'ach_extras_cache':
         _extras.forget();
+      case 'store_bundles':
+        BdShelf.forget();
     }
   }
 
@@ -14820,6 +14840,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.8.9: what a cache is for, when it fills and what a rule does to it.
   String _cacheDesc(String doc) => tr({
         'ach_extras_cache': kExtrasDe['cache_desc_ach_extras_cache']!,
+        'store_bundles': kPacksDe['cache_desc_store_bundles']!,
         for (final doc in const ['protondb_cache', 'steam_tags', 'workshop_details']) doc: kFactsDe['cache_desc_$doc']!,
         'steam_catalog':
             'eine Liste aller Apps auf Steam mit Typ, Preis und Anzahl der Achievements. Füllt sich im Hintergrund (②): beim ersten Mal etwa eine halbe Stunde, danach nur neue und geänderte Apps. Free Packages und die Statistik lesen daraus.',
@@ -15840,6 +15861,15 @@ class _PreviewShellState extends State<PreviewShell>
     _ssSaveTimer = Timer(const Duration(seconds: 3), () => _saveUiPref(_ssOpts.toConfig()));
   }
 
+  CartMark _ssMark(SsHit h) =>
+      CartMark(kCartApp, h.appid, h.app.name.isEmpty ? 'App ${h.appid}' : h.app.name, h.app.free ? 0 : h.app.price);
+
+  /// From the game list: which packs hold this game?
+  void _ssFindPacks(int appid) {
+    _packs.use(BdQuery(text: 'app:$appid', owned: 'any', adult: true, minGames: null));
+    setState(() => _ssPacks = true);
+  }
+
   void _ssOnShown() {
     if (!_catalogCache) return;
     _ssRefreshTags();
@@ -16097,6 +16127,10 @@ class _PreviewShellState extends State<PreviewShell>
       _ctxItem('ach', Icons.emoji_events_rounded, ssT('ss_ctx_achievements'),
           enabled: (h.app.achievements ?? 0) > 0 || h.app.storeAch == true),
       const PopupMenuDivider(),
+      _ctxItem('mark', Icons.add_shopping_cart_rounded,
+          packT(_packs.marks.has('$kCartApp:${h.appid}') ? 'cart_unmark' : 'cart_mark')),
+      _ctxItem('packs', Icons.inventory_2_rounded, packT('bd_ctx_find')),
+      const PopupMenuDivider(),
       _ctxItem('id', Icons.tag_rounded, ssT('ss_ctx_copy_id')),
       _ctxItem('name', Icons.title_rounded, ssT('ss_ctx_copy_name')),
       _ctxItem('ids', Icons.copy_all_rounded, ssT('ss_ctx_copy_ids')),
@@ -16112,6 +16146,10 @@ class _PreviewShellState extends State<PreviewShell>
         _openSteamUrl('steam://store/${h.appid}');
       case 'ach':
         _ssOpenAchievements(h);
+      case 'mark':
+        _packs.mark([_ssMark(h)]);
+      case 'packs':
+        _ssFindPacks(h.appid);
       case 'id':
         await _copyToClipboard('${h.appid}', 'AppID');
       case 'name':
@@ -16499,7 +16537,7 @@ class _PreviewShellState extends State<PreviewShell>
     final cols = [for (final c in _ssOpts.columns) if (kSsColumns.contains(c)) c];
     final hits = _ssShown;
     const nameWidth = 280.0;
-    final total = cols.fold<double>(0, (s, c) => s + (c == 'name' ? nameWidth : _ssColWidth[c] ?? 90)) + 16;
+    final total = cols.fold<double>(0, (s, c) => s + (c == 'name' ? nameWidth : _ssColWidth[c] ?? 90)) + 16 + CartBox.width;
     Widget cell(String c, Widget child) {
       final w = c == 'name' ? null : _ssColWidth[c] ?? 90;
       final aligned = Align(alignment: _ssRight.contains(c) ? Alignment.centerRight : Alignment.centerLeft, child: child);
@@ -16530,6 +16568,7 @@ class _PreviewShellState extends State<PreviewShell>
                   decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.cardBorder))),
                   child: Row(
                     children: [
+                      const SizedBox(width: CartBox.width),
                       for (final c in cols)
                         cell(
                           c,
@@ -16547,49 +16586,60 @@ class _PreviewShellState extends State<PreviewShell>
                   ),
                 ),
                 Expanded(
-                  child: ListView.builder(
+                  child: ListenableBuilder(
+                    listenable: _packs,
+                    builder: (context, _) => ListView.builder(
                     key: const ValueKey('ss_results'),
                     itemCount: hits.length,
                     itemExtent: 28,
                     itemBuilder: (context, i) {
                       final h = hits[i];
-                      final color = h.owned && _ssOpts.markOwned
+                      final color = _packs.marks.has('$kCartApp:${h.appid}') || (h.owned && _ssOpts.markOwned)
                           ? p.success
                           : (h.app.comingSoon == true
                               ? p.warning
                               : (h.app.kind == kCatKindNoStore ? p.muted : p.text));
-                      return GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onDoubleTap: () => _ssActivate(h),
-                        onSecondaryTapDown: (d) => _ssContextMenu(d.globalPosition, h),
-                        onLongPressStart: (d) => _ssContextMenu(d.globalPosition, h),
-                        child: Container(
-                          color: i.isOdd ? p.card.withValues(alpha: 0.35) : Colors.transparent,
-                          child: Row(
-                            children: [
-                              for (final c in cols)
-                                cell(
-                                  c,
-                                  c == 'name' && _spicOpts['pic_store_lists'] == true
-                                      ? Row(children: [
-                                          SteamCoverImage(
-                                            appid: h.appid,
-                                            width: 52,
-                                            height: 24,
-                                            isOwned: h.owned,
-                                            placeholderColor: p.surface,
-                                            iconColor: p.muted,
-                                          ),
-                                          const SizedBox(width: 8),
-                                          Expanded(child: text(c, h, color)),
-                                        ])
-                                      : text(c, h, color),
+                      return ColoredBox(
+                        color: i.isOdd ? p.card.withValues(alpha: 0.35) : Colors.transparent,
+                        child: Row(
+                          children: [
+                            // beside the rest: a double click on the row would hold back every click on the box
+                            CartBox(palette: p, desk: _packs, index: i, markAt: (n) => _ssMark(hits[n])),
+                            Expanded(
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onDoubleTap: () => _ssActivate(h),
+                                onSecondaryTapDown: (d) => _ssContextMenu(d.globalPosition, h),
+                                onLongPressStart: (d) => _ssContextMenu(d.globalPosition, h),
+                                child: Row(
+                                  children: [
+                                    for (final c in cols)
+                                      cell(
+                                        c,
+                                        c == 'name' && _spicOpts['pic_store_lists'] == true
+                                            ? Row(children: [
+                                                SteamCoverImage(
+                                                  appid: h.appid,
+                                                  width: 52,
+                                                  height: 24,
+                                                  isOwned: h.owned,
+                                                  placeholderColor: p.surface,
+                                                  iconColor: p.muted,
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Expanded(child: text(c, h, color)),
+                                              ])
+                                            : text(c, h, color),
+                                      ),
+                                  ],
                                 ),
-                            ],
-                          ),
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     },
+                  ),
                   ),
                 ),
               ],
@@ -16600,7 +16650,47 @@ class _PreviewShellState extends State<PreviewShell>
     });
   }
 
-  Widget _buildStoreSearchView(AppPalette p) {
+  /// The switch "Games | Packs" on top, the cart below both.
+  Widget _buildStoreSearchView(AppPalette p) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(spacing: 6, children: [
+              for (final packs in const [false, true])
+                ChoiceChip(
+                  key: ValueKey(packs ? 'store_packs' : 'store_games'),
+                  label: Text(packs ? packT('bd_tab_packs') : ssT('ss_kind_game')),
+                  selected: _ssPacks == packs,
+                  onSelected: (_) => setState(() => _ssPacks = packs),
+                ),
+            ]),
+            const SizedBox(height: 8),
+            Expanded(
+              child: _ssPacks
+                  ? PacksView(
+                      palette: p,
+                      desk: _packs,
+                      openUrl: _openWebUrl,
+                      copy: (name) => unawaited(_copyToClipboard(name, 'Name')),
+                      live: _ssOpts.live,
+                      delayMs: _ssOpts.delayMs,
+                    )
+                  : _buildGameSearch(p),
+            ),
+            CartBar(
+              palette: p,
+              desk: _packs,
+              openUrl: _openWebUrl,
+              shownMarks: () => _ssPacks
+                  ? [for (final h in _packs.visible) CartMark.pack(h.pack)]
+                  : [for (final h in _ssShown) if (!h.owned) _ssMark(h)],
+            ),
+          ],
+        ),
+      );
+
+  Widget _buildGameSearch(AppPalette p) {
     final res = _ssResult;
     final cat = _catalogCache ? _catalog : null;
     final waiting = cat == null
@@ -16631,7 +16721,7 @@ class _PreviewShellState extends State<PreviewShell>
       for (final x in _ssOpts.presets) 'own:${x['name']}': '⭐ ${x['name']}',
     };
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

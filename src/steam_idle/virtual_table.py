@@ -142,10 +142,15 @@ class VirtualTable(Generic[T]):
         filter_placeholder: str = "🔍",
         on_filter_change: Optional[Callable[[], None]] = None,
         counter: str = "",
+        mark_column: str = "",
+        on_mark: Optional[Callable[[list[T], bool], Any]] = None,
     ) -> None:
         """``counter``: a first column of this name shows the place in the list as it is shown right now.
 
         The table fills it by itself; the formatter does not know it and it cannot be filtered.
+
+        ``mark_column`` (v4.5.5): a click into it, or the space bar, calls ``on_mark(rows, extend)``.
+        With Shift ``rows`` are all from the last click to this one, the clicked one last.
         """
         self.frame = ttk.Frame(parent)
         self._row_height = max(12, int(row_height))
@@ -161,6 +166,8 @@ class VirtualTable(Generic[T]):
         self._on_viewport_change = on_viewport_change
         self._on_activate = on_activate
         self._on_context_menu = on_context_menu
+        self._mark_column, self._on_mark = mark_column, on_mark
+        self._mark_anchor: Optional[str] = None      # the row clicked last, by its key
         self._selected_key: Optional[str] = None
         self._selected_index: Optional[int] = None
         self._measured_bbox = False
@@ -197,7 +204,7 @@ class VirtualTable(Generic[T]):
             self.tree.column(col_id, width=width, anchor=anchor, stretch=stretch)
 
         if column_filters:
-            self._build_filter_bar(self._data_ids)
+            self._build_filter_bar([c for c in self._data_ids if c != mark_column])
 
         # Pack the vertical scrollbar FIRST so wide columns or small window sizes
         # can NEVER push or clip the scrollbar off the right edge!
@@ -222,6 +229,8 @@ class VirtualTable(Generic[T]):
             self.tree.bind("<Control-Button-1>", self._on_right_click)
         self.tree.bind("<Double-1>", self._on_double_click)
         self.tree.bind("<Return>", self._on_return)
+        if on_mark is not None:
+            self.tree.bind("<space>", self._on_space)
         self.tree.bind("<Up>", lambda _e: self._key_scroll(-1))
         self.tree.bind("<Down>", lambda _e: self._key_scroll(1))
         self.tree.bind("<Prior>", lambda _e: self._key_scroll(-max(1, self._visible_rows - 1)))
@@ -678,6 +687,8 @@ class VirtualTable(Generic[T]):
         data_idx = self._data_index_for_event(event)
         if data_idx is not None:
             self.select_index(data_idx)
+            if self._in_mark_column(event):
+                self._mark(data_idx, bool(int(event.state) & 0x0001))
             return
         try:
             region = self.tree.identify_region(event.x, event.y)
@@ -685,6 +696,41 @@ class VirtualTable(Generic[T]):
             region = ""
         if region != "separator":  # dragging a column border keeps the highlight
             self.clear_selection()
+
+    def _in_mark_column(self, event: tk.Event) -> bool:
+        if self._on_mark is None:
+            return False
+        try:
+            return self.tree.column(self.tree.identify_column(event.x), "id") == self._mark_column
+        except tk.TclError:
+            return False
+
+    def _mark(self, index: int, extend: bool) -> None:
+        if self._on_mark is None:
+            return
+        rows, key = [self._items[index]], self._key_fn
+        if extend and key is not None and self._mark_anchor is not None:
+            start = next((i for i, item in enumerate(self._items) if key(item) == self._mark_anchor), index)
+            low, high = min(start, index), max(start, index)
+            rows = self._items[low:high + 1]
+            if start > index:
+                rows = rows[::-1]
+        self._mark_anchor = key(self._items[index]) if key is not None else None
+        self._on_mark(rows, extend)
+
+    def _on_space(self, _event: tk.Event) -> str:
+        sel = self.selected_item()
+        if sel is not None:
+            self._mark(sel[0], False)
+        return "break"
+
+    def shown_items(self) -> list[T]:
+        """Every row that passes the search boxes, not only those on the screen."""
+        return list(self._items)
+
+    def repaint(self) -> None:
+        """The rows are the same, what the formatter says about them has changed."""
+        self._refresh()
 
     def _on_right_click(self, event: tk.Event) -> Optional[str]:
         try:
@@ -705,6 +751,9 @@ class VirtualTable(Generic[T]):
         if data_idx is None:
             return None
         self.select_index(data_idx)
+        if self._in_mark_column(event):     # two quick clicks on the box are two clicks, not "open"
+            self._mark(data_idx, False)
+            return "break"
         if self._on_activate is not None:
             self._on_activate(data_idx, self._items[data_idx])
         return "break"
