@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [old, new, loop]
+        part: [give_way, qt_quick, qt_ui]
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -47,9 +47,5 @@ jobs:
         shell: bash
         run: |
           python -m pip install -q "cryptography>=44" qrcodegen==1.8.0 -r requirements-qt.txt
-          case "${{ matrix.part }}" in
-            old) L="old:0.0001:0 old:0.0001:1 old:0.0001:3";;
-            new) L="new:0.005:0 new:0.005:1 new:0.005:3 new:0.001:3";;
-            loop) L=""; python -m pip install -q pytest; PYTHONPATH=src:tests python -m pytest -q tests/test_give_way.py;;
-          esac
-          for a in $L; do timeout 100 python bench_tmp.py gate ${a//:/ } || echo TIMEOUT; done
+          python -m pip install -q pytest
+          PYTHONPATH="src;tests" STEAM_IDLE_NO_STREAM=1 python -m pytest -q --durations=6 tests/test_${{ matrix.part }}.py
