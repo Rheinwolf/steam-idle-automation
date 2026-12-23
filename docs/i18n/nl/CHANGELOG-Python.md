@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.6.1] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
 ## [4.5.9] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

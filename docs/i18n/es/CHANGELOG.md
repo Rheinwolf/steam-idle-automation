@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Corregido – Las cifras de tiempo de juego y logros son correctas y ya no van a tirones
+- **Los logros se cuentan una sola vez (ventanas de Python):** si la biblioteca se actualizaba durante una sesión, todo lo desbloqueado hasta entonces se sumaba otra vez. En una sesión real había 628 desbloqueados y se mostraban 1093. Las ventanas cuentan ahora desde el inicio de la sesión, también tras una actualización, una parada o una pausa. El tiempo restante tampoco se reduce ya por error.
+- **Cifras que encajan:** un juego que se ejecuta en Logros suma ahora sus horas también en la lista de tiempo de juego. Una respuesta tardía de Steam ya no hace retroceder las cifras. Tras bloquear o desbloquear logros a mano, la lista muestra enseguida el número correcto. La línea de abajo corresponde a la vista abierta.
+- **Menos tirones en la ventana clásica:** el trabajo en segundo plano cede el paso mientras la ventana se redibuja una vez por segundo, y una lista que nadie ve no se dibuja. Medido en un equipo de prueba con 3955 juegos y mucho trabajo de fondo: unos 0,05 en lugar de 0,4 a 1,2 segundos por redibujado.
+
 ## [4.5.9] – 2026-12-23
 
 ### Añadido – Control remoto desde el móvil fuera de casa, sin VPN

@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Behoben – Spielzeit- und Achievement-Zahlen stimmen und ruckeln nicht mehr
+- **Achievements zählen nur einmal (Python-Fenster):** Wurde die Bibliothek während eines Laufs aktualisiert, kam alles bis dahin Freigeschaltete ein zweites Mal dazu. In einem echten Lauf waren 628 freigeschaltet und 1093 wurden angezeigt. Die Fenster zählen jetzt ab dem Start des Laufs, auch nach einem Update, einem Stopp oder einer Pause. Auch die Restzeit schrumpft nicht mehr fälschlich.
+- **Zahlen, die zusammenpassen:** Ein Spiel, das unter Achievements läuft, bekommt seine Stunden jetzt auch in der Spielzeit-Liste. Eine verspätete Antwort von Steam nimmt keine Zahlen mehr zurück. Nach dem Sperren oder Freischalten von Hand zeigt die Liste sofort die richtige Zahl. Die Zeile ganz unten gehört zu der Ansicht, die du offen hast.
+- **Weniger Ruckeln im klassischen Fenster:** Der Hintergrund macht jetzt Platz, während das Fenster einmal pro Sekunde neu zeichnet, und eine Liste, die niemand sieht, wird nicht gezeichnet. Gemessen auf einem Testrechner mit 3.955 Spielen und viel Arbeit im Hintergrund: etwa 0,05 statt 0,4 bis 1,2 Sekunden pro Neuzeichnen.
+
 ## [4.5.9] – 2026-12-23
 
 ### Neu – Handy-Fernbedienung unterwegs, ohne VPN

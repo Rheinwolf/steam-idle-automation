@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Naprawiono – Liczby czasu gry i osiągnięć są poprawne i już się nie zacinają
+- **Osiągnięcia liczą się tylko raz (okna w Pythonie):** gdy biblioteka została odświeżona podczas przebiegu, wszystko odblokowane do tej pory było dodawane drugi raz. W prawdziwym przebiegu odblokowano 628, a pokazano 1093. Okna liczą teraz od początku przebiegu, także po aktualizacji, zatrzymaniu lub pauzie. Pozostały czas też nie maleje już przez pomyłkę.
+- **Liczby, które do siebie pasują:** gra działająca w Osiągnięciach zyskuje teraz godziny także na liście czasu gry. Spóźniona odpowiedź Steam nie cofa już liczb. Po ręcznym zablokowaniu lub odblokowaniu lista od razu pokazuje właściwą liczbę. Wiersz na dole należy do otwartego widoku.
+- **Mniej zacięć w klasycznym oknie:** praca w tle ustępuje, gdy okno raz na sekundę rysuje się od nowa, a lista, której nikt nie widzi, nie jest rysowana. Zmierzono na komputerze testowym z 3955 grami i zajętym tłem: około 0,05 zamiast 0,4 do 1,2 sekundy na jedno rysowanie.
+
 ## [4.5.9] – 2026-12-23
 
 ### Dodano – Pilot w telefonie poza domem, bez VPN

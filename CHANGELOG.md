@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Fixed – Playtime and achievement numbers are right and stop lagging
+- **Achievements are counted once (Python windows):** when the library was refreshed during a run, everything unlocked so far was added a second time. In one real run 628 were unlocked and 1093 were shown. The windows now count from the start of the run, also after an update, a stop or a pause. The time left no longer shrinks by mistake either.
+- **Numbers that match:** a game that runs under Achievements now gains its hours in the playtime list too. A late answer from Steam no longer takes numbers back. After you lock or unlock achievements by hand, the list shows the right count at once. The line at the bottom belongs to the view you have open.
+- **Less lag in the classic window:** the background now steps aside while the window redraws once a second, and a list nobody sees is not drawn. Measured on a test machine with 3,955 games and a busy background: about 0.05 instead of 0.4 to 1.2 seconds per redraw.
+
 ## [4.5.9] – 2026-12-23
 
 ### Added – Phone remote on the road, without a VPN

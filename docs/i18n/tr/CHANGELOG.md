@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Düzeltildi – Oyun süresi ve başarım sayıları doğru ve artık takılmıyor
+- **Başarımlar yalnızca bir kez sayılır (Python pencereleri):** Kütüphane bir çalışma sırasında yenilenince o ana kadar açılan her şey ikinci kez ekleniyordu. Gerçek bir çalışmada 628 başarım açılmıştı, 1093 gösteriliyordu. Pencereler artık çalışmanın başından sayıyor; bir güncellemeden, durdurmadan veya duraklatmadan sonra da. Kalan süre de artık yanlışlıkla kısalmıyor.
+- **Birbirine uyan sayılar:** Başarımlar altında çalışan bir oyunun saatleri artık oyun süresi listesinde de artar. Steam’in geç gelen yanıtı sayıları geri almaz. Elle kilitledikten veya açtıktan sonra liste doğru sayıyı hemen gösterir. En alttaki satır açık olan görünüme aittir.
+- **Klasik pencerede daha az takılma:** Pencere saniyede bir yeniden çizilirken arka plan artık kenara çekilir ve kimsenin görmediği bir liste çizilmez. 3.955 oyunlu ve arka planı yoğun bir test bilgisayarında ölçüldü: çizim başına 0,4–1,2 saniye yerine yaklaşık 0,05 saniye.
+
 ## [4.5.9] – 2026-12-23
 
 ### Eklendi – Dışarıdayken telefon kumandası, VPN olmadan

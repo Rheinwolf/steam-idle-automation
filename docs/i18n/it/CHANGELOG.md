@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Corretto – I numeri di tempo di gioco e achievement sono giusti e non vanno più a scatti
+- **Gli achievement sono contati una sola volta (finestre Python):** se la libreria veniva aggiornata durante una sessione, tutto ciò che era già sbloccato veniva sommato di nuovo. In una sessione reale erano 628 gli sbloccati e 1093 quelli mostrati. Ora le finestre contano dall’inizio della sessione, anche dopo un aggiornamento, uno stop o una pausa. Anche il tempo rimanente non cala più per errore.
+- **Numeri coerenti:** un gioco in esecuzione in Achievement guadagna ora le sue ore anche nella lista del tempo di gioco. Una risposta tardiva di Steam non fa più tornare indietro i numeri. Dopo aver bloccato o sbloccato a mano, la lista mostra subito il numero giusto. La riga in basso appartiene alla vista aperta.
+- **Meno scatti nella finestra classica:** il lavoro in background si fa da parte mentre la finestra si ridisegna una volta al secondo, e una lista che nessuno vede non viene disegnata. Misurato su un computer di prova con 3.955 giochi e molto lavoro in background: circa 0,05 invece di 0,4–1,2 secondi per ogni ridisegno.
+
 ## [4.5.9] – 2026-12-23
 
 ### Aggiunto – Telecomando dal telefono fuori casa, senza VPN

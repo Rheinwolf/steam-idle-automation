@@ -49,6 +49,7 @@ Il programma Python ne parla 17: inglese, tedesco, francese, spagnolo, italiano,
 | La finestra di accesso si chiude subito | Aggiornamento di Edge/Chrome; riprova o usa un altro browser. |
 | La finestra si blocca su *Cerca aggiornamenti* (Python, 3.6.8–3.8.6) | Corretto in 3.8.7. Installa 3.8.7 una volta con il Setup di Windows dalla pagina delle release (non dalla finestra di aggiornamento). |
 | Il controllo del profilo Steam ricomincia sempre dalla mia libreria | Corretto in 3.8.9: le risposte restano valide almeno 7 giorni. *Temi e impostazioni → Cache e catalogo Steam* ③ mostra entrambe le fasi. |
+| Numero di achievement troppo alto durante una sessione (Python, fino a 4.6.0) | Corretto nella 4.6.1. Era sbagliato solo il numero mostrato, non è stato sbloccato nulla in più. |
 | La cache «Dettagli app» ha solo qualche decina di voci | Normale: si riempie solo al bisogno quando si riscattano pacchetti gratuiti, per le app a cui il catalogo Steam non sa rispondere. |
 | Il telefono non si collega | Stessa Wi-Fi? Firewall consentito? Telecomando attivo? Indirizzo giusto (non 127.0.0.1)? Fuori casa: *Telecomando fuori casa (senza VPN)* / Tailscale. |
 | Il browser avvisa del certificato | Normale (certificato autofirmato). Continua una volta. |
