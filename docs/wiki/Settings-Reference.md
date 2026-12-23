@@ -37,6 +37,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
+| `stop_all_buttons` | `both` | Buttons in the window (4.4.0): `both` = Both (recommended) / `stop` = Only "Stop everything" / `quit` = Only "Stop everything and quit" / `none` = None (still in the menu next to the clock) |
+| `stop_all_hold` | `manual` | Automatic starts afterwards: `manual` = Rest until I start something (recommended) / `minutes` = Rest for a set time / `none` = Allowed right away (a schedule may start again) |
+| `stop_all_hold_minutes` | 60 | Minutes of rest |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | What "Stop everything" stops: `playtime` = Playtime / `achievements` = Achievements / `free` = Free Packages / `cards` = Trading cards / `tools` = Market, keys and licence clean-up / `events` = Event helper / `pictures` = Loading store pictures / `scans` = Searches (catalog, free list, prices, wishlist) |
+| `stop_all_ask` | `never` | Ask before stopping: `never` = Never, one click is enough (recommended) / `running` = Only while something is running / `always` = Always |
+| `stop_quit_ask` | `never` | Ask before stopping and quitting: `never` = Never, one click is enough (recommended) / `running` = Only while something is running / `always` = Always |
+| `stop_quit_wait_seconds` | 15 | Seconds games get to end cleanly when quitting |
+| `stop_quit_resume` | on | The next automatic start continues what was running |
+| `stop_quit_server` | on | Also end a server mode running in the background |
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |

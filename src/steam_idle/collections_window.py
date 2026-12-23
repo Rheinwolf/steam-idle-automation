@@ -79,6 +79,8 @@ class CollectionsWindowMixin:
             if state["run"] is not None:
                 state["run"].stop()
         win.bind("<Destroy>", on_destroy)
+        self._stop_tools["collection-facts"] = (lambda: state["run"] and state["run"].halt(),
+                                                lambda: state["run"] is not None)      # v4.4.0
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
         buttons = ttk.Frame(frame)                       # first, so a small screen never hides them

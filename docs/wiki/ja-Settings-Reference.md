@@ -37,6 +37,15 @@
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
+| `stop_all_buttons` | `both` | ウィンドウ内のボタン (4.4.0): `both` = 両方（推奨） / `stop` = 「すべて停止」のみ / `quit` = 「すべて停止して終了」のみ / `none` = なし（時計横のメニューには残ります） |
+| `stop_all_hold` | `manual` | その後の自動開始: `manual` = 自分で開始するまで休止（推奨） / `minutes` = 一定時間休止 / `none` = すぐに許可（スケジュールが再開することがあります） |
+| `stop_all_hold_minutes` | 60 | 休止する分数 |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | 「すべて停止」の対象: `playtime` = プレイ時間 / `achievements` = 実績 / `free` = Free Packages / `cards` = トレーディングカード / `tools` = マーケット、キー、ライセンス整理 / `events` = イベントヘルパー / `pictures` = ストア画像の読み込み / `scans` = 検索（カタログ、無料リスト、価格、ウィッシュリスト） |
+| `stop_all_ask` | `never` | 停止前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_ask` | `never` | 停止して終了する前に確認する: `never` = 確認しない、1クリックで実行（推奨） / `running` = 何か実行中のときだけ / `always` = 常に |
+| `stop_quit_wait_seconds` | 15 | ゲームを正しく終了するための秒数 |
+| `stop_quit_resume` | オン | 次回の自動起動時に実行中だったものを続ける |
+| `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |

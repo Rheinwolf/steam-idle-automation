@@ -16,7 +16,8 @@ struct HomeView: View {
                     Hero(status: st)
                     // v4.4.6: only while the PC is signed out; else it waits on the page of Free Packages
                     if st.free.login == "needed" || st.free.login == "running" { DetailCard(title: "") { SteamLoginView().id(model.openId) } }
-                    GlassGroup { cards(st) }
+                    // No GlassGroup here: it draws all its glass in one layer on top and would bury the round buttons.
+                    cards(st)
                 } else {
                     ProgressView().controlSize(.large).padding(.top, 80)
                 }

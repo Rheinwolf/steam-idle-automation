@@ -618,7 +618,7 @@ const Map<String, Map<String, String>> kStrings = {
     "d_ach_all": "Alle",
     "d_ach_got": "Geschafft",
     "d_ach_open": "Offen",
-    "d_ach_hidden": "Verstecktes Erfolg",
+    "d_ach_hidden": "Versteckter Erfolg",
     "d_ach_none": "Hier gibt es keine Erfolge",
     "d_tap_reveal": "Antippen zum Aufdecken",
     "ios_app_name": "Idle Remote – für Steam",
