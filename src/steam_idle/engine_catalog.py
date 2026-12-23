@@ -27,6 +27,7 @@ from .library import KIND_FAMILY, own_appids
 PROFILE_FILE = "profile_features_cache.json"
 CATALOG_KEYS = {"catalog_cache", "api_key", "steam_id"}
 PROFILE_KEYS = {"ach_count_steam", "profile_scan_scope", "profile_page_delay"}
+LIVE_LATER_MAX = 2_000       # changed apps kept while the catalog is being updated
 POTENTIAL_SECONDS = 60.0     # the sum over the whole catalog is work: once a minute is enough
 
 
@@ -60,6 +61,7 @@ class CatalogMixin:
         self._cat_waiting: list[Callable[[], None]] = []
         self._cat_loading = self._cat_running = self._cat_stop = False
         self._cat_gen = 0
+        self._cat_later: dict[int, dict] = {}
         self._cat_prog: Optional[catalog.CatalogProgress] = None
         self.profile_cache: Optional[pf.ProfileFeaturesCache] = None
         self.profile_statuses: dict[int, str] = {}
@@ -277,8 +279,27 @@ class CatalogMixin:
                        new=self._num(prog.new_or_changed)))
         self._potential = None
         self.free.catalog_changed()
+        later, self._cat_later = self._cat_later, {}
+        if later:
+            self.take_live_apps(later)
         if self.settings.catalog_cache:
             self._scan_again()
+        self._status_changed()
+
+    def take_live_apps(self, items: dict[int, dict]) -> None:
+        """Apps Steam has just changed, fresh from the Store (:mod:`free_live`)."""
+        cat = self.catalog
+        if cat is None or not self.settings.catalog_cache:
+            return
+        if self._cat_running:        # the update reads the same entries on its own thread
+            self._cat_later.update(items)
+            while len(self._cat_later) > LIVE_LATER_MAX:
+                self._cat_later.pop(next(iter(self._cat_later)))
+            return
+        taken, free = cat.take_live(items, time.time())
+        self._spawn("catalog-live", lambda: cat.save_apps(taken))
+        if free:
+            self.free.catalog_touched()
         self._status_changed()
 
     # -- the Steam-profile check --------------------------------------------------------------------

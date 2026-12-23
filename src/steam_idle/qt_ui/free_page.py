@@ -73,6 +73,7 @@ class FreePage(QWidget):
         self.tab = TAB_ALL
         self._drawn: Optional[FreeView] = None      # what the list shows; other pages do not pay for it
         t = self.t
+        self.sources = {"import": "SteamDB", "live": t("fl_source")}
 
         outer = QHBoxLayout(self)
         outer.setContentsMargins(28, 20, 28, 16)
@@ -166,7 +167,7 @@ class FreePage(QWidget):
             Column(t("free_col_id"), lambda e: id_text(e[0]), 160, key=lambda e: e[0].filter_appid or e[0].subid or 0),
             Column(t("free_col_ach"), lambda e: "–" if e[0].achievements is None else f"{e[0].achievements:,}", 112,
                    key=lambda e: -1 if e[0].achievements is None else e[0].achievements, right=True),
-            Column(t("free_col_source"), lambda e: "SteamDB" if e[0].source == "import" else "Steam Store", 95),
+            Column(t("free_col_source"), lambda e: self.sources.get(e[0].source, "Steam Store"), 95),
             Column(t("free_col_status"), self._state_text, 100, color=lambda e: ROW_TEXTS.get(e[1], ("", ""))[1]),
             Column(t("free_col_detail"), lambda e: e[2])), lambda e: e[0].key, t, self)
         self.table = self.list.table
@@ -253,8 +254,9 @@ class FreePage(QWidget):
     def _draw(self) -> None:
         if self.isVisible() and self._drawn is not self.view:
             self._drawn = self.view
-            if self.table.isColumnHidden(COL_SOURCE) == bool(self.status.imported):   # all from the Store: no news
-                self.table.setColumnHidden(COL_SOURCE, not self.status.imported)
+            mixed = any(e[0].source in self.sources for e in self.view.entries)     # all from the Store: no news
+            if self.table.isColumnHidden(COL_SOURCE) == mixed:
+                self.table.setColumnHidden(COL_SOURCE, not mixed)
                 QTimer.singleShot(0, self.list.search.place)
             self.list.set_rows(self.view.entries)
 

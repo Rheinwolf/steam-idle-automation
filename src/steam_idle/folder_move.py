@@ -63,7 +63,8 @@ E_SAME, E_INSIDE, E_REFUSED, E_SPACE, E_WRITE = "same", "inside", "refused", "sp
 E_READ, E_DIFFERENT, E_BUSY, E_CANCEL = "read", "different", "busy", "cancel"
 
 # -- which files are ours --------------------------------------------------------------------------
-_DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "eta_stats", "first_seen",
+_DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live",
+              "eta_stats", "first_seen",
               "event_helper", "own_games", "own_prices", "own_times", "keys_redeemed", "licence", "market_log",
               "wishlist_alerts", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",

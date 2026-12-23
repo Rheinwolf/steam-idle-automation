@@ -299,6 +299,7 @@ steam-idle serve playtime
 | 1.8.1 | Free Packages continue aussi après une mise à jour quand la connexion Steam n'est pas enregistrée | ✅ |
 | 1.8.2 | Le temps de jeu n'est compté qu'une fois : heures justes après une mise à jour, un arrêt ou une pause | ✅ |
 | 1.8.3 | Tous les dossiers dans une vue d'ensemble : chacun à son propre emplacement, copié et comparé en sécurité | ✅ |
+| 1.8.4 | Les nouveaux paquets gratuits arrivent en direct de la liste des changements de Steam et passent en tête de la file | ✅ |
 
 ## Communauté
 

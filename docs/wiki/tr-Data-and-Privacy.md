@@ -25,6 +25,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `own_times.json` (1.6.4) | kendi bitirme sürelerin |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
+| `free_live.json` (1.8.4) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
 | `keys_redeemed.json` | etkinleştirilen anahtarlar, **maskelenmiş** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | telefon kumandası sertifikası |
 | `steam_idle.log` (+ parçalar) | günlük dosyası |

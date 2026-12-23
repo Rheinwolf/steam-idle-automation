@@ -377,6 +377,7 @@ class AccountsMixin:
         self._invalidate_owned_cache()
         from . import free_watch
         self._free_watch_state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)
+        self._fl_tries.clear()
         self._account_active = self._accounts_store().active()
         self._invalidate_free_queue()
         self._refresh_free_session_badge()

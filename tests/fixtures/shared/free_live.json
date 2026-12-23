@@ -1,0 +1,940 @@
+{
+ "now": 1800000000,
+ "packages": [
+  {
+   "name": "free on demand",
+   "hex": "0a00000000313000027061636b6167656964000a0000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f2030000080808",
+   "offer": [
+    10,
+    [
+     1010
+    ],
+    0,
+    0
+   ]
+  },
+  {
+   "name": "several apps",
+   "hex": "0b00000000313100027061636b6167656964000b0000000262696c6c696e6774797065000c000000026c6963656e736574797065000100000002737461747573000000000000617070696473000230000500000002310006000000080808",
+   "offer": [
+    11,
+    [
+     5,
+     6
+    ],
+    0,
+    0
+   ]
+  },
+  {
+   "name": "limited giveaway",
+   "hex": "0c00000000313200027061636b6167656964000c0000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f40300000800657874656e646564000165787069727974696d65003138303030383634303000080808",
+   "offer": [
+    12,
+    [
+     1012
+    ],
+    0,
+    1800086400
+   ]
+  },
+  {
+   "name": "starts later",
+   "hex": "0d00000000313300027061636b6167656964000d0000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f50300000800657874656e6465640002737461727474696d650080234b6b080808",
+   "offer": [
+    13,
+    [
+     1013
+    ],
+    1800086400,
+    0
+   ]
+  },
+  {
+   "name": "over",
+   "hex": "0e00000000313400027061636b6167656964000e0000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f60300000800657874656e646564000165787069727974696d65003137393939393939393900080808",
+   "offer": null
+  },
+  {
+   "name": "sold in the store",
+   "hex": "0f00000000313500027061636b6167656964000f0000000262696c6c696e67747970650001000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f7030000080808",
+   "offer": null
+  },
+  {
+   "name": "switched off",
+   "hex": "1000000000313600027061636b616765696400100000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300020000000061707069647300023000f8030000080808",
+   "offer": null
+  },
+  {
+   "name": "free weekend",
+   "hex": "1100000000313700027061636b616765696400110000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f90300000800657874656e6465640002667265657765656b656e640001000000080808",
+   "offer": null
+  },
+  {
+   "name": "demo withdrawn",
+   "hex": "1200000000313800027061636b616765696400120000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000fa0300000800657874656e646564000164656163746976617465645f64656d6f003100080808",
+   "offer": null
+  },
+  {
+   "name": "without an app",
+   "hex": "1300000000313900027061636b616765696400130000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300080808",
+   "offer": null
+  }
+ ],
+ "judge": [
+  {
+   "name": "free game",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "verdict": "find",
+   "find": {
+    "subid": 1,
+    "appid": 5,
+    "name": "Game",
+    "kind": "games",
+    "ends": 0,
+    "found": 1800000000,
+    "achievements": 0,
+    "cards": false
+   }
+  },
+  {
+   "name": "achievements are counted later",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true,
+     "categories": {
+      "feature_categoryids": [
+       2,
+       22,
+       29
+      ]
+     }
+    }
+   },
+   "verdict": "find",
+   "find": {
+    "subid": 1,
+    "appid": 5,
+    "name": "Game",
+    "kind": "games",
+    "ends": 0,
+    "found": 1800000000,
+    "achievements": null,
+    "cards": true
+   }
+  },
+  {
+   "name": "demo",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 1,
+     "name": "Try me",
+     "is_free": true
+    }
+   },
+   "verdict": "find",
+   "find": {
+    "subid": 1,
+    "appid": 5,
+    "name": "Try me",
+    "kind": "demos",
+    "ends": 0,
+    "found": 1800000000,
+    "achievements": 0,
+    "cards": false
+   }
+  },
+  {
+   "name": "not out yet",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true,
+     "release": {
+      "is_coming_soon": true
+     }
+    }
+   },
+   "verdict": "wait",
+   "find": null
+  },
+  {
+   "name": "no page yet",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {},
+   "verdict": "wait",
+   "find": null
+  },
+  {
+   "name": "hidden page",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": false,
+     "type": 0,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "verdict": "wait",
+   "find": null
+  },
+  {
+   "name": "costs money, the free package is for testers",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": false,
+     "best_purchase_option": {
+      "packageid": 7,
+      "final_price_in_cents": "999"
+     }
+    }
+   },
+   "verdict": "drop",
+   "find": null
+  },
+  {
+   "name": "the best offer is this package for nothing",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": false,
+     "best_purchase_option": {
+      "packageid": 1,
+      "final_price_in_cents": "0"
+     }
+    }
+   },
+   "verdict": "find",
+   "find": {
+    "subid": 1,
+    "appid": 5,
+    "name": "Game",
+    "kind": "games",
+    "ends": 0,
+    "found": 1800000000,
+    "achievements": 0,
+    "cards": false
+   }
+  },
+  {
+   "name": "limited giveaway of a paid game",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    1800086400
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": false
+    }
+   },
+   "verdict": "find",
+   "find": {
+    "subid": 1,
+    "appid": 5,
+    "name": "Game",
+    "kind": "games",
+    "ends": 1800086400,
+    "found": 1800000000,
+    "achievements": 0,
+    "cards": false
+   }
+  },
+  {
+   "name": "giveaway is over",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    1799913600
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "verdict": "drop",
+   "find": null
+  },
+  {
+   "name": "giveaway starts later",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    1800086400,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "verdict": "wait",
+   "find": null
+  },
+  {
+   "name": "video",
+   "offer": [
+    1,
+    [
+     5
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 8,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "verdict": "drop",
+   "find": null
+  },
+  {
+   "name": "second app counts when the first is not out",
+   "offer": [
+    1,
+    [
+     5,
+     6
+    ],
+    0,
+    0
+   ],
+   "store": {
+    "5": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true,
+     "release": {
+      "is_coming_soon": true
+     }
+    },
+    "6": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Out",
+     "is_free": true
+    }
+   },
+   "verdict": "find",
+   "find": {
+    "subid": 1,
+    "appid": 6,
+    "name": "Out",
+    "kind": "games",
+    "ends": 0,
+    "found": 1800000000,
+    "achievements": 0,
+    "cards": false
+   }
+  }
+ ],
+ "settings": [
+  {
+   "in": {},
+   "out": {
+    "free_live": true,
+    "free_live_minutes": 5,
+    "free_live_first": "all",
+    "free_live_claim": false,
+    "free_live_tell": "all",
+    "free_live_unreleased": true,
+    "free_live_recheck_hours": 6,
+    "free_live_keep_days": 30,
+    "free_live_catalog": true
+   }
+  },
+  {
+   "in": {
+    "free_live_minutes": 0,
+    "free_live_first": "x",
+    "free_live_tell": "timed",
+    "free_live_recheck_hours": 999,
+    "free_live_keep_days": -4
+   },
+   "out": {
+    "free_live": true,
+    "free_live_minutes": 1,
+    "free_live_first": "all",
+    "free_live_claim": false,
+    "free_live_tell": "timed",
+    "free_live_unreleased": true,
+    "free_live_recheck_hours": 168,
+    "free_live_keep_days": 1,
+    "free_live_catalog": true
+   }
+  },
+  {
+   "in": {
+    "free_live": false,
+    "free_live_minutes": 99999,
+    "free_live_first": "off",
+    "free_live_claim": true,
+    "free_live_catalog": false
+   },
+   "out": {
+    "free_live": false,
+    "free_live_minutes": 1440,
+    "free_live_first": "off",
+    "free_live_claim": true,
+    "free_live_tell": "all",
+    "free_live_unreleased": true,
+    "free_live_recheck_hours": 6,
+    "free_live_keep_days": 30,
+    "free_live_catalog": false
+   }
+  }
+ ],
+ "looks": [
+  {
+   "name": "first look reads the last half day",
+   "state": {
+    "number": 0,
+    "top": 0,
+    "last_check": 0,
+    "last_recheck": 0,
+    "waiting": [],
+    "finds": []
+   },
+   "options": {},
+   "steam": {
+    "number": 500000,
+    "packages": [
+     10,
+     15
+    ],
+    "apps": [
+     1010
+    ],
+    "packages_from": 470000,
+    "apps_from": 495000,
+    "free": {
+     "10": "0a00000000313000027061636b6167656964000a0000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f2030000080808"
+    },
+    "paid": [
+     15
+    ]
+   },
+   "store": {
+    "1010": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "New",
+     "is_free": true
+    }
+   },
+   "asked_since": [
+    1,
+    470000
+   ],
+   "expect": {
+    "fresh": [
+     10
+    ],
+    "changed": 2,
+    "free": 1,
+    "state": {
+     "number": 500000,
+     "top": 15,
+     "last_check": 1800000000,
+     "last_recheck": 1800000000,
+     "waiting": [],
+     "finds": [
+      {
+       "subid": 10,
+       "appid": 1010,
+       "name": "New",
+       "kind": "games",
+       "ends": 0,
+       "found": 1800000000,
+       "achievements": 0,
+       "cards": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nothing new",
+   "state": {
+    "number": 500000,
+    "top": 15,
+    "last_check": 1799999700,
+    "last_recheck": 1799999700,
+    "waiting": [
+     [
+      13,
+      [
+       1013
+      ],
+      0,
+      0
+     ]
+    ],
+    "finds": [
+     {
+      "subid": 90,
+      "appid": 900,
+      "name": "Old",
+      "kind": "games",
+      "ends": 0,
+      "found": 1799913600,
+      "achievements": 3,
+      "cards": false
+     }
+    ]
+   },
+   "options": {},
+   "steam": {
+    "number": 500010,
+    "packages": [],
+    "apps": [
+     7
+    ],
+    "packages_from": 470000,
+    "apps_from": 495000,
+    "free": {},
+    "paid": []
+   },
+   "store": {
+    "1013": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "asked_since": [
+    500000
+   ],
+   "expect": {
+    "fresh": [],
+    "changed": 0,
+    "free": 0,
+    "state": {
+     "number": 500010,
+     "top": 15,
+     "last_check": 1800000000,
+     "last_recheck": 1799999700,
+     "waiting": [
+      [
+       13,
+       [
+        1013
+       ],
+       0,
+       0
+      ]
+     ],
+     "finds": [
+      {
+       "subid": 90,
+       "appid": 900,
+       "name": "Old",
+       "kind": "games",
+       "ends": 0,
+       "found": 1799913600,
+       "achievements": 3,
+       "cards": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a waiting package comes out when its app changes",
+   "state": {
+    "number": 500000,
+    "top": 15,
+    "last_check": 1799999700,
+    "last_recheck": 1799999700,
+    "waiting": [
+     [
+      13,
+      [
+       1013
+      ],
+      0,
+      0
+     ],
+     [
+      14,
+      [
+       1014
+      ],
+      0,
+      0
+     ]
+    ],
+    "finds": []
+   },
+   "options": {},
+   "steam": {
+    "number": 500010,
+    "packages": [],
+    "apps": [
+     1013
+    ],
+    "packages_from": 470000,
+    "apps_from": 495000,
+    "free": {},
+    "paid": []
+   },
+   "store": {
+    "1013": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Out now",
+     "is_free": true
+    },
+    "1014": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true
+    }
+   },
+   "asked_since": [
+    500000
+   ],
+   "expect": {
+    "fresh": [
+     13
+    ],
+    "changed": 0,
+    "free": 0,
+    "state": {
+     "number": 500010,
+     "top": 15,
+     "last_check": 1800000000,
+     "last_recheck": 1799999700,
+     "waiting": [
+      [
+       14,
+       [
+        1014
+       ],
+       0,
+       0
+      ]
+     ],
+     "finds": [
+      {
+       "subid": 13,
+       "appid": 1013,
+       "name": "Out now",
+       "kind": "games",
+       "ends": 0,
+       "found": 1800000000,
+       "achievements": 0,
+       "cards": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a find that now costs money disappears",
+   "state": {
+    "number": 500000,
+    "top": 95,
+    "last_check": 1799999700,
+    "last_recheck": 1799999700,
+    "waiting": [],
+    "finds": [
+     {
+      "subid": 90,
+      "appid": 900,
+      "name": "Old",
+      "kind": "games",
+      "ends": 0,
+      "found": 1799913600,
+      "achievements": 3,
+      "cards": false
+     }
+    ]
+   },
+   "options": {},
+   "steam": {
+    "number": 500010,
+    "packages": [
+     90
+    ],
+    "apps": [],
+    "packages_from": 470000,
+    "apps_from": 495000,
+    "free": {},
+    "paid": [
+     90
+    ]
+   },
+   "store": {},
+   "asked_since": [
+    500000
+   ],
+   "expect": {
+    "fresh": [],
+    "changed": 1,
+    "free": 0,
+    "state": {
+     "number": 500010,
+     "top": 95,
+     "last_check": 1800000000,
+     "last_recheck": 1799999700,
+     "waiting": [],
+     "finds": []
+    }
+   }
+  },
+  {
+   "name": "after a long break the new numbers are tried",
+   "state": {
+    "number": 100,
+    "top": 95,
+    "last_check": 1799222400,
+    "last_recheck": 1799222400,
+    "waiting": [],
+    "finds": []
+   },
+   "options": {},
+   "steam": {
+    "number": 500010,
+    "packages": [
+     120
+    ],
+    "apps": [],
+    "packages_from": 470000,
+    "apps_from": 495000,
+    "free": {
+     "100": "640000000031303000027061636b616765696400640000000262696c6c696e6774797065000c000000026c6963656e736574797065000100000002737461747573000000000000617070696473000230004c040000080808",
+     "120": "780000000031323000027061636b616765696400780000000262696c6c696e6774797065000c000000026c6963656e7365747970650001000000027374617475730000000000006170706964730002300060040000080808"
+    },
+    "paid": [
+     97,
+     110
+    ]
+   },
+   "store": {
+    "1100": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Missed",
+     "is_free": true
+    },
+    "1120": {
+     "success": 1,
+     "visible": true,
+     "type": 0,
+     "name": "Game",
+     "is_free": true,
+     "release": {
+      "is_coming_soon": true
+     }
+    }
+   },
+   "asked_since": [
+    100,
+    470010
+   ],
+   "expect": {
+    "fresh": [
+     100
+    ],
+    "changed": 5,
+    "free": 2,
+    "state": {
+     "number": 500010,
+     "top": 120,
+     "last_check": 1800000000,
+     "last_recheck": 1800000000,
+     "waiting": [
+      [
+       120,
+       [
+        1120
+       ],
+       0,
+       0
+      ]
+     ],
+     "finds": [
+      {
+       "subid": 100,
+       "appid": 1100,
+       "name": "Missed",
+       "kind": "games",
+       "ends": 0,
+       "found": 1800000000,
+       "achievements": 0,
+       "cards": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "what is not out yet is only remembered when wanted",
+   "state": {
+    "number": 500000,
+    "top": 15,
+    "last_check": 1799999700,
+    "last_recheck": 1799999700,
+    "waiting": [],
+    "finds": []
+   },
+   "options": {
+    "free_live_unreleased": false
+   },
+   "steam": {
+    "number": 500010,
+    "packages": [
+     10
+    ],
+    "apps": [],
+    "packages_from": 470000,
+    "apps_from": 495000,
+    "free": {
+     "10": "0a00000000313000027061636b6167656964000a0000000262696c6c696e6774797065000c000000026c6963656e73657479706500010000000273746174757300000000000061707069647300023000f2030000080808"
+    },
+    "paid": []
+   },
+   "store": {},
+   "asked_since": [
+    500000
+   ],
+   "expect": {
+    "fresh": [],
+    "changed": 1,
+    "free": 1,
+    "state": {
+     "number": 500010,
+     "top": 15,
+     "last_check": 1800000000,
+     "last_recheck": 1799999700,
+     "waiting": [],
+     "finds": []
+    }
+   }
+  }
+ ]
+}

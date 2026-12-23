@@ -166,6 +166,35 @@ class CatalogTest(unittest.TestCase):
         self.assertIs(e.catalog, started[1])
         self.assertTrue((catalog.SteamCatalog(e.catalog_path())).complete)
 
+    def test_live_changes_are_written(self) -> None:
+        e = self.e
+        path = e.catalog_path()
+        cat = catalog.SteamCatalog(path)
+        for appid in range(1, 60):
+            cat.apps[appid] = catalog.CatalogApp(f"App {appid}", 1, 0, details_at=5.0, kind=0)
+        cat.save(force=True)
+        e.catalog = cat
+        free = {"success": 1, "type": 0, "name": "New name", "is_free": True, "related_items": {"demo_appid": [900]}}
+        e.take_live_apps({3: free, 4: {"success": 0}, 800: free, 801: {"success": 0}})
+        self.assertIn("catalog_touched", e.free.calls)
+        self.assertNotIn(801, cat.apps)                      # a tool the Store does not know
+        self.assertTrue(e.until(lambda: not any(t.name == "catalog-live" for t in threading.enumerate())))
+        cache_store.close_all()
+        read = catalog.SteamCatalog(path)
+        self.assertEqual((read.apps[3].name, read.apps[3].free, read.apps[4].kind, read.apps[5].name),
+                         ("New name", True, catalog.KIND_NO_STORE, "App 5"))
+        self.assertTrue({800, 900} <= set(read.apps))
+        e._cat_running = True                                # an update is under way: wait for its end
+        e.take_live_apps({5: {**free, "name": "Later"}})
+        self.assertEqual(cat.apps[5].name, "App 5")
+        e._cat_running = False
+        e.catalog = cat
+        e._catalog_done(e._cat_gen, catalog.CatalogProgress(phase=catalog.PHASE_DONE))
+        self.assertEqual(cat.apps[5].name, "Later")
+        self.s.catalog_cache = False
+        e.take_live_apps({6: free})
+        self.assertEqual(cat.apps[6].name, "App 6")
+
     def test_delete(self) -> None:
         e = self.e
         e.update_catalog()

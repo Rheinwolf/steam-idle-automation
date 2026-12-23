@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QGridLayout, QLabel, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import FluentIcon as FIF, LineEdit, PushButton
 
-from .. import config as cfg, free_filter as ff, free_watch
+from .. import config as cfg, free_filter as ff, free_live, free_watch
 from ..freepackages import SORT_MOST_ACHIEVEMENTS, STORE_SORTS, normalize_store_sort, preset_filter
 from .common import mnemonic_safe, plain
 from .side_panel import PickDialog, SidePanel, name_of
@@ -19,6 +19,10 @@ PRESETS = (("all", "free_preset_all"), ("no_demos", "free_preset_no_demos"),
            ("no_demos_ach", "free_preset_no_demos_ach"), ("games_ach", "free_preset_games_ach"))
 TYPES = ("games", "demos", "dlc", "software", "soundtracks", "mods", "playtests")
 STORE_SORT_TEXTS = {"": "free_sort_relevance", "Released_DESC": "free_sort_newest", "Reviews_DESC": "free_sort_reviews"}
+LIVE_FIRST = {free_live.FIRST_ALL: "fl_first_all", free_live.FIRST_TIMED: "fl_first_timed",
+              free_live.FIRST_OFF: "fl_first_off"}
+LIVE_TELL = {free_live.FIRST_ALL: "fl_tell_all", free_live.FIRST_TIMED: "fl_tell_timed",
+             free_live.FIRST_OFF: "fl_tell_off"}
 MODE_TEXTS = {ff.MODE_ANY: "ff_mode_any", ff.MODE_ALL: "ff_mode_all"}
 
 
@@ -96,6 +100,19 @@ class FilterPanel(SidePanel):
         self._check(fold, "free_keep_unknown", "ff_keep_unknown")
         self._button(fold, "ff_reset", self.reset_refine, FIF.DELETE)
 
+        fold = self._fold("live", name_of(t, "fl_title"))
+        fold.setToolTip(t("fl_hint"))
+        self._check(fold, "free_live", "fl_enable")
+        self._number(fold, "free_live_minutes", "fl_minutes", free_live.MINUTES_MAX, low=1)
+        self._choice(fold, "free_live_first", LIVE_FIRST, "fl_first")
+        self._choice(fold, "free_live_tell", LIVE_TELL, "fl_tell")
+        self._check(fold, "free_live_claim", "fl_claim")
+        self._check(fold, "free_live_unreleased", "fl_unreleased")
+        self._number(fold, "free_live_recheck_hours", "fl_recheck", free_live.RECHECK_HOURS_MAX, low=1)
+        self._number(fold, "free_live_keep_days", "fl_keep", free_live.KEEP_DAYS_MAX, low=1)
+        self._check(fold, "free_live_catalog", "fl_catalog")
+        self.live_btn = self._button(fold, "fl_now", lambda: self.free.live.look_now(), FIF.SEARCH)
+
         fold = self._fold("watch", name_of(t, "free_watch"))
         self._number(fold, "free_watch_hours", "free_watch_hours_off", free_watch.WATCH_HOURS_MAX)
         self._check(fold, "free_watch_claim", "free_watch_claim")
@@ -118,6 +135,8 @@ class FilterPanel(SidePanel):
         self.folds["refine"].say(self.refine_summary(names))
         self.checks["free_playtest_request"].setEnabled(s.free_include_playtests)
         self.numbers["free_pause_resume_minutes"].setEnabled(s.free_pause_when_playing)
+        self.numbers["free_live_recheck_hours"].setEnabled(s.free_live_unreleased)
+        self.checks["free_live_catalog"].setEnabled(s.catalog_cache)
         self._status(self.free.status)
 
     def refine_summary(self, names: dict[str, list[str]]) -> str:
@@ -135,6 +154,8 @@ class FilterPanel(SidePanel):
     def _status(self, status) -> None:
         self.watch_btn.setEnabled(not status.watching)
         self.folds["watch"].say(self.free.watch_text())
+        self.live_btn.setEnabled(not self.free.live.busy)
+        self.folds["live"].say(self.free.live_text())
         if status.refining:
             self.folds["refine"].say(status.refining)
 
