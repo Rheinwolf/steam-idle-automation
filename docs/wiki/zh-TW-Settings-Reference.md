@@ -299,6 +299,15 @@
 | `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
+| `morning_enabled` (4.3.9) | 開 | 早安報告: 傳送報告 |
+| `morning_hour` / `morning_minute` | 8 / 0 | 小時（0–23） / 分鐘（0–59） |
+| `morning_days` | [0,1,2,3,4,5,6] | 傳送日期 |
+| `morning_late_hours` | 6 | 電腦當時關機：最多延後多少小時仍然傳送（0 = 僅準時） |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | 報告內容: `hours` = 遊玩時數, `games` = 時數最多的遊戲, `free` = 新的免費遊戲, `ach` = 新的成就, `errors` = 錯誤, `now` = 目前正在執行的內容, `total` = 總遊玩時數, `joke` = 結尾一句話 |
+| `morning_top` | 3 | 每行最多顯示的名稱數 |
+| `morning_skip_empty` | 關 | 沒有任何變化時不傳送 |
+| `morning_phone` / `morning_desktop` | 開 / 關 | 傳送到手機 / 在這台電腦上顯示 |
+| `morning_push_names` | 關 | 也透過外部推播伺服器 (ntfy) 傳送遊戲名稱 |
 
 ## AI 助理（MCP）
 | 鍵 | 預設值 | 含義 |

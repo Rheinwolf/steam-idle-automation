@@ -74,6 +74,15 @@ Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy
 - **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
 - ntfy.sh staat per internetadres en dag maar een beperkt aantal berichten toe. Achter een VPN deel je die met vreemden. Met een gratis ntfy-account en het token daarvan heb je je eigen tegoed.
 
+## Goedemorgenrapport (4.3.9)
+
+Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rapport, nieuwe gratis games, prestaties en fouten. Wat via een vreemde pushserver gaat, bevat alleen getallen, tenzij je daar namen van games toestaat.
+
+- **Elke ochtend op je telefoon:** hoeveel uren er sinds het vorige rapport bijkwamen en bij welke games, nieuwe gratis games, prestaties, fouten en wat er nu draait. Het rapport komt aan in de telefoon-app, en ook via ntfy als pushberichten aan staan.
+- **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
+- **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
+- **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
 ## Steam Deck (4.3.5)
 
 Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Spelmodus. De Deck kijkt alleen en geeft opdrachten; het idlen gebeurt nog steeds op de pc.

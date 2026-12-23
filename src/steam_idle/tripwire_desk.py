@@ -6,7 +6,7 @@ import time
 from dataclasses import replace
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import config as cfg, library, safe_store, tripwire as tw
+from . import config as cfg, library, problems, safe_store, tripwire as tw
 from .debug_log import dlog_debug, dlog_warn
 
 STATE_FILE = "tripwire.json"
@@ -166,6 +166,9 @@ class TripwireDesk:
 
         texts = []
         for f in found:
+            if f.kind != tw.OK:
+                for a in f.appids:          # v4.3.9: counted in the good-morning report
+                    problems.note(problems.CHECK, names.get(a) or f"App {a}")
             if f.kind == tw.OK and not opts["tripwire_recovered"]:
                 continue
             title = [names.get(a) or f"App {a}" for a in f.appids]

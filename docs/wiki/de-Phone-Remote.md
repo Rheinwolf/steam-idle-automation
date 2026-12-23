@@ -74,6 +74,15 @@ Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die ko
 - **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
 - ntfy.sh erlaubt je Internetadresse und Tag nur eine begrenzte Zahl an Meldungen. Hinter einem VPN teilst du sie dir mit Fremden. Mit einem kostenlosen ntfy-Konto und dessen Token hast du dein eigenes Kontingent.
 
+## Guten-Morgen-Bericht (4.3.9)
+
+Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.
+
+- **Jeden Morgen aufs Handy:** wie viele Stunden seit dem letzten Bericht dazukamen und bei welchen Spielen, neue Gratis-Spiele, Achievements, Fehler und was gerade läuft. Der Bericht kommt in der Handy-App an und zusätzlich über ntfy, wenn Push-Nachrichten eingeschaltet sind.
+- **Nichts zählt doppelt:** Das Programm merkt sich ein Foto deiner Bibliothek und vergleicht am nächsten Morgen. Stopps, Pausen und Updates dazwischen ändern nichts.
+- **Wenig verlässt dein Zuhause:** Was über den ntfy-Server läuft, enthält nur Zahlen. Spielnamen gehen nur dorthin, wenn du das selbst einschaltest.
+- **Du bestimmst:** Uhrzeit und Tage, was drinsteht, wie viele Namen, wie spät er noch kommen darf, wenn der PC aus war, und keine Meldung, wenn nichts passiert ist. Ein Knopf zeigt den Bericht jederzeit.
+
 ## Steam Deck (4.3.5)
 
 Ein Plugin für [Decky Loader](https://decky.xyz/) zeigt den Idle-Status im Spielmodus. Das Deck schaut nur zu und gibt Befehle; geidlet wird weiter auf dem PC.

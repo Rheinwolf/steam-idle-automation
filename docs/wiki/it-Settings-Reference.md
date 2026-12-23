@@ -299,6 +299,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
+| `morning_enabled` (4.3.9) | sì | Rapporto del buongiorno: Invia il rapporto |
+| `morning_hour` / `morning_minute` | 8 / 0 | Ora (0–23) / Minuto (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | In questi giorni |
+| `morning_late_hours` | 6 | PC spento: invialo ancora fino a queste ore dopo (0 = solo puntuale) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Cosa contiene: `hours` = Ore giocate, `games` = Giochi con più ore, `free` = Nuovi giochi gratis, `ach` = Nuovi achievement, `errors` = Errori, `now` = Cosa è in esecuzione adesso, `total` = Tempo di gioco totale, `joke` = Una battuta finale |
+| `morning_top` | 3 | Numero massimo di nomi per riga |
+| `morning_skip_empty` | no | Non inviare nulla se non è successo nulla |
+| `morning_phone` / `morning_desktop` | sì / no | Messaggio sul telefono / Messaggio su questo PC |
+| `morning_push_names` | no | Invia anche i nomi dei giochi tramite il server push esterno (ntfy) |
 
 ## Assistenti IA (MCP)
 | Chiave | Predefinito | Significato |

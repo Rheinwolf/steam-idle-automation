@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming,
                config as cfg,
-               control, family, licence, other_device, phone_push, play_detect, price_target, refund_guard, remote_details, remote_server, remote_tls,
+               control, family, licence, morning_desk, morning_report, other_device, phone_push, play_detect, price_target, problems, refund_guard, remote_details, remote_server, remote_tls,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
@@ -145,6 +145,10 @@ class Engine(RankMixin):
             restart=self._tripwire_restart, changed=lambda: self._emit("tripwire", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
             blocked=lambda: getattr(self, "account_busy", False))
+        self.morning = morning_desk.MorningDesk(
+            lambda: self.settings, lambda: self.t, measure=self._morning_now, log=self.log, busy=lambda: self.loading,
+            changed=lambda: self._emit("morning", None), desktop=lambda *note: self._emit("event_note", note),
+            phone=self._morning_phone)
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -293,6 +297,7 @@ class Engine(RankMixin):
         self._check_other_device(now)
         self.phone_push.tick(now)
         self._rank_tick(now)
+        self.morning.tick(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
         minutes = self.settings.auto_refresh_minutes
@@ -387,6 +392,7 @@ class Engine(RankMixin):
                 self.steam = before
                 return
             self._steam_down = True
+            problems.note(problems.STEAM)
             self.log(steam_state.TEXTS[state] + ". The run waits and carries on when Steam is back.", LVL_WARN)
             self._apply_pauses()
         elif before != state:
@@ -433,6 +439,8 @@ class Engine(RankMixin):
             back = [g for g in self.games or [] if g.name in failed]
             runner.pause()
             runner.enqueue_games(back, force_requeue=True, front=True)
+            if not self._steam_down:
+                problems.note(problems.STEAM)
             self._steam_down = True
             self.steam = steam_state.NOT_RUNNING
             self._next_probe = time.monotonic() + 5.0
@@ -508,6 +516,7 @@ class Engine(RankMixin):
 
     def _load_failed(self, text: str) -> None:
         self.loading = False
+        problems.note(problems.LIBRARY)
         self.log(text, LVL_WARN)
         self._after_load.clear()
         self._next_probe = max(self._next_probe, time.monotonic() + 30.0)
@@ -953,6 +962,20 @@ class Engine(RankMixin):
                 build_achievement_view(games, self.settings, self.ach_done, snap_a, self._session_unlocked,
                                        ach is not None, self._session_totals, random_seed=self._seed),
                 snap_p, snap_a)
+
+    def _morning_now(self) -> morning_report.Now:
+        """v4.3.9: this moment in numbers, for the good-morning report."""
+        pt_view, ach_view, snap_p, snap_a = self._views()
+        games = morning_desk.games_now(pt_view.rows, ach_view.rows) if self.games is not None else None
+        return morning_report.Now(games, len(snap_p.running) if snap_p else self._handed_over(PLAYTIME),
+                                  len(snap_a.running) if snap_a else self._handed_over(ACHIEVEMENTS),
+                                  sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_WAITING, ROW_OPEN)))
+
+    def _morning_phone(self, title: str, text: str, push: str) -> None:
+        """The own phone app reads the whole report from this PC; ``push`` may pass a foreign server."""
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+        self.phone_push.send("morning", title, push)
 
     @staticmethod
     def _state(row_state: str) -> str:

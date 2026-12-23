@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, free_filter as ff, handoff, play_detect
+from . import config as cfg, free_filter as ff, handoff, play_detect, problems
 from .debug_log import dlog_debug, dlog_warn
 from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
@@ -597,6 +597,7 @@ class ClaimRun:
                 again = True
         except _LoginLost as exc:
             login_lost = str(exc) or "expired"
+            problems.note(problems.LOGIN)
             self.log(self.t("free_auth_failed"))
         except Exception as exc:  # noqa: BLE001 - the page must never hang in "running"
             failed = f"{exc.__class__.__name__}: {exc}"
