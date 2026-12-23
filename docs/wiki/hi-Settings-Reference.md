@@ -48,7 +48,7 @@
 | `stop_quit_server` | चालू | पृष्ठभूमि में चल रहा सर्वर मोड भी बंद करें |
 | `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
-| `rgb_sync` (4.5.3) | बंद | Python: पीसी की रोशनी को ऐप के साथ मिलाएँ. प्रायोगिक: असली RGB डिवाइस के साथ अभी जाँचा नहीं गया। आपके यहाँ चले या न चले, कृपया GitHub issue में हमें बताएँ। |
+| `rgb_sync` (4.5.2) | बंद | Python: पीसी की रोशनी को ऐप के साथ मिलाएँ. प्रायोगिक: असली RGB डिवाइस के साथ अभी जाँचा नहीं गया। आपके यहाँ चले या न चले, कृपया GitHub issue में हमें बताएँ। |
 | `rgb_source` | `auto` | कनेक्शन: `auto` = अपने आप: OpenRGB, नहीं तो Windows, `openrgb` = केवल OpenRGB, `windows` = केवल Windows डायनामिक लाइटिंग |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGB सर्वर का पता / OpenRGB सर्वर का पोर्ट |
 | `rgb_effect` | `app` | प्रभाव: `app` = विंडो जैसा, `loop`, `comet`, `pulse`, `static` |

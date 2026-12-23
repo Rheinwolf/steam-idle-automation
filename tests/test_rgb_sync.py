@@ -1,4 +1,4 @@
-"""The lighting of the PC follows the running light (v4.5.3). A small OpenRGB server stands in for the real one."""
+"""The lighting of the PC follows the running light (v4.5.2). A small OpenRGB server stands in for the real one."""
 from __future__ import annotations
 
 import json

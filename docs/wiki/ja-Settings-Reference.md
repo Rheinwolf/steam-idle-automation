@@ -48,7 +48,7 @@
 | `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
-| `rgb_sync` (4.5.3) | オフ | Python: PCの照明をアプリと同期する。試験的な機能：実際のRGB機器ではまだテストされていません。動いた場合も動かない場合も、GitHubのIssueでお知らせください。 |
+| `rgb_sync` (4.5.2) | オフ | Python: PCの照明をアプリと同期する。試験的な機能：実際のRGB機器ではまだテストされていません。動いた場合も動かない場合も、GitHubのIssueでお知らせください。 |
 | `rgb_source` | `auto` | 接続: `auto` = 自動：OpenRGB、なければWindows, `openrgb` = OpenRGBのみ, `windows` = Windowsの動的ライティングのみ |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | OpenRGBサーバーのアドレス / OpenRGBサーバーのポート |
 | `rgb_effect` | `app` | 効果: `app` = ウィンドウと同じ, `loop`, `comet`, `pulse`, `static` |

@@ -4,7 +4,7 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Nuevo – La iluminación del PC con los colores de la ventana
 - **Teclado, ratón, ventiladores y memoria participan:** muestran los mismos colores en movimiento que la luz giratoria de la ventana, al mismo ritmo. Un cometa lento se desliza de lámpara en lámpara en vez de saltar.

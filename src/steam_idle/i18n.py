@@ -3444,7 +3444,7 @@ for _lang, _texts in _MORNING_TEXTS.items():
     for _i, _day in enumerate(TEXTS[_lang]["schedule_days_short"].split(",")):
         TEXTS[_lang][f"mr_day_{_i}"] = _day.strip()
 
-# v4.5.3: PC lighting in the colours of the window, also in its own file (all 17 languages)
+# v4.5.2: PC lighting in the colours of the window, also in its own file (all 17 languages)
 from .i18n_rgb import TEXTS as _RGB_TEXTS  # noqa: E402
 
 for _lang, _texts in _RGB_TEXTS.items():

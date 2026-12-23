@@ -4,7 +4,7 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Nouveau – L'éclairage du PC aux couleurs de la fenêtre
 - **Clavier, souris, ventilateurs et mémoire participent :** ils affichent les mêmes couleurs en mouvement que la lumière tournante de la fenêtre, au même rythme. Une comète lente glisse de lampe en lampe au lieu de sauter.

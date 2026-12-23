@@ -326,7 +326,7 @@ steam-idle serve playtime
 | 4.3.8 | Rank hunter on the statistics page: total playtime, live countdown to the next goal, own rank title | ✅ |
 | 4.3.9 | A report every morning on your phone: hours, new free games, achievements and errors since yesterday | ✅ |
 | 4.4.0 | One button stops everything, a second one also closes the program for good | ✅ |
-| 4.5.3 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
+| 4.5.2 | PC lighting (RGB): keyboard, mouse and fans show the running light of the window | ✅ |
 
 ## For developers
 

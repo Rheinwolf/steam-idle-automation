@@ -1,4 +1,4 @@
-"""Settings group "PC lighting" of the classic window (v4.5.3) – the Tk side of :mod:`rgb_sync`."""
+"""Settings group "PC lighting" of the classic window (v4.5.2) – the Tk side of :mod:`rgb_sync`."""
 
 from __future__ import annotations
 

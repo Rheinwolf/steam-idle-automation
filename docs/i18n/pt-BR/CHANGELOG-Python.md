@@ -4,7 +4,7 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Novo – A iluminação do PC nas cores da janela
 - **Teclado, mouse, ventoinhas e memória participam:** mostram as mesmas cores em movimento da luz giratória da janela, no mesmo ritmo. Um cometa lento desliza de lâmpada em lâmpada em vez de pular.

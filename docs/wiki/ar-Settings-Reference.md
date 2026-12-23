@@ -48,7 +48,7 @@
 | `stop_quit_server` | تشغيل | إنهاء وضع الخادم في الخلفية أيضًا |
 | `ui_window` | `qt` | Python (4.0.1): أي نافذة تُفتح، `qt` (الجديدة، موصى بها) أو `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
-| `rgb_sync` (4.5.3) | معطّل | Python: مزامنة إضاءة الحاسوب مع التطبيق. تجريبي: لم يُختبر بعد مع أجهزة RGB حقيقية. سواء عمل لديك أم لا، أخبرنا من فضلك عبر Issue على GitHub. |
+| `rgb_sync` (4.5.2) | معطّل | Python: مزامنة إضاءة الحاسوب مع التطبيق. تجريبي: لم يُختبر بعد مع أجهزة RGB حقيقية. سواء عمل لديك أم لا، أخبرنا من فضلك عبر Issue على GitHub. |
 | `rgb_source` | `auto` | الاتصال: `auto` = تلقائي: OpenRGB وإلا Windows, `openrgb` = OpenRGB فقط, `windows` = الإضاءة الديناميكية في Windows فقط |
 | `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | عنوان خادم OpenRGB / منفذ خادم OpenRGB |
 | `rgb_effect` | `app` | التأثير: `app` = كما في النافذة, `loop`, `comet`, `pulse`, `static` |

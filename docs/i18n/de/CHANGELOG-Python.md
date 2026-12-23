@@ -4,7 +4,7 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Neu – PC-Beleuchtung in den Farben des Fensters
 - **Tastatur, Maus, Lüfter und Arbeitsspeicher machen mit:** Sie zeigen dieselben wandernden Farben wie der farbige Umlauf des Fensters, im selben Takt. Ein langsamer Komet gleitet von Lampe zu Lampe, statt zu springen.

@@ -4,7 +4,7 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Yeni – PC aydınlatması pencerenin renklerinde
 - **Klavye, fare, fanlar ve bellek de katılıyor:** pencerenin dönen ışığıyla aynı hareketli renkleri aynı tempoda gösterirler. Yavaş bir kuyruklu yıldız atlamak yerine lambadan lambaya süzülür.

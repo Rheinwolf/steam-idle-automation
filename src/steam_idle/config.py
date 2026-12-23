@@ -966,7 +966,7 @@ class Settings:
     morning_phone: bool = True             # message on the phone
     morning_push_names: bool = False       # game names in what passes through the ntfy server
     morning_desktop: bool = False          # message on the PC
-    # v4.5.3: keyboard, mouse, fans … show the running light of the window (see rgb_sync.py)
+    # v4.5.2: keyboard, mouse, fans … show the running light of the window (see rgb_sync.py)
     rgb_sync: bool = False
     rgb_source: str = "auto"               # auto · openrgb · windows (Dynamic Lighting)
     rgb_host: str = "127.0.0.1"            # where the SDK server of OpenRGB runs

@@ -4,7 +4,7 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Nieuw – Pc-verlichting in de kleuren van het venster
 - **Toetsenbord, muis, ventilatoren en geheugen doen mee:** ze tonen dezelfde bewegende kleuren als het rondlopende licht van het venster, in dezelfde maat. Een langzame komeet glijdt van lampje naar lampje in plaats van te springen.

@@ -4,7 +4,7 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [4.5.3] – 2026-12-23
+## [4.5.2] – 2026-12-23
 
 ### Added – PC lighting in the colours of the window
 - **Keyboard, mouse, fans and memory join in:** they show the same moving colours as the running light of the window, in step with it. A slow comet glides from lamp to lamp instead of jumping.

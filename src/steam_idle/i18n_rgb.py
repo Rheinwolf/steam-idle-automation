@@ -1,4 +1,4 @@
-"""Texts of the PC lighting (v4.5.3), merged into :data:`i18n.TEXTS` at import (all 17 languages).
+"""Texts of the PC lighting (v4.5.2), merged into :data:`i18n.TEXTS` at import (all 17 languages).
 
 One line per text, in the order of :data:`KEYS`. Styles and colours share their names with the running light.
 """

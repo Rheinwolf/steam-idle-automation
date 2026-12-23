@@ -1,4 +1,4 @@
-"""Windows Dynamic Lighting (v4.5.3): devices that Windows 11 lights itself (Settings, Personalisation).
+"""Windows Dynamic Lighting (v4.5.2): devices that Windows 11 lights itself (Settings, Personalisation).
 
 Windows hands the light to the program in front and takes it back by itself afterwards, so nothing has
 to be put back here. In the background it only listens to programs from an MSIX package, which this one is not.

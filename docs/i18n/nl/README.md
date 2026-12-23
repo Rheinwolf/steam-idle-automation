@@ -314,7 +314,7 @@ steam-idle serve playtime
 | 4.3.8 | Ranglijstjager op de statistiekpagina: totale speeltijd, live aftellen tot het volgende doel, eigen rangtitel | ✅ |
 | 4.3.9 | Elke ochtend een rapport op je telefoon: uren, nieuwe gratis games, prestaties en fouten sinds gisteren | ✅ |
 | 4.4.0 | Eén knop stopt alles, een tweede sluit ook het programma echt af | ✅ |
-| 4.5.3 | Pc-verlichting (RGB): toetsenbord, muis en ventilatoren tonen het rondlopende licht van het venster | ✅ |
+| 4.5.2 | Pc-verlichting (RGB): toetsenbord, muis en ventilatoren tonen het rondlopende licht van het venster | ✅ |
 
 ## Community
 

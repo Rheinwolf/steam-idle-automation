@@ -314,7 +314,7 @@ steam-idle serve playtime
 | 4.3.8 | Caçador de ranking na página de estatísticas: tempo de jogo total, contagem regressiva ao vivo até a próxima meta, título próprio | ✅ |
 | 4.3.9 | Toda manhã um relatório no celular: horas, novos jogos grátis, conquistas e erros desde ontem | ✅ |
 | 4.4.0 | Um botão para tudo, um segundo também fecha o programa de verdade | ✅ |
-| 4.5.3 | Iluminação do PC (RGB): teclado, mouse e ventoinhas mostram a luz giratória da janela | ✅ |
+| 4.5.2 | Iluminação do PC (RGB): teclado, mouse e ventoinhas mostram a luz giratória da janela | ✅ |
 
 ## Comunidade
 

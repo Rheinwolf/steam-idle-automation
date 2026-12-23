@@ -1,4 +1,4 @@
-"""The lighting of the PC shows the same moving colours as the window (v4.5.3).
+"""The lighting of the PC shows the same moving colours as the window (v4.5.2).
 
 Off by default. The colours, the style and the lap time come from the running light of the window
 (:mod:`qt_ui.designs`), so keyboard and window move together. Two ways lead to the devices:

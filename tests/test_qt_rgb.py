@@ -1,4 +1,4 @@
-"""PC lighting in the new window and the way through Windows (v4.5.3). On its own, so that the Qt job on GitHub runs it."""
+"""PC lighting in the new window and the way through Windows (v4.5.2). On its own, so that the Qt job on GitHub runs it."""
 from __future__ import annotations
 
 import importlib.util

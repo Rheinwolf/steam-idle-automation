@@ -1,4 +1,4 @@
-"""A small client for the SDK server of OpenRGB (v4.5.3), written after its public protocol description.
+"""A small client for the SDK server of OpenRGB (v4.5.2), written after its public protocol description.
 
 OpenRGB knows most keyboards, mice, fans, mainboards and memory sticks. Its server listens on port
 6742 of this PC once "SDK Server" is started there. We speak protocol 3: every server since 0.7
