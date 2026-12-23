@@ -195,12 +195,49 @@ class ClaimTests(FreeEngineCase):
                 setattr(self.settings, key, False)
         self.assertEqual(self.engine.start_claiming(), "source")
 
-    def test_dead_login_ends_the_run(self) -> None:
-        self.patch(fc, "verify_session", lambda _session: (False, "expired"))
+    def dead_until(self, secure: str) -> None:
+        self.patch(fc, "verify_session", lambda s: (s.steam_login_secure == secure, "tobi"))
         self.patch(fc, "internet_available", lambda: True)
+        self.patch(fc.login_pause, "LOOK_SECONDS", 0.02)
+
+    def test_dead_login_only_pauses(self) -> None:
+        """v4.4.3: the run waits for the new sign-in and goes on by itself."""
+        self.dead_until("fresh")
+        self.answers({})
+        self.fill(game(1))
+        self.assertEqual(self.engine.start_claiming(), "")
+        self.assertTrue(wait_for(lambda: self.engine.status.waits_for_login))
+        self.assertTrue(wait_for(lambda: self.engine.status.phase == self.engine.t("free_login_phase")))
+        self.assertTrue(self.engine.claiming)
+        self.assertEqual(self.engine.remote_status()["pause_reason"], self.engine.t("free_login_paused"))
+        self.assertEqual(self.asked, [])
+        self.settings.free_sessionid, self.settings.free_steam_login_secure = "new", "fresh"
+        self.assertTrue(wait_for(lambda: not self.engine.claiming))
+        self.assertEqual(self.asked, [1001])
+        self.assertFalse(self.engine.status.waits_for_login)
+        self.assertEqual(self.engine.remote_status()["pause_reason"], "")
+        self.assertIn(self.engine.t("free_login_back"), self.logged)
+
+    def test_stop_while_it_waits_for_the_login(self) -> None:
+        self.dead_until("never")
+        self.fill(game(1))
+        self.assertEqual(self.engine.start_claiming(), "")
+        self.assertTrue(wait_for(lambda: self.engine.status.waits_for_login))
+        self.engine.stop_claiming()
+        self.assertTrue(wait_for(lambda: not self.engine.claiming))
+        self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_stopped"))
+        self.assertFalse(self.engine.status.waits_for_login)
+
+    def test_the_emergency_brake_still_ends_it(self) -> None:
+        """Steam takes the login but refuses the packages: a new sign-in would not help."""
+        (self.root / "profile").mkdir()
+        self.patch(fc, "refresh_steam_cookies_headless", lambda *_a, **_kw: mock.Mock(
+            ok=True, sessionid="new", steam_login_secure="fresh", account_name="tobi"))
+        self.patch(fc, "claim_free_batch", lambda *_a, **_kw: BatchClaimStats(auth_error=True))
         self.fill(game(1))
         self.run_claimer()
-        self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_auth_expired"))
+        self.assertIn("⛔", self.engine.status.line)
+        self.assertEqual(self.engine.status.phase, self.engine.t("free_phase_stopped"))
 
     def test_login_is_renewed_from_the_saved_sign_in(self) -> None:
         (self.root / "profile").mkdir()
@@ -262,9 +299,12 @@ class CooldownTests(FreeEngineCase):
         self.assertIs(wait.trial("1"), False)
 
     def test_dead_login_in_a_trial(self) -> None:
-        _run, wait = self.cooldown([("auth_error", None, "")])
-        with self.assertRaises(fc._LoginLost):
-            wait.trial("1")
+        run, wait = self.cooldown([("auth_error", None, "")] * 2)
+        self.patch(run, "renew_login", lambda: False)
+        self.patch(run, "wait_for_login", lambda: True)
+        self.assertIsNone(wait.trial("1"))          # signed in again: the wait for the limit goes on
+        self.patch(run, "wait_for_login", lambda: False)
+        self.assertIs(wait.trial("1"), False)       # stopped
 
 
 class CarryOnTests(FreeEngineCase):
