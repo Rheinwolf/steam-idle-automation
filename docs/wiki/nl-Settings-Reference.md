@@ -35,6 +35,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
+| `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
@@ -207,7 +208,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_backoff_minutes` | 5 | Wachten na “te veel verzoeken” (minuten) (4.0.4) |
 | `market_price_hours` | 12 | Een prijs gebruiken gedurende (uren) (4.0.4) |
 | `market_currency` | 3 | Valuta zolang de portemonnee onbekend is (4.0.4) |
-| `market_destroy_enabled` | off | Edelstenen en badges toestaan (onomkeerbaar) (4.0.4) |
+| `market_destroy_enabled` | off | Edelstenen, badges en boosters toestaan (onomkeerbaar) (4.0.4) |
+| `market_orders_with_prices` | off | “Prijzen ophalen” vraagt ook de hoogste kooporder op (4.3.2) |
+| `market_order_min_percent` | 70 | Alleen aan een kooporder verkopen vanaf dit deel van het goedkoopste aanbod (%, 0 = altijd) (4.3.2) |
+| `market_order_levels` | 1 | Zoveel prijsniveaus van kooporders gebruiken (4.3.2) |
+| `market_reprice_raise` | on | Nieuwe prijzen mogen ook hoger zijn (4.3.2) |
+| `market_reprice_max_drop` | 50 | Een prijs nooit meer verlagen dan (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Kleinere prijswijzigingen overslaan (cent) (4.3.2) |
+| `market_reprice_min_days` | 0 | Alleen aanbiedingen van minstens zoveel dagen oud (4.3.2) |
+| `market_booster_keep` | 0 | Boosterpakketten per spel die dicht blijven (4.3.2) |
+| `market_booster_gems_keep` | 0 | Edelstenen die overblijven (4.3.2) |
+| `market_booster_untradable` | off | Ook edelstenen gebruiken die een niet-ruilbaar pakket geven (4.3.2) |
+| `market_booster_max` | 10 | Hoogstens zoveel boosterpakketten tegelijk maken (0 = geen limiet) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_port` | 8765 | poort |
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
+| `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
+| `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy-server / Toegangstoken (optioneel) |
+| `push_offline_minutes` / `push_offline_running` | 30 / aan | Offline-alarm na (minuten) / Offline-alarm alleen als er iets loopt |
+| `push_names` / `push_pc_name` | aan / uit | Namen van spellen noemen / Naam van deze pc noemen |
+| `push_collect_minutes` | 5 | Voltooide spellen verzamelen (minuten, 0 = meteen melden) |
+| `push_priority` | 3 | Belang (1 = zonder geluid, 5 = dringend) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | uit / 22 / 8 | Stille uren: komen zonder geluid aan / Stil vanaf (uur) / Stil tot (uur) |
+| `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
+| `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
+| `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 
 ## AI-assistenten (MCP)
 | Sleutel | Standaard | Betekenis |

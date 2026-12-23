@@ -25,6 +25,7 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Callable, Iterable, Optional, Protocol
 
+from . import community_login
 from .freepackages import USER_AGENT, SteamWebSession
 
 COMMUNITY_DOMAIN = "steamcommunity.com"
@@ -147,7 +148,18 @@ def normalize_check_minutes(value: object) -> int:
 
 
 class CommunitySession(SteamWebSession):
-    """The store session's login cookies, sent to steamcommunity.com."""
+    """The login cookies for steamcommunity.com, which has a ``steamLoginSecure`` of its own (v4.3.2)."""
+
+    def __init__(self, sessionid: str = "", steam_login_secure: str = "") -> None:
+        super().__init__(sessionid, steam_login_secure)
+        self._store_secure = self.steam_login_secure
+
+    def open(self, req: urllib.request.Request, timeout: float = 20.0):
+        secure = community_login.secure_for(self._store_secure)
+        if secure != self.steam_login_secure:
+            self.sessionid = self.current_sessionid()
+            self.steam_login_secure, self._opener, self._jar = secure, None, None
+        return super().open(req, timeout=timeout)
 
     def _make_cookie(self, name: str, value: str) -> http.cookiejar.Cookie:
         return http.cookiejar.Cookie(

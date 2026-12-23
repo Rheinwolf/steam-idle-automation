@@ -12,6 +12,7 @@ import 'debug_log.dart';
 import 'free_filter.dart';
 import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_push.dart' show pushOptions;
 import 'price_target.dart';
 import 'protondb.dart';
 import 'safe_store.dart';
@@ -58,6 +59,7 @@ class AppConfig {
     this.autostartDelay = 60,
     this.closeAction = 'ask',
     this.minimizeToTray = false,
+    this.trayAlways = true,
     this.rememberWindow = true,
     // Phone remote
     this.remoteEnabled = false,
@@ -160,6 +162,7 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.push = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -266,6 +269,9 @@ class AppConfig {
 
   /// v3.5.5: the minimize button also hides next to the clock (`minimize_to_tray`).
   final bool minimizeToTray;
+
+  /// v4.3.0: the icon next to the clock is there as long as the program runs (`tray_always`).
+  final bool trayAlways;
 
   /// v3.5.5: reopen on the same monitor, spot, size, maximized/fullscreen (`remember_window`).
   final bool rememberWindow;
@@ -449,6 +455,10 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
+  final Map<String, dynamic> push;
+
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -821,6 +831,7 @@ class ConfigStore {
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
             closeAction: const ['ask', 'tray', 'quit'].contains(raw['close_action']) ? raw['close_action'] as String : 'ask',
             minimizeToTray: raw['minimize_to_tray'] == true,
+            trayAlways: raw['tray_always'] != false,
             rememberWindow: raw['remember_window'] != false,
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
@@ -921,6 +932,7 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            push: pushOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),

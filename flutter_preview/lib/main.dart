@@ -58,6 +58,7 @@ import 'core/licence_texts.dart';
 import 'core/refund_guard.dart';
 import 'collections_dialog.dart';
 import 'core/collection_rules.dart';
+import 'core/community_login.dart';
 import 'core/collections_tidy.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
@@ -106,6 +107,7 @@ import 'cheat_dialog.dart';
 import 'core/store_pictures.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/phone_push.dart';
 import 'core/picture_finder.dart';
 import 'core/family.dart';
 import 'core/folder_move.dart';
@@ -113,6 +115,7 @@ import 'core/slot_share.dart';
 import 'core/unlock_pacing.dart';
 import 'family_card.dart';
 import 'folders_card.dart';
+import 'phone_push_card.dart';
 import 'picture_sources_card.dart';
 import 'slot_share_card.dart';
 import 'store_pictures_card.dart';
@@ -571,8 +574,18 @@ class _PreviewShellState extends State<PreviewShell>
     ),
     log: (text) => _addLog('🎪 $text', tag: 'events'),
     desktop: (title, text) => _showToast('🎪 $text'),
-    phone: (title, text) => _remote?.feed.emit('notice', {'title': title, 'text': text}),
+    phone: (title, text) {
+      _remote?.feed.emit('notice', {'title': title, 'text': text});
+      _phonePush.send('notice', title, text);
+    },
     blocked: () => _accBusy || _disposed || !mounted || _loadingSteam,
+  );
+  // v4.3.1: messages that reach the phone even when its app is closed
+  late final PhonePush _phonePush = PhonePush(
+    status: remoteStatus,
+    save: _saveUiPref,
+    log: (text) => _addLog('📨 $text', tag: 'push'),
+    folder: () => _dataDir,
   );
   bool _freeLoopActive = false;
   // v3.9.5: playing on another device
@@ -669,6 +682,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _desktopStarted = false;
   String _closeAction = 'ask';
   bool _minimizeToTray = false;
+  bool _trayAlways = true;
   bool _rememberWindow = true;
   int _autostartDelay = Autostart.defaultDelay;
   bool _updateChecking = false;
@@ -778,6 +792,7 @@ class _PreviewShellState extends State<PreviewShell>
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _tellFolderMove()); // v4.2.6
     WidgetsBinding.instance.addObserver(this);
+    CommunityLogin.profileDir = () => '$_dataDir${Platform.pathSeparator}steam_login_profile';
     // A failed save is never silent: toast + log (at most one toast per minute).
     ConfigStore.onSaveError = (file, error) {
       if (!mounted) return;
@@ -805,7 +820,10 @@ class _PreviewShellState extends State<PreviewShell>
       duration: const Duration(milliseconds: 2600),
     )..repeat(reverse: true);
 
-    _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
+    _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) {
+      _onSimTick();
+      if (_usingRealSteam && !_accBusy) _phonePush.tick();
+    });
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       _maybeRunFreeWatch();
       if (_usingRealSteam && !_accBusy) {
@@ -1222,6 +1240,8 @@ class _PreviewShellState extends State<PreviewShell>
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body) async {
     if (_disposed) return {'ok': false, 'error': 'closing'};
     _addLog('${body['source'] == 'ai' ? 'KI-Assistent' : 'Fernbedienung'}: $action', tag: 'remote');
+    final pushed = _phonePush.action(action);
+    if (pushed != null) return pushed;
     switch (action) {
       case 'playtime_start':
         if (!_playtimeRunning) await _togglePlaytimeBatch();
@@ -1271,6 +1291,9 @@ class _PreviewShellState extends State<PreviewShell>
     }
     return {'ok': false, 'error': 'unknown action'};
   }
+
+  @override
+  Map<String, dynamic> remotePush(bool encrypted) => _phonePush.answer(encrypted);
 
   // -- AI assistants (v3.9.9) --------------------------------------------------
   late final AiController _ai = AiController(
@@ -1781,6 +1804,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<Never> _endForRestart() async {
     _closingForUpdate = true;
+    await _phonePush.close(update: true);
     try {
       await _remote?.stop().timeout(const Duration(seconds: 2));
       await _ai.stop().timeout(const Duration(seconds: 2));
@@ -1863,6 +1887,7 @@ class _PreviewShellState extends State<PreviewShell>
       await _ai.stop().timeout(const Duration(seconds: 2));
     } catch (_) {}
     if (DesktopShell.supported) await _desktop.vanish();
+    await _phonePush.close(update: true);
     CacheStore.closeAll();
     await _setupLive.standBy(Handoff.appFile(_dataDir), minutes: _setupLiveWait);
     CacheStore.closeAll();
@@ -2224,6 +2249,7 @@ class _PreviewShellState extends State<PreviewShell>
                           // v3.9.3: first let go of the games, then start the Setup and end at once;
                           // /SIAUPDATE: the Setup waits for this window instead of asking to close it.
                           await _workerMgr.stopAll();
+                          await _phonePush.close(update: true);
                           await Process.start(path, const ['/SIAUPDATE'], mode: ProcessStartMode.detached);
                           exit(0);
                         } catch (e) {
@@ -3076,6 +3102,8 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   bool get minimizeToTray => _minimizeToTray;
   @override
+  bool get trayAlways => _trayAlways;
+  @override
   bool get rememberWindow => _rememberWindow;
   @override
   String get dataDir => _dataDir;
@@ -3112,7 +3140,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> beforeQuit() async {
     await _storePictures.close();
     if (_closingForUpdate) return; // the workers were handed over to the new version
-    await _workerMgr.stopAll();
+    await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
   }
 
   @override
@@ -3222,6 +3250,26 @@ class _PreviewShellState extends State<PreviewShell>
               ),
               Flexible(child: Text(tr('Minimieren-Knopf versteckt auch neben der Uhr'), style: small)),
             ]),
+            if (Platform.isWindows) ...[
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Checkbox(
+                  key: const ValueKey('tray_always'),
+                  value: _trayAlways,
+                  onChanged: (v) {
+                    setState(() => _trayAlways = v ?? true);
+                    unawaited(ConfigStore.savePatch({'tray_always': _trayAlways}));
+                    unawaited(_desktop.syncTray());
+                  },
+                ),
+                Flexible(child: Text(tr('Symbol neben der Uhr immer zeigen, solange das Programm läuft'), style: small)),
+              ]),
+              OutlinedButton.icon(
+                key: const ValueKey('taskbar_settings'),
+                onPressed: () => unawaited(_openOutside('explorer.exe', const ['ms-settings:taskbar'])),
+                icon: const Icon(Icons.settings_outlined, size: 16),
+                label: Text(tr('Taskleisten-Einstellungen …')),
+              ),
+            ],
             Row(mainAxisSize: MainAxisSize.min, children: [
               Checkbox(
                 key: const ValueKey('remember_window'),
@@ -3239,6 +3287,11 @@ class _PreviewShellState extends State<PreviewShell>
           tr('Wie ein Laden, der nur das Rollgitter runterlässt: Mit „Neben der Uhr weiterlaufen“ versteckt das X nur das Fenster – das Idlen läuft weiter, und unten rechts im Infobereich der Taskleiste sitzt ein kleines Symbol (evtl. hinter dem ^-Pfeil). Klick darauf = Menü mit kleiner Übersicht, Fenster öffnen, Start/Stopp und Beenden. F11 schaltet Vollbild an/aus. Mit „Fensterposition merken“ öffnet sich die App auf demselben Monitor, an derselben Stelle und in derselben Größe, maximiert oder im Vollbild wie beim letzten Mal; fehlt der Monitor, erscheint sie stattdessen auf deinem Hauptmonitor.'),
           style: TextStyle(color: p.muted, fontSize: 11.5),
         ),
+        if (Platform.isWindows)
+          Text(
+            tr('Symbol hinter dem ^-Pfeil versteckt? Das darfst laut Windows nur du ändern: „Taskleisten-Einstellungen“ anklicken, dort „Weitere Taskleistensymbole“ aufklappen und Steam Idle Automation einschalten.'),
+            style: TextStyle(color: p.muted, fontSize: 11.5),
+          ),
       ],
     );
   }
@@ -3254,7 +3307,7 @@ class _PreviewShellState extends State<PreviewShell>
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) {
-      await _storePictures.close();
+      await Future.wait([_storePictures.close(), _phonePush.close()]);
       return AppExitResponse.exit;
     }
     final ok = await _confirm(
@@ -3265,7 +3318,7 @@ class _PreviewShellState extends State<PreviewShell>
     );
     if (!ok) return AppExitResponse.cancel;
     await _storePictures.close();
-    await _workerMgr.stopAll();
+    await Future.wait([_workerMgr.stopAll(), _phonePush.close()]);
     return AppExitResponse.exit;
   }
 
@@ -3341,6 +3394,7 @@ class _PreviewShellState extends State<PreviewShell>
     _freeWatchTimer?.cancel();
     _live.close();
     _events.dispose();
+    unawaited(_phonePush.close(update: _closingForUpdate).whenComplete(_phonePush.dispose));
     _cacheTimer?.cancel();
     _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
@@ -3632,6 +3686,9 @@ class _PreviewShellState extends State<PreviewShell>
       if (secrets['free_steam_login_secure'] != null) _freeLoginSecureCtrl.text = secrets['free_steam_login_secure']!;
       if (cookies) _freeSaveCookies = true;
     });
+    if (secrets['push_topic'] != null || secrets['push_token'] != null) {
+      _phonePush.setOptions({..._phonePush.options, ...secrets});
+    }
     final files = TransferPack.restoreFiles(content, _dataDir);
     final ok = await ConfigStore.savePatch({...secrets, if (cookies) 'free_save_cookies': true});
     var msg = tr('{0} Geheimnisse importiert und mit dem Hauptschlüssel dieses PCs verschlüsselt.', [secrets.length]);
@@ -8304,6 +8361,8 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.itadKey,
         userState.config.igdbClientSecret,
         userState.config.sgdbKey,
+        _phonePush.text('push_topic'),
+        _phonePush.text('push_token'),
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -8396,6 +8455,7 @@ class _PreviewShellState extends State<PreviewShell>
           _autostartDelay = userState.config.autostartDelay;
           _closeAction = userState.config.closeAction;
           _minimizeToTray = userState.config.minimizeToTray;
+          _trayAlways = userState.config.trayAlways;
           _rememberWindow = userState.config.rememberWindow;
           if (!_desktopStarted) {
             _desktopStarted = true;
@@ -8462,6 +8522,7 @@ class _PreviewShellState extends State<PreviewShell>
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
+          _phonePush.setOptions(userState.config.push);
           _mediaOpts = userState.config.media ?? MediaOptions.defaults;
           _odOpts = userState.config.otherDevice;
           _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
@@ -9147,6 +9208,8 @@ class _PreviewShellState extends State<PreviewShell>
       _userConfig.itadKey,
       _userConfig.igdbClientSecret,
       _userConfig.sgdbKey,
+      _phonePush.text('push_topic'),
+      _phonePush.text('push_token'),
     ]);
     _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
   }
@@ -9189,6 +9252,8 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.itadKey,
         _userConfig.igdbClientSecret,
         _userConfig.sgdbKey,
+        _phonePush.text('push_topic'),
+        _phonePush.text('push_token'),
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
@@ -17413,6 +17478,16 @@ class _PreviewShellState extends State<PreviewShell>
               restart: _restartProgram,
               open: _openFolder,
               say: _showToast,
+            ),
+          ]),
+          // Card 19 (v4.3.1): push messages to the phone
+          _settingsCard(p, '📨 ${ppT('pp_title')}', [
+            PhonePushCard(
+              palette: p,
+              push: _phonePush,
+              copy: (text) => unawaited(_copyToClipboard(text, 'ntfy')),
+              confirm: (message) => _confirm(title: ppT('pp_title'), message: message),
+              openUrl: _openWebUrl,
             ),
           ]),
           ]),

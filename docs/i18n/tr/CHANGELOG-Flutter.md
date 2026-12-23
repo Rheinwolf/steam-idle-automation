@@ -10,6 +10,22 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Testler:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
 
+## [4.3.2] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
+## [4.3.1] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +24 (`flutter_preview/test/phone_push_test.dart`)
+
+## [4.3.0] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [4.2.9] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

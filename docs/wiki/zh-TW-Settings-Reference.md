@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 登入後繼續前等待的秒數（0–900）；也會等待 Steam |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
+| `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
 | `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
 | `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
@@ -207,7 +208,18 @@
 | `market_backoff_minutes` | 5 | 「請求過多」後的等待時間（分鐘） (4.0.4) |
 | `market_price_hours` | 12 | 價格有效時間（小時） (4.0.4) |
 | `market_currency` | 3 | 錢包未知時使用的貨幣 (4.0.4) |
-| `market_destroy_enabled` | off | 允許寶石和徽章操作（無法復原） (4.0.4) |
+| `market_destroy_enabled` | off | 允許寶石、徽章和補充包操作（無法復原） (4.0.4) |
+| `market_orders_with_prices` | off | 「取得價格」時也查詢最高求購價 (4.3.2) |
+| `market_order_min_percent` | 70 | 僅當求購價達到最低售價的此比例時才賣（%，0 = 一律） (4.3.2) |
+| `market_order_levels` | 1 | 使用多少檔求購價格 (4.3.2) |
+| `market_reprice_raise` | on | 新價格也可以更高 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 降價幅度絕不超過（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | 忽略更小的價格變動（分） (4.3.2) |
+| `market_reprice_min_days` | 0 | 僅限上架至少這麼多天的物品 (4.3.2) |
+| `market_booster_keep` | 0 | 每款遊戲保留不開啟的補充包 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 保留的寶石 (4.3.2) |
+| `market_booster_untradable` | off | 也使用會產生不可交易補充包的寶石 (4.3.2) |
+| `market_booster_max` | 10 | 單次最多製作的補充包（0 = 不限） (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@
 | `remote_port` | 8765 | 埠 |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
+| `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
+| `push_topic` | – | 私人頻道（像密碼一樣保密） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 伺服器 / 存取權杖（選用） |
+| `push_offline_minutes` / `push_offline_running` | 30 / 開 | 離線警報延遲（分鐘） / 僅在有工作執行時發出離線警報 |
+| `push_names` / `push_pc_name` | 開 / 關 | 寫出遊戲名稱 / 寫出這台電腦的名稱 |
+| `push_collect_minutes` | 5 | 彙整已完成的遊戲（分鐘，0 = 立即通知） |
+| `push_priority` | 3 | 重要程度（1 = 無聲音，5 = 緊急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 關 / 22 / 8 | 安靜時段：無聲送達 / 安靜開始（點） / 安靜結束（點） |
+| `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
+| `push_day_max` | 100 | 每天最多訊息數 |
+| `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 
 ## AI 助理（MCP）
 | 鍵 | 預設值 | 含義 |

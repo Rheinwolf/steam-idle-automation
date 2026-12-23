@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
+| `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
 | `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
 | `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
@@ -207,7 +208,18 @@
 | `market_backoff_minutes` | 5 | ‘요청이 너무 많음’ 후 대기 시간 (분) (4.0.4) |
 | `market_price_hours` | 12 | 가격 사용 시간 (시간) (4.0.4) |
 | `market_currency` | 3 | 지갑을 모를 때의 통화 (4.0.4) |
-| `market_destroy_enabled` | off | 보석과 배지 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_destroy_enabled` | off | 보석, 배지, 부스터 팩 허용 (되돌릴 수 없음) (4.0.4) |
+| `market_orders_with_prices` | off | “가격 가져오기”에서 최고 구매 주문도 조회 (4.3.2) |
+| `market_order_min_percent` | 70 | 최저가의 이 비율 이상인 구매 주문에만 판매 (%, 0 = 항상) (4.3.2) |
+| `market_order_levels` | 1 | 사용할 구매 주문 가격 단계 수 (4.3.2) |
+| `market_reprice_raise` | on | 새 가격은 더 높아질 수도 있음 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 가격을 이보다 많이 내리지 않음 (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | 더 작은 가격 변경은 건너뜀 (1/100 단위) (4.3.2) |
+| `market_reprice_min_days` | 0 | 최소 이 일수가 지난 등록만 (4.3.2) |
+| `market_booster_keep` | 0 | 게임별로 열지 않고 남길 부스터 팩 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 남겨 둘 보석 (4.3.2) |
+| `market_booster_untradable` | off | 교환 불가 팩이 되는 보석도 사용 (4.3.2) |
+| `market_booster_max` | 10 | 한 번에 만들 최대 부스터 팩 (0 = 제한 없음) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@
 | `remote_port` | 8765 | 포트 |
 | `remote_tls` | 켜짐 | 암호화 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 인증서 갱신 |
+| `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
+| `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 서버 / 액세스 토큰(선택) |
+| `push_offline_minutes` / `push_offline_running` | 30 / 켜짐 | 오프라인 경보까지(분) / 무언가 실행 중일 때만 오프라인 경보 |
+| `push_names` / `push_pc_name` | 켜짐 / 꺼짐 | 게임 이름 표시 / 이 PC의 이름 표시 |
+| `push_collect_minutes` | 5 | 완료된 게임 모으기(분, 0 = 바로 알림) |
+| `push_priority` | 3 | 중요도(1 = 소리 없음, 5 = 긴급) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 꺼짐 / 22 / 8 | 조용한 시간: 소리 없이 도착 / 조용한 시간 시작(시) / 조용한 시간 끝(시) |
+| `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
+| `push_day_max` | 100 | 하루 최대 메시지 수 |
+| `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 
 ## AI 어시스턴트 (MCP)
 | 키 | 기본값 | 의미 |

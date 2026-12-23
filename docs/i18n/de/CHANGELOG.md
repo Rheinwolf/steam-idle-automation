@@ -16,6 +16,32 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **In den Sammlungs-Regeln:** Durchspielzeit, der davon gespielte Anteil, Tage seit dem letzten Spielen und ProtonDB sind neue Bedingungen. „Steam Deck geprüft und unter 10 Stunden“ ist damit eine einzige Regel. Neue Vorlagen sind unter anderem *Gemeistert* (100 % Achievements und länger gespielt, als das Durchspielen dauert) und *Abgebrochen* (angefangen, nicht fertig und monatelang nicht angerührt).
 - **Rücksicht auf andere Seiten:** ProtonDB wird Spiel für Spiel gefragt, und nur für Spiele, die alle anderen Bedingungen erfüllen. Antworten bleiben gespeichert. Solange eine Note fehlt, ist das Schreiben der Sammlungen gesperrt, damit kein Spiel aus Versehen herausfällt. Durchspielzeiten kommen von IGDB mit deinem eigenen kostenlosen Schlüssel oder aus selbst eingetragenen Zeiten.
 
+## [4.3.2] – 2026-12-23
+
+### Neu – Mehr für Karten und Markt
+- **Höchstes Kaufgebot:** Das Inventar zeigt, was jemand für einen Gegenstand sofort zahlen würde. *An Kaufgebote verkaufen* verkauft gleich zu diesem Preis, aber nur ab einem Anteil des günstigsten Angebots, den du festlegst (Standard 70 %).
+- **Neue Preise für eigene Angebote:** Das Programm rechnet neue Preise nach deiner Preisregel aus und zeigt alt und neu nebeneinander. Geändert wird nur, was du bestätigst. Du legst fest, wie weit ein Preis fallen darf und ab welchem Alter und welchem Unterschied er angefasst wird.
+- **Booster-Packs:** Ein neuer Reiter zeigt, für welche Spiele du Packs herstellen kannst, wie viele Edelsteine sie kosten und ob es sich lohnt. Herstellen und Öffnen geht direkt dort, nach Vorschau und deinem Ja. Weil sich beides nicht umkehren lässt, ist es aus, bis du es erlaubst.
+- **Nur mit Beispieldaten getestet:** Nichts davon lief bisher an einem echten Steam-Konto. Fang mit einem billigen Gegenstand an.
+
+### Behoben – Inventar, Karten und Markt erkennen deine Anmeldung wieder
+- **„Nicht angemeldet“, obwohl du es bist:** Steam vergibt für seine Community-Seiten eine eigene Anmeldung. Das Programm holt sie sich jetzt selbst über sein Anmeldefenster; vorher schickte es die Anmeldung des Stores, die Steam dort ablehnt. Das Karten-Farmen und die Zählung der Sale-Gegenstände im Event-Helfer hatten dieselbe Ursache. Hat das Programm noch kein gespeichertes Anmeldefenster, melde dich einmal neu an.
+
+## [4.3.1] – 2026-12-23
+
+### Neu – Push-Meldungen aufs Handy
+- **Kommt auch bei geschlossener Handy-App an:** Ein Spiel hat sein Ziel erreicht, alles ist fertig, etwas wurde gestoppt, neue Gratis-Pakete sind da. Die Meldung erreicht dich jetzt auch unterwegs, ohne dass die Handy-App läuft.
+- **So geht es:** Apple erlaubt für Apps, die mit Sideloadly installiert wurden, keinen Push. Deshalb empfängt die kostenlose App *ntfy* (iPhone und Android) die Meldungen. Einschalten, den privaten Kanal einmal in ntfy eintragen, Test schicken.
+- **Alarm, wenn der PC verstummt:** Hängt sich der PC auf oder verliert er Strom oder Internet, klingelt das Handy nach 30 Minuten (einstellbar). Der Alarm liegt auf dem Server bereit, und der PC schiebt ihn immer wieder nach hinten, solange er lebt.
+- **Auch vom Handy aus:** Die Handy-Apps haben einen neuen Abschnitt, der Push einschaltet, den Kanal zeigt und kopiert und einen Test schickt.
+- **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
+
+## [4.3.0] – 2026-12-23
+
+### Behoben – Symbol neben der Uhr
+- **Symbol neben der Uhr:** Es ist jetzt da, solange das Programm läuft. Bisher erschien es nur bei verstecktem Fenster oder wenn X oder Minimieren-Knopf das Fenster dorthin verstecken sollten. In den Einstellungen abschaltbar (`tray_always`).
+- **Findet zurück:** Ist die Taskleiste nach dem Anmelden noch nicht bereit oder startet sie neu, setzt das Programm das Symbol selbst wieder ein. Versteckt Windows es hinter dem ^-Pfeil, öffnet ein neuer Knopf die passende Windows-Seite, denn das darfst nur du ändern.
+
 ## [4.2.9] – 2026-12-23
 
 ### Behoben – Das Fenster kommt so zurück, wie es war

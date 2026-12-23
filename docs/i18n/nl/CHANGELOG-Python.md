@@ -10,6 +10,24 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - Een klik op de tagnamen of Workshop-namen in de cachelijst toont weer waar de cache voor is, in plaats van niets.
 - **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
+## [4.3.2] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### Opgelost – Het venster blijft op zijn monitor

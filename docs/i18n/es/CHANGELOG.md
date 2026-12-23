@@ -16,6 +16,32 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **En las reglas de colecciones:** la duración, la parte ya jugada, los días desde la última partida y ProtonDB son condiciones nuevas, así que «verificado en Steam Deck y menos de 10 horas» es una sola regla. Entre las plantillas nuevas están *Dominados* (100 % de logros y más tiempo jugado del que hace falta para terminarlo) y *Abandonados* (empezado, sin terminar y sin tocar durante meses).
 - **Con cuidado con otras páginas:** a ProtonDB se le pregunta juego por juego y solo por los que cumplen todas las demás condiciones. Las respuestas se guardan. Mientras falte una nota, la escritura de colecciones queda bloqueada para que ningún juego salga por error. Las duraciones vienen de IGDB con tu propia clave gratuita o de los tiempos que hayas escrito.
 
+## [4.3.2] – 2026-12-23
+
+### Nuevo – Más para cromos y mercado
+- **Orden de compra más alta:** el inventario muestra lo que alguien pagaría ahora mismo por un objeto. *Vender a órdenes de compra* vende al momento a ese precio, pero solo a partir de una parte de la oferta más barata que tú fijas (70 % de serie).
+- **Precios nuevos para tus ofertas:** el programa calcula precios nuevos según tu regla y muestra el antiguo y el nuevo lado a lado. Solo cambia lo que confirmas. Tú fijas cuánto puede bajar un precio y desde qué antigüedad y qué diferencia se toca.
+- **Sobres de cromos:** una pestaña nueva muestra para qué juegos puedes crear sobres, cuántas gemas cuestan y si compensa. Se crean y se abren allí mismo, tras una vista previa y tu sí. Como nada de eso se puede deshacer, está desactivado hasta que lo permitas.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
+
+### Corregido – Inventario, cromos y mercado vuelven a reconocer tu sesión
+- **«Sin sesión» aunque la tengas:** Steam da una sesión propia para sus páginas de la comunidad. El programa la obtiene ahora por sí mismo con su ventana de inicio de sesión; antes enviaba la de la tienda, que Steam rechaza allí. Conseguir cromos y el recuento de objetos de las rebajas en el ayudante de eventos tenían la misma causa. Si el programa aún no tiene guardada una ventana de inicio de sesión, inicia sesión una vez más.
+
+## [4.3.1] – 2026-12-23
+
+### Nuevo – Mensajes push al teléfono
+- **Llega aunque la app del teléfono esté cerrada:** un juego alcanzó su objetivo, todo ha terminado, algo se detuvo, se añadieron paquetes gratuitos nuevos. El mensaje te llega ahora también fuera de casa, sin que la app esté en marcha.
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+
+## [4.3.0] – 2026-12-23
+
+### Corregido – Icono junto al reloj
+- **Icono junto al reloj:** ahora está siempre mientras el programa esté abierto. Hasta ahora solo aparecía con la ventana oculta o si la X o el botón Minimizar debían ocultarla ahí. Se puede desactivar en los ajustes (`tray_always`).
+- **Vuelve solo:** si la barra de tareas aún no está lista al iniciar sesión, o se reinicia, el programa vuelve a poner el icono. Si Windows lo oculta tras la flecha ^, un botón nuevo abre la página correcta de Windows, porque solo tú puedes cambiarlo.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corregido – La ventana vuelve como estaba

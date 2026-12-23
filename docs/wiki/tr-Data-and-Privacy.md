@@ -26,6 +26,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `own_times.json` (4.0.7) | kendi bitirme sürelerin |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
 | `free_live.json` (4.2.7) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
+| `phone_push.json` (4.3.1) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |
 | `keys_redeemed.json` | etkinleştirilen anahtarlar, **maskelenmiş** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | telefon kumandası sertifikası |
 | `steam_idle.log` (+ parçalar) | günlük dosyası |

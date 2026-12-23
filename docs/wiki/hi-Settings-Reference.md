@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | साइन-इन के बाद जारी रखने से पहले प्रतीक्षा के सेकंड (0–900); Steam का भी इंतज़ार करता है |
 | `close_action` | पूछें | विंडो का X क्या करे: `ask` (पूछें), `tray` (घड़ी के पास चलता रहे) या `quit` (बंद करें) |
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
+| `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.3.0) |
 | `remember_window` | चालू | पिछली बार की तरह उसी मॉनिटर, उसी जगह और आकार में, मैक्सिमाइज़/फ़ुलस्क्रीन खोलें |
 | `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
@@ -207,7 +208,18 @@
 | `market_backoff_minutes` | 5 | “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट) (4.0.4) |
 | `market_price_hours` | 12 | एक मूल्य का उपयोग (घंटे) (4.0.4) |
 | `market_currency` | 3 | वॉलेट अज्ञात होने पर मुद्रा (4.0.4) |
-| `market_destroy_enabled` | off | रत्न और बैज की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_destroy_enabled` | off | रत्न, बैज और बूस्टर पैक की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_orders_with_prices` | off | “मूल्य लाएँ” सबसे ऊँचा खरीद ऑर्डर भी पूछे (4.3.2) |
+| `market_order_min_percent` | 70 | खरीद ऑर्डर को तभी बेचें जब वह सबसे सस्ते प्रस्ताव के इस हिस्से तक हो (%, 0 = हमेशा) (4.3.2) |
+| `market_order_levels` | 1 | खरीद ऑर्डर के कितने मूल्य स्तर उपयोग हों (4.3.2) |
+| `market_reprice_raise` | on | नए मूल्य अधिक भी हो सकते हैं (4.3.2) |
+| `market_reprice_max_drop` | 50 | मूल्य कभी इससे अधिक न घटाएँ (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | इससे छोटे मूल्य बदलाव छोड़ें (सेंट) (4.3.2) |
+| `market_reprice_min_days` | 0 | केवल कम से कम इतने दिन पुरानी लिस्टिंग (4.3.2) |
+| `market_booster_keep` | 0 | हर गेम के बूस्टर पैक जो बंद रहें (4.3.2) |
+| `market_booster_gems_keep` | 0 | बचाकर रखे जाने वाले रत्न (4.3.2) |
+| `market_booster_untradable` | off | वे रत्न भी उपयोग करें जिनसे गैर-व्यापार योग्य पैक बनता है (4.3.2) |
+| `market_booster_max` | 10 | एक बार में अधिकतम बूस्टर पैक (0 = कोई सीमा नहीं) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@
 | `remote_port` | 8765 | पोर्ट |
 | `remote_tls` | चालू | एन्क्रिप्शन |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | सर्टिफ़िकेट नवीनीकरण |
+| `push_enabled` (4.3.1) | बंद | फ़ोन पर संदेश भेजें |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `notice` = Steam इवेंट (सेल, स्टिकर, तारीखें), `offline` = अलार्म: PC तक पहुँच नहीं, `started` = कुछ शुरू हुआ |
+| `push_topic` | – | निजी चैनल (पासवर्ड की तरह गुप्त रखें) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy सर्वर / एक्सेस टोकन (वैकल्पिक) |
+| `push_offline_minutes` / `push_offline_running` | 30 / चालू | ऑफ़लाइन अलार्म इतनी देर बाद (मिनट) / ऑफ़लाइन अलार्म केवल कुछ चलते समय |
+| `push_names` / `push_pc_name` | चालू / बंद | गेम के नाम बताएँ / इस PC का नाम बताएँ |
+| `push_collect_minutes` | 5 | पूरे हुए गेम इकट्ठा करें (मिनट, 0 = तुरंत) |
+| `push_priority` | 3 | महत्व (1 = बिना आवाज़, 5 = अत्यावश्यक) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | बंद / 22 / 8 | शांत समय: बिना आवाज़ आते हैं / शांति शुरू (बजे) / शांति समाप्त (बजे) |
+| `push_alarm_loud` | बंद | ऑफ़लाइन अलार्म तब भी बज सकता है |
+| `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
+| `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 
 ## AI असिस्टेंट (MCP)
 | कुंजी | डिफ़ॉल्ट | अर्थ |

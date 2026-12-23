@@ -10,6 +10,24 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - Ein Klick auf *Tag-Namen* oder *Workshop-Namen und -Versionen* in der Cache-Liste zeigt wieder, wofür der Cache da ist, statt gar nichts.
 - **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
+## [4.3.2] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### Behoben – Das Fenster bleibt auf seinem Monitor

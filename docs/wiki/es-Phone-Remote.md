@@ -60,6 +60,20 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Ajustes → Diseño** elige el estilo (automático, Liquid Glass, vidrio esmerilado, tarjetas sólidas), vidrio transparente o normal, color de acento, fondo (aurora, degradado, portada, liso), oscuro/claro y vibración. **Avanzado** despliega radio, espacio, fusión, barra de pestañas y de estado (iOS 26), portadas, anillo o barra, actualización, tamaño del registro y *preguntar antes de detener*. Los valores recomendados están marcados.
 - El icono sigue a la pantalla de inicio: claro, oscuro, teñido y, en iOS 26, vidrio transparente o teñido. Los iPhone con menos de iOS 17 pueden usar la versión Flutter clásica (`…-iOS-Flutter-classic.ipa` en el ZIP All-Files).
 
+## Push al móvil (4.3.1)
+
+Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.
+
+1. Instala la app gratuita ntfy en el móvil (App Store o Google Play).
+2. Toca + e introduce el nombre del canal de abajo.
+3. Envía una prueba.
+
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+- ntfy.sh limita los mensajes por dirección de Internet y día. Detrás de una VPN los compartes con desconocidos. Con una cuenta gratuita de ntfy y su token tienes tu propio cupo.
+
 ## Fuera de casa
 
 Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la dirección marcada *Tailscale* (100.x.x.x). No abras puertos en el router.

@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | サインイン後、再開までの待ち時間（秒、0–900）。Steam の起動も待つ |
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
+| `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
 | `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
 | `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
@@ -207,7 +208,18 @@
 | `market_backoff_minutes` | 5 | 「リクエストが多すぎます」後の待ち時間（分） (4.0.4) |
 | `market_price_hours` | 12 | 価格を使う時間（時間） (4.0.4) |
 | `market_currency` | 3 | ウォレットが不明なときの通貨 (4.0.4) |
-| `market_destroy_enabled` | off | ジェムとバッジを許可（元に戻せません） (4.0.4) |
+| `market_destroy_enabled` | off | ジェム、バッジ、ブースターパックを許可（元に戻せません） (4.0.4) |
+| `market_orders_with_prices` | off | 「価格を取得」で最高の買い注文も調べる (4.3.2) |
+| `market_order_min_percent` | 70 | 最安の出品に対してこの割合以上の買い注文にだけ売る（%、0 = 常に） (4.3.2) |
+| `market_order_levels` | 1 | 使用する買い注文の価格段階の数 (4.3.2) |
+| `market_reprice_raise` | on | 新しい価格は高くなってもよい (4.3.2) |
+| `market_reprice_max_drop` | 50 | 価格を次より大きく下げない（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | これより小さい価格変更は見送る（1/100 単位） (4.3.2) |
+| `market_reprice_min_days` | 0 | この日数以上経った出品だけ (4.3.2) |
+| `market_booster_keep` | 0 | ゲームごとに開けずに残すパック (4.3.2) |
+| `market_booster_gems_keep` | 0 | 残しておくジェム (4.3.2) |
+| `market_booster_untradable` | off | トレード不可のパックになるジェムも使う (4.3.2) |
+| `market_booster_max` | 10 | 一度に作成するパックの上限（0 = 無制限） (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@
 | `remote_port` | 8765 | ポート |
 | `remote_tls` | オン | 暗号化 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 証明書の更新 |
+| `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
+| `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy サーバー / アクセストークン（任意） |
+| `push_offline_minutes` / `push_offline_running` | 30 / オン | オフライン警報までの時間（分） / 何かが動いている間だけオフライン警報 |
+| `push_names` / `push_pc_name` | オン / オフ | ゲーム名を含める / この PC の名前を含める |
+| `push_collect_minutes` | 5 | 完了したゲームをまとめる時間（分、0 = すぐ通知） |
+| `push_priority` | 3 | 重要度（1 = 音なし、5 = 緊急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | オフ / 22 / 8 | 静かな時間帯：音なしで届く / 静かな時間の開始（時） / 静かな時間の終了（時） |
+| `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
+| `push_day_max` | 100 | 1 日の最大メッセージ数 |
+| `push_click` | オン | メッセージをタップすると専用アプリを開く |
 
 ## AIアシスタント（MCP）
 | キー | 初期値 | 意味 |

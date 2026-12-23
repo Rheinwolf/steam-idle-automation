@@ -16,6 +16,32 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
 - **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
 
+## [4.3.2] – 2026-12-23
+
+### Yeni – Kartlar ve pazar için daha fazlası
+- **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
+- **Kendi ilanların için yeni fiyatlar:** program yeni fiyatları senin kuralına göre hesaplar, eskiyi ve yeniyi yan yana gösterir. Yalnızca onayladıkların değişir. Bir fiyatın ne kadar düşebileceğini, hangi yaştan ve hangi farktan itibaren değişeceğini sen belirlersin.
+- **Deste paketleri:** yeni bir sekme hangi oyunlar için paket yapabileceğini, kaç mücevhere mal olduklarını ve buna değip değmediğini gösterir. Önizleme ve onayından sonra paketleri orada yapıp açabilirsin. İkisi de geri alınamadığı için sen izin verene kadar kapalıdır.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
+### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
+- **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
+## [4.3.1] – 2026-12-23
+
+### Yeni – Telefona anlık bildirimler
+- **Telefon uygulaması kapalıyken bile ulaşır:** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır.
+- **Nasıl çalışır:** Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
+- **PC sustuğunda alarm:** PC donarsa ya da elektriği veya interneti kesilirse telefon 30 dakika sonra uyarır (ayarlanabilir). Alarm sunucuda hazır bekler, PC çalıştığı sürece onu hep ileri atar.
+- **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
+- **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
+
+## [4.3.0] – 2026-12-23
+
+### Düzeltildi – Saatin yanındaki simge
+- **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
+- **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
+
 ## [4.2.9] – 2026-12-23
 
 ### Düzeltildi – Pencere eski hâliyle geri geliyor

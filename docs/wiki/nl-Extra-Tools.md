@@ -12,6 +12,13 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **Verkopen alleen na jouw ja:** het staat uit tot je het toestaat. Daarna zie je de exacte lijst met prijzen en bevestig je die, en Steam vraagt het nog eens in de eigen telefoon-app. Eén exemplaar van elk voorwerp en alle glimmende kaarten blijven, dure voorwerpen worden alleen één voor één aangeboden, er is een daglimiet, en een verkoop waarvan het antwoord verloren ging wordt nooit herhaald.
 - **Instelbaar:** prijsregel, laagste prijs, pauzes, limieten en meer (`market_*`, `cards_order`, `cards_warmup_*` in `config.json`). Getest met voorbeeldgegevens, nog niet met een echte verkoop op Steam.
 
+### Meer voor kaarten en markt (4.3.2)
+- **Hoogste kooporder:** de inventaris toont wat iemand nu meteen voor een voorwerp zou betalen. *Aan kooporders verkopen* verkoopt direct voor die prijs, maar alleen vanaf een deel van het goedkoopste aanbod dat jij instelt (standaard 70 %).
+- **Nieuwe prijzen voor je eigen aanbiedingen:** het programma berekent nieuwe prijzen volgens jouw prijsregel en toont oud en nieuw naast elkaar. Alleen wat je bevestigt wordt gewijzigd. Je stelt in hoever een prijs mag dalen en vanaf welke leeftijd en welk verschil hij wordt aangepast.
+- **Boosterpakketten:** een nieuw tabblad toont voor welke spellen je pakketten kunt maken, hoeveel edelstenen ze kosten en of het loont. Maken en openen kan daar meteen, na een voorbeeld en jouw ja. Omdat geen van beide ongedaan te maken is, staat het uit tot je het toestaat.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+- **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
+
 ## 💖 Verlanglijst en koopjesalarm (3.1.9)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 

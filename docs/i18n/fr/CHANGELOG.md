@@ -16,6 +16,32 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Dans les règles de collections :** la durée pour finir, la part déjà jouée, les jours depuis la dernière partie et ProtonDB sont de nouvelles conditions : « vérifié sur Steam Deck et moins de 10 heures » tient en une règle. Parmi les nouveaux modèles : *Maîtrisés* (100 % des succès et plus de temps joué qu'il n'en faut pour finir) et *Abandonnés* (commencé, pas fini et laissé de côté depuis des mois).
 - **Respect des autres sites :** ProtonDB est interrogé un jeu à la fois, et seulement pour les jeux qui remplissent toutes les autres conditions. Les réponses sont conservées. Tant qu'une note manque, l'écriture des collections reste bloquée pour qu'aucun jeu n'en sorte par erreur. Les durées viennent d'IGDB avec ta propre clé gratuite ou de tes propres saisies.
 
+## [4.3.2] – 2026-12-23
+
+### Nouveau – Plus pour les cartes et le marché
+- **Meilleur ordre d'achat :** l'inventaire montre ce que quelqu'un paierait tout de suite pour un objet. *Vendre aux offres d’achat* vend aussitôt à ce prix, mais seulement à partir d'une part de l'offre la moins chère que vous fixez (70 % par défaut).
+- **Nouveaux prix pour vos annonces :** le programme calcule de nouveaux prix selon votre règle et montre l'ancien et le nouveau côte à côte. Seul ce que vous confirmez est modifié. Vous fixez de combien un prix peut baisser, et à partir de quel âge et de quel écart il est touché.
+- **Boosters :** un nouvel onglet montre pour quels jeux vous pouvez créer des boosters, combien de gemmes ils coûtent et si cela vaut la peine. Vous les créez et les ouvrez sur place, après un aperçu et votre accord. Comme rien de cela n'est réversible, tout est désactivé tant que vous ne l'autorisez pas.
+- **Testé uniquement avec des données d'exemple :** rien de cela n'a encore été essayé sur un vrai compte Steam. Commencez par un objet bon marché.
+
+### Corrigé – Inventaire, cartes et marché reconnaissent de nouveau votre connexion
+- **« Non connecté » alors que vous l'êtes :** Steam délivre une connexion distincte pour ses pages de communauté. Le programme la récupère maintenant lui-même par sa fenêtre de connexion ; avant, il envoyait celle du magasin, que Steam y refuse. L'obtention de cartes et le compte des objets de soldes dans l'assistant d'événements avaient la même cause. Si le programme n'a pas encore de fenêtre de connexion enregistrée, connectez-vous une nouvelle fois.
+
+## [4.3.1] – 2026-12-23
+
+### Nouveau – Messages push vers le téléphone
+- **Arrive même quand l'application est fermée :** un jeu a atteint son objectif, tout est terminé, quelque chose s'est arrêté, de nouveaux paquets gratuits ont été ajoutés. Le message vous parvient désormais aussi en déplacement, sans que l'application du téléphone tourne.
+- **Comment ça marche :** Apple n'autorise pas le push pour les applications installées avec Sideloadly, c'est donc l'application gratuite *ntfy* (iPhone et Android) qui reçoit les messages. Activez, saisissez une fois le canal privé dans ntfy, envoyez un test.
+- **Alarme quand le PC ne répond plus :** si le PC se bloque ou perd le courant ou Internet, le téléphone sonne après 30 minutes (réglable). L'alarme attend sur le serveur, et le PC la repousse sans cesse tant qu'il est en vie.
+- **Depuis le téléphone aussi :** les applications mobiles ont une nouvelle section qui active le push, affiche et copie le canal et envoie un test.
+- **À vous de choisir :** désactivé par défaut, car les messages passent par le serveur ntfy. Ce qui est signalé, les heures calmes, le regroupement, l'importance, une limite par jour, votre propre serveur et d'autres points sont réglables, aussi en mode serveur sans fenêtre.
+
+## [4.3.0] – 2026-12-23
+
+### Corrigé – Icône près de l'horloge
+- **Icône près de l'horloge :** elle reste désormais affichée tant que le programme tourne. Jusqu'ici, elle n'apparaissait que si la fenêtre était cachée ou si le X ou le bouton Réduire devait l'y cacher. Désactivable dans les paramètres (`tray_always`).
+- **Elle revient toute seule :** si la barre des tâches n'est pas prête après la connexion ou redémarre, le programme remet l'icône. Si Windows la cache derrière la flèche ^, un nouveau bouton ouvre la bonne page de Windows, car vous seul pouvez changer cela.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corrigé – La fenêtre revient comme elle était

@@ -42,6 +42,8 @@ struct PCSettingsView: View {
                 } header: { Text(t("notifications")) }
                 .listRowBackground(rowBackground)
 
+                if model.ping?.canPush == true { PushSection().listRowBackground(rowBackground) }
+
                 Section(t("about")) {
                     LabeledContent(t("pc_program"), value: "\(pc.programLabel) v\(model.status?.version ?? pc.version)")
                     LabeledContent(t("pair_host"), value: "\(pc.host):\(pc.port)")
@@ -67,6 +69,51 @@ struct PCSettingsView: View {
     }
 
     private var rowBackground: some View { RowBackground() }
+}
+
+/// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v4.3.1).
+struct PushSection: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    @State private var busy = false
+
+    var body: some View {
+        let p = model.push ?? PushInfo()
+        Section {
+            Toggle(t("push_enable"), isOn: Binding(get: { p.enabled }, set: { run($0 ? "push_on" : "push_off") }))
+                .disabled(busy || model.push == nil)
+                .task(id: model.openId) { await model.loadPush() }
+            if p.enabled {
+                Text([1, 2, 3].map { t("push_step\($0)") }.joined(separator: "\n")).font(.callout)
+                Button { openURL(PushInfo.appStore) } label: { Label(t("push_get"), systemImage: "arrow.down.app") }
+                if p.topic.isEmpty {
+                    Label(t("push_plain"), systemImage: "lock.open.trianglebadge.exclamationmark").foregroundStyle(Sia.warn)
+                } else {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(t("push_topic")).font(.caption).foregroundStyle(.secondary)
+                        Text(p.topic).font(.body.monospaced().bold()).textSelection(.enabled)
+                        if p.server != PushInfo.defaultServer { Text(p.server).font(.callout).textSelection(.enabled) }
+                    }
+                    Button {
+                        UIPasteboard.general.string = p.topic
+                        model.show(t("push_copied"))
+                    } label: { Label(t("push_copy"), systemImage: "doc.on.doc") }
+                }
+                Button { run("push_test") } label: { Label(t("push_test"), systemImage: "paperplane") }.disabled(busy)
+                if !p.state.isEmpty { Text(p.state).font(.callout).foregroundStyle(p.error.isEmpty ? Color.secondary : Sia.bad) }
+            }
+        } header: { Text(t("push_title")) } footer: { Text(t("push_hint")) }
+    }
+
+    private func run(_ action: String) {
+        busy = true
+        Task {
+            await model.pushAction(action)
+            busy = false
+            try? await Task.sleep(for: .seconds(3)) // by then the test went out
+            await model.loadPush()
+        }
+    }
 }
 
 /// Row background of the settings lists: glass-like on every look.

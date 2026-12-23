@@ -35,6 +35,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
+| `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
@@ -207,7 +208,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `market_backoff_minutes` | 5 | Czekanie po „zbyt wiele zapytań” (minuty) (4.0.4) |
 | `market_price_hours` | 12 | Używaj ceny przez (godziny) (4.0.4) |
 | `market_currency` | 3 | Waluta, dopóki portfel jest nieznany (4.0.4) |
-| `market_destroy_enabled` | off | Zezwól na klejnoty i odznaki (nieodwracalne) (4.0.4) |
+| `market_destroy_enabled` | off | Zezwól na klejnoty, odznaki i zestawy kart (nieodwracalne) (4.0.4) |
+| `market_orders_with_prices` | off | „Pobierz ceny” pyta też o najwyższe zlecenie kupna (4.3.2) |
+| `market_order_min_percent` | 70 | Sprzedawaj zleceniu kupna dopiero od tej części najtańszej oferty (%, 0 = zawsze) (4.3.2) |
+| `market_order_levels` | 1 | Ile poziomów cen zleceń kupna wykorzystać (4.3.2) |
+| `market_reprice_raise` | on | Nowe ceny mogą być też wyższe (4.3.2) |
+| `market_reprice_max_drop` | 50 | Nigdy nie obniżaj ceny o więcej niż (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Pomijaj mniejsze zmiany ceny (grosze) (4.3.2) |
+| `market_reprice_min_days` | 0 | Tylko oferty mające co najmniej tyle dni (4.3.2) |
+| `market_booster_keep` | 0 | Zestawy każdej gry, które zostają zamknięte (4.3.2) |
+| `market_booster_gems_keep` | 0 | Klejnoty, które mają zostać (4.3.2) |
+| `market_booster_untradable` | off | Używaj też klejnotów dających niewymienny zestaw (4.3.2) |
+| `market_booster_max` | 10 | Najwięcej zestawów tworzonych naraz (0 = bez limitu) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_port` | 8765 | port |
 | `remote_tls` | wł. | szyfrowanie |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | odnawianie certyfikatu |
+| `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `notice` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `offline` = Alarm: komputer jest nieosiągalny, `started` = Coś uruchomiono |
+| `push_topic` | – | Prywatny kanał (trzymaj w tajemnicy jak hasło) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Serwer ntfy / Token dostępu (opcjonalnie) |
+| `push_offline_minutes` / `push_offline_running` | 30 / wł. | Alarm offline po (minutach) / Alarm offline tylko, gdy coś działa |
+| `push_names` / `push_pc_name` | wł. / wył. | Podawaj nazwy gier / Podawaj nazwę tego komputera |
+| `push_collect_minutes` | 5 | Zbieraj ukończone gry przez (minuty, 0 = od razu) |
+| `push_priority` | 3 | Ważność (1 = bez dźwięku, 5 = pilne) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | wył. / 22 / 8 | Cisza nocna: przychodzą bez dźwięku / Cisza od (godzina) / Cisza do (godzina) |
+| `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
+| `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
+| `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 
 ## Asystenci AI (MCP)
 | Klucz | Domyślnie | Znaczenie |

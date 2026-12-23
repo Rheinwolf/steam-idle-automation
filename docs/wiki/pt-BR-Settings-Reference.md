@@ -35,6 +35,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `autostart_delay` | 60 | segundos de espera após o login antes de continuar (0–900); também espera pela Steam |
 | `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
+| `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |
 | `remember_window` | ligado | reabrir no mesmo monitor, lugar e tamanho, maximizada/tela cheia como da última vez |
 | `ui_window` | `qt` | Python (4.0.1): qual janela abre, `qt` (nova, recomendada) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
@@ -207,7 +208,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `market_backoff_minutes` | 5 | Espera após “solicitações demais” (minutos) (4.0.4) |
 | `market_price_hours` | 12 | Usar um preço por (horas) (4.0.4) |
 | `market_currency` | 3 | Moeda enquanto a carteira é desconhecida (4.0.4) |
-| `market_destroy_enabled` | off | Permitir gemas e insígnias (irreversível) (4.0.4) |
+| `market_destroy_enabled` | off | Permitir gemas, insígnias e pacotes (irreversível) (4.0.4) |
+| `market_orders_with_prices` | off | “Obter preços” também busca a maior ordem de compra (4.3.2) |
+| `market_order_min_percent` | 70 | Vender para uma ordem de compra só a partir desta parte da oferta mais barata (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quantos níveis de preço das ordens de compra usar (4.3.2) |
+| `market_reprice_raise` | on | Novos preços também podem ser maiores (4.3.2) |
+| `market_reprice_max_drop` | 50 | Nunca baixar um preço em mais de (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignorar mudanças de preço menores (centavos) (4.3.2) |
+| `market_reprice_min_days` | 0 | Somente anúncios com pelo menos estes dias (4.3.2) |
+| `market_booster_keep` | 0 | Pacotes de cada jogo que ficam fechados (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemas a guardar (4.3.2) |
+| `market_booster_untradable` | off | Usar também gemas que geram um pacote não trocável (4.3.2) |
+| `market_booster_max` | 10 | Máximo de pacotes criados de uma vez (0 = sem limite) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarme de ofertas |
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_port` | 8765 | porta |
 | `remote_tls` | sim | criptografia |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovação do certificado |
+| `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `notice` = Eventos da Steam (promoções, figurinhas, datas), `offline` = Alarme: o PC não está mais acessível, `started` = Algo foi iniciado |
+| `push_topic` | – | Canal privado (mantenha em segredo como uma senha) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Servidor ntfy / Token de acesso (opcional) |
+| `push_offline_minutes` / `push_offline_running` | 30 / sim | Alarme de desconexão após (minutos) / Alarme de desconexão só enquanto algo estiver rodando |
+| `push_names` / `push_pc_name` | sim / não | Mencionar os nomes dos jogos / Mencionar o nome deste PC |
+| `push_collect_minutes` | 5 | Agrupar jogos concluídos por (minutos, 0 = na hora) |
+| `push_priority` | 3 | Importância (1 = sem som, 5 = urgente) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | não / 22 / 8 | Horário de silêncio: chegam sem som / Silêncio a partir de (hora) / Silêncio até (hora) |
+| `push_alarm_loud` | não | O alarme de desconexão pode tocar mesmo assim |
+| `push_day_max` | 100 | Máximo de mensagens por dia |
+| `push_click` | sim | Tocar numa mensagem abre o nosso app |
 
 ## Assistentes de IA (MCP)
 | Chave | Padrão | Significado |

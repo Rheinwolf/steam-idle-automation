@@ -16,6 +16,32 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Nelle regole delle raccolte:** il tempo per finire, la parte già giocata, i giorni dall'ultima partita e ProtonDB sono nuove condizioni: “verificato su Steam Deck e sotto le 10 ore” è una sola regola. Tra i nuovi modelli ci sono *Padroneggiati* (100 % degli achievement e più tempo giocato di quanto serva per finirlo) e *Abbandonati* (iniziato, non finito e fermo da mesi).
 - **Rispetto per gli altri siti:** ProtonDB viene interrogato un gioco alla volta e solo per i giochi che soddisfano tutte le altre condizioni. Le risposte restano salvate. Finché manca un voto, la scrittura delle raccolte resta bloccata, così nessun gioco esce per sbaglio. I tempi arrivano da IGDB con la tua chiave gratuita o dai tempi inseriti da te.
 
+## [4.3.2] – 2026-12-23
+
+### Novità – Di più per carte e mercato
+- **Ordine d'acquisto più alto:** l'inventario mostra quanto qualcuno pagherebbe subito per un oggetto. *Vendi agli ordini d’acquisto* vende subito a quel prezzo, ma solo da una quota dell'offerta più economica che stabilisci tu (70 % di base).
+- **Nuovi prezzi per le tue offerte:** il programma calcola nuovi prezzi secondo la tua regola e mostra il vecchio e il nuovo fianco a fianco. Cambia solo ciò che confermi. Stabilisci di quanto un prezzo può scendere e da quale età e quale differenza viene toccato.
+- **Pacchetti di carte:** una nuova scheda mostra per quali giochi puoi creare pacchetti, quante gemme costano e se conviene. Si creano e si aprono lì, dopo un'anteprima e il tuo sì. Poiché nulla di ciò si può annullare, è disattivato finché non lo permetti.
+- **Provato solo con dati di esempio:** niente di tutto questo è stato ancora provato su un vero account Steam. Comincia con un oggetto economico.
+
+### Corretto – Inventario, carte e mercato riconoscono di nuovo il tuo accesso
+- **«Accesso non effettuato» anche se lo è:** Steam rilascia un accesso proprio per le pagine della comunità. Ora il programma se lo procura da solo tramite la sua finestra di accesso; prima inviava quello del negozio, che lì Steam rifiuta. La raccolta di carte e il conteggio degli oggetti dei saldi nell'aiuto per gli eventi avevano la stessa causa. Se il programma non ha ancora una finestra di accesso salvata, accedi ancora una volta.
+
+## [4.3.1] – 2026-12-23
+
+### Novità – Messaggi push sul telefono
+- **Arriva anche con l'app del telefono chiusa:** un gioco ha raggiunto l'obiettivo, tutto è finito, qualcosa si è fermato, sono stati aggiunti nuovi pacchetti gratuiti. Il messaggio ora ti raggiunge anche fuori casa, senza che l'app sia in funzione.
+- **Come funziona:** Apple non consente il push alle app installate con Sideloadly, perciò i messaggi li riceve l'app gratuita *ntfy* (iPhone e Android). Attiva, inserisci una volta il canale privato in ntfy, invia una prova.
+- **Allarme quando il PC tace:** se il PC si blocca o perde corrente o Internet, il telefono suona dopo 30 minuti (regolabile). L'allarme è già pronto sul server e il PC continua a rimandarlo finché è vivo.
+- **Anche dal telefono:** le app mobili hanno una nuova sezione che attiva il push, mostra e copia il canale e invia una prova.
+- **Decidi tu:** disattivato per impostazione predefinita, perché i messaggi passano dal server ntfy. Puoi regolare che cosa viene segnalato, le ore di silenzio, il raggruppamento, l'importanza, un limite giornaliero, un server proprio e altro, anche nella modalità server senza finestra.
+
+## [4.3.0] – 2026-12-23
+
+### Corretto – Icona accanto all'orologio
+- **Icona accanto all'orologio:** ora c'è sempre finché il programma è aperto. Finora compariva solo con la finestra nascosta o se la X o il pulsante Riduci dovevano nasconderla lì. Si può disattivare nelle impostazioni (`tray_always`).
+- **Torna da sola:** se dopo l'accesso la barra delle applicazioni non è pronta, o si riavvia, il programma rimette l'icona. Se Windows la nasconde dietro la freccia ^, un nuovo pulsante apre la pagina giusta di Windows, perché solo tu puoi cambiarlo.
+
 ## [4.2.9] – 2026-12-23
 
 ### Corretto – La finestra torna com'era

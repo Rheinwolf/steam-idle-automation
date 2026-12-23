@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | 登录后继续前等待的秒数（0–900）；也会等待 Steam |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
+| `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
 | `remember_window` | 开 | 像上次一样在同一显示器、同一位置和大小打开，最大化/全屏 |
 | `ui_window` | `qt` | Python (4.0.1)：打开哪个窗口，`qt`（新，推荐）或 `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：设计、自定义颜色和环绕光（位置、样式、颜色、速度、宽度等） |
@@ -207,7 +208,18 @@
 | `market_backoff_minutes` | 5 | “请求过多”后的等待时间（分钟） (4.0.4) |
 | `market_price_hours` | 12 | 价格有效时间（小时） (4.0.4) |
 | `market_currency` | 3 | 钱包未知时使用的货币 (4.0.4) |
-| `market_destroy_enabled` | off | 允许宝石和徽章操作（无法撤销） (4.0.4) |
+| `market_destroy_enabled` | off | 允许宝石、徽章和补充包操作（无法撤销） (4.0.4) |
+| `market_orders_with_prices` | off | “获取价格”时也查询最高求购价 (4.3.2) |
+| `market_order_min_percent` | 70 | 仅当求购价达到最低售价的此比例时才卖（%，0 = 始终） (4.3.2) |
+| `market_order_levels` | 1 | 使用多少档求购价格 (4.3.2) |
+| `market_reprice_raise` | on | 新价格也可以更高 (4.3.2) |
+| `market_reprice_max_drop` | 50 | 降价幅度绝不超过（%） (4.3.2) |
+| `market_reprice_min_change` | 1 | 忽略更小的价格变动（分） (4.3.2) |
+| `market_reprice_min_days` | 0 | 仅限上架至少这么多天的物品 (4.3.2) |
+| `market_booster_keep` | 0 | 每款游戏保留不打开的补充包 (4.3.2) |
+| `market_booster_gems_keep` | 0 | 保留的宝石 (4.3.2) |
+| `market_booster_untradable` | off | 也使用会产生不可交易补充包的宝石 (4.3.2) |
+| `market_booster_max` | 10 | 单次最多制作的补充包（0 = 不限） (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@
 | `remote_port` | 8765 | 端口 |
 | `remote_tls` | 开 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 证书更新 |
+| `push_enabled` (4.3.1) | 关 | 向手机发送消息 |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `notice` = Steam 活动（特卖、贴纸、日期）, `offline` = 警报：电脑无法连接, `started` = 有任务启动 |
+| `push_topic` | – | 私人频道（像密码一样保密） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy 服务器 / 访问令牌（可选） |
+| `push_offline_minutes` / `push_offline_running` | 30 / 开 | 离线警报延迟（分钟） / 仅在有任务运行时发出离线警报 |
+| `push_names` / `push_pc_name` | 开 / 关 | 写出游戏名称 / 写出这台电脑的名称 |
+| `push_collect_minutes` | 5 | 汇总已完成的游戏（分钟，0 = 立即通知） |
+| `push_priority` | 3 | 重要程度（1 = 无声音，5 = 紧急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | 关 / 22 / 8 | 安静时段：无声送达 / 安静开始（点） / 安静结束（点） |
+| `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
+| `push_day_max` | 100 | 每天最多消息数 |
+| `push_click` | 开 | 点按消息会打开我们的手机应用 |
 
 ## AI 助手（MCP）
 | 键 | 默认值 | 含义 |

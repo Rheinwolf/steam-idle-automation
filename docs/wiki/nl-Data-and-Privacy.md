@@ -26,6 +26,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `own_times.json` (4.0.7) | je eigen uitspeeltijden |
 | `free_watch.json`, `wishlist_alerts.json` | geheugen van wachter en koopjesalarm |
 | `free_live.json` (4.2.7) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
+| `phone_push.json` (4.3.1) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
 | `steam_idle.log` (+ delen) | logbestand |

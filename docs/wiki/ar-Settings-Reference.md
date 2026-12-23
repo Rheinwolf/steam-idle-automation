@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | ثوانٍ للانتظار بعد تسجيل الدخول قبل المتابعة (0–900)؛ ينتظر Steam أيضًا |
 | `close_action` | اسأل | ما يفعله زر X في النافذة: `ask` (اسأل)، `tray` (يواصل العمل بجانب الساعة) أو `quit` (إنهاء) |
 | `minimize_to_tray` | إيقاف | زر التصغير يُخفي النافذة أيضًا بجانب الساعة |
+| `tray_always` | مفعّل | إظهار الأيقونة بجانب الساعة دائمًا ما دام البرنامج يعمل (4.3.0) |
 | `remember_window` | تشغيل | الفتح على الشاشة نفسها وفي المكان والحجم نفسيهما، مكبّرة/ملء الشاشة كما في المرة السابقة |
 | `ui_window` | `qt` | Python (4.0.1): أي نافذة تُفتح، `qt` (الجديدة، موصى بها) أو `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
@@ -207,7 +208,18 @@
 | `market_backoff_minutes` | 5 | الانتظار بعد «طلبات كثيرة جدًا» (دقائق) (4.0.4) |
 | `market_price_hours` | 12 | مدة استخدام السعر (ساعات) (4.0.4) |
 | `market_currency` | 3 | العملة ما دامت المحفظة غير معروفة (4.0.4) |
-| `market_destroy_enabled` | off | السماح بالجواهر والشارات (لا يمكن التراجع) (4.0.4) |
+| `market_destroy_enabled` | off | السماح بالجواهر والشارات وحزم البطاقات (لا يمكن التراجع) (4.0.4) |
+| `market_orders_with_prices` | off | «جلب الأسعار» يسأل أيضًا عن أعلى طلب شراء (4.3.2) |
+| `market_order_min_percent` | 70 | البيع لطلب شراء فقط ابتداءً من هذه النسبة من أرخص عرض (%، 0 = دائمًا) (4.3.2) |
+| `market_order_levels` | 1 | عدد مستويات أسعار طلبات الشراء المستخدمة (4.3.2) |
+| `market_reprice_raise` | on | يمكن أن تكون الأسعار الجديدة أعلى أيضًا (4.3.2) |
+| `market_reprice_max_drop` | 50 | عدم خفض السعر أبدًا بأكثر من (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | تجاهل تغييرات السعر الأصغر (سنت) (4.3.2) |
+| `market_reprice_min_days` | 0 | فقط العروض التي مضى عليها هذا العدد من الأيام على الأقل (4.3.2) |
+| `market_booster_keep` | 0 | حزم كل لعبة التي تبقى مغلقة (4.3.2) |
+| `market_booster_gems_keep` | 0 | الجواهر التي يُحتفظ بها (4.3.2) |
+| `market_booster_untradable` | off | استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا (4.3.2) |
+| `market_booster_max` | 10 | أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@
 | `remote_port` | 8765 | المنفذ |
 | `remote_tls` | مفعّل | التشفير |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | ‏`start` / 30 / `days` | تجديد الشهادة |
+| `push_enabled` (4.3.1) | معطّل | إرسال الرسائل إلى الهاتف |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `notice` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `offline` = إنذار: لم يعد الوصول إلى الحاسوب ممكنًا, `started` = بدأ تشغيل شيء ما |
+| `push_topic` | – | قناة خاصة (أبقها سرية مثل كلمة المرور) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | خادم ntfy / رمز الوصول (اختياري) |
+| `push_offline_minutes` / `push_offline_running` | 30 / مفعّل | إنذار الانقطاع بعد (دقائق) / إنذار الانقطاع فقط أثناء عمل شيء ما |
+| `push_names` / `push_pc_name` | مفعّل / معطّل | ذكر أسماء الألعاب / ذكر اسم هذا الحاسوب |
+| `push_collect_minutes` | 5 | تجميع الألعاب المكتملة لمدة (دقائق، 0 = فورًا) |
+| `push_priority` | 3 | الأهمية (1 = بلا صوت، 5 = عاجل) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | معطّل / 22 / 8 | ساعات الهدوء: تصل بلا صوت / الهدوء من (الساعة) / الهدوء حتى (الساعة) |
+| `push_alarm_loud` | معطّل | يمكن لإنذار الانقطاع أن يرن حتى حينها |
+| `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
+| `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
 
 ## مساعدو الذكاء الاصطناعي (MCP)
 | المفتاح | الافتراضي | المعنى |

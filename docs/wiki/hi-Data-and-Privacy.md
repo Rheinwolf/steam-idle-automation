@@ -26,6 +26,7 @@
 | `own_times.json` (4.0.7) | आपके अपने पूरा करने के समय |
 | `free_watch.json`, `wishlist_alerts.json` | वॉचर और सेल अलार्म की याद |
 | `free_live.json` (4.2.7) | लाइव खोजें और अभी जारी न हुए मुफ़्त पैकेज (Steam की बदलाव सूची) |
+| `phone_push.json` (4.3.1) | प्रतीक्षा में पुश संदेश, आज की गिनती और ऑफ़लाइन अलार्म का समय |
 | `keys_redeemed.json` | रिडीम की गई कुंजियाँ, **छिपाई हुई** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | फ़ोन रिमोट सर्टिफ़िकेट |
 | `steam_idle.log` (+ हिस्से) | लॉग फ़ाइल |

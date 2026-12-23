@@ -35,6 +35,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
+| `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
@@ -207,7 +208,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (4.0.4) |
 | `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (4.0.4) |
 | `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (4.0.4) |
-| `market_destroy_enabled` | off | Mücevher ve rozetlere izin ver (geri alınamaz) (4.0.4) |
+| `market_destroy_enabled` | off | Mücevher, rozet ve destelere izin ver (geri alınamaz) (4.0.4) |
+| `market_orders_with_prices` | off | “Fiyatları al” en yüksek alım emrini de sorar (4.3.2) |
+| `market_order_min_percent` | 70 | Alım emrine yalnızca en ucuz teklifin bu oranından itibaren sat (%, 0 = her zaman) (4.3.2) |
+| `market_order_levels` | 1 | Alım emirlerinin kaç fiyat basamağı kullanılsın (4.3.2) |
+| `market_reprice_raise` | on | Yeni fiyatlar daha yüksek de olabilir (4.3.2) |
+| `market_reprice_max_drop` | 50 | Bir fiyatı asla şundan fazla düşürme (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Daha küçük fiyat değişikliklerini atla (kuruş) (4.3.2) |
+| `market_reprice_min_days` | 0 | Yalnızca en az bu kadar günlük ilanlar (4.3.2) |
+| `market_booster_keep` | 0 | Her oyundan kapalı kalacak desteler (4.3.2) |
+| `market_booster_gems_keep` | 0 | Saklanacak mücevher (4.3.2) |
+| `market_booster_untradable` | off | Takas edilemeyen deste veren mücevherleri de kullan (4.3.2) |
+| `market_booster_max` | 10 | Tek seferde en fazla deste (0 = sınırsız) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_port` | 8765 | port |
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
+| `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
+| `push_topic` | – | Özel kanal (parola gibi gizli tutun) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy sunucusu / Erişim anahtarı (isteğe bağlı) |
+| `push_offline_minutes` / `push_offline_running` | 30 / açık | Çevrimdışı alarmı şu süre sonra (dakika) / Çevrimdışı alarmı yalnızca bir şey çalışırken |
+| `push_names` / `push_pc_name` | açık / kapalı | Oyun adlarını yaz / Bu bilgisayarın adını yaz |
+| `push_collect_minutes` | 5 | Biten oyunları topla (dakika, 0 = hemen bildir) |
+| `push_priority` | 3 | Önem (1 = sessiz, 5 = acil) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | kapalı / 22 / 8 | Sessiz saatler: sessizce gelir / Sessizlik başlangıcı (saat) / Sessizlik bitişi (saat) |
+| `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
+| `push_day_max` | 100 | Günde en fazla ileti |
+| `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 
 ## Yapay zekâ asistanları (MCP)
 | Anahtar | Varsayılan | Anlamı |

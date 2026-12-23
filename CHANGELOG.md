@@ -16,6 +16,32 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **In the collection rules:** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months).
 - **Careful with other sites:** ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
 
+## [4.3.2] – 2026-12-23
+
+### Added – More for cards and market
+- **Highest buy order:** the inventory shows what someone would pay for an item right now. *Sell to buy orders* sells at once at that price, but only from a share of the cheapest offer that you set (default 70 %).
+- **New prices for your own listings:** the program works out new prices by your price rule and shows old and new side by side. Only what you confirm is changed. You set how far a price may fall, from which age and from which difference it is touched.
+- **Booster packs:** a new tab shows for which games you can make packs, how many gems they cost and whether that pays off. Make and open packs right there, after a preview and your yes. Because neither can be undone, both are off until you allow them.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+
+### Fixed – Inventory, cards and market recognise your login again
+- **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
+
+## [4.3.1] – 2026-12-23
+
+### New – Push messages to the phone
+- **Arrives even when the phone app is closed:** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running.
+- **How it works:** Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
+- **Alarm when the PC falls silent:** if the PC freezes or loses power or internet, the phone rings after 30 minutes (adjustable). The alarm lies ready on the server, and the PC keeps pushing it back for as long as it lives.
+- **From the phone too:** the phone apps have a new section that switches push on, shows and copies the channel and sends a test.
+- **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
+
+## [4.3.0] – 2026-12-23
+
+### Fixed – Icon next to the clock
+- **Icon next to the clock:** it is now there as long as the program runs. Until now it only showed up while the window was hidden or when the X or the minimize button was set to hide it there. You can switch this off in the settings (`tray_always`).
+- **Finds its way back:** if the taskbar is not ready after signing in, or restarts, the program puts the icon back by itself. If Windows hides it behind the ^ arrow, a new button opens the right Windows page, because only you can change that.
+
 ## [4.2.9] – 2026-12-23
 
 ### Fixed – The window comes back the way it was

@@ -35,6 +35,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `autostart_delay` | 60 | secondes d'attente après la connexion avant de reprendre (0–900) ; attend aussi Steam |
 | `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
+| `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |
 | `remember_window` | activé | rouvrir sur le même écran, au même endroit et à la même taille, agrandie/plein écran comme la dernière fois |
 | `ui_window` | `qt` | Python (4.0.1) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
@@ -207,7 +208,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `market_backoff_minutes` | 5 | Attente après « trop de requêtes » (minutes) (4.0.4) |
 | `market_price_hours` | 12 | Utiliser un prix pendant (heures) (4.0.4) |
 | `market_currency` | 3 | Devise tant que le porte-monnaie est inconnu (4.0.4) |
-| `market_destroy_enabled` | off | Autoriser gemmes et badges (irréversible) (4.0.4) |
+| `market_destroy_enabled` | off | Autoriser gemmes, badges et boosters (irréversible) (4.0.4) |
+| `market_orders_with_prices` | off | « Obtenir les prix » demande aussi la meilleure offre d’achat (4.3.2) |
+| `market_order_min_percent` | 70 | Vendre à une offre d’achat seulement à partir de cette part de l’offre la moins chère (%, 0 = toujours) (4.3.2) |
+| `market_order_levels` | 1 | Nombre de paliers de prix des offres d’achat utilisés (4.3.2) |
+| `market_reprice_raise` | on | Les nouveaux prix peuvent aussi être plus élevés (4.3.2) |
+| `market_reprice_max_drop` | 50 | Ne jamais baisser un prix de plus de (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignorer les changements de prix plus petits (centimes) (4.3.2) |
+| `market_reprice_min_days` | 0 | Seulement les annonces datant d’au moins (jours) (4.3.2) |
+| `market_booster_keep` | 0 | Boosters de chaque jeu qui restent fermés (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemmes à conserver (4.3.2) |
+| `market_booster_untradable` | off | Utiliser aussi les gemmes qui donnent un booster non échangeable (4.3.2) |
+| `market_booster_max` | 10 | Boosters créés en une fois au maximum (0 = sans limite) (4.3.2) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alerte promo |
 | `savegame_dir` / `savegame_keep` | dossier de données / 10 | sauvegardes de jeu |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -229,6 +241,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_port` | 8765 | port |
 | `remote_tls` | activé | chiffrement |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renouvellement du certificat |
+| `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
+| `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Serveur ntfy / Jeton d'accès (facultatif) |
+| `push_offline_minutes` / `push_offline_running` | 30 / activé | Alarme hors ligne après (minutes) / Alarme hors ligne seulement si quelque chose tourne |
+| `push_names` / `push_pc_name` | activé / désactivé | Mentionner le nom des jeux / Mentionner le nom de ce PC |
+| `push_collect_minutes` | 5 | Regrouper les jeux terminés pendant (minutes, 0 = tout de suite) |
+| `push_priority` | 3 | Importance (1 = sans son, 5 = urgent) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | désactivé / 22 / 8 | Heures calmes : arrivée sans son / Calme à partir de (heure) / Calme jusqu'à (heure) |
+| `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
+| `push_day_max` | 100 | Nombre maximal de messages par jour |
+| `push_click` | activé | Toucher un message ouvre notre application |
 
 ## Assistants IA (MCP)
 | Clé | Défaut | Signification |

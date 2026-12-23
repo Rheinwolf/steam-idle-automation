@@ -10,6 +10,24 @@
 - Щелчок по названиям меток или Мастерской в списке кэшей снова показывает, для чего нужен кэш, а не пустоту.
 - **Тесты:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
 
+## [4.3.2] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Тесты:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
 ## [4.2.9] – 2026-12-23
 
 ### Исправлено – Окно остаётся на своём мониторе
