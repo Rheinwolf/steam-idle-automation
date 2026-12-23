@@ -16,6 +16,8 @@ import 'package:steam_idle_preview/theme.dart';
 final Map<String, dynamic> fix =
     jsonDecode(File('../tests/fixtures/shared/market.json').readAsStringSync()) as Map<String, dynamic>;
 final MarketWallet wallet = MarketWallet.parse((fix['wallet'] as Map)['page'] as String);
+List<MarketListing> ownListings() =>
+    [for (final part in MarketListing.parts) ...MarketListing.parse((fix['listings'] as Map)[part], part)];
 List<MarketItem> allItems() => MarketItem.parse(fix['inventory'] as List);
 
 /// Answers like Steam and remembers what would have been sent.
@@ -26,13 +28,49 @@ class FakeSteam {
   Future<(int, String, String)> call(Uri uri, Map<String, String> headers, String? body) async {
     String json(Object? o) => jsonEncode(o);
     final path = uri.path;
+    if (headers.containsKey('x-valve-request-type')) {
+      final change = body != null;
+      expect(headers['x-valve-request-type'], change ? 'mutationAction' : 'queryAction');
+      final m = change ? jsonDecode(body) as Map : const {};
+      final args = (change ? m['mp'] : jsonDecode(uri.queryParameters['qp']!)) as List;
+      Object? data;
+      switch (change ? m['m'] : uri.queryParameters['q']) {
+        case 'Load':
+          sent.add('orders');
+          data = {
+            'success': true,
+            'data': {'eCurrency': 3, 'amtMinSellOrder': 6, 'cBuyOrders': 2, 'rgCompactBuyOrders': [5, 2]},
+          };
+        case 'QueryMyListings':
+          data = (fix['listings'] as Map)[(args[2] as Map)['category']];
+        case 'CancelSellListing':
+          sent.add('cancel ${args[0]}');
+          data = 1;
+        case 'UpdateSellListingPrice':
+          final problem = fail.remove('${args[0]}');
+          if (problem is Exception) throw problem;
+          if (problem == null) sent.add('reprice ${args.join(' ')}');
+          data = problem != null
+              ? {'eResult': 1, 'eUpdateResult': 84, 'csecCooldown': 130}
+              : {'eResult': 1, 'eUpdateResult': 1, 'bRequiresConfirmation': true, 'eConfirmationMethod': 2};
+      }
+      return (200, json({'data': data}), '$uri');
+    }
     if (body != null) {
       final form = Uri.splitQueryString(body);
       expect(form['sessionid'], 'abc');
-      final asset = form['assetid'] ?? '';
+      final asset = form['assetid'] ?? form['communityitemid'] ?? '';
       final problem = fail.remove(asset);
       if (problem is Exception) throw problem;
       if (problem is int) return (problem, json({'success': false, 'message': 'No'}), '$uri');
+      if (path.contains('ajaxunpackbooster')) {
+        sent.add('open $asset');
+        return (200, json({'success': 1, 'rgItems': [{'name': 'Red Spy'}, {'name': 'Blue', 'foil': true}]}), '$uri');
+      }
+      if (path.contains('ajaxcreatebooster')) {
+        sent.add('create ${form['appid']} ${form['series']} ${form['tradability_preference']}');
+        return (200, json({'purchase_result': {'success': 1}, 'goo_amount': '1150', 'tradable_goo_amount': 1050}), '$uri');
+      }
       sent.add('${path.split('/').where((x) => x.isNotEmpty).last} $asset ${form['price'] ?? ''}'.trim());
       return (200, json({'success': true, 'needs_mobile_confirmation': true}), '$uri');
     }
@@ -51,11 +89,11 @@ class FakeSteam {
     if (path.contains('goovalue')) return (200, json({'success': 1, 'goo_value': '100'}), '$uri');
     if (path.contains('/badges')) return (200, fix['badges'] as String, '$uri');
     if (path.contains('/gamecards')) return (200, fix['cards'] as String, '$uri');
-    if (path.contains('/mylistings')) return (200, json(fix['listings']), '$uri');
+    if (path.contains('/boostercreator')) return (200, (fix['boosters'] as Map)['page'] as String, '$uri');
     return (200, (fix['wallet'] as Map)['page'] as String, '$uri');
   }
 
-  List<String> get changes => sent.where((x) => x != 'price').toList();
+  List<String> get changes => sent.where((x) => x != 'price' && x != 'orders').toList();
 }
 
 void main() {
@@ -63,6 +101,15 @@ void main() {
   late FakeSteam steam;
   late Map<String, Object> opts;
   final waits = <double>[];
+
+  Map<String, MarketOrders>? ordersOf(Map<dynamic, dynamic>? raw) => raw == null
+      ? null
+      : {
+          for (final e in raw.entries)
+            '${e.key}': MarketOrders(
+                levels: [for (final x in (e.value as List)[0] as List) ((x as List)[0] as int, x[1] as int)],
+                lowest: (e.value as List)[1] as int?),
+        };
 
   setUp(() async {
     dir = Directory.systemTemp.createTempSync('sia_market_');
@@ -125,8 +172,8 @@ void main() {
     ], want['badges']);
     expect([for (final c in MarketSetCard.parse(fix['cards'] as String)) [c.name, c.owned]], want['cards']);
     expect([
-      for (final x in MarketListing.parse(fix['listings']))
-        [x.id, x.name, x.game, x.price, x.net, x.waiting, x.hashName]
+      for (final x in ownListings())
+        [x.id, x.name, x.game, x.price, x.net, x.waiting, x.hashName, x.held, x.currency, x.gamePart]
     ], want['listings']);
     expect(MarketListing.parse(null), isEmpty);
   });
@@ -140,10 +187,51 @@ void main() {
     for (final c in (fix['plans'] as List).cast<Map<dynamic, dynamic>>()) {
       final sold = c['sold'] as List;
       final plan = MarketPlan.make([for (final n in c['items'] as List) items[n]!], prices, wallet,
-          marketOptions(c['options'] as Map), soldItems: sold[0] as int, soldValue: sold[1] as int);
+          marketOptions(c['options'] as Map),
+          soldItems: sold[0] as int, soldValue: sold[1] as int, orders: ordersOf(c['orders'] as Map?));
       expect([for (final x in plan.lines) [x.item.hashName, x.assets, x.price, x.net]], c['lines'],
           reason: '${c['name']}');
       expect([for (final (i, why) in plan.skipped) [i.hashName, why]], c['skipped'], reason: '${c['name']}');
+    }
+  });
+
+  test('order book, new prices and boosters give the same as Python', () {
+    for (final c in (fix['order_book'] as List).cast<Map<dynamic, dynamic>>()) {
+      if (c['error'] != null) {
+        expect(() => MarketOrders.parse(c['in'], 3, 0), throwsA(isA<MarketError>().having((e) => e.code, 'code', c['error'])));
+        continue;
+      }
+      final got = MarketOrders.parse(c['in'], 3, 0);
+      expect([[for (final (p, n) in got.levels) [p, n]], got.count, got.lowest], [c['levels'], c['count'], c['lowest']],
+          reason: '${c['name']}');
+    }
+    MarketListing listing(Object? row) {
+      final r = row! as List;
+      return MarketListing('${r[0]}', '${r[1]}', '', r[2] as int, r[3] as int,
+          created: (r[4] as num).toDouble(), waiting: r[5] as bool, hashName: '${r[1]}', held: r[6] as bool,
+          currency: r[7] as int, gamePart: r[8] as int);
+    }
+
+    for (final c in (fix['reprices'] as List).cast<Map<dynamic, dynamic>>()) {
+      final plan = MarketPricePlan.make((c['listings'] as List).map(listing), (c['every'] as List).map(listing), {
+        for (final e in (c['prices'] as Map).entries)
+          '${e.key}': MarketPrice(lowest: (e.value as List)[0] as int?, median: (e.value as List)[1] as int?),
+      }, wallet, marketOptions(c['options'] as Map), now: (c['now'] as num).toDouble());
+      expect([for (final x in plan.lines) [x.listing.id, x.price, x.net]], c['lines'], reason: '${c['name']}');
+      expect([for (final (x, why) in plan.skipped) [x.id, why]], c['skipped'], reason: '${c['name']}');
+    }
+
+    final want = fix['boosters'] as Map;
+    final (games, purse) = MarketBooster.parsePage(want['page'] as String)!;
+    expect([purse.total, purse.tradable, purse.untradable], want['purse']);
+    expect([for (final b in games) [b.appid, b.name, b.series, b.gems, b.ready, b.when, b.hashName]], want['parsed']);
+    for (final c in (want['plans'] as List).cast<Map<dynamic, dynamic>>()) {
+      final (take, skipped) = MarketBooster.plan(games, purse, marketOptions(c['options'] as Map));
+      expect([for (final b in take) b.appid], c['take'], reason: '$c');
+      expect([for (final (b, why) in skipped) [b.appid, why]], c['skipped'], reason: '$c');
+    }
+    for (final broken in ['', '<html></html>', 'CBoosterCreatorPage.Init([{', 'CBoosterCreatorPage.Init([nope])']) {
+      expect(MarketBooster.parsePage(broken), isNull);
     }
   });
 
@@ -255,7 +343,7 @@ void main() {
     final desk = await loaded();
     desk.prepare(named(desk, ['440-Red Spy', '440-Red Spy (Foil)']));
     await desk.finished;
-    final plan = desk.takePlan()!;
+    final plan = desk.takePlan()! as MarketPlan;
     expect(desk.takePlan(), isNull);
     expect(desk.preview(plan).$2, contains('Glanzkarten bleiben'));
     desk.sell(plan, confirmed: true);
@@ -272,7 +360,7 @@ void main() {
     final again = await loaded();
     again.prepare(named(again, ['440-Red Spy']));
     await again.finished;
-    again.sell(again.takePlan()!, confirmed: true);
+    again.sell(again.takePlan()! as MarketPlan, confirmed: true);
     await again.finished;
     expect(steam.changes, ['sellitem 2 4', 'sellitem 3 4']);
   });
@@ -285,7 +373,7 @@ void main() {
       final desk = await loaded();
       desk.prepare(named(desk, ['440-Red Spy']));
       await desk.finished;
-      desk.sell(desk.takePlan()!, confirmed: true);
+      desk.sell(desk.takePlan()! as MarketPlan, confirmed: true);
       await desk.finished;
       expect(steam.changes, ['sellitem 1 4'], reason: '$problem');
       expect(desk.status, contains('nicht von selbst wiederholt'));
@@ -299,7 +387,7 @@ void main() {
     await desk.finished;
     steam.fail['1'] = 429;
     waits.clear();
-    desk.sell(desk.takePlan()!, confirmed: true);
+    desk.sell(desk.takePlan()! as MarketPlan, confirmed: true);
     await desk.finished;
     expect(waits, contains(300));
     expect(steam.changes, ['sellitem 1 4', 'sellitem 2 4']);
@@ -321,7 +409,105 @@ void main() {
     await desk.finished;
     desk.cancel(desk.listings.take(1), confirmed: true);
     await desk.finished;
-    expect(steam.changes, ['ajaxgrindintogoo 1', 'ajaxgrindintogoo 2', 'ajaxcraftbadge', '12']);
+    expect(steam.changes, ['ajaxgrindintogoo 1', 'ajaxgrindintogoo 2', 'ajaxcraftbadge', 'cancel 12']);
+  });
+
+  test('buy orders: ask, sell to them, keep them', () async {
+    opts['market_sell_enabled'] = true;
+    final desk = await loaded();
+    final spy = named(desk, ['440-Red Spy']);
+    expect(desk.highestOrder('440-Red Spy'), isNull);
+    desk.loadPrices(spy);
+    await desk.finished;
+    expect(steam.sent, ['price']);
+    opts['market_orders_with_prices'] = true;
+    desk.loadPrices(spy);
+    await desk.finished;
+    expect(desk.highestOrder('440-Red Spy'), 5);
+    expect(desk.priceOf(spy.single)?.lowest, 6); // both live in one entry
+    expect(MarketPriceBook(desk.book.path).orders('440-Red Spy', 3, 1)?.levels, [(5, 2)]);
+    desk.prepareOrders(spy);
+    await desk.finished;
+    final plan = desk.takePlan()! as MarketPlan;
+    expect(desk.preview(plan).$1, contains(marketT('mk_order_note')));
+    desk.sell(plan, confirmed: true);
+    await desk.finished;
+    expect(steam.changes, ['sellitem 1 3', 'sellitem 2 3']);
+  });
+
+  test('a new price: preview, yes, cooldown, lost answer', () async {
+    opts['market_min_price'] = 0.01;
+    final desk = await loaded();
+    Future<MarketPricePlan> make() async {
+      desk.loadListings();
+      await desk.finished;
+      desk.listings = [desk.listings[0], desk.listings[1].withPrice(10, 8)];
+      desk.prepareReprice(desk.listings);
+      await desk.finished;
+      return desk.takePlan()! as MarketPricePlan;
+    }
+
+    final plan = await make();
+    expect([for (final x in plan.lines) (x.listing.id, x.price, x.net)], [('11', 6, 4)]);
+    expect(desk.previewPrices(plan).$2, contains(marketT('mk_skip_waiting')));
+    final blocked = throwsA(isA<MarketNotAllowed>());
+    expect(() => desk.reprice(plan, confirmed: true), blocked);
+    opts['market_sell_enabled'] = true;
+    expect(() => desk.reprice(plan), blocked);
+    desk.reprice(plan, confirmed: true);
+    await desk.finished;
+    expect(steam.changes, ['reprice 11 4 2003']);
+    expect(desk.listings[1].price, 6);
+    expect(await desk.log.today(desk.client.steamId), (0, 0));
+
+    steam.sent.clear();
+    steam.fail['11'] = 84;
+    desk.reprice(await make(), confirmed: true);
+    await desk.finished;
+    expect(desk.status, contains('3 min'));
+    steam.fail['11'] = const SocketException('gone');
+    desk.reprice(await make(), confirmed: true);
+    await desk.finished;
+    expect(desk.status, contains('nicht von selbst wiederholt'));
+    expect(steam.changes, isEmpty);
+  });
+
+  test('open and make booster packs', () async {
+    opts['market_booster_keep'] = 1;
+    final desk = await loaded();
+    const pack = MarketItem(
+        hashName: '440-X Booster Pack', name: 'X', game: 'X', gameAppid: 440, kind: 'booster', assets: ['7', '8', '9'], count: 3);
+    desk.items = [...desk.items, pack];
+    final plan = desk.unpackPlan(desk.items);
+    expect([for (final (i, a) in plan) (i.name, a.join(','))], [('X', '7,8')]);
+    desk.loadBoosters();
+    await desk.finished;
+    expect(desk.boosterState(desk.boosters.first), contains('24 Dec @ 1:00pm'));
+    final (take, head, rows) = desk.boosterPreview(desk.boosters);
+    expect([for (final b in take) b.appid], [570, 620]);
+    expect(head, contains('1750'));
+    expect(rows, contains(marketT('mk_skip_later')));
+    final blocked = throwsA(isA<MarketNotAllowed>());
+    expect(() => desk.unpack(plan, confirmed: true), blocked);
+    expect(() => desk.createBoosters(take, confirmed: true), blocked);
+    opts['market_destroy_enabled'] = true;
+    expect(() => desk.unpack(plan), blocked);
+    expect(() => desk.createBoosters(take), blocked);
+    expect(steam.changes, isEmpty);
+
+    steam.fail['8'] = const SocketException('gone');
+    desk.unpack(plan, confirmed: true);
+    await desk.finished;
+    expect(steam.changes, ['open 7']);
+    expect(desk.status, allOf(contains('Red Spy, Blue ★'), contains('nicht von selbst wiederholt')));
+
+    steam.sent.clear();
+    final dearer = MarketBooster(570, 'Dota', gems: 900); // Steam asks for more now: left alone
+    desk.createBoosters([dearer, take[1]], confirmed: true);
+    await desk.finished;
+    expect(steam.changes, ['create 620 1 1']);
+    expect(desk.status, contains('1150'));
+    expect(desk.boosters[2].ready, isFalse);
   });
 
   testWidgets('dialog: switch, preview, yes', (tester) async {
@@ -372,13 +558,22 @@ void main() {
     await tap('mk_sell');
     await tap('mk_yes');
     expect(steam.changes, ['sellitem 1 4', 'sellitem 2 4']);
+    await tap('mk_tab_boosters');
+    await tap('mk_row_620');
+    await tap('mk_create'); // switched off: leads to the options
+    expect(find.byKey(const ValueKey('market_sell_enabled')), findsOneWidget);
+    opts['market_destroy_enabled'] = true;
+    await tap('mk_tab_boosters');
+    await tap('mk_create');
+    await tap('mk_no');
+    expect(steam.changes, hasLength(2));
     for (final t in ['badges', 'listings', 'options']) {
       await tap('mk_tab_$t');
     }
     tester.view.physicalSize = const Size(620, 560); // small window, long words
     for (final lang in ['ru', 'ar', 'de']) {
       L10n.setLanguage(lang);
-      for (final t in ['items', 'badges', 'listings', 'options']) {
+      for (final t in ['items', 'badges', 'boosters', 'listings', 'options']) {
         await tap('mk_tab_$t');
       }
       expect(tester.takeException(), isNull, reason: lang);
