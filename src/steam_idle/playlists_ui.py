@@ -354,13 +354,13 @@ class PlaylistWindow:
         hours = t("col_hours")
         found = ttk.Frame(both)
         found.grid(row=1, column=0, sticky="nsew", padx=(0, 6))
-        self.found = self._tree(found, (("name", t("col_name"), 220, "w"), ("hours", hours, 120, "e")), "extended")
+        self.found = self._tree(found, (("name", t("col_name"), 190, "w"), ("hours", hours, 120, "e")), "extended")
         self.found.bind("<Double-1>", lambda _e: self._add())
         self.found.bind("<Return>", lambda _e: self._add())
         mine = ttk.Frame(both)
         mine.grid(row=1, column=1, sticky="nsew")
-        self.mine = self._tree(mine, (("name", t("col_name"), 170, "w"), ("hours", hours, 110, "e"),
-                                      ("state", t("col_state"), 200, "w")), "extended")
+        self.mine = self._tree(mine, (("name", t("col_name"), 150, "w"), ("hours", hours, 120, "e"),
+                                      ("state", t("col_state"), 250, "w")), "extended")
         self.mine.tag_configure("off", foreground="#c9a23a")
         self.mine.tag_configure("running", foreground="#a4d007")
         self.mine.bind("<Delete>", lambda _e: self._remove())
