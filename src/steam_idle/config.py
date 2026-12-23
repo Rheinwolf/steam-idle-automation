@@ -778,6 +778,24 @@ class Settings:
     market_price_hours: int = 12
     market_currency: int = 3
     market_destroy_enabled: bool = False
+    # v4.3.6 inventory tab (inventory.DEFAULTS explains every key); it sells by the market rules and these
+    inventory_filter: dict = field(default_factory=dict)
+    inventory_protect: list[str] = field(default_factory=list)      # never sold, never turned into gems
+    inventory_kinds: str = "card,foil,booster,background,emoticon,other"
+    inventory_keep_copies: int = 0
+    inventory_keep_foil: bool = False
+    inventory_min_price: float = 0.03
+    inventory_review_above: float = 2.0
+    inventory_daily_items: int = 0
+    inventory_daily_value: float = 0.0
+    inventory_fresh_hours: int = 6
+    inventory_autoload: bool = True
+    inventory_autoprice: bool = False
+    inventory_skip_games: str = ""
+    inventory_load_pause: float = 3.0
+    inventory_double: str = "market"
+    inventory_columns: list[str] = field(default_factory=lambda: [
+        "name", "game", "kind", "count", "net", "total", "state"])
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -997,6 +1015,8 @@ class Settings:
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
     qt_media_panel: bool = True             # Screenshots & Workshop: the options panel is open
     qt_media_open: list[str] = field(default_factory=lambda: ["shots", "workshop"])   # its unfolded parts
+    qt_inventory_panel: bool = True         # Inventory: the filter panel is open
+    qt_inventory_open: list[str] = field(default_factory=lambda: ["filter", "rules"])   # its unfolded parts
     qt_editor_panel: bool = False           # Savegame editor: the options panel is open
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
@@ -1210,6 +1230,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
                                                card_farming.WARMUP_MAX_HOURS))
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
     for key, value in market.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import inventory
+    for key, value in inventory.options_from(settings).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device

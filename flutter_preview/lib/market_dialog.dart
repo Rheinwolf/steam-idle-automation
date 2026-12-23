@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'accounts_card.dart' show accT;
+import 'core/inventory.dart';
 import 'core/l10n.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
@@ -19,6 +22,7 @@ class MarketDialog extends StatefulWidget {
     required this.options,
     required this.onOption,
     required this.openUrl,
+    this.tab = 'items',
   });
 
   final AppPalette palette;
@@ -26,13 +30,15 @@ class MarketDialog extends StatefulWidget {
   final Map<String, Object> Function() options;
   final void Function(String key, Object value) onOption;
   final void Function(String url) openUrl;
+  final String tab;
 
   @override
   State<MarketDialog> createState() => _MarketDialogState();
 }
 
 class _MarketDialogState extends State<MarketDialog> {
-  String _tab = 'items';
+  late String _tab = widget.tab;
+  void Function() _before = () {}; // the Inventory page watches the same desk
   String _search = '';
   bool _advanced = false;
   final Set<String> _items = {};
@@ -46,14 +52,29 @@ class _MarketDialogState extends State<MarketDialog> {
   @override
   void initState() {
     super.initState();
+    _before = desk.changed;
     desk.changed = _refresh;
-    if (desk.items.isEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => desk.load());
+    final lent = desk;
+    if (lent is InventoryDesk) lent.careful = true; // here the careful rules of this window count
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_tab != 'items') {
+        _setTab(_tab);
+      } else if (desk.items.isEmpty) {
+        desk.load();
+      }
+    });
   }
 
   @override
   void dispose() {
-    desk.changed = () {};
-    desk.stop();
+    desk.changed = _before;
+    final lent = desk;
+    if (lent is InventoryDesk) {
+      lent.careful = false; // its work goes on and is shown on the Inventory page
+      scheduleMicrotask(_before);
+    } else {
+      lent.stop();
+    }
     super.dispose();
   }
 
@@ -277,7 +298,7 @@ class _MarketDialogState extends State<MarketDialog> {
           ..addAll(desk.suggested().map((i) => i.key)))),
         ('mk_sell', _sell),
         ('mk_grind', _grind),
-        ('mk_open_market', () => _browse(_chosen.map((i) => i.hashName))),
+        ('mk_open_market', () => _browse(_chosen.map((i) => i.marketKey))),
       ]),
     ]);
   }

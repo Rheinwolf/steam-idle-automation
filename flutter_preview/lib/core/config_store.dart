@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'card_farming.dart';
+import 'inventory.dart' show kInventoryDefaults;
+import 'inventory.dart' as inv show inventoryOptions;
 import 'market.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -147,6 +149,7 @@ class AppConfig {
     this.cardsWarmupHours = 0,
     this.cardsWarmupParallel = 20,
     this.marketOptions = kMarketDefaults,
+    this.inventoryOptions = kInventoryDefaults,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.scheduleEnabled = false,
@@ -419,6 +422,7 @@ class AppConfig {
   final double cardsWarmupHours;
   final int cardsWarmupParallel;
   final Map<String, Object> marketOptions;
+  final Map<String, Object> inventoryOptions; // v4.3.6
 
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
@@ -893,6 +897,7 @@ class ConfigStore {
             cardsWarmupHours: _toDouble(raw['cards_warmup_hours'], 0).clamp(0, CardFarming.warmupMaxHours).toDouble(),
             cardsWarmupParallel: _toInt(raw['cards_warmup_parallel'], 20).clamp(1, 32),
             marketOptions: marketOptions(raw),
+            inventoryOptions: inv.inventoryOptions(raw),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             scheduleEnabled: raw['schedule_enabled'] == true,

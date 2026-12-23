@@ -200,10 +200,18 @@ class Item:
     game_fee: Optional[float] = None
     gem_type: tuple[int, int, int] = (0, 0, 0)      # app, item type, border: for the gem value
     note: str = ""                      # e.g. "Tradable After: …" from Steam
+    app: int = STEAM_APP                # whose inventory it lies in; Steam's own items by default
+    context: int = STEAM_CONTEXT
+    type: str = ""                      # Steam's own word for it, e.g. "Base Grade Container"
+
+    @property
+    def market_key(self) -> str:
+        """Its name on the market, unique over all games (see :func:`split_key`)."""
+        return market_key(self.app, self.hash_name)
 
     @property
     def key(self) -> str:
-        return f"{self.hash_name}|{int(self.marketable)}{int(self.tradable)}"
+        return f"{self.market_key}|{int(self.marketable)}{int(self.tradable)}"
 
     @property
     def is_foil(self) -> bool:
@@ -214,10 +222,21 @@ class Item:
         return self.count > len(self.assets)
 
 
+def market_key(app: int, hash_name: str) -> str:
+    """Steam's own items keep their plain name, those of a game get its number in front: ``730:Glove Case``."""
+    return hash_name if app == STEAM_APP or not hash_name else f"{app}:{hash_name}"
+
+
+def split_key(key: str) -> tuple[int, str]:
+    """The game and the plain market name of a :func:`market_key`."""
+    found = re.match(r"(\d+):(.+)", key, re.S)
+    return (int(found[1]), found[2]) if found else (STEAM_APP, key)
+
+
 _GOO_RE = re.compile(r"GetGooValue\(\s*'[^']*'\s*,\s*'[^']*'\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)")
 
 
-def _describe(d: Mapping[str, Any]) -> Item:
+def _describe(d: Mapping[str, Any], app_id: int = STEAM_APP, context: int = STEAM_CONTEXT, owner: str = "") -> Item:
     tags = {str(t.get("category")): t for t in d.get("tags") or [] if isinstance(t, dict)}
     kind = _CLASSES.get(str(tags.get("item_class", {}).get("internal_name", "")), OTHER)
     if kind == CARD and str(tags.get("cardborder", {}).get("internal_name", "")) == "cardborder_1":
@@ -231,20 +250,26 @@ def _describe(d: Mapping[str, Any]) -> Item:
                  for o in d.get("owner_descriptions") or [] if isinstance(o, dict)
                  and "after" in str(o.get("value", "")).lower()), "")
     fee = d.get("market_fee")
+    more = {"app": app_id, "context": context, "type": str(d.get("type") or "")}
+    if app_id != STEAM_APP:         # the item belongs to the game whose inventory this is
+        return Item(hash_name, str(d.get("name") or hash_name), owner or f"App {app_id}", app_id, OTHER,
+                    str(d.get("marketable", 0)) in ("1", "True"), str(d.get("tradable", 0)) in ("1", "True"),
+                    game_fee=None if fee is None else to_number(fee, 0.10), note=note, **more)
     return Item(hash_name, str(d.get("name") or hash_name),
                 str(game.get("localized_tag_name") or game.get("name") or d.get("type") or ""),
                 int(app.group()) if app else 0, kind, str(d.get("marketable", 0)) in ("1", "True"),
                 str(d.get("tradable", 0)) in ("1", "True"), game_fee=None if fee is None else to_number(fee, 0.10),
-                gem_type=(int(goo[1]), int(goo[2]), int(goo[3])) if goo else (0, 0, 0), note=note)
+                gem_type=(int(goo[1]), int(goo[2]), int(goo[3])) if goo else (0, 0, 0), note=note, **more)
 
 
-def parse_inventory(pages: Iterable[Mapping[str, Any]]) -> list[Item]:
+def parse_inventory(pages: Iterable[Mapping[str, Any]], app: int = STEAM_APP, context: int = STEAM_CONTEXT,
+                    owner: str = "") -> list[Item]:
     """Steam's inventory answers as lines, sorted by game and name."""
     about: dict[tuple[str, str], Item] = {}
     found: dict[str, tuple[Item, list[str], int]] = {}
     for page in pages:
         for d in page.get("descriptions") or []:
-            about[str(d.get("classid")), str(d.get("instanceid", "0"))] = _describe(d)
+            about[str(d.get("classid")), str(d.get("instanceid", "0"))] = _describe(d, app, context, owner)
         for a in page.get("assets") or []:
             item = about.get((str(a.get("classid")), str(a.get("instanceid", "0"))))
             if item is None or not str(a.get("assetid", "")).isdigit():
@@ -368,8 +393,8 @@ def make_plan(items: Iterable[Item], prices: Mapping[str, Price], wallet: Wallet
     budget = round(opts["market_daily_value"] * 100) - sold_value if opts["market_daily_value"] else 10 ** 12
     keep: dict[str, int] = {}       # pieces of one kind can be spread over two lines (one still locked)
     for item in chosen:
-        spare = min(item.count, len(item.assets)) - max(0, opts["market_keep_copies"] - keep.get(item.hash_name, 0))
-        price = asking_price(prices.get(item.hash_name), opts)
+        spare = min(item.count, len(item.assets)) - max(0, opts["market_keep_copies"] - keep.get(item.market_key, 0))
+        price = asking_price(prices.get(item.market_key), opts)
         net = seller_gets(price, wallet, item.game_fee) if price else 0
         pays = buyer_pays(net, wallet, item.game_fee) if net else 0
         why = (SKIP_NOT_MARKETABLE if not item.marketable else
@@ -386,7 +411,7 @@ def make_plan(items: Iterable[Item], prices: Mapping[str, Price], wallet: Wallet
         if why:
             plan.skipped.append((item, why))
             continue
-        keep[item.hash_name] = keep.get(item.hash_name, 0) + item.count - pieces
+        keep[item.market_key] = keep.get(item.market_key, 0) + item.count - pieces
         room -= pieces
         budget -= pieces * net
         plan.lines.append(Line(item, item.assets[:pieces], pays, net))
@@ -407,7 +432,7 @@ class SalesLog:
         with safe_store.FileLock(self.path):
             sales = self.entries()
             sales.append({"time": round(time.time() if now is None else now), "account": str(steamid),
-                          "name": line.item.name, "hash_name": line.item.hash_name, "price": line.price,
+                          "name": line.item.name, "hash_name": line.item.market_key, "price": line.price,
                           "net": line.net, "currency": currency})
             safe_store.atomic_write_json(self.path, {"sales": sales[-LOG_KEEP:]})
 
@@ -516,7 +541,8 @@ def parse_listings(data: Any) -> list[Listing]:
             out.append(Listing(str(row["listingid"]), str(asset.get("name") or asset.get("market_name") or "?"),
                                str(asset.get("type") or ""), net + to_number(row.get("fee"), 0), net,
                                float(to_number(row.get("time_created"), 0)), part == "listings_to_confirm",
-                               str(asset.get("market_hash_name") or "")))
+                               market_key(to_number(asset.get("appid"), STEAM_APP),
+                                          str(asset.get("market_hash_name") or ""))))
     return out
 
 
@@ -589,7 +615,7 @@ class MarketClient:
         return found
 
     def inventory(self, app: int = STEAM_APP, context: int = STEAM_CONTEXT, pause: Callable[[], None] = lambda: None,
-                  limit: int = 50) -> list[Item]:
+                  limit: int = 50, owner: str = "") -> list[Item]:
         pages, start = [], ""
         for number in range(limit):
             if number:
@@ -604,9 +630,10 @@ class MarketClient:
             start = str(page.get("last_assetid") or "")
             if not page.get("more_items") or not start:
                 break
-        return parse_inventory(pages)
+        return parse_inventory(pages, app, context, owner)
 
-    def price(self, hash_name: str, currency: int, app: int = STEAM_APP) -> Price:
+    def price(self, key: str, currency: int) -> Price:
+        app, hash_name = split_key(key)
         try:
             data = self._json("/market/priceoverview/",
                               {"appid": app, "currency": currency, "market_hash_name": hash_name})
@@ -699,5 +726,6 @@ def _message(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", str(found))).strip()[:300]
 
 
-def market_url(item_hash: str, app: int = STEAM_APP) -> str:
+def market_url(key: str) -> str:
+    app, item_hash = split_key(key)
     return f"{HOST}/market/listings/{app}/{urllib.parse.quote(item_hash, safe='')}"

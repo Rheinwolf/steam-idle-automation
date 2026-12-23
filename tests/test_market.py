@@ -151,7 +151,7 @@ class FakeClient:
     def listings(self, pause=None):
         return mk.parse_listings(FIX["listings"])
 
-    def sell(self, asset, net):
+    def sell(self, asset, net, app=753, context=6):
         if asset in self.fail:
             raise self.fail.pop(asset)
         self.sent.append(("sell", asset, net))

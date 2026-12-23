@@ -54,6 +54,7 @@ import 'core/refund_guard.dart';
 import 'collections_dialog.dart';
 import 'core/collection_rules.dart';
 import 'core/collections_tidy.dart';
+import 'core/inventory.dart';
 import 'core/market.dart';
 import 'core/market_desk.dart';
 import 'core/ludusavi.dart';
@@ -86,6 +87,7 @@ import 'free_filter_box.dart';
 import 'media_dialog.dart';
 import 'models.dart';
 import 'remote_qr.dart';
+import 'inventory_view.dart';
 import 'market_dialog.dart';
 import 'theme.dart';
 import 'core/cache_dir.dart';
@@ -518,7 +520,9 @@ class _PreviewShellState extends State<PreviewShell>
   double _cardsWarmupHours = 0;
   int _cardsWarmupParallel = 20;
   Map<String, Object> _marketOpts = Map.of(kMarketDefaults);
-  MarketDesk? _marketDesk;
+  Map<String, Object> _inventoryOpts = Map.of(kInventoryDefaults); // v4.3.6
+  Map<String, Object>? _deskOpts; // both together, made anew after a change
+  InventoryDesk? _marketDesk;
   List<CardGame> _cardGames = const [];
   VoidCallback? _cardDialogRefresh;
   bool _pauseWhenPlaying = true;
@@ -5267,41 +5271,86 @@ class _PreviewShellState extends State<PreviewShell>
         'cards_warmup_parallel': _cardsWarmupParallel,
       };
 
-  /// v4.0.4: inventory, badges and Community Market with the login of Free Packages.
-  Future<void> _openMarket() async {
+  Map<String, Object> _deskOptions() => _deskOpts ??= {..._marketOpts, ..._inventoryOpts};
+
+  void _setDeskOption(String key, Object value) {
+    if (kInventoryDefaults.containsKey(key)) {
+      _inventoryOpts = {..._inventoryOpts, key: value};
+    } else {
+      _marketOpts = {..._marketOpts, key: value};
+    }
+    _deskOpts = null;
+    _saveUiPref({key: value});
+  }
+
+  /// v4.3.6: one desk for the Inventory tab and the market window, null without the login of Free Packages.
+  InventoryDesk? _openDesk() {
     final steamId = _cardSteamId;
     final cfg = _userConfig;
+    final old = _marketDesk;
     if (!_usingRealSteam || !cfg.hasFreeSession || steamId == null) {
+      old?.stop();
+      return _marketDesk = null;
+    }
+    if (old != null && old.client.steamId == steamId) {
+      if (old.client.sessionId != cfg.freeSessionId || old.client.loginSecure != cfg.freeSteamLoginSecure) {
+        // a renewed login of the same account keeps the loaded list
+        old.client = InventoryClient(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId);
+      }
+      return old;
+    }
+    old?.stop();
+    return _marketDesk = InventoryDesk(
+      _deskOptions,
+      InventoryClient(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId),
+      pricesPath: CacheDir.file(_cacheDataDir, kMarketPricesFile),
+      logPath: '${cfg.dataDirPath}${Platform.pathSeparator}$kMarketLogFile',
+      allowed: () => !_accBusy,
+    );
+  }
+
+  /// v4.0.4: inventory, badges and Community Market with the login of Free Packages.
+  Future<void> _openMarket([String tab = 'items']) async {
+    final desk = _openDesk();
+    if (desk == null) {
       _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
       return;
     }
     if (_accBlocked()) return;
-    var desk = _marketDesk;
-    if (desk == null ||
-        desk.client.steamId != steamId ||
-        desk.client.sessionId != cfg.freeSessionId ||
-        desk.client.loginSecure != cfg.freeSteamLoginSecure) {
-      desk = _marketDesk = MarketDesk(
-        () => _marketOpts,
-        MarketClient(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId),
-        pricesPath: CacheDir.file(_cacheDataDir, kMarketPricesFile),
-        logPath: '${cfg.dataDirPath}${Platform.pathSeparator}$kMarketLogFile',
-        allowed: () => !_accBusy,
-      );
-    }
     await showDialog<void>(
       context: context,
       builder: (_) => MarketDialog(
         palette: AppPalette.of(widget.preset),
-        desk: desk!,
+        desk: desk,
+        tab: tab,
         options: () => _marketOpts,
-        onOption: (key, value) {
-          _marketOpts = {..._marketOpts, key: value};
-          _saveUiPref({key: value});
-        },
+        onOption: _setDeskOption,
         openUrl: _openWebUrl,
       ),
     );
+  }
+
+  Widget _buildInventoryView(AppPalette p) => InventoryView(
+        palette: p,
+        desk: _openDesk(),
+        options: _deskOptions,
+        onOption: _setDeskOption,
+        openUrl: _openWebUrl,
+        openMarket: (tab) => unawaited(_openMarket(tab)),
+        toLogin: () => setState(() => _tab = NavTab.freePackages),
+        export: (rows, heads) => unawaited(_exportInventory(rows, heads)),
+        tell: _showToast,
+      );
+
+  Future<void> _exportInventory(List<List<String>> rows, List<String> heads) async {
+    final stamp = DateTime.now().toIso8601String().substring(0, 19).replaceAll(RegExp('[-:]'), '').replaceAll('T', '_');
+    final path = '$_dataDir${Platform.pathSeparator}inventory_$stamp.csv';
+    try {
+      await exportInventoryCsv(path, rows, heads);
+      _showToast(path);
+    } catch (e) {
+      _showToast('$e');
+    }
   }
 
   Future<void> _openLicenseCleanup() async {
@@ -8406,6 +8455,8 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsWarmupHours = userState.config.cardsWarmupHours;
           _cardsWarmupParallel = userState.config.cardsWarmupParallel;
           _marketOpts = Map.of(userState.config.marketOptions);
+          _inventoryOpts = Map.of(userState.config.inventoryOptions);
+          _deskOpts = null;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _accOpts = userState.config.accounts ?? AccOptions.defaults;
           _events.setOptions(userState.config.events ?? EvOptions.defaults);
@@ -10520,6 +10571,7 @@ class _PreviewShellState extends State<PreviewShell>
                               NavTab.stats => _buildStatsView(p),
                               NavTab.saves => _buildSavesView(p),
                               NavTab.storeSearch => _buildStoreSearchView(p),
+                              NavTab.inventory => _buildInventoryView(p),
                               NavTab.logs => _buildLogView(p),
                               NavTab.settings => _buildSettingsView(p),
                             },
@@ -10671,6 +10723,8 @@ class _PreviewShellState extends State<PreviewShell>
           _navItem(p, NavTab.saves, Icons.save_rounded, tr('Spielstände'), null, false),
           _navItem(p, NavTab.storeSearch, Icons.travel_explore_rounded,
               ssT('ss_tab').replaceFirst(RegExp(r'^\S+\s+'), ''), null, _ssBusy),
+          _navItem(p, NavTab.inventory, Icons.inventory_2_rounded, marketT('mk_tab_items'), null,
+              _marketDesk?.busy.isNotEmpty ?? false),
           const SizedBox(height: 6),
           Divider(color: p.cardBorder),
           const SizedBox(height: 6),
@@ -14193,6 +14247,7 @@ class _PreviewShellState extends State<PreviewShell>
       'collections_min_size': _collMinSize,
       ..._cardsPatch(),
       ..._marketOpts,
+      ..._inventoryOpts,
       ...normalizeLicence({..._licenceOpts, 'licence_retry_days': _licenceDaysCtrl.text}),
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,

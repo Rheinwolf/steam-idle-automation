@@ -13,7 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
                                 PrimaryPushButton, PushButton, ScrollArea, SegmentedWidget, SubtitleLabel)
 
-from .. import market as mk, market_desk as md
+from .. import inventory, market as mk, market_desk as md
 from .common import DecimalBox, IntBox, add_tabs, ask, guard_wheel, mnemonic_safe, plain, tell
 from .side_panel import CheckLine, Fold
 from .tables import Column, ListTable
@@ -44,13 +44,17 @@ class PlanDialog(MessageBoxBase):
 class MarketDialog(ToolDialog):
     moved = Signal()        # from the worker thread
 
-    def __init__(self, win, desk: Optional[md.MarketDesk] = None) -> None:
+    def __init__(self, win, desk: Optional[md.MarketDesk] = None, tab: str = "items") -> None:
         super().__init__(win, "mk_title", "mk_hint", 1180, 760)
         t = self.t
         found = desk or md.open_desk(lambda: win.settings, t, changed=self._changed,
                                      allowed=lambda: not win.live.engine.account_busy)
         assert found is not None        # open_market asked for the login
         self.desk: md.MarketDesk = found
+        self.lender = getattr(desk, "changed", None)     # the inventory page lends its desk for a while
+        self.lent = isinstance(desk, inventory.InventoryDesk)
+        if isinstance(desk, inventory.InventoryDesk):
+            desk.careful = True
         self.desk.changed = self._changed
         self.moved.connect(self.refresh)
         self.work_buttons: list[PushButton] = []
@@ -65,7 +69,9 @@ class MarketDialog(ToolDialog):
         self.stop_btn = self.button("mk_stop", self.desk.stop)
         self.set_tab("items")
         self.refresh()
-        if not self.desk.items:
+        if tab != "items":
+            self.set_tab(tab)
+        elif not self.desk.items:
             self.desk.load()
 
     def _changed(self) -> None:
@@ -73,7 +79,12 @@ class MarketDialog(ToolDialog):
             self.moved.emit()
 
     def on_close(self) -> None:
-        self.desk.stop()
+        if not self.lent:
+            self.desk.stop()
+            return
+        self.desk.careful = False       # type: ignore[attr-defined]
+        self.desk.changed = self.lender
+        self.desk.changed()
 
     def set_tab(self, name: str) -> None:
         self.tabs.setCurrentItem(name)
@@ -129,7 +140,7 @@ class MarketDialog(ToolDialog):
             ("mk_load", desk.load), ("mk_prices", lambda: desk.load_prices(self.chosen() or desk.items)),
             ("mk_gems", lambda: desk.load_gems(self.chosen() or desk.items)), ("mk_suggest", self.suggest),
             ("mk_sell", self.sell, True), ("mk_grind", self.grind),
-            ("mk_open_market", lambda: self._browse(i.hash_name for i in self.chosen()))))
+            ("mk_open_market", lambda: self._browse(i.market_key for i in self.chosen()))))
         return page
 
     def _badges_page(self) -> QWidget:
@@ -347,4 +358,5 @@ class MarketDialog(ToolDialog):
 
 
 def open_market(win) -> None:
-    show(MarketDialog(win) if cookies(win) else None)
+    """On the desk of the Inventory page, so that only one of the two talks to Steam."""
+    show(MarketDialog(win, win.inventory.open_desk()) if cookies(win) else None)
