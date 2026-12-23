@@ -229,6 +229,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `log_dir` | leer | eigener Ordner für die Protokolldateien; leer = Datenordner (1.8.3) |
 | `move_compare` | `content` | wie eine verschobene Kopie verglichen wird: `content` (Inhalt) oder `size` (Größe) (1.8.3) |
 | `move_originals` | `delete` | Originale nach dem Verschieben: `delete` (löschen) oder `keep` (behalten) (1.8.3) |
+| `connect_settings` | `old` | wessen Einstellungen beim Verbinden eines alten Ordners zählen: `old` (die des Ordners) oder `new` (die dieses PCs) (2.1.5) |
 | `achievements_order` | `progress` | Reihenfolge |
 
 ## Free Packages

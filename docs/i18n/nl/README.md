@@ -331,6 +331,7 @@ steam-idle serve playtime
 | 2.1.2 | Steam Ladder in de ranglijstjager: je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt | ✅ |
 | 2.1.3 | Mappen verplaatsen: de balk loopt steeds mee; vensters openen waar het programma is; volledige wijzigingen offline | ✅ |
 | 2.1.4 | Eén opslag met afbeeldingen voor alle vensters; games, verlanglijst, inventaris en prijzen direct na de start zichtbaar; alle caches in één tabel | ✅ |
+| 2.1.5 | Oude gegevensmap verbinden na een nieuwe Windows: herkend en samengevoegd, niets wordt overschreven | ✅ |
 
 ## Community
 

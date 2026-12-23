@@ -229,6 +229,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (1.8.3) |
 | `move_compare` | `content` | come si confronta una copia spostata: `content` (contenuto) o `size` (dimensione) (1.8.3) |
 | `move_originals` | `delete` | originali dopo lo spostamento: `delete` (eliminare) o `keep` (conservare) (1.8.3) |
+| `connect_settings` | `old` | quali impostazioni contano quando si collega una vecchia cartella: `old` (quelle della cartella) o `new` (quelle di questo PC) (2.1.5) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

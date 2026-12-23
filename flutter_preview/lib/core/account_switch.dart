@@ -556,6 +556,7 @@ class ProfileStore {
 
   static List<String> _files(List<String> parts) =>
       [for (final p in kAccParts) if (parts.contains(p)) ...?kAccPartFiles[p]];
+  static List<String> keysOf(List<String> parts) => _keys(parts);
   static List<String> _keys(List<String> parts) =>
       [...kAccLoginKeys, for (final p in kAccParts) if (parts.contains(p)) ...?kAccPartKeys[p]];
 

@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.1.5] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +23 (`flutter_preview/test/folder_merge_test.dart`)
+
 ## [2.1.4] – 2026-12-23
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

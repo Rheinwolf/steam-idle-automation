@@ -343,6 +343,7 @@ steam-idle serve playtime
 | 2.1.2 | Steam Ladder in the rank hunter: your place in the world, the region and the country, and whom you overtake next | ✅ |
 | 2.1.3 | Moving folders: the bar runs all the time; pop-ups open where the program is; whole change log kept offline | ✅ |
 | 2.1.4 | One picture store for all windows; game list, wishlist, inventory and prices are there at once after the start; all caches in one table | ✅ |
+| 2.1.5 | Connect an old data folder after a new Windows: recognised and merged, nothing overwritten | ✅ |
 
 ## For developers
 

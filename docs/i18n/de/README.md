@@ -336,6 +336,7 @@ steam-idle serve playtime
 | 2.1.2 | Steam Ladder im Ranglisten-Jäger: dein Platz in Welt, Region und Land und wen du als Nächstes überholst | ✅ |
 | 2.1.3 | Ordner-Umzug: Balken läuft durchgehend; Pop-ups öffnen sich dort, wo das Programm ist; ganzes Änderungsprotokoll offline | ✅ |
 | 2.1.4 | Ein Bilder-Bestand für alle Fenster; Spieleliste, Wunschliste, Inventar und Preise sind nach dem Start sofort da; alle Caches in einer Tabelle | ✅ |
+| 2.1.5 | Alten Datenordner nach neuem Windows verbinden: wird erkannt und zusammengeführt, nichts wird überschrieben | ✅ |
 
 ## Community
 

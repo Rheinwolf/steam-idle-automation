@@ -229,6 +229,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `log_dir` | vazio | pasta própria para os registros; vazio = pasta de dados (1.8.3) |
 | `move_compare` | `content` | como uma cópia movida é comparada: `content` (conteúdo) ou `size` (tamanho) (1.8.3) |
 | `move_originals` | `delete` | originais depois de mover: `delete` (apagar) ou `keep` (manter) (1.8.3) |
+| `connect_settings` | `old` | quais configurações valem ao conectar uma pasta antiga: `old` (as da pasta) ou `new` (as deste PC) (2.1.5) |
 | `achievements_order` | `progress` | ordem |
 
 ## Free Packages

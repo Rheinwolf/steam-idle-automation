@@ -229,6 +229,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `log_dir` | empty | own folder for the log files; empty = data folder (1.8.3) |
 | `move_compare` | `content` | how a moved copy is compared: `content` or `size` (1.8.3) |
 | `move_originals` | `delete` | originals after a move: `delete` or `keep` (1.8.3) |
+| `connect_settings` | `old` | whose settings count when an old folder is connected: `old` (of the folder) or `new` (of this PC) (2.1.5) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages

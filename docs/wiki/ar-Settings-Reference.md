@@ -229,6 +229,7 @@
 | `log_dir` | فارغ | مجلد خاص بملفات السجل؛ فارغ = مجلد البيانات (1.8.3) |
 | `move_compare` | `content` | طريقة مقارنة النسخة المنقولة: `content` (المحتوى) أو `size` (الحجم) (1.8.3) |
 | `move_originals` | `delete` | الأصول بعد النقل: `delete` (حذف) أو `keep` (إبقاء) (1.8.3) |
+| `connect_settings` | `old` | أي الإعدادات تُعتمد عند ربط مجلد قديم: `old` (إعدادات المجلد) أو `new` (إعدادات هذا الحاسوب) (2.1.5) |
 | `achievements_order` | `progress` | الترتيب |
 
 ## Free Packages

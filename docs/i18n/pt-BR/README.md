@@ -331,6 +331,7 @@ steam-idle serve playtime
 | 2.1.2 | Steam Ladder no caçador de ranking: sua posição no mundo, na região e no país, e quem você vai ultrapassar em seguida | ✅ |
 | 2.1.3 | Mover pastas: a barra anda o tempo todo; as janelas abrem onde o programa está; registro de alterações completo offline | ✅ |
 | 2.1.4 | Um só arquivo de imagens para todas as janelas; jogos, lista de desejos, inventário e preços visíveis logo ao iniciar; todos os caches em uma tabela | ✅ |
+| 2.1.5 | Conectar uma pasta de dados antiga depois de um Windows novo: reconhecida e mesclada, nada é sobrescrito | ✅ |
 
 ## Comunidade
 

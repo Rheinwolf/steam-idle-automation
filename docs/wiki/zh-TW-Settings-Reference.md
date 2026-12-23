@@ -229,6 +229,7 @@
 | `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (1.8.3) |
 | `move_compare` | `content` | 移動後的副本如何比較：`content`（內容）或 `size`（大小） (1.8.3) |
 | `move_originals` | `delete` | 移動後的原始檔案：`delete`（刪除）或 `keep`（保留） (1.8.3) |
+| `connect_settings` | `old` | 連接舊資料夾時以哪一方的設定為準：`old`（資料夾中的）或 `new`（這台電腦的） (2.1.5) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages
