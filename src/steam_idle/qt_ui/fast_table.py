@@ -26,6 +26,7 @@ from PySide6.QtCore import QEvent, QPoint, QRect, QSize, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPixmap, QRegion
 from PySide6.QtWidgets import QStyleOptionViewItem, QWidget
 
+from .click_away import ClickAway
 from .scrolling import is_moving
 
 with contextlib.redirect_stdout(io.StringIO()):
@@ -70,6 +71,9 @@ class FastTable(TableView):
         super().__init__(parent)
         self._states = {}
         self._hand = _Hand()
+        self._cells: dict = {}               # row -> what stood in it when it was drawn
+        self._doubt = False                  # the data changed: compare before anything is copied
+        ClickAway(self)
         header = self.horizontalHeader()
         for signal in (header.sectionResized, header.sectionMoved, header.sectionCountChanged):
             signal.connect(self.forget_rows)
@@ -77,13 +81,30 @@ class FastTable(TableView):
     def forget_rows(self, *_args) -> None:
         self._states.clear()
 
+    def _data_changed(self, *_args) -> None:
+        """While games run the numbers arrive every second, but only a few visible rows really differ."""
+        self._doubt = True
+
+    def _row_cells(self, model, row: int) -> tuple:
+        role = getattr(self.delegate, "cell_role", None)
+        return tuple(model.index(row, column).data(role) for column in range(model.columnCount())
+                     if not self.isColumnHidden(column))
+
+    def _compare(self, model, first: int, last: int) -> None:
+        self._doubt = False
+        if getattr(self.delegate, "cell_role", None) is None:
+            self._states.clear()
+            return
+        self._states = {row: state for row, state in self._states.items()
+                        if first <= row <= last and self._cells.get(row) == self._row_cells(model, row)}
+
     def setModel(self, model) -> None:  # noqa: N802
         super().setModel(model)
         self.forget_rows()
         if model is not None:
             for signal in (model.dataChanged, model.layoutChanged, model.modelReset, model.rowsInserted,
                            model.rowsRemoved, model.rowsMoved):
-                signal.connect(self.forget_rows)
+                signal.connect(self._data_changed)
 
     def changeEvent(self, e) -> None:  # noqa: N802
         if e.type() in (QEvent.Type.StyleChange, QEvent.Type.FontChange, QEvent.Type.PaletteChange,
@@ -132,6 +153,8 @@ class FastTable(TableView):
             self._states.clear()
         elif not self._first <= first <= last < self._first + 3 * room:
             self._move_sheet(max(0, first - room), 3 * room, width, height, ratio)
+        if self._doubt:
+            self._compare(model, first, last)
         states, rows, top = self._states, model.rows(), self._first
         stale = [(row, state) for row in range(first, last + 1)
                  if states.get(row) != (state := look_of(rows[row], row))]
@@ -144,6 +167,7 @@ class FastTable(TableView):
                 for row, state in stale:
                     self._draw(painter, model, row, (row - top) * height, width, height)
                     states[row] = state
+                    self._cells[row] = self._row_cells(model, row)
             self._hand.draw(self._sheet, QSize(width, 3 * room * height), region, job)
         # In whole pixels of the screen, so that text stays sharp at 125 % or 150 % as well.
         y, away = round(self.rowViewportPosition(first) * ratio), round((first - top) * height * ratio)

@@ -6,16 +6,17 @@ import io
 import sys
 from typing import Optional
 
-from PySide6.QtCore import QPoint, QRect, QRectF, Qt, QTimer, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QKeySequence, QLinearGradient, QPainter, QPen, QPixmap, QShortcut
-from PySide6.QtWidgets import QApplication, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
                                 MessageBox, NavigationDisplayMode, NavigationItemPosition, ScrollArea, SettingCard,
                                 SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
-                                qrouter, setTheme, setThemeColor, themeColor)
+                                qrouter, setTheme, themeColor)
+    from qfluentwidgets.common.style_sheet import styleSheetManager
 
 from .. import __version__, autostart, control, folder_desk, update_tools, window_choice
 from ..config import Settings, save_settings
@@ -321,6 +322,30 @@ class LookSettingsPage(ScrollArea):
         self.win.set_option("qt_accent", color.name())
 
 
+class PageFrame(QObject):
+    """The card behind the pages, painted instead of styled: a style sheet on the parent of all pages makes Qt
+    style every widget of the program again when the theme changes (5,300 of them, 1.5 s in one go)."""
+
+    def __init__(self, stack: QWidget) -> None:
+        super().__init__(stack)
+        stack.setFrameShape(QFrame.Shape.NoFrame)
+        stack.layout().setContentsMargins(1, 1, 0, 0)       # the room of the border
+        stack.installEventFilter(self)
+
+    def eventFilter(self, stack, e) -> bool:  # noqa: N802
+        if e.type() != QEvent.Type.Paint:
+            return False
+        dark = isDarkTheme()
+        p = QPainter(stack)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setPen(QColor(0, 0, 0, 46 if dark else 17))
+        p.setBrush(QColor(255, 255, 255, 8 if dark else 128))
+        # right and bottom edge lie outside: round corner and border only at the top left
+        p.drawRoundedRect(QRectF(0.5, 0.5, stack.width() + 20, stack.height() + 20), 10, 10)
+        p.end()
+        return True
+
+
 class MainWindow(FluentWindow):
     left = Signal()     # closed for good; hidden next to the clock does not count
     list_zoomed = Signal(int)
@@ -328,6 +353,12 @@ class MainWindow(FluentWindow):
 
     def __init__(self, settings: Settings, tr) -> None:
         super().__init__()
+        styleSheetManager.deregister(self.stackedWidget)      # the frame below draws it now
+        self.stackedWidget.setStyleSheet("")
+        self._frame = PageFrame(self.stackedWidget)
+        # A page that glides in is painted again for every step, all of it: on a large screen that crawled.
+        self.stackedWidget.setAnimationEnabled(False)
+        self.navigationInterface.panel.expandAni.setDuration(0)      # the same with the menu that opens
         self.settings = settings
         self.t = tr
         self.setWindowTitle(f"{tr('title')} v{__version__}")
@@ -376,6 +407,9 @@ class MainWindow(FluentWindow):
             for key in keys:
                 QShortcut(QKeySequence(key), self).activated.connect(lambda n=step: self.zoom_lists(n))
         QTimer.singleShot(50, self._begin)
+
+    def _updateStackedBackground(self) -> None:  # noqa: N802 (name of QFluentWidgets)
+        """Every page has the same card behind it; the original sets a new style after every change of the page."""
 
     # -- menu ---------------------------------------------------------------------
     def _build_menu(self) -> None:
