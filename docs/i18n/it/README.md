@@ -331,6 +331,7 @@ steam-idle serve playtime
 | 4.5.5 | Steam Ladder nel cacciatore di classifica: la tua posizione nel mondo, nella regione e nel paese, e chi supererai dopo | ✅ |
 | 4.5.6 | Spostamento cartelle: la barra avanza sempre; le finestre si aprono dove si trova il programma; registro delle modifiche completo offline | ✅ |
 | 4.5.7 | Un solo archivio di immagini per tutte le finestre; giochi, lista dei desideri, inventario e prezzi visibili subito all'avvio; tutte le cache in una tabella | ✅ |
+| 4.5.8 | Collegare una vecchia cartella dei dati dopo un nuovo Windows: riconosciuta e unita, niente viene sovrascritto | ✅ |
 
 ## Comunità
 

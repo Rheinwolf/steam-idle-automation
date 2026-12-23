@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Dodano – Podłączanie starego folderu danych, jak biblioteki Steam
+- **Nowy Windows, a wszystko dalej jest:** w ustawieniach, w grupie Foldery, naciśnij *Podłącz istniejący folder* i wybierz folder używany wcześniej, na przykład na dysku zewnętrznym. Program rozpoznaje ustawienia, listy, pamięci podręczne i obrazy sklepu, pokazuje, co znalazł, i odtąd używa tego folderu. Działa to także przy przenosinach do folderu, w którym już leżą dane. We wszystkich oknach, także w klasycznym.
+- **Scalone, nie nadpisane:** to, co świeżo zainstalowany program zdążył zebrać, dołącza do starych danych. Listy są łączone, czas gry nigdy nie liczy się podwójnie, przy cenach i innych zapamiętanych odpowiedziach liczy się nowsza, przy obrazach większy. Stara wersja każdej zmienionej listy zostaje w folderze `_before_merge …`, a gdy coś się nie uda, wszystko jest jak przedtem. W sekcji *Zaawansowane* wybierasz, czyje ustawienia się liczą.
+- **Warto wiedzieć:** klucze i logowania są zaszyfrowane kluczem starego Windows. Program mówi, które trzeba wpisać ponownie; pakiet przenosin (`.siapack`) z tamtego czasu je przywraca. Jeśli folder należy do innego konta Steam, jego listy są odkładane dla tamtego konta i nigdy nie mieszają się z twoimi.
+
 ## [4.5.7] – 2026-12-23
 
 ### Ulepszono – Jedna pamięć podręczna na wszystko

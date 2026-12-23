@@ -229,6 +229,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `log_dir` | puste | własny folder na dzienniki; puste = folder danych (4.2.6) |
 | `move_compare` | `content` | jak porównywana jest przeniesiona kopia: `content` (zawartość) lub `size` (rozmiar) (4.2.6) |
 | `move_originals` | `delete` | oryginały po przeniesieniu: `delete` (usuń) lub `keep` (zachowaj) (4.2.6) |
+| `connect_settings` | `old` | czyje ustawienia liczą się przy podłączaniu starego folderu: `old` (z folderu) lub `new` (z tego komputera) (4.5.8) |
 | `achievements_order` | `progress` | kolejność |
 
 ## Free Packages

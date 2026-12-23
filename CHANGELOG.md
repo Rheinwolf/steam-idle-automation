@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.5.8] – 2026-12-23
+
+### Added – Connect your old data folder, like a Steam library
+- **New Windows, everything still there:** press *Connect an existing folder* in Settings, group Folders, and choose the folder you used before, for example on an external drive. The program recognises settings, lists, caches and store pictures, shows what it found and uses the folder from then on. Also when you move to a folder that already holds data. In all windows, the classic one included.
+- **Merged, not overwritten:** what the fresh program has collected so far is put together with the old data. Lists are united, playtime is never counted twice, for prices and other cached answers the newer one counts, for pictures the larger one. The old version of every changed list is kept in the folder `_before_merge …`, and if something fails everything is as before. Under *Advanced* you choose whose settings count.
+- **Good to know:** keys and sign-ins are encrypted with the key of the old Windows. The program tells you which ones to enter again; a transfer pack (`.siapack`) from back then brings them back. If the folder belongs to another Steam account, its lists are stored for that account and never mixed with yours.
+
 ## [4.5.7] – 2026-12-23
 
 ### Improved – One cache for everything

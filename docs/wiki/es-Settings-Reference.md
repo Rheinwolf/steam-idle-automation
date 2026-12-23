@@ -229,6 +229,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (4.2.6) |
 | `move_compare` | `content` | cómo se compara una copia movida: `content` (contenido) o `size` (tamaño) (4.2.6) |
 | `move_originals` | `delete` | originales tras mover: `delete` (borrar) o `keep` (conservar) (4.2.6) |
+| `connect_settings` | `old` | qué ajustes cuentan al conectar una carpeta antigua: `old` (los de la carpeta) o `new` (los de este PC) (4.5.8) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages

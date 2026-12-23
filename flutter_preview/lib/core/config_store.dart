@@ -239,6 +239,7 @@ class AppConfig {
     this.logKeepFiles = 3,
     this.logDir = '', // v4.2.6: '' = data folder
     this.moveCompare = 'content',
+    this.connectSettings = 'old',
     this.moveOriginals = 'delete',
     // Flutter UI & Gaming Extras
     this.uiTheme = 'steamNeon',
@@ -587,7 +588,7 @@ class AppConfig {
 
   /// Old log parts kept after a split (0 = keep all of them).
   final int logKeepFiles;
-  final String logDir, moveCompare, moveOriginals;
+  final String logDir, moveCompare, moveOriginals, connectSettings;
 
   /// steam_idle.log, in the data folder or in the folder chosen for it.
   String get logFilePath =>
@@ -1073,6 +1074,7 @@ class ConfigStore {
             logKeepFiles: _toInt(raw['log_keep_files'], 3).clamp(0, 999),
             logDir: '${raw['log_dir'] ?? ''}'.trim(),
             moveCompare: _choice(raw['move_compare'], const ['content', 'size'], 'content'),
+            connectSettings: _choice(raw['connect_settings'], const ['old', 'new'], 'old'),
             moveOriginals: _choice(raw['move_originals'], const ['delete', 'keep'], 'delete'),
             uiTheme: (raw['ui_theme'] ?? 'steamNeon').toString(),
             uiOsdSafe: raw['ui_osd_safe'] == true,

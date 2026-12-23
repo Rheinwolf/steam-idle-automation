@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, price_target, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -901,6 +901,7 @@ GROUPS: tuple[Group, ...] = (
                                         "storage_mode", "storage_appdata", "storage_local", "cache_dir")),),
                 hint="fold_hint"),
         Section(items=(
+            choice("connect_settings", _pairs("connect_settings_", folder_merge.PREFER)),
             choice("move_compare", _pairs("move_compare_", folder_move.COMPARE)),
             choice("move_originals", _pairs("move_originals_", folder_move.ORIGINALS)),
         ), advanced=True),

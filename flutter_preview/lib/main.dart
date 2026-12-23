@@ -152,7 +152,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.5.7';
+const String kAppVersion = '4.5.8';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -15240,6 +15240,7 @@ class _PreviewShellState extends State<PreviewShell>
         'log_dir': _userConfig.logDir,
         'move_compare': _userConfig.moveCompare,
         'move_originals': _userConfig.moveOriginals,
+        'connect_settings': _userConfig.connectSettings,
       });
 
   Future<void> _saveFolderOption(Map<String, Object> patch) async {

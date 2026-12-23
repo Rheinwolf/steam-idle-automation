@@ -610,6 +610,7 @@ class Settings:
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     log_dir: str = ""                        # v4.2.6: own folder for steam_idle.log ("" = data folder)
+    connect_settings: str = "old"            # v4.5.8: connecting an old folder: whose settings count: old (the folder) | new (this PC)
     move_compare: str = "content"            # v4.2.6: moving folders compares: content (SHA-256) | size
     move_originals: str = "delete"           # v4.2.6: originals after the comparison: delete | keep
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
@@ -1498,6 +1499,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cache_dir = str(settings.cache_dir or "").strip()
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
+    settings.connect_settings = settings.connect_settings if settings.connect_settings in ("old", "new") else "old"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
     from . import cache_manager, catalog_part, start_order
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
