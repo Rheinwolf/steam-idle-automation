@@ -114,7 +114,7 @@ jobs:
         run: python3 packaging/gen_mcp_files.py --mcpb
 
       - name: Steam Deck plugin (Decky, v4.3.5)
-        run: python3 packaging/steam_deck.py .
+        run: python3 packaging/steam_deck.py
 
       - name: Build release notes (packaging/release_notes.py)
         env:

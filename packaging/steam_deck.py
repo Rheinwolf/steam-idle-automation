@@ -1,6 +1,6 @@
 """Packs the Decky plugin (integrations/steam-deck) as the ZIP that Decky Loader installs.
 
-    python packaging/steam_deck.py [output folder]     # …/SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip
+    python packaging/steam_deck.py                     # SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip in the project folder
     python packaging/steam_deck.py --stamp             # after `npm run build`: notes what dist/ was built from
 
 Only the standard library is needed: the built ``dist/index.js`` is in the repository. ``dist/source.sha256``
@@ -64,7 +64,7 @@ def main(argv: list[str]) -> int:
         STAMP.write_text(source_hash() + "\n", encoding="ascii", newline="\n")
         return 0
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    print(build(Path(argv[0]) if argv else ROOT / "dist", version))
+    print(build(ROOT, version))
     return 0
 
 

@@ -19,7 +19,7 @@ A plugin for [Decky Loader](https://decky.xyz/): shows in Game Mode what Steam I
 npm ci
 npm run build                                         # after every change in src/
 npm run preview && python3 preview/preview.py         # http://127.0.0.1:8900/?lang=english, code TESTTEST
-python3 ../../packaging/steam_deck.py out             # the ZIP for Decky
+python3 ../../packaging/steam_deck.py                 # the ZIP for Decky, in the project folder
 cd ../.. && python3 -m unittest tests.test_steam_deck # against the real remote server
 ```
 

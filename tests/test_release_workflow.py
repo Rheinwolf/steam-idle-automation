@@ -159,7 +159,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
 
     def test_steam_deck_plugin_in_every_release(self):
         """v4.3.5: built with the standard library only, attached with its own link."""
-        self.assertIn("run: python3 packaging/steam_deck.py .\n", self.text)
+        self.assertIn("run: python3 packaging/steam_deck.py\n", self.text)
         self.assertEqual(self.text.count("SteamIdleAutomation-*-Steam-Deck.zip"), 2)  # create + upload again
         self.assertIn("-Steam-Deck.zip\">", release_notes.downloads("1.2.3", "o/r"))
 
