@@ -2779,6 +2779,8 @@ const Map<String, String> arTexts = {
   'Neue Gratis-Pakete: {count}': 'حزم مجانية جديدة: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'لا إشارة حياة منذ {minutes} دقيقة. هل ما زال الحاسوب يعمل؟',
   'Der PC ist wieder erreichbar': 'عاد الحاسوب متاحًا',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'تحديث الألعاب المتغيّرة في كتالوج Steam (ذاكرة التخزين المؤقت) أيضًا',
+  '{n} Katalogeinträge aufgefrischt': 'تم تحديث {n} من إدخالات الكتالوج',
   'Guten-Morgen-Bericht': 'تقرير الصباح',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'رسالة قصيرة كل صباح: الساعات المضافة منذ التقرير الأخير، والألعاب المجانية الجديدة، والإنجازات، والأخطاء. ما يمر عبر خادم إشعارات خارجي يحتوي على أرقام فقط، إلا إذا سمحت بأسماء الألعاب هناك.',
   'Bericht schicken': 'إرسال التقرير',

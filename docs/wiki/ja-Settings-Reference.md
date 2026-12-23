@@ -181,6 +181,7 @@
 | `free_live_first` / `free_live_tell` | all / all | 先頭に入れるもの / 通知するもの：`all`、`timed`（終了日のあるものだけ）、`off` |
 | `free_live_claim` | オフ | Free Packages が動いていなくても見つけたらすぐ追加する |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | オン / 6 / 30 | 未発売のパッケージを覚えておく；… 時間ごとに再確認；… 日後に忘れる |
+| `free_live_catalog` | オン | 変更されたゲームを Steam カタログに書き込む（`catalog_cache` が必要） |
 | `pipeline_loop` | オン | 連続ループ:クールダウン後に次のパッケージ(ほかのパイプライン手順は 3.4.8 で削除) |
 
 ## ツール
@@ -225,6 +226,18 @@
 | `remote_port` | 8765 | ポート |
 | `remote_tls` | オン | 暗号化 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 証明書の更新 |
+| `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
+| `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy サーバー / アクセストークン（任意） |
+| `push_offline_minutes` / `push_offline_running` | 30 / オン | オフライン警報までの時間（分） / 何かが動いている間だけオフライン警報 |
+| `push_names` / `push_pc_name` | オン / オフ | ゲーム名を含める / この PC の名前を含める |
+| `push_collect_minutes` | 5 | 完了したゲームをまとめる時間（分、0 = すぐ通知） |
+| `push_priority` | 3 | 重要度（1 = 音なし、5 = 緊急） |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | オフ / 22 / 8 | 静かな時間帯：音なしで届く / 静かな時間の開始（時） / 静かな時間の終了（時） |
+| `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
+| `push_day_max` | 100 | 1 日の最大メッセージ数 |
+| `push_click` | オン | メッセージをタップすると専用アプリを開く |
 
 ## AIアシスタント（MCP）
 | キー | 初期値 | 意味 |

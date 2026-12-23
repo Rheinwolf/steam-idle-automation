@@ -2779,6 +2779,8 @@ const Map<String, String> ruTexts = {
   'Neue Gratis-Pakete: {count}': 'Новых бесплатных пакетов: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Нет признаков жизни уже {minutes} мин. ПК ещё включён?',
   'Der PC ist wieder erreichbar': 'ПК снова на связи',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Обновлять изменённые игры и в каталоге Steam (кэш)',
+  '{n} Katalogeinträge aufgefrischt': 'обновлено записей каталога: {n}',
   'Guten-Morgen-Bericht': 'Утренний отчёт',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Короткое сообщение каждое утро: сколько часов добавилось с прошлого отчёта, новые бесплатные игры, достижения и ошибки. Через чужой push-сервер идут только числа, если вы не разрешите там названия игр.',
   'Bericht schicken': 'Отправлять отчёт',

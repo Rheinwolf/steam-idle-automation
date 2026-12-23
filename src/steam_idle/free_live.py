@@ -10,6 +10,9 @@ needed) which packages are new or different. A free one is looked up in the Stor
 After a long break Steam no longer tells what has changed. Package numbers only ever grow, so the new
 numbers are simply asked for one after the other. The state lives in ``free_live.json``, shared with
 the Flutter app (``core/free_live.dart``), which follows the same rules.
+
+Steam names the changed games, DLC and demos in the same answer. With the Steam catalog switched on, the
+Store is asked about them too, and the owner writes the answers into the catalog in the cache.
 """
 from __future__ import annotations
 
@@ -37,6 +40,8 @@ LOOK_BACK = (30_000, 15_000, 5_000)     # Steam remembers about half a day of ch
 PROBE_MAX = 60_000                # new package numbers looked at after a long break
 PROBE_GAP = 750                   # that many unknown numbers in a row = the end
 WAITING_MAX, FINDS_MAX, ITEMS_BATCH = 5_000, 300, 200
+APPS_MAX = 10_000                 # changed apps kept for the catalog; its daily update knows the rest
+APPS_PAUSE = 1.0                  # seconds between two questions about them
 FIRST_DELAY = 20.0                # seconds after the start of the program
 RETRY_MAX = 3600.0
 
@@ -65,6 +70,7 @@ class LiveOptions:
     unreleased: bool = True       # remember what is not out yet
     recheck_hours: int = 6
     keep_days: int = 30           # a find nobody added disappears again
+    catalog: bool = True          # write changed apps into the Steam catalog
 
     @classmethod
     def from_settings(cls, s: Any) -> "LiveOptions":
@@ -74,15 +80,15 @@ class LiveOptions:
         return cls(bool(s.free_live), _int(s.free_live_minutes, 5, 1, MINUTES_MAX), choice(s.free_live_first),
                    bool(s.free_live_claim), choice(s.free_live_tell), bool(s.free_live_unreleased),
                    _int(s.free_live_recheck_hours, 6, 1, RECHECK_HOURS_MAX),
-                   _int(s.free_live_keep_days, 30, 1, KEEP_DAYS_MAX))
+                   _int(s.free_live_keep_days, 30, 1, KEEP_DAYS_MAX), bool(s.free_live_catalog))
 
 
 def normalize(settings: Any) -> None:
     o = LiveOptions.from_settings(settings)
     (settings.free_live, settings.free_live_minutes, settings.free_live_first, settings.free_live_claim,
      settings.free_live_tell, settings.free_live_unreleased, settings.free_live_recheck_hours,
-     settings.free_live_keep_days) = (o.on, o.minutes, o.first, o.claim, o.tell, o.unreleased, o.recheck_hours,
-                                      o.keep_days)
+     settings.free_live_keep_days, settings.free_live_catalog) = (
+        o.on, o.minutes, o.first, o.claim, o.tell, o.unreleased, o.recheck_hours, o.keep_days, o.catalog)
 
 
 # -- what a package is ---------------------------------------------------------------------------------
@@ -303,9 +309,16 @@ class LiveFinder:
                  on_look: Callable[[Look], None] = lambda _look: None,
                  fetch_items: Optional[Callable[[list[int]], dict[int, dict]]] = None,
                  count: Callable[[list[int]], dict[int, int]] = lambda _ids: {},
+                 catalog_on: Callable[[], bool] = lambda: False,
+                 take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
                  open_stream: Callable[[], Any] = SteamStream.open, clock: Callable[[], float] = time.time) -> None:
         self._path, self._options, self._on_change, self._on_look = path, options, on_change, on_look
         self._fetch, self._count, self._open, self._clock = fetch_items or self._store_items, count, open_stream, clock
+        self._catalog_on, self._take_apps = catalog_on, take_apps
+        self._apps_due: set[int] = set()          # changed apps the catalog does not have yet
+        self._apps_known: dict[int, dict] = {}    # Store answers this look needed anyway
+        self._apps_lock = threading.Lock()
+        self.apps_kept = 0                        # catalog entries refreshed since the program started
         self._lock = threading.Lock()
         self._state = load_state(path())
         self._from = path()
@@ -396,6 +409,38 @@ class LiveFinder:
         if look is not None:
             self._on_look(look)
         self._on_change()
+        if look is not None:
+            self.keep_apps()
+
+    def keep_apps(self) -> None:
+        """Hand the changed apps to the catalog. What fails is asked again after the next look."""
+        if not self._apps_lock.acquire(blocking=False):
+            return
+        try:
+            if not (self._options().catalog and self._catalog_on()):
+                self._apps_due.clear()
+                self._apps_known = {}
+                return
+            known, self._apps_known = self._apps_known, {}
+            if known:
+                self._hand_over(known)
+            todo = sorted(self._apps_due)
+            for start in range(0, len(todo), ITEMS_BATCH):
+                if start and self.stop.wait(APPS_PAUSE) or self.stop.is_set():
+                    return
+                part = todo[start:start + ITEMS_BATCH]
+                answers = self._fetch(part)
+                self._hand_over({a: answers.get(a, {"success": 0}) for a in part})
+        except Exception as exc:  # noqa: BLE001 - the finds are safe, the catalog has its daily update
+            dlog_warn("free", f"live catalog: {exc.__class__.__name__}: {exc}")
+        finally:
+            self._apps_lock.release()
+        self._on_change()
+
+    def _hand_over(self, items: dict[int, dict]) -> None:
+        self._take_apps(items)
+        self._apps_due.difference_update(items)
+        self.apps_kept += len(items)
 
     def look(self) -> Look:
         """One visit: read the changes, ask the Store about free packages, remember the result."""
@@ -436,6 +481,9 @@ class LiveFinder:
         if self._path() == self._from:
             self._state = fresh
             self.save()
+            self._apps_known = store
+            self._apps_due.update(news.apps or ())
+            self._apps_due.difference_update(sorted(self._apps_due)[:-APPS_MAX])
         return look
 
     def save(self) -> None:

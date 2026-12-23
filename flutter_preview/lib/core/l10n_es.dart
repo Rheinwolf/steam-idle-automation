@@ -2779,6 +2779,8 @@ const Map<String, String> esTexts = {
   'Neue Gratis-Pakete: {count}': 'Paquetes gratuitos nuevos: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Sin señales de vida desde hace {minutes} minutos. ¿Sigue encendido el PC?',
   'Der PC ist wieder erreichbar': 'El PC vuelve a responder',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Actualizar también los juegos modificados en el catálogo de Steam (caché)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entradas del catálogo actualizadas',
   'Guten-Morgen-Bericht': 'Informe de buenos días',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos juegos gratis, logros y errores. Lo que pasa por un servidor push ajeno solo contiene números, salvo que permitas allí los nombres de los juegos.',
   'Bericht schicken': 'Enviar el informe',

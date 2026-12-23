@@ -2779,6 +2779,8 @@ const Map<String, String> zhTwTexts = {
   'Neue Gratis-Pakete: {count}': '新的免費套件：{count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '已 {minutes} 分鐘沒有回應。電腦還開著嗎？',
   'Der PC ist wieder erreichbar': '電腦已恢復連線',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '同時更新 Steam 目錄（快取）中有變更的遊戲',
+  '{n} Katalogeinträge aufgefrischt': '已更新 {n} 筆目錄記錄',
   'Guten-Morgen-Bericht': '早安報告',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': '每天早上一則簡短訊息：自上次報告以來增加的時數、新的免費遊戲、成就和錯誤。經由外部推播伺服器傳送的內容只包含數字，除非你允許在那裡顯示遊戲名稱。',
   'Bericht schicken': '傳送報告',

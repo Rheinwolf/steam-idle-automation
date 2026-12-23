@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [4.3.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Añadido – App nativa para iPhone con Liquid Glass

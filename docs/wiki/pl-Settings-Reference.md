@@ -181,6 +181,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `free_live_first` / `free_live_tell` | all / all | co trafia na początek / o czym powiadamiać: `all`, `timed` (tylko z datą końca), `off` |
 | `free_live_claim` | wył. | dodawanie znalezisk od razu, nawet gdy Free Packages nie działa |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | wł. / 6 / 30 | zapamiętywanie pakietów przed premierą; ponowne sprawdzanie co … godzin; zapomnienie znaleziska po … dniach |
+| `free_live_catalog` | wł. | zapisywanie zmienionych gier w katalogu Steam (wymaga `catalog_cache`) |
 | `pipeline_loop` | wł. | pętla ciągła: kolejne pakiety po odczekaniu (pozostałe kroki pipeline usunięto w 3.4.8) |
 
 ## Narzędzia
@@ -225,6 +226,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_port` | 8765 | port |
 | `remote_tls` | wł. | szyfrowanie |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | odnawianie certyfikatu |
+| `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `notice` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `offline` = Alarm: komputer jest nieosiągalny, `started` = Coś uruchomiono |
+| `push_topic` | – | Prywatny kanał (trzymaj w tajemnicy jak hasło) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Serwer ntfy / Token dostępu (opcjonalnie) |
+| `push_offline_minutes` / `push_offline_running` | 30 / wł. | Alarm offline po (minutach) / Alarm offline tylko, gdy coś działa |
+| `push_names` / `push_pc_name` | wł. / wył. | Podawaj nazwy gier / Podawaj nazwę tego komputera |
+| `push_collect_minutes` | 5 | Zbieraj ukończone gry przez (minuty, 0 = od razu) |
+| `push_priority` | 3 | Ważność (1 = bez dźwięku, 5 = pilne) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | wył. / 22 / 8 | Cisza nocna: przychodzą bez dźwięku / Cisza od (godzina) / Cisza do (godzina) |
+| `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
+| `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
+| `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 
 ## Asystenci AI (MCP)
 | Klucz | Domyślnie | Znaczenie |

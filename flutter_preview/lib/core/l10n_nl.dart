@@ -2779,6 +2779,8 @@ const Map<String, String> nlTexts = {
   'Neue Gratis-Pakete: {count}': 'Nieuwe gratis pakketten: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Al {minutes} minuten geen teken van leven. Staat de pc nog aan?',
   'Der PC ist wieder erreichbar': 'De pc is weer bereikbaar',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Gewijzigde games ook in de Steam-catalogus (cache) verversen',
+  '{n} Katalogeinträge aufgefrischt': '{n} catalogusitems ververst',
   'Guten-Morgen-Bericht': 'Goedemorgenrapport',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rapport, nieuwe gratis games, prestaties en fouten. Wat via een vreemde pushserver gaat, bevat alleen getallen, tenzij je daar namen van games toestaat.',
   'Bericht schicken': 'Rapport versturen',

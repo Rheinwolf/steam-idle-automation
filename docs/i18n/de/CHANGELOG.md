@@ -9,13 +9,28 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.2.7] – 2026-12-22
+## [4.3.1] – 2026-12-23
+
+### Neu – Push-Meldungen aufs Handy
+- **Kommt auch bei geschlossener Handy-App an:** Ein Spiel hat sein Ziel erreicht, alles ist fertig, etwas wurde gestoppt, neue Gratis-Pakete sind da. Die Meldung erreicht dich jetzt auch unterwegs, ohne dass die Handy-App läuft.
+- **So geht es:** Apple erlaubt für Apps, die mit Sideloadly installiert wurden, keinen Push. Deshalb empfängt die kostenlose App *ntfy* (iPhone und Android) die Meldungen. Einschalten, den privaten Kanal einmal in ntfy eintragen, Test schicken.
+- **Alarm, wenn der PC verstummt:** Hängt sich der PC auf oder verliert er Strom oder Internet, klingelt das Handy nach 30 Minuten (einstellbar). Der Alarm liegt auf dem Server bereit, und der PC schiebt ihn immer wieder nach hinten, solange er lebt.
+- **Auch vom Handy aus:** Die Handy-Apps haben einen neuen Abschnitt, der Push einschaltet, den Kanal zeigt und kopiert und einen Test schickt.
+- **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
+
+## [4.2.9] – 2026-12-23
+
+### Behoben – Das Fenster kommt so zurück, wie es war
+- **Nach einem Update im minimierten Zustand:** War das Fenster minimiert, als sich ein Update installierte, kam es klein statt maximiert zurück. Das Programm merkt sich jetzt, wie das Fenster vor dem Minimieren aussah.
+
+## [4.2.7] – 2026-12-23
 
 ### Neu – Neue Gratis-Pakete live von Steam
 - **Minuten statt nächster Suchlauf:** Steam führt eine öffentliche Liste mit allem, was sich im Store ändert. Das Programm liest sie jetzt alle fünf Minuten, und ein neues Gratis-Paket kommt in Free Packages ganz nach vorn, vor die Tausenden, die schon warten. Bisher tauchte es erst auf, wenn die ganze Liste neu durchsucht wurde.
 - **Ohne Anmeldung:** Die Liste wird anonym gelesen, ohne dein Konto, deinen Namen oder dein Passwort. Nur das Holen braucht wie bisher deinen Steam-Login.
 - **Gratis, aber noch nicht erschienen:** Solche Pakete merkt sich das Programm und fügt sie hinzu, sobald sie erschienen sind. Was bei geschlossenem Programm passiert ist, wird beim nächsten Start nachgeholt.
-- **Du entscheidest:** Acht Optionen im neuen Kasten *Live von Steam* in Free Packages: wie oft, was nach vorn kommt, was gemeldet wird, ob Funde sofort geholt werden, auch wenn Free Packages gerade nicht läuft (standardmäßig aus), und wie lange alles gemerkt bleibt.
+- **Auch der Steam-Katalog bleibt frisch:** Dieselbe Liste nennt jedes Spiel, jeden DLC und jede Demo, die sich gerade geändert haben. Ist der Steam-Katalog eingeschaltet, schlägt das Programm sie im Store nach und schreibt die Antworten direkt in den Cache: Preis, Rabatt, Erscheinungsdatum, Bewertungen, neue Titel. Das normale Katalog-Update läuft weiter, für alles, was Steams Liste nicht mehr abdeckt.
+- **Du entscheidest:** Neun Optionen im neuen Kasten *Live von Steam* in Free Packages: wie oft, was nach vorn kommt, was gemeldet wird, ob Funde sofort geholt werden, auch wenn Free Packages gerade nicht läuft (standardmäßig aus), und wie lange alles gemerkt bleibt.
 
 ## [4.2.6] – 2026-12-22
 

@@ -2779,6 +2779,8 @@ const Map<String, String> koTexts = {
   'Neue Gratis-Pakete: {count}': '새 무료 패키지: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes}분 동안 신호가 없습니다. PC가 아직 켜져 있나요?',
   'Der PC ist wieder erreichbar': 'PC에 다시 연결됨',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '변경된 게임을 Steam 카탈로그(캐시)에서도 새로 고침',
+  '{n} Katalogeinträge aufgefrischt': '카탈로그 항목 {n}개 새로 고침',
   'Guten-Morgen-Bericht': '굿모닝 보고서',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': '매일 아침 짧은 알림: 지난 보고서 이후 늘어난 시간, 새 무료 게임, 도전 과제, 오류를 알려 줍니다. 외부 푸시 서버를 거치는 내용은 게임 이름을 허용하지 않는 한 숫자만 담습니다.',
   'Bericht schicken': '보고서 보내기',

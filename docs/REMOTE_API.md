@@ -45,6 +45,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
 | GET | `/api/v1/events?since=N` | ✔ | events after sequence number `N` |
+| GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
@@ -89,6 +90,19 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 | free | `all`, `waiting` (waiting + claiming), `claimed`, `cooldown`, `skipped` |
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
+
+### `GET /api/v1/push`
+
+Announced as `push` in `capabilities` (4.3.1). A phone app installed with Sideloadly gets no push from Apple, so the PC posts its messages to a private channel of the free app [ntfy](https://ntfy.sh/).
+
+```json
+{"enabled": true, "server": "https://ntfy.sh", "topic": "sia-…", "subscribe": "ntfy://ntfy.sh/sia-…",
+ "encrypted": true, "state": "a ready-made line in the language of the PC program", "error": ""}
+```
+
+- The channel is a secret like a password. Without encryption `topic` and `subscribe` are empty and `encrypted` is `false`.
+- `subscribe` opens the channel in the ntfy app on Android. On the iPhone the name has to be pasted.
+- Actions: `push_on` (makes a channel if there is none), `push_off`, `push_test`.
 
 ### `GET /api/v1/events?since=N`
 

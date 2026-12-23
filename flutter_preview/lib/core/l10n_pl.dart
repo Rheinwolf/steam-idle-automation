@@ -2779,6 +2779,8 @@ const Map<String, String> plTexts = {
   'Neue Gratis-Pakete: {count}': 'Nowe darmowe pakiety: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Brak znaku życia od {minutes} minut. Czy komputer jeszcze działa?',
   'Der PC ist wieder erreichbar': 'Komputer jest znów osiągalny',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Odświeżaj też zmienione gry w katalogu Steam (pamięć podręczna)',
+  '{n} Katalogeinträge aufgefrischt': 'odświeżone wpisy katalogu: {n}',
   'Guten-Morgen-Bericht': 'Poranny raport',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, nowe darmowe gry, osiągnięcia i błędy. To, co idzie przez obcy serwer push, zawiera tylko liczby, chyba że zezwolisz tam na nazwy gier.',
   'Bericht schicken': 'Wysyłaj raport',

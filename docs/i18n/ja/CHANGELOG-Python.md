@@ -4,11 +4,24 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
-## [4.2.7] – 2026-12-22
+## [4.3.1] – 2026-12-23
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
-- **テスト:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **テスト:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.2.9] – 2026-12-23
+
+### 修正 – ウィンドウが元のモニターに残る
+- **最小化中の更新のあと:** 小さいウィンドウがそのあとメインモニターで開くことがありました。先に元の位置へ置いてから最小化するようになりました。
+- **移動または非表示:** Win + Shift + 矢印キーで別のモニターへ移した最大化ウィンドウは、次回そこで開きます。時計の横に隠したウィンドウも最後の位置を保ちます。
+- **テスト:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.7] – 2026-12-23
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **テスト:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

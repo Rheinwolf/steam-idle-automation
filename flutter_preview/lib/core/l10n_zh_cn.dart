@@ -2779,6 +2779,8 @@ const Map<String, String> zhCnTexts = {
   'Neue Gratis-Pakete: {count}': '新的免费包：{count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '已 {minutes} 分钟没有响应。电脑还开着吗？',
   'Der PC ist wieder erreichbar': '电脑已恢复连接',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '同时刷新 Steam 目录（缓存）中已变更的游戏',
+  '{n} Katalogeinträge aufgefrischt': '已刷新 {n} 条目录记录',
   'Guten-Morgen-Bericht': '早安报告',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': '每天早上一条简短消息：自上次报告以来增加的时长、新的免费游戏、成就和错误。经由外部推送服务器发送的内容只包含数字，除非你允许在那里显示游戏名称。',
   'Bericht schicken': '发送报告',

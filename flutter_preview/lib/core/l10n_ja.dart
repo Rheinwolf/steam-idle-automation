@@ -2779,6 +2779,8 @@ const Map<String, String> jaTexts = {
   'Neue Gratis-Pakete: {count}': '新しい無料パッケージ：{count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes} 分間応答がありません。PC は動いていますか？',
   'Der PC ist wieder erreichbar': 'PC に再び接続できました',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': '変更されたゲームを Steam カタログ（キャッシュ）でも更新する',
+  '{n} Katalogeinträge aufgefrischt': 'カタログ {n} 件を更新',
   'Guten-Morgen-Bericht': 'おはようレポート',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': '毎朝の短いお知らせです。前回のレポートから増えた時間、新しい無料ゲーム、実績、エラーを伝えます。外部のプッシュサーバーを通る内容は、ゲーム名を許可しない限り数字だけです。',
   'Bericht schicken': 'レポートを送る',

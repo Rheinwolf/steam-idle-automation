@@ -4,11 +4,23 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [4.2.7] – 2026-12-22
+## [4.3.1] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
-- **Tests:** +23 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+- **Tests:** +24 (`flutter_preview/test/phone_push_test.dart`)
+
+## [4.2.9] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
+## [4.2.7] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [4.2.6] – 2026-12-22
 

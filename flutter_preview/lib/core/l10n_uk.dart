@@ -2779,6 +2779,8 @@ const Map<String, String> ukTexts = {
   'Neue Gratis-Pakete: {count}': 'Нових безкоштовних пакетів: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Немає ознак життя вже {minutes} хв. ПК ще ввімкнено?',
   'Der PC ist wieder erreichbar': 'ПК знову на зв\'язку',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Оновлювати змінені ігри й у каталозі Steam (кеш)',
+  '{n} Katalogeinträge aufgefrischt': 'оновлено записів каталогу: {n}',
   'Guten-Morgen-Bericht': 'Ранковий звіт',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Коротке повідомлення щоранку: скільки годин додалося від останнього звіту, нові безкоштовні ігри, досягнення та помилки. Через чужий push-сервер ідуть лише числа, якщо ви не дозволите там назви ігор.',
   'Bericht schicken': 'Надсилати звіт',

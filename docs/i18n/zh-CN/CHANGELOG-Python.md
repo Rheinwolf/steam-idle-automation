@@ -4,11 +4,24 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
-## [4.2.7] – 2026-12-22
+## [4.3.1] – 2026-12-23
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
-- **Tests:** +34 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`)
+- **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.2.9] – 2026-12-23
+
+### 修复 – 窗口留在原来的显示器上
+- **最小化时更新之后：** 小窗口之后可能会在主显示器上打开。现在会先放回原位，再最小化。
+- **移动或隐藏：** 用 Win + Shift + 方向键移到另一台显示器的最大化窗口，下次会在那里打开；隐藏到时钟旁边的窗口也会保留最后的位置。
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.7] – 2026-12-23
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

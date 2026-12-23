@@ -2779,6 +2779,8 @@ const Map<String, String> hiTexts = {
   'Neue Gratis-Pakete: {count}': 'नए मुफ़्त पैकेज: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes} मिनट से कोई संकेत नहीं। क्या PC अब भी चालू है?',
   'Der PC ist wieder erreichbar': 'PC से फिर संपर्क हो गया',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'बदले हुए गेम Steam कैटलॉग (कैश) में भी ताज़ा करें',
+  '{n} Katalogeinträge aufgefrischt': 'कैटलॉग की {n} प्रविष्टियाँ ताज़ा',
   'Guten-Morgen-Bericht': 'सुप्रभात रिपोर्ट',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'हर सुबह एक छोटा संदेश: पिछली रिपोर्ट के बाद कितने घंटे जुड़े, नए मुफ़्त गेम, उपलब्धियाँ और त्रुटियाँ। बाहरी पुश सर्वर से जाने वाली सामग्री में केवल संख्याएँ होती हैं, जब तक आप वहाँ गेम के नाम की अनुमति न दें।',
   'Bericht schicken': 'रिपोर्ट भेजें',

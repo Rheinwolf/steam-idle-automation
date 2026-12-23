@@ -107,7 +107,8 @@ class QtEngine(AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, Extra
             games=lambda: self.games or (), active_appids=self.slot_pool.active_appids,
             claimed=lambda item: self.post(lambda: self._free_claimed(item)),
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
-            catalog_source=lambda: self.catalog)
+            catalog_source=lambda: self.catalog,
+            take_apps=lambda items: self.post(lambda: self.take_live_apps(items)))
         self._extras_init()
         self._pictures_init()
         self.steam_events = EventDesk(

@@ -181,6 +181,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_live_first` / `free_live_tell` | all / all | neyin başa geçeceği / neyin bildirileceği: `all`, `timed` (yalnızca bitiş tarihi olanlar), `off` |
 | `free_live_claim` | kapalı | Free Packages çalışmıyorken bile bulguları hemen ekleme |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | açık / 6 / 30 | henüz çıkmamış paketleri hatırlama; onlara her … saatte bir yeniden bakma; bir bulguyu … gün sonra unutma |
+| `free_live_catalog` | açık | değişen oyunları Steam kataloğuna yaz (`catalog_cache` gerekir) |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 
 ## Araçlar
@@ -225,6 +226,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_port` | 8765 | port |
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
+| `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
+| `push_topic` | – | Özel kanal (parola gibi gizli tutun) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy sunucusu / Erişim anahtarı (isteğe bağlı) |
+| `push_offline_minutes` / `push_offline_running` | 30 / açık | Çevrimdışı alarmı şu süre sonra (dakika) / Çevrimdışı alarmı yalnızca bir şey çalışırken |
+| `push_names` / `push_pc_name` | açık / kapalı | Oyun adlarını yaz / Bu bilgisayarın adını yaz |
+| `push_collect_minutes` | 5 | Biten oyunları topla (dakika, 0 = hemen bildir) |
+| `push_priority` | 3 | Önem (1 = sessiz, 5 = acil) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | kapalı / 22 / 8 | Sessiz saatler: sessizce gelir / Sessizlik başlangıcı (saat) / Sessizlik bitişi (saat) |
+| `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
+| `push_day_max` | 100 | Günde en fazla ileti |
+| `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 
 ## Yapay zekâ asistanları (MCP)
 | Anahtar | Varsayılan | Anlamı |

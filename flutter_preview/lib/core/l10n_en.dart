@@ -2799,6 +2799,8 @@ const Map<String, String> enTexts = {
   'Neue Gratis-Pakete: {count}': 'New free packages: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'No sign of life for {minutes} minutes. Is the PC still on?',
   'Der PC ist wieder erreichbar': 'The PC is reachable again',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Also refresh changed games in the Steam catalog (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} catalog entries refreshed',
   'Guten-Morgen-Bericht': 'Good-morning report',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'A short message every morning: how many hours came in since the last report, new free games, achievements and errors. What goes to your phone through a foreign push server contains only numbers, unless you allow game names there.',
   'Bericht schicken': 'Send the report',

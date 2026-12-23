@@ -2779,6 +2779,8 @@ const Map<String, String> ptBrTexts = {
   'Neue Gratis-Pakete: {count}': 'Novos pacotes grátis: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': 'Sem sinal de vida há {minutes} minutos. O PC ainda está ligado?',
   'Der PC ist wieder erreichbar': 'O PC está acessível de novo',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Atualizar também os jogos alterados no catálogo da Steam (cache)',
+  '{n} Katalogeinträge aufgefrischt': '{n} entradas do catálogo atualizadas',
   'Guten-Morgen-Bericht': 'Relatório de bom dia',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Uma mensagem curta toda manhã: horas somadas desde o último relatório, novos jogos grátis, conquistas e erros. O que passa por um servidor push externo contém só números, a menos que você permita nomes de jogos ali.',
   'Bericht schicken': 'Enviar o relatório',

@@ -2779,6 +2779,8 @@ const Map<String, String> trTexts = {
   'Neue Gratis-Pakete: {count}': 'Yeni ücretsiz paketler: {count}',
   'Seit {minutes} Minuten kein Lebenszeichen. Läuft der PC noch?': '{minutes} dakikadır yaşam belirtisi yok. Bilgisayar hâlâ açık mı?',
   'Der PC ist wieder erreichbar': 'Bilgisayara yeniden ulaşılıyor',
+  'Geänderte Spiele auch im Steam-Katalog (Cache) auffrischen': 'Değişen oyunları Steam kataloğunda (önbellek) da yenile',
+  '{n} Katalogeinträge aufgefrischt': '{n} katalog kaydı yenilendi',
   'Guten-Morgen-Bericht': 'Günaydın raporu',
   'Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazukamen, neue Gratis-Spiele, Achievements und Fehler. Was über einen fremden Push-Server aufs Handy geht, enthält nur Zahlen, außer du erlaubst dort Spielnamen.': 'Her sabah kısa bir mesaj: son rapordan beri eklenen saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar. Yabancı bir push sunucusundan geçenler, orada oyun adlarına izin vermediğin sürece yalnızca sayı içerir.',
   'Bericht schicken': 'Raporu gönder',
