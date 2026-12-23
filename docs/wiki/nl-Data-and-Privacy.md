@@ -49,7 +49,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 
 ## Wat gaat waarheen
 
-- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/IGDB/ProtonDB en GitHub (updatecontrole).
+- Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB en GitHub (updatecontrole).
 - Als je push kiest voor updates (1.8.5), ook met ntfy.sh: dat ziet je IP-adres en de versie van het programma. Meer krijgt het niet van het programma.
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.

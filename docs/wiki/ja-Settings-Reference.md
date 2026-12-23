@@ -220,6 +220,13 @@
 | `market_booster_gems_keep` | 0 | 残しておくジェム (1.8.9) |
 | `market_booster_untradable` | off | トレード不可のパックになるジェムも使う (1.8.9) |
 | `market_booster_max` | 10 | 一度に作成するパックの上限（0 = 無制限） (1.8.9) |
+| `market_trade_bot` | on | 交換ボットにある不足カードを表示（SteamCardExchange） (1.9.1) |
+| `market_trade_filter` | all | バッジ一覧の表示: `all` すべてのバッジ, `some` 交換ボットにカードがあるものだけ, `complete` 不足カードがすべてボットにあるものだけ (1.9.1) |
+| `market_trade_max_missing` | 0 | このフィルターでの不足カードの上限（0 = 制限なし） (1.9.1) |
+| `market_trade_max_credits` | 0 | このフィルターでの1枚あたりクレジットの上限（0 = 制限なし） (1.9.1) |
+| `market_trade_auto` | off | バッジを読み込むたびに交換ボットも確認 (1.9.1) |
+| `market_trade_details` | on | 「足りないカード」でボットのゲームページも読む (1.9.1) |
+| `market_trade_hours` | 6 | ボットの在庫を使う時間（時間） (1.9.1) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

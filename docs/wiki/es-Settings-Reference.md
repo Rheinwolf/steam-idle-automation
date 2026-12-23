@@ -220,6 +220,13 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `market_booster_gems_keep` | 0 | Gemas que se conservan (1.8.9) |
 | `market_booster_untradable` | off | Usar también gemas que dan un sobre no intercambiable (1.8.9) |
 | `market_booster_max` | 10 | Máximo de sobres creados de una vez (0 = sin límite) (1.8.9) |
+| `market_trade_bot` | on | Mostrar los cromos que faltan en el bot de intercambio (SteamCardExchange) (1.9.1) |
+| `market_trade_filter` | all | La lista de insignias muestra: `all` todas las insignias, `some` solo con cromos en el bot, `complete` solo si el bot tiene todos los cromos que faltan (1.9.1) |
+| `market_trade_max_missing` | 0 | Con este filtro: cromos que faltan como máximo (0 = da igual) (1.9.1) |
+| `market_trade_max_credits` | 0 | Con este filtro: créditos por cromo como máximo (0 = da igual) (1.9.1) |
+| `market_trade_auto` | off | Consultar el bot cada vez que se cargan las insignias (1.9.1) |
+| `market_trade_details` | on | «Cromos que faltan» también lee la página del juego en el bot (1.9.1) |
+| `market_trade_hours` | 6 | Usar las existencias del bot durante (horas) (1.9.1) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarma de ofertas |
 | `savegame_dir` / `savegame_keep` | carpeta de datos / 10 | partidas guardadas |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

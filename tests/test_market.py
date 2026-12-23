@@ -7,7 +7,7 @@ import urllib.error
 from io import BytesIO
 from pathlib import Path
 
-from steam_idle import cache_store, card_farming as cf, i18n_market, market as mk, market_desk as md
+from steam_idle import cache_store, card_farming as cf, i18n_market, i18n_trade, market as mk, market_desk as md, trade_stock as ts
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 
@@ -129,8 +129,9 @@ class RulesTest(unittest.TestCase):
                              case["run"], case)
 
     def test_texts(self):
-        keys = set(i18n_market.KEYS)
-        self.assertEqual(len(keys), len(i18n_market.KEYS))
+        every = (*i18n_market.KEYS, *i18n_trade.KEYS)
+        keys = set(every)
+        self.assertEqual(len(keys), len(every))
         for order in cf.ORDERS:
             self.assertIn("cards_order_" + order, keys)
         for key in mk.DEFAULTS:
@@ -246,6 +247,24 @@ class FakeClient:
         self.sent.append(("craft", badge.key))
 
 
+class FakeTrader:
+    """Stands in for :class:`trade_stock.TradeClient`."""
+
+    def __init__(self):
+        self.asked, self.error = [], None
+        self.fix = json.loads((Path(__file__).parent / "fixtures/shared/trade_stock.json").read_text(encoding="utf-8"))
+
+    def stock(self):
+        if self.error:
+            raise self.error
+        self.asked.append("list")
+        return ts.parse_stock(self.fix["list"])
+
+    def cards(self, appid):
+        self.asked.append(appid)
+        return ts.parse_game(self.fix["page"])
+
+
 def make_desk(folder: str, **options):
     s = Settings()
     for key, value in options.items():
@@ -253,7 +272,7 @@ def make_desk(folder: str, **options):
     client = FakeClient()
     waits: list = []
     desk = md.MarketDesk(lambda: s, client, Translator("en"), prices=Path(folder) / mk.PRICES_FILE,
-                         log=Path(folder) / mk.LOG_FILE, sleep=waits.append)
+                         log=Path(folder) / mk.LOG_FILE, sleep=waits.append, trader=FakeTrader())
     desk.waits = waits
     return desk, client, s
 

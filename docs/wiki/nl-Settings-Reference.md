@@ -220,6 +220,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `market_booster_gems_keep` | 0 | Edelstenen die overblijven (1.8.9) |
 | `market_booster_untradable` | off | Ook edelstenen gebruiken die een niet-ruilbaar pakket geven (1.8.9) |
 | `market_booster_max` | 10 | Hoogstens zoveel boosterpakketten tegelijk maken (0 = geen limiet) (1.8.9) |
+| `market_trade_bot` | on | Ontbrekende kaarten bij de ruilbot tonen (SteamCardExchange) (1.9.1) |
+| `market_trade_filter` | all | De badgelijst toont: `all` alle badges, `some` alleen met kaarten bij de ruilbot, `complete` alleen als de ruilbot alle ontbrekende kaarten heeft (1.9.1) |
+| `market_trade_max_missing` | 0 | Met dit filter: hoogstens ontbrekende kaarten (0 = maakt niet uit) (1.9.1) |
+| `market_trade_max_credits` | 0 | Met dit filter: hoogstens tegoed per kaart (0 = maakt niet uit) (1.9.1) |
+| `market_trade_auto` | off | De ruilbot vragen telkens als de badges worden geladen (1.9.1) |
+| `market_trade_details` | on | “Ontbrekende kaarten” leest ook de pagina van het spel bij de ruilbot (1.9.1) |
+| `market_trade_hours` | 6 | De voorraad van de ruilbot gebruiken gedurende (uren) (1.9.1) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

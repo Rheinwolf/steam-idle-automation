@@ -220,6 +220,13 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `market_booster_gems_keep` | 0 | Gemmes à conserver (1.8.9) |
 | `market_booster_untradable` | off | Utiliser aussi les gemmes qui donnent un booster non échangeable (1.8.9) |
 | `market_booster_max` | 10 | Boosters créés en une fois au maximum (0 = sans limite) (1.8.9) |
+| `market_trade_bot` | on | Afficher les cartes manquantes chez le bot d'échange (SteamCardExchange) (1.9.1) |
+| `market_trade_filter` | all | La liste des badges montre: `all` tous les badges, `some` seulement avec des cartes chez le bot, `complete` seulement si le bot a toutes les cartes manquantes (1.9.1) |
+| `market_trade_max_missing` | 0 | Avec ce filtre : cartes manquantes au maximum (0 = peu importe) (1.9.1) |
+| `market_trade_max_credits` | 0 | Avec ce filtre : crédits par carte au maximum (0 = peu importe) (1.9.1) |
+| `market_trade_auto` | off | Consulter le bot d'échange à chaque chargement des badges (1.9.1) |
+| `market_trade_details` | on | « Cartes manquantes » lit aussi la page du jeu chez le bot (1.9.1) |
+| `market_trade_hours` | 6 | Utiliser le stock du bot pendant (heures) (1.9.1) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alerte promo |
 | `savegame_dir` / `savegame_keep` | dossier de données / 10 | sauvegardes de jeu |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

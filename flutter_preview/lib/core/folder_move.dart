@@ -74,6 +74,7 @@ final RegExp _cacheFile = RegExp(
       'family.json',
       'workshop_details.json',
       'market_prices.json',
+      'trade_stock.json',
       'ludusavi_manifest.json',
     ].map(RegExp.escape).join('|')})(?:-wal|$_side)\$',
     caseSensitive: false);
