@@ -26,6 +26,14 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 - **Il riscatto va in pausa mentre giochi:** se è in esecuzione un gioco non avviato dal programma, il riscatto aspetta e riprende appena lo chiudi, volendo dopo qualche minuto in più. Attivo per impostazione predefinita.
 - **Dopo l'aggiornamento:** il catalogo chiede una volta a Steam le lingue di tutti i titoli (circa 25 minuti in background). Tutte le opzioni sono in `config.json` (`free_*`).
 
+### Nuovi pacchetti gratuiti in diretta da Steam (4.2.7)
+
+- **Minuti invece della prossima ricerca:** Steam tiene un elenco pubblico di tutto ciò che cambia nel suo negozio. Ora il programma lo legge ogni cinque minuti e un nuovo pacchetto gratuito passa in testa alla coda in Free Packages, prima delle migliaia già in attesa. Finora compariva solo rifacendo la ricerca su tutto l'elenco.
+- **Senza accesso:** l'elenco viene letto in modo anonimo, senza il tuo account, il tuo nome o la tua password. Solo per ottenere i pacchetti serve l'accesso a Steam, come prima.
+- **Gratis, ma non ancora uscito:** questi pacchetti vengono ricordati e aggiunti appena escono. Ciò che è successo a programma chiuso viene recuperato al prossimo avvio.
+- **Anche il catalogo di Steam resta aggiornato:** lo stesso elenco nomina ogni gioco, DLC e demo appena modificati. Con il catalogo di Steam attivo, il programma li consulta nel negozio e scrive le risposte direttamente nella cache: prezzo, sconto, data di uscita, recensioni, nuovi titoli. Il normale aggiornamento del catalogo resta attivo per ciò che l'elenco di Steam non copre più.
+- **Decidi tu:** nove opzioni nel nuovo riquadro *In diretta da Steam* di Free Packages: ogni quanto, che cosa passa in testa, che cosa viene segnalato, se le scoperte vengono prese subito anche quando Free Packages non è in funzione (disattivato di norma) e per quanto tempo tutto viene ricordato.
+
 ## Controlli prima del riscatto (3.0.5)
 
 Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.

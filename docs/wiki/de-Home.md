@@ -17,6 +17,7 @@ Stell es dir wie einen höflichen Platzhalter vor: Er sitzt auf dem Platz des Sp
 | kostenlose Spiele und Lizenzen holen | [Free Packages](de-Free-Packages) |
 | Karten, Wunschliste, Keys, Spielstände, Speicherplatz … nutzen | [Zusatz-Werkzeuge](de-Extra-Tools) |
 | den PC vom Handy aus steuern | [Handy-Fernbedienung](de-Phone-Remote) |
+| den Idle-Status auf dem Steam Deck sehen | [Steam Deck](de-Phone-Remote#steam-deck-435) |
 | das Programm von einer KI-App aus fragen oder steuern (Claude, ChatGPT …) | [KI-Assistenten (MCP)](de-AI-Assistants) |
 | Textbefehle benutzen oder das Programm ohne Fenster auf einem Server laufen lassen | [Kommandozeile & Server-Modus](de-Command-Line-and-Server) |
 | eine Einstellung nachschlagen | [Einstellungen](de-Settings-Reference) |

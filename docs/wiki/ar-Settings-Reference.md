@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | `update_mode` = `off`: البحث عن إصدارات جديدة مع ذلك وإخباري فقط |
 | `update_mode` | `load` | التحديثات التلقائية: `off` = متوقفة, `load` = التنزيل فقط وإخباري عندما يصبح التحديث جاهزًا (موصى به), `auto` = التثبيت تلقائيًا مع استمرار الألعاب قيد التشغيل (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | البحث عن تحديثات عند بدء البرنامج / أثناء التشغيل، البحث عن تحديثات: `every` = بشكل متكرر بفاصل زمني (موصى به), `clock` = في وقت محدد (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | البحث عن تحديثات عند بدء البرنامج / أثناء التشغيل، البحث عن تحديثات: `every` = بشكل متكرر بفاصل زمني (موصى به), `push` = فور صدور إصدار جديد (إشعار فوري) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | البحث كل (1–999) / الوحدة: `minutes` = دقائق, `hours` = ساعات, `days` = أيام, `weeks` = أسابيع, `months` = أشهر (30 يومًا) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | اليوم: `any` = كل يوم, `mon` = الاثنين, `tue` = الثلاثاء, `wed` = الأربعاء, `thu` = الخميس, `fri` = الجمعة, `sat` = السبت, `sun` = الأحد / الساعة (0 إلى 23) / الدقيقة (0 إلى 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | الإشعار الفوري: للاحتياط، البحث رغم ذلك كل (ساعات) / الإشعار الفوري: بعد الرسالة، انتظار وقت عشوائي لا يتجاوز (ثوانٍ) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | اللحظة المناسبة: `unused` = عندما لا أستخدم هذا البرنامج لفترة (موصى به), `away` = عندما لا يكون أحد أمام الحاسوب (لا فأرة ولا لوحة مفاتيح), `no_games` = عندما لا تعمل أي لعبة هنا, `start` = بعد بدء البرنامج مباشرة فقط, `now` = فور اكتمال التنزيل / الانتظار هذه المدة دون استخدام (بالدقائق) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | التثبيت في ساعات محددة من اليوم فقط / من (الساعة، 0 إلى 23) / إلى (الساعة، 0 إلى 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | الإشعار قبل هذه المدة (بالثواني، 0 = دون إشعار) / «لاحقًا» تعني: مجددًا بعد (ساعات) / إخباري بعد ذلك بما تم تثبيته (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | ثوانٍ للانتظار بعد تسجيل الدخول قبل المتابعة (0–900)؛ ينتظر Steam أيضًا |
 | `close_action` | اسأل | ما يفعله زر X في النافذة: `ask` (اسأل)، `tray` (يواصل العمل بجانب الساعة) أو `quit` (إنهاء) |
 | `minimize_to_tray` | إيقاف | زر التصغير يُخفي النافذة أيضًا بجانب الساعة |
+| `tray_always` | مفعّل | إظهار الأيقونة بجانب الساعة دائمًا ما دام البرنامج يعمل (4.3.0) |
 | `remember_window` | تشغيل | الفتح على الشاشة نفسها وفي المكان والحجم نفسيهما، مكبّرة/ملء الشاشة كما في المرة السابقة |
 | `ui_window` | `qt` | Python (4.0.1): أي نافذة تُفتح، `qt` (الجديدة، موصى بها) أو `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): التصميم وألوانك الخاصة والضوء الدوّار (المكان والنمط والألوان والسرعة والعرض …) |
@@ -186,6 +187,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / معطّل / مفعّل | أرقام لغات Steam؛ `any` أو `all`، مع الصوت الكامل فقط، إبقاء العناوين بلا بيانات |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | مفعّل / 0 | إيقاف الاسترداد أثناء لعبك؛ دقائق إضافية بعد إغلاق اللعبة |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
+| `free_live` / `free_live_minutes` | مفعّل / 5 | قراءة قائمة تغييرات Steam؛ الدقائق بين نظرتين (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | ما ينتقل إلى المقدمة / ما يُبلَّغ عنه: `all`، `timed` (فقط ما له تاريخ انتهاء)، `off` |
+| `free_live_claim` | معطّل | إضافة ما يُعثر عليه فورًا حتى لو كان Free Packages متوقفًا |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | مفعّل / 6 / 30 | تذكّر الحزم التي لم تصدر بعد؛ إعادة فحصها كل … ساعة؛ نسيان ما عُثر عليه بعد … يومًا |
+| `free_live_catalog` | مفعّل | كتابة الألعاب المتغيّرة في كتالوج Steam (يتطلب `catalog_cache`) |
 | `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 
 ## الأدوات
@@ -211,7 +217,41 @@
 | `market_backoff_minutes` | 5 | الانتظار بعد «طلبات كثيرة جدًا» (دقائق) (4.0.4) |
 | `market_price_hours` | 12 | مدة استخدام السعر (ساعات) (4.0.4) |
 | `market_currency` | 3 | العملة ما دامت المحفظة غير معروفة (4.0.4) |
-| `market_destroy_enabled` | off | السماح بالجواهر والشارات (لا يمكن التراجع) (4.0.4) |
+| `market_destroy_enabled` | off | السماح بالجواهر والشارات وحزم البطاقات (لا يمكن التراجع) (4.0.4) |
+| `market_orders_with_prices` | off | «جلب الأسعار» يسأل أيضًا عن أعلى طلب شراء (4.3.2) |
+| `market_order_min_percent` | 70 | البيع لطلب شراء فقط ابتداءً من هذه النسبة من أرخص عرض (%، 0 = دائمًا) (4.3.2) |
+| `market_order_levels` | 1 | عدد مستويات أسعار طلبات الشراء المستخدمة (4.3.2) |
+| `market_reprice_raise` | on | يمكن أن تكون الأسعار الجديدة أعلى أيضًا (4.3.2) |
+| `market_reprice_max_drop` | 50 | عدم خفض السعر أبدًا بأكثر من (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | تجاهل تغييرات السعر الأصغر (سنت) (4.3.2) |
+| `market_reprice_min_days` | 0 | فقط العروض التي مضى عليها هذا العدد من الأيام على الأقل (4.3.2) |
+| `market_booster_keep` | 0 | حزم كل لعبة التي تبقى مغلقة (4.3.2) |
+| `market_booster_gems_keep` | 0 | الجواهر التي يُحتفظ بها (4.3.2) |
+| `market_booster_untradable` | off | استخدام الجواهر التي تعطي حزمة غير قابلة للتبادل أيضًا (4.3.2) |
+| `market_booster_max` | 10 | أقصى عدد حزم تُنشأ دفعة واحدة (0 = بلا حد) (4.3.2) |
+| `market_trade_bot` | on | عرض البطاقات الناقصة لدى بوت التبادل (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | تعرض قائمة الشارات: `all` كل الشارات, `some` فقط ما له بطاقات لدى البوت, `complete` فقط إذا كانت كل البطاقات الناقصة لدى البوت (4.3.4) |
+| `market_trade_max_missing` | 0 | مع هذا المرشح: أقصى عدد للبطاقات الناقصة (0 = لا يهم) (4.3.4) |
+| `market_trade_max_credits` | 0 | مع هذا المرشح: أقصى رصيد لكل بطاقة (0 = لا يهم) (4.3.4) |
+| `market_trade_auto` | off | سؤال البوت عند كل تحميل للشارات (4.3.4) |
+| `market_trade_details` | on | «البطاقات الناقصة» يقرأ أيضًا صفحة اللعبة لدى البوت (4.3.4) |
+| `market_trade_hours` | 6 | مدة استخدام مخزون البوت (ساعات) (4.3.4) |
+| `inventory_filter` | {} | تصفية (4.3.6) |
+| `inventory_protect` | [] | حماية / إلغاء الحماية (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «بيع الكل» يشمل (4.3.6) |
+| `inventory_keep_copies` | 0 | عدد النسخ التي تبقى من كل عنصر (4.3.6) |
+| `inventory_keep_foil` | off | عدم بيع البطاقات اللامعة أبدًا (4.3.6) |
+| `inventory_min_price` | 0.03 | أدنى سعر يدفعه المشتري (4.3.6) |
+| `inventory_review_above` | 2.0 | فوق هذا السعر واحدًا واحدًا فقط (0 = متوقف) (4.3.6) |
+| `inventory_daily_items` | 0 | أقصى عدد قطع يوميًا (0 = بلا حد) (4.3.6) |
+| `inventory_daily_value` | 0.0 | أقصى مبلغ يوميًا (0 = بلا حد) (4.3.6) |
+| `inventory_fresh_hours` | 6 | قبل البيع، إعادة طلب الأسعار الأقدم من (ساعات) (4.3.6) |
+| `inventory_autoload` | on | تحميل المخزون عند فتح هذه الصفحة (4.3.6) |
+| `inventory_autoprice` | off | جلب الأسعار مباشرة بعد التحميل (4.3.6) |
+| `inventory_skip_games` | "" | عدم تحميل مخزونات هذه الألعاب (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | الفاصل بين مخزونين (ثوانٍ) (4.3.6) |
+| `inventory_double` | market | النقر المزدوج (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | الأعمدة (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -221,6 +261,9 @@
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
 | `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
+| `store_search_facts_limit` | 200 | عدد الألعاب المستعلم عنها بنقرة واحدة على «تحميل أوقات الإنهاء وProtonDB» في بحث المتجر (4.3.3) |
+| `proton_cache_days` | 30 | الأيام قبل سؤال ProtonDB مجددًا عن لعبة (4.3.3) |
+| `proton_pause_ms` | 300 | التوقف بين سؤالين لـ ProtonDB بالمللي ثانية (4.3.3) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف
@@ -230,6 +273,18 @@
 | `remote_port` | 8765 | المنفذ |
 | `remote_tls` | مفعّل | التشفير |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | ‏`start` / 30 / `days` | تجديد الشهادة |
+| `push_enabled` (4.3.1) | معطّل | إرسال الرسائل إلى الهاتف |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `notice` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `offline` = إنذار: لم يعد الوصول إلى الحاسوب ممكنًا, `started` = بدأ تشغيل شيء ما |
+| `push_topic` | – | قناة خاصة (أبقها سرية مثل كلمة المرور) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | خادم ntfy / رمز الوصول (اختياري) |
+| `push_offline_minutes` / `push_offline_running` | 30 / مفعّل | إنذار الانقطاع بعد (دقائق) / إنذار الانقطاع فقط أثناء عمل شيء ما |
+| `push_names` / `push_pc_name` | مفعّل / معطّل | ذكر أسماء الألعاب / ذكر اسم هذا الحاسوب |
+| `push_collect_minutes` | 5 | تجميع الألعاب المكتملة لمدة (دقائق، 0 = فورًا) |
+| `push_priority` | 3 | الأهمية (1 = بلا صوت، 5 = عاجل) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | معطّل / 22 / 8 | ساعات الهدوء: تصل بلا صوت / الهدوء من (الساعة) / الهدوء حتى (الساعة) |
+| `push_alarm_loud` | معطّل | يمكن لإنذار الانقطاع أن يرن حتى حينها |
+| `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
+| `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
 
 ## مساعدو الذكاء الاصطناعي (MCP)
 | المفتاح | الافتراضي | المعنى |

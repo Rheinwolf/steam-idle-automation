@@ -16,6 +16,83 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Kaum Fehlalarme:** Steam meldet oft verspätet. Deshalb zählt nur echte Laufzeit, eine Meldung braucht mehrere auffällige Prüfungen in Folge, nach einer Pause, einem schlafenden PC oder ausbleibenden Antworten von Steam beginnt das Warten neu, und die App lernt, wie spät Steam sonst dran ist.
 - **Deine Wahl:** Alle Grenzen stehen in den Einstellungen unter „Stolperdraht“. Auf Wunsch startet die App ein stummes Spiel einmal neu. Nötig ist der Steam-Web-API-Schlüssel; geliehene Familienspiele lassen sich nicht prüfen.
 
+## [4.3.6] – 2026-12-23
+
+### Neu – Inventar als eigener großer Reiter
+- **Alles in einer Liste:** Der neue Reiter *Inventar* im Hauptfenster zeigt alle deine Steam-Inventare zusammen: Karten, Hintergründe, Emoticons, Booster-Packs und die Gegenstände deiner Spiele. Jeweils mit dem Wert nach Steams Gebühren, als Liste oder je Spiel zusammengezählt, mit Filtern für Spiel, Art, Status und Preis.
+- **Alles raus:** *Alles Angezeigte verkaufen* bietet an, was dein Filter übrig lässt. Vorher siehst du jeden Gegenstand, die Stückzahl und was du nach den Gebühren bekommst; ohne dein Ja wird nichts verkauft. Je nach Konto will Steam danach jedes Angebot in seiner Handy-App bestätigt haben. Das Programm sagt es dir, kann es dir aber nicht abnehmen.
+- **Lieblingsstücke bleiben:** *Schützen / freigeben* bewahrt einen Gegenstand davor, verkauft, in Edelsteine verwandelt oder geöffnet zu werden. *Gegenstände dieses Spiels nie verkaufen* lässt ein ganzes Spiel aus. Was teurer ist als dein Grenzwert (Standard 2), wird nur einzeln angeboten.
+- **Eigene Regeln:** Niedrigster Preis, Exemplare, die bleiben, Arten, Tagesgrenzen, Pausen, Spalten und Doppelklick stellst du direkt im Reiter ein. Das Markt-Fenster behält seine eigenen, vorsichtigeren Regeln. Die Liste lässt sich als CSV-Datei speichern.
+- **Nur mit Beispieldaten getestet:** Nichts davon lief bisher an einem echten Steam-Konto. Fang mit einem billigen Gegenstand an.
+
+## [4.3.5] – 2026-12-23
+
+### Neu – Idle-Status auf dem Steam Deck
+- **Direkt im Spielmodus:** Ein Plugin für Decky Loader zeigt im Schnellmenü (Taste …), was dein PC gerade macht: Spielzeit, Achievements, Gratis-Pakete, Restzeit und die laufenden Spiele. Es kann sie starten und stoppen und meldet sich, wenn etwas fertig ist.
+- **Verschlüsselt wie die Handy-App:** dieselbe Prüfung des PC-Zertifikats und dieselben Einmal-Codes. Du vergleichst einmal den Fingerabdruck und tippst den 8-stelligen Code ein.
+- **So wie du willst:** Was angezeigt wird, welche Meldungen kommen, wie oft nachgesehen wird und die Sprache sind einstellbar, mit empfohlenen Werten.
+- **Noch nicht auf einem echten Steam Deck ausprobiert:** Getestet wurde gegen den echten Teil des PC-Programms und eine nachgestellte Steam-Oberfläche. Bitte melde, was auf deinem Deck nicht stimmt.
+
+## [4.3.4] – 2026-12-23
+
+### Neu – Fehlende Karten beim Tauschbot
+- **Fehlende Karten beim Tauschbot:** Die Abzeichen-Liste zeigt, welche fehlenden Karten der Bot von SteamCardExchange auf Lager hat. Öffnest du einen Satz, steht bei jeder fehlenden Karte der Bestand und der Preis in Guthaben. Das wird nur angezeigt und verlinkt, das Programm verschickt nie ein Tauschangebot.
+- **Schonend für die Seite:** Eine Abfrage reicht für alle Spiele und gilt 6 Stunden. Sie läuft nur, wenn du sie willst, ohne Anmeldung und ohne Kontodaten. Filter, Grenzen und automatisches Nachsehen sind einstellbar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Neu – Durchspielzeit, Steam Deck und ProtonDB als Filter
+- **In der Store-Suche:** zwei neue Spalten, *Durchspielzeit* und *ProtonDB* (wie gut ein Spiel unter Linux und auf dem Steam Deck läuft). Beide lassen sich sortieren, im Formular filtern und in die Suchzeile tippen, zum Beispiel `deck:verified beat<=10` oder `proton:gold`. Der Knopf *Durchspielzeiten und ProtonDB laden* fragt die Spiele der aktuellen Suche ab.
+- **In den Sammlungs-Regeln:** Durchspielzeit, der davon gespielte Anteil, Tage seit dem letzten Spielen und ProtonDB sind neue Bedingungen. „Steam Deck geprüft und unter 10 Stunden“ ist damit eine einzige Regel. Neue Vorlagen sind unter anderem *Gemeistert* (100 % Achievements und länger gespielt, als das Durchspielen dauert) und *Abgebrochen* (angefangen, nicht fertig und monatelang nicht angerührt).
+- **Rücksicht auf andere Seiten:** ProtonDB wird Spiel für Spiel gefragt, und nur für Spiele, die alle anderen Bedingungen erfüllen. Antworten bleiben gespeichert. Solange eine Note fehlt, ist das Schreiben der Sammlungen gesperrt, damit kein Spiel aus Versehen herausfällt. Durchspielzeiten kommen von IGDB mit deinem eigenen kostenlosen Schlüssel oder aus selbst eingetragenen Zeiten.
+
+## [4.3.2] – 2026-12-23
+
+### Neu – Mehr für Karten und Markt
+- **Höchstes Kaufgebot:** Das Inventar zeigt, was jemand für einen Gegenstand sofort zahlen würde. *An Kaufgebote verkaufen* verkauft gleich zu diesem Preis, aber nur ab einem Anteil des günstigsten Angebots, den du festlegst (Standard 70 %).
+- **Neue Preise für eigene Angebote:** Das Programm rechnet neue Preise nach deiner Preisregel aus und zeigt alt und neu nebeneinander. Geändert wird nur, was du bestätigst. Du legst fest, wie weit ein Preis fallen darf und ab welchem Alter und welchem Unterschied er angefasst wird.
+- **Booster-Packs:** Ein neuer Reiter zeigt, für welche Spiele du Packs herstellen kannst, wie viele Edelsteine sie kosten und ob es sich lohnt. Herstellen und Öffnen geht direkt dort, nach Vorschau und deinem Ja. Weil sich beides nicht umkehren lässt, ist es aus, bis du es erlaubst.
+- **Nur mit Beispieldaten getestet:** Nichts davon lief bisher an einem echten Steam-Konto. Fang mit einem billigen Gegenstand an.
+
+### Behoben – Inventar, Karten und Markt erkennen deine Anmeldung wieder
+- **„Nicht angemeldet“, obwohl du es bist:** Steam vergibt für seine Community-Seiten eine eigene Anmeldung. Das Programm holt sie sich jetzt selbst über sein Anmeldefenster; vorher schickte es die Anmeldung des Stores, die Steam dort ablehnt. Das Karten-Farmen und die Zählung der Sale-Gegenstände im Event-Helfer hatten dieselbe Ursache. Hat das Programm noch kein gespeichertes Anmeldefenster, melde dich einmal neu an.
+
+## [4.3.1] – 2026-12-23
+
+### Neu – Push-Meldungen aufs Handy
+- **Kommt auch bei geschlossener Handy-App an:** Ein Spiel hat sein Ziel erreicht, alles ist fertig, etwas wurde gestoppt, neue Gratis-Pakete sind da. Die Meldung erreicht dich jetzt auch unterwegs, ohne dass die Handy-App läuft.
+- **So geht es:** Apple erlaubt für Apps, die mit Sideloadly installiert wurden, keinen Push. Deshalb empfängt die kostenlose App *ntfy* (iPhone und Android) die Meldungen. Einschalten, den privaten Kanal einmal in ntfy eintragen, Test schicken.
+- **Alarm, wenn der PC verstummt:** Hängt sich der PC auf oder verliert er Strom oder Internet, klingelt das Handy nach 30 Minuten (einstellbar). Der Alarm liegt auf dem Server bereit, und der PC schiebt ihn immer wieder nach hinten, solange er lebt.
+- **Auch vom Handy aus:** Die Handy-Apps haben einen neuen Abschnitt, der Push einschaltet, den Kanal zeigt und kopiert und einen Test schickt.
+- **Du entscheidest:** Standardmäßig aus, weil die Meldungen über den ntfy-Server laufen. Einstellbar sind unter anderem, was gemeldet wird, Ruhezeiten, Sammeln, Wichtigkeit, ein Tageslimit und ein eigener Server, auch im Server-Modus ohne Fenster.
+
+## [4.3.0] – 2026-12-23
+
+### Behoben – Symbol neben der Uhr
+- **Symbol neben der Uhr:** Es ist jetzt da, solange das Programm läuft. Bisher erschien es nur bei verstecktem Fenster oder wenn X oder Minimieren-Knopf das Fenster dorthin verstecken sollten. In den Einstellungen abschaltbar (`tray_always`).
+- **Findet zurück:** Ist die Taskleiste nach dem Anmelden noch nicht bereit oder startet sie neu, setzt das Programm das Symbol selbst wieder ein. Versteckt Windows es hinter dem ^-Pfeil, öffnet ein neuer Knopf die passende Windows-Seite, denn das darfst nur du ändern.
+
+## [4.2.9] – 2026-12-23
+
+### Behoben – Das Fenster kommt so zurück, wie es war
+- **Nach einem Update im minimierten Zustand:** War das Fenster minimiert, als sich ein Update installierte, kam es klein statt maximiert zurück. Das Programm merkt sich jetzt, wie das Fenster vor dem Minimieren aussah.
+
+## [4.2.8] – 2026-12-23
+
+### Neu – Updates melden sich (Push)
+- **Bescheid bekommen statt nachfragen:** neue Auswahl unter *Einstellungen → Updates → Während es läuft*: „Sobald eine Version erscheint (Push)“. Das Programm hält eine Leitung zum kostenlosen Dienst ntfy.sh offen und bekommt Bescheid, sobald eine Version fertig ist. Nachgesehen, geladen und geprüft wird weiter bei GitHub, und einmal am Tag schaut es selbst nach, falls eine Nachricht verloren ging. Aus, bis du es wählst, denn ntfy.sh sieht deine IP-Adresse.
+- **Alle 5 Minuten heißt alle 5 Minuten:** die feste Uhrzeit mit Tag, Stunde und Minute ist weg. Wer sie gewählt hatte, bekommt jetzt den Abstand, der daneben eingestellt ist.
+- **Nur was zählt:** das klassische Fenster blendet Update-Optionen aus, die bei deiner Auswahl nichts bewirken.
+
+## [4.2.7] – 2026-12-23
+
+### Neu – Neue Gratis-Pakete live von Steam
+- **Minuten statt nächster Suchlauf:** Steam führt eine öffentliche Liste mit allem, was sich im Store ändert. Das Programm liest sie jetzt alle fünf Minuten, und ein neues Gratis-Paket kommt in Free Packages ganz nach vorn, vor die Tausenden, die schon warten. Bisher tauchte es erst auf, wenn die ganze Liste neu durchsucht wurde.
+- **Ohne Anmeldung:** Die Liste wird anonym gelesen, ohne dein Konto, deinen Namen oder dein Passwort. Nur das Holen braucht wie bisher deinen Steam-Login.
+- **Gratis, aber noch nicht erschienen:** Solche Pakete merkt sich das Programm und fügt sie hinzu, sobald sie erschienen sind. Was bei geschlossenem Programm passiert ist, wird beim nächsten Start nachgeholt.
+- **Auch der Steam-Katalog bleibt frisch:** Dieselbe Liste nennt jedes Spiel, jeden DLC und jede Demo, die sich gerade geändert haben. Ist der Steam-Katalog eingeschaltet, schlägt das Programm sie im Store nach und schreibt die Antworten direkt in den Cache: Preis, Rabatt, Erscheinungsdatum, Bewertungen, neue Titel. Das normale Katalog-Update läuft weiter, für alles, was Steams Liste nicht mehr abdeckt.
+- **Du entscheidest:** Neun Optionen im neuen Kasten *Live von Steam* in Free Packages: wie oft, was nach vorn kommt, was gemeldet wird, ob Funde sofort geholt werden, auch wenn Free Packages gerade nicht läuft (standardmäßig aus), und wie lange alles gemerkt bleibt.
+
 ## [4.2.6] – 2026-12-22
 
 ### Neu – Eine zentrale Stelle für alle Ordner

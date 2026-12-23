@@ -233,7 +233,7 @@ class TripwireDesk extends ChangeNotifier {
   }
 }
 
-/// v4.3.7, settings card 19: what the last check said and every option.
+/// v4.3.7, settings card 20: what the last check said and every option.
 class TripwireCard extends StatefulWidget {
   const TripwireCard({super.key, required this.palette, required this.desk, required this.onOptions});
 

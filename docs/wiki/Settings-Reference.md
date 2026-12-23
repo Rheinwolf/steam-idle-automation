@@ -18,9 +18,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | `update_mode` = `off`: Still look for new versions and only tell me |
 | `update_mode` | `load` | Automatic updates: `off` = Off, `load` = Only load, and tell me when the update is ready (recommended), `auto` = Install by itself, running games keep going (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Look for updates when the program starts / While it is running, look for updates: `every` = Again and again after a while (recommended), `clock` = At a fixed time of day (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Look for updates when the program starts / While it is running, look for updates: `every` = Again and again after a while (recommended), `push` = As soon as a version comes out (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Look every (1–999) / Unit: `minutes` = minutes, `hours` = hours, `days` = days, `weeks` = weeks, `months` = months (30 days) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Day: `any` = Every day, `mon` = Monday, `tue` = Tuesday, `wed` = Wednesday, `thu` = Thursday, `fri` = Friday, `sat` = Saturday, `sun` = Sunday / Hour (0 to 23) / Minute (0 to 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: to be safe, still look every (hours) / Push: after the message, wait a random time of up to (seconds) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Good moment: `unused` = When I have not used this program for a while (recommended), `away` = When nobody is at the PC (no mouse, no keyboard), `no_games` = When no game is running here, `start` = Only right after the program was started, `now` = At once, as soon as it is loaded / Wait for this long without use (minutes) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Only install at certain hours of the day / From (hour, 0 to 23) / Until (hour, 0 to 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Announce it this long before (seconds, 0 = not at all) / “Later” means: ask again after (hours) / Tell me afterwards what was installed (4.2.0) |
@@ -35,6 +35,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
+| `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
 | `ui_window` | `qt` | Python (4.0.1): which window opens, `qt` (new, recommended) or `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, own colours and the light running around (place, style, colours, speed, width …) |
@@ -186,6 +187,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / off / on | Steam language numbers; `any` or `all`, only with full audio, keep titles without details |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | on / 0 | pause claiming while you play; extra minutes after the game was closed |
 | `free_watch_hours` / `free_watch_claim` | 0 / on | watcher |
+| `free_live` / `free_live_minutes` | on / 5 | read Steam's list of changes; minutes between two looks (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | what goes to the front / what is reported: `all`, `timed` (only with an end date), `off` |
+| `free_live_claim` | off | add finds at once, even while Free Packages is not running |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | on / 6 / 30 | remember packages that are not out yet; look at them again every … hours; forget a find after … days |
+| `free_live_catalog` | on | write changed games into the Steam catalog (needs `catalog_cache`) |
 | `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
 
 ## Tools
@@ -211,7 +217,41 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `market_backoff_minutes` | 5 | Wait after “too many requests” (minutes) (4.0.4) |
 | `market_price_hours` | 12 | Use a price for (hours) (4.0.4) |
 | `market_currency` | 3 | Currency while the wallet is unknown (4.0.4) |
-| `market_destroy_enabled` | off | Allow gems and badges (cannot be undone) (4.0.4) |
+| `market_destroy_enabled` | off | Allow gems, badges and booster packs (cannot be undone) (4.0.4) |
+| `market_orders_with_prices` | off | “Get prices” also asks for the highest buy order (4.3.2) |
+| `market_order_min_percent` | 70 | Sell to a buy order only from this share of the cheapest offer (%, 0 = always) (4.3.2) |
+| `market_order_levels` | 1 | How many price steps of buy orders are used (4.3.2) |
+| `market_reprice_raise` | on | New prices may also be higher (4.3.2) |
+| `market_reprice_max_drop` | 50 | Never lower a price by more than (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Leave smaller price changes alone (cents) (4.3.2) |
+| `market_reprice_min_days` | 0 | Only listings that are at least this many days old (4.3.2) |
+| `market_booster_keep` | 0 | Booster packs of each game that stay closed (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gems that are kept (4.3.2) |
+| `market_booster_untradable` | off | Also use gems that make an untradable pack (4.3.2) |
+| `market_booster_max` | 10 | Booster packs made in one go at most (0 = no limit) (4.3.2) |
+| `market_trade_bot` | on | Show missing cards at the trade bot (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Badge list shows: `all` all badges, `some` only with cards at the trade bot, `complete` only if the trade bot has all missing cards (4.3.4) |
+| `market_trade_max_missing` | 0 | With this filter: missing cards at most (0 = any) (4.3.4) |
+| `market_trade_max_credits` | 0 | With this filter: credits per card at most (0 = any) (4.3.4) |
+| `market_trade_auto` | off | Ask the trade bot whenever the badges are loaded (4.3.4) |
+| `market_trade_details` | on | “Missing cards” also reads the trade bot's page of that game (4.3.4) |
+| `market_trade_hours` | 6 | Use the trade bot's stock for (hours) (4.3.4) |
+| `inventory_filter` | {} | Filter (4.3.6) |
+| `inventory_protect` | [] | Protect / unprotect (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Sell everything” includes (4.3.6) |
+| `inventory_keep_copies` | 0 | Copies of each item that stay (4.3.6) |
+| `inventory_keep_foil` | off | Never sell foil cards (4.3.6) |
+| `inventory_min_price` | 0.03 | Lowest price the buyer pays (4.3.6) |
+| `inventory_review_above` | 2.0 | Above this price only one at a time (0 = off) (4.3.6) |
+| `inventory_daily_items` | 0 | Pieces per day at most (0 = no limit) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Amount per day at most (0 = no limit) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Before a sale, ask again for prices older than (hours) (4.3.6) |
+| `inventory_autoload` | on | Load the inventory when this page is opened (4.3.6) |
+| `inventory_autoprice` | off | Get the prices right after loading (4.3.6) |
+| `inventory_skip_games` | "" | Do not load the inventories of these games (AppIDs) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (4.3.6) |
+| `inventory_double` | market | Double-click (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Columns (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -221,6 +261,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
 | `collections_auto_rules` | [] | own auto rules for collections (3.9.6) |
 | `collections_min_size` | 2 | smallest collection of the built-in rules (3.9.6) |
+| `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
+| `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
+| `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
@@ -230,6 +273,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_port` | 8765 | port |
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
+| `push_enabled` (4.3.1) | off | Send messages to the phone |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
+| `push_topic` | – | Private channel (keep it secret like a password) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy server / Access token (optional) |
+| `push_offline_minutes` / `push_offline_running` | 30 / on | Offline alarm after (minutes) / Offline alarm only while something is running |
+| `push_names` / `push_pc_name` | on / off | Mention the names of games / Mention the name of this PC |
+| `push_collect_minutes` | 5 | Collect finished games for (minutes, 0 = tell at once) |
+| `push_priority` | 3 | Importance (1 = without a sound, 5 = urgent) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | off / 22 / 8 | Quiet hours: arrive without a sound / Quiet from (hour) / Quiet until (hour) |
+| `push_alarm_loud` | off | The offline alarm may ring even then |
+| `push_day_max` | 100 | Messages per day at most |
+| `push_click` | on | Tapping a message opens our phone app |
 
 ## AI assistants (MCP)
 | Key | Default | Meaning |

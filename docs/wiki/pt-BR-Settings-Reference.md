@@ -18,9 +18,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `steam_library` | `steamclient` | `steamclient` = o `steamclient64.dll` da Steam (recomendado); `game` = depuração: o `steam_api64.dll` de um jogo, senão o da Steam. O antigo `auto` vira `steamclient` |
 | `check_updates` | sim | `update_mode` = `off`: Procurar novas versões mesmo assim e só me avisar |
 | `update_mode` | `load` | Atualizações automáticas: `off` = Desativadas, `load` = Só baixar e me avisar quando a atualização estiver pronta (recomendado), `auto` = Instalar sozinho, os jogos em execução continuam (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Procurar atualizações ao iniciar o programa / Enquanto está aberto, procurar atualizações: `every` = De tempos em tempos (recomendado), `clock` = Em um horário fixo (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Procurar atualizações ao iniciar o programa / Enquanto está aberto, procurar atualizações: `every` = De tempos em tempos (recomendado), `push` = Assim que sair uma versão (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Procurar a cada (1–999) / Unidade: `minutes` = minutos, `hours` = horas, `days` = dias, `weeks` = semanas, `months` = meses (30 dias) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Dia: `any` = Todos os dias, `mon` = segunda-feira, `tue` = terça-feira, `wed` = quarta-feira, `thu` = quinta-feira, `fri` = sexta-feira, `sat` = sábado, `sun` = domingo / Hora (0 a 23) / Minuto (0 a 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: por segurança, procurar mesmo assim a cada (horas) / Push: depois da mensagem, esperar um tempo aleatório de até (segundos) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Bom momento: `unused` = Quando eu não usar este programa por um tempo (recomendado), `away` = Quando ninguém estiver no PC (sem mouse nem teclado), `no_games` = Quando nenhum jogo estiver rodando aqui, `start` = Só logo após iniciar o programa, `now` = Na hora, assim que for baixada / Esperar este tempo sem uso (minutos) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Instalar só em certos horários do dia / Das (hora, 0 a 23) / Até (hora, 0 a 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Avisar com esta antecedência (segundos, 0 = não avisar) / “Mais tarde” significa: de novo após (horas) / Me dizer depois o que foi instalado (4.2.0) |
@@ -35,6 +35,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `autostart_delay` | 60 | segundos de espera após o login antes de continuar (0–900); também espera pela Steam |
 | `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
+| `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |
 | `remember_window` | ligado | reabrir no mesmo monitor, lugar e tamanho, maximizada/tela cheia como da última vez |
 | `ui_window` | `qt` | Python (4.0.1): qual janela abre, `qt` (nova, recomendada) ou `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, cores próprias e a luz em movimento (lugar, estilo, cores, velocidade, largura …) |
@@ -186,6 +187,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / não / sim | números de idioma da Steam; `any` ou `all`, só com dublagem completa, manter títulos sem dados |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | sim / 0 | pausar o resgate enquanto você joga; minutos extras depois de fechar o jogo |
 | `free_watch_hours` / `free_watch_claim` | 0 / sim | vigia |
+| `free_live` / `free_live_minutes` | sim / 5 | ler a lista de mudanças da Steam; minutos entre duas leituras (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | o que vai para o começo / o que é avisado: `all`, `timed` (só com data de término), `off` |
+| `free_live_claim` | não | adicionar os achados na hora, mesmo com o Free Packages parado |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sim / 6 / 30 | lembrar dos pacotes ainda não lançados; revê-los a cada … horas; esquecer um achado após … dias |
+| `free_live_catalog` | sim | gravar os jogos alterados no catálogo da Steam (precisa de `catalog_cache`) |
 | `pipeline_loop` | sim | loop contínuo: próximos pacotes depois da espera (as outras etapas da pipeline foram removidas na 3.4.8) |
 
 ## Ferramentas
@@ -211,7 +217,41 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `market_backoff_minutes` | 5 | Espera após “solicitações demais” (minutos) (4.0.4) |
 | `market_price_hours` | 12 | Usar um preço por (horas) (4.0.4) |
 | `market_currency` | 3 | Moeda enquanto a carteira é desconhecida (4.0.4) |
-| `market_destroy_enabled` | off | Permitir gemas e insígnias (irreversível) (4.0.4) |
+| `market_destroy_enabled` | off | Permitir gemas, insígnias e pacotes (irreversível) (4.0.4) |
+| `market_orders_with_prices` | off | “Obter preços” também busca a maior ordem de compra (4.3.2) |
+| `market_order_min_percent` | 70 | Vender para uma ordem de compra só a partir desta parte da oferta mais barata (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quantos níveis de preço das ordens de compra usar (4.3.2) |
+| `market_reprice_raise` | on | Novos preços também podem ser maiores (4.3.2) |
+| `market_reprice_max_drop` | 50 | Nunca baixar um preço em mais de (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignorar mudanças de preço menores (centavos) (4.3.2) |
+| `market_reprice_min_days` | 0 | Somente anúncios com pelo menos estes dias (4.3.2) |
+| `market_booster_keep` | 0 | Pacotes de cada jogo que ficam fechados (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemas a guardar (4.3.2) |
+| `market_booster_untradable` | off | Usar também gemas que geram um pacote não trocável (4.3.2) |
+| `market_booster_max` | 10 | Máximo de pacotes criados de uma vez (0 = sem limite) (4.3.2) |
+| `market_trade_bot` | on | Mostrar as cartas que faltam no bot de troca (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | A lista de insígnias mostra: `all` todas as insígnias, `some` só com cartas no bot, `complete` só se o bot tiver todas as cartas que faltam (4.3.4) |
+| `market_trade_max_missing` | 0 | Com este filtro: máximo de cartas que faltam (0 = qualquer) (4.3.4) |
+| `market_trade_max_credits` | 0 | Com este filtro: máximo de créditos por carta (0 = qualquer) (4.3.4) |
+| `market_trade_auto` | off | Consultar o bot sempre que as insígnias forem carregadas (4.3.4) |
+| `market_trade_details` | on | “Cartas que faltam” também lê a página do jogo no bot (4.3.4) |
+| `market_trade_hours` | 6 | Usar o estoque do bot por (horas) (4.3.4) |
+| `inventory_filter` | {} | Filtros (4.3.6) |
+| `inventory_protect` | [] | Proteger / desproteger (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Vender tudo” inclui (4.3.6) |
+| `inventory_keep_copies` | 0 | Cópias de cada item que ficam (4.3.6) |
+| `inventory_keep_foil` | off | Nunca vender cartas brilhantes (4.3.6) |
+| `inventory_min_price` | 0.03 | Menor preço que o comprador paga (4.3.6) |
+| `inventory_review_above` | 2.0 | Acima deste preço só um por vez (0 = desativado) (4.3.6) |
+| `inventory_daily_items` | 0 | Unidades por dia no máximo (0 = sem limite) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Valor por dia no máximo (0 = sem limite) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Antes de vender, pedir de novo preços com mais de (horas) (4.3.6) |
+| `inventory_autoload` | on | Carregar o inventário ao abrir esta página (4.3.6) |
+| `inventory_autoprice` | off | Buscar os preços logo após carregar (4.3.6) |
+| `inventory_skip_games` | "" | Não carregar os inventários destes jogos (AppIDs) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pausa entre dois inventários (segundos) (4.3.6) |
+| `inventory_double` | market | Clique duplo (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Colunas (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarme de ofertas |
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -221,6 +261,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | organizar coleções |
 | `collections_auto_rules` | [] | regras automáticas próprias para coleções (3.9.6) |
 | `collections_min_size` | 2 | menor coleção das regras embutidas (3.9.6) |
+| `store_search_facts_limit` | 200 | jogos consultados por clique em “Carregar tempos e ProtonDB” na busca da loja (4.3.3) |
+| `proton_cache_days` | 30 | dias até perguntar de novo ao ProtonDB sobre um jogo (4.3.3) |
+| `proton_pause_ms` | 300 | pausa entre duas perguntas ao ProtonDB em milissegundos (4.3.3) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular
@@ -230,6 +273,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_port` | 8765 | porta |
 | `remote_tls` | sim | criptografia |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovação do certificado |
+| `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `notice` = Eventos da Steam (promoções, figurinhas, datas), `offline` = Alarme: o PC não está mais acessível, `started` = Algo foi iniciado |
+| `push_topic` | – | Canal privado (mantenha em segredo como uma senha) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Servidor ntfy / Token de acesso (opcional) |
+| `push_offline_minutes` / `push_offline_running` | 30 / sim | Alarme de desconexão após (minutos) / Alarme de desconexão só enquanto algo estiver rodando |
+| `push_names` / `push_pc_name` | sim / não | Mencionar os nomes dos jogos / Mencionar o nome deste PC |
+| `push_collect_minutes` | 5 | Agrupar jogos concluídos por (minutos, 0 = na hora) |
+| `push_priority` | 3 | Importância (1 = sem som, 5 = urgente) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | não / 22 / 8 | Horário de silêncio: chegam sem som / Silêncio a partir de (hora) / Silêncio até (hora) |
+| `push_alarm_loud` | não | O alarme de desconexão pode tocar mesmo assim |
+| `push_day_max` | 100 | Máximo de mensagens por dia |
+| `push_click` | sim | Tocar numa mensagem abre o nosso app |
 
 ## Assistentes de IA (MCP)
 | Chave | Padrão | Significado |

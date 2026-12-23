@@ -25,6 +25,8 @@
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
 | `own_times.json` (4.0.7) | 自分で入力したクリア時間 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
+| `free_live.json` (4.2.7) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
+| `phone_push.json` (4.3.1) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |
 | `steam_idle.log`（＋分割ファイル） | ログファイル |
@@ -47,7 +49,8 @@
 
 ## 何がどこへ送られるか
 
-- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB と GitHub（更新確認）**だけ**です。
+- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB と GitHub（更新確認）**だけ**です。
+- アップデートでプッシュを選んだ場合（4.2.8）は ntfy.sh とも通信します。相手に見えるのは IP アドレスとプログラムのバージョンで、それ以外はプログラムから送られません。
 - テレメトリーなし、私たちのアカウントなし、クラウドなし。
 - スマホリモコン：スマホ ↔ PC を直接、暗号化。
 

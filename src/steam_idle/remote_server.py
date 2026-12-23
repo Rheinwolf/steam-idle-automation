@@ -24,7 +24,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Callable, Optional, Protocol
+from typing import Any, Callable, Collection, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
 from . import remote_tls
@@ -37,6 +37,7 @@ CAPABILITIES = (
     "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
     "action:game_toggle", "otp", "discover",
+    "push", "action:push_on", "action:push_off", "action:push_test",
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
@@ -141,6 +142,18 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
     total = len(rows)
     start = min(max(0, offset), total)
     return {"total": total, "offset": start, "items": rows[start:start + limit]}
+
+
+def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule: Collection[str],
+                 steam_down: bool = False) -> str:
+    """``paused`` of a mode in the status (v4.3.5): why its games wait, "" when they do not."""
+    if steam_down:
+        return "steam"
+    if own_play:
+        return "own_play"
+    if mode in other:
+        return "other_device"
+    return "schedule" if mode in schedule else ""
 
 
 def ping_info(app_kind: str, version: str, tls: bool = False) -> dict:
@@ -565,6 +578,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # Lets a phone that was paired by typing learn the secret for later renewals.
                 self._json(200, {"fingerprint": server.tls.fingerprint if server.tls else "",
                                  "secret": server.pair_secret if server.tls else ""})
+            elif method == "GET" and endpoint == "push" and hasattr(bridge, "remote_push"):
+                # v4.3.1: the channel name of the push messages is a secret, so it needs the encrypted line.
+                self._json(200, bridge.remote_push(server.encrypted))
             elif method == "GET" and endpoint == "events":
                 self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
             elif method == "GET" and endpoint == "log":
@@ -641,3 +657,6 @@ class UiThreadBridge:
 
     def remote_action(self, action: str, body: dict) -> dict:
         return self._call(lambda: self.inner.remote_action(action, body))
+
+    def remote_push(self, encrypted: bool) -> dict:
+        return self._call(lambda: self.inner.remote_push(encrypted))

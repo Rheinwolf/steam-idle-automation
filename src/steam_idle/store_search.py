@@ -29,6 +29,8 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from . import cache_store
+from .game_facts import BEAT, KINDS as FACT_KINDS, PROTON, GameFacts
+from .protondb import RANK, Rating
 from .catalog import (DETAILS_VERSION, KIND_NO_STORE, KINDS, PLATFORM_LINUX, PLATFORM_MAC, PLATFORM_VR,
                       PLATFORM_WINDOWS, CatalogApp, SteamCatalog)
 
@@ -40,11 +42,15 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SteamIdleAutomation"
 
 TRI = ("any", "only", "hide")          # three-way switches: don't care / only these / hide these
 DECK = ("any", "playable", "verified")
+PROTON_MIN = ("any", "native", "platinum", "gold", "silver", "bronze")     # this rating or better
 SORTS = ("relevance", "appid", "name", "kind", "ach", "price", "orig", "discount", "ppa", "reviews",
-         "votes", "released", "deck", "dev", "pub")
+         "votes", "released", "deck", "beat", "proton", "dev", "pub")
 COLUMNS = ("appid", "name", "kind", "ach", "price", "orig", "discount", "ppa", "reviews", "votes",
-           "released", "platforms", "deck", "cards", "tags", "dev", "pub", "owned")
-DEFAULT_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released", "tags", "owned")
+           "released", "platforms", "deck", "beat", "proton", "cards", "tags", "dev", "pub", "owned")
+DEFAULT_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released", "deck", "beat",
+                   "proton", "tags", "owned")
+OLD_DEFAULT_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released", "tags",
+                       "owned")                    # until v4.3.2; who never chose columns gets the new ones once
 KIND_KEYS = tuple(KINDS.values()) + ("no_store", "unknown")
 
 # words of the search line -> field (English, German and a few short forms)
@@ -67,6 +73,9 @@ _ALIASES = {
     "pub": "pub", "publisher": "pub", "verlag": "pub", "herausgeber": "pub",
     "os": "os", "platform": "os", "plattform": "os", "system": "os",
     "deck": "deck", "steamdeck": "deck",
+    "beat": "beat", "playthrough": "beat", "length": "beat", "durchspielzeit": "beat", "durchspielen": "beat",
+    "spiellänge": "beat", "spiellaenge": "beat", "hltb": "beat",
+    "proton": "proton", "protondb": "proton",
     "cards": "cards", "karten": "cards", "sammelkarten": "cards",
     "owned": "owned", "besitz": "owned", "bibliothek": "owned", "library": "owned", "mine": "owned",
     "free": "free", "gratis": "free", "kostenlos": "free",
@@ -85,6 +94,9 @@ _KIND_WORDS = {
     "hardware": "hardware", "music": "music", "soundtrack": "music", "soundtracks": "music", "musik": "music",
     "beta": "beta", "guide": "guide", "advertising": "advertising",
 }
+_PROTON_WORDS = {"native": "native", "nativ": "native", "platinum": "platinum", "platin": "platinum", "gold": "gold",
+                 "silver": "silver", "silber": "silver", "bronze": "bronze", "borked": "borked", "kaputt": "borked",
+                 "pending": "pending", "none": "none", "keine": "none", "unknown": "unknown", "unbekannt": "unknown"}
 _YES = {"yes", "ja", "y", "j", "1", "true", "on", "an", "only", "nur"}
 _NO = {"no", "nein", "n", "0", "false", "off", "aus", "hide", "nicht"}
 _TOKEN = re.compile(r'(-?)([^\s:<>=!"]+)?\s*(>=|<=|!=|>|<|=|:)\s*("[^"]*"|\S*)|"([^"]*)"|(\S+)')
@@ -218,6 +230,9 @@ class Query:
     vr: str = "any"
     platforms: list = field(default_factory=list)   # "windows" / "mac" / "linux" – all required
     deck: str = "any"
+    beat_min: Optional[float] = None       # playthrough time in hours
+    beat_max: Optional[float] = None
+    proton: str = "any"                    # ProtonDB: this rating or better
     tags_all: list = field(default_factory=list)    # tag IDs that must all be there
     tags_none: list = field(default_factory=list)   # tag IDs that must not be there
     cats_all: list = field(default_factory=list)    # category IDs that must all be there
@@ -246,7 +261,7 @@ class Query:
                     setattr(q, f.name, bool(val))
                 elif isinstance(cur, list):
                     setattr(q, f.name, list(val) if isinstance(val, list) else [])
-                elif f.name in ("price_min", "price_max", "ppa_max"):
+                elif f.name in ("price_min", "price_max", "ppa_max", "beat_min", "beat_max"):
                     setattr(q, f.name, None if val in (None, "") else float(val))
                 elif f.name in ("text", "dev", "pub"):
                     setattr(q, f.name, str(val or ""))
@@ -254,6 +269,8 @@ class Query:
                     setattr(q, f.name, val if val in TRI else "any")
                 elif f.name == "deck":
                     setattr(q, f.name, val if val in DECK else "any")
+                elif f.name == "proton":
+                    setattr(q, f.name, val if val in PROTON_MIN else "any")
                 elif f.name == "sort":
                     setattr(q, f.name, val if val in SORTS else "relevance")
                 elif f.name == "limit":
@@ -281,6 +298,8 @@ PRESETS: dict[str, tuple[str, str, bool]] = {
     "top_rated_cheap": ("type:game reviews>=95 votes>=1000 price<=5 owned:no", "reviews", True),
     "cards_cheap": ("cards:yes price<=2 owned:no soon:no", "price", False),
     "deck_verified": ("type:game deck:verified reviews>=85 owned:no", "votes", True),
+    "deck_short": ("type:game deck:verified beat<=10 reviews>=80", "reviews", True),
+    "proton_platinum": ("type:game proton:platinum reviews>=85 owned:no", "votes", True),
     "coming_soon": ("soon:yes type:game", "votes", True),
     "owned_most_ach": ("owned:yes ach>=1", "ach", True),
 }
@@ -291,6 +310,8 @@ class Hit:
     appid: int
     app: CatalogApp
     owned: bool
+    beat: Optional[float] = None           # playthrough time in hours, None = unknown
+    proton: Optional[Rating] = None        # None = never asked for
 
     @property
     def ppa(self) -> Optional[float]:
@@ -308,9 +329,17 @@ class Result:
     seconds: float
     warnings: list                         # words of the search line that were not understood
     missing_details: int                   # apps whose search fields are not there yet
+    open_facts: dict = field(default_factory=dict)   # fact kind -> AppIDs that match otherwise, but were never asked for
 
 
+# A condition may carry the attribute ``fact`` (BEAT or PROTON): it then needs more than the catalog
 Pred = Callable[[int, CatalogApp, bool], bool]
+NO_FACTS = GameFacts()
+
+
+def _needs(kind: str, pred: Pred) -> Pred:
+    pred.fact = kind  # type: ignore[attr-defined]
+    return pred
 
 
 def _num(text: str) -> Optional[float]:
@@ -355,7 +384,9 @@ def _date_value(text: str) -> Optional[float]:
     return None
 
 
-def _numeric(field_name: str, app: CatalogApp, appid: int) -> Optional[float]:
+def _numeric(field_name: str, app: CatalogApp, appid: int, facts: GameFacts = NO_FACTS) -> Optional[float]:
+    if field_name == "beat":
+        return facts.beat.get(appid)
     if field_name == "ach":
         return None if app.achievements is None else float(app.achievements)
     if field_name == "price":
@@ -394,7 +425,8 @@ def _bool_pred(key: str, yes: bool) -> Optional[Pred]:
     return lambda _i, a, o: fn(a, o) == yes
 
 
-def parse_text(text: str, tags: Optional[TagNames] = None) -> tuple[list[Pred], list[str], list[str]]:
+def parse_text(text: str, tags: Optional[TagNames] = None,
+               facts: GameFacts = NO_FACTS) -> tuple[list[Pred], list[str], list[str]]:
     """The search line -> (conditions, name words, words not understood).
 
     Words: ``key op value`` with op one of ``>= <= > < = != :`` (``a..b`` for a range), a
@@ -425,17 +457,20 @@ def parse_text(text: str, tags: Optional[TagNames] = None) -> tuple[list[Pred], 
         if fld is None or (not value and op != ":"):
             bad.append(m.group(0))
             continue
-        pred = _word_pred(fld, op, value, tags)
+        pred = _word_pred(fld, op, value, tags, facts)
         if pred is None:
             bad.append(m.group(0))
             continue
-        preds.append((lambda i, a, o, p=pred: not p(i, a, o)) if neg else pred)
+        if neg:
+            turned: Pred = lambda i, a, o, p=pred: not p(i, a, o)
+            pred = _needs(pred.fact, turned) if hasattr(pred, "fact") else turned
+        preds.append(pred)
     return preds, words, bad
 
 
-def _word_pred(fld: str, op: str, value: str, tags: TagNames) -> Optional[Pred]:
+def _word_pred(fld: str, op: str, value: str, tags: TagNames, facts: GameFacts = NO_FACTS) -> Optional[Pred]:
     low = value.lower()
-    if fld in ("ach", "price", "orig", "discount", "reviews", "votes", "year", "ppa", "appid", "date"):
+    if fld in ("ach", "price", "orig", "discount", "reviews", "votes", "year", "ppa", "appid", "date", "beat"):
         if fld in ("price", "orig") and low in ("free", "gratis", "0"):
             low, value = "0", "0"
         lo_text, _, hi_text = value.partition("..")
@@ -451,9 +486,18 @@ def _word_pred(fld: str, op: str, value: str, tags: TagNames) -> Optional[Pred]:
             fld, lo = "year", float(lo_text)
 
         def pred(i: int, a: CatalogApp, _o: bool, f=fld, o=cmp_op, x=lo, y=hi) -> bool:
-            v = _numeric(f, a, i)
+            v = _numeric(f, a, i, facts)
             return v is not None and _compare(o, v, x, y)
-        return pred
+        return _needs(BEAT, pred) if fld == "beat" else pred
+    if fld == "proton":
+        tier = _PROTON_WORDS.get(low)
+        if tier is None:
+            return None
+        if tier == "unknown":
+            return lambda i, _a, _o: i not in facts.proton
+        if RANK.get(tier, 0) > RANK["borked"]:
+            return _proton_at_least(tier, facts)
+        return _needs(PROTON, lambda i, _a, _o: i in facts.proton and facts.proton[i].tier == tier)
     if fld == "name":
         return lambda _i, a, _o, w=low: w in a.name.lower()
     if fld == "type":
@@ -495,7 +539,12 @@ def _word_pred(fld: str, op: str, value: str, tags: TagNames) -> Optional[Pred]:
     return None
 
 
-def _form_preds(q: Query) -> list[Pred]:
+def _proton_at_least(tier: str, facts: GameFacts) -> Pred:
+    low, ratings = RANK[tier], facts.proton
+    return _needs(PROTON, lambda i, _a, _o: i in ratings and (ratings[i].rank or 0) >= low)
+
+
+def _form_preds(q: Query, facts: GameFacts = NO_FACTS) -> list[Pred]:
     """The filters of the search form as conditions (the search line comes on top)."""
     preds: list[Pred] = []
     if q.kinds:
@@ -515,6 +564,12 @@ def _form_preds(q: Query) -> list[Pred]:
     rng("reviews", q.reviews_min, None)
     rng("votes", q.votes_min, None)
     rng("year", q.year_from, q.year_to)
+    if q.beat_min is not None or q.beat_max is not None:
+        low, high = q.beat_min or 0.0, q.beat_max
+        preds.append(_needs(BEAT, lambda i, _a, _o: (v := facts.beat.get(i)) is not None and v >= low
+                            and (high is None or v <= high)))
+    if q.proton != "any":
+        preds.append(_proton_at_least(q.proton, facts))
     for key in ("free", "f2p", "soon", "owned", "cards", "vr"):
         mode = getattr(q, key)
         if mode in ("only", "hide"):
@@ -573,6 +628,10 @@ def _sort_value(key: str, hit: Hit) -> Any:
         return a.released or None
     if key == "deck":
         return a.deck or None
+    if key == "beat":
+        return hit.beat
+    if key == "proton":
+        return None if hit.proton is None or hit.proton.rank is None else (hit.proton.rank, hit.proton.reports)
     if key in ("dev", "pub"):
         return getattr(a, key).lower() or None
     if key == "owned":
@@ -591,13 +650,19 @@ def sort_hits(hits: list, key: str, desc: bool) -> list:
 
 
 def search(catalog: SteamCatalog, query: Query, owned: Optional[set] = None,
-           tags: Optional[TagNames] = None, should_stop: Callable[[], bool] = lambda: False) -> Result:
-    """Run a query over the whole catalog."""
+           tags: Optional[TagNames] = None, should_stop: Callable[[], bool] = lambda: False,
+           facts: Optional[GameFacts] = None) -> Result:
+    """Run a query over the whole catalog. ``facts``: playthrough times and ProtonDB ratings on this computer."""
     start = time.perf_counter()
     mine = owned or set()
-    preds = _form_preds(query)
-    line_preds, words, bad = parse_text(query.text, tags)
+    facts = facts or NO_FACTS
+    preds = _form_preds(query, facts)
+    line_preds, words, bad = parse_text(query.text, tags, facts)
     preds.extend(line_preds)
+    fact_preds = [p for p in preds if hasattr(p, "fact")]
+    preds = [p for p in preds if not hasattr(p, "fact")]
+    asked = [k for k in FACT_KINDS if any(p.fact == k for p in fact_preds)]  # type: ignore[attr-defined]
+    unasked: dict[str, list[tuple[int, int]]] = {k: [] for k in asked}
     number_words = [w for w in words if w.isdigit()]
     name_words = [w for w in words if not w.isdigit()]
     hits: list[Hit] = []
@@ -615,8 +680,13 @@ def search(catalog: SteamCatalog, query: Query, owned: Optional[set] = None,
             if not all(w in name for w in name_words):
                 continue
         is_owned = appid in mine
-        if all(p(appid, app, is_owned) for p in preds):
-            hits.append(Hit(appid, app, is_owned))
+        if not all(p(appid, app, is_owned) for p in preds):
+            continue
+        for kind in asked:
+            if not facts.knows(kind, appid):
+                unasked[kind].append((-(app.rv_count or 0), appid))
+        if all(p(appid, app, is_owned) for p in fact_preds):
+            hits.append(Hit(appid, app, is_owned, facts.beat.get(appid), facts.proton.get(appid)))
             if app.kind is not None and app.kind >= 0 and app.dv < DETAILS_VERSION:
                 missing += 1
     if query.sort == "relevance":
@@ -631,7 +701,33 @@ def search(catalog: SteamCatalog, query: Query, owned: Optional[set] = None,
     total = len(hits)
     if query.limit > 0:
         hits = hits[:query.limit]
-    return Result(hits, total, len(items), time.perf_counter() - start, bad, missing)
+    return Result(hits, total, len(items), time.perf_counter() - start, bad, missing,
+                  {k: [a for _votes, a in sorted(rows)] for k, rows in unasked.items() if rows})
+
+
+def open_count(result: Result) -> int:
+    """Apps that fit as far as anybody here knows."""
+    return len({a for ids in result.open_facts.values() for a in ids})
+
+
+def beat_text(hours: Optional[float], comma: bool = True) -> str:
+    """12.5 h, "" = unknown."""
+    if not hours:
+        return ""
+    text = f"{hours:.0f} h" if hours >= 100 else f"{hours:.1f} h"
+    return text.replace(".", ",") if comma else text
+
+
+def to_load(result: Result, facts: GameFacts, limit: int, beat: bool) -> tuple[list[int], list[int]]:
+    """(playthrough times, ProtonDB ratings) worth asking for, at most ``limit`` games each.
+
+    When the search filters by such a fact: the games that match everything else, the most popular
+    first. Otherwise the hits in the order of the list. ``beat``: is there a key for IGDB?
+    """
+    def pick(kind: str) -> list[int]:
+        pool = result.open_facts[kind] if kind in result.open_facts else [h.appid for h in result.hits]
+        return [a for a in pool if not facts.current(kind, a)][:limit]
+    return pick(BEAT) if beat else [], pick(PROTON)
 
 
 def preset_query(key: str, base: Optional[Query] = None, cheap_max: Optional[float] = None) -> Query:
@@ -687,7 +783,7 @@ def export_csv(path: Path, hits: Iterable[Hit], tags: Optional[TagNames] = None,
         w = csv.writer(fh, delimiter=";")
         w.writerow(["appid", "name", "type", "achievements", "price_eur", "original_eur", "discount_pct",
                     "eur_per_achievement", "reviews_pct", "reviews", "released", "platforms", "steam_deck",
-                    "trading_cards", "tags", "developer", "publisher", "owned", "store_url"])
+                    "playthrough_hours", "protondb", "protondb_reports", "trading_cards", "tags", "developer", "publisher", "owned", "store_url"])
         for h in hits:
             a = h.app
             ppa = h.ppa
@@ -697,6 +793,8 @@ def export_csv(path: Path, hits: Iterable[Hit], tags: Optional[TagNames] = None,
                         "" if ppa is None else f"{ppa / 100:.4f}", "" if a.rv_pct < 0 else a.rv_pct,
                         a.rv_count or "", fmt_date(a.released), platforms_text(a.platforms),
                         {3: "verified", 2: "playable", 1: "unsupported"}.get(a.deck, ""),
+                        "" if h.beat is None else f"{h.beat:.1f}", h.proton.tier if h.proton else "",
+                        h.proton.reports if h.proton else "",
                         "yes" if a.cards else "", ", ".join(tags.tag_name(t) for t in a.tags[:tag_count]),
                         a.dev, a.pub, "yes" if h.owned else "", f"https://store.steampowered.com/app/{h.appid}/"])
             rows += 1
@@ -719,6 +817,9 @@ def options_from(settings: Any) -> dict:
     cols = [c for c in getattr(settings, "store_search_columns", []) or [] if c in COLUMNS]
     if "name" not in cols:
         cols.insert(0, "name")
+    if not getattr(settings, "store_search_columns_rev", 0) and tuple(cols) == OLD_DEFAULT_COLUMNS:
+        cols = list(DEFAULT_COLUMNS)
+    out["store_search_columns_rev"] = 1
     out["store_search_columns"] = list(dict.fromkeys(cols))
 
     def clamp(key: str, default: int, lo: int, hi: int) -> None:
@@ -730,6 +831,7 @@ def options_from(settings: Any) -> dict:
     clamp("store_search_limit", 5000, 0, 1_000_000)
     clamp("store_search_delay_ms", 400, 0, 5000)
     clamp("store_search_tag_count", 3, 0, 20)
+    clamp("store_search_facts_limit", 200, 10, 5000)
     out["store_search_live"] = bool(getattr(settings, "store_search_live", True))
     out["store_search_mark_owned"] = bool(getattr(settings, "store_search_mark_owned", True))
     double = getattr(settings, "store_search_double", "store")

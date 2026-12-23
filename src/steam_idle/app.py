@@ -82,9 +82,12 @@ from .steamworks import SteamworksError, find_dll
 from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
 from .events_ui import EventsMixin
+from .push_ui import PushMixin
 from .tripwire_ui import TripwireMixin
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
+from .free_live import finds_first
+from .free_live_tab import FreeLiveMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
@@ -96,7 +99,7 @@ from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import handoff, self_update, setup_live, update_auto, update_tools
-from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
+from . import account_switch, ach_extras, ai_connect, ai_server, autostart, beat_times, button_rows, catalog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -394,12 +397,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "folders_group", "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "remote_group", "ai_group", "cli_group"],
+         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group", "group_library", "remote_group", "push_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "other_device_group", "schedule_group", "events_group", "tripwire_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -438,7 +441,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, PushMixin, StoreSearchTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -499,7 +502,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
         self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
+        self._fl_init()   # v4.2.7: new free packages from Steam's list of changes
         self._events_init()
+        self._push_init()
         self._tripwire_init()
         self._spic_init()
         self._folders_init()
@@ -667,12 +672,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
         self.tabs.add(self.store_search_tab, text=t("ss_tab"))
+        self.inventory_frame = ttk.Frame(self.tabs, padding=14)     # v4.3.6
+        self.tabs.add(self.inventory_frame, text=t("mk_tab_items"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
         self._build_store_search(self.store_search_tab)
+        self.inventory_page = inventory_tab.InventoryTab(self, self.inventory_frame)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -1107,7 +1115,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         watch_row.grid(row=6, column=1, sticky="we", pady=1)
         button_rows.wrap(watch_row)
         self._update_free_watch_status()
-        self._ff_build(flt_grp, 7)   # v3.9.4: rating, tags, languages, playtests, pause while playing
+        self._fl_build(flt_grp, 7)   # v4.2.7: live from Steam (rows 7 and 8)
+        self._ff_build(flt_grp, 9)   # v3.9.4: rating, tags, languages, playtests, pause while playing
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         self._free_filter_line = ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"],
@@ -1496,6 +1505,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self.vars["minimize_to_tray"] = tk.BooleanVar(value=s.minimize_to_tray)
         ttk.Checkbutton(close_row, text=t("minimize_to_tray"), variable=self.vars["minimize_to_tray"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        if tray.is_supported():
+            self.vars["tray_always"] = tk.BooleanVar(value=s.tray_always)
+            ttk.Checkbutton(close_row, text=t("tray_always"), variable=self.vars["tray_always"],
+                            command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+            ttk.Button(close_row, text=t("tray_taskbar_btn"), command=self._open_taskbar_settings
+                       ).pack(side="left", padx=(8, 0))
         self.vars["remember_window"] = tk.BooleanVar(value=s.remember_window)
         ttk.Checkbutton(close_row, text=t("remember_window"), variable=self.vars["remember_window"],
                         command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
@@ -1505,7 +1520,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         ttk.Button(close_row, text=t("qt_btn_open_new"), command=self._open_qt_window).pack(side="left", padx=(12, 0))
         button_rows.wrap(close_row)
         close_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
-        ttk.Label(extras, text=t("close_action_hint" if tray.is_supported() else "close_action_hint_notray"),
+        ttk.Label(extras, text=f"{t('close_action_hint')}\n{t('tray_always_hint')}" if tray.is_supported()
+                  else t("close_action_hint_notray"),
                   style="Muted.TLabel", wraplength=820, justify="left"
                   ).grid(row=16, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.2: two ways to count achievements, each can be shown or hidden
@@ -1636,6 +1652,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
         self._build_events_group(inner)
+        self._build_push_group(inner)
         self._build_tripwire_group(inner)
         self._build_schedule_group(inner)
 
@@ -3032,6 +3049,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             )
 
         self._maybe_run_free_watch()
+        self._fl_tick()
         self._maybe_run_wishlist_check()
 
         # Learn when the app is actually working (any mode) -> daily rhythm for wall-clock ETAs
@@ -3071,6 +3089,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._event_desk.stop()
         else:
             self._event_desk.tick(now)
+            self._push_tick(now)
         self._tripwire.tick(now)
         self._tray_tick(now)
         self._update_controls()
@@ -4115,6 +4134,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                          "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
         achievements.update({"running": bool(ach_active or self._takeover_count("achievements")), "slots": s.achievements_max_parallel,
                              "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
+        playtime["paused"] = self._pause_reason("playtime") if pt_active else ""
+        achievements["paused"] = self._pause_reason("achievements") if ach_active else ""
         entries = getattr(self, "_free_all_entries", [])
         counts = {"waiting": 0, "claimed": 0, "skipped": 0}
         for _item, code, _detail in entries:
@@ -4212,6 +4233,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _remote_do(self, action: str, body: dict) -> dict:
         t, s = self.t, self.settings
+        pushed = self.phone_push.action(action) if self.phone_push is not None else None
+        if pushed is not None:
+            return pushed
         if action == "playtime_start":
             if self.playtime_scheduler is None:
                 dll = self._dll()
@@ -4290,7 +4314,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         s = self.settings
         self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
                                 s.remote_token, s.remote_pair_secret, s.itad_key,
-                                s.igdb_client_secret, s.sgdb_key))
+                                s.igdb_client_secret, s.sgdb_key, s.push_topic, s.push_token))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
@@ -4798,6 +4822,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._spic_apply()
         self._accounts_apply()
         self._events_apply()
+        self._push_apply()
         self._tripwire_apply()
         self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
@@ -5407,6 +5432,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     self._savetab_scan()
             elif self.tabs.select() == str(self.store_search_tab):
                 self._ss_on_tab_shown()
+            elif self.tabs.select() == str(self.inventory_frame):
+                self.inventory_page.shown()
             elif self._settings_tab_open():
                 self._refresh_profile_status()
                 self._refresh_cache_overview(live=True)
@@ -6684,6 +6711,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                                         ach=self._num(prog.with_achievements),
                                         new=self._num(prog.new_or_changed)), component="catalog")
                 self._merge_catalog_into_free_cache()
+                self._fl_catalog_done()
                 if self.settings.catalog_cache:
                     self._restart_profile_scan_soft()
                 self._refresh_profile_status()
@@ -8247,7 +8275,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         else:
             id_str = f"Sub {item.subid}"
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
-        src_str = "SteamDB" if item.source == "import" else "Steam Store"
+        src_str = {"import": "SteamDB", "live": self.t("fl_source")}.get(item.source, "Steam Store")
         st_label, tags = self._free_row_style(status_code)
         return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
 
@@ -8317,6 +8345,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             if label == self.t("close_action_" + key):
                 s.close_action = key
         s.minimize_to_tray = bool(self.vars["minimize_to_tray"].get())
+        if "tray_always" in self.vars:
+            s.tray_always = bool(self.vars["tray_always"].get())
         s.remember_window = bool(self.vars["remember_window"].get())
         s.row_numbers = bool(self.vars["row_numbers"].get())
         self._show_row_numbers()
@@ -8329,6 +8359,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         """Takes effect at once (no Save click needed): the tray icon appears/disappears right away."""
         self._sync_window_vars_to_settings()
         self._save_settings()
+
+    def _open_taskbar_settings(self) -> None:
+        try:
+            tray.open_taskbar_settings()
+        except OSError as exc:
+            self._append(str(exc))
 
     def _sync_autostart_vars_to_settings(self) -> None:
         s = self.settings
@@ -8465,6 +8501,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     @staticmethod
     def _community_opener(sessionid: str, login_secure: str):
         return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _pause_reason(self, mode: str) -> str:
+        """Why ``mode`` waits, for the remotes (v4.3.5): "" = it does not."""
+        return remote_server.pause_reason(mode, own_play=self._play_detector.paused, other=self._other_device_paused(),
+                                          schedule=getattr(self, "_schedule_paused", set()))
 
     def _other_device_paused(self) -> set[str]:
         """The functions that wait because a game runs on another device."""
@@ -11400,8 +11441,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 return
             self._run_free_watch(manual=False)
 
-    def _run_free_watch(self, manual: bool = False) -> None:
-        """Ask Steam for current giveaways and claim the new ones (in the background)."""
+    def _run_free_watch(self, manual: bool = False, found: Optional[list[FreeItem]] = None) -> None:
+        """Ask Steam for current giveaways and claim the new ones (in the background).
+
+        ``found``: add these finds of the live listener instead of asking for giveaways.
+        """
         if self._free_watch_busy:
             return
         if self.pipeline_active and manual:
@@ -11411,7 +11455,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._sync_free_vars_to_settings()
         s = self.settings
         session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
-        claim = bool(s.free_watch_claim) and session.is_configured
+        claim = (bool(s.free_watch_claim) or found is not None) and session.is_configured
         owned_apps, _owned_subs, _hist = self._owned_sets_fast()
         owned_apps = set(owned_apps)
         self._free_watch_busy = True
@@ -11426,11 +11470,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             items: list[FreeItem] = []
             lines: list[str] = []
             try:
-                items = free_watch.find_giveaways()
+                items = free_watch.find_giveaways() if found is None else found
                 with self._claimed_lock:
                     hist = load_claimed(cfg.CLAIMED_FREE_FILE)
                 new = free_watch.select_new_giveaways(items, hist, owned_apps)
-                lines.append(t("free_watch_found", total=len(items), new=len(new)))
+                if found is None:
+                    lines.append(t("free_watch_found", total=len(items), new=len(new)))
                 if new and not claim:
                     names = ", ".join(i.display_name for i in new[:10])
                     lines.append(t("free_watch_report_only", names=names) if s.free_watch_claim
@@ -11489,15 +11534,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             except FreePackagesError as exc:
                 lines.append(t("free_watch_error", error=str(exc)))
             finally:
-                state = self._free_watch_state
-                state.remember(items, results)
-                try:
-                    free_watch.save_watch_state(state, cfg.FREE_WATCH_FILE)
-                except OSError:
-                    pass
+                if found is None:
+                    state = self._free_watch_state
+                    state.remember(items, results)
+                    try:
+                        free_watch.save_watch_state(state, cfg.FREE_WATCH_FILE)
+                    except OSError:
+                        pass
 
                 def done() -> None:
                     self._free_watch_busy = False
+                    if found is not None:
+                        self._fl_claimed(results)
                     for line in lines:
                         self._append(line)
                     if any(r == CLAIM_OK for r in results.values()):
@@ -11814,7 +11862,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
         for sid in imported:
             classify(FreeItem(subid=sid, source="import"))
-        for it in catalog:
+        for it in self._fl_items() + catalog:
             classify(it)
 
         # Put EVERY SINGLE package into the virtualized scrollable list:
@@ -11824,6 +11872,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._update_free_tab_buttons(count_status_tabs(all_entries))
         shown = filter_status_tab(all_entries, self._free_status_tab)
         shown = sort_view_entries(shown, self.settings.free_sort_by, self._free_random_seed)
+        shown = finds_first(shown, self._fl.front(), lambda e: e[0].key if e[1] == "waiting" else "")
         self.free_vtable.set_data(
             shown,
             self._format_free_entry,
@@ -12398,9 +12447,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._apply_manual_skip_overlay(history)
             with self._free_lock:
                 catalog = list(self._free_catalog_items)
+            finds = self._fl.items(flt)
+            known = {it.key for it in finds}
+            catalog = finds + [it for it in catalog if it.key not in known]
+
+            def in_order(rows: list[FreeItem]) -> list[FreeItem]:
+                return finds_first(sort_view_items(rows, self.settings.free_sort_by, self._free_random_seed),
+                                   self._fl.front(), lambda it: it.key)
+
             if not flt.skip_owned:
-                return sort_view_items([it for it in catalog if it.key not in history.skipped],
-                                       self.settings.free_sort_by, self._free_random_seed)
+                return in_order([it for it in catalog if it.key not in history.skipped])
             pending: list[FreeItem] = []
             for it in catalog:
                 if it.key in history.skipped or (it.playtest_of is not None and it.playtest_of in history.playtests):
@@ -12413,7 +12469,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                     continue
                 pending.append(it)
             # Claim in the order the list shows, so the visible top is taken first and moves.
-            return sort_view_items(pending, self.settings.free_sort_by, self._free_random_seed)
+            return in_order(pending)
 
         renew_times: list[float] = []
 
@@ -13573,7 +13629,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 self._free_scan_thread.join(timeout=3)
         else:
             self._closing = True
+        if self.phone_push is not None:         # closed before the window was complete
+            self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
         self._spic_close()
+        self._fl_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
             try:
                 self.root.after_cancel(self._realtime_feed_after_id)  # type: ignore[arg-type]
@@ -13614,11 +13673,15 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
     def _window_init(self) -> None:
         """Put the window back where it was last time and start following its moves."""
         self._win_normal: Optional[tuple[int, int, int, int]] = None
+        self._win_shown = "normal"      # normal | zoomed: how it stood when it was last not minimized
+        self._win_spot: Optional[tuple[int, int, int, int]] = None  # where it stood while maximized
         self._win_fullscreen = False
         self._in_tray = False
         self._tray_icon: Optional[tray.TrayIcon] = None
         self._tray_panel: Optional[tray_panel.TrayPanel] = None
         self._tray_next_update = 0.0
+        self._tray_modes: Optional[tuple[bool, bool]] = None
+        self._tray_failed = False
         self._tray_status_cache: Optional[dict] = None
         self.root.bind("<Configure>", self._on_root_configure, add="+")
         self.root.bind("<Unmap>", self._on_root_unmap, add="+")
@@ -13633,11 +13696,16 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             (x, y, w, h), mon, how = window_memory.restore_rect(saved, monitors, 640, 480)
             self.root.geometry(window_memory.format_geometry(x, y, w, h))
             self._win_normal = (x, y, w, h)
+            self._win_shown = "zoomed" if saved.state == "zoomed" else "normal"
             dlog_info("window", f"restored {saved.state} at {x},{y} {w}x{h} on {mon.name or 'monitor'} ({how})")
             if saved.state == "zoomed":
                 self.root.after(50, lambda: self._apply_zoomed((x, y, w, h)))
             elif saved.state == "fullscreen":
                 self.root.after(80, lambda: self._toggle_fullscreen(True))
+            else:
+                # Tk moves a window only when it is idle, and forgets the move when the window is
+                # minimized before that (after an update): it then came back on the main monitor.
+                self.root.after(50, self.root.update_idletasks)
         except Exception as exc:  # noqa: BLE001 - a bad file must never stop the start
             dlog_warn("window", f"could not restore the window position: {exc}")
 
@@ -13671,17 +13739,37 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self._win_fullscreen:
             return "fullscreen"
         try:
-            if self.root.state() == "zoomed" or bool(self.root.attributes("-zoomed")):
+            state = self.root.state()
+        except tk.TclError:
+            return "normal"
+        if state == "zoomed":
+            return "zoomed"
+        if state == "iconic":           # v4.2.9: remember how it comes back, not "small"
+            back = window_memory.minimized_from_maximized(self.root)
+            if back is not None:
+                return "zoomed" if back else "normal"
+            return getattr(self, "_win_shown", "normal")
+        try:
+            if bool(self.root.attributes("-zoomed")):   # Linux window managers
                 return "zoomed"
         except tk.TclError:
             pass
         return "normal"
 
     def _on_root_configure(self, event: tk.Event) -> None:
-        if event.widget is not self.root or self._win_fullscreen:
+        if event.widget is not self.root:
             return
         try:
-            if self.root.state() != "normal" or self._window_state_name() != "normal":
+            if self.root.state() not in ("normal", "zoomed"):
+                return
+            name = self._window_state_name()
+            if name != "normal":
+                self._win_spot = (self.root.winfo_rootx(), self.root.winfo_rooty(),
+                                  self.root.winfo_width(), self.root.winfo_height())
+            if name == "fullscreen":
+                return
+            self._win_shown = name
+            if name != "normal":
                 return
             rect = window_memory.parse_geometry(self.root.wm_geometry())
         except tk.TclError:
@@ -13709,8 +13797,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 return
             x, y, w, h = rect
             monitors = window_memory.list_monitors(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+            name, spot = self._window_state_name(), getattr(self, "_win_spot", None)
+            if name != "normal" and spot is not None:
+                x, y, w, h = window_memory.follow_monitor(rect, spot, monitors)
             mon = window_memory.monitor_of(x, y, w, h, monitors)
-            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=self._window_state_name(),
+            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=name,
                                               monitor=mon.name if mon else "",
                                               monitor_rect=[mon.x, mon.y, mon.w, mon.h] if mon else [])
             if window_memory.save(cfg.WINDOW_FILE, state):
@@ -13720,10 +13811,10 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _tray_wanted(self) -> bool:
         s = self.settings
-        return tray.is_supported() and (s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
+        return tray.is_supported() and (s.tray_always or s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
 
     def _tray_sync(self) -> None:
-        """Show the icon next to the clock while it is useful, remove it otherwise."""
+        """Show the icon next to the clock while it is wanted, remove it otherwise."""
         if self._tray_wanted():
             if self._tray_icon is None:
                 icon = tray.TrayIcon(f"{self.t('title')} v{__version__}", _find_icon("icon.ico"),
@@ -13732,9 +13823,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 icon.set_menu(self._tray_menu(self._tray_status()))
                 if icon.start():
                     self._tray_icon = icon
+                    self._tray_failed = False
                     dlog_info("tray", "notification-area icon shown")
                 else:
-                    dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    if not self._tray_failed:       # the tick tries again, e.g. until the taskbar is there after sign-in
+                        dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    self._tray_failed = True
                     icon.stop()
         elif self._tray_icon is not None:
             self._tray_icon.stop()
@@ -13771,10 +13865,18 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         return items
 
     def _tray_tick(self, now: float) -> None:
-        if self._tray_icon is None or now < self._tray_next_update:
+        modes = (self.playtime_scheduler is not None, self.ach_scheduler is not None)
+        if now < self._tray_next_update and modes == self._tray_modes:
             return
-        self._tray_next_update = now + 3.0
+        self._tray_modes = modes
+        if self._tray_icon is None:
+            self._tray_next_update = now + 15.0
+            self._tray_sync()
+            return
+        self._tray_icon.check()
+        started = time.monotonic()
         status = self._tray_status()
+        self._tray_next_update = now + tray.refresh_pause(time.monotonic() - started, self._in_tray)
         self._tray_icon.set_menu(self._tray_menu(status))
         self._tray_icon.set_tooltip(f"{self.t('title')} – {tray_panel.summary_line(status, self.t)}")
 
@@ -13814,12 +13916,12 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
 
     def _hide_to_tray(self) -> bool:
         """Hide the window; the icon next to the clock brings it back. False = no tray here."""
+        self._save_window_state()       # before _in_tray: a hidden window is not saved
         self._in_tray = True
         self._tray_sync()
         if self._tray_icon is None:
             self._in_tray = False
             return False
-        self._save_window_state()
         self._tray_was_state = self._window_state_name()
         self.root.withdraw()
         if not self.settings.tray_hint_shown:
@@ -13934,6 +14036,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._spic_apply()
         self._accounts_apply()
         self._events_apply()
+        self._push_apply()
         self._tripwire_apply()
         self._cli_apply()
         try:

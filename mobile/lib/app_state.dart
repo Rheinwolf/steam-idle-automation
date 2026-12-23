@@ -60,6 +60,7 @@ class AppState extends ChangeNotifier {
   String? openId;
   Status? status;
   Ping? ping;
+  PushInfo? push;
   Conn conn = Conn.connecting;
   ListState lists = const ListState();
   List<String> log = [];
@@ -108,6 +109,7 @@ class AppState extends ChangeNotifier {
     }
     status = null;
     ping = null;
+    push = null;
     log = [];
     conn = Conn.connecting;
     _fails = 0;
@@ -182,6 +184,31 @@ class AppState extends ChangeNotifier {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     await refresh();
     if (lists.items.isNotEmpty) reloadList();
+  }
+
+  // ---- push messages through ntfy (v4.3.1) ----
+  Future<void> loadPush() async {
+    final pc = current;
+    if (pc == null) return;
+    try {
+      final p = await _api(pc).push();
+      if (openId != pc.id) return;
+      push = p;
+      notifyListeners();
+    } on ApiError {
+      // keep what is shown
+    }
+  }
+
+  Future<void> pushAction(String name) async {
+    final id = openId;
+    await action(name);
+    await loadPush();
+    final pc = current;
+    if (name == 'push_on' && pc != null && pc.id == id && pc.notify && push?.enabled == true) {
+      await setNotify(pc.id, false); // the same news would arrive twice
+      messages.add('push_twice');
+    }
   }
 
   // ---- lists ----

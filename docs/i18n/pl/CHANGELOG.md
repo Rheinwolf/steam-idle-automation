@@ -16,6 +16,83 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
 - **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
 
+## [4.3.6] – 2026-12-23
+
+### Nowość – Ekwipunek ma własną stronę
+- **Wszystko na jednej liście:** nowa strona *Ekwipunek* w głównym oknie pokazuje razem wszystkie twoje ekwipunki Steam: karty, tła, emotikony, pakiety kart i przedmioty z gier. Z wartością po opłatach Steam, jako lista albo zsumowane według gier, z filtrami gry, rodzaju, stanu i ceny.
+- **Wyprzedaj wszystko:** *Sprzedaj wszystko, co widać* wystawia to, co zostawi filtr. Najpierw widzisz każdy przedmiot, liczbę sztuk i kwotę po opłatach; bez twojej zgody nic się nie sprzeda. Zależnie od konta Steam chce potem potwierdzenia każdej oferty w aplikacji na telefon. Program o tym mówi, ale nie może zrobić tego za ciebie.
+- **Ulubione zostają:** *Chroń / zdejmij ochronę* chroni przedmiot przed sprzedażą, zamianą w klejnoty i otwarciem. *Nigdy nie sprzedawaj przedmiotów z tej gry* pomija całą grę. Rzeczy droższe niż ustawiony przez ciebie próg (domyślnie 2) są wystawiane tylko pojedynczo.
+- **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
+## [4.3.5] – 2026-12-23
+
+### Nowość – Stan idle na Steam Decku
+- **Prosto w trybie gry:** wtyczka do Decky Loader pokazuje w menu szybkiego dostępu (przycisk …), co robi komputer: czas gry, osiągnięcia, darmowe pakiety, pozostały czas i działające gry. Może je uruchamiać i zatrzymywać, i daje znać, gdy coś jest gotowe.
+- **Szyfrowanie jak w aplikacji na telefon:** to samo sprawdzanie certyfikatu komputera i te same kody jednorazowe. Raz porównujesz odcisk i wpisujesz 8-znakowy kod.
+- **Po swojemu:** co widać, jakie powiadomienia przychodzą, jak często sprawdzać i język można ustawić, z zalecanymi wartościami.
+- **Jeszcze nie wypróbowano na prawdziwym Steam Decku:** testowano z prawdziwą częścią programu na komputer i naśladowanym ekranem Steam. Zgłoś, co na twoim Decku wygląda źle.
+
+## [4.3.4] – 2026-12-23
+
+### Dodano – Brakujące karty u bota wymiany
+- **Brakujące karty u bota wymiany:** lista odznak pokazuje, które brakujące karty ma na stanie bot SteamCardExchange. Po otwarciu zestawu przy każdej brakującej karcie widać stan i cenę w kredytach. To tylko podgląd z odnośnikiem, program nigdy nie wysyła oferty wymiany.
+- **Bez obciążania strony:** jedno zapytanie obejmuje wszystkie gry i jest ważne 6 godzin. Wykonuje się tylko na twoje życzenie, bez logowania i bez danych konta. Filtr, limity i automatyczne sprawdzanie można ustawić (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nowość – Czas ukończenia, Steam Deck i ProtonDB jako filtry
+- **W wyszukiwarce sklepu:** dwie nowe kolumny, czas ukończenia i *ProtonDB* (jak dobrze gra działa pod Linuksem i na Steam Decku). Obie można sortować, filtrować w formularzu i wpisywać w wierszu wyszukiwania, na przykład `deck:verified beat<=10` albo `proton:gold`. Przycisk *Wczytaj czasy ukończenia i ProtonDB* pyta o gry z bieżącego wyszukiwania.
+- **W regułach kolekcji:** czas ukończenia, rozegrana jego część, dni od ostatniej gry i ProtonDB to nowe warunki, więc „zweryfikowane na Steam Decku i poniżej 10 godzin” to jedna reguła. Nowe szablony to między innymi *Opanowane* (100 % osiągnięć i więcej godzin, niż trwa ukończenie) oraz *Porzucone* (zaczęte, nieukończone i nieruszane od miesięcy).
+- **Z szacunkiem dla innych stron:** ProtonDB jest pytane o jedną grę naraz i tylko o gry spełniające wszystkie pozostałe warunki. Odpowiedzi są zapisywane. Dopóki brakuje oceny, zapis kolekcji jest zablokowany, żeby żadna gra nie wypadła przez pomyłkę. Czasy ukończenia pochodzą z IGDB z twoim własnym darmowym kluczem albo z czasów wpisanych ręcznie.
+
+## [4.3.2] – 2026-12-23
+
+### Nowość – Więcej dla kart i rynku
+- **Najwyższe zlecenie kupna:** ekwipunek pokazuje, ile ktoś zapłaciłby za przedmiot od razu. *Sprzedaj zleceniom kupna* sprzedaje natychmiast po tej cenie, ale tylko od ustawionej przez ciebie części najtańszej oferty (domyślnie 70 %).
+- **Nowe ceny twoich ofert:** program wylicza nowe ceny według twojej reguły i pokazuje starą i nową obok siebie. Zmienia się tylko to, co potwierdzisz. Ustawiasz, o ile cena może spaść oraz od jakiego wieku i jakiej różnicy jest zmieniana.
+- **Zestawy kart:** nowa karta pokazuje, dla których gier możesz tworzyć zestawy, ile klejnotów kosztują i czy to się opłaca. Tworzysz i otwierasz je od razu tam, po podglądzie i twoim „tak”. Ponieważ żadnej z tych czynności nie da się cofnąć, są wyłączone, dopóki na nie nie pozwolisz.
+- **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
+
+### Naprawiono – Ekwipunek, karty i rynek znów rozpoznają twoje logowanie
+- **„Nie zalogowano”, choć jesteś zalogowany:** Steam wydaje osobne logowanie dla stron społeczności. Program pobiera je teraz sam przez swoje okno logowania; wcześniej wysyłał logowanie sklepu, które Steam tam odrzuca. Zdobywanie kart i liczenie przedmiotów z wyprzedaży w pomocniku wydarzeń miały tę samą przyczynę. Jeśli program nie ma jeszcze zapisanego okna logowania, zaloguj się jeszcze raz.
+
+## [4.3.1] – 2026-12-23
+
+### Nowość – Powiadomienia push na telefon
+- **Dociera także przy zamkniętej aplikacji:** gra osiągnęła cel, wszystko gotowe, coś się zatrzymało, dodano nowe darmowe pakiety. Wiadomość dociera teraz także poza domem, bez uruchomionej aplikacji w telefonie.
+- **Jak to działa:** Apple nie pozwala na push w aplikacjach zainstalowanych przez Sideloadly, dlatego wiadomości odbiera darmowa aplikacja *ntfy* (iPhone i Android). Włącz, wpisz raz prywatny kanał w ntfy, wyślij test.
+- **Alarm, gdy komputer zamilknie:** jeśli komputer się zawiesi albo straci prąd lub internet, telefon odezwie się po 30 minutach (można zmienić). Alarm czeka na serwerze, a komputer odsuwa go, dopóki działa.
+- **Także z telefonu:** aplikacje mobilne mają nową sekcję, która włącza push, pokazuje i kopiuje kanał oraz wysyła test.
+- **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
+
+## [4.3.0] – 2026-12-23
+
+### Naprawiono – Ikona obok zegara
+- **Ikona obok zegara:** jest teraz widoczna, dopóki program działa. Dotąd pojawiała się tylko przy ukrytym oknie albo gdy X lub przycisk Minimalizuj miał je tam chować. Można to wyłączyć w ustawieniach (`tray_always`).
+- **Wraca sama:** gdy pasek zadań po zalogowaniu nie jest jeszcze gotowy albo uruchamia się ponownie, program sam przywraca ikonę. Jeśli Windows chowa ją za strzałką ^, nowy przycisk otwiera właściwą stronę Windows, bo tylko ty możesz to zmienić.
+
+## [4.2.9] – 2026-12-23
+
+### Naprawiono – Okno wraca takie, jakie było
+- **Po aktualizacji przy zminimalizowanym oknie:** jeśli okno było zminimalizowane podczas instalowania aktualizacji, wracało małe zamiast zmaksymalizowane. Program pamięta teraz, jak okno wyglądało przed zminimalizowaniem.
+
+## [4.2.8] – 2026-12-23
+
+### Nowość – Aktualizacje same się zgłaszają (push)
+- **Powiadomienie zamiast pytania:** nowy wybór w *Ustawienia → Aktualizacje → W trakcie działania*: „Gdy tylko pojawi się wersja (push)”. Program utrzymuje otwarte połączenie z bezpłatną usługą ntfy.sh i dowiaduje się, gdy wersja jest gotowa. Nadal sam sprawdza, pobiera i weryfikuje wszystko na GitHubie, a raz dziennie zagląda tam na wypadek zgubionej wiadomości. Wyłączone, dopóki tego nie wybierzesz, bo ntfy.sh widzi twój adres IP.
+- **Co 5 minut znaczy co 5 minut:** stała godzina z dniem, godziną i minutą zniknęła. Jeśli była wybrana, działa teraz odstęp ustawiony obok.
+- **Tylko to, co ma znaczenie:** klasyczne okno ukrywa opcje aktualizacji, które przy twoim wyborze nic nie dają.
+
+## [4.2.7] – 2026-12-23
+
+### Nowość – Nowe darmowe pakiety na żywo ze Steam
+- **Minuty zamiast następnego wyszukiwania:** Steam prowadzi publiczną listę wszystkiego, co zmienia się w sklepie. Program czyta ją teraz co pięć minut, a nowy darmowy pakiet trafia na początek kolejki w Free Packages, przed tysiące już czekających. Dotąd pojawiał się dopiero po ponownym przeszukaniu całej listy.
+- **Bez logowania:** lista jest czytana anonimowo, bez Twojego konta, nazwy i hasła. Tylko odbieranie wymaga logowania do Steam, tak jak dotąd.
+- **Darmowe, ale jeszcze przed premierą:** takie pakiety są zapamiętywane i dodawane, gdy tylko się ukażą. To, co wydarzyło się przy zamkniętym programie, jest nadrabiane przy następnym uruchomieniu.
+- **Katalog Steam też pozostaje świeży:** ta sama lista wymienia każdą grę, DLC i demo, które właśnie się zmieniły. Gdy katalog Steam jest włączony, program sprawdza je w sklepie i zapisuje odpowiedzi prosto do pamięci podręcznej: cenę, zniżkę, datę premiery, recenzje, nowe tytuły. Zwykła aktualizacja katalogu działa dalej dla tego, czego lista Steam już nie obejmuje.
+- **Ty decydujesz:** dziewięć opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nowość – Jedno miejsce dla wszystkich folderów

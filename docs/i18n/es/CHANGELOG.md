@@ -16,6 +16,83 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Casi sin falsas alarmas:** Steam suele informar tarde. Por eso solo cuenta el tiempo real de ejecución, hacen falta varias comprobaciones seguidas, una pausa, un PC en suspensión o la falta de respuesta de Steam reinician la espera, y la aplicación aprende cuánto suele tardar Steam.
 - **Tú decides:** todos los límites están en los ajustes, en «Alarma». Si quieres, la aplicación reinicia una vez un juego que no suma. Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
 
+## [4.3.6] – 2026-12-23
+
+### Nuevo – El inventario tiene su propia página
+- **Todo en una lista:** la nueva página *Inventario* de la ventana principal reúne todos tus inventarios de Steam: cromos, fondos, emoticonos, sobres de cromos y los objetos de tus juegos. Con el valor tras las comisiones de Steam, como lista o sumado por juego, y con filtros por juego, tipo, estado y precio.
+- **Vaciarlo todo:** *Vender todo lo mostrado* ofrece lo que deje tu filtro. Antes ves cada objeto, el número de piezas y lo que recibes tras las comisiones; sin tu sí no se vende nada. Según la cuenta, Steam pide después confirmar cada oferta en su aplicación móvil. El programa te avisa, pero no puede hacerlo por ti.
+- **Tus favoritos se quedan:** *Proteger / desproteger* evita que un objeto se venda, se convierta en gemas o se abra. *No vender nunca objetos de este juego* excluye un juego entero. Lo que supere el precio que fijes (2 por defecto) solo se ofrece de uno en uno.
+- **Reglas propias:** precio mínimo, copias que se quedan, tipos, límites diarios, pausas, columnas y doble clic se ajustan en la misma página. La ventana del mercado conserva sus propias reglas, más prudentes. La lista se puede guardar como archivo CSV.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
+
+## [4.3.5] – 2026-12-23
+
+### Nuevo – Estado del idle en la Steam Deck
+- **Directamente en el modo Juego:** un plugin para Decky Loader muestra en el menú de acceso rápido (botón …) lo que hace el PC: tiempo de juego, logros, paquetes gratis, tiempo restante y juegos en marcha. Puede iniciarlos y detenerlos, y avisa cuando algo termina.
+- **Cifrado como la app móvil:** la misma comprobación del certificado del PC y los mismos códigos de un solo uso. Comparas la huella una vez y escribes el código de 8 caracteres.
+- **A tu manera:** lo que se muestra, los avisos, la frecuencia y el idioma se pueden ajustar, con valores recomendados.
+- **Aún sin probar en una Steam Deck real:** se probó con la parte real del programa del PC y una pantalla de Steam imitada. Avísanos de lo que no se vea bien en tu Deck.
+
+## [4.3.4] – 2026-12-23
+
+### Añadido – Cromos que faltan en el bot de intercambio
+- **Cromos que faltan en el bot de intercambio:** la lista de insignias muestra qué cromos que faltan tiene el bot de SteamCardExchange. Al abrir un conjunto, cada cromo que falta muestra sus existencias y su precio en créditos. Solo se muestra y se enlaza, el programa nunca envía una oferta de intercambio.
+- **Sin cargar la página:** una sola consulta sirve para todos los juegos y vale 6 horas. Solo se hace cuando la pides, sin inicio de sesión ni datos de la cuenta. El filtro, los límites y la consulta automática se pueden ajustar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nuevo – Duración, Steam Deck y ProtonDB como filtros
+- **En la búsqueda de la tienda:** dos columnas nuevas, la duración para terminar un juego y *ProtonDB* (lo bien que funciona un juego en Linux y Steam Deck). Ambas se pueden ordenar, filtrar en el formulario y escribir en la línea de búsqueda, por ejemplo `deck:verified beat<=10` o `proton:gold`. El botón *Cargar tiempos y ProtonDB* consulta los juegos de la búsqueda actual.
+- **En las reglas de colecciones:** la duración, la parte ya jugada, los días desde la última partida y ProtonDB son condiciones nuevas, así que «verificado en Steam Deck y menos de 10 horas» es una sola regla. Entre las plantillas nuevas están *Dominados* (100 % de logros y más tiempo jugado del que hace falta para terminarlo) y *Abandonados* (empezado, sin terminar y sin tocar durante meses).
+- **Con cuidado con otras páginas:** a ProtonDB se le pregunta juego por juego y solo por los que cumplen todas las demás condiciones. Las respuestas se guardan. Mientras falte una nota, la escritura de colecciones queda bloqueada para que ningún juego salga por error. Las duraciones vienen de IGDB con tu propia clave gratuita o de los tiempos que hayas escrito.
+
+## [4.3.2] – 2026-12-23
+
+### Nuevo – Más para cromos y mercado
+- **Orden de compra más alta:** el inventario muestra lo que alguien pagaría ahora mismo por un objeto. *Vender a órdenes de compra* vende al momento a ese precio, pero solo a partir de una parte de la oferta más barata que tú fijas (70 % de serie).
+- **Precios nuevos para tus ofertas:** el programa calcula precios nuevos según tu regla y muestra el antiguo y el nuevo lado a lado. Solo cambia lo que confirmas. Tú fijas cuánto puede bajar un precio y desde qué antigüedad y qué diferencia se toca.
+- **Sobres de cromos:** una pestaña nueva muestra para qué juegos puedes crear sobres, cuántas gemas cuestan y si compensa. Se crean y se abren allí mismo, tras una vista previa y tu sí. Como nada de eso se puede deshacer, está desactivado hasta que lo permitas.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
+
+### Corregido – Inventario, cromos y mercado vuelven a reconocer tu sesión
+- **«Sin sesión» aunque la tengas:** Steam da una sesión propia para sus páginas de la comunidad. El programa la obtiene ahora por sí mismo con su ventana de inicio de sesión; antes enviaba la de la tienda, que Steam rechaza allí. Conseguir cromos y el recuento de objetos de las rebajas en el ayudante de eventos tenían la misma causa. Si el programa aún no tiene guardada una ventana de inicio de sesión, inicia sesión una vez más.
+
+## [4.3.1] – 2026-12-23
+
+### Nuevo – Mensajes push al teléfono
+- **Llega aunque la app del teléfono esté cerrada:** un juego alcanzó su objetivo, todo ha terminado, algo se detuvo, se añadieron paquetes gratuitos nuevos. El mensaje te llega ahora también fuera de casa, sin que la app esté en marcha.
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+
+## [4.3.0] – 2026-12-23
+
+### Corregido – Icono junto al reloj
+- **Icono junto al reloj:** ahora está siempre mientras el programa esté abierto. Hasta ahora solo aparecía con la ventana oculta o si la X o el botón Minimizar debían ocultarla ahí. Se puede desactivar en los ajustes (`tray_always`).
+- **Vuelve solo:** si la barra de tareas aún no está lista al iniciar sesión, o se reinicia, el programa vuelve a poner el icono. Si Windows lo oculta tras la flecha ^, un botón nuevo abre la página correcta de Windows, porque solo tú puedes cambiarlo.
+
+## [4.2.9] – 2026-12-23
+
+### Corregido – La ventana vuelve como estaba
+- **Tras una actualización con la ventana minimizada:** si la ventana estaba minimizada cuando se instalaba una actualización, volvía pequeña en lugar de maximizada. Ahora el programa recuerda cómo estaba antes de minimizarla.
+
+## [4.2.8] – 2026-12-23
+
+### Nuevo – Las actualizaciones avisan (push)
+- **Recibir aviso en vez de preguntar:** nueva opción en *Ajustes → Actualizaciones → Mientras se ejecuta*: «En cuanto salga una versión (push)». El programa mantiene una línea abierta con el servicio gratuito ntfy.sh y recibe el aviso cuando una versión está lista. Sigue mirando, descargando y comprobando todo en GitHub, y mira por sí mismo una vez al día por si se pierde un mensaje. Está apagado hasta que lo elijas, porque ntfy.sh ve tu dirección IP.
+- **Cada 5 minutos significa cada 5 minutos:** la hora fija con día, hora y minuto ha desaparecido. Si la habías elegido, ahora vale el intervalo que está al lado.
+- **Solo lo que cuenta:** la ventana clásica oculta las opciones de actualización que no tienen efecto con tu elección.
+
+## [4.2.7] – 2026-12-23
+
+### Nuevo – Paquetes gratuitos nuevos en directo desde Steam
+- **Minutos en lugar de la próxima búsqueda:** Steam lleva una lista pública de todo lo que cambia en su tienda. El programa la lee ahora cada cinco minutos, y un paquete gratuito nuevo pasa al principio de la cola en Free Packages, antes que los miles que ya esperan. Hasta ahora solo aparecía al volver a buscar en toda la lista.
+- **Sin iniciar sesión:** la lista se lee de forma anónima, sin tu cuenta, tu nombre ni tu contraseña. Solo para obtener los paquetes hace falta tu sesión de Steam, como antes.
+- **Gratis, pero aún no disponible:** esos paquetes se recuerdan y se añaden en cuanto salen. Lo que pasó con el programa cerrado se recupera en el siguiente inicio.
+- **El catálogo de Steam también se mantiene al día:** la misma lista nombra cada juego, DLC y demo que acaba de cambiar. Con el catálogo de Steam activado, el programa los consulta en la tienda y escribe las respuestas directamente en la caché: precio, descuento, fecha de lanzamiento, reseñas, títulos nuevos. La actualización normal del catálogo sigue funcionando para lo que la lista de Steam ya no cubre.
+- **Tú decides:** nueve opciones en el nuevo cuadro *En directo desde Steam* de Free Packages: con qué frecuencia, qué pasa al principio, de qué se avisa, si los hallazgos se obtienen al momento aunque Free Packages no esté en marcha (desactivado por defecto) y cuánto tiempo se recuerda todo.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nuevo – Un solo lugar para todas las carpetas

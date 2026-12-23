@@ -18,9 +18,9 @@
 | `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | `update_mode` = `off`: फिर भी नए वर्ज़न खोजें और सिर्फ़ मुझे बताएँ |
 | `update_mode` | `load` | स्वचालित अपडेट: `off` = बंद, `load` = केवल डाउनलोड करें और अपडेट तैयार होने पर बताएँ (अनुशंसित), `auto` = अपने आप इंस्टॉल करें, चल रहे गेम चलते रहें (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | प्रोग्राम शुरू होने पर अपडेट खोजें / चलते समय अपडेट खोजें: `every` = तय अंतराल पर बार-बार (अनुशंसित), `clock` = तय समय पर (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | प्रोग्राम शुरू होने पर अपडेट खोजें / चलते समय अपडेट खोजें: `every` = तय अंतराल पर बार-बार (अनुशंसित), `push` = नया संस्करण आते ही (पुश) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | कितनी देर में खोजें (1–999) / इकाई: `minutes` = मिनट, `hours` = घंटे, `days` = दिन, `weeks` = हफ़्ते, `months` = महीने (30 दिन) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | दिन: `any` = हर दिन, `mon` = सोमवार, `tue` = मंगलवार, `wed` = बुधवार, `thu` = गुरुवार, `fri` = शुक्रवार, `sat` = शनिवार, `sun` = रविवार / घंटा (0 से 23) / मिनट (0 से 59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | पुश: सुरक्षा के लिए फिर भी इतने समय में खोजें (घंटे) / पुश: संदेश के बाद यादृच्छिक प्रतीक्षा, अधिकतम (सेकंड) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | सही समय: `unused` = जब मैं कुछ देर से यह प्रोग्राम इस्तेमाल नहीं कर रहा हूँ (अनुशंसित), `away` = जब PC पर कोई न हो (न माउस, न कीबोर्ड), `no_games` = जब यहाँ कोई गेम न चल रहा हो, `start` = केवल प्रोग्राम शुरू होने के तुरंत बाद, `now` = डाउनलोड होते ही तुरंत / इतनी देर बिना इस्तेमाल के रुकें (मिनट) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | केवल दिन के तय घंटों में इंस्टॉल करें / से (घंटा, 0 से 23) / तक (घंटा, 0 से 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | इतने पहले बताएँ (सेकंड, 0 = बिल्कुल नहीं) / “बाद में” का मतलब: इतने घंटे बाद फिर / बाद में बताएँ कि क्या इंस्टॉल हुआ (4.2.0) |
@@ -35,6 +35,7 @@
 | `autostart_delay` | 60 | साइन-इन के बाद जारी रखने से पहले प्रतीक्षा के सेकंड (0–900); Steam का भी इंतज़ार करता है |
 | `close_action` | पूछें | विंडो का X क्या करे: `ask` (पूछें), `tray` (घड़ी के पास चलता रहे) या `quit` (बंद करें) |
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
+| `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.3.0) |
 | `remember_window` | चालू | पिछली बार की तरह उसी मॉनिटर, उसी जगह और आकार में, मैक्सिमाइज़/फ़ुलस्क्रीन खोलें |
 | `ui_window` | `qt` | Python (4.0.1): कौन-सी विंडो खुले, `qt` (नई, अनुशंसित) या `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): डिज़ाइन, अपने रंग और घूमती रोशनी (जगह, शैली, रंग, गति, चौड़ाई …) |
@@ -186,6 +187,11 @@
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / बंद / चालू | Steam भाषा संख्याएँ; `any` या `all`, केवल पूरी आवाज़ के साथ, बिना जानकारी वाले टाइटल रखें |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | चालू / 0 | आपके खेलते समय लेना रोकें; गेम बंद होने के बाद अतिरिक्त मिनट |
 | `free_watch_hours` / `free_watch_claim` | 0 / चालू | वॉचर |
+| `free_live` / `free_live_minutes` | चालू / 5 | Steam की बदलाव सूची पढ़ना; दो बार देखने के बीच के मिनट (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | क्या सबसे आगे आए / किसकी सूचना मिले: `all`, `timed` (केवल अंतिम तारीख वाले), `off` |
+| `free_live_claim` | बंद | Free Packages न चल रहा हो तब भी खोजें तुरंत जोड़ना |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | चालू / 6 / 30 | जो पैकेज जारी नहीं हुए उन्हें याद रखना; हर … घंटे में दोबारा देखना; … दिन बाद खोज को भूल जाना |
+| `free_live_catalog` | चालू | बदले हुए गेम Steam कैटलॉग में लिखना (`catalog_cache` ज़रूरी) |
 | `pipeline_loop` | चालू | लगातार लूप: कूलडाउन के बाद अगले पैकेज (बाकी पाइपलाइन चरण 3.4.8 में हटा दिए गए) |
 
 ## टूल
@@ -211,7 +217,41 @@
 | `market_backoff_minutes` | 5 | “बहुत अधिक अनुरोध” के बाद प्रतीक्षा (मिनट) (4.0.4) |
 | `market_price_hours` | 12 | एक मूल्य का उपयोग (घंटे) (4.0.4) |
 | `market_currency` | 3 | वॉलेट अज्ञात होने पर मुद्रा (4.0.4) |
-| `market_destroy_enabled` | off | रत्न और बैज की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_destroy_enabled` | off | रत्न, बैज और बूस्टर पैक की अनुमति दें (वापस नहीं होगा) (4.0.4) |
+| `market_orders_with_prices` | off | “मूल्य लाएँ” सबसे ऊँचा खरीद ऑर्डर भी पूछे (4.3.2) |
+| `market_order_min_percent` | 70 | खरीद ऑर्डर को तभी बेचें जब वह सबसे सस्ते प्रस्ताव के इस हिस्से तक हो (%, 0 = हमेशा) (4.3.2) |
+| `market_order_levels` | 1 | खरीद ऑर्डर के कितने मूल्य स्तर उपयोग हों (4.3.2) |
+| `market_reprice_raise` | on | नए मूल्य अधिक भी हो सकते हैं (4.3.2) |
+| `market_reprice_max_drop` | 50 | मूल्य कभी इससे अधिक न घटाएँ (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | इससे छोटे मूल्य बदलाव छोड़ें (सेंट) (4.3.2) |
+| `market_reprice_min_days` | 0 | केवल कम से कम इतने दिन पुरानी लिस्टिंग (4.3.2) |
+| `market_booster_keep` | 0 | हर गेम के बूस्टर पैक जो बंद रहें (4.3.2) |
+| `market_booster_gems_keep` | 0 | बचाकर रखे जाने वाले रत्न (4.3.2) |
+| `market_booster_untradable` | off | वे रत्न भी उपयोग करें जिनसे गैर-व्यापार योग्य पैक बनता है (4.3.2) |
+| `market_booster_max` | 10 | एक बार में अधिकतम बूस्टर पैक (0 = कोई सीमा नहीं) (4.3.2) |
+| `market_trade_bot` | on | ट्रेड बॉट पर मौजूद कम पड़ रहे कार्ड दिखाएँ (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | बैज सूची दिखाती है: `all` सभी बैज, `some` केवल जिनके कार्ड बॉट के पास हैं, `complete` केवल जब बॉट के पास सभी कम पड़ रहे कार्ड हों (4.3.4) |
+| `market_trade_max_missing` | 0 | इस फ़िल्टर के साथ: अधिकतम कम कार्ड (0 = कोई भी) (4.3.4) |
+| `market_trade_max_credits` | 0 | इस फ़िल्टर के साथ: प्रति कार्ड अधिकतम क्रेडिट (0 = कोई भी) (4.3.4) |
+| `market_trade_auto` | off | हर बार बैज लोड होने पर बॉट से भी पूछें (4.3.4) |
+| `market_trade_details` | on | “छूटे हुए कार्ड” बॉट का गेम पेज भी पढ़ता है (4.3.4) |
+| `market_trade_hours` | 6 | बॉट के स्टॉक का उपयोग (घंटे) (4.3.4) |
+| `inventory_filter` | {} | फ़िल्टर (4.3.6) |
+| `inventory_protect` | [] | सुरक्षित करें / सुरक्षा हटाएँ (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “सब बेचें” में शामिल (4.3.6) |
+| `inventory_keep_copies` | 0 | हर आइटम की रखी जाने वाली प्रतियाँ (4.3.6) |
+| `inventory_keep_foil` | off | फ़ॉइल कार्ड कभी न बेचें (4.3.6) |
+| `inventory_min_price` | 0.03 | ख़रीदार का न्यूनतम मूल्य (4.3.6) |
+| `inventory_review_above` | 2.0 | इस मूल्य से ऊपर केवल एक-एक (0 = बंद) (4.3.6) |
+| `inventory_daily_items` | 0 | प्रतिदिन अधिकतम नग (0 = कोई सीमा नहीं) (4.3.6) |
+| `inventory_daily_value` | 0.0 | प्रतिदिन अधिकतम राशि (0 = कोई सीमा नहीं) (4.3.6) |
+| `inventory_fresh_hours` | 6 | बेचने से पहले इससे पुराने मूल्य फिर पूछें (घंटे) (4.3.6) |
+| `inventory_autoload` | on | यह पेज खुलने पर इन्वेंटरी लोड करें (4.3.6) |
+| `inventory_autoprice` | off | लोड होते ही मूल्य लाएँ (4.3.6) |
+| `inventory_skip_games` | "" | इन गेम की इन्वेंटरी लोड न करें (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | दो इन्वेंटरी के बीच विराम (सेकंड) (4.3.6) |
+| `inventory_double` | market | डबल-क्लिक (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | कॉलम (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -221,6 +261,9 @@
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
 | `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |
+| `store_search_facts_limit` | 200 | स्टोर खोज में “पूरा करने का समय और ProtonDB लोड करें” के एक क्लिक पर पूछे जाने वाले गेम (4.3.3) |
+| `proton_cache_days` | 30 | किसी गेम के लिए ProtonDB से दोबारा पूछने तक के दिन (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB से दो सवालों के बीच का विराम, मिलीसेकंड में (4.3.3) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट
@@ -230,6 +273,18 @@
 | `remote_port` | 8765 | पोर्ट |
 | `remote_tls` | चालू | एन्क्रिप्शन |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | सर्टिफ़िकेट नवीनीकरण |
+| `push_enabled` (4.3.1) | बंद | फ़ोन पर संदेश भेजें |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `notice` = Steam इवेंट (सेल, स्टिकर, तारीखें), `offline` = अलार्म: PC तक पहुँच नहीं, `started` = कुछ शुरू हुआ |
+| `push_topic` | – | निजी चैनल (पासवर्ड की तरह गुप्त रखें) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy सर्वर / एक्सेस टोकन (वैकल्पिक) |
+| `push_offline_minutes` / `push_offline_running` | 30 / चालू | ऑफ़लाइन अलार्म इतनी देर बाद (मिनट) / ऑफ़लाइन अलार्म केवल कुछ चलते समय |
+| `push_names` / `push_pc_name` | चालू / बंद | गेम के नाम बताएँ / इस PC का नाम बताएँ |
+| `push_collect_minutes` | 5 | पूरे हुए गेम इकट्ठा करें (मिनट, 0 = तुरंत) |
+| `push_priority` | 3 | महत्व (1 = बिना आवाज़, 5 = अत्यावश्यक) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | बंद / 22 / 8 | शांत समय: बिना आवाज़ आते हैं / शांति शुरू (बजे) / शांति समाप्त (बजे) |
+| `push_alarm_loud` | बंद | ऑफ़लाइन अलार्म तब भी बज सकता है |
+| `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
+| `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 
 ## AI असिस्टेंट (MCP)
 | कुंजी | डिफ़ॉल्ट | अर्थ |

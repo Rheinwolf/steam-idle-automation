@@ -16,6 +16,83 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
 - **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
 
+## [4.3.6] – 2026-12-23
+
+### Nieuw – De inventaris heeft een eigen pagina
+- **Alles in één lijst:** de nieuwe pagina *Inventaris* in het hoofdvenster toont al je Steam-inventarissen samen: kaarten, achtergronden, emoticons, boosterpacks en de items van je games. Met de waarde na Steams kosten, als lijst of opgeteld per game, en met filters voor game, soort, status en prijs.
+- **Alles eruit:** *Alles wat getoond wordt verkopen* biedt aan wat je filter overlaat. Eerst zie je elk item, het aantal stuks en wat je na de kosten krijgt; zonder jouw ja wordt er niets verkocht. Afhankelijk van het account wil Steam daarna elke aanbieding bevestigd zien in de telefoon-app. Het programma zegt het je, maar kan het niet voor je doen.
+- **Favorieten blijven:** *Beschermen / vrijgeven* voorkomt dat een item wordt verkocht, in edelstenen veranderd of geopend. *Items van deze game nooit verkopen* slaat een hele game over. Wat duurder is dan een prijs die jij instelt (standaard 2), wordt alleen per stuk aangeboden.
+- **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+
+## [4.3.5] – 2026-12-23
+
+### Nieuw – Idle-status op de Steam Deck
+- **Direct in de Spelmodus:** een plugin voor Decky Loader toont in het snelmenu (knop …) wat je pc doet: speeltijd, prestaties, gratis pakketten, resterende tijd en de spellen die nu lopen. Hij kan ze starten en stoppen en meldt het als iets klaar is.
+- **Versleuteld zoals de telefoon-app:** dezelfde controle van het certificaat van de pc en dezelfde eenmalige codes. Je vergelijkt één keer de vingerafdruk en typt de code van 8 tekens.
+- **Zoals jij wilt:** wat er te zien is, welke meldingen komen, hoe vaak er gekeken wordt en de taal zijn instelbaar, met aanbevolen waarden.
+- **Nog niet op een echte Steam Deck geprobeerd:** getest met het echte deel van het pc-programma en een nagebootst Steam-scherm. Meld wat er op jouw Deck niet klopt.
+
+## [4.3.4] – 2026-12-23
+
+### Toegevoegd – Ontbrekende kaarten bij de ruilbot
+- **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod.
+- **Licht voor de site:** één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nieuw – Uitspeeltijd, Steam Deck en ProtonDB als filter
+- **In de winkelzoekfunctie:** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
+- **In de collectieregels:** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt).
+- **Rekening houden met andere sites:** ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
+
+## [4.3.2] – 2026-12-23
+
+### Nieuw – Meer voor kaarten en markt
+- **Hoogste kooporder:** de inventaris toont wat iemand nu meteen voor een voorwerp zou betalen. *Aan kooporders verkopen* verkoopt direct voor die prijs, maar alleen vanaf een deel van het goedkoopste aanbod dat jij instelt (standaard 70 %).
+- **Nieuwe prijzen voor je eigen aanbiedingen:** het programma berekent nieuwe prijzen volgens jouw prijsregel en toont oud en nieuw naast elkaar. Alleen wat je bevestigt wordt gewijzigd. Je stelt in hoever een prijs mag dalen en vanaf welke leeftijd en welk verschil hij wordt aangepast.
+- **Boosterpakketten:** een nieuw tabblad toont voor welke spellen je pakketten kunt maken, hoeveel edelstenen ze kosten en of het loont. Maken en openen kan daar meteen, na een voorbeeld en jouw ja. Omdat geen van beide ongedaan te maken is, staat het uit tot je het toestaat.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+
+### Opgelost – Inventaris, kaarten en markt herkennen je aanmelding weer
+- **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
+
+## [4.3.1] – 2026-12-23
+
+### Nieuw – Pushberichten naar de telefoon
+- **Komt ook aan als de telefoon-app dicht is:** een spel heeft zijn doel bereikt, alles is klaar, iets is gestopt, er zijn nieuwe gratis pakketten. Het bericht bereikt je nu ook onderweg, zonder dat de telefoon-app draait.
+- **Zo werkt het:** Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen.
+- **Alarm als de pc stilvalt:** loopt de pc vast of valt de stroom of het internet uit, dan gaat de telefoon na 30 minuten af (instelbaar). Het alarm ligt klaar op de server en de pc schuift het steeds vooruit zolang hij leeft.
+- **Ook vanaf de telefoon:** de telefoon-apps hebben een nieuw onderdeel dat push inschakelt, het kanaal toont en kopieert en een test stuurt.
+- **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
+
+## [4.3.0] – 2026-12-23
+
+### Opgelost – Pictogram naast de klok
+- **Pictogram naast de klok:** het staat er nu zolang het programma draait. Tot nu toe verscheen het alleen als het venster verborgen was of als de X of de minimaliseerknop het daar moest verbergen. Uit te zetten in de instellingen (`tray_always`).
+- **Komt vanzelf terug:** is de taakbalk na het aanmelden nog niet klaar of start die opnieuw, dan zet het programma het pictogram terug. Verbergt Windows het achter het pijltje ^, dan opent een nieuwe knop de juiste Windows-pagina, want alleen jij mag dat wijzigen.
+
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster komt terug zoals het was
+- **Na een update terwijl het geminimaliseerd was:** was het venster geminimaliseerd toen een update werd geïnstalleerd, dan kwam het klein terug in plaats van gemaximaliseerd. Het programma onthoudt nu hoe het venster eruitzag voordat het werd geminimaliseerd.
+
+## [4.2.8] – 2026-12-23
+
+### Nieuw – Updates melden zich (push)
+- **Bericht krijgen in plaats van vragen:** nieuwe keuze onder *Instellingen → Updates → Tijdens het draaien*: “Zodra er een versie uitkomt (push)”. Het programma houdt een lijn open met de gratis dienst ntfy.sh en krijgt bericht zodra een versie klaar is. Kijken, downloaden en controleren gebeurt nog steeds bij GitHub, en één keer per dag kijkt het zelf, voor het geval een bericht verloren ging. Uit totdat je het kiest, want ntfy.sh ziet je IP-adres.
+- **Elke 5 minuten betekent elke 5 minuten:** het vaste tijdstip met dag, uur en minuut is weg. Had je dat gekozen, dan geldt nu de tussentijd die ernaast staat.
+- **Alleen wat telt:** het klassieke venster verbergt update-opties die bij jouw keuze niets doen.
+
+## [4.2.7] – 2026-12-23
+
+### Nieuw – Nieuwe gratis pakketten live van Steam
+- **Minuten in plaats van de volgende zoekronde:** Steam houdt een openbare lijst bij van alles wat in de winkel verandert. Het programma leest die nu elke vijf minuten, en een nieuw gratis pakket komt vooraan in de rij van Free Packages, vóór de duizenden die al wachten. Tot nu toe dook het pas op als de hele lijst opnieuw werd doorzocht.
+- **Zonder aanmelden:** de lijst wordt anoniem gelezen, zonder je account, naam of wachtwoord. Alleen voor het ophalen is zoals altijd je Steam-login nodig.
+- **Gratis, maar nog niet uit:** zulke pakketten worden onthouden en toegevoegd zodra ze verschijnen. Wat gebeurde terwijl het programma dicht was, wordt bij de volgende start ingehaald.
+- **Ook de Steam-catalogus blijft vers:** dezelfde lijst noemt elke game, DLC en demo die net is gewijzigd. Staat de Steam-catalogus aan, dan zoekt het programma ze op in de winkel en schrijft het de antwoorden meteen in de cache: prijs, korting, verschijningsdatum, recensies, nieuwe titels. De gewone catalogusupdate blijft lopen voor alles wat Steams lijst niet meer dekt.
+- **Jij beslist:** negen opties in het nieuwe vak *Live van Steam* in Free Packages: hoe vaak, wat vooraan komt, wat wordt gemeld, of vondsten meteen worden opgehaald, ook als Free Packages niet loopt (standaard uit), en hoe lang alles wordt onthouden.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nieuw – Eén plek voor alle mappen

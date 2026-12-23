@@ -4,6 +4,12 @@
 
 फ़ोन ऐप का वर्शन नंबर PC प्रोग्राम जैसा ही है और हर रिलीज़ के लिए दोबारा बनाया जाता है। जो वर्शन यहाँ नहीं है, उसमें ऐप में कोई बदलाव नहीं है।
 
+## [4.3.1] – 2026-12-23
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **टेस्ट:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.8.5] – 2026-12-21
 
 ### जोड़ा गया – Liquid Glass के साथ नेटिव iPhone ऐप

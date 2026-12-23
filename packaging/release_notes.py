@@ -55,6 +55,10 @@ DOWNLOADS = (
         ("📲 App", [("iPhone app (.ipa)", "iOS-unsigned.ipa")],
          "remote control for the PC programs: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
          "install it with Sideloadly")]),
+    ("🎮&nbsp;<b>Steam&nbsp;Deck</b>", [
+        ("🧩 Plugin", [("Steam Deck plugin (.zip)", "Steam-Deck.zip")],
+         "shows in Game Mode what the PC program is doing; needs Decky Loader: do not unzip it, choose it in Decky "
+         "under <i>Developer → Install plugin from ZIP file</i>")]),
     ("🤖&nbsp;<b>Claude</b>", [
         ("🧩 Extension", [("Claude extension (.mcpb)", "Claude-Extension.mcpb")],
          "connects the Claude app with the programs: open the file, click <i>Install</i>, then press "

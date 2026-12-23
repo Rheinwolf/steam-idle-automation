@@ -18,9 +18,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
 | `check_updates` | açık | `update_mode` = `off`: Yine de yeni sürümleri ara ve yalnızca haber ver |
 | `update_mode` | `load` | Otomatik güncellemeler: `off` = Kapalı, `load` = Yalnızca indir ve güncelleme hazır olunca haber ver (önerilir), `auto` = Kendiliğinden kur, çalışan oyunlar devam etsin (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Program başlarken güncelleme ara / Çalışırken güncelleme ara: `every` = Belirli aralıklarla (önerilir), `clock` = Belirli bir saatte (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Program başlarken güncelleme ara / Çalışırken güncelleme ara: `every` = Belirli aralıklarla (önerilir), `push` = Yeni sürüm çıkar çıkmaz (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Arama aralığı (1–999) / Birim: `minutes` = dakika, `hours` = saat, `days` = gün, `weeks` = hafta, `months` = ay (30 gün) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Gün: `any` = Her gün, `mon` = Pazartesi, `tue` = Salı, `wed` = Çarşamba, `thu` = Perşembe, `fri` = Cuma, `sat` = Cumartesi, `sun` = Pazar / Saat (0-23) / Dakika (0-59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: güvenlik için yine de arama aralığı (saat) / Push: mesajdan sonra rastgele bekleme, en fazla (saniye) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Uygun an: `unused` = Bu programı bir süre kullanmadığımda (önerilir), `away` = Bilgisayar başında kimse yokken (fare ve klavye boşta), `no_games` = Burada hiçbir oyun çalışmıyorken, `start` = Yalnızca program başladıktan hemen sonra, `now` = İndirilir indirilmez / Kullanılmadan bu kadar bekle (dakika) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Yalnızca günün belirli saatlerinde kur / Başlangıç (saat, 0-23) / Bitiş (saat, 0-23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Bu kadar önce haber ver (saniye, 0 = hiç) / “Sonra” şu demek: şu kadar sonra yeniden (saat) / Sonrasında neyin kurulduğunu söyle (4.2.0) |
@@ -35,6 +35,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
+| `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
 | `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
@@ -186,6 +187,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / kapalı / açık | Steam dil numaraları; `any` veya `all`, yalnızca tam seslendirmeli, bilgisi olmayanları tut |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | açık / 0 | siz oynarken almayı duraklat; oyun kapandıktan sonraki ek dakikalar |
 | `free_watch_hours` / `free_watch_claim` | 0 / açık | gözcü |
+| `free_live` / `free_live_minutes` | açık / 5 | Steam'in değişiklik listesini okuma; iki bakış arasındaki dakika (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | neyin başa geçeceği / neyin bildirileceği: `all`, `timed` (yalnızca bitiş tarihi olanlar), `off` |
+| `free_live_claim` | kapalı | Free Packages çalışmıyorken bile bulguları hemen ekleme |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | açık / 6 / 30 | henüz çıkmamış paketleri hatırlama; onlara her … saatte bir yeniden bakma; bir bulguyu … gün sonra unutma |
+| `free_live_catalog` | açık | değişen oyunları Steam kataloğuna yaz (`catalog_cache` gerekir) |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 
 ## Araçlar
@@ -211,7 +217,41 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `market_backoff_minutes` | 5 | “Çok fazla istek” sonrası bekleme (dakika) (4.0.4) |
 | `market_price_hours` | 12 | Bir fiyatı kullanma süresi (saat) (4.0.4) |
 | `market_currency` | 3 | Cüzdan bilinmiyorken para birimi (4.0.4) |
-| `market_destroy_enabled` | off | Mücevher ve rozetlere izin ver (geri alınamaz) (4.0.4) |
+| `market_destroy_enabled` | off | Mücevher, rozet ve destelere izin ver (geri alınamaz) (4.0.4) |
+| `market_orders_with_prices` | off | “Fiyatları al” en yüksek alım emrini de sorar (4.3.2) |
+| `market_order_min_percent` | 70 | Alım emrine yalnızca en ucuz teklifin bu oranından itibaren sat (%, 0 = her zaman) (4.3.2) |
+| `market_order_levels` | 1 | Alım emirlerinin kaç fiyat basamağı kullanılsın (4.3.2) |
+| `market_reprice_raise` | on | Yeni fiyatlar daha yüksek de olabilir (4.3.2) |
+| `market_reprice_max_drop` | 50 | Bir fiyatı asla şundan fazla düşürme (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Daha küçük fiyat değişikliklerini atla (kuruş) (4.3.2) |
+| `market_reprice_min_days` | 0 | Yalnızca en az bu kadar günlük ilanlar (4.3.2) |
+| `market_booster_keep` | 0 | Her oyundan kapalı kalacak desteler (4.3.2) |
+| `market_booster_gems_keep` | 0 | Saklanacak mücevher (4.3.2) |
+| `market_booster_untradable` | off | Takas edilemeyen deste veren mücevherleri de kullan (4.3.2) |
+| `market_booster_max` | 10 | Tek seferde en fazla deste (0 = sınırsız) (4.3.2) |
+| `market_trade_bot` | on | Takas botundaki eksik kartları göster (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | Rozet listesi şunları gösterir: `all` tüm rozetler, `some` yalnızca takas botunda kartı olanlar, `complete` yalnızca bot tüm eksik kartlara sahipse (4.3.4) |
+| `market_trade_max_missing` | 0 | Bu filtreyle: en fazla eksik kart (0 = fark etmez) (4.3.4) |
+| `market_trade_max_credits` | 0 | Bu filtreyle: kart başına en fazla kredi (0 = fark etmez) (4.3.4) |
+| `market_trade_auto` | off | Rozetler her yüklendiğinde takas botuna sor (4.3.4) |
+| `market_trade_details` | on | “Eksik kartlar” botun oyun sayfasını da okur (4.3.4) |
+| `market_trade_hours` | 6 | Botun stokunu kullanma süresi (saat) (4.3.4) |
+| `inventory_filter` | {} | Filtre (4.3.6) |
+| `inventory_protect` | [] | Koru / korumayı kaldır (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | “Her şeyi sat” şunları içerir (4.3.6) |
+| `inventory_keep_copies` | 0 | Her eşyadan kalacak kopya (4.3.6) |
+| `inventory_keep_foil` | off | Parlak kartları asla satma (4.3.6) |
+| `inventory_min_price` | 0.03 | Alıcının ödeyeceği en düşük fiyat (4.3.6) |
+| `inventory_review_above` | 2.0 | Bu fiyatın üstünde yalnızca tek tek (0 = kapalı) (4.3.6) |
+| `inventory_daily_items` | 0 | Günde en fazla adet (0 = sınırsız) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Günde en fazla tutar (0 = sınırsız) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Satıştan önce şundan eski fiyatları yeniden sor (saat) (4.3.6) |
+| `inventory_autoload` | on | Bu sayfa açılınca envanteri yükle (4.3.6) |
+| `inventory_autoprice` | off | Yüklemeden hemen sonra fiyatları al (4.3.6) |
+| `inventory_skip_games` | "" | Bu oyunların envanterlerini yükleme (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | İki envanter arasındaki bekleme (saniye) (4.3.6) |
+| `inventory_double` | market | Çift tıklama (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Sütunlar (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -221,6 +261,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
 | `collections_auto_rules` | [] | koleksiyonlar için kendi otomatik kuralların (3.9.6) |
 | `collections_min_size` | 2 | yerleşik kuralların en küçük koleksiyonu (3.9.6) |
+| `store_search_facts_limit` | 200 | mağaza aramasında “Bitirme sürelerini ve ProtonDB'yi yükle” düğmesine bir tıklamayla sorulan oyun sayısı (4.3.3) |
+| `proton_cache_days` | 30 | ProtonDB'ye bir oyunun yeniden sorulmasına kadar geçen gün (4.3.3) |
+| `proton_pause_ms` | 300 | ProtonDB'ye iki soru arasındaki bekleme, milisaniye (4.3.3) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası
@@ -230,6 +273,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_port` | 8765 | port |
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
+| `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
+| `push_topic` | – | Özel kanal (parola gibi gizli tutun) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | ntfy sunucusu / Erişim anahtarı (isteğe bağlı) |
+| `push_offline_minutes` / `push_offline_running` | 30 / açık | Çevrimdışı alarmı şu süre sonra (dakika) / Çevrimdışı alarmı yalnızca bir şey çalışırken |
+| `push_names` / `push_pc_name` | açık / kapalı | Oyun adlarını yaz / Bu bilgisayarın adını yaz |
+| `push_collect_minutes` | 5 | Biten oyunları topla (dakika, 0 = hemen bildir) |
+| `push_priority` | 3 | Önem (1 = sessiz, 5 = acil) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | kapalı / 22 / 8 | Sessiz saatler: sessizce gelir / Sessizlik başlangıcı (saat) / Sessizlik bitişi (saat) |
+| `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
+| `push_day_max` | 100 | Günde en fazla ileti |
+| `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 
 ## Yapay zekâ asistanları (MCP)
 | Anahtar | Varsayılan | Anlamı |

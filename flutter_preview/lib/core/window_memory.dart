@@ -156,6 +156,11 @@ List<int> followMonitor(List<int> normal, List<int> now, List<MonitorBox> monito
   return _fitInto(to.x + ox, to.y + oy, normal[2], normal[3], to.work, 0, 0);
 }
 
+/// v4.2.9: the state to remember. Windows calls a minimized window neither maximized nor
+/// normal, so what counts is how it stood when it was [shown] last.
+String stateToRemember(String now, {required bool minimized, required String shown}) =>
+    minimized && now == 'normal' ? shown : now;
+
 /// Where to put the window now: (rect, monitor, how) with how = same | moved | fallback.
 (List<int>, MonitorBox, String) restoreRect(WindowState saved, List<MonitorBox> monitors,
     {int minW = 640, int minH = 480}) {

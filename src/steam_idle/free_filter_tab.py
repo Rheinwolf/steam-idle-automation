@@ -311,8 +311,10 @@ class FreeFilterMixin:
         if self._ff_loading:
             self._ff_again = True
             return
+        finds = self._fl_items()
         with self._free_lock:
-            ids = [it.filter_appid for it in self._free_catalog_items if it.filter_appid is not None]
+            ids = [it.filter_appid for it in finds + self._free_catalog_items
+                   if it.filter_appid is not None]
         if not self._ff.missing(ids):
             return
         self._ff_loading, self._ff_again = True, False
