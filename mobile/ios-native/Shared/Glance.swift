@@ -43,8 +43,9 @@ struct Glance: Codable, Hashable {
         games = s.active.map { g in
             var item = Item(appid: g.appid, name: g.name, progress: min(1, max(0, g.progress.isFinite ? g.progress : 0)))
             if g.mode == "playtime", !waiting, let goal = g.targetHours, let hours = g.hours, goal > hours, goal < 100_000 {
-                item.until = now.addingTimeInterval((goal - hours) * 3600)
-                item.from = now.addingTimeInterval(-hours * 3600)
+                let pace = Demo.isDemo(g.appid) ? 60.0 : 3600 // v4.4.9: the demo's hours pass in a minute
+                item.until = now.addingTimeInterval((goal - hours) * pace)
+                item.from = now.addingTimeInterval(-hours * pace)
             }
             return item
         }

@@ -67,6 +67,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **También fuera de la app:** Actividad en vivo en la pantalla bloqueada y en la Dynamic Island, widgets, botones en el centro de control, Siri y Atajos, y vibración. Todo se puede desactivar o ajustar en los ajustes.
 - **Con sinceridad:** Instalados con Sideloadly, los widgets probablemente solo muestren un aviso en lugar de cifras, porque al archivo sin firmar le falta el permiso de Apple para una carpeta compartida. Los extras solo han funcionado hasta ahora en el simulador de Apple, no en un iPhone real.
 
+## App para iPhone: nombre, demo y AltStore (4.4.9)
+
+- **Nuevo nombre en el iPhone:** la app se llama ahora *Idle Remote*. No es un producto oficial de Valve. El programa de PC y la app de Android conservan su nombre, y tus PC emparejados siguen ahí.
+- **Probar sin PC:** la demo, en la pantalla de inicio o en *Acerca de*, abre todas las páginas con un PC y juegos inventados. Un aviso lo indica, nada va a Steam, y un segundo cuenta como un minuto.
+- **TestFlight y AltStore PAL están preparados, pero aún no abiertos.** Hacen falta una cuenta de Apple de pago y la revisión de cada versión por Apple. Hasta entonces, instala con Sideloadly como antes. AltStore PAL solo existe en la UE, Japón y Brasil.
+
 ## Push al móvil (4.3.1)
 
 Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.

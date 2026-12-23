@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.9] – 2026-12-23
+
+### Migliorato – App per iPhone: nome, demo e AltStore
+- **Nuovo nome sull'iPhone:** l'app ora si chiama *Idle Remote*. Non è un prodotto ufficiale di Valve. Il programma per PC e l'app Android mantengono il nome e i tuoi PC associati restano.
+- **Provarla senza PC:** la demo, nella schermata iniziale o in *Informazioni*, apre tutte le pagine con un PC e giochi inventati. Un banner lo dice, nulla va a Steam e un secondo vale un minuto.
+- **TestFlight e AltStore PAL sono pronti, ma non ancora aperti.** Servono un account Apple a pagamento e il controllo di ogni versione da parte di Apple. Fino ad allora installa con Sideloadly come prima. AltStore PAL esiste solo nell'UE, in Giappone e in Brasile.
+
 ## [4.4.8] – 2026-12-23
 
 ### Migliorato – App per iPhone con tutti i dettagli e un nuovo design

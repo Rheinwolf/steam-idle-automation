@@ -334,6 +334,7 @@ steam-idle serve playtime
 | 4.4.6 | Sign in to Steam from the phone: one tap opens the Steam app, Free Packages goes on | ✅ |
 | 4.4.7 | Quicker start of the Python program: window, overview and running games first, the rest one by one | ✅ |
 | 4.4.8 | iPhone app: every card and every game opens a page, iOS 27 design, Live Activity, widgets, Siri; same pages on Android | ✅ |
+| 4.4.9 | iPhone app is now called *Idle Remote*, demo without a PC, prepared for TestFlight and AltStore PAL | ✅ |
 
 ## For developers
 

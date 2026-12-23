@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.4.9] – 2026-12-23
+
+### 改進 – iPhone App：名稱、示範與 AltStore
+- **iPhone 上的新名稱：** App 現在叫 *Idle Remote*。它不是 Valve 的官方產品。電腦程式和 Android App 名稱不變，已配對的電腦會保留。
+- **沒有電腦也能試用：** 開始畫面或關於頁面中的示範會用虛構的電腦和遊戲開啟所有頁面。橫幅會註明，不會傳送任何內容給 Steam，一秒算作一分鐘。
+- **TestFlight 和 AltStore PAL 已準備好，但尚未開放。** 需要付費的 Apple 帳號，且每個版本都要由 Apple 檢查。在此之前請照舊用 Sideloadly 安裝。AltStore PAL 僅在歐盟、日本和巴西提供。
+
 ## [4.4.8] – 2026-12-23
 
 ### 改進 – 包含所有細節與全新設計的 iPhone App

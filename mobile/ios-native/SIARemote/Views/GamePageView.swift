@@ -186,6 +186,7 @@ struct GamePageView: View {
 
 /// One achievement. A secret one stays covered until it is tapped.
 private struct AchievementRowView: View {
+    @Environment(\.design) private var d
     var item: AchievementItem
     var covered: Bool
     var reveal: () -> Void
@@ -193,7 +194,7 @@ private struct AchievementRowView: View {
     var body: some View {
         Button { if covered { reveal() } } label: {
             HStack(spacing: 12) {
-                AsyncImage(url: item.icon) { $0.resizable().scaledToFit() } placeholder: { Rectangle().fill(.primary.opacity(0.08)) }
+                AsyncImage(url: d.covers ? item.icon : nil) { $0.resizable().scaledToFit() } placeholder: { Rectangle().fill(.primary.opacity(0.08)) }
                     .frame(width: 44, height: 44)
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(item.rare && item.unlocked == true ? Color(hex: 0xF5C84B) : .clear, lineWidth: 2))
