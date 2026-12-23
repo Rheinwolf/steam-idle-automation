@@ -9,7 +9,7 @@ from . import bundles, cart, store_search as ss
 
 ON, OFF = "☑", "☐"
 POINT_LANGUAGES = frozenset({"en", "ja", "zh-CN", "zh-TW", "ko", "hi"})     # 0.99 €, everywhere else 0,99 €
-WIDTHS = {"name": 330, "kind": 80, "games": 76, "new": 96, "price": 86, "per_game": 86, "per_new": 124, "discount": 72,
+WIDTHS = {"name": 306, "kind": 80, "games": 76, "new": 96, "price": 86, "per_game": 86, "per_new": 124, "discount": 72,
           "reviews": 92, "votes": 84, "ends": 104}
 HEADS = {"name": "ss_col_name", "kind": "ss_col_kind", "games": "ss_kind_game", "price": "ss_col_price",
          "discount": "ss_col_discount", "reviews": "ss_col_reviews", "votes": "ss_col_votes",
