@@ -8,7 +8,7 @@
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
-- **테스트:** +26 (`tests/test_rank_hunter.py`)
+- **테스트:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [4.3.7] – 2026-12-23
 

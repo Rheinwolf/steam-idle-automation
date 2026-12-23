@@ -8,7 +8,7 @@
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
 
-- **Тесты:** +26 (`tests/test_rank_hunter.py`)
+- **Тесты:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [4.3.7] – 2026-12-23
 

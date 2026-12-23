@@ -8,7 +8,7 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
-- **Tests:** +26 (`tests/test_rank_hunter.py`)
+- **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [4.3.7] – 2026-12-23
 
