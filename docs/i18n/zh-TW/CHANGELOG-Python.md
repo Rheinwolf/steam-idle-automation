@@ -20,6 +20,12 @@
 - **遊戲處理程序更輕：** 每個遊戲的小處理程序不再載入設定。同時執行 32 個遊戲時很可觀。
 - **Tests:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

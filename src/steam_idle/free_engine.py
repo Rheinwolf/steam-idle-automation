@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, config as cfg, free_filter as ff, free_live, free_watch, play_detect, safe_store
+from . import cache_store, catalog, claim_reason, config as cfg, free_filter as ff, free_live, free_watch, play_detect, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
@@ -83,6 +83,7 @@ class FreeStatus:
     skipped: int = 0
     claiming: bool = False
     stopping: bool = False
+    waits_for_login: bool = False    # the sign-in ran out; goes on by itself with a new one
     scanning: bool = False
     watching: bool = False   # the giveaway watcher is asking Steam right now
     refining: str = ""       # progress of the fine filter's questions
@@ -265,6 +266,7 @@ class FreeEngine(ClaimMixin):
         self._check_play(now)
         self._tick_claimer(now)
         self._maybe_watch(now)
+        self._renew_login_early()
         if not self.held:
             self.live.tick()
 
@@ -997,7 +999,8 @@ class FreeEngine(ClaimMixin):
                 "waiting": counts["waiting"] + counts["claiming"] + counts["cooldown"],
                 "claimed": counts["claimed"],
                 "skipped": counts["skipped"], "total": len(self._view.entries),
-                "claimed_session": self._status.claimed, "pause_reason": "", "pause_until": None}
+                "claimed_session": self._status.claimed,
+                "pause_reason": self.t("free_login_paused") if self._status.waits_for_login else "", "pause_until": None}
 
     def remote_rows(self, flt: str, query: str) -> list[dict]:
         q, rows = (query or "").strip().lower(), []
@@ -1010,7 +1013,7 @@ class FreeEngine(ClaimMixin):
             if q and q not in item.display_name.lower() and q not in str(item.appid or item.subid or ""):
                 continue
             rows.append({"appid": item.appid or 0, "subid": item.subid or 0, "name": item.display_name,
-                         "state": state, "detail": detail, "achievements": item.achievements or 0})
+                         "state": state, "detail": claim_reason.shown(detail, self.t), "achievements": item.achievements or 0})
         return rows
 
     # -- the caches behind the list ----------------------------------------------------------------------

@@ -19,6 +19,15 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 ### Melhorado – Menos memória
 - **Os caches grandes ficam só uma vez na RAM:** os dois programas guardavam uma segunda cópia, em texto, de todo o catálogo da Steam e de todos os preços. Ela sumiu; ao salvar, só o que mudou é gravado.
 
+## [4.4.4] – 2026-12-23
+
+### Adicionado – O caçador de ranking na janela clássica
+- **Na página de estatísticas da janela clássica:** Tempo de jogo total, ritmo, contagem regressiva em segundos, título e todas as metas agora também estão lá, com um grupo próprio nas configurações. Em uma janela pequena, a página rola em vez de espremer tudo.
+
+### Corrigido
+- **Um único tempo de jogo total:** O bloco “Tempo de jogo total” conta os mesmos jogos e horas que o caçador de ranking, então os dois mostram sempre o mesmo número.
+- **Um só idioma na linha de status:** O motivo de o Steam não aceitar mais pacotes gratuitos aparecia sempre em inglês. Agora a linha inteira está no seu idioma, em todos os 17.
+
 ## [4.3.8] – 2026-12-23
 
 ### Novo – Caçador de ranking

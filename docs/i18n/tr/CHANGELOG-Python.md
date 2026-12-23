@@ -20,6 +20,12 @@
 - **Daha hafif oyun süreçleri:** her oyunun küçük süreci artık ayarları yüklemez. Aynı anda 32 oyunda bu birikir.
 - **Testler:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

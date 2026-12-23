@@ -20,6 +20,12 @@ Both programs share one version number and come in the same release. A version t
 - **Lighter game processes:** the small process of each game no longer loads the settings. With 32 games at once that adds up.
 - **Tests:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

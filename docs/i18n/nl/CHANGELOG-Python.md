@@ -20,6 +20,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Lichtere spelprocessen:** het kleine proces van elk spel laadt de instellingen niet meer. Bij 32 spellen tegelijk telt dat op.
 - **Tests:** +17 (`tests/test_catalog_memory.py`)
 
+## [4.4.4] – 2026-12-23
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
 ## [4.3.8] – 2026-12-23
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

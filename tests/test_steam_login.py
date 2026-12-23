@@ -39,6 +39,12 @@ def _server_ws_frame(payload: bytes, opcode: int = 0x1, fin: bool = True) -> byt
 
 
 class SteamLoginTests(unittest.TestCase):
+    def setUp(self) -> None:
+        # The stand-ins never end by themselves; the real wait is tested in test_login_pause.py.
+        patch = mock.patch.object(steam_login, "CLOSE_SECONDS", 0.2)
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def test_extract_steam_store_cookies_prefers_store_domain(self) -> None:
         cookies = [
             {"domain": "steamcommunity.com", "name": "sessionid", "value": "comm_sid"},
@@ -195,6 +201,7 @@ class SteamLoginTests(unittest.TestCase):
                     sessionid="fresh_sid_from_html",
                     steam_login_secure="7656%7C%7CFRESH",
                     account_name="Rheinwolf",
+                    remembered=False,
                 ),
             )
             mock_close.assert_called_once()
@@ -224,7 +231,7 @@ class SteamLoginTests(unittest.TestCase):
             # 1. Even though launcher exited immediately (poll() == 0), CDP is alive -> succeeds!
             ws_calls = [0]
 
-            def ws_ready_second_try(_port):
+            def ws_ready_second_try(_port, timeout=0):
                 ws_calls[0] += 1
                 return "ws://127.0.0.1:9999/devtools/browser/child" if ws_calls[0] >= 2 else None
 

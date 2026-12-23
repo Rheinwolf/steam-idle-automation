@@ -14,6 +14,10 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +1 (`test/cache_store_test.dart`)
 
+## [4.4.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.3.8] – 2026-12-23
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -156,7 +156,7 @@ class StatsPage(ScrollArea):
         self.status.setWordWrap(True)
         root.addWidget(self.status)
 
-        self.rank = RankCard(win, body)
+        self.rank = RankCard(win, body, on_total=self._show_total)
         root.addWidget(self.rank)
 
         grid = QGridLayout()
@@ -230,8 +230,14 @@ class StatsPage(ScrollArea):
         self.render_stats()
 
     # -- numbers ----------------------------------------------------------------
+    def _show_total(self, total: float) -> None:
+        """One truth for "total playtime": the card below shows what the rank hunter counts."""
+        t = self.win.t
+        self.cards["st_hours"].set(*stats_dashboard.hours_card(total, t, decimal_comma(t.language)))
+
     def render_stats(self) -> None:
-        games = list(self.win.games())
+        engine = self.win.live.engine
+        games = engine.rank_games() + engine.demo       # with the hours of right now, like the rank hunter above
         if not games:
             self.status.setText(self.win.t("stats_empty"))
             return
@@ -247,6 +253,8 @@ class StatsPage(ScrollArea):
         st = self.last = stats_dashboard.compute(games, store, own, source)
         for key, (value, sub) in stats_dashboard.card_texts(st, t, german).items():
             self.cards[key].set(value, sub)
+        if self.win.settings.rank_card:
+            self.rank.recount()
         if store:
             status = t("stats_status", total=st.total, priced=st.priced, source=t("price_source_" + source))
             if source == price_target.SOURCE_LOWEST and not st.lowest_known:

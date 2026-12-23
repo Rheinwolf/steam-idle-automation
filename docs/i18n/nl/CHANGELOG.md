@@ -19,6 +19,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 ### Verbeterd – Minder geheugen
 - **Grote caches staan nog maar één keer in het RAM:** beide programma's hielden een tweede kopie, als tekst, van de hele Steam-catalogus en alle prijzen vast. Die is weg; bij het opslaan wordt alleen geschreven wat veranderd is.
 
+## [4.4.4] – 2026-12-23
+
+### Toegevoegd – De ranglijstjager in het klassieke venster
+- **Op de statistiekpagina van het klassieke venster:** Totale speeltijd, tempo, aftellen tot op de seconde, rangtitel en alle doelen staan er nu ook, met een eigen groep in de instellingen. In een klein venster scrolt de pagina in plaats van alles samen te persen.
+
+### Opgelost
+- **Eén totale speeltijd:** De tegel “Totale speeltijd” telt dezelfde games en uren als de ranglijstjager, dus beide tonen altijd hetzelfde getal.
+- **Eén taal in de statusregel:** Waarom Steam geen gratis pakketten meer aanneemt, stond er altijd in het Engels. Nu is de hele regel in jouw taal, in alle 17.
+
 ## [4.3.8] – 2026-12-23
 
 ### Nieuw – Ranglijstjager
