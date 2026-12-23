@@ -25,7 +25,7 @@ from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Li
                         count_achievement_tabs)
 from . import gpu_guard, scrolling
 from .achievements_dialog import ask_own_price, ask_text
-from .common import add_tabs, flow_row, mnemonic_safe, plain, tell
+from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
@@ -78,6 +78,8 @@ class RunButton(PrimaryPushButton):
             self.setText(self.texts[on])
             self.setIcon(FIF.PAUSE_BOLD if on else FIF.PLAY_SOLID)
 
+GPU_EVERY_S = 60.0      # how often the program looks whether something started to draw through the graphics card
+
 
 class OverviewPage(QWidget):
     """One page for playtime and achievements: the menu has an entry for each, :meth:`set_mode` switches."""
@@ -96,7 +98,7 @@ class OverviewPage(QWidget):
         self._views: dict[str, Snapshot] = {}      # the last numbers of each view, shown at once after a switch
         self._places: dict[str, int] = {}          # the row at the top of the list of each view
         self._ach_loaded = False
-        self._not_before = 0.0
+        self._not_before = self._next_gpu = 0.0
         self._mode_of_boxes = ""
         self._linked = False
 
@@ -444,9 +446,21 @@ class OverviewPage(QWidget):
         if total and total.why:
             self.total_text.setText(f"{t('total_eta_title')}: {total.value}" + (f" · {total.sub}" if total.sub else ""))
             self.total_text.setToolTip(total.why)
-        gpu = gpu_guard.gpu_render_modules()
-        self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu
-                                  else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
+        self._look_for_gpu()
+
+    def _look_for_gpu(self) -> None:
+        """Windows needs several hundred calls to name the libraries of a program, and after each of them the window
+        waits for Python's lock. Once a second and in the window that made it hang."""
+        now = time.monotonic()
+        if now < self._next_gpu:
+            return
+        self._next_gpu = now + GPU_EVERY_S
+
+        def show(gpu: object) -> None:
+            t = self.win.t
+            self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu and isinstance(gpu, list)
+                                      else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
+        in_background(self, gpu_guard.gpu_render_modules, show)
 
     def _load_failed(self, text: str) -> None:
         InfoBar.warning(self.win.t("library"), text, duration=8000, position=InfoBarPosition.TOP_RIGHT,

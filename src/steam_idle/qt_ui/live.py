@@ -10,15 +10,14 @@ from __future__ import annotations
 
 import queue
 import random
-import sys
 import threading
 import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, licence, mcp_setup, other_device, play_history, price_target, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, give_way, licence, mcp_setup, other_device, play_history, price_target, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -157,6 +156,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     def _safely(self, fn: Callable[[], None]) -> None:
         """One broken action must not take the running games down with it."""
+        give_way.breathe()
         try:
             fn()
         except Exception as exc:  # noqa: BLE001
@@ -641,6 +641,7 @@ class Live(QObject):
         super().__init__(parent)
         self.engine = QtEngine(settings, self._event)
         self._thread: Optional[threading.Thread] = None
+        self._give_way: list = []       # the links to Qt's loop, see start()
         self._asked: set[str] = set()       # views whose numbers are on the way
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
@@ -665,12 +666,16 @@ class Live(QObject):
 
     def start(self) -> None:
         if self._thread is None:
-            # Python lets a busy thread run on for 5 ms before the window gets its turn, several times per frame.
-            sys.setswitchinterval(0.0001)
+            loop = QAbstractEventDispatcher.instance()
+            self._give_way = [loop.awake.connect(give_way.window_works), loop.aboutToBlock.connect(give_way.window_rests)]
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
     def stop(self, wait: float = 0.0) -> None:
+        for link in self._give_way:         # nothing of Python may hang on Qt's loop when the process ends
+            QObject.disconnect(link)
+        self._give_way = []
+        give_way.window_rests()
         self.engine.request_stop()
         if self._thread is not None and wait > 0:
             self._thread.join(timeout=wait)

@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.0.0] – 2026-12-23
+
+### Behoben – Qt
+- **Das neue Fenster (Qt) hängt viel seltener:** Arbeit im Hintergrund macht jetzt Platz, solange das Fenster zeichnet.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
 ## [1.9.9] – 2026-12-23
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

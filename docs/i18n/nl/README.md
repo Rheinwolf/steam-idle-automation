@@ -316,6 +316,7 @@ steam-idle serve playtime
 | 1.9.7 | Eén knop stopt alles, een tweede sluit ook het programma echt af | ✅ |
 | 1.9.8 | Jaaroverzicht: het personeelsdossier van je pc met uren, diensten en getuigschrift, alleen uit vastgelegde gegevens | ✅ |
 | 1.9.9 | Melding als je zelf een 33e spel start; een idle-spel kan plaats maken | ✅ |
+| 2.0.0 | Steam-aanmelding vernieuwt zich op tijd; verloopt ze toch, dan wacht alleen Free Packages | ✅ |
 
 ## Community
 

@@ -117,6 +117,13 @@ def end_process(code: int) -> None:
             stream.flush()
         except (AttributeError, OSError, ValueError):    # a windowed .exe has no console
             pass
+    if sys.platform == "win32":
+        # os._exit lets every library tidy up first, and Qt's then touch what is already gone (access violation).
+        import ctypes
+        kernel32 = ctypes.WinDLL("kernel32")
+        kernel32.GetCurrentProcess.restype = ctypes.c_void_p
+        kernel32.TerminateProcess.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+        kernel32.TerminateProcess(kernel32.GetCurrentProcess(), code & 0xFFFFFFFF)
     os._exit(code)
 
 

@@ -316,6 +316,7 @@ steam-idle serve playtime
 | 1.9.7 | Bir düğme her şeyi durdurur, ikincisi programı da gerçekten kapatır | ✅ |
 | 1.9.8 | Yılın özeti: saatler, vardiyalar ve referans mektubuyla bilgisayarının personel dosyası, yalnızca kaydedilen verilerden | ✅ |
 | 1.9.9 | 33. oyunu kendin başlattığında bildirim; bekleyen bir oyun yer açabilir | ✅ |
+| 2.0.0 | Steam girişi zamanında yenilenir; süresi dolarsa yalnızca Free Packages bekler | ✅ |
 
 ## Topluluk
 

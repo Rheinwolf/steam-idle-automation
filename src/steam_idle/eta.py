@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 from .config import Settings
+from .give_way import breathe
 from .library import Game
 from .scheduler import (Snapshot, estimate_remaining, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
@@ -469,6 +470,7 @@ def estimate_achievement_game_seconds(
     sec_per_ach: Optional[float] = None,
 ) -> float:
     """Estimated seconds for one game in Achievements mode."""
+    breathe()
     if game.achievements_total is not None and game.achievements_total > 0:
         open_ach = max(0, game.achievements_total - game.achievements_unlocked)
     else:
