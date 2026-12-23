@@ -71,6 +71,12 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - **Lista de exclusão:** jogos com anti-cheat nunca são abertos.
 - A Steam permite 32 jogos ao mesmo tempo por conta; o programa nunca passa disso.
 
+## Um só botão para tudo (4.4.0)
+
+- **Parar tudo:** encerra com um clique tudo o que está em execução: jogos, conquistas, Free Packages, cartas colecionáveis, buscas e downloads. O programa continua aberto, e os inícios automáticos ficam suspensos até você iniciar algo.
+- **Parar tudo e sair:** encerra tudo de forma limpa, salva e depois fecha o programa de verdade, com tudo o que está em segundo plano. Ao contrário do X, ele nunca vai apenas para perto do relógio.
+- **Você escolhe:** o que é parado, se deve perguntar antes, por quanto tempo os inícios automáticos ficam suspensos e quanto tempo os jogos têm para fechar. Os dois botões também estão no menu do ícone perto do relógio.
+
 ## 🏆 Caçador de ranking (4.3.8)
 
 - **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.

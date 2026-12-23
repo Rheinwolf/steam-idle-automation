@@ -71,6 +71,12 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Uitsluitingslijst:** anti-cheat-games worden nooit gestart.
 - Steam staat 32 games tegelijk per account toe; het programma gaat daar nooit overheen.
 
+## Eén knop stopt alles (4.4.0)
+
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
 ## 🏆 Ranglijstjager (4.3.8)
 
 - **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.

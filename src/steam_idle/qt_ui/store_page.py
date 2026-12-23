@@ -363,6 +363,8 @@ class StorePage(QWidget):
             return
         stop = self._facts_stop = [False]
         self.facts_btn.setText(mnemonic_safe(plain(t("xt_stop"))))
+        self.win.live.engine.stop_tools["store-facts"] = (lambda: stop.__setitem__(0, True),
+                                                          lambda: self._facts_stop is stop)       # v4.4.0
 
         def moved(done: int, total: int) -> None:
             with contextlib.suppress(RuntimeError):      # the window is gone

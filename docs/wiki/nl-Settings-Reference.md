@@ -37,6 +37,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
+| `stop_all_buttons` | `both` | Knoppen in het venster (4.4.0): `both` = Beide (aanbevolen) / `stop` = Alleen "Alles stoppen" / `quit` = Alleen "Alles stoppen en afsluiten" / `none` = Geen (blijven in het menu naast de klok) |
+| `stop_all_hold` | `manual` | Automatische starts daarna: `manual` = Rusten tot ik zelf iets start (aanbevolen) / `minutes` = Rusten een vaste tijd / `none` = Meteen weer toegestaan (een schema kan opnieuw starten) |
+| `stop_all_hold_minutes` | 60 | Minuten rust |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Wat "Alles stoppen" stopt: `playtime` = Speeltijd / `achievements` = Achievements / `free` = Free Packages / `cards` = Ruilkaarten / `tools` = Markt, codes en licenties opruimen / `events` = Evenementenhulp / `pictures` = Winkelafbeeldingen laden / `scans` = Zoekacties (catalogus, gratis lijst, prijzen, verlanglijst) |
+| `stop_all_ask` | `never` | Vragen vóór het stoppen: `never` = Nooit, één klik is genoeg (aanbevolen) / `running` = Alleen als er iets actief is / `always` = Altijd |
+| `stop_quit_ask` | `never` | Vragen vóór stoppen en afsluiten: `never` = Nooit, één klik is genoeg (aanbevolen) / `running` = Alleen als er iets actief is / `always` = Altijd |
+| `stop_quit_wait_seconds` | 15 | Seconden om spellen netjes af te sluiten |
+| `stop_quit_resume` | aan | De volgende automatische start gaat verder met wat actief was |
+| `stop_quit_server` | aan | Ook een servermodus op de achtergrond afsluiten |
 | `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |

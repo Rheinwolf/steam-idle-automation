@@ -37,6 +37,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `tray_always` | an | Symbol neben der Uhr immer zeigen, solange das Programm läuft (4.3.0) |
 | `remember_window` | an | auf demselben Monitor, an derselben Stelle und in derselben Größe öffnen, maximiert/Vollbild wie zuletzt |
+| `stop_all_buttons` | `both` | Knöpfe im Fenster (4.4.0): `both` = Beide (empfohlen) / `stop` = Nur „Alles stoppen“ / `quit` = Nur „Alles stoppen und beenden“ / `none` = Keine (im Menü neben der Uhr bleiben sie) |
+| `stop_all_hold` | `manual` | Automatische Starts danach: `manual` = Ruhen, bis ich selbst etwas starte (empfohlen) / `minutes` = Ruhen eine feste Zeit lang / `none` = Sofort wieder erlaubt (ein Zeitplan kann neu starten) |
+| `stop_all_hold_minutes` | 60 | Minuten Ruhe |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Was „Alles stoppen“ anhält: `playtime` = Spielzeit / `achievements` = Achievements / `free` = Free Packages / `cards` = Sammelkarten / `tools` = Markt, Keys und Lizenz-Aufräumen / `events` = Event-Helfer / `pictures` = Laden der Store-Bilder / `scans` = Suchläufe (Katalog, Gratis-Liste, Preise, Wunschliste) |
+| `stop_all_ask` | `never` | Vor dem Stoppen nachfragen: `never` = Nie, ein Klick genügt (empfohlen) / `running` = Nur wenn gerade etwas läuft / `always` = Immer |
+| `stop_quit_ask` | `never` | Vor dem Stoppen und Beenden nachfragen: `never` = Nie, ein Klick genügt (empfohlen) / `running` = Nur wenn gerade etwas läuft / `always` = Immer |
+| `stop_quit_wait_seconds` | 15 | Sekunden zum sauberen Beenden der Spiele |
+| `stop_quit_resume` | an | Der nächste Autostart macht mit dem weiter, was lief |
+| `stop_quit_server` | an | Auch einen Server-Modus im Hintergrund beenden |
 | `ui_window` | `qt` | Python (4.0.1): welches Fenster aufgeht, `qt` (neu, empfohlen) oder `classic` |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
