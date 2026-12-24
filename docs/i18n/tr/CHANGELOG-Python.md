@@ -2,7 +2,11 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Türkçe
 
-İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
+Burada yer almayan bir sürüm bu programda değişiklik içermez.
+
+## [4.7.1] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## [4.7.0] – 2026-12-24
 

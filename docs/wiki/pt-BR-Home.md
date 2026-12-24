@@ -25,15 +25,11 @@ Pense num substituto educado: ele ocupa o lugar do jogo para o relógio continua
 | resolver um problema | [FAQ e solução de problemas](pt-BR-FAQ) |
 | compilar ou alterar o código | [Guia do desenvolvedor](pt-BR-Developer-Guide) |
 
-## Dois programas, uma versão
+## Um só programa para o PC
 
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| Sistemas | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| Visual | clássico, leve | moderno, 3 temas |
-| Funções | iguais – os dois programas são mantidos no mesmo nível | iguais |
+O Steam Idle Automation é **um só programa** para Windows, macOS e Linux, com a mesma janela em todos.
 
-Os dois programas vêm em cada versão com um número de versão em comum e compartilham configurações e progresso (`Documentos/Steam Idle Automation`). Cada versão também traz um app para Android e iPhone.
+**O programa Flutter para PC foi encerrado:** a última versão é a v4.7.0 e continua disponível em [uma página própria](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Uma cópia instalada continua funcionando, mas não recebe mais atualizações. As configurações e o progresso são compartilhados: instale o programa desta versão e continue. Os apps de celular ficam e vêm em cada versão.
 
 ## Importante
 

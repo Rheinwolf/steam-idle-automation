@@ -20,8 +20,8 @@ Steam pozwala na 32 jednocześnie na konto. 30 zostawia ci zapas.
 **Czy komputer musi być włączony?**
 Tak, czas liczy się tylko, gdy program działa. Zatrzymuj i wznawiaj, kiedy chcesz – postęp jest zapisywany.
 
-**Python czy Flutter?**
-Te same funkcje. Flutter wygląda nowocześniej (tylko Windows); Python działa też na macOS i Linuksie. Ustawienia są wspólne, więc możesz się przełączać.
+**Program Flutter na PC został zakończony**
+Jego ostatnia wersja to v4.7.0 i pozostaje dostępna na [osobnej stronie](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Zainstalowana kopia działa dalej, ale nie dostaje już aktualizacji. Ustawienia i postępy są wspólne: zainstaluj program z tego wydania i kontynuuj. Aplikacje na telefon zostają i są w każdym wydaniu.
 
 **Gdzie zniknął program, gdy go zamknąłem?**
 Przy *Przycisk X okna: działaj dalej przy zegarze* dalej idluje i siedzi jako mała ikona w obszarze powiadomień w prawym dolnym rogu paska zadań (może za strzałką ^). Kliknij ją, aby zobaczyć przegląd; menu ponownie otwiera okno lub *Zakończ*. Zmiana w *Ustawienia → Dodatki*.
@@ -33,7 +33,7 @@ Błędy: otwórz [issue](https://github.com/Rheinwolf/steam-idle-automation/issu
 Tak: *Ustawienia → Asystenci AI (MCP)*, zobacz [Asystenci AI](pl-AI-Assistants).
 
 **Jakie języki zna program?**
-Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski, portugalski (Brazylia), niderlandzki, polski, rosyjski, ukraiński, turecki, japoński, chiński (uproszczony i tradycyjny), koreański, arabski i hindi (3.8.3). Z *Ustawienia → Język: Auto / System* podąża za językiem wyświetlania Windows i używa angielskiego, gdy tego języka brak. Zmiana działa po ponownym uruchomieniu. Od 3.8.6 program Flutter zna te same 17 języków; zmiana działa w nim od razu, a w *Zaawansowanych* ustawisz język zapasowy dla jeszcze nieprzetłumaczonych tekstów, kierunek tekstu, format liczb i język danych sklepu Steam.
+Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski, portugalski (Brazylia), niderlandzki, polski, rosyjski, ukraiński, turecki, japoński, chiński (uproszczony i tradycyjny), koreański, arabski i hindi (3.8.3). Z *Ustawienia → Język: Auto / System* podąża za językiem wyświetlania Windows i używa angielskiego, gdy tego języka brak. Zmiana działa po ponownym uruchomieniu.
 
 ## Problemy
 

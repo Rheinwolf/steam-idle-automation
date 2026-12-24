@@ -10,7 +10,7 @@
 
 ## Was signiert wird
 
-Nur Windows-Dateien, die GitHub Actions aus dem eigenen Quellcode dieses Repositorys baut: die Portable-`.exe` und Setups von Python und Flutter sowie das Kombi-Setup. Nichts, was auf einem privaten Rechner gebaut wurde, wird signiert, und Dateien von anderen signiert dieses Projekt nie.
+Nur Windows-Dateien, die GitHub Actions aus dem eigenen Quellcode dieses Repositorys baut: die Portable-`.exe` und Setups von Python sowie das Kombi-Setup. Nichts, was auf einem privaten Rechner gebaut wurde, wird signiert, und Dateien von anderen signiert dieses Projekt nie.
 
 ## Rollen im Team
 

@@ -4,10 +4,19 @@
 
 Her iki programı ilgilendiren değişiklikler burada **bir kez**, en yenisi önce listelenir. Aşağıdaki iki program günlüğü yalnızca o programda değişenleri listeler.
 
-Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değişiklik günlüğü vardır:
+v4.7.0'a kadar PC için iki program vardı. Her birinin kendi değişiklik günlüğü vardır; Flutter günlüğü orada biter:
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+
+## [4.7.1] – 2026-12-24
+
+### Değiştirildi – PC için tek program
+- **PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
+- **Daha basit kurulumlar:** Windows, Linux ve Mac kurulumları tek bir program içerir ve artık hangisini istediğini sormaz. Kurulu bir Flutter programına dokunulmaz; onu diğer programlar gibi kaldırabilirsin.
+
+### Düzeltildi – Linux yeniden açılıyor
+- **Daha eski Linux sistemleri:** Linux (x86_64) için son sürümler, v4.6.9 ve v4.7.0 dahil, yalnızca Ubuntu 26.04 gibi çok yeni sistemlerde açılıyordu. Program artık Ubuntu 24.04'ten (glibc 2.39) itibaren çalışır ve bir dosya daha yenisini isterse derleme durur. Kopyan açılmıyorsa bu sürümü elle indir.
 
 ## [4.7.0] – 2026-12-24
 

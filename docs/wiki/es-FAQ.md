@@ -20,8 +20,8 @@ Steam permite 32 a la vez por cuenta. 30 te deja margen.
 **¿El PC tiene que seguir encendido?**
 Sí, el tiempo solo cuenta mientras el programa se ejecuta. Para y continúa cuando quieras – el progreso se guarda.
 
-**¿Python o Flutter?**
-Mismas funciones. Flutter es más moderno (solo Windows); Python también funciona en macOS y Linux. Los ajustes son compartidos, así que puedes cambiar.
+**El programa Flutter para PC ha terminado**
+Su última versión es la v4.7.0 y sigue disponible en [su propia página](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia instalada sigue funcionando, pero ya no recibe actualizaciones. Los ajustes y el progreso son compartidos: instala el programa de esta versión y continúa. Las aplicaciones móviles siguen y vienen con cada versión.
 
 **¿Adónde fue el programa cuando lo cerré?**
 Con *Botón X de la ventana: seguir junto al reloj* sigue haciendo idle y queda como un pequeño icono en el área de notificación, abajo a la derecha de la barra de tareas (quizá detrás de la flecha ^). Haz clic para ver el resumen; el menú vuelve a abrir la ventana o *Salir*. Se cambia en *Ajustes → Extras*.
@@ -33,7 +33,7 @@ Errores: abre un [issue](https://github.com/Rheinwolf/steam-idle-automation/issu
 Sí: *Ajustes → Asistentes de IA (MCP)*, ver [Asistentes de IA](es-AI-Assistants).
 
 **¿Qué idiomas habla el programa?**
-El programa Python habla 17: inglés, alemán, francés, español, italiano, portugués (Brasil), neerlandés, polaco, ruso, ucraniano, turco, japonés, chino (simplificado y tradicional), coreano, árabe e hindi (3.8.3). Con *Ajustes → Idioma: Auto / System* sigue el idioma de pantalla de Windows y usa inglés si ese idioma falta. Un cambio se aplica tras reiniciar. Desde la 3.8.6 el programa Flutter habla los mismos 17 idiomas; allí el cambio es inmediato, y *Avanzado* ajusta el idioma de respaldo de los textos aún no traducidos, la dirección del texto, el formato de números y el idioma de los datos de la tienda de Steam.
+El programa Python habla 17: inglés, alemán, francés, español, italiano, portugués (Brasil), neerlandés, polaco, ruso, ucraniano, turco, japonés, chino (simplificado y tradicional), coreano, árabe e hindi (3.8.3). Con *Ajustes → Idioma: Auto / System* sigue el idioma de pantalla de Windows y usa inglés si ese idioma falta. Un cambio se aplica tras reiniciar.
 
 ## Problemas
 

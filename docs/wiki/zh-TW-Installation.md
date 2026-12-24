@@ -6,11 +6,10 @@
 
 | 系統 | 檔案 | 說明 |
 |---|---|---|
-| Windows – 兩個程式 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 適用於兩個程式和兩種架構 (x64/ARM64) 的一個動畫安裝程式，勾選你想要的 |
-| Linux – 兩個程式 | `…-Linux-Setup.run` | 兩個程式共用一個安裝程式：`sh <檔案>`，選擇 Python、Flutter 或兩者；顯示全新安裝或更新；有動畫，自動選擇 x86_64 或 ARM64 |
-| macOS – 兩個程式 | `…-macOS-Setup.dmg` | 兩個 App 放在一個磁碟映像中：把需要的拖到*應用程式* |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
+| Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 適用於 x64 與 ARM64 的一個動畫安裝程式 |
+| Linux | `…-Linux-Setup.run` | `sh <檔案>`；顯示全新安裝或更新；有動畫，自動選擇 x86_64 或 ARM64 |
+| macOS | `…-macOS-Setup.dmg` | 磁碟映像：把 App 拖到*應用程式* |
+| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
 | Windows ARM64（如 Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 視窗為原生 ARM64；Steam 部分在 Windows 的 x64 模擬中執行 |
 | macOS（Apple Silicon） | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | 拖到*應用程式* / 解壓後啟動 |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`、`…-linux-x86_64.tar.gz`、`…-linux-x86_64-Portable.AppImage` | 軟體包 / 帶 `install.sh` 的壓縮包 / 單檔案 |
@@ -27,7 +26,7 @@
 - **Windows 安裝程式：** 按兩下，確認 Windows 的提問（UAC），一直點選 *下一步* 直到 *完成*。之後執行較新的安裝程式會直接更新程式：略過授權和資料夾頁面，只顯示 *保留桌面捷徑*（如果捷徑現在在桌面上則已勾選——取消勾選即刪除）。如果程式正在執行，安裝程式會先詢問並將其關閉（先溫和，6 秒後強制）。
 - **Windows 安裝程式（動畫）：** `…-Windows-Setup.exe` 為每個程式顯示是全新安裝還是更新，先關閉正在執行的程式，並在複製時即時顯示檔案清單。如果動畫無法啟動（或使用 `/VERYSILENT`），則執行傳統精靈。表中的所有其他檔案——個別安裝程式、可攜版、macOS、Linux——都在發行頁面的 `…-All-Files.zip` 中。
 - **更整潔的發行頁面 (3.9.4)：** 每個平台一列，分別有 Setup 和 Portable 兩個框。新增：每個平台一個包含兩個程式的 `…-Portable.zip`。Mac 和 iPhone 檔案會在發行後補上。
-- **Linux 安裝程式（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`。從 4.0.3 起，x86_64 與 ARM64 共用一個檔案，並使用與 Windows 相同的動畫視窗。沒有桌面或視窗無法開啟時，會由簡單選單詢問（`--classic` 一律使用該選單）。為每個程式顯示全新安裝或更新，詢問要安裝哪個（視窗或文字選單），先關閉正在執行的程式，並安裝到你的家目錄（不需 `sudo`）。不詢問：`--yes --all`（或 `--python` / `--flutter`）。
+- **Linux 安裝程式（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`。從 4.0.3 起，x86_64 與 ARM64 共用一個檔案，並使用與 Windows 相同的動畫視窗。沒有桌面或視窗無法開啟時，會由簡單選單詢問（`--classic` 一律使用該選單）。它會顯示是全新安裝還是更新，先關閉正在執行的程式，並安裝到你的家目錄（不需 `sudo`）。不詢問：`--yes`。
 - **Windows Portable：** 雙擊 `.exe`。SmartScreen 可能會警告（「未知釋出者」）——*更多資訊 → 仍要執行*。
 - **macOS：** 開啟 `.dmg`，把應用拖進*應用程式*。首次啟動：右鍵 → **開啟**（應用未經 Apple 簽名）。或在終端中：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb：** `sudo apt install ./SteamIdleAutomation-….deb`
@@ -42,11 +41,13 @@
 
 ## 更新
 
-每個程式啟動時都會檢查新版本（可關閉：`check_updates`）。它先顯示兩個程式的共同變更，再顯示自己的變更，並且只下載自己的檔案。
+程式啟動時會檢查新版本（可關閉：`check_updates`），並在更新前顯示新內容。
 
-**自 3.6.8 起 – 不需安裝程式，幾秒內更新：** 找到的更新會在背景下載（`…-Update.zip`，設定 `update_mode`）。接著出現 **⟳ Update now**；點一下即可替換程式檔案，並在幾秒內重新啟動應用程式。正在執行的遊戲時數和成就遊戲不會中斷，由新版本接手。可攜版會在第一次更新時移入旁邊的 `Steam Idle Automation (Python)` / `(Flutter)` 資料夾。
+**自 3.6.8 起 – 不需安裝程式，幾秒內更新：** 找到的更新會在背景下載（`…-Update.zip`，設定 `update_mode`）。接著出現 **⟳ Update now**；點一下即可替換程式檔案，並在幾秒內重新啟動應用程式。正在執行的遊戲時數和成就遊戲不會中斷，由新版本接手。可攜版會在第一次更新時移入旁邊的 `Steam Idle Automation (Python)` 資料夾。
 
 **自 3.9.3 起——為所有使用者安裝（Program Files）時也可以：** Windows 會詢問一次是否允許程式進行變更；選擇*是*後更新方式相同，不需要 Setup，遊戲繼續執行。資料就放在程式旁邊的副本以及從原始碼執行的副本仍使用 Setup 或下載頁面。
+
+**4.7.1 – 電腦上只有一個程式:** **電腦版 Flutter 程式已停止：** 它的最後版本是 v4.7.0，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。 **更簡單的安裝程式：** Windows、Linux 與 Mac 的安裝程式只包含一個程式，不再詢問要安裝哪個。已安裝的 Flutter 程式不會被更動；你可以像其他程式一樣解除安裝它。
 
 **4.7.0 – 只有一個視窗:** **經典視窗已移除：** 它以 Tkinter 繪製，會卡頓。先前使用它的人更新後不必做任何事就會得到新視窗（Qt）；設定和正在執行的遊戲都會保留。可以透過更新視窗中的舊版本或告別版本返回。 最後的經典視窗（v4.6.9）和最後的電腦版 Flutter 程式（v4.7.0）會各自作為單獨的版本再發布一次，並明確標為最後版本。任何程式都不會把它們當作更新提供。 ([v4.6.9](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
 
