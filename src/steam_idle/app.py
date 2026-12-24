@@ -3247,7 +3247,7 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         body.grid(row=4, column=0, columnspan=3, sticky="w", pady=(6, 2))
         self.remote_body = body
         self.remote_qr = tk.Canvas(body, width=184, height=184, bg="white", highlightthickness=0, bd=0)
-        self.remote_qr.grid(row=0, column=0, rowspan=8, sticky="nw", padx=(0, 16))
+        self.remote_qr.grid(row=0, column=0, rowspan=10, sticky="nw", padx=(0, 16))
         for i, key in enumerate(("remote_step1", "remote_step2", "remote_step3")):
             ttk.Label(body, text=t(key), wraplength=560, justify="left").grid(row=i, column=1, sticky="w")
         code_row = ttk.Frame(body)
@@ -3262,12 +3262,17 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         ttk.Label(body, text=t("remote_addresses"), style="Muted.TLabel").grid(row=4, column=1, sticky="w")
         self.remote_addr_frame = ttk.Frame(body)
         self.remote_addr_frame.grid(row=5, column=1, sticky="w")
+        self._relay_pick = tk.StringVar(value=self.phone_relay.pick_line())
+        ttk.Label(body, text=t("rl_pick_hint"), style="Hint.TLabel", wraplength=560, justify="left"
+                  ).grid(row=6, column=1, sticky="w", pady=(4, 0))
+        ttk.Label(body, textvariable=self._relay_pick, wraplength=560, justify="left"
+                  ).grid(row=7, column=1, sticky="w", pady=(2, 0))
         self.remote_fp_var = tk.StringVar(value="")
-        ttk.Label(body, textvariable=self.remote_fp_var, style="Muted.TLabel").grid(row=6, column=1, sticky="w",
+        ttk.Label(body, textvariable=self.remote_fp_var, style="Muted.TLabel").grid(row=8, column=1, sticky="w",
                                                                                     pady=(6, 0))
         self.remote_tls_hint = ttk.Label(body, text=t("remote_tls_hint"), style="Hint.TLabel", wraplength=560,
                                          justify="left")
-        self.remote_tls_hint.grid(row=7, column=1, sticky="w")
+        self.remote_tls_hint.grid(row=9, column=1, sticky="w")
         self._remote_addrs: list[tuple[str, str]] = []
         self._remote_qr_index = 0
         self.vars["remote_qr_index"] = tk.IntVar(value=0)

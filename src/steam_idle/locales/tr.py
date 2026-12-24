@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam, 14 günden kısa süre önce satın alınan ve 2 saatten az oynanan bir oyunun parasını iade eder. Idle etmek bu hakkı fark ettirmeden harcar, bu yüzden böyle oyunlar süre dolana kadar bekler. Steam uygulamalara satın alma tarihini söylemez, bu yüzden uygulama oyunu kütüphanede ilk gördüğü günden itibaren sayar (ilk tarama her şeyi eski sayar). Ücretsiz lisanslar, araçlar ve ekstra AppID'ler asla bekletilmez. Tek bir oyunu elle başlatmak yine çalışır.",
     "refund_held": "İade koruması: {count} oyun bekliyor ({hours} sa'ten az oynandı, {days} günden kısa süredir kütüphanede): {names}",
     "remote_group": "📱 Telefonda kumanda (iPhone ve Android)",
-    "remote_intro": "Oynama süresini, başarımları ve \"Ücretsiz paketler\"i telefonunuzdan yönetin. Bu PC bir kumanda sayfası sunar: iPhone'da Safari'de açın ve \"Ana Ekrana Ekle\"yi seçin. Evden uzaktayken PC'de ve telefonda ücretsiz Tailscale uygulamasıyla çalışır.",
+    "remote_intro": "Oynama süresini, başarımları ve \"Ücretsiz paketler\"i telefonunuzdan yönetin. Bu PC bir kumanda sayfası sunar: iPhone'da Safari'de açın ve \"Ana Ekrana Ekle\"yi seçin. Dışarıda telefon uygulaması kendi ücretsiz Cloudflare hesabınız üzerinden (VPN olmadan) ya da PC ve telefondaki ücretsiz Tailscale uygulamasıyla çalışır.",
     "remote_enable": "Telefonda kumandayı aç",
     "remote_port": "Port",
     "remote_active": "● Etkin",

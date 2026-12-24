@@ -273,6 +273,12 @@ class RemoteRelay extends ChangeNotifier {
     return '${rlT('rl_state_on')} · ${rlT('rl_state_phone', {'time': time})}';
   }
 
+  /// For the list of addresses: the way through Cloudflare is not in it, so its state stands below.
+  String pickLine() {
+    final text = rlT('rl_pick_state', {'state': line()});
+    return state != 'setup' ? text : '$text ${rlT('rl_pick_where', {'title': rlT('rl_title')})}';
+  }
+
   Future<void> _work(int run) async {
     final (url, access) = _where;
     final begin = DateTime.now();

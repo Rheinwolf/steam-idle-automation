@@ -343,6 +343,7 @@ steam-idle serve playtime
 | 2.1.9 | Paket-Katalog: jedes Paket auf Steam in der Cache-Datenbank, frisch gehalten durch Steams Änderungsliste | ✅ |
 | 2.2.0 | Änderungsprotokoll: unfertige Versionen sind markiert, und jede ältere Version lässt sich zurückholen | ✅ |
 | 2.2.1 | Tabelle im Achievements-Reiter: Bibliothek, Free Packages und alle Spiele auf Steam, jeweils mit dem, was das Steam-Profil zählt | ✅ |
+| 2.2.2 | Handy-Fernbedienung: Die Adressliste sagt, was mit Cloudflare ist und ob es eingerichtet ist | ✅ |
 
 ## Community
 

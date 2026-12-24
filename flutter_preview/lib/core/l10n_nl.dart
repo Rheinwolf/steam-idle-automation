@@ -521,7 +521,7 @@ const Map<String, String> nlTexts = {
   'Tailscale (unterwegs)': 'Tailscale (onderweg)',
   'Sonstiges Netz': 'Ander netwerk',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Telefoonbediening (iPhone en Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Bedien Speeltijd, Achievements en Gratis pakketten vanaf je telefoon. Deze pc levert de pagina: open hem in Safari op de iPhone en kies "Zet op beginscherm". Onderweg werkt het met de gratis app Tailscale op pc en telefoon.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Bedien Speeltijd, Achievements en Gratis pakketten vanaf je telefoon. Deze pc levert de pagina: open hem in Safari op de iPhone en kies "Zet op beginscherm". Onderweg werkt de telefoon-app via je eigen gratis Cloudflare-account (zonder VPN), of met de gratis app Tailscale op pc en telefoon.',
   'Fernbedienung einschalten': 'Bediening aanzetten',
   'Port': 'Poort',
   '● Aktiv': '● Actief',
@@ -3469,4 +3469,7 @@ const Map<String, String> nlTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Ook spellen meetellen die niet meer te koop zijn',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Alle spellen op Steam": alleen echte spellen, geen demo\'s of software',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Elke rij bevat de rij erboven. "Telt voor Steam" laat spellen weg die Steam nog leert kennen. De laatste rij heeft de Steam-catalogus nodig.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Deze keuze bepaalt alleen welk adres in de QR-code staat. Kies thuis het thuisnetwerk. De weg via Cloudflare hoef je hier niet te kiezen: de telefoon leert die thuis en gebruikt hem onderweg vanzelf.',
+  'Unterwegs über Cloudflare: {state}': 'Onderweg via Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Instellen doe je bij de instellingen onder ‘{title}’.',
 };

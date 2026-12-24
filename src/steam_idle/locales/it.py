@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam rimborsa un gioco acquistato da meno di 14 giorni con meno di 2 ore giocate. Farlo girare consumerebbe silenziosamente questo diritto, quindi questi giochi aspettano che il periodo finisca. Steam non comunica alle app la data di acquisto, quindi l'app conta dal giorno in cui ha visto il gioco per la prima volta nella tua libreria (la prima scansione considera tutto vecchio). Licenze gratuite, strumenti e AppID propri non vengono mai trattenuti. Avviare un gioco a mano funziona sempre.",
     "refund_held": "Protezione rimborso: {count} gioco/i in attesa (meno di {hours} h giocate, nella libreria da meno di {days} giorni): {names}",
     "remote_group": "📱 Telecomando dal telefono (iPhone e Android)",
-    "remote_intro": "Controlla Tempo di gioco, Obiettivi e Pacchetti gratuiti dal telefono. Questo PC serve la pagina del telecomando: aprila in Safari sull'iPhone e scegli «Aggiungi alla schermata Home». Fuori casa funziona con l'app gratuita Tailscale su PC e telefono.",
+    "remote_intro": "Controlla Tempo di gioco, Obiettivi e Pacchetti gratuiti dal telefono. Questo PC serve la pagina del telecomando: aprila in Safari sull'iPhone e scegli «Aggiungi alla schermata Home». Fuori casa l'app del telefono funziona tramite il tuo account Cloudflare gratuito (senza VPN), oppure con l'app gratuita Tailscale su PC e telefono.",
     "remote_enable": "Attiva il telecomando dal telefono",
     "remote_port": "Porta",
     "remote_active": "● Attivo",

@@ -119,3 +119,22 @@ class _PhoneRelayCardState extends State<PhoneRelayCard> {
     ]);
   }
 }
+
+/// Below the addresses for the QR code: why Cloudflare is not among them, and whether that way is set up.
+class RelayPickNote extends StatelessWidget {
+  const RelayPickNote({super.key, required this.palette, required this.relay});
+
+  final AppPalette palette;
+  final RemoteRelay relay;
+
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(rlT('rl_pick_hint'), style: TextStyle(color: palette.muted, fontSize: 11.5)),
+        const SizedBox(height: 3),
+        ListenableBuilder(
+          listenable: relay,
+          builder: (_, __) => Text(relay.pickLine(),
+              key: const ValueKey('relay_pick'), style: TextStyle(color: palette.text, fontSize: 12.5)),
+        ),
+      ]);
+}

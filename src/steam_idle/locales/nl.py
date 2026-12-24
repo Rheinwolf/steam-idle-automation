@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam betaalt een game terug die minder dan 14 dagen geleden gekocht is en minder dan 2 uur gespeeld is. Idlen zou dat recht ongemerkt opgebruiken, dus zulke games wachten tot de termijn voorbij is. Steam vertelt apps de aankoopdatum niet, dus de app telt vanaf de dag dat hij de game voor het eerst in je bibliotheek zag (de eerste scan telt alles als oud). Gratis licenties, tools en extra AppID's worden nooit tegengehouden. Eén game handmatig starten werkt nog steeds.",
     "refund_held": "Terugbetalingsbescherming: {count} game(s) wachten (minder dan {hours} u gespeeld, korter dan {days} dagen in de bibliotheek): {names}",
     "remote_group": "📱 Telefoonbediening (iPhone en Android)",
-    "remote_intro": "Bedien Speeltijd, Achievements en Gratis pakketten vanaf je telefoon. Deze pc levert de bedieningspagina: open die in Safari op de iPhone en kies \"Zet op beginscherm\". Onderweg werkt het met de gratis app Tailscale op pc en telefoon.",
+    "remote_intro": "Bedien Speeltijd, Achievements en Gratis pakketten vanaf je telefoon. Deze pc levert de bedieningspagina: open die in Safari op de iPhone en kies \"Zet op beginscherm\". Onderweg werkt de telefoon-app via je eigen gratis Cloudflare-account (zonder VPN), of met de gratis app Tailscale op pc en telefoon.",
     "remote_enable": "Telefoonbediening aanzetten",
     "remote_port": "Poort",
     "remote_active": "● Actief",

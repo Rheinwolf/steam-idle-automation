@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam 會為購買不到 14 天且遊玩不到 2 小時的遊戲退款。掛機會在不知不覺中用掉這個權利，所以這類遊戲會等到期限過去。Steam 不會告訴程式購買日期，所以程式從第一次在庫中看到該遊戲的那天開始計算（第一次掃描把所有遊戲都視為舊的）。免費許可證、工具和額外 AppID 從不暫緩。手動啟動單個遊戲仍然可以。",
     "refund_held": "退款保護：{count} 個遊戲在等待（遊玩不到 {hours} 小時，在庫中不到 {days} 天）：{names}",
     "remote_group": "📱 手機遙控（iPhone 和 Android）",
-    "remote_intro": "用手機控制遊戲時長、成就和「免費包」。這臺電腦提供一個遙控頁面：在 iPhone 的 Safari 中開啟，然後選擇「新增到主螢幕」。出門在外時，電腦和手機上裝免費的 Tailscale 應用即可使用。",
+    "remote_intro": "用手機控制遊戲時長、成就和「免費包」。這臺電腦提供一個遙控頁面：在 iPhone 的 Safari 中開啟，然後選擇「新增到主螢幕」。外出時，手機應用程式可透過你自己的免費 Cloudflare 帳戶使用（無需 VPN），也可使用電腦和手機上的免費應用程式 Tailscale。",
     "remote_enable": "開啟手機遙控",
     "remote_port": "埠",
     "remote_active": "● 已開啟",

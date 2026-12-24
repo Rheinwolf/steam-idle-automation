@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam rembourse un jeu acheté il y a moins de 14 jours avec moins de 2 heures de jeu. L'idle consommerait discrètement ce droit, donc ces jeux attendent la fin de ce délai. Steam ne donne pas la date d'achat aux apps, donc l'app compte à partir du jour où elle a vu le jeu pour la première fois dans ta bibliothèque (le premier scan considère tout comme ancien). Les licences gratuites, outils et AppID personnels ne sont jamais retenus. Lancer un jeu à la main fonctionne toujours.",
     "refund_held": "Protection remboursement : {count} jeu(x) en attente (moins de {hours} h jouées, dans la bibliothèque depuis moins de {days} jours) : {names}",
     "remote_group": "📱 Télécommande mobile (iPhone et Android)",
-    "remote_intro": "Contrôle le Temps de jeu, les Succès et les Paquets gratuits depuis ton téléphone. Ce PC sert la page de télécommande : ouvre-la dans Safari sur l'iPhone et choisis « Sur l'écran d'accueil ». En déplacement, ça marche avec l'app gratuite Tailscale sur le PC et le téléphone.",
+    "remote_intro": "Contrôle le Temps de jeu, les Succès et les Paquets gratuits depuis ton téléphone. Ce PC sert la page de télécommande : ouvre-la dans Safari sur l'iPhone et choisis « Sur l'écran d'accueil ». En déplacement, l'app mobile passe par ton propre compte Cloudflare gratuit (sans VPN), ou bien utilise l'app gratuite Tailscale sur le PC et le téléphone.",
     "remote_enable": "Activer la télécommande mobile",
     "remote_port": "Port",
     "remote_active": "● Active",

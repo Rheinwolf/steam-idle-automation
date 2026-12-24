@@ -521,7 +521,7 @@ const Map<String, String> plTexts = {
   'Tailscale (unterwegs)': 'Tailscale (w drodze)',
   'Sonstiges Netz': 'Inna sieć',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Pilot w telefonie (iPhone i Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Steruj Czasem gry, Osiągnięciami i Darmowymi pakietami z telefonu. Ten PC serwuje stronę: otwórz ją w Safari na iPhonie i wybierz „Do ekranu początkowego”. W podróży działa z darmową aplikacją Tailscale na PC i telefonie.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Steruj Czasem gry, Osiągnięciami i Darmowymi pakietami z telefonu. Ten PC serwuje stronę: otwórz ją w Safari na iPhonie i wybierz „Do ekranu początkowego”. W drodze aplikacja na telefon działa przez Twoje własne darmowe konto Cloudflare (bez VPN) albo z darmową aplikacją Tailscale na komputerze i telefonie.',
   'Fernbedienung einschalten': 'Włącz pilota',
   'Port': 'Port',
   '● Aktiv': '● Aktywny',
@@ -3469,4 +3469,7 @@ const Map<String, String> plTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Licz także gry, których nie można już kupić',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '„Wszystkie gry na Steam”: tylko prawdziwe gry, bez dem i programów',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Każdy wiersz zawiera ten nad nim. „Liczy się dla Steam” pomija gry, które Steam dopiero poznaje. Ostatni wiersz wymaga katalogu Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Ten wybór decyduje tylko o tym, który adres znajdzie się w kodzie QR. W domu wybierz sieć domową. Drogi przez Cloudflare nie trzeba tu wybierać: telefon pozna ją w domu i sam użyje jej w drodze.',
+  'Unterwegs über Cloudflare: {state}': 'W drodze przez Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Skonfigurujesz to w ustawieniach, w „{title}”.',
 };
