@@ -2,7 +2,11 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Nederlands
 
-Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+
+## [4.7.1] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

@@ -2,7 +2,11 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Français
 
-Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
+Une version absente ici ne contient aucune modification de ce programme.
+
+## [4.7.1] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 
