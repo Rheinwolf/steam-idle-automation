@@ -50,6 +50,19 @@ void main() {
     }
   });
 
+  test('the swap for a game that is nearly done matches the Python app', () {
+    for (final c in shared['swaps'] as List) {
+      final games = [
+        for (final g in c['games'] as List)
+          ShareRunning(g[0] as int, (g[1] as num).toDouble(), (g[2] as num).toDouble(), endless: g[3] as bool)
+      ];
+      final waiting = [for (final w in c['waiting'] as List) (w[0] as int, (w[1] as num).toDouble())];
+      final want = c['swap'] as List?;
+      expect(SlotShare.pickSwap(games, waiting, opts(c['options'])), want == null ? null : (want[0], want[1]),
+          reason: '${c['name']}');
+    }
+  });
+
   test('borrowing and giving back match the Python app', () {
     for (final c in shared['loans'] as List) {
       final loan = ShareLoan();

@@ -9,6 +9,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.9] – 2026-12-24
+
+### Fixed – The right game makes room for Achievements
+- **A nearly finished game no longer waits:** while Playtime lends places to Achievements, the game furthest from its target is now always the one that pauses. After a restart, for example for an update, a game with a few minutes left could wait while one with many hours left kept running. Now the two swap places, and the paused game goes on first as soon as a place is free. Games you started by hand keep their place.
+- **The default for everyone:** *Furthest from its target* is the default for the game that makes room, also for new installations. If you chose another game or another order in the settings, that stays as it is and nothing is swapped.
+
 ## [4.6.8] – 2026-12-24
 
 ### Added – Phone app: ping and change log

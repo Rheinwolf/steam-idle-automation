@@ -44,6 +44,11 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz.
 - Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.
 
+### Das richtige Spiel macht Platz für Achievements (4.6.9)
+
+- **Ein fast fertiges Spiel wartet nicht mehr:** Solange Spielzeit Plätze an Achievements verleiht, pausiert jetzt immer das Spiel, das am weitesten vom Ziel entfernt ist. Nach einem Neustart, zum Beispiel für ein Update, konnte ein Spiel mit wenigen Minuten Rest warten, während eins mit vielen Stunden Rest weiterlief. Jetzt tauschen die beiden, und das pausierte Spiel läuft als erstes weiter, sobald ein Platz frei ist. Von Hand gestartete Spiele behalten ihren Platz.
+- **Der Standard für alle:** *Am weitesten vom Ziel entfernt* ist der Standard für das Spiel, das Platz macht, auch bei neuen Installationen. Hast du in den Einstellungen ein anderes Spiel oder eine andere Reihenfolge gewählt, bleibt das so, und es wird nichts getauscht.
+
 ## Playlists und nur bezahlte Spiele (4.5.1)
 
 In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und sie laufen, bis du sie stoppst. Mehr als 32 Spiele gleichzeitig zählt Steam nicht.

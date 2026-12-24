@@ -44,6 +44,11 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
 - Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
 
+### Właściwa gra zwalnia miejsce dla osiągnięć (4.6.9)
+
+- **Prawie ukończona gra już nie czeka:** dopóki czas gry użycza miejsc osiągnięciom, wstrzymywana jest teraz zawsze gra najbardziej oddalona od celu. Po ponownym uruchomieniu, na przykład z powodu aktualizacji, gra, której brakowało kilku minut, mogła czekać, a gra z wieloma godzinami do celu działała dalej. Teraz te dwie zamieniają się miejscami, a wstrzymana gra rusza jako pierwsza, gdy tylko zwolni się miejsce. Gry uruchomione ręcznie zachowują swoje miejsce.
+- **Ustawienie domyślne dla wszystkich:** *Najdalej od celu* to domyślny wybór gry, która zwalnia miejsce, także w nowych instalacjach. Jeśli w ustawieniach wybrano inną grę lub inną kolejność, tak zostaje i nic nie jest zamieniane.
+
 ## Playlisty i tylko płatne gry (4.5.1)
 
 Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działają, dopóki ich nie zatrzymasz. Steam nie liczy więcej niż 32 gier naraz.
