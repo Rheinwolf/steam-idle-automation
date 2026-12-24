@@ -9,18 +9,6 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.6.8] – 2026-12-24
-
-### Dodano – Aplikacja na telefon: ping i lista zmian
-- **Przycisk Ping:** W przeglądzie, pod kartami. Naciśnij, poczekaj, a pojawią się milisekundy całej drogi z telefonu do komputera i z powrotem oraz użyta droga. Dotknięcie karty pokazuje ostatnie pomiary, co jest mierzone i opcje.
-- **Lista zmian w aplikacji:** Dotknij wersji aplikacji w ustawieniach: wszystkie wersje, najnowsza na górze, w twoim języku, z wyszukiwaniem i oznaczeniem wersji na telefonie i na komputerze. Kopia zostaje na telefonie, więc można ją czytać także bez internetu.
-
-## [4.6.7] – 2026-12-24
-
-### Dodano – Aplikacja na telefon: od razu do głównego komputera
-- **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
-- **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
-
 ## [4.6.6] – 2026-12-24
 
 ### Dodano – Zdalne sterowanie w jednej karcie

@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 **ご自身の** Steam ライブラリのための、GUI 付きオールインワン・ツールボックスです。プレイ時間を積み上げ、実績を好みのペースで解除し（任意・初期設定はオフ）、無料の Steam パッケージを受け取り、ほかにも多数の Steam 補助機能を備えています。ゲームを実際に起動することも、ターミナルを使うことも、設定ファイルを手で編集することもありません。2 つの独立したプログラム（Python/Tkinter：Windows・macOS Apple Silicon・Linux、Flutter/Dart：Windows・macOS Apple Silicon・Linux）と、任意のスマホ用リモコン（Android/iOS）があります。
 
 > ✅ **最新リリース ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64 / macOS Apple Silicon (ARM64) / Linux x86_64・ARM64。** 4 プラットフォーム向けネイティブパッケージ（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`）、ローカル/Web API ライブラリ、プレイ時間・実績（7 種の並び順）・Free Packages 自動化と共有データフォルダ `Documents/Steam Idle Automation` に対応。
+
+<!-- tour:start -->
+## 📸 画面を見てみる
+
+<a href="../../../docs/screenshots/ja/playtime.webp"><img src="../../../docs/screenshots/ja/playtime.webp" alt="プレイ時間" width="100%"></a>
+
+**プレイ時間:** 最大 30 本のゲームを同時に実行します。緑の行は実行中、バーは目標までの進み具合、上のタイルはすべてが終わる時期を示します。
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/achievements.webp"><img src="../../../docs/screenshots/ja/achievements.webp" alt="実績" width="100%"></a><br>
+<b>実績</b><br>
+各ゲームに残っている実績の数がわかります。解除は初期設定ではオフで、ペースと順番は自分で決められます。
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/free-packages.webp"><img src="../../../docs/screenshots/ja/free-packages.webp" alt="無料パッケージ" width="100%"></a><br>
+<b>無料パッケージ</b><br>
+無料の Steam パッケージを見つけ、Steam の上限内でバックグラウンドで受け取ります。何を受け取るかは右側のフィルターで決まります。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/statistics.webp"><img src="../../../docs/screenshots/ja/statistics.webp" alt="統計" width="100%"></a><br>
+<b>統計</b><br>
+合計プレイ時間、次の節目までのカウントダウン、ランク、到達予定日を表示します。
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/designs.webp"><img src="../../../docs/screenshots/ja/designs.webp" alt="デザイン" width="100%"></a><br>
+<b>デザイン</b><br>
+10 種類のデザインから選ぶか、自分の色を使えます。クリックするだけで、ウィンドウがすぐに変わります。
+</td>
+</tr>
+</table>
+
+<sub>画像をクリックすると大きく表示されます。画像内のゲームと数字は架空のものです。 表示しているのは Python 版のプログラムです。</sub>
+<!-- tour:end -->
 
 ## 2つの独立したプログラム
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | 実績タブの表：ライブラリ、無料パッケージ、Steam の全ゲームと、それぞれ Steam プロフィールが数える分 | ✅ |
 | 4.6.5 | スマホリモコン：アドレス一覧に Cloudflare の説明と設定状態を表示 | ✅ |
 | 4.6.6 | スマホリモコン：自宅と外出先を 1 枚のカードに、固定アドレス、使用中の経路の表示 | ✅ |
-| 4.6.7 | スマホアプリ: メイン PC を直接表示、一覧はオフ可能、接続経路を表示 | ✅ |
-| 4.6.8 | スマホアプリ: PC までの往復ミリ秒を測る Ping ボタン、アプリのバージョンをタップして更新情報を表示 | ✅ |
 
 ## コミュニティ
 

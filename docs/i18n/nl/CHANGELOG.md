@@ -9,18 +9,6 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.6.8] – 2026-12-24
-
-### Toegevoegd – Telefoon-app: ping en wijzigingen
-- **Pingknop:** In het overzicht, onder de kaarten. Druk, wacht, en de milliseconden voor de hele reis van de telefoon naar de pc en terug verschijnen, samen met de gebruikte weg. Een tik op de kaart toont de laatste metingen, wat er gemeten wordt en de opties.
-- **Wijzigingen in de app:** Tik in de instellingen op de app-versie: alle versies, de nieuwste eerst, in jouw taal, met zoeken en markeringen voor de versie op de telefoon en op de pc. Een kopie blijft op de telefoon, dus ook zonder internet te lezen.
-
-## [4.6.7] – 2026-12-24
-
-### Toegevoegd – Telefoon-app: meteen naar de hoofd-pc
-- **Het overzicht kan uit:** Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen. De schakelaar staat bovenaan in de app-instellingen bij het startscherm; daar kies je ook de hoofd-pc.
-- **De weg is zichtbaar:** Onder de naam van de pc zie je nu hoe de telefoon verbonden is: thuisnetwerk, Tailscale of Cloudflare.
-
 ## [4.6.6] – 2026-12-24
 
 ### Toegevoegd – De afstandsbediening in één kaart

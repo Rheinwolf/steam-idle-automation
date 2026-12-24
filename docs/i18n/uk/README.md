@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 Набір інструментів «усе в одному» з графічним інтерфейсом для вашої **власної** бібліотеки Steam: накопичує ігровий час, відкриває досягнення у вибраному темпі (за бажанням, типово вимкнено), забирає безкоштовні пакети Steam і пропонує багато інших помічників для Steam – без справжнього запуску ігор, без термінала й без ручного редагування файлів налаштувань. Постачається як дві незалежні програми – Python/Tkinter (Windows, macOS Apple Silicon і Linux) та Flutter/Dart (Windows, macOS Apple Silicon і Linux) – плюс необов'язковий пульт на телефоні (Android/iOS).
 
 > ✅ **Актуальний реліз ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 та Linux ARM64.** Готові пакунки для всіх 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальна/API-бібліотека, час гри, досягнення (7 порядків), Free Packages із мінібраузером і спільна тека `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Погляд усередину
+
+<a href="../../../docs/screenshots/uk/playtime.webp"><img src="../../../docs/screenshots/uk/playtime.webp" alt="Ігровий час" width="100%"></a>
+
+**Ігровий час:** До 30 ігор працюють одночасно. Зелені рядки зараз запущені, смуга показує, скільки лишилося до мети, а плитки вгорі підказують, коли все буде готово.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/achievements.webp"><img src="../../../docs/screenshots/uk/achievements.webp" alt="Досягнення" width="100%"></a><br>
+<b>Досягнення</b><br>
+Дивіться, скількох досягнень бракує в кожній грі. Розблокування типово вимкнене; темп і порядок обираєте ви.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/free-packages.webp"><img src="../../../docs/screenshots/uk/free-packages.webp" alt="Безкоштовні пакети" width="100%"></a><br>
+<b>Безкоштовні пакети</b><br>
+Знаходить безкоштовні пакети Steam і отримує їх у фоні, у межах ліміту Steam. Фільтри праворуч вирішують, що саме ви отримаєте.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/statistics.webp"><img src="../../../docs/screenshots/uk/statistics.webp" alt="Статистика" width="100%"></a><br>
+<b>Статистика</b><br>
+Загальний ігровий час зі зворотним відліком до наступного рубежу, ваш ранг і приблизна дата, коли ви його досягнете.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/designs.webp"><img src="../../../docs/screenshots/uk/designs.webp" alt="Оформлення" width="100%"></a><br>
+<b>Оформлення</b><br>
+Десять готових варіантів або ваші власні кольори. Досить одного клацання, і вікно одразу змінюється.
+</td>
+</tr>
+</table>
+
+<sub>Натисніть на зображення, щоб збільшити його. Ігри та числа на зображеннях вигадані. На них показано програму на Python.</sub>
+<!-- tour:end -->
 
 ## Дві самостійні програми
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | Таблиця на вкладці досягнень: бібліотека, безкоштовні пакети й усі ігри Steam, і скільки з цього зараховує профіль Steam | ✅ |
 | 4.6.5 | Пульт на телефоні: список адрес пояснює роль Cloudflare і показує, чи його налаштовано | ✅ |
 | 4.6.6 | Пульт на телефоні: одна картка для дому й поза домом, постійна адреса та поточний шлях | ✅ |
-| 4.6.7 | Застосунок для телефона: відкривається одразу на головному ПК, список можна вимкнути, видно шлях підключення | ✅ |
-| 4.6.8 | Застосунок для телефона: кнопка «Пінг» з мілісекундами до ПК і назад, список змін за натисканням на версію застосунку | ✅ |
 
 ## Спільнота
 

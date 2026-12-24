@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 **आपकी अपनी** Steam लाइब्रेरी के लिए ग्राफ़िकल इंटरफ़ेस वाला ऑल-इन-वन टूलबॉक्स: यह प्लेटाइम जोड़ता है, आपकी चुनी गति से अचीवमेंट अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद), मुफ़्त Steam पैकेज क्लेम करता है और कई अन्य Steam सहायक सुविधाएँ देता है – बिना कोई गेम वास्तव में चलाए, बिना टर्मिनल और बिना कॉन्फ़िगरेशन फ़ाइलें हाथ से बदले। यह दो स्वतंत्र प्रोग्राम के रूप में आता है – Python/Tkinter (Windows, macOS Apple Silicon और Linux) और Flutter/Dart (Windows, macOS Apple Silicon और Linux) – साथ में एक वैकल्पिक फ़ोन रिमोट (Android/iOS)।
 
 > ✅ **वर्तमान रिलीज़ ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
+
+<!-- tour:start -->
+## 📸 अंदर की एक झलक
+
+<a href="../../../docs/screenshots/hi/playtime.webp"><img src="../../../docs/screenshots/hi/playtime.webp" alt="प्लेटाइम" width="100%"></a>
+
+**प्लेटाइम:** एक साथ 30 तक गेम चलते हैं। हरी पंक्तियाँ अभी चल रही हैं, पट्टी बताती है कि लक्ष्य कितना दूर है, और ऊपर के खाने बताते हैं कि सब कुछ कब पूरा होगा।
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/hi/achievements.webp"><img src="../../../docs/screenshots/hi/achievements.webp" alt="उपलब्धियाँ" width="100%"></a><br>
+<b>उपलब्धियाँ</b><br>
+देखें कि हर गेम में कितनी उपलब्धियाँ बाकी हैं। अनलॉक करना शुरू में बंद रहता है; रफ़्तार और क्रम आप तय करते हैं।
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/hi/free-packages.webp"><img src="../../../docs/screenshots/hi/free-packages.webp" alt="मुफ़्त पैकेज" width="100%"></a><br>
+<b>मुफ़्त पैकेज</b><br>
+मुफ़्त Steam पैकेज ढूँढता है और Steam की सीमा के भीतर उन्हें बैकग्राउंड में लेता है। आपको क्या मिलेगा, यह दाईं ओर के फ़िल्टर तय करते हैं।
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/hi/statistics.webp"><img src="../../../docs/screenshots/hi/statistics.webp" alt="आँकड़े" width="100%"></a><br>
+<b>आँकड़े</b><br>
+आपका कुल प्लेटाइम, अगले पड़ाव तक की उलटी गिनती, आपकी रैंक और वहाँ पहुँचने की अनुमानित तारीख़।
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/hi/designs.webp"><img src="../../../docs/screenshots/hi/designs.webp" alt="डिज़ाइन" width="100%"></a><br>
+<b>डिज़ाइन</b><br>
+दस तैयार डिज़ाइन या आपके अपने रंग। एक क्लिक काफ़ी है, विंडो तुरंत बदल जाती है।
+</td>
+</tr>
+</table>
+
+<sub>बड़ा देखने के लिए किसी तस्वीर पर क्लिक करें। तस्वीरों के गेम और आँकड़े काल्पनिक हैं। तस्वीरें Python प्रोग्राम की हैं।</sub>
+<!-- tour:end -->
 
 ## दो स्वतंत्र प्रोग्राम
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | उपलब्धियाँ टैब में तालिका: लाइब्रेरी, मुफ़्त पैकेज और Steam के सभी गेम, साथ में Steam प्रोफ़ाइल जो गिनती है | ✅ |
 | 4.6.5 | फ़ोन रिमोट: पतों की सूची बताती है कि Cloudflare की क्या भूमिका है और वह सेट है या नहीं | ✅ |
 | 4.6.6 | फ़ोन रिमोट: घर और बाहर के लिए एक कार्ड, स्थिर पता और इस्तेमाल हो रहा रास्ता | ✅ |
-| 4.6.7 | फ़ोन ऐप: सीधे मुख्य PC पर खुलता है, सूची बंद की जा सकती है, कनेक्शन का रास्ता दिखता है | ✅ |
-| 4.6.8 | फ़ोन ऐप: PC तक और वापस के मिलीसेकंड दिखाने वाला पिंग बटन, ऐप संस्करण पर टैप से बदलावों की सूची | ✅ |
 
 ## समुदाय
 

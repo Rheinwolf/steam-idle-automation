@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 **Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. İki bağımsız program olarak gelir – Python/Tkinter (Windows, macOS Apple Silicon ve Linux) ve Flutter/Dart (Windows, macOS Apple Silicon ve Linux) – ayrıca isteğe bağlı bir telefon kumandası (Android/iOS).
 
 > ✅ **Güncel sürüm ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
+
+<!-- tour:start -->
+## 📸 İçeriye bir bakış
+
+<a href="../../../docs/screenshots/tr/playtime.webp"><img src="../../../docs/screenshots/tr/playtime.webp" alt="Oyun süresi" width="100%"></a>
+
+**Oyun süresi:** Aynı anda 30 oyuna kadar çalışır. Yeşil satırlar şu anda çalışıyor, çubuk hedefe ne kadar kaldığını gösterir, üstteki kutular ise her şeyin ne zaman biteceğini söyler.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/achievements.webp"><img src="../../../docs/screenshots/tr/achievements.webp" alt="Başarımlar" width="100%"></a><br>
+<b>Başarımlar</b><br>
+Her oyunda kaç başarımın eksik olduğunu görün. Kilit açma varsayılan olarak kapalıdır; hızı ve sırayı siz belirlersiniz.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/free-packages.webp"><img src="../../../docs/screenshots/tr/free-packages.webp" alt="Ücretsiz paketler" width="100%"></a><br>
+<b>Ücretsiz paketler</b><br>
+Ücretsiz Steam paketlerini bulur ve Steam'in sınırı içinde arka planda alır. Sağdaki filtreler ne alacağınızı belirler.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/statistics.webp"><img src="../../../docs/screenshots/tr/statistics.webp" alt="İstatistikler" width="100%"></a><br>
+<b>İstatistikler</b><br>
+Toplam oyun süreniz, bir sonraki hedefe geri sayım, rütbeniz ve hedefe ulaşacağınız yaklaşık tarih.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/designs.webp"><img src="../../../docs/screenshots/tr/designs.webp" alt="Tasarımlar" width="100%"></a><br>
+<b>Tasarımlar</b><br>
+On hazır tasarım ya da kendi renkleriniz. Bir tıklama yeter, pencere hemen değişir.
+</td>
+</tr>
+</table>
+
+<sub>Büyük görmek için bir resme tıklayın. Resimlerdeki oyunlar ve sayılar uydurmadır. Resimler Python programını gösterir.</sub>
+<!-- tour:end -->
 
 ## İki bağımsız program
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | Başarımlar sekmesinde tablo: kütüphane, ücretsiz paketler ve Steam'deki tüm oyunlar, Steam profilinin saydığıyla birlikte | ✅ |
 | 4.6.5 | Telefon kumandası: adres listesi Cloudflare'in yerini ve kurulu olup olmadığını söylüyor | ✅ |
 | 4.6.6 | Telefon kumandası: ev ve dışarısı için tek kart, sabit adres ve kullanılan yol | ✅ |
-| 4.6.7 | Telefon uygulaması: doğrudan ana PC ile açılır, PC listesi kapatılabilir, bağlantı yolu görünür | ✅ |
-| 4.6.8 | Telefon uygulaması: PC'ye gidiş dönüş milisaniyesini gösteren Ping düğmesi, uygulama sürümüne dokununca yenilikler | ✅ |
 
 ## Topluluk
 

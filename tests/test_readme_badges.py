@@ -1,4 +1,4 @@
-"""The badges at the top of the README (English + 16 translations).
+"""The badges and pictures of the README (English + 16 translations).
 
 shields.io draws them with live values from GitHub. What it cannot know, or what would break silently, is checked
 here: the number of languages, the workflows they name, and that every language shows the same badges.
@@ -45,6 +45,19 @@ class ReadmeBadgesTest(unittest.TestCase):
         stable = [url for alt, url, _ in BADGE.findall(block(ROOT)) if alt.startswith("Stable")]
         self.assertEqual(len(stable), 3)
         self.assertFalse([url for url in stable if "semver" in url or "prerelease" in url])
+
+    def test_every_language_has_its_own_pictures(self):
+        scenes = {"playtime", "achievements", "free-packages", "statistics", "designs"}
+        for folder in [ROOT, *TRANSLATIONS]:
+            language = "en" if folder == ROOT else folder.name
+            with self.subTest(language):
+                text = (folder / "README.md").read_text(encoding="utf-8")
+                pictures = [folder / src for src in re.findall(r'<img src="([^"]+)"', text)]
+                self.assertEqual([p for p in pictures if not p.is_file()], [])
+                self.assertIn(ROOT / "assets" / "icon.png", [p.resolve() for p in pictures])
+                own = ROOT / "docs" / "screenshots" / language
+                self.assertEqual({p.resolve() for p in pictures if p.suffix == ".webp"},
+                                 {own / f"{scene}.webp" for scene in scenes})
 
 
 if __name__ == "__main__":

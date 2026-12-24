@@ -225,37 +225,6 @@ class Api {
     }
   }
 
-  /// One round trip phone → PC → phone with a stopwatch (v4.6.8), over the way every call takes right now;
-  /// `true` = through the letter box. Finding out which way that is does not count; connecting, encrypting
-  /// and the PC's answer do. Same rules as `timedPing` in `API.swift`.
-  Future<(double, bool)> timedPing() async {
-    Future<double> stop(Future<Object?> Function() work) async {
-      final watch = Stopwatch()..start();
-      await work();
-      return watch.elapsedMicroseconds / 1000;
-    }
-
-    final way = secret.isEmpty || roadMode == 'home' ? null : relay, known = _ways[secret];
-    var direct = way == null || (roadMode != 'only' && known?.$1 != true);
-    if (direct && way != null && (known == null || known.$2.isBefore(DateTime.now()))) direct = await _knock();
-    if (direct) {
-      try {
-        return (await stop(() => _callPinned('GET', 'ping', auth: false)), false);
-      } on ApiError catch (e) {
-        if (way == null || (e is! OfflineError && e is! CertError)) rethrow;
-        _ways.remove(secret);
-      }
-    }
-    try {
-      final ms = await stop(() => _far(way!, 'GET', 'ping', null));
-      if (roadMode != 'only') _ways.putIfAbsent(secret, () => (true, DateTime.now().add(wayFor)));
-      return (ms, true);
-    } on RoadError {
-      _ways.remove(secret); // look again next time
-      rethrow;
-    }
-  }
-
   /// Does the PC answer directly? Quick, so the way through the letter box starts soon.
   Future<bool> _knock() async {
     try {

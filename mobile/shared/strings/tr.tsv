@@ -116,12 +116,6 @@ start_auto	Otomatik – yalnızca bir PC gösteriliyorsa doğrudan o PC
 start_overview	Her zaman PC listesi
 start_last	En son kullanılan PC
 start_pc	%1$s doğrudan açılsın
-ov_show	PC listesini göster
-ov_hint	Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir.
-main_pc	Ana PC
-via_home	Ev ağı
-via_direct	Doğrudan
-via_now	Bağlantı: %1$s
 shown_title	Listedeki PC'ler
 shown_hint	Gizlenen PC'ler eşleşmiş kalır ve bildirim göndermeye devam eder.
 hidden_show	%1$d gizli PC'yi göster
@@ -349,42 +343,6 @@ say_game	%1$s içinde bir oyun aç
 lv_stop	Her şeyi durdur
 in_start	Başlat
 in_stop	Durdur
-# v4.6.8
-ping_title	PC'ye ping
-ping_go	Ping!
-ping_hint	Dokun, bekle ve PC'nin kaç milisaniyede yanıt verdiğini gör.
-ping_wait	Yolda…
-ping_none	Yanıt yok. PC kapalı, uyuyor ya da ölü taklidi yapıyor.
-ping_avg	%1$s ölçümün ortalaması
-ping_history	Son ölçümler
-ping_best	En hızlı
-ping_mean	Ortalama
-ping_slowest	En yavaş
-ping_what	Ne ölçülüyor?
-ping_what_text	Yolun tamamı: telefon PC'yi arar, ikisi şifreleme üzerinde anlaşır, PC programı yanıtlar ve yanıt geri gelir. Bu uygulamadaki her dokunuş aynı yolu izler. Oyundaki ping daha düşüktür çünkü orada hat zaten açıktır.
-ping_far_text	Şu anda Cloudflare'deki posta kutundan geçiyor. PC oraya sürekli açık bir hat tutar, yani mektup hemen iletilir ve beklemez. Süre dolambaçlı yola gider; telefondaki ya da PC'deki bir VPN bir tane daha ekler.
-ping_options	Seçenekler
-ping_count	Dokunuş başına ölçüm
-ping_jokes	Esprili yorumlar
-ping_j1	Göz kırpmaktan hızlı. PC'nin üstünde mi oturuyorsun?
-ping_j2	Çok hızlı. PC'nin canı belli ki sıkılıyormuş.
-ping_j3	İyi. Bir insanın irkilmesi aşağı yukarı bu kadar sürer.
-ping_j4	İdare eder. Sinyal manzaralı yolu seçmiş.
-ping_j5	Yavaş. Bir yerlerde bir posta güvercini soluklanıyor.
-ping_j6	Ah. Güvercin vefat etti, mirasçılarını yolluyoruz.
-cl_title	Yenilikler
-cl_installed	bu telefonda
-cl_on_pc	PC'de
-cl_offline	GitHub'a şu anda ulaşılamıyor. Bu telefonda zaten olanı görüyorsun.
-cl_nothing	Bu sürümde yalnızca PC programları değişti.
-cl_others	PC programlarını da göster
-cl_tests	Test satırlarını da göster
-cl_search	Değişikliklerde ara
-cl_new	yeni
-cl_preview	önizleme
-cl_loading	Değişiklikler yükleniyor…
-cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
-cl_empty	Hiçbir şey bulunamadı.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 Een alles-in-één-gereedschapskist met grafische interface voor **je eigen** Steam-bibliotheek: hij verzamelt speeltijd, ontgrendelt achievements in jouw tempo (optioneel, standaard uit), claimt gratis Steam-pakketten en biedt nog veel meer Steam-hulpmiddelen – zonder dat een spel echt start, zonder terminal en zonder configuratiebestanden met de hand te bewerken. Er zijn twee zelfstandige programma's – Python/Tkinter (Windows, macOS Apple Silicon & Linux) en Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus een optionele afstandsbediening voor je telefoon (Android/iOS).
 
 > ✅ **Huidige release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Een kijkje binnenin
+
+<a href="../../../docs/screenshots/nl/playtime.webp"><img src="../../../docs/screenshots/nl/playtime.webp" alt="Speeltijd" width="100%"></a>
+
+**Speeltijd:** Tot 30 games draaien tegelijk. Groene rijen draaien nu, de balk laat zien hoe ver het doel nog is en de tegels bovenaan vertellen wanneer alles klaar is.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/nl/achievements.webp"><img src="../../../docs/screenshots/nl/achievements.webp" alt="Prestaties" width="100%"></a><br>
+<b>Prestaties</b><br>
+Bekijk hoeveel prestaties elke game nog mist. Ontgrendelen staat standaard uit; jij bepaalt het tempo en de volgorde.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/nl/free-packages.webp"><img src="../../../docs/screenshots/nl/free-packages.webp" alt="Gratis pakketten" width="100%"></a><br>
+<b>Gratis pakketten</b><br>
+Vindt gratis Steam-pakketten en haalt ze op de achtergrond op, binnen de limiet van Steam. De filters rechts bepalen wat je krijgt.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/nl/statistics.webp"><img src="../../../docs/screenshots/nl/statistics.webp" alt="Statistieken" width="100%"></a><br>
+<b>Statistieken</b><br>
+Je totale speeltijd met een aftelklok tot de volgende mijlpaal, je rang en de datum waarop je die ongeveer haalt.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/nl/designs.webp"><img src="../../../docs/screenshots/nl/designs.webp" alt="Ontwerpen" width="100%"></a><br>
+<b>Ontwerpen</b><br>
+Tien kant-en-klare ontwerpen of je eigen kleuren. Eén klik is genoeg, het venster verandert meteen.
+</td>
+</tr>
+</table>
+
+<sub>Klik op een afbeelding om die groot te zien. De games en getallen op de afbeeldingen zijn verzonnen. De afbeeldingen tonen het Python-programma.</sub>
+<!-- tour:end -->
 
 ## Twee zelfstandige programma's
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | Tabel op het tabblad Prestaties: bibliotheek, gratis pakketten en alle spellen op Steam, met wat het Steam-profiel telt | ✅ |
 | 4.6.5 | Afstandsbediening: de adreslijst legt Cloudflare uit en toont of het is ingesteld | ✅ |
 | 4.6.6 | Afstandsbediening: één kaart voor thuis en onderweg, een vast adres en de weg die in gebruik is | ✅ |
-| 4.6.7 | Telefoon-app: opent meteen met de hoofd-pc, overzicht uitschakelbaar, verbindingsweg zichtbaar | ✅ |
-| 4.6.8 | Telefoon-app: pingknop met de milliseconden naar de pc en terug, wijzigingen via een tik op de app-versie | ✅ |
 
 ## Community
 

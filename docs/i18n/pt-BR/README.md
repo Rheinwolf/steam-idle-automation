@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 Uma caixa de ferramentas tudo-em-um com interface gráfica para a **sua própria** biblioteca Steam: acumula tempo de jogo, desbloqueia conquistas no seu ritmo (opcional, desativado por padrão), resgata pacotes gratuitos da Steam e oferece muitos outros utilitários para Steam – sem realmente iniciar nenhum jogo, sem terminal e sem editar arquivos de configuração à mão. São dois programas independentes – Python/Tkinter (Windows, macOS Apple Silicon e Linux) e Flutter/Dart (Windows, macOS Apple Silicon e Linux) – além de um controle remoto opcional pelo celular (Android/iOS).
 
 > ✅ **Versão atual ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Uma olhada por dentro
+
+<a href="../../../docs/screenshots/pt-BR/playtime.webp"><img src="../../../docs/screenshots/pt-BR/playtime.webp" alt="Tempo de jogo" width="100%"></a>
+
+**Tempo de jogo:** Até 30 jogos rodam ao mesmo tempo. As linhas verdes estão em execução, a barra mostra quanto falta para a meta e os blocos no topo dizem quando tudo estará pronto.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/pt-BR/achievements.webp"><img src="../../../docs/screenshots/pt-BR/achievements.webp" alt="Conquistas" width="100%"></a><br>
+<b>Conquistas</b><br>
+Veja quantas conquistas ainda faltam em cada jogo. O desbloqueio vem desligado; você define o ritmo e a ordem.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/pt-BR/free-packages.webp"><img src="../../../docs/screenshots/pt-BR/free-packages.webp" alt="Pacotes grátis" width="100%"></a><br>
+<b>Pacotes grátis</b><br>
+Encontra pacotes grátis da Steam e os resgata em segundo plano, dentro do limite da Steam. Os filtros à direita decidem o que você recebe.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/pt-BR/statistics.webp"><img src="../../../docs/screenshots/pt-BR/statistics.webp" alt="Estatísticas" width="100%"></a><br>
+<b>Estatísticas</b><br>
+Seu tempo de jogo total com contagem regressiva até o próximo marco, sua posição e a data em que você deve alcançá-lo.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/pt-BR/designs.webp"><img src="../../../docs/screenshots/pt-BR/designs.webp" alt="Designs" width="100%"></a><br>
+<b>Designs</b><br>
+Dez designs prontos ou suas próprias cores. Um clique basta e a janela muda na hora.
+</td>
+</tr>
+</table>
+
+<sub>Clique em uma imagem para ampliá-la. Os jogos e números nas imagens são inventados. As imagens mostram o programa Python.</sub>
+<!-- tour:end -->
 
 ## Dois programas independentes
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | Tabela na aba Conquistas: biblioteca, pacotes grátis e todos os jogos da Steam, com o que o perfil da Steam conta | ✅ |
 | 4.6.5 | Controle pelo celular: a lista de endereços explica a Cloudflare e mostra se está configurada | ✅ |
 | 4.6.6 | Controle pelo celular: um cartão para casa e fora, endereço fixo e caminho em uso | ✅ |
-| 4.6.7 | App do celular: abre direto no PC principal, lista de PCs desativável, caminho da conexão visível | ✅ |
-| 4.6.8 | App do celular: botão Ping com os milissegundos de ida e volta ao PC, novidades ao tocar na versão do app | ✅ |
 
 ## Comunidade
 

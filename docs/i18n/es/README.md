@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 Una caja de herramientas todo en uno con interfaz gráfica para **tu propia** biblioteca de Steam: acumula tiempo de juego, desbloquea logros a tu ritmo (opcional, desactivado por defecto), reclama paquetes gratuitos de Steam y ofrece muchas otras utilidades de Steam, sin iniciar realmente ningún juego, sin terminal y sin editar archivos de configuración a mano. Se ofrece como dos programas independientes – Python/Tkinter (Windows, macOS Apple Silicon y Linux) y Flutter/Dart (Windows, macOS Apple Silicon y Linux) – más un mando a distancia opcional para el móvil (Android/iOS).
 
 > ✅ **Versión actual ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 y Linux ARM64.** Paquetes listos para las 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tiempo de juego, logros (7 órdenes), Free Packages con mini-navegador y carpeta compartida `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Un vistazo por dentro
+
+<a href="../../../docs/screenshots/es/playtime.webp"><img src="../../../docs/screenshots/es/playtime.webp" alt="Tiempo de juego" width="100%"></a>
+
+**Tiempo de juego:** Hasta 30 juegos funcionan a la vez. Las filas verdes están en marcha, la barra muestra cuánto falta para el objetivo y los recuadros de arriba dicen cuándo estará todo listo.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/es/achievements.webp"><img src="../../../docs/screenshots/es/achievements.webp" alt="Logros" width="100%"></a><br>
+<b>Logros</b><br>
+Mira cuántos logros le faltan a cada juego. El desbloqueo viene desactivado; tú eliges el ritmo y el orden.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/es/free-packages.webp"><img src="../../../docs/screenshots/es/free-packages.webp" alt="Paquetes gratuitos" width="100%"></a><br>
+<b>Paquetes gratuitos</b><br>
+Encuentra paquetes gratuitos de Steam y los consigue en segundo plano, dentro del límite de Steam. Los filtros de la derecha deciden qué recibes.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/es/statistics.webp"><img src="../../../docs/screenshots/es/statistics.webp" alt="Estadísticas" width="100%"></a><br>
+<b>Estadísticas</b><br>
+Tu tiempo de juego total con una cuenta atrás hasta la próxima meta, tu rango y la fecha aproximada en que la alcanzarás.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/es/designs.webp"><img src="../../../docs/screenshots/es/designs.webp" alt="Diseños" width="100%"></a><br>
+<b>Diseños</b><br>
+Diez diseños listos o tus propios colores. Basta un clic y la ventana cambia al instante.
+</td>
+</tr>
+</table>
+
+<sub>Haz clic en una imagen para verla en grande. Los juegos y los números de las imágenes son inventados. Las imágenes muestran el programa Python.</sub>
+<!-- tour:end -->
 
 ## Dos programas independientes
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | Tabla en la pestaña Logros: biblioteca, paquetes gratis y todos los juegos de Steam, con lo que cuenta el perfil de Steam | ✅ |
 | 4.6.5 | Control desde el móvil: la lista de direcciones explica Cloudflare y si está configurado | ✅ |
 | 4.6.6 | Control desde el móvil: una tarjeta para casa y fuera, dirección fija y camino en uso | ✅ |
-| 4.6.7 | App del móvil: se abre directamente con el PC principal, lista de PC desactivable, camino de conexión visible | ✅ |
-| 4.6.8 | App del móvil: botón Ping con los milisegundos de ida y vuelta al PC, novedades al tocar la versión de la app | ✅ |
 
 ## Comunidad
 

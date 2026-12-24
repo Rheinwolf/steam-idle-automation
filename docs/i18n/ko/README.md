@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 **본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. 두 개의 독립 프로그램(Python/Tkinter: Windows, macOS Apple Silicon, Linux / Flutter/Dart: Windows, macOS Apple Silicon, Linux)과 선택 사항인 휴대폰 리모컨(Android/iOS)으로 제공됩니다.
 
 > ✅ **최신 릴리스 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
+
+<!-- tour:start -->
+## 📸 안을 들여다보기
+
+<a href="../../../docs/screenshots/ko/playtime.webp"><img src="../../../docs/screenshots/ko/playtime.webp" alt="플레이타임" width="100%"></a>
+
+**플레이타임:** 최대 30개의 게임이 동시에 실행됩니다. 초록색 줄은 실행 중이고, 막대는 목표까지 얼마나 남았는지, 위쪽 타일은 언제 모두 끝나는지 알려 줍니다.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/achievements.webp"><img src="../../../docs/screenshots/ko/achievements.webp" alt="도전 과제" width="100%"></a><br>
+<b>도전 과제</b><br>
+게임마다 도전 과제가 몇 개 남았는지 볼 수 있습니다. 잠금 해제는 기본적으로 꺼져 있으며, 속도와 순서는 직접 정합니다.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/free-packages.webp"><img src="../../../docs/screenshots/ko/free-packages.webp" alt="무료 패키지" width="100%"></a><br>
+<b>무료 패키지</b><br>
+무료 Steam 패키지를 찾아 Steam의 한도 안에서 백그라운드로 받습니다. 무엇을 받을지는 오른쪽 필터가 정합니다.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/statistics.webp"><img src="../../../docs/screenshots/ko/statistics.webp" alt="통계" width="100%"></a><br>
+<b>통계</b><br>
+총 플레이타임과 다음 목표까지의 카운트다운, 등급, 예상 달성일을 보여 줍니다.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/designs.webp"><img src="../../../docs/screenshots/ko/designs.webp" alt="디자인" width="100%"></a><br>
+<b>디자인</b><br>
+준비된 디자인 10가지 또는 나만의 색상. 한 번 클릭하면 창이 바로 바뀝니다.
+</td>
+</tr>
+</table>
+
+<sub>그림을 클릭하면 크게 볼 수 있습니다. 그림 속 게임과 숫자는 지어낸 것입니다. 그림은 Python 프로그램을 보여 줍니다.</sub>
+<!-- tour:end -->
 
 ## 두 개의 독립 프로그램
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | 도전 과제 탭의 표: 라이브러리, 무료 패키지, Steam의 모든 게임과 각각 Steam 프로필이 세는 수 | ✅ |
 | 4.6.5 | 휴대폰 리모컨: 주소 목록에서 Cloudflare의 역할과 설정 여부를 알려 줌 | ✅ |
 | 4.6.6 | 휴대폰 리모컨: 집과 밖을 카드 하나로, 고정 주소, 사용 중인 길 표시 | ✅ |
-| 4.6.7 | 휴대폰 앱: 기본 PC로 바로 열림, 목록 끄기 가능, 연결 경로 표시 | ✅ |
-| 4.6.8 | 휴대폰 앱: PC까지 왕복 밀리초를 보여 주는 핑 버튼, 앱 버전을 탭하면 변경 내역 | ✅ |
 
 ## 커뮤니티
 

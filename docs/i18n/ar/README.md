@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -29,6 +29,43 @@
 صندوق أدوات متكامل بواجهة رسومية لمكتبة Steam **الخاصة بك**: يجمع وقت اللعب، ويفتح الإنجازات بالوتيرة التي تختارها (اختياري، معطّل افتراضيًا)، ويحصل على حزم Steam المجانية، ويقدّم العديد من أدوات Steam المساعدة الأخرى – دون تشغيل أي لعبة فعليًا، ودون طرفية، ودون تعديل ملفات الإعدادات يدويًا. يأتي كبرنامجين مستقلين – Python/Tkinter (Windows وmacOS Apple Silicon وLinux) وFlutter/Dart (Windows وmacOS Apple Silicon وLinux) – بالإضافة إلى جهاز تحكم اختياري عبر الهاتف (Android/iOS).
 
 > ✅ **الإصدار الحالي ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64 و macOS Apple Silicon (ARM64) و Linux x86_64 و Linux ARM64.** حزم جاهزة للمنصات الأربع (Windows `.exe` و macOS ARM64 `.dmg` و Linux `.tar.gz` + `.deb`) مع مكتبة محلية/API ووقت اللعب والإنجازات (7 أوضاع ترتيب) و Free Packages بالمتصفح المصغّر ومجلد البيانات المشترك `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 نظرة من الداخل
+
+<a href="../../../docs/screenshots/ar/playtime.webp"><img src="../../../docs/screenshots/ar/playtime.webp" alt="وقت اللعب" width="100%"></a>
+
+**وقت اللعب:** يعمل ما يصل إلى 30 لعبة في الوقت نفسه. الصفوف الخضراء قيد التشغيل، ويُظهر الشريط المسافة المتبقية إلى الهدف، وتخبرك البطاقات في الأعلى متى ينتهي كل شيء.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/achievements.webp"><img src="../../../docs/screenshots/ar/achievements.webp" alt="الإنجازات" width="100%"></a><br>
+<b>الإنجازات</b><br>
+اعرف عدد الإنجازات المتبقية في كل لعبة. فتح الإنجازات متوقف افتراضيًا، وأنت تحدد السرعة والترتيب.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/free-packages.webp"><img src="../../../docs/screenshots/ar/free-packages.webp" alt="الحزم المجانية" width="100%"></a><br>
+<b>الحزم المجانية</b><br>
+يعثر على حزم Steam المجانية ويحصل عليها في الخلفية ضمن حد Steam. وتحدد المرشحات الجانبية ما ستحصل عليه.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/statistics.webp"><img src="../../../docs/screenshots/ar/statistics.webp" alt="الإحصاءات" width="100%"></a><br>
+<b>الإحصاءات</b><br>
+إجمالي وقت لعبك مع عد تنازلي إلى المرحلة التالية، ورتبتك، والتاريخ التقريبي لبلوغها.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/designs.webp"><img src="../../../docs/screenshots/ar/designs.webp" alt="التصاميم" width="100%"></a><br>
+<b>التصاميم</b><br>
+عشرة تصاميم جاهزة أو ألوانك الخاصة. نقرة واحدة تكفي، وتتغير النافذة فورًا.
+</td>
+</tr>
+</table>
+
+<sub>انقر على صورة لعرضها بحجم كبير. الألعاب والأرقام في الصور مختلقة. وتُظهر الصور برنامج Python.</sub>
+<!-- tour:end -->
 
 ## برنامجان مستقلان
 
@@ -362,8 +399,6 @@ steam-idle serve playtime
 | 4.6.4 | جدول في تبويب الإنجازات: المكتبة والحزم المجانية وكل الألعاب على Steam، مع ما يحتسبه ملف Steam الشخصي | ✅ |
 | 4.6.5 | التحكم من الهاتف: قائمة العناوين توضح دور Cloudflare وهل تم إعداده | ✅ |
 | 4.6.6 | التحكم من الهاتف: بطاقة واحدة للمنزل وخارجه وعنوان ثابت والطريق المستخدم | ✅ |
-| 4.6.7 | تطبيق الهاتف: يفتح مباشرة على الجهاز الرئيسي، ويمكن إيقاف القائمة، وتظهر طريقة الاتصال | ✅ |
-| 4.6.8 | تطبيق الهاتف: زر بينغ يعرض الميلي ثواني إلى الكمبيوتر والعودة، وقائمة التغييرات بالضغط على إصدار التطبيق | ✅ |
 
 ## المجتمع
 

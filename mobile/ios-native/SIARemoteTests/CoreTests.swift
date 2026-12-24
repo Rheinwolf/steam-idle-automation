@@ -163,38 +163,6 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(q.look, "auto"); XCTAssertEqual(q.start, "last")
     }
 
-    func testWithoutTheOverviewThereIsAlwaysAPC() throws {
-        var p = AppPrefs()
-        p.setOverview(false, ["a", "b"], open: "b")
-        XCTAssertEqual(p.start, "b")
-        XCTAssertEqual(p.startPC(["a", "b"]), "b")
-        XCTAssertEqual(p.startPC(["a"]), "a") // the main PC was removed
-        XCTAssertNil(p.startPC([]))
-        p.lastOpen = "a"
-        XCTAssertEqual(p.startPC(["a", "b"]), "b")
-        p.start = "last"
-        XCTAssertEqual(p.startPC(["a", "b"]), "a")
-        p.setOverview(false, ["a", "b"], open: "b")
-        XCTAssertEqual(p.start, "last")
-        p.resetDesign()
-        XCTAssertFalse(p.overview)
-        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
-        XCTAssertTrue(try JSONDecoder().decode(AppPrefs.self, from: Data("{}".utf8)).overview)
-    }
-
-    func testReach() throws {
-        // the same cases as mobile/test/overview_test.dart
-        let cases: [(String, Reach)] = [
-            ("192.168.1.20", .home), ("10.0.0.2", .home), ("172.31.0.1", .home), ("172.32.0.1", .direct), ("100.101.102.103", .tailscale),
-            ("100.128.0.1", .direct), ("8.8.8.8", .direct), ("gaming-pc", .home), ("PC.local", .home), ("pc.tail1234.ts.net", .tailscale),
-            ("pc.example.com", .direct), ("fd7a:115c:a1e0::1", .tailscale), ("[fe80::1]", .home), ("2a02::1", .direct),
-        ]
-        for (host, way) in cases {
-            XCTAssertEqual(Reach.of(host, far: false), way, host)
-            XCTAssertEqual(Reach.of(host, far: true), .cloudflare)
-        }
-    }
-
     func testOfflineAlarm() {
         L10n.setUp(preferred: ["en"])
         var pc = PC(id: "x", host: "h", port: 1, token: "t")
@@ -319,89 +287,5 @@ final class CoreTests: XCTestCase {
         let plist = "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>Entitlements</key><dict><key>com.apple.security.application-groups</key><array><string>group.x.steamidle.AB12</string></array></dict></dict></plist>"
         XCTAssertEqual(SharedBox.groups(inProfile: Data([1, 2, 255]) + Data(plist.utf8) + Data([0, 9])), ["group.x.steamidle.AB12"])
         XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
-    }
-
-    // MARK: - v4.6.8: ping and change log (Android: mobile/test/ping_changelog_test.dart)
-
-    func testPingLog() {
-        var log = PingLog()
-        XCTAssertNil(log.result); XCTAssertNil(log.best); XCTAssertNil(log.mean)
-        log.begin(); log.add(PingShot(ms: 100)); log.add(PingShot(ms: 200))
-        XCTAssertEqual(log.result, 150); XCTAssertEqual(log.best, 100); XCTAssertEqual(log.slowest, 200)
-        log.begin(); log.add(PingShot(ms: nil))
-        XCTAssertNil(log.result); XCTAssertEqual(log.mean, 150); XCTAssertEqual(log.run, 1)
-        for _ in 0..<50 { log.add(PingShot(ms: 1)) }
-        XCTAssertEqual(log.shots.count, PingLog.keep)
-        XCTAssertEqual([5, 30, 99, 100, 250, 600, 1500].map { PingLog.remark($0) }, [1, 2, 2, 3, 4, 5, 6])
-    }
-
-    func testPingAnswersInTheDemoAndFailsWithoutAPC() async throws {
-        let got = try await API(pc: Demo.pc()).timedPing()
-        XCTAssertGreaterThanOrEqual(got.ms, 0); XCTAssertFalse(got.far)
-        do {
-            _ = try await API(baseURL: "http://127.0.0.1:1", token: "t").timedPing()
-            XCTFail("nobody lives there")
-        } catch {}
-    }
-
-    func testOptionsOfPingAndChangeLog() throws {
-        var p = AppPrefs(); p.pingCount = 5; p.pingJokes = false; p.logOthers = true; p.logTests = true
-        var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
-        back.resetDesign() // the design goes back, these stay
-        XCTAssertEqual(back.pingCount, 5); XCTAssertFalse(back.pingJokes); XCTAssertTrue(back.logOthers); XCTAssertTrue(back.logTests)
-        let old = try JSONDecoder().decode(AppPrefs.self, from: Data("{\"pingCount\": 999}".utf8))
-        XCTAssertEqual(old.pingCount, 1); XCTAssertTrue(old.pingJokes); XCTAssertFalse(old.logOthers)
-    }
-
-    func testChangeLogReadsLikeThePCPrograms() throws {
-        let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "changelog", withExtension: "json"))
-        let fx = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
-        let files = try XCTUnwrap(fx["files"] as? [String: String]), cases = J.ml(fx["build"])
-        XCTAssertFalse(cases.isEmpty)
-        for c in cases {
-            let want = J.ml(c["entries"]).map { e in
-                LogEntry(version: J.s(e["version"]), date: J.s(e["date"]), parts: (e["parts"] as? [[String]] ?? []).map { .init(kind: $0[0], text: $0[1]) })
-            }
-            XCTAssertEqual(ChangeLog.build(files, upto: J.s(c["upto"]), own: J.s(c["own"]), others: J.b(c["others"], false), tests: J.b(c["tests"], false)), want)
-        }
-        let lines = try XCTUnwrap(fx["lines"] as? JSON), out = try XCTUnwrap(lines["out"] as? [[Any]])
-        XCTAssertEqual(ChangeLog.lines(J.s(lines["text"])), out.map { l in
-            ChangeLog.Line(kind: J.s(l[0]), spans: (l[1] as? [[String]] ?? []).map { .init(text: $0[0], style: $0[1]) })
-        })
-        let e = LogEntry(version: "1.0.1", parts: [.init(kind: "shared", text: "- vier versteckt")])
-        XCTAssertTrue(ChangeLog.matches(e, "versteckt VIER")); XCTAssertFalse(ChangeLog.matches(e, "fünf"))
-        XCTAssertTrue(ChangeLog.isNewer("4.10.0", "4.9.9")); XCTAssertFalse(ChangeLog.isNewer("4.6.8", "4.6.8"))
-    }
-
-    func testChangeLogIsKeptOnThePhone() async {
-        final class Web { var files: [String: String] = [:]; var down = false; var asked: [(String, String)] = [] }
-        let web = Web(), file = FileManager.default.temporaryDirectory.appendingPathComponent("cl-\(UUID().uuidString).json")
-        defer { try? FileManager.default.removeItem(at: file) }
-        web.files = ["docs/i18n/de/CHANGELOG.md": "## [1.0.2]\n\n- neu\n", "CHANGELOG-Mobile.md": "## [1.0.1]\n\n- phone\n"]
-        let loader = LogLoader(file: file, fetch: { url, tag in
-            web.asked.append((url, tag))
-            if web.down { throw URLError(.notConnectedToInternet) }
-            if url.hasPrefix("https://api.github.com/") {
-                return (200, "", Data("[{\"tag_name\":\"v99.0.0\",\"prerelease\":true},{\"tag_name\":\"v1.0.2\",\"prerelease\":false}]".utf8))
-            }
-            guard let text = web.files[url.components(separatedBy: "/main/").last ?? ""] else { return (404, "", Data()) }
-            return tag == "e" ? (304, "", Data()) : (200, "e", Data(text.utf8))
-        })
-        var got = await loader.load("de", others: false)
-        XCTAssertFalse(got.offline); XCTAssertEqual(got.cache.unfinished, ["99.0.0"])
-        XCTAssertEqual(Set(got.cache.texts("de").texts.keys), ["shared", "mobile"]); XCTAssertTrue(got.cache.texts("de").english)
-        XCTAssertFalse(web.asked.contains { $0.0.contains("Python") })
-        let first = got.cache
-        web.asked = []
-        got = await loader.load("de", others: false)
-        XCTAssertEqual(web.asked.first?.1, "e"); XCTAssertEqual(got.cache, first) // 304: the copy stays
-        web.down = true
-        got = await loader.load("de", others: false)
-        XCTAssertTrue(got.offline); XCTAssertEqual(got.cache, first); XCTAssertEqual(loader.stored(), first)
-    }
-
-    func testRoutesToPingAndChangeLog() {
-        XCTAssertEqual(Route(url: URL(string: "steamidle://ping")!), .ping)
-        XCTAssertEqual(Route(url: Route.changelog.url), .changelog)
     }
 }

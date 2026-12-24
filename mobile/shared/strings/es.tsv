@@ -116,12 +116,6 @@ start_auto	Automático: directamente el PC si solo se muestra uno
 start_overview	Siempre la lista de PC
 start_last	El último PC usado
 start_pc	Abrir %1$s directamente
-ov_show	Mostrar la lista de PC
-ov_hint	Si se desactiva, la app se abre siempre con tu PC principal y desaparece la flecha de arriba a la izquierda. Tus otros PC y la opción de añadir un PC están entonces en la pestaña de ajustes.
-main_pc	PC principal
-via_home	Red doméstica
-via_direct	Directo
-via_now	Conectado por: %1$s
 shown_title	PC en la lista
 shown_hint	Los PC ocultos siguen emparejados y siguen enviando avisos.
 hidden_show	Mostrar %1$d PC ocultos
@@ -349,42 +343,6 @@ say_game	Abre un juego en %1$s
 lv_stop	Detener todo
 in_start	Iniciar
 in_stop	Detener
-# v4.6.8
-ping_title	Ping al PC
-ping_go	¡Ping!
-ping_hint	Pulsa, espera y verás cuántos milisegundos tarda tu PC en responder.
-ping_wait	En camino…
-ping_none	Sin respuesta. El PC está apagado, dormido o haciéndose el muerto.
-ping_avg	Media de %1$s
-ping_history	Últimas mediciones
-ping_best	La más rápida
-ping_mean	Media
-ping_slowest	La más lenta
-ping_what	¿Qué se mide?
-ping_what_text	Todo el viaje: el móvil llama al PC, ambos acuerdan el cifrado, el programa del PC responde y la respuesta vuelve. Cada toque en esta app hace ese mismo viaje. El ping de un juego es menor porque su línea ya está abierta.
-ping_far_text	Ahora mismo pasa por tu buzón en Cloudflare. El PC mantiene una línea abierta con él, así que la carta se entrega al instante y no se queda esperando. El tiempo se va en el rodeo, y una VPN en el móvil o el PC añade otro.
-ping_options	Opciones
-ping_count	Mediciones por pulsación
-ping_jokes	Comentarios graciosos
-ping_j1	Más rápido que un parpadeo. ¿Estás sentado encima del PC?
-ping_j2	Muy rápido. Está claro que el PC se aburría.
-ping_j3	Bien. Más o menos lo que tarda una persona en asustarse.
-ping_j4	Pasable. La señal tomó la ruta panorámica.
-ping_j5	Lento. En algún lugar una paloma mensajera recupera el aliento.
-ping_j6	Ay. La paloma ha fallecido, enviamos a los herederos.
-cl_title	Novedades
-cl_installed	en este móvil
-cl_on_pc	en el PC
-cl_offline	No se puede acceder a GitHub ahora mismo. Ves lo que este móvil ya tiene.
-cl_nothing	En esta versión solo cambiaron los programas de PC.
-cl_others	Mostrar también los programas de PC
-cl_tests	Mostrar también las líneas de pruebas
-cl_search	Buscar en los cambios
-cl_new	nueva
-cl_preview	vista previa
-cl_loading	Cargando los cambios…
-cl_english	Una parte no está disponible en tu idioma ahora mismo y se muestra en inglés.
-cl_empty	No se encontró nada.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

@@ -4,18 +4,6 @@
 
 スマホアプリは PC 版と同じバージョン番号を持ち、リリースごとにビルドし直されます。ここにないバージョンでは、アプリに変更はありません。
 
-## [4.6.8] – 2026-12-24
-
-個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-
-- **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
-
-## [4.6.7] – 2026-12-24
-
-個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-
-- **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
-
 ## [4.5.0] – 2026-12-23
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

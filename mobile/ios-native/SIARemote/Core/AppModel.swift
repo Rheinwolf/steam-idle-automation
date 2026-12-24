@@ -37,11 +37,6 @@ final class AppModel {
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
 
-    // ping (v4.6.8)
-    var pings = PingLog()
-    /// Since when a round trip is on its way, nil = none.
-    var pingSince: Date?
-
     /// Short message for a toast at the bottom (nil = none).
     var toast: String?
     private var toastTask: Task<Void, Never>?
@@ -67,25 +62,7 @@ final class AppModel {
         prefs = store.loadPrefs()
         loaded = true
         if pcs.contains(where: { $0.notify }) { Background.schedule() }
-        openStart()
-    }
-
-    /// Shows the PC of the start screen at once, so the overview does not flash up before it.
-    private func openStart() {
-        guard let id = prefs.startPC(pcs.map(\.id)) else { return }
-        openId = id
-        Task { await open(id) }
-    }
-
-    /// The name of a PC; the same PC paired under two addresses also gets its address.
-    func label(_ pc: PC) -> String { pcs.filter { $0.name == pc.name }.count > 1 ? "\(pc.name) (\(pc.host))" : pc.name }
-
-    /// How the open PC is reached right now, nil while it does not answer.
-    var reach: Reach? {
-        guard conn == .online, let pc = current, pc.id != Demo.id else { return nil }
-        let roads = Roads.shared, mode = roads.mode
-        let far = pc.relay != nil && !pc.secret.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.secret)?.far == true)
-        return Reach.of(pc.host, far: far)
+        if let id = prefs.startPC(pcs.map(\.id)) { Task { await open(id) } }
     }
 
     func setPrefs(_ p: AppPrefs) {
@@ -106,7 +83,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        pings = PingLog(); status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
+        status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -171,33 +148,6 @@ final class AppModel {
     /// A game that reached its goal while you are looking gets its own little drum roll.
     private func feel(_ new: Status) {
         if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
-    }
-
-    // MARK: - ping (v4.6.8)
-
-    /// Sends one round trip after the other and notes how long each took.
-    func measure() async {
-        guard pingSince == nil, let pc = current else { return }
-        defer { pingSince = nil }
-        Haptics.tap(prefs)
-        pings.begin()
-        let client = api(pc)
-        for n in 0..<prefs.pingCount {
-            if n > 0 { try? await Task.sleep(for: .milliseconds(200)) }
-            let start = Date()
-            pingSince = start
-            var shot = PingShot(ms: nil, reach: nil)
-            do {
-                let got = try await client.timedPing()
-                shot = PingShot(ms: got.ms, reach: pc.id == Demo.id ? nil : Reach.of(pc.host, far: got.far))
-            } catch ApiError.road(let code) {
-                shot = PingShot(ms: nil, reach: .cloudflare, problem: code)
-            } catch {}
-            guard openId == pc.id else { return }
-            pings.add(shot)
-            if shot.ms == nil { return Haptics.error(prefs) }
-        }
-        Haptics.success(prefs)
     }
 
     // MARK: - details (v4.4.8)
@@ -387,17 +337,7 @@ final class AppModel {
         if p.start == id { p.start = "auto" }
         setPrefs(p)
         openId = nil
-        if !p.overview { openStart() }
     }
-
-    func setOverview(_ on: Bool) {
-        var p = prefs
-        p.setOverview(on, pcs.map(\.id), open: openId)
-        setPrefs(p)
-    }
-
-    /// The settings were closed on the overview: if it was switched off there, go to the main PC.
-    func leaveOverview() { if !prefs.overview && openId == nil { openStart() } }
 
     func setHidden(_ id: String, _ hidden: Bool) {
         var p = prefs

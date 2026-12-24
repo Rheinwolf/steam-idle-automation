@@ -48,7 +48,7 @@ struct PCListView: View {
                 }
             }
             .sheet(isPresented: $pairing) { PairView() }
-            .sheet(isPresented: $settings, onDismiss: { model.leaveOverview() }) { AppSettingsView() }
+            .sheet(isPresented: $settings) { AppSettingsView() }
         }
     }
 

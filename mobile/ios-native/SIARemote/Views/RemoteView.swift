@@ -67,11 +67,9 @@ struct RemoteView: View {
                 .navigationTitle(model.openId == Demo.id ? "" : model.current?.name ?? "")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    if model.prefs.overview {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button { model.close() } label: { Image(systemName: "chevron.backward") }
-                                .accessibilityLabel(t("pcs_title"))
-                        }
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { model.close() } label: { Image(systemName: "chevron.backward") }
+                            .accessibilityLabel(t("pcs_title"))
                     }
                     ToolbarItem(placement: .principal) { if model.openId != Demo.id { TitleView() } } // the demo banner sits there
                 }
@@ -92,15 +90,8 @@ private struct TitleView: View {
                 if model.current?.encrypted == true { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(Sia.ok) }
             }
             if let pc = model.current {
-                HStack(spacing: 4) {
-                    Text(model.status.map { "\(pc.programLabel) v\($0.version)" } ?? "\(pc.host):\(pc.port)")
-                    if let way = model.reach {
-                        Text("·")
-                        Image(systemName: way.icon).imageScale(.small)
-                        Text(way.label)
-                    }
-                }
-                .font(.caption2).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+                Text(model.status.map { "\(pc.programLabel) v\($0.version)" } ?? "\(pc.host):\(pc.port)")
+                    .font(.caption2).foregroundStyle(.secondary)
             }
         }
     }

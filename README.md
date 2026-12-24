@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -25,6 +25,43 @@
 An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It comes as two independent programs – Python/Tkinter (Windows, macOS Apple Silicon & Linux) and Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus an optional phone remote (Android/iOS).
 
 > ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64 & ARM64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+
+<!-- tour:start -->
+## 📸 A look inside
+
+<a href="docs/screenshots/en/playtime.webp"><img src="docs/screenshots/en/playtime.webp" alt="Playtime" width="100%"></a>
+
+**Playtime:** Up to 30 games run at once. Green rows are running, the bar shows how far each one is from its goal, and the tiles at the top tell you when everything is done.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/screenshots/en/achievements.webp"><img src="docs/screenshots/en/achievements.webp" alt="Achievements" width="100%"></a><br>
+<b>Achievements</b><br>
+See how many achievements each game still has. Unlocking is off by default; you set the pace and the order.
+</td>
+<td width="50%" valign="top">
+<a href="docs/screenshots/en/free-packages.webp"><img src="docs/screenshots/en/free-packages.webp" alt="Free Packages" width="100%"></a><br>
+<b>Free Packages</b><br>
+Finds free Steam packages and claims them in the background, within Steam's limit. The filters on the right decide what you get.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/screenshots/en/statistics.webp"><img src="docs/screenshots/en/statistics.webp" alt="Statistics" width="100%"></a><br>
+<b>Statistics</b><br>
+Your total playtime with a countdown to the next milestone, your rank and the date you should reach it.
+</td>
+<td width="50%" valign="top">
+<a href="docs/screenshots/en/designs.webp"><img src="docs/screenshots/en/designs.webp" alt="Designs" width="100%"></a><br>
+<b>Designs</b><br>
+Ten ready-made designs or your own colours. A click is enough, the window changes at once.
+</td>
+</tr>
+</table>
+
+<sub>Click a picture to see it large. The games and numbers in the pictures are made up. The pictures show the Python program.</sub>
+<!-- tour:end -->
 
 ## Two separate programs
 
@@ -372,8 +409,6 @@ steam-idle serve playtime
 | 4.6.4 | Table in the Achievements tab: library, free packages and every game on Steam, each with what the Steam profile counts | ✅ |
 | 4.6.5 | Phone remote: the address list says how Cloudflare fits in and whether it is set up | ✅ |
 | 4.6.6 | Phone remote: one card for home and the road, a fixed address, and which way is in use | ✅ |
-| 4.6.7 | Phone app: opens straight with the main PC, the overview can be switched off, the way of the connection is shown | ✅ |
-| 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
 
 ## For developers
 

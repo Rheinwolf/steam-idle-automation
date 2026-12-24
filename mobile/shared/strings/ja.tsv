@@ -116,12 +116,6 @@ start_auto	自動 – 表示中のPCが1台だけならそのPCを直接
 start_overview	常にPC一覧
 start_last	最後に使ったPC
 start_pc	%1$s を直接開く
-ov_show	PC の一覧を表示
-ov_hint	オフにすると、アプリは常にメイン PC の画面で開き、左上の矢印は消えます。ほかの PC と PC の追加は設定タブにあります。
-main_pc	メイン PC
-via_home	ホームネットワーク
-via_direct	直接
-via_now	接続経路: %1$s
 shown_title	一覧に表示するPC
 shown_hint	非表示にしたPCもペアリングは保たれ、通知も届きます。
 hidden_show	非表示のPCを表示（%1$d台）
@@ -349,42 +343,6 @@ say_game	%1$sでゲームを開く
 lv_stop	すべて停止
 in_start	開始
 in_stop	停止
-# v4.6.8
-ping_title	PCへのPing
-ping_go	Ping!
-ping_hint	押して待つだけ。PCの返事に何ミリ秒かかるかが分かります。
-ping_wait	移動中…
-ping_none	返事がありません。PCは電源が切れているか、眠っているか、死んだふりをしています。
-ping_avg	%1$s回の平均
-ping_history	最近の測定
-ping_best	最速
-ping_mean	平均
-ping_slowest	最遅
-ping_what	何を測っているの？
-ping_what_text	往復のすべてです。スマホがPCを呼び出し、暗号化を取り決め、PCのプログラムが返事をし、それが戻ってきます。このアプリのタップはどれも同じ道を通ります。ゲームのPingが小さいのは、回線がすでにつながっているからです。
-ping_far_text	今はCloudflareの郵便受けを経由しています。PCはそこへの回線を開いたままにしているので、手紙はすぐに渡され、置きっぱなしにはなりません。時間がかかるのは遠回りのためで、スマホやPCのVPNがあるとさらに遠回りになります。
-ping_options	オプション
-ping_count	1回の押下での測定数
-ping_jokes	おもしろコメント
-ping_j1	まばたきより速い。PCの上に座っていますか？
-ping_j2	とても速い。PCはどうやら暇だったようです。
-ping_j3	良好。人がびっくりするのにかかる時間とほぼ同じです。
-ping_j4	まあまあ。信号は景色のいい道を選んだようです。
-ping_j5	遅め。どこかで伝書鳩がひと休みしています。
-ping_j6	うわっ。鳩は亡くなりました。相続人を送ります。
-cl_title	更新情報
-cl_installed	このスマホ
-cl_on_pc	PC
-cl_offline	今はGitHubに接続できません。このスマホに保存済みの内容を表示しています。
-cl_nothing	このバージョンではPC用プログラムだけが変わりました。
-cl_others	PC用プログラムも表示
-cl_tests	テストの行も表示
-cl_search	変更履歴を検索
-cl_new	新着
-cl_preview	プレビュー
-cl_loading	変更履歴を読み込み中…
-cl_english	一部は現在お使いの言語では利用できないため、英語で表示しています。
-cl_empty	見つかりませんでした。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

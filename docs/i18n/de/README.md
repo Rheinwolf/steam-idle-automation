@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 Ein Alles-in-einem-Werkzeugkasten mit grafischer Oberfläche für **deine eigene** Steam-Bibliothek: Er sammelt Spielzeit, schaltet Erfolge in deinem Tempo frei (optional, standardmäßig aus), holt kostenlose Steam-Pakete ab und bietet viele weitere Steam-Helfer – ohne dass ein Spiel wirklich startet, ohne Terminal und ohne Konfigurationsdateien von Hand zu bearbeiten. Es gibt zwei eigenständige Programme – Python/Tkinter (Windows, macOS Apple Silicon & Linux) und Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus eine optionale Handy-Fernbedienung (Android/iOS).
 
 > ✅ **Aktuelles Release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Ein Blick hinein
+
+<a href="../../../docs/screenshots/de/playtime.webp"><img src="../../../docs/screenshots/de/playtime.webp" alt="Spielzeit" width="100%"></a>
+
+**Spielzeit:** Bis zu 30 Spiele laufen gleichzeitig. Grüne Zeilen laufen gerade, der Balken zeigt, wie weit es noch bis zum Ziel ist, und die Kacheln oben sagen dir, wann alles fertig ist.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/de/achievements.webp"><img src="../../../docs/screenshots/de/achievements.webp" alt="Achievements" width="100%"></a><br>
+<b>Achievements</b><br>
+Sieh, wie viele Achievements jedem Spiel noch fehlen. Das Freischalten ist ab Werk aus; Tempo und Reihenfolge bestimmst du.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/de/free-packages.webp"><img src="../../../docs/screenshots/de/free-packages.webp" alt="Free Packages" width="100%"></a><br>
+<b>Free Packages</b><br>
+Findet kostenlose Steam-Pakete und holt sie im Hintergrund, innerhalb von Steams Limit. Die Filter rechts bestimmen, was du bekommst.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/de/statistics.webp"><img src="../../../docs/screenshots/de/statistics.webp" alt="Statistik" width="100%"></a><br>
+<b>Statistik</b><br>
+Deine gesamte Spielzeit mit Countdown bis zur nächsten Etappe, dein Rang und das Datum, an dem du sie ungefähr erreichst.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/de/designs.webp"><img src="../../../docs/screenshots/de/designs.webp" alt="Designs" width="100%"></a><br>
+<b>Designs</b><br>
+Zehn fertige Designs oder deine eigenen Farben. Ein Klick genügt, das Fenster ändert sich sofort.
+</td>
+</tr>
+</table>
+
+<sub>Klick auf ein Bild, um es groß zu sehen. Die Spiele und Zahlen auf den Bildern sind erfunden. Die Bilder zeigen das Python-Programm.</sub>
+<!-- tour:end -->
 
 ## Zwei eigenständige Programme
 
@@ -365,8 +402,6 @@ steam-idle serve playtime
 | 4.6.4 | Tabelle im Achievements-Reiter: Bibliothek, Free Packages und alle Spiele auf Steam, jeweils mit dem, was das Steam-Profil zählt | ✅ |
 | 4.6.5 | Handy-Fernbedienung: Die Adressliste sagt, was mit Cloudflare ist und ob es eingerichtet ist | ✅ |
 | 4.6.6 | Handy-Fernbedienung: eine Karte für zu Hause und unterwegs, feste Adresse und Anzeige des aktuellen Wegs | ✅ |
-| 4.6.7 | Handy-App: startet direkt beim Haupt-PC, die Übersicht ist abschaltbar, der Verbindungsweg wird angezeigt | ✅ |
-| 4.6.8 | Handy-App: Ping-Knopf mit den Millisekunden zum PC und zurück, Änderungsliste per Tipp auf die App-Version | ✅ |
 
 ## Community
 

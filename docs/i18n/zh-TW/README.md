@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 一個具有圖形介面、針對**你自己的** Steam 遊戲庫的一體化工具箱：累計遊戲時數、依你選擇的節奏解鎖成就（可選，預設關閉）、領取免費 Steam 套件，並提供更多 Steam 輔助功能——無需真正啟動遊戲，無需終端機，也無需手動編輯設定檔。它包含兩個獨立程式——Python/Tkinter（Windows、macOS Apple Silicon 與 Linux）與 Flutter/Dart（Windows、macOS Apple Silicon 與 Linux）——以及可選的手機遙控（Android/iOS）。
 
 > ✅ **最新版本 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 與 Linux ARM64。** 提供全 4 平台開箱即用安裝包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支援本機/API 收藏庫、遊戲時數、成就（7 種排序）、內建登入的 Free Packages 以及共用資料夾 `Documents/Steam Idle Automation`。
+
+<!-- tour:start -->
+## 📸 看看裡面
+
+<a href="../../../docs/screenshots/zh-TW/playtime.webp"><img src="../../../docs/screenshots/zh-TW/playtime.webp" alt="遊戲時數" width="100%"></a>
+
+**遊戲時數:** 最多同時執行 30 款遊戲。綠色列表示正在執行，進度條顯示離目標還有多遠，頂部的卡片告訴你何時全部完成。
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/zh-TW/achievements.webp"><img src="../../../docs/screenshots/zh-TW/achievements.webp" alt="成就" width="100%"></a><br>
+<b>成就</b><br>
+查看每款遊戲還差多少成就。解鎖預設為關閉；速度和順序由你決定。
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/zh-TW/free-packages.webp"><img src="../../../docs/screenshots/zh-TW/free-packages.webp" alt="免費套件" width="100%"></a><br>
+<b>免費套件</b><br>
+尋找免費的 Steam 套件，並在 Steam 的限額內於背景領取。右側的篩選器決定你會得到什麼。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/zh-TW/statistics.webp"><img src="../../../docs/screenshots/zh-TW/statistics.webp" alt="統計" width="100%"></a><br>
+<b>統計</b><br>
+你的總遊戲時數、距離下一個里程碑的倒數、你的等級以及預計達成日期。
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/zh-TW/designs.webp"><img src="../../../docs/screenshots/zh-TW/designs.webp" alt="外觀設計" width="100%"></a><br>
+<b>外觀設計</b><br>
+十種現成設計，或使用你自己的顏色。點一下，視窗立即改變。
+</td>
+</tr>
+</table>
+
+<sub>點擊圖片可查看大圖。圖片中的遊戲和數字皆為虛構。 圖片展示的是 Python 版程式。</sub>
+<!-- tour:end -->
 
 ## 兩個獨立程式
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | 成就分頁中的表格：遊戲庫、免費套件和 Steam 上的所有遊戲，並列出 Steam 個人檔案計入的部分 | ✅ |
 | 4.6.5 | 手機遙控：位址清單說明 Cloudflare 的作用以及是否已設定 | ✅ |
 | 4.6.6 | 手機遙控：在家和外出合為一張卡片，位址固定，並顯示目前路徑 | ✅ |
-| 4.6.7 | 手機應用程式：直接開啟主要電腦，可關閉清單，顯示連線方式 | ✅ |
-| 4.6.8 | 手機應用程式：Ping 按鈕顯示到電腦往返的毫秒數，點按應用程式版本查看更新內容 | ✅ |
 
 ## 社群
 

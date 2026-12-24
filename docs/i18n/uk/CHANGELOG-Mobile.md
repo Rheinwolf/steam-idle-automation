@@ -4,18 +4,6 @@
 
 Застосунок для телефона має той самий номер версії, що й програми для ПК, і збирається заново для кожного релізу. Якщо версії тут немає, у застосунку вона нічого не змінила.
 
-## [4.6.8] – 2026-12-24
-
-Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-
-- **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
-
-## [4.6.7] – 2026-12-24
-
-Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-
-- **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
-
 ## [4.5.0] – 2026-12-23
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

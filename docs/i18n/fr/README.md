@@ -1,4 +1,4 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
 
 <!-- badges:start -->
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
@@ -27,6 +27,43 @@
 Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. Elle existe en deux programmes indépendants – Python/Tkinter (Windows, macOS Apple Silicon et Linux) et Flutter/Dart (Windows, macOS Apple Silicon et Linux) – plus une télécommande mobile facultative (Android/iOS).
 
 > ✅ **Version actuelle ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Paquets prêts à l'emploi pour les 4 plateformes (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), analyse locale/API, temps de jeu, succès (7 ordres), Free Packages avec mini-navigateur et dossier partagé `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Un coup d'œil à l'intérieur
+
+<a href="../../../docs/screenshots/fr/playtime.webp"><img src="../../../docs/screenshots/fr/playtime.webp" alt="Temps de jeu" width="100%"></a>
+
+**Temps de jeu:** Jusqu'à 30 jeux tournent en même temps. Les lignes vertes sont en cours, la barre montre la distance jusqu'à l'objectif et les tuiles du haut indiquent quand tout sera terminé.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/fr/achievements.webp"><img src="../../../docs/screenshots/fr/achievements.webp" alt="Succès" width="100%"></a><br>
+<b>Succès</b><br>
+Voyez combien de succès il manque à chaque jeu. Le déblocage est désactivé par défaut ; vous choisissez le rythme et l'ordre.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/fr/free-packages.webp"><img src="../../../docs/screenshots/fr/free-packages.webp" alt="Paquets gratuits" width="100%"></a><br>
+<b>Paquets gratuits</b><br>
+Trouve les paquets Steam gratuits et les récupère en arrière-plan, dans la limite fixée par Steam. Les filtres à droite décident de ce que vous obtenez.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/fr/statistics.webp"><img src="../../../docs/screenshots/fr/statistics.webp" alt="Statistiques" width="100%"></a><br>
+<b>Statistiques</b><br>
+Votre temps de jeu total avec un compte à rebours jusqu'au prochain palier, votre rang et la date à laquelle vous devriez l'atteindre.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/fr/designs.webp"><img src="../../../docs/screenshots/fr/designs.webp" alt="Designs" width="100%"></a><br>
+<b>Designs</b><br>
+Dix designs prêts à l'emploi ou vos propres couleurs. Un clic suffit, la fenêtre change aussitôt.
+</td>
+</tr>
+</table>
+
+<sub>Cliquez sur une image pour l'agrandir. Les jeux et les chiffres des images sont inventés. Les images montrent le programme Python.</sub>
+<!-- tour:end -->
 
 ## Deux programmes indépendants
 
@@ -360,8 +397,6 @@ steam-idle serve playtime
 | 4.6.4 | Tableau dans l'onglet Succès : bibliothèque, paquets gratuits et tous les jeux sur Steam, avec ce que compte le profil Steam | ✅ |
 | 4.6.5 | Télécommande : la liste d'adresses indique le rôle de Cloudflare et s'il est configuré | ✅ |
 | 4.6.6 | Télécommande : une carte pour la maison et les déplacements, une adresse fixe et le chemin utilisé | ✅ |
-| 4.6.7 | Application mobile : s'ouvre directement sur le PC principal, liste des PC désactivable, chemin de connexion affiché | ✅ |
-| 4.6.8 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 
 ## Communauté
 

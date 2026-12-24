@@ -7,8 +7,6 @@ struct AppPrefs: Codable, Equatable {
     // ---- start screen (same keys as the Flutter app, v3.6.5) ----
     /// `auto`, `overview`, `last` or the id of one PC.
     var start = "auto"
-    /// Off (v4.6.7): no list of PCs and no arrow to it, the app always shows a PC (`start`, else the last one).
-    var overview = true
     var hidden: [String] = []
     var lastOpen = ""
     /// How the PCs are reached (v4.5.9): `auto` · `home` (only directly) · `only` (only through the mailbox)
@@ -48,13 +46,6 @@ struct AppPrefs: Codable, Equatable {
     var logFontSize = 11.5
     var confirmStop = false
 
-    // ---- ping and change log (v4.6.8) ----
-    /// Round trips per press: 1 · 3 · 5 · 10
-    var pingCount = 1
-    var pingJokes = true
-    var logOthers = false
-    var logTests = false
-
     // ---- lock screen and Dynamic Island (v4.4.8) ----
     var liveActivity = true
     var livePlaytime = true
@@ -81,7 +72,6 @@ struct AppPrefs: Codable, Equatable {
         let d = AppPrefs()
         func v<T: Decodable>(_ k: CodingKeys, _ def: T) -> T { (try? c.decode(T.self, forKey: k)) ?? def }
         start = v(.start, d.start); if start.isEmpty { start = "auto" }
-        overview = v(.overview, d.overview)
         hidden = v(.hidden, d.hidden); lastOpen = v(.lastOpen, d.lastOpen)
         road = v(.road, d.road); if !["home", "only"].contains(road) { road = "auto" }
         look = v(.look, d.look); glassVariant = v(.glassVariant, d.glassVariant); tintByStatus = v(.tintByStatus, d.tintByStatus)
@@ -96,8 +86,6 @@ struct AppPrefs: Codable, Equatable {
         logLines = min(1000, max(20, v(.logLines, d.logLines))); logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
         confirmStop = v(.confirmStop, d.confirmStop)
         hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
-        pingCount = v(.pingCount, d.pingCount); if ![1, 3, 5, 10].contains(pingCount) { pingCount = 1 }
-        pingJokes = v(.pingJokes, d.pingJokes); logOthers = v(.logOthers, d.logOthers); logTests = v(.logTests, d.logTests)
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
@@ -108,27 +96,19 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests)
+        let keep = (start, hidden, lastOpen, road)
         self = AppPrefs()
-        (start, overview, hidden, lastOpen, road) = keep
-        (pingCount, pingJokes, logOthers, logTests) = log
+        (start, hidden, lastOpen, road) = keep
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.
     func startPC(_ ids: [String]) -> String? {
         let shown = ids.filter { !hidden.contains($0) }
-        if !overview { return ids.contains(start) ? start : (ids.contains(lastOpen) ? lastOpen : shown.first ?? ids.first) }
         switch start {
         case "overview": return nil
         case "last": return ids.contains(lastOpen) ? lastOpen : (shown.count == 1 ? shown[0] : nil)
         case "auto": return shown.count == 1 ? shown[0] : (ids.count == 1 ? ids[0] : nil)
         default: return ids.contains(start) ? start : (shown.count == 1 ? shown[0] : nil)
         }
-    }
-
-    /// Switches the overview. Without it there has to be a main PC: the one chosen before, else the open one.
-    mutating func setOverview(_ on: Bool, _ ids: [String], open: String?) {
-        overview = on
-        if !on && start != "last" && !ids.contains(start) { start = open ?? startPC(ids) ?? "last" }
     }
 }

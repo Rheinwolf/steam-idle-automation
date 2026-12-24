@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../l10n/l10n.dart';
-import 'change_log_page.dart';
 import 'theme.dart';
 
 /// Settings of the app itself (v3.6.5): which screen it opens with, and which PCs the overview lists.
@@ -17,11 +16,10 @@ class SettingsPage extends StatelessWidget {
       builder: (context, _) {
         final prefs = state.prefs;
         final choices = <(String, String)>[
-          if (prefs.overview) ('auto', t('start_auto')),
-          if (prefs.overview) ('overview', t('start_overview')),
-          if (prefs.overview) ('last', t('start_last')),
-          for (final pc in state.pcs) (pc.id, prefs.overview ? t('start_pc', [state.label(pc)]) : state.label(pc)),
-          if (!prefs.overview) ('last', t('start_last')),
+          ('auto', t('start_auto')),
+          ('overview', t('start_overview')),
+          ('last', t('start_last')),
+          for (final pc in state.pcs) (pc.id, t('start_pc', [pc.name])),
         ];
         return Scaffold(
           appBar: AppBar(title: Text(t('settings_title'))),
@@ -30,18 +28,9 @@ class SettingsPage extends StatelessWidget {
             children: [
               Text(t('start_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               const SizedBox(height: 4),
-              SwitchListTile(
-                key: const ValueKey('overview'),
-                contentPadding: EdgeInsets.zero,
-                value: prefs.overview,
-                title: Text(t('ov_show')),
-                subtitle: Text(t('ov_hint'), style: const TextStyle(color: Sia.muted)),
-                onChanged: state.setOverview,
-              ),
-              const SizedBox(height: 8),
-              Text(t(prefs.overview ? 'start_hint' : 'main_pc'), style: const TextStyle(color: Sia.muted)),
+              Text(t('start_hint'), style: const TextStyle(color: Sia.muted)),
               RadioGroup<String>(
-                groupValue: choices.any((c) => c.$1 == prefs.start) ? prefs.start : (prefs.overview ? 'auto' : 'last'),
+                groupValue: choices.any((c) => c.$1 == prefs.start) ? prefs.start : 'auto',
                 onChanged: (v) {
                   if (v != null) state.setPrefs(prefs.copyWith(start: v));
                 },
@@ -73,7 +62,7 @@ class SettingsPage extends StatelessWidget {
                   title: Text(pc.name),
                   subtitle: Text(t(pc.relay == null ? 'road_none' : 'road_ready'), style: const TextStyle(color: Sia.muted)),
                 ),
-              if (state.pcs.length > 1 && prefs.overview) ...[
+              if (state.pcs.length > 1) ...[
                 const SizedBox(height: 16),
                 Text(t('shown_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                 const SizedBox(height: 4),
@@ -95,8 +84,6 @@ class SettingsPage extends StatelessWidget {
                     },
                   ),
               ],
-              const SizedBox(height: 16),
-              VersionTile(state),
             ],
           ),
         );

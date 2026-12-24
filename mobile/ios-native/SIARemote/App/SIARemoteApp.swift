@@ -61,12 +61,11 @@ struct RootView: View {
                      art: !p.showCovers ? nil : model.status?.active.first?.headerURL)
             if model.openId != nil {
                 RemoteView()
-                    .id(model.openId) // another PC starts on its first page
                     .safeAreaInset(edge: .top, spacing: 0) { if demo && width != .regular { DemoBanner() } }
                     // on an iPad the tabs sit in the middle of the top, so the banner moves next to the share button
                     .overlay(alignment: .topTrailing) { if demo && width == .regular { DemoBanner().padding(.top, 8).padding(.trailing, 76) } }
                     .transition(.move(edge: .trailing).combined(with: .opacity))
-            } else if model.loaded {
+            } else {
                 PCListView().transition(.move(edge: .leading).combined(with: .opacity))
             }
             if let toast = model.toast {
@@ -81,7 +80,7 @@ struct RootView: View {
 }
 
 #if DEBUG
-/// Only in test builds: `SIA_DEMO=1` opens the demo, `SIA_PAIR=<link of the PC>` pairs at start, `SIA_MAIN=1` switches the overview off and `SIA_ROUTE=steamidle://game/440` opens a page,
+/// Only in test builds: `SIA_DEMO=1` opens the demo, `SIA_PAIR=<link of the PC>` pairs at start and `SIA_ROUTE=steamidle://game/440` opens a page,
 /// so the simulator can take pictures of every page without a finger (packaging/ios_screenshots.sh).
 @MainActor
 enum Rehearsal {
@@ -92,13 +91,9 @@ enum Rehearsal {
             _ = await model.pair(Pairing.parse(link))
             if model.openId == nil, let pc = model.pcs.first { await model.open(pc.id) }
         }
-        if env["SIA_MAIN"] != nil { model.setOverview(false) }
         if let route = env["SIA_ROUTE"].flatMap(URL.init(string:)) {
             try? await Task.sleep(for: .seconds(1.5))
             model.follow(route)
-            if route.host() == "ping" { // three presses, so the picture has something to show
-                for _ in 0..<3 { try? await Task.sleep(for: .seconds(1)); await model.measure() }
-            }
         }
     }
 }

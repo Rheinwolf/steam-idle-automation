@@ -191,7 +191,7 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 
 /// Every card and every row leads to one of these.
 enum Route: Hashable {
-    case playtime, achievements, free, library, rank, tripwire, events, ping, changelog
+    case playtime, achievements, free, library, rank, tripwire, events
     case game(appid: Int, name: String)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
@@ -205,8 +205,6 @@ enum Route: Hashable {
         case "rank": self = .rank
         case "tripwire": self = .tripwire
         case "events": self = .events
-        case "ping": self = .ping
-        case "changelog": self = .changelog
         case "game":
             guard let id = Int(url.lastPathComponent), id > 0 else { return nil }
             self = .game(appid: id, name: "")
