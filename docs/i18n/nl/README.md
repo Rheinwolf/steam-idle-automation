@@ -403,6 +403,7 @@ steam-idle serve playtime
 | 2.2.7 | Gedeelde plaatsen: het spel dat het verst van zijn doel is pauzeert, een bijna klaar spel wacht niet meer na een herstart | ✅ |
 | 2.2.8 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
 | 2.2.9 | Eén programma voor de pc, deel 1: Het Flutter-programma wordt niet meer gebouwd | ✅ |
+| 2.3.0 | Eén programma voor de pc, deel 2: Broncode verwijderd | ✅ |
 
 ## Community
 

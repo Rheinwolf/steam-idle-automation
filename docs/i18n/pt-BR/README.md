@@ -403,6 +403,7 @@ steam-idle serve playtime
 | 2.2.7 | Vagas compartilhadas: o jogo mais distante da meta pausa, um quase pronto não espera mais depois de um reinício | ✅ |
 | 2.2.8 | Uma só janela para o programa de PC, a de Qt; a janela clássica e o programa Flutter para PC ganham uma versão de despedida | ✅ |
 | 2.2.9 | Um só programa para o PC, parte 1: O programa Flutter não é mais compilado | ✅ |
+| 2.3.0 | Um só programa para o PC, parte 2: Código-fonte removido | ✅ |
 
 ## Comunidade
 

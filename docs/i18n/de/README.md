@@ -408,6 +408,7 @@ steam-idle serve playtime
 | 2.2.7 | Geteilte Plätze: Das am weitesten vom Ziel entfernte Spiel pausiert, ein fast fertiges wartet nach einem Neustart nicht mehr | ✅ |
 | 2.2.8 | Ein Fenster für das PC-Programm, das mit Qt; klassisches Fenster und Flutter-Programm für den PC bekommen ein Abschieds-Release | ✅ |
 | 2.2.9 | Ein Programm für den PC, Teil 1: Das Flutter-Programm wird nicht mehr gebaut | ✅ |
+| 2.3.0 | Ein Programm für den PC, Teil 2: Quellcode entfernt | ✅ |
 
 ## Community
 

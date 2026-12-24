@@ -415,6 +415,7 @@ steam-idle serve playtime
 | 2.2.7 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
 | 2.2.8 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
 | 2.2.9 | One program for the PC, part 1: The Flutter program is no longer built | ✅ |
+| 2.3.0 | One program for the PC, part 2: Source code removed | ✅ |
 
 ## For developers
 

@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.0] – 2026-12-24
+
+### تغيير – برنامج واحد للحاسوب، الجزء 2
+- **إزالة الشيفرة المصدرية:** أزيلت الشيفرة المصدرية لبرنامج Flutter للحاسوب، إذ لم يعد شيء يستخدمها.
+
 ## [2.2.9] – 2026-12-24
 
 ### تغيير – برنامج واحد للحاسوب، الجزء 1

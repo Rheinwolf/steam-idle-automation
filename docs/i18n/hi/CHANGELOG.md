@@ -9,6 +9,11 @@ Steam Idle Automation दो स्वतंत्र प्रोग्रा�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.0] – 2026-12-24
+
+### बदला – PC के लिए एक प्रोग्राम, भाग 2
+- **सोर्स कोड हटाया गया:** PC के Flutter प्रोग्राम का सोर्स कोड हटा दिया गया। अब कुछ भी उसका उपयोग नहीं करता था।
+
 ## [2.2.9] – 2026-12-24
 
 ### बदला – PC के लिए एक प्रोग्राम, भाग 1
