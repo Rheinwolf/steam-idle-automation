@@ -9,6 +9,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.7] – 2026-12-24
+
+### Added – Phone app: straight to the main PC
+- **The overview can be switched off:** Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab. You find it at the top of the app settings, under *Start screen*, and the main PC is chosen there too.
+- **The way is shown:** Under the name of the PC you now see how the phone is connected: home network, Tailscale or Cloudflare.
+
 ## [4.6.6] – 2026-12-24
 
 ### Added – The phone remote in one card

@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.6.7] – 2026-12-24
+
+### Naprawiono – Wyszukiwanie pakietów
+- **Stare pakiety znikają:** Gdy katalog pakietów był po raz pierwszy kompletny, wyszukiwarka mogła dalej pokazywać nieaktualne pakiety. Teraz znikają od razu.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
 ## [4.6.6] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

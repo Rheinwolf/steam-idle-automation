@@ -4,6 +4,12 @@
 
 手機 App 與電腦程式使用相同的版本號，並在每個版本中重新建置。此處缺少的版本表示 App 沒有變更。
 
+## [4.6.7] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.5.0] – 2026-12-23
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

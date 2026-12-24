@@ -9,6 +9,12 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.7] – 2026-12-24
+
+### 新增 – 手機應用程式：直接進入主要電腦
+- **可以關閉電腦清單：** 關閉後，應用程式一律直接開啟您的主要電腦，左上角的箭頭也會消失。其他電腦和新增電腦的選項會放在設定分頁中。 開關位於應用程式設定最上方的啟動畫面部分，主要電腦也在那裡選擇。
+- **顯示連線方式：** 電腦名稱下方現在會顯示手機的連線方式：家用網路、Tailscale 或 Cloudflare。
+
 ## [4.6.6] – 2026-12-24
 
 ### 新增 – 手機遙控合併為一張卡片

@@ -116,6 +116,12 @@ start_auto	Automatycznie – od razu komputer, gdy widoczny jest tylko jeden
 start_overview	Zawsze lista komputerów
 start_last	Ostatnio używany komputer
 start_pc	Otwieraj od razu %1$s
+ov_show	Pokazuj listę komputerów
+ov_hint	Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień.
+main_pc	Główny komputer
+via_home	Sieć domowa
+via_direct	Bezpośrednio
+via_now	Połączono przez: %1$s
 shown_title	Komputery na liście
 shown_hint	Ukryte komputery pozostają sparowane i nadal wysyłają powiadomienia.
 hidden_show	Pokaż ukryte komputery: %1$d

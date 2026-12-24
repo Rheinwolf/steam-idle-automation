@@ -9,6 +9,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.7] – 2026-12-24
+
+### Toegevoegd – Telefoon-app: meteen naar de hoofd-pc
+- **Het overzicht kan uit:** Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen. De schakelaar staat bovenaan in de app-instellingen bij het startscherm; daar kies je ook de hoofd-pc.
+- **De weg is zichtbaar:** Onder de naam van de pc zie je nu hoe de telefoon verbonden is: thuisnetwerk, Tailscale of Cloudflare.
+
 ## [4.6.6] – 2026-12-24
 
 ### Toegevoegd – De afstandsbediening in één kaart

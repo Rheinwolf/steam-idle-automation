@@ -19,7 +19,10 @@ class PcsPage extends StatelessWidget {
         IconButton(
           tooltip: t('settings_title'),
           icon: const Icon(Icons.settings_outlined),
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SettingsPage(state: state))),
+          onPressed: () async {
+            await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SettingsPage(state: state)));
+            state.leaveOverview();
+          },
         ),
       ]),
       floatingActionButton: FloatingActionButton.extended(

@@ -609,6 +609,7 @@ class PackageCatalog:
         if walk == FULL:
             head.update(full=now, scope=opts["pkgs_scope"])
         self._write({}, head=head, gen=gen)
+        bundles.forget()                            # only now is the old list out of the pack search
         n = self._head["n"]
         dlog_info("packages", f"{walk} walk done: {n}")
 

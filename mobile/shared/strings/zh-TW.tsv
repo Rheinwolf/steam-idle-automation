@@ -116,6 +116,12 @@ start_auto	自動 – 只顯示一台電腦時直接開啟它
 start_overview	一律顯示電腦清單
 start_last	上次使用的電腦
 start_pc	直接開啟 %1$s
+ov_show	顯示電腦清單
+ov_hint	關閉後，應用程式一律直接開啟您的主要電腦，左上角的箭頭也會消失。其他電腦和新增電腦的選項會放在設定分頁中。
+main_pc	主要電腦
+via_home	家用網路
+via_direct	直接連線
+via_now	連線方式：%1$s
 shown_title	清單中的電腦
 shown_hint	隱藏的電腦仍保持配對，並繼續傳送通知。
 hidden_show	顯示 %1$d 台隱藏的電腦

@@ -397,6 +397,7 @@ steam-idle serve playtime
 | 4.6.4 | Tabella nella scheda Obiettivi: libreria, pacchetti gratuiti e tutti i giochi su Steam, con ciò che conta il profilo Steam | ✅ |
 | 4.6.5 | Telecomando: l'elenco degli indirizzi spiega Cloudflare e dice se è configurato | ✅ |
 | 4.6.6 | Telecomando: una scheda per casa e fuori casa, indirizzo fisso e via in uso | ✅ |
+| 4.6.7 | App per telefono: si apre subito sul PC principale, elenco dei PC disattivabile, percorso della connessione visibile | ✅ |
 
 ## Comunità
 

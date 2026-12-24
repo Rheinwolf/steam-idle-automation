@@ -54,6 +54,11 @@ Vue d'ensemble avec progression et temps restant ; démarrer/arrêter Temps de j
 
 Roue dentée dans l'application : **Écran de démarrage** – automatique (directement au PC si un seul est affiché), toujours la vue d'ensemble, le dernier PC ouvert ou un PC fixe. **PC affichés** – masquez les PC que vous n'utilisez pas ; ils restent appairés.
 
+## Application mobile : directement au PC principal (4.6.7)
+
+- **La liste des PC peut être désactivée :** Si désactivé, l'application s'ouvre toujours sur votre PC principal et la flèche en haut à gauche disparaît. Vos autres PC et l'ajout d'un PC se trouvent alors dans l'onglet des réglages. L'option se trouve tout en haut des réglages de l'application, à l'écran de démarrage, où l'on choisit aussi le PC principal.
+- **Le chemin est affiché :** Sous le nom du PC, vous voyez maintenant comment le téléphone est connecté : réseau domestique, Tailscale ou Cloudflare.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.

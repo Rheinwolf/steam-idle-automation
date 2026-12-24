@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.6.7] – 2026-12-24
+
+### Opgelost – Pakketten zoeken
+- **Oude pakketten verdwijnen:** Was de pakkettencatalogus voor het eerst compleet, dan kon de zoekfunctie verouderde pakketten blijven tonen. Nu verdwijnen ze meteen.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
 ## [4.6.6] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

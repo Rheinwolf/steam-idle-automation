@@ -7,6 +7,8 @@ struct AppPrefs: Codable, Equatable {
     // ---- start screen (same keys as the Flutter app, v3.6.5) ----
     /// `auto`, `overview`, `last` or the id of one PC.
     var start = "auto"
+    /// Off (v4.6.7): no list of PCs and no arrow to it, the app always shows a PC (`start`, else the last one).
+    var overview = true
     var hidden: [String] = []
     var lastOpen = ""
     /// How the PCs are reached (v4.5.9): `auto` · `home` (only directly) · `only` (only through the mailbox)
@@ -72,6 +74,7 @@ struct AppPrefs: Codable, Equatable {
         let d = AppPrefs()
         func v<T: Decodable>(_ k: CodingKeys, _ def: T) -> T { (try? c.decode(T.self, forKey: k)) ?? def }
         start = v(.start, d.start); if start.isEmpty { start = "auto" }
+        overview = v(.overview, d.overview)
         hidden = v(.hidden, d.hidden); lastOpen = v(.lastOpen, d.lastOpen)
         road = v(.road, d.road); if !["home", "only"].contains(road) { road = "auto" }
         look = v(.look, d.look); glassVariant = v(.glassVariant, d.glassVariant); tintByStatus = v(.tintByStatus, d.tintByStatus)
@@ -96,19 +99,26 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, hidden, lastOpen, road)
+        let keep = (start, overview, hidden, lastOpen, road)
         self = AppPrefs()
-        (start, hidden, lastOpen, road) = keep
+        (start, overview, hidden, lastOpen, road) = keep
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.
     func startPC(_ ids: [String]) -> String? {
         let shown = ids.filter { !hidden.contains($0) }
+        if !overview { return ids.contains(start) ? start : (ids.contains(lastOpen) ? lastOpen : shown.first ?? ids.first) }
         switch start {
         case "overview": return nil
         case "last": return ids.contains(lastOpen) ? lastOpen : (shown.count == 1 ? shown[0] : nil)
         case "auto": return shown.count == 1 ? shown[0] : (ids.count == 1 ? ids[0] : nil)
         default: return ids.contains(start) ? start : (shown.count == 1 ? shown[0] : nil)
         }
+    }
+
+    /// Switches the overview. Without it there has to be a main PC: the one chosen before, else the open one.
+    mutating func setOverview(_ on: Bool, _ ids: [String], open: String?) {
+        overview = on
+        if !on && start != "last" && !ids.contains(start) { start = open ?? startPC(ids) ?? "last" }
     }
 }
