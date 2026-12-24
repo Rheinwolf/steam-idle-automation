@@ -182,7 +182,7 @@ class QtStopTests(unittest.TestCase):
             look.assert_not_called()
             free.session = lambda: SimpleNamespace(is_configured=True)
             free._watch_one = mock.Mock(return_value="")
-            item = SimpleNamespace(key="sub:1")
+            item = SimpleNamespace(key="sub:1", dlc_of=None)
             free.filtered_out, free._playing_now = lambda _i: None, lambda: False
             free._add_finds([item])
             free._watch_one.assert_not_called()

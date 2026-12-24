@@ -373,7 +373,8 @@ class ClaimMixin:
             self._state(item, CLAIM_OK, f"SubID {item.subid} added")
             self._set(claimed=self._status.claimed + 1, skipped=self._skipped_count())
             self.tell(self.t("free_single_ok", name=item.display_name))
-            self._hand_over(item)
+            self._added(item)
+            self.follow_dlcs()
         elif status == CLAIM_OWNED:
             self._single_owned(item, detail)
         elif status == CLAIM_RATE_LIMITED:
@@ -424,6 +425,7 @@ class ClaimMixin:
         status, detail = claim_free_license(subid, session)
         if status == CLAIM_OK:
             self.edit_history(lambda h: h.record_success(base))
+            self._added(base)
         elif status == CLAIM_OWNED:
             self.edit_history(lambda h: h.record_skipped(base, detail, category=SKIP_CAT_OWNED))
         else:
@@ -497,7 +499,7 @@ class ClaimRun:
             with e._eta_lock:
                 e._eta_stats().record_free_progress(claimed=int(code == CLAIM_OK), processed=1)
         if code == CLAIM_OK:
-            e._hand_over(item)
+            e._added(item)
 
     def on_progress(self, stats: BatchClaimStats, current: str) -> None:
         done = self.claimed + stats.claimed
@@ -615,7 +617,7 @@ class ClaimRun:
                     or e.filtered_out(it) is not None):
                 continue
             left.append(it)
-        return finds_first(sort_view_items(left, self.s.free_sort_by, e.seed), e.live.front(), lambda it: it.key)
+        return finds_first(sort_view_items(left, self.s.free_sort_by, e.seed), e.front(), lambda it: it.key)
 
     def next_item(self, tried: set[str]) -> Optional[FreeItem]:
         while not self.stop.is_set():
@@ -679,6 +681,8 @@ class ClaimRun:
         self.log(t("steam_installed_log_hint"))
         if not e.closed.is_set():
             e.notice(text, bool(failed or self.braked))
+            if not (failed or self.braked or self.stop.is_set() or self.use_store):
+                e.follow_dlcs()      # a run with only a pasted list does not look at the list on the page
 
     def one_round(self, again: bool) -> bool:
         """Add until Steam says stop, then wait. ``True``: start over from the top of the list."""

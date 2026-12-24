@@ -269,6 +269,15 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_live_claim` | kapalı | Free Packages çalışmıyorken bile bulguları hemen ekleme |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | açık / 6 / 30 | henüz çıkmamış paketleri hatırlama; onlara her … saatte bir yeniden bakma; bir bulguyu … gün sonra unutma |
 | `free_live_catalog` | açık | değişen oyunları Steam kataloğuna yaz (`catalog_cache` gerekir) |
+| `free_dlc` | açık | Her oyunun ücretsiz DLC'lerini ara (2.4.6) |
+| `free_dlc_own` | açık | Zaten sahip olduğun oyunlar da (2.4.6) |
+| `free_dlc_first` | new | Sıranın başına: `new` = Yeni eklenen oyunların DLC'leri, `all` = Tüm ücretsiz DLC'ler, `off` = Hiçbiri, listenin sırası kalsın (2.4.6) |
+| `free_dlc_claim` | new | "Başlat" olmadan ekle: `new` = Oyunları eklendikten hemen sonra, `all` = Hepsi, `off` = Asla, yalnızca Free Packages çalışırken (2.4.6) |
+| `free_dlc_always` | açık | Yukarıda DLC'ler kapalı olsa bile (2.4.6) |
+| `free_dlc_steam` | kapalı | Yalnızca Steam'in ekleyebildiği DLC'leri Steam'de aç (2.4.6) |
+| `free_dlc_tell` | açık | Bulununca haber ver (2.4.6) |
+| `free_dlc_days` | 14 | Bir oyuna yeniden bak (gün) (2.4.6) |
+| `free_dlc_pause_ms` | 1000 | İki sorgu arası bekleme (ms) (2.4.6) |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 1.0.5’de kaldırıldı) |
 
 ## Araçlar

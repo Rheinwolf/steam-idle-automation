@@ -170,6 +170,14 @@ def _free_live(theirs: dict, ours: dict, _newer: bool) -> dict:
     return {**out, "waiting": list(waiting.values()), "finds": list(finds.values())}
 
 
+def _free_dlc(theirs: dict, ours: dict, _newer: bool) -> dict:
+    """The later question about a game counts; every find stays, the next look sorts them out."""
+    a, b = _dict(theirs.get("asked")), _dict(ours.get("asked"))
+    found = {str(r.get("appid")): r for r in (*_list(theirs.get("found")), *_list(ours.get("found"))) if isinstance(r, dict)}
+    return {**theirs, **ours, "asked": {k: max(_number(a.get(k)), _number(b.get(k))) for k in {**a, **b}},
+            "found": list(found.values())}
+
+
 def _apps(pick: Callable[[float, float], float]) -> Callable[[Any, Any, bool], Any]:
     def merge(theirs: dict, ours: dict, newer: bool) -> dict:
         out = deep(theirs, ours, newer)
@@ -211,6 +219,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "claimed_free.json": _claimed,
     "free_watch.json": _free_watch,
     "free_live.json": _free_live,
+    "free_dlc.json": _free_dlc,
     "eta_stats.json": _eta,
     "first_seen.json": _apps(min),
     "own_games.json": lambda a, b, _n: {k: max(_number(a.get(k)), _number(b.get(k))) for k in {**a, **b}},

@@ -269,6 +269,15 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `free_live_claim` | não | adicionar os achados na hora, mesmo com o Free Packages parado |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sim / 6 / 30 | lembrar dos pacotes ainda não lançados; revê-los a cada … horas; esquecer um achado após … dias |
 | `free_live_catalog` | sim | gravar os jogos alterados no catálogo da Steam (precisa de `catalog_cache`) |
+| `free_dlc` | sim | Procurar DLCs grátis de cada jogo (2.4.6) |
+| `free_dlc_own` | sim | Também jogos que você já tem (2.4.6) |
+| `free_dlc_first` | new | No início da fila: `new` = DLCs de jogos recém-adicionados, `all` = Todos os DLCs grátis, `off` = Nenhum, manter a ordem da lista (2.4.6) |
+| `free_dlc_claim` | new | Adicionar sem "Iniciar": `new` = Logo após o jogo ser adicionado, `all` = Todos, `off` = Nunca, só enquanto o Free Packages roda (2.4.6) |
+| `free_dlc_always` | sim | Mesmo com DLCs desativados acima (2.4.6) |
+| `free_dlc_steam` | não | Abrir no Steam os DLCs que só o Steam pode adicionar (2.4.6) |
+| `free_dlc_tell` | sim | Avisar quando encontrar (2.4.6) |
+| `free_dlc_days` | 14 | Verificar um jogo de novo após (dias) (2.4.6) |
+| `free_dlc_pause_ms` | 1000 | Pausa entre duas consultas (ms) (2.4.6) |
 | `pipeline_loop` | sim | loop contínuo: próximos pacotes depois da espera (as outras etapas da pipeline foram removidas na 1.0.5) |
 
 ## Ferramentas

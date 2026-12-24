@@ -425,6 +425,7 @@ steam-idle serve playtime
 | 2.4.3 | Tutte le impostazioni della cache dell’app sono ordinate in un unico posto nelle impostazioni | ✅ |
 | 2.4.4 | Se vuoi, l’andamento dei prezzi di ogni oggetto del mercato di Steam, e intervalli di aggiornamento separati per i tuoi oggetti e per tutto il mercato | ✅ |
 | 2.4.5 | Gli obiettivi di un DLC mancante non bloccano più la sessione, e il programma mostra quale DLC contiene il resto e quanto costa | ✅ |
+| 2.4.6 | Free Packages cerca i DLC gratuiti di ogni gioco e li aggiunge subito dopo | ✅ |
 
 ## Comunità
 

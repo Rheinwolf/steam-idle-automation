@@ -425,6 +425,7 @@ steam-idle serve playtime
 | 2.4.3 | Alle cache-instellingen van de hele app staan gesorteerd op één plek in de instellingen | ✅ |
 | 2.4.4 | Als je wilt het prijsverloop van elk voorwerp op de Steam-markt, en aparte intervallen voor je eigen voorwerpen en de hele markt | ✅ |
 | 2.4.5 | Achievements van een ontbrekende DLC houden de run niet meer op, en het programma toont welke DLC de rest bevat en wat die kost | ✅ |
+| 2.4.6 | Free Packages zoekt bij elke game de gratis DLC's en voegt ze er meteen achteraan toe | ✅ |
 
 ## Community
 

@@ -241,6 +241,7 @@ class FreeItem:
     achievements: Optional[int] = None
     # v1.5.1: the playtest of this base game (then ``appid`` and ``subid`` are empty)
     playtest_of: Optional[int] = None
+    dlc_of: Optional[int] = None     # v2.4.6: found as a free DLC of this game (free_dlc.py)
 
     @property
     def filter_appid(self) -> Optional[int]:

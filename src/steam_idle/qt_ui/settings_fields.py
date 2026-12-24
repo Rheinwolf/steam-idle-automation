@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, engine_market_history, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -1010,6 +1010,10 @@ GROUPS: tuple[Group, ...] = (
             switch("free_live_catalog", "fl_catalog", needs=on("catalog_cache")),
             number("free_live_keep_days", 1, free_live.KEEP_DAYS_MAX, label="fl_keep"),
         )),
+        Section("fd_title", (number("free_dlc_days", *free_dlc.LIMITS["free_dlc_days"], label="fd_days", needs=on("free_dlc")),)),
+        Section("fd_title", (
+            number("free_dlc_pause_ms", *free_dlc.LIMITS["free_dlc_pause_ms"], 250, "fd_pause", needs=on("free_dlc")),
+        ), advanced=True),
         Section("cache_sec_facts", (
             number("proton_cache_days", 1, 365, label="ss_opt_proton_days"),
             number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),

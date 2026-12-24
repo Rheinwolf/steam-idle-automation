@@ -425,6 +425,7 @@ steam-idle serve playtime
 | 2.4.3 | Todos los ajustes de caché de la aplicación están ordenados en un solo lugar de los ajustes | ✅ |
 | 2.4.4 | Si quieres, el historial de precios de todos los artículos del mercado de Steam, e intervalos de actualización separados para tus artículos y todo el mercado | ✅ |
 | 2.4.5 | Los logros de un DLC que falta ya no frenan la sesión, y el programa muestra qué DLC contiene el resto y cuánto cuesta | ✅ |
+| 2.4.6 | Free Packages busca los DLC gratis de cada juego y los añade justo después | ✅ |
 
 ## Comunidad
 
