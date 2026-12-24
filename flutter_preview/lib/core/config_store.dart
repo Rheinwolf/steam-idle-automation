@@ -36,6 +36,7 @@ import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
 import 'limit_watch.dart';
+import 'ach_reach.dart';
 import 'rank_hunter.dart';
 import 'slot_share.dart';
 import 'stop_all.dart';
@@ -122,6 +123,7 @@ class AppConfig {
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
     this.limitOptions = kLimitDefaults,
+    this.reachOptions = kReachDefaults,
     this.tripwire = kTripDefaults,
     this.stopOptions = kStopDefaults,
     this.familyOptions = kFamilyDefaults,
@@ -376,6 +378,9 @@ class AppConfig {
 
   /// v4.4.2: your own game while Steam's places are full (`limit_watch*` keys, see limit_watch.dart).
   final Map<String, Object> limitOptions;
+
+  /// v4.6.4: table of possible achievements (`ach_table_*` keys, see ach_reach.dart).
+  final Map<String, Object> reachOptions;
   /// v4.4.0: "Stop everything" (`stop_all_*`, `stop_quit_*`, see stop_all.dart).
   final Map<String, Object> stopOptions;
 
@@ -942,6 +947,7 @@ class ConfigStore {
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
             limitOptions: limitWatchFrom(raw),
+            reachOptions: normalizeReach(raw),
             tripwire: normalizeTripwire(raw),
             stopOptions: normalizeStopAll(raw),
             familyOptions: normalizeFamily(raw),

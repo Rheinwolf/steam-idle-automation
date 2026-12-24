@@ -227,6 +227,11 @@
 | `ach_chart_*` | 90, `day`, `auto` | 圖表：期間天數（0 = 全部）、每條為 `day`/`week`/`month`/`year`、來源、對數刻度、累計總數 |
 | `ach_count_library` | 開 | 統計收藏庫中所有成就 |
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
+| `ach_table_on` | 開 | 在成就分頁顯示「遊戲庫、免費套件、整個 Steam」表格 (4.6.4) |
+| `ach_table_games` | 開 | 顯示遊戲數量欄 (4.6.4) |
+| `ach_table_have` | 開 | 顯示已獲得欄 (4.6.4) |
+| `ach_table_gone` | 關 | 也計算已停售的遊戲 (4.6.4) |
+| `ach_table_only_games` | 關 | 「Steam 上的所有遊戲」：只算真正的遊戲，不含試玩版和軟體 (4.6.4) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
 | `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (3.6.2) |
 | `log_dir` | 空白 | 記錄檔的專用資料夾；空白 = 資料資料夾 (4.2.6) |

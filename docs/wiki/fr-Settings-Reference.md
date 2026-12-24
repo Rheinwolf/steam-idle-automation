@@ -227,6 +227,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ach_chart_*` | 90, `day`, `auto` | Graphique : période en jours (0 = tout), barre par `day`/`week`/`month`/`year`, source, échelle logarithmique, total cumulé |
 | `ach_count_library` | activé | compter tous les succès de la bibliothèque |
 | `ach_count_steam` | activé | compter comme le profil Steam (3.5.2) |
+| `ach_table_on` | activé | Afficher le tableau « bibliothèque, paquets gratuits, tout Steam » dans l'onglet Succès (4.6.4) |
+| `ach_table_games` | activé | Colonne avec le nombre de jeux (4.6.4) |
+| `ach_table_have` | activé | Colonne avec ce que tu as déjà (4.6.4) |
+| `ach_table_gone` | désactivé | Compter aussi les jeux qui ne sont plus en vente (4.6.4) |
+| `ach_table_only_games` | désactivé | « Tous les jeux sur Steam » : seulement de vrais jeux, sans démos ni logiciels (4.6.4) |
 | `catalog_cache` | désactivé | mettre en cache les réponses pour chaque application Steam, pas seulement votre bibliothèque (3.6.2) |
 | `cache_dir` | vide | dossier dédié à tous les caches ; vide = `<dossier de données>\cache` (3.6.2) |
 | `log_dir` | vide | dossier propre aux journaux ; vide = dossier de données (4.2.6) |

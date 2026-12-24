@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.4] – 2026-12-24
+
+### Nowość – Tabela: co jest możliwe na całym Steam
+- **Wszystko na pierwszy rzut oka:** mała tabela na karcie Osiągnięcia ma trzy wiersze: *Biblioteka*, *Ze wszystkimi darmowymi pakietami* i *Wszystkie gry na Steam*. Każdy pokazuje gry, ich osiągnięcia, to, co już masz, a pod *Liczy się dla Steam* część widoczną w twoim profilu. Każdy wiersz zawiera ten nad nim.
+- **Żadnych wymyślonych liczb:** ostatni wiersz potrzebuje katalogu Steam w pamięci podręcznej; do tego czasu mówi o tym zamiast pokazywać zero. Dopóki są niesprawdzone gry, *≥* oznacza „co najmniej”. Gry, których nie można już kupić, są pominięte, a uwaga podaje, ile to osiągnięć.
+- **Do dostosowania:** przycisk *Tabela* ją zwija; kolumny, gry wycofane ze sprzedaży i dema przełączysz w ustawieniach. W niskim oknie pierwszeństwo ma lista, kliknięcie przycisku i tak pokaże tabelę.
+
 ## [4.6.3] – 2026-12-24
 
 ### Nowość – Oznaczenie podglądu i powrót do dowolnej wersji

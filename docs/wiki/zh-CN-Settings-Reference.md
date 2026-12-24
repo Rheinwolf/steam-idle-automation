@@ -227,6 +227,11 @@
 | `ach_chart_*` | 90, `day`, `auto` | 图表：时间段天数（0 = 全部）、每柱为 `day`/`week`/`month`/`year`、来源、对数刻度、累计总数 |
 | `ach_count_library` | 开 | 统计库中所有成就 |
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
+| `ach_table_on` | 开 | 在成就标签页显示“游戏库、免费礼包、整个 Steam”表格 (4.6.4) |
+| `ach_table_games` | 开 | 显示游戏数量列 (4.6.4) |
+| `ach_table_have` | 开 | 显示已获得列 (4.6.4) |
+| `ach_table_gone` | 关 | 也计算已停售的游戏 (4.6.4) |
+| `ach_table_only_games` | 关 | “Steam 上的所有游戏”：只算真正的游戏，不含试玩版和软件 (4.6.4) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |
 | `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (3.6.2) |
 | `log_dir` | 空 | 日志文件的单独文件夹；留空 = 数据文件夹 (4.2.6) |

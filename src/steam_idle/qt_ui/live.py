@@ -83,6 +83,7 @@ class Snapshot:
     own_play: tuple[str, ...] = ()
     schedule_paused: frozenset[str] = field(default_factory=frozenset)
     ach_line: str = ""        # counts of the achievements view, one line
+    ach_table: Any = None     # ach_reach.Table, only in the achievements view
     other_play: str = ""      # the game on another device that pauses the run
     total: EtaText = EtaText()   # all modes side by side
     kept: float = 0.0         # v4.5.7: the list comes from the cache and is from then; Steam has not answered yet
@@ -673,6 +674,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._steam_down or bool(self._want and not self._ready() and not self._probing), names,
             frozenset(self._schedule_paused & set(self.runners)),
             self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "",
+            self.achievement_table(view) if mode == ACHIEVEMENTS and view.achievements_total else None,
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
             0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began)
 

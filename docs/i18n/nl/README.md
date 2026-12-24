@@ -337,6 +337,7 @@ steam-idle serve playtime
 | 4.6.1 | Prestaties worden tijdens een run één keer geteld; speeltijd en statusregel volgen de open weergave; het klassieke venster tekent zonder haperen | ✅ |
 | 4.6.2 | Pakketcatalogus: elk pakket op Steam in de cachedatabase, bijgehouden door de wijzigingenlijst van Steam | ✅ |
 | 4.6.3 | Wijzigingenlogboek: onvoltooide versies zijn gemarkeerd en elke oudere versie is terug te halen | ✅ |
+| 4.6.4 | Tabel op het tabblad Prestaties: bibliotheek, gratis pakketten en alle spellen op Steam, met wat het Steam-profiel telt | ✅ |
 
 ## Community
 

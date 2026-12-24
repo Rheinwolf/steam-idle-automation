@@ -521,6 +521,13 @@ GROUPS: tuple[Group, ...] = (
             switch("ach_count_steam"),
             Part("ach_count", ("ach_count_explain_btn",)),
         ), "ach_count_hint"),
+        Section("ar_btn", (
+            switch("ach_table_on"),
+            switch("ach_table_games", when=on("ach_table_on")),
+            switch("ach_table_have", when=on("ach_table_on")),
+            switch("ach_table_gone", when=on("ach_table_on")),
+            switch("ach_table_only_games", when=on("ach_table_on")),
+        ), "ach_table_hint"),
         Section("pace_group", (
             _pace("ach_pace_first_delay_minutes", "pace_first_delay", 0, 1440, needs=_pace_on),
             _pace("ach_pace_even_share", "pace_even_share", 0, 100, 5, needs=_pace_on),

@@ -337,6 +337,7 @@ steam-idle serve playtime
 | 4.6.1 | Gli achievement sono contati una sola volta durante una sessione; tempo di gioco e riga di stato seguono la vista aperta; la finestra classica si ridisegna senza scatti | ✅ |
 | 4.6.2 | Catalogo dei pacchetti: ogni pacchetto di Steam nel database della cache, aggiornato dall'elenco delle modifiche di Steam | ✅ |
 | 4.6.3 | Registro delle modifiche: le versioni non finite sono segnate e ogni versione precedente si può recuperare | ✅ |
+| 4.6.4 | Tabella nella scheda Obiettivi: libreria, pacchetti gratuiti e tutti i giochi su Steam, con ciò che conta il profilo Steam | ✅ |
 
 ## Comunità
 

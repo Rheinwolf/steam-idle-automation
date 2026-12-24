@@ -82,6 +82,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import NOTE_TAG, VirtualTable
 from .accounts_ui import AccountsMixin
+from .ach_reach_ui import ReachMixin
 from .events_ui import EventsMixin
 from .phone_login_ui import PhoneLoginMixin
 from .push_ui import PushMixin
@@ -458,7 +459,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, SteamPackagesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
+class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, SteamPackagesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
     kept = kept.Library()       # v4.5.7: the list of the last time, only shown until Steam has answered
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
@@ -569,6 +570,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
         # v3.5.2: which games count on the Steam profile (cache + background scan)
         self._profile_cache: Optional[profile_features.ProfileFeaturesCache] = None
         self._profile_statuses: dict[int, str] = {}
+        self._reach_init()
         self._profile_scan: Optional[profile_features.ScanProgress] = None
         self._profile_scan_running = False
         self._profile_scan_stop = False
@@ -872,6 +874,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
         self.btn_ach_potential = ttk.Button(self.ach_order_bar, text=t("ach_pot_btn"), style="Compact.TButton",
                                             command=self.on_ach_potential)
         self.btn_ach_potential.pack(side="right")
+        self._build_reach_button(self.ach_order_bar)
         self.ach_order_label = ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":",
                                          style="Muted.TLabel")
         self.ach_order_label.pack(side="left", padx=(10, 0))
@@ -1571,6 +1574,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
         count_row.grid(row=17, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("ach_count_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=18, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        self._build_reach_options(extras).grid(row=19, column=0, columnspan=3, sticky="w", pady=(8, 2))
         # v3.8.9: profile check + catalog moved to the group "Cache & Steam catalog"
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
@@ -2413,6 +2417,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
             else:
                 text = t("library_loading") if self.loading else t("library_missing")
             self.overall_text.set(text)
+            self._show_reach(None)
             self._show_rows([("_empty", (text, "", "", "", "", "", ""),
                               ("muted", NOTE_TAG))])
             return
@@ -2434,6 +2439,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
             if self.ach_loading:
                 summary += "  ·  " + t("ach_progress_loading")
             self.overall_text.set(summary + kept_note)
+            self._show_reach(view.rows if view.achievements_total > 0 else None)
             self._update_ach_tab_buttons(count_achievement_tabs(view.rows))
             rows = []
             for row in filter_achievement_tab(view.rows, self._ach_status_tab):
@@ -2458,6 +2464,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
             self._show_rows(rows)
             return
 
+        self._show_reach(None)
         view = build_view(games, self.settings, self.done, snap if active else None,
                           self.session_hours, active, random_seed=self._pt_random_seed,
                           other=self.ach_snapshot if self.ach_scheduler is not None else None)
@@ -4937,6 +4944,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.ach_count_library = bool(self.vars["ach_count_library"].get())
         s.ach_count_steam = bool(self.vars["ach_count_steam"].get())
+        self._read_reach_options(s)
         s.catalog_cache = bool(self.vars["catalog_cache"].get())
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
@@ -5945,10 +5953,11 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
             elif counts.unchecked:
                 text += " " + t("overall_ach_steam_approx")
             parts.append(text)
-        pot = self._cached_achievement_potential(view.rows)
-        if pot.free_achievements:
-            parts.append(t("overall_ach_potential", total=self._num(pot.total),
-                           free=self._num(pot.free_achievements)))
+        if not self.settings.ach_table_on:       # the table says it as well
+            pot = self._cached_achievement_potential(view.rows)
+            if pot.free_achievements:
+                parts.append(t("overall_ach_potential", total=self._num(pot.total),
+                               free=self._num(pot.free_achievements)))
         parts.append(t("overall_ach_all", all=self._num(len(view.rows))))
         return "  ·  ".join(parts)
 
@@ -7055,22 +7064,26 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
         for r in rows:
             if r.kind != KIND_FAMILY:
                 owned[r.appid] = (r.unlocked or 0, r.total_achievements)
+        if self._catalog is None and load_catalog and self.settings.catalog_cache:
+            self._ensure_catalog()
+        return achievement_potential(owned, self._free_apps())
+
+    def _free_apps(self) -> list[tuple[int, str, Optional[int]]]:
+        """Everything that is free right now, with its achievements (``None`` = not known yet)."""
         known = self._free_cache.achievements
         free: list[tuple[int, str, Optional[int]]] = []
-        for entry in self._free_cache.searches.values():
+        for entry in list(self._free_cache.searches.values()):
             for it in entry.items:
                 if it.appid:
                     ach = it.achievements if it.achievements is not None else known.get(it.appid)
                     free.append((it.appid, it.name, ach))
         cat = self._catalog
-        if cat is None and load_catalog and self.settings.catalog_cache:
-            cat = self._ensure_catalog()
         if cat is not None and cat.apps:
             for appid, _pkg, name in catalog.free_candidates(cat, set(catalog.FREE_KINDS.values())):
                 e = cat.core[appid]
                 ach = e.achievements if e.achievements is not None else (0 if e.store_ach is False else None)
                 free.append((appid, name, ach))
-        return achievement_potential(owned, free)
+        return free
 
     def _cached_achievement_potential(self, rows):
         """The overview line refreshes every second – work the sum out at most every 30 seconds."""
@@ -14532,6 +14545,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, 
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.ach_count_library = bool(self.vars["ach_count_library"].get())
         s.ach_count_steam = bool(self.vars["ach_count_steam"].get())
+        self._read_reach_options(s)
         s.catalog_cache = bool(self.vars["catalog_cache"].get())
         self._save_settings(s)
 

@@ -227,6 +227,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ach_chart_*` | 90, `day`, `auto` | Gráfico: período em dias (0 = tudo), barra por `day`/`week`/`month`/`year`, fonte, escala logarítmica, total acumulado |
 | `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
+| `ach_table_on` | ligado | Mostrar a tabela "biblioteca, pacotes grátis, toda a Steam" na aba Conquistas (4.6.4) |
+| `ach_table_games` | ligado | Coluna com o número de jogos (4.6.4) |
+| `ach_table_have` | ligado | Coluna com o que você já tem (4.6.4) |
+| `ach_table_gone` | desligado | Contar também jogos que não são mais vendidos (4.6.4) |
+| `ach_table_only_games` | desligado | "Todos os jogos da Steam": só jogos de verdade, sem demos nem software (4.6.4) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |
 | `cache_dir` | vazio | pasta própria para todos os caches; vazio = `<pasta de dados>\cache` (3.6.2) |
 | `log_dir` | vazio | pasta própria para os registros; vazio = pasta de dados (4.2.6) |

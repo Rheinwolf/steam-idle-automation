@@ -227,6 +227,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ach_chart_*` | 90, `day`, `auto` | Diagramm: Zeitraum in Tagen (0 = alles), Balken pro `day`/`week`/`month`/`year`, Quelle, logarithmische Skala, laufende Summe |
 | `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
 | `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
+| `ach_table_on` | an | Tabelle „Bibliothek, Free Packages, ganz Steam“ im Achievements-Reiter zeigen (4.6.4) |
+| `ach_table_games` | an | Spalte mit der Anzahl der Spiele (4.6.4) |
+| `ach_table_have` | an | Spalte mit dem, was du schon hast (4.6.4) |
+| `ach_table_gone` | aus | Auch Spiele zählen, die es nicht mehr zu kaufen gibt (4.6.4) |
+| `ach_table_only_games` | aus | „Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software (4.6.4) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (3.6.2) |
 | `cache_dir` | leer | eigener Ordner für alle Caches; leer = `<Datenordner>\cache` (3.6.2) |
 | `log_dir` | leer | eigener Ordner für die Protokolldateien; leer = Datenordner (4.2.6) |
