@@ -54,13 +54,11 @@ class PacksPanel(StorePanel):
         self._check(fold, "desc", "ss_desc")
 
         fold = self._part("list", "ss_options")
-        self._check(fold, "bundles_auto", "bd_opt_auto")
-        for key, text, step in (("bundles_cache_hours", "bd_opt_hours", 1), ("bundles_full_days", "bd_opt_full", 1),
-                                ("bundles_pause_ms", "bd_opt_pause", 250), ("bundles_limit", "ss_opt_limit", 1000)):
-            low, high = bundles.LIMITS[key][1:]
-            self._number(fold, key, text, high, step, low)
+        low, high = bundles.LIMITS["bundles_limit"][1:]
+        self._number(fold, "bundles_limit", "ss_opt_limit", high, 1000, low)
         self._choice(fold, "bundles_double", {"store": "ss_dbl_store", "content": "bd_dbl_content", "mark": "bd_dbl_mark",
                                               "steamdb": "ss_dbl_steamdb"}, "ss_opt_double")
+        self._to_cache(fold, "cache_sec_packs")
 
         fold = self._fold("cart", plain(t("cart_title")))
         self._says["cart"] = []

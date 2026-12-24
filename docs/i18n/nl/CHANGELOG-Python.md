@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.1] – 2026-12-24
+
+### Gewijzigd – Alle cache-instellingen op één plek
+- **Alles onder Instellingen → “Cache & Steam-catalogus”:** de opties voor inventaris, verloop, marktprijzen, gamebundels, ProtonDB, speelduur, prestatiepercentages, familie, ranglijsten, pings en afbeeldingen stonden verspreid over andere pagina's en vensters. Ze staan nu hier, gesorteerd op onderwerp; al je waarden blijven zoals ze waren.
+- **Snel gevonden:** knoppen bovenaan springen naar elk onderwerp. De zoekfunctie vindt ook het verloop van je voorwerpen, en een resultaat brengt je direct naar de juiste plek.
+- **Het verloop is makkelijker te laden:** naast de opties staan knoppen om het te bekijken, de inventaris nu te lezen en prijsverlopen te laden. Op de oude plekken blijft een knop naar de cache-instellingen.
+- **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.0] – 2026-12-24
 
 ### Opgelost – Vastlopers tijdens het laden van de inventaris

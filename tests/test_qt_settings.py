@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from qt_box import on_a_box
-from steam_idle import schedule
+from steam_idle import inventory, schedule
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.qt_ui import schedule_text, settings_fields as sf
@@ -54,6 +54,18 @@ class FieldListTest(unittest.TestCase):
         self.assertEqual(sorted(listed), sorted([g.key for g in sf.GROUPS] + ["look"]))
         for heading, _keys in sf.AREAS:
             self.assertTrue(all(Translator(lang)(heading) for lang in LANGS), heading)
+
+    def test_every_cache_option_stands_on_the_cache_page(self):
+        """v4.8.1: they were spread over eight places."""
+        here = {i.key for _s, i in sf.group("cache").items() if isinstance(i, sf.Field)}
+        wanted = {"beat_cache_days", "proton_cache_days", "proton_pause_ms", "ach_rates_days", "family_refresh_hours",
+                  "rank_ladder_hours", "rank_history_days", "ping_keep", "ping_keep_days", "bundles_auto",
+                  "bundles_cache_hours", "bundles_full_days", "bundles_pause_ms", "free_live_catalog",
+                  "free_live_keep_days", "market_price_hours", "market_trade_hours", "qt_row_cache",
+                  *(k for k, _kind in inventory.KEEP_OPTIONS + inventory.LOG_OPTIONS)}
+        self.assertEqual(wanted - here, set())
+        named = {k for k in vars(Settings()) if "_cache" in k or "cache_" in k}
+        self.assertEqual(named - here, {"cache_dir", "cache_storage", "cache_refresh"})      # in the blocks of the page
 
     def test_schedule_in_words(self):
         import datetime as dt
@@ -361,6 +373,23 @@ class SettingsPageTest(unittest.TestCase):
                     part.confirm()
                 self.assertEqual(start.call_args.args[0].steps[0].conflict, fm.MERGE)
             part.desk.discard()
+
+    def test_cache_page_jumps_to_a_heading(self):
+        page = self.page
+        page.open("cache", "inv_log")
+        cache = page.pages["cache"]
+        head = cache.heads[self.win.t("inv_log")]
+        self.pump(3, lambda: abs(head.mapTo(cache, head.rect().topLeft()).y()) < 40)
+        self.pump(0.4)
+        self.assertLess(abs(head.mapTo(cache, head.rect().topLeft()).y()), 40)
+        index = cache.parts()["cache_index"]
+        self.assertEqual(set(index.buttons), {s.title for s in sf.group("cache").sections} - {"cache_index"})
+        self.assertFalse(cache.is_open())
+        index.buttons["cache_sec_stats"].click()        # stands among the rare options
+        self.assertTrue(cache.is_open())
+        page.search.setText("history")
+        page._show_results()
+        self.assertIn("inventory_log_keep", page.results.rows())
 
     def test_catalog_block(self):
         from steam_idle import cache_store, config as cfg

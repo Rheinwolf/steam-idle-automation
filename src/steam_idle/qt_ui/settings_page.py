@@ -251,6 +251,7 @@ class GroupPage(ScrollArea):
         lay.setContentsMargins(4, 0, 22, 20)
         lay.setSpacing(8)
         self.cards: list[Card] = []
+        self.heads: dict[str, QWidget] = {}
         if title:
             head = StrongBodyLabel(title, body)
             head.setWordWrap(True)
@@ -259,6 +260,8 @@ class GroupPage(ScrollArea):
         self.fold: Optional[QWidget] = None
         apply_scrolling(page.win.settings, self.scrollDelagate, self)
         self.unmade = self._build(body, lay, blocks)       # what is still to be made
+        self._follow = QTimer(self, interval=40)
+        self._follow.timeout.connect(self._scroll)
         self._next = QTimer(self, singleShot=True, interval=0)
         self._next.timeout.connect(self._go_on)
         self._go_on()
@@ -303,11 +306,13 @@ class GroupPage(ScrollArea):
                     link.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
                     link.clicked.connect(jump)
                     target.addWidget(link)
+                    self.heads.setdefault(heading, link)
                 else:
                     label = StrongBodyLabel(heading, home)
                     label.setWordWrap(True)
                     label.setContentsMargins(0, 8, 0, 0)
                     target.addWidget(label)
+                    self.heads.setdefault(heading, label)
             last = heading
             if hint:
                 target.addWidget(muted(hint, home))
@@ -325,6 +330,26 @@ class GroupPage(ScrollArea):
         if self.fold is not None and self.more is not None:
             self.fold.setVisible(on)
             self.more.setIcon(FIF.CHEVRON_DOWN_MED if on else FIF.CHEVRON_RIGHT)
+
+    def show_section(self, heading: str) -> None:
+        """Scroll to a heading, unfold the rare options if it only stands there."""
+        self.finish()
+        head = self.heads.get(heading)
+        if head is None:
+            return
+        if self.fold is not None and self.fold.isAncestorOf(head):
+            self.set_open(True)
+        self._aim, self._steady, self._tall = head, 0, 0
+        self._follow.start()
+
+    def _scroll(self) -> None:
+        """New cards get their height bit by bit: go on until the page has stopped growing."""
+        tall = self.widget().height()
+        self._steady = self._steady + 1 if tall == self._tall else 0
+        self._tall = tall
+        self.verticalScrollBar().setValue(self._aim.mapTo(self.widget(), self._aim.rect().topLeft()).y())
+        if self._steady >= 4:
+            self._follow.stop()
 
     def sync(self) -> None:
         for card in self.cards:
@@ -457,8 +482,8 @@ class SettingsPage(QWidget):
             page.scrollDelagate.verticalSmoothScroll.wheelEvent(e)
         e.accept()
 
-    def open(self, key: str) -> None:
-        """Show one group; it is built the first time it is needed."""
+    def open(self, key: str, section: str = "") -> None:
+        """Show one group, from the heading ``section`` on; it is built the first time it is needed."""
         self.current = key
         if self.search.text():
             self.search.blockSignals(True)
@@ -473,6 +498,8 @@ class SettingsPage(QWidget):
             return
         self.stack.setCurrentWidget(self.group_page(key))
         self.pages[key].sync()
+        if section:
+            self.pages[key].show_section(plain(self.t(section)).rstrip(":"))
 
     def group_page(self, key: str) -> GroupPage:
         if key not in self.pages:
@@ -496,12 +523,12 @@ class SettingsPage(QWidget):
         t, blocks = self.t, []
         for group in (sf.group(k) for _h, keys in sf.AREAS for k in keys if k != self.LOOK):
             name = plain(t(group.title))
-            hits = [i for _s, i in group.items()
-                    if isinstance(i, sf.Field) and all(w in sf.search_words(t, group, i) for w in words)]
-            by_part = any(all(w in sf.search_words(t, group, i) for w in words)
-                          for _s, i in group.items() if isinstance(i, sf.Part))
-            if hits or by_part or all(w in name.lower() for w in words):
-                blocks.append((name, "", hits, False, lambda _c=False, k=group.key: self.open(k)))
+            found = [(s, i) for s, i in group.items() if isinstance(i, (sf.Field, sf.Part))
+                     and all(w in sf.search_words(t, group, i) for w in words)]
+            if found or all(w in name.lower() for w in words):
+                where = found[0][0].title if found else ""      # the heading leads to the first thing found
+                blocks.append((name, "", [i for _s, i in found if isinstance(i, sf.Field)], False,
+                               lambda _c=False, k=group.key, at=where: self.open(k, at)))
         self.results = GroupPage(self, "" if blocks else t("qt_set_none"), blocks, self.stack)
         self.results.finish()       # empty cards must not show up one after the other
         for card in self.results.cards:
@@ -552,7 +579,10 @@ class SettingsPage(QWidget):
                 self.sync()
                 return
             win.live.engine.log(t("retarget_accepted", new=will))
-        win.set_option(key, value)
+        if key.startswith("inventory_"):        # asks before history is lost, and starts the logbook at once
+            win.inventory.panel.change(key, value)
+        else:
+            win.set_option(key, value)
         if key == "language" and value != old and Translator(value).language != t.language:
             tell(win, Translator(value)("language_restart"))
         self.sync()

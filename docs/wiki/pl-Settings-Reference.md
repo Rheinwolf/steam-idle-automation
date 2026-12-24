@@ -451,6 +451,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `server_ai` | wł. | Tryb serwera obsługuje też asystentów AI (gdy są włączeni) |
 
 ## Pamięci podręczne
+**Wszystko w Ustawieniach → „Pamięć podręczna i katalog Steam”:** opcje ekwipunku, historii, cen rynkowych, pakietów gier, ProtonDB, czasu przejścia, odsetków osiągnięć, rodziny, rankingów, pingów i obrazów były rozrzucone po innych stronach i oknach. Teraz są tutaj, uporządkowane tematycznie; wszystkie twoje wartości pozostają bez zmian. (4.8.1)
+
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = tylko RAM, odbudowywane po każdym starcie (3.7.4) |

@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import unlock_pacing as up
+from .. import bundles, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -38,6 +38,7 @@ class Field:
     needs: When = None                      # greyed out while this says no
     check: Optional[Callable[[str], bool]] = None    # is this text allowed?
     clean: Optional[Callable[[str], Any]] = None     # text -> value
+    words: tuple = ()                       # more text keys the search looks through
 
     @property
     def text(self) -> str:
@@ -304,6 +305,31 @@ def _family(key: str, label: str, hint: str = "") -> Field:
     return number(key, *family.LIMITS[key], label=label, hint=hint, needs=on("family_enabled"))
 
 
+def _logging(s: Settings) -> bool:
+    return s.inventory_log_keep != inventory_log.OFF or bool(s.inventory_log_items)
+
+
+def _keep_text(choice_: str) -> str:
+    return "ph_span_all" if choice_ == inventory_log.ALL else \
+        ("il_keep_" if choice_ in (inventory_log.OFF, inventory_log.OWN) else "il_span_") + choice_
+
+
+def _inventory(key: str, kind: str, needs: When = None) -> Field:
+    """An option of the inventory; :meth:`settings_page.SettingsPage.change` hands it to the page itself."""
+    label = "cache_inv_autoload" if key == "inventory_autoload" else inventory.option_key(key)
+    words = ("inv_view_log", "inv_log") if key.startswith("inventory_log_") else ("mk_tab_items",)
+    if key == "inventory_log_own_days":
+        return number(key, *inventory.option_range(key), label=label, words=words,
+                      when=lambda s: s.inventory_log_keep == inventory_log.OWN)
+    if key == "inventory_log_keep":
+        return choice(key, tuple((v, _keep_text(v)) for v in inventory_log.KEEPS), label, words=words)
+    if key == "inventory_log_step":
+        return choice(key, _pairs("il_step_", inventory_log.STEPS), label, needs=needs, words=words)
+    if kind == "check":
+        return switch(key, label, needs=needs, words=words)
+    return number(key, *inventory.option_range(key), label=label, needs=needs, words=words)
+
+
 _RGB_EFFECTS = (("app", "rgb_like_window"), *_pairs("qt_glow_style_", rgb_sync.EFFECTS[1:]))
 _RGB_COLORS = (("app", "rgb_like_window"), *_pairs("qt_glow_colors_", rgb_sync.COLORS[1:]))
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
@@ -457,7 +483,6 @@ GROUPS: tuple[Group, ...] = (
             number("beat_min_hours", *bt.LIMITS["beat_min_hours"], digits=1, needs=_beat),
             number("beat_max_hours", *bt.LIMITS["beat_max_hours"], 5, digits=1, needs=_beat),
             number("beat_min_reports", *bt.LIMITS["beat_min_reports"], needs=_beat_used),
-            number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),
         ), advanced=True),
         Section(items=(
             switch("slot_share_same_game", "share_same_game", needs=on("slot_share")),
@@ -566,7 +591,6 @@ GROUPS: tuple[Group, ...] = (
             switch("ach_fast_relative", "xt_relative"),
             _extra("ach_fast_overlap", "xt_overlap", 5),
             _extra("ach_fast_rarity", "xt_rarity", 0.1),
-            _extra("ach_rates_days", "xt_rates_days"),
             _extra("ach_scan_parallel", "xt_parallel"),
             _extra("ach_scan_delay_ms", "xt_delay", 50),
         ), advanced=True),
@@ -591,11 +615,9 @@ GROUPS: tuple[Group, ...] = (
         Section(advanced=True, items=(
             _rank("rank_window_days", needs=_measured),
             _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
-            _rank("rank_history_days", 30, hint="rk_history_hint"),
             switch("rank_count_free"),
             switch("rank_count_apps"),
             switch("rank_count_family"),
-            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),
         )),
     )),
@@ -761,7 +783,6 @@ GROUPS: tuple[Group, ...] = (
                   clean=other_device.parse_names),
             _family("family_guard_own_days", "fam_guard_own"),
             switch("family_playtime", "fam_playtime", needs=on("family_enabled")),
-            _family("family_refresh_hours", "fam_refresh_hours"),
         )),
     ), hint="fam_hint"),
     Group("other_device", "od_title", "GAME", (
@@ -820,8 +841,6 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
-            switch("ping_keep", hint="ping_keep_hint"),
-            number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
             Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
                   check=lambda x: bool(remote_relay.clean_url(x))),
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
@@ -938,6 +957,7 @@ GROUPS: tuple[Group, ...] = (
         ), advanced=True),
     )),
     Group("cache", "cache_group", "SAVE", (
+        Section("cache_index", (Part("cache_index"),)),
         Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
         Section("cache_sec_catalog", (
             switch("catalog_cache"),
@@ -946,7 +966,7 @@ GROUPS: tuple[Group, ...] = (
             Note(catalog_part.now_text),
             switch("catalog_prices", hint="catalog_prices_hint"),
         )),
-        Section(items=(
+        Section("cache_sec_catalog", (
             number("catalog_memory_auto_gb", catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, 2, "cmem_auto_gb",
                    needs=lambda s: s.catalog_memory == catalog_part.AUTO),
             number("catalog_memory_entries", catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, 500, "cmem_entries",
@@ -965,6 +985,33 @@ GROUPS: tuple[Group, ...] = (
             number("pkgs_pause_ms", *steam_packages.LIMITS["pkgs_pause_ms"][1:], 50),
             switch("pkgs_single"),
         ), advanced=True),
+        Section("cache_sec_packs", (
+            switch("bundles_auto", "bd_opt_auto"),
+            number("bundles_cache_hours", *bundles.LIMITS["bundles_cache_hours"][1:], label="bd_opt_hours"),
+        )),
+        Section("cache_sec_packs", (
+            number("bundles_full_days", *bundles.LIMITS["bundles_full_days"][1:], label="bd_opt_full"),
+            number("bundles_pause_ms", *bundles.LIMITS["bundles_pause_ms"][1:], 250, "bd_opt_pause"),
+        ), advanced=True),
+        Section("fl_title", (
+            switch("free_live_catalog", "fl_catalog", needs=on("catalog_cache")),
+            number("free_live_keep_days", 1, free_live.KEEP_DAYS_MAX, label="fl_keep"),
+        )),
+        Section("cache_sec_facts", (
+            number("proton_cache_days", 1, 365, label="ss_opt_proton_days"),
+            number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),
+            _extra("ach_rates_days", "xt_rates_days"),
+        )),
+        Section("cache_sec_facts", (number("proton_pause_ms", 100, 5000, 100, "ss_opt_proton_pause"),), advanced=True),
+        Section("mk_tab_items", (
+            *(_inventory(key, kind) for key, kind in inventory.KEEP_OPTIONS),
+            *(number(key, *market._RANGES[key], label="mk_opt_" + key.removeprefix("market_"))
+              for key, _kind in market_desk.CACHE_OPTIONS),
+        ), "cache_inv_hint"),
+        Section("inv_log", (
+            Part("inventory_log", ("inv_view_log", "inv_log", "il_load_prices", "il_open", "il_read_now")),
+            *(_inventory(key, kind, None if key == "inventory_log_keep" else _logging) for key, kind in inventory.LOG_OPTIONS),
+        ), "inv_log_hint"),
         Section("mc_title", (
             switch("mkt_on"),
             Part("market", ("mc_start", "mc_update", "mc_go_on", "pk_pause", "mc_delete")),
@@ -986,8 +1033,17 @@ GROUPS: tuple[Group, ...] = (
                    needs=on("ach_count_steam")),
             Part("profile_check", ("ach_scan_restart_btn",)),
         )),
-        Section("cache_sec_table", (Part("cache_table", ("cache_rule", "cache_delete_btn", "cache_export_btn")),),
-                "cache_intro"),
+        Section("cache_sec_profile", (
+            number("profile_page_delay", cfg.PROFILE_PAGE_DELAY_MIN, cfg.PROFILE_PAGE_DELAY_MAX, 0.5,
+                   "profile_delay_label", "profile_delay_hint", digits=1, needs=on("ach_count_steam")),
+        ), advanced=True),
+        Section("cache_sec_account", (
+            _family("family_refresh_hours", "fam_refresh_hours"),
+            _rank("rank_history_days", 30, hint="rk_history_hint"),
+            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
+            switch("ping_keep", hint="ping_keep_hint"),
+            number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
+        )),
         Section("pic_title", (
             switch("pic_library", hint="qt_pic_first"),
             switch("pic_store_lists"),
@@ -1004,6 +1060,7 @@ GROUPS: tuple[Group, ...] = (
             switch("qt_pic_preload"),
             switch("qt_pic_prefetch"),
             number("qt_pic_memory_mb", 16, 8192, 16),
+            switch("qt_row_cache"),
         ), advanced=True),
         Section("spic_title", (
             choice("spic_scope", _pairs("spic_scope_", store_pictures.SCOPES)),
@@ -1021,11 +1078,9 @@ GROUPS: tuple[Group, ...] = (
             *(number(k, *store_pictures.LIMITS[k]) for k in ("spic_min_free_gb", "spic_parallel", "spic_per_second",
                                                              "spic_mbit", "spic_refresh_days")),
         ), advanced=True),
+        Section("cache_sec_table", (Part("cache_table", ("cache_rule", "cache_delete_btn", "cache_export_btn")),),
+                "cache_intro"),
         Section("cache_sec_stats", (Part("catalog_stats", ("ach_pot_title", "catalog_stats_refresh")),), advanced=True),
-        Section(items=(
-            number("profile_page_delay", cfg.PROFILE_PAGE_DELAY_MIN, cfg.PROFILE_PAGE_DELAY_MAX, 0.5,
-                   "profile_delay_label", "profile_delay_hint", digits=1, needs=on("ach_count_steam")),
-        ), advanced=True),
     )),
     Group("security", "security_group", "FINGERPRINT", (
         Section(items=(Part("security", ("transfer_export", "transfer_import")),), hint="security_intro"),
@@ -1077,7 +1132,7 @@ def search_words(t: Tr, group: Group, item: Any) -> str:
     """Everything the settings search looks through, in lower case."""
     keys: list[str] = []
     if isinstance(item, Field):
-        keys = [item.text, *([item.hint] if item.hint else [])]
+        keys = [item.text, *([item.hint] if item.hint else []), *item.words]
         keys += [k for _v, k in item.choices if item.key not in ("language", "update_log_language")]
         extra = item.key
     elif isinstance(item, Part):

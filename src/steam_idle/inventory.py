@@ -79,12 +79,14 @@ SELL_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"),
                 ("inventory_review_above", "money"), ("inventory_keep_copies", "int"), ("inventory_keep_foil", "check"),
                 ("inventory_kinds", "kinds"))
 MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("inventory_daily_items", "int"),
-                ("inventory_daily_value", "money"), ("market_exclude", "text"), ("inventory_fresh_hours", "int"),
+                ("inventory_daily_value", "money"), ("market_exclude", "text"),
                 ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"),
                 ("market_backoff_minutes", "int"), ("market_destroy_enabled", "check"))
-VIEW_OPTIONS = (("inventory_autoload", "check"), ("inventory_autoprice", "check"), ("inventory_double", "choice"),
+VIEW_OPTIONS = (("inventory_double", "choice"),
                 ("inventory_skip_games", "text"), ("inventory_load_pause", "seconds"))
-KEEP_OPTIONS = (("inventory_old_prices", "check"), ("inventory_worth", "check"), ("inventory_history_auto", "check"),
+# v4.8.1: these two stand among the cache settings
+KEEP_OPTIONS = (("inventory_autoload", "check"), ("inventory_autoprice", "check"), ("inventory_fresh_hours", "int"),
+                ("inventory_old_prices", "check"), ("inventory_worth", "check"), ("inventory_history_auto", "check"),
                 ("inventory_history_hours", "int"), ("inventory_history_days", "int"))
 LOG_OPTIONS = (("inventory_log_keep", "choice"), ("inventory_log_own_days", "int"), ("inventory_log_counts", "check"),
                ("inventory_log_prices", "check"), ("inventory_log_step", "choice"), ("inventory_log_auto_hours", "int"),

@@ -110,9 +110,8 @@ class FilterPanel(SidePanel):
         self._check(fold, "free_live_claim", "fl_claim")
         self._check(fold, "free_live_unreleased", "fl_unreleased")
         self._number(fold, "free_live_recheck_hours", "fl_recheck", free_live.RECHECK_HOURS_MAX, low=1)
-        self._number(fold, "free_live_keep_days", "fl_keep", free_live.KEEP_DAYS_MAX, low=1)
-        self._check(fold, "free_live_catalog", "fl_catalog")
         self.live_btn = self._button(fold, "fl_now", lambda: self._by_hand(self.free.live.look_now), FIF.SEARCH)
+        self._to_cache(fold, "fl_title")
 
         fold = self._fold("watch", name_of(t, "free_watch"))
         self._number(fold, "free_watch_hours", "free_watch_hours_off", free_watch.WATCH_HOURS_MAX)
@@ -142,7 +141,6 @@ class FilterPanel(SidePanel):
         self.checks["free_playtest_request"].setEnabled(s.free_include_playtests)
         self.numbers["free_pause_resume_minutes"].setEnabled(s.free_pause_when_playing)
         self.numbers["free_live_recheck_hours"].setEnabled(s.free_live_unreleased)
-        self.checks["free_live_catalog"].setEnabled(s.catalog_cache)
         self._status(self.free.status)
 
     def refine_summary(self, names: dict[str, list[str]]) -> str:

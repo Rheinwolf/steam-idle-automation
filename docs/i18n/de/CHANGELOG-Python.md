@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.1] – 2026-12-24
+
+### Geändert – Alle Cache-Einstellungen an einer Stelle
+- **Alles unter Einstellungen → „Cache & Steam-Katalog“:** Die Optionen für Inventar, Verlauf, Marktpreise, Spielepakete, ProtonDB, Durchspielzeit, Erfolgsquoten, Familie, Ranglisten, Pings und Bilder lagen verstreut auf anderen Seiten und in anderen Fenstern. Sie sind hierher umgezogen, nach Themen sortiert; alle deine Werte bleiben, wie sie waren.
+- **Schnell gefunden:** Knöpfe oben springen zu jedem Thema. „Einstellung suchen“ findet auch den Verlauf deiner Gegenstände, und ein Treffer führt direkt an die richtige Stelle.
+- **Der Verlauf lässt sich leichter laden:** Neben seinen Optionen stehen Knöpfe, um ihn anzusehen, das Inventar jetzt zu lesen und Preisverläufe zu laden. An den alten Stellen bleibt ein Knopf, der zu den Cache-Einstellungen führt.
+- **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.0] – 2026-12-24
 
 ### Behoben – Hänger beim Laden des Inventars

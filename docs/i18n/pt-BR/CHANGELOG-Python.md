@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.8.1] – 2026-12-24
+
+### Alterado – Todas as configurações de cache em um só lugar
+- **Tudo em Configurações → “Cache e catálogo da Steam”:** as opções de inventário, histórico, preços do mercado, pacotes de jogos, ProtonDB, tempo para zerar, taxas de conquistas, família, rankings, pings e imagens estavam espalhadas por outras páginas e janelas. Agora estão aqui, organizadas por tema; todos os seus valores continuam iguais.
+- **Rápido de achar:** botões no topo levam a cada tema. A busca também encontra o histórico dos seus itens, e um resultado leva direto ao lugar certo.
+- **O histórico é mais fácil de carregar:** ao lado das opções há botões para vê-lo, ler o inventário agora e carregar o histórico de preços. Nos lugares antigos fica um botão que leva às configurações de cache.
+- **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.0] – 2026-12-24
 
 ### Corrigido – Travamentos ao carregar o inventário

@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.8.1] – 2026-12-24
+
+### Changed – All cache settings in one place
+- **Everything under Settings → “Cache & Steam catalog”:** The options for inventory, history, market prices, game bundles, ProtonDB, time to beat, achievement rates, family, leaderboards, pings and pictures were spread over other pages and windows. They have moved here, sorted by topic; all your values stay as they were.
+- **Quick to find:** Buttons at the top jump to each topic. “Search a setting” finds the history of your items as well, and a result leads straight to its place.
+- **The history is easier to load:** Beside its options there are buttons to open it, to read the inventory now and to load price histories. The old places keep a button that leads to the cache settings.
+- **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.0] – 2026-12-24
 
 ### Fixed – Freezes while the inventory loads

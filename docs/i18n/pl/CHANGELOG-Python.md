@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.8.1] – 2026-12-24
+
+### Zmieniono – Wszystkie ustawienia pamięci podręcznej w jednym miejscu
+- **Wszystko w Ustawieniach → „Pamięć podręczna i katalog Steam”:** opcje ekwipunku, historii, cen rynkowych, pakietów gier, ProtonDB, czasu przejścia, odsetków osiągnięć, rodziny, rankingów, pingów i obrazów były rozrzucone po innych stronach i oknach. Teraz są tutaj, uporządkowane tematycznie; wszystkie twoje wartości pozostają bez zmian.
+- **Szybko do znalezienia:** przyciski u góry prowadzą do każdego tematu. Wyszukiwarka znajduje też historię twoich przedmiotów, a wynik prowadzi prosto we właściwe miejsce.
+- **Historię łatwiej wczytać:** obok jej opcji są przyciski, by ją pokazać, odczytać ekwipunek teraz i wczytać historię cen. W starych miejscach pozostaje przycisk prowadzący do ustawień pamięci podręcznej.
+- **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.0] – 2026-12-24
 
 ### Naprawiono – Zacięcia podczas wczytywania ekwipunku

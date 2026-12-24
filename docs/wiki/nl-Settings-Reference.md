@@ -451,6 +451,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `server_ai` | aan | De servermodus bedient ook AI-assistenten (als die aan staan) |
 
 ## Caches
+**Alles onder Instellingen → “Cache & Steam-catalogus”:** de opties voor inventaris, verloop, marktprijzen, gamebundels, ProtonDB, speelduur, prestatiepercentages, familie, ranglijsten, pings en afbeeldingen stonden verspreid over andere pagina's en vensters. Ze staan nu hier, gesorteerd op onderwerp; al je waarden blijven zoals ze waren. (4.8.1)
+
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |

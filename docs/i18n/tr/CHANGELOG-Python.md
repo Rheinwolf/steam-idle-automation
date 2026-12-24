@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.1] – 2026-12-24
+
+### Değişti – Tüm önbellek ayarları tek yerde
+- **Hepsi Ayarlar → “Önbellek ve Steam kataloğu” altında:** Envanter, geçmiş, pazar fiyatları, oyun paketleri, ProtonDB, bitirme süresi, başarım oranları, aile, sıralamalar, pingler ve resimler için seçenekler başka sayfalara ve pencerelere dağılmıştı. Artık konulara göre sıralı olarak burada; tüm değerlerin olduğu gibi kalıyor.
+- **Hızlı bulunur:** Üstteki düğmeler her konuya götürür. Arama, öğelerinin geçmişini de bulur ve sonuç doğrudan doğru yere götürür.
+- **Geçmişi yüklemek daha kolay:** Seçeneklerinin yanında onu göstermek, envanteri şimdi okumak ve fiyat geçmişini yüklemek için düğmeler var. Eski yerlerde önbellek ayarlarına götüren bir düğme kalıyor.
+- **Tests:** +2 (`tests/test_qt_settings.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.0] – 2026-12-24
 
 ### Düzeltildi – Envanter yüklenirken donmalar
