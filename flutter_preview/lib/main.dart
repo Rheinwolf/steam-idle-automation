@@ -1593,7 +1593,7 @@ class _PreviewShellState extends State<PreviewShell>
         };
     return _settingsCard(p, tr('📱 Handy-Fernbedienung (iPhone & Android)'), [
       Text(
-        tr('Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.'),
+        tr('Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.'),
         style: TextStyle(color: p.muted, fontSize: 12),
       ),
       const SizedBox(height: 8),

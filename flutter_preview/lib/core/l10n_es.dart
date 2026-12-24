@@ -521,7 +521,7 @@ const Map<String, String> esTexts = {
   'Tailscale (unterwegs)': 'Tailscale (fuera de casa)',
   'Sonstiges Netz': 'Otra red',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Mando desde el móvil (iPhone y Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Controla Tiempo de juego, Logros y Paquetes gratis desde tu móvil. Este PC sirve la página: ábrela en Safari en el iPhone y elige "Añadir a pantalla de inicio". Fuera de casa funciona con la app gratuita Tailscale en el PC y el móvil.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Controla Tiempo de juego, Logros y Paquetes gratis desde tu móvil. Este PC sirve la página: ábrela en Safari en el iPhone y elige "Añadir a pantalla de inicio". Fuera de casa, la app del móvil funciona a través de tu propia cuenta gratuita de Cloudflare (sin VPN), o bien con la app gratuita Tailscale en el PC y el móvil.',
   'Fernbedienung einschalten': 'Activar el mando',
   'Port': 'Puerto',
   '● Aktiv': '● Activo',

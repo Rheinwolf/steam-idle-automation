@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "A Steam reembolsa um jogo comprado há menos de 14 dias com menos de 2 horas jogadas. Rodar o jogo gastaria esse direito sem você perceber, então esses jogos esperam até o prazo acabar. A Steam não informa a data de compra aos apps, então o app conta a partir do dia em que viu o jogo pela primeira vez na sua biblioteca (a primeira varredura conta tudo como antigo). Licenças grátis, ferramentas e AppIDs extras nunca ficam retidos. Iniciar um jogo manualmente continua funcionando.",
     "refund_held": "Proteção de reembolso: {count} jogo(s) aguardam (menos de {hours} h jogadas, há menos de {days} dias na biblioteca): {names}",
     "remote_group": "📱 Controle pelo celular (iPhone e Android)",
-    "remote_intro": "Controle Tempo de jogo, Conquistas e Pacotes grátis pelo celular. Este PC fornece a página de controle: abra-a no Safari do iPhone e escolha \"Adicionar à Tela de Início\". Fora de casa funciona com o app grátis Tailscale no PC e no celular.",
+    "remote_intro": "Controle Tempo de jogo, Conquistas e Pacotes grátis pelo celular. Este PC fornece a página de controle: abra-a no Safari do iPhone e escolha \"Adicionar à Tela de Início\". Fora de casa, o app do celular funciona pela sua própria conta gratuita da Cloudflare (sem VPN), ou com o app gratuito Tailscale no PC e no celular.",
     "remote_enable": "Ligar o controle pelo celular",
     "remote_port": "Porta",
     "remote_active": "● Ativo",

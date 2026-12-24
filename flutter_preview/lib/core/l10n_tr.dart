@@ -521,7 +521,7 @@ const Map<String, String> trTexts = {
   'Tailscale (unterwegs)': 'Tailscale (evden uzakta)',
   'Sonstiges Netz': 'Başka ağ',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Telefonda kumanda (iPhone ve Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Oynama süresi, Başarımlar ve Ücretsiz paketleri telefonundan yönet. Sayfayı bu PC sunar: iPhone\'da Safari\'de aç ve "Ana Ekrana Ekle"yi seç. Dışarıdayken PC ve telefonda ücretsiz Tailscale uygulamasıyla çalışır.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Oynama süresi, Başarımlar ve Ücretsiz paketleri telefonundan yönet. Sayfayı bu PC sunar: iPhone\'da Safari\'de aç ve "Ana Ekrana Ekle"yi seç. Dışarıda telefon uygulaması kendi ücretsiz Cloudflare hesabınız üzerinden (VPN olmadan) ya da PC ve telefondaki ücretsiz Tailscale uygulamasıyla çalışır.',
   'Fernbedienung einschalten': 'Kumandayı aç',
   'Port': 'Port',
   '● Aktiv': '● Etkin',

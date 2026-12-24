@@ -521,7 +521,7 @@ const Map<String, String> jaTexts = {
   'Tailscale (unterwegs)': 'Tailscale（外出先）',
   'Sonstiges Netz': 'その他のネットワーク',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 スマホのリモコン（iPhone と Android）',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'プレイ時間・実績・無料パッケージをスマホから操作できます。この PC がページを配信します：iPhone の Safari で開き「ホーム画面に追加」を選んでください。外出先では PC とスマホの無料アプリ Tailscale で使えます。',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'プレイ時間・実績・無料パッケージをスマホから操作できます。この PC がページを配信します：iPhone の Safari で開き「ホーム画面に追加」を選んでください。外出先では、スマホアプリがあなた自身の無料 Cloudflare アカウント経由（VPN 不要）で、または PC とスマホの無料アプリ Tailscale で使えます。',
   'Fernbedienung einschalten': 'リモコンを有効にする',
   'Port': 'ポート',
   '● Aktiv': '● 有効',

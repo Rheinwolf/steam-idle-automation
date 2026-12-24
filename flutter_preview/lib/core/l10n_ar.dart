@@ -521,7 +521,7 @@ const Map<String, String> arTexts = {
   'Tailscale (unterwegs)': 'Tailscale (خارج المنزل)',
   'Sonstiges Netz': 'شبكة أخرى',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 التحكم عن بُعد بالهاتف (iPhone وAndroid)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'تحكّم بوقت اللعب والإنجازات والحزم المجانية من هاتفك. هذا الجهاز يقدّم الصفحة: افتحها في Safari على iPhone واختر "إضافة إلى الشاشة الرئيسية". خارج المنزل يعمل مع تطبيق Tailscale المجاني على الجهاز والهاتف.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'تحكّم بوقت اللعب والإنجازات والحزم المجانية من هاتفك. هذا الجهاز يقدّم الصفحة: افتحها في Safari على iPhone واختر "إضافة إلى الشاشة الرئيسية". خارج المنزل يعمل تطبيق الهاتف عبر حسابك المجاني الخاص لدى Cloudflare (دون VPN)، أو باستخدام تطبيق Tailscale المجاني على الحاسوب والهاتف.',
   'Fernbedienung einschalten': 'تشغيل التحكم عن بُعد',
   'Port': 'المنفذ',
   '● Aktiv': '● نشط',

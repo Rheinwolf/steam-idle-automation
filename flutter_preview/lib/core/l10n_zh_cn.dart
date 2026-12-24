@@ -521,7 +521,7 @@ const Map<String, String> zhCnTexts = {
   'Tailscale (unterwegs)': 'Tailscale（出门在外）',
   'Sonstiges Netz': '其他网络',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 手机遥控（iPhone 和 Android）',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': '用手机控制游戏时长、成就和免费包。本电脑提供页面：在 iPhone 的 Safari 中打开并选择“添加到主屏幕”。外出时可通过电脑和手机上的免费应用 Tailscale 使用。',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': '用手机控制游戏时长、成就和免费包。本电脑提供页面：在 iPhone 的 Safari 中打开并选择“添加到主屏幕”。外出时，手机应用可通过你自己的免费 Cloudflare 账户使用（无需 VPN），也可使用电脑和手机上的免费应用 Tailscale。',
   'Fernbedienung einschalten': '开启遥控',
   'Port': '端口',
   '● Aktiv': '● 已开启',

@@ -521,7 +521,7 @@ const Map<String, String> hiTexts = {
   'Tailscale (unterwegs)': 'Tailscale (बाहर होने पर)',
   'Sonstiges Netz': 'दूसरा नेटवर्क',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 फ़ोन रिमोट (iPhone और Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'अपने फ़ोन से प्लेटाइम, उपलब्धियाँ और मुफ़्त पैकेज नियंत्रित करें। यह PC पेज देता है: इसे iPhone पर Safari में खोलें और "होम स्क्रीन में जोड़ें" चुनें। बाहर रहते हुए PC और फ़ोन पर मुफ़्त Tailscale ऐप से काम करता है।',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'अपने फ़ोन से प्लेटाइम, उपलब्धियाँ और मुफ़्त पैकेज नियंत्रित करें। यह PC पेज देता है: इसे iPhone पर Safari में खोलें और "होम स्क्रीन में जोड़ें" चुनें। घर से बाहर फ़ोन ऐप आपके अपने मुफ़्त Cloudflare खाते से (बिना VPN) काम करता है, या पीसी और फ़ोन पर मुफ़्त Tailscale ऐप के साथ।',
   'Fernbedienung einschalten': 'रिमोट चालू करें',
   'Port': 'पोर्ट',
   '● Aktiv': '● सक्रिय',

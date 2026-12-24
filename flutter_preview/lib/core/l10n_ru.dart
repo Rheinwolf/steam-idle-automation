@@ -521,7 +521,7 @@ const Map<String, String> ruTexts = {
   'Tailscale (unterwegs)': 'Tailscale (вне дома)',
   'Sonstiges Netz': 'Другая сеть',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Пульт в телефоне (iPhone и Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Управляйте наигрышем, достижениями и бесплатными пакетами с телефона. Этот ПК отдаёт страницу: откройте её в Safari на iPhone и выберите «На экран Домой». Вне дома работает с бесплатным приложением Tailscale на ПК и телефоне.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Управляйте наигрышем, достижениями и бесплатными пакетами с телефона. Этот ПК отдаёт страницу: откройте её в Safari на iPhone и выберите «На экран Домой». Вне дома приложение на телефоне работает через вашу собственную бесплатную учётную запись Cloudflare (без VPN) или с бесплатным приложением Tailscale на ПК и телефоне.',
   'Fernbedienung einschalten': 'Включить пульт',
   'Port': 'Порт',
   '● Aktiv': '● Активен',

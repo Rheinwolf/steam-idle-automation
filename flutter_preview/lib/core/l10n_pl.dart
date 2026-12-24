@@ -521,7 +521,7 @@ const Map<String, String> plTexts = {
   'Tailscale (unterwegs)': 'Tailscale (w drodze)',
   'Sonstiges Netz': 'Inna sieć',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Pilot w telefonie (iPhone i Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Steruj Czasem gry, Osiągnięciami i Darmowymi pakietami z telefonu. Ten PC serwuje stronę: otwórz ją w Safari na iPhonie i wybierz „Do ekranu początkowego”. W podróży działa z darmową aplikacją Tailscale na PC i telefonie.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Steruj Czasem gry, Osiągnięciami i Darmowymi pakietami z telefonu. Ten PC serwuje stronę: otwórz ją w Safari na iPhonie i wybierz „Do ekranu początkowego”. W drodze aplikacja na telefon działa przez Twoje własne darmowe konto Cloudflare (bez VPN) albo z darmową aplikacją Tailscale na komputerze i telefonie.',
   'Fernbedienung einschalten': 'Włącz pilota',
   'Port': 'Port',
   '● Aktiv': '● Aktywny',

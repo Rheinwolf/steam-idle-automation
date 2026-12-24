@@ -521,7 +521,7 @@ const Map<String, String> koTexts = {
   'Tailscale (unterwegs)': 'Tailscale (외출 중)',
   'Sonstiges Netz': '다른 네트워크',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 휴대폰 리모컨 (iPhone & Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': '휴대폰에서 플레이타임, 도전 과제, 무료 패키지를 제어하세요. 이 PC가 페이지를 제공합니다: iPhone의 Safari에서 열고 "홈 화면에 추가"를 선택하세요. 외출 중에는 PC와 휴대폰의 무료 앱 Tailscale로 사용할 수 있습니다.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': '휴대폰에서 플레이타임, 도전 과제, 무료 패키지를 제어하세요. 이 PC가 페이지를 제공합니다: iPhone의 Safari에서 열고 "홈 화면에 추가"를 선택하세요. 밖에서는 휴대폰 앱이 본인의 무료 Cloudflare 계정을 통해(VPN 없이) 작동하거나, PC와 휴대폰의 무료 Tailscale 앱으로 사용할 수 있습니다.',
   'Fernbedienung einschalten': '리모컨 켜기',
   'Port': '포트',
   '● Aktiv': '● 활성',

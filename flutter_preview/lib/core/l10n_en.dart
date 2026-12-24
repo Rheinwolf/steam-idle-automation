@@ -526,7 +526,7 @@ const Map<String, String> enTexts = {
   'Tailscale (unterwegs)': 'Tailscale (on the go)',
   'Sonstiges Netz': 'Other network',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Phone remote (iPhone & Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Control Playtime, Achievements and Free Packages from your phone. This PC serves the page: open it in Safari on the iPhone and choose "Add to Home Screen". On the go it works with the free Tailscale app on PC and phone.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Control Playtime, Achievements and Free Packages from your phone. This PC serves the page: open it in Safari on the iPhone and choose "Add to Home Screen". On the road, the phone app works through your own free Cloudflare account (no VPN), or everything works with the free Tailscale app on PC and phone.',
   'Fernbedienung einschalten': 'Turn on the remote',
   'Port': 'Port',
   '● Aktiv': '● Active',

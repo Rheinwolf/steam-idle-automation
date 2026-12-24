@@ -793,7 +793,7 @@ TEXTS = {
         "refund_held": ("Refund protection: {count} game(s) wait (less than {hours} h played, in the library for less "
                         "than {days} days): {names}"),
         "remote_group": "📱 Phone remote (iPhone & Android)",
-        "remote_intro": "Control Playtime, Achievements and Free Packages from your phone. This PC serves the remote page: open it in Safari on the iPhone and choose \"Add to Home Screen\". On the go it works with the free Tailscale app on PC and phone.",
+        "remote_intro": "Control Playtime, Achievements and Free Packages from your phone. This PC serves the remote page: open it in Safari on the iPhone and choose \"Add to Home Screen\". On the road, the phone app works through your own free Cloudflare account (no VPN), or everything works with the free Tailscale app on PC and phone.",
         "remote_enable": "Turn on the phone remote",
         "remote_port": "Port",
         "remote_active": "● Active",
@@ -2427,7 +2427,7 @@ TEXTS = {
         "refund_held": ("Refund-Schutz: {count} Spiel(e) warten (unter {hours} h gespielt, seit weniger als {days} "
                         "Tagen in der Bibliothek): {names}"),
         "remote_group": "📱 Handy-Fernbedienung (iPhone & Android)",
-        "remote_intro": "Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite kommt von diesem PC: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.",
+        "remote_intro": "Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite kommt von diesem PC: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.",
         "remote_enable": "Handy-Fernbedienung einschalten",
         "remote_port": "Port",
         "remote_active": "● Aktiv",

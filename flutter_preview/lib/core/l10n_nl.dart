@@ -521,7 +521,7 @@ const Map<String, String> nlTexts = {
   'Tailscale (unterwegs)': 'Tailscale (onderweg)',
   'Sonstiges Netz': 'Ander netwerk',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Telefoonbediening (iPhone en Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Bedien Speeltijd, Achievements en Gratis pakketten vanaf je telefoon. Deze pc levert de pagina: open hem in Safari op de iPhone en kies "Zet op beginscherm". Onderweg werkt het met de gratis app Tailscale op pc en telefoon.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Bedien Speeltijd, Achievements en Gratis pakketten vanaf je telefoon. Deze pc levert de pagina: open hem in Safari op de iPhone en kies "Zet op beginscherm". Onderweg werkt de telefoon-app via je eigen gratis Cloudflare-account (zonder VPN), of met de gratis app Tailscale op pc en telefoon.',
   'Fernbedienung einschalten': 'Bediening aanzetten',
   'Port': 'Poort',
   '● Aktiv': '● Actief',
