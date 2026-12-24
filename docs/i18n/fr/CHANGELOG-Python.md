@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.7.6] – 2026-12-24
+
+### Corrigé – Trouvé dans le journal du quotidien
+- **Un fichier en cours d’utilisation ne passe plus pour endommagé :** quand un antivirus ou un programme de synchronisation bloquait un instant un fichier de réglages, le programme prenait l’ancienne copie de sauvegarde. Il attend maintenant un peu et relit le fichier.
+- **Jeux refusés par Steam :** sans licence sur votre compte, ils échouaient à chaque exécution. Si Steam en refuse un deux fois alors qu’il est en ligne, ce jeu est laissé de côté un certain temps, puis redemandé plus tard.
+- **Inventaire et marché :** si la communauté Steam ne reconnaît pas votre connexion, la page Inventaire affiche maintenant le bouton qui y mène. Le programme n’attend plus non plus jusqu’à 20 secondes encore et encore.
+- **Assistant d’événements :** après le dernier jeu de la liste, il laisse à Steam un moment pour ajouter l’objet des soldes avant de s’arrêter pour la journée.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Modifié – Une seule fenêtre

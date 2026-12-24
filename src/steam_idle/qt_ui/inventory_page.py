@@ -528,7 +528,7 @@ class InventoryPage(QWidget):
         self.status.setVisible(bool(self.status.text()))
         problem = desk is not None and desk.problem
         self.status.setTextColor(*(("#c42b1c", "#ff99a4") if problem else ("#606060", "#a5a5a5")))
-        self.login_row.setVisible(desk is None)
+        self.login_row.setVisible(desk is None or desk.signed_out)
         for btn in self.work:
             btn.setEnabled(desk is not None and not desk.busy)
         self.stop_btn.setEnabled(desk is not None and bool(desk.busy))

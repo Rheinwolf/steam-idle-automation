@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.7.6] – 2026-12-24
+
+### Behoben – Im Log aus dem Alltag gefunden
+- **Eine Datei in Benutzung gilt nicht mehr als beschädigt:** Hielt ein Virenscanner oder ein Sync-Programm eine Einstellungsdatei kurz fest, nahm das Programm die ältere Sicherungskopie. Jetzt wartet es kurz und liest die Datei noch einmal.
+- **Spiele, die Steam ablehnt:** Ohne Lizenz auf deinem Konto scheiterten sie in jedem Lauf als Fehler. Lehnt Steam ein Spiel zweimal ab, obwohl es online ist, bleibt es jetzt eine Zeit lang außen vor und wird später wieder gefragt.
+- **Inventar und Markt:** Kennt die Steam Community deine Anmeldung nicht, zeigt die Inventar-Seite jetzt den Knopf, der dich dorthin bringt. Außerdem wartet das Programm nicht mehr immer wieder bis zu 20 Sekunden.
+- **Event-Helfer:** Nach dem letzten Spiel der Liste gibt er Steam einen Moment, um den Sale-Gegenstand gutzuschreiben, bevor er für den Tag aufhört.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Geändert – Nur noch ein Fenster

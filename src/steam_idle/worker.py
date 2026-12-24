@@ -361,7 +361,7 @@ def _pacing_planner(args: argparse.Namespace):
     return planner
 
 
-def _refused(exc: SteamworksError, dll: Path, steam_path: str = "") -> bool:
+def _refused(exc: SteamworksError, dll: Path, steam_path: str = "", appid: int = 0) -> bool:
     """Is it this game Steam turns away, and not every program (v4.1.8)?
 
     ``ConnectToGlobalUser`` fails for both. A second process without an AppID gets through when Steam is
@@ -373,7 +373,10 @@ def _refused(exc: SteamworksError, dll: Path, steam_path: str = "") -> bool:
         from steam_idle import steam_state
     else:
         from . import steam_state
-    return steam_state.answers(steam_path, library=Path(dll) if is_steamclient(dll) else None)
+    answer = steam_state.second_opinion(steam_path, library=Path(dll) if is_steamclient(dll) else None)
+    if answer != steam_state.OK:        # the program itself asks once more (headless.py, v4.7.6)
+        say(appid, f"Second opinion: {steam_state.TEXTS[answer]}")
+    return answer == steam_state.OK
 
 
 def run(args: argparse.Namespace) -> int:
@@ -409,7 +412,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         method = steam.init()
     except SteamworksError as exc:
-        if not _refused(exc, dll, getattr(args, "steam_path", "") or ""):
+        if not _refused(exc, dll, getattr(args, "steam_path", "") or "", appid):
             status(appid, "error", str(exc))
             return EXIT_INIT
         # Steam may have been busy signing in a moment ago, so the game gets one more chance.

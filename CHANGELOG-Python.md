@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.7.6] – 2026-12-24
+
+### Fixed – Found in the log of everyday use
+- **A file in use no longer counts as damaged:** When a virus scanner or a sync program held a settings file for a moment, the program fell back to the older backup copy. Now it waits briefly and reads the file again.
+- **Games Steam refuses:** Without a licence on your account they failed as an error in every run. If Steam refuses one twice although it is online, it is now left out for a while and asked again later.
+- **Inventory and market:** If the Steam Community does not know your sign-in, the inventory page now shows the button that takes you to it. The program also no longer waits up to 20 seconds again and again.
+- **Event helper:** After the last game of the queue it gives Steam a moment to add the sale item before it stops for the day.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Changed – One window only
