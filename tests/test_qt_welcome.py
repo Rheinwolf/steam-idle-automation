@@ -263,8 +263,8 @@ class WelcomeWindowTest(unittest.TestCase):
                         self.assertGreaterEqual(b.width(), b.fontMetrics().horizontalAdvance(b.text()) + 12,
                                                 f"{lang}: {b.text()}")
                 area = win.card.stack.currentWidget()
-                needs = {f"{type(w).__name__} {w.objectName()}": w.minimumSizeHint().width()
-                         for w in area.widget().findChildren(QWidget) if w.isVisible()}
+                needs = sorted(((w.minimumSizeHint().width(), type(w).__name__, w.objectName(), w.font().family())
+                                for w in area.widget().findChildren(QWidget) if w.isVisible()), reverse=True)[:8]
                 self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(), (lang, page, needs))
                 lay = area.widget().layout()
                 wide = area.viewport().width()
