@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.6.2] – 2026-12-24
+
+### Corrigido
+- **Busca de pacotes:** depois de esvaziar o cache dela uma vez, o carregamento parava na hora até o próximo início. Corrigido.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [4.6.1] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

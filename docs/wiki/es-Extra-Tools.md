@@ -107,5 +107,10 @@ Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el c
 - **El programa nunca paga:** solo llena el carrito. La compra la terminas tú en la página de Steam.
 - **Nota honesta:** la carga de paquetes y precios se probó con el Steam real. Llenar el carrito de una cuenta con sesión iniciada solo se ha probado por ahora con un Steam simulado.
 
+- **Catálogo de paquetes:** las opciones de caché tienen un bloque nuevo debajo del catálogo de Steam. *Guardar en caché todo el catálogo de paquetes* pregunta a Steam por cada número de paquete que existe y guarda las respuestas en `steam_cache.db`: nombre, precio, contenido y descuento de todo lo que hay en la tienda, y lo que Steam revela de los paquetes fuera de la tienda. De muchos de ellos Steam solo dice que existen. (4.6.2)
+- **A tu ritmo:** lo inicias, lo pausas y lo actualizas por separado de todo lo demás. La primera pasada dura unas cinco o seis horas; tras una pausa o un reinicio sigue en el mismo punto. Está apagado hasta que lo enciendas, y tú eliges cuánto se carga.
+- **Se mantiene al día solo:** los paquetes que nombra la lista de cambios de Steam se vuelven a consultar en pocos minutos. Además hay pasadas cortas según la regla de la tabla de cachés y una completa cada 30 días. Actualizar nunca borra nada.
+- **Búsqueda de paquetes incluida:** mientras el catálogo está encendido, la búsqueda de paquetes usa su lista y ya no carga una propia.
+
 ## 🔎 Búsqueda en cada columna (3.0.2)
 Cada tabla tiene un buscador por columna: texto, `!palabra` (sin), `>20`, `<5`, `5..10`, `a | b` (o).

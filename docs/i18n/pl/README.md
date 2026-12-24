@@ -335,6 +335,7 @@ steam-idle serve playtime
 | 4.5.9 | Pilot w telefonie poza domem bez VPN: przez skrzynkę na własnym darmowym koncie Cloudflare; Tailscale pozostaje opcją z pomocą krok po kroku | ✅ |
 | 4.6.0 | Gry w idle same zwalniają miejsce, gdy uruchomisz grę, i zostają 32; bez 33 gier po aktualizacji | ✅ |
 | 4.6.1 | Osiągnięcia są liczone podczas przebiegu tylko raz; czas gry i wiersz stanu pasują do otwartego widoku; klasyczne okno rysuje się bez zacięć | ✅ |
+| 4.6.2 | Katalog pakietów: każdy pakiet ze Steam w bazie pamięci podręcznej, odświeżany dzięki liście zmian Steam | ✅ |
 
 ## Społeczność
 

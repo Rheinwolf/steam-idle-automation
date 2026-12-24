@@ -107,5 +107,10 @@ Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte 
 - **Het programma betaalt nooit:** het vult alleen het wagentje. De aankoop rond je zelf af op de pagina van Steam.
 - **Eerlijke opmerking:** het laden van pakketten en prijzen is met het echte Steam getest. Het vullen van het wagentje met een aangemeld account is tot nu toe alleen met een nagebootst Steam getest.
 
+- **Pakkettencatalogus:** de cache-opties hebben een nieuw blok onder de Steam-catalogus. *De hele pakkettencatalogus cachen* vraagt Steam naar elk pakketnummer dat bestaat en bewaart de antwoorden in `steam_cache.db`: naam, prijs, inhoud en korting van alles in de winkel, plus wat Steam prijsgeeft over pakketten buiten de winkel. Van veel daarvan zegt Steam alleen dat ze bestaan. (4.6.2)
+- **In je eigen tempo:** je start, pauzeert en ververst hem los van al het andere. De eerste ronde duurt ongeveer vijf tot zes uur; na een pauze of herstart gaat hij op dezelfde plek verder. Hij staat uit tot je hem aanzet, en jij kiest hoeveel er wordt geladen.
+- **Blijft vanzelf actueel:** pakketten die in de wijzigingenlijst van Steam staan, worden binnen enkele minuten opnieuw opgevraagd. Daarnaast zijn er korte rondes volgens de regel in de cachetabel en elke 30 dagen een volledige. Verversen wist nooit iets.
+- **Pakketzoeker inbegrepen:** zolang de catalogus aanstaat, gebruikt de pakketzoeker zijn lijst en laadt hij geen eigen lijst meer.
+
 ## 🔎 Zoeken in elke kolom (3.0.2)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).

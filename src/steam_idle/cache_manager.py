@@ -27,9 +27,10 @@ from typing import Any, Iterable, Mapping, Optional
 # the documents in steam_cache.db, in the order the settings list them
 CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cache", "appdetails_cache",
                            "prices_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest",
-                           "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache", "changelog_cache",
+                           "steam_packages", "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache", "changelog_cache",
                            "library_cache", "family", "wishlist_cache", "inventory_cache", "market_prices",
                            "trade_stock", "mod_releases")
+PACKAGES = "steam_packages"      # v4.6.2: every package; asks with a question of its own before it is deleted
 PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
 TABLE: tuple[str, ...] = CACHES + (PICTURES,)
 
@@ -41,10 +42,11 @@ ACTION_LUDUSAVI = "ludusavi"     # v3.8.2: look for a new Ludusavi manifest (ETa
 ACTION_LIBRARY = "library"       # v4.5.7: read the library from Steam again
 ACTION_WISHLIST = "wishlist"     # v4.5.7: look at the wishlist and its prices again
 ACTION_PICTURES = "pictures"     # v4.5.7: look for the pictures Steam did not have
+ACTION_PACKAGES = "packages"     # v4.6.2: a short walk through every package of Steam
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "beat_times": ACTION_EMPTY, "protondb_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
           "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI,
-          "store_bundles": ACTION_EMPTY, "steam_tags": ACTION_EMPTY, "workshop_details": ACTION_EMPTY, "ach_extras_cache": ACTION_EMPTY,
+          "steam_packages": ACTION_PACKAGES, "store_bundles": ACTION_EMPTY, "steam_tags": ACTION_EMPTY, "workshop_details": ACTION_EMPTY, "ach_extras_cache": ACTION_EMPTY,
           "changelog_cache": ACTION_EMPTY, "library_cache": ACTION_LIBRARY, "family": ACTION_EMPTY, "wishlist_cache": ACTION_WISHLIST,
           "inventory_cache": ACTION_EMPTY, "market_prices": ACTION_EMPTY, "trade_stock": ACTION_EMPTY,
           "mod_releases": ACTION_EMPTY, PICTURES: ACTION_PICTURES}
@@ -56,7 +58,7 @@ UNIT_SECONDS = {"minutes": 60, "hours": 3600, "days": 86400}
 EVERY_MAX = 999
 # the shortest interval per cache: Steam answers politely only when it is asked politely
 FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 7 * 24 * 60, "free_cache": 60,
-                 "ludusavi_manifest": 60, "wishlist_cache": 60}
+                 "ludusavi_manifest": 60, "wishlist_cache": 60, "steam_packages": 6 * 60}
 # v3.8.9: the profile check reads one store page per game (~70,000 with the catalog = about two
 # days). With "every 6 hours" every answer was old again before the run was through, so the check
 # started over at the own library again and again and never reached the rest of Steam. Its answers

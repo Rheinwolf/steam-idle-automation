@@ -106,6 +106,7 @@ from .slot_share_ui import SlotShareMixin
 from .limit_watch_ui import LimitWatchMixin
 from .stop_all_ui import StopAllMixin
 from .family_ui import FamilyMixin
+from .steam_packages_ui import SteamPackagesMixin
 from .store_pictures_ui import StorePicturesMixin
 from .folders_ui import FoldersMixin, finish_move
 from .unlock_pacing_ui import UnlockPacingMixin
@@ -456,7 +457,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, SteamPackagesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
     kept = kept.Library()       # v4.5.7: the list of the last time, only shown until Steam has answered
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
@@ -533,6 +534,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._rgb_init()
         self._stop_init()
         self._spic_init()
+        self._pkgs_init()
         self._folders_init()
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
@@ -3161,6 +3163,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._check_schedule(now)
         self._check_accounts(now)
         self._spic_tick(now)
+        self._pkgs_tick(now)
         if self._account_busy:
             self._event_desk.stop()
         else:
@@ -4949,6 +4952,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._stop_apply()
         self._family_apply()
         self._spic_apply()
+        self._pkgs_apply()
         self._accounts_apply()
         self._events_apply()
         self._push_apply()
@@ -6321,6 +6325,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         put(ttk.Checkbutton(grp, text=t("catalog_prices"), variable=self.vars["catalog_prices"],
                             command=self._on_catalog_prices_toggle))
         hint(t("catalog_prices_hint"))
+        self._pkgs_build(grp, put, hint)             # v4.6.2: and every package
         # ③ the Steam-profile check (one run: own library first, then the rest of the catalog)
         section("cache_sec_profile")
         scope_row = ttk.Frame(grp)
@@ -6615,7 +6620,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         return {"steam_catalog": bool(self._catalog_running),
                 "profile_features_cache": bool(self._profile_scan_running),
                 "free_cache": bool(self._free_scan_active or self.pipeline_active),
-                "prices_cache": bool(getattr(self, "_catalog_prices_running", False))}
+                "prices_cache": bool(getattr(self, "_catalog_prices_running", False)),
+                "steam_packages": self.packages is not None and self.packages.running}
 
     def _cache_mark_refreshed(self, doc: str) -> None:
         try:
@@ -6692,6 +6698,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                 return False
             threading.Thread(target=self.store_pictures.look_again, name="pictures-refresh", daemon=True).start()
             return True
+        if action == cache_manager.ACTION_PACKAGES:
+            return self._pkgs_refresh(manual)
         # caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
         # the next use asks Steam again; only "Delete" empties a cache
         self._forget_cache_objects(doc)
@@ -6724,6 +6732,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
             self._ludusavi = None
         elif doc == "store_bundles":
             bundles.forget()
+        elif doc == "steam_packages":
+            if self.packages is not None:
+                self.packages.forget()
         elif doc == "ach_extras_cache":
             self.ach_rates.forget()
 
@@ -6744,6 +6755,9 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         doc = self._selected_cache()
         if doc == cache_manager.PICTURES:       # a file of its own that asks with its size
             self._spic_delete()
+            return
+        if doc == cache_manager.PACKAGES:
+            self._pkgs_delete()
             return
         name = self.t("cache_name_" + doc)
         if not messagebox.askyesno(self.t("cache_group"), self.t("cache_delete_confirm", name=name), parent=self.root):
@@ -14050,6 +14064,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         if self.phone_push is not None:         # closed before the window was complete
             self.phone_push.close(update=bool(getattr(self, "_closing_for_update", False)))
         self._spic_close()
+        self._pkgs_close()
         self._fl_close()
         if getattr(self, "_realtime_feed_after_id", None) is not None:
             try:
@@ -14466,6 +14481,7 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
         self._stop_apply()
         self._family_apply()
         self._spic_apply()
+        self._pkgs_apply()
         self._accounts_apply()
         self._events_apply()
         self._push_apply()

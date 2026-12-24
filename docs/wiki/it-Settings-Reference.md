@@ -340,6 +340,14 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `cart_warn_total` | 50 | Chiedi ancora oltre (€, 0 = mai) (4.5.4) |
 | `cart_unmark` | sì | Poi togli i segni (4.5.4) |
 | `cart_open` | browser | Dopo (4.5.4) |
+| `pkgs_on` | off | Metti in cache l'intero catalogo dei pacchetti (4.6.2) |
+| `pkgs_scope` | hidden | Quanto (4.6.2) |
+| `pkgs_stream` | sì | Aggiorna i pacchetti modificati dall'elenco delle modifiche di Steam (4.6.2) |
+| `pkgs_minutes` | 5 | Guarda l'elenco delle modifiche ogni (minuti) (4.6.2) |
+| `pkgs_full_days` | 30 | Ripercorri tutto dopo (giorni) (4.6.2) |
+| `pkgs_recent` | 100000 | Numeri più recenti nel giro breve (4.6.2) |
+| `pkgs_pause_ms` | 500 | Pausa tra due domande (ms) (4.6.2) |
+| `pkgs_single` | off | Mostra anche i pacchetti con un solo gioco nella ricerca dei pacchetti (4.6.2) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono

@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.6.2] – 2026-12-24
+
+### Naprawiono
+- **Ustawienia w nowym oknie:** opcje pod zwiniętym blokiem *Zaawansowane* znikały razem z nim, na przykład tabela pamięci podręcznych. Znów są widoczne.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [4.6.1] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

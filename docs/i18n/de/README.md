@@ -340,6 +340,7 @@ steam-idle serve playtime
 | 4.5.9 | Handy-Fernbedienung unterwegs ohne VPN: über ein Postfach im eigenen kostenlosen Cloudflare-Konto; Tailscale bleibt als Option mit Schritt-für-Schritt-Hilfe | ✅ |
 | 4.6.0 | Idle-Spiele machen von selbst Platz, wenn du ein Spiel startest, es bleibt bei 32; keine 33 Spiele nach einem Update | ✅ |
 | 4.6.1 | Achievements werden während eines Laufs nur einmal gezählt; Spielzeit und Statuszeile passen zur offenen Ansicht; das klassische Fenster zeichnet ohne Ruckeln | ✅ |
+| 4.6.2 | Paket-Katalog: jedes Paket auf Steam in der Cache-Datenbank, frisch gehalten durch Steams Änderungsliste | ✅ |
 
 ## Community
 

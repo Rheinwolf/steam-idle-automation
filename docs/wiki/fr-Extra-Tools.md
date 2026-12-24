@@ -107,5 +107,10 @@ Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le cata
 - **Le programme ne paie jamais :** il remplit seulement le panier. Vous terminez l'achat vous-même sur la page de Steam.
 - **Note honnête :** le chargement des packs et des prix a été testé avec le vrai Steam. Le remplissage du panier d'un compte connecté n'a été testé jusqu'ici qu'avec un Steam simulé.
 
+- **Catalogue des packages :** les options du cache ont un nouveau bloc sous le catalogue Steam. *Mettre en cache tout le catalogue des packages* interroge Steam sur chaque numéro de pack existant et garde les réponses dans `steam_cache.db` : nom, prix, contenu et remise de tout ce qui est en magasin, plus ce que Steam révèle des packs hors magasin. Pour beaucoup d'entre eux, Steam dit seulement qu'ils existent. (4.6.2)
+- **À votre rythme :** vous le lancez, le mettez en pause et l'actualisez séparément du reste. Le premier passage dure environ cinq à six heures ; après une pause ou un redémarrage, il reprend au même endroit. Il est désactivé tant que vous ne l'activez pas, et vous choisissez l'étendue du chargement.
+- **Reste à jour tout seul :** les packs cités par la liste des changements de Steam sont redemandés en quelques minutes. S'y ajoutent de courts passages selon la règle du tableau des caches et un passage complet tous les 30 jours. Actualiser ne supprime jamais rien.
+- **Recherche de packs comprise :** tant que le catalogue est activé, la recherche de packs utilise sa liste et n'en charge plus une à part.
+
 ## 🔎 Recherche dans chaque colonne (3.0.2)
 Chaque tableau a un champ de recherche par colonne : texte, `!mot` (sans), `>20`, `<5`, `5..10`, `a | b` (ou).

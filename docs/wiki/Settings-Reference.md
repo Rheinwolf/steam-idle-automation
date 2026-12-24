@@ -340,6 +340,14 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cart_warn_total` | 50 | Ask once more above (€, 0 = never) (4.5.4) |
 | `cart_unmark` | on | Remove the marks afterwards (4.5.4) |
 | `cart_open` | browser | Afterwards (4.5.4) |
+| `pkgs_on` | off | Cache the whole package catalog (4.6.2) |
+| `pkgs_scope` | hidden | How much (4.6.2) |
+| `pkgs_stream` | on | Refresh changed packages from Steam's list of changes (4.6.2) |
+| `pkgs_minutes` | 5 | Look at the list of changes every (minutes) (4.6.2) |
+| `pkgs_full_days` | 30 | Go through everything again after (days) (4.6.2) |
+| `pkgs_recent` | 100000 | Newest package numbers in the short run (4.6.2) |
+| `pkgs_pause_ms` | 500 | Pause between questions (ms) (4.6.2) |
+| `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote

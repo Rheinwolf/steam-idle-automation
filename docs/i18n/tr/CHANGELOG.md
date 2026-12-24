@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.2] – 2026-12-24
+
+### Yeni – Her Steam paketi önbellekte
+- **Paket kataloğu:** önbellek seçeneklerinde Steam kataloğunun altında yeni bir blok var. *Tüm paket kataloğunu önbelleğe al* Steam'e var olan her paket numarasını sorar ve yanıtları `steam_cache.db` içinde saklar: mağazadaki her şeyin adı, fiyatı, içeriği ve indirimi, ayrıca Steam'in mağaza dışındaki paketler hakkında açıkladıkları. Bunların çoğu için Steam yalnızca var olduklarını söyler.
+- **Kendi hızında:** onu diğer her şeyden ayrı başlatır, duraklatır ve yenilersin. İlk geçiş yaklaşık beş altı saat sürer; bir aradan veya yeniden başlatmadan sonra aynı yerden devam eder. Sen açana kadar kapalıdır ve ne kadar yükleneceğini sen seçersin.
+- **Kendiliğinden güncel kalır:** Steam'in değişiklik listesinde adı geçen paketler birkaç dakika içinde yeniden sorulur. Buna ek olarak önbellek tablosundaki kurala göre kısa geçişler ve her 30 günde bir tam geçiş vardır. Yenilemek hiçbir şeyi silmez.
+- **Paket araması dahil:** katalog açık olduğu sürece paket araması onun listesini kullanır ve artık kendi listesini yüklemez.
+
 ## [4.6.1] – 2026-12-24
 
 ### Düzeltildi – Oyun süresi ve başarım sayıları doğru ve artık takılmıyor

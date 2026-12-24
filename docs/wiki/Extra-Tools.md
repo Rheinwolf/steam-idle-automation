@@ -107,5 +107,10 @@ Own main tab after **📊 Statistics**: searches the whole cached Steam catalog 
 - **The program never pays:** it only fills the cart. You complete the purchase yourself on Steam's page.
 - **Honest note:** loading packs and prices was tested with the real Steam. Filling the cart of a signed-in account has so far only been tested with a simulated Steam.
 
+- **Package catalog:** the cache options have a new block below the Steam catalog. *Cache the whole package catalog* asks Steam about every package number there is and keeps the answers in `steam_cache.db`: name, price, contents and discount of everything in the store, plus what Steam reveals about packages outside the store. About many of those Steam only says that they exist. (4.6.2)
+- **At your pace:** you start, pause and refresh it separately from everything else. The first pass takes about five to six hours; after a pause or a restart it goes on at the same place. It is off until you switch it on, and you choose how much is loaded.
+- **Stays fresh by itself:** packages that Steam's list of changes names are asked for again within minutes. On top of that there are short passes by the rule in the cache table and a complete one every 30 days. Refreshing never deletes anything.
+- **Pack search included:** while the catalog is on, the pack search uses its list and no longer loads its own.
+
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).

@@ -347,6 +347,7 @@ steam-idle serve playtime
 | 4.5.9 | Phone remote on the road without a VPN: through a mailbox in your own free Cloudflare account; Tailscale stays as an option with step-by-step help | ✅ |
 | 4.6.0 | Idle games make room by themselves when you start a game, so it stays at 32; no 33 games after an update | ✅ |
 | 4.6.1 | Achievements are counted once during a run; playtime and status line follow the open view; the classic window redraws without lag | ✅ |
+| 4.6.2 | Package catalog: every package on Steam in the cache database, kept fresh by Steam's list of changes | ✅ |
 
 ## For developers
 

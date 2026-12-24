@@ -468,7 +468,8 @@ class CatalogMixin:
     def cache_busy(self) -> dict[str, bool]:
         return {"steam_catalog": self._cat_running, "profile_features_cache": self._prof_running,
                 "free_cache": bool(self.free.scanning or self.free.claiming), "prices_cache": self._prices_running,
-                "ludusavi_manifest": self._ludusavi_busy, "ach_extras_cache": self.extras.running}
+                "ludusavi_manifest": self._ludusavi_busy, "ach_extras_cache": self.extras.running,
+                "steam_packages": self.packages.running}
 
     def refresh_cache(self, doc: str, manual: bool = True) -> str:
         """Refresh one cache the way that fits it; nothing is deleted. Returns "" or why not."""
@@ -501,6 +502,8 @@ class CatalogMixin:
             self.check_wishlist(manual)
         elif action == cm.ACTION_PICTURES:
             self._spawn("pictures-refresh", self.store_pictures.look_again)
+        elif action == cm.ACTION_PACKAGES:
+            return self.refresh_packages(manual)
         elif doc == "prices_cache" and manual:
             self.reload_prices()
         else:     # filled on demand: every entry is old now, the next use asks Steam again
@@ -550,6 +553,8 @@ class CatalogMixin:
             self.extras.forget()
         elif doc == "store_bundles":
             bundles.forget()
+        elif doc == "steam_packages":
+            self.packages.forget()
         elif doc == "steam_tags":
             self.tags = ss.TagNames(None)
             self.tags.path = cfg.CACHE_DIR / ss.TAGS_FILE

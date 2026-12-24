@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.2] – 2026-12-24
+
+### Added – Every Steam package in the cache
+- **Package catalog:** the cache options have a new block below the Steam catalog. *Cache the whole package catalog* asks Steam about every package number there is and keeps the answers in `steam_cache.db`: name, price, contents and discount of everything in the store, plus what Steam reveals about packages outside the store. About many of those Steam only says that they exist.
+- **At your pace:** you start, pause and refresh it separately from everything else. The first pass takes about five to six hours; after a pause or a restart it goes on at the same place. It is off until you switch it on, and you choose how much is loaded.
+- **Stays fresh by itself:** packages that Steam's list of changes names are asked for again within minutes. On top of that there are short passes by the rule in the cache table and a complete one every 30 days. Refreshing never deletes anything.
+- **Pack search included:** while the catalog is on, the pack search uses its list and no longer loads its own.
+
 ## [4.6.1] – 2026-12-24
 
 ### Fixed – Playtime and achievement numbers are right and stop lagging

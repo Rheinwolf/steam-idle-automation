@@ -107,5 +107,10 @@ Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo 
 - **Il programma non paga mai:** riempie solo il carrello. L'acquisto lo completi tu sulla pagina di Steam.
 - **Nota onesta:** il caricamento di pacchetti e prezzi è stato provato con il vero Steam. Riempire il carrello di un account connesso finora è stato provato solo con uno Steam simulato.
 
+- **Catalogo dei pacchetti:** nelle opzioni della cache c'è un nuovo blocco sotto il catalogo di Steam. *Metti in cache l'intero catalogo dei pacchetti* chiede a Steam ogni numero di pacchetto esistente e conserva le risposte in `steam_cache.db`: nome, prezzo, contenuto e sconto di tutto ciò che è nel negozio, più quello che Steam rivela sui pacchetti fuori dal negozio. Di molti di questi Steam dice solo che esistono. (4.6.2)
+- **Al tuo ritmo:** lo avvii, lo metti in pausa e lo aggiorni separatamente da tutto il resto. Il primo passaggio dura circa cinque o sei ore; dopo una pausa o un riavvio riprende dallo stesso punto. È spento finché non lo accendi, e scegli tu quanto caricare.
+- **Resta aggiornato da solo:** i pacchetti citati dall'elenco delle modifiche di Steam vengono richiesti di nuovo entro pochi minuti. In più ci sono passaggi brevi secondo la regola nella tabella delle cache e uno completo ogni 30 giorni. Aggiornare non cancella mai nulla.
+- **Ricerca dei pacchetti inclusa:** finché il catalogo è acceso, la ricerca dei pacchetti usa il suo elenco e non ne carica più uno proprio.
+
 ## 🔎 Ricerca in ogni colonna (3.0.2)
 Ogni tabella ha un campo di ricerca per colonna: testo, `!parola` (senza), `>20`, `<5`, `5..10`, `a | b` (oppure).

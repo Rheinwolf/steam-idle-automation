@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -1099,6 +1099,16 @@ class Settings:
     bundles_pause_ms: int = 500            # pause between two questions to Steam
     bundles_limit: int = 5000              # rows shown at most (0 = all)
     bundles_double: str = "store"          # double-click: store | content | mark | steamdb
+    # v4.6.2: every package of Steam in the cache (steam_packages.LIMITS and SWITCHES have the same values)
+    pkgs_on: bool = False
+    pkgs_paused: bool = False
+    pkgs_scope: str = "hidden"             # hidden = every number that exists | all = what the Store shows | store = its lists
+    pkgs_stream: bool = True               # changed packages at once, from Steam's list of changes
+    pkgs_minutes: int = 5                  # own look at that list while Free Packages does not listen
+    pkgs_full_days: int = 30               # through every number again after this many days
+    pkgs_recent: int = 100_000             # newest numbers the short walk looks at again
+    pkgs_pause_ms: int = 500               # pause between two questions
+    pkgs_single: bool = False              # pack search: also packages with only one game
     cart_max_items: int = 50               # into the cart with one click at most
     cart_batch: int = 10                   # sent to Steam together
     cart_pause_ms: int = 1000              # pause between two of these
@@ -1431,8 +1441,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
-        from . import bundles as _bd, cart as _cart
-        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings)}.items():
+        from . import bundles as _bd, cart as _cart, steam_packages as _sp
+        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

@@ -262,10 +262,22 @@ class LiveLook {
 }
 
 /// What Steam's list of changes says since the last look. [apps] null: too many to tell.
-typedef LiveNews = ({Map<int, LiveOffer> offers, Set<int> gone, Set<int>? apps, int changed, int number, int top});
+/// v4.6.2: [packages] is every changed or new package, [details] what Steam tells everybody about them,
+/// [lost] true when there were more changes than these.
+typedef LiveNews = ({
+  Map<int, LiveOffer> offers,
+  Set<int> gone,
+  Set<int>? apps,
+  int changed,
+  int number,
+  int top,
+  Set<int> packages,
+  Map<int, Map<String, Object>> details,
+  bool lost,
+});
 
 Future<LiveNews> readNews(ChangeSource stream, LiveState state, double now, bool Function() keepOn) async {
-  final offers = <int, LiveOffer>{};
+  final offers = <int, LiveOffer>{}, named = <int>{}, details = <int, Map<String, Object>>{};
   var changed = 0, top = state.top;
   final newest = await stream.changes(state.number == 0 ? 1 : state.number);
   var answer = newest;
@@ -276,12 +288,19 @@ Future<LiveNews> readNews(ChangeSource stream, LiveState state, double now, bool
     }
   }
   void take(List<Map<String, Object>> packages) {
+    for (final p in packages) {
+      final number = _int(p['packageid'], 0, 0, 1 << 31);
+      if (number == 0) continue;
+      named.add(number);
+      details[number] = p;
+    }
     for (final offer in packages.map((p) => offerFrom(p, now)).nonNulls) {
       offers[offer.subid] = offer;
     }
   }
 
   if (!answer.packagesLost) {
+    named.addAll(answer.packages);
     changed = answer.packages.length;
     await for (final (packages, _) in stream.packages(answer.packages, keepOn)) {
       take(packages);
@@ -307,6 +326,9 @@ Future<LiveNews> readNews(ChangeSource stream, LiveState state, double now, bool
     changed: changed,
     number: newest.number,
     top: top,
+    packages: named,
+    details: details,
+    lost: newest.packagesLost || state.number == 0,
   );
 }
 
@@ -340,6 +362,7 @@ class LiveFinder {
     this.count,
     this.catalogOn,
     this.takeApps,
+    this.takePackages,
     this.rests,
     this.appsPause = const Duration(seconds: 1),
     this.openStream = SteamStream.open,
@@ -359,6 +382,7 @@ class LiveFinder {
   final Future<Map<int, int>> Function(List<int> ids)? count;
   final bool Function()? catalogOn;
   final void Function(Map<int, Map> items)? takeApps;
+  final void Function(LiveNews news)? takePackages; // v4.6.2: the package catalog
   final bool Function()? rests; // v4.4.0: no look by itself after "Stop everything"
   final Duration appsPause;
   final Future<ChangeSource> Function() openStream;
@@ -508,6 +532,7 @@ class LiveFinder {
       await stream.close();
     }
     if (closed) return LiveLook();
+    takePackages?.call(news);
     final offers = news.offers;
     final result = LiveLook(news.changed, offers.length);
     final waiting = {...state.waiting}..removeWhere((s, _) => news.gone.contains(s));

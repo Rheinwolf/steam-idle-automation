@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.6.2] – 2026-12-24
+
+### Fixed
+- **Pack search:** after its cache had been emptied once, loading stopped at once until the next start. Fixed.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [4.6.1] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -340,6 +340,14 @@
 | `cart_warn_total` | 50 | 이 금액을 넘으면 한 번 더 묻기(€, 0 = 안 함) (4.5.4) |
 | `cart_unmark` | 켜짐 | 그 뒤 표시 지우기 (4.5.4) |
 | `cart_open` | browser | 그 뒤 (4.5.4) |
+| `pkgs_on` | off | 전체 패키지 카탈로그 캐시하기 (4.6.2) |
+| `pkgs_scope` | hidden | 범위 (4.6.2) |
+| `pkgs_stream` | 켜짐 | 변경된 패키지를 Steam 변경 목록으로 새로 고침 (4.6.2) |
+| `pkgs_minutes` | 5 | 변경 목록 확인 간격(분) (4.6.2) |
+| `pkgs_full_days` | 30 | 전부 다시 훑는 간격(일) (4.6.2) |
+| `pkgs_recent` | 100000 | 짧은 순회에서 확인할 최신 패키지 번호 수 (4.6.2) |
+| `pkgs_pause_ms` | 500 | 질문 사이 간격(ms) (4.6.2) |
+| `pkgs_single` | off | 패키지 검색에 게임이 하나뿐인 패키지도 표시 (4.6.2) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

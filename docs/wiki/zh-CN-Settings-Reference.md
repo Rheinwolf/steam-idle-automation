@@ -340,6 +340,14 @@
 | `cart_warn_total` | 50 | 超过此金额再次询问（€，0 = 从不） (4.5.4) |
 | `cart_unmark` | 开 | 之后清除标记 (4.5.4) |
 | `cart_open` | browser | 之后 (4.5.4) |
+| `pkgs_on` | off | 缓存整个礼包目录 (4.6.2) |
+| `pkgs_scope` | hidden | 范围 (4.6.2) |
+| `pkgs_stream` | 开 | 根据 Steam 的变更列表刷新有变化的礼包 (4.6.2) |
+| `pkgs_minutes` | 5 | 查看变更列表的间隔（分钟） (4.6.2) |
+| `pkgs_full_days` | 30 | 全部重新查一遍的间隔（天） (4.6.2) |
+| `pkgs_recent` | 100000 | 短轮次中最新的礼包编号数量 (4.6.2) |
+| `pkgs_pause_ms` | 500 | 两次询问的间隔（毫秒） (4.6.2) |
+| `pkgs_single` | off | 在礼包搜索中也显示只含一款游戏的礼包 (4.6.2) |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控

@@ -3627,6 +3627,12 @@ from .i18n_bundles import TEXTS as _BUNDLES_TEXTS  # noqa: E402
 for _lang, _texts in _BUNDLES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.6.2: the package catalog, also in its own file (all 17 languages)
+from .i18n_packages import TEXTS as _PACKAGES_TEXTS  # noqa: E402
+
+for _lang, _texts in _PACKAGES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 

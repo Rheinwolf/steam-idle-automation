@@ -193,6 +193,7 @@ class AppConfig {
     this.cheats = const {},
     this.storeSearch = const {},
     this.packs = const {},
+    this.packages = const {},
     this.freeFilter = const {},
     this.freeLive = kLiveDefaults,
     this.collectionsRules = const ['tag', 'playtime'],
@@ -532,6 +533,9 @@ class AppConfig {
 
   /// v4.5.4: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
   final Map<String, dynamic> packs;
+
+  /// v4.6.2: every `pkgs_*` option of the package catalog (steam_packages.dart checks them).
+  final Map<String, dynamic> packages;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
   /// v4.2.7: new free packages from Steam's list of changes (see free_live.dart).
@@ -1017,6 +1021,10 @@ class ConfigStore {
             cheats: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('cheats_')) key: value
+            },
+            packages: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('pkgs_')) key: value
             },
             packs: {
               for (final MapEntry(:key, :value) in raw.entries)

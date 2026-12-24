@@ -340,6 +340,14 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `cart_warn_total` | 50 | Zapytaj jeszcze raz powyżej (€, 0 = nigdy) (4.5.4) |
 | `cart_unmark` | wł. | Potem usuń zaznaczenia (4.5.4) |
 | `cart_open` | browser | Potem (4.5.4) |
+| `pkgs_on` | off | Zapisuj cały katalog pakietów w pamięci podręcznej (4.6.2) |
+| `pkgs_scope` | hidden | Zakres (4.6.2) |
+| `pkgs_stream` | wł. | Odświeżaj zmienione pakiety z listy zmian Steam (4.6.2) |
+| `pkgs_minutes` | 5 | Zaglądaj na listę zmian co (minut) (4.6.2) |
+| `pkgs_full_days` | 30 | Przejdź wszystko od nowa po (dniach) (4.6.2) |
+| `pkgs_recent` | 100000 | Najnowsze numery pakietów w krótkim przebiegu (4.6.2) |
+| `pkgs_pause_ms` | 500 | Przerwa między pytaniami (ms) (4.6.2) |
+| `pkgs_single` | off | Pokazuj w wyszukiwarce pakietów także pakiety z jedną grą (4.6.2) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

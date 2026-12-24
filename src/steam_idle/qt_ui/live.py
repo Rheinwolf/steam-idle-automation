@@ -26,6 +26,7 @@ from ..engine_accounts import AccountsMixin
 from ..engine_catalog import CatalogMixin
 from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
+from ..engine_packages import PackagesMixin
 from ..engine_pictures import PicturesMixin
 from ..engine_stop import StopMixin
 from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load,
@@ -88,7 +89,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, ExtrasMixin, Engine):
+class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -122,9 +123,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
             catalog_source=lambda: self.catalog,
             take_apps=lambda items: self.post(lambda: self.take_live_apps(items)),
-            login_needed=lambda: self.post(self.phone_login.needed))
+            login_needed=lambda: self.post(self.phone_login.needed),
+            take_packages=lambda *news: self.packages.take(*news))
         self._extras_init()
         self._pictures_init()
+        self._packages_init()
         self.rgb = RgbSync(
             lambda: self.settings, lambda: self.t, log=self._show, changed=lambda: self._emit("rgb", None),
             games=lambda: bool(self.slot_pool.active_appids()), blocked=lambda: self.account_busy)
@@ -191,6 +194,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.free.close(wait=5.0)
         self._catalog_shutdown()
         self._pictures_shutdown()
+        self.packages.close()
         super()._shutdown()
 
     def _tick(self, now: float) -> None:
@@ -211,6 +215,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.tick(now)
         self._catalog_tick(now)
         self._pictures_tick(now)
+        self._packages_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
             if self._active_since is not None:
@@ -370,6 +375,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._extras_options(keys)
         self._catalog_options(keys)
         self._pictures_options(keys)
+        self._packages_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
@@ -691,6 +697,7 @@ class Live(QObject):
     catalog = Signal(object)          # engine_catalog.CatalogStatus
     ludusavi = Signal(object)         # ludusavi.FetchResult
     store_pictures = Signal(object)   # store_pictures.Status
+    packages = Signal(object)         # steam_packages.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     tripwire = Signal(object)         # the tripwire has checked
@@ -716,7 +723,7 @@ class Live(QObject):
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
-                 "catalog": self.catalog, "store_pictures": self.store_pictures, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "tripwire": self.tripwire, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

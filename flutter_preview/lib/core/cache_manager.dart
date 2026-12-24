@@ -19,6 +19,7 @@ const List<String> kCaches = [
   'store_tags_cache',
   'license_kinds_cache',
   'ludusavi_manifest',
+  kCachePackages,
   'store_bundles', // v4.5.4: every pack of the Steam store with its price per game
   'steam_tags', // v3.9.2: tag names of the Store search
   'workshop_details', // v4.0.6: names and newest versions of Workshop items
@@ -33,6 +34,9 @@ const List<String> kCaches = [
   'mod_releases',
 ];
 
+/// v4.6.2: every package of Steam, see steam_packages.dart.
+const String kCachePackages = 'steam_packages';
+
 /// v4.5.7: a database of its own, shown and managed in the same table.
 const String kCachePictures = 'store_pictures';
 const List<String> kCacheTable = [...kCaches, kCachePictures];
@@ -45,6 +49,7 @@ const String kCacheActionLudusavi = 'ludusavi'; // v3.8.2: new Ludusavi manifest
 const String kCacheActionLibrary = 'library'; // v4.5.7: read the library from Steam again
 const String kCacheActionWishlist = 'wishlist'; // v4.5.7: look at the wishlist and its prices again
 const String kCacheActionPictures = 'pictures'; // v4.5.7: look for the pictures Steam did not have
+const String kCacheActionPackages = 'packages'; // v4.6.2: a short walk through every package of Steam
 const Map<String, String> kCacheAction = {
   'steam_catalog': kCacheActionCatalog,
   'profile_features_cache': kCacheActionProfile,
@@ -56,6 +61,7 @@ const Map<String, String> kCacheAction = {
   'store_tags_cache': kCacheActionEmpty,
   'license_kinds_cache': kCacheActionEmpty,
   'ludusavi_manifest': kCacheActionLudusavi,
+  kCachePackages: kCacheActionPackages,
   'store_bundles': kCacheActionEmpty,
   'steam_tags': kCacheActionEmpty,
   'workshop_details': kCacheActionEmpty,
@@ -84,6 +90,7 @@ const Map<String, int> kCacheFloorMinutes = {
   'free_cache': 60,
   'ludusavi_manifest': 60,
   'wishlist_cache': 60,
+  kCachePackages: 6 * 60,
 };
 const int kCacheDefaultFloorMinutes = 15;
 const int kCacheTickSeconds = 60;

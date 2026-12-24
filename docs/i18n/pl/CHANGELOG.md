@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.2] – 2026-12-24
+
+### Nowość – Każdy pakiet Steam w pamięci podręcznej
+- **Katalog pakietów:** w opcjach pamięci podręcznej pod katalogiem Steam jest nowy blok. *Zapisuj cały katalog pakietów w pamięci podręcznej* pyta Steam o każdy istniejący numer pakietu i zapisuje odpowiedzi w `steam_cache.db`: nazwę, cenę, zawartość i zniżkę wszystkiego, co jest w sklepie, oraz to, co Steam ujawnia o pakietach spoza sklepu. O wielu z nich Steam mówi tylko, że istnieją.
+- **W twoim tempie:** uruchamiasz go, wstrzymujesz i odświeżasz osobno od całej reszty. Pierwsze przejście trwa około pięciu do sześciu godzin; po przerwie lub ponownym uruchomieniu idzie dalej od tego samego miejsca. Jest wyłączony, dopóki go nie włączysz, i sam wybierasz, ile ma wczytać.
+- **Sam pozostaje aktualny:** pakiety wymienione na liście zmian Steam są sprawdzane ponownie w ciągu kilku minut. Do tego dochodzą krótkie przejścia według reguły w tabeli pamięci podręcznych i pełne co 30 dni. Odświeżanie nigdy niczego nie usuwa.
+- **Wyszukiwarka pakietów w zestawie:** dopóki katalog jest włączony, wyszukiwarka pakietów korzysta z jego listy i nie wczytuje własnej.
+
 ## [4.6.1] – 2026-12-24
 
 ### Naprawiono – Liczby czasu gry i osiągnięć są poprawne i już się nie zacinają

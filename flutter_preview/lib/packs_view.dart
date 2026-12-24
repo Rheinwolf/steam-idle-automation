@@ -10,7 +10,10 @@ import 'core/cart.dart';
 import 'core/event_helper.dart' show EvHttp, evHttp;
 import 'core/l10n.dart';
 import 'core/store_search.dart' show ssFmtDate, ssFmtPrice, ssNum;
+import 'core/packages_texts.dart';
+import 'core/steam_packages.dart';
 import 'core/store_search_texts.dart';
+import 'packages_card.dart' show packagesPackButton, packagesPackState;
 import 'theme.dart';
 
 /// Text of the pack search and the cart (same texts as the Python app); fills named placeholders.
@@ -59,7 +62,11 @@ class PackDesk extends ChangeNotifier {
     this.log,
     this.http = bdHttp,
     this.cartHttp = evHttp,
-  });
+    this.catalog,
+    this.startCatalog,
+  }) {
+    catalog?.addListener(_catalogMoved);
+  }
 
   final void Function(Map<String, Object?> patch) save;
   final String Function() cachePath;
@@ -68,6 +75,11 @@ class PackDesk extends ChangeNotifier {
   final String Function() country;
   final void Function(String text)? log;
   final EvHttp http, cartHttp;
+
+  /// v4.6.2: the catalog of every package; while it is on, it provides the list and loads it.
+  final PackageCatalog? catalog;
+  final VoidCallback? startCatalog;
+  int views = 0; // how many lists are on screen
 
   Map<String, Object?> options = packOptions(const {});
   final CartMarks marks = CartMarks();
@@ -101,6 +113,15 @@ class PackDesk extends ChangeNotifier {
     if (!_gone) notifyListeners();
   }
 
+  bool get fromCatalog => catalog?.options()['pkgs_on'] == true;
+
+  /// The catalog has news: a list on screen reads it again, but only when a part is complete.
+  void _catalogMoved() {
+    if (_gone || views == 0) return;
+    if (shelf != null && !shelf!.current && !loading) unawaited(shown());
+    if (fromCatalog) _tell();
+  }
+
   void stop() {
     _stopLoad = _stopCart = true;
     _tell();
@@ -110,6 +131,7 @@ class PackDesk extends ChangeNotifier {
   void dispose() {
     _gone = _stopLoad = _stopCart = true;
     _saveTimer?.cancel();
+    catalog?.removeListener(_catalogMoved);
     super.dispose();
   }
 
@@ -120,17 +142,30 @@ class PackDesk extends ChangeNotifier {
     if (shelf == null || (!shelf!.current && !loading)) {
       failed = '';
       _reading = true;
-      final read = await BdShelf.open(cachePath());
-      _reading = false;
+      final BdShelf read;
+      try {
+        final c = catalog;
+        read = await (c == null ? BdShelf.open(cachePath()) : pkShelf(cachePath(), c.path(), c.options()));
+      } finally {
+        _reading = false;
+      }
       if (_gone) return;
       shelf = read;
     }
     search();
-    if (on('bundles_auto') && failed.isEmpty && shelf!.due(number('bundles_cache_hours'))) unawaited(load());
+    if (!fromCatalog && on('bundles_auto') && failed.isEmpty && shelf!.due(number('bundles_cache_hours'))) unawaited(load());
   }
 
+  String get loadLabel => loading
+      ? tr('Stopp')
+      : fromCatalog
+          ? packagesT(packagesPackButton(catalog!.status))
+          : packT((shelf?.fetched ?? 0) > 0 ? 'bd_refresh' : 'bd_load');
+
   void loadClicked() {
-    if (loading) {
+    if (fromCatalog && !loading) {
+      catalog!.status.state == PkState.running ? catalog!.pause() : startCatalog?.call();
+    } else if (loading) {
       _stopLoad = true;
       _tell();
     } else if (shelf != null) {
@@ -203,6 +238,7 @@ class PackDesk extends ChangeNotifier {
       ] else if (!loading)
         packT('bd_first'),
       if (loading) progress.isEmpty ? packT('ss_searching') : progress else if (failed.isNotEmpty) packT('bd_failed', {'error': failed}),
+      if (fromCatalog) packagesPackState(catalog!.status),
     ].join(' · ');
   }
 
@@ -494,11 +530,13 @@ class _PacksViewState extends State<PacksView> {
   @override
   void initState() {
     super.initState();
+    desk.views++;
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(desk.shown()));
   }
 
   @override
   void dispose() {
+    desk.views--;
     _typing?.cancel();
     _across.dispose();
     super.dispose();
@@ -657,9 +695,7 @@ class _PacksViewState extends State<PacksView> {
         FilledButton(
             key: const ValueKey('bd_load'),
             onPressed: desk.shelf == null ? null : desk.loadClicked,
-            child: Text(desk.loading
-                ? tr('Stopp')
-                : packT((desk.shelf?.fetched ?? 0) > 0 ? 'bd_refresh' : 'bd_load'))),
+            child: Text(desk.loadLabel)),
       ]),
       _wrap([
         number('min_games', 'bd_min_games', q.minGames, (v) => q.minGames = v?.toInt()),

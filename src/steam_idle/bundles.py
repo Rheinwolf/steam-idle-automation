@@ -185,6 +185,7 @@ class Shelf:
     pending: int = 0            # an interrupted walk goes on at this step
     walk: str = ""              # "full" | "quick" while one is unfinished
     born: int = field(default_factory=lambda: _wiped[0], compare=False)
+    kept: bool = False          # v4.6.2: comes from the package catalog, which looks after its age itself
 
     @property
     def current(self) -> bool:
@@ -192,12 +193,16 @@ class Shelf:
         return self.born == _wiped[0]
 
     def due(self, hours: float, now: Optional[float] = None) -> bool:
-        return bool(self.walk) or (time.time() if now is None else now) - self.fetched >= hours * 3600
+        return not self.kept and (bool(self.walk) or (time.time() if now is None else now) - self.fetched >= hours * 3600)
 
 
 def forget() -> None:
     """The cache was emptied or marked old in the settings."""
     _wiped[0] += 1
+
+
+def generation() -> int:
+    return _wiped[0]
 
 
 def _to_row(p: Pack) -> list:

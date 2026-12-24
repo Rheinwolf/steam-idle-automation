@@ -39,6 +39,7 @@ from .readable_json import natural_key
 
 DB_NAME = "steam_cache.db"
 SCHEMA_VERSION = 1
+MAP_MARK = '{"__map__":true}'   # stands at the top level where a map is stored one entry per row
 SPLIT_MIN = 32            # maps with more entries are stored one entry per row
 BUSY_TIMEOUT_MS = 10000
 # v4.4.5: only documents up to this size keep their written text in RAM to find changed rows. The whole
@@ -201,7 +202,7 @@ def _doc_rows(payload: dict) -> dict[tuple[str, str], str]:
     rows: dict[tuple[str, str], str] = {}
     for top, value in payload.items():
         if isinstance(value, dict) and len(value) > SPLIT_MIN:
-            rows[("", str(top))] = '{"__map__":true}'
+            rows[("", str(top))] = MAP_MARK
             for k, v in value.items():
                 rows[(str(top), str(k))] = _dumps(v)
         else:
@@ -499,6 +500,68 @@ def save_entries(path: Path, part: str, entries: dict[Any, Any], head: Optional[
             return True
     except sqlite3.Error as exc:
         raise OSError(f"cache database: {exc}") from exc
+
+
+def write_rows(path: Path, parts: dict[str, dict[Any, Any]], gone: Optional[dict[str, Iterable[Any]]] = None,
+               head: Optional[dict[str, Any]] = None) -> None:
+    """v4.6.2: write and remove single entries of big maps without ever reading the document (Flutter: writeRows).
+
+    The document and its maps come into being with the first row, however few there are.
+    """
+    folder, doc = _split(path)
+    fresh = [(doc, part, str(k), _dumps(v)) for part, entries in parts.items() for k, v in entries.items()]
+    fresh += [(doc, "", str(k), _dumps(v)) for k, v in (head or {}).items()]
+    old = [(doc, part, str(k)) for part, keys in (gone or {}).items() for k in keys]
+    try:
+        with _lock:
+            conn = _connect(folder)
+            for part in parts:
+                row = conn.execute("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", (doc, part)).fetchone()
+                if row is None or row[0] != MAP_MARK:
+                    small = json.loads(row[0]) if row is not None else {}
+                    fresh = [*((doc, part, str(k), _dumps(v)) for k, v in small.items()), *fresh,
+                             (doc, "", part, MAP_MARK)] if isinstance(small, dict) else [*fresh, (doc, "", part, MAP_MARK)]
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                conn.executemany("DELETE FROM docs WHERE doc=? AND part=? AND key=?", old)
+                conn.executemany("INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)", fresh)
+                conn.execute("INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)", (doc, time.time()))
+                conn.execute("COMMIT")
+            except sqlite3.Error:
+                conn.execute("ROLLBACK")
+                raise
+            _rows.pop((_folder_key(folder), doc), None)
+            _checkpoint(conn, "PASSIVE")
+    except sqlite3.Error as exc:
+        raise OSError(f"cache database: {exc}") from exc
+
+
+def load_head(path: Path) -> dict[str, Any]:
+    """v4.6.2: the plain top-level values of a document, without its maps."""
+    folder, doc = _split(path)
+    with _lock:
+        rows = _connect(folder).execute("SELECT key, value FROM docs WHERE doc=? AND part=''", (doc,)).fetchall()
+    return {k: json.loads(v) for k, v in rows if v != MAP_MARK}
+
+
+def iter_keys(path: Path, part: str) -> Iterator[str]:
+    """v4.6.2: only the keys of a big map, page by page."""
+    folder, doc = _split(path)
+    last = ""
+    while True:
+        with _lock:
+            rows = _connect(folder).execute("SELECT key FROM docs WHERE doc=? AND part=? AND key>? ORDER BY key LIMIT ?",
+                                            (doc, part, last, PAGE_ROWS)).fetchall()
+        yield from (k for (k,) in rows)
+        if len(rows) < PAGE_ROWS:
+            return
+        last = rows[-1][0]
+
+
+def count_rows(path: Path, part: str) -> int:
+    folder, doc = _split(path)
+    with _lock:
+        return int(_connect(folder).execute("SELECT COUNT(*) FROM docs WHERE doc=? AND part=?", (doc, part)).fetchone()[0])
 
 
 def _checkpoint(conn: sqlite3.Connection, mode: str) -> None:

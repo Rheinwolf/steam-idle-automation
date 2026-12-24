@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, ComboBox, FluentIcon as FIF, PrimaryPushButton, PushButton,
                                 RoundMenu, SearchLineEdit)
 
-from .. import bundles, bundles_view as view, cart, config as cfg
+from .. import bundles, bundles_view as view, cart, config as cfg, engine_packages, steam_packages
 from ..engine_catalog import num
 from ..i18n import steam_language
 from ..library import own_appids
@@ -146,6 +146,7 @@ class PacksView(QWidget):
         self._wait = QTimer(self, singleShot=True)
         self._wait.timeout.connect(self.run)
         self.moved.connect(self._moved)
+        win.live.packages.connect(self._follow)
         self._show_query(self.panel.query)
         self._show_state()
 
@@ -168,9 +169,20 @@ class PacksView(QWidget):
             self.run()
             self._auto()
         elif not self._reading:
-            self._reading = True
-            path = cfg.CACHE_DIR / bundles.CACHE_FILE
-            in_background(self, lambda: bundles.load(path), self._read)
+            self._load_shelf()
+
+    def _load_shelf(self) -> None:
+        self._reading = True
+        folder, settings = cfg.CACHE_DIR, replace(self.win.settings)
+        in_background(self, lambda: steam_packages.shelf(folder, settings), self._read)
+
+    def _follow(self, _status: Any) -> None:
+        """The package catalog (v4.6.2) has news for the list on show."""
+        if self.isVisible() and self.shelf is not None:
+            if not self.shelf.current and self._stop is None and not self._reading:
+                self._load_shelf()
+            else:
+                self._show_state()
 
     def _read(self, answer: Any) -> None:
         self._reading = False
@@ -180,12 +192,18 @@ class PacksView(QWidget):
 
     def _auto(self) -> None:
         s = self.win.settings
-        if s.bundles_auto and not self.failed and self.shelf.due(s.bundles_cache_hours):
+        if s.bundles_auto and not s.pkgs_on and not self.failed and self.shelf.due(s.bundles_cache_hours):
             self.load()
 
     def load_clicked(self) -> None:
         if self._stop is not None:
             self._stop[0] = True
+        elif self.win.settings.pkgs_on:             # v4.6.2: the package catalog provides the list
+            engine = self.win.live.engine
+            if engine.packages.status.state == steam_packages.RUNNING:
+                engine.packages.pause()
+            else:
+                engine.post(engine.start_packages)
         elif self.shelf is not None:
             self.load(force=not self.shelf.walk)
 
@@ -282,9 +300,13 @@ class PacksView(QWidget):
             parts.append(self._progress or t("ss_searching"))
         elif self.failed:
             parts.append(t("bd_failed", error=self.failed))
+        button = "xt_stop" if self._stop is not None else "bd_refresh" if shelf is not None and shelf.fetched else "bd_load"
+        if self.win.settings.pkgs_on and self._stop is None:
+            status = self.win.live.engine.packages.status
+            parts.append(engine_packages.pack_state(t, status))
+            button = engine_packages.pack_button(status)
         self.state.setText(" · ".join(parts))
-        self.load_btn.setText(mnemonic_safe(plain(t(
-            "xt_stop" if self._stop is not None else "bd_refresh" if shelf is not None and shelf.fetched else "bd_load"))))
+        self.load_btn.setText(mnemonic_safe(plain(t(button))))
 
     def _looked(self, key: str) -> None:
         if key == "bundles_limit":
