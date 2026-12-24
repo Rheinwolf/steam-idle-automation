@@ -14,7 +14,7 @@ from PySide6.QtCore import QDate, QDateTime, QLocale
 from PySide6.QtWidgets import QFileDialog, QStackedWidget, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import BodyLabel, CalendarPicker, CaptionLabel, ComboBox, PrimaryPushButton
+    from qfluentwidgets import BodyLabel, CalendarPicker, CaptionLabel, ComboBox, FluentIcon as FIF, PrimaryPushButton, TransparentPushButton
 
 from .. import inventory as inv, inventory_log as il, market as mk
 from ..engine_catalog import num
@@ -123,6 +123,10 @@ class LogView(QWidget):
         self.start.clicked.connect(lambda _c=False: page.panel.change("inventory_log_keep", il.ALL))
         self.start.setSizePolicy(self.start.sizePolicy().Policy.Maximum, self.start.sizePolicy().Policy.Fixed)
         lay.addWidget(self.start)
+        self.options = TransparentPushButton(FIF.SAVE, mnemonic_safe(plain(t("cache_jump"))), self)
+        self.options.clicked.connect(lambda _c=False: page.win.open_settings("cache", "inv_log"))
+        self.options.setSizePolicy(self.options.sizePolicy().Policy.Maximum, self.options.sizePolicy().Policy.Fixed)
+        lay.addWidget(self.options)
         self.stack = QStackedWidget(self)
         self.changes = ListTable(event_columns(t, self.words, True), lambda e: (e.entry.key, e.time), t, self)
         self.state = ListTable((

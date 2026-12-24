@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 2.4.0 | Verlauf je Gegenstand im Inventar: wie viele du hattest, was er gekostet hat und wann | ✅ |
 | 2.4.1 | Es gibt nur noch zwei Namen: Desktop-App und Handy-App | ✅ |
 | 2.4.2 | Das Fenster friert beim Laden des Inventars nicht mehr ein; der Steam-Markt sagt, worauf er wartet | ✅ |
+| 2.4.3 | Alle Cache-Einstellungen der ganzen App stehen sortiert an einer Stelle in den Einstellungen | ✅ |
 
 ## Community
 

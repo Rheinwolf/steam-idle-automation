@@ -422,6 +422,7 @@ steam-idle serve playtime
 | 2.4.0 | Cronologia di ogni oggetto dell’inventario: quanti ne avevi, quanto costava e quando | ✅ |
 | 2.4.1 | Restano solo due nomi: app desktop e app per telefono | ✅ |
 | 2.4.2 | La finestra non si blocca più mentre l’inventario si carica; il mercato di Steam dice che cosa aspetta | ✅ |
+| 2.4.3 | Tutte le impostazioni della cache dell’app sono ordinate in un unico posto nelle impostazioni | ✅ |
 
 ## Comunità
 

@@ -451,6 +451,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `server_ai` | activé | Le mode serveur gère aussi les assistants IA (s'ils sont activés) |
 
 ## Caches
+**Tout sous Paramètres → « Cache et catalogue Steam » :** les options de l’inventaire, de l’historique, des prix du marché, des packs de jeux, de ProtonDB, de la durée des jeux, des taux de succès, de la famille, des classements, des pings et des images étaient dispersées sur d’autres pages et fenêtres. Elles sont maintenant ici, triées par thème ; toutes vos valeurs restent inchangées. (2.4.3)
+
 | Clé | Défaut | Signification |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = mémoire uniquement, reconstruit à chaque démarrage (1.3.1) |

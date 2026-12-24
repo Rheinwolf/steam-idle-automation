@@ -221,7 +221,6 @@ class LookSettingsPage(ScrollArea):
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_ms", "qt_scroll_ms", 0, 600, scrolling.DEFAULT_MS, step=20))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_fps", "qt_scroll_fps", 0, 360, 0, step=1))
         adv.addGroupWidget(self._switch_row(adv, "qt_scroll_accel", "qt_scroll_accel"))
-        adv.addGroupWidget(self._switch_row(adv, "qt_row_cache", "qt_row_cache"))
         adv.addGroupWidget(self._switch_row(adv, "qt_alt_rows", "qt_alt_rows"))
         adv.addGroupWidget(self._switch_row(adv, "row_numbers", "row_numbers"))
         adv.addGroupWidget(self._spin_row(adv, "qt_row_height", "qt_row_height", 20, 60, 30))
@@ -600,9 +599,9 @@ class MainWindow(FluentWindow):
             tell(self, self.t("wish_deal", name=deal.display_name, pct=deal.discount_pct, price=deal.price_text,
                               was=deal.original_text or "–"), title=self.t("wish_title"))
 
-    def open_settings(self, group: str) -> None:
+    def open_settings(self, group: str, section: str = "") -> None:
         self.switchTo(self.settings_page)
-        self.settings_page.open(group)
+        self.settings_page.open(group, section)
 
     def open_saves(self, appid: int, edit: bool = False) -> None:
         self.switchTo(self.saves)

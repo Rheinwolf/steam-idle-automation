@@ -10,7 +10,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, LineEdit, MessageBoxBase, PlainTextEdit,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, LineEdit, MessageBoxBase, PlainTextEdit,
                                 PrimaryPushButton, PushButton, ScrollArea, SegmentedWidget, SubtitleLabel)
 
 from .. import inventory, market as mk, market_desk as md, trade_stock as ts
@@ -249,6 +249,9 @@ class MarketDialog(ToolDialog):
         more.toggled.connect(more.set_open)
         for key, kind in md.MORE_OPTIONS:
             self._option(more.lay, key, kind)
+        to_cache = PushButton(FIF.SAVE, mnemonic_safe(plain(self.t("cache_jump"))), body)
+        to_cache.clicked.connect(lambda _c=False: (self.close(), self.win.open_settings("cache", "mk_tab_items")))
+        lay.addWidget(to_cache)
         lay.addWidget(more)
         lay.addStretch(1)
         return area

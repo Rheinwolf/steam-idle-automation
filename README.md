@@ -432,6 +432,7 @@ steam-idle serve playtime
 | 2.4.0 | History of every inventory item: how many you had, what it cost, and when | ✅ |
 | 2.4.1 | Only two names are left: desktop app and phone app | ✅ |
 | 2.4.2 | The window no longer freezes while the inventory loads; the Steam market says what it is waiting for | ✅ |
+| 2.4.3 | All cache settings of the whole app stand sorted in one place in the settings | ✅ |
 
 ## For developers
 
