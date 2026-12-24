@@ -30,14 +30,15 @@ BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice")
 MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("market_review_above", "money"),
                 ("market_daily_value", "money"), ("market_kinds", "kinds"), ("market_exclude", "text"),
                 ("market_price_pause", "seconds"), ("market_sell_pause", "seconds"), ("market_backoff_minutes", "int"),
-                ("market_price_hours", "int"), ("market_currency", "currency"), ("market_destroy_enabled", "check"),
+                ("market_currency", "currency"), ("market_destroy_enabled", "check"),
                 ("market_orders_with_prices", "check"), ("market_order_min_percent", "int"),
                 ("market_order_levels", "int"), ("market_reprice_raise", "check"), ("market_reprice_max_drop", "int"),
                 ("market_reprice_min_change", "int"), ("market_reprice_min_days", "int"),
                 ("market_booster_keep", "int"), ("market_booster_gems_keep", "int"), ("market_booster_max", "int"),
                 ("market_booster_untradable", "check"),
                 ("market_trade_max_missing", "int"), ("market_trade_max_credits", "int"), ("market_trade_auto", "check"),
-                ("market_trade_details", "check"), ("market_trade_hours", "int"))
+                ("market_trade_details", "check"))
+CACHE_OPTIONS = (("market_price_hours", "int"), ("market_trade_hours", "int"))      # v4.8.1: in the cache settings
 # choices of one word: values and the beginning of their texts
 CHOICES = {"choice": (mk.STRATEGIES, "mk_strategy_"), "trade_filter": (mk.TRADE_FILTERS, "mk_trade_filter_")}
 

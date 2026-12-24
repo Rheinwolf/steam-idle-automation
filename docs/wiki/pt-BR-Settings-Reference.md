@@ -451,6 +451,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `server_ai` | sim | O modo servidor atende também assistentes de IA (se estiverem ligados) |
 
 ## Caches
+**Tudo em Configurações → “Cache e catálogo da Steam”:** as opções de inventário, histórico, preços do mercado, pacotes de jogos, ProtonDB, tempo para zerar, taxas de conquistas, família, rankings, pings e imagens estavam espalhadas por outras páginas e janelas. Agora estão aqui, organizadas por tema; todos os seus valores continuam iguais. (4.8.1)
+
 | Chave | Padrão | Significado |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = só memória, reconstruído a cada início (3.7.4) |

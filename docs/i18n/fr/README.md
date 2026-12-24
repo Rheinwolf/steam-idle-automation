@@ -417,6 +417,7 @@ steam-idle serve playtime
 | 4.7.8 | Historique de chaque objet de l’inventaire : combien vous en aviez, à quel prix et quand | ✅ |
 | 4.7.9 | Il ne reste que deux noms : application de bureau et application mobile | ✅ |
 | 4.8.0 | La fenêtre ne se fige plus pendant le chargement de l’inventaire ; le marché Steam dit ce qu’il attend | ✅ |
+| 4.8.1 | Tous les réglages de cache de l’application sont triés au même endroit dans les paramètres | ✅ |
 
 ## Communauté
 

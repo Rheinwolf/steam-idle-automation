@@ -451,6 +451,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `server_ai` | sì | La modalità server gestisce anche gli assistenti IA (se attivi) |
 
 ## Cache
+**Tutto in Impostazioni → «Cache e catalogo Steam»:** le opzioni di inventario, cronologia, prezzi del mercato, pacchetti di giochi, ProtonDB, durata, percentuali degli achievement, famiglia, classifiche, ping e immagini erano sparse in altre pagine e finestre. Ora sono qui, ordinate per tema; tutti i tuoi valori restano com’erano. (4.8.1)
+
 | Chiave | Predefinito | Significato |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = solo memoria, ricostruita a ogni avvio (3.7.4) |

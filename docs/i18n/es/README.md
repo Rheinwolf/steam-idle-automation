@@ -417,6 +417,7 @@ steam-idle serve playtime
 | 4.7.8 | Historial de cada objeto del inventario: cuántos tenías, cuánto costaba y cuándo | ✅ |
 | 4.7.9 | Solo quedan dos nombres: aplicación de escritorio y aplicación móvil | ✅ |
 | 4.8.0 | La ventana ya no se congela al cargar el inventario; el mercado de Steam dice a qué espera | ✅ |
+| 4.8.1 | Todos los ajustes de caché de la aplicación están ordenados en un solo lugar de los ajustes | ✅ |
 
 ## Comunidad
 

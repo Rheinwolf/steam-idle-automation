@@ -225,14 +225,13 @@ class StorePanel(SidePanel):
         self._check(fold, "store_search_mark_owned", "ss_opt_mark_owned")
         self._number(fold, "store_search_tag_count", "ss_opt_tag_count", 20)
         self._number(fold, "store_search_facts_limit", "ss_opt_facts_limit", 5000, 50, 10)
-        self._number(fold, "proton_cache_days", "ss_opt_proton_days", 365, 1, 1)
-        self._number(fold, "proton_pause_ms", "ss_opt_proton_pause", 5000, 100, 100)
         self.cheap = self._option_edit(fold, "store_search_cheap_max", "ss_opt_cheap_max",
                                        lambda text: ss._num(text) or 1.0)
         self.language = self._option_edit(fold, "store_search_tag_language", "ss_opt_tag_lang", str)
         self._button(fold, "ss_tags_refresh", lambda: self.win.live.post(lambda: engine.refresh_tags(force=True)),
                      FIF.SYNC)
         self._button(fold, "ss_opt_columns", self.pick_columns, FIF.TILES)
+        self._to_cache(fold, "cache_sec_facts")
 
     def _option_edit(self, fold: Fold, key: str, text: str, read: Callable[[str], Any]) -> LineEdit:
         self._label(fold, name_of(self.t, text))

@@ -114,7 +114,7 @@ class RulesTest(unittest.TestCase):
             self.assertEqual({k: got[k] for k in case["out"]}, case["out"])
         s = Settings()
         self.assertEqual({k: getattr(s, k) for k in mk.DEFAULTS}, mk.DEFAULTS)
-        self.assertEqual({k for k, _kind in md.BASIC_OPTIONS + md.MORE_OPTIONS}, set(mk.DEFAULTS))
+        self.assertEqual({k for k, _kind in md.BASIC_OPTIONS + md.MORE_OPTIONS + md.CACHE_OPTIONS}, set(mk.DEFAULTS))
         self.assertFalse(s.market_sell_enabled or s.market_destroy_enabled)
 
     def test_farming_order_and_warm_up(self):

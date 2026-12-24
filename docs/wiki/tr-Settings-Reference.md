@@ -451,6 +451,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `server_ai` | açık | Sunucu modu yapay zekâ asistanlarını da sunar (açıksa) |
 
 ## Önbellekler
+**Hepsi Ayarlar → “Önbellek ve Steam kataloğu” altında:** Envanter, geçmiş, pazar fiyatları, oyun paketleri, ProtonDB, bitirme süresi, başarım oranları, aile, sıralamalar, pingler ve resimler için seçenekler başka sayfalara ve pencerelere dağılmıştı. Artık konulara göre sıralı olarak burada; tüm değerlerin olduğu gibi kalıyor. (4.8.1)
+
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = yalnızca bellek, her başlangıçta yeniden kurulur (3.7.4) |

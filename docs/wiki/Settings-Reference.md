@@ -451,6 +451,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `server_ai` | on | Server mode also serves AI assistants (when they are switched on) |
 
 ## Caches
+**Everything under Settings → “Cache & Steam catalog”:** The options for inventory, history, market prices, game bundles, ProtonDB, time to beat, achievement rates, family, leaderboards, pings and pictures were spread over other pages and windows. They have moved here, sorted by topic; all your values stay as they were. (4.8.1)
+
 | Key | Default | Meaning |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (3.7.4) |

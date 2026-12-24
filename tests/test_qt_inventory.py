@@ -199,16 +199,35 @@ class InventoryPageTest(unittest.TestCase):
             page.desk.logbook.note(page.desk.client.steamid, things, 3, il.Rules(0), time.time() - days * il.DAY)
             things = {k: replace(v, count=v.count + 1) for k, v in things.items()}
         self.answer = False
-        page.panel.choices["inventory_log_keep"].setCurrentIndex(il.KEEPS.index("30"))
+        self.win.open_settings("cache", "inv_log")
+        box = self.win.settings_page.pages["cache"].rows()["inventory_log_keep"].control
+        box.setCurrentIndex(il.KEEPS.index("30"))
         self.wait()
         self.assertEqual(self.s.inventory_log_keep, "all")
-        self.until(lambda: page.panel.choices["inventory_log_keep"].currentIndex() == il.KEEPS.index("all"))
-        self.assertEqual(page.panel.choices["inventory_log_keep"].currentIndex(), il.KEEPS.index("all"))
+        self.until(lambda: box.currentIndex() == il.KEEPS.index("all"))
+        self.assertEqual(box.currentIndex(), il.KEEPS.index("all"))
         self.answer = True
         page.panel.change("inventory_log_keep", "30")
         self.wait()
         self.until(lambda: self.s.inventory_log_keep == "30")
         self.assertEqual(self.s.inventory_log_keep, "30")
+
+    def test_the_settings_lead_to_the_history(self):
+        """v4.8.1: its options stand among the cache settings, with buttons that go to the list itself."""
+        self.win.open_settings("cache", "inv_log")
+        cache = self.win.settings_page.pages["cache"]
+        part = cache.parts()["inventory_log"]
+        self.assertEqual(part.state.text(), self.win.t("il_off"))
+        with mock.patch.object(self.page, "note_log") as note:
+            cache.rows()["inventory_log_keep"].control.setCurrentIndex(inv.il.KEEPS.index("all"))
+        note.assert_called_once_with()
+        self.assertEqual((self.s.inventory_log_keep, part.state.text()), ("all", ""))
+        with mock.patch.object(self.page, "load") as load:
+            part._read()
+        load.assert_called_once_with()
+        self.assertEqual(self.page.view, "log")
+        self.page.log.options.click()
+        self.assertIs(self.win.settings_page.stack.currentWidget(), cache)
 
     def test_the_inventory_is_read_by_itself(self):
         page, engine = self.page, self.win.live.engine

@@ -24,7 +24,7 @@ from ..cache_manager import age_text
 from ..engine_catalog import num
 from .common import (DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, in_background, mnemonic_safe, plain,
                      show_path, tell)
-from .inventory_log_view import LogDialog, LogView, keep_name
+from .inventory_log_view import LogDialog, LogView
 from .market_dialog import MarketDialog, PlanDialog
 from .market_view import MarketView
 from .price_chart import PriceDialog, WorthView
@@ -81,12 +81,7 @@ class InventoryPanel(SidePanel):
             self._option(fold, key, kind)
         fold = self._fold("keep", name_of(t, "inv_keep"))
         self._label(fold, t("inv_keep_hint"))
-        for key, kind in inv.KEEP_OPTIONS:
-            self._option(fold, key, kind)
-        fold = self._fold("log", name_of(t, "inv_log"))
-        self._label(fold, t("inv_log_hint"))
-        for key, kind in inv.LOG_OPTIONS:
-            self._option(fold, key, kind)
+        self._to_cache(fold, "mk_tab_items")
         fold = self._fold("columns", name_of(t, "inv_opt_columns"))
         self._tick_row(fold, "inventory_columns", [c for c in inv.COLUMNS if c != "name"],
                        lambda c: name_of(t, COLUMN_TEXTS[c]))
@@ -111,14 +106,19 @@ class InventoryPanel(SidePanel):
         elif key in ("inventory_log_keep", "inventory_log_own_days"):
             # a shorter time drops what is older: ask first
             new = {k: getattr(self.s, k) for k in ("inventory_log_keep", "inventory_log_own_days")} | {key: value}
-            self.page.unless_lost(il.days_of(*new.values()), "", lambda: self.put(key, value), self.sync)
+            self.page.unless_lost(il.days_of(*new.values()), "", lambda: self.put(key, value), self.show_settings)
         else:
             self.put(key, value)
 
     def put(self, key: str, value: Any) -> None:
         self.win.set_option(key, inv.clean(key, value))
-        self.sync()
+        self.show_settings()
         self.ruled.emit(key)
+
+    def show_settings(self) -> None:
+        """Here and on the settings page, where the options of the cache stand."""
+        self.sync()
+        self.win.settings_page.sync()
 
     def reset(self) -> None:
         self.win.set_option("inventory_filter", {})
@@ -189,9 +189,7 @@ class InventoryPanel(SidePanel):
         elif kind == "choice":
             self._label(fold, text)
             names = {"market_strategy": {v: "mk_strategy_" + v for v in mk.STRATEGIES},
-                     "inventory_double": {v: "inv_double_" + v for v in inv.DOUBLE_ACTIONS},
-                     "inventory_log_keep": {v: keep_name(self.t, v) for v in il.KEEPS},
-                     "inventory_log_step": {v: "il_step_" + v for v in il.STEPS}}[key]
+                     "inventory_double": {v: "inv_double_" + v for v in inv.DOUBLE_ACTIONS}}[key]
             self._choice(fold, key, names)
         elif kind == "kinds":
             self._label(fold, text)
@@ -502,7 +500,7 @@ class InventoryPage(QWidget):
     # -- the logbook (v4.7.8) ------------------------------------------------------------------------
     def note_log(self) -> None:
         """The rules have changed: write the state of now down, from the list or with a new reading."""
-        desk = self.desk
+        desk = self.desk or self.open_desk()        # the settings may be used before this page was ever open
         if desk is None or desk.busy or not il.rules_from(desk.own).on:
             return
         if desk.read_at:
@@ -512,7 +510,7 @@ class InventoryPage(QWidget):
 
     def unless_lost(self, days: Optional[int], key: str, yes: Callable[[], Any], no: Callable[[], Any]) -> None:
         """``yes`` at once, or after a question if lines older than ``days`` would go (of ``key``, "" = of all)."""
-        desk = self.desk
+        desk = self.desk or (self.open_desk() if days else None)
         if not days or desk is None:
             yes()
             return

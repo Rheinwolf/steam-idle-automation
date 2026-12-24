@@ -451,6 +451,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `server_ai` | an | Der Server-Modus bedient auch KI-Assistenten (wenn sie eingeschaltet sind) |
 
 ## Caches
+**Alles unter Einstellungen → „Cache & Steam-Katalog“:** Die Optionen für Inventar, Verlauf, Marktpreise, Spielepakete, ProtonDB, Durchspielzeit, Erfolgsquoten, Familie, Ranglisten, Pings und Bilder lagen verstreut auf anderen Seiten und in anderen Fenstern. Sie sind hierher umgezogen, nach Themen sortiert; alle deine Werte bleiben, wie sie waren. (4.8.1)
+
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = nur Arbeitsspeicher, nach jedem Start neu aufgebaut (3.7.4) |
