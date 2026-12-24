@@ -71,6 +71,7 @@ void main() {
   group('files', () {
     late Directory dir;
     String at(String rel) => '${dir.path}/$rel';
+    String plain(String path) => path.replaceAll(r'\', '/'); // Windows
     void put(String rel, String text) => File(at(rel))
       ..createSync(recursive: true)
       ..writeAsStringSync(text);
@@ -91,12 +92,12 @@ void main() {
       put('version_backups/my own/keep.txt', 'x');
       final now = DateTime(2026, 12, 24, 1, 2, 3);
       final made = await VersionBack.backup(dir.path, '4.6.4', keep: 3, now: now);
-      expect(made, at('version_backups/v4.6.4-20261224-010203'));
+      expect(plain(made), plain(at('version_backups/v4.6.4-20261224-010203')));
       final got = [
-        for (final f in Directory(made).listSync(recursive: true).whereType<File>()) f.path.substring(made.length + 1),
+        for (final f in Directory(made).listSync(recursive: true).whereType<File>()) plain(f.path.substring(made.length + 1)),
       ]..sort();
       expect(got, ['accounts/1/config.json', 'config.json', 'done.json']);
-      final left = [for (final d in Directory(at('version_backups')).listSync()) d.path.split('/').last]..sort();
+      final left = [for (final d in Directory(at('version_backups')).listSync()) plain(d.path).split('/').last]..sort();
       expect(left, ['my own', 'v4.0.3-20260103-000000', 'v4.0.4-20260104-000000', 'v4.6.4-20261224-010203']);
       expect(await VersionBack.backup(dir.path, '4.6.4', now: now), endsWith('-2'));
     });
