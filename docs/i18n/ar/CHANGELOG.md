@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.1] – 2026-12-24
+
+### تغيير – برنامج واحد للحاسوب، الجزء 3
+- **إزالة ما تبقى:** أزيلت آخر ملفات برنامج Flutter. تُبنى حزم Linux من جديد على Ubuntu 24.04.
+
 ## [2.3.0] – 2026-12-24
 
 ### تغيير – برنامج واحد للحاسوب، الجزء 2

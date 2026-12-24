@@ -9,6 +9,11 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.1] – 2026-12-24
+
+### Geändert – Ein Programm für den PC, Teil 3
+- **Der Rest ist entfernt:** Die letzten Dateien des Flutter-Programms sind weg. Die Linux-Pakete werden wieder auf Ubuntu 24.04 gebaut.
+
 ## [2.3.0] – 2026-12-24
 
 ### Geändert – Ein Programm für den PC, Teil 2

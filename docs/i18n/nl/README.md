@@ -404,6 +404,7 @@ steam-idle serve playtime
 | 2.2.8 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
 | 2.2.9 | Eén programma voor de pc, deel 1: Het Flutter-programma wordt niet meer gebouwd | ✅ |
 | 2.3.0 | Eén programma voor de pc, deel 2: Broncode verwijderd | ✅ |
+| 2.3.1 | Eén programma voor de pc, deel 3: De rest is verwijderd | ✅ |
 
 ## Community
 

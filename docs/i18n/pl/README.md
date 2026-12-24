@@ -404,6 +404,7 @@ steam-idle serve playtime
 | 2.2.8 | Jedno okno programu na PC, to z Qt; klasyczne okno i program Flutter na PC dostają pożegnalne wydanie | ✅ |
 | 2.2.9 | Jeden program na PC, część 1: Program Flutter nie jest już budowany | ✅ |
 | 2.3.0 | Jeden program na PC, część 2: Usunięto kod źródłowy | ✅ |
+| 2.3.1 | Jeden program na PC, część 3: Usunięto resztę | ✅ |
 
 ## Społeczność
 

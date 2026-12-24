@@ -404,6 +404,7 @@ steam-idle serve playtime
 | 2.2.8 | Una sola finestra per il programma PC, quella in Qt; la finestra classica e il programma Flutter per PC ricevono una versione d’addio | ✅ |
 | 2.2.9 | Un solo programma per il PC, parte 1: Il programma Flutter non viene più compilato | ✅ |
 | 2.3.0 | Un solo programma per il PC, parte 2: Codice sorgente rimosso | ✅ |
+| 2.3.1 | Un solo programma per il PC, parte 3: Il resto è stato rimosso | ✅ |
 
 ## Comunità
 

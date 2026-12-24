@@ -106,6 +106,7 @@ class QtTest(windows.QtWindow):
         self.engine.start_packages()
         self.until(lambda: "bundle:5" in self.keys(), 20)
         self.until(lambda: not self.catalog.running)
+        self.until(lambda: self.page.packs.load_btn.text() != "Pause")   # the window learns of the end a moment later
         self.assertIn("package catalog", self.page.packs.state.text())
         self.assertEqual(self.page.packs.load_btn.text(), "Update now")
 
