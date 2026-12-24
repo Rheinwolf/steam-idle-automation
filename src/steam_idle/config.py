@@ -1230,6 +1230,12 @@ class Settings:
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
+    # v4.7.3: updates in plain sight
+    qt_title_update: bool = True            # box "Check for updates" / "Update to vX" in the title bar
+    qt_title_click: str = "now"             # a click on "Update to vX": now | window = change log and question first
+    qt_title_log: bool = True               # box "Change log" next to it
+    qt_update_note: str = "system"          # notice of an update: system (Windows, with buttons) | window | both
+    qt_update_card: bool = True             # small card while the window is away for the update
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts

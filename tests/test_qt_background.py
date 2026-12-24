@@ -267,7 +267,7 @@ class WindowTest(unittest.TestCase):
             mock.patch.object(target, name, value).start()
         self.addCleanup(mock.patch.stopall)
         self.tray = True
-        self.s = Settings(language="en", tray_hint_shown=True)
+        self.s = Settings(language="en", tray_hint_shown=True, qt_update_card=False)
         self.windows = []
         self.win = self.new_window()
         self.win.show()
@@ -464,6 +464,9 @@ class WindowTest(unittest.TestCase):
             u.check()
             self.assertEqual(u.ready, file)         # loaded in the background, nothing else happens
             self.assertIsNotNone(u.bar)
+            self.assertNotIn(self.up.ROUTE, self.win.navigationInterface.panel.items)
+            self.s.qt_title_update = False          # v4.7.3: the entry stands in for the box in the title bar
+            u.changed.emit()
             self.assertIn(self.up.ROUTE, self.win.navigationInterface.panel.items)
             self.win.live.engine.runners = {"playtime": Runner("idle")}
             u.now(info)
