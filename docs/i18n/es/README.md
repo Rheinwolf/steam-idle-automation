@@ -362,7 +362,6 @@ steam-idle serve playtime
 | 4.6.6 | Control desde el móvil: una tarjeta para casa y fuera, dirección fija y camino en uso | ✅ |
 | 4.6.7 | App del móvil: se abre directamente con el PC principal, lista de PC desactivable, camino de conexión visible | ✅ |
 | 4.6.8 | App del móvil: botón Ping con los milisegundos de ida y vuelta al PC, novedades al tocar la versión de la app | ✅ |
-| 4.6.9 | README: insignias con compilación, pruebas, descargas y versiones, en los 17 idiomas | ✅ |
 
 ## Comunidad
 

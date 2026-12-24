@@ -374,7 +374,6 @@ steam-idle serve playtime
 | 4.6.6 | Phone remote: one card for home and the road, a fixed address, and which way is in use | ✅ |
 | 4.6.7 | Phone app: opens straight with the main PC, the overview can be switched off, the way of the connection is shown | ✅ |
 | 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
-| 4.6.9 | README: badges with build, tests, downloads and versions, in all 17 languages | ✅ |
 
 ## For developers
 
