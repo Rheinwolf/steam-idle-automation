@@ -12,6 +12,12 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **„Ganzer Markt“ (standardmäßig aus):** Legt rund 460.000 Gegenstände mit Preis und Angeboten in den Cache und macht sie durchsuchbar. Gefragt wird langsam und ohne deine Anmeldung, die Stelle wird gemerkt, anhalten geht jederzeit. Alle Grenzen sind einstellbar.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
+## [4.7.5] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### Behoben – Im Log aus dem Alltag gefunden
@@ -20,6 +26,18 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **Inventar und Markt:** Kennt die Steam Community deine Anmeldung nicht, zeigt die Inventar-Seite jetzt den Knopf, der dich dorthin bringt. Außerdem wartet das Programm nicht mehr immer wieder bis zu 20 Sekunden.
 - **Event-Helfer:** Nach dem letzten Spiel der Liste gibt er Steam einen Moment, um den Sale-Gegenstand gutzuschreiben, bevor er für den Tag aufhört.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [4.7.1] – 2026-12-24
 

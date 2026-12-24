@@ -35,7 +35,7 @@ class Base(unittest.TestCase):
         self.got = {"remote_relay_url": self.box.url, "remote_relay_access": self.box.pc_key, "remote_relay_key": rr.new_key()}
         self.tokens: list[str] = []
 
-    def set_up(self, token, old_url="", *, step=lambda _n: None):
+    def set_up(self, token, old_url="", keep=("", ""), *, step=lambda _n: None):
         self.tokens.append(token)
         step(3)
         return dict(self.got)

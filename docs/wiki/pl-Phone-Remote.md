@@ -64,6 +64,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Przycisk Ping:** W przeglądzie, pod kartami. Naciśnij, poczekaj, a pojawią się milisekundy całej drogi z telefonu do komputera i z powrotem oraz użyta droga. Dotknięcie karty pokazuje ostatnie pomiary, co jest mierzone i opcje.
 - **Lista zmian w aplikacji:** Dotknij wersji aplikacji w ustawieniach: wszystkie wersje, najnowsza na górze, w twoim języku, z wyszukiwaniem i oznaczeniem wersji na telefonie i na komputerze. Kopia zostaje na telefonie, więc można ją czytać także bez internetu.
 
+## Aplikacja na telefon: historia pingów (4.7.2)
+
+- **Każdy ping jest zapisywany:** Komputer zapisuje każdy pomiar w swojej bazie pamięci podręcznej, a telefon wczytuje stamtąd historię: z doby, tygodnia lub całą. Nowy telefon albo ponownie zainstalowana aplikacja od razu pokazuje stare pomiary. Na komputerze można to wyłączyć lub ustawić, jak długo pingi zostają.
+- **Dwa kierunki:** Z telefonu do komputera mierzy telefon, z komputera do telefonu mierzy komputer. Oba to droga tam i z powrotem, bo pomiar w jedną stronę wymagałby dwóch zegarów zgodnych co do milisekundy.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.
@@ -82,6 +87,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Nowa nazwa na iPhonie:** aplikacja nazywa się teraz *Idle Remote*. Nie jest oficjalnym produktem Valve. Program na PC i aplikacja na Androida zachowują nazwy, a sparowane komputery zostają.
 - **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
 - **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
+
+## Powiadomienia – prosto z aplikacji w telefonie (4.7.5)
+
+- **Android: od razu i bez drugiej aplikacji:** Aplikacja w telefonie utrzymuje własną linię z komputerem, w domu bezpośrednio, a poza domem przez twoją własną skrzynkę. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć. Sam wybierasz, co jest zgłaszane.
+- **iPhone: przygotowany, jeszcze nie gotowy:** Prawdziwy push wymaga płatnego konta deweloperskiego Apple i klucza we własnej skrzynce Cloudflare. Do tego czasu to iOS decyduje, kiedy aplikacja może sprawdzić, więc wiadomość może się spóźnić.
+- **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
+- **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
 
 ## Push na telefon (4.3.1)
 

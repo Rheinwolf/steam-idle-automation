@@ -16,6 +16,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `steam_cache.db` (3.7.4) | tüm önbellekler önbellek klasöründe tek bir SQLite dosyasında (katalog, profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri); yukarıdaki JSON önbellekleri bir kez devralınır ve sonra silinir. *Ayarlar → Önbellek yönetimi*: yenile, sil, JSON olarak dışa aktar, yalnızca bellek |
 | `store_pictures.db` (4.5.7) | Oyun resimleri (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Oyun listesi, Steam Ailesi, İstek listesi, Envanter, Pazar fiyatları, Takas botunun stoku, En yeni mod sürümleri |
+| `ping_history` / `steam_cache.db` (4.7.2) | Ping geçmişi. Telefon ve PC'nin birbirine yanıt vermesi ne kadar sürdü. Telefon uygulaması gösterir. Yalnızca burada bulunur: "Yenile" bir şey değiştirmez, silmek kalıcıdır. |
 | `store_pictures.db` (4.1.7) | Tüm Steam mağazasının resimleri, yalnızca siz açtıysanız |
 | `family.json` (4.1.2) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Değişiklik günlüğü, GitHub'dan yüklenir |
@@ -62,6 +63,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
 - Dışarıdayken telefon kumandası (4.5.9, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
+- Bildirimler – doğrudan telefon uygulamasından (4.7.5): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 
 ## Gizli bilgiler
 

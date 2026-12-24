@@ -178,20 +178,6 @@ ios_reset_design	Ripristina l'aspetto consigliato
 ios_notify_kinds	Di cosa avvisare
 ios_preview	Anteprima
 ios_done	Fine
-push_title	Push sul telefono
-push_hint	Arriva anche se l'app del telefono è chiusa o sei fuori casa. L'app gratuita ntfy mostra i messaggi. Passano dal suo server, che può leggerli e vede l'indirizzo Internet di questo PC.
-push_enable	Invia messaggi al telefono
-push_topic	Canale privato (tienilo segreto come una password)
-push_copy	Copia canale
-push_test	Invia una prova
-push_step1	1. Scarica l'app gratuita ntfy.
-push_step2	2. Copia il canale, tocca + in ntfy e incollalo.
-push_step3	3. Invia una prova.
-push_get	Scarica ntfy
-push_open	Apri il canale in ntfy
-push_copied	Canale copiato
-push_plain	Il canale è segreto e viene mostrato solo tramite la connessione cifrata. Attiva la cifratura sul PC o leggilo lì.
-push_twice	Le notifiche di questa app per questo PC sono state disattivate, così nulla arriva due volte.
 ios_app_name	Idle Remote – per Steam
 ios_not_valve	Non è un prodotto ufficiale di Valve. Steam è un marchio di Valve Corporation.
 ios_what_title	Cosa fa questa app
@@ -385,6 +371,49 @@ cl_preview	anteprima
 cl_loading	Caricamento delle modifiche…
 cl_english	Una parte al momento non è disponibile nella tua lingua ed è mostrata in inglese.
 cl_empty	Nessun risultato.
+# v4.7.2
+ping_up	Telefono a PC
+ping_down	PC a telefono
+ping_dir	Direzione
+ping_dir_both	Entrambe
+ping_period	Periodo
+ping_day	24 ore
+ping_week	7 giorni
+ping_everything	Tutto
+ping_both	Misura anche dal PC al telefono
+ping_both_text	Entrambi i numeri sono viaggi di andata e ritorno. Il primo lo cronometra il telefono. Il secondo il PC: lancia una palla al telefono e aspetta che torni. Per la sola andata servirebbero due orologi uguali al millisecondo, e non lo sono mai.
+ping_kept	Salvate sul PC: %1$s
+ping_list	Singole misurazioni
+ping_empty	Ancora nessuna misura in questo periodo.
+ping_off	Al momento il PC non annota nulla. È disattivato nelle sue impostazioni.
+push_title	Un'altra via: l'app ntfy
+push_hint	Arriva anche se l'app del telefono è chiusa o sei fuori casa. L'app gratuita ntfy mostra i messaggi. Passano dal suo server, che può leggerli e vede l'indirizzo Internet di questo PC.
+push_enable	Invia messaggi al telefono
+push_topic	Canale privato (tienilo segreto come una password)
+push_copy	Copia canale
+push_test	Invia una prova
+push_step1	1. Scarica l'app gratuita ntfy.
+push_step2	2. Copia il canale, tocca + in ntfy e incollalo.
+push_step3	3. Invia una prova.
+push_get	Scarica ntfy
+push_open	Apri il canale in ntfy
+push_copied	Canale copiato
+push_plain	Il canale è segreto e viene mostrato solo tramite la connessione cifrata. Attiva la cifratura sul PC o leggilo lì.
+push_twice	Le notifiche di questa app per questo PC sono state disattivate, così nulla arriva due volte.
+push_own_text	Avvisa quando qualcosa finisce o si ferma.
+push_own_ios	Avvisa quando qualcosa finisce o si ferma. iOS decide quando questa app può controllare, quindi il messaggio può tardare. Subito funziona solo con l'accesso push di Apple.
+push_own_on	ntfy è disattivato. Questa app avvisa di nuovo da sola.
+push_double	Anche ntfy è attivo, quindi tutto arriva due volte.
+push_live	Avvisa subito
+push_live_hint	L'app tiene aperta una linea con il PC. Android mostra per questo un piccolo avviso silenzioso, che puoi nascondere nelle impostazioni di sistema dell'app. Senza, controlla solo ogni 15 minuti circa.
+push_live_road	Anche fuori casa, tramite la tua cassetta postale
+push_live_every	Fuori casa senza linea aperta, controlla ogni
+push_live_awake	Tieni sveglio il processore (più sicuro, consuma più batteria)
+push_battery	Android può interrompere la linea per risparmiare batteria, soprattutto di notte. Concedi un'eccezione a questa app perché i messaggi arrivino subito.
+push_battery_allow	Consenti eccezione
+push_line	Linea aperta con il PC
+push_line_on	In ascolto di %1$s
+push_line_wait	Non raggiungibile: %1$s
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

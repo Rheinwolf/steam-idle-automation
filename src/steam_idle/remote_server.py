@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import remote_details, remote_tls
+from . import ping_history, remote_details, remote_tls
 
 API_VERSION = 1
 # What a client (the web page today, a native app later) may rely on. Bump
@@ -39,8 +39,13 @@ CAPABILITIES = (
     "game", "achievements", "details",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
+    "events_wait", "action:notify_test",
+    "pings",
 )
 EVENT_POLL_SECONDS = 5.0
+EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
+EVENT_WAITERS = 16                      # requests that wait at the same time; one more is answered at once
+EVENT_WAIT_STEP = 30.0
 DEFAULT_PORT = 8765
 DISCOVER_MAGIC = b"SIA-DISCOVER/1"
 DISCOVER_MIN_BYTES = 64     # a request must be at least as big as the answer (no amplification)
@@ -276,7 +281,8 @@ class EventFeed:
         self.events: list[dict] = []
         self.seq = 0
         self._last: Optional[dict] = None
-        self._lock = threading.Lock()
+        self._lock = threading.Condition()
+        self._round, self._waiting = 0, 0
 
     def emit(self, kind: str, **data: Any) -> dict:
         with self._lock:
@@ -285,7 +291,34 @@ class EventFeed:
             self.events.append(ev)
             if len(self.events) > self.maxlen:
                 del self.events[: len(self.events) - self.maxlen]
+            self._lock.notify_all()
             return ev
+
+    def wait(self, seq: int, seconds: float, still_here: Callable[[], None] = lambda: None) -> bool:
+        """Until there is something else than ``seq``, at most ``seconds``. False = did not wait, too many do already.
+        ``still_here`` is called every now and then meanwhile."""
+        end = time.monotonic() + seconds
+        with self._lock:
+            if self._waiting >= EVENT_WAITERS:
+                return False
+            self._waiting += 1
+            begun = self._round
+            try:
+                while self.seq == seq and self._round == begun:
+                    left = end - time.monotonic()
+                    if left <= 0:
+                        break
+                    self._lock.wait(min(left, EVENT_WAIT_STEP))
+                    still_here()
+            finally:
+                self._waiting -= 1
+        return True
+
+    def release(self) -> None:
+        """Everybody who waits gets an answer now."""
+        with self._lock:
+            self._round += 1
+            self._lock.notify_all()
 
     def since(self, seq: int) -> dict:
         with self._lock:
@@ -422,6 +455,7 @@ class RemoteServer:
 
     def stop(self) -> None:
         self._watch_stop.set()
+        self.feed.release()
         self.discovery.stop()
         httpd, self._httpd = self._httpd, None
         if httpd is not None:
@@ -567,6 +601,15 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 except Exception:
                     pass
 
+        def _body(self, length: int) -> dict:
+            """The JSON object a phone sent, ``{}`` for anything else."""
+            raw = self.rfile.read(length) if length > 0 else b""
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except (ValueError, UnicodeDecodeError):
+                return {}
+            return body if isinstance(body, dict) else {}
+
         def _api(self, method: str, endpoint: str, query: dict) -> None:
             def q(name: str, default: str = "") -> str:
                 return (query.get(name) or [default])[0]
@@ -615,22 +658,32 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # v4.4.6: whoever has this address could offer their own login to the PC, so encrypted only.
                 self._json(200, bridge.remote_steam_login(server.encrypted))
             elif method == "GET" and endpoint == "events":
-                self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
+                # v4.7.5: with "wait" the answer comes as soon as there is news, so the phone hears it at once.
+                since, wait = max(0, _int(q("since"), 0)), min(EVENT_WAIT_MAX, max(0, _int(q("wait"), 0)))
+                ip = self.client_address[0]
+                waited = bool(wait) and server.feed.wait(since, wait, lambda: server.note_phone(ip))
+                self._json(200, {**server.feed.since(since), "wait": wait if waited else 0})
             elif method == "GET" and endpoint == "log":
                 n = min(1000, max(1, _int(q("n"), 100)))
                 self._json(200, {"lines": bridge.remote_log(n)})
+            elif endpoint == "pings" and method in ("GET", "POST") and hasattr(bridge, "remote_pings"):
+                # v4.7.2: straight to the history, the window's thread would only add its own waiting time
+                if method == "GET":
+                    self._json(200, bridge.remote_pings().read(phone=q("phone"), since=max(0, _int(q("since"), 0)),
+                                                               limit=_int(q("limit"), 200)))
+                    return
+                length = _int(self.headers.get("Content-Length", "0"), 0)
+                if length > 4096:
+                    self._json(413, {"error": "too large"})
+                    return
+                res = bridge.remote_pings().post(self._body(length))
+                self._json(200 if res["ok"] else 400, res)
             elif method == "POST" and endpoint == "action":
                 length = _int(self.headers.get("Content-Length", "0"), 0)
                 if length > 4096:
                     self._json(413, {"error": "too large"})
                     return
-                raw = self.rfile.read(length) if length > 0 else b""
-                try:
-                    body = json.loads(raw.decode("utf-8") or "{}")
-                except (ValueError, UnicodeDecodeError):
-                    body = {}
-                if not isinstance(body, dict):
-                    body = {}
+                body = self._body(length)
                 action = str(body.get("action") or "")
                 if not action:
                     self._json(400, {"ok": False, "error": "missing action"})
@@ -698,6 +751,9 @@ class UiThreadBridge:
 
     def remote_relay(self, encrypted: bool) -> dict:
         return self._call(lambda: self.inner.remote_relay(encrypted))  # type: ignore[attr-defined]
+
+    def remote_pings(self) -> ping_history.PingHistory:
+        return self.inner.remote_pings()  # type: ignore[attr-defined]    # it has its own lock
 
     # v4.4.8: the window's thread only copies what it knows, the reading happens here
     def _snapshot(self, appid: int = 0) -> remote_details.Snapshot:

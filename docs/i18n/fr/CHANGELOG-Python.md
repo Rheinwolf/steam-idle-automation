@@ -12,6 +12,12 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **« Tout le marché » (désactivé par défaut) :** met environ 460 000 objets avec prix et offres dans le cache et permet d’y chercher. Les questions sont lentes et sans ta connexion, la position est retenue et la pause est possible. Toutes les limites se règlent.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
+## [4.7.5] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### Corrigé – Trouvé dans le journal du quotidien
@@ -20,6 +26,18 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **Inventaire et marché :** si la communauté Steam ne reconnaît pas votre connexion, la page Inventaire affiche maintenant le bouton qui y mène. Le programme n’attend plus non plus jusqu’à 20 secondes encore et encore.
 - **Assistant d’événements :** après le dernier jeu de la liste, il laisse à Steam un moment pour ajouter l’objet des soldes avant de s’arrêter pour la journée.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [4.7.1] – 2026-12-24
 

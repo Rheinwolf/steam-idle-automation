@@ -64,6 +64,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Ping button:** On the overview, below the cards. Press it, wait, and the milliseconds for the whole trip from the phone to the PC and back appear, together with the way it took. A tap on the card shows the last measurements, what is measured and the options.
 - **Change log in the app:** Tap the app version in the settings: every version, newest first, in your language, with search and marks for the version on the phone and on the PC. A copy stays on the phone, so it can also be read without internet.
 
+## Phone app: ping history (4.7.2)
+
+- **Every ping is kept:** The PC writes each measurement into its cache database, and the phone loads the history from there, for a day, a week or everything. A new phone or a reinstalled app shows the old measurements at once. On the PC you can switch it off or set how long pings are kept.
+- **Two directions:** Phone to PC is timed by the phone, PC to phone by the PC. Both are round trips, because a one-way time would need two clocks that agree to the millisecond.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.
@@ -82,6 +87,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **New name on the iPhone:** the app is now called *Idle Remote*. It is not an official product of Valve. PC program and Android app keep their names, and your paired PCs stay.
 - **Try it without a PC:** *Try the demo* on the start screen or under *About* opens every page with an invented PC and invented games. A banner says so, nothing goes to Steam, and one second counts as one minute.
 - **TestFlight and AltStore PAL are prepared, but not open yet.** They need a paid Apple account and Apple's check of each version. Until then install with Sideloadly as before. AltStore PAL is available in the EU, Japan and Brazil only.
+
+## Notifications – straight from the phone app (4.7.5)
+
+- **Android: at once, without a second app:** The phone app keeps its own line to the PC, at home directly and on the road through your own mailbox. Android shows a small silent message for it, which you can hide. You choose what is reported.
+- **iPhone: prepared, not finished:** Real push needs a paid Apple developer account and a key in your own Cloudflare mailbox. Until then iOS decides when the app may look, so a message can be late.
+- **Test button:** On the PC and in the phone app. The app ntfy stays as another way, but is no longer needed.
+- **If you use the mailbox:** Set it up once more on the PC, then messages arrive at once on the road too. The phones stay paired.
 
 ## Push to the phone (4.3.1)
 

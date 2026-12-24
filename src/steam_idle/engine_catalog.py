@@ -509,6 +509,8 @@ class CatalogMixin:
             return self.refresh_market(manual)
         elif doc == "prices_cache" and manual:
             self.reload_prices()
+        elif action == cm.ACTION_NONE:
+            pass
         else:     # filled on demand: every entry is old now, the next use asks Steam again
             self._forget(doc)
             cache_store.expire(cfg.CACHE_DIR / f"{doc}.json")

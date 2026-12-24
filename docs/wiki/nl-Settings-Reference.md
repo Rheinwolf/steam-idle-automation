@@ -20,6 +20,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Goed moment: `unused` = Als ik dit programma een tijdje niet gebruik (aanbevolen), `away` = Als er niemand achter de pc zit (geen muis, geen toetsenbord), `no_games` = Als hier geen game draait, `start` = Alleen direct na het starten van het programma, `now` = Meteen, zodra de update is gedownload / Zo lang zonder gebruik wachten (minuten) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Alleen op bepaalde uren van de dag installeren / Van (uur, 0 tot 23) / Tot (uur, 0 tot 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Zo lang van tevoren melden (seconden, 0 = niet) / “Later” betekent: opnieuw na (uren) / Achteraf melden wat er is geïnstalleerd (4.2.0) |
+| `qt_update_note` | `system` | Updatemeldingen tonen: `system` = Als Windows-melding, `window` = In het programmavenster, `both` = Allebei. Houdt Windows de melding voor zich (uitgeschakeld, focussessie), dan verschijnt ze in het venster. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Updateknop in de titelbalk / Changelogknop in de titelbalk (4.7.3) |
+| `qt_title_click` | `now` | Klik op ‘Update naar v…’: `now` = Werkt meteen bij, `window` = Toont eerst wat er nieuw is (4.7.3) |
+| `qt_update_card` | true | Kleine kaart zolang het venster weg is voor een update. Zegt dat er een update loopt. Komt niet als het venster verborgen of geminimaliseerd was. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Alleen versies installeren die minstens zo lang uit zijn (uren) / Minstens zo veel tijd tussen twee automatische updates (uren) (4.2.0) |
 | `update_unfinished` | `previous` | Als de nieuwste versie nog wordt gebouwd: `previous` = Nieuwste voltooide versie nemen (aanbevolen), `wait` = Op de nieuwste versie wachten, `early` = Nemen zodra het bestand voor deze pc er is (4.1.4) |
 | `update_pending_minutes` | 15 | Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (4.1.4) |
@@ -383,6 +387,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
 | `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
 | `remote_relay_log` | on | Logboek ook onderweg tonen |
+| `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
+| `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
 | `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |

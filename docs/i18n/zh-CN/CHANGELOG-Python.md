@@ -12,6 +12,12 @@
 - **“整个市场”（默认关闭）：** 把约 460,000 件物品连同价格和出售数量放进缓存，并可搜索。询问得很慢，而且不使用您的登录；会记住进度，也可以暂停。所有限制都可以设置。
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
+## [4.7.5] – 2026-12-24
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### 修复 – 在日常使用的日志中发现
@@ -20,6 +26,18 @@
 - **库存和市场：** 如果 Steam 社区不认可你的登录，库存页面现在会显示前往登录的按钮。程序也不再一次又一次地等待最多 20 秒。
 - **活动助手：** 看完列表中的最后一个游戏后，会给 Steam 一点时间发放特卖物品，然后才结束当天的工作。
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [4.7.1] – 2026-12-24
 

@@ -178,20 +178,6 @@ ios_reset_design	Przywróć zalecany wygląd
 ios_notify_kinds	O czym powiadamiać
 ios_preview	Podgląd
 ios_done	Gotowe
-push_title	Push na telefon
-push_hint	Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
-push_enable	Wysyłaj wiadomości na telefon
-push_topic	Prywatny kanał (trzymaj w tajemnicy jak hasło)
-push_copy	Kopiuj kanał
-push_test	Wyślij test
-push_step1	1. Pobierz darmową aplikację ntfy.
-push_step2	2. Skopiuj kanał, dotknij + w ntfy i wklej go.
-push_step3	3. Wyślij test.
-push_get	Pobierz ntfy
-push_open	Otwórz kanał w ntfy
-push_copied	Kanał skopiowany
-push_plain	Kanał jest tajny i widoczny tylko przez szyfrowane połączenie. Włącz szyfrowanie na komputerze albo odczytaj go tam.
-push_twice	Własne powiadomienia tej aplikacji dla tego komputera zostały wyłączone, aby nic nie przychodziło podwójnie.
 ios_app_name	Idle Remote – dla Steam
 ios_not_valve	To nie jest oficjalny produkt Valve. Steam jest znakiem towarowym Valve Corporation.
 ios_what_title	Co robi ta aplikacja
@@ -385,6 +371,49 @@ cl_preview	podgląd
 cl_loading	Wczytywanie zmian…
 cl_english	Część nie jest teraz dostępna w twoim języku i jest pokazana po angielsku.
 cl_empty	Nic nie znaleziono.
+# v4.7.2
+ping_up	Telefon do komputera
+ping_down	Komputer do telefonu
+ping_dir	Kierunek
+ping_dir_both	Oba
+ping_period	Okres
+ping_day	24 godziny
+ping_week	7 dni
+ping_everything	Wszystko
+ping_both	Mierz też z komputera do telefonu
+ping_both_text	Obie liczby to droga tam i z powrotem. Pierwszą mierzy telefon. Drugą mierzy komputer: rzuca telefonowi piłkę i czeka, aż wróci. Do pomiaru samej drogi w jedną stronę potrzeba dwóch zegarów zgodnych co do milisekundy, a takich nie ma.
+ping_kept	Zapisane na komputerze: %1$s
+ping_list	Pojedyncze pomiary
+ping_empty	W tym okresie nic jeszcze nie zmierzono.
+ping_off	Komputer niczego teraz nie zapisuje. Jest to wyłączone w jego ustawieniach.
+push_title	Inny sposób: aplikacja ntfy
+push_hint	Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
+push_enable	Wysyłaj wiadomości na telefon
+push_topic	Prywatny kanał (trzymaj w tajemnicy jak hasło)
+push_copy	Kopiuj kanał
+push_test	Wyślij test
+push_step1	1. Pobierz darmową aplikację ntfy.
+push_step2	2. Skopiuj kanał, dotknij + w ntfy i wklej go.
+push_step3	3. Wyślij test.
+push_get	Pobierz ntfy
+push_open	Otwórz kanał w ntfy
+push_copied	Kanał skopiowany
+push_plain	Kanał jest tajny i widoczny tylko przez szyfrowane połączenie. Włącz szyfrowanie na komputerze albo odczytaj go tam.
+push_twice	Własne powiadomienia tej aplikacji dla tego komputera zostały wyłączone, aby nic nie przychodziło podwójnie.
+push_own_text	Powiadamia, gdy coś się skończy lub zatrzyma.
+push_own_ios	Powiadamia, gdy coś się skończy lub zatrzyma. iOS decyduje, kiedy ta aplikacja może sprawdzić, więc wiadomość może się spóźnić. Od razu działa to dopiero z dostępem push od Apple.
+push_own_on	ntfy jest wyłączone. Ta aplikacja znów powiadamia sama.
+push_double	ntfy też jest włączone, więc wszystko przychodzi podwójnie.
+push_live	Powiadamiaj od razu
+push_live_hint	Aplikacja utrzymuje otwarte połączenie z komputerem. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć w ustawieniach systemowych tej aplikacji. Bez tego sprawdza ona tylko co około 15 minut.
+push_live_road	Także poza domem, przez Twoją skrzynkę
+push_live_every	Poza domem bez otwartego połączenia sprawdzaj co
+push_live_awake	Nie usypiaj procesora (najpewniej, zużywa więcej baterii)
+push_battery	Android może przerwać połączenie, aby oszczędzać baterię, zwłaszcza w nocy. Zezwól tej aplikacji na wyjątek, aby wiadomości przychodziły od razu.
+push_battery_allow	Zezwól na wyjątek
+push_line	Otwarte połączenie z komputerem
+push_line_on	Nasłuchuje: %1$s
+push_line_wait	Nieosiągalny: %1$s
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

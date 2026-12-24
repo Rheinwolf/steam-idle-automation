@@ -9,6 +9,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -118,7 +119,12 @@ class ServerTests(unittest.TestCase):
         status, log = call(self.port, "GET", "/api/v1/log?n=5", token="ABCD2345")
         self.assertEqual(len(log["lines"]), 5)
         status, ev = call(self.port, "GET", "/api/v1/events?since=0", token="ABCD2345")
-        self.assertEqual((status, ev["seq"]), (200, 0))
+        self.assertEqual((status, ev["seq"], ev["wait"]), (200, 0, 0))
+        threading.Timer(0.2, lambda: self.server.feed.emit("notice", text="now")).start()
+        begin = time.monotonic()
+        status, ev = call(self.port, "GET", "/api/v1/events?since=0&wait=30", token="ABCD2345")
+        self.assertEqual((status, ev["events"][0]["text"], ev["wait"]), (200, "now", 30))
+        self.assertLess(time.monotonic() - begin, 10)
         self.assertEqual(call(self.port, "GET", "/api/v1/events")[0], 401)
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/api/v1/status", method="OPTIONS")
         with urllib.request.urlopen(req, timeout=5) as res:
@@ -203,6 +209,24 @@ class PauseReasonTests(unittest.TestCase):
 
 
 class EventFeedTests(unittest.TestCase):
+    def test_waiting_for_news(self):
+        feed = rs.EventFeed()
+        self.assertTrue(feed.wait(5, 9.0))                  # another number than ours: the PC program was restarted
+        begin = time.monotonic()
+        self.assertTrue(feed.wait(0, 0.05))
+        self.assertLess(time.monotonic() - begin, 5)
+        for wake in (lambda: feed.emit("notice", text="x"), feed.release):
+            seq, seen = feed.seq, []
+            timer = threading.Timer(0.1, wake)
+            timer.start()
+            begin = time.monotonic()
+            self.assertTrue(feed.wait(seq, 30.0, lambda: seen.append(1)))
+            self.assertLess(time.monotonic() - begin, 10)
+            self.assertTrue(seen)
+        with mock.patch.object(rs, "EVENT_WAITERS", 0):
+            self.assertFalse(feed.wait(feed.seq, 30.0))
+        self.assertEqual(feed._waiting, 0)
+
     def test_runs_games_and_claims_become_events(self):
         feed = rs.EventFeed(maxlen=50)
         idle = {"playtime": {"running": False, "open": 5}, "achievements": {"running": False, "open_games": 3},

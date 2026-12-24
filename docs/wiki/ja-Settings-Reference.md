@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | インストールのタイミング: `unused` = このプログラムをしばらく使っていないとき（推奨）, `away` = PC の前に誰もいないとき（マウスもキーボードも操作なし）, `no_games` = ここでゲームが動いていないとき, `start` = プログラムの起動直後だけ, `now` = ダウンロードが終わったらすぐ / 使われていない状態を待つ時間（分） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 決まった時間帯だけインストールする / 開始（時、0〜23） / 終了（時、0〜23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 事前に知らせる時間（秒、0 = 知らせない） / 「後で」を押したら再開するまで（時間） / インストール後に内容を知らせる (4.2.0) |
+| `qt_update_note` | `system` | 更新のお知らせの表示先: `system` = Windows の通知, `window` = プログラムのウィンドウ内, `both` = 両方. Windows が通知を表示しない場合（オフ、フォーカス セッション）は、ウィンドウ内に表示します。 (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | タイトルバーに更新ボタン / タイトルバーに変更履歴ボタン (4.7.3) |
+| `qt_title_click` | `now` | 「v… に更新」をクリックしたとき: `now` = すぐに更新, `window` = 先に変更内容を表示 (4.7.3) |
+| `qt_update_card` | true | 更新でウィンドウが消えている間、小さなカードを表示. 更新中であることを知らせます。ウィンドウが非表示または最小化されていた場合は出ません。 (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 公開からこの時間が過ぎたバージョンだけインストール（時間） / 自動アップデートの間隔を最低これだけ空ける（時間） (4.2.0) |
 | `update_unfinished` | `previous` | 最新バージョンがまだ作成中のとき: `previous` = 完成済みの最新バージョンを使う（推奨）, `wait` = 最新バージョンを待つ, `early` = このPC用のファイルができ次第使う (4.1.4) |
 | `update_pending_minutes` | 15 | 作成中のバージョンを再確認する間隔（分） (4.1.4) |
@@ -383,6 +387,8 @@
 | `remote_relay_actions` | on | 外出先でも操作する（オフ：閲覧のみ） |
 | `remote_relay_login` | on | 外出先でも Steam ログイン |
 | `remote_relay_log` | on | 外出先でもログを表示 |
+| `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
+| `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
 | `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |

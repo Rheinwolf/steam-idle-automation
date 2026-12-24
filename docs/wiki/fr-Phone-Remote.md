@@ -64,6 +64,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Bouton Ping :** Dans la vue d'ensemble, sous les cartes. Appuyez, attendez, et les millisecondes du trajet complet entre le téléphone et le PC, aller et retour, s'affichent avec le chemin emprunté. Un appui sur la carte montre les dernières mesures, ce qui est mesuré et les options.
 - **Nouveautés dans l'application :** Touchez la version de l'application dans les réglages : toutes les versions, la plus récente d'abord, dans votre langue, avec recherche et repères pour la version du téléphone et celle du PC. Une copie reste sur le téléphone, lisible aussi sans Internet.
 
+## Application mobile : historique des pings (4.7.2)
+
+- **Chaque ping est conservé :** Le PC note chaque mesure dans sa base de cache et le téléphone charge l'historique de là, pour un jour, une semaine ou tout. Un nouveau téléphone ou une app réinstallée montre aussitôt les anciennes mesures. Sur le PC, vous pouvez le désactiver ou choisir la durée de conservation.
+- **Deux sens :** Du téléphone vers le PC, c'est le téléphone qui chronomètre ; du PC vers le téléphone, c'est le PC. Les deux sont des allers-retours, car un aller simple demanderait deux horloges d'accord à la milliseconde près.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.
@@ -82,6 +87,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Nouveau nom sur l'iPhone :** l'app s'appelle désormais *Idle Remote*. Ce n'est pas un produit officiel de Valve. Le programme PC et l'app Android gardent leur nom, vos PC associés restent.
 - **Essayer sans PC :** la démo, sur l'écran de départ ou dans *À propos*, ouvre toutes les pages avec un PC et des jeux inventés. Une bannière le signale, rien ne part vers Steam, et une seconde compte pour une minute.
 - **TestFlight et AltStore PAL sont préparés, mais pas encore ouverts.** Il faut un compte Apple payant et le contrôle de chaque version par Apple. D'ici là, installez avec Sideloadly comme avant. AltStore PAL n'existe que dans l'UE, au Japon et au Brésil.
+
+## Notifications – directement depuis l'application du téléphone (4.7.5)
+
+- **Android : tout de suite, sans deuxième application :** L'application garde sa propre ligne vers le PC, directement à la maison et par votre propre boîte aux lettres en déplacement. Android affiche pour cela un petit message muet que vous pouvez masquer. Vous choisissez ce qui est signalé.
+- **iPhone : préparé, pas encore terminé :** Le vrai push demande un compte développeur Apple payant et une clé dans votre propre boîte aux lettres Cloudflare. D'ici là, iOS décide quand l'application peut regarder ; un message peut donc arriver en retard.
+- **Bouton de test :** Sur le PC et dans l'application mobile. L'application ntfy reste un autre moyen, mais n'est plus nécessaire.
+- **Si vous utilisez la boîte aux lettres :** Configurez-la une fois de plus sur le PC, et les messages arrivent tout de suite en déplacement aussi. Les téléphones restent associés.
 
 ## Push vers le téléphone (4.3.1)
 

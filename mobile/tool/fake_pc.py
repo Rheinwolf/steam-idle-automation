@@ -12,11 +12,14 @@ from __future__ import annotations
 import argparse
 import socket
 import sys
+import threading
+import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
 
 VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text(encoding="utf-8").strip()
@@ -39,6 +42,8 @@ class FakeBridge:
         self.push = False
         self.login = "idle"
         self.road = None
+        self.folder = tempfile.TemporaryDirectory()
+        self.history = PingHistory(dict, lambda: Path(self.folder.name))
         self.log = ["[12:00:01] INFO Library loaded: 15 titles (Steam Web API)",
                     "[12:00:02] INFO Playtime started with 4 games",
                     "[12:05:10] WARN Steam answered slowly, retrying"]
@@ -53,6 +58,9 @@ class FakeBridge:
 
     def rows(self) -> list[dict]:
         return [self._row(i, a, n) for i, (a, n) in enumerate(GAMES)]
+
+    def remote_pings(self) -> PingHistory:
+        return self.history
 
     def remote_status(self) -> dict:
         rows = self.rows()
@@ -186,6 +194,12 @@ class FakeBridge:
             self.login = "code" if action.endswith("start") else "idle"
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
+        elif action == "notify_test":
+            srv = self.server
+            if body.get("value"):  # tests: the news comes a little later, while the phone is waiting
+                threading.Timer(float(body["value"]), lambda: srv.feed.emit("notice", text="Test")).start()
+            else:
+                srv.feed.emit("notice", text="Test")
         elif action not in ("library_reload", "game_toggle", "push_test"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
@@ -204,7 +218,7 @@ def main() -> None:
     a = ap.parse_args()
     bridge = FakeBridge()
     bridge.signed_in = a.signed_in
-    srv = RemoteServer(bridge, version=VERSION)
+    srv = bridge.server = RemoteServer(bridge, version=VERSION)
     cert = None
     if a.tls:
         import tempfile
@@ -224,6 +238,8 @@ def main() -> None:
     try:
         while True:
             time.sleep(1)
+            if bridge.road:
+                bridge.road.tick()
     except KeyboardInterrupt:
         srv.stop()
 

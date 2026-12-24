@@ -22,13 +22,31 @@ class PcStore {
     try {
       final raw = await _s.read(key: _key);
       if (raw == null || raw.isEmpty) return [];
-      return (jsonDecode(raw) as List).whereType<Map>().map((m) => Pc.fromJson(m.cast<String, dynamic>())).toList();
+      final list = (jsonDecode(raw) as List).whereType<Map>().map((m) => Pc.fromJson(m.cast<String, dynamic>())).toList();
+      return [for (final p in list) await _watched(p)];
     } catch (_) {
       return [];
     }
   }
 
   Future<void> save(List<Pc> pcs) => _s.write(key: _key, value: jsonEncode(pcs.map((p) => p.toJson()).toList()));
+
+  /// What the watch in the background knows about a PC (last event, last sign of life). It has a place of its own
+  /// per PC since v4.7.5: the open line writes all the time and must never get in the way of the app's list of PCs.
+  static String _watchKey(String id) => 'watch_$id';
+
+  Future<Pc> _watched(Pc pc) async {
+    final raw = await _s.read(key: _watchKey(pc.id));
+    if (raw == null) return pc;
+    final w = Pc.fromJson({...pc.toJson(), ...(jsonDecode(raw) as Map).cast<String, dynamic>()});
+    return pc.copyWith(lastSeq: w.lastSeq, lastOkMs: w.lastOkMs, offlineAlerted: w.offlineAlerted);
+  }
+
+  Future<void> saveWatch(Pc pc) => _s.write(
+      key: _watchKey(pc.id),
+      value: jsonEncode({'lastSeq': pc.lastSeq, 'lastOkMs': pc.lastOkMs, 'offlineAlerted': pc.offlineAlerted}));
+
+  Future<void> forgetWatch(String id) => _s.delete(key: _watchKey(id));
 
   static const _prefsKey = 'prefs_v1';
 

@@ -1,7 +1,7 @@
 import Foundation
 
 /// How the phone reaches the PC (v4.6.7), shown under its name. Same rules as `mobile/lib/api/reach.dart`.
-enum Reach: Equatable {
+enum Reach: String, Equatable {
     case home, tailscale, cloudflare, direct
 
     /// `far` = through the mailbox at Cloudflare; otherwise the address of the PC tells the way.

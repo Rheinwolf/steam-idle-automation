@@ -16,6 +16,7 @@
 | `steam_cache.db` (3.7.4) | 缓存文件夹中的一个 SQLite 文件包含所有缓存（目录、个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）；上面的 JSON 缓存会被接管一次，然后删除。*设置 → 缓存管理*：刷新、删除、导出为 JSON、仅内存 |
 | `store_pictures.db` (4.5.7) | 游戏图片 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 游戏列表, Steam 家庭, 愿望单, 库存, 市场价格, 交换机器人的库存, 模组最新版本 |
+| `ping_history` / `steam_cache.db` (4.7.2) | Ping 历史. 手机和电脑互相回应所用的时间。手机应用会显示它。它只存在于此：“刷新”不会改变任何内容，删除后无法恢复。 |
 | `store_pictures.db` (4.1.7) | 整个 Steam 商店的图片，仅在你开启后 |
 | `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |
@@ -62,6 +63,7 @@
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。
 - 外出时的手机遥控（4.5.9，仅在你设置后）：封好的消息经过你自己的 Cloudflare 账户。Cloudflare 能看到互联网地址、时间和大小，但看不到内容。
+- 通知 – 直接来自手机应用 (4.7.5): 通知为可选项。应用会自行向您的电脑询问新消息。只有当您把 Apple 推送密钥放入自己的 Cloudflare 信箱时，该信箱才会保存此 iPhone 的推送地址，并由 Apple 送达一条不含游戏名称的简短通用消息。独立应用 ntfy 是另一种方式，适用其规则。
 
 ## 机密信息
 

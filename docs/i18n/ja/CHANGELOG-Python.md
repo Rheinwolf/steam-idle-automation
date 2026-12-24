@@ -12,6 +12,12 @@
 - **「マーケット全体」（初期設定はオフ）：** 約 460,000 個のアイテムを価格と出品数つきでキャッシュに入れ、検索できるようにします。ログインなしでゆっくり問い合わせ、位置を覚え、一時停止もできます。制限はすべて設定できます。
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
+## [4.7.5] – 2026-12-24
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### 修正 – 日常の使用ログから見つけたもの
@@ -20,6 +26,18 @@
 - **インベントリとマーケット：** Steam コミュニティがサインインを認識しない場合、インベントリのページにサインインへ進むボタンが表示されます。また、最大 20 秒の待ち時間が何度も繰り返されなくなりました。
 - **イベントヘルパー：** リストの最後のゲームの後、その日の作業を終える前に、Steam がセールのアイテムを付与するまで少し待ちます。
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [4.7.1] – 2026-12-24
 

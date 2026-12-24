@@ -20,6 +20,10 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Guter Moment: `unused` = Wenn ich das Programm eine Weile nicht benutze (empfohlen), `away` = Wenn niemand am PC ist (keine Maus, keine Tastatur), `no_games` = Wenn hier gerade kein Spiel läuft, `start` = Nur direkt nach dem Programmstart, `now` = Sofort, sobald es geladen ist / So lange unbenutzt abwarten (Minuten) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Nur zu bestimmten Uhrzeiten installieren / Von (Uhr, 0 bis 23) / Bis (Uhr, 0 bis 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | So lange vorher ankündigen (Sekunden, 0 = gar nicht) / „Später“ heißt: wieder nach (Stunden) / Danach Bescheid sagen, was installiert wurde (4.2.0) |
+| `qt_update_note` | `system` | Update-Hinweise zeigen: `system` = Als Windows-Benachrichtigung, `window` = Im Programmfenster, `both` = Beides. Behält Windows die Benachrichtigung für sich (ausgeschaltet, Fokus-Sitzung), erscheint sie im Fenster. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Update-Knopf in der Titelleiste / Changelog-Knopf in der Titelleiste (4.7.3) |
+| `qt_title_click` | `now` | Klick auf „Update auf v…“: `now` = Aktualisiert sofort, `window` = Zeigt erst, was neu ist (4.7.3) |
+| `qt_update_card` | true | Kleine Karte, solange das Fenster für ein Update weg ist. Sagt, dass gerade ein Update läuft. Kommt nicht, wenn das Fenster versteckt oder minimiert war. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Nur Versionen installieren, die mindestens so lange draußen sind (Stunden) / Zwischen zwei automatischen Updates mindestens so lange warten (Stunden) (4.2.0) |
 | `update_unfinished` | `previous` | Wenn die neueste Version noch gebaut wird: `previous` = Neueste fertige Version nehmen (empfohlen), `wait` = Auf die neueste Version warten, `early` = Nehmen, sobald die Datei für diesen PC da ist (4.1.4) |
 | `update_pending_minutes` | 15 | Während eine Version gebaut wird, nachsehen alle (Minuten) (4.1.4) |
@@ -383,6 +387,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_relay_actions` | on | Auch unterwegs steuern (aus: nur schauen) |
 | `remote_relay_login` | on | Steam-Anmeldung auch unterwegs |
 | `remote_relay_log` | on | Protokoll auch unterwegs zeigen |
+| `ping_keep` (4.7.2) | on | Ping-Verlauf speichern |
+| `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `notice` = Steam-Events (Sales, Sticker, Termine), `offline` = Alarm: Der PC ist nicht mehr erreichbar, `started` = Etwas wurde gestartet |
 | `push_topic` | – | Privater Kanal (geheim halten wie ein Passwort) |

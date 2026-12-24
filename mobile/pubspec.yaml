@@ -19,6 +19,8 @@ dependencies:
   mobile_scanner: ^7.0.1
   workmanager: ^0.10.10
   flutter_local_notifications: ^23.2.0
+  # v4.7.5: the open line to the PC (Android foreground service)
+  flutter_foreground_task: ^11.0.3
   url_launcher: ^6.3.0
   path_provider: ^2.1.5
 

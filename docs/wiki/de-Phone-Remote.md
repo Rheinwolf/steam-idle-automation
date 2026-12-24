@@ -64,6 +64,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Ping-Knopf:** In der Übersicht, unter den Karten. Drücken, warten, und schon stehen die Millisekunden für den ganzen Weg vom Handy zum PC und zurück da, samt dem Weg, den es genommen hat. Ein Tipp auf die Karte zeigt die letzten Messungen, was gemessen wird und die Optionen.
 - **Änderungsliste in der App:** In den Einstellungen auf die App-Version tippen: alle Versionen, die neueste zuerst, in deiner Sprache, mit Suche und Markierung für die Version auf dem Handy und auf dem PC. Eine Kopie bleibt auf dem Handy, du kannst sie also auch ohne Internet lesen.
 
+## Handy-App: Ping-Verlauf (4.7.2)
+
+- **Jeder Ping wird aufgehoben:** Der PC schreibt jede Messung in seine Cache-Datenbank, und das Handy lädt den Verlauf von dort, für einen Tag, eine Woche oder alles. Ein neues Handy oder eine neu installierte App zeigt die alten Messungen sofort. Am PC lässt sich das abschalten oder einstellen, wie lange Pings bleiben.
+- **Zwei Richtungen:** Handy zu PC stoppt das Handy, PC zu Handy stoppt der PC. Beides sind Hin- und Rückwege, denn für einen einzelnen Weg müssten zwei Uhren auf die Millisekunde gleich gehen.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.
@@ -82,6 +87,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Neuer Name auf dem iPhone:** Die App heißt jetzt *Idle Remote*. Sie ist kein offizielles Produkt von Valve. PC-Programm und Android-App behalten ihre Namen, deine gekoppelten PCs bleiben.
 - **Ausprobieren ohne PC:** *Demo ausprobieren* auf dem Startbildschirm oder unter *Über* öffnet alle Seiten mit einem ausgedachten PC und erfundenen Spielen. Ein Banner sagt das dazu, nichts geht an Steam, und eine Sekunde zählt als eine Minute.
 - **TestFlight und AltStore PAL sind vorbereitet, aber noch nicht offen.** Dafür braucht es ein bezahltes Apple-Konto und Apples Prüfung jeder Version. Bis dahin wie bisher mit Sideloadly installieren. AltStore PAL gibt es nur in der EU, in Japan und Brasilien.
+
+## Benachrichtigungen – direkt aus der Handy-App (4.7.5)
+
+- **Android: sofort und ohne zweite App:** Die Handy-App hält ihre eigene Leitung zum PC, zu Hause direkt und unterwegs über dein eigenes Postfach. Android zeigt dafür eine kleine stumme Meldung, die du ausblenden kannst. Du wählst, was gemeldet wird.
+- **iPhone: vorbereitet, noch nicht fertig:** Echter Push braucht ein bezahltes Apple-Entwicklerkonto und einen Schlüssel in deinem eigenen Cloudflare-Postfach. Bis dahin entscheidet iOS, wann die App nachsehen darf, eine Meldung kann also später kommen.
+- **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
+- **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
 
 ## Push aufs Handy (4.3.1)
 

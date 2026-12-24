@@ -178,20 +178,6 @@ ios_reset_design	Rétablir l'apparence recommandée
 ios_notify_kinds	Quoi notifier
 ios_preview	Aperçu
 ios_done	OK
-push_title	Push vers le téléphone
-push_hint	Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.
-push_enable	Envoyer des messages au téléphone
-push_topic	Canal privé (à garder secret comme un mot de passe)
-push_copy	Copier le canal
-push_test	Envoyer un test
-push_step1	1. Installez l'application gratuite ntfy.
-push_step2	2. Copiez le canal, touchez + dans ntfy et collez-le.
-push_step3	3. Envoyez un test.
-push_get	Obtenir ntfy
-push_open	Ouvrir le canal dans ntfy
-push_copied	Canal copié
-push_plain	Le canal est secret et n'est affiché que par la connexion chiffrée. Activez le chiffrement sur le PC ou lisez-le là-bas.
-push_twice	Les notifications de cette application pour ce PC ont été désactivées pour éviter les doublons.
 ios_app_name	Idle Remote – pour Steam
 ios_not_valve	Ce n'est pas un produit officiel de Valve. Steam est une marque de Valve Corporation.
 ios_what_title	Ce que fait cette app
@@ -385,6 +371,49 @@ cl_preview	aperçu
 cl_loading	Chargement des modifications…
 cl_english	Une partie n'est pas disponible dans votre langue pour le moment et s'affiche en anglais.
 cl_empty	Aucun résultat.
+# v4.7.2
+ping_up	Téléphone vers PC
+ping_down	PC vers téléphone
+ping_dir	Sens
+ping_dir_both	Les deux
+ping_period	Période
+ping_day	24 heures
+ping_week	7 jours
+ping_everything	Tout
+ping_both	Mesurer aussi du PC vers le téléphone
+ping_both_text	Les deux chiffres sont des allers-retours. Le premier est chronométré par le téléphone. Le second par le PC : il lance une balle au téléphone et attend son retour. Pour un aller simple, il faudrait deux horloges d'accord à la milliseconde près, ce qui n'arrive jamais.
+ping_kept	Enregistrées sur le PC : %1$s
+ping_list	Mesures une par une
+ping_empty	Rien de mesuré sur cette période.
+ping_off	Le PC ne note rien en ce moment. C'est désactivé dans ses réglages.
+push_title	Un autre moyen : l'application ntfy
+push_hint	Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.
+push_enable	Envoyer des messages au téléphone
+push_topic	Canal privé (à garder secret comme un mot de passe)
+push_copy	Copier le canal
+push_test	Envoyer un test
+push_step1	1. Installez l'application gratuite ntfy.
+push_step2	2. Copiez le canal, touchez + dans ntfy et collez-le.
+push_step3	3. Envoyez un test.
+push_get	Obtenir ntfy
+push_open	Ouvrir le canal dans ntfy
+push_copied	Canal copié
+push_plain	Le canal est secret et n'est affiché que par la connexion chiffrée. Activez le chiffrement sur le PC ou lisez-le là-bas.
+push_twice	Les notifications de cette application pour ce PC ont été désactivées pour éviter les doublons.
+push_own_text	Prévient quand quelque chose se termine ou s'arrête.
+push_own_ios	Prévient quand quelque chose se termine ou s'arrête. iOS décide quand cette application peut vérifier, le message peut donc arriver en retard. L'envoi immédiat exige l'accès push d'Apple.
+push_own_on	ntfy est désactivé. Cette application prévient de nouveau elle-même.
+push_double	ntfy est aussi activé, tout arrive donc en double.
+push_live	Prévenir aussitôt
+push_live_hint	L'application garde une ligne ouverte vers le PC. Android affiche pour cela un petit message silencieux, que vous pouvez masquer dans les réglages système de l'application. Sinon, elle ne vérifie que toutes les 15 minutes environ.
+push_live_road	Aussi en déplacement, via votre boîte aux lettres
+push_live_every	En déplacement sans ligne ouverte, vérifier toutes les
+push_live_awake	Garder le processeur éveillé (le plus sûr, consomme plus de batterie)
+push_battery	Android peut couper la ligne pour économiser la batterie, surtout la nuit. Accordez une exception à cette application pour que les messages arrivent aussitôt.
+push_battery_allow	Autoriser l'exception
+push_line	Ligne ouverte vers le PC
+push_line_on	À l'écoute de %1$s
+push_line_wait	Injoignable : %1$s
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

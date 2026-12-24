@@ -62,7 +62,7 @@ Dieci design pronti o i tuoi colori. Basta un clic e la finestra cambia subito.
 </tr>
 </table>
 
-<sub>Fai clic su un'immagine per ingrandirla. I giochi e i numeri nelle immagini sono inventati. Le immagini mostrano il programma Python.</sub>
+<sub>Fai clic su un'immagine per ingrandirla. I giochi e i numeri nelle immagini sono inventati.</sub>
 <!-- tour:end -->
 
 ## Un solo programma per il PC
@@ -141,11 +141,12 @@ Ottieni la panoramica con avanzamento e tempo rimanente, avvio/arresto di ⏱ Te
 
 ### 📱 App per Android e iPhone (novità in 3.0.8)
 
-Una vera app al posto della pagina web – le stesse funzioni, più scanner QR, più PC e notifiche in background. Un solo codice Flutter per entrambi i telefoni (`mobile/`); ogni release la include con lo stesso numero di versione dei programmi PC.
+Una vera app al posto della pagina web – le stesse funzioni, più scanner QR, più PC e notifiche in background. Un solo codice Flutter per entrambi i telefoni (`mobile/`); ogni release la include con lo stesso numero di versione del programma PC.
 
 - **Android:** scarica `SteamIdleAutomation-vX.Y.Z-Android.apk` dalla release, aprilo e consenti una volta *Installa app sconosciute*. Gli aggiornamenti si installano sopra la versione precedente.
 - **iPhone:** scarica `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e installalo con [Sideloadly](https://sideloadly.io/) e il tuo Apple ID (gratis). Apple fa funzionare queste app per 7 giorni; Sideloadly le rinnova automaticamente finché è in esecuzione sul PC.
 - **Associare:** sul PC attiva *Impostazioni → Telecomando del telefono*, nell'app tocca *Aggiungi PC → Scansiona codice QR*.
+- **Notifiche – direttamente dall'app del telefono (4.7.5):** L'app del telefono tiene una propria linea con il PC, a casa direttamente e fuori casa tramite la tua casella. Android mostra per questo un piccolo messaggio silenzioso che puoi nascondere. Scegli tu che cosa viene segnalato. Il vero push richiede un account sviluppatore Apple a pagamento e una chiave nella tua casella Cloudflare. Fino ad allora è iOS a decidere quando l'app può controllare, quindi un messaggio può arrivare tardi.
 - **Messaggi push sul telefono (4.3.1):** un gioco ha raggiunto l'obiettivo, tutto è finito, qualcosa si è fermato, sono stati aggiunti nuovi pacchetti gratuiti. Il messaggio ora ti raggiunge anche fuori casa, senza che l'app sia in funzione. Apple non consente il push alle app installate con Sideloadly, perciò i messaggi li riceve l'app gratuita *ntfy* (iPhone e Android). Attiva, inserisci una volta il canale privato in ntfy, invia una prova.
 
 ## 🤖 Assistenti IA (MCP) (novità in 3.5.3)
@@ -407,7 +408,10 @@ steam-idle serve playtime
 | 4.6.9 | Posti condivisi: va in pausa il gioco più lontano dal suo traguardo, uno quasi finito non aspetta più dopo un riavvio | ✅ |
 | 4.7.0 | Una sola finestra per il programma PC, quella in Qt; la finestra classica e il programma Flutter per PC ricevono una versione d’addio | ✅ |
 | 4.7.1 | Un solo programma per il PC: il programma Flutter non è più incluso, le app per telefono restano | ✅ |
+| 4.7.2 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
+| 4.7.3 | Aggiornamenti ben visibili: pulsanti nella barra del titolo, notifica di Windows con conto alla rovescia e una scheda mentre la finestra è via | ✅ |
 | 4.7.4 | Difetti dell’uso quotidiano: file in uso, giochi rifiutati da Steam e accesso al mercato | ✅ |
+| 4.7.5 | Notifiche direttamente dall'app del telefono, senza ntfy: subito su Android, preparate per l'iPhone | ✅ |
 | 4.7.6 | Inventario conservato per sempre: contenuto, prezzi, andamento e, se vuoi, tutto il mercato di Steam | ✅ |
 
 ## Comunità

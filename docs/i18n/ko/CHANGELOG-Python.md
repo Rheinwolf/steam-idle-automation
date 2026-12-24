@@ -12,6 +12,12 @@
 - **“장터 전체”(기본값은 꺼짐):** 약 460,000개의 아이템을 가격, 판매 등록 수와 함께 캐시에 넣고 검색할 수 있게 합니다. 로그인 없이 천천히 묻고, 위치를 기억하며, 일시 중지할 수 있습니다. 모든 제한은 설정할 수 있습니다.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
+## [4.7.5] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### 수정 – 일상 사용 로그에서 발견
@@ -20,6 +26,18 @@
 - **인벤토리와 장터:** Steam 커뮤니티가 로그인을 인식하지 못하면 이제 인벤토리 페이지에 로그인으로 이동하는 버튼이 표시됩니다. 또한 최대 20초의 대기가 계속 반복되지 않습니다.
 - **이벤트 도우미:** 목록의 마지막 게임이 끝나면 그날 작업을 마치기 전에 Steam이 할인 아이템을 지급할 시간을 잠시 줍니다.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [4.7.1] – 2026-12-24
 

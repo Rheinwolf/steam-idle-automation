@@ -178,20 +178,6 @@ ios_reset_design	Tasarımı önerilene sıfırla
 ios_notify_kinds	Neler için bildirim
 ios_preview	Önizleme
 ios_done	Bitti
-push_title	Telefona anlık bildirim
-push_hint	Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
-push_enable	Telefona ileti gönder
-push_topic	Özel kanal (parola gibi gizli tutun)
-push_copy	Kanalı kopyala
-push_test	Deneme gönder
-push_step1	1. Ücretsiz ntfy uygulamasını edinin.
-push_step2	2. Kanalı kopyalayın, ntfy'de + simgesine dokunup yapıştırın.
-push_step3	3. Bir deneme gönderin.
-push_get	ntfy'yi edinin
-push_open	Kanalı ntfy'de aç
-push_copied	Kanal kopyalandı
-push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
-push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.
 ios_app_name	Idle Remote – Steam için
 ios_not_valve	Valve'ın resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır.
 ios_what_title	Bu uygulama ne yapar
@@ -385,6 +371,49 @@ cl_preview	önizleme
 cl_loading	Değişiklikler yükleniyor…
 cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
 cl_empty	Hiçbir şey bulunamadı.
+# v4.7.2
+ping_up	Telefondan PC'ye
+ping_down	PC'den telefona
+ping_dir	Yön
+ping_dir_both	İkisi de
+ping_period	Dönem
+ping_day	24 saat
+ping_week	7 gün
+ping_everything	Tümü
+ping_both	PC'den telefona da ölç
+ping_both_text	İki sayı da gidiş dönüştür. İlkini telefon ölçer. İkincisini PC ölçer: telefona bir top atar ve geri gelmesini bekler. Yalnızca gidişi ölçmek için milisaniyesine kadar aynı iki saat gerekir, bu da hiç olmaz.
+ping_kept	PC'de kayıtlı: %1$s
+ping_list	Tek tek ölçümler
+ping_empty	Bu dönemde henüz ölçüm yok.
+ping_off	PC şu anda hiçbir şey kaydetmiyor. Bu, ayarlarında kapalı.
+push_title	Başka bir yol: ntfy uygulaması
+push_hint	Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
+push_enable	Telefona ileti gönder
+push_topic	Özel kanal (parola gibi gizli tutun)
+push_copy	Kanalı kopyala
+push_test	Deneme gönder
+push_step1	1. Ücretsiz ntfy uygulamasını edinin.
+push_step2	2. Kanalı kopyalayın, ntfy'de + simgesine dokunup yapıştırın.
+push_step3	3. Bir deneme gönderin.
+push_get	ntfy'yi edinin
+push_open	Kanalı ntfy'de aç
+push_copied	Kanal kopyalandı
+push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
+push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.
+push_own_text	Bir şey bittiğinde veya durduğunda haber verir.
+push_own_ios	Bir şey bittiğinde veya durduğunda haber verir. Uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden ileti gecikebilir. Hemen gelmesi için Apple'ın anlık bildirim erişimi gerekir.
+push_own_on	ntfy kapalı. Bu uygulama yeniden kendisi haber veriyor.
+push_double	ntfy de açık, bu yüzden her şey iki kez gelir.
+push_live	Hemen haber ver
+push_live_hint	Uygulama bilgisayara açık bir hat tutar. Android bunun için küçük, sessiz bir ileti gösterir; bunu uygulamanın sistem ayarlarından gizleyebilirsiniz. Bu olmadan uygulama yalnızca yaklaşık 15 dakikada bir bakar.
+push_live_road	Dışarıdayken de, posta kutunuz üzerinden
+push_live_every	Dışarıda açık hat yokken bakma aralığı
+push_live_awake	İşlemciyi uyanık tut (en güveniliri, daha çok pil harcar)
+push_battery	Android, özellikle geceleri pil tasarrufu için hattı kesebilir. İletilerin hemen gelmesi için bu uygulamaya ayrıcalık tanıyın.
+push_battery_allow	Ayrıcalığa izin ver
+push_line	Bilgisayara açık hat
+push_line_on	Dinleniyor: %1$s
+push_line_wait	Ulaşılamıyor: %1$s
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

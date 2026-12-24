@@ -12,6 +12,12 @@
 - **「整個市集」（預設關閉）：** 把約 460,000 件物品連同價格和上架數量放進快取，並可搜尋。詢問得很慢，而且不使用您的登入；會記住進度，也可以暫停。所有限制都可以設定。
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
+## [4.7.5] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### 修正 – 在日常使用的記錄中發現
@@ -20,6 +26,18 @@
 - **物品庫和市集：** 如果 Steam 社群不認得你的登入，物品庫頁面現在會顯示前往登入的按鈕。程式也不再一次又一次地等待最多 20 秒。
 - **活動助手：** 看完清單中的最後一個遊戲後，會給 Steam 一點時間發放特賣物品，然後才結束當天的工作。
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [4.7.1] – 2026-12-24
 

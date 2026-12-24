@@ -44,12 +44,13 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
-| GET | `/api/v1/events?since=N` | ✔ | events after sequence number `N` |
+| GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.5) holds the answer until there is news |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
 | GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
 | GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
+| GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
@@ -203,7 +204,39 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 | `free_claimed` | `count` (new), `total` (this run) |
 | `notice` (4.0.5) | `title`, `text`: a ready-made message in the language of the PC program (Steam events) |
 
-This feed is what a native app turns into push notifications.
+This feed is what a native app turns into notifications.
+
+**`wait` (4.7.5, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
+
+### `/api/v1/pings` (4.7.2)
+
+Capability `pings`. Two directions, each timed by the side that starts it, so no two clocks have to agree. Both are round trips, connection and encryption included.
+
+- **`up`** (phone → PC): the phone times `GET ping` itself and sends the result afterwards.
+- **`down`** (PC → phone): the PC hands out a *mark* and starts its stopwatch; the phone sends the mark straight back.
+
+`POST` body, everything but `phone` is optional:
+
+| key | meaning |
+| --- | --- |
+| `phone` | random name the app made up for itself, 4–16 characters `a-z0-9` (else `400`) |
+| `name` | shown in the history, e.g. `iPhone` |
+| `way` | `home`, `tailscale`, `cloudflare` or `direct` |
+| `shots` | up to 20 measurements `{"t": <ms since 1970>, "ms": 184.2}` of the direction `up` |
+| `mark` | the mark of the last answer |
+| `next` | `true`: hand out another mark |
+
+Answer `{"ok": true, "ms": 191.4, "mark": "…"}`: `ms` is what the PC measured with the returned mark (missing when it is unknown, used up or older than 10 seconds), `mark` the next one. So `n` measurements take `n + 1` calls. A measurement that arrives twice (same phone, `t` and direction) counts once. A `POST` is allowed on the road even when commands are switched off there.
+
+`GET ?since=<ms since 1970>&phone=<name>&limit=200` (all optional, `limit` 1–1000) answers
+
+```json
+{"ok": true, "keep": true, "total": 2,
+ "up": {"count": 1, "best": 184.2, "mean": 184.2, "slowest": 184.2}, "down": {"count": 1, "best": 191.4, "mean": 191.4, "slowest": 191.4},
+ "pings": [{"t": 1798081200000, "dir": "up", "ms": 184.2, "way": "home", "phone": "abcdefgh", "name": "iPhone"}]}
+```
+
+`pings` holds the newest `limit` entries, oldest first; `total`, `up` and `down` cover all of them. `keep` is `false` when the user switched the history off: measuring still works, nothing is written down. The PC keeps `ping_keep_days` days and at most 4,000 entries.
 
 ### `POST /api/v1/action`
 
@@ -218,6 +251,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
+| `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
 
 ## Native app checklist
 
@@ -291,9 +325,27 @@ How a phone learns the way. It asks at home, over the encrypted line only; the c
 | --- | --- | --- |
 | `GET /pc` | PC | WebSocket; text `ping` is answered with `pong`. A new PC connection replaces the old one (close code `4001`) |
 | `POST /call` | phone | one letter in the body, the PC's letter as the answer |
-| `GET /health` | both | is the PC connected? |
+| `GET /phone` (version 2) | phone | WebSocket that only listens: `pc:1` / `pc:0` (is the PC connected?) and `ring` (there is news). At most 16 phones; the oldest line is closed with `4002` |
+| `POST /device` (version 2) | iPhone | registers for Apple's push, see below |
+| `GET /health` | both | `{"relay": 1, "version": 2, "pc": true, "push": false}`; `push`: Apple's key is there |
 
 All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
+
+### News on the road (version 2 of the mailbox, 4.7.5)
+
+When something happens, the PC sends the text `ring kind,kind` (the kinds of the new events, nothing else) over its line. The mailbox passes `ring` on to every phone on `/phone`, without the kinds. The phone then fetches the events with a sealed letter through `/call`, as always. So Cloudflare learns that something happened and of which kind, but no names and no numbers.
+
+A mailbox of version 1 keeps working and answers `404` on `/phone`. The PC then asks its user to set it up once more. The two keys stay, so no phone has to be paired again.
+
+### Apple's push (optional, only with your own key)
+
+An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the three secrets from [`docs/APPLE.md`](APPLE.md), `push` in `/health` is `true` and the app registers:
+
+```json
+{ "id": "<the app's own name for this PC>", "token": "<device token, hex>", "texts": { "game_finished": "A game has reached its target." } }
+```
+
+`texts` holds the wanted kinds with a general text in the phone's language. Empty `texts` make the mailbox forget the phone. At most 8 phones; without the secrets the answer is `409`. On `ring` the mailbox sends that text through Apple. The push also wakes the app, which fetches the sealed news and puts them in its place.
 
 ### The letter
 

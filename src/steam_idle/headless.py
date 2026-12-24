@@ -26,7 +26,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -148,6 +148,7 @@ class Engine(RankMixin):
         self.phone_push = phone_push.PhonePush(
             lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self._push_save, self.log,
             lambda: cfg.DATA_DIR)
+        self.ping_history = ping_history.PingHistory(lambda: self.settings)
         self.phone_relay = remote_relay.Relay(lambda: self.settings, lambda: self.t, lambda: self._remote, self.log)
         self.relay_setup = relay_setup.Setup(
             lambda: self.t, lambda got: self.post(lambda: self._push_save(remote_relay=True, **got)))
@@ -1217,6 +1218,9 @@ class Engine(RankMixin):
     def remote_push(self, encrypted: bool) -> dict:
         return self.phone_push.answer(encrypted)
 
+    def remote_pings(self) -> ping_history.PingHistory:
+        return self.ping_history
+
     def remote_relay(self, encrypted: bool) -> dict:
         return self.phone_relay.answer(encrypted)
 
@@ -1227,6 +1231,10 @@ class Engine(RankMixin):
         pushed = self.phone_push.action(action)
         if pushed is not None:
             return pushed
+        if action == "notify_test":         # v4.7.5: arrives in the phone app itself
+            if self._remote is not None:
+                self._remote.feed.emit("notice", title=t("pp_title"), text=t("pp_test_text"))
+            return {"ok": True, "message": t("pp_own_sent")}
         if action in ("playtime_start", "achievements_start"):
             mode = PLAYTIME if action == "playtime_start" else ACHIEVEMENTS
             if mode == ACHIEVEMENTS and body.get("confirm") is not True:

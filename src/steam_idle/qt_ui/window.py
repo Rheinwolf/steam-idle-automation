@@ -18,7 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 qrouter, setTheme, themeColor)
     from qfluentwidgets.common.style_sheet import styleSheetManager
 
-from .. import __version__, autostart, control, folder_desk, update_tools, window_choice
+from .. import __version__, autostart, control, folder_desk, update_tools, updater, window_choice
 from ..config import Settings, save_settings
 from ..library import Game
 from . import achievements_dialog, designs, scrolling
@@ -42,6 +42,7 @@ from .steam_login import SteamLogin
 from .stop_buttons import StopButtons, end_server
 from .store_page import StorePage
 from .tables import ListTable
+from .title_buttons import TitleButtons
 from .updates import Updates
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
@@ -400,6 +401,7 @@ class MainWindow(FluentWindow):
         self.settings_page = SettingsPage(self, self.look)
         self._build_menu()
         self.stopper = StopButtons(self)
+        self.title_buttons = TitleButtons(self)
         self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
@@ -560,7 +562,7 @@ class MainWindow(FluentWindow):
         if baton is not None:
             live.post(lambda: live.engine.take_over(baton))
             self.open_page(str(baton.extra.get("page") or ""))
-            if baton.extra.get("auto") and self.settings.update_tell_after and baton.version_from != __version__:
+            if self.settings.update_tell_after and updater.is_newer(__version__, baton.version_from or "0"):
                 QTimer.singleShot(2500, lambda: self.updates.tell_installed(baton.version_from or "?"))
         by_system = autostart.started_by_autostart(argv)
         if by_system:
@@ -646,6 +648,9 @@ class MainWindow(FluentWindow):
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
         self._fit_menu()
+        boxes = getattr(self, "title_buttons", None)
+        if boxes is not None:
+            boxes.fit()
         glow = getattr(self, "glow", None)
         if glow is not None and glow.running:
             glow.setGeometry(self.rect())
@@ -717,6 +722,8 @@ class MainWindow(FluentWindow):
             self.live.engine._rank_next = 0.0       # do not let anybody wait ten minutes for the first answer
         if attr == "stop_all_buttons":
             self.stopper.sync()
+        if attr.startswith("qt_title_"):
+            self.updates.changed.emit()
         if attr in ("close_action", "minimize_to_tray", "tray_always"):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":

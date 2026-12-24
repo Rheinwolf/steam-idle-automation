@@ -26,13 +26,22 @@ class FakeRelay(ThreadingHTTPServer):
         super().__init__(("127.0.0.1", port), _Handler)
         self.pc_key, self.phone_key = access, rr.phone_access(access)
         self.line = None
+        self.phones: list = []
+        self.rings: list[str] = []
         self.lock = threading.Lock()
         self.waiting: dict[bytes, tuple[threading.Event, list[bytes]]] = {}
         self.letters: list[bytes] = []      # what Cloudflare would see
         self.wait = 5.0
-        self.version = 1
+        self.version = rr.RELAY_VERSION      # 1 = the box before v4.7.5
         self.url = f"http://127.0.0.1:{self.server_port}"
         threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
+
+    def tell(self, word: bytes) -> None:
+        for phone in list(self.phones):
+            try:
+                self.send(phone, word, 0x1)
+            except OSError:
+                pass
 
     def send(self, handler, data: bytes, opcode: int) -> None:
         size = len(data)
@@ -43,7 +52,9 @@ class FakeRelay(ThreadingHTTPServer):
 
     def stop(self) -> None:
         line, self.line = self.line, None
-        if line is not None:
+        for line in [line, *self.phones]:
+            if line is None:
+                continue
             try:
                 line.connection.shutdown(2)
             except OSError:
@@ -74,6 +85,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._say(200, json.dumps({"relay": 1, "version": box.version, "pc": box.line is not None}).encode())
         elif self.path == "/pc" and self._may(box.pc_key):
             self._line()
+        elif self.path == "/phone" and box.version > 1 and self._may(box.pc_key, box.phone_key):
+            self._phone()
         else:
             self._say(404)
 
@@ -95,15 +108,14 @@ class _Handler(BaseHTTPRequestHandler):
             return self._say(504, b'{"error":"pc_silent"}')
         return self._say(409, b'{"error":"wrong_key"}') if got[0][0] else self._say(200, got[0][1:])
 
-    def _line(self) -> None:
-        box, key = self.server, self.headers["Sec-WebSocket-Key"]
+    def _shake(self) -> None:
+        key = self.headers["Sec-WebSocket-Key"]
         proof = base64.b64encode(hashlib.sha1((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest()).decode()
         self.wfile.write(f"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                          f"Sec-WebSocket-Accept: {proof}\r\n\r\n".encode())
         self.close_connection = True
-        old, box.line = box.line, self
-        if old is not None:
-            box.send(old, (4001).to_bytes(2, "big") + b"replaced", 0x8)
+
+    def _frames(self):
         try:
             while True:
                 first, second = self.rfile.read(2)
@@ -116,18 +128,48 @@ class _Handler(BaseHTTPRequestHandler):
                 data = self.rfile.read(size)
                 data = (int.from_bytes(data, "big") ^ int.from_bytes((mask * (size // 4 + 1))[:size], "big")).to_bytes(size, "big")
                 if first & 0x0F == 0x8:
-                    break
+                    return
                 if data == b"ping":
-                    box.send(self, b"pong", 0x1)
-                elif data[:16] in box.waiting:
-                    event, got = box.waiting[data[:16]]
-                    got.append(data[16:])
-                    event.set()
+                    self.server.send(self, b"pong", 0x1)
+                else:
+                    yield data
         except (OSError, ValueError):
             pass
+
+    def _phone(self) -> None:
+        box = self.server
+        self._shake()
+        box.phones.append(self)
+        try:
+            box.send(self, b"pc:1" if box.line else b"pc:0", 0x1)
+            for _data in self._frames():
+                pass
+        except OSError:
+            pass
         finally:
-            if box.line is self:
-                box.line = None
+            box.phones.remove(self)
+
+    def _line(self) -> None:
+        box = self.server
+        self._shake()
+        old, box.line = box.line, self
+        if old is not None:
+            box.send(old, (4001).to_bytes(2, "big") + b"replaced", 0x8)
+        if box.version > 1:
+            box.send(self, b"v%d" % box.version, 0x1)
+        box.tell(b"pc:1")
+        for data in self._frames():
+            if data.split(b" ")[0] == b"ring":
+                box.rings.append(data.decode())
+                if box.version > 1:
+                    box.tell(b"ring")
+            elif data[:16] in box.waiting:
+                event, got = box.waiting[data[:16]]
+                got.append(data[16:])
+                event.set()
+        if box.line is self:
+            box.line = None
+            box.tell(b"pc:0")
 
 
 if __name__ == "__main__":

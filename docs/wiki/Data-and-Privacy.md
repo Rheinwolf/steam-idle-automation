@@ -16,6 +16,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `steam_cache.db` (3.7.4) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
 | `store_pictures.db` (4.5.7) | Game pictures (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Game list, Steam Family, Wishlist, Inventory, Market prices, Stock of the trading bot, Newest mod versions |
+| `ping_history` / `steam_cache.db` (4.7.2) | Ping history. How long phone and PC needed to answer each other. The phone app shows it. It only exists here, so "Refresh" changes nothing and deleting it is final. |
 | `store_pictures.db` (4.1.7) | Pictures of the whole Steam store, only if you switched them on |
 | `family.json` (4.1.2) | Steam family: members, shared games, last played |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Change log, loaded from GitHub |
@@ -62,6 +63,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
 - Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
+- Notifications – straight from the phone app (4.7.5): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
 
 ## Secrets
 
