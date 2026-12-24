@@ -181,6 +181,49 @@ class RecoveryTest(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
+    def held(self, times: int):
+        """Another program (virus scanner, cloud sync) holds the file open for the first ``times`` reads."""
+        real, left = Path.read_text, {"n": times}
+
+        def read(path, *args, **kw):
+            if path == self.path and left["n"] > 0:
+                left["n"] -= 1
+                raise PermissionError(13, "in use")
+            return real(path, *args, **kw)
+        waits = mock.patch("steam_idle.safe_store.time.sleep")
+        self.addCleanup(waits.stop)
+        waits.start()
+        return mock.patch.object(Path, "read_text", read)
+
+    def test_a_file_in_use_for_a_moment_is_not_damaged(self) -> None:
+        """v4.7.4, seen on a real PC: a good file was called damaged and older values were used."""
+        safe_store.atomic_write_json(self.path, {"v": 1})
+        safe_store.atomic_write_json(self.path, {"v": 2})
+        with self.held(3):
+            self.assertEqual(safe_store.read_json(self.path, expect=dict), {"v": 2})
+        self.assertEqual(safe_store.last_status(self.path), safe_store.STATUS_OK)
+        self.assertFalse((self.dir / "config.json.corrupt").exists())
+
+    def test_a_file_that_stays_in_use_is_left_alone(self) -> None:
+        safe_store.atomic_write_json(self.path, {"v": 1, "other": "old"})
+        safe_store.atomic_write_json(self.path, {"v": 2, "other": "new"})
+        safe_store.remember(self.path, {"v": 2, "other": "new"})
+        with self.held(999):
+            self.assertEqual(safe_store.read_json(self.path, expect=dict), {"v": 1, "other": "old"})   # the backup
+            self.assertEqual(safe_store.last_status(self.path), safe_store.STATUS_LOCKED)
+            with self.assertRaises(safe_store.StoreError):      # merging with the backup would lose "new"
+                safe_store.save_json_merged(self.path, {"v": 3})
+        self.assertFalse((self.dir / "config.json.corrupt").exists())
+        self.assertEqual(safe_store.save_json_merged(self.path, {"v": 3}), {"v": 3, "other": "new"})
+        self.assertEqual(safe_store.last_status(self.path), safe_store.STATUS_OK)
+
+    def test_an_id_list_in_use_is_not_shortened(self) -> None:
+        safe_store.save_id_set_merged(self.path, [1])
+        safe_store.save_id_set_merged(self.path, [1, 2])
+        with self.held(999), self.assertRaises(safe_store.StoreError):
+            safe_store.save_id_set_merged(self.path, [1, 2, 3])
+        self.assertEqual(safe_store.save_id_set_merged(self.path, [1, 2, 3]), [1, 2, 3])
+
     def test_empty_file_recovers_from_backup(self) -> None:
         safe_store.atomic_write_json(self.path, {"v": 1})
         safe_store.atomic_write_json(self.path, {"v": 2})

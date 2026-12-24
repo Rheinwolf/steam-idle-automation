@@ -409,6 +409,7 @@ steam-idle serve playtime
 | 4.7.1 | Un solo programma per il PC: il programma Flutter non è più incluso, le app per telefono restano | ✅ |
 | 4.7.2 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
 | 4.7.3 | Aggiornamenti ben visibili: pulsanti nella barra del titolo, notifica di Windows con conto alla rovescia e una scheda mentre la finestra è via | ✅ |
+| 4.7.4 | Difetti dell’uso quotidiano: file in uso, giochi rifiutati da Steam e accesso al mercato | ✅ |
 
 ## Comunità
 

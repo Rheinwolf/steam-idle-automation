@@ -409,6 +409,7 @@ steam-idle serve playtime
 | 4.7.1 | PC için tek program: Flutter programı artık dahil değil, telefon uygulamaları kalıyor | ✅ |
 | 4.7.2 | Ping geçmişi: her ölçüm iki yönde de PC'de saklanır ve telefon uygulamasında gösterilir | ✅ |
 | 4.7.3 | Güncellemeler göz önünde: başlık çubuğunda düğmeler, geri sayımlı Windows bildirimi ve pencere yokken bir kart | ✅ |
+| 4.7.4 | Günlük kullanımdan hatalar: kullanımdaki dosyalar, Steam’in reddettiği oyunlar ve pazar oturumu | ✅ |
 
 ## Topluluk
 

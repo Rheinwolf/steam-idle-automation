@@ -61,10 +61,14 @@ def _run(library: Path, timeout: float, appid: str = "") -> str:
     return classify(res.returncode, res.stdout.decode("utf-8", "replace"))
 
 
-def answers(steam_path: str = "", timeout: float = 30.0, library: Optional[Path] = None) -> bool:
-    """Steam runs, is online and somebody is signed in (asked without an AppID)."""
+def second_opinion(steam_path: str = "", timeout: float = 30.0, library: Optional[Path] = None) -> str:
+    """``OK`` = Steam runs, is online and somebody is signed in (asked without an AppID)."""
     library = library or find_steamclient(steam_path)
-    return library is not None and _run(library, timeout) == OK
+    return NO_LIBRARY if library is None else _run(library, timeout)
+
+
+def answers(steam_path: str = "", timeout: float = 30.0, library: Optional[Path] = None) -> bool:
+    return second_opinion(steam_path, timeout, library) == OK
 
 
 def probe(steam_path: str = "", timeout: float = 30.0) -> str:

@@ -4,6 +4,15 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.7.4] – 2026-12-24
+
+### Corrigido – Encontrado no registro do dia a dia
+- **Um arquivo em uso não conta mais como danificado:** quando um antivírus ou programa de sincronização segurava por um instante um arquivo de configurações, o programa usava a cópia de segurança mais antiga. Agora ele espera um pouco e lê o arquivo de novo.
+- **Jogos que a Steam recusa:** sem licença na sua conta, eles falhavam com erro em toda execução. Se a Steam recusar um jogo duas vezes mesmo estando online, ele agora fica de fora por um tempo e é consultado de novo mais tarde.
+- **Inventário e mercado:** se a Comunidade Steam não reconhecer seu login, a página do inventário agora mostra o botão que leva até ele. O programa também não espera mais até 20 segundos repetidas vezes.
+- **Ajudante de eventos:** depois do último jogo da lista, ele dá à Steam um momento para creditar o item da promoção antes de parar por aquele dia.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.3] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

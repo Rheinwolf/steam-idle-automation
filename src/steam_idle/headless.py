@@ -29,7 +29,7 @@ from . import (__version__, account_switch, ai_server, autostart, beat_times, ca
                control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
-from .debug_log import LVL_INFO, LVL_WARN, dlog_warn, get_logger
+from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator
@@ -139,6 +139,7 @@ class Engine(RankMixin):
         self._next_schedule = 0.0
         self._seen_history: dict[str, int] = {}
         self._failed_games: dict[str, set[str]] = {}
+        self._turned_away: set[int] = set()     # refused once although Steam was ready: one more try
         self._error_probe = False
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
@@ -456,7 +457,7 @@ class Engine(RankMixin):
                 state = self.probe(path)
             except Exception as exc:  # noqa: BLE001 - no answer: the games stay failed, the next error asks again
                 dlog_warn("steam", f"check after an error failed: {exc.__class__.__name__}")
-                state = steam_state.OK
+                state = steam_state.OFFLINE      # counts as ready, but proves nothing about a game
             self.post(lambda: self._requeue_failed(state))
 
         threading.Thread(target=work, name="steam-check", daemon=True).start()
@@ -466,8 +467,13 @@ class Engine(RankMixin):
         everything, self._failed_games = self._failed_games, {}
         for mode, failed in everything.items():
             runner = self.runners.get(mode)
-            if runner is None or not failed or state in steam_state.READY:
+            if runner is None or not failed:
                 continue
+            if state in steam_state.READY:
+                if state == steam_state.OK:
+                    self._sort_out_refused(runner)
+                continue
+            runner.turned_away.clear()          # Steam was gone: that says nothing about the game
             back = [g for g in self.games or [] if g.name in failed]
             runner.pause()
             runner.enqueue_games(back, force_requeue=True, front=True)
@@ -478,6 +484,24 @@ class Engine(RankMixin):
             self._next_probe = time.monotonic() + 5.0
             self.log(f"Steam is gone: {len(back)} game(s) are back in the queue. Waiting for Steam.", LVL_WARN)
             self._apply_pauses()
+
+    def _sort_out_refused(self, runner: Scheduler) -> None:
+        """Steam is online and still did not let these games connect (v4.7.4).
+
+        The worker asks for a second opinion itself, but its own answer can be wrong: on a real PC three games
+        without a licence stayed plain errors for hours while every other game connected. So the program asks,
+        too. Each game gets one more try at the end of the queue; refused twice, it is left out (licence.py).
+        """
+        away, runner.turned_away = runner.turned_away, {}
+        again = [g for a, g in away.items() if a not in self._turned_away]
+        refused = [g for a, g in away.items() if a in self._turned_away and licence.note_refused(g)]
+        self._turned_away.difference_update(away)
+        self._turned_away.update(g.appid for g in again)
+        if again:
+            dlog_info("steam", f"refused although Steam is ready, one more try: {[g.appid for g in again]}")
+            runner.enqueue_games(again, force_requeue=True)
+        if refused:
+            self.log(licence.status_line(self.t, refused))
 
     def _library_file(self) -> Optional[str]:
         try:

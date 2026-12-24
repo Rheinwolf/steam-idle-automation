@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.4] – 2026-12-24
+
+### Düzeltildi – Günlük kullanımın kaydında bulundu
+- **Kullanımdaki bir dosya artık bozuk sayılmıyor:** Bir virüs tarayıcı veya eşitleme programı ayar dosyasını kısa süre tuttuğunda program eski yedek kopyayı alıyordu. Artık kısa bir süre bekleyip dosyayı yeniden okuyor.
+- **Steam’in reddettiği oyunlar:** Hesabınızda lisansı olmayan oyunlar her çalıştırmada hata veriyordu. Steam çevrimiçi olduğu hâlde bir oyunu iki kez reddederse, oyun artık bir süre dışarıda bırakılıyor ve daha sonra yeniden soruluyor.
+- **Envanter ve pazar:** Steam Topluluğu oturumunuzu tanımıyorsa envanter sayfası artık sizi oturum açmaya götüren düğmeyi gösteriyor. Program ayrıca artık tekrar tekrar 20 saniyeye kadar beklemiyor.
+- **Etkinlik yardımcısı:** Listedeki son oyundan sonra o gün için durmadan önce Steam’e indirim öğesini eklemesi için kısa bir süre tanıyor.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.3] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

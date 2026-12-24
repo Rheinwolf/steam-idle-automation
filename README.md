@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 4.7.1 | One program for the PC: the Flutter program is no longer included, the phone apps stay | ✅ |
 | 4.7.2 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
 | 4.7.3 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
+| 4.7.4 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 
 ## For developers
 
