@@ -349,19 +349,6 @@ say_game	%1$s içinde bir oyun aç
 lv_stop	Her şeyi durdur
 in_start	Başlat
 in_stop	Durdur
-road_title	Dışarıdayken telefon kumandası (VPN olmadan)
-road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
-road_auto	Kendisi seçsin (önerilir)
-road_home	Yalnızca doğrudan (ev ağı veya VPN)
-road_only	Yalnızca posta kutusu üzerinden
-road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Dışarıdayken telefon kumandası".
-road_ready	Bu telefon yolu biliyor ve evden çıkabilir.
-road_direct	Doğrudan bağlı.
-road_relay	Posta kutunuz üzerinden bağlı.
-road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da interneti yok.
-road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
-road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
-road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir.
 # v4.6.8
 ping_title	PC'ye ping
 ping_go	Ping!
@@ -398,3 +385,16 @@ cl_preview	önizleme
 cl_loading	Değişiklikler yükleniyor…
 cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
 cl_empty	Hiçbir şey bulunamadı.
+road_title	Dışarıdayken telefon kumandası (VPN olmadan)
+road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
+road_auto	Kendisi seçsin (önerilir)
+road_home	Yalnızca doğrudan (ev ağı veya VPN)
+road_only	Yalnızca posta kutusu üzerinden
+road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Dışarıdayken telefon kumandası".
+road_ready	Bu telefon yolu biliyor ve evden çıkabilir.
+road_direct	Doğrudan bağlı.
+road_relay	Posta kutunuz üzerinden bağlı.
+road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da interneti yok.
+road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
+road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
+road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir.

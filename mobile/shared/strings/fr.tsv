@@ -349,19 +349,6 @@ say_game	Ouvre un jeu dans %1$s
 lv_stop	Tout arrêter
 in_start	Démarrer
 in_stop	Arrêter
-road_title	Télécommande en déplacement (sans VPN)
-road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
-road_auto	Choisir tout seul (recommandé)
-road_home	Directement seulement (réseau local ou VPN)
-road_only	Par la boîte aux lettres seulement
-road_none	Pas encore configuré sur le PC : Paramètres → « Télécommande en déplacement ».
-road_ready	Ce téléphone connaît le chemin et peut quitter la maison.
-road_direct	Connecté directement.
-road_relay	Connecté par votre boîte aux lettres.
-road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'a pas Internet.
-road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
-road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
-road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle.
 # v4.6.8
 ping_title	Ping vers le PC
 ping_go	Ping !
@@ -398,3 +385,16 @@ cl_preview	aperçu
 cl_loading	Chargement des modifications…
 cl_english	Une partie n'est pas disponible dans votre langue pour le moment et s'affiche en anglais.
 cl_empty	Aucun résultat.
+road_title	Télécommande en déplacement (sans VPN)
+road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
+road_auto	Choisir tout seul (recommandé)
+road_home	Directement seulement (réseau local ou VPN)
+road_only	Par la boîte aux lettres seulement
+road_none	Pas encore configuré sur le PC : Paramètres → « Télécommande en déplacement ».
+road_ready	Ce téléphone connaît le chemin et peut quitter la maison.
+road_direct	Connecté directement.
+road_relay	Connecté par votre boîte aux lettres.
+road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'a pas Internet.
+road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
+road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
+road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle.
