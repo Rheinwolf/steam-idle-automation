@@ -17,7 +17,7 @@ from PySide6.QtGui import QColor, QFont, QIcon, QLinearGradient, QPainter, QPain
 from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget)
 
-from .. import account_switch, config as cfg, welcome, window_choice
+from .. import account_switch, config as cfg, welcome
 from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, Translator, decimal_comma
 from ..library import find_steam_folder
 from . import designs
@@ -28,7 +28,7 @@ SIZE, LEAST = QSize(1180, 720), QSize(800, 540)
 MARGIN = 18
 BAR, NARROW = 196, 1080           # height of the bar; below this width its columns stand on top of each other
 KEY_PAGE = "https://steamcommunity.com/dev/apikey"
-CLASSIC_COLORS = designs.Design("classic", "", "dark", ("#1b2838", "#171a21"), "#66c0f4", ("#66c0f4", "#1a9fff", "#a4d007"))
+
 WAIT_FOR_WINDOW = 45_000        # ms; then the screen goes even without an answer
 TOUR = 2                        # stack pages: 0 choices, 1 account, 2–5 introduction
 LAST = 5
@@ -69,16 +69,12 @@ class Tile(QPushButton):
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(ink)
         if text:                                    # a little window
-            classic = d.key == "classic"
-            if classic:
-                p.drawRect(QRectF(box.x() + 8, box.y() + 8, box.width() - 16, 6))
-            else:
-                p.drawRoundedRect(QRectF(box.x() + 8, box.y() + 8, 12, box.height() - 16), 4, 4)
-            left = box.x() + (8 if classic else 27)
+            p.drawRoundedRect(QRectF(box.x() + 8, box.y() + 8, 12, box.height() - 16), 4, 4)
+            left = box.x() + 27
             for i in range(3):
                 y = box.y() + 20 + i * 10
                 if y + 6 < box.bottom():
-                    p.drawRoundedRect(QRectF(left, y, box.right() - left - 8, 5), 0 if classic else 2.5, 0 if classic else 2.5)
+                    p.drawRoundedRect(QRectF(left, y, box.right() - left - 8, 5), 2.5, 2.5)
             p.setBrush(QColor(d.accent))
             p.drawRoundedRect(QRectF(left, box.y() + 20, 26, 5), 2, 2)
             p.setPen(self.palette().color(QPalette.ColorRole.WindowText))
@@ -238,20 +234,6 @@ class Panel(QFrame):
         self.language.setCurrentIndex(max(0, self.language.findData(win.settings.language)))
         self.language.currentIndexChanged.connect(lambda i: win.choose_language(self.language.itemData(i)))
         lay.addWidget(self.language)
-        self.window_label = self._label("caption", lay)
-        row = QHBoxLayout()
-        row.setSpacing(10)
-        self.windows = QButtonGroup(self)
-        self.window_tiles = {}
-        for kind, design in ((window_choice.QT, designs.BY_KEY["fluent"]), (window_choice.CLASSIC, CLASSIC_COLORS)):
-            tile = Tile(design, "", QSize(166, 72), lambda: win.design)
-            tile.setMinimumWidth(90)
-            tile.setChecked(win.settings.ui_window == kind)
-            tile.clicked.connect(lambda _c=False, k=kind: win.choose_window(k))
-            self.windows.addButton(tile)
-            self.window_tiles[kind] = tile
-            row.addWidget(tile, 1)
-        lay.addLayout(row)
         self.design_box = QWidget()
         box = QVBoxLayout(self.design_box)
         box.setContentsMargins(0, 0, 0, 0)
@@ -355,11 +337,6 @@ class Panel(QFrame):
         self.title.setText(t("wel_title"))
         self.intro.setText(t("wel_text"))
         self.language_label.setText(t("wel_language"))
-        self.window_label.setText(t("wel_window"))
-        for kind, tile in self.window_tiles.items():
-            tile.setText(t("wel_window_" + kind))
-            tile.setAccessibleName(t("wel_window_" + kind))
-            tile.setToolTip(t("wel_window_" + kind))
         self.design_label.setText(t("wel_design"))
         self.account_title.setText(t("wel_account"))
         self.account_text.setText(t("wel_account_set" if fixed else
@@ -468,8 +445,6 @@ class WelcomeWindow(QWidget):
     # -- look ----------------------------------------------------------------------------------
     @property
     def design(self) -> designs.Design:
-        if self.settings.ui_window == window_choice.CLASSIC:
-            return CLASSIC_COLORS
         d = designs.get(self.settings)
         if d.key == "custom":
             return designs.Design("custom", "", d.mode, designs.background(self.settings),
@@ -480,7 +455,7 @@ class WelcomeWindow(QWidget):
         d, dark = self.design, is_dark(self.design)
         screen = d.bg if d.bg[0] else (("#20242d", "#0d0f14") if dark else ("#dfe8f3", "#b9c9de"))
         return Look(QColor(d.accent), [QColor(c) for c in d.glow], QFont(QApplication.font()), text=self.t,
-                    comma=decimal_comma(self.t.language), classic=self.settings.ui_window == window_choice.CLASSIC,
+                    comma=decimal_comma(self.t.language),
                     screen=screen, dark=dark, icon=self._icon)
 
     def _apply_design(self) -> None:
@@ -520,7 +495,6 @@ class WelcomeWindow(QWidget):
             QScrollBar::handle:vertical {{ background: {edge}; border-radius: 3px; min-height: 24px; }}
             QScrollBar::add-line, QScrollBar::sub-line {{ height: 0; }}
         """)
-        self.panel.design_box.setVisible(self.settings.ui_window != window_choice.CLASSIC)
         self.panel.update()
 
     def _apply_language(self) -> None:
@@ -564,10 +538,6 @@ class WelcomeWindow(QWidget):
         self.settings.language = code
         self.t = Translator(code)
         self._apply_language()
-        self._apply_design()
-
-    def choose_window(self, kind: str) -> None:
-        self.settings.ui_window = kind
         self._apply_design()
 
     def choose_design(self, key: str) -> None:

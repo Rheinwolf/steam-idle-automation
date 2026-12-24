@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 KEYS = """wel_subtitle wel_skip wel_title wel_text
-wel_language wel_window wel_window_qt wel_window_classic wel_design
+wel_language wel_design
 wel_account wel_account_pick wel_account_none wel_account_set
 wel_key wel_key_text wel_key_get wel_id_bad wel_key_bad
 wel_next wel_back wel_start wel_start_now wel_tour wel_skip_tour wel_close wel_opening
@@ -28,9 +28,6 @@ Click or press a key to skip
 Welcome
 Three small choices, then your games get to work. You can change everything later in the settings.
 Language
-Window
-New
-Classic
 Design
 Your Steam account
 Found on this computer. Which one should be used? No password needed.
@@ -99,9 +96,6 @@ Klick oder Taste zum Überspringen
 Willkommen
 Drei kleine Entscheidungen, dann gehen deine Spiele arbeiten. Alles lässt sich später in den Einstellungen ändern.
 Sprache
-Fenster
-Neu
-Klassisch
 Design
 Dein Steam-Konto
 Auf diesem Computer gefunden. Welches soll es sein? Ein Passwort ist nicht nötig.
@@ -170,9 +164,6 @@ Cliquez ou appuyez sur une touche pour passer
 Bienvenue
 Trois petits choix, puis vos jeux se mettent au travail. Tout peut être modifié plus tard dans les paramètres.
 Langue
-Fenêtre
-Nouvelle
-Classique
 Design
 Votre compte Steam
 Trouvés sur cet ordinateur. Lequel utiliser ? Aucun mot de passe n'est nécessaire.
@@ -241,9 +232,6 @@ Haz clic o pulsa una tecla para saltar
 Te damos la bienvenida
 Tres pequeñas decisiones y tus juegos se ponen a trabajar. Todo se puede cambiar después en los ajustes.
 Idioma
-Ventana
-Nueva
-Clásica
 Diseño
 Tu cuenta de Steam
 Encontradas en este ordenador. ¿Cuál quieres usar? No hace falta contraseña.
@@ -312,9 +300,6 @@ Fai clic o premi un tasto per saltare
 Ti diamo il benvenuto
 Tre piccole scelte, poi i tuoi giochi si mettono al lavoro. Tutto si può cambiare in seguito nelle impostazioni.
 Lingua
-Finestra
-Nuova
-Classica
 Design
 Il tuo account Steam
 Trovati su questo computer. Quale vuoi usare? Non serve la password.
@@ -383,9 +368,6 @@ Clique ou aperte uma tecla para pular
 Boas-vindas
 Três pequenas escolhas e seus jogos começam a trabalhar. Tudo pode ser mudado depois nas configurações.
 Idioma
-Janela
-Nova
-Clássica
 Design
 Sua conta Steam
 Encontradas neste computador. Qual deve ser usada? Não é preciso senha.
@@ -454,9 +436,6 @@ Klik of druk op een toets om over te slaan
 Welkom
 Drie kleine keuzes, dan gaan je games aan het werk. Alles is later te wijzigen in de instellingen.
 Taal
-Venster
-Nieuw
-Klassiek
 Ontwerp
 Je Steam-account
 Gevonden op deze computer. Welk account wil je gebruiken? Een wachtwoord is niet nodig.
@@ -525,9 +504,6 @@ Kliknij lub naciśnij klawisz, aby pominąć
 Witaj
 Trzy małe wybory i Twoje gry biorą się do pracy. Wszystko możesz później zmienić w ustawieniach.
 Język
-Okno
-Nowe
-Klasyczne
 Wygląd
 Twoje konto Steam
 Znalezione na tym komputerze. Którego użyć? Hasło nie jest potrzebne.
@@ -596,9 +572,6 @@ Nigdy nie pokazuj tych gier (AppID)
 Добро пожаловать
 Три небольших выбора, и ваши игры приступят к работе. Всё можно изменить позже в настройках.
 Язык
-Окно
-Новое
-Классическое
 Оформление
 Ваш аккаунт Steam
 Найдены на этом компьютере. Какой использовать? Пароль не нужен.
@@ -667,9 +640,6 @@ SteamID64 состоит из 17 цифр и начинается с 7656.
 Ласкаво просимо
 Три невеликі вибори, і ваші ігри беруться до роботи. Усе можна змінити пізніше в налаштуваннях.
 Мова
-Вікно
-Нове
-Класичне
 Оформлення
 Ваш акаунт Steam
 Знайдено на цьому комп'ютері. Який використати? Пароль не потрібен.
@@ -738,9 +708,6 @@ Geçmek için tıkla ya da bir tuşa bas
 Hoş geldin
 Üç küçük seçim, sonra oyunların işe koyulur. Her şeyi daha sonra ayarlardan değiştirebilirsin.
 Dil
-Pencere
-Yeni
-Klasik
 Tasarım
 Steam hesabın
 Bu bilgisayarda bulundu. Hangisi kullanılsın? Parola gerekmez.
@@ -809,9 +776,6 @@ Bu oyunları asla gösterme (AppID)
 ようこそ
 小さな選択が三つ。あとはゲームたちが働きます。すべて後から設定で変更できます。
 言語
-ウィンドウ
-新しい
-クラシック
 デザイン
 Steamアカウント
 このコンピューターで見つかりました。どれを使いますか？パスワードは不要です。
@@ -880,9 +844,6 @@ PCと同時に起動
 欢迎
 做三个小选择，你的游戏就开工了。以后都可以在设置中更改。
 语言
-窗口
-新版
-经典
 外观
 你的 Steam 账户
 在这台电脑上找到的账户。要用哪一个？不需要密码。
@@ -951,9 +912,6 @@ SteamID64 有 17 位数字，以 7656 开头。
 歡迎
 做三個小選擇，你的遊戲就開工了。之後都可以在設定中變更。
 語言
-視窗
-新版
-經典
 外觀
 你的 Steam 帳戶
 在這台電腦上找到的帳戶。要用哪一個？不需要密碼。
@@ -1022,9 +980,6 @@ SteamID64 有 17 位數字，以 7656 開頭。
 환영합니다
 작은 선택 세 가지면 게임들이 일을 시작합니다. 모든 것은 나중에 설정에서 바꿀 수 있습니다.
 언어
-창
-새 창
-클래식
 디자인
 Steam 계정
 이 컴퓨터에서 찾았습니다. 어떤 계정을 사용할까요? 비밀번호는 필요 없습니다.
@@ -1093,9 +1048,6 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 أهلًا بك
 ثلاثة اختيارات صغيرة ثم تبدأ ألعابك العمل. يمكنك تغيير كل شيء لاحقًا في الإعدادات.
 اللغة
-النافذة
-جديدة
-كلاسيكية
 التصميم
 حسابك على Steam
 وُجدت على هذا الحاسوب. أي حساب تريد استخدامه؟ لا حاجة إلى كلمة مرور.
@@ -1164,9 +1116,6 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 स्वागत है
 तीन छोटे चुनाव, फिर आपके गेम काम पर लग जाते हैं। सब कुछ बाद में सेटिंग्स में बदला जा सकता है।
 भाषा
-विंडो
-नई
-क्लासिक
 डिज़ाइन
 आपका Steam खाता
 इस कंप्यूटर पर मिले खाते। किसका उपयोग करना है? पासवर्ड की ज़रूरत नहीं।

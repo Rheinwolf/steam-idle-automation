@@ -26,7 +26,6 @@ class Look:
     covers: list[QPixmap] = field(default_factory=list)
     text: Callable[..., str] = lambda key, **_kw: key
     comma: bool = False             # 1,5 instead of 1.5
-    classic: bool = False           # which window the monitor shows
     screen: tuple[str, str] = ("#1b2838", "#0e141b")
     dark: bool = True
     icon: QPixmap = field(default_factory=QPixmap)
@@ -626,19 +625,13 @@ def boot(p: QPainter, look: Look, t: float) -> None:
 
 
 def program(p: QPainter, look: Look, _t: float) -> None:
-    """The window that was chosen, in the design that was chosen."""
+    """The main window in the design that was chosen."""
     paper(p, look)
     s, soft = SCREEN, ink(look, .16)
-    if look.classic:
-        p.fillRect(QRectF(s.x(), s.y(), s.width(), 26), ink(look, .08))
-        for i in range(5):
-            p.fillRect(QRectF(s.x() + 10 + i * 62, s.y() + 32, 56, 15), look.accent if i == 0 else soft)
-        left, top, r = s.x() + 10, s.y() + 56, 0.0
-    else:
-        plate(p, QRectF(s.x() + 8, s.y() + 32, 66, s.height() - 40), 9, ink(look, .08))
-        for i in range(6):
-            plate(p, QRectF(s.x() + 15, s.y() + 42 + i * 25, 52, 13), 6, look.accent if i == 0 else soft)
-        left, top, r = s.x() + 84, s.y() + 34, 7.0
+    plate(p, QRectF(s.x() + 8, s.y() + 32, 66, s.height() - 40), 9, ink(look, .08))
+    for i in range(6):
+        plate(p, QRectF(s.x() + 15, s.y() + 42 + i * 25, 52, 13), 6, look.accent if i == 0 else soft)
+    left, top, r = s.x() + 84, s.y() + 34, 7.0
     if not look.icon.isNull():
         p.drawPixmap(QRectF(s.x() + 9, s.y() + 5, 17, 17), look.icon, QRectF(look.icon.rect()))
     line(p, look, QRectF(s.x() + 32, s.y() + 4, 200, 19), NAME, 11.5, ink(look), QFont.Weight.Bold,

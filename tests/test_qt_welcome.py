@@ -70,8 +70,6 @@ class WelcomeWindowTest(unittest.TestCase):
         self.assertEqual(win.panel.title.text(), "Willkommen")
         win.choose_design("ember")
         self.assertEqual((win.settings.qt_design, win.design.key), ("ember", "ember"))
-        win.choose_window("classic")
-        self.assertFalse(win.panel.design_box.isVisibleTo(win), "the classic window has no designs")
         win.forward()
         win.panel.account_buttons[1].click()
         for page in range(2, 6):
@@ -81,8 +79,8 @@ class WelcomeWindowTest(unittest.TestCase):
         win.forward()
         self.assertEqual(self.said, [welcome.GO])
         s = self.saved.call_args.args[0]
-        self.assertEqual((s.language, s.ui_window, s.qt_design, s.steam_id, s.welcome_seen),
-                         ("de", "classic", "ember", TWO, welcome.EDITION))
+        self.assertEqual((s.language, s.qt_design, s.steam_id, s.welcome_seen),
+                         ("de", "ember", TWO, welcome.EDITION))
         win.forward()
         self.assertEqual(self.said, [welcome.GO], "a second click changes nothing")
         self.assertTrue(win.isVisible(), "it stays until the main window is there")
@@ -146,7 +144,7 @@ class WelcomeWindowTest(unittest.TestCase):
     def test_every_page_is_drawn_in_every_way(self):
         for options in ({}, {"language": "ar", "qt_design": "sand"}, {"welcome_animation": False},
                         {"welcome_pictures": 0, "welcome_cat": "none", "welcome_time": "clock"},
-                        {"ui_window": "classic", "welcome_camera": False, "welcome_cat": "black"}):
+                        {"welcome_camera": False, "welcome_cat": "black"}):
             win = self.window(**options)
             win.load_pictures()
             for page in range(6):
@@ -179,8 +177,6 @@ class WelcomeWindowTest(unittest.TestCase):
         from PySide6.QtCore import QPointF
         win = self.window(qt_design="ice")
         stage = win.stage
-        win.choose_window("classic")
-        self.assertTrue(stage.look.classic, "the monitor shows the chosen window")
         cat = stage._matrix(stage._camera()).map(QPointF(158, 300))
         self.assertTrue(stage.poke(cat), "the cat wakes up")
         self.assertFalse(stage.poke(QPointF(5, 5)))

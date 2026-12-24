@@ -70,7 +70,7 @@ class HandoverTest(unittest.TestCase):
         for patch in (mock.patch.object(welcome, "wanted", lambda *_a: True),
                       mock.patch.object(welcome, "_old_data_waits", lambda: False),
                       mock.patch.object(cfg, "CONFIG_FILE", self.config),
-                      mock.patch.object(window_choice, "problem", lambda _kind: "")):
+                      mock.patch.object(window_choice, "problem", lambda: "")):
             patch.start()
             self.addCleanup(patch.stop)
         self.addCleanup(setattr, welcome, "_open", None)
@@ -96,7 +96,7 @@ class HandoverTest(unittest.TestCase):
         self.assertIsNone(welcome._open)
         with mock.patch.object(welcome, "command", lambda replay=False: ["/does/not/exist"]):
             self.assertTrue(welcome.show_first([]))
-        with mock.patch.object(window_choice, "problem", lambda _kind: "no PySide6"):
+        with mock.patch.object(window_choice, "problem", lambda: "no PySide6"):
             self.assertTrue(self.run_with("print('stop')"))
 
     def test_folders_that_still_move_come_first(self):
@@ -106,7 +106,7 @@ class HandoverTest(unittest.TestCase):
 
     def test_open_window_ends_when_the_screen_was_closed(self):
         with mock.patch.object(welcome, "show_first", lambda _argv: False), \
-                mock.patch.object(window_choice, "choose", side_effect=AssertionError):
+                mock.patch.object(window_choice, "problem", side_effect=AssertionError):
             self.assertEqual(window_choice.open_window(), 0)
 
 
