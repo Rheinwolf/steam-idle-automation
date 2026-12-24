@@ -28,6 +28,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `update_unfinished` | `previous` | Wenn die neueste Version noch gebaut wird: `previous` = Neueste fertige Version nehmen (empfohlen), `wait` = Auf die neueste Version warten, `early` = Nehmen, sobald die Datei für diesen PC da ist (4.1.4) |
 | `update_pending_minutes` | 15 | Während eine Version gebaut wird, nachsehen alle (Minuten) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Sprache des Änderungsprotokolls ("" = Wie das Programm) / Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen / Änderungsprotokoll: auch die Zeilen über neue Tests zeigen (4.1.4) |
+| `update_back_updates` | "stay" | Automatische Updates nach einem Downgrade: `stay` = Aus, aber über neue Versionen Bescheid sagen / `quiet` = Aus, und auch nicht nach neuen Versionen suchen / `keep` = So lassen, wie sie sind (holt eventuell sofort wieder die neueste Version) (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Vor einem Downgrade Einstellungen und Listen kopieren / So viele dieser Kopien behalten, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Ein selbst gestartetes Setup darf das Programm im laufenden Betrieb aktualisieren: Spiele laufen weiter, das Programm startet von selbst neu. Aus: Das Setup fragt und beendet das Programm zuerst, wie bisher. Die Spiele stoppen dann. / Höchstens so lange auf das Setup warten (Minuten), 1–60 (4.1.6) |
 | `autostart` | aus | mit dem PC starten (ein Anmelde-Eintrag pro Version) |
 | `autostart_resume` | an | nach einem Neustart die Modi fortsetzen, die liefen |

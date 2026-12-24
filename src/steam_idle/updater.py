@@ -74,6 +74,10 @@ OPTIONS = {
     "update_min_age_hours": 0,          # let others try a new version first
     "update_min_gap_hours": 0,          # at least this long between two automatic updates
     "update_tell_after": True,          # say afterwards what was installed
+    # v4.6.3 (version_back): going back to an older version
+    "update_back_updates": "stay",      # afterwards: stay = off, but still told | quiet = off | keep = as they are
+    "update_back_backup": True,         # copy settings and lists first
+    "update_back_keep": 5,              # so many copies
 }
 CHOICES = {
     "update_unfinished": UNFINISHED,
@@ -81,6 +85,7 @@ CHOICES = {
     "update_check_plan": ("every", "push"),
     "update_check_unit": ("minutes", "hours", "days", "weeks", "months"),
     "update_install_when": ("unused", "away", "no_games", "start", "now"),
+    "update_back_updates": ("stay", "quiet", "keep"),
 }
 LIMITS = {
     "update_check_every": (1, 999),
@@ -94,6 +99,7 @@ LIMITS = {
     "update_later_hours": (1, 168),
     "update_min_age_hours": (0, 336),
     "update_min_gap_hours": (0, 336),
+    "update_back_keep": (1, 50),
 }
 
 

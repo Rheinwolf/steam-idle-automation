@@ -107,6 +107,19 @@ def with_releases(entries: list[Entry], releases: Iterable[updater.ReleaseInfo],
     return sorted([*entries, *extra], key=lambda e: updater.parse_version(e.version), reverse=True)
 
 
+def newest(releases: Iterable[updater.ReleaseInfo], upto: str) -> str:
+    """How far the window reaches: up to the newest version there is, also one that is still being built."""
+    return max([upto, *(r.version for r in releases)], key=updater.parse_version)
+
+
+def mark(version: str, releases: Iterable[updater.ReleaseInfo], t: Callable, current: str = __version__) -> str:
+    """What stands behind a version: new, installed, and "(Preview)" as long as it is not finished (v4.6.3)."""
+    word = t("upd_log_is_new") if updater.is_newer(version, current) else t("upd_log_installed") if version == current else ""
+    if any(r.version == version and r.unfinished for r in releases):
+        word = f"{word} ({t('upd_log_preview')})".strip()
+    return f"  ·  {word}" if word else ""
+
+
 # -- load ------------------------------------------------------------------------------------
 def _fetch(url: str, opener: Callable[..., object]) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": f"SteamIdleAutomation-Python/{__version__}"})

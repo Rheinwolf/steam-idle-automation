@@ -663,6 +663,9 @@ class Settings:
     update_min_age_hours: int = 0         # let others try a new version first
     update_min_gap_hours: int = 0         # at least this long between two automatic updates
     update_tell_after: bool = True        # say afterwards what was installed
+    update_back_updates: str = "stay"     # v4.6.3, after a downgrade: stay = off, but told | quiet = off | keep
+    update_back_backup: bool = True       # copy settings and lists before a downgrade ...
+    update_back_keep: int = 5             # ... and keep so many copies
     setup_live_update: bool = True        # v4.1.6: a Setup may swap the files of the running program, games keep going
     setup_live_wait_minutes: int = 10     # v4.1.6: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)

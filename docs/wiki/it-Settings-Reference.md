@@ -28,6 +28,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `update_unfinished` | `previous` | Quando l'ultima versione è ancora in preparazione: `previous` = Prendi l'ultima versione completa (consigliato), `wait` = Aspetta l'ultima versione, `early` = Prendila appena c'è il file per questo PC (4.1.4) |
 | `update_pending_minutes` | 15 | Mentre una versione è in preparazione, ricontrolla ogni (minuti) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Lingua del registro delle modifiche ("" = Come il programma) / Registro: mostra anche l'altro programma e l'app per telefono / Registro: mostra anche le righe sui nuovi test (4.1.4) |
+| `update_back_updates` | "stay" | Aggiornamenti automatici dopo un ritorno indietro: `stay` = Disattivati, ma avvisami delle nuove versioni / `quiet` = Disattivati, senza cercare nuove versioni / `keep` = Lasciarli come sono (può tornare subito alla versione nuova) (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Copia impostazioni ed elenchi prima di tornare indietro / Quante di queste copie tenere, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Un Setup avviato da te può aggiornare il programma mentre è in uso: i giochi continuano e il programma si riavvia da solo. Disattivato: il Setup chiede e chiude prima il programma, come finora. In quel caso i giochi si fermano. / Attendere il Setup al massimo (minuti), 1–60 (4.1.6) |
 | `autostart` | no | avvia con il PC (una voce di accesso per edizione) |
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |

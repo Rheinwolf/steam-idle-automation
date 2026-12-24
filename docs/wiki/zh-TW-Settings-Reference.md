@@ -28,6 +28,8 @@
 | `update_unfinished` | `previous` | 最新版本仍在產生時: `previous` = 使用最新的完整版本（建議）, `wait` = 等待最新版本, `early` = 本機所需檔案一就緒就使用 (4.1.4) |
 | `update_pending_minutes` | 15 | 版本產生期間的複查間隔（分鐘） (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日誌的語言 ("" = 與程式相同) / 更新日誌：同時顯示另一個程式和手機應用程式 / 更新日誌：同時顯示新測試的項目 (4.1.4) |
+| `update_back_updates` | "stay" | 降級後的自動更新: `stay` = 關閉，但仍通知新版本 / `quiet` = 關閉，也不尋找新版本 / `keep` = 保持不變（可能馬上又升級回去） (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | 降級前複製設定和清單 / 保留多少份副本, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 允許你自己啟動的安裝程式在程式執行時更新：遊戲繼續執行，程式自動重新啟動. 關閉：安裝程式會像以前一樣先詢問並關閉程式，遊戲也會隨之停止。 / 最長等待安裝程式的時間（分鐘）, 1–60 (4.1.6) |
 | `autostart` | 關 | 隨電腦啟動（每個版本一個登入啟動項目） |
 | `autostart_resume` | 開 | 重新啟動後繼續先前執行的模式 |

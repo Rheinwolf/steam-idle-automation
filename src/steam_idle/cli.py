@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Optional
 
-from . import __version__, config as cfg, folder_desk, playlists
+from . import __version__, config as cfg, folder_desk, playlists, version_back
 from .secret_box import SECRET_KEYS
 
 EXIT_OK, EXIT_FAILED, EXIT_USAGE, EXIT_NOT_RUNNING, EXIT_STEAM, EXIT_BUSY = 0, 1, 2, 3, 4, 5
@@ -567,6 +567,7 @@ def cmd_serve(args) -> int:
         err("Steam Idle Automation is already running (window or server mode). Two at the same time would "
             "fight over the same games. Use: steam-idle status / start / stop")
         return EXIT_BUSY
+    version_back.come_back()
     folder_desk.finish_at_start()                # a move of folders that waited for this start
     s = cfg.load_settings()
     choice = args.mode or s.server_start

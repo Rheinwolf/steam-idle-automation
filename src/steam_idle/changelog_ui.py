@@ -4,9 +4,9 @@ from __future__ import annotations
 import threading
 import tkinter as tk
 from tkinter import scrolledtext, ttk
-from typing import Callable, Iterable
+from typing import Callable, Iterable, Optional
 
-from . import __version__, changelog, config as cfg, update_auto, update_tools, updater
+from . import changelog, config as cfg, update_auto, update_tools, updater, version_back
 from .i18n import LANGUAGE_NAMES
 
 # Shown at once; everything else is behind "Advanced".
@@ -16,14 +16,24 @@ HINTS = {"update_mode": "update_mode_hint", "update_check_plan": "update_check_p
          "update_check_unit": "update_check_unit_hint"}
 
 
+LOOK_MS = 3 * 60 * 1000         # how often an open window looks whether a version is finished
+
+
 class ChangelogFrame(ttk.Frame):
-    """Versions on the left, their text on the right. ``post`` runs a function in the window's thread."""
+    """Versions on the left, their text on the right. ``post`` runs a function in the window's thread.
+
+    v4.6.3: ``fetch`` asks GitHub which versions are finished, ``go_back(version, say)`` changes to an older one.
+    """
 
     def __init__(self, parent: tk.Misc, t: Callable, settings: object, upto: str,
                  releases: Iterable[updater.ReleaseInfo], post: Callable[[Callable[[], None]], None],
-                 colors: dict[str, str]) -> None:
+                 colors: dict[str, str], fetch: Optional[Callable[[], list[updater.ReleaseInfo]]] = None,
+                 go_back: Optional[Callable[[str, Callable[[str], None]], None]] = None) -> None:
         super().__init__(parent)
-        self.t, self.upto, self.releases = t, upto, list(releases)
+        self.t, self.settings, self.post = t, settings, post
+        self.releases = list(releases)
+        self.upto = changelog.newest(self.releases, upto)
+        self.fetch, self.go_back, self.picked = fetch, go_back, ""
         self.entries: list[changelog.Entry] = []
         self.rows: list[list[changelog.Entry]] = []
         side = ttk.Frame(self)
@@ -47,6 +57,9 @@ class ChangelogFrame(ttk.Frame):
         right.pack(side="left", fill="both", expand=True)
         self.note = ttk.Label(right, style="Muted.TLabel", wraplength=640, justify="left")
         self.note.pack(side="bottom", fill="x", pady=(4, 0))
+        self.below = ttk.Frame(right)           # what can be done with the version that is shown
+        self.back = ttk.Button(self.below, command=self._back)
+        self.said = ttk.Label(self.below, style="Muted.TLabel", wraplength=560, justify="left")
         self.text = scrolledtext.ScrolledText(right, wrap="word", bg=colors["field"], fg=colors["text"], relief="flat",
                                               padx=12, pady=8, font=("Segoe UI", 10), width=60, height=10)
         self.text.pack(fill="both", expand=True)
@@ -61,41 +74,85 @@ class ChangelogFrame(ttk.Frame):
             self.text.tag_configure(tag, **options)
         self._write([("p", [(t("upd_log_loading"), "")])])
 
+        self._load()
+        self._look()
+
+    def _load(self) -> None:
+        settings, t, upto, releases = self.settings, self.t, self.upto, self.releases
+
         def work() -> None:
             try:
-                kept = changelog.stored(settings, upto, t.language, cfg.CACHE_DIR, self.releases)
+                kept = changelog.stored(settings, upto, t.language, cfg.CACHE_DIR, releases)
                 if kept is not None:                    # v4.5.6: at once; what is new comes a moment later
-                    post(lambda: self.loaded(kept))
+                    self.post(lambda: self.loaded(kept))
             except Exception:  # noqa: BLE001 - then it is loaded
                 pass
             try:
-                log = changelog.read(settings, upto, t.language, cfg.CACHE_DIR, self.releases)
+                log = changelog.read(settings, upto, t.language, cfg.CACHE_DIR, releases)
             except Exception:  # noqa: BLE001 - the release texts are still there
-                log = changelog.Log(changelog.with_releases([], self.releases, upto), True, True)
-            post(lambda: self.loaded(log))
+                log = changelog.Log(changelog.with_releases([], releases, upto), True, True)
+            self.post(lambda: self.loaded(log))
 
         threading.Thread(target=work, name="changelog", daemon=True).start()
 
-    def loaded(self, log: changelog.Log) -> None:
+    # -- v4.6.3: finished yet? ---------------------------------------------------------------
+    def _look(self) -> None:
+        fetch = self.fetch
+        if fetch is None:
+            return
+
+        def work() -> None:
+            try:
+                found = fetch()
+            except Exception:  # noqa: BLE001 - the marks stay as they are
+                found = []
+            self.post(lambda: self.looked(found))
+
+        threading.Thread(target=work, name="changelog-look", daemon=True).start()
+
+    def looked(self, releases: list[updater.ReleaseInfo]) -> None:
+        """New answer of GitHub: marks change by themselves, a version that just came is added."""
+        if not self._alive():
+            return
+        if releases:
+            self.releases, before = releases, self.upto
+            self.upto = changelog.newest(releases, before)
+            if self.upto != before or not self.entries:
+                self._load()
+            else:
+                self._fill_again()
+        if any(r.unfinished for r in self.releases):
+            self.after(LOOK_MS, self._look)
+
+    def _alive(self) -> bool:
         try:
-            if not self.winfo_exists():
-                return
+            return bool(self.winfo_exists())
         except tk.TclError:
+            return False
+
+    def loaded(self, log: changelog.Log) -> None:
+        if not self._alive():
             return
         same, self.entries = self.entries == log.entries, log.entries
         note = "upd_log_offline" if log.offline else "upd_log_english" if log.english else ""
         self.note.configure(text=self.t(note) if note else "")
         if not same or not log.entries:
-            chosen = self.list.curselection()
-            before = self.rows[chosen[0]] if chosen and chosen[0] else None     # somebody is reading already
-            self.fill()
-            again = next((i for i, row in enumerate(self.rows) if len(row) == 1 and before is not None
-                          and row[0].version == before[0].version), 0)
-            if again:
-                self.list.selection_clear(0, "end")
-                self.list.selection_set(again)
-                self.list.see(again)
-                self.show()
+            self._fill_again()
+
+    def _fill_again(self) -> None:
+        """New rows, but whoever is reading stays where they are."""
+        chosen = self.list.curselection()
+        before = self.rows[chosen[0]] if chosen and chosen[0] else None
+        top = self.text.yview()[0]
+        self.fill()
+        again = next((i for i, row in enumerate(self.rows) if len(row) == 1 and before is not None
+                      and row[0].version == before[0].version), 0)
+        if again:
+            self.list.selection_clear(0, "end")
+            self.list.selection_set(again)
+            self.list.see(again)
+            self.show()
+        self.text.yview_moveto(top)
 
     def fill(self) -> None:
         if not self.entries:
@@ -109,20 +166,43 @@ class ChangelogFrame(ttk.Frame):
             self.rows.append(new)
             self.list.insert("end", " " + self.t("upd_log_new", count=len(new)))
         for entry in found:
-            mark = (self.t("upd_log_is_new") if updater.is_newer(entry.version)
-                    else self.t("upd_log_installed") if entry.version == __version__ else "")
             self.rows.append([entry])
-            self.list.insert("end", f" v{entry.version}" + (f"  ·  {mark}" if mark else ""))
+            self.list.insert("end", f" v{entry.version}" + changelog.mark(entry.version, self.releases, self.t))
         if self.rows:
             self.list.selection_set(0)
             self.show()
         else:
             self._write([("p", [(self.t("upd_log_empty"), "")])])
+            self._offer("")
 
     def show(self) -> None:
         chosen = self.list.curselection()
         if chosen:
-            self._write(changelog.lines(changelog.markdown(self.rows[chosen[0]], self.t("upd_log_nothing"))))
+            row = self.rows[chosen[0]]
+            self._write(changelog.lines(changelog.markdown(row, self.t("upd_log_nothing"))))
+            self._offer(row[0].version if len(row) == 1 else "")
+
+    # -- v4.6.3: what can be done with this version ---------------------------------------------
+    def _offer(self, version: str) -> None:
+        waits = [r.version for r in self.releases if r.unfinished]
+        self.picked = version if self.go_back is not None and version_back.possible(version, unfinished=waits) else ""
+        self.back.pack_forget()
+        if self.picked:
+            self.back.configure(text=self.t("vb_btn", version=version))
+            self.back.pack(side="left", padx=(0, 10))
+            self.said.pack(side="left", fill="x")
+            self.below.pack(side="bottom", fill="x", pady=(6, 0), before=self.text.frame)
+        else:
+            self.below.pack_forget()
+
+    def _back(self) -> None:
+        if self.go_back is not None and self.picked:
+            self.go_back(self.picked, self._say)
+
+    def _say(self, text: str) -> None:
+        if self._alive():
+            self.said.configure(text=text)
+            self.back.state(["disabled"] if text else ["!disabled"])
 
     def _write(self, lines: list) -> None:
         self.text.configure(state="normal")

@@ -21,6 +21,7 @@ from ..debug_log import dlog_error, dlog_info, dlog_warn
 from .changelog_view import ChangelogView
 from .common import ask, in_background, plain, tell
 from .tool_dialogs import ToolDialog
+from .version_back import VersionBack
 
 FIRST_LOOK_MS = 4000
 SWEEP_MS = 10 * 60 * 1000
@@ -50,7 +51,8 @@ class UpdateDialog(ToolDialog):
         text = BodyLabel("\n".join(lines), self)
         text.setWordWrap(True)
         self.viewLayout.addWidget(text)
-        self.log = ChangelogView(win, (info or building).version if info or building else __version__, releases, self)
+        self.log = ChangelogView(win, (info or building).version if info or building else __version__, releases, self,
+                                 fetch=updater.fetch_releases, go_back=win.updates.go_back)
         self.viewLayout.addWidget(self.log, 1)
         self.viewLayout.addWidget(self.status)
         self.now_btn: Optional[PushButton] = None
@@ -89,7 +91,7 @@ class UpdateDialog(ToolDialog):
             self.status.setText(updates.text or self.hint)
 
 
-class Updates(QObject):
+class Updates(VersionBack, QObject):
     """States: nothing new -> found -> loading -> ready -> applying. ``changed`` after every step."""
     changed = Signal()
     progress = Signal(int, int)         # from the loading thread

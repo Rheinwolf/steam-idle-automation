@@ -374,6 +374,10 @@ const Map<String, Object> kUpdateDefaults = {
   'update_min_age_hours': 0,
   'update_min_gap_hours': 0,
   'update_tell_after': true,
+  // v4.6.3 (version_back.dart): going back to an older version
+  'update_back_updates': 'stay', // afterwards: stay = off, but still told | quiet = off | keep = as they are
+  'update_back_backup': true, // copy settings and lists first
+  'update_back_keep': 5, // so many copies
 };
 final Map<String, List<String>> kUpdateChoices = {
   'update_unfinished': const ['previous', 'wait', 'early'],
@@ -381,6 +385,7 @@ final Map<String, List<String>> kUpdateChoices = {
   'update_check_plan': kUpdatePlans,
   'update_check_unit': kUpdateUnitMinutes.keys.toList(),
   'update_install_when': kUpdateWhen,
+  'update_back_updates': const ['stay', 'quiet', 'keep'],
 };
 const Map<String, (int, int)> kUpdateLimits = {
   'update_check_every': (1, 999),
@@ -394,6 +399,7 @@ const Map<String, (int, int)> kUpdateLimits = {
   'update_later_hours': (1, 168),
   'update_min_age_hours': (0, 336),
   'update_min_gap_hours': (0, 336),
+  'update_back_keep': (1, 50),
 };
 
 /// The answer of GitHub: what this copy can take now and what is still being built.

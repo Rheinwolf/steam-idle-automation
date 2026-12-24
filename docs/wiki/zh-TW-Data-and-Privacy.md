@@ -37,6 +37,7 @@
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |
 | `steam_idle.log`（+ 分段） | 日誌檔案 |
 | `accounts/` (4.0.2) | 目前未使用的帳戶的清單和設定，每個帳戶一個資料夾，機密資訊已加密；`steam_backup/` 中是 Steam 設定的備份。轉移套件只包含目前使用帳戶的登入資料 |
+| `version_backups/`, `version_back_*.json` (4.6.3) | 降級: 降級前複製設定和清單 |
 | `screenshots/` (4.0.6) | 已刪除螢幕擷圖的備份（`shots_backup_dir` 可變更資料夾）。工作坊物品的名稱在不使用你帳戶的情況下向 Steam 查詢並快取 |
 | `control_….json` (3.9.8) | 命令列如何找到正在執行的程式（連接埠和一次性金鑰，只有你能讀取，程式結束時刪除） |
 | `savegames/`、`collections_backup/` | 備份 |

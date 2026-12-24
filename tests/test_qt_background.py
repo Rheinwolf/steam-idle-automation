@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device,  # noqa: E402
+from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device, safe_store,  # noqa: E402
                         update_auto, update_tools, updater, window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
@@ -236,7 +236,7 @@ class WindowTest(unittest.TestCase):
         cls.app = QApplication.instance() or QApplication([])
 
     def setUp(self):
-        from steam_idle.qt_ui import background, updates, window as qw
+        from steam_idle.qt_ui import background, updates, version_back, window as qw
         self.bg, self.up = background, updates
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -257,9 +257,13 @@ class WindowTest(unittest.TestCase):
         for target, name, value in (
                 (qw.MainWindow, "_begin", lambda _self: None), (qw, "save_settings", lambda _s: None),
                 (cfg, "WINDOW_FILE", self.dir / "window_python.json"), (cfg, "DATA_DIR", self.dir),
+                (cfg, "CONFIG_FILE", self.dir / "config.json"),
                 (background.Background, "possible", staticmethod(lambda: self.tray)), (qw, "ask", ask),
                 (background, "ask", ask), (updates, "ask", ask), (updates, "in_background", at_once),
-                (updates, "tell", lambda _w, text, **_k: self.said.append(text))):
+                (updates, "tell", lambda _w, text, **_k: self.said.append(text)),
+                (version_back, "in_background", at_once),
+                (version_back, "tell", lambda _w, text, **_k: self.said.append(text)),
+                (updater, "fetch_releases", lambda: [])):
             mock.patch.object(target, name, value).start()
         self.addCleanup(mock.patch.stopall)
         self.tray = True
@@ -605,6 +609,55 @@ class WindowTest(unittest.TestCase):
         self.assertIn("locked", self.said[-1])
         self.assertFalse(u.busy)
         self.assertTrue(self.win.isVisible())
+
+    def test_going_back_to_an_older_version(self):
+        """v4.6.3: warn, copy, load, swap, switch the automatic updates off, hand over, restart."""
+        from steam_idle import version_back
+        from steam_idle.qt_ui import version_back as page
+
+        u, old = self.win.updates, self.info("1.0.0")
+        self.s.update_mode = "auto"
+        view, launched, told = SimpleNamespace(say=mock.Mock()), [], []
+        with mock.patch.object(version_back, "find", return_value=old), \
+                mock.patch.object(update_tools, "swap_file", lambda _i: ("x-Update.zip", "https://x")), \
+                mock.patch.object(page, "Warning10", lambda _w, version, lines: told.append((version, lines)) or mock.Mock(
+                    exec=lambda: answer)), \
+                mock.patch.object(version_back, "carry_out", return_value=Path("old.exe")) as work, \
+                mock.patch.object(self.up.self_update, "launch", launched.append):
+            answer = False
+            u.go_back("1.0.0", view)
+            work.assert_not_called()                # cancelled: nothing happens
+            self.assertFalse(u.busy or u.swapping)
+            answer = True
+            work.side_effect = version_back.BackupFailed("disk full")
+            u.go_back("1.0.0", view)
+            self.assertIn("nothing was changed", self.said[-1])
+            self.assertFalse(u.busy or u.swapping)
+            self.assertEqual(self.s.update_mode, "auto")
+            work.side_effect = None
+            u.go_back("1.0.0", view)
+            self.spin()
+            u.finish()
+        self.assertEqual(launched[0][:2], ["old.exe", "--after-update"])
+        self.assertEqual(told[0][0], "1.0.0")
+        saved = safe_store.read_json(cfg.CONFIG_FILE)
+        self.assertEqual((saved["update_mode"], saved["update_auto_download"], saved["check_updates"]), ("off", False, True))
+        self.assertTrue(version_back.come_back(cfg.DATA_DIR))
+        self.assertEqual(safe_store.read_json(cfg.CONFIG_FILE)["update_mode"], "auto")
+
+    def test_an_old_version_without_a_file_opens_its_page(self):
+        from steam_idle import version_back
+        from steam_idle.qt_ui import version_back as page
+
+        view = SimpleNamespace(say=mock.Mock())
+        with mock.patch.object(version_back, "find", return_value=self.info("1.0.0")), \
+                mock.patch.object(update_tools, "swap_file", lambda _i: None), \
+                mock.patch.object(page, "Warning10", lambda *_a: mock.Mock(exec=lambda: True)), \
+                mock.patch.object(page.webbrowser, "open") as opened:
+            self.win.updates.go_back("1.0.0", view)
+        opened.assert_called_once_with("https://x")
+        self.assertTrue(list((cfg.DATA_DIR / version_back.BACKUPS).iterdir()))
+        self.assertFalse(self.win.updates.busy or self.win.updates.swapping)
 
     def test_check_by_hand_always_answers(self):
         u = self.win.updates

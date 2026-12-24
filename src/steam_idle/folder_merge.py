@@ -51,7 +51,8 @@ CACHE_DB, PICTURES_DB = "steam_cache.db", "store_pictures.db"
 LOGIN = "steam_login_profile"
 TLS = ("remote_tls_cert.pem", "remote_tls_key.pem", "remote_tls.json")
 # what the program noted about itself on this PC; the same notes from another Windows mean nothing
-_HERE = re.compile(r"(?:resume|rgb_restore|phone_push|update_(?:auto|watch|handoff|leftovers)_(?:python|flutter))\.json")
+_HERE = re.compile(r"(?:resume|rgb_restore|phone_push|update_(?:auto|watch|handoff|leftovers)_(?:python|flutter)"
+                   r"|version_back_(?:python|flutter))\.json")
 _PATHS = ("cache_dir", "spic_folder", "spic_place", "savegame_dir", "shots_backup_dir", "log_dir")
 _THIS_PC = ("autostart",)                # registered with this Windows, not with the folder
 _ACCOUNT_FILES = {name: part for part, names in account_switch.PART_FILES.items() for name in names}

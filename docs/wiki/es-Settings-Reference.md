@@ -28,6 +28,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `update_unfinished` | `previous` | Si la última versión aún se está creando: `previous` = Tomar la última versión terminada (recomendado), `wait` = Esperar a la última versión, `early` = Tomarla en cuanto esté el archivo para este PC (4.1.4) |
 | `update_pending_minutes` | 15 | Mientras se crea una versión, volver a mirar cada (minutos) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Idioma del registro de cambios ("" = Igual que el programa) / Registro: mostrar también el otro programa y la app del móvil / Registro: mostrar también las líneas sobre pruebas nuevas (4.1.4) |
+| `update_back_updates` | "stay" | Actualizaciones automáticas tras volver atrás: `stay` = Desactivadas, pero avisar de versiones nuevas / `quiet` = Desactivadas y sin buscar versiones nuevas / `keep` = Dejarlas como están (puede volver a subir enseguida) (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Copiar ajustes y listas antes de volver atrás / Cuántas de estas copias guardar, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Un Setup iniciado por ti puede actualizar el programa mientras funciona: los juegos siguen y el programa se reinicia solo. Desactivado: el Setup pregunta y cierra primero el programa, como antes. Entonces los juegos se detienen. / Esperar al Setup como máximo (minutos), 1–60 (4.1.6) |
 | `autostart` | no | iniciar con el PC (una entrada de inicio de sesión por edición) |
 | `autostart_resume` | sí | tras un reinicio, continuar los modos que estaban en marcha |

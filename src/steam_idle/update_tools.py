@@ -61,15 +61,16 @@ def installs_alone(copy: Optional[self_update.CopyInfo] = None) -> bool:
     return copy.can_swap and (not self_update.needs_elevation(copy) or update_permission.granted(copy))
 
 
-def install(zip_path: Path, info: updater.ReleaseInfo, quietly: bool = False) -> Path:
+def install(zip_path: Path, info: updater.ReleaseInfo, quietly: bool = False, exactly: bool = False) -> Path:
     """Put the new files in place. On failure nothing has changed. May ask Windows for admin rights.
 
     ``quietly``: an automatic update, a question of Windows would come out of nowhere.
+    ``exactly``: this version and no other (v4.6.3). The task of update_permission always takes the newest.
     """
     copy = self_update.detect_copy()
     if not self_update.needs_elevation(copy):
         return self_update.install(zip_path, copy)
-    if update_permission.granted(copy):
+    if not exactly and update_permission.granted(copy):
         try:
             return update_permission.install(copy, info.version)
         except self_update.SelfUpdateError as exc:

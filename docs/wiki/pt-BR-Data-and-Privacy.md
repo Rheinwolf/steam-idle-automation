@@ -37,6 +37,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
 | `steam_idle.log` (+ partes) | arquivo de log |
 | `accounts/` (4.0.2) | listas e configurações das contas que não estão em uso, uma pasta por conta, segredos criptografados; `steam_backup/` guarda os backups das configurações da Steam. O pacote de transferência só contém os dados de login da conta em uso |
+| `version_backups/`, `version_back_*.json` (4.6.3) | Voltar a uma versão anterior: Copiar configurações e listas antes de voltar de versão |
 | `screenshots/` (4.0.6) | backups das capturas excluídas (`shots_backup_dir` muda a pasta). Os nomes dos itens da Oficina são pedidos à Steam sem a sua conta e ficam em cache |
 | `control_….json` (3.9.8) | como a linha de comando encontra o programa em execução (porta e chave de uso único, legível só por você, apagado ao encerrar) |
 | `savegames/`, `collections_backup/` | backups |
