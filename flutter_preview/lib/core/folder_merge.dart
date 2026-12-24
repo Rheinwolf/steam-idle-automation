@@ -9,6 +9,7 @@ import 'cache_dir.dart';
 import 'cache_store.dart';
 import 'folder_defaults.dart';
 import 'folder_move.dart';
+import 'limit_watch.dart' show kLimitRoomKey;
 import 'play_history.dart';
 import 'safe_store.dart';
 import 'secret_box.dart';
@@ -206,10 +207,16 @@ String _named(Object? row) {
   return CacheStore.dumps(row);
 }
 
+/// v4.6.0: settings of an older version say "tell" whether it was chosen or not. Without this the "tell" of an old
+/// folder would win and count as chosen, as our side has already moved on.
+Map<String, Object?> _room(Map<String, Object?> side) =>
+    side.containsKey('limit_watch_action') && side[kLimitRoomKey] != true ? {...side, 'limit_watch_action': 'room'} : side;
+
 /// (settings, secrets nobody can open here). Folders are not decided here, see [connectPlan].
 (Map<String, Object?>, List<String>) mergeConfig(Map<String, Object?> theirs, Map<String, Object?> ours, String prefer,
     {Map<String, Object?> defaults = kSettingsDefaults, bool Function(Object? v)? opens}) {
   bool open(Object? v) => opens == null ? SecretBox.open(v).$2 : opens(v);
+  (theirs, ours) = (_room(theirs), _room(ours));
   final (first, second) = prefer == kPreferNew ? (ours, theirs) : (theirs, ours);
   final out = <String, Object?>{};
   for (final key in {...theirs.keys, ...ours.keys}) {

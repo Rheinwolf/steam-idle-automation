@@ -30,6 +30,13 @@
      "both": {"accounts": {"1": {"since": 100, "log": [100, 300], "runs": {"620:100": 180, "440:250": 280}}}, "names": {"620": "Portal 2", "440": "TF2"}}}
   ],
   "settings": [
+    {"why": "\"tell\" of an old folder was never chosen (v4.6.0)", "prefer": "old", "defaults": {"limit_watch_action": "room", "limit_watch_room_default": true},
+     "theirs": {"limit_watch_action": "tell"}, "ours": {"limit_watch_action": "room", "limit_watch_room_default": true},
+     "both": {"limit_watch_action": "room", "limit_watch_room_default": true}, "lost": []},
+    {"why": "\"tell\" chosen since v4.6.0 stays", "prefer": "old", "defaults": {"limit_watch_action": "room", "limit_watch_room_default": true},
+     "theirs": {"limit_watch_action": "tell", "limit_watch_room_default": true},
+     "ours": {"limit_watch_action": "room", "limit_watch_room_default": true},
+     "both": {"limit_watch_action": "tell", "limit_watch_room_default": true}, "lost": []},
     {"why": "the old folder counts, gaps are filled", "prefer": "old", "defaults": {"hours_per_game": 3.0, "language": "en", "excluded": [730], "playlists": []},
      "theirs": {"hours_per_game": 5.0, "language": "en", "excluded": [730, 1], "playlists": [{"id": "a", "n": 1}]},
      "ours": {"hours_per_game": 9.0, "language": "de", "excluded": [730, 2], "playlists": [{"id": "a", "n": 2}, {"id": "b"}], "new_option": true},
