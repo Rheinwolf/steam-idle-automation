@@ -9,6 +9,11 @@ Steam Idle Automation दो स्वतंत्र प्रोग्रा�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.5] – 2026-12-24
+
+### बदला – नया README
+- **बैज, ऐप आइकन और चित्र:** README में अब सभी 17 भाषाओं में बैज, ऐप आइकन और समझाए गए स्क्रीनशॉट हैं।
+
 ## [2.2.4] – 2026-12-24
 
 ### बेहतर – फ़ोन ऐप: सीधे मुख्य PC पर

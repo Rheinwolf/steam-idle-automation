@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.5] – 2026-12-24
+
+### تغيير – ملف README جديد
+- **شارات وأيقونة التطبيق وصور:** يحتوي README الآن على شارات وأيقونة التطبيق ولقطات شاشة مشروحة بجميع اللغات الـ 17.
+
 ## [2.2.4] – 2026-12-24
 
 ### إضافة – تطبيق الهاتف: مباشرة إلى الجهاز الرئيسي

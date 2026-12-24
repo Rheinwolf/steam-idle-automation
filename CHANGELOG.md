@@ -9,6 +9,11 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.5] – 2026-12-24
+
+### Changed – New README
+- **Badges, app icon and pictures:** The README now has badges, the app icon and explained screenshots in all 17 languages.
+
 ## [2.2.4] – 2026-12-24
 
 ### Added – Phone app: straight to the main PC

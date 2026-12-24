@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.5] – 2026-12-24
+
+### 變更 – 新的 README
+- **徽章、應用程式圖示和圖片：** README 現在以全部 17 種語言提供徽章、應用程式圖示和附說明的截圖。
+
 ## [2.2.4] – 2026-12-24
 
 ### 新增 – 手機應用程式：直接進入主要電腦
