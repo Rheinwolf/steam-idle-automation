@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.7.0] – 2026-12-24
+
+### Alterado – Uma só janela
+- **A janela clássica saiu:** ela era desenhada com Tkinter e engasgava. Quem a usava recebe a nova janela (Qt) após a atualização sem fazer nada; configurações e jogos em execução continuam. Dá para voltar com as versões anteriores na janela de atualização ou com a versão de despedida.
+- **Agora também na janela nova:** um botão para a chave gratuita do IsThereAnyDeal, “32/32 cheio” no topo, um aviso quando uma chave de API tem o tamanho errado, uma mensagem quando salvar falha e mais linhas no log.
+- **Falha rara logo após iniciar:** a memória agora só é limpa na thread que desenha a janela, nunca no meio do desenho. Essa era a causa mais provável.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

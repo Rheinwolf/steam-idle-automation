@@ -89,7 +89,7 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **La taille est connue avant de commencer :** le programme charge quelques vraies images et indique la place et le temps nécessaires pour le reste. Mesuré en décembre 2026 pour toute la boutique : environ 12 Go en taille normale, 3 Go en petit, 25 Go en grand, plusieurs heures en arrière-plan.
 - **À vous de choisir :** toute la boutique, seulement votre bibliothèque ou seulement votre liste de souhaits ; jeux, DLC, démos et plus ; taille des images, dossier, limite en Go, vitesse et horaires (`spic_*`). Pause pendant que vous jouez vous-même.
 - **Arrêter et reprendre :** mettez en pause à tout moment, après un redémarrage le chargement reprend où il s'était arrêté. Les deux programmes partagent le fichier et ne chargent jamais deux fois la même image. Une question est toujours posée avant de supprimer.
-- **Plus de mémoire pour les images :** 256 Mo au lieu de 64, jusqu'à 8 Go (`qt_pic_memory_mb`). La fenêtre Python classique n'affiche pas d'images, mais peut les charger pour les autres.
+- **Plus de mémoire pour les images :** 256 Mo au lieu de 64, jusqu'à 8 Go (`qt_pic_memory_mb`).
 
 ## 🗃️ Bilan de l’année (4.4.1)
 - **Le dossier du personnel de votre PC :** le bouton *Bilan de l’année* de la page des statistiques ouvre un dossier de cinq pages : Pointage, Horaires, Missions, Mérites, Certificat. Chaque page peut être enregistrée comme image.

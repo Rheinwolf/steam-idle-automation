@@ -15,11 +15,11 @@ Herkesin Steam Idle Automation'ı kullanabilmesini istiyoruz.
 - **Telefon uygulaması:** Android ve iPhone'un sistem yazı boyutunu izler.
 
 ## Desteklenen ortamlar
-- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Windows 10/11, macOS 14+ (Apple Silicon), Linux (x86_64, arm64).
 - Telefon uygulaması için Android 7+ ve iPhone (iOS 15+).
 
 ## Bilinen sınırlamalar
-- Python/Tkinter programında yalnızca bir koyu tasarım ve ekran okuyucular (NVDA, JAWS, Ekran Okuyucusu, VoiceOver) için yalnızca temel destek vardır, çünkü Tkinter az erişilebilirlik bilgisi sağlar.
+- Python programında birkaç açık ve koyu tasarım ile ayarlanabilir metin boyutu vardır. Ekran okuyucularla (NVDA, JAWS, Ekran Okuyucusu, VoiceOver) ne kadar iyi çalıştığı henüz sistemli olarak test edilmedi.
 - Büyük tablolar ekran okuyucuyla zordur; Flutter programı burada daha iyidir.
 - Bazı durum renkleri (yeşil/kırmızı) renk körleri için anlaşılır olmak üzere yanındaki metne ihtiyaç duyar.
 

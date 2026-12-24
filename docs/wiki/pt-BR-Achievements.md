@@ -30,7 +30,7 @@ Para o modo Conquistas: a ordem e as pausas seguem uma jogatina real em vez de u
 ## 100 % mais rápidos, busca de guias e conquistas ao longo do tempo (4.0.8)
 
 - **Qual jogo está quase pronto?** *100 % mais rápidos …* na visão geral e nas estatísticas ordena seus jogos inacabados pelo que ainda falta, com base nas taxas mundiais de desbloqueio das conquistas que você não tem. O esforço é uma pontuação para comparar jogos, não um número de horas.
-- **Um guia para cada conquista:** *Procurar um guia* abre uma busca por essa conquista exata no Steam, Google, DuckDuckGo, Bing, YouTube ou em um endereço próprio. A janela Python clássica também tem esse botão; a lista e o gráfico existem só na janela nova e no Flutter.
+- **Um guia para cada conquista:** *Procurar um guia* abre uma busca por essa conquista exata no Steam, Google, DuckDuckGo, Bing, YouTube ou em um endereço próprio.
 - **Conquistas ao longo do tempo:** um gráfico de barras nas estatísticas mostra seus desbloqueios por dia, semana, mês ou ano, com o melhor dia e os dias seguidos. Com uma chave de API as datas vêm do Steam; sem ela, dos arquivos do cliente Steam neste PC. Todas as opções estão nas configurações (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listas

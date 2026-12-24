@@ -110,10 +110,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 
 [CustomMessages]
-english.CompPython=Steam Idle Automation (Python/Tkinter) – classic program
-german.CompPython=Steam Idle Automation (Python/Tkinter) – klassisches Programm
-english.CompFlutter=Steam Idle Automation (Flutter/Dart) – modern program
-german.CompFlutter=Steam Idle Automation (Flutter/Dart) – modernes Programm
+english.CompPython=Steam Idle Automation (Python) – the main program
+german.CompPython=Steam Idle Automation (Python) – das Hauptprogramm
+english.CompFlutter=Steam Idle Automation (Flutter) – last version for the PC
+german.CompFlutter=Steam Idle Automation (Flutter) – letzte Version für den PC
 english.TypeBoth=Both programs
 german.TypeBoth=Beide Programme
 english.TypeCustom=Choose programs

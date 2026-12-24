@@ -89,7 +89,7 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **Conoces el tamaño antes de empezar:** el programa carga unas cuantas imágenes reales y dice cuánto espacio y tiempo necesita el resto. Medido en diciembre de 2026 para toda la tienda: unos 12 GB en tamaño normal, 3 GB en pequeño, 25 GB en grande, varias horas en segundo plano.
 - **Tú eliges:** toda la tienda, solo tu biblioteca o solo tu lista de deseados; juegos, DLC, demos y más; tamaño de imagen, carpeta, límite en GB, velocidad y horario (`spic_*`). Hace una pausa mientras juegas tú.
 - **Parar y seguir:** pausa cuando quieras, tras un reinicio continúa donde se quedó. Los dos programas comparten el archivo y nunca cargan dos veces la misma imagen. Antes de borrar siempre se pregunta.
-- **Más memoria para imágenes:** 256 MB en lugar de 64, hasta 8 GB (`qt_pic_memory_mb`). La ventana clásica de Python no muestra imágenes, pero puede cargarlas para las demás.
+- **Más memoria para imágenes:** 256 MB en lugar de 64, hasta 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Resumen del año (4.4.1)
 - **El expediente laboral de tu PC:** el botón *Resumen del año* de la página de estadísticas abre un expediente con cinco hojas: Fichajes, Turnos, Tareas, Méritos, Informe. Cada hoja se puede guardar como imagen.

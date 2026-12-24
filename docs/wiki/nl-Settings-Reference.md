@@ -52,7 +52,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stop_quit_wait_seconds` | 15 | Seconden om spellen netjes af te sluiten |
 | `stop_quit_resume` | aan | De volgende automatische start gaat verder met wat actief was |
 | `stop_quit_server` | aan | Ook een servermodus op de achtergrond afsluiten |
-| `ui_window` | `qt` | Python (4.0.1): welk venster opent, `qt` (nieuw, aanbevolen) of `classic` |
+| `ui_window` | `qt` | Python (4.0.1 tot 4.6.9): welk venster opende. Zonder effect sinds 4.7.0, er is alleen het Qt-venster |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, eigen kleuren en het rondlopende licht (plaats, stijl, kleuren, snelheid, breedte …) |
 | `rgb_sync` (4.5.2) | uit | Python: Pc-verlichting met de app synchroniseren. Experimenteel: nog niet getest met echte RGB-apparaten. Of het bij jou werkt of niet, laat het ons weten in een GitHub-issue. |
 | `rgb_source` | `auto` | Verbinding: `auto` = Automatisch: OpenRGB, anders Windows, `openrgb` = Alleen OpenRGB, `windows` = Alleen dynamische verlichting van Windows |

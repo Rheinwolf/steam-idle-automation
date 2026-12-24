@@ -676,7 +676,6 @@ const Map<String, Object?> kSettingsDefaults = {
   'tripwire_recovered': true,
   'tripwire_repeat_hours': 24,
   'tripwire_stall': true,
-  'ui_window': 'qt',
   'unlock_achievements': false,
   'update_auto_download': true,
   'update_back_backup': true,

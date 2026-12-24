@@ -9,6 +9,11 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.0] – 2026-12-24
+
+### Adicionado – Versões de despedida
+- **Uma página própria para as últimas versões:** A última janela clássica (v4.6.9) e o último programa Flutter para PC (v4.7.0) são publicados mais uma vez separadamente, claramente marcados como última versão. Nenhum programa os oferece como atualização.
+
 ## [4.6.8] – 2026-12-24
 
 ### Adicionado – App do celular: ping e novidades

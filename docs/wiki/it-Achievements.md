@@ -30,7 +30,7 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 ## 100 % più rapidi, ricerca di guide e achievement nel tempo (4.0.8)
 
 - **Quale gioco è quasi finito?** *100 % più rapidi …* nella panoramica e nelle statistiche ordina i tuoi giochi incompleti in base a quanto manca, secondo le percentuali di sblocco mondiali degli achievement che ti mancano. Lo sforzo è un punteggio per confrontare i giochi, non un numero di ore.
-- **Una guida per ogni achievement:** *Cerca una guida* apre una ricerca proprio di questo achievement su Steam, Google, DuckDuckGo, Bing, YouTube o a un tuo indirizzo. Anche la finestra Python classica ha questo pulsante; elenco e grafico ci sono solo nella nuova finestra e in Flutter.
+- **Una guida per ogni achievement:** *Cerca una guida* apre una ricerca proprio di questo achievement su Steam, Google, DuckDuckGo, Bing, YouTube o a un tuo indirizzo.
 - **Achievement nel tempo:** un grafico a barre nelle statistiche mostra i tuoi sblocchi per giorno, settimana, mese o anno, con il giorno migliore e i giorni di fila. Con una chiave API le date arrivano da Steam, senza chiave dai file del client Steam su questo PC. Tutte le opzioni sono nelle impostazioni (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Liste

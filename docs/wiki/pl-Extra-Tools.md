@@ -89,7 +89,7 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Znasz rozmiar przed startem:** program wczytuje kilka prawdziwych obrazków i mówi, ile miejsca i czasu potrzebuje reszta. Zmierzone w grudniu 2026 dla całego sklepu: około 12 GB w normalnym rozmiarze, 3 GB w małym, 25 GB w dużym, kilka godzin w tle.
 - **Ty wybierasz:** cały sklep, tylko twoja biblioteka albo tylko lista życzeń; gry, DLC, dema i więcej; rozmiar obrazków, folder, limit w GB, prędkość i godziny (`spic_*`). Gdy sam grasz, robi przerwę.
 - **Zatrzymaj i kontynuuj:** wstrzymaj w każdej chwili, po ponownym uruchomieniu wczytywanie rusza tam, gdzie się skończyło. Oba programy dzielą plik i nigdy nie wczytują tego samego obrazka dwa razy. Przed usunięciem zawsze jest pytanie.
-- **Więcej pamięci na obrazki:** 256 MB zamiast 64, do 8 GB (`qt_pic_memory_mb`). Klasyczne okno Pythona samo nie pokazuje obrazków, ale może je wczytać dla pozostałych.
+- **Więcej pamięci na obrazki:** 256 MB zamiast 64, do 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Podsumowanie roku (4.4.1)
 - **Akta osobowe Twojego komputera:** przycisk *Podsumowanie roku* na stronie statystyk otwiera teczkę z pięcioma kartami: Karta pracy, Zmiany, Zadania, Pochwały, Opinia. Każdą kartę można zapisać jako obrazek.

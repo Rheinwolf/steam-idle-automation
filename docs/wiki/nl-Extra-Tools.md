@@ -89,7 +89,7 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Je kent de grootte voordat je begint:** het programma laadt een paar echte afbeeldingen en zegt hoeveel ruimte en tijd de rest nodig heeft. Gemeten in december 2026 voor de hele winkel: ongeveer 12 GB in normale grootte, 3 GB klein, 25 GB groot, enkele uren op de achtergrond.
 - **Jij kiest:** de hele winkel, alleen je bibliotheek of alleen je verlanglijst; games, DLC's, demo's en meer; grootte, map, limiet in GB, snelheid en tijdstip (`spic_*`). Het pauzeert terwijl je zelf speelt.
 - **Stoppen en verdergaan:** pauzeer wanneer je wilt, na een herstart gaat het verder waar het gebleven was. Beide programma's delen het bestand en laden nooit twee keer dezelfde afbeelding. Voor het verwijderen wordt altijd gevraagd.
-- **Meer geheugen voor afbeeldingen:** 256 MB in plaats van 64, tot 8 GB (`qt_pic_memory_mb`). Het klassieke Python-venster toont zelf geen afbeeldingen, maar kan ze voor de andere laden.
+- **Meer geheugen voor afbeeldingen:** 256 MB in plaats van 64, tot 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Jaaroverzicht (4.4.1)
 - **Het personeelsdossier van je pc:** de knop *Jaaroverzicht* op de statistiekpagina opent een dossier met vijf bladen: Prikkaart, Diensten, Taken, Eervol, Getuigschrift. Elk blad kan als afbeelding worden opgeslagen.

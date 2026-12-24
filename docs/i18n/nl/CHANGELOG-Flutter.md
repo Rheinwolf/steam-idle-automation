@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.7.0] – 2026-12-24
+
+### Gewijzigd – Laatste versie voor de pc
+- **Het Flutter-programma voor de pc stopt met deze versie:** het blijft werken, maar biedt geen versies meer aan waar het niet in zit. De telefoon-apps gaan door.
+- **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
+
 ## [4.6.8] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -9,6 +9,11 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.0] – 2026-12-24
+
+### 新增 – 告別版本
+- **最後版本的專屬頁面:** 最後的經典視窗（v4.6.9）和最後的電腦版 Flutter 程式（v4.7.0）會各自作為單獨的版本再發布一次，並明確標為最後版本。任何程式都不會把它們當作更新提供。
+
 ## [4.6.8] – 2026-12-24
 
 ### 新增 – 手機應用程式：Ping 與更新內容

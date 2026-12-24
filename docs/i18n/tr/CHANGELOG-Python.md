@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.0] – 2026-12-24
+
+### Değiştirildi – Artık tek pencere
+- **Klasik pencere kaldırıldı:** Tkinter ile çiziliyordu ve takılıyordu. Onu kullananlar güncellemeden sonra hiçbir şey yapmadan yeni pencereyi (Qt) alır; ayarlar ve çalışan oyunlar kalır. Güncelleme penceresindeki eski sürümlerle veya veda sürümüyle geri dönülebilir.
+- **Artık yeni pencerede de var:** ücretsiz IsThereAnyDeal anahtarı için bir düğme, üstte “32/32 dolu”, uzunluğu yanlış API anahtarında bir uyarı, kaydetme başarısız olursa bir mesaj ve günlükte daha fazla satır.
+- **Başlangıçtan hemen sonra nadir çökme:** bellek artık yalnızca pencereyi çizen iş parçacığında temizlenir, asla çizimin ortasında değil. En olası neden buydu.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

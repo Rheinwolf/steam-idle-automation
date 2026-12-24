@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.7.0] – 2026-12-24
+
+### Modifié – Une seule fenêtre
+- **La fenêtre classique disparaît :** elle était dessinée avec Tkinter et saccadait. Ceux qui l’utilisaient obtiennent la nouvelle fenêtre (Qt) après la mise à jour, sans rien faire ; les réglages et les jeux en cours restent. Le retour est possible avec les anciennes versions dans la fenêtre de mise à jour ou avec la version d’adieu.
+- **Désormais aussi dans la nouvelle fenêtre :** un bouton pour la clé gratuite IsThereAnyDeal, « 32/32 plein » en haut, un avertissement si une clé API n’a pas la bonne longueur, un message si l’enregistrement échoue et plus de lignes dans le journal.
+- **Plantage rare juste après le démarrage :** la mémoire n’est plus nettoyée que dans le fil qui dessine la fenêtre, jamais au milieu du dessin. C’était la cause la plus probable.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

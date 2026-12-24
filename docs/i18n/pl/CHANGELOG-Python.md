@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.7.0] – 2026-12-24
+
+### Zmieniono – Tylko jedno okno
+- **Klasycznego okna już nie ma:** było rysowane w Tkinterze i zacinało się. Kto go używał, po aktualizacji bez żadnych działań dostaje nowe okno (Qt); ustawienia i działające gry zostają. Wrócić można przez starsze wersje w oknie aktualizacji albo dzięki pożegnalnemu wydaniu.
+- **Teraz także w nowym oknie:** przycisk do darmowego klucza IsThereAnyDeal, „32/32 pełne” u góry, wskazówka przy kluczu API o złej długości, komunikat, gdy zapis się nie uda, i więcej wierszy w dzienniku.
+- **Rzadka awaria zaraz po starcie:** pamięć jest teraz sprzątana tylko w wątku, który rysuje okno, nigdy w trakcie rysowania. To była najbardziej prawdopodobna przyczyna.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

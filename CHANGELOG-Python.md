@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.7.0] – 2026-12-24
+
+### Changed – One window only
+- **The classic window is gone:** It was drawn with Tkinter, which stuttered. Whoever used it gets the new window (Qt) after the update without doing anything; settings and running games stay. You can go back with the older versions in the update window, or with the goodbye release.
+- **Now in the new window too:** A button for the free IsThereAnyDeal key, “32/32 full” at the top, a hint when an API key has the wrong length, a message when saving fails, and more lines in the log.
+- **Rare crash right after the start:** Memory is now tidied up only in the thread that draws the window, never in the middle of drawing. That was the most likely cause.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.8] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

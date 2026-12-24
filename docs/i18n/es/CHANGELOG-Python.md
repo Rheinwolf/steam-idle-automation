@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.7.0] – 2026-12-24
+
+### Cambiado – Una sola ventana
+- **La ventana clásica desaparece:** se dibujaba con Tkinter y daba tirones. Quien la usaba obtiene la nueva ventana (Qt) tras la actualización sin hacer nada; los ajustes y los juegos en marcha se conservan. Se puede volver con las versiones anteriores en la ventana de actualización o con la versión de despedida.
+- **Ahora también en la ventana nueva:** un botón para la clave gratuita de IsThereAnyDeal, «32/32 lleno» arriba, un aviso si una clave API tiene una longitud incorrecta, un mensaje si falla el guardado y más líneas en el registro.
+- **Fallo raro justo tras el inicio:** la memoria solo se limpia ya en el hilo que dibuja la ventana, nunca en mitad del dibujo. Era la causa más probable.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
