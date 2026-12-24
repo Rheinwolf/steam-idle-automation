@@ -1,7 +1,7 @@
 [Setup]
 ; (Section header first: this file is included right after a [Code] section,
 ; where comment lines would otherwise be read as Pascal code.)
-; Shared by installer.iss and installer_flutter.iss (#include, at the end).
+; Part of installer.iss (#include, at the end).
 ;
 ; The look of the Setup wizard.
 ; - Normal build: the classic Windows look (WizardStyle=modern).

@@ -1,4 +1,4 @@
-"""Everything there is on the Steam market in ``steam_cache.db`` (v4.7.8), about 460,000 things of 250 games.
+"""Everything there is on the Steam market in ``steam_cache.db`` (v4.7.6), about 460,000 things of 250 games.
 
 Asked for without any login, one page of 100 things after the other, sorted by name: whatever Steam thinks
 of so many questions, it has no account to hold it against. The place is written down after every page, so

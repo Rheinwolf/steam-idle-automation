@@ -13,7 +13,7 @@ that into a search engine, like a small SteamDB on the own PC:
   raise the game count …).
 * :class:`TagNames` – tag and category names (Steam's own words, cached once a week).
 
-Nothing here talks to Tk; the Flutter app has the same rules in ``lib/core/store_search.dart``.
+Nothing here talks to Tk.
 """
 
 from __future__ import annotations

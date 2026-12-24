@@ -1,4 +1,4 @@
-"""Everything on the Steam market (v4.7.8): the walk, what it keeps, searching, and its place in the program. No network."""
+"""Everything on the Steam market (v4.7.6): the walk, what it keeps, searching, and its place in the program. No network."""
 import json
 import tempfile
 import time

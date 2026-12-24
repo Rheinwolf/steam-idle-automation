@@ -1,9 +1,8 @@
 """Statistics dashboard: library numbers, achievements and account value.
 
-Pure functions (no Tk, no network) so both the GUI and the tests can use them.
-Prices come from ``price_target`` (``prices_cache.json`` + ``own_prices.json``),
-the same files the price-per-hour target uses; the Flutter app has the same
-rules in ``lib/core/stats_dashboard.dart``.
+Pure functions (no Tk, no network) so both the GUI and the tests can use them. Prices come from
+``price_target`` (``prices_cache.json`` + ``own_prices.json``), the same files the price-per-hour
+target uses.
 
 Account value: the sum of one price per game. Free licenses and games without
 a price do not count. Three values are shown side by side, like SteamDB's

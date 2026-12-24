@@ -1,19 +1,15 @@
 # 设置参考
 
-所有设置都保存在数据文件夹中的 `config.json` 里，由两个程序共享。`code` 中的名称就是文件中的键。
+所有设置都保存在数据文件夹中的 `config.json` 里。`code` 中的名称就是文件中的键。
 
-在宽屏上，设置页面最多把分组排成三列：Python/Tkinter 约从 2100 px 窗口宽度起（1300 px 起两列），Flutter/Dart 约从 1900 px 页面宽度起（1150 px 起两列）。更窄的窗口保持一列。
+在宽屏上，设置页面最多把分组排成三列：Python 约从 2100 px 窗口宽度起（1300 px 起两列）。更窄的窗口保持一列。
 
 ## 常规
 | 键 | 默认值 | 含义 |
 |---|---|---|
 | `api_key` | 空 | Steam Web API 密钥（可选，32 个字符） |
 | `steam_id` | 自动 | 你的 17 位 SteamID64 |
-| `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；Flutter 从 3.8.6 起也支持全部 17 种并立即切换；重新启动后生效 (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6)：尚未翻译的文本以 `en`（推荐）或 `de`（德语原文）显示 |
-| `text_direction` | `auto` | Flutter (3.8.6)：`auto` = 阿拉伯语从右到左（推荐），`ltr` = 始终从左到右，`rtl` = 始终从右到左 |
-| `number_format` | `auto` | Flutter (3.8.6)：`auto` = 跟随语言（推荐），`comma` = 1.234,5，`point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6)：Steam 商店数据（类型、名称）使用应用语言（`auto`，推荐）或始终 `english`；印地语始终为英语 |
+| `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；重新启动后生效 (3.8.3) |
 | `steam_path` | 自动 | Steam 文件夹 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | `update_mode` = `off`: 仍然检查新版本，但只通知我 |
@@ -322,11 +318,11 @@
 | `inventory_load_pause` | 3.0 | 两个库存之间的间隔（秒） (4.3.6) |
 | `inventory_double` | market | 双击 (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
-| `inventory_old_prices` | on | 在有新价格之前继续显示旧价格（灰色） (4.7.8) |
-| `inventory_worth` | on | 每天记录一次库存的价值 (4.7.8) |
-| `inventory_history_auto` | off | 与价格一起加载走势（每件物品多问一次） (4.7.8) |
-| `inventory_history_hours` | 168 | 多少小时后重新询问走势 (4.7.8) |
-| `inventory_history_days` | 0 | 每件物品保留的走势天数（0 = 全部） (4.7.8) |
+| `inventory_old_prices` | on | 在有新价格之前继续显示旧价格（灰色） (4.7.6) |
+| `inventory_worth` | on | 每天记录一次库存的价值 (4.7.6) |
+| `inventory_history_auto` | off | 与价格一起加载走势（每件物品多问一次） (4.7.6) |
+| `inventory_history_hours` | 168 | 多少小时后重新询问走势 (4.7.6) |
+| `inventory_history_days` | 0 | 每件物品保留的走势天数（0 = 全部） (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@
 | `pkgs_recent` | 100000 | 短轮次中最新的礼包编号数量 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 两次询问的间隔（毫秒） (4.6.2) |
 | `pkgs_single` | off | 在礼包搜索中也显示只含一款游戏的礼包 (4.6.2) |
-| `mkt_on` | off | 在缓存中保存整个 Steam 市场 (4.7.8) |
-| `mkt_scope` | all | 加载什么 (4.7.8) |
-| `mkt_auto` | on | 自动重新加载全部 (4.7.8) |
-| `mkt_days` | 30 | 多少天后重新加载 (4.7.8) |
-| `mkt_pause` | 5 | 两次询问之间的间隔（秒） (4.7.8) |
-| `mkt_rest_minutes` | 5 | “请求过多”后的休息（分钟，每次加倍） (4.7.8) |
-| `mkt_only` | "" | 仅这些游戏（AppID） (4.7.8) |
-| `mkt_skip` | "" | 跳过这些游戏（AppID） (4.7.8) |
-| `mkt_points` | 60 | 每件物品保留的以前价格数 (4.7.8) |
-| `mkt_results` | 1000 | 搜索最多显示的结果数 (4.7.8) |
-| `mkt_convert` | on | 把价格换算成我的货币 (4.7.8) |
+| `mkt_on` | off | 在缓存中保存整个 Steam 市场 (4.7.6) |
+| `mkt_scope` | all | 加载什么 (4.7.6) |
+| `mkt_auto` | on | 自动重新加载全部 (4.7.6) |
+| `mkt_days` | 30 | 多少天后重新加载 (4.7.6) |
+| `mkt_pause` | 5 | 两次询问之间的间隔（秒） (4.7.6) |
+| `mkt_rest_minutes` | 5 | “请求过多”后的休息（分钟，每次加倍） (4.7.6) |
+| `mkt_only` | "" | 仅这些游戏（AppID） (4.7.6) |
+| `mkt_skip` | "" | 跳过这些游戏（AppID） (4.7.6) |
+| `mkt_points` | 60 | 每件物品保留的以前价格数 (4.7.6) |
+| `mkt_results` | 1000 | 搜索最多显示的结果数 (4.7.6) |
+| `mkt_convert` | on | 把价格换算成我的货币 (4.7.6) |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控

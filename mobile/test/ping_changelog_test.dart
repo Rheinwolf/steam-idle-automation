@@ -1,5 +1,5 @@
 // v4.6.8: the ping button and the change log. The rules for reading the change log are checked in
-// flutter_preview/test/changelog_test.dart; the same cases run in mobile/ios-native/SIARemoteTests/CoreTests.swift.
+// shared_test.dart; the same cases run in mobile/ios-native/SIARemoteTests/CoreTests.swift.
 import 'dart:convert';
 import 'dart:io';
 

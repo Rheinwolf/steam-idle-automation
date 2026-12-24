@@ -1,7 +1,6 @@
 """Texts of "Pictures of the whole Steam store" (v4.1.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``. The Flutter app uses the same wording
-(``flutter_preview/lib/core/store_picture_texts.dart``, generated from it, German text = key of the l10n tables).
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 
@@ -457,14 +456,14 @@ _ROWS = {
         "Зупинено: досягнуто вашої межі в ГБ.", "Durdu: GB sınırınıza ulaşıldı.", "停止：設定した上限（GB）に達しました。", "已停止：已达到你设定的 GB 上限。",
         "已停止：已達到你設定的 GB 上限。", "중지됨: 정한 GB 한도에 도달했습니다.", "توقف: تم بلوغ حدك بالغيغابايت.", "रुका: आपकी GB सीमा पूरी हो गई।"),
     "spic_st_other": (
-        "The other app (Python or Flutter) is loading them right now.", "Die andere App (Python oder Flutter) lädt sie gerade.",
-        "L'autre application (Python ou Flutter) les charge en ce moment.", "La otra aplicación (Python o Flutter) las está cargando ahora.",
-        "L'altra app (Python o Flutter) le sta caricando ora.", "O outro app (Python ou Flutter) está carregando agora.",
-        "De andere app (Python of Flutter) laadt ze nu.", "Właśnie pobiera je druga aplikacja (Python lub Flutter).",
-        "Сейчас их загружает другое приложение (Python или Flutter).", "Зараз їх завантажує інший застосунок (Python або Flutter).",
-        "Şu anda diğer uygulama (Python veya Flutter) yüklüyor.", "もう一方のアプリ（PythonまたはFlutter）が読み込み中です。", "另一个应用（Python 或 Flutter）正在加载。",
-        "另一個應用程式（Python 或 Flutter）正在載入。", "다른 앱(Python 또는 Flutter)이 지금 받고 있습니다.", "يقوم التطبيق الآخر (Python أو Flutter) بتحميلها الآن.",
-        "दूसरा ऐप (Python या Flutter) अभी इन्हें ला रहा है।"),
+        "The other app (Flutter) is loading them right now.", "Die andere App (Flutter) lädt sie gerade.",
+        "L'autre application (Flutter) les charge en ce moment.", "La otra aplicación (Flutter) las está cargando ahora.",
+        "L'altra app (Flutter) le sta caricando ora.", "O outro app (Flutter) está carregando agora.",
+        "De andere app (Flutter) laadt ze nu.", "Właśnie pobiera je druga aplikacja (Flutter).",
+        "Сейчас их загружает другое приложение (Flutter).", "Зараз їх завантажує інший застосунок (Flutter).",
+        "Şu anda diğer uygulama (Flutter) yüklüyor.", "もう一方のアプリ（Flutter）が読み込み中です。", "另一个应用（Flutter）正在加载。",
+        "另一個應用程式（Flutter）正在載入。", "다른 앱(Flutter)이 지금 받고 있습니다.", "يقوم التطبيق الآخر (Flutter) بتحميلها الآن.",
+        "दूसरा ऐप (Flutter) अभी इन्हें ला रहा है।"),
     "spic_st_moving": (
         "The pictures are moving to the new folder …", "Die Bilder ziehen in den neuen Ordner um …", "Les images déménagent vers le nouveau dossier …",
         "Las imágenes se están mudando a la nueva carpeta …", "Le immagini si spostano nella nuova cartella …", "As imagens estão se mudando para a nova pasta …",

@@ -1,19 +1,15 @@
 # Einstellungen – Nachschlagewerk
 
-Alle Einstellungen liegen in `config.json` im Datenordner und gelten für beide Programme. Der Name in `code` ist der Schlüssel in der Datei.
+Alle Einstellungen liegen in `config.json` im Datenordner. Der Name in `code` ist der Schlüssel in der Datei.
 
-Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu drei Spalten: Python/Tkinter ab etwa 2100 px Fensterbreite (zwei ab 1300 px), Flutter/Dart ab etwa 1900 px Seitenbreite (zwei ab 1150 px). Schmalere Fenster behalten eine Spalte.
+Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu drei Spalten: Python ab etwa 2100 px Fensterbreite (zwei ab 1300 px). Schmalere Fenster behalten eine Spalte.
 
 ## Allgemein
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `api_key` | leer | Steam-Web-API-Key (optional, 32 Zeichen) |
 | `steam_id` | auto | deine 17-stellige SteamID64 |
-| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter kennt seit 3.8.6 ebenfalls alle 17 und wechselt sofort; gilt nach einem Neustart (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): noch nicht übersetzte Texte erscheinen auf `en` (empfohlen) oder `de` (deutscher Originaltext) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = Arabisch von rechts nach links (empfohlen), `ltr` = immer links nach rechts, `rtl` = immer rechts nach links |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = wie die Sprache (empfohlen), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): Steam-Store-Daten (Genres, Namen) in der App-Sprache (`auto`, empfohlen) oder immer `english`; Hindi bekommt immer Englisch |
+| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; gilt nach einem Neustart (3.8.3) |
 | `steam_path` | auto | Steam-Ordner |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigene `steamclient64.dll` (empfohlen); `game` = Debug: `steam_api64.dll` eines Spiels, sonst Steams eigene. Das alte `auto` wird zu `steamclient` |
 | `check_updates` | an | `update_mode` = `off`: Trotzdem nach neuen Versionen suchen und nur Bescheid sagen |
@@ -322,11 +318,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `inventory_load_pause` | 3.0 | Pause zwischen zwei Inventaren (Sekunden) (4.3.6) |
 | `inventory_double` | market | Doppelklick (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Spalten (4.3.6) |
-| `inventory_old_prices` | on | Alte Preise (grau) weiter zeigen, bis es neue gibt (4.7.8) |
-| `inventory_worth` | on | Einmal am Tag aufschreiben, was das Inventar wert ist (4.7.8) |
-| `inventory_history_auto` | off | Preisverlauf zusammen mit den Preisen laden (eine Frage mehr je Gegenstand) (4.7.8) |
-| `inventory_history_hours` | 168 | Preisverlauf neu fragen nach (Stunden) (4.7.8) |
-| `inventory_history_days` | 0 | Tage Verlauf je Gegenstand behalten (0 = alles) (4.7.8) |
+| `inventory_old_prices` | on | Alte Preise (grau) weiter zeigen, bis es neue gibt (4.7.6) |
+| `inventory_worth` | on | Einmal am Tag aufschreiben, was das Inventar wert ist (4.7.6) |
+| `inventory_history_auto` | off | Preisverlauf zusammen mit den Preisen laden (eine Frage mehr je Gegenstand) (4.7.6) |
+| `inventory_history_hours` | 168 | Preisverlauf neu fragen nach (Stunden) (4.7.6) |
+| `inventory_history_days` | 0 | Tage Verlauf je Gegenstand behalten (0 = alles) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pkgs_recent` | 100000 | Neueste Paketnummern im kurzen Durchlauf (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pause zwischen zwei Fragen (ms) (4.6.2) |
 | `pkgs_single` | off | Auch Pakete mit nur einem Spiel in der Paketsuche zeigen (4.6.2) |
-| `mkt_on` | off | Den ganzen Steam-Markt im Cache halten (4.7.8) |
-| `mkt_scope` | all | Was geladen wird (4.7.8) |
-| `mkt_auto` | on | Von selbst alles neu laden (4.7.8) |
-| `mkt_days` | 30 | Neu laden nach (Tagen) (4.7.8) |
-| `mkt_pause` | 5 | Pause zwischen zwei Fragen (Sekunden) (4.7.8) |
-| `mkt_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.7.8) |
-| `mkt_only` | "" | Nur diese Spiele (AppIDs) (4.7.8) |
-| `mkt_skip` | "" | Diese Spiele auslassen (AppIDs) (4.7.8) |
-| `mkt_points` | 60 | Frühere Preise je Gegenstand behalten (4.7.8) |
-| `mkt_results` | 1000 | Höchstens so viele Treffer zeigen (4.7.8) |
-| `mkt_convert` | on | Preise in meine Währung umrechnen (4.7.8) |
+| `mkt_on` | off | Den ganzen Steam-Markt im Cache halten (4.7.6) |
+| `mkt_scope` | all | Was geladen wird (4.7.6) |
+| `mkt_auto` | on | Von selbst alles neu laden (4.7.6) |
+| `mkt_days` | 30 | Neu laden nach (Tagen) (4.7.6) |
+| `mkt_pause` | 5 | Pause zwischen zwei Fragen (Sekunden) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.7.6) |
+| `mkt_only` | "" | Nur diese Spiele (AppIDs) (4.7.6) |
+| `mkt_skip` | "" | Diese Spiele auslassen (AppIDs) (4.7.6) |
+| `mkt_points` | 60 | Frühere Preise je Gegenstand behalten (4.7.6) |
+| `mkt_results` | 1000 | Höchstens so viele Treffer zeigen (4.7.6) |
+| `mkt_convert` | on | Preise in meine Währung umrechnen (4.7.6) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

@@ -1,7 +1,6 @@
 """Texts of the package catalog among the cache options (v4.6.2), all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
-``packaging/packages_l10n.py`` writes them into the Flutter app.
 """
 from __future__ import annotations
 

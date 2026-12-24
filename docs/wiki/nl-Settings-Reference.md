@@ -1,19 +1,15 @@
 # Instellingen-overzicht
 
-Alle instellingen staan in `config.json` in de gegevensmap en gelden voor beide programma's. De naam in `code` is de sleutel in het bestand.
+Alle instellingen staan in `config.json` in de gegevensmap. De naam in `code` is de sleutel in het bestand.
 
-Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie kolommen: Python/Tkinter vanaf ongeveer 2100 px vensterbreedte (twee vanaf 1300 px), Flutter/Dart vanaf ongeveer 1900 px paginabreedte (twee vanaf 1150 px). Smallere vensters houden één kolom.
+Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie kolommen: Python vanaf ongeveer 2100 px vensterbreedte (twee vanaf 1300 px). Smallere vensters houden één kolom.
 
 ## Algemeen
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
 | `api_key` | leeg | Steam Web API-key (optioneel, 32 tekens) |
 | `steam_id` | auto | je 17-cijferige SteamID64 |
-| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter kent sinds 3.8.6 ook alle 17 en wisselt meteen; geldt na een herstart (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): nog niet vertaalde teksten verschijnen in `en` (aanbevolen) of `de` (Duitse originele tekst) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = Arabisch van rechts naar links (aanbevolen), `ltr` = altijd van links naar rechts, `rtl` = altijd van rechts naar links |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = zoals de taal (aanbevolen), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): Steam Store-gegevens (genres, namen) in de app-taal (`auto`, aanbevolen) of altijd `english`; Hindi krijgt altijd Engels |
+| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; geldt na een herstart (3.8.3) |
 | `steam_path` | auto | Steam-map |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | `update_mode` = `off`: Toch naar nieuwe versies zoeken en het alleen melden |
@@ -322,11 +318,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `inventory_load_pause` | 3.0 | Pauze tussen twee inventarissen (seconden) (4.3.6) |
 | `inventory_double` | market | Dubbelklik (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Kolommen (4.3.6) |
-| `inventory_old_prices` | on | Oude prijzen (grijs) blijven tonen tot er nieuwe zijn (4.7.8) |
-| `inventory_worth` | on | Eén keer per dag noteren wat de inventaris waard is (4.7.8) |
-| `inventory_history_auto` | off | Het prijsverloop samen met de prijzen laden (één vraag meer per voorwerp) (4.7.8) |
-| `inventory_history_hours` | 168 | Een prijsverloop opnieuw vragen na (uren) (4.7.8) |
-| `inventory_history_days` | 0 | Dagen verloop per voorwerp bewaren (0 = alles) (4.7.8) |
+| `inventory_old_prices` | on | Oude prijzen (grijs) blijven tonen tot er nieuwe zijn (4.7.6) |
+| `inventory_worth` | on | Eén keer per dag noteren wat de inventaris waard is (4.7.6) |
+| `inventory_history_auto` | off | Het prijsverloop samen met de prijzen laden (één vraag meer per voorwerp) (4.7.6) |
+| `inventory_history_hours` | 168 | Een prijsverloop opnieuw vragen na (uren) (4.7.6) |
+| `inventory_history_days` | 0 | Dagen verloop per voorwerp bewaren (0 = alles) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pkgs_recent` | 100000 | Nieuwste pakketnummers in de korte ronde (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pauze tussen twee vragen (ms) (4.6.2) |
 | `pkgs_single` | off | Ook pakketten met maar één game tonen bij het zoeken naar pakketten (4.6.2) |
-| `mkt_on` | off | De hele Steam-markt in de cache houden (4.7.8) |
-| `mkt_scope` | all | Wat laden (4.7.8) |
-| `mkt_auto` | on | Alles vanzelf opnieuw laden (4.7.8) |
-| `mkt_days` | 30 | Opnieuw laden na (dagen) (4.7.8) |
-| `mkt_pause` | 5 | Pauze tussen twee vragen (seconden) (4.7.8) |
-| `mkt_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.7.8) |
-| `mkt_only` | "" | Alleen deze spellen (AppID's) (4.7.8) |
-| `mkt_skip` | "" | Deze spellen overslaan (AppID's) (4.7.8) |
-| `mkt_points` | 60 | Eerdere prijzen per voorwerp bewaren (4.7.8) |
-| `mkt_results` | 1000 | Hoogstens zoveel treffers tonen (4.7.8) |
-| `mkt_convert` | on | Prijzen omrekenen naar mijn valuta (4.7.8) |
+| `mkt_on` | off | De hele Steam-markt in de cache houden (4.7.6) |
+| `mkt_scope` | all | Wat laden (4.7.6) |
+| `mkt_auto` | on | Alles vanzelf opnieuw laden (4.7.6) |
+| `mkt_days` | 30 | Opnieuw laden na (dagen) (4.7.6) |
+| `mkt_pause` | 5 | Pauze tussen twee vragen (seconden) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.7.6) |
+| `mkt_only` | "" | Alleen deze spellen (AppID's) (4.7.6) |
+| `mkt_skip` | "" | Deze spellen overslaan (AppID's) (4.7.6) |
+| `mkt_points` | 60 | Eerdere prijzen per voorwerp bewaren (4.7.6) |
+| `mkt_results` | 1000 | Hoogstens zoveel treffers tonen (4.7.6) |
+| `mkt_convert` | on | Prijzen omrekenen naar mijn valuta (4.7.6) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

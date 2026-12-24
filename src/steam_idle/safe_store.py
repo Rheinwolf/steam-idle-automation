@@ -1,8 +1,7 @@
-"""Crash-safe, merge-aware JSON storage (shared contract with flutter_preview/lib/core/safe_store.dart).
+"""Crash-safe, merge-aware JSON storage for every file in the data folder.
 
-Both programs (Python/Tkinter and Flutter/Dart) read and write the SAME files in the data
-folder (``config.json``, ``done.json`` …), sometimes at the same time. This module makes those
-writes safe:
+Several windows, the server mode and an installed Flutter program (until v4.7.0) may read and write
+the SAME files (``config.json``, ``done.json`` …) at the same time. This module makes those writes safe:
 
 * **Atomic replace** – data is written to a uniquely named temporary file in the same folder
   (``<name>.<pid>.<random>.tmp``), flushed to disk (``fsync``), read back and validated, and only
@@ -14,16 +13,15 @@ writes safe:
 * **Recovery on load** – an empty or damaged file is kept as ``<name>.corrupt`` (for inspection)
   and the ``.bak`` copy is used instead. A file that is only in use (virus scanner, cloud sync) is
   not damaged: it is read again after a moment, and never overwritten while it cannot be read.
-* **Cross-process lock** – ``<name>.lock`` is created exclusively (works the same in Python and
-  Dart, on Windows, Linux and macOS). A lock older than :data:`LOCK_STALE_SECONDS` is treated as
+* **Cross-process lock** – ``<name>.lock`` is created exclusively (works the same on Windows,
+  Linux and macOS, and in the Flutter program). A lock older than :data:`LOCK_STALE_SECONDS` is treated as
   left over from a crash and taken over.
 * **Three-way merge** – each process remembers the values it last loaded/saved (the *baseline*).
   On save, a key this process did not change keeps whatever is on disk now, so a setting changed
-  in the other app (or another window, or the phone remote) is not overwritten by stale values.
+  in another window (or with the phone remote) is not overwritten by stale values.
   If both changed the same key, the later save wins (documented, deterministic).
 
-The merge rules are pinned by ``tests/fixtures/shared/merge_cases.json``, which the Python and the
-Dart test suites both run.
+The merge rules are pinned by ``tests/fixtures/shared/merge_cases.json``, which the tests run.
 """
 
 from __future__ import annotations
@@ -92,7 +90,7 @@ def _key(path: Path) -> str:
 # ----------------------------------------------------------------------------- equality / merge
 
 def values_equal(a: Any, b: Any) -> bool:
-    """JSON-value equality where 1 == 1.0 (Dart decodes numbers differently than Python)."""
+    """JSON-value equality where 1 == 1.0 (the Flutter program wrote numbers differently)."""
     if isinstance(a, bool) or isinstance(b, bool):
         return type(a) is type(b) and a == b
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
@@ -160,7 +158,7 @@ def last_status(path: Path) -> str:
 # ----------------------------------------------------------------------------- lock
 
 class FileLock:
-    """Exclusive ``<file>.lock`` usable by both apps. Re-entrant within one process."""
+    """Exclusive ``<file>.lock`` that every program uses. Re-entrant within one process."""
 
     def __init__(self, path: Path, wait: float = LOCK_WAIT_SECONDS, stale: float = LOCK_STALE_SECONDS):
         self.target = Path(path)
@@ -241,18 +239,16 @@ def _replace_with_retry(src: Path, dst: Path) -> None:
             delay = min(delay * 2, 1.0)
 
 
-def _read_text(path: Path, retries: int = READ_RETRIES) -> str:
-    """The text of a file; waits a moment while another program holds it open (``PermissionError``)."""
+def _patiently(read: Callable[[], Any], retries: int = READ_RETRIES) -> Any:
+    """What ``read()`` returns; waits a moment while another program holds the file open (``PermissionError``)."""
     delay = 0.05
-    for attempt in range(retries):
+    for _ in range(retries - 1):
         try:
-            return path.read_text(encoding="utf-8")
+            return read()
         except PermissionError:
-            if attempt == retries - 1:
-                raise
             time.sleep(delay)
             delay = min(delay * 2, 1.0)
-    raise AssertionError("unreachable")
+    return read()
 
 
 def _fsync_dir(folder: Path) -> None:
@@ -272,7 +268,7 @@ def _fsync_dir(folder: Path) -> None:
 
 def _is_valid(path: Path, validate: Optional[Callable[[str], Any]]) -> bool:
     try:
-        text = _read_text(path)
+        text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return False
     if not text.strip():
@@ -390,7 +386,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
     retries = 1 if _last_status.get(key) == STATUS_LOCKED else READ_RETRIES
 
     def parse(p: Path) -> Any:
-        value = json.loads(_read_text(p, retries))
+        value = json.loads(p.read_text(encoding="utf-8"))
         if expect is not None and not isinstance(value, expect):
             raise ValueError(f"expected {expect.__name__}")
         return value
@@ -399,7 +395,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
         bak = path.with_name(path.name + BACKUP_SUFFIX)
         if recover and bak.exists():
             try:
-                value = parse(bak)
+                value = _patiently(lambda: parse(bak), retries)
                 _last_status[key] = STATUS_RECOVERED
                 _log("warn", f"{path.name} was missing; restored the values from {bak.name}")
                 return value
@@ -408,7 +404,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
         _last_status[key] = STATUS_MISSING
         return default
     try:
-        value = parse(path)
+        value = _patiently(lambda: parse(path), retries)
         _last_status[key] = STATUS_OK
         return value
     except FileNotFoundError:           # taken away between the look and the reading
@@ -421,7 +417,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
     if recover:
         bak = path.with_name(path.name + BACKUP_SUFFIX)
         try:
-            value = parse(bak)
+            value = _patiently(lambda: parse(bak), retries)
             _last_status[key] = STATUS_RECOVERED
             _log("warn", f"{path.name} was damaged ({reason}); kept it as {path.name}{CORRUPT_SUFFIX} "
                          f"and used the last good backup {bak.name}")

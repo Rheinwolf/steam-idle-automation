@@ -257,7 +257,7 @@ class WorkerTests(unittest.TestCase):
         self.assertNotIn(220, runner._seen_appids)
 
     def test_run_hands_over_what_steam_turned_away(self) -> None:
-        """v4.7.6: the worker's second opinion says "not online"; the program asks again itself (headless.py)."""
+        """v4.7.4: the worker's second opinion says "not online"; the program asks again itself (headless.py)."""
         self.state.write_text("offline")
         lines: list[str] = []
         with mock.patch.dict(os.environ, {"FAKE_NO_LICENCE": ",220,"}):

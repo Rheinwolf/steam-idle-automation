@@ -1,4 +1,4 @@
-"""The catalog of the Steam market as the window shows it (v4.7.8), and its place in the engine.
+"""The catalog of the Steam market as the window shows it (v4.7.6), and its place in the engine.
 
 The rules are in :mod:`market_catalog`; here is what it says and :class:`MarketCatalogMixin`.
 """

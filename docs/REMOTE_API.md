@@ -1,6 +1,6 @@
 # Phone remote – API v1
 
-Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same JSON API, so one phone remote works with either of them. This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 3.0.8).
+The program for the PC serves a web page and a JSON API for the phone. (Up to 4.7.0 the second PC program, Flutter/Dart, served the same ones.) This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 3.0.8).
 
 **Stability promise:** inside API version 1, fields and endpoints are only ever *added*. A client must ignore fields it does not know. Anything that would break a client raises `api` to 2 and moves to `/api/v2/`. New features are announced in `capabilities` (see `/api/v1/ping`), so a client can show a button only when the PC can do it.
 
@@ -23,7 +23,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 
 ## Transport and security
 
-- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
+- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
 - On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-459)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
@@ -61,7 +61,7 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
  "capabilities": ["status", "games", "log", "events", "tls", "action:playtime_start", "…"]}
 ```
 
-`app` is `python` or `flutter`. Use it to recognise a PC before pairing and to check `api`.
+`app` is `python` (`flutter`: the second PC program, up to 4.7.0). Use it to recognise a PC before pairing and to check `api`.
 
 ### `GET /api/v1/status`
 

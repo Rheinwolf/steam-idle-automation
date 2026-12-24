@@ -1,4 +1,4 @@
-"""What things on the Steam market used to cost (v4.7.8), kept in ``steam_cache.db``.
+"""What things on the Steam market used to cost (v4.7.6), kept in ``steam_cache.db``.
 
 Steam names the median price and the pieces sold for every day since an item exists, and for every hour of
 the last month. A day is one entry here; an item with ten years of sales takes about 30 KB.

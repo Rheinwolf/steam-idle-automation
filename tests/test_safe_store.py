@@ -52,7 +52,6 @@ def _worker_add_done(args) -> None:
 
 
 class SharedMergeFixtureTest(unittest.TestCase):
-    """The same JSON fixture runs in flutter_preview/test/safe_store_test.dart."""
 
     def test_dict_cases(self) -> None:
         for case in _merge_cases()["dict_cases"]:
@@ -197,7 +196,7 @@ class RecoveryTest(unittest.TestCase):
         return mock.patch.object(Path, "read_text", read)
 
     def test_a_file_in_use_for_a_moment_is_not_damaged(self) -> None:
-        """v4.7.6, seen on a real PC: a good file was called damaged and older values were used."""
+        """v4.7.4, seen on a real PC: a good file was called damaged and older values were used."""
         safe_store.atomic_write_json(self.path, {"v": 1})
         safe_store.atomic_write_json(self.path, {"v": 2})
         with self.held(3):
@@ -316,7 +315,7 @@ class ConcurrentProcessesTest(unittest.TestCase):
 
 
 class SettingsCompatibilityTest(unittest.TestCase):
-    """Python <-> Flutter: shared fixtures, unknown keys, interleaved saves."""
+    """This program and the Flutter program (until v4.7.0): shared fixtures, unknown keys, interleaved saves."""
 
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

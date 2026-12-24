@@ -1,19 +1,15 @@
 # Riferimento impostazioni
 
-Tutte le impostazioni sono salvate in `config.json` nella cartella dati e condivise dai due programmi. Il nome in `code` è la chiave nel file.
+Tutte le impostazioni sono salvate in `config.json` nella cartella dati. Il nome in `code` è la chiave nel file.
 
-Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre colonne: Python/Tkinter da circa 2100 px di larghezza della finestra (due da 1300 px), Flutter/Dart da circa 1900 px di larghezza della pagina (due da 1150 px). Le finestre più strette mantengono una colonna.
+Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre colonne: Python da circa 2100 px di larghezza della finestra (due da 1300 px). Le finestre più strette mantengono una colonna.
 
 ## Generale
 | Chiave | Predefinito | Significato |
 |---|---|---|
 | `api_key` | vuoto | chiave Steam Web API (facoltativa, 32 caratteri) |
 | `steam_id` | auto | il tuo SteamID64 di 17 cifre |
-| `language` | auto | lingua del programma: vuoto = lingua di sistema (altrimenti inglese), oppure uno tra `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; dalla 3.8.6 anche Flutter conosce tutte le 17 e cambia subito; vale dopo un riavvio (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): i testi non ancora tradotti appaiono in `en` (consigliato) o `de` (originale tedesco) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = arabo da destra a sinistra (consigliato), `ltr` = sempre da sinistra a destra, `rtl` = sempre da destra a sinistra |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = come la lingua (consigliato), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): dati dello Store di Steam (generi, nomi) nella lingua dell'app (`auto`, consigliato) o sempre `english`; l'hindi riceve sempre l'inglese |
+| `language` | auto | lingua del programma: vuoto = lingua di sistema (altrimenti inglese), oppure uno tra `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; vale dopo un riavvio (3.8.3) |
 | `steam_path` | auto | cartella di Steam |
 | `steam_library` | `steamclient` | `steamclient` = lo `steamclient64.dll` di Steam (consigliato); `game` = debug: lo `steam_api64.dll` di un gioco, altrimenti quello di Steam. Il vecchio `auto` diventa `steamclient` |
 | `check_updates` | sì | `update_mode` = `off`: Cercare comunque nuove versioni e solo avvisarmi |
@@ -322,11 +318,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `inventory_load_pause` | 3.0 | Pausa tra due inventari (secondi) (4.3.6) |
 | `inventory_double` | market | Doppio clic (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Colonne (4.3.6) |
-| `inventory_old_prices` | on | Continua a mostrare i vecchi prezzi (in grigio) finché non ce ne sono di nuovi (4.7.8) |
-| `inventory_worth` | on | Annota una volta al giorno quanto vale l'inventario (4.7.8) |
-| `inventory_history_auto` | off | Carica lo storico insieme ai prezzi (una domanda in più per oggetto) (4.7.8) |
-| `inventory_history_hours` | 168 | Chiedi di nuovo uno storico dopo (ore) (4.7.8) |
-| `inventory_history_days` | 0 | Giorni di storico da tenere per oggetto (0 = tutto) (4.7.8) |
+| `inventory_old_prices` | on | Continua a mostrare i vecchi prezzi (in grigio) finché non ce ne sono di nuovi (4.7.6) |
+| `inventory_worth` | on | Annota una volta al giorno quanto vale l'inventario (4.7.6) |
+| `inventory_history_auto` | off | Carica lo storico insieme ai prezzi (una domanda in più per oggetto) (4.7.6) |
+| `inventory_history_hours` | 168 | Chiedi di nuovo uno storico dopo (ore) (4.7.6) |
+| `inventory_history_days` | 0 | Giorni di storico da tenere per oggetto (0 = tutto) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `pkgs_recent` | 100000 | Numeri più recenti nel giro breve (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pausa tra due domande (ms) (4.6.2) |
 | `pkgs_single` | off | Mostra anche i pacchetti con un solo gioco nella ricerca dei pacchetti (4.6.2) |
-| `mkt_on` | off | Tieni tutto il mercato di Steam nella cache (4.7.8) |
-| `mkt_scope` | all | Che cosa caricare (4.7.8) |
-| `mkt_auto` | on | Ricarica tutto da solo (4.7.8) |
-| `mkt_days` | 30 | Ricarica dopo (giorni) (4.7.8) |
-| `mkt_pause` | 5 | Pausa tra due domande (secondi) (4.7.8) |
-| `mkt_rest_minutes` | 5 | Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta) (4.7.8) |
-| `mkt_only` | "" | Solo questi giochi (AppID) (4.7.8) |
-| `mkt_skip` | "" | Salta questi giochi (AppID) (4.7.8) |
-| `mkt_points` | 60 | Prezzi precedenti da tenere per oggetto (4.7.8) |
-| `mkt_results` | 1000 | Numero massimo di risultati mostrati (4.7.8) |
-| `mkt_convert` | on | Converti i prezzi nella mia valuta (4.7.8) |
+| `mkt_on` | off | Tieni tutto il mercato di Steam nella cache (4.7.6) |
+| `mkt_scope` | all | Che cosa caricare (4.7.6) |
+| `mkt_auto` | on | Ricarica tutto da solo (4.7.6) |
+| `mkt_days` | 30 | Ricarica dopo (giorni) (4.7.6) |
+| `mkt_pause` | 5 | Pausa tra due domande (secondi) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta) (4.7.6) |
+| `mkt_only` | "" | Solo questi giochi (AppID) (4.7.6) |
+| `mkt_skip` | "" | Salta questi giochi (AppID) (4.7.6) |
+| `mkt_points` | 60 | Prezzi precedenti da tenere per oggetto (4.7.6) |
+| `mkt_results` | 1000 | Numero massimo di risultati mostrati (4.7.6) |
+| `mkt_convert` | on | Converti i prezzi nella mia valuta (4.7.6) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono

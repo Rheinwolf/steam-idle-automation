@@ -3,7 +3,7 @@
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/SECURITY.md) · [Français](docs/i18n/fr/SECURITY.md) · [Español](docs/i18n/es/SECURITY.md) · [Italiano](docs/i18n/it/SECURITY.md) · [Português (BR)](docs/i18n/pt-BR/SECURITY.md) · [Nederlands](docs/i18n/nl/SECURITY.md) · [Polski](docs/i18n/pl/SECURITY.md) · [Русский](docs/i18n/ru/SECURITY.md) · [Українська](docs/i18n/uk/SECURITY.md) · [Türkçe](docs/i18n/tr/SECURITY.md) · [日本語](docs/i18n/ja/SECURITY.md) · [简体中文](docs/i18n/zh-CN/SECURITY.md) · [繁體中文](docs/i18n/zh-TW/SECURITY.md) · [한국어](docs/i18n/ko/SECURITY.md) · [العربية](docs/i18n/ar/SECURITY.md) · [हिन्दी](docs/i18n/hi/SECURITY.md)
 
 ## Supported versions
-Only the **latest release** gets security fixes. Please update before reporting – both desktop programs and the phone app check for updates by themselves.
+Only the **latest release** gets security fixes. Please update before reporting – the PC program and the phone app check for updates by themselves.
 
 | Version | Supported |
 |---|---|

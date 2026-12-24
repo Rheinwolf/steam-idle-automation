@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Português (BR)
 
-Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
+Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.7.8] – 2026-12-24
+## [4.7.6] – 2026-12-24
 
 ### Adicionado – O inventário lembra de tudo
 - **Conteúdo e preços ficam:** a página Inventário abre na hora com o último estado conhecido, mesmo sem internet ou sem login. Preços antigos ficam cinza em vez de sumir. Nada é vendido com base em um preço antigo; antes a Steam é consultada de novo.
@@ -12,7 +12,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **“Mercado inteiro” (desligado por padrão):** coloca cerca de 460.000 itens com preço e ofertas no cache e permite pesquisar neles. Pergunta devagar e sem o seu login, lembra onde parou e pode ser pausado. Todos os limites são ajustáveis.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Corrigido – Encontrado no registro do dia a dia
 - **Um arquivo em uso não conta mais como danificado:** quando um antivírus ou programa de sincronização segurava por um instante um arquivo de configurações, o programa usava a cópia de segurança mais antiga. Agora ele espera um pouco e lê o arquivo de novo.
@@ -20,6 +20,10 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Inventário e mercado:** se a Comunidade Steam não reconhecer seu login, a página do inventário agora mostra o botão que leva até ele. O programa também não espera mais até 20 segundos repetidas vezes.
 - **Ajudante de eventos:** depois do último jogo da lista, ele dá à Steam um momento para creditar o item da promoção antes de parar por aquele dia.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

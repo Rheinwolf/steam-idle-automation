@@ -1,4 +1,4 @@
-"""Everything on the Steam market (v4.7.8): searches the catalog of :mod:`steam_idle.market_catalog`, never Steam."""
+"""Everything on the Steam market (v4.7.6): searches the catalog of :mod:`steam_idle.market_catalog`, never Steam."""
 from __future__ import annotations
 
 import contextlib

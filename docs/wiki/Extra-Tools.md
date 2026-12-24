@@ -1,6 +1,6 @@
 # Extra tools
 
-Besides idling, both programs bring a small toolbox. Most of it is in **⚙ Settings** or on the **🎁 Free Packages** tab.
+Besides idling, the program brings a small toolbox. Most of it is in **⚙ Settings** or on the **🎁 Free Packages** tab.
 
 ## 🃏 Trading cards (3.1.5)
 Idles games that still have card drops and checks your badges page every 20 minutes (`cards_check_minutes`). 4 games at once by default (`cards_parallel`). Needs the Free Packages login.
@@ -27,7 +27,7 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **Rules of its own:** lowest price, copies that stay, kinds, daily limits, pauses, columns and double-click are set right on the page. The market window keeps its own, more careful rules. The list can be saved as a CSV file.
 - **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
 
-### The inventory remembers everything (4.7.8)
+### The inventory remembers everything (4.7.6)
 - **Contents and prices stay:** The Inventory page opens at once with what it knew last, even offline or without a sign-in. Old prices turn grey instead of disappearing. Nothing is ever sold by an old price; Steam is asked again first.
 - **“Price history”:** Right-click an item for its chart with pieces sold, a 30-day trend column, and export as CSV. “Worth over time” shows what your inventory was worth day by day.
 - **“Whole market” (off by default):** Puts about 460,000 items with price and offers into the cache and makes them searchable. It asks slowly and without your login, remembers its place, and can be paused. All limits are options.
@@ -45,7 +45,7 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 
 **Savegame editor (3.8.4):** *✏ Edit save…* opens the selected game's save files and changes single values: JSON, INI/CFG, XML, plist, SQLite, Unity PlayerPrefs in the registry and gzip/zlib-packed saves in their own format, everything else as hex (search for numbers and text, patch bytes). Only changed values are written, the rest stays byte for byte. Before every save the file is copied to `savegames/editor/<AppID>/` (*Undo* brings it back); if the game changed the file meanwhile nothing is written. Close the game first. 22 options (`save_editor_*`).
 
-**New main tab *💾 Savegames* (3.9.0):** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling. *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*. *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected. search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
+**New main tab *💾 Savegames* (3.9.0):** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling. *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*. *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected. search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up). Stored in `config.json` (`savetab_*`).
 
 **Savegames in plain words, cheat menu and mods (4.0.0):**
 - **Money instead of gibberish:** money, experience, cookies or orbs are shown as plain values with quick buttons (+1,000,000, ×10, Max) and ready-made cheats such as “repair everything” or “all skills”. First games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.

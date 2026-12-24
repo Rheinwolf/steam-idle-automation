@@ -26,7 +26,6 @@ FRIEND_ID = "76561197960287930"
 
 
 class SharedCases(unittest.TestCase):
-    """The same file is checked by flutter_preview/test/unlock_pacing_test.dart."""
 
     def test_plans(self) -> None:
         for case in SHARED["plans"]:

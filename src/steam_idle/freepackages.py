@@ -609,7 +609,7 @@ def sort_free_items(items: list[FreeItem], sort_by: str) -> list[FreeItem]:
     return list(items)
 
 
-# -- list view: display order & status tabs (same choices as the Flutter app) --
+# -- list view: display order & status tabs --
 
 # Display order of the Free Packages list. Stored as ``free_sort_by`` – the same
 # key and values the Flutter app uses. Only the shown order changes; the Store
@@ -629,7 +629,7 @@ VIEW_SORTS = (
 # Store scan order (``free_store_sort_by``): "" = relevance, newest, best reviews.
 STORE_SORTS = ("", "Released_DESC", "Reviews_DESC")
 
-# Status tabs above the list (Flutter: all / waiting / claimed / skipped).
+# Status tabs above the list.
 STATUS_TAB_ALL = "all"
 STATUS_TAB_OPEN = "waiting"
 STATUS_TAB_CLAIMED = "claimed"
@@ -1927,7 +1927,7 @@ class ClaimedHistory:
     appids: set[int] = field(default_factory=set)
     skipped: dict[str, SkippedEntry] = field(default_factory=dict)
     fail_counts: dict[str, int] = field(default_factory=dict)
-    # Unix times of recent successful activations (shared with the Flutter app through
+    # Unix times of recent successful activations (kept through
     # claimed_free.json) – the basis for Steam's rolling activation window.
     activations: list[float] = field(default_factory=list)
     # v3.9.4: playtests joined ("granted") or asked for ("requested"), by base game AppID
@@ -2046,7 +2046,7 @@ class ClaimedHistory:
             elif (key.startswith("pt:") and entry.category == SKIP_CAT_NO_FREE_SUB
                   and (stamp - entry.timestamp > PAID_SKIP_RECHECK_SECONDS
                        or (request_access and entry.reason.lower().startswith(
-                           ("closed playtest", "geschlossener playtest"))))):   # Flutter saves it in German
+                           ("closed playtest", "geschlossener playtest"))))):   # the Flutter program (until v4.7.0) saved it in German
                 keys.append(key)   # playtests open and close all the time
         return keys
 

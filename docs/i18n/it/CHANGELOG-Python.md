@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Italiano
 
-Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
+Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.7.8] – 2026-12-24
+## [4.7.6] – 2026-12-24
 
 ### Aggiunto – L’inventario ricorda tutto
 - **Contenuto e prezzi restano:** la pagina Inventario si apre subito con l’ultimo stato noto, anche senza internet o senza accesso. I prezzi vecchi diventano grigi invece di sparire. Non si vende mai in base a un prezzo vecchio; prima si chiede di nuovo a Steam.
@@ -12,7 +12,7 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **«Tutto il mercato» (disattivato di base):** mette circa 460.000 oggetti con prezzo e offerte nella cache e li rende ricercabili. Chiede lentamente e senza il tuo accesso, ricorda il punto e si può mettere in pausa. Tutti i limiti sono regolabili.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Corretto – Trovato nel registro dell’uso quotidiano
 - **Un file in uso non conta più come danneggiato:** quando un antivirus o un programma di sincronizzazione teneva occupato per un attimo un file di impostazioni, il programma usava la copia di sicurezza più vecchia. Ora aspetta un momento e rilegge il file.
@@ -20,6 +20,10 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Inventario e mercato:** se la Comunità di Steam non riconosce il tuo accesso, la pagina dell’inventario mostra ora il pulsante che ti porta lì. Inoltre il programma non aspetta più di continuo fino a 20 secondi.
 - **Assistente eventi:** dopo l’ultimo gioco della lista lascia a Steam un momento per aggiungere l’oggetto dei saldi prima di fermarsi per quel giorno.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

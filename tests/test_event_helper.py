@@ -190,7 +190,7 @@ class RoundTest(unittest.TestCase):
         self.assertEqual(self.steam.count("GetDiscoveryQueue"), before)
 
     def test_waits_a_moment_before_it_gives_up_for_the_day(self):
-        """v4.7.6: the item can reach the account a little after the last game of the queue."""
+        """v4.7.4: the item can reach the account a little after the last game of the queue."""
         real, asked = eh.Client.earned, []
 
         def late(client):

@@ -485,7 +485,7 @@ class Engine(RankMixin):
             self._apply_pauses()
 
     def _sort_out_refused(self, runner: Scheduler) -> None:
-        """Steam is online and still did not let these games connect (v4.7.6).
+        """Steam is online and still did not let these games connect (v4.7.4).
 
         The worker asks for a second opinion itself, but its own answer can be wrong: on a real PC three games
         without a licence stayed plain errors for hours while every other game connected. So the program asks,

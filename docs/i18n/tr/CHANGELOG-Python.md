@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Türkçe
 
-İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
+Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [4.7.8] – 2026-12-24
+## [4.7.6] – 2026-12-24
 
 ### Eklendi – Envanter her şeyi hatırlıyor
 - **İçerik ve fiyatlar kalıyor:** Envanter sayfası internet veya oturum olmadan bile son bilinen durumla hemen açılıyor. Eski fiyatlar kaybolmak yerine griye dönüyor. Eski bir fiyata göre asla satış yapılmıyor; önce Steam'e yeniden soruluyor.
@@ -12,7 +12,7 @@
 - **“Tüm pazar” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyayı fiyat ve teklifleriyle önbelleğe koyuyor ve aranabilir yapıyor. Yavaşça ve senin girişin olmadan soruyor, kaldığı yeri hatırlıyor ve duraklatılabiliyor. Tüm sınırlar ayarlanabilir.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Düzeltildi – Günlük kullanımın kaydında bulundu
 - **Kullanımdaki bir dosya artık bozuk sayılmıyor:** Bir virüs tarayıcı veya eşitleme programı ayar dosyasını kısa süre tuttuğunda program eski yedek kopyayı alıyordu. Artık kısa bir süre bekleyip dosyayı yeniden okuyor.
@@ -20,6 +20,10 @@
 - **Envanter ve pazar:** Steam Topluluğu oturumunuzu tanımıyorsa envanter sayfası artık sizi oturum açmaya götüren düğmeyi gösteriyor. Program ayrıca artık tekrar tekrar 20 saniyeye kadar beklemiyor.
 - **Etkinlik yardımcısı:** Listedeki son oyundan sonra o gün için durmadan önce Steam’e indirim öğesini eklemesi için kısa bir süre tanıyor.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## [4.7.0] – 2026-12-24
 

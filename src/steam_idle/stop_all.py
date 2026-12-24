@@ -1,7 +1,7 @@
 """One button for everything (v4.4.0): what "Stop everything" ends and how long automatic starts rest.
 
-Plain logic without a window, shared by both windows. The Flutter app follows the same rules
-(``flutter_preview/lib/core/stop_all.dart``); both are checked against ``tests/fixtures/shared/stop_all.json``.
+Plain logic without a window. It is checked against
+``tests/fixtures/shared/stop_all.json``.
 """
 from __future__ import annotations
 

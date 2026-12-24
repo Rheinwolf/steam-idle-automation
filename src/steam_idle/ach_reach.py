@@ -8,8 +8,7 @@ Three rows, each one contains the row above it, and next to each number what the
 * **steam** – all of that plus every other app with achievements that can be had on Steam.
 
 :func:`own` is quick and follows the list live. :func:`beyond` walks through the whole catalog and belongs on a
-background thread. ``flutter_preview/lib/core/ach_reach.dart`` is the same in Dart, both are checked against
-``tests/fixtures/shared/ach_reach.json``.
+background thread.
 """
 from __future__ import annotations
 

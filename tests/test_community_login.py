@@ -63,7 +63,7 @@ class CommunityLoginTest(unittest.TestCase):
         self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), COMMUNITY)
 
     def test_a_refused_cookie_does_not_open_the_browser_over_and_over(self):
-        """v4.7.6: every refused page used to start 20 seconds of waiting for a profile that is signed out."""
+        """v4.7.4: every refused page used to start 20 seconds of waiting for a profile that is signed out."""
         cl.secure_for(STORE, self.fetch(""))
         cl.drop()
         self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), STORE)

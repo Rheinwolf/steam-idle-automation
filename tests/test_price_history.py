@@ -1,4 +1,4 @@
-"""What things used to cost (v4.7.8): Steam's answer, the kept rows, and the inventory that uses them."""
+"""What things used to cost (v4.7.6): Steam's answer, the kept rows, and the inventory that uses them."""
 import math
 import tempfile
 import time

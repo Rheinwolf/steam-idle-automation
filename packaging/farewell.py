@@ -97,9 +97,13 @@ def release_notes(program: str, version: str, repo: str, sha: str, platforms: li
     else:
         lines += ["- Unzip it anywhere and open the program, nothing is installed.",
                   "- It does not offer versions that no longer contain the Flutter program."]
+    if program == "classic" and "Linux-x86_64" in platforms and version == "4.6.9":
+        lines += ["- Linux x86_64: this file starts only on very new systems (glibc 2.43 or newer, such as Ubuntu "
+                  "26.04), because it was built on one. The ARM64 file needs glibc 2.39."]
     lines += ["- Close the current program first: both use the same settings folder.",
-              f"- Source code of exactly this state: [`{sha[:12]}`](https://github.com/{repo}/tree/{p.tag}), "
-              f"the same as [v{version}](https://github.com/{repo}/releases/tag/v{version})."]
+              f"- Source code of exactly this state: [`{sha[:12]}`](https://github.com/{repo}/tree/v{version}), "
+              f"the same as [v{version}](https://github.com/{repo}/releases/tag/v{version}). The two \"Source code\" "
+              "files that GitHub adds below by itself can be of a later state."]
     return "\n".join(lines) + "\n"
 
 
@@ -131,7 +135,14 @@ def pack(program: str, version: str, platform: str, portable: Path, out: Path) -
 
 
 def _gh(*args: str) -> str:
-    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+    done = subprocess.run(["gh", *args], capture_output=True, text=True)
+    if done.returncode:
+        raise GhError(f"gh {' '.join(args[:3])}: {done.stderr.strip() or done.returncode}")
+    return done.stdout
+
+
+class GhError(RuntimeError):
+    """What the gh program says when a call fails."""
 
 
 def main(program: str, version: str) -> None:
@@ -157,8 +168,12 @@ def main(program: str, version: str) -> None:
     notes.write_text(release_notes(program, version, repo, sha, ready), encoding="utf-8")
     title = f"Last version of the {p.name} (v{version})"
     if subprocess.run(["gh", "release", "view", p.tag, "--repo", repo], capture_output=True).returncode:
-        _gh("release", "create", p.tag, "--repo", repo, "--latest=false", "--title", title, "--notes-file", str(notes),
-            "--target", sha)
+        create = ("release", "create", p.tag, "--repo", repo, "--latest=false", "--title", title, "--notes-file", str(notes))
+        try:
+            _gh(*create, "--target", sha)
+        except GhError as why:   # the workflow's own key may not tag an older commit whose workflow files differ from main
+            print(f"no tag on {sha[:12]} ({why}), so it goes on main")
+            _gh(*create)
     else:
         _gh("release", "edit", p.tag, "--repo", repo, "--title", title, "--notes-file", str(notes))
     _gh("release", "upload", p.tag, "--repo", repo, "--clobber", *map(str, files))

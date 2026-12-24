@@ -1,19 +1,15 @@
 # 設定リファレンス
 
-すべての設定はデータフォルダーの `config.json` に保存され、両プログラムで共有されます。`code` の名前がファイル内のキーです。
+すべての設定はデータフォルダーの `config.json` に保存されます。`code` の名前がファイル内のキーです。
 
-横幅の広い画面では、設定ページのグループが最大3列で表示されます。Python/Tkinterはウィンドウ幅約2100 px以上（1300 px以上で2列）、Flutter/Dartはページ幅約1900 px以上（1150 px以上で2列）。それより狭いウィンドウは1列のままです。
+横幅の広い画面では、設定ページのグループが最大3列で表示されます。Pythonはウィンドウ幅約2100 px以上（1300 px以上で2列）。それより狭いウィンドウは1列のままです。
 
 ## 一般
 | キー | 初期値 | 意味 |
 |---|---|---|
 | `api_key` | 空 | Steam Web API キー（任意、32 文字） |
 | `steam_id` | 自動 | 17 桁の SteamID64 |
-| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。Flutter も 3.8.6 から 17 言語すべてに対応し、すぐに切り替わる。再起動後に反映 (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6)：未翻訳のテキストを `en`（推奨）または `de`（ドイツ語の原文）で表示 |
-| `text_direction` | `auto` | Flutter (3.8.6)：`auto` = アラビア語は右から左（推奨）、`ltr` = 常に左から右、`rtl` = 常に右から左 |
-| `number_format` | `auto` | Flutter (3.8.6)：`auto` = 言語に合わせる（推奨）、`comma` = 1.234,5、`point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6)：Steam ストアのデータ（ジャンル、名前）をアプリの言語（`auto`、推奨）または常に `english` で取得。ヒンディー語は常に英語 |
+| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。再起動後に反映 (3.8.3) |
 | `steam_path` | 自動 | Steam フォルダー |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | `update_mode` = `off`: それでも新しいバージョンを探し、知らせるだけにする |
@@ -322,11 +318,11 @@
 | `inventory_load_pause` | 3.0 | インベントリ間の待ち時間（秒） (4.3.6) |
 | `inventory_double` | market | ダブルクリック (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
-| `inventory_old_prices` | on | 新しい価格が来るまで古い価格を（灰色で）表示する (4.7.8) |
-| `inventory_worth` | on | インベントリの価値を 1 日 1 回書き留める (4.7.8) |
-| `inventory_history_auto` | off | 価格と一緒に推移も読み込む（アイテムごとに質問が 1 つ増えます） (4.7.8) |
-| `inventory_history_hours` | 168 | 推移をもう一度聞くまでの時間（時間） (4.7.8) |
-| `inventory_history_days` | 0 | アイテムごとに残す推移の日数（0 = すべて） (4.7.8) |
+| `inventory_old_prices` | on | 新しい価格が来るまで古い価格を（灰色で）表示する (4.7.6) |
+| `inventory_worth` | on | インベントリの価値を 1 日 1 回書き留める (4.7.6) |
+| `inventory_history_auto` | off | 価格と一緒に推移も読み込む（アイテムごとに質問が 1 つ増えます） (4.7.6) |
+| `inventory_history_hours` | 168 | 推移をもう一度聞くまでの時間（時間） (4.7.6) |
+| `inventory_history_days` | 0 | アイテムごとに残す推移の日数（0 = すべて） (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@
 | `pkgs_recent` | 100000 | 短い一巡で調べる最新のパッケージ番号の数 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 問い合わせの間隔（ms） (4.6.2) |
 | `pkgs_single` | off | ゲームが 1 本だけのパッケージもパック検索に表示する (4.6.2) |
-| `mkt_on` | off | Steam マーケット全体をキャッシュに保つ (4.7.8) |
-| `mkt_scope` | all | 読み込むもの (4.7.8) |
-| `mkt_auto` | on | 自動で全部を読み込み直す (4.7.8) |
-| `mkt_days` | 30 | 読み込み直すまでの日数 (4.7.8) |
-| `mkt_pause` | 5 | 質問と質問の間隔（秒） (4.7.8) |
-| `mkt_rest_minutes` | 5 | 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍） (4.7.8) |
-| `mkt_only` | "" | このゲームだけ (AppID) (4.7.8) |
-| `mkt_skip` | "" | このゲームを除く (AppID) (4.7.8) |
-| `mkt_points` | 60 | アイテムごとに残す以前の価格の数 (4.7.8) |
-| `mkt_results` | 1000 | 検索で表示する最大件数 (4.7.8) |
-| `mkt_convert` | on | 価格を自分の通貨に換算する (4.7.8) |
+| `mkt_on` | off | Steam マーケット全体をキャッシュに保つ (4.7.6) |
+| `mkt_scope` | all | 読み込むもの (4.7.6) |
+| `mkt_auto` | on | 自動で全部を読み込み直す (4.7.6) |
+| `mkt_days` | 30 | 読み込み直すまでの日数 (4.7.6) |
+| `mkt_pause` | 5 | 質問と質問の間隔（秒） (4.7.6) |
+| `mkt_rest_minutes` | 5 | 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍） (4.7.6) |
+| `mkt_only` | "" | このゲームだけ (AppID) (4.7.6) |
+| `mkt_skip` | "" | このゲームを除く (AppID) (4.7.6) |
+| `mkt_points` | 60 | アイテムごとに残す以前の価格の数 (4.7.6) |
+| `mkt_results` | 1000 | 検索で表示する最大件数 (4.7.6) |
+| `mkt_convert` | on | 価格を自分の通貨に換算する (4.7.6) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

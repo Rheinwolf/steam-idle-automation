@@ -14,7 +14,6 @@ savegame manifest (v3.8.2) is downloaded again when GitHub has a newer one, and 
 fill themselves on demand (App details, prices, tags, license kinds) are emptied – their next
 use asks Steam again.
 
-The same rules are in ``flutter_preview/lib/core/cache_manager.dart``.
 """
 
 from __future__ import annotations
@@ -31,7 +30,7 @@ CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cach
                            "library_cache", "family", "wishlist_cache", "inventory_cache", "market_prices",
                            "trade_stock", "mod_releases", "price_history", "market_catalog")
 PACKAGES = "steam_packages"      # v4.6.2: every package; asks with a question of its own before it is deleted
-MARKET = "market_catalog"        # v4.7.8: everything on the Steam market, asks for itself as well
+MARKET = "market_catalog"        # v4.7.6: everything on the Steam market, asks for itself as well
 PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
 TABLE: tuple[str, ...] = CACHES + (PICTURES,)
 
@@ -44,7 +43,7 @@ ACTION_LIBRARY = "library"       # v4.5.7: read the library from Steam again
 ACTION_WISHLIST = "wishlist"     # v4.5.7: look at the wishlist and its prices again
 ACTION_PICTURES = "pictures"     # v4.5.7: look for the pictures Steam did not have
 ACTION_PACKAGES = "packages"     # v4.6.2: a short walk through every package of Steam
-ACTION_MARKET = "market"         # v4.7.8: a new walk through the Steam market
+ACTION_MARKET = "market"         # v4.7.6: a new walk through the Steam market
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "beat_times": ACTION_EMPTY, "protondb_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
           "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI,

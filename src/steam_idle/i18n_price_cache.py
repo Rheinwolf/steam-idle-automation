@@ -1,4 +1,4 @@
-"""Texts of the kept price history and of the market catalog (v4.7.8), all 17 languages.
+"""Texts of the kept price history and of the market catalog (v4.7.6), all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
 """

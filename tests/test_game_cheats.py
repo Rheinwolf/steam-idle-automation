@@ -108,7 +108,7 @@ SHARED = ROOT / "tests/fixtures/shared/game_cheats_saves.json"
 
 
 def run_case(doc: gc.PlainDocument) -> dict:
-    """Every cheat and every quick button once; the Flutter test does the same with the same file."""
+    """Every cheat and every quick button once."""
     values = {k: doc.value(k) for k in doc.fields}
     for c in doc.cheats():
         doc.apply(c)
@@ -170,10 +170,7 @@ class DefinitionTests(unittest.TestCase):
                 for key in [f["label"] for f in g.get("fields", [])] + g.get("notes", []):
                     self.assertIn(key, DEFS.texts)
 
-    def test_flutter_ships_the_same_file(self) -> None:
-        a = (ROOT / "src/steam_idle/game_cheats.json").read_bytes()
-        self.assertEqual(a, (ROOT / "flutter_preview/assets/game_cheats.json").read_bytes())
-        self.assertIn("assets/game_cheats.json", (ROOT / "flutter_preview/pubspec.yaml").read_text("utf-8"))
+    def test_the_program_ships_the_file(self) -> None:
         self.assertIn("GAME_CHEATS", (ROOT / "packaging/build.py").read_text("utf-8"))
 
     def test_online_and_anticheat_games_are_locked(self) -> None:
@@ -345,7 +342,7 @@ class SaveTests(Files):
         save_editor.restore_last(self.dir / "bk", old, 203160)
         self.assertEqual(old.read_bytes(), b"old")
 
-    def test_shared_saves_give_the_same_result_as_the_flutter_app(self) -> None:
+    def test_shared_saves_give_the_written_result(self) -> None:
         shared = json.loads(SHARED.read_text("utf-8"))
         for case in shared["saves"]:
             doc = self.open(base64.b64decode(case["data"]), case["appid"], case["file"])

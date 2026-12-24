@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Polski
 
-Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
+Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [4.7.8] – 2026-12-24
+## [4.7.6] – 2026-12-24
 
 ### Dodano – Ekwipunek pamięta wszystko
 - **Zawartość i ceny zostają:** strona Ekwipunek otwiera się od razu z ostatnim znanym stanem, także bez internetu i bez logowania. Stare ceny szarzeją, zamiast znikać. Nic nie jest sprzedawane według starej ceny; najpierw program pyta Steam ponownie.
@@ -12,7 +12,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **„Cały rynek” (domyślnie wyłączone):** zapisuje około 460 000 przedmiotów z ceną i ofertami w pamięci podręcznej i pozwala je przeszukiwać. Pyta powoli i bez twojego logowania, pamięta miejsce i można to wstrzymać. Wszystkie limity da się ustawić.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Naprawiono – Znalezione w dzienniku codziennego użycia
 - **Plik w użyciu nie jest już uznawany za uszkodzony:** gdy program antywirusowy lub synchronizujący na chwilę blokował plik ustawień, program brał starszą kopię zapasową. Teraz chwilę czeka i czyta plik jeszcze raz.
@@ -20,6 +20,10 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Ekwipunek i rynek:** jeśli Społeczność Steam nie rozpoznaje Twojego logowania, strona ekwipunku pokazuje teraz przycisk, który do niego prowadzi. Program nie czeka też już w kółko do 20 sekund.
 - **Pomocnik wydarzeń:** po ostatniej grze z listy daje Steam chwilę na dodanie przedmiotu z wyprzedaży, zanim zakończy na dany dzień.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

@@ -1,19 +1,15 @@
 # Referência de configurações
 
-Todas as configurações ficam em `config.json` na pasta de dados e são compartilhadas pelos dois programas. O nome em `code` é a chave no arquivo.
+Todas as configurações ficam em `config.json` na pasta de dados. O nome em `code` é a chave no arquivo.
 
-Em uma tela larga a página de Configurações mostra seus grupos em até três colunas: Python/Tkinter a partir de cerca de 2100 px de largura de janela (duas a partir de 1300 px), Flutter/Dart a partir de cerca de 1900 px de largura de página (duas a partir de 1150 px). Janelas mais estreitas mantêm uma coluna.
+Em uma tela larga a página de Configurações mostra seus grupos em até três colunas: Python a partir de cerca de 2100 px de largura de janela (duas a partir de 1300 px). Janelas mais estreitas mantêm uma coluna.
 
 ## Geral
 | Chave | Padrão | Significado |
 |---|---|---|
 | `api_key` | vazio | chave da Steam Web API (opcional, 32 caracteres) |
 | `steam_id` | auto | seu SteamID64 de 17 dígitos |
-| `language` | auto | idioma do programa: vazio = idioma do sistema (senão inglês), ou um de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; desde a 3.8.6 o Flutter também conhece os 17 e troca na hora; vale depois de reiniciar (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): textos ainda não traduzidos aparecem em `en` (recomendado) ou `de` (original em alemão) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = árabe da direita para a esquerda (recomendado), `ltr` = sempre da esquerda para a direita, `rtl` = sempre da direita para a esquerda |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = como o idioma (recomendado), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): dados da loja Steam (gêneros, nomes) no idioma do app (`auto`, recomendado) ou sempre `english`; hindi sempre recebe inglês |
+| `language` | auto | idioma do programa: vazio = idioma do sistema (senão inglês), ou um de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; vale depois de reiniciar (3.8.3) |
 | `steam_path` | auto | pasta da Steam |
 | `steam_library` | `steamclient` | `steamclient` = o `steamclient64.dll` da Steam (recomendado); `game` = depuração: o `steam_api64.dll` de um jogo, senão o da Steam. O antigo `auto` vira `steamclient` |
 | `check_updates` | sim | `update_mode` = `off`: Procurar novas versões mesmo assim e só me avisar |
@@ -322,11 +318,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `inventory_load_pause` | 3.0 | Pausa entre dois inventários (segundos) (4.3.6) |
 | `inventory_double` | market | Clique duplo (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Colunas (4.3.6) |
-| `inventory_old_prices` | on | Continuar mostrando preços antigos (em cinza) até haver novos (4.7.8) |
-| `inventory_worth` | on | Anotar uma vez por dia quanto vale o inventário (4.7.8) |
-| `inventory_history_auto` | off | Carregar o histórico junto com os preços (uma pergunta a mais por item) (4.7.8) |
-| `inventory_history_hours` | 168 | Perguntar de novo por um histórico após (horas) (4.7.8) |
-| `inventory_history_days` | 0 | Dias de histórico a guardar por item (0 = tudo) (4.7.8) |
+| `inventory_old_prices` | on | Continuar mostrando preços antigos (em cinza) até haver novos (4.7.6) |
+| `inventory_worth` | on | Anotar uma vez por dia quanto vale o inventário (4.7.6) |
+| `inventory_history_auto` | off | Carregar o histórico junto com os preços (uma pergunta a mais por item) (4.7.6) |
+| `inventory_history_hours` | 168 | Perguntar de novo por um histórico após (horas) (4.7.6) |
+| `inventory_history_days` | 0 | Dias de histórico a guardar por item (0 = tudo) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarme de ofertas |
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `pkgs_recent` | 100000 | Números mais novos na passada curta (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pausa entre duas perguntas (ms) (4.6.2) |
 | `pkgs_single` | off | Mostrar também pacotes com um só jogo na busca de pacotes (4.6.2) |
-| `mkt_on` | off | Manter o mercado inteiro da Steam no cache (4.7.8) |
-| `mkt_scope` | all | O que carregar (4.7.8) |
-| `mkt_auto` | on | Carregar tudo de novo sozinho (4.7.8) |
-| `mkt_days` | 30 | Carregar de novo após (dias) (4.7.8) |
-| `mkt_pause` | 5 | Pausa entre duas perguntas (segundos) (4.7.8) |
-| `mkt_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (4.7.8) |
-| `mkt_only` | "" | Só estes jogos (AppIDs) (4.7.8) |
-| `mkt_skip` | "" | Deixar de fora estes jogos (AppIDs) (4.7.8) |
-| `mkt_points` | 60 | Preços anteriores a guardar por item (4.7.8) |
-| `mkt_results` | 1000 | Máximo de resultados mostrados (4.7.8) |
-| `mkt_convert` | on | Converter os preços para a minha moeda (4.7.8) |
+| `mkt_on` | off | Manter o mercado inteiro da Steam no cache (4.7.6) |
+| `mkt_scope` | all | O que carregar (4.7.6) |
+| `mkt_auto` | on | Carregar tudo de novo sozinho (4.7.6) |
+| `mkt_days` | 30 | Carregar de novo após (dias) (4.7.6) |
+| `mkt_pause` | 5 | Pausa entre duas perguntas (segundos) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (4.7.6) |
+| `mkt_only` | "" | Só estes jogos (AppIDs) (4.7.6) |
+| `mkt_skip` | "" | Deixar de fora estes jogos (AppIDs) (4.7.6) |
+| `mkt_points` | 60 | Preços anteriores a guardar por item (4.7.6) |
+| `mkt_results` | 1000 | Máximo de resultados mostrados (4.7.6) |
+| `mkt_convert` | on | Converter os preços para a minha moeda (4.7.6) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular

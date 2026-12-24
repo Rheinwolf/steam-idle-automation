@@ -5,7 +5,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-enum AppKind { python, flutter }
+/// The programs this Setup can carry. Since v4.7.1 there is one; its name is also in
+/// setup.sh's status lines and in the names of the log files.
+enum AppKind { python }
 
 enum Phase { waiting, prepare, close, handover, copy, register, done, failed }
 
@@ -73,7 +75,7 @@ class AppState {
   final String? target;
 
   bool get installed => installedVersion != null;
-  String get exeName => kind == AppKind.python ? 'SteamIdleAutomation.exe' : 'steam_idle_preview.exe';
+  String get exeName => 'SteamIdleAutomation.exe';
 }
 
 /// -1 / 0 / 1 like compareTo, for "3.6.5" style versions.
@@ -140,29 +142,18 @@ class DemoBackend extends SetupBackend {
   final SetupInfo info;
   final double speed;
 
-  static const _pyFiles = [
+  static const _files = [
     'SteamIdleAutomation.exe',
     '_internal\\python312.dll',
     '_internal\\base_library.zip',
-    '_internal\\tcl86t.dll',
-    '_internal\\tk86t.dll',
+    '_internal\\PySide6\\Qt6Core.dll',
+    '_internal\\PySide6\\Qt6Widgets.dll',
     '_internal\\steam_idle\\i18n.pyc',
     '_internal\\cryptography\\hazmat\\bindings\\_rust.pyd',
-    '_internal\\tcl\\init.tcl',
+    '_internal\\PySide6\\plugins\\platforms\\qwindows.dll',
     'steam_worker_x64.exe',
     'installed.flag',
   ];
-  static const _flFiles = [
-    'steam_idle_preview.exe',
-    'flutter_windows.dll',
-    'data\\app.so',
-    'data\\icudtl.dat',
-    'data\\flutter_assets\\AssetManifest.bin',
-    'data\\flutter_assets\\fonts\\MaterialIcons-Regular.otf',
-    'steam_worker.exe',
-    'window_manager_plugin.dll',
-  ];
-
   @override
   Future<List<AppState>> detect() async {
     await Future<void>.delayed(Duration(milliseconds: (900 / speed).round()));
@@ -178,14 +169,6 @@ class DemoBackend extends SetupBackend {
         setupBytes: 23 * 1024 * 1024,
         expectedFiles: 60,
       ),
-      AppState(
-        kind: AppKind.flutter,
-        installedVersion: '3.6.5',
-        location: r'C:\Users\Name\AppData\Local\Programs\Steam Idle Automation',
-        installedArch: 'arm64',
-        setupBytes: 13 * 1024 * 1024,
-        expectedFiles: 40,
-      ),
     ];
   }
 
@@ -198,7 +181,7 @@ class DemoBackend extends SetupBackend {
       yield InstallEvent(app.live && keepGames ? Phase.handover : Phase.close);
       await Future<void>.delayed(d(900));
     }
-    final names = app.kind == AppKind.python ? _pyFiles : _flFiles;
+    final names = _files;
     final total = app.expectedFiles;
     for (var i = 1; i <= total; i++) {
       await Future<void>.delayed(d(70));

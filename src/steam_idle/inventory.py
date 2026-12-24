@@ -8,8 +8,7 @@ time, nothing is sent without a confirmed list). New here:
 * own rules for clearing out: by default nothing is kept back except what is expensive or protected,
 * a protection for single items that holds for every way of selling or destroying them.
 
-``flutter_preview/lib/core/inventory.dart`` follows the same rules; both are checked with
-``tests/fixtures/shared/inventory.json``.
+It is checked with ``tests/fixtures/shared/inventory.json``.
 """
 
 from __future__ import annotations
@@ -50,7 +49,7 @@ DEFAULTS: dict[str, Any] = {
     "inventory_load_pause": 3.0,        # seconds between two inventories
     "inventory_double": "market",       # double-click: market | protect | sell
     "inventory_columns": list(SHOWN),
-    # v4.7.8: what is kept
+    # v4.7.6: what is kept
     "inventory_old_prices": True,       # go on showing prices older than market_price_hours, in grey
     "inventory_worth": True,            # write down once a day what everything is worth
     "inventory_history_auto": False,    # ask for the price history with the prices: twice the questions
@@ -269,7 +268,7 @@ class InventoryDesk(md.MarketDesk):
     ON_SHELF: dict[str, str] = {}
 
     def __init__(self, *args: Any, **kw: Any) -> None:
-        self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.8: what things used to cost
+        self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.6: what things used to cost
         super().__init__(*args, **kw)
         self.sources: list[Source] = []
         self.failed: list[str] = []         # games whose inventory Steam did not hand out
@@ -295,7 +294,7 @@ class InventoryDesk(md.MarketDesk):
 
     @property
     def view_hours(self) -> float:
-        """The market window has its own rule; here an old price is better than none (v4.7.8)."""
+        """The market window has its own rule; here an old price is better than none (v4.7.6)."""
         return super().view_hours if self.careful or not self.own["inventory_old_prices"] else math.inf
 
     @property
@@ -471,7 +470,7 @@ class InventoryClient(mk.MarketClient):
 
 
 class ClosedClient(InventoryClient):
-    """Stands in while there is no login (v4.7.8): the kept inventory can be looked at, nothing is asked."""
+    """Stands in while there is no login (v4.7.6): the kept inventory can be looked at, nothing is asked."""
 
     def __init__(self, steamid: int) -> None:
         super().__init__(None, steamid, self._refuse)

@@ -1,11 +1,11 @@
 """ProtonDB ratings: how well does a Windows game run on Linux and the Steam Deck (v4.3.3)?
 
 ProtonDB (protondb.com) collects reports of players and sums them up as platinum, gold, silver,
-bronze or borked. Its pages read one small file per game, which needs no key; there is no list
-with all games. So this module asks one game at a time, with a pause in between, and only for
-games somebody wants to know about: those a collection rule depends on, or the hits of a store
-search on request. Every answer is kept in ``protondb_cache`` of ``steam_cache.db``, also "nobody
-has reported on this one". The Flutter app shares it (``lib/core/protondb.dart``).
+bronze or borked. Its pages read one small file per game, which needs no key; there is no list with
+all games. So this module asks one game at a time, with a pause in between, and only for games
+somebody wants to know about: those a collection rule depends on, or the hits of a store search on
+request. Every answer is kept in ``protondb_cache`` of ``steam_cache.db``, also "nobody has reported
+on this one".
 """
 from __future__ import annotations
 

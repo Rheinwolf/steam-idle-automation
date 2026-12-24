@@ -1,4 +1,4 @@
-"""The package catalog as both windows show it (v4.6.2), and its place in the engine of the Qt window.
+"""The package catalog as the window shows it (v4.6.2), and its place in the engine of the Qt window.
 
 The rules are in :mod:`steam_packages`; here is what it says and :class:`PackagesMixin`.
 """

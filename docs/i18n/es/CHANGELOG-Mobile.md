@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [4.7.1] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/shared_test.dart`)
+
 ## [4.6.9] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

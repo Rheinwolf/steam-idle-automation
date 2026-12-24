@@ -6,7 +6,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 
 Think of MCP as a universal power socket: the program is the socket, every AI app brings the same plug.
 
-> In both programs: Python since 3.5.3, Flutter since 3.9.9.
+> Since 3.5.3.
 
 ## Turn it on (2 clicks)
 

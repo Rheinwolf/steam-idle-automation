@@ -9,20 +9,18 @@
 ## 回報錯誤或請求功能
 1. 先搜尋[現有的 issue](https://github.com/Rheinwolf/steam-idle-automation/issues)。
 2. 用 **Bug report** 或 **Feature request** 表單建立新 issue。
-3. 說明程式（Python/Tkinter、Flutter/Dart 或手機 App）、版本和你的系統。
+3. 說明程式（Python 或手機 App）、版本和你的系統。
 4. 如果可以，請附上 `文件/Steam Idle Automation` 中的 `steam_idle.log` – **先刪除 API 金鑰、Cookie 和密碼。**
 
 安全問題絕不要發在公開 issue 中：見 [SECURITY.md](SECURITY.md)。
 
 ## 提交修改
 1. Fork 儲存庫並從 `main` 建立分支。
-2. 讓兩個桌面程式保持一致：`src/steam_idle/` 中的功能通常在 `flutter_preview/lib/` 中也需要。
-3. 執行測試：
+2. 執行測試：
    - Python：`python -m unittest discover -s tests`（新測試寫成 `unittest.TestCase`）。
-   - Flutter：`cd flutter_preview && flutter test`。
    - 手機 App：`cd mobile && flutter test`。
-4. 在 `CHANGELOG-Python.md` / `CHANGELOG-Flutter.md` / `CHANGELOG-Mobile.md` 中新增條目。
-5. 開啟拉取請求並填寫範本。
+3. 在 `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` 中新增條目。
+4. 開啟拉取請求並填寫範本。
 
 ## 專案規則
 - **語言：** 程式碼、註解和文件使用英文。文字和文件另有 16 種翻譯（`docs/i18n/<語言>/`）；請更新它們，或在拉取請求中註明仍需翻譯。

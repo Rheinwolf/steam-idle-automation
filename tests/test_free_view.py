@@ -1,4 +1,4 @@
-"""v2.7.0: Free Packages list order, status tabs and the shared sort keys (parity with Flutter)."""
+"""v2.7.0: Free Packages list order, status tabs and the shared sort keys ."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def _names(rows: list[tuple]) -> list[str]:
 
 
 class ViewSortTests(unittest.TestCase):
-    def test_same_eight_choices_as_flutter(self) -> None:
+    def test_the_eight_choices(self) -> None:
         self.assertEqual(
             set(VIEW_SORTS),
             {"achievements_desc", "achievements_asc", "name_asc", "name_desc",
@@ -101,7 +101,7 @@ class ConfigMigrationTests(unittest.TestCase):
         s = self._load({"free_sort_by": "achievements_desc"})
         self.assertEqual((s.free_sort_by, s.free_store_sort_by), ("achievements_desc", ""))
 
-    def test_values_written_by_flutter_are_kept(self) -> None:
+    def test_values_written_by_the_flutter_program_are_kept(self) -> None:
         s = self._load({"free_sort_by": "name_desc", "free_store_sort_by": "Reviews_DESC"})
         self.assertEqual((s.free_sort_by, s.free_store_sort_by), ("name_desc", "Reviews_DESC"))
         s = self._load({"free_sort_by": "???", "free_store_sort_by": "???"})

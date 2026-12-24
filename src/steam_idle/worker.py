@@ -374,7 +374,7 @@ def _refused(exc: SteamworksError, dll: Path, steam_path: str = "", appid: int =
     else:
         from . import steam_state
     answer = steam_state.second_opinion(steam_path, library=Path(dll) if is_steamclient(dll) else None)
-    if answer != steam_state.OK:        # the program itself asks once more (headless.py, v4.7.6)
+    if answer != steam_state.OK:        # the program itself asks once more (headless.py, v4.7.4)
         say(appid, f"Second opinion: {steam_state.TEXTS[answer]}")
     return answer == steam_state.OK
 

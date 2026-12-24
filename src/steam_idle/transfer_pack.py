@@ -2,7 +2,7 @@
 
 Day to day the secrets are sealed with the master key of this PC (see
 :mod:`key_vault`), so a copied ``config.json`` cannot open them anywhere else.
-For a move, both apps write a transfer file protected by a password the user
+For a move, the app writes a transfer file protected by a password the user
 picks once:
 
 * key: Argon2id (RFC 9106, ``cryptography``; 64 MiB, 3 passes, 4 lanes by default),
@@ -16,7 +16,6 @@ File (JSON, ``.siapack``)::
 
 Content: ``{"secrets": {key: plain text, …}, "files": {name: text, …}, "created": …, "app": …}``.
 ``files`` carries the phone remote's certificate, so the paired phone keeps working.
-Same format as ``transfer_pack.dart``; a file written by one app opens in the other.
 """
 from __future__ import annotations
 

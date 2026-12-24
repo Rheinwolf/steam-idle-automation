@@ -3,11 +3,10 @@
 The change logs lie translated in the repository (``docs/i18n/<language>/CHANGELOG*.md``). They are
 read from the tag of the version in question, kept in the cache folder (loaded in the background as
 soon as a version is known, :func:`keep`) and put together here: per
-version first what both programs share, then what only this program got. Without a translation the
+version first what everybody got, then what only this program got. Without a translation the
 English file is shown, without a connection the last loaded one plus the release texts.
 
-No window code; ``flutter_preview/lib/core/changelog.dart`` does the same and both are checked
-against ``tests/fixtures/shared/changelog.json``.
+No window code; checked against ``tests/fixtures/shared/changelog.json``.
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # Dodatkowe narzędzia
 
-Poza idlowaniem oba programy mają małą skrzynkę narzędzi, głównie w **⚙ Ustawieniach** lub w zakładce **🎁 Free Packages**.
+Poza idlowaniem program ma małą skrzynkę narzędzi, głównie w **⚙ Ustawieniach** lub w zakładce **🎁 Free Packages**.
 
 ## 🃏 Karty kolekcjonerskie (3.1.5)
 Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę odznak (`cards_check_minutes`). Domyślnie 4 gry naraz (`cards_parallel`). Wymaga logowania Free Packages.
@@ -27,7 +27,7 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
 - **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
 
-### Ekwipunek pamięta wszystko (4.7.8)
+### Ekwipunek pamięta wszystko (4.7.6)
 - **Zawartość i ceny zostają:** strona Ekwipunek otwiera się od razu z ostatnim znanym stanem, także bez internetu i bez logowania. Stare ceny szarzeją, zamiast znikać. Nic nie jest sprzedawane według starej ceny; najpierw program pyta Steam ponownie.
 - **„Historia cen”:** kliknięcie prawym przyciskiem na przedmiot pokazuje wykres z liczbą sprzedanych sztuk; jest też kolumna z trendem 30 dni i eksport do CSV. „Wartość w czasie” pokazuje, ile twój ekwipunek był wart dzień po dniu.
 - **„Cały rynek” (domyślnie wyłączone):** zapisuje około 460 000 przedmiotów z ceną i ofertami w pamięci podręcznej i pozwala je przeszukiwać. Pyta powoli i bez twojego logowania, pamięta miejsce i można to wstrzymać. Wszystkie limity da się ustawić.
@@ -45,7 +45,7 @@ Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wyb
 
 **Edytor zapisów (3.8.4):** *✏ Edytuj zapis…* otwiera pliki zapisów wybranej gry i zmienia pojedyncze wartości: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs Unity w rejestrze i zapisy gzip/zlib w ich formacie, resztę jako hex (szukanie liczb i tekstu, zmiana bajtów). Zapisywane są tylko zmienione wartości, reszta zostaje bajt w bajt. Przed każdym zapisem plik jest kopiowany do `savegames/editor/<AppID>/` (*Cofnij* go przywraca); jeśli gra w międzyczasie zmieniła plik, nic nie jest zapisywane. Najpierw zamknij grę. 22 opcje (`save_editor_*`).
 
-**Nowa karta główna *💾 Zapisy gier* (3.9.0):** każda gra z biblioteki na jednej liście, obok zapisy znalezione na tym PC (foldery Steam Cloud i lokalizacje Ludusavi): źródło, pliki, rozmiar, ostatnia zmiana i dotychczasowe kopie. Szukaj po nazwie lub AppID, pokazuj wszystkie gry, tylko z zapisami albo tylko bez, i sortuj po nazwie, ostatniej zmianie, rozmiarze lub AppID – niezależnie od tego, co jest idlowane. *✏ Edytuj zapis…*, *💾 Zrób kopię teraz*, *📂 Otwórz folder* i *Pokaż lokalizacje* działają na wybranej grze; *📄 Otwórz dowolny plik…* otwiera zapis, którego wyszukiwanie nie znalazło. Wcześniej edytor był cztery kliknięcia w głąb: *Ustawienia → Dodatki → Zapisy gier*. *✏ Edytuj zapis…* od razu otwiera edytor tej gry, *🗂 Zapisy gier …* otwiera okno kopii z już zaznaczoną grą. szukaj automatycznie po otwarciu karty, pokazuj też zapisy gier spoza biblioteki, pokazuj kopie i co robi podwójne kliknięcie (edycja, lokalizacje, folder, kopia; w programie Flutter długie naciśnięcie). Zapisywane w `config.json` (`savetab_*`).
+**Nowa karta główna *💾 Zapisy gier* (3.9.0):** każda gra z biblioteki na jednej liście, obok zapisy znalezione na tym PC (foldery Steam Cloud i lokalizacje Ludusavi): źródło, pliki, rozmiar, ostatnia zmiana i dotychczasowe kopie. Szukaj po nazwie lub AppID, pokazuj wszystkie gry, tylko z zapisami albo tylko bez, i sortuj po nazwie, ostatniej zmianie, rozmiarze lub AppID – niezależnie od tego, co jest idlowane. *✏ Edytuj zapis…*, *💾 Zrób kopię teraz*, *📂 Otwórz folder* i *Pokaż lokalizacje* działają na wybranej grze; *📄 Otwórz dowolny plik…* otwiera zapis, którego wyszukiwanie nie znalazło. Wcześniej edytor był cztery kliknięcia w głąb: *Ustawienia → Dodatki → Zapisy gier*. *✏ Edytuj zapis…* od razu otwiera edytor tej gry, *🗂 Zapisy gier …* otwiera okno kopii z już zaznaczoną grą. szukaj automatycznie po otwarciu karty, pokazuj też zapisy gier spoza biblioteki, pokazuj kopie i co robi podwójne kliknięcie (edycja, lokalizacje, folder, kopia). Zapisywane w `config.json` (`savetab_*`).
 
 **Zapisy gry zwykłym językiem, menu kodów i mody (4.0.0):**
 - **Pieniądze zamiast krzaczków:** pieniądze, doświadczenie, ciastka czy orby są zwykłymi wartościami z szybkimi przyciskami (+1 000 000, ×10, Maks.) i gotowymi kodami, np. „napraw wszystko” albo „wszystkie umiejętności”. Pierwsze gry: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.

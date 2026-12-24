@@ -1,4 +1,4 @@
-"""What something cost over time (v4.7.8): the chart, and the page with it for one thing of the Steam market."""
+"""What something cost over time (v4.7.6): the chart, and the page with it for one thing of the Steam market."""
 from __future__ import annotations
 
 import contextlib

@@ -1,6 +1,6 @@
 # Herramientas extra
 
-Además del idle, ambos programas traen una pequeña caja de herramientas, sobre todo en **⚙ Ajustes** o en la pestaña **🎁 Free Packages**.
+Además del idle, el programa trae una pequeña caja de herramientas, sobre todo en **⚙ Ajustes** o en la pestaña **🎁 Free Packages**.
 
 ## 🃏 Cromos (3.1.5)
 Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias cada 20 minutos (`cards_check_minutes`). 4 juegos a la vez por defecto (`cards_parallel`). Necesita el inicio de sesión de Free Packages.
@@ -27,7 +27,7 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **Reglas propias:** precio mínimo, copias que se quedan, tipos, límites diarios, pausas, columnas y doble clic se ajustan en la misma página. La ventana del mercado conserva sus propias reglas, más prudentes. La lista se puede guardar como archivo CSV.
 - **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
 
-### El inventario lo recuerda todo (4.7.8)
+### El inventario lo recuerda todo (4.7.6)
 - **El contenido y los precios se quedan:** la página Inventario se abre al instante con lo último que sabía, incluso sin internet o sin sesión. Los precios viejos se ven en gris en vez de desaparecer. Nunca se vende según un precio viejo; antes se vuelve a preguntar a Steam.
 - **«Historial de precios»:** el clic derecho en un artículo muestra su gráfico con las unidades vendidas; además hay una columna con la tendencia de 30 días y exportación a CSV. «Valor en el tiempo» muestra cuánto valía tu inventario día a día.
 - **«Todo el mercado» (desactivado por defecto):** guarda unos 460.000 artículos con precio y ofertas en la caché y permite buscarlos. Pregunta despacio y sin tu sesión, recuerda por dónde iba y se puede pausar. Todos los límites se pueden ajustar.
@@ -45,7 +45,7 @@ Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos ele
 
 **Editor de partidas (3.8.4):** *✏ Editar partida…* abre los archivos de guardado del juego elegido y cambia valores sueltos: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs de Unity en el registro y partidas gzip/zlib en su formato, lo demás en hexadecimal (búsqueda de números y texto, cambiar bytes). Solo se escriben los valores cambiados, el resto queda byte a byte. Antes de cada guardado el archivo se copia a `savegames/editor/<AppID>/` (*Deshacer* lo recupera); si el juego cambió el archivo mientras tanto, no se escribe nada. Cierra el juego antes. 22 opciones (`save_editor_*`).
 
-**Nueva pestaña principal *💾 Partidas* (3.9.0):** cada juego de tu biblioteca en una lista, junto a las partidas encontradas en este PC (carpetas de Steam Cloud y ubicaciones de Ludusavi): origen, archivos, tamaño, último cambio y copias hechas. Busca por nombre o AppID, muestra todos los juegos, solo los que tienen partidas o solo los que no, y ordena por nombre, último cambio, tamaño o AppID, se esté idleando lo que sea. *✏ Editar partida…*, *💾 Hacer copia ahora*, *📂 Abrir carpeta* y *Mostrar ubicaciones* actúan sobre el juego elegido; *📄 Abrir cualquier archivo…* abre una partida que la búsqueda no encontró. Antes el editor estaba a cuatro clics bajo *Ajustes → Extras → Partidas*. *✏ Editar partida…* abre el editor de ese juego directamente, *🗂 Partidas …* abre la ventana de copias con el juego ya seleccionado. buscar automáticamente al abrir la pestaña, mostrar también partidas de juegos fuera de la biblioteca, mostrar copias y qué hace el doble clic (editar, ubicaciones, carpeta, copia; en el programa Flutter, pulsación larga). Se guardan en `config.json` (`savetab_*`).
+**Nueva pestaña principal *💾 Partidas* (3.9.0):** cada juego de tu biblioteca en una lista, junto a las partidas encontradas en este PC (carpetas de Steam Cloud y ubicaciones de Ludusavi): origen, archivos, tamaño, último cambio y copias hechas. Busca por nombre o AppID, muestra todos los juegos, solo los que tienen partidas o solo los que no, y ordena por nombre, último cambio, tamaño o AppID, se esté idleando lo que sea. *✏ Editar partida…*, *💾 Hacer copia ahora*, *📂 Abrir carpeta* y *Mostrar ubicaciones* actúan sobre el juego elegido; *📄 Abrir cualquier archivo…* abre una partida que la búsqueda no encontró. Antes el editor estaba a cuatro clics bajo *Ajustes → Extras → Partidas*. *✏ Editar partida…* abre el editor de ese juego directamente, *🗂 Partidas …* abre la ventana de copias con el juego ya seleccionado. buscar automáticamente al abrir la pestaña, mostrar también partidas de juegos fuera de la biblioteca, mostrar copias y qué hace el doble clic (editar, ubicaciones, carpeta, copia). Se guardan en `config.json` (`savetab_*`).
 
 **Partidas guardadas en texto claro, menú de trucos y mods (4.0.0):**
 - **Dinero en vez de jeroglíficos:** dinero, experiencia, galletas u orbes aparecen como valores sencillos, con botones rápidos (+1.000.000, ×10, Máx.) y trucos listos como «reparar todo» o «todas las habilidades». Primeros juegos: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.

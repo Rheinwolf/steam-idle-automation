@@ -45,7 +45,6 @@ def fixture_world():
 
 
 class SharedFixtureTests(unittest.TestCase):
-    """The Flutter app runs the same file (test/collection_rules_test.dart)."""
 
     def test_every_case(self):
         data, games, facts = fixture_world()

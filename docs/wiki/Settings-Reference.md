@@ -1,19 +1,15 @@
 # Settings reference
 
-All settings are stored in `config.json` in the data folder and are shared by both programs. The name in `code` is the key in the file.
+All settings are stored in `config.json` in the data folder. The name in `code` is the key in the file.
 
-On a wide screen the Settings page shows its groups in up to three columns: Python/Tkinter from about 2100 px window width (two from 1300 px), Flutter/Dart from about 1900 px page width (two from 1150 px). Narrower windows keep one column.
+On a wide screen the Settings page shows its groups in up to three columns: Python from about 2100 px window width (two from 1300 px). Narrower windows keep one column.
 
 ## General
 | Key | Default | Meaning |
 |---|---|---|
 | `api_key` | empty | Steam Web API key (optional, 32 characters) |
 | `steam_id` | auto | your 17-digit SteamID64 |
-| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter also knows all 17 since 3.8.6 and switches at once; applies after a restart (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): texts not translated yet appear in `en` (recommended) or `de` (the German original) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = Arabic right to left (recommended), `ltr` = always left to right, `rtl` = always right to left |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = like the language (recommended), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): Steam store data (genres, names) in the app language (`auto`, recommended) or always `english`; Hindi always gets English |
+| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; applies after a restart (3.8.3) |
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | `update_mode` = `off`: Still look for new versions and only tell me |
@@ -322,11 +318,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (4.3.6) |
 | `inventory_double` | market | Double-click (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Columns (4.3.6) |
-| `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (4.7.8) |
-| `inventory_worth` | on | Write down once a day what the inventory is worth (4.7.8) |
-| `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (4.7.8) |
-| `inventory_history_hours` | 168 | Ask for a price history again after (hours) (4.7.8) |
-| `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (4.7.8) |
+| `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (4.7.6) |
+| `inventory_worth` | on | Write down once a day what the inventory is worth (4.7.6) |
+| `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (4.7.6) |
+| `inventory_history_hours` | 168 | Ask for a price history again after (hours) (4.7.6) |
+| `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -360,17 +356,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pkgs_recent` | 100000 | Newest package numbers in the short run (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pause between questions (ms) (4.6.2) |
 | `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
-| `mkt_on` | off | Keep the whole Steam market in the cache (4.7.8) |
-| `mkt_scope` | all | What to load (4.7.8) |
-| `mkt_auto` | on | Load everything again by itself (4.7.8) |
-| `mkt_days` | 30 | Load again after (days) (4.7.8) |
-| `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.8) |
-| `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.8) |
-| `mkt_only` | "" | Only these games (AppIDs) (4.7.8) |
-| `mkt_skip` | "" | Leave out these games (AppIDs) (4.7.8) |
-| `mkt_points` | 60 | Earlier prices to keep per item (4.7.8) |
-| `mkt_results` | 1000 | Most hits a search shows (4.7.8) |
-| `mkt_convert` | on | Convert prices into my currency (4.7.8) |
+| `mkt_on` | off | Keep the whole Steam market in the cache (4.7.6) |
+| `mkt_scope` | all | What to load (4.7.6) |
+| `mkt_auto` | on | Load everything again by itself (4.7.6) |
+| `mkt_days` | 30 | Load again after (days) (4.7.6) |
+| `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.6) |
+| `mkt_only` | "" | Only these games (AppIDs) (4.7.6) |
+| `mkt_skip` | "" | Leave out these games (AppIDs) (4.7.6) |
+| `mkt_points` | 60 | Earlier prices to keep per item (4.7.6) |
+| `mkt_results` | 1000 | Most hits a search shows (4.7.6) |
+| `mkt_convert` | on | Convert prices into my currency (4.7.6) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote

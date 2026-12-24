@@ -1,6 +1,6 @@
 # Extra hulpmiddelen
 
-Naast idlen hebben beide programma's een kleine gereedschapskist, vooral in **⚙ Instellingen** of op het tabblad **🎁 Free Packages**.
+Naast idlen heeft het programma een kleine gereedschapskist, vooral in **⚙ Instellingen** of op het tabblad **🎁 Free Packages**.
 
 ## 🃏 Ruilkaarten (3.1.5)
 Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 minuten (`cards_check_minutes`). Standaard 4 games tegelijk (`cards_parallel`). Heeft de Free Packages-login nodig.
@@ -27,7 +27,7 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
 - **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
 
-### De inventaris onthoudt alles (4.7.8)
+### De inventaris onthoudt alles (4.7.6)
 - **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
 - **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.
 - **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
@@ -45,7 +45,7 @@ Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen o
 
 **Savegame-editor (3.8.4):** *✏ Savegame bewerken…* opent de savebestanden van het gekozen spel en wijzigt losse waarden: JSON, INI/CFG, XML, plist, SQLite, Unity-PlayerPrefs in het register en gzip/zlib-saves in hun eigen formaat, de rest als hex (zoeken naar getallen en tekst, bytes wijzigen). Alleen gewijzigde waarden worden geschreven, de rest blijft byte voor byte. Vóór elke keer opslaan wordt het bestand gekopieerd naar `savegames/editor/<AppID>/` (*Ongedaan maken* zet het terug); heeft het spel het bestand intussen gewijzigd, dan wordt er niets geschreven. Sluit eerst het spel. 22 opties (`save_editor_*`).
 
-**Nieuw hoofdtabblad *💾 Savegames* (3.9.0):** elk spel uit je bibliotheek in één lijst, met daarnaast de savegames die op deze pc gevonden zijn (Steam Cloud-mappen en Ludusavi-locaties): bron, bestanden, grootte, laatste wijziging en de back-ups tot nu toe. Zoek op naam of AppID, toon alle spellen, alleen met of alleen zonder savegame, en sorteer op naam, laatste wijziging, grootte of AppID – wat er ook idlet. *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*. *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd. automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up; in het Flutter-programma lang drukken). Opgeslagen in `config.json` (`savetab_*`).
+**Nieuw hoofdtabblad *💾 Savegames* (3.9.0):** elk spel uit je bibliotheek in één lijst, met daarnaast de savegames die op deze pc gevonden zijn (Steam Cloud-mappen en Ludusavi-locaties): bron, bestanden, grootte, laatste wijziging en de back-ups tot nu toe. Zoek op naam of AppID, toon alle spellen, alleen met of alleen zonder savegame, en sorteer op naam, laatste wijziging, grootte of AppID – wat er ook idlet. *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*. *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd. automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up). Opgeslagen in `config.json` (`savetab_*`).
 
 **Savegames in gewone taal, cheatmenu en mods (4.0.0):**
 - **Geld in plaats van wartaal:** geld, ervaring, koekjes of orbs staan er als gewone waarden, met snelknoppen (+1.000.000, ×10, Max) en kant-en-klare cheats zoals ‘alles repareren’ of ‘alle vaardigheden’. Eerste games: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.

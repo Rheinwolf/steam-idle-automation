@@ -1,4 +1,4 @@
-"""Settings block "The whole Steam market" among the cache options (v4.7.8): start, pause, progress, delete."""
+"""Settings block "The whole Steam market" among the cache options (v4.7.6): start, pause, progress, delete."""
 from __future__ import annotations
 
 import contextlib

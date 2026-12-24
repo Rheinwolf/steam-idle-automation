@@ -39,7 +39,6 @@ def _ml(d):
 
 
 class SharedCasesTests(unittest.TestCase):
-    """The Flutter app runs the very same cases (flutter_preview/test/total_eta_test.dart)."""
 
     def test_shared_cases_match(self) -> None:
         data = json.loads(CASES.read_text(encoding="utf-8"))

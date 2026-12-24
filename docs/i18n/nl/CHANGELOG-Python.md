@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Nederlands
 
-Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.7.8] – 2026-12-24
+## [4.7.6] – 2026-12-24
 
 ### Toegevoegd – De inventaris onthoudt alles
 - **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
@@ -12,7 +12,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
 - **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Opgelost – Gevonden in het logboek van dagelijks gebruik
 - **Een bestand in gebruik telt niet meer als beschadigd:** hield een virusscanner of synchronisatieprogramma een instellingenbestand even vast, dan nam het programma de oudere reservekopie. Nu wacht het kort en leest het bestand opnieuw.
@@ -20,6 +20,10 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Inventaris en markt:** herkent de Steam-community je aanmelding niet, dan toont de inventarispagina nu de knop die je erheen brengt. Het programma wacht ook niet meer steeds opnieuw tot 20 seconden.
 - **Evenementenhulp:** na het laatste spel van de lijst geeft hij Steam even de tijd om het sale-item toe te voegen voordat hij voor die dag stopt.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

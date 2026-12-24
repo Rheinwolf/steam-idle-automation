@@ -16,7 +16,7 @@ Only facts go in: start and end of a worker that Steam accepted. A run belongs t
 year it began in. The same run seen twice (log and recorder, both programs, before and after an
 update) overlaps itself; :func:`merge_spans` counts such time once.
 
-No window code. The Dart twin is ``flutter_preview/lib/core/play_history.dart``.
+No window code.
 """
 from __future__ import annotations
 

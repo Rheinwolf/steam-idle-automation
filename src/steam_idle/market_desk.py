@@ -20,10 +20,10 @@ from .debug_log import dlog_info, dlog_warn
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
 SELL_ORDER_HOURS = 0.1      # buy orders move faster
 SKIP_PROTECTED = "protected"
-SAVE_EVERY = 25             # prices of a long run are written down in between (v4.7.8)
+SAVE_EVERY = 25             # prices of a long run are written down in between (v4.7.6)
 
 
-# the options page of both windows: key and kind of control; the rest is folded away under "Advanced"
+# the options page: key and kind of control; the rest is folded away under "Advanced"
 BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("market_min_price", "money"),
                  ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"),
                  ("market_trade_bot", "check"), ("market_trade_filter", "trade_filter"))
@@ -601,7 +601,7 @@ class MarketDesk:
     def plan(self, items: Iterable[mk.Item], to_orders: bool = False) -> mk.Plan:
         sold, value = self.log.today(self.client.steamid)
         chosen = list(items)
-        # what is only shown because nothing newer is known must not become an offer (v4.7.8)
+        # what is only shown because nothing newer is known must not become an offer (v4.7.6)
         hours = max(self.fresh_hours, self.options["market_price_hours"])
         prices = {i.market_key: p for i in chosen
                   if (p := self.book.get(i.market_key, self.currency, hours)) is not None}
