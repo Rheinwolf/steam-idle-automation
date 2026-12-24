@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.7.3] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
 ## [4.7.2] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -408,6 +408,7 @@ steam-idle serve playtime
 | 4.7.0 | Jedno okno programu na PC, to z Qt; klasyczne okno i program Flutter na PC dostają pożegnalne wydanie | ✅ |
 | 4.7.1 | Jeden program na PC: program Flutter nie jest już dołączony, aplikacje na telefon zostają | ✅ |
 | 4.7.2 | Historia pingów: każdy pomiar jest zapisywany na komputerze, w obu kierunkach, i pokazywany w aplikacji na telefonie | ✅ |
+| 4.7.3 | Aktualizacje dobrze widoczne: przyciski na pasku tytułu, powiadomienie Windows z odliczaniem i karta, gdy okna nie ma | ✅ |
 
 ## Społeczność
 

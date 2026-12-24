@@ -408,6 +408,7 @@ steam-idle serve playtime
 | 4.7.0 | Una sola ventana para el programa de PC, la de Qt; la ventana clásica y el programa Flutter para PC reciben una versión de despedida | ✅ |
 | 4.7.1 | Un solo programa para el PC: el programa Flutter ya no está incluido, las aplicaciones móviles siguen | ✅ |
 | 4.7.2 | Historial de pings: cada medición se guarda en el PC, en ambas direcciones, y se muestra en la app del móvil | ✅ |
+| 4.7.3 | Actualizaciones bien visibles: botones en la barra de título, notificación de Windows con cuenta atrás y una tarjeta mientras la ventana no está | ✅ |
 
 ## Comunidad
 

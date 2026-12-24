@@ -4,6 +4,10 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [4.7.3] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.7.2] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

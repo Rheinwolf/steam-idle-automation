@@ -9,6 +9,14 @@ Até a v4.7.0 havia dois programas para PC. Cada um tem seu próprio registro; o
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.3] – 2026-12-24
+
+### Adicionado – Atualizações bem visíveis
+- **Dois botões na barra de título:** o primeiro procura uma atualização e vira “Atualizar para v…” assim que houver uma; ele também mostra o download e a contagem regressiva. Ao lado, “Novidades” mostra o que mudou. Os dois aparecem em todas as páginas e podem ser desativados.
+- **Uma notificação do Windows de verdade:** antes de uma atualização automática, o próprio Windows avisa, com uma barra de contagem regressiva e os botões “Agora” e “Mais tarde”. Se o Windows segurar as notificações, o aviso aparece na janela como antes, sem ficar cortado embaixo.
+- **A janela não some mais sem explicação:** enquanto o programa muda para a nova versão, um pequeno cartão fica no lugar e diz que seus jogos continuam rodando.
+- **Aviso depois:** após cada atualização, mesmo iniciada por você, uma notificação diz qual versão está em uso, com um botão para as novidades.
+
 ## [4.7.2] – 2026-12-24
 
 ### Adicionado – App do celular: histórico de pings

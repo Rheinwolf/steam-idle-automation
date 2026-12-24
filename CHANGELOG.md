@@ -9,6 +9,14 @@ Up to v4.7.0 there were two programs for the PC. Each one has its own change log
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.3] – 2026-12-24
+
+### Added – Updates in plain sight
+- **Two buttons in the title bar:** The first one looks for an update and turns into “Update to v…” as soon as there is one; it also shows the loading and the countdown. Next to it, “Changelog” shows what changed. Both are there on every page and can be switched off.
+- **A real Windows notification:** Before an automatic update, Windows itself tells you, with a bar that counts down and the buttons “Now” and “Later”. If Windows keeps notifications to itself, the notice appears in the window as before, no longer cut off at the bottom.
+- **No more vanishing window:** While the program changes to the new version, a small card stands in its place and says that your games keep running.
+- **Told afterwards:** After every update, also one you started yourself, a notification says which version runs now, with a button to what is new.
+
 ## [4.7.2] – 2026-12-24
 
 ### Added – Phone app: ping history
