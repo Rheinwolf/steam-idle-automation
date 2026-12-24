@@ -16,7 +16,9 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 ## [4.6.7] – 2026-12-24
 
-Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+### Behoben – Paketsuche
+- **Alte Pakete verschwinden:** War der Paket-Katalog zum ersten Mal vollständig, konnte die Paketsuche weiter veraltete Pakete zeigen. Jetzt verschwinden sie sofort.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

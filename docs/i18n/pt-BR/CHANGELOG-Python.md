@@ -16,7 +16,9 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+### Corrigido – Busca de pacotes
+- **Pacotes antigos somem:** Quando o catálogo de pacotes ficava completo pela primeira vez, a busca podia continuar mostrando pacotes desatualizados. Agora eles somem na hora.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 
