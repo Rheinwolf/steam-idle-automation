@@ -7,7 +7,7 @@
 ## [4.7.9] – 2026-12-24
 
 - **更清楚的設定：** 「自動重新載入全部」現在叫「自動更新」，用於 Steam 市集和組合包。Steam 市集的更新不會刪除任何內容。市集卡片還會顯示正在讀取哪款遊戲：從 Steam 本身開始。
-- **Tests:** +10 (`tests/test_app_names.py`)
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

@@ -7,7 +7,7 @@
 ## [4.7.9] – 2026-12-24
 
 - **更清楚的设置：** “自动重新加载全部”现在叫“自动更新”，用于 Steam 市场和捆绑包。Steam 市场的更新不会删除任何内容。市场卡片还会显示正在读取哪款游戏：从 Steam 自身开始。
-- **Tests:** +10 (`tests/test_app_names.py`)
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

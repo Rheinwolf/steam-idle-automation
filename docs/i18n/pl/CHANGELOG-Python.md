@@ -7,7 +7,7 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 ## [4.7.9] – 2026-12-24
 
 - **Jaśniejsze ustawienia:** „Samo wczytuj wszystko ponownie” nazywa się teraz „Aktualizuj automatycznie”, przy rynku Steam i przy pakietach. Na rynku Steam nic nie jest usuwane. Karta rynku mówi też, którą grę właśnie czyta: zaczyna od samego Steam.
-- **Tests:** +10 (`tests/test_app_names.py`)
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

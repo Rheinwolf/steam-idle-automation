@@ -7,7 +7,7 @@ Uma versão que não aparece aqui não traz mudanças para este programa.
 ## [4.7.9] – 2026-12-24
 
 - **Configurações mais claras:** “Carregar tudo de novo sozinho” agora se chama “Atualizar automaticamente”, no mercado da Steam e nos pacotes. No mercado da Steam nada é apagado. O cartão do mercado também diz qual jogo está lendo: começa pela própria Steam.
-- **Tests:** +10 (`tests/test_app_names.py`)
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 
