@@ -4,7 +4,7 @@
 
 두 프로그램 모두에 해당하는 변경 사항은 여기에 **한 번만**, 최신순으로 적습니다. 아래 두 프로그램 변경 기록에는 그 프로그램만의 변경 사항만 적습니다.
 
-Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각각 자체 변경 내역이 있습니다:
+v4.7.0까지는 PC용 프로그램이 두 개였습니다. 각각 자체 변경 내역이 있으며, Flutter 내역은 거기서 끝납니다:
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
@@ -28,6 +28,9 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 ### 변경 – PC용 프로그램은 하나
 - **PC용 Flutter 프로그램은 종료되었습니다:** 마지막 버전은 v4.7.0이며 [전용 페이지](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)에서 계속 받을 수 있습니다. 설치된 프로그램은 계속 작동하지만 더 이상 업데이트를 받지 않습니다. 설정과 진행 상황은 공유되므로 이 릴리스의 프로그램을 설치하고 이어서 쓰면 됩니다. 휴대폰 앱은 유지되며 모든 릴리스에 포함됩니다.
 - **더 간단한 설치 프로그램:** Windows, Linux, Mac용 설치 프로그램에는 프로그램이 하나만 들어 있어 더 이상 무엇을 설치할지 묻지 않습니다. 이미 설치된 Flutter 프로그램은 건드리지 않으며, 다른 프로그램처럼 제거할 수 있습니다.
+
+### 수정 – Linux에서 다시 시작됩니다
+- **조금 오래된 Linux 시스템:** v4.6.9와 v4.7.0을 포함한 최근 Linux(x86_64) 릴리스는 Ubuntu 26.04 같은 아주 새로운 시스템에서만 시작되었습니다. 이제 프로그램은 Ubuntu 24.04(glibc 2.39)부터 작동하며, 더 새로운 것을 요구하는 파일이 있으면 빌드가 멈춥니다. 사용 중인 프로그램이 시작되지 않으면 이 버전을 직접 내려받으세요.
 
 ## [4.7.0] – 2026-12-24
 
