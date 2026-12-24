@@ -521,7 +521,7 @@ const Map<String, String> itTexts = {
   'Tailscale (unterwegs)': 'Tailscale (fuori casa)',
   'Sonstiges Netz': 'Altra rete',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Telecomando dal telefono (iPhone e Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Controlla Tempo di gioco, Obiettivi e Pacchetti gratuiti dal telefono. Questo PC serve la pagina: aprila in Safari sull\'iPhone e scegli "Aggiungi alla schermata Home". Fuori casa funziona con l\'app gratuita Tailscale su PC e telefono.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Controlla Tempo di gioco, Obiettivi e Pacchetti gratuiti dal telefono. Questo PC serve la pagina: aprila in Safari sull\'iPhone e scegli "Aggiungi alla schermata Home". Fuori casa l\'app del telefono funziona tramite il tuo account Cloudflare gratuito (senza VPN), oppure con l\'app gratuita Tailscale su PC e telefono.',
   'Fernbedienung einschalten': 'Attiva il telecomando',
   'Port': 'Porta',
   '● Aktiv': '● Attivo',
@@ -3469,4 +3469,7 @@ const Map<String, String> itTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Conta anche i giochi non più in vendita',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Tutti i giochi su Steam": solo giochi veri, niente demo né software',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Ogni riga contiene quella sopra. "Conta per Steam" esclude i giochi che Steam sta ancora imparando a conoscere. L\'ultima riga richiede il catalogo di Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Questa scelta decide solo quale indirizzo finisce nel codice QR. A casa scegli la rete domestica. La via attraverso Cloudflare non si sceglie qui: il telefono la impara a casa e la usa da solo quando sei fuori.',
+  'Unterwegs über Cloudflare: {state}': 'Fuori casa tramite Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Si configura nelle impostazioni, in «{title}».',
 };

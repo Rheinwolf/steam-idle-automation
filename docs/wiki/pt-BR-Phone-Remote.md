@@ -133,7 +133,8 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 
 - **Seu PC ao alcance de qualquer lugar:** o celular e o PC se encontram em uma pequena caixa postal na sua própria conta gratuita da Cloudflare. Configure uma vez com poucos cliques nas configurações, grupo do controle pelo celular. Os apps aprendem o caminho sozinhos na próxima vez que você os abrir em casa, sem novo QR code. Em casa eles continuam falando direto com o PC.
 - **Ninguém lê:** cada mensagem é lacrada com AES-256 antes de sair do PC ou do celular. A Cloudflare só transporta envelopes fechados. Nenhuma porta é aberta no roteador, e você decide se fora de casa o celular pode controlar, entrar na Steam e ver o registro, ou só olhar.
-- **Bom saber:** fica desligado até você configurar, e cada pessoa usa a própria conta. O Tailscale continua funcionando, agora com passos e uma verificação que diz o que falta. Até aqui a caixa postal foi testada com o software da Cloudflare em um computador, ainda não com uma conta real e um celular na rede móvel.
+- **Bom saber:** fica desligado até você configurar, e cada pessoa usa a própria conta. O Tailscale continua funcionando, agora com passos e uma verificação que diz o que falta. A configuração com uma conta real da Cloudflare funcionou e nenhum cartão de crédito foi pedido. Um celular na rede móvel ainda não foi testado.
+- Esta escolha só decide qual endereço vai no QR code. Em casa, escolha a rede de casa. O caminho pela Cloudflare não precisa de escolha aqui: o celular o aprende em casa e o usa sozinho quando você está fora. (4.6.5)
 
 ### O outro caminho: Tailscale (VPN)
 

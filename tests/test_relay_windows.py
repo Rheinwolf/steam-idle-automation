@@ -73,6 +73,8 @@ class ClassicTest(Base):
         s = app.settings
         self.assertEqual(app._relay_state.get(), app.t("rl_state_setup"))
         self.assertTrue(app._relay_test.instate(["disabled"]))
+        self.assertIn(app.t("rl_state_setup"), app._relay_pick.get())
+        self.assertIn(app.t("rl_title"), app._relay_pick.get())
         app._relay_setup._work = self.set_up
         app._relay_token.set(TOKEN)
         app._relay_set_up()
@@ -84,6 +86,7 @@ class ClassicTest(Base):
             self.assertNotIn(secret, self.stored())
         app._relay_tick(0)
         self.assertEqual(app._relay_state.get(), app.t("rl_state_home"))
+        self.assertEqual(app._relay_pick.get(), app.t("rl_pick_state", state=app.t("rl_state_home")))
         app._remote_server = self.server(app)
         wait(lambda: app.phone_relay.state()["state"] == "on")
         app.vars["remote_relay_url"].set("no address")
@@ -131,6 +134,7 @@ class QtTest(Base):
         page = win.settings_page.pages["relay"]
         part = page.parts()["relay"]
         self.assertFalse(part.test_button.isEnabled())
+        self.assertIn(win.t("rl_state_setup"), engine.phone_relay.pick_line())
         engine.relay_setup._work = self.set_up
         engine.post = lambda fn: fn()       # the engine's thread is not running here
         part.token.setText(TOKEN)

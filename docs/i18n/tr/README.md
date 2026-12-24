@@ -338,6 +338,7 @@ steam-idle serve playtime
 | 4.6.2 | Paket kataloğu: Steam'deki her paket önbellek veritabanında, Steam'in değişiklik listesiyle güncel tutulur | ✅ |
 | 4.6.3 | Değişiklik günlüğü: bitmemiş sürümler işaretlenir ve her eski sürüm geri getirilebilir | ✅ |
 | 4.6.4 | Başarımlar sekmesinde tablo: kütüphane, ücretsiz paketler ve Steam'deki tüm oyunlar, Steam profilinin saydığıyla birlikte | ✅ |
+| 4.6.5 | Telefon kumandası: adres listesi Cloudflare'in yerini ve kurulu olup olmadığını söylüyor | ✅ |
 
 ## Topluluk
 

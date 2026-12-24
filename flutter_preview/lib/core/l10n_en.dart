@@ -526,7 +526,7 @@ const Map<String, String> enTexts = {
   'Tailscale (unterwegs)': 'Tailscale (on the go)',
   'Sonstiges Netz': 'Other network',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Phone remote (iPhone & Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Control Playtime, Achievements and Free Packages from your phone. This PC serves the page: open it in Safari on the iPhone and choose "Add to Home Screen". On the go it works with the free Tailscale app on PC and phone.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Control Playtime, Achievements and Free Packages from your phone. This PC serves the page: open it in Safari on the iPhone and choose "Add to Home Screen". On the road, the phone app works through your own free Cloudflare account (no VPN), or everything works with the free Tailscale app on PC and phone.',
   'Fernbedienung einschalten': 'Turn on the remote',
   'Port': 'Port',
   '● Aktiv': '● Active',
@@ -3489,4 +3489,7 @@ const Map<String, String> enTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Also count games that are no longer sold',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Every game on Steam": only real games, no demos or software',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Each row contains the one above it. "Steam counts" leaves out games Steam is still learning about. The last row needs the Steam catalog.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'This choice only decides which address goes into the QR code. At home, pick the home network. The way through Cloudflare needs no choice here: the phone learns it at home and uses it on the road by itself.',
+  'Unterwegs über Cloudflare: {state}': 'On the road through Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'You set it up in the settings under “{title}”.',
 };

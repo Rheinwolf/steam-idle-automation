@@ -133,7 +133,8 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 
 - **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.
 - **Nadie lee nada:** cada mensaje se sella con AES-256 antes de salir del PC o del móvil. Cloudflare solo transporta sobres cerrados. No se abre ningún puerto en tu router y tú decides si fuera de casa el móvil puede controlar, iniciar sesión en Steam y ver el registro, o solo mirar.
-- **Conviene saber:** está desactivado hasta que lo configures y cada persona usa su propia cuenta. Tailscale sigue funcionando, ahora con pasos y una comprobación que dice qué falta. Hasta ahora el buzón se ha probado con el software de Cloudflare en un ordenador, todavía no con una cuenta real y un móvil con datos.
+- **Conviene saber:** está desactivado hasta que lo configures y cada persona usa su propia cuenta. Tailscale sigue funcionando, ahora con pasos y una comprobación que dice qué falta. La configuración con una cuenta real de Cloudflare ha funcionado y no se pidió tarjeta de crédito. Aún no se ha probado un móvil con datos móviles.
+- Esta elección solo decide qué dirección lleva el código QR. En casa, elige la red doméstica. El camino por Cloudflare no se elige aquí: el móvil lo aprende en casa y lo usa solo cuando estás fuera. (4.6.5)
 
 ### El otro camino: Tailscale (VPN)
 

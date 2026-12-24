@@ -484,6 +484,10 @@ class Remote(Part):
         side.addWidget(CaptionLabel(plain(t("remote_addresses")), self.body))
         self.places = QVBoxLayout()
         side.addLayout(self.places)
+        self.road = BodyLabel("", self.body)
+        for label in (CaptionLabel(t("rl_pick_hint"), self.body), self.road):
+            label.setWordWrap(True)
+            side.addWidget(label)
         self.group = QButtonGroup(self)
         self.group.idToggled.connect(lambda _i, on: self._draw() if on else None)
         self.finger = CaptionLabel("", self.body)
@@ -503,6 +507,7 @@ class Remote(Part):
         s, server = self.s, self.server
         self.body.setVisible(bool(s.remote_enabled and server is not None))
         self.say(self.state, "" if not s.remote_enabled else self.t("remote_active" if server else "remote_off"))
+        self.say(self.road, self.win.live.engine.phone_relay.pick_line())
         now = (server, server.encrypted, s.remote_port, s.remote_token, s.remote_pair_secret,
                server.tls.fingerprint if server.encrypted and server.tls else "") if server else ()
         if now != self._seen:

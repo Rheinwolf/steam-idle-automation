@@ -60,4 +60,7 @@ const Map<String, String> kRelayDe = {
   'rl_ts_phone_on': '{name} ist verbunden.',
   'rl_ts_phone_off': '{name} ist nicht verbunden (zuletzt gesehen: {time}). Öffne Tailscale am Handy und schalte es ein.',
   'rl_ts_scan': 'Alles bereit. Wähle jetzt oben {ip} und scanne den QR-Code mit der Handy-App.',
+  'rl_pick_hint': 'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.',
+  'rl_pick_state': 'Unterwegs über Cloudflare: {state}',
+  'rl_pick_where': 'Einrichten kannst du es in den Einstellungen unter „{title}“.',
 };

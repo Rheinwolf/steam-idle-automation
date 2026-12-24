@@ -133,7 +133,8 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 
 - **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
 - **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
-- **Goed om te weten:** het staat uit tot je het instelt, en iedereen gebruikt een eigen account. Tailscale werkt nog steeds, nu met stappen en een controle die zegt wat er ontbreekt. Tot nu toe is de postbus getest met de software van Cloudflare op een computer, nog niet met een echt account en een telefoon op mobiel internet.
+- **Goed om te weten:** het staat uit tot je het instelt, en iedereen gebruikt een eigen account. Tailscale werkt nog steeds, nu met stappen en een controle die zegt wat er ontbreekt. Het instellen met een echt Cloudflare-account is gelukt en er werd geen creditcard gevraagd. Een telefoon op mobiele data is nog niet getest.
+- Deze keuze bepaalt alleen welk adres in de QR-code staat. Kies thuis het thuisnetwerk. De weg via Cloudflare hoef je hier niet te kiezen: de telefoon leert die thuis en gebruikt hem onderweg vanzelf. (4.6.5)
 
 ### De andere weg: Tailscale (VPN)
 

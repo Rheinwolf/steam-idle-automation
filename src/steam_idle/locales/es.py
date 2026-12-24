@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam reembolsa un juego comprado hace menos de 14 días con menos de 2 horas jugadas. Dejarlo en marcha gastaría ese derecho sin avisar, así que esos juegos esperan hasta que pase el plazo. Steam no dice a las apps la fecha de compra, así que la app cuenta desde el día en que vio el juego por primera vez en tu biblioteca (el primer escaneo cuenta todo como antiguo). Las licencias gratis, herramientas y AppIDs propios nunca se retienen. Iniciar un juego a mano sigue funcionando.",
     "refund_held": "Protección de reembolso: {count} juego(s) esperan (menos de {hours} h jugadas, en la biblioteca desde hace menos de {days} días): {names}",
     "remote_group": "📱 Mando desde el móvil (iPhone y Android)",
-    "remote_intro": "Controla Tiempo de juego, Logros y Paquetes gratis desde tu móvil. Este PC sirve la página del mando: ábrela en Safari en el iPhone y elige «Añadir a pantalla de inicio». Fuera de casa funciona con la app gratuita Tailscale en el PC y el móvil.",
+    "remote_intro": "Controla Tiempo de juego, Logros y Paquetes gratis desde tu móvil. Este PC sirve la página del mando: ábrela en Safari en el iPhone y elige «Añadir a pantalla de inicio». Fuera de casa, la app del móvil funciona a través de tu propia cuenta gratuita de Cloudflare (sin VPN), o bien con la app gratuita Tailscale en el PC y el móvil.",
     "remote_enable": "Activar el mando desde el móvil",
     "remote_port": "Puerto",
     "remote_active": "● Activo",

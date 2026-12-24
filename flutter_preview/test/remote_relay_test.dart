@@ -349,12 +349,17 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: SingleChildScrollView(
-          child: PhoneRelayCard(
-              palette: AppPalette.of(AppStylePreset.steamNeon), relay: relay, confirm: (_) async => true, openUrl: opened.add),
+          child: Column(children: [
+            RelayPickNote(palette: AppPalette.of(AppStylePreset.steamNeon), relay: relay),
+            PhoneRelayCard(
+                palette: AppPalette.of(AppStylePreset.steamNeon), relay: relay, confirm: (_) async => true, openUrl: opened.add),
+          ]),
         ),
       ),
     ));
     Finder at(String key) => find.byKey(ValueKey(key));
+    String pick() => tester.widget<Text>(at('relay_pick')).data!;
+    expect(pick(), allOf(contains(rlT('rl_state_setup')), contains(rlT('rl_title'))));
     expect(tester.widget<Checkbox>(at('remote_relay')).onChanged, isNull);
     await tester.tap(at('relay_token_page'));
     expect(opened.single, startsWith('https://dash.cloudflare.com/profile/api-tokens?'));
@@ -370,6 +375,7 @@ void main() {
     expect(saved['remote_relay'], isTrue);
     expect(saved.values, isNot(contains('good')));
     expect(find.text(rlT('rl_state_home')), findsOneWidget);
+    expect(pick(), allOf(contains(rlT('rl_state_home')), isNot(contains(rlT('rl_title')))));
     await tester.tap(at('remote_relay_actions'));
     expect(saved['remote_relay_actions'], isFalse);
     await tester.tap(at('relay_remove'));

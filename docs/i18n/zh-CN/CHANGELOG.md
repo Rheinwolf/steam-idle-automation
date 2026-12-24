@@ -9,6 +9,12 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.5] – 2026-12-24
+
+### 新增 – 手机地址旁显示 Cloudflare
+- **不用再找 Cloudflare：** 手机遥控的地址列表只提供家庭网络和 Tailscale，却没有说明原因。现在下方的提示说明，此选择只与二维码有关。第二行显示经由 Cloudflare 的路径是否已设置并连接，以及在哪里设置。三个电脑窗口均已支持。
+- **已用真实账户测试：** 使用真实 Cloudflare 账户设置成功，没有要求提供信用卡。使用移动数据的手机尚未测试。
+
 ## [4.6.4] – 2026-12-24
 
 ### 新增 – 表格：整个 Steam 上能有多少

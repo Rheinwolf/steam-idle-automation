@@ -350,6 +350,7 @@ steam-idle serve playtime
 | 4.6.2 | Package catalog: every package on Steam in the cache database, kept fresh by Steam's list of changes | ✅ |
 | 4.6.3 | Change log window: unfinished versions are marked, and every older version can be brought back | ✅ |
 | 4.6.4 | Table in the Achievements tab: library, free packages and every game on Steam, each with what the Steam profile counts | ✅ |
+| 4.6.5 | Phone remote: the address list says how Cloudflare fits in and whether it is set up | ✅ |
 
 ## For developers
 

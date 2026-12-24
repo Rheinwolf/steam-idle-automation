@@ -738,7 +738,7 @@ TEXTS = {
     "refund_guard_hint": "Steam zwraca pieniądze za grę kupioną mniej niż 14 dni temu z mniej niż 2 godzinami gry. Idlowanie po cichu zużyłoby to prawo, więc takie gry czekają, aż termin minie. Steam nie podaje aplikacjom daty zakupu, więc aplikacja liczy od dnia, w którym pierwszy raz zobaczyła grę w bibliotece (pierwsze skanowanie traktuje wszystko jako stare). Darmowe licencje, narzędzia i dodatkowe AppID nigdy nie są wstrzymywane. Ręczne uruchomienie jednej gry nadal działa.",
     "refund_held": "Ochrona zwrotu: {count} gier czeka (mniej niż {hours} h gry, w bibliotece krócej niż {days} dni): {names}",
     "remote_group": "📱 Pilot w telefonie (iPhone i Android)",
-    "remote_intro": "Steruj Czasem gry, Osiągnięciami i Darmowymi pakietami z telefonu. Ten komputer udostępnia stronę pilota: otwórz ją w Safari na iPhonie i wybierz \"Do ekranu początkowego\". W drodze działa to z darmową aplikacją Tailscale na komputerze i telefonie.",
+    "remote_intro": "Steruj Czasem gry, Osiągnięciami i Darmowymi pakietami z telefonu. Ten komputer udostępnia stronę pilota: otwórz ją w Safari na iPhonie i wybierz \"Do ekranu początkowego\". W drodze aplikacja na telefon działa przez Twoje własne darmowe konto Cloudflare (bez VPN) albo z darmową aplikacją Tailscale na komputerze i telefonie.",
     "remote_enable": "Włącz pilota w telefonie",
     "remote_port": "Port",
     "remote_active": "● Aktywny",

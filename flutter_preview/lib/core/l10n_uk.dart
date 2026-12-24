@@ -521,7 +521,7 @@ const Map<String, String> ukTexts = {
   'Tailscale (unterwegs)': 'Tailscale (поза домом)',
   'Sonstiges Netz': 'Інша мережа',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Пульт у телефоні (iPhone та Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Керуйте награванням, досягненнями та безкоштовними пакетами з телефона. Цей ПК віддає сторінку: відкрийте її в Safari на iPhone і виберіть «На початковий екран». Поза домом працює з безкоштовним застосунком Tailscale на ПК і телефоні.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Керуйте награванням, досягненнями та безкоштовними пакетами з телефона. Цей ПК віддає сторінку: відкрийте її в Safari на iPhone і виберіть «На початковий екран». Поза домом застосунок на телефоні працює через ваш власний безкоштовний обліковий запис Cloudflare (без VPN) або з безкоштовним застосунком Tailscale на ПК і телефоні.',
   'Fernbedienung einschalten': 'Увімкнути пульт',
   'Port': 'Порт',
   '● Aktiv': '● Активний',
@@ -3469,4 +3469,7 @@ const Map<String, String> ukTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Рахувати також ігри, яких більше немає у продажу',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '«Усі ігри у Steam»: лише справжні ігри, без демоверсій і програм',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Кожен рядок містить попередній. «Зараховує Steam» пропускає ігри, які Steam ще вивчає. Для останнього рядка потрібен каталог Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Цей вибір визначає лише адресу в QR-коді. Удома виберіть домашню мережу. Шлях через Cloudflare тут вибирати не потрібно: телефон дізнається його вдома й сам використовує поза домом.',
+  'Unterwegs über Cloudflare: {state}': 'Поза домом через Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Налаштувати можна в налаштуваннях, у розділі «{title}».',
 };

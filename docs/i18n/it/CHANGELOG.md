@@ -9,6 +9,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.5] – 2026-12-24
+
+### Aggiunto – Cloudflare accanto agli indirizzi del telefono
+- **Niente più ricerca di Cloudflare:** l'elenco degli indirizzi del telecomando offriva solo la rete domestica e Tailscale, senza dire perché. Ora una nota spiega che questa scelta riguarda solo il codice QR. Una seconda riga mostra se la via attraverso Cloudflare è configurata e connessa, e dove configurarla. In tutte e tre le finestre del PC.
+- **Provato con un account reale:** La configurazione con un vero account Cloudflare ha funzionato e non è stata chiesta una carta di credito. Un telefono su rete mobile non è ancora stato provato.
+
 ## [4.6.4] – 2026-12-24
 
 ### Novità – Tabella: cosa è possibile su tutto Steam

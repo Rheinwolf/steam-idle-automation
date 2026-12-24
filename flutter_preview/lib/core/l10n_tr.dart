@@ -521,7 +521,7 @@ const Map<String, String> trTexts = {
   'Tailscale (unterwegs)': 'Tailscale (evden uzakta)',
   'Sonstiges Netz': 'Başka ağ',
   '📱 Handy-Fernbedienung (iPhone & Android)': '📱 Telefonda kumanda (iPhone ve Android)',
-  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.': 'Oynama süresi, Başarımlar ve Ücretsiz paketleri telefonundan yönet. Sayfayı bu PC sunar: iPhone\'da Safari\'de aç ve "Ana Ekrana Ekle"yi seç. Dışarıdayken PC ve telefonda ücretsiz Tailscale uygulamasıyla çalışır.',
+  'Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.': 'Oynama süresi, Başarımlar ve Ücretsiz paketleri telefonundan yönet. Sayfayı bu PC sunar: iPhone\'da Safari\'de aç ve "Ana Ekrana Ekle"yi seç. Dışarıda telefon uygulaması kendi ücretsiz Cloudflare hesabınız üzerinden (VPN olmadan) ya da PC ve telefondaki ücretsiz Tailscale uygulamasıyla çalışır.',
   'Fernbedienung einschalten': 'Kumandayı aç',
   'Port': 'Port',
   '● Aktiv': '● Etkin',
@@ -3469,4 +3469,7 @@ const Map<String, String> trTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Artık satılmayan oyunları da say',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Steam\'deki tüm oyunlar": yalnızca gerçek oyunlar, demo ve yazılım yok',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Her satır üstündekini içerir. "Steam\'in saydığı", Steam\'in henüz tanımakta olduğu oyunları dışarıda bırakır. Son satır için Steam kataloğu gerekir.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Bu seçim yalnızca QR kodunda hangi adresin olacağını belirler. Evde ev ağını seçin. Cloudflare yolu için burada seçim gerekmez: telefon onu evde öğrenir ve dışarıda kendiliğinden kullanır.',
+  'Unterwegs über Cloudflare: {state}': 'Dışarıda Cloudflare üzerinden: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Ayarlarda “{title}” bölümünden kurabilirsiniz.',
 };

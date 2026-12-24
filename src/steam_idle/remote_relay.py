@@ -480,6 +480,12 @@ class Relay:
             text += " · " + t("rl_state_phone", time=time.strftime("%H:%M", time.localtime(s["phone"])))
         return text
 
+    def pick_line(self) -> str:
+        """For the list of addresses: the way through Cloudflare is not in it, so its state stands below."""
+        t = self._tr()
+        text = t("rl_pick_state", state=self.line())
+        return text if self.state()["state"] != "setup" else f"{text} {t('rl_pick_where', title=t('rl_title'))}"
+
     def test(self) -> None:
         """Sends a letter the way a phone on the road does and waits for the answer; result in ``state``."""
         with self._lock:

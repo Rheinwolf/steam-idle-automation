@@ -161,7 +161,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.6.4';
+const String kAppVersion = '4.6.5';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -1593,7 +1593,7 @@ class _PreviewShellState extends State<PreviewShell>
         };
     return _settingsCard(p, tr('📱 Handy-Fernbedienung (iPhone & Android)'), [
       Text(
-        tr('Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.'),
+        tr('Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.'),
         style: TextStyle(color: p.muted, fontSize: 12),
       ),
       const SizedBox(height: 8),
@@ -1738,6 +1738,8 @@ class _PreviewShellState extends State<PreviewShell>
                   if (addrs.isEmpty)
                     Text(tr('Keine Netzwerkadresse gefunden – ist der PC mit dem WLAN/LAN verbunden?'),
                         style: TextStyle(color: p.warning, fontSize: 12)),
+                  const SizedBox(height: 6),
+                  RelayPickNote(palette: p, relay: _phoneRelay),
                   if (_remote?.tls != null) ...[
                     const SizedBox(height: 8),
                     SelectableText('🔒 ${tr('Fingerabdruck')}: ${RemoteTls.pretty(_remote!.tls!.fingerprint)}',
