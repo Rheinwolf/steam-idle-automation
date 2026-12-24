@@ -13,8 +13,8 @@ from typing import Callable
 from PySide6.QtCore import QPointF, QRect, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPainterPath, QPalette, QPen, QPixmap
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
-                               QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy, QStackedWidget, QVBoxLayout,
-                               QWidget)
+                               QLabel, QLayout, QLineEdit, QPushButton, QScrollArea, QSizePolicy, QStackedWidget, QStyle,
+                               QStyleOptionButton, QStylePainter, QVBoxLayout, QWidget)
 
 from .. import account_switch, config as cfg, setup_guide as sg, welcome
 from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma
@@ -139,6 +139,24 @@ def round_picture(file: Path, size: int, ratio: float) -> QPixmap:
 def breakable(folder: str) -> str:
     """A path may break after every folder, and a very long name inside; one long word would widen the whole card."""
     return re.sub(r"([\\/]|[^\\/\u200b]{24})", "\\1\u200b", folder)
+
+
+class Line(QPushButton):
+    """A line of the summary: a long name ends in "\u2026" instead of widening the card."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+
+    def minimumSizeHint(self) -> QSize:  # noqa: N802
+        return QSize(80, super().minimumSizeHint().height())
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        option = QStyleOptionButton()
+        self.initStyleOption(option)
+        room = self.style().subElementRect(QStyle.SubElement.SE_PushButtonContents, option, self).width()
+        option.text = self.fontMetrics().elidedText(self.text(), Qt.TextElideMode.ElideRight, room, int(Qt.TextFlag.TextShowMnemonic))
+        QStylePainter(self).drawControl(QStyle.ControlElement.CE_PushButton, option)
 
 
 class Answer(QPushButton):
@@ -407,7 +425,7 @@ class Card(QFrame):
         """One line for each question, a click leads there."""
         lines = {}
         for name in names:
-            lines[name] = b = QPushButton()
+            lines[name] = b = Line()
             b.setObjectName("line")
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             b.clicked.connect(lambda _c=False, i=self.STEPS.index(name): self.win.go_to(i))
@@ -533,6 +551,7 @@ class Card(QFrame):
             for lines in (self.lines, self.now):
                 if name in lines:
                     lines[name].setText(f"{what}:  {value}".replace("&", "&&"))
+                    lines[name].setToolTip(value)
         todo = sg.result(win.settings, win.answers, win.folder)["setup_todo"]
         self.then.setText("\n".join([t("sg_then")] + ["\u2022 " + t("sg_todo_" + name) for name in todo]) if todo else "")
 
@@ -547,7 +566,7 @@ class Card(QFrame):
         self.dots.at = page
         self.dots.update()
         self.step.setText(t("sg_step", n=page + 1, all=len(self.STEPS)))
-        self.title.setText(t({"start": "wel_title", "end": "sg_end"}.get(name, "sg_" + name)))
+        self.title.setText(self._title(name))
         self.back.setText(t("wel_back"))
         self.back.setVisible(page > 0)
         self.main.setText(t("wel_start" if last and not win.again or win.quick else "wel_close" if last else "wel_next"))
@@ -556,14 +575,24 @@ class Card(QFrame):
 
     def height_for(self, width: int) -> int:
         """So high that no page has to scroll; the same for all of them, so the buttons stay where they are."""
-        edge = self.layout().contentsMargins()
+        lay = self.layout()
+        edge = lay.contentsMargins()
         inner = width - edge.left() - edge.right()
-        pages = 0
-        for i in range(self.stack.count()):
-            lay = self.stack.widget(i).widget().layout()
-            pages = max(pages, lay.totalHeightForWidth(inner) if lay.hasHeightForWidth() else lay.totalSizeHint().height())
-        titles = self.title.fontMetrics().lineSpacing() * 2
-        return pages + titles + self.main.sizeHint().height() + self.step.sizeHint().height() + edge.top() + edge.bottom() + 24
+        metrics, wrap = self.title.fontMetrics(), int(Qt.TextFlag.TextWordWrap)
+        most = 0
+        for i, name in enumerate(self.STEPS):
+            page = self.stack.widget(i).widget()
+            for part in page.findChildren(QLayout) + page.findChildren(QWidget):
+                part.invalidate() if isinstance(part, QLayout) else part.updateGeometry()                   # new texts are measured now, not with the next round of events
+            title = metrics.boundingRect(QRect(0, 0, inner, 1000), wrap, self._title(name)).height()
+            inside = page.layout()
+            most = max(most, title + (inside.totalHeightForWidth(inner - 6) if inside.hasHeightForWidth()   # 6 = scroll bar
+                                      else inside.totalSizeHint().height()))
+        bars = max(self.step.sizeHint().height(), self.dots.height()) + self.main.sizeHint().height()
+        return most + bars + edge.top() + edge.bottom() + lay.spacing() * (lay.count() - 1) + 4
+
+    def _title(self, name: str) -> str:
+        return self.win.t({"start": "wel_title", "end": "sg_end"}.get(name, "sg_" + name))
 
     def paintEvent(self, _e) -> None:  # noqa: N802
         d = self.win.design

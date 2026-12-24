@@ -161,7 +161,7 @@ class WelcomeWindow(QWidget):
                                         else Qt.LayoutDirection.LeftToRight)
         self.card.retranslate()
         self.card.show_page(self.page)
-        if self.film.over:
+        if self.film.over or self.card.isVisible():
             self._place_card()
         self.close_button.setAccessibleName(self.t("wel_close"))
         self.close_button.setToolTip(self.t("wel_close"))

@@ -269,7 +269,26 @@ class WelcomeWindowTest(unittest.TestCase):
                 lay = area.widget().layout()
                 wide = area.viewport().width()
                 high = lay.totalHeightForWidth(wide) if lay.hasHeightForWidth() else lay.totalSizeHint().height()
-                self.assertLessEqual(high, area.viewport().height() + 40, (lang, page))
+                self.assertLessEqual(high, area.viewport().height() + 40, (lang, page, win.size(), win.card.size(), needs))
+
+    def test_wide_letters_on_a_small_screen(self):
+        """On Windows the same words were up to 1.8 times as wide as on Linux; the card grows with them."""
+        font = self.app.font()
+        self.addCleanup(self.app.setFont, type(font)(font))
+        font.setStretch(100 if sys.platform == "win32" else 185)          # there the letters are that wide already
+        self.app.setFont(font)
+        win = self.window()
+        win.resize(963, 677)
+        for lang in ("en", "nl", "pl", "ru"):
+            win.choose_language(lang)
+            for page in range(win.last + 1):
+                win.go_to(page)
+                self.app.processEvents()
+                area = win.card.stack.currentWidget()
+                self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(), (lang, page))
+                self.assertLessEqual(win.card.geometry().bottom(), win.height())
+            if lang == "en":
+                self.assertEqual([i for i in range(win.last + 1) if win.card.stack.widget(i).verticalScrollBar().maximum()], [])
 
     def test_calm_mode_needs_no_timer(self):
         win = self.window(welcome_animation=False)
