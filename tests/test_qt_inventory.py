@@ -89,6 +89,12 @@ class InventoryPageTest(unittest.TestCase):
             self.page.desk.join()
         self.spin(0.3)
 
+    def until(self, ready):
+        """Answers from a thread take longer on a busy machine."""
+        end = time.monotonic() + 15
+        while not ready() and time.monotonic() < end:
+            self.spin(0.05)
+
     def price(self, cents=50):
         for i in self.page.desk.items:
             if i.marketable:
@@ -124,18 +130,21 @@ class InventoryPageTest(unittest.TestCase):
         page.log.start.click()                      # writes the list of now, without asking Steam again
         asked = len(self.client.sent)
         self.wait()
+        self.until(lambda: self.s.inventory_log_keep == "all")
         self.assertEqual(self.s.inventory_log_keep, "all")
         self.assertEqual(len(self.client.sent), asked)
         page.refresh()
         self.wait()
         self.assertFalse(page.log.start.isVisible())
         lines = len({i.market_key for i in page.desk.items})
+        self.until(lambda: len(page.log.changes.model.rows()) == lines)
         self.assertEqual(len(page.log.changes.model.rows()), lines)
         with mock.patch.object(self.client, "inventory", lambda *_a, **_k: []):
             page.desk.load()
             self.wait()
         page.refresh()
         self.wait()
+        self.until(lambda: len(page.log.changes.model.rows()) > lines)
         self.assertEqual(sum(e.what == "gone" for e in page.log.changes.model.rows()), lines)
         page.log.kinds.setCurrentIndex(2)           # only prices
         self.assertEqual(page.log.changes.model.rows(), [])
@@ -152,13 +161,16 @@ class InventoryPageTest(unittest.TestCase):
         self.page.show_log(item.market_key, item.name)
         self.wait()
         page = self.page.one
+        self.until(lambda: page.table.model.rows())
         self.assertIn("EUR", page.numbers.text())
         self.assertEqual(len(page.table.model.rows()), 1)
         page.keep.setCurrentIndex(inv.il.ITEM_KEEPS.index("7"))
         self.wait()
+        self.until(lambda: self.s.inventory_log_items)
         self.assertEqual(self.s.inventory_log_items, {item.market_key: "7"})
         page.keep.setCurrentIndex(0)
         self.wait()
+        self.until(lambda: not self.s.inventory_log_items)
         self.assertEqual(self.s.inventory_log_items, {})
         page.pick(3)
         self.assertEqual(self.s.inventory_chart_days, 3)
@@ -175,10 +187,12 @@ class InventoryPageTest(unittest.TestCase):
         page.panel.choices["inventory_log_keep"].setCurrentIndex(il.KEEPS.index("30"))
         self.wait()
         self.assertEqual(self.s.inventory_log_keep, "all")
+        self.until(lambda: page.panel.choices["inventory_log_keep"].currentIndex() == il.KEEPS.index("all"))
         self.assertEqual(page.panel.choices["inventory_log_keep"].currentIndex(), il.KEEPS.index("all"))
         self.answer = True
         page.panel.change("inventory_log_keep", "30")
         self.wait()
+        self.until(lambda: self.s.inventory_log_keep == "30")
         self.assertEqual(self.s.inventory_log_keep, "30")
 
     def test_the_inventory_is_read_by_itself(self):
@@ -195,6 +209,7 @@ class InventoryPageTest(unittest.TestCase):
             engine.hold.parts = frozenset()
             page.read_for_log()
             self.wait()
+            self.until(lambda: load.called)
             load.assert_called_once_with(prices=False)
             page.read_for_log()                     # the next try only after an hour
             self.wait()
