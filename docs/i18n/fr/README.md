@@ -24,7 +24,7 @@
 
 > ℹ️ Ceci est une traduction. La version anglaise fait foi.
 
-Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. Elle existe en deux programmes indépendants – Python/Tkinter (Windows, macOS Apple Silicon et Linux) et Flutter/Dart (Windows, macOS Apple Silicon et Linux) – plus une télécommande mobile facultative (Android/iOS).
+Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. C'est un seul programme pour Windows, macOS (Apple Silicon) et Linux, plus une télécommande mobile facultative (Android/iOS).
 
 > ✅ **Version actuelle ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Paquets prêts à l'emploi pour les 4 plateformes (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), analyse locale/API, temps de jeu, succès (7 ordres), Free Packages avec mini-navigateur et dossier partagé `Documents/Steam Idle Automation`.
 
@@ -65,22 +65,27 @@ Dix designs prêts à l'emploi ou vos propres couleurs. Un clic suffit, la fenê
 <sub>Cliquez sur une image pour l'agrandir. Les jeux et les chiffres des images sont inventés. Les images montrent le programme Python.</sub>
 <!-- tour:end -->
 
-## Deux programmes indépendants
+## Un seul programme pour le PC
 
-Steam Idle Automation existe sous forme de **deux programmes indépendants** que vous pouvez installer, utiliser et mettre à jour séparément – ou côte à côte :
+Steam Idle Automation est **un seul programme** pour Windows, macOS et Linux, avec la même fenêtre partout.
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| Nom | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| Journal | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Journal | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-Setup.run` (animé, choisit x86_64 ou ARM64 tout seul, lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg` – chacun contient les deux programmes. Vous choisissez le(s) programme(s) voulu(s), et les Setups Windows et Linux indiquent pour chacun s'il est installé ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification de mise à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
+Les fichiers gardent « Python-Tkinter » dans leur nom pour que les anciennes versions trouvent leur mise à jour. Tkinter lui-même a disparu depuis la 2.2.8.
+
+**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-Setup.run` (animé, choisit x86_64 ou ARM64 tout seul, lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg`. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
 
 **🎒 Portable sous Linux & Mac :** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) est UN seul fichier – rendez-le exécutable (`chmod +x`, ou *Propriétés → Autoriser l'exécution*) puis double-cliquez, rien à installer. Sur Mac, décompressez `…-Python-Tkinter-macos-arm64-Portable.zip` et lancez `SteamIdleAutomation.app` (la première fois : clic droit → **Ouvrir**, car elle n'est pas signée par Apple).
 
-Chaque version contient les deux programmes avec un numéro de version commun. Chaque programme cherche lui-même ses mises à jour, n'affiche que ses propres changements et ne télécharge que son propre Setup. Les paramètres et la progression (`Documents/Steam Idle Automation`) sont partagés. Depuis 1.2.5, chaque programme se met à jour en quelques secondes sans Setup : il télécharge son propre `…-Update.zip` en arrière-plan et **⟳ Update now** l'installe pendant que les jeux continuent.
+Le programme cherche lui-même ses mises à jour. Depuis la 1.2.5, il se met à jour en quelques secondes sans Setup : il télécharge `…-Update.zip` en arrière-plan et **⟳ Update now** l'installe pendant que les jeux continuent.
+
+**Le programme Flutter pour PC est arrêté :** sa dernière version est la v2.2.8 et reste disponible sur [sa propre page](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Une copie installée continue de fonctionner, mais ne reçoit plus de mises à jour. Les réglages et la progression sont communs : installez le programme de cette version et continuez. Les applications mobiles restent et sont livrées avec chaque version.
 
 ## Ce qu'il fait
 
@@ -121,7 +126,7 @@ Chaque version contient les deux programmes avec un numéro de version commun. C
 
 ## 📱 Télécommande mobile (nouveau dans 0.5.7)
 
-Pilotez les deux programmes depuis le navigateur de votre téléphone – sans App Store, sans compte, sans cloud.
+Pilotez le programme depuis le navigateur de votre téléphone – sans App Store, sans compte, sans cloud.
 
 1. **Sur le PC :** *Paramètres → Télécommande mobile → Activer*. Un QR code et un code d'appairage de 8 caractères s'affichent.
 2. **Sur le téléphone (même Wi-Fi) :** scannez le QR code avec l'appareil photo. Au premier lancement, Windows pose une question sur le pare-feu – cliquez sur *Autoriser l'accès*.
@@ -405,6 +410,7 @@ steam-idle serve playtime
 | 2.2.9 | Un seul programme pour le PC, partie 1 : Le programme Flutter n’est plus compilé | ✅ |
 | 2.3.0 | Un seul programme pour le PC, partie 2 : Code source supprimé | ✅ |
 | 2.3.1 | Un seul programme pour le PC, partie 3 : Le reste est supprimé | ✅ |
+| 2.3.2 | Un seul programme pour le PC : le programme Flutter n’est plus inclus, les applications mobiles restent | ✅ |
 
 ## Communauté
 

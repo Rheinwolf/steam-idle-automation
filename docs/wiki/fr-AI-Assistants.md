@@ -6,7 +6,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 
 Voyez MCP comme une prise universelle : le programme est la prise, chaque application d'IA apporte la même fiche.
 
-> Dans les deux programmes : Python depuis 1.1.0, Flutter depuis 1.5.6.
+> Depuis 1.1.0.
 
 ## Activer (2 clics)
 

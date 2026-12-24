@@ -6,7 +6,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 
 Zie MCP als een universeel stopcontact: het programma is het stopcontact, elke AI-app brengt dezelfde stekker mee.
 
-> In beide programma's: Python sinds 1.1.0, Flutter sinds 1.5.6.
+> Sinds 1.1.0.
 
 ## Inschakelen (2 klikken)
 

@@ -10,7 +10,7 @@
 
 ## Cosa viene firmato
 
-Solo i file Windows che GitHub Actions compila dal codice sorgente di questo repository: gli `.exe` Portable e i Setup di Python e Flutter e il Setup combinato. Nulla di compilato su un computer personale viene firmato, e questo progetto non firma mai file di altri.
+Solo i file Windows che GitHub Actions compila dal codice sorgente di questo repository: gli `.exe` Portable e i Setup di Python e il Setup combinato. Nulla di compilato su un computer personale viene firmato, e questo progetto non firma mai file di altri.
 
 ## Ruoli del team
 

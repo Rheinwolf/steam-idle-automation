@@ -10,7 +10,7 @@
 
 ## Co jest podpisywane
 
-Tylko pliki dla Windows, które GitHub Actions buduje z własnego kodu źródłowego tego repozytorium: pliki Portable `.exe` i instalatory Python i Flutter oraz instalator Combo. Nic zbudowanego na prywatnym komputerze nie jest podpisywane, a projekt nigdy nie podpisuje cudzych plików.
+Tylko pliki dla Windows, które GitHub Actions buduje z własnego kodu źródłowego tego repozytorium: pliki Portable `.exe` i instalatory Python oraz instalator Combo. Nic zbudowanego na prywatnym komputerze nie jest podpisywane, a projekt nigdy nie podpisuje cudzych plików.
 
 ## Role w zespole
 

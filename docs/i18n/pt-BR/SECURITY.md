@@ -5,7 +5,7 @@
 > ℹ️ Esta é uma tradução. A versão em inglês é a que prevalece.
 
 ## Versões com suporte
-Somente a **versão mais recente** recebe correções de segurança. Atualize antes de relatar – os dois programas de desktop e o app de celular procuram atualizações sozinhos.
+Somente a **versão mais recente** recebe correções de segurança. Atualize antes de relatar – o programa para PC e o app de celular procuram atualizações sozinhos.
 
 | Versão | Suporte |
 |---|---|

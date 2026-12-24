@@ -5,7 +5,7 @@
 > ℹ️ Ceci est une traduction. La version anglaise fait foi.
 
 ## Versions prises en charge
-Seule la **dernière version** reçoit des correctifs de sécurité. Mets à jour avant de signaler – les deux programmes de bureau et l'application mobile cherchent eux-mêmes les mises à jour.
+Seule la **dernière version** reçoit des correctifs de sécurité. Mets à jour avant de signaler – le programme pour PC et l'application mobile cherchent eux-mêmes les mises à jour.
 
 | Version | Prise en charge |
 |---|---|

@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [2.3.2] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/shared_test.dart`)
+
 ## [2.2.7] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

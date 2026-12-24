@@ -5,7 +5,7 @@
 > ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
 
 ## Desteklenen sürümler
-Güvenlik düzeltmelerini yalnızca **en son sürüm** alır. Bildirmeden önce güncelle – iki masaüstü programı ve telefon uygulaması güncellemeleri kendileri kontrol eder.
+Güvenlik düzeltmelerini yalnızca **en son sürüm** alır. Bildirmeden önce güncelle – PC programı ve telefon uygulaması güncellemeleri kendileri kontrol eder.
 
 | Sürüm | Destek |
 |---|---|

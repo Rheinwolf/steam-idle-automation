@@ -9,20 +9,18 @@ Yardım etmek istediğin için teşekkürler! Her hata bildirimi, fikir, çeviri
 ## Hata bildir veya özellik iste
 1. Önce [mevcut issue'larda](https://github.com/Rheinwolf/steam-idle-automation/issues) ara.
 2. **Bug report** veya **Feature request** formuyla yeni bir issue aç.
-3. Programı (Python/Tkinter, Flutter/Dart veya telefon uygulaması), sürümü ve sistemini belirt.
+3. Programı (Python veya telefon uygulaması), sürümü ve sistemini belirt.
 4. Mümkünse `Belgeler/Steam Idle Automation` içindeki `steam_idle.log` dosyasını ekle – **önce API anahtarlarını, çerezleri ve şifreleri sil.**
 
 Güvenlik sorunları asla herkese açık bir issue'ya yazılmaz: bkz. [SECURITY.md](SECURITY.md).
 
 ## Değişiklik yap
 1. Depoyu fork'la ve `main`'den bir dal oluştur.
-2. İki masaüstü programını eşit tut: `src/steam_idle/` içindeki bir özellik genellikle `flutter_preview/lib/` içinde de gerekir.
-3. Testleri çalıştır:
+2. Testleri çalıştır:
    - Python: `python -m unittest discover -s tests` (yeni testleri `unittest.TestCase` olarak yaz).
-   - Flutter: `cd flutter_preview && flutter test`.
    - Telefon uygulaması: `cd mobile && flutter test`.
-4. `CHANGELOG-Python.md` / `CHANGELOG-Flutter.md` / `CHANGELOG-Mobile.md` dosyasına bir kayıt ekle.
-5. Bir pull request aç ve şablonu doldur.
+3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` dosyasına bir kayıt ekle.
+4. Bir pull request aç ve şablonu doldur.
 
 ## Proje kuralları
 - **Dil:** kod, yorumlar ve belgeler İngilizce. Metinler ve belgeler 16 çeviride de var (`docs/i18n/<dil>/`); onları güncelle veya pull request'te eksik olduklarını yaz.
