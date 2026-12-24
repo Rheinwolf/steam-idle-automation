@@ -67,12 +67,12 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `rgb_skip` | [] | Dispositivos que participan: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): desplazamiento suave, parada en filas completas, filas por paso de rueda, altura de fila, tamaño del texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom de las listas y de toda la ventana en por ciento, menú con sus nombres |
-| `welcome_show` | `first` | Pantalla de bienvenida: Mostrar la pantalla de bienvenida: `first` = Solo la primera vez, `always` = En cada inicio, `never` = Nunca (Python, 4.7.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sí / sí / sí / sí | Pantalla de bienvenida: Animaciones / Apertura con el logotipo / Introducción de cuatro escenas / Mirar por la habitación con el ratón (Python, 4.7.7) |
-| `welcome_pick` | `played` | Pantalla de bienvenida: Qué juegos: `played` = Primero los más jugados, `random` = Mezcla al azar (Python, 4.7.7) |
-| `welcome_pictures` | 15 | Pantalla de bienvenida: Número de imágenes (Python, 4.7.7) |
-| `welcome_speed` / `welcome_fps` | 100 / 60 | Pantalla de bienvenida: Velocidad de las animaciones (%) / Imágenes por segundo, como máximo (Python, 4.7.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Pantalla de bienvenida: Continuar solo tras … segundos (0 = esperar al botón) / No mostrar nunca estos juegos (AppID) (Python, 4.7.7) |
+| `welcome_show` | `first` | Pantalla de bienvenida: Mostrar la pantalla de bienvenida: `first` = Solo la primera vez, `always` = En cada inicio, `never` = Nunca (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sí / sí / sí / sí | Pantalla de bienvenida: Animaciones / Apertura con el logotipo / Introducción de cuatro escenas / Mirar por la habitación con el ratón (Python, 4.7.9) |
+| `welcome_pick` | `played` | Pantalla de bienvenida: Qué juegos: `played` = Primero los más jugados, `random` = Mezcla al azar (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Pantalla de bienvenida: Número de imágenes (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Pantalla de bienvenida: Velocidad de las animaciones (%) / Imágenes por segundo, como máximo (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Pantalla de bienvenida: Continuar solo tras … segundos (0 = esperar al botón) / No mostrar nunca estos juegos (AppID) (Python, 4.7.9) |
 | `review_top` | 8 | Resumen del año: Juegos en la lista de tareas (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | sí | Resumen del año: Contar las sesiones que solo desbloquean logros (Python, 4.4.1) |
 | `review_names` | sí | Resumen del año: Mostrar los nombres de los juegos (también en las imágenes guardadas) (Python, 4.4.1) |

@@ -4,14 +4,22 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.7.7] – 2026-12-24
+## [4.7.9] – 2026-12-24
 
 ### Toegevoegd – Welkomstscherm in 3D met een installatieassistent
 - **Een kamer om in rond te kijken:** de eerste start brengt je naar een kleine gamekamer bij nacht. De camera vliegt van de monitor naar de telefoon, de robot, de schatkist en de kat; beweeg de muis en je kijkt rond. Het programma op de monitor daar beweegt echt.
 - **Een assistent die vraagt en meteen instelt:** stap voor stap: taal, ontwerp en Steam-account, telefoon (thuis of onderweg), AI-assistenten, welke afbeeldingen worden bewaard en in welke map, automatisch starten. Elk antwoord toont voor- en nadelen, en ‘later’ verandert niets.
 - **De rest wordt niet vergeten:** wat het hoofdvenster nodig heeft, zoals het koppelen van de telefoon, wacht daar als korte melding, de een na de ander. *Instellingen → Welkomstscherm* → *Installatieassistent openen* vraagt alles opnieuw terwijl het programma draait.
 - **Licht voor de computer, zorgvuldig met geheimen:** de kamer is vooraf berekend en wordt zonder videokaart getoond. Er wordt niets gedownload en de assistent vraagt nooit om je Steam-wachtwoord.
-- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Opgelost – Het venster wachtte op de cache
+- **Wijzigingenlijst zonder pauze:** hij stond al in de cache, maar bij het openen moest het venster wachten tot een ander deel van het programma een grote lijst had opgeslagen. Kort na de start kon dat seconden duren. Nu wordt hij naast het venster gelezen.
+- **Lezen wacht niet meer op opslaan:** dat geldt voor alle lijsten in de cache, zoals prijzen, pakketten en bibliotheek.
+- **Het logboek zegt waar het haperde:** reageert het venster langer dan 1,5 seconde niet, dan noteert het logboek wat het aan het doen was.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

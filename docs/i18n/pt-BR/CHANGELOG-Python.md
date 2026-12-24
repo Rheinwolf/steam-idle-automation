@@ -4,14 +4,22 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.7.7] – 2026-12-24
+## [4.7.9] – 2026-12-24
 
 ### Adicionado – Tela de boas-vindas em 3D com um assistente de configuração
 - **Um quarto para olhar em volta:** o primeiro início leva você a um pequeno quarto gamer à noite. A câmera voa do monitor para o celular, o robô, o baú do tesouro e o gato; mova o mouse e você olha em volta. O programa no monitor do quarto se mexe de verdade.
 - **Um assistente que pergunta e configura:** passo a passo: idioma, design e conta Steam, celular (em casa ou fora), assistentes de IA, quais imagens guardar e em qual pasta, inicialização automática. Cada resposta mostra vantagens e desvantagens, e “mais tarde” não muda nada.
 - **O resto não é esquecido:** o que precisa da janela principal, como parear o celular, espera lá como avisos curtos, um após o outro. *Configurações → Tela de boas-vindas* → *Abrir o assistente de configuração* pergunta tudo de novo com o programa aberto.
 - **Leve para o computador, cuidadosa com seus segredos:** o quarto foi calculado antes e é exibido sem a placa de vídeo. Nada é baixado, e o assistente nunca pede sua senha do Steam.
-- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Corrigido – A janela esperava pelo cache
+- **Registro de alterações sem pausa:** ele já estava no cache, mas ao abri-lo era preciso esperar outra parte do programa terminar de salvar uma lista grande, o que podia levar segundos logo após o início. Agora ele é lido à parte da janela.
+- **Ler não espera mais por salvar:** isso vale para todas as listas do cache, como preços, pacotes e biblioteca.
+- **O log diz onde travou:** se a janela não responder por mais de 1,5 segundo, o log anota o que ela estava fazendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

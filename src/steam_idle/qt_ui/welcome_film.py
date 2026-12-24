@@ -1,4 +1,4 @@
-"""The moving part of the welcome screen (v4.7.7): a camera in a little 3D room.
+"""The moving part of the welcome screen (v4.7.9): a camera in a little 3D room.
 
 The room is a real 3D model (made with Blender), but the user's computer calculates none of it: every camera
 position was rendered in advance and lies in ``assets/welcome/room.zip``. Here the pictures are only shown,

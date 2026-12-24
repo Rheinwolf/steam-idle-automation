@@ -67,12 +67,12 @@
 | `rgb_skip` | [] | 參與的裝置: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
-| `welcome_show` | `first` | 歡迎畫面: 顯示歡迎畫面: `first` = 僅第一次, `always` = 每次啟動, `never` = 永不 (Python, 4.7.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | 開 / 開 / 開 / 開 | 歡迎畫面: 動畫 / 帶標誌的開場 / 四幕介紹 / 用滑鼠環顧房間 (Python, 4.7.7) |
-| `welcome_pick` | `played` | 歡迎畫面: 哪些遊戲: `played` = 玩得最多的優先, `random` = 隨機混合 (Python, 4.7.7) |
-| `welcome_pictures` | 15 | 歡迎畫面: 圖片數量 (Python, 4.7.7) |
-| `welcome_speed` / `welcome_fps` | 100 / 60 | 歡迎畫面: 動畫速度（%） / 每秒影格數上限 (Python, 4.7.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 歡迎畫面: … 秒後自動繼續（0 = 等待按鈕） / 永不顯示這些遊戲（AppID） (Python, 4.7.7) |
+| `welcome_show` | `first` | 歡迎畫面: 顯示歡迎畫面: `first` = 僅第一次, `always` = 每次啟動, `never` = 永不 (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | 開 / 開 / 開 / 開 | 歡迎畫面: 動畫 / 帶標誌的開場 / 四幕介紹 / 用滑鼠環顧房間 (Python, 4.7.9) |
+| `welcome_pick` | `played` | 歡迎畫面: 哪些遊戲: `played` = 玩得最多的優先, `random` = 隨機混合 (Python, 4.7.9) |
+| `welcome_pictures` | 15 | 歡迎畫面: 圖片數量 (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | 歡迎畫面: 動畫速度（%） / 每秒影格數上限 (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 歡迎畫面: … 秒後自動繼續（0 = 等待按鈕） / 永不顯示這些遊戲（AppID） (Python, 4.7.9) |
 | `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 4.4.1) |
 | `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 4.4.1) |

@@ -67,12 +67,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
-| `welcome_show` | `first` | Welcome screen: Show the welcome screen: `first` = Only the first time, `always` = At every start, `never` = Never (Python, 4.7.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | on / on / on / on | Welcome screen: Animations / Opening with the logo / Introduction with four scenes / Look around the room with the mouse (Python, 4.7.7) |
-| `welcome_pick` | `played` | Welcome screen: Which games: `played` = Most played first, `random` = Random mix (Python, 4.7.7) |
-| `welcome_pictures` | 15 | Welcome screen: Number of pictures (Python, 4.7.7) |
-| `welcome_speed` / `welcome_fps` | 100 / 60 | Welcome screen: Speed of the animations (%) / Pictures per second, at most (Python, 4.7.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Welcome screen: Continue by itself after … seconds (0 = wait for the button) / Never show these games (AppIDs) (Python, 4.7.7) |
+| `welcome_show` | `first` | Welcome screen: Show the welcome screen: `first` = Only the first time, `always` = At every start, `never` = Never (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | on / on / on / on | Welcome screen: Animations / Opening with the logo / Introduction with four scenes / Look around the room with the mouse (Python, 4.7.9) |
+| `welcome_pick` | `played` | Welcome screen: Which games: `played` = Most played first, `random` = Random mix (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Welcome screen: Number of pictures (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Welcome screen: Speed of the animations (%) / Pictures per second, at most (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Welcome screen: Continue by itself after … seconds (0 = wait for the button) / Never show these games (AppIDs) (Python, 4.7.9) |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
 | `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |

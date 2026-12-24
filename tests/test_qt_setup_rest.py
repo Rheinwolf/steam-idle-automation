@@ -1,4 +1,4 @@
-"""What the setup assistant leaves to the main window (v4.7.7), without a real main window."""
+"""What the setup assistant leaves to the main window (v4.7.9), without a real main window."""
 import importlib.util
 import os
 import unittest

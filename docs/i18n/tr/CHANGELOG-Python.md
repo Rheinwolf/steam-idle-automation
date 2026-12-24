@@ -4,14 +4,22 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [4.7.7] – 2026-12-24
+## [4.7.9] – 2026-12-24
 
 ### Eklendi – Kurulum yardımcısı olan 3D karşılama ekranı
 - **Etrafına bakabileceğin bir oda:** ilk başlatma seni gece vakti küçük bir oyuncu odasına götürür. Kamera monitörden telefona, robota, hazine sandığına ve kediye uçar; fareyi oynat, etrafına bakarsın. Oradaki monitördeki program gerçekten hareket eder.
 - **Soran ve hemen ayarlayan bir yardımcı:** adım adım: dil, tasarım ve Steam hesabı, telefon (evde ya da yolda), yapay zekâ asistanları, hangi resimlerin hangi klasörde saklanacağı, otomatik başlatma. Her yanıt artılarını ve eksilerini gösterir, “sonra” ise hiçbir şeyi değiştirmez.
 - **Geri kalanı unutulmaz:** telefonu eşleştirmek gibi ana pencereyi gerektiren işler orada birbiri ardına kısa notlar olarak bekler. *Ayarlar → Karşılama ekranı* → *Kurulum asistanını aç* program çalışırken her şeyi yeniden sorar.
 - **Bilgisayarı yormaz, sırlarına dikkat eder:** oda önceden hesaplandı ve ekran kartı olmadan gösterilir. Hiçbir şey indirilmez ve yardımcı Steam parolanı asla sormaz.
-- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Düzeltildi – Pencere önbelleği bekliyordu
+- **Beklemesiz değişiklik günlüğü:** Zaten önbellekteydi, ama açılırken pencere programın başka bir bölümünün büyük bir listeyi kaydetmesini bekliyordu. Başlangıçtan hemen sonra bu saniyeler sürebiliyordu. Artık pencereden ayrı okunuyor.
+- **Okuma artık kaydetmeyi beklemiyor:** Bu, fiyatlar, paketler ve kitaplık gibi önbellekteki tüm listeler için geçerli.
+- **Günlük nerede takıldığını söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük o sırada ne yaptığını not eder.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

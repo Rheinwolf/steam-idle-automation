@@ -1,4 +1,4 @@
-"""What the monitor in the welcome room shows (v4.7.7): the start, the window in the chosen design, four small scenes.
+"""What the monitor in the welcome room shows (v4.7.9): the start, the window in the chosen design, four small scenes.
 
 Everything is painted in a box called ``SCREEN``; :mod:`welcome_film` turns it into the room. Each picture is
 a function of its own time ``t`` in seconds, so it can be drawn at any moment, also as a still picture

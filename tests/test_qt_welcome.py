@@ -1,4 +1,4 @@
-"""Welcome screen (v4.7.7) as a real Qt window: the questions, introduction, handover, drawing."""
+"""Welcome screen (v4.7.9) as a real Qt window: the questions, introduction, handover, drawing."""
 import importlib.util
 import json
 import os

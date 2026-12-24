@@ -1,4 +1,4 @@
-"""Texts of the welcome screen (v4.7.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
+"""Texts of the welcome screen (v4.7.9) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
 ``KEYS`` names the lines of every language block, in the same order.
 """

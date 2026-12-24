@@ -1260,7 +1260,7 @@ class Settings:
     qt_update_note: str = "system"          # notice of an update: system (Windows, with buttons) | window | both
     qt_update_card: bool = True             # small card while the window is away for the update
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
-    # v4.7.7 welcome screen (welcome.DEFAULTS explains every key)
+    # v4.7.9 welcome screen (welcome.DEFAULTS explains every key)
     welcome_show: str = "first"
     welcome_seen: int = 0
     welcome_animation: bool = True
@@ -1273,7 +1273,7 @@ class Settings:
     welcome_fps: int = 60
     welcome_auto_seconds: int = 0
     welcome_skip_games: list[int] = field(default_factory=list)
-    # v4.7.7 setup assistant (setup_guide): what the main window still has to show, written by the program
+    # v4.7.9 setup assistant (setup_guide): what the main window still has to show, written by the program
     setup_todo: list[str] = field(default_factory=list)
     setup_folder: str = ""                 # the folder picked for the caches while they still lie elsewhere
     qt_free_panel: bool = True              # Free Packages: the filter panel is open

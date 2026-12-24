@@ -32,6 +32,7 @@ import re
 import sqlite3
 import threading
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Optional
 
@@ -267,6 +268,29 @@ def _reader(folder: Path) -> Optional[sqlite3.Connection]:
                            check_same_thread=False, isolation_level=None)
 
 
+@contextmanager
+def _reading(folder: Path) -> Iterator[sqlite3.Connection]:
+    """A connection to read with, without queueing behind somebody who is writing (v4.7.7).
+
+    A big save holds the lock for seconds, and the window stood still behind it when it only wanted
+    the change log. Is the lock taken, the read gets a short connection of its own: it sees what was
+    last written completely. Whoever holds the lock reads with the main connection, as before.
+    """
+    if not _lock.acquire(blocking=False):
+        if not _memory_only and _folder_key(folder) in _conns:      # the file and its tables are there
+            conn = sqlite3.connect(_inside(folder, DB_NAME), timeout=BUSY_TIMEOUT_MS / 1000, isolation_level=None)
+            try:
+                yield conn
+            finally:
+                conn.close()
+            return
+        _lock.acquire()
+    try:
+        yield _connect(folder)
+    finally:
+        _lock.release()
+
+
 def _split(path: Path) -> tuple[Path, str]:
     path = Path(path)
     name = path.name[:-5] if path.name.endswith(".json") else path.name
@@ -275,8 +299,7 @@ def _split(path: Path) -> tuple[Path, str]:
 
 def exists(path: Path) -> bool:
     folder, doc = _split(path)
-    with _lock:
-        conn = _connect(folder)
+    with _reading(folder) as conn:
         return conn.execute("SELECT 1 FROM doc_info WHERE doc=?", (doc,)).fetchone() is not None
 
 
@@ -289,25 +312,39 @@ def load(path: Path, default: Any = None, *, gentle: bool = False) -> Any:
     go it froze the window for seconds.
     """
     folder, doc = _split(path)
-    with _lock:
-        conn = _connect(folder)
+    rows: list[tuple[str, str, str]] = []
+    with _reading(folder) as conn:
         known = conn.execute("SELECT 1 FROM doc_info WHERE doc=?", (doc,)).fetchone() is not None
-        if not known:
+        if known and not gentle:
+            rows = _all_rows(conn, folder, doc)
+    if not known:
+        with _lock:
+            conn = _connect(folder)
             legacy = _inside(folder, f"{doc}.json")
-            if os.path.isfile(legacy) and _import_legacy(conn, folder, doc, legacy):
-                known = True
-        if not known:
-            return default
-        reader = _reader(folder) if gentle else None
-    if reader is not None:
-        return _load_gently(reader, folder, doc, default)
-    with _lock:
-        rows = conn.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key", (doc,)).fetchall()
+            if not (os.path.isfile(legacy) and _import_legacy(conn, folder, doc, legacy)):
+                return default
+            if not gentle:
+                rows = _all_rows(conn, folder, doc)
+    if gentle:
+        with _lock:
+            reader = _reader(folder)
+            if reader is None:
+                rows = _all_rows(_connect(folder), folder, doc)
+        if reader is not None:
+            return _load_gently(reader, folder, doc, default)
+    try:
+        return _rows_to_doc(rows)       # after the lock: nobody has to wait for the parsing (v4.7.7)
+    except ValueError:
+        return default
+
+
+def _all_rows(conn: sqlite3.Connection, folder: Path, doc: str) -> list[tuple[str, str, str]]:
+    """Every row of a document. Only the main connection, that is under the lock, remembers the texts:
+    what another one read may be older than the last save."""
+    rows = conn.execute("SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key", (doc,)).fetchall()
+    if conn is _conns.get(_folder_key(folder)):
         _remember(folder, doc, {(p, k): v for p, k, v in rows} if len(rows) <= KEEP_ROWS else {}, len(rows))
-        try:
-            return _rows_to_doc(rows)
-        except ValueError:
-            return default
+    return rows
 
 
 def _load_gently(reader: sqlite3.Connection, folder: Path, doc: str, default: Any) -> Any:
@@ -355,8 +392,8 @@ def iter_map(path: Path, part: str) -> Iterator[tuple[str, str]]:
     """v4.4.5: ``(key, JSON text)`` of a big map, page by page: nobody waits long for the lock and
     never more than a page lies in memory. A map that is still small comes at once."""
     folder, doc = _split(path)
-    with _lock:
-        split = _is_map(_connect(folder), doc, part)
+    with _reading(folder) as conn:
+        split = _is_map(conn, doc, part)
     if not split:   # one row, nothing at all, or a JSON file from before v3.7.4
         raw = load(path, {})
         entries = raw.get(part) if isinstance(raw, dict) else None
@@ -364,8 +401,8 @@ def iter_map(path: Path, part: str) -> Iterator[tuple[str, str]]:
         return
     last = ""
     while True:
-        with _lock:
-            rows = _connect(folder).execute(
+        with _reading(folder) as conn:
+            rows = conn.execute(
                 "SELECT key, value FROM docs WHERE doc=? AND part=? AND key>? ORDER BY key LIMIT ?",
                 (doc, part, last, PAGE_ROWS)).fetchall()
         yield from rows
@@ -390,8 +427,8 @@ def load_map(path: Path, part: str, make: Callable[[Any], Any], *, key_of: Calla
         made = make(json.loads(text))
         if made is not None:
             out[key_of(key)] = made
-    with _lock:
-        head = {key: json.loads(text) for key, text in _connect(folder).execute(
+    with _reading(folder) as conn:
+        head = {key: json.loads(text) for key, text in conn.execute(
             "SELECT key, value FROM docs WHERE doc=? AND part='' AND key<>?", (doc, part))}
     return head, out
 
@@ -400,8 +437,7 @@ def load_entries(path: Path, part: str, keys: Iterable[Any]) -> dict[str, Any]:
     """Only the entries ``keys`` of the big map ``part``: 3,000 of 160,000 prices in milliseconds."""
     folder, doc = _split(path)
     wanted = [str(k) for k in keys]
-    with _lock:
-        conn = _connect(folder)
+    with _reading(folder) as conn:
         row = conn.execute("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", (doc, part)).fetchone()
         if row is not None and json.loads(row[0]) == {"__map__": True}:
             out: dict[str, Any] = {}

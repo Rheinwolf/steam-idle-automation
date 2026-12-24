@@ -1,4 +1,4 @@
-"""The welcome screen (v4.7.7): a little 3D room to look into, and the setup assistant on a card in front of it.
+"""The welcome screen (v4.7.9): a little 3D room to look into, and the setup assistant on a card in front of it.
 
 A program of its own, started by :mod:`steam_idle.welcome`. It says ``go`` or ``stop`` on its
 standard output and closes when its standard input ends, i.e. when the main window is there.

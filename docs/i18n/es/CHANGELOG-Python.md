@@ -4,14 +4,22 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
-## [4.7.7] – 2026-12-24
+## [4.7.9] – 2026-12-24
 
 ### Añadido – Pantalla de bienvenida en 3D con un asistente de configuración
 - **Una habitación para mirar alrededor:** el primer inicio te lleva a una pequeña habitación de jugador de noche. La cámara vuela del monitor al móvil, al robot, al cofre del tesoro y al gato; mueve el ratón y mirarás alrededor. El programa del monitor de la habitación se mueve de verdad.
 - **Un asistente que pregunta y configura:** paso a paso: idioma, diseño y cuenta de Steam, móvil (en casa o fuera), asistentes de IA, qué imágenes guardar y en qué carpeta, inicio automático. Cada respuesta muestra sus ventajas y desventajas, y «más tarde» no cambia nada.
 - **El resto no se olvida:** lo que necesita la ventana principal, como vincular el móvil, espera allí como avisos breves, uno tras otro. *Ajustes → Pantalla de bienvenida* → *Abrir el asistente de configuración* vuelve a preguntarlo todo con el programa en marcha.
 - **Ligera para el ordenador, cuidadosa con tus secretos:** la habitación se calculó de antemano y se muestra sin la tarjeta gráfica. No se descarga nada y el asistente nunca pide tu contraseña de Steam.
-- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Corregido – La ventana esperaba a la caché
+- **Registro de cambios sin pausa:** ya estaba en la caché, pero al abrirlo había que esperar a que otra parte del programa terminara de guardar una lista grande, lo que podía tardar segundos poco después del inicio. Ahora se lee al margen de la ventana.
+- **Leer ya no espera a guardar:** vale para todas las listas de la caché, como precios, paquetes y biblioteca.
+- **El registro dice dónde se atascó:** si la ventana no responde durante más de 1,5 segundos, el registro anota qué estaba haciendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

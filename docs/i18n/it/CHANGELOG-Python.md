@@ -4,14 +4,22 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.7.7] – 2026-12-24
+## [4.7.9] – 2026-12-24
 
 ### Aggiunto – Schermata di benvenuto in 3D con un assistente di configurazione
 - **Una stanza in cui guardarsi intorno:** il primo avvio ti porta in una piccola stanza da gamer, di notte. La telecamera vola dal monitor al telefono, al robot, allo scrigno e al gatto; muovi il mouse e ti guardi intorno. Il programma sul monitor della stanza si muove davvero.
 - **Un assistente che chiede e configura:** passo dopo passo: lingua, design e account Steam, telefono (a casa o fuori), assistenti IA, quali immagini conservare e in quale cartella, avvio automatico. Ogni risposta mostra vantaggi e svantaggi, e «più tardi» non cambia nulla.
 - **Il resto non va perso:** ciò che richiede la finestra principale, come l'abbinamento del telefono, aspetta lì come brevi avvisi, uno dopo l'altro. *Impostazioni → Schermata di benvenuto* → *Apri l'assistente di configurazione* richiede tutto di nuovo a programma avviato.
 - **Leggera per il computer, attenta ai tuoi segreti:** la stanza è stata calcolata in anticipo e viene mostrata senza scheda grafica. Non viene scaricato nulla e l'assistente non chiede mai la password di Steam.
-- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Corretto – La finestra aspettava la cache
+- **Registro delle modifiche senza pause:** era già nella cache, ma per aprirlo bisognava aspettare che un’altra parte del programma finisse di salvare un grande elenco, anche per secondi subito dopo l’avvio. Ora viene letto a parte rispetto alla finestra.
+- **La lettura non aspetta più il salvataggio:** vale per tutti gli elenchi nella cache, come prezzi, pacchetti e libreria.
+- **Il registro dice dove si è bloccato:** se la finestra non risponde per più di 1,5 secondi, il registro annota che cosa stava facendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

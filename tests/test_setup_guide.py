@@ -1,4 +1,4 @@
-"""Setup assistant (v4.7.7) without its window: what an answer changes, what is left to do, where the caches go."""
+"""Setup assistant (v4.7.9) without its window: what an answer changes, what is left to do, where the caches go."""
 import tempfile
 import unittest
 from pathlib import Path

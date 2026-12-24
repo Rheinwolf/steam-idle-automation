@@ -413,7 +413,8 @@ steam-idle serve playtime
 | 4.7.4 | Falhas do dia a dia: arquivos em uso, jogos que a Steam recusa e o login do mercado | ✅ |
 | 4.7.5 | Notificações direto do app do celular, sem ntfy: na hora no Android, preparadas para o iPhone | ✅ |
 | 4.7.6 | Inventário guardado para sempre: conteúdo, preços, histórico e, se quiser, todo o mercado da Steam | ✅ |
-| 4.7.7 | Uma tela de boas-vindas em 3D e um assistente que explica e configura celular, IA, imagens guardadas e inicialização automática | ✅ |
+| 4.7.7 | A janela não trava mais ao abrir o registro de alterações | ✅ |
+| 4.7.9 | Uma tela de boas-vindas em 3D e um assistente que explica e configura celular, IA, imagens guardadas e inicialização automática | ✅ |
 
 ## Comunidade
 

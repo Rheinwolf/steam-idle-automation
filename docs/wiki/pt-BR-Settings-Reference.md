@@ -67,12 +67,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rgb_skip` | [] | Dispositivos que participam: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom das listas e da janela inteira em por cento, menu com os nomes |
-| `welcome_show` | `first` | Tela de boas-vindas: Mostrar a tela de boas-vindas: `first` = Só na primeira vez, `always` = A cada início, `never` = Nunca (Python, 4.7.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sim / sim / sim / sim | Tela de boas-vindas: Animações / Abertura com o logotipo / Introdução com quatro cenas / Olhar pelo quarto com o mouse (Python, 4.7.7) |
-| `welcome_pick` | `played` | Tela de boas-vindas: Quais jogos: `played` = Mais jogados primeiro, `random` = Mistura aleatória (Python, 4.7.7) |
-| `welcome_pictures` | 15 | Tela de boas-vindas: Número de imagens (Python, 4.7.7) |
-| `welcome_speed` / `welcome_fps` | 100 / 60 | Tela de boas-vindas: Velocidade das animações (%) / Imagens por segundo, no máximo (Python, 4.7.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Tela de boas-vindas: Continuar sozinho após … segundos (0 = esperar o botão) / Nunca mostrar estes jogos (AppIDs) (Python, 4.7.7) |
+| `welcome_show` | `first` | Tela de boas-vindas: Mostrar a tela de boas-vindas: `first` = Só na primeira vez, `always` = A cada início, `never` = Nunca (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sim / sim / sim / sim | Tela de boas-vindas: Animações / Abertura com o logotipo / Introdução com quatro cenas / Olhar pelo quarto com o mouse (Python, 4.7.9) |
+| `welcome_pick` | `played` | Tela de boas-vindas: Quais jogos: `played` = Mais jogados primeiro, `random` = Mistura aleatória (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Tela de boas-vindas: Número de imagens (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Tela de boas-vindas: Velocidade das animações (%) / Imagens por segundo, no máximo (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Tela de boas-vindas: Continuar sozinho após … segundos (0 = esperar o botão) / Nunca mostrar estes jogos (AppIDs) (Python, 4.7.9) |
 | `review_top` | 8 | Retrospectiva do ano: Jogos na lista de tarefas (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | sim | Retrospectiva do ano: Contar sessões que só desbloqueiam conquistas (Python, 4.4.1) |
 | `review_names` | sim | Retrospectiva do ano: Mostrar os nomes dos jogos (também nas imagens salvas) (Python, 4.4.1) |

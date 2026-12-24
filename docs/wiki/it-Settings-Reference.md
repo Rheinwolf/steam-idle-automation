@@ -67,12 +67,12 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rgb_skip` | [] | Dispositivi che partecipano: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
-| `welcome_show` | `first` | Schermata di benvenuto: Mostra la schermata di benvenuto: `first` = Solo la prima volta, `always` = A ogni avvio, `never` = Mai (Python, 4.7.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sì / sì / sì / sì | Schermata di benvenuto: Animazioni / Apertura con il logo / Introduzione in quattro scene / Guardarsi intorno nella stanza con il mouse (Python, 4.7.7) |
-| `welcome_pick` | `played` | Schermata di benvenuto: Quali giochi: `played` = Prima i più giocati, `random` = Misto casuale (Python, 4.7.7) |
-| `welcome_pictures` | 15 | Schermata di benvenuto: Numero di immagini (Python, 4.7.7) |
-| `welcome_speed` / `welcome_fps` | 100 / 60 | Schermata di benvenuto: Velocità delle animazioni (%) / Immagini al secondo, al massimo (Python, 4.7.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Schermata di benvenuto: Continua da solo dopo … secondi (0 = attendi il pulsante) / Non mostrare mai questi giochi (AppID) (Python, 4.7.7) |
+| `welcome_show` | `first` | Schermata di benvenuto: Mostra la schermata di benvenuto: `first` = Solo la prima volta, `always` = A ogni avvio, `never` = Mai (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sì / sì / sì / sì | Schermata di benvenuto: Animazioni / Apertura con il logo / Introduzione in quattro scene / Guardarsi intorno nella stanza con il mouse (Python, 4.7.9) |
+| `welcome_pick` | `played` | Schermata di benvenuto: Quali giochi: `played` = Prima i più giocati, `random` = Misto casuale (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Schermata di benvenuto: Numero di immagini (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Schermata di benvenuto: Velocità delle animazioni (%) / Immagini al secondo, al massimo (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Schermata di benvenuto: Continua da solo dopo … secondi (0 = attendi il pulsante) / Non mostrare mai questi giochi (AppID) (Python, 4.7.9) |
 | `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | sì | Riepilogo dell’anno: Conta le sessioni che sbloccano solo achievement (Python, 4.4.1) |
 | `review_names` | sì | Riepilogo dell’anno: Mostra i nomi dei giochi (anche nelle immagini salvate) (Python, 4.4.1) |

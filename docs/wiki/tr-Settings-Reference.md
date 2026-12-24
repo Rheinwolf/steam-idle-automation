@@ -67,12 +67,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
-| `welcome_show` | `first` | Karşılama ekranı: Karşılama ekranını göster: `first` = Yalnızca ilk seferde, `always` = Her başlatmada, `never` = Asla (Python, 4.7.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | açık / açık / açık / açık | Karşılama ekranı: Animasyonlar / Logolu açılış / Dört sahnelik tanıtım / Odaya fareyle göz gezdir (Python, 4.7.7) |
-| `welcome_pick` | `played` | Karşılama ekranı: Hangi oyunlar: `played` = Önce en çok oynananlar, `random` = Rastgele karışık (Python, 4.7.7) |
-| `welcome_pictures` | 15 | Karşılama ekranı: Resim sayısı (Python, 4.7.7) |
-| `welcome_speed` / `welcome_fps` | 100 / 60 | Karşılama ekranı: Animasyon hızı (%) / Saniyedeki kare sayısı, en fazla (Python, 4.7.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Karşılama ekranı: … saniye sonra kendiliğinden devam et (0 = düğmeyi bekle) / Bu oyunları asla gösterme (AppID) (Python, 4.7.7) |
+| `welcome_show` | `first` | Karşılama ekranı: Karşılama ekranını göster: `first` = Yalnızca ilk seferde, `always` = Her başlatmada, `never` = Asla (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | açık / açık / açık / açık | Karşılama ekranı: Animasyonlar / Logolu açılış / Dört sahnelik tanıtım / Odaya fareyle göz gezdir (Python, 4.7.9) |
+| `welcome_pick` | `played` | Karşılama ekranı: Hangi oyunlar: `played` = Önce en çok oynananlar, `random` = Rastgele karışık (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Karşılama ekranı: Resim sayısı (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Karşılama ekranı: Animasyon hızı (%) / Saniyedeki kare sayısı, en fazla (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Karşılama ekranı: … saniye sonra kendiliğinden devam et (0 = düğmeyi bekle) / Bu oyunları asla gösterme (AppID) (Python, 4.7.9) |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 4.4.1) |
 | `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 4.4.1) |

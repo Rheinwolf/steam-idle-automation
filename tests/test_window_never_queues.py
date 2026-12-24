@@ -1,0 +1,138 @@
+"""v4.7.7: the window does not stand still because somebody is saving, and the log says where it did."""
+import os
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from steam_idle import cache_store, changelog, config as cfg, give_way  # noqa: E402
+from steam_idle.i18n import Translator  # noqa: E402
+
+try:
+    import PySide6  # noqa: F401
+    import qfluentwidgets  # noqa: F401
+    HAVE_QT = True
+except ImportError:
+    HAVE_QT = False
+
+LOG = "# Change log\n\n## [1.0.0] - 2026-01-01\n\n- **One** thing\n"
+
+
+class Busy:
+    """Somebody who holds the cache like a big save does."""
+    def __enter__(self):
+        self.done, held = threading.Event(), threading.Event()
+
+        def hold():
+            with cache_store._lock:
+                held.set()
+                self.done.wait(20)
+        self.thread = threading.Thread(target=hold)
+        self.thread.start()
+        held.wait(5)
+        return self
+
+    def __exit__(self, *_exc):
+        self.done.set()
+        self.thread.join()
+
+
+class ReadWhileSavingTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(cache_store.close_all)
+        self.dir = Path(tmp.name)
+        self.path = self.dir / "prices_cache.json"
+        self.big = {str(n): {"n": n} for n in range(100)}
+        cache_store.save(self.path, {"version": 1, "apps": self.big})
+
+    def test_reads_do_not_wait(self):
+        begun = time.monotonic()
+        with Busy():
+            self.assertEqual(cache_store.load(self.path)["apps"], self.big)
+            self.assertEqual(cache_store.load_entries(self.path, "apps", [7]), {"7": {"n": 7}})
+            self.assertEqual(cache_store.load_map(self.path, "apps", lambda e: e["n"])[1]["9"], 9)
+            self.assertTrue(cache_store.exists(self.path))
+            self.assertLess(time.monotonic() - begun, 5)
+
+    def test_what_was_read_past_a_save_never_hides_a_change(self):
+        cache_store._rows.clear()
+        with Busy():
+            cache_store.load(self.path)
+        self.assertEqual(cache_store._rows, {})     # an old text there would make the next save skip rows
+        self.assertEqual(cache_store.save(self.path, {"version": 1, "apps": {**self.big, "7": {"n": 0}}}), 1)
+        self.assertEqual(cache_store.load(self.path)["apps"]["7"], {"n": 0})
+
+    def test_nothing_there_and_ram_only(self):
+        self.assertEqual(cache_store.load(self.dir / "nothing.json", "none"), "none")
+        self.assertEqual(cache_store.load(self.dir / "nothing.json", "none", gentle=True), "none")
+        cache_store.set_memory_only(True)
+        self.addCleanup(cache_store.set_memory_only, False)
+        cache_store.save(self.path, {"a": 1})
+        self.assertEqual((cache_store.load(self.path), cache_store.load(self.path, gentle=True)), ({"a": 1}, {"a": 1}))
+
+
+@unittest.skipUnless(HAVE_QT, "needs PySide6")
+class WindowTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        cls.app = QApplication.instance() or QApplication([])
+
+    def test_the_change_log_is_read_beside_the_window(self):
+        from PySide6.QtWidgets import QWidget
+        from steam_idle.qt_ui import changelog_view
+        win = QWidget()
+        win.t, win.settings = Translator("en"), cfg.Settings()
+        threads = []
+
+        def slow(*_a, **_k):
+            threads.append(threading.get_ident())
+            time.sleep(0.3)
+            return changelog.Log([changelog.Entry("1.0.0", "", (("shared", "text"),))])
+        with mock.patch.object(changelog, "stored", side_effect=slow), mock.patch.object(changelog, "read", side_effect=slow):
+            begun = time.monotonic()
+            view = changelog_view.ChangelogView(win, "1.0.0")
+            self.assertLess(time.monotonic() - begun, 0.3)
+            end = time.monotonic() + 10
+            while (len(threads) < 2 or not view.list.count()) and time.monotonic() < end:
+                self.app.processEvents()
+        self.assertEqual((len(threads), view.list.count()), (2, 1))
+        self.assertNotIn(threading.get_ident(), threads)
+        view.deleteLater()
+
+    def test_the_log_says_where_it_stood_still(self):
+        from steam_idle.qt_ui import stall_log
+        here = threading.get_ident()
+        look = stall_log.StallLog()
+        with mock.patch.object(stall_log, "dlog_warn") as said:
+            for busy in ((1.0, here, 0.2), (1.0, here, 2.0), (1.0, here, 2.5), (1.0, here, 0.0), (9.0, here, 0.1)):
+                with mock.patch.object(give_way, "busy", return_value=busy):
+                    look.look()
+        texts = [c.args[1] for c in said.call_args_list]
+        self.assertEqual(len(texts), 2)
+        self.assertIn("no answer for 2.0s", texts[0])
+        self.assertIn("test_window_never_queues.py", texts[0])
+        self.assertIn("answers again", texts[1])
+
+
+class BusyTest(unittest.TestCase):
+    def test_how_long_the_window_is_at_it(self):
+        self.addCleanup(give_way.window_rests)
+        give_way.window_rests()
+        self.assertEqual(give_way.busy()[2], 0.0)
+        give_way.window_works()
+        time.sleep(0.02)
+        self.assertGreater(give_way.busy()[2], 0.01)
+        self.assertEqual(give_way.busy()[1], threading.get_ident())
+
+
+if __name__ == "__main__":
+    unittest.main()
