@@ -15,7 +15,7 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 - les jeux encore **remboursables** (protection remboursement, voir plus bas),
 - les jeux ignorés par clic droit.
 
-- **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages. Dans la fenêtre classique et la nouvelle. (4.5.3)
+- **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages.
 - **Toujours en direct :** un jeu qui atteint son objectif passe de lui-même de *Restants* à *Terminés*. L'ordre choisi est conservé, et le temps de jeu et les succès gardent chacun leur propre onglet.
 
 ## Cible et limites
@@ -117,8 +117,7 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 
 - **Temps de jeu total avec compte à rebours en direct :** la page des statistiques additionne hors ligne les heures de toute votre bibliothèque et compte à la seconde près le temps restant jusqu'au prochain objectif : 10 000, 20 000, 50 000 … ou un tous les 2 000 heures, comme vous voulez. Le compte à rebours n'avance que lorsque des jeux tournent.
 - **Votre vrai rythme :** le programme mesure combien d'heures par jour s'accumulent réellement au lieu de supposer 32 jeux jour et nuit. Si votre objectif de temps de jeu est atteint avant la prochaine étape, il le dit. Un titre l'accompagne, de « Nouveau venu » à « Seigneur des horloges ».
-- **Sur la page des statistiques de la fenêtre classique (4.4.4):** Temps de jeu total, rythme, compte à rebours à la seconde, titre et tous les objectifs y sont aussi, avec leur propre groupe dans les paramètres. Dans une petite fenêtre, la page défile au lieu de tout écraser.
-- **Votre place sur Steam Ladder (4.5.5):** avec votre propre clé Steam Ladder, vous voyez aussi votre rang dans le monde, la région et le pays, et qui vous dépasserez ensuite et quand. Sans clé, tout le reste fonctionne de la même façon. Dans toutes les fenêtres, y compris la classique. La clé vient de votre compte sur steamladder.com, elle est enregistrée chiffrée et ne va nulle part ailleurs. De lui-même, le programme demande une fois par jour (réglable), plus souvent seulement avec le bouton, et un lien vers steamladder.com se trouve à côté des chiffres.
+- **Votre place sur Steam Ladder (4.5.5):** avec votre propre clé Steam Ladder, vous voyez aussi votre rang dans le monde, la région et le pays, et qui vous dépasserez ensuite et quand. Sans clé, tout le reste fonctionne de la même façon. La clé vient de votre compte sur steamladder.com, elle est enregistrée chiffrée et ne va nulle part ailleurs. De lui-même, le programme demande une fois par jour (réglable), plus souvent seulement avec le bouton, et un lien vers steamladder.com se trouve à côté des chiffres.
 
 ## Temps estimé (ETA)
 

@@ -400,6 +400,7 @@ steam-idle serve playtime
 | 4.6.7 | App per telefono: si apre subito sul PC principale, elenco dei PC disattivabile, percorso della connessione visibile | ✅ |
 | 4.6.8 | App per telefono: pulsante Ping con i millisecondi di andata e ritorno al PC, novità toccando la versione dell'app | ✅ |
 | 4.6.9 | Posti condivisi: va in pausa il gioco più lontano dal suo traguardo, uno quasi finito non aspetta più dopo un riavvio | ✅ |
+| 4.7.0 | Una sola finestra per il programma PC, quella in Qt; la finestra classica e il programma Flutter per PC ricevono una versione d’addio | ✅ |
 
 ## Comunità
 

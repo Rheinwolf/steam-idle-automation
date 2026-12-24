@@ -24,7 +24,7 @@
 
 An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It comes as two independent programs – Python/Tkinter (Windows, macOS Apple Silicon & Linux) and Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus an optional phone remote (Android/iOS).
 
-> ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64 & ARM64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+> ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Python Edition (Windows x64 & ARM64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
 
 <!-- tour:start -->
 ## 📸 A look inside
@@ -95,10 +95,10 @@ Every release contains both programs and uses one shared version number. Each pr
 
 ## Requirements
 
-- **Windows 10/11 (64-bit, x64 or ARM64)**, **macOS 12+ (Apple Silicon ARM64)**, or **Linux (`x86_64` — incl. Steam Deck/SteamOS — or `arm64`)**
+- **Windows 10/11 (64-bit, x64 or ARM64)**, **macOS 14+ (Apple Silicon ARM64)**, or **Linux (`x86_64` — incl. Steam Deck/SteamOS — or `arm64`)**
 - The Steam client, running and logged in *(required for idling and unlocking achievements; Free Packages & Web API features also work without a local Steam client; your Steam password / Steam Guard code is never needed by the app)*
 - *(Optional, recommended for highest accuracy)* A Steam Web API key and your SteamID64 – see comparison below
-- *(Only if running from source instead of the packaged installers)* [Python 3.10 or newer](https://www.python.org/downloads/) with Tkinter (`python3-tk` on Debian/Ubuntu, `python-tk` via Homebrew on macOS)
+- *(Only if running from source instead of the packaged installers)* [Python 3.10 or newer](https://www.python.org/downloads/); `start.bat` / `start.sh` install the window library (Qt) by themselves
 - The native Steamworks library (`steam_api64.dll` / Universal2 `libsteam_api.dylib` / `libsteam_api.so`) is found **automatically** in your installed Steam games (you can still copy it manually into your data folder if needed; it is **not** included in this repository because it belongs to Valve)
 
 ## Local mode (no API key) vs. Steam Web API key
@@ -119,7 +119,7 @@ Every release contains both programs and uses one shared version number. Each pr
 | Platform | Ready-to-use Downloads | Notes |
 |---|---|---|
 | **Windows (x64) – Flutter app (recommended)** | `SteamIdleAutomation-v…-Flutter-Dart-Setup.exe` *(Installer)* or `…-Flutter-Dart-Portable.zip` *(extract, then start `steam_idle_preview.exe`)* | The modern app |
-| **Windows (x64) – classic Python app** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Both apps can be installed side by side |
+| **Windows (x64) – Python app** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Both apps can be installed side by side |
 | **Windows ARM64 (e.g. Snapdragon X)** | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`, `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Native ARM64 window. The per-game Steam worker stays x64 (Valve ships `steam_api64.dll` for x64 only) and runs in Windows' x64 emulation, like Steam itself. |
 | **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-Python-Tkinter-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
 | **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-amd64.deb` or `…-Python-Tkinter-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
@@ -412,6 +412,7 @@ steam-idle serve playtime
 | 4.6.7 | Phone app: opens straight with the main PC, the overview can be switched off, the way of the connection is shown | ✅ |
 | 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
 | 4.6.9 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
+| 4.7.0 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
 
 ## For developers
 

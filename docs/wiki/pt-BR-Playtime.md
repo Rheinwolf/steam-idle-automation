@@ -15,7 +15,7 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 - jogos que ainda podem ser **reembolsados** (proteção de reembolso, veja abaixo),
 - jogos pulados com clique direito.
 
-- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages. Na janela clássica e na nova. (4.5.3)
+- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages.
 - **Sempre ao vivo:** um jogo que atinge a meta passa sozinho de *Abertos* para *Concluídos*. A ordem escolhida permanece, e tempo de jogo e conquistas lembram cada um a sua própria aba.
 
 ## Alvo e limites
@@ -117,8 +117,7 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
 
 - **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.
 - **Seu ritmo real:** o programa mede quantas horas por dia realmente se acumulam em vez de supor 32 jogos dia e noite. Se a sua meta de tempo de jogo for atingida antes do próximo marco, ele avisa. Também há um título, de “Novato” a “Senhor dos relógios”.
-- **Na página de estatísticas da janela clássica (4.4.4):** Tempo de jogo total, ritmo, contagem regressiva em segundos, título e todas as metas agora também estão lá, com um grupo próprio nas configurações. Em uma janela pequena, a página rola em vez de espremer tudo.
-- **Sua posição no Steam Ladder (4.5.5):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito. Em todas as janelas, inclusive na clássica. A chave vem da sua conta em steamladder.com, é salva criptografada e não vai para nenhum outro lugar. Sozinho, o programa pergunta uma vez por dia (ajustável), mais vezes só com o botão, e ao lado dos números há um link para steamladder.com.
+- **Sua posição no Steam Ladder (4.5.5):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito. A chave vem da sua conta em steamladder.com, é salva criptografada e não vai para nenhum outro lugar. Sozinho, o programa pergunta uma vez por dia (ajustável), mais vezes só com o botão, e ao lado dos números há um link para steamladder.com.
 
 ## Tempo estimado (ETA)
 

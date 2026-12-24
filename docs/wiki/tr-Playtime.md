@@ -15,7 +15,7 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 - hâlâ **iade edilebilecek** oyunlar (iade koruması, aşağıya bakın),
 - sağ tıkla atladığınız oyunlar.
 
-- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede. (4.5.3)
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi.
 - **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
 
 ## Hedef ve sınırlar
@@ -117,8 +117,7 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 
 - **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.
 - **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
-- **Klasik pencerenin istatistik sayfasında (4.4.4):** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
-- **Steam Ladder'daki yerin (4.5.5):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Klasik pencere dahil tüm pencerelerde. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
+- **Steam Ladder'daki yerin (4.5.5):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
 
 ## Tahmini süre (ETA)
 

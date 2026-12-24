@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.7.0] – 2026-12-24
+
+### Geändert – Nur noch ein Fenster
+- **Das klassische Fenster ist weg:** Es wurde mit Tkinter gezeichnet und ruckelte. Wer es benutzt hat, bekommt nach dem Update ohne Zutun das neue Fenster (Qt); Einstellungen und laufende Spiele bleiben. Zurück geht es über die älteren Versionen im Update-Fenster oder mit dem Abschieds-Release.
+- **Jetzt auch im neuen Fenster:** Ein Knopf für den kostenlosen IsThereAnyDeal-Key, „32/32 voll“ in der Kopfzeile, ein Hinweis bei einem API-Key mit falscher Länge, eine Meldung, wenn das Speichern scheitert, und mehr Zeilen im Log.
+- **Seltener Absturz direkt nach dem Start:** Der Speicher wird jetzt nur noch in dem Thread aufgeräumt, der das Fenster zeichnet, nie mitten im Zeichnen. Das war die wahrscheinlichste Ursache.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.9] – 2026-12-24
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

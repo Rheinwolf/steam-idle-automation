@@ -55,6 +55,7 @@ EXCLUDES = [
     "doctest", "unittest", "pydoc", "pydoc_data", "pdb", "test", "idlelib",
     "turtledemo", "turtle", "xmlrpc", "ftplib", "imaplib", "poplib", "smtplib",
     "ensurepip", "venv", "pip", "setuptools", "wheel",
+    "tkinter", "_tkinter",      # v4.7.0: the window is Qt; Pillow would bring Tk along
     # v3.7.5: NOT sqlite3 – the caches live in steam_cache.db since 3.7.4
 ]
 
@@ -117,7 +118,7 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
         "--noconfirm", "--clean",
         "--paths", str(ROOT / "src"),
         "--hidden-import", "steam_idle.worker",
-        "--hidden-import", "steam_idle.app",
+        "--hidden-import", "steam_idle.qt_ui.main",
     ]
     if windowed:
         cmd.append("--windowed")
@@ -257,7 +258,7 @@ def build_x64_worker(version: str) -> Path:
     ]
     if sys.platform == "win32":
         cmd += ["--icon", str(ICON_ICO)]
-    for mod in [*EXCLUDES, "tkinter", "_tkinter"]:
+    for mod in EXCLUDES:
         cmd += ["--exclude-module", mod]
     subprocess.run([*cmd, str(WORKER_ENTRY)], cwd=ROOT, check=True)
     return DIST / X64_WORKER_NAME
@@ -358,7 +359,7 @@ def build_macos_app(version: str) -> Path:
         info["CFBundleShortVersionString"] = version
         info["CFBundleVersion"] = version
         info["NSHighResolutionCapable"] = True
-        info["LSMinimumSystemVersion"] = "12.0"
+        info["LSMinimumSystemVersion"] = "14.0"     # what Qt (PySide6) needs
         with plist_path.open("wb") as fh:
             plistlib.dump(info, fh)
 
@@ -638,7 +639,7 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
         "Homepage: https://github.com/Rheinwolf/steam-idle-automation\n"
         "Depends: libc6, libx11-6\n"
         "Description: Idle your own Steam library, unlock achievements & claim free packages\n"
-        " Graphical desktop tool (Python + Tkinter) to accumulate Steam playtime,\n"
+        " Graphical desktop tool (Python + Qt) to accumulate Steam playtime,\n"
         " unlock achievements with configurable pacing/order, and claim free Steam packages.\n"
     )
     control_path = debian_dir / "control"
@@ -744,7 +745,7 @@ def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = N
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         env = dict(os.environ, PYTHONIOENCODING="utf-8", **(extra_env or {}))
         env.update(dict.fromkeys(("HOME", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME"), tmp))  # an empty data folder
-        for turn in range(3 if os.environ.get("CI") else 1):     # a crash while closing does not come every time
+        for turn in range(10 if os.environ.get("CI") else 1):    # a crash does not come every time (v4.7.0: 10, was 3)
             proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                   timeout=180)
             if proc.returncode != 0 or "QT-SMOKE gpu=none" not in proc.stdout or "QT-SMOKE closed" not in proc.stdout:

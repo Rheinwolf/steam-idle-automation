@@ -89,7 +89,7 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Conosci la dimensione prima di iniziare:** il programma carica alcune immagini vere e dice quanto spazio e tempo serve per il resto. Misurato a dicembre 2026 per tutto il negozio: circa 12 GB in dimensione normale, 3 GB piccola, 25 GB grande, diverse ore in background.
 - **Scegli tu:** tutto il negozio, solo la tua libreria o solo la tua lista dei desideri; giochi, DLC, demo e altro; dimensione delle immagini, cartella, limite in GB, velocità e orario (`spic_*`). Fa una pausa mentre giochi tu.
 - **Fermare e riprendere:** metti in pausa quando vuoi, dopo un riavvio continua da dove si era fermato. I due programmi condividono il file e non caricano mai due volte la stessa immagine. Prima di eliminare viene sempre chiesto.
-- **Più memoria per le immagini:** 256 MB invece di 64, fino a 8 GB (`qt_pic_memory_mb`). La finestra Python classica non mostra immagini, ma può caricarle per le altre.
+- **Più memoria per le immagini:** 256 MB invece di 64, fino a 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Riepilogo dell’anno (4.4.1)
 - **Il fascicolo personale del tuo PC:** il pulsante *Riepilogo dell’anno* nella pagina delle statistiche apre un fascicolo di cinque pagine: Cartellino, Turni, Incarichi, Encomi, Referenze. Ogni pagina può essere salvata come immagine.

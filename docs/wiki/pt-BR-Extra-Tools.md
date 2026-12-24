@@ -89,7 +89,7 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Você sabe o tamanho antes de começar:** o programa carrega algumas imagens reais e diz quanto espaço e tempo o resto precisa. Medido em dezembro de 2026 para a loja inteira: cerca de 12 GB em tamanho normal, 3 GB pequeno, 25 GB grande, várias horas em segundo plano.
 - **Você escolhe:** a loja inteira, só a sua biblioteca ou só a sua lista de desejos; jogos, DLCs, demos e mais; tamanho da imagem, pasta, limite em GB, velocidade e horário (`spic_*`). Faz uma pausa enquanto você joga.
 - **Parar e continuar:** pause quando quiser, depois de reiniciar continua de onde parou. Os dois programas compartilham o arquivo e nunca carregam a mesma imagem duas vezes. Antes de apagar, sempre pergunta.
-- **Mais memória para imagens:** 256 MB em vez de 64, até 8 GB (`qt_pic_memory_mb`). A janela clássica do Python não mostra imagens, mas pode carregá-las para as outras.
+- **Mais memória para imagens:** 256 MB em vez de 64, até 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Retrospectiva do ano (4.4.1)
 - **A ficha funcional do seu PC:** o botão *Retrospectiva do ano* na página de estatísticas abre uma pasta com cinco páginas: Ponto, Turnos, Tarefas, Méritos, Referência. Cada página pode ser salva como imagem.

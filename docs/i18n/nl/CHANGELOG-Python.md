@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.7.0] – 2026-12-24
+
+### Gewijzigd – Nog maar één venster
+- **Het klassieke venster is weg:** het werd met Tkinter getekend en haperde. Wie het gebruikte, krijgt na de update vanzelf het nieuwe venster (Qt); instellingen en lopende spellen blijven. Terug kan met de oudere versies in het updatevenster of met de afscheidsrelease.
+- **Nu ook in het nieuwe venster:** een knop voor de gratis IsThereAnyDeal-sleutel, “32/32 vol” bovenaan, een hint bij een API-sleutel met de verkeerde lengte, een melding als opslaan mislukt en meer regels in het logboek.
+- **Zeldzame crash direct na de start:** het geheugen wordt nu alleen nog opgeruimd in de thread die het venster tekent, nooit midden in het tekenen. Dat was de waarschijnlijkste oorzaak.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
 ## [4.6.9] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

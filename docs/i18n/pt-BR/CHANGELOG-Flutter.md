@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.7.0] – 2026-12-24
+
+### Alterado – Última versão para PC
+- **O programa Flutter para PC termina com esta versão:** ele continua funcionando, mas não oferece mais versões que não o contenham. Os apps de celular continuam.
+- **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
+
 ## [4.6.9] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

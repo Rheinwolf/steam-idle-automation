@@ -15,7 +15,7 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 - games die nog **terugbetaald** kunnen worden (terugbetalingsbescherming, zie hieronder),
 - games die je met rechtsklik hebt overgeslagen.
 
-- **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages. In het klassieke en het nieuwe venster. (4.5.3)
+- **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages.
 - **Altijd live:** een game die zijn doel bereikt, gaat vanzelf van *Open* naar *Klaar*. De gekozen volgorde blijft, en Speeltijd en Achievements onthouden elk hun eigen tabblad.
 
 ## Doel en grenzen
@@ -117,8 +117,7 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
 
 - **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
 - **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
-- **Op de statistiekpagina van het klassieke venster (4.4.4):** Totale speeltijd, tempo, aftellen tot op de seconde, rangtitel en alle doelen staan er nu ook, met een eigen groep in de instellingen. In een klein venster scrolt de pagina in plaats van alles samen te persen.
-- **Je plaats op Steam Ladder (4.5.5):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. In alle vensters, ook in het klassieke. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
+- **Je plaats op Steam Ladder (4.5.5):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
 
 ## Geschatte tijd (ETA)
 

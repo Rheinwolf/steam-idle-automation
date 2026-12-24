@@ -52,7 +52,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stop_quit_wait_seconds` | 15 | Sekundy na poprawne zamknięcie gier |
 | `stop_quit_resume` | wł. | Następny autostart wznowi to, co działało |
 | `stop_quit_server` | wł. | Zakończ też tryb serwera w tle |
-| `ui_window` | `qt` | Python (4.0.1): które okno się otwiera, `qt` (nowe, zalecane) lub `classic` |
+| `ui_window` | `qt` | Python (4.0.1 do 4.6.9): które okno się otwierało. Bez znaczenia od 4.7.0, jest tylko okno Qt |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): motyw, własne kolory i krążące światło (miejsce, styl, kolory, tempo, szerokość …) |
 | `rgb_sync` (4.5.2) | wył. | Python: Synchronizuj podświetlenie komputera z aplikacją. Eksperymentalne: jeszcze nie testowano z prawdziwymi urządzeniami RGB. Niezależnie od tego, czy u ciebie działa, napisz nam o tym w zgłoszeniu na GitHubie. |
 | `rgb_source` | `auto` | Połączenie: `auto` = Automatycznie: OpenRGB, w przeciwnym razie Windows, `openrgb` = Tylko OpenRGB, `windows` = Tylko dynamiczne oświetlenie Windows |

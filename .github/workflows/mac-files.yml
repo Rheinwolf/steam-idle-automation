@@ -69,15 +69,14 @@ jobs:
           git fetch -q --depth 1 origin "${VERSION:+refs/tags/v}${VERSION:-$GITHUB_SHA}"
           git checkout -q FETCH_HEAD
 
-      - name: Set up Python + Tkinter (macOS ARM64)
+      - name: Set up Python (macOS ARM64)
         run: |
-          brew install python@3.12 python-tk@3.12
+          brew install python@3.12
           "$(brew --prefix python@3.12)/libexec/bin/python3" -m pip install --break-system-packages "cryptography>=44" qrcodegen==1.8.0
 
       - name: Compile and test
         run: |
           py="$(brew --prefix python@3.12)/libexec/bin/python3"
-          "$py" -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
           "$py" -m compileall -q src tests packaging
           "$py" -m unittest discover -s tests -v
 
@@ -159,12 +158,11 @@ jobs:
           git fetch -q --depth 1 origin "refs/tags/v$VERSION"
           git checkout -q FETCH_HEAD
 
-      - name: Set up Python 3.12 + Tkinter + PyInstaller (Apple Silicon)
+      - name: Set up Python 3.12 + PyInstaller (Apple Silicon)
         run: |
-          brew install python@3.12 python-tk@3.12
+          brew install python@3.12
           PY="$(brew --prefix python@3.12)/libexec/bin/python3"
           "$PY" -m venv .venv
-          .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
           .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
 
       - name: Build and smoke-test macOS ARM64 .app, .dmg and Portable .zip

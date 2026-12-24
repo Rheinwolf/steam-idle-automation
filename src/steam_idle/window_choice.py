@@ -1,7 +1,7 @@
-"""Which window opens: the new one (Qt) or the classic one (Tk). ``config.json``: ``ui_window``.
+"""Opens the window (Qt), and starts the program again.
 
-``--qt`` and ``--classic`` choose for one start only. If the chosen window cannot open on this
-computer (PySide6 or Tk is not installed), the other one is used instead.
+Until v4.6.9 there was a second, classic window (Tk). Whoever had chosen it lands in this one: ``ui_window`` in an
+old ``config.json`` and the flag ``--classic`` of an old shortcut are simply no longer looked at.
 """
 from __future__ import annotations
 
@@ -12,20 +12,15 @@ import io
 import os
 import sys
 
-from . import autostart, cache_store, config as cfg, safe_store
-from .debug_log import dlog_warn
+from . import autostart, config as cfg
+from .debug_log import dlog_error
 
-QT, CLASSIC = "qt", "classic"
-KINDS = (QT, CLASSIC)
-FLAGS = {"--qt": QT, "--qt-preview": QT, "--qt-smoke-test": QT, "--classic": CLASSIC}
+INSTALL = "pip install -r requirements-qt.txt"
 
 
-def problem(kind: str) -> str:
-    """Why this window cannot open here, ``""`` = it can."""
+def problem() -> str:
+    """Why the window cannot open here, ``""`` = it can."""
     try:
-        if kind == CLASSIC:
-            importlib.import_module("tkinter")
-            return ""
         importlib.import_module("PySide6.QtWidgets")
         with contextlib.redirect_stdout(io.StringIO()):     # it prints an advertisement
             importlib.import_module("qfluentwidgets")
@@ -40,19 +35,16 @@ def problem(kind: str) -> str:
     return ""
 
 
-def saved() -> str:
-    data = safe_store.read_json(cfg.CONFIG_FILE, default=None, expect=dict) or {}
-    return CLASSIC if data.get("ui_window") == CLASSIC else QT
-
-
-def choose(argv: list[str]) -> tuple[str, str]:
-    """The window to open, and why it is not the wanted one (``""`` = it is)."""
-    want = next((FLAGS[a] for a in argv if a in FLAGS), None) or saved()
-    why = problem(want)
-    if not why:
-        return want, ""
-    other = CLASSIC if want == QT else QT
-    return (want, why) if problem(other) else (other, why)
+def say_problem(why: str) -> None:
+    """There is no window to say it in, and a program started by double click has no console either."""
+    from .i18n import Translator
+    t = Translator(cfg.load_settings().language)
+    text = t("qt_missing", why=why, cmd=INSTALL)
+    dlog_error("app", text)
+    if sys.stderr is not None:
+        print(text, file=sys.stderr, flush=True)
+    if sys.platform == "win32":
+        ctypes.windll.user32.MessageBoxW(None, text, t("title"), 0x10)      # MB_ICONERROR
 
 
 def end_process(code: int) -> None:
@@ -60,7 +52,6 @@ def end_process(code: int) -> None:
 
     Python would first take itself apart while threads (a price lookup, a scan) may still hand
     their answer to a Qt object that is just being deleted; now and then that crashes the program.
-    On one PC a closed classic window also stayed behind for hours, invisible, with 2 GB still reserved.
     """
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -77,18 +68,13 @@ def end_process(code: int) -> None:
 
 
 def open_window() -> int:
-    """Open the window; returns when it is closed."""
-    kind, why = choose(sys.argv[1:])
+    """Open the window and end the program when it is closed. Comes back only if it cannot open (1)."""
+    why = problem()
     if why:
-        dlog_warn("app", f"the wanted window cannot open here, using '{kind}': {why}")
-    if kind == QT:
-        from .qt_ui.main import main as qt_main
-        end_process(qt_main())
-    sys.argv[1:] = [a for a in sys.argv[1:] if a not in FLAGS]
-    from .app import main as app_main
-    app_main()
-    cache_store.close_all()
-    end_process(0)
+        say_problem(why)
+        return 1
+    from .qt_ui.main import main
+    end_process(main())
     return 0
 
 

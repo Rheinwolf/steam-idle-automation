@@ -15,7 +15,7 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 - gier, które wciąż można **zwrócić** (ochrona zwrotu, patrz niżej),
 - gier pominiętych prawym kliknięciem.
 
-- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages. W oknie klasycznym i nowym. (4.5.3)
+- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages.
 - **Zawsze na żywo:** gra, która osiągnie cel, sama przechodzi z *Otwarte* do *Gotowe*. Wybrana kolejność zostaje, a czas gry i osiągnięcia pamiętają każde swoją kartę.
 
 ## Cel i limity
@@ -117,8 +117,7 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 
 - **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
 - **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
-- **Na stronie statystyk klasycznego okna (4.4.4):** Łączny czas gry, tempo, odliczanie co do sekundy, tytuł i wszystkie cele są teraz także tam, z własną grupą w ustawieniach. W małym oknie strona się przewija, zamiast wszystko ściskać.
-- **Twoje miejsce w Steam Ladder (4.5.5):** z własnym kluczem Steam Ladder widzisz też swoje miejsce na świecie, w regionie i w kraju oraz kogo i kiedy wyprzedzisz jako następnego. Bez klucza cała reszta działa tak samo. We wszystkich oknach, także w klasycznym. Klucz pochodzi z twojego konta na steamladder.com, jest zapisywany w postaci zaszyfrowanej i nie trafia nigdzie indziej. Sam program pyta raz dziennie (można zmienić), częściej tylko po naciśnięciu przycisku, a obok liczb jest link do steamladder.com.
+- **Twoje miejsce w Steam Ladder (4.5.5):** z własnym kluczem Steam Ladder widzisz też swoje miejsce na świecie, w regionie i w kraju oraz kogo i kiedy wyprzedzisz jako następnego. Bez klucza cała reszta działa tak samo. Klucz pochodzi z twojego konta na steamladder.com, jest zapisywany w postaci zaszyfrowanej i nie trafia nigdzie indziej. Sam program pyta raz dziennie (można zmienić), częściej tylko po naciśnięciu przycisku, a obok liczb jest link do steamladder.com.
 
 ## Szacowany czas (ETA)
 

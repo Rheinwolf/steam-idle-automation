@@ -30,7 +30,7 @@ Voor de Achievements-modus: volgorde en pauzes volgen een echte speelbeurt in pl
 ## Snelste 100 %, gidsen zoeken en achievements door de tijd (4.0.8)
 
 - **Welke game is bijna klaar?** *Snelste 100 % …* in het overzicht en in de statistieken sorteert je onafgemaakte games op wat er nog in de weg staat, op basis van de wereldwijde ontgrendelpercentages van de achievements die je nog mist. Inspanning is een puntenaantal om games te vergelijken, geen aantal uren.
-- **Een gids voor elke achievement:** *Gids zoeken* opent een zoekopdracht naar precies deze achievement, op Steam, Google, DuckDuckGo, Bing, YouTube of een eigen adres. Het klassieke Python-venster heeft deze knop ook; lijst en grafiek zijn er alleen in het nieuwe venster en in Flutter.
+- **Een gids voor elke achievement:** *Gids zoeken* opent een zoekopdracht naar precies deze achievement, op Steam, Google, DuckDuckGo, Bing, YouTube of een eigen adres.
 - **Achievements door de tijd:** een staafdiagram in de statistieken toont je ontgrendelingen per dag, week, maand of jaar, met de beste dag en dagen op rij. Met een API-sleutel komen de tijden van Steam, zonder sleutel uit de bestanden van de Steam-client op deze pc. Alle opties staan in de instellingen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Lijsten

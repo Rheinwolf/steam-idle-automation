@@ -435,6 +435,10 @@ class OverviewPage(QWidget):
             return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
+        if snap.used >= STEAM_PARALLEL_LIMIT:
+            running = [f"{sign}{self._state(mode).active}" for mode, sign in ((PLAYTIME, "⏱"), (ACHIEVEMENTS, "🏆"))
+                       if self._state(mode).on]
+            return t("pill_pool_full", parts=" · ".join(running) or str(snap.used))
         return t("standby_card_value") if state.standby else ""
 
     def _update_numbers(self) -> None:
@@ -665,7 +669,7 @@ class OverviewPage(QWidget):
 
     def apply_search(self) -> None:
         text = self.search.text().strip()
-        # As in the classic window the name search also limits what a start includes; a number is only looked up.
+        # The name search also limits what a start includes; a number is only looked up.
         name = "" if text.isdigit() else text
         if name != self.win.settings.name_filter:
             self.win.set_option("name_filter", name)

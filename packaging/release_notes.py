@@ -26,8 +26,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INTRO = ("Two separate programs in one release – the classic **Python/Tkinter** and the modern **Flutter/Dart** "
-         "program. Every Setup and every Portable ZIP holds both: use the one you like, or both side by side.")
+INTRO = ("Two separate programs in one release: **Python**, the main program with the Qt window, and **Flutter**, whose "
+         "program for the PC ends with v4.7.0. Every Setup and every Portable ZIP holds both: use one, or both side by side.")
 # heading of the section, change log; the built-in updaters look for these headings
 SHARED = ("## ✨ What's new in both programs", "CHANGELOG.md")
 OWN = (("## 🐍 Python/Tkinter", "CHANGELOG-Python.md"),

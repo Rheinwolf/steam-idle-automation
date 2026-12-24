@@ -2,13 +2,10 @@
 
 import io
 import json
-import os
 import sys
 import tempfile
-import time
 import unittest
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -117,68 +114,6 @@ class WishlistTests(unittest.TestCase):
         self.assertEqual(wl.normalize_price("4,99"), 4.99)
         self.assertEqual(wl.normalize_discount("150"), 100)
         self.assertEqual(wl.normalize_hours("-3"), 0)
-
-
-class WishlistWindowTests(unittest.TestCase):
-    def test_window_lists_wishlist_and_logs_deals(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       steam_id="76561197960287930"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    wish = wl.parse_wishlist({"response": {"items": [{"appid": 10}, {"appid": 620}, {"appid": 1091500}]}})
-                    with mock.patch.object(app_mod.wishlist, "fetch_wishlist", lambda *a, **k: wish), \
-                            mock.patch.object(app_mod.wishlist, "fetch_prices",
-                                              lambda ids, *a, **k: wl.parse_items(ITEMS)), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                        app._open_wishlist()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def find(widget, cls):
-                            for child in widget.winfo_children():
-                                if child.winfo_class() == cls:
-                                    return child
-                                hit = find(child, cls)
-                                if hit is not None:
-                                    return hit
-                            return None
-
-                        btn = [b for b in win.winfo_children()[0].winfo_children()[-1].winfo_children()
-                               if str(b.cget("text")) == app.t("wish_check_now")][0]
-                        btn.invoke()
-                        tree = find(win, "Treeview")
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and not tree.get_children():
-                            root.update()
-                            time.sleep(0.02)
-                        root.update()
-                        self.assertEqual(list(tree.get_children()), ["1091500", "10", "620"])
-                        self.assertIn("deal", tree.item("1091500", "tags"))
-                        self.assertEqual(wl.load_alerts(Path(tmp) / wl.ALERTS_FILE), {1091500: 1799, 10: 409})
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

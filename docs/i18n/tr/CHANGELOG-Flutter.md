@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.0] – 2026-12-24
+
+### Değiştirildi – PC için son sürüm
+- **PC için Flutter programı bu sürümle sona eriyor:** çalışmaya devam eder, ama onu içermeyen sürümleri artık önermez. Telefon uygulamaları devam eder.
+- **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
+
 ## [4.6.9] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

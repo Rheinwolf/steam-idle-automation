@@ -30,7 +30,7 @@ Para el modo Logros: el orden y las pausas siguen una partida real en vez de un 
 ## 100 % más rápidos, búsqueda de guías y logros a lo largo del tiempo (4.0.8)
 
 - **¿Qué juego está casi terminado?** *100 % más rápidos …* en el resumen y en las estadísticas ordena tus juegos sin terminar según lo que aún falta, a partir de los porcentajes mundiales de desbloqueo de los logros que te faltan. El esfuerzo es una puntuación para comparar juegos, no un número de horas.
-- **Una guía para cada logro:** *Buscar una guía* abre una búsqueda de ese logro exacto en Steam, Google, DuckDuckGo, Bing, YouTube o en una dirección propia. La ventana clásica de Python también tiene este botón; la lista y el gráfico solo están en la ventana nueva y en Flutter.
+- **Una guía para cada logro:** *Buscar una guía* abre una búsqueda de ese logro exacto en Steam, Google, DuckDuckGo, Bing, YouTube o en una dirección propia.
 - **Logros a lo largo del tiempo:** un gráfico de barras en las estadísticas muestra tus desbloqueos por día, semana, mes o año, con el mejor día y los días seguidos. Con una clave API las fechas vienen de Steam; sin ella, de los archivos del cliente de Steam en este PC. Todas las opciones están en los ajustes (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listas

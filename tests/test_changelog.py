@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle import cache_store, changelog as cl, update_tools, updater  # noqa: E402
-from steam_idle.config import Settings, load_settings  # noqa: E402
+from steam_idle.config import load_settings  # noqa: E402
 
 SHARED = json.loads((ROOT / "tests/fixtures/shared/changelog.json").read_text(encoding="utf-8"))
 
@@ -175,36 +175,6 @@ class LoadTests(unittest.TestCase):
     def test_own_language_for_the_log(self):
         cl.read({"update_log_language": "fr"}, "4.1.2", "de", self.dir, opener=self.opener)
         self.assertIn("/docs/i18n/fr/", self.asked[0])
-
-
-class ClassicWindowTest(unittest.TestCase):
-    def test_versions_search_and_text(self):
-        import queue
-        import tkinter as tk
-        from steam_idle import __version__, changelog_ui
-        from steam_idle.i18n import Translator
-        try:
-            root = tk.Tk()
-        except tk.TclError as exc:
-            self.skipTest(str(exc))
-        self.addCleanup(root.destroy)
-        root.withdraw()
-        log = cl.Log([cl.Entry(v, "2026-12-22", (("shared", f"- **Text** {v}"),))
-                      for v in ("9.9.9", "9.9.8", __version__, "1.0.0")], offline=True)
-        jobs = queue.Queue()
-        with mock.patch.object(cl, "read", lambda *_a: log):
-            view = changelog_ui.ChangelogFrame(root, Translator("en"), Settings(), "9.9.9", (), jobs.put,
-                                               dict.fromkeys(("field", "text", "accent", "panel"), "#808080"))
-            jobs.get(timeout=10)()
-        text = lambda: view.text.get("1.0", "end")  # noqa: E731
-        self.assertEqual(view.list.size(), 5)
-        self.assertIn("• Text 9.9.8", text())
-        self.assertNotIn("1.0.0", text())
-        self.assertIn("could not be loaded completely", view.note.cget("text"))
-        view.search.set("1.0.0")
-        self.assertIn("• Text 1.0.0", text())
-        view.search.set("nowhere")
-        self.assertIn("Nothing found", text())
 
 
 if __name__ == "__main__":

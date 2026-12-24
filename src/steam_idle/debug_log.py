@@ -519,7 +519,7 @@ class DebugLogger:
                 return False
 
     # -- crash / uncaught exception hooks ------------------------------------
-    def install_exception_hooks(self, tk_root: Any = None) -> None:
+    def install_exception_hooks(self) -> None:
         with self._lock:
             if not self._hooks_installed:
                 self._orig_sys_excepthook = sys.excepthook
@@ -548,17 +548,6 @@ class DebugLogger:
 
                     threading.excepthook = _thread_hook
                 self._hooks_installed = True
-
-        if tk_root is not None:
-            orig_tk_hook = getattr(tk_root, "report_callback_exception", None)
-
-            def _tk_hook(exc_type, exc_value, exc_tb):
-                self.log(LVL_ERROR, "tk", f"Uncaught Tkinter callback exception: {exc_value}",
-                         exc_info=(exc_type, exc_value, exc_tb))
-                if orig_tk_hook is not None:
-                    orig_tk_hook(exc_type, exc_value, exc_tb)
-
-            tk_root.report_callback_exception = _tk_hook
 
 
 # Global singleton — starts in LOG_OFF so unit tests never touch user log files until App configures it.

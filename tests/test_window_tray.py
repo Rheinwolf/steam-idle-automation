@@ -4,7 +4,6 @@ the notification-area icon with its small overview."""
 from __future__ import annotations
 
 import ctypes
-import os
 import sys
 import tempfile
 import time
@@ -12,8 +11,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import tray, tray_panel, window_memory as wm
-from steam_idle.config import CLOSE_ACTIONS, Settings, load_settings
+from steam_idle import tray, window_memory as wm
+from steam_idle.config import CLOSE_ACTIONS, load_settings
 from steam_idle.i18n import TEXTS
 
 PRIMARY = wm.Monitor(0, 0, 1920, 1080, work=(0, 0, 1920, 1040), primary=True, name=r"\\.\DISPLAY1")
@@ -214,32 +213,6 @@ def t_en(key: str, **kw) -> str:
     return TEXTS["en"][key].format(**kw)
 
 
-class PanelLogicTests(unittest.TestCase):
-    def test_flyout_sits_above_the_mouse_inside_the_work_area(self) -> None:
-        x, y = tray_panel.panel_position(1900, 1060, 380, 400, (0, 0, 1920, 1040))
-        self.assertEqual((x, y), (1920 - 380 - tray_panel.MARGIN, 1040 - 400 - tray_panel.MARGIN))
-        # taskbar at the top -> below the mouse
-        x, y = tray_panel.panel_position(1900, 10, 380, 400, (0, 40, 1920, 1040))
-        self.assertEqual(y, 24 if 24 >= 40 + tray_panel.MARGIN else 40 + tray_panel.MARGIN)
-        # second monitor left of the primary one
-        x, _y = tray_panel.panel_position(-10, 1400, 380, 400, (-2560, 0, 2560, 1400))
-        self.assertLessEqual(x + 380, -tray_panel.MARGIN)
-
-    def test_mode_cards_and_tooltip(self) -> None:
-        cards = tray_panel.mode_lines(STATUS, t_en)
-        self.assertEqual([c["state"] for c in cards], ["running", "standby", "off"])
-        self.assertAlmostEqual(cards[0]["fraction"], 0.4)
-        self.assertIn("40 / 100", cards[0]["detail"])
-        self.assertIn("3 h 10 min", cards[0]["detail"])
-        self.assertNotIn("left", cards[1]["detail"])       # no ETA "–"
-        self.assertAlmostEqual(cards[1]["fraction"], 0.25)
-        self.assertAlmostEqual(cards[2]["fraction"], 0.25)
-        line = tray_panel.summary_line(STATUS, t_en)
-        self.assertIn("40 %", line)
-        self.assertIn("standby", line)
-        self.assertEqual(tray_panel.summary_line({}, t_en), TEXTS["en"]["tray_all_off"])
-
-
 class SettingsAndTextsTests(unittest.TestCase):
     def test_close_settings_are_normalized(self) -> None:
         import json
@@ -262,113 +235,6 @@ class SettingsAndTextsTests(unittest.TestCase):
         for lang in ("en", "de"):
             for key in keys:
                 self.assertIn(key, TEXTS[lang], f"{lang}:{key}")
-
-
-class TrayGuiTests(unittest.TestCase):
-    def setUp(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-
-    def test_flyout_shows_numbers_and_hides(self) -> None:
-        import tkinter as tk
-        root = tk.Tk()
-        try:
-            opened = []
-            panel = tray_panel.TrayPanel(root, t_en, "Steam Idle Automation", lambda: STATUS,
-                                         on_open=lambda: opened.append(1), on_quit=lambda: None)
-            panel.show(1900, 1060, (0, 0, 1920, 1040))
-            root.update()
-            self.assertTrue(panel.visible)
-            self.assertIn("40 / 100", panel._cards["playtime"]["detail"].cget("text"))
-            self.assertEqual(panel._cards["free"]["state"].cget("text"), "off")
-            panel._open()
-            self.assertEqual(opened, [1])
-            self.assertFalse(panel.visible)
-            panel.destroy()
-        finally:
-            root.destroy()
-
-    def test_icon_is_there_as_long_as_the_program_runs(self) -> None:
-        import tkinter as tk
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import load_settings, save_settings
-
-        orig = cfg.DATA_DIR
-        FakeIcon.made, FakeIcon.works = [], False
-        try:
-            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(tray, "is_supported", lambda: True), \
-                    mock.patch.object(tray, "TrayIcon", FakeIcon), \
-                    mock.patch.object(App, "_load_library", lambda *a, **k: None):
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                apply_theme(root)
-                app = App(root)
-                root.update()
-                self.assertEqual(app.settings.close_action, "ask")  # with that the icon was missing until v4.4.2
-                self.assertIsNone(app._tray_icon)                   # signed in, but the taskbar is not there yet
-                FakeIcon.works = True
-                app._tray_tick(app._tray_next_update + 1)
-                icon = app._tray_icon
-                self.assertTrue(icon.on)
-                app._tray_tick(app._tray_next_update + 1)
-                self.assertEqual(icon.checks, 1)
-                self.assertIn("playtime_start", icon.menu)
-                app.playtime_scheduler = object()                   # the menu follows at once, not after the pause
-                with mock.patch.object(app, "remote_status", lambda: STATUS):
-                    app._tray_tick(app._tray_next_update - 1)
-                app.playtime_scheduler = None
-                self.assertIn("playtime_stop", icon.menu)
-                app._hide_to_tray()
-                app._show_from_tray()
-                self.assertIs(app._tray_icon, icon)
-                self.assertTrue(icon.on)
-                app.vars["tray_always"].set(False)
-                app._on_window_setting_changed()
-                self.assertIsNone(app._tray_icon)
-                self.assertFalse(icon.on or load_settings(cfg.CONFIG_FILE).tray_always)
-                app.on_close(defer_destroy_ms=0)
-        finally:
-            cfg.set_data_dir(orig)
-
-    def test_app_restores_and_saves_its_window(self) -> None:
-        import tkinter as tk
-        import tkinter.messagebox as mb
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import save_settings
-
-        orig = cfg.DATA_DIR
-        quiet = [mock.patch.object(mb, name, lambda *a, **k: None)
-                 for name in ("showerror", "showwarning", "showinfo", "askyesno", "askokcancel")]
-        for p in quiet:
-            p.start()
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       close_action="quit"), cfg.CONFIG_FILE)
-                wm.save(cfg.WINDOW_FILE, wm.WindowState(10, 10, 980, 660, "normal"))
-                root = tk.Tk()
-                apply_theme(root)
-                app = App(root)
-                for _ in range(20):
-                    root.update()
-                # Sizes sit between the app minimum (960x620) and the 1024x768 screen of the Windows CI runner,
-                # where bigger windows are (correctly) clamped to the monitor.
-                self.assertEqual(wm.parse_geometry(root.wm_geometry())[2:], (980, 660))
-                root.geometry("970x640+20+20")
-                for _ in range(20):
-                    root.update()
-                app.on_close(defer_destroy_ms=0)
-                saved = wm.load(cfg.WINDOW_FILE)
-                self.assertEqual((saved.w, saved.h), (970, 640))
-                self.assertEqual(saved.state, "normal")
-        finally:
-            for p in quiet:
-                p.stop()
-            cfg.set_data_dir(orig)
 
 
 if __name__ == "__main__":

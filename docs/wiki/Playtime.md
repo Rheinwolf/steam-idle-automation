@@ -15,7 +15,7 @@ The queue contains your whole library – bought games, free licenses, installed
 - games that may still be **refunded** (refund protection, see below),
 - games you skipped by right-click.
 
-- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window. (4.5.3)
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages.
 - **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
 
 ## Target and limits
@@ -117,8 +117,7 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
 
 - **Total playtime with a live countdown:** the statistics page adds up the hours of your whole library, offline, and counts down to the second until the next goal: 10,000, 20,000, 50,000 … or one every 2,000 hours, as you like. The countdown only moves while games are running.
 - **Your real pace:** the program measures how many hours a day really come together instead of assuming 32 games around the clock. If your playtime target is reached before the next goal, it says so. A rank title comes with it, from “Newcomer” to “Lord of the clocks”.
-- **On the statistics page of the classic window (4.4.4):** Total playtime, pace, live countdown to the second, rank title and all goals are now there too, with their own group in the settings. In a small window the page scrolls instead of squeezing everything.
-- **Your place on Steam Ladder (4.5.5):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. In all windows, the classic one included. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
+- **Your place on Steam Ladder (4.5.5):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
 
 ## Estimated time (ETA)
 

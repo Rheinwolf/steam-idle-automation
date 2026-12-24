@@ -89,7 +89,7 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Boyutu başlamadan önce bilirsiniz:** program birkaç gerçek resim yükler ve geri kalanın ne kadar yer ve zaman istediğini söyler. Aralık 2026'da tüm mağaza için ölçüldü: normal boyutta yaklaşık 12 GB, küçükte 3 GB, büyükte 25 GB, arka planda birkaç saat.
 - **Siz seçersiniz:** tüm mağaza, yalnızca kütüphaneniz veya yalnızca istek listeniz; oyunlar, DLC'ler, demolar ve daha fazlası; resim boyutu, klasör, GB sınırı, hız ve saat (`spic_*`). Siz oynarken ara verir.
 - **Durdurun ve sürdürün:** istediğiniz an duraklatın, yeniden başlatınca kaldığı yerden devam eder. İki program aynı dosyayı kullanır ve hiçbir resmi iki kez yüklemez. Silmeden önce her zaman sorulur.
-- **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`). Klasik Python penceresi resim göstermez, ama diğerleri için yükleyebilir.
+- **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Yılın özeti (4.4.1)
 - **Bilgisayarının personel dosyası:** istatistik sayfasındaki *Yılın özeti* düğmesi beş sayfalık bir dosya açar: Puantaj, Vardiyalar, Görevler, Ödüller, Referans. Her sayfa resim olarak kaydedilebilir.

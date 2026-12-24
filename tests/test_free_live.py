@@ -1,7 +1,6 @@
 """New free packages from Steam's list of changes (v4.2.7). The cases are shared with the Flutter app."""
 from __future__ import annotations
 
-import collections
 import json
 import re
 import tempfile
@@ -9,12 +8,11 @@ import threading
 import time
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 from unittest import mock
 
 import test_000_key_isolation  # noqa: F401
 from steam_idle import config as cfg, free_live as fl, i18n_free_live
-from steam_idle.freepackages import CLAIM_ERROR, CLAIM_OK, FreeSearchFilter
+from steam_idle.freepackages import FreeSearchFilter
 from steam_idle.steam_stream import Changes, StreamError, read_package
 
 CASES = json.loads((Path(__file__).parent / "fixtures" / "shared" / "free_live.json").read_text(encoding="utf-8"))
@@ -271,50 +269,6 @@ class TextsTest(unittest.TestCase):
             wanted = set(re.findall(r"{\w+}", i18n_free_live.TEXTS["en"][key]))
             for lang, texts in i18n_free_live.TEXTS.items():
                 self.assertEqual(set(re.findall(r"{\w+}", texts[key])), wanted, (lang, key))
-
-
-class ClassicWindowTest(unittest.TestCase):
-    """The part of the classic window that needs no window."""
-
-    def app(self, items, **settings):
-        from steam_idle.free_live_tab import FreeLiveMixin
-        app = FreeLiveMixin()
-        app.settings = cfg.Settings(free_sessionid="a", free_steam_login_secure="b", **settings)
-        app.logged, app.claims = [], []
-        app._fl = SimpleNamespace(items=lambda _flt: items)
-        app._fl_tries = collections.Counter()
-        app.t = lambda key, **kw: f"{key} {kw}"
-        app._append, app._tray_icon = app.logged.append, mock.Mock()
-        app._current_free_filter = lambda: None
-        app._owned_sets_fast = lambda: (set(), {2}, None)
-        app._free_list_filter = lambda _item: None
-        app._ff_load_missing = lambda: None
-        app._ff_playing_now = lambda: False
-        app.pipeline_active = app._account_busy = False
-        app._stop_holds = lambda _part: False
-        app._run_free_watch = lambda found: app.claims.append([i.subid for i in found])
-        return app
-
-    def test_report_and_claim(self) -> None:
-        finds = [fl.Find(1, 11, "One"), fl.Find(2, 12, "Owned"), fl.Find(3, 13, "Three")]
-        items = [f.item() for f in finds]
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "CLAIMED_FREE_FILE", Path(tmp) / "c.json"):
-            app = self.app(items)
-            app._fl_look(fl.Look([finds[0], finds[1]]))
-            self.assertIn("'n': 1, 'names': 'One'", app.logged[0])
-            app._tray_icon.notify.assert_called_once()
-            self.assertEqual(app.claims, [])                # only with "Start" unless wanted otherwise
-            app = self.app(items, free_live_claim=True, free_live_tell="timed")
-            app._fl_look(fl.Look([finds[0]]))
-            app._tray_icon.notify.assert_not_called()
-            self.assertEqual(app.claims, [[1, 3]])
-            for _ in range(3):
-                app._fl_claimed({items[0].key: CLAIM_ERROR, items[2].key: CLAIM_OK})
-            app._fl_look(fl.Look())
-            self.assertEqual(app.claims[-1], [3])
-            app.pipeline_active = True
-            app._fl_look(fl.Look())
-            self.assertEqual(len(app.claims), 2)
 
 
 if __name__ == "__main__":

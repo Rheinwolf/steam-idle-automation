@@ -27,10 +27,9 @@ def _self_check() -> int:
     from pathlib import Path
 
     import steam_idle
-    from steam_idle import app as _app  # noqa: F401  (the window's own imports)
     from steam_idle import cache_store, window_choice
 
-    failed = [f"window '{kind}': {why}" for kind in window_choice.KINDS if (why := window_choice.problem(kind))]
+    failed = [f"window: {why}"] if (why := window_choice.problem()) else []
     for mod in pkgutil.iter_modules(steam_idle.__path__):
         if mod.name in ("entry",):
             continue
@@ -84,7 +83,7 @@ def main() -> None:
 
         sys.exit(mcp_main())
     if len(sys.argv) > 1 and sys.argv[1] == "--cli":
-        # v3.9.8: command line and server mode, no window and no Tk
+        # v3.9.8: command line and server mode, no window
         from steam_idle.cli import main as cli_main
 
         code = cli_main(sys.argv[2:])
@@ -107,13 +106,6 @@ def main() -> None:
             except Exception:
                 pass
             sys.exit(1)
-    if len(sys.argv) > 1 and sys.argv[1] == "--review":
-        # v4.4.1: the year in review, a window of its own for the classic window
-        import os
-
-        from steam_idle.qt_ui.review_window import main as review_main
-
-        os._exit(review_main(sys.argv[2:]))
     from steam_idle.window_choice import open_window
 
     try:

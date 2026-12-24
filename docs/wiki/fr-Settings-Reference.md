@@ -52,7 +52,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stop_quit_wait_seconds` | 15 | Secondes laissées aux jeux pour se fermer proprement |
 | `stop_quit_resume` | activé | Le prochain démarrage automatique reprend ce qui tournait |
 | `stop_quit_server` | activé | Arrêter aussi un mode serveur en arrière-plan |
-| `ui_window` | `qt` | Python (4.0.1) : fenêtre ouverte, `qt` (nouvelle, conseillée) ou `classic` |
+| `ui_window` | `qt` | Python (4.0.1 à 4.6.9) : fenêtre qui s’ouvrait. Sans effet depuis 4.7.0, il n’y a plus que la fenêtre Qt |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1) : design, couleurs personnelles et lumière tournante (endroit, style, couleurs, vitesse, largeur …) |
 | `rgb_sync` (4.5.2) | désactivé | Python: Synchroniser l'éclairage du PC avec l'application. Expérimental : pas encore testé avec de vrais appareils RGB. Que cela fonctionne ou non chez vous, dites-le-nous dans une issue GitHub. |
 | `rgb_source` | `auto` | Connexion: `auto` = Automatique : OpenRGB, sinon Windows, `openrgb` = Seulement OpenRGB, `windows` = Seulement l'éclairage dynamique de Windows |

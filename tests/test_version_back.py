@@ -4,7 +4,6 @@ import io
 import json
 import os
 import tempfile
-import threading
 import unittest
 import urllib.error
 from pathlib import Path
@@ -185,75 +184,6 @@ class CarryOutTests(unittest.TestCase):
             asked.assert_called_once_with(Path("/t") / ZIP, copy, "4.0.0", "ab")
             update_tools.install(Path("/t") / ZIP, info)
             task.assert_called_once()       # an ordinary update still uses it
-
-
-@unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "needs a screen")
-class ClassicWindowTests(unittest.TestCase):
-    def setUp(self):
-        import tkinter as tk
-        try:
-            self.root = tk.Tk()
-        except tk.TclError as exc:
-            self.skipTest(str(exc))
-        self.addCleanup(self.root.destroy)
-        self.t = Translator("en")
-
-    def test_continue_opens_only_after_ten_seconds(self):
-        from steam_idle import version_back_ui as ui
-        with mock.patch.object(ui.Warning10, "after") as after:
-            win = ui.Warning10(self.root, self.t, "4.0.0", ["careful"], "#222")
-            for left in range(10, 0, -1):
-                self.assertEqual(win.go.cget("text"), f"Continue ({left})")
-                win.go.invoke()
-                self.assertTrue(win.winfo_exists())
-                self.assertEqual(after.call_args.args[0], 1000)
-                win._tick()
-        self.assertEqual(win.go.cget("text"), "Continue")
-        self.assertFalse(win.agreed)
-        win.go.invoke()
-        self.assertTrue(win.agreed)
-
-    def view(self, entries, releases, **kw):
-        from steam_idle import changelog_ui
-        colors = {"field": "#222", "text": "#fff", "accent": "#0af", "panel": "#111"}
-        with mock.patch.object(threading.Thread, "start"):
-            view = changelog_ui.ChangelogFrame(self.root, self.t, cfg.Settings(), __version__, releases, lambda fn: fn(), colors, **kw)
-        view.loaded(changelog.Log([changelog.Entry(v, "", (("shared", "text"),)) for v in entries]))
-        return view
-
-    def rows(self, view):
-        return [view.list.get(i).strip() for i in range(view.list.size())]
-
-    def test_preview_goes_away_by_itself(self):
-        view = self.view(["99.0.0", __version__, "1.0.0"], [release("99.0.0", True)], fetch=lambda: [], go_back=mock.Mock())
-        self.assertEqual(self.rows(view)[0], "v99.0.0  ·  new (Preview)")
-        view.list.selection_clear(0, "end")
-        view.list.selection_set(2)
-        view.show()
-        with mock.patch.object(view, "after") as again:
-            view.looked([release("99.0.0", True)])
-            again.assert_called_once()              # still being built: it looks again
-            again.reset_mock()
-            view.looked([release("99.0.0")])
-            again.assert_not_called()
-        self.assertEqual(self.rows(view)[0], "v99.0.0  ·  new")
-        self.assertEqual(view.list.curselection(), (2,))    # whoever reads stays there
-
-    def test_button_only_under_older_versions(self):
-        go = mock.Mock()
-        view = self.view(["99.0.0", __version__, "1.0.0"], [], go_back=go)
-        for i, there in enumerate((False, False, True)):
-            view.list.selection_clear(0, "end")
-            view.list.selection_set(i)
-            view.show()
-            self.assertEqual(bool(view.back.winfo_manager()), there, i)
-        self.assertEqual(view.back.cget("text"), "Downgrade to v1.0.0 …")
-        view.back.invoke()
-        go.assert_called_once_with("1.0.0", view._say)
-        view._say("working")
-        self.assertTrue(view.back.instate(["disabled"]))
-        view._say("")
-        self.assertTrue(view.back.instate(["!disabled"]))
 
 
 @unittest.skipUnless(importlib.util.find_spec("PySide6") and importlib.util.find_spec("qfluentwidgets"), "needs the Qt window")

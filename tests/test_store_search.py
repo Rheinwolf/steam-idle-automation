@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import os
 import sys
 import tempfile
 import time
@@ -13,7 +12,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import catalog, protondb, store_search as ss  # noqa: E402
+from steam_idle import catalog, store_search as ss  # noqa: E402
 from steam_idle.catalog import CatalogApp, SteamCatalog  # noqa: E402
 
 NOW = float(int(time.time()))   # the cache stores whole seconds
@@ -399,90 +398,6 @@ class CatalogFieldsTest(unittest.TestCase):
             5: CatalogApp(name="nostore", kind=catalog.KIND_NO_STORE, details_at=NOW, dv=0),
         }
         self.assertEqual(cat.needs_details(NOW), [1, 2, 4])
-
-
-class StoreSearchTabTest(unittest.TestCase):
-    """Smoke test: the main tab searches the catalog, applies presets and remembers the query."""
-
-    def test_tab_searches_and_presets(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from unittest import mock
-
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", catalog_cache=True,
-                                       store_search_live=False), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                from steam_idle import app as app_mod
-                with mock.patch.object(ss.TagNames, "refresh", lambda *a, **k: None), \
-                        mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                    app = App(root)
-                    try:
-                        app._catalog = _catalog()
-                        app._ss_tags = _tags()
-
-                        def pump(cond) -> None:
-                            end = time.monotonic() + 5
-                            while time.monotonic() < end and not cond():
-                                root.update()
-                                time.sleep(0.02)
-
-                        app.tabs.select(app.store_search_tab)
-                        pump(lambda: bool(app._ss_all_hits))
-                        self.assertEqual(len(app._ss_all_hits), len(app._catalog.apps))
-
-                        app._ss_text.set("trophäen>=5000")
-                        app._ss_run()
-                        pump(lambda: [h.appid for h in app._ss_hits] == [10])
-                        self.assertEqual([h.appid for h in app._ss_hits], [10])
-                        self.assertEqual(len(app._ss_vtable._items), 1)
-                        row = str(app._ss_format(0, app._ss_hits[0]))
-                        self.assertIn("Achievement Monster", row)
-                        self.assertIn(app.t("ss_row_kind_game"), row)
-                        self.assertEqual(app.settings.store_search_query["text"], "trophäen>=5000")
-
-                        # "cheap games for the game count", cheapest first
-                        app._ss_preset_var.set(app.t("ss_preset_cheap_games"))
-                        app._ss_apply_preset()
-                        pump(lambda: [h.appid for h in app._ss_hits] == [30, 10])
-                        self.assertEqual([h.appid for h in app._ss_hits], [30, 10])
-                        self.assertIn("price<=1", app._ss_text.get())
-
-                        # ProtonDB for the hits: the button loads, the search runs again with the ratings
-                        app._ss_text.set("proton:gold trophäen>=5000")
-                        app._ss_run()
-                        pump(lambda: not app._ss_hits)
-                        self.assertIn(app.t("ss_facts_open", n="1"), app._ss_status.get())
-                        with mock.patch.object(protondb, "fetch",
-                                               lambda *a, **k: protondb.Rating("platinum", 3, time.time())):
-                            app._ss_load_facts()
-                            pump(lambda: [h.appid for h in app._ss_hits] == [10])
-                        self.assertEqual([h.appid for h in app._ss_hits], [10])
-                        self.assertIn("Platinum", str(app._ss_format(0, app._ss_hits[0])))
-
-                        app._ss_adv_open.set(True)
-                        app._ss_toggle_advanced()
-                        root.update()
-                        self.assertTrue(app._ss_adv.winfo_ismapped() or app._ss_adv.grid_info())
-                    finally:
-                        app._dlog.remove_listener(app._on_dlog_entry)
-                        root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,8 @@
 """Phone remote: web server, pairing code, lockout, UI-thread bridge and the App's answers."""
 
 import json
-import os
 import socket
 import sys
-import tempfile
 import threading
 import time
 import unittest
@@ -234,92 +232,6 @@ class EventFeedTests(unittest.TestCase):
         self.assertEqual(info["api"], 1)
         self.assertIn("action:playtime_start", info["capabilities"])
         self.assertIn("events", info["capabilities"])
-
-
-class AppRemoteTests(unittest.TestCase):
-    """The real window answers the phone (status, lists, quiet dialogs)."""
-
-    def test_app_serves_status_and_lists(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-        from steam_idle.library import Game
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        port = free_port()
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", remote_enabled=True,
-                                       remote_port=port, remote_token="ABCD2345", skip_above_hours=10,
-                                       remote_tls=False),
-                              cfg.CONFIG_FILE)
-                import steam_idle.app as app_module
-                real_box = app_module.messagebox
-                app_module.messagebox = app_module._QuietMessages()  # no blocking dialogs in the test
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    app.games = [Game(10, "Alpha", playtime_minutes=60), Game(20, "Beta", playtime_minutes=660)]
-                    deadline = time.time() + 5
-                    while not (app._remote_server and app._remote_server.running) and time.time() < deadline:
-                        root.update()
-                        time.sleep(0.02)
-                    self.assertTrue(app._remote_server.running)
-                    self.assertEqual(app.remote_code_var.get(), "ABCD-2345")
-
-                    def ask(method, path, body=None):
-                        box = {}
-                        th = threading.Thread(target=lambda: box.setdefault("r", call(port, method, path,
-                                                                                      "ABCD2345", body)))
-                        th.start()
-                        while th.is_alive():
-                            root.update()
-                            time.sleep(0.01)
-                        return box["r"]
-
-                    status, st = ask("GET", "/api/v1/status")
-                    self.assertEqual(status, 200)
-                    self.assertEqual(st["library"]["total"], 2)
-                    self.assertFalse(st["playtime"]["running"])
-                    self.assertEqual((st["playtime"]["paused"], st["achievements"]["paused"]), ("", ""))
-                    self.assertEqual(st["playtime"]["slots"], app.settings.max_parallel)
-
-                    status, page = ask("GET", "/api/v1/games?list=playtime&filter=done")
-                    self.assertEqual(status, 200)
-                    self.assertEqual([g["name"] for g in page["items"]], ["Beta"])
-                    status, page = ask("GET", "/api/v1/games?list=playtime&q=alp")
-                    self.assertEqual([g["appid"] for g in page["items"]], [10])
-
-                    status, res = ask("POST", "/api/v1/action", {"action": "set_playtime_slots", "value": 7})
-                    self.assertEqual((status, app.settings.max_parallel), (200, 7))
-                    self.assertEqual(app.vars["max_parallel"].get(), "7")
-                    # Achievements need the phone's own confirmation.
-                    status, res = ask("POST", "/api/v1/action", {"action": "achievements_start"})
-                    self.assertEqual(status, 400)
-                    # A PC dialog (no Steam DLL here) never blocks: its text goes to the phone.
-                    status, res = ask("POST", "/api/v1/action", {"action": "playtime_start"})
-                    self.assertEqual(status, 400)
-                    self.assertTrue(res["error"])
-                    self.assertIsNone(app.playtime_scheduler)
-                    status, log = ask("GET", "/api/v1/log?n=50")
-                    self.assertTrue(any("8765" in ln or str(port) in ln for ln in log["lines"]))
-                finally:
-                    app_module.messagebox = real_box
-                    app._remote_stop()
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

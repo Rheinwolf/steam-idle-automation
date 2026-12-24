@@ -3,12 +3,7 @@
 from __future__ import annotations
 
 import json
-import os
-import sys
-import tempfile
-import time
 import unittest
-from pathlib import Path
 from unittest import mock
 
 from steam_idle import achievement_view as av
@@ -130,93 +125,6 @@ class AchievementViewTests(unittest.TestCase):
         self.assertEqual(res.changes, [("A", "unlocked"), ("B", "locked")])
         self.assertIn("ACH_SET_DONE 2/2", printed)
         self.assertIn("STATUS finished", printed)
-
-    def test_gui_window_lists_and_locks(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        calls: list[dict] = []
-
-        def fake_run(appid, **kw):
-            calls.append(kw)
-            rows = [av.AchievementRow("A", "Alpha", achieved=True, unlocktime=1700000000),
-                    av.AchievementRow("B", "Beta"), av.AchievementRow("P", "Protected", protected=True)]
-            changes = [(n, "locked") for n in kw.get("lock", ())]
-            return av.WorkerResult(rows if kw.get("list_all") else [], changes, bool(kw.get("list_all")))
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    with mock.patch.object(app_mod, "run_worker", fake_run), \
-                            mock.patch.object(app_mod, "fetch_global_percentages", lambda _a: {"B": 7.5}), \
-                            mock.patch.object(App, "_dll", lambda self: "fake.dll"), \
-                            mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                        app._open_achievement_view(480, "Spacewar")
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def tree_of(widget):
-                            for child in widget.winfo_children():
-                                if child.winfo_class() == "Treeview":
-                                    return child
-                                found = tree_of(child)
-                                if found is not None:
-                                    return found
-                            return None
-
-                        tree = tree_of(win)
-
-                        def pump(cond) -> None:
-                            end = time.monotonic() + 5
-                            while time.monotonic() < end and not cond():
-                                root.update()
-                                time.sleep(0.02)
-
-                        pump(lambda: len(tree.get_children()) == 3)
-                        self.assertEqual(list(tree.get_children()), ["A", "B", "P"])
-                        self.assertEqual(tree.set("B", "percent"), "7.5 %")
-                        self.assertEqual(tree.set("P", "state"), "🔒✗")
-                        tree.selection_set(["A", "P"])
-                        def buttons_of(widget):
-                            for child in widget.winfo_children():
-                                if child.winfo_class() == "TButton":
-                                    yield child
-                                yield from buttons_of(child)
-
-                        guide = [b for b in buttons_of(win) if str(b.cget("text")) == app.t("xt_guide_btn")][0]
-                        tree.selection_set(["B"])
-                        with mock.patch.object(app_mod.webbrowser, "open") as opened:
-                            guide.invoke()
-                        self.assertIn("/app/480/guides/", opened.call_args[0][0])
-                        self.assertIn("Beta", opened.call_args[0][0])
-                        tree.selection_set(["A", "P"])
-                        lock_btn = [b for b in buttons_of(win) if str(b.cget("text")).startswith("✗")][0]
-                        lock_btn.invoke()
-                        pump(lambda: len(calls) >= 3)
-                        self.assertEqual(calls[1].get("lock"), ["A"])  # protected one left out
-                        self.assertTrue(calls[2].get("list_all"))       # reloaded afterwards
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

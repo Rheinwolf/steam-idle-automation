@@ -52,7 +52,7 @@
 | `stop_quit_wait_seconds` | 15 | 게임이 정상 종료될 때까지 기다리는 초 |
 | `stop_quit_resume` | 켬 | 다음 자동 시작 때 실행 중이던 것을 이어서 하기 |
 | `stop_quit_server` | 켬 | 백그라운드 서버 모드도 종료 |
-| `ui_window` | `qt` | Python (4.0.1): 열리는 창, `qt`(새 창, 권장) 또는 `classic` |
+| `ui_window` | `qt` | Python (4.0.1~4.6.9): 열리던 창. 4.7.0부터 효과 없음, Qt 창만 있음 |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): 디자인, 나만의 색상, 회전하는 빛(위치, 종류, 색상, 속도, 너비 등) |
 | `rgb_sync` (4.5.2) | 꺼짐 | Python: PC 조명을 앱과 동기화. 실험 기능: 아직 실제 RGB 기기로 테스트하지 않았습니다. 작동하든 안 하든 GitHub 이슈로 알려 주세요. |
 | `rgb_source` | `auto` | 연결: `auto` = 자동: OpenRGB, 없으면 Windows, `openrgb` = OpenRGB만, `windows` = Windows 동적 조명만 |

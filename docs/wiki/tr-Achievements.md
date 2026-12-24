@@ -30,7 +30,7 @@ Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçe
 ## En hızlı %100, rehber arama ve zaman içinde başarımlar (4.0.8)
 
 - **Hangi oyun neredeyse bitti?** Genel bakıştaki ve istatistiklerdeki *En hızlı %100 …*, bitmemiş oyunlarını geriye ne kadar kaldığına göre sıralar; hesap, eksik başarımlarının dünya geneli açılma oranlarına dayanır. Çaba, oyunları karşılaştırmak için bir puandır, saat sayısı değildir.
-- **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar. Bu düğme klasik Python penceresinde de var; liste ve grafik yalnızca yeni pencerede ve Flutter'da bulunur.
+- **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar.
 - **Zaman içinde başarımlar:** istatistiklerdeki çubuk grafik, açtığın başarımları gün, hafta, ay veya yıl olarak gösterir; en iyi gün ve art arda günler de yer alır. API anahtarı varsa tarihler Steam'den, yoksa bu bilgisayardaki Steam istemcisinin dosyalarından gelir. Tüm seçenekler ayarlardadır (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listeler

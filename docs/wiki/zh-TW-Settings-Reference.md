@@ -52,7 +52,7 @@
 | `stop_quit_wait_seconds` | 15 | 留給遊戲正常結束的秒數 |
 | `stop_quit_resume` | 開 | 下次自動啟動時繼續之前執行的內容 |
 | `stop_quit_server` | 開 | 同時結束背景的伺服器模式 |
-| `ui_window` | `qt` | Python (4.0.1)：開啟哪個視窗，`qt`（新，建議）或 `classic` |
+| `ui_window` | `qt` | Python（4.0.1 至 4.6.9）：開啟哪個視窗。自 4.7.0 起無效，只有 Qt 視窗 |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：設計、自訂顏色和環繞光（位置、樣式、顏色、速度、寬度等） |
 | `rgb_sync` (4.5.2) | 關 | Python: 讓電腦燈光與應用程式同步。實驗性功能：尚未用真實的 RGB 裝置測試。無論是否能用，請透過 GitHub Issue 告訴我們。 |
 | `rgb_source` | `auto` | 連線方式: `auto` = 自動：OpenRGB，否則 Windows, `openrgb` = 僅 OpenRGB, `windows` = 僅 Windows 動態照明 |

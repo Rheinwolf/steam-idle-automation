@@ -1,4 +1,4 @@
-"""What the pack list and the cart say (v4.5.4), the same in the classic and in the Qt window."""
+"""What the pack list and the cart say (v4.5.4), without any window code."""
 
 from __future__ import annotations
 

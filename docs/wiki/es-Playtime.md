@@ -15,7 +15,7 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 - los juegos que aún podrían **reembolsarse** (protección de reembolso, ver abajo),
 - los juegos omitidos con clic derecho.
 
-- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages. En la ventana clásica y en la nueva. (4.5.3)
+- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages.
 - **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
 
 ## Objetivo y límites
@@ -117,8 +117,7 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
 
 - **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
 - **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
-- **En la página de estadísticas de la ventana clásica (4.4.4):** El tiempo de juego total, el ritmo, la cuenta atrás al segundo, el título y todas las metas están ahora también allí, con su propio grupo en los ajustes. En una ventana pequeña la página se desplaza en lugar de apretarlo todo.
-- **Tu puesto en Steam Ladder (4.5.5):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual. En todas las ventanas, también en la clásica. La clave viene de tu cuenta en steamladder.com, se guarda cifrada y no va a ningún otro sitio. Por sí solo el programa pregunta una vez al día (ajustable), más a menudo solo con el botón, y junto a los números hay un enlace a steamladder.com.
+- **Tu puesto en Steam Ladder (4.5.5):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual. La clave viene de tu cuenta en steamladder.com, se guarda cifrada y no va a ningún otro sitio. Por sí solo el programa pregunta una vez al día (ajustable), más a menudo solo con el botón, y junto a los números hay un enlace a steamladder.com.
 
 ## Tiempo estimado (ETA)
 

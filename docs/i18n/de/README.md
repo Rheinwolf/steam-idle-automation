@@ -117,7 +117,7 @@ Jedes Release enthält beide Programme mit einer gemeinsamen Versionsnummer. Jed
 
 1. **Herunterladen:** Öffne [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) und wähle eine der drei Varianten:
    - **Flutter-App (empfohlen):** `SteamIdleAutomation-v…-Flutter-Dart-Setup.exe` (Installer) oder `…-Flutter-Dart-Portable.zip` (entpacken, dann `steam_idle_preview.exe` starten), oder
-   - **Klassische Python-App:** `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` (Installer) oder `…-Python-Tkinter-Portable.exe` (einzelne Datei) – beide Apps lassen sich nebeneinander installieren, oder
+   - **Python-App:** `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` (Installer) oder `…-Python-Tkinter-Portable.exe` (einzelne Datei) – beide Apps lassen sich nebeneinander installieren, oder
    - **Quellcode-ZIP** – entpacken und `start.bat` mit Python starten.
    *(Standardmäßig teilen sich alle Varianten `Dokumente\Steam Idle Automation` für Einstellungen und Fortschritt – unter **Einstellungen** kannst du jederzeit auf Programmordner/Portable, `AppData` oder einen eigenen Ordner wechseln.)*
 2. **Sofort starten (ohne API-Key):** Achte darauf, dass Steam läuft und angemeldet ist, und starte **Steam Idle Automation** – deine lokale Steam-Bibliothek lädt sofort automatisch.
@@ -405,6 +405,7 @@ steam-idle serve playtime
 | 4.6.7 | Handy-App: startet direkt beim Haupt-PC, die Übersicht ist abschaltbar, der Verbindungsweg wird angezeigt | ✅ |
 | 4.6.8 | Handy-App: Ping-Knopf mit den Millisekunden zum PC und zurück, Änderungsliste per Tipp auf die App-Version | ✅ |
 | 4.6.9 | Geteilte Plätze: Das am weitesten vom Ziel entfernte Spiel pausiert, ein fast fertiges wartet nach einem Neustart nicht mehr | ✅ |
+| 4.7.0 | Ein Fenster für das PC-Programm, das mit Qt; klassisches Fenster und Flutter-Programm für den PC bekommen ein Abschieds-Release | ✅ |
 
 ## Community
 

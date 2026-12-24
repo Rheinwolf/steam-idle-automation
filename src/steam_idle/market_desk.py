@@ -1,6 +1,6 @@
 """The Market window without a window (v4.0.4, exchange bot v4.3.4): what is loaded, what runs, what may be sent.
 
-Both Python windows (Qt and the classic one) show a :class:`MarketDesk`. Slow work runs on one
+The Python window shows a :class:`MarketDesk`. Slow work runs on one
 background thread at a time and can be stopped; ``changed`` is called from that thread after every
 step. Selling, new prices, turning into gems, crafting, booster packs and taking listings back need
 ``confirmed=True``, which the windows only pass after the person has said yes to the exact list.

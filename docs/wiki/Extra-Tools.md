@@ -89,7 +89,7 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **You know the size before you start:** the program loads a few real pictures and tells you how much room and time the rest needs. Measured in December 2026 for the whole store: about 12 GB in normal size, 3 GB small, 25 GB large, several hours in the background.
 - **Your choice:** whole store, only your library or only your wishlist; games, DLCs, demos and more; picture size, folder, limit in GB, speed and time of day (`spic_*`). It pauses while you play yourself.
 - **Stop and go on:** pause at any time, after a restart it continues where it stopped. Both programs share the file and never load the same picture twice. Deleting always asks first.
-- **More memory for pictures:** 256 MB instead of 64, up to 8 GB (`qt_pic_memory_mb`). The classic Python window shows no pictures itself, but can load them for the others.
+- **More memory for pictures:** 256 MB instead of 64, up to 8 GB (`qt_pic_memory_mb`).
 
 ## 🗃️ Year in review (4.4.1)
 - **Your PC's personnel file:** the *Year in review* button on the statistics page opens a file with five pages: Time card, Shifts, Duties, Awards, Reference. Every page can be saved as a picture.

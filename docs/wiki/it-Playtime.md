@@ -15,7 +15,7 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 - i giochi ancora **rimborsabili** (protezione rimborso, vedi sotto),
 - i giochi saltati con il clic destro.
 
-- **Schede sopra l'elenco del tempo di gioco:** *Tutti*, *Mancanti*, *Completati* e *Saltati*, ognuna con il numero di giochi, proprio come per Obiettivi e Free Packages. Nella finestra classica e in quella nuova. (4.5.3)
+- **Schede sopra l'elenco del tempo di gioco:** *Tutti*, *Mancanti*, *Completati* e *Saltati*, ognuna con il numero di giochi, proprio come per Obiettivi e Free Packages.
 - **Sempre in diretta:** un gioco che raggiunge l'obiettivo passa da solo da *Mancanti* a *Completati*. L'ordine scelto resta, e tempo di gioco e obiettivi ricordano ciascuno la propria scheda.
 
 ## Obiettivo e limiti
@@ -117,8 +117,7 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
 
 - **Tempo di gioco totale con conto alla rovescia in diretta:** la pagina delle statistiche somma offline le ore di tutta la tua libreria e conta al secondo quanto manca al prossimo obiettivo: 10.000, 20.000, 50.000 … oppure uno ogni 2.000 ore, come preferisci. Il conto alla rovescia avanza solo mentre i giochi sono in esecuzione.
 - **Il tuo ritmo reale:** il programma misura quante ore al giorno si accumulano davvero invece di supporre 32 giochi giorno e notte. Se il tuo obiettivo di tempo di gioco viene raggiunto prima della prossima tappa, te lo dice. C'è anche un titolo, da “Nuovo arrivato” a “Signore degli orologi”.
-- **Nella pagina delle statistiche della finestra classica (4.4.4):** Tempo di gioco totale, ritmo, conto alla rovescia al secondo, titolo e tutti gli obiettivi ora ci sono anche lì, con un proprio gruppo nelle impostazioni. In una finestra piccola la pagina scorre invece di schiacciare tutto.
-- **La tua posizione su Steam Ladder (4.5.5):** con la tua chiave Steam Ladder vedi anche la tua posizione nel mondo, nella regione e nel paese, e chi supererai dopo e quando. Senza chiave tutto il resto funziona allo stesso modo. In tutte le finestre, anche in quella classica. La chiave viene dal tuo account su steamladder.com, viene salvata cifrata e non va da nessun'altra parte. Da solo il programma chiede una volta al giorno (regolabile), più spesso solo con il pulsante, e accanto ai numeri c'è un link a steamladder.com.
+- **La tua posizione su Steam Ladder (4.5.5):** con la tua chiave Steam Ladder vedi anche la tua posizione nel mondo, nella regione e nel paese, e chi supererai dopo e quando. Senza chiave tutto il resto funziona allo stesso modo. La chiave viene dal tuo account su steamladder.com, viene salvata cifrata e non va da nessun'altra parte. Da solo il programma chiede una volta al giorno (regolabile), più spesso solo con il pulsante, e accanto ai numeri c'è un link a steamladder.com.
 
 ## Tempo stimato (ETA)
 

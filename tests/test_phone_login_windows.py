@@ -37,36 +37,6 @@ class Base(unittest.TestCase):
         self.assertTrue(done())
 
 
-@unittest.skipUnless(HAVE_SCREEN, "needs a screen")
-class ClassicTest(Base):
-    def test_options_and_sign_in(self):
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        error = mock.patch("tkinter.messagebox.showerror")
-        error.start()
-        self.addCleanup(error.stop)
-        root = tk.Tk()
-        apply_theme(root)
-        app = App(root)
-        self.addCleanup(app._finish_destroy)
-        root.update()
-        app.vars["phone_login_minutes"].set("99")
-        app.vars["phone_login_name"].set("  My\tPC ")
-        app._phone_login_save()
-        s = app.settings
-        self.assertEqual((s.phone_login_minutes, s.phone_login_name), (30, "My PC"))
-        self.assertEqual(cfg.load_settings().phone_login_name, "My PC")
-        self.assertEqual(app.remote_status()["free"]["login"], "none")
-        app._free_login_wait = True
-        self.assertEqual(app.remote_status()["free"]["login"], "needed")
-        app.phone_login._login = steam
-        self.assertFalse(app.remote_action(pl.START, {})["ok"])
-        self.assertTrue(app.remote_action(pl.START, {"encrypted": True})["ok"])
-        self.until(lambda: app.remote_steam_login(True)["state"] == "done", root.update)
-        self.assertEqual((s.free_sessionid, s.free_steam_login_secure), ("sid", SECURE))
-        self.assertEqual(app.vars["free_steam_login_secure"].get(), SECURE)
-
-
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and QFluentWidgets")
 class QtTest(Base):
     def test_options_and_sign_in(self):

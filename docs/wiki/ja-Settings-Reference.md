@@ -52,7 +52,7 @@
 | `stop_quit_wait_seconds` | 15 | ゲームを正しく終了するための秒数 |
 | `stop_quit_resume` | オン | 次回の自動起動時に実行中だったものを続ける |
 | `stop_quit_server` | オン | バックグラウンドのサーバーモードも終了する |
-| `ui_window` | `qt` | Python (4.0.1)：開くウィンドウ。`qt`（新しい、推奨）または `classic` |
+| `ui_window` | `qt` | Python (4.0.1～4.6.9)：開くウィンドウ。4.7.0 以降は無効で、Qt ウィンドウだけです |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1)：デザイン、自分の色、回る光（場所、種類、色、速さ、幅など） |
 | `rgb_sync` (4.5.2) | オフ | Python: PCの照明をアプリと同期する。試験的な機能：実際のRGB機器ではまだテストされていません。動いた場合も動かない場合も、GitHubのIssueでお知らせください。 |
 | `rgb_source` | `auto` | 接続: `auto` = 自動：OpenRGB、なければWindows, `openrgb` = OpenRGBのみ, `windows` = Windowsの動的ライティングのみ |

@@ -52,7 +52,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stop_quit_wait_seconds` | 15 | Oyunların düzgün kapanması için saniye |
 | `stop_quit_resume` | açık | Sonraki otomatik başlatma çalışanlara devam eder |
 | `stop_quit_server` | açık | Arka plandaki sunucu modunu da kapat |
-| `ui_window` | `qt` | Python (4.0.1): hangi pencerenin açılacağı, `qt` (yeni, önerilen) veya `classic` |
+| `ui_window` | `qt` | Python (4.0.1 – 4.6.9): hangi pencerenin açıldığı. 4.7.0'dan beri etkisiz, yalnızca Qt penceresi var |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): tasarım, kendi renklerin ve dolaşan ışık (yer, tür, renkler, hız, genişlik …) |
 | `rgb_sync` (4.5.2) | kapalı | Python: PC aydınlatmasını uygulamayla eşitle. Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz. |
 | `rgb_source` | `auto` | Bağlantı: `auto` = Otomatik: OpenRGB, yoksa Windows, `openrgb` = Yalnızca OpenRGB, `windows` = Yalnızca Windows dinamik aydınlatması |

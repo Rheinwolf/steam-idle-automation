@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, phone_push as pp, safe_store
+from steam_idle import config as cfg, phone_push as pp
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 HAVE_SCREEN = os.name == "nt" or sys.platform == "darwin" or bool(os.environ.get("DISPLAY"))
@@ -28,40 +28,6 @@ class Base(unittest.TestCase):
     def answer(self, request, _timeout) -> bytes:
         self.sent.append(json.loads(request.data) if request.data else {})
         return b'{"id":"x"}'
-
-
-@unittest.skipUnless(HAVE_SCREEN, "needs a screen")
-class ClassicTest(Base):
-    def test_form_test_and_phone(self):
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        error = mock.patch("tkinter.messagebox.showerror")      # no Steam here: the library cannot load
-        error.start()
-        self.addCleanup(error.stop)
-        root = tk.Tk()
-        apply_theme(root)
-        app = App(root)
-        self.addCleanup(app._finish_destroy)
-        app.phone_push._opener = self.answer
-        root.update()
-        app.vars["push_offline_minutes"].set("5")
-        app.vars["push_server"].set("no server")
-        app.vars["push_tell_game"].set(False)
-        app._push_test()
-        s = app.settings
-        self.assertEqual((s.push_offline_minutes, app.vars["push_offline_minutes"].get()), (20, "20"))
-        self.assertEqual(s.push_server, pp.DEFAULT_SERVER)
-        self.assertNotIn("game", s.push_tell)
-        end = time.monotonic() + 5
-        while not self.sent and time.monotonic() < end:
-            time.sleep(0.01)
-        self.assertEqual(self.sent[0]["topic"], s.push_topic)
-        self.assertEqual(app.vars["push_topic"].get(), s.push_topic)
-        self.assertEqual(cfg.load_settings().push_topic, s.push_topic)
-        self.assertNotIn(s.push_topic, Path(safe_store.inside(cfg.DATA_DIR, "config.json")).read_text(encoding="utf-8"))
-        self.assertTrue(app.remote_action("push_on", {})["ok"])
-        self.assertTrue(app.vars["push_enabled"].get())
-        self.assertEqual(app.remote_push(True)["topic"], s.push_topic)
 
 
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and QFluentWidgets")
