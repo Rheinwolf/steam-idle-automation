@@ -4,7 +4,7 @@
 
 同时涉及两个程序的更改只在这里列出**一次**，最新的在前。下面两个程序的更新日志只列出该程序独有的更改。
 
-Steam Idle Automation 由两个独立程序组成，每个程序都有自己的更新日志：
+在 v4.7.0 及之前，电脑上有两个程序。它们各有自己的更新日志；Flutter 的日志到此为止：
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
@@ -20,6 +20,9 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 ### 变更 – 电脑上只有一个程序
 - **电脑版 Flutter 程序已停止：** 它的最后版本是 v4.7.0，仍可在[单独的页面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)获取。已安装的副本可以继续使用，但不再收到更新。设置和进度是共用的：安装此版本中的程序即可继续。手机应用会保留，并随每个版本提供。
 - **更简单的安装程序：** Windows、Linux 和 Mac 的安装程序只包含一个程序，不再询问要安装哪个。已安装的 Flutter 程序不会被改动；你可以像其他程序一样卸载它。
+
+### 修复 – Linux 可以重新启动
+- **较旧的 Linux 系统：** 最近的 Linux（x86_64）版本，包括 v4.6.9 和 v4.7.0，只能在 Ubuntu 26.04 这类很新的系统上启动。现在程序可在 Ubuntu 24.04（glibc 2.39）及更新的系统上运行；如果有文件需要更新的系统，构建会停止。如果你的副本无法启动，请手动下载此版本。
 
 ## [4.7.0] – 2026-12-24
 

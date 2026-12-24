@@ -2,7 +2,7 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Python.md) · [Français](docs/i18n/fr/CHANGELOG-Python.md) · [Español](docs/i18n/es/CHANGELOG-Python.md) · [Italiano](docs/i18n/it/CHANGELOG-Python.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Python.md) · [Polski](docs/i18n/pl/CHANGELOG-Python.md) · [Русский](docs/i18n/ru/CHANGELOG-Python.md) · [Українська](docs/i18n/uk/CHANGELOG-Python.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Python.md) · [日本語](docs/i18n/ja/CHANGELOG-Python.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Python.md) · [한국어](docs/i18n/ko/CHANGELOG-Python.md) · [العربية](docs/i18n/ar/CHANGELOG-Python.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Python.md)
 
-Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
+A version that is missing here contains no changes to this program.
 
 ## [4.7.2] – 2026-12-24
 
