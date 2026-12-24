@@ -16,6 +16,7 @@
 | `steam_cache.db` (3.7.4) | 缓存文件夹中的一个 SQLite 文件包含所有缓存（目录、个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）；上面的 JSON 缓存会被接管一次，然后删除。*设置 → 缓存管理*：刷新、删除、导出为 JSON、仅内存 |
 | `store_pictures.db` (4.5.7) | 游戏图片 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 游戏列表, Steam 家庭, 愿望单, 库存, 市场价格, 交换机器人的库存, 模组最新版本 |
+| `ping_history` / `steam_cache.db` (4.7.2) | Ping 历史. 手机和电脑互相回应所用的时间。手机应用会显示它。它只存在于此：“刷新”不会改变任何内容，删除后无法恢复。 |
 | `store_pictures.db` (4.1.7) | 整个 Steam 商店的图片，仅在你开启后 |
 | `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |

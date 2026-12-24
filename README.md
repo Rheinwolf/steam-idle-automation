@@ -355,6 +355,7 @@ steam-idle serve playtime
 | 4.6.7 | Phone app: opens straight with the main PC, the overview can be switched off, the way of the connection is shown | ✅ |
 | 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
 | 4.7.0 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
+| 4.7.2 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
 
 ## For developers
 

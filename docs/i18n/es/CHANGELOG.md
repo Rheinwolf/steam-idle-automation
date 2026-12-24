@@ -9,6 +9,12 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.2] – 2026-12-24
+
+### Añadido – App del móvil: historial de pings
+- **Se guarda cada ping:** El PC anota cada medición en su base de datos de caché y el móvil carga el historial desde allí, de un día, una semana o todo. Un móvil nuevo o una app reinstalada muestra enseguida las mediciones antiguas. En el PC puedes desactivarlo o elegir cuánto tiempo se guardan.
+- **Dos direcciones:** Del móvil al PC cronometra el móvil; del PC al móvil, el PC. Ambas son viajes de ida y vuelta, porque para medir solo la ida harían falta dos relojes iguales al milisegundo.
+
 ## [4.7.0] – 2026-12-24
 
 ### Añadido – Versiones de despedida

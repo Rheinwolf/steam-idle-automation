@@ -348,6 +348,7 @@ steam-idle serve playtime
 | 4.6.7 | Handy-App: startet direkt beim Haupt-PC, die Übersicht ist abschaltbar, der Verbindungsweg wird angezeigt | ✅ |
 | 4.6.8 | Handy-App: Ping-Knopf mit den Millisekunden zum PC und zurück, Änderungsliste per Tipp auf die App-Version | ✅ |
 | 4.7.0 | Ein Fenster für das PC-Programm, das mit Qt; klassisches Fenster und Flutter-Programm für den PC bekommen ein Abschieds-Release | ✅ |
+| 4.7.2 | Ping-Verlauf: Jede Messung wird auf dem PC gespeichert, in beiden Richtungen, und in der Handy-App angezeigt | ✅ |
 
 ## Community
 

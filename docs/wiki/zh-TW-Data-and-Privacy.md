@@ -16,6 +16,7 @@
 | `steam_cache.db` (3.7.4) | 快取資料夾中的一個 SQLite 檔案包含所有快取（目錄、個人檔案檢查、Free Packages 搜尋、商店詳細資料、價格、標籤、授權類型）；上面的 JSON 快取會被接手一次，然後刪除。*設定 → 快取管理*：重新整理、刪除、匯出為 JSON、僅記憶體 |
 | `store_pictures.db` (4.5.7) | 遊戲圖片 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 遊戲清單, Steam 家庭, 願望清單, 物品庫, 市集價格, 交換機器人的庫存, 模組最新版本 |
+| `ping_history` / `steam_cache.db` (4.7.2) | Ping 歷史. 手機和電腦互相回應所用的時間。手機應用程式會顯示它。它只存在於此：「重新整理」不會改變任何內容，刪除後無法復原。 |
 | `store_pictures.db` (4.1.7) | 整個 Steam 商店的圖片，僅在你開啟後 |
 | `family.json` (4.1.2) | Steam 家庭：成員、分享的遊戲、最近遊玩時間 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日誌, 從 GitHub 載入 |

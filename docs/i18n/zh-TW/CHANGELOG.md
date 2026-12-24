@@ -9,6 +9,12 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.2] – 2026-12-24
+
+### 新增 – 手機應用程式：Ping 歷史
+- **每次 Ping 都會儲存：** 電腦把每次測量寫入自己的快取資料庫，手機從那裡載入一天、一週或全部歷史。新手機或重新安裝的應用程式也能立刻顯示以前的測量。在電腦上可以關閉此功能，或設定儲存多久。
+- **兩個方向：** 手機到電腦由手機計時，電腦到手機由電腦計時。兩者都是往返時間，因為只測單程需要兩個精確到毫秒都一致的時鐘。
+
 ## [4.7.0] – 2026-12-24
 
 ### 新增 – 告別版本

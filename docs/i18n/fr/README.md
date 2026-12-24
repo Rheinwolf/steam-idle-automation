@@ -343,6 +343,7 @@ steam-idle serve playtime
 | 4.6.7 | Application mobile : s'ouvre directement sur le PC principal, liste des PC désactivable, chemin de connexion affiché | ✅ |
 | 4.6.8 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 | 4.7.0 | Une seule fenêtre pour le programme PC, celle en Qt ; la fenêtre classique et le programme Flutter pour PC reçoivent une version d’adieu | ✅ |
+| 4.7.2 | Historique des pings : chaque mesure est conservée sur le PC, dans les deux sens, et affichée dans l'app mobile | ✅ |
 
 ## Communauté
 
