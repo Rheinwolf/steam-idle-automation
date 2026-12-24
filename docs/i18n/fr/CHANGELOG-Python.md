@@ -4,6 +4,15 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.8.0] – 2026-12-24
+
+### Ajouté – Un journal de bord pour l’inventaire
+- **Chaque objet a un historique (désactivé par défaut) :** une fois activé, chaque lecture de l’inventaire note avec date et heure ce qui est nouveau, parti, en plus, en moins, plus cher ou moins cher. Si Steam ne donne pas l’inventaire d’un jeu, celui-ci ne compte pas comme parti. La période d’avant ne peut pas être rattrapée.
+- **« Historique » :** une nouvelle vue liste tous les changements ; « Ce qu'il y avait un jour donné » montre ce que vous aviez n’importe quel jour et ce que cela valait alors. Un clic droit sur un objet puis « Quantité et prix dans le temps » montre son graphique, sa liste et l’export en CSV.
+- **Vous choisissez la durée :** 3, 7, 14 ou 30 jours, 3 ou 6 mois, 1 an, tout, ou un nombre de jours au choix ; pour tous les objets ou pour un seul. Une durée plus courte demande avant de supprimer les entrées plus anciennes. L’inventaire peut être lu tout seul toutes les 24 heures, pour qu’aucun jour ne manque.
+- **Les graphiques** des prix et de la valeur proposent aussi 3, 7 et 14 jours et 6 mois.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Ajouté – L’inventaire se souvient de tout

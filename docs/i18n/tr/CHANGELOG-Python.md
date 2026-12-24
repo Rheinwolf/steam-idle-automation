@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.0] – 2026-12-24
+
+### Eklendi – Envanter için bir seyir defteri
+- **Her eşyanın bir geçmişi var (varsayılan olarak kapalı):** Açıldığında envanterin her okunuşu neyin yeni, giden, artan, azalan, pahalanan ya da ucuzlayan olduğunu tarih ve saatle yazar. Steam bir oyunun envanterini vermezse o envanter gitmiş sayılmaz. Öncesi sonradan tamamlanamaz.
+- **“Geçmiş”:** Yeni görünüm tüm değişiklikleri listeler; “Bir günde neler vardı” herhangi bir gün neyin olduğunu ve o zaman ne kadar ettiğini gösterir. Bir eşyaya sağ tıklayıp “Zaman içinde adet ve fiyat” seçmek grafiğini, listesini ve CSV olarak dışa aktarmayı gösterir.
+- **Ne kadar süreceğini sen seçersin:** 3, 7, 14 veya 30 gün, 3 veya 6 ay, 1 yıl, tümü ya da kendi gün sayın; tüm eşyalar için veya tek bir eşya için. Daha kısa bir sürede eski kayıtlar silinmeden önce sorulur. Hiçbir gün eksik kalmasın diye envanter 24 saatte bir kendiliğinden okunabilir.
+- **Grafikler** fiyat ve değer için artık 3, 7 ve 14 gün ile 6 ayı da sunuyor.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Eklendi – Envanter her şeyi hatırlıyor

@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.0] – 2026-12-24
+
+### Toegevoegd – Een logboek voor de inventaris
+- **Elk item heeft een verloop (standaard uit):** eenmaal aan noteert elke lezing van de inventaris met datum en tijd wat nieuw, weg, meer, minder, duurder of goedkoper is. Geeft Steam de inventaris van een spel niet af, dan telt die niet als weg. De tijd daarvoor is niet in te halen.
+- **‘Verloop’:** een nieuwe weergave toont alle veranderingen; ‘Wat er op een dag was’ laat zien wat je op een willekeurige dag had en wat het toen waard was. Rechtsklikken op een item en ‘Aantal en prijs in de tijd’ toont de grafiek, de lijst en de export als CSV.
+- **Jij kiest hoe lang:** 3, 7, 14 of 30 dagen, 3 of 6 maanden, 1 jaar, alles of een eigen aantal dagen; voor alle items of voor één item. Bij een kortere tijd wordt gevraagd voordat oudere regels verdwijnen. De inventaris kan elke 24 uur vanzelf worden gelezen, zodat geen dag ontbreekt.
+- **Grafieken** van prijzen en waarde bieden nu ook 3, 7 en 14 dagen en 6 maanden.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Toegevoegd – De inventaris onthoudt alles

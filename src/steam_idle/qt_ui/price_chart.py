@@ -14,12 +14,12 @@ from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QToolTip, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import CaptionLabel, SegmentedWidget, getFont, isDarkTheme, themeColor
+    from qfluentwidgets import CaptionLabel, ComboBox, getFont, isDarkTheme, themeColor
 
 from .. import config as cfg, inventory as inv, market as mk, price_history as ph
 from ..cache_manager import age_text
 from ..engine_catalog import num
-from .common import add_tabs, in_background, plain, show_path, tell
+from .common import guard_wheel, in_background, plain, show_path, tell
 from .tool_dialogs import ToolDialog
 
 EPOCH = _dt.date(1970, 1, 1)
@@ -139,11 +139,27 @@ class PriceChart(QWidget):
             p.drawText(QRectF(left, floor + 4, wide, self.BOTTOM - 4), int(Qt.AlignmentFlag.AlignCenter), self.name(day))
 
 
-def span_tabs(owner: QWidget, t: Callable[..., str], days: int, pick: Callable[[int], Any]) -> SegmentedWidget:
-    tabs = SegmentedWidget(owner)
-    add_tabs(tabs, ((str(n), t("ph_span", n=n) if n else t("ph_span_all")) for n in ph.SPANS), lambda k: pick(int(k)))
-    tabs.setCurrentItem(str(days if days in ph.SPANS else ph.SPANS[-1]))
-    return tabs
+def span_name(t: Callable[..., str], days: int) -> str:
+    return plain(t(f"il_span_{days}") if days else t("ph_span_all"))
+
+
+class SpanBox(ComboBox):
+    """Which days a chart or list shows."""
+
+    def show_days(self, days: int) -> None:
+        self.blockSignals(True)
+        self.setCurrentIndex(ph.SPANS.index(days if days in ph.SPANS else ph.SPANS[-1]))
+        self.blockSignals(False)
+
+
+def span_box(owner: QWidget, t: Callable[..., str], days: int, pick: Callable[[int], Any]) -> SpanBox:
+    box = SpanBox(owner)
+    box.addItems([span_name(t, n) for n in ph.SPANS])
+    box.setAccessibleName(plain(t("inv_col_time")))
+    box.show_days(days)
+    box.currentIndexChanged.connect(lambda i: pick(ph.SPANS[i]) if i >= 0 else None)
+    guard_wheel(box)
+    return box
 
 
 class PriceDialog(ToolDialog):
@@ -159,8 +175,8 @@ class PriceDialog(ToolDialog):
         self.book = desk.past if desk is not None else ph.Book(cfg.CACHE_DIR)
         self.history = ph.History()
         self.busy = False
-        self.tabs = span_tabs(self, self.t, self.s.inventory_chart_days, self.pick)
-        self.row(self.tabs)
+        self.span = span_box(self, self.t, self.s.inventory_chart_days, self.pick)
+        self.row(self.span)
         self.numbers = CaptionLabel("", self)
         self.numbers.setWordWrap(True)
         self.viewLayout.addWidget(self.numbers)
@@ -180,7 +196,7 @@ class PriceDialog(ToolDialog):
         return mk.money_text(cents, self.history.currency or self.currency, self.t("mk_comma") == ",")
 
     def pick(self, days: int) -> None:
-        self.tabs.setCurrentItem(str(days))
+        self.span.show_days(days)
         self.win.set_option("inventory_chart_days", days)
         self.show_history(self.history)
 
@@ -245,8 +261,8 @@ class WorthView(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         row = QHBoxLayout()
-        self.tabs = span_tabs(self, self.t, page.win.settings.inventory_chart_days, self.pick)
-        row.addWidget(self.tabs)
+        self.span = span_box(self, self.t, page.win.settings.inventory_chart_days, self.pick)
+        row.addWidget(self.span)
         row.addStretch(1)
         lay.addLayout(row)
         self.numbers = CaptionLabel("", self)
@@ -258,11 +274,12 @@ class WorthView(QWidget):
         self.days: list[ph.Worth] = []
 
     def pick(self, days: int) -> None:
-        self.tabs.setCurrentItem(str(days))
+        self.span.show_days(days)
         self.page.win.set_option("inventory_chart_days", days)
         self.refresh()
 
     def refresh(self) -> None:
+        self.span.show_days(self.page.win.settings.inventory_chart_days)
         desk = self.page.desk
         self.days = desk.past.worth(desk.client.steamid, desk.currency) if desk is not None else []
         span = self.page.win.settings.inventory_chart_days

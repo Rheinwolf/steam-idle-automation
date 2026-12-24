@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.0] – 2026-12-24
+
+### Neu – Ein Logbuch fürs Inventar
+- **Jeder Gegenstand hat einen Verlauf (standardmäßig aus):** Ist er an, notiert jedes Lesen des Inventars mit Datum und Uhrzeit, was neu, weg, mehr, weniger, teurer oder billiger ist. Gibt Steam das Inventar eines Spiels gerade nicht heraus, gilt es nicht als weg. Die Zeit vor dem Einschalten lässt sich nicht nachholen.
+- **„Verlauf“:** Die neue Ansicht listet alle Änderungen auf; „Was an einem Tag da war“ zeigt, was du an einem beliebigen Tag hattest und was es damals wert war. Rechtsklick auf einen Gegenstand und „Anzahl und Preis im Verlauf“ zeigt sein Diagramm, die Liste und den Export als CSV.
+- **Du bestimmst, wie lange:** 3, 7, 14 oder 30 Tage, 3 oder 6 Monate, 1 Jahr, alles oder eine eigene Anzahl Tage; für alle Gegenstände oder für einen einzelnen. Bei einer kürzeren Zeit wird gefragt, bevor ältere Einträge gelöscht werden. Das Inventar kann alle 24 Stunden von selbst gelesen werden, damit kein Tag fehlt.
+- **Diagramme** für Preise und Wert bieten jetzt auch 3, 7 und 14 Tage und 6 Monate.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Neu – Das Inventar merkt sich alles

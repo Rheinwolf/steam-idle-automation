@@ -3563,6 +3563,12 @@ from .i18n_price_cache import TEXTS as _PRICE_CACHE_TEXTS  # noqa: E402
 for _lang, _texts in _PRICE_CACHE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.8.0: the logbook of the inventory, also in its own file (all 17 languages)
+from .i18n_inventory_log import TEXTS as _INVENTORY_LOG_TEXTS  # noqa: E402
+
+for _lang, _texts in _INVENTORY_LOG_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 
