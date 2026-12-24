@@ -15,11 +15,11 @@
 - **手机应用：** 跟随 Android 和 iPhone 的系统字体大小。
 
 ## 支持的环境
-- Windows 10/11、macOS 12+（Apple Silicon）、Linux（x86_64、arm64）。
+- Windows 10/11、macOS 14+（Apple Silicon）、Linux（x86_64、arm64）。
 - 手机应用支持 Android 7+ 和 iPhone（iOS 15+）。
 
 ## 已知限制
-- Python/Tkinter 程序只有一种深色设计，对屏幕阅读器（NVDA、JAWS、讲述人、VoiceOver）只有基本支持，因为 Tkinter 提供的无障碍信息很少。
+- Python 程序有多种浅色和深色设计，文字大小可调。它与屏幕阅读器（NVDA、JAWS、讲述人、VoiceOver）的配合情况尚未系统测试。
 - 大表格用屏幕阅读器操作较困难；Flutter 程序在这方面更好。
 - 部分状态颜色（绿/红）需要配合旁边的文字，色盲用户才能看清。
 

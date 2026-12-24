@@ -102,7 +102,8 @@ def choice(key: str, choices: tuple, label: str = "", hint: str = "", **kw) -> F
 
 # -- explaining lines --------------------------------------------------------------------
 def api_mode(t: Tr, s: Settings) -> str:
-    return t("api_mode_label") + " " + t("api_mode_hybrid" if len(s.api_key.strip()) == 32 else "api_mode_local")
+    size = len(s.api_key.strip())
+    return t("api_mode_label") + " " + t({0: "api_mode_local", 32: "api_mode_hybrid"}.get(size, "api_mode_invalid"))
 
 
 def playtime_mode(t: Tr, s: Settings) -> str:
@@ -439,7 +440,7 @@ GROUPS: tuple[Group, ...] = (
                   clean=lambda x: x.strip().upper(), when=_prices),
             Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip,
                   when=lambda s: _prices(s) and s.price_source == price_target.SOURCE_LOWEST),
-            Part("prices", ("price_import_csv", "price_reload")),
+            Part("prices", ("itad_get_key", "price_import_csv", "price_reload")),
         )),
         Section("group_beat", (
             choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=_beat_used),

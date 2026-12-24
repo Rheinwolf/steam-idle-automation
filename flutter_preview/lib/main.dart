@@ -161,7 +161,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.2.7';
+const String kAppVersion = '2.2.8';
 
 Future<void> main(List<String> args) async {
   // v1.5.0: the updater's helper with admin rights – swaps the files and ends, no window.

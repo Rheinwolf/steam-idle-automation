@@ -15,11 +15,11 @@
 - **휴대폰 앱:** Android와 iPhone의 시스템 글자 크기를 따릅니다.
 
 ## 지원 환경
-- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Windows 10/11, macOS 14+ (Apple Silicon), Linux (x86_64, arm64).
 - 휴대폰 앱은 Android 7+ 및 iPhone(iOS 15+).
 
 ## 알려진 제한
-- Python/Tkinter 프로그램은 어두운 디자인 하나뿐이고 화면 낭독기(NVDA, JAWS, 내레이터, VoiceOver)도 기본 지원만 합니다. Tkinter가 제공하는 접근성 정보가 적기 때문입니다.
+- Python 프로그램에는 밝은 디자인과 어두운 디자인이 여러 개 있고 글자 크기를 조절할 수 있습니다. 화면 낭독기(NVDA, JAWS, 내레이터, VoiceOver)와 얼마나 잘 맞는지는 아직 체계적으로 시험하지 않았습니다.
 - 큰 표는 화면 낭독기로 쓰기 어렵습니다. Flutter 프로그램이 더 낫습니다.
 - 일부 상태 색(초록/빨강)은 색각 이상이 있는 사람에게 분명하려면 옆의 글자가 필요합니다.
 

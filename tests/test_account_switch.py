@@ -4,7 +4,6 @@ import json
 import os
 import sys
 import tempfile
-import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -433,87 +432,6 @@ class OptionTests(unittest.TestCase):
         self.assertEqual((o["account_shutdown_seconds"], o["account_login_seconds"], o["account_backup_keep"]),
                          (60, 900, 0))
         self.assertEqual(acc.options_from(Settings()), acc.options_from(object()))
-
-
-class WindowTests(unittest.TestCase):
-    def test_switch_in_the_window(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import accounts_ui
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig, dlog = cfg.DATA_DIR, get_logger()
-        level, path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                steam = Path(tmp) / "Steam"
-                acc.loginusers_file(steam).parent.mkdir(parents=True)
-                acc.loginusers_file(steam).write_bytes(USERS.encode())
-                cfg.set_data_dir(Path(tmp) / "data")
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", steam_id=A,
-                                       api_key="A" * 32, max_parallel=7), cfg.CONFIG_FILE)
-                cfg.save_done({440}, cfg.DONE_FILE)
-                client = FakeClient(steam)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                with mock.patch.object(accounts_ui, "find_steam_folder", lambda *_a: steam), \
-                        mock.patch.object(acc, "SteamClient", lambda *_a: client), \
-                        mock.patch.object(accounts_ui.messagebox, "askyesno", return_value=True) as ask, \
-                        mock.patch.object(accounts_ui.messagebox, "showwarning",
-                                          lambda _t, text: self.fail(text)), \
-                        mock.patch.object(App, "_load_library") as load, \
-                        mock.patch.object(App, "_restore_login_from_profile"):
-                    app = App(root)
-                    try:
-                        tree = app._acc_tree
-                        self.assertEqual(tree.get_children(), (A, C, B))
-                        self.assertNotIn("login", tree.cget("displaycolumns"))
-                        tree.selection_set(C)
-                        root.update()
-                        self.assertTrue(app._acc_btn_switch.instate(["disabled"]))
-
-                        def run(target, lists_only=False):
-                            tree.selection_set(target)
-                            root.update()
-                            app._account_switch_selected(lists_only)
-                            self.assertTrue(app._account_blocked())
-                            end = time.monotonic() + 15
-                            while app._account_busy and time.monotonic() < end:
-                                root.update()
-                                time.sleep(0.02)
-                            self.assertFalse(app._account_busy)
-
-                        run(B)
-                        self.assertEqual(ask.call_count, 1)
-                        self.assertEqual((app.settings.steam_id, app.settings.api_key, app.done), (B, "", set()))
-                        self.assertEqual((app.vars["steam_id"].get(), app.vars["api_key"].get()), (B, ""))
-                        self.assertEqual(client.calls, ["close", "start silent"])
-                        self.assertTrue(load.called)
-                        app.done.add(730)
-                        app.settings.max_parallel = 3
-                        app.vars["ach_pace_hours"].set("77")
-                        run(A, lists_only=True)
-                        self.assertEqual(client.calls, ["close", "start silent"])      # Steam left alone
-                        self.assertEqual((app.done, app.settings.api_key, app.settings.max_parallel),
-                                         ({440}, "A" * 32, 7))
-                        self.assertEqual(app.vars["ach_pace_hours"].get(), "10")
-                        # the other app switches back: this window follows
-                        acc.ProfileStore(cfg.DATA_DIR).swap(A, B)
-                        app._check_accounts(time.monotonic() + 1000)
-                        self.assertEqual((app.done, app.settings.steam_id, app.settings.max_parallel), ({730}, B, 3))
-                        self.assertEqual(app.settings.ach_pace_hours, 77)
-                        app._accounts_save()
-                        self.assertEqual(cfg.load_done(), {730})
-                    finally:
-                        app._dlog.remove_listener(app._on_dlog_entry)
-                        root.destroy()
-        finally:
-            cfg.set_data_dir(orig)
-            dlog.configure(path=path, level=level)
 
 
 if __name__ == "__main__":

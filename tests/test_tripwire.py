@@ -207,35 +207,6 @@ class SchedulerTests(unittest.TestCase):
             self.assertIs(new[1], old[1])
 
 
-@unittest.skipUnless(HAVE_SCREEN, "needs a screen")
-class ClassicWindowTests(Folder):
-    def test_form_and_state(self) -> None:
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        error = mock.patch("tkinter.messagebox.showerror")      # no Steam here: the library cannot load
-        error.start()
-        self.addCleanup(error.stop)
-        root = tk.Tk()
-        apply_theme(root)
-        app = App(root)
-        self.addCleanup(app._finish_destroy)
-        root.update()
-        self.assertEqual(app._tw_state.get(), app.t("tw_state_idle"))
-        app.vars["tripwire_minutes"].set("5")
-        app.vars["tripwire_diff_hours"].set("1,5")
-        app.vars["tripwire_ignore"].set("30, 10 x")
-        app.vars["tripwire_action"].set(app._tw_actions["restart"])
-        app._tripwire_save()
-        s = cfg.load_settings()
-        self.assertEqual((s.tripwire_minutes, s.tripwire_diff_hours, s.tripwire_ignore, s.tripwire_action),
-                         (30, 1.5, [10, 30], "restart"))
-        self.assertEqual((app.vars["tripwire_minutes"].get(), app.vars["tripwire_ignore"].get()), ("30", "10, 30"))
-        app.vars["tripwire"].set(False)
-        app._tripwire_save()
-        self.assertEqual(app._tw_state.get(), app.t("tw_state_off"))
-        self.assertEqual(app.remote_status()["tripwire"]["state"], "off")
-
-
 class EngineTests(Folder):
     def test_server_mode_watches_too(self) -> None:
         from steam_idle.headless import PLAYTIME, Engine

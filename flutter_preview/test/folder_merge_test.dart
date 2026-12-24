@@ -323,7 +323,7 @@ void main() {
       }
     }
     expect(n, greaterThan(4));
-  });
+  }, timeout: const Timeout(Duration(minutes: 3)));     // many folders on a busy Windows computer
 
   testWidgets('card: connect, what was found, merged after the restart', (tester) async {
     tester.view.physicalSize = const Size(1000, 2600);

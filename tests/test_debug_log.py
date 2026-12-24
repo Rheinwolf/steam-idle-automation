@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import sys
 import tempfile
 import unittest
@@ -11,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle import config as cfg  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.debug_log import (  # noqa: E402
     BANNER_LINE,
@@ -19,7 +17,6 @@ from steam_idle.debug_log import (  # noqa: E402
     LOG_IMPORTANT,
     LOG_OFF,
     LVL_DEBUG,
-    LVL_INFO,
     RESTART_BLANK_LINES,
     DebugLogger,
     format_file_size,
@@ -259,62 +256,6 @@ class TestDebugLogger(unittest.TestCase):
         self.assertTrue(parsed.debug)
         parsed_default = parse_args(["--appid", "480", "--minutes", "1"])
         self.assertFalse(parsed_default.debug)
-
-    def test_gui_log_tab_and_live_debug_toggle_isolated(self) -> None:
-        """Smoke test Settings + Log tab debug controls in an isolated temp folder."""
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level = dlog.level
-        orig_path = dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                tmp_dir = Path(tmp)
-                cfg.set_data_dir(tmp_dir)
-                save_settings(Settings(debug_log_level=LOG_IMPORTANT, steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    # Log file created with session banner in isolated temp dir
-                    self.assertTrue(cfg.LOG_FILE.is_file())
-                    self.assertEqual(app._selected_debug_level(), LOG_IMPORTANT)
-
-                    # Switch live to ALL and enable in-window debug display
-                    app.vars["debug_log_level"].set(app._debug_labels[LOG_ALL])
-                    app._on_debug_level_changed()
-                    self.assertEqual(app.settings.debug_log_level, LOG_ALL)
-                    self.assertTrue(dlog.is_all())
-
-                    app.vars["log_show_debug"].set(True)
-                    app._on_toggle_show_debug()
-                    dlog.debug("test_sub", "live_debug_marker_42")
-                    # Drain queued UI events
-                    while not app.events.empty():
-                        kind, *data = app.events.get_nowait()
-                        if kind == "debug_ui":
-                            app._append_box_line(data[0], data[1], tag="debug")
-                    box_text = app.log_box.get("1.0", "end")
-                    self.assertIn("[DEBUG/test_sub] live_debug_marker_42", box_text)
-                    self.assertIn("live_debug_marker_42", cfg.LOG_FILE.read_text(encoding="utf-8"))
-
-                    # Switch to OFF and confirm info label reflects Off
-                    app.vars["debug_log_level"].set(app._debug_labels[LOG_OFF])
-                    app._on_debug_level_changed()
-                    self.assertTrue(dlog.is_off())
-                    self.assertIn(str(cfg.LOG_FILE), app.log_file_info_var.get())
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

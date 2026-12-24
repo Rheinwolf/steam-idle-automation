@@ -2,13 +2,10 @@
 
 import io
 import json
-import os
 import sys
-import time
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -98,79 +95,6 @@ class KeyRedeemTests(unittest.TestCase):
             self.assertEqual(rows, [{"key": "ABCDE-*****-*****", "state": "redeemed", "code": 0,
                                      "packages": [[1, "X"]], "time": 100}])
             self.assertNotIn("FGHIJ", (Path(raw) / kr.HISTORY_FILE).read_text())
-
-
-class KeyWindowTests(unittest.TestCase):
-    def test_window_redeems_pasted_keys(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       free_sessionid="s", free_steam_login_secure="1%7C%7Cx"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    sent = []
-
-                    def fake_redeem(key, session, opener=None):
-                        sent.append(key)
-                        return kr.RedeemResult(key, kr.STATE_REDEEMED, 0, [(1, "Game " + key[:1])])
-                    with mock.patch.object(app_mod.key_redeem, "redeem_key", fake_redeem), \
-                            mock.patch.object(app_mod.key_redeem, "DEFAULT_DELAY_SECONDS", 0), \
-                            mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showwarning",
-                                              lambda *a, **k: self.fail("no login in test")):
-                        for key, val in (("free_sessionid", "s"), ("free_steam_login_secure", "1%7C%7Cx")):
-                            if key in app.vars:
-                                app.vars[key].set(val)
-                        app._open_key_redeem()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def find(widget, cls):
-                            for child in widget.winfo_children():
-                                if child.winfo_class() == cls:
-                                    return child
-                                hit = find(child, cls)
-                                if hit is not None:
-                                    return hit
-                            return None
-
-                        find(win, "Text").insert("1.0", "aaaaa-bbbbb-ccccc / DDDDD-EEEEE-FFFFF")
-                        start = [b for b in win.winfo_children()[0].winfo_children()[-1].winfo_children()
-                                 if str(b.cget("text")) == app.t("keys_start")][0]
-                        start.invoke()
-                        tree = find(win, "Treeview")
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and (len(sent) < 2 or "wait" in str(tree.item(
-                                tree.get_children()[-1], "values"))):
-                            root.update()
-                            time.sleep(0.02)
-                        root.update()
-                        self.assertEqual(sent, ["AAAAA-BBBBB-CCCCC", "DDDDD-EEEEE-FFFFF"])
-                        self.assertEqual(tree.item("AAAAA-BBBBB-CCCCC", "values")[2], "Game A")
-                        self.assertTrue((Path(tmp) / kr.HISTORY_FILE).exists())
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

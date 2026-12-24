@@ -1,4 +1,4 @@
-"""The sentences and rows of the rank hunter, shared by the classic and the Qt window (no window code in here)."""
+"""The sentences and rows of the rank hunter (no window code in here)."""
 from __future__ import annotations
 
 from typing import Callable, Optional

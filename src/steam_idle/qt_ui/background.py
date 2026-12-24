@@ -34,7 +34,7 @@ STATE_COLORS = {"running": "#6ccb5f", "standby": "#f0b429", "off": "#8a8a8a"}
 
 
 def window_file() -> Path:
-    """Own file: Qt counts in scaled pixels, the classic window in real ones."""
+    """Own file: Qt counts in scaled pixels, other parts in real ones."""
     return cfg.WINDOW_FILE.with_name("window_qt.json")
 
 

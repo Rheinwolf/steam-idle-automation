@@ -12,10 +12,8 @@ from unittest import mock
 from steam_idle import config as cfg, rgb_openrgb as orgb, rgb_sync
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
-from steam_idle.i18n_rgb import KEYS
 from steam_idle.rgb_sync import NOTHING, OFF, ON, WAITING, Painter, RgbSync, options_from
-from steam_idle.rgb_ui import label_key
-from test_morning_windows import Base, HAVE_TK
+from test_morning_windows import Base
 
 
 def text(value: str) -> bytes:
@@ -335,47 +333,6 @@ class SettingsTest(Base):
         cfg.save_settings(Settings(rgb_sync=True, rgb_spread="chain", rgb_skip=["Fan"]))
         s = cfg.load_settings()
         self.assertEqual((s.rgb_sync, s.rgb_spread, s.rgb_skip), (True, "chain", ["Fan"]))
-
-    def test_every_choice_has_a_text(self):
-        for lang, texts in TEXTS.items():
-            for key, values in rgb_sync.CHOICES.items():
-                names = [texts[label_key(key, v)] for v in values]
-                self.assertEqual(len(set(names)), len(names), (lang, key))
-            self.assertTrue(set(KEYS) <= set(texts), lang)
-
-
-@unittest.skipUnless(HAVE_TK, "no Tk or no screen")
-class ClassicWindowTest(Base):
-    def test_group(self):
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        server = Server(Box("Keyboard", 4), Box("Fan", 3))
-        self.addCleanup(server.close)
-        cfg.save_settings(Settings(language="en", rgb_port=server.port, rgb_source="openrgb", check_updates=False))
-        try:
-            root = tk.Tk()
-        except tk.TclError as exc:                    # a computer without a screen, like the other window tests
-            self.skipTest(f"no screen: {exc}")
-        root.withdraw()
-        self.addCleanup(root.destroy)
-        apply_theme(root)
-        with mock.patch.object(App, "refresh_games", create=True):
-            app = App(root)
-        self.assertEqual(app._rgb.status.state, OFF)
-        app.vars["rgb_sync"].set(True)
-        app.vars["rgb_spread"].set(app.t("rgb_spread_chain"))
-        app._rgb_save()
-        self.assertTrue(until(lambda: server.frames))
-        app._rgb_tick()
-        self.assertEqual(list(app._rgb_boxes), ["Keyboard", "Fan"])
-        self.assertIn("Devices: 2", app._rgb_state.get())
-        app._rgb_boxes["Fan"].set(False)
-        app._rgb_save()
-        saved = cfg.load_settings()
-        self.assertEqual((saved.rgb_sync, saved.rgb_spread, saved.rgb_skip), (True, "chain", ["Fan"]))
-        self.assertTrue(until(lambda: server.boxes[1].active == 1))
-        app._rgb.close()
-        self.assertEqual(server.boxes[0].active, 1)
 
 
 if __name__ == "__main__":

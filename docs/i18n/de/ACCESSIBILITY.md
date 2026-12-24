@@ -15,11 +15,11 @@ Alle sollen Steam Idle Automation benutzen können.
 - **Handy-App:** folgt der System-Schriftgröße von Android und iPhone.
 
 ## Unterstützte Umgebungen
-- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Windows 10/11, macOS 14+ (Apple Silicon), Linux (x86_64, arm64).
 - Android 7+ und iPhone (iOS 15+) für die Handy-App.
 
 ## Bekannte Einschränkungen
-- Das Python/Tkinter-Programm hat nur ein dunkles Design und nur einfache Unterstützung für Screenreader (NVDA, JAWS, Sprachausgabe, VoiceOver), weil Tkinter wenig Barrierefreiheits-Infos liefert.
+- Das Python-Programm hat mehrere helle und dunkle Designs und eine einstellbare Schriftgröße. Wie gut es mit Screenreadern (NVDA, JAWS, Sprachausgabe, VoiceOver) zusammenarbeitet, ist noch nicht systematisch getestet.
 - Große Tabellen sind mit Screenreader mühsam; das Flutter-Programm ist hier besser.
 - Manche Statusfarben (grün/rot) brauchen den Text daneben, damit sie für Farbenblinde eindeutig sind.
 

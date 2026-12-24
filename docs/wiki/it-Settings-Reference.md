@@ -52,7 +52,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stop_quit_wait_seconds` | 15 | Secondi concessi ai giochi per chiudersi bene |
 | `stop_quit_resume` | on | Il prossimo avvio automatico riprende ciò che era in corso |
 | `stop_quit_server` | on | Chiudi anche una modalità server in background |
-| `ui_window` | `qt` | Python (1.5.8): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
+| `ui_window` | `qt` | Python (da 1.5.8 a 2.2.7): quale finestra si apriva. Senza effetto dalla 2.2.8, c’è solo la finestra Qt |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (1.5.8): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
 | `rgb_sync` (2.0.9) | no | Python: Sincronizza l'illuminazione del PC con l'app. Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub. |
 | `rgb_source` | `auto` | Connessione: `auto` = Automatico: OpenRGB, altrimenti Windows, `openrgb` = Solo OpenRGB, `windows` = Solo l'illuminazione dinamica di Windows |

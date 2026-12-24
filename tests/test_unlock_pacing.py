@@ -194,34 +194,6 @@ class SettingsSide(unittest.TestCase):
             for code in ("no_key", "invalid", "not_found", "private", "network"):
                 self.assertTrue(texts.get("pace_err_" + code), (lang, code))
 
-    def test_settings_group(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from tkinter import ttk
-        from steam_idle.unlock_pacing_ui import UnlockPacingMixin
-
-        root = tk.Tk()
-        try:
-            ui = UnlockPacingMixin()
-            ui.settings, ui.vars, ui._settings_groups = Settings(), {}, {}
-            ui.t = lambda key, **kw: TEXTS["en"][key].format(**kw) if kw else TEXTS["en"][key]
-            ui._build_pace_group(ttk.Frame(root))
-            self.assertEqual(ui._pace_summary(), "")
-            ui.vars["ach_pace_mode"].set(TEXTS["en"]["pace_mode_global"])
-            ui.vars["ach_pace_hours"].set("2,5")
-            ui.vars["ach_pace_jitter"].set("oops")
-            ui._pace_apply()
-            self.assertEqual((ui.settings.ach_pace_mode, ui.settings.ach_pace_hours, ui.settings.ach_pace_jitter),
-                             ("global", 2.5, 30))
-            self.assertIn(TEXTS["en"]["pace_mode_global"], ui._pace_summary())
-            ui.vars["ach_pace_mode"].set(TEXTS["en"]["pace_mode_friend"])
-            self.assertEqual(ui.vars["pace_preview"].get(), TEXTS["en"]["pace_err_invalid"])
-            ui.vars["ach_pace_friend"].set("pal")
-            self.assertEqual(ui.vars["pace_preview"].get(), TEXTS["en"]["pace_preview_friend"])
-        finally:
-            root.destroy()
-
 
 if __name__ == "__main__":
     unittest.main()

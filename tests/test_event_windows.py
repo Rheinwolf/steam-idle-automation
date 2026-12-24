@@ -28,38 +28,6 @@ class Base(unittest.TestCase):
         eh.Store(cfg.DATA_DIR / eh.STATE_FILE).change(**SAVED)
 
 
-@unittest.skipUnless(HAVE_SCREEN, "needs a screen")
-class ClassicTest(Base):
-    def test_form_and_state(self):
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        error = mock.patch("tkinter.messagebox.showerror")      # no Steam here: the library cannot load
-        error.start()
-        self.addCleanup(error.stop)
-        root = tk.Tk()
-        apply_theme(root)
-        with mock.patch.object(eh.Helper, "due", return_value=False), mock.patch.object(eh.Helper, "round") as asked:
-            app = App(root)
-            self.addCleanup(app._finish_destroy)
-            root.update()
-            self.assertIn("1", app._ev_state.get())
-            self.assertIn("Long Scarf", app._ev_state.get())
-            self.assertIn("Spring Sale 2027", app._ev_dates.get())
-            app.vars["event_mode"].set(app._ev_labels["event_mode"]["auto"])
-            app.vars["event_queues_max"].set("99")
-            app.vars["event_tell_sale"].set(False)
-            app._events_save()
-            s = app.settings
-            self.assertEqual((s.event_mode, s.event_queues_max, app.vars["event_queues_max"].get()), ("auto", 10, "10"))
-            self.assertNotIn("sale", s.event_notify)
-            self.assertEqual(cfg.load_settings().event_mode, "auto")
-            with mock.patch("steam_idle.events_ui.messagebox") as box:
-                app._events_run()       # no login: says so and starts nothing
-                box.showinfo.assert_called_once()
-            self.assertEqual(app.remote_status()["steam_events"]["items_total"], 3)
-            asked.assert_not_called()
-
-
 @unittest.skipUnless(HAVE_QT, "PySide6 is not installed")
 class NewWindowTest(Base):
     def test_part(self):

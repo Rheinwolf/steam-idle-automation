@@ -401,6 +401,7 @@ steam-idle serve playtime
 | 2.2.5 | Nouveau README : Badges, icône et images | ✅ |
 | 2.2.6 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 | 2.2.7 | Places partagées : le jeu le plus éloigné de son objectif se met en pause, un jeu presque terminé n'attend plus après un redémarrage | ✅ |
+| 2.2.8 | Une seule fenêtre pour le programme PC, celle en Qt ; la fenêtre classique et le programme Flutter pour PC reçoivent une version d’adieu | ✅ |
 
 ## Communauté
 

@@ -5,7 +5,6 @@ from __future__ import annotations
 import base64
 import io
 import json
-import os
 import sys
 import unittest
 import urllib.error
@@ -257,66 +256,6 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(got.other_device_enabled)
         self.assertEqual(got.other_device_modes, [])
         self.assertEqual(got.other_device_check_seconds, 90)
-
-
-@unittest.skipIf(sys.platform != "win32" and not os.environ.get("DISPLAY"), "No display available")
-class AppTests(unittest.TestCase):
-    class Runner:
-        def __init__(self):
-            self.is_paused = False
-
-        def pause(self):
-            self.is_paused = True
-
-        def resume(self):
-            self.is_paused = False
-
-    def setUp(self):
-        import tempfile
-        import tkinter as tk
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        patcher = mock.patch.object(cfg, "CONFIG_FILE", Path(tempfile.mkdtemp()) / "config.json")
-        patcher.start()
-        self.addCleanup(patcher.stop)
-        self.root = tk.Tk()
-        self.addCleanup(self.root.destroy)
-        apply_theme(self.root)
-        self.app = App(self.root)
-        self.app._append = mock.Mock()
-
-    def test_pause_only_the_chosen_functions_and_go_on(self):
-        app = self.app
-        app.playtime_scheduler, app.ach_scheduler = self.Runner(), self.Runner()
-        app.settings.other_device_modes = ["playtime"]
-        app.settings.other_device_resume_minutes = 0
-        ok = {"profile": od.OK}
-        app._other_device_result(od.Result([od.Hit(1145360, "Hades", "steamdeck", "profile")], ok))
-        self.assertTrue(app.playtime_scheduler.is_paused)
-        self.assertFalse(app.ach_scheduler.is_paused)
-        self.assertIn("steamdeck", app._append.call_args[0][0])
-        app._other_device_result(od.Result([], ok))
-        self.assertFalse(app.playtime_scheduler.is_paused)
-        app.playtime_scheduler = app.ach_scheduler = None
-
-    def test_log_only_never_pauses(self):
-        app = self.app
-        app.playtime_scheduler = self.Runner()
-        app.settings.other_device_action = "notify"
-        app._other_device_result(od.Result([od.Hit(5, "Five")], {"profile": od.OK}))
-        self.assertFalse(app.playtime_scheduler.is_paused)
-        app._append.assert_called_once()
-        app.playtime_scheduler = None
-
-    def test_form_values_are_saved_and_clamped(self):
-        app = self.app
-        app.vars["other_device_check_seconds"].set("7")
-        app.vars["other_device_mode_cards"].set(False)
-        app.vars["other_device_skip_devices"].set("PC2")
-        app._other_device_save()
-        self.assertEqual(app.vars["other_device_check_seconds"].get(), "30")
-        self.assertEqual(app.settings.other_device_modes, ["playtime", "achievements"])
-        self.assertEqual(app.settings.other_device_skip_devices, ["PC2"])
 
 
 if __name__ == "__main__":

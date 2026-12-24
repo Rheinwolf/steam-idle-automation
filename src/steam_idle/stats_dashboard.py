@@ -197,7 +197,7 @@ def hours_card(total: float, t: Callable[..., str], german: bool) -> tuple[str, 
 
 
 def card_texts(st: Stats, t: Callable[..., str], german: bool) -> dict[str, tuple[str, str]]:
-    """Value and small print of every card, shared by the classic and the Qt window."""
+    """Value and small print of every card."""
     def cash(v: float) -> str:
         return money(v, st.currency, german)
 

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import tempfile
 import time
@@ -11,9 +10,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-import test_stop_all as window       # its real window with a stand-in for Steam
 
-from steam_idle import account_switch, playlists as pl, price_target, rank_engine, rank_hunter, scheduler as sch, slot_share
+from steam_idle import account_switch, playlists as pl, rank_engine, rank_hunter, scheduler as sch, slot_share
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.i18n_playlists import LANGS, _ROWS
@@ -246,118 +244,6 @@ class TextTests(unittest.TestCase):
         t = Translator("de")
         self.assertEqual(pl.choices(t, s), [("", "Ganze Bibliothek"), (pl.PAID, "Nur bezahlte Spiele"), ("a", "A (1)"), ("b", "A (1) #2")])
         self.assertEqual(pl.start_text(t, s, 1, 32), "▶ A: 1 Spiele, bis zu 1 gleichzeitig, bis du stoppst.")
-
-
-@unittest.skipUnless(window.CC and window.sys.platform != "win32" and os.environ.get("DISPLAY"),
-                     "needs a C compiler and a display")
-class ClassicWindowTests(unittest.TestCase):
-    """The real window with real worker processes; only Steam itself is a small stand-in."""
-    setUpClass = classmethod(window.ClassicWindowTests.setUpClass.__func__)
-    tearDownClass = classmethod(window.ClassicWindowTests.tearDownClass.__func__)
-    pump = window.ClassicWindowTests.pump
-
-    def setUp(self) -> None:
-        window.ClassicWindowTests.setUp(self)
-        self.addCleanup(pl.set_paid, None)
-        self.library = [_game(480, 9), _game(570, 90, "free"), _game(730, 500, "free"), _game(620, 20), _game(400, 3)]
-        self.store = {480: price_target.StorePrice(999, 999), 620: price_target.StorePrice(999, 1999),
-                      400: price_target.StorePrice()}
-        for name, value in (("steam_idle.app.fetch_library", lambda *a, **k: list(self.library)),
-                            ("steam_idle.playlists_ui.price_target.refresh_prices", lambda *a, **k: self.store),
-                            ("steam_idle.playlists_ui.APPLY_MS", 10)):
-            p = mock.patch(name, value)
-            p.start()
-            self.addCleanup(p.stop)
-        self.app.games = list(self.library)
-        self.app.vars["excluded"].set("730")        # a start reads the form
-        self.app.settings.excluded = [730]
-
-    def running(self) -> set[int]:
-        sched = self.app.playtime_scheduler
-        return {j.appid for j in sched.snapshot().running} if sched is not None else set()
-
-    def make(self, *games: int) -> str:
-        with mock.patch("steam_idle.playlists_ui.simpledialog.askstring", return_value="Favourites"):
-            return self.app._playlist_new(games)
-
-    def wait_for(self, want: set[int]) -> None:
-        self.assertTrue(self.pump(30, lambda: self.running() == want), (self.running(), want))
-
-    def test_one_button_starts_the_list_until_stopped(self) -> None:
-        app = self.app
-        app._open_playlists()
-        ident, win = self.make(620, 730, 570), app._pl_window
-        self.pump(0.2)
-        self.assertEqual(win.mine.set("730", "state"), "on the exclusion list")
-        win.start_btn.invoke()
-        self.wait_for({620, 570})
-        self.assertEqual(app.settings.playlist_active, ident)
-        self.assertEqual({j.seconds for j in app.playtime_scheduler.jobs}, {0})
-        self.assertIn("Favourites", app._pl_var.get())
-        win.mine.selection_set("570")
-        win._remove()                                   # changes count at once
-        self.wait_for({620})
-        win.query.set("g480")
-        win.found.selection_set("480")
-        win._add()
-        self.wait_for({620, 480})
-        app._stop_all()                                 # the big button ends a playlist as well
-        self.assertTrue(self.pump(25, lambda: app.playtime_scheduler is None))
-        self.assertEqual(self.app.done, set())
-
-    def test_paid_games_only_waits_for_the_prices(self) -> None:
-        app = self.app
-        for key in ("hours_per_game", "skip_above_hours"):
-            app.vars[key].set("0")
-        app._pl_var.set("Paid games only")
-        app._playlist_picked()
-        app.on_start()
-        self.wait_for({480, 620})
-        app._pl_var.set("Whole library")
-        app._playlist_picked()
-        self.wait_for({480, 620, 400, 570})
-        app.on_stop()
-        self.assertTrue(self.pump(25, lambda: app.playtime_scheduler is None))
-
-    def test_deleting_the_running_list_stops_it(self) -> None:
-        ident = self.make(480)
-        self.app._playlist_start(ident)
-        self.wait_for({480})
-        self.app._playlist_delete(ident)                # asked, and the answer is no
-        self.assertIn("running right now", self.asked[-1])
-        self.assertEqual(self.running(), {480})
-        with mock.patch("tkinter.messagebox.askyesno", return_value=True):
-            self.app._playlist_delete(ident)
-        self.assertTrue(self.pump(25, lambda: self.app.playtime_scheduler is None))
-        self.assertEqual((self.app.settings.playlists, self.app.settings.playlist_active), ([], ""))
-
-    def test_options_and_menu(self) -> None:
-        import tkinter as tk
-        app = self.app
-        ident = self.make()
-        app._open_playlists()
-        win = app._pl_window
-        win.lists.selection_set(ident)
-        self.pump(0.1)
-        win.vars["goal"].set(win.goals["each"])
-        win.vars["hours"].set("2,5")
-        win.vars["parallel"].set("oops")
-        win._keep()
-        p = app.settings.playlists[0]
-        self.assertEqual((p["goal"], p["hours"], p["parallel"]), ("each", 2.5, 0))
-        win._fill()
-        self.assertEqual(app.settings.playlists[0]["games"], [570, 620, 480, 400])     # most played, nothing excluded
-        win.mine.selection_set("480")
-        win._move(-1)
-        self.assertEqual(app.settings.playlists[0]["games"], [570, 480, 620, 400])
-        menu = tk.Menu(self.root)
-        app._playlist_menu(menu, 480)
-        sub = menu.nametowidget(menu.entrycget("end", "menu"))
-        self.assertEqual(sub.entrycget(0, "label"), "✓ Favourites (4)")
-        sub.invoke(0)
-        self.assertEqual(app.settings.playlists[0]["games"], [570, 620, 400])
-        win.close()
-        self.assertIsNone(app._pl_window)
 
 
 if __name__ == "__main__":

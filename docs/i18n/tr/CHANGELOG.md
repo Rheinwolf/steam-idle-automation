@@ -9,6 +9,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.8] – 2026-12-24
+
+### Eklendi – Veda sürümleri
+- **Son sürümler için ayrı bir sayfa:** Son klasik pencere (v2.2.7) ve PC için son Flutter programı (v2.2.8) bir kez daha ayrı birer sürüm olarak yüklenir ve açıkça son sürüm diye işaretlenir. Hiçbir program bunları güncelleme olarak önermez.
+
 ## [2.2.7] – 2026-12-24
 
 ### Düzeltildi – Başarımlara doğru oyun yer açıyor

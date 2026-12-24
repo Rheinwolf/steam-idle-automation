@@ -401,6 +401,7 @@ steam-idle serve playtime
 | 2.2.5 | Yeni README: Rozetler, uygulama simgesi ve resimler | ✅ |
 | 2.2.6 | Telefon uygulaması: PC'ye gidiş dönüş milisaniyesini gösteren Ping düğmesi, uygulama sürümüne dokununca yenilikler | ✅ |
 | 2.2.7 | Paylaşılan yerler: hedefine en uzak oyun duraklar, neredeyse biten oyun yeniden başlatmadan sonra beklemez | ✅ |
+| 2.2.8 | PC programı için tek pencere, Qt penceresi; klasik pencere ve PC için Flutter programı birer veda sürümü alıyor | ✅ |
 
 ## Topluluk
 

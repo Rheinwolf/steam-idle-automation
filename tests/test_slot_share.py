@@ -387,35 +387,6 @@ class WindowTests(unittest.TestCase):
         self.assertTrue(fields["max_parallel"].when(Settings()))
         self.assertFalse(fields["max_parallel"].when(Settings(slot_share=True)))
 
-    def test_group_of_the_classic_window(self) -> None:
-        try:
-            import tkinter as tk
-            root = tk.Tk()
-        except Exception:
-            self.skipTest("no display")
-        from tkinter import ttk
-        from steam_idle.slot_share_ui import SlotShareMixin
-        try:
-            ui = type("Ui", (SlotShareMixin,), {})()
-            ui.t, ui.settings, ui.vars, ui._settings_groups = Translator("en"), Settings(), {}, {}
-            ui._build_share_group(ttk.Frame(root))
-            self.assertEqual(ui.vars["share_note"].get(), "")
-            ui.vars["slot_share"].set(True)
-            ui.vars["slot_share_total"].set("31")
-            ui.vars["slot_share_pick"].set(ui.t("share_pick_newest"))
-            ui.vars["slot_share_keep_minutes"].set("2,5")
-            ui.vars["slot_share_batch"].set("oops")
-            self.assertIn("31", ui.vars["share_note"].get())
-            ui._share_apply()
-            s = ui.settings
-            self.assertEqual((s.slot_share, s.slot_share_total, s.slot_share_pick, s.slot_share_keep_minutes,
-                              s.slot_share_batch), (True, 31, "newest", 2.5, 1))
-            ui.settings = Settings()
-            ui._share_reload()
-            self.assertFalse(ui.vars["slot_share"].get())
-        finally:
-            root.destroy()
-
 
 if __name__ == "__main__":
     unittest.main()

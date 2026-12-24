@@ -159,30 +159,6 @@ class SaveTest(Base):
 class ChangeWhileRunningTest(Base):
     """The choice counts at once, but never in the middle of an update."""
 
-    def window(self) -> SimpleNamespace:
-        from steam_idle.catalog_memory_ui import CatalogMemoryMixin
-        win = SimpleNamespace(settings=settings(cp.PART), _catalog=self.read(cp.FULL), _catalog_running=False,
-                              _catalog_loader=None, loads=[], _refresh_profile_status=None)
-        win._load_catalog_async = win.loads.append
-        win.apply = lambda: CatalogMemoryMixin._cmem_apply(win)
-        return win
-
-    def test_classic_window(self) -> None:
-        self.write()
-        win = self.window()
-        old = win._catalog
-        old.set_details(1, {"success": 1, "type": 0, "is_free": True}, 1_760_100_000.0)
-        win._catalog_running = True
-        win.apply()
-        self.assertIs(win._catalog, old)
-        win._catalog_running = False
-        win.apply()
-        self.assertIsNone(win._catalog)
-        self.assertEqual(len(win.loads), 1)
-        self.assertTrue(self.stored()["1"]["free"])      # what was open is saved first
-        win._catalog = catalog.SteamCatalog(self.path)
-        win.apply()
-        self.assertEqual(len(win.loads), 1)              # fits: not read again
 
     def test_a_catalog_that_could_not_be_read_is_not_read_forever(self) -> None:
         cp.configure(settings(cp.PART))

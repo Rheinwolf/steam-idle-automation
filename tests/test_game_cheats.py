@@ -4,7 +4,6 @@ import gzip
 import hashlib
 import io
 import json
-import os
 import re
 import struct
 import subprocess
@@ -462,103 +461,6 @@ class ModTests(Files):
 
 
 # ---------------------------------------------------------------- the window
-
-class WindowTests(unittest.TestCase):
-    def test_edit_save_undo_and_lock(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import time
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import cheat_window, savegames
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.library import Game
-        from steam_idle.debug_log import get_logger
-        orig, dlog = cfg.DATA_DIR, get_logger()
-        level, log_path = dlog.level, dlog.path
-        with tempfile.TemporaryDirectory() as d:
-            tmp = Path(d)
-            cfg.set_data_dir(tmp / "data")
-            try:
-                save_settings(Settings(language="de", debug_log_level="off", steam_path="__nonexistent__",
-                                       savegame_ludusavi=False), cfg.CONFIG_FILE)
-                remote = tmp / "gd"
-                remote.mkdir()
-                (remote / "CCGameManager.dat").write_bytes(geometry())
-                save = savegames.SaveSet(1, 322170, remote, name="Geometry Dash")
-                locked = savegames.SaveSet(1, 730, remote, name="CS2")
-                root = tk.Tk()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    app.games = [Game(322170, "Geometry Dash"), Game(2835570, "Buckshot Roulette")]
-                    app._savetab_scanned, app._savetab_saves = True, [save]
-                    asked = []
-                    with mock.patch.object(cheat_window.messagebox, "askyesno", lambda *a, **k: asked.append(a[1]) or True), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
-                            mock.patch.object(cheat_window.game_mods, "fetch_latest", side_effect=OSError("offline")), \
-                            mock.patch.object(cheat_window.play_detect, "running_appids", lambda: set()):
-                        app._open_save_editor(root, save)          # the plain view comes first
-                        win = app._open_cheats(322170, save)
-                        root.update()
-                        self.assertEqual(win.entries["orbs"].get(), "49")
-                        self.assertEqual(win.tree.selection(), ("gd",))
-                        win.entries["orbs"].set("abc")
-                        win._typed("orbs")
-                        self.assertIn("1.000.000", win.status.get())
-                        win.entries["orbs"].set("1.000")
-                        win._typed("orbs")
-                        win._quick("orbs", {"op": "add", "value": 1000})
-                        self.assertEqual(win.entries["orbs"].get(), "2.000")
-                        with mock.patch.object(cheat_window.play_detect, "running_appids", lambda: {322170}):
-                            self.assertFalse(win.save())
-                        self.assertTrue(win.save())
-                        self.assertIn("49 → 2.000", asked[-1])
-                        self.assertEqual(gc.open_plain(remote / "CCGameManager.dat", DEFS.game(322170)).value("orbs"), 2000)
-                        win.undo()
-                        self.assertEqual(win.entries["orbs"].get(), "49")
-                        win.codes_tree.selection_set("0")
-                        win.codes_tree.event_generate("<Return>")
-                        # every game can be shown
-                        for row in list(win.rows):
-                            win._open_game(row.game, row.appid)
-                            root.update()
-                        win.select(2835570)
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and 2835570 not in win.folders:
-                            root.update()
-                            time.sleep(0.02)
-                        self.assertIn(2835570, win.folders)
-                        self.assertIn("Spielordner", win.mod_vars["buckshot_modmenu"]["text"].get())
-                        win._toggle_advanced()
-                        win.v_opts["cheats_group_digits"].set(False)
-                        win._options_changed()
-                        self.assertFalse(cfg.load_settings().cheats_group_digits)
-                        win.query.set("portal")
-                        self.assertEqual({r.appid for r in win.rows}, {400, 620})
-                        win.close()
-                        self.assertFalse(win.alive())
-                        # online games: the expert editor opens read-only
-                        app._open_save_editor(root, locked)
-                        root.update()
-                        top = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        texts = []
-
-                        def walk(w):
-                            for c in w.winfo_children():
-                                if "text" in c.keys():
-                                    texts.append(str(c.cget("text")))
-                                walk(c)
-                        walk(top)
-                        self.assertTrue(any(x.startswith("🔒") for x in texts))
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-            finally:
-                cfg.set_data_dir(orig)
-                dlog.configure(path=log_path, level=level)
 
 
 if __name__ == "__main__":

@@ -401,6 +401,7 @@ steam-idle serve playtime
 | 2.2.5 | Nieuwe README: Badges, app-pictogram en afbeeldingen | ✅ |
 | 2.2.6 | Telefoon-app: pingknop met de milliseconden naar de pc en terug, wijzigingen via een tik op de app-versie | ✅ |
 | 2.2.7 | Gedeelde plaatsen: het spel dat het verst van zijn doel is pauzeert, een bijna klaar spel wacht niet meer na een herstart | ✅ |
+| 2.2.8 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
 
 ## Community
 

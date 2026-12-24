@@ -52,7 +52,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stop_quit_wait_seconds` | 15 | Seconds games get to end cleanly when quitting |
 | `stop_quit_resume` | on | The next automatic start continues what was running |
 | `stop_quit_server` | on | Also end a server mode running in the background |
-| `ui_window` | `qt` | Python (1.5.8): which window opens, `qt` (new, recommended) or `classic` |
+| `ui_window` | `qt` | Python (1.5.8 to 2.2.7): which window opened. Without effect since 2.2.8, there is only the Qt window |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (1.5.8): design, own colours and the light running around (place, style, colours, speed, width …) |
 | `rgb_sync` (2.0.9) | off | Python: Sync the PC lighting with the app. Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue. |
 | `rgb_source` | `auto` | Connection: `auto` = Automatic: OpenRGB, otherwise Windows, `openrgb` = Only OpenRGB, `windows` = Only Windows Dynamic Lighting |

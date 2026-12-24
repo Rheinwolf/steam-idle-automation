@@ -1,6 +1,6 @@
 """What the icon next to the clock tells: one card per mode, a tooltip line and the place of the overview.
 
-Plain data without any window code, shared by the classic and the new interface.
+Plain data without any window code.
 """
 from __future__ import annotations
 

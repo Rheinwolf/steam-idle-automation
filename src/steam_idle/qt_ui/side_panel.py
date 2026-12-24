@@ -19,7 +19,7 @@ from .common import IntBox, apply_scrolling, guard_wheel, mnemonic_safe, plain
 
 
 def name_of(t, key: str) -> str:
-    """Label of the classic window without its icon and the colon at the end."""
+    """Label without its icon and the colon at the end."""
     text = plain(t(key)).rstrip(" :：")
     return text[:1].upper() + text[1:]
 

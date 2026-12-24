@@ -9,6 +9,11 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.8] – 2026-12-24
+
+### 新增 – 告别版本
+- **最后版本的专属页面:** 最后的经典窗口（v2.2.7）和最后的电脑版 Flutter 程序（v2.2.8）会各自作为单独的版本再发布一次，并明确标为最后版本。任何程序都不会把它们当作更新提供。
+
 ## [2.2.7] – 2026-12-24
 
 ### 修复 – 由正确的游戏为成就让出位置

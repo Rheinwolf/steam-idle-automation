@@ -85,57 +85,5 @@ class FreeWatchTests(unittest.TestCase):
         self.assertEqual(free_watch.normalize_watch_hours("abc"), 0)
 
 
-class FreeWatchAppTests(unittest.TestCase):
-    def test_app_check_reports_without_login(self):
-        import os
-        import sys
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        import time
-        from unittest import mock
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       free_watch_hours=6), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                logged: list[str] = []
-                try:
-                    giveaways = [FreeItem(appid=7, name="Gift Game")]
-                    with mock.patch.object(app_mod.free_watch, "find_giveaways", lambda *a, **k: giveaways), \
-                            mock.patch.object(app, "_append", lambda m: logged.append(m)), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                        app._run_free_watch(manual=True)
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and app._free_watch_busy:
-                            root.update()
-                            time.sleep(0.02)
-                    self.assertFalse(app._free_watch_busy)
-                    self.assertTrue(any("Gift Game" in m for m in logged), logged)
-                    state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)
-                    self.assertGreater(state.last_check, 0)
-                    self.assertIn("app:7", state.seen)
-                    self.assertFalse(state.is_due(6))
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
-
-
 if __name__ == "__main__":
     unittest.main()

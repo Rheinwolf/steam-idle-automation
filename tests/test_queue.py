@@ -1,6 +1,5 @@
 """Tests for settings, library parsing, game selection and the scheduler."""
 
-import os
 import shutil
 import subprocess
 import sys
@@ -13,9 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle.config import (ACH_ORDER_LEAST, ACH_ORDER_MODES, ACH_ORDER_MOST, ACH_ORDER_MOST_OPEN,  # noqa: E402
+from steam_idle.config import (ACH_ORDER_LEAST, ACH_ORDER_MOST, ACH_ORDER_MOST_OPEN,  # noqa: E402
                                ACH_ORDER_NAME_ASC, ACH_ORDER_NAME_DESC, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM,
-                               APP_NAME, ROOT as CFG_ROOT, STORAGE_APPDATA, STORAGE_CUSTOM,
+                               APP_NAME, STORAGE_APPDATA, STORAGE_CUSTOM,
                                STORAGE_DOCUMENTS, STORAGE_LOCAL, Settings, appdata_dir, load_done,
                                load_settings, load_storage_choice, location_pointer_file, migrate_data_files,
                                normalize_achievements_order, parse_excluded, resolve_data_dir,
@@ -485,16 +484,6 @@ class TargetTests(unittest.TestCase):
         output = raw.getvalue().decode("utf-8", errors="replace")
         self.assertIn("[480]", output)
         self.assertIn("日本語テスト", output)
-
-
-class FormatTests(unittest.TestCase):
-    def test_formatting(self):
-        from steam_idle.app import format_clock, format_long, progress_bar
-        from steam_idle.i18n import Translator
-        self.assertEqual(format_clock(3 * 3600 + 5 * 60 + 7), "3:05:07")
-        self.assertEqual(format_long(Translator("en"), 26 * 3600 + 60), "1 d 2 h")
-        self.assertEqual(format_long(Translator("de"), 4 * 3600 + 12 * 60), "4 Std. 12 Min.")
-        self.assertTrue(progress_bar(0.5, 10).startswith("█████░░░░░"))
 
 
 @unittest.skipUnless(CC and sys.platform != "win32", "needs a C compiler on Linux/macOS")

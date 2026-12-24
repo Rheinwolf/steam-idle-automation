@@ -12,14 +12,8 @@ from pathlib import Path
 from unittest import mock
 
 import test_000_key_isolation  # noqa: F401
-from steam_idle import config as cfg, i18n_login_pause, login_pause, steam_login
+from steam_idle import i18n_login_pause, login_pause, steam_login
 from steam_idle.i18n import TEXTS
-
-try:
-    import tkinter as tk
-    HAS_TK = True        # no window here: Tk 9.1 on the Mac crashes after one that was never shown
-except Exception:  # noqa: BLE001 - no tkinter
-    HAS_TK = False
 
 
 class WaitTests(unittest.TestCase):
@@ -184,108 +178,6 @@ class TextTests(unittest.TestCase):
             for key in ("free_auth_failed", "free_login_paused"):
                 with self.subTest(lang=lang, key=key):
                     self.assertIn(TEXTS[lang]["free_mini_login_btn"], TEXTS[lang][key])
-
-
-@unittest.skipUnless(HAS_TK, "needs tkinter")
-class WindowTests(unittest.TestCase):
-    def setUp(self) -> None:
-        from steam_idle import app as app_mod
-        from steam_idle.config import Settings, save_settings
-        self.mod, self.real_restore = app_mod, app_mod.App._restore_login_from_profile
-        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-        self.addCleanup(tmp.cleanup)
-        old = cfg.DATA_DIR
-        self.addCleanup(lambda: cfg.set_data_dir(old))
-        cfg.set_data_dir(Path(tmp.name) / "data")
-        save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", language="en"), cfg.CONFIG_FILE)
-        try:
-            self.root = tk.Tk()
-        except tk.TclError:
-            self.skipTest("needs a display")
-        self.root.withdraw()
-        self.addCleanup(self.root.destroy)
-        for target, name, value in (
-                (app_mod.App, "_load_library", mock.Mock()), (app_mod.App, "_restore_login_from_profile", mock.Mock()),
-                (login_pause, "LOOK_SECONDS", 0.05), (app_mod, "internet_available", lambda: True)):
-            patch = mock.patch.object(target, name, value)
-            patch.start()
-            self.addCleanup(patch.stop)
-        self.app = app = app_mod.App(self.root)
-        app.vars["free_sessionid"].set("sid")
-        app.vars["free_steam_login_secure"].set("dead")
-        app.vars["free_use_store_search"].set(False)
-        self.addCleanup(lambda: self.app.pipeline_stop.set())
-
-    def pump(self, check, seconds: float = 12.0) -> bool:
-        end = time.monotonic() + seconds
-        while time.monotonic() < end:
-            self.root.update()
-            if check():
-                return True
-            time.sleep(0.01)
-        return False
-
-    def test_a_dialog_does_not_hold_everything_up(self) -> None:
-        """23.12.: the box was open for 50 minutes, and nothing else was dealt with meanwhile."""
-        dealt, seen = [], []
-
-        def dialog() -> None:       # like messagebox: comes back only after its own event loop
-            seen.append(self.pump(lambda: dealt, 6))
-
-        with mock.patch.object(self.mod, "POLL_SPARE_MS", 100):
-            self.app.events.put(("call", dialog))
-            self.root.after(300, lambda: self.app.events.put(("call", lambda: dealt.append(1))))
-            self.assertTrue(self.pump(lambda: seen))
-        self.assertEqual(seen, [True])
-        self.pump(lambda: False, 0.8)
-        polls = [i for i in self.root.tk.splitlist(self.root.tk.call("after", "info"))
-                 if "_poll" in str(self.root.tk.call("after", "info", i))]
-        self.assertEqual(len(polls), 1)     # and it does not run twice from then on
-
-    def test_a_running_claimer_takes_the_early_renewal_over(self) -> None:
-        app, mod = self.app, self.mod
-        old = cookie(3600)
-        app.settings.free_steam_login_secure = old
-        app._free_run_session = mod.SteamWebSession("sid", old)
-        app.pipeline_active = True
-        res = steam_login.LoginCaptureResult(ok=True, sessionid="new", steam_login_secure="fresh", account_name="tobi")
-        with mock.patch.object(mod.App, "_restore_login_from_profile", self.real_restore), \
-                mock.patch.object(mod, "refresh_steam_cookies_headless", return_value=res) as ask:
-            app._renew_login_early()
-            self.assertTrue(self.pump(lambda: app.settings.free_steam_login_secure == "fresh"))
-            app._renew_login_early()
-        self.assertEqual(ask.call_count, 1)
-        self.assertEqual((app._free_run_session.sessionid, app._free_run_session.steam_login_secure), ("new", "fresh"))
-        self.assertTrue(app.pipeline_active)
-        app.pipeline_active = False
-
-    def test_only_free_packages_waits(self) -> None:
-        app, mod = self.app, self.mod
-        batches: list[str] = []
-
-        def batch(_items, session, *_a, **_kw):
-            batches.append(session.steam_login_secure)
-            app.pipeline_stop.set()
-            return mod.BatchClaimStats()
-
-        def verify(session):
-            return session.steam_login_secure == "fresh", "tobi"
-
-        app._free_imported_subids = [1001]
-        with mock.patch.object(mod, "verify_session", verify), mock.patch.object(mod, "claim_free_batch", batch), \
-                mock.patch.object(mod.messagebox, "showwarning") as box:
-            app.on_start_pipeline()
-            self.assertTrue(self.pump(lambda: app._free_login_wait))
-            self.assertTrue(app.pipeline_active)
-            self.assertEqual(app.remote_status()["free"]["pause_reason"], app.t("free_login_paused"))
-            self.assertTrue(self.pump(lambda: app.free_card_vars["free_card_phase"].get() == app.t("free_login_phase")))
-            app.settings.free_sessionid, app.settings.free_steam_login_secure = "new", "fresh"
-            self.assertTrue(self.pump(lambda: not app._free_login_wait))
-            self.assertTrue(app._pipeline_thread.is_alive() or batches)
-            app.pipeline_stop.set()
-            self.assertTrue(self.pump(lambda: not app.pipeline_active))
-            box.assert_not_called()
-        self.assertEqual(app.remote_status()["free"]["pause_reason"], "")
 
 
 if __name__ == "__main__":

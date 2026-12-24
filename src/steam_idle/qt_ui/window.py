@@ -444,8 +444,6 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")), middle)
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")), middle)
         self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
-        nav.addItem("classic", FIF.LINK, tr("qt_btn_open_classic"), self.open_classic, selectable=False,
-                    position=NavigationItemPosition.BOTTOM)
         nav.setCurrentItem(self.overview.mode)
         nav.setExpandWidth(248)
         nav.setMinimumExpandWidth(self.NAV_WIDE)
@@ -754,15 +752,6 @@ class MainWindow(FluentWindow):
         self.live.engine.log(text)
         bad = result.error is not None or bool(result.left)
         QTimer.singleShot(1200, lambda: tell(self, text, error=bad, title=self.t("fold_title")))
-
-    def open_classic(self) -> None:
-        """Restart with the classic (Tk) window; it takes over the running games like a new version does."""
-        why = window_choice.problem(window_choice.CLASSIC)
-        if why:
-            tell(self, why, error=True, title=self.t("qt_btn_open_classic"))
-        elif ask(self, self.t("qt_switch_ask"), self.t("qt_btn_open_classic")):
-            self.set_option("ui_window", window_choice.CLASSIC)
-            self.updates.restart(window_choice.restart_command())
 
     def closeEvent(self, e) -> None:  # noqa: N802
         app = QApplication.instance()

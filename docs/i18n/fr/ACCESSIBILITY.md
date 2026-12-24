@@ -15,11 +15,11 @@ Nous voulons que tout le monde puisse utiliser Steam Idle Automation.
 - **Application mobile :** suit la taille du texte système d'Android et de l'iPhone.
 
 ## Environnements pris en charge
-- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Windows 10/11, macOS 14+ (Apple Silicon), Linux (x86_64, arm64).
 - Android 7+ et iPhone (iOS 15+) pour l'application mobile.
 
 ## Limites connues
-- Le programme Python/Tkinter n'a qu'un thème sombre et une prise en charge basique des lecteurs d'écran (NVDA, JAWS, Narrateur, VoiceOver), car Tkinter fournit peu d'informations d'accessibilité.
+- Le programme Python propose plusieurs thèmes clairs et sombres et une taille de texte réglable. Son fonctionnement avec les lecteurs d’écran (NVDA, JAWS, Narrateur, VoiceOver) n’a pas encore été testé systématiquement.
 - Les grands tableaux sont difficiles avec un lecteur d'écran ; le programme Flutter fait mieux.
 - Certaines couleurs d'état (vert/rouge) ont besoin du texte à côté pour être claires pour les daltoniens.
 

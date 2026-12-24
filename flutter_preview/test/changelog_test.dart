@@ -56,8 +56,27 @@ void main() {
     final other = _release('1.6.8', files: ['SteamIdleAutomation-v1.6.8-Python-Tkinter-windows-x64-Update.zip']);
     if (!isWindowsArm64Build) expect(AppUpdater.hasFile(own, canSwap: true, system: 'windows'), isTrue);
     expect(AppUpdater.hasFile(other, canSwap: true, system: 'windows'), isFalse);
-    expect(AppUpdater.hasFile(other, canSwap: false, system: 'windows'), isTrue);
+    expect(AppUpdater.hasFile(other, canSwap: false, system: 'windows'), isFalse);
+    expect(AppUpdater.hasFile(own, canSwap: false, system: 'windows'), isTrue);
     expect(AppUpdater.hasFile(own, canSwap: false, system: 'linux'), isFalse);
+  });
+
+  test('the last version of this program does not offer one without it (v2.2.8)', () {
+    const own = 'SteamIdleAutomation-v2.2.8-Flutter-Dart-windows-x64-Update.zip';
+    const setup = 'SteamIdleAutomation-v2.3.2-Windows-Setup.exe';
+    final now = DateTime.now().toUtc().toIso8601String();
+    UpdateLook at(String current, List<UpdateInfo> releases) =>
+        AppUpdater.choose(releases, current, (r) => AppUpdater.hasFile(r, canSwap: false, system: 'windows'), ships: AppUpdater.ships);
+    final releases = [
+      _release('2.3.3', unfinished: true, published: now),
+      _release('2.3.2', published: now, files: [setup]),
+      _release('2.2.8', files: [own]),
+      _release('2.2.7', files: [own]),
+    ];
+    expect(at('2.2.8', releases).offer, isNull);
+    expect(at('2.2.8', releases).building, isNull);
+    expect(at('2.2.7', releases).offer?.version, '2.2.8'); // an older copy still gets the last one
+    expect(at('2.2.8', [_release('2.3.2', published: now, files: [own]), releases[2]]).offer?.version, '2.3.2');
   });
 
   test('options: broken values fall back', () {
