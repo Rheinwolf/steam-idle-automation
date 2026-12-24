@@ -345,6 +345,7 @@ steam-idle serve playtime
 | 2.2.1 | Tabelle im Achievements-Reiter: Bibliothek, Free Packages und alle Spiele auf Steam, jeweils mit dem, was das Steam-Profil zählt | ✅ |
 | 2.2.2 | Handy-Fernbedienung: Die Adressliste sagt, was mit Cloudflare ist und ob es eingerichtet ist | ✅ |
 | 2.2.3 | Handy-Fernbedienung: eine Karte für zu Hause und unterwegs, feste Adresse und Anzeige des aktuellen Wegs | ✅ |
+| 2.2.4 | Handy-App: startet direkt beim Haupt-PC, die Übersicht ist abschaltbar, der Verbindungsweg wird angezeigt | ✅ |
 
 ## Community
 

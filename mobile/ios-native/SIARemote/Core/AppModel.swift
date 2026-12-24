@@ -62,7 +62,25 @@ final class AppModel {
         prefs = store.loadPrefs()
         loaded = true
         if pcs.contains(where: { $0.notify }) { Background.schedule() }
-        if let id = prefs.startPC(pcs.map(\.id)) { Task { await open(id) } }
+        openStart()
+    }
+
+    /// Shows the PC of the start screen at once, so the overview does not flash up before it.
+    private func openStart() {
+        guard let id = prefs.startPC(pcs.map(\.id)) else { return }
+        openId = id
+        Task { await open(id) }
+    }
+
+    /// The name of a PC; the same PC paired under two addresses also gets its address.
+    func label(_ pc: PC) -> String { pcs.filter { $0.name == pc.name }.count > 1 ? "\(pc.name) (\(pc.host))" : pc.name }
+
+    /// How the open PC is reached right now, nil while it does not answer.
+    var reach: Reach? {
+        guard conn == .online, let pc = current, pc.id != Demo.id else { return nil }
+        let roads = Roads.shared, mode = roads.mode
+        let far = pc.relay != nil && !pc.secret.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.secret)?.far == true)
+        return Reach.of(pc.host, far: far)
     }
 
     func setPrefs(_ p: AppPrefs) {
@@ -337,7 +355,17 @@ final class AppModel {
         if p.start == id { p.start = "auto" }
         setPrefs(p)
         openId = nil
+        if !p.overview { openStart() }
     }
+
+    func setOverview(_ on: Bool) {
+        var p = prefs
+        p.setOverview(on, pcs.map(\.id), open: openId)
+        setPrefs(p)
+    }
+
+    /// The settings were closed on the overview: if it was switched off there, go to the main PC.
+    func leaveOverview() { if !prefs.overview && openId == nil { openStart() } }
 
     func setHidden(_ id: String, _ hidden: Bool) {
         var p = prefs

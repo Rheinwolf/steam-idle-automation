@@ -163,6 +163,38 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(q.look, "auto"); XCTAssertEqual(q.start, "last")
     }
 
+    func testWithoutTheOverviewThereIsAlwaysAPC() throws {
+        var p = AppPrefs()
+        p.setOverview(false, ["a", "b"], open: "b")
+        XCTAssertEqual(p.start, "b")
+        XCTAssertEqual(p.startPC(["a", "b"]), "b")
+        XCTAssertEqual(p.startPC(["a"]), "a") // the main PC was removed
+        XCTAssertNil(p.startPC([]))
+        p.lastOpen = "a"
+        XCTAssertEqual(p.startPC(["a", "b"]), "b")
+        p.start = "last"
+        XCTAssertEqual(p.startPC(["a", "b"]), "a")
+        p.setOverview(false, ["a", "b"], open: "b")
+        XCTAssertEqual(p.start, "last")
+        p.resetDesign()
+        XCTAssertFalse(p.overview)
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
+        XCTAssertTrue(try JSONDecoder().decode(AppPrefs.self, from: Data("{}".utf8)).overview)
+    }
+
+    func testReach() throws {
+        // the same cases as mobile/test/overview_test.dart
+        let cases: [(String, Reach)] = [
+            ("192.168.1.20", .home), ("10.0.0.2", .home), ("172.31.0.1", .home), ("172.32.0.1", .direct), ("100.101.102.103", .tailscale),
+            ("100.128.0.1", .direct), ("8.8.8.8", .direct), ("gaming-pc", .home), ("PC.local", .home), ("pc.tail1234.ts.net", .tailscale),
+            ("pc.example.com", .direct), ("fd7a:115c:a1e0::1", .tailscale), ("[fe80::1]", .home), ("2a02::1", .direct),
+        ]
+        for (host, way) in cases {
+            XCTAssertEqual(Reach.of(host, far: false), way, host)
+            XCTAssertEqual(Reach.of(host, far: true), .cloudflare)
+        }
+    }
+
     func testOfflineAlarm() {
         L10n.setUp(preferred: ["en"])
         var pc = PC(id: "x", host: "h", port: 1, token: "t")

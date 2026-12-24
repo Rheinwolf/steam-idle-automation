@@ -116,6 +116,12 @@ start_auto	Automático – direto o PC quando só um é mostrado
 start_overview	Sempre a lista de PCs
 start_last	O último PC usado
 start_pc	Abrir %1$s direto
+ov_show	Mostrar a lista de PCs
+ov_hint	Desativada, o app sempre abre no seu PC principal e a seta no canto superior esquerdo some. Seus outros PCs e a opção de adicionar um PC ficam então na aba de configurações.
+main_pc	PC principal
+via_home	Rede doméstica
+via_direct	Direto
+via_now	Conectado por: %1$s
 shown_title	PCs na lista
 shown_hint	PCs ocultos continuam pareados e enviando notificações.
 hidden_show	Mostrar %1$d PCs ocultos

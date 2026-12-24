@@ -340,6 +340,7 @@ steam-idle serve playtime
 | 2.2.1 | Tabela na aba Conquistas: biblioteca, pacotes grátis e todos os jogos da Steam, com o que o perfil da Steam conta | ✅ |
 | 2.2.2 | Controle pelo celular: a lista de endereços explica a Cloudflare e mostra se está configurada | ✅ |
 | 2.2.3 | Controle pelo celular: um cartão para casa e fora, endereço fixo e caminho em uso | ✅ |
+| 2.2.4 | App do celular: abre direto no PC principal, lista de PCs desativável, caminho da conexão visível | ✅ |
 
 ## Comunidade
 

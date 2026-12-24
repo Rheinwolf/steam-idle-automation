@@ -7,6 +7,7 @@ import unittest
 import urllib.parse
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 from steam_idle import bundles as b, cache_manager as cm, cache_store, steam_packages as sp
 from steam_idle.config import Settings
@@ -325,6 +326,18 @@ class PackSearch(Base):
         cat.take({469}, {})
         self.run_now(cat)
         self.assertFalse(shelf.current)
+
+    def test_told_once_more_when_the_first_walk_is_complete(self):
+        b.save(self.folder / b.CACHE_FILE, b.Shelf({"sub:9": b.Pack(b.SUB, 9, "Old", 5, 5, 0, 3)}, fetched=1.0))
+        seen, forget = [], b.forget
+
+        def look():                                 # the pack search reads as fast as it can
+            forget()
+            seen.append(set(sp.shelf(self.folder, self.settings).packs))
+        with mock.patch.object(b, "forget", look):
+            self.run_now(self.make(Steam([5], [469])), sp.FULL)
+        self.assertIn("sub:9", seen[0])             # what the old list has stays until then
+        self.assertEqual(seen[-1], {"bundle:5", "sub:469"})
 
 
 class Rows(Base):

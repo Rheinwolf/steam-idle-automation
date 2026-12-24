@@ -116,6 +116,12 @@ start_auto	Automatisch – direkt der PC, wenn nur einer angezeigt wird
 start_overview	Immer die PC-Übersicht
 start_last	Der zuletzt benutzte PC
 start_pc	%1$s direkt öffnen
+ov_show	PC-Übersicht anzeigen
+ov_hint	Ausgeschaltet öffnet die App immer direkt deinen Haupt-PC, und der Pfeil oben links verschwindet. Deine anderen PCs und „PC hinzufügen“ stehen dann im Reiter „Einstellungen“.
+main_pc	Haupt-PC
+via_home	Heimnetz
+via_direct	Direkt
+via_now	Verbunden über: %1$s
 shown_title	PCs in der Übersicht
 shown_hint	Ausgeblendete PCs bleiben gekoppelt und melden sich weiter.
 hidden_show	%1$d ausgeblendete PCs zeigen

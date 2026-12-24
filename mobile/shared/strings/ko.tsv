@@ -116,6 +116,12 @@ start_auto	자동 – PC가 하나만 표시되면 바로 그 PC
 start_overview	항상 PC 목록
 start_last	마지막으로 사용한 PC
 start_pc	%1$s 바로 열기
+ov_show	PC 목록 표시
+ov_hint	끄면 앱이 항상 기본 PC로 열리고 왼쪽 위의 화살표가 사라집니다. 다른 PC와 PC 추가는 설정 탭에 있습니다.
+main_pc	기본 PC
+via_home	홈 네트워크
+via_direct	직접
+via_now	연결 경로: %1$s
 shown_title	목록에 표시할 PC
 shown_hint	숨긴 PC도 페어링이 유지되고 알림도 계속 옵니다.
 hidden_show	숨긴 PC %1$d대 보기

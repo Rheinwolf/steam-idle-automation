@@ -340,6 +340,7 @@ steam-idle serve playtime
 | 2.2.1 | Tabella nella scheda Obiettivi: libreria, pacchetti gratuiti e tutti i giochi su Steam, con ciò che conta il profilo Steam | ✅ |
 | 2.2.2 | Telecomando: l'elenco degli indirizzi spiega Cloudflare e dice se è configurato | ✅ |
 | 2.2.3 | Telecomando: una scheda per casa e fuori casa, indirizzo fisso e via in uso | ✅ |
+| 2.2.4 | App per telefono: si apre subito sul PC principale, elenco dei PC disattivabile, percorso della connessione visibile | ✅ |
 
 ## Comunità
 

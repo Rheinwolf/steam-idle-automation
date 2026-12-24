@@ -8,6 +8,7 @@ import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
+import 'api/reach.dart';
 import 'background.dart';
 
 /// True when the search box uses the PC's column-filter rules instead of a plain word.
@@ -103,10 +104,38 @@ class AppState extends ChangeNotifier {
     prefs = await _store.loadPrefs();
     Api.roadMode = prefs.road;
     loaded = true;
-    openId = prefs.startPc([for (final p in pcs) p.id]);
+    openId = startPc;
     notifyListeners();
     if (pcs.any((p) => p.notify)) unawaited(Background.schedule());
     if (openId != null) unawaited(open(openId!));
+  }
+
+  String? get startPc => prefs.startPc([for (final p in pcs) p.id]);
+
+  /// The name of a PC; the same PC paired under two addresses also gets its address.
+  String label(Pc pc) => pcs.where((p) => p.name == pc.name).length > 1 ? '${pc.name} (${pc.host})' : pc.name;
+
+  /// How the open PC is reached right now, `null` while it does not answer.
+  Reach? get reach {
+    final pc = current;
+    if (pc == null || conn != Conn.online) return null;
+    final only = Api.roadMode == 'only' && pc.relay != null && pc.secret.isNotEmpty;
+    return Reach.of(pc.host, far: only || Api.wayOf(pc) == true);
+  }
+
+  Future<void> setOverview(bool on) => setPrefs(prefs.withOverview(on, [for (final p in pcs) p.id], open: openId));
+
+  /// The settings were closed on the overview: if it was switched off there, go to the main PC.
+  void leaveOverview() {
+    final id = startPc;
+    if (!prefs.overview && openId == null && id != null) unawaited(open(id));
+  }
+
+  /// The back key: to the overview, or without it from another PC to the main PC.
+  void back() {
+    if (prefs.overview) return close();
+    final id = startPc;
+    if (id != null && id != openId) unawaited(open(id));
   }
 
   Future<void> open(String id) async {
@@ -441,8 +470,9 @@ class AppState extends ChangeNotifier {
     if (prefs.hidden.contains(id) || prefs.start == id) {
       await setPrefs(prefs.copyWith(start: prefs.start == id ? 'auto' : null, hidden: {...prefs.hidden}..remove(id)));
     }
-    openId = null;
+    openId = prefs.overview ? null : startPc;
     notifyListeners();
+    if (openId != null) await open(openId!);
   }
 
   Future<void> _saveAll(List<Pc> list) async {

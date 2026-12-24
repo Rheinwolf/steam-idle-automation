@@ -352,6 +352,7 @@ steam-idle serve playtime
 | 2.2.1 | Table in the Achievements tab: library, free packages and every game on Steam, each with what the Steam profile counts | ✅ |
 | 2.2.2 | Phone remote: the address list says how Cloudflare fits in and whether it is set up | ✅ |
 | 2.2.3 | Phone remote: one card for home and the road, a fixed address, and which way is in use | ✅ |
+| 2.2.4 | Phone app: opens straight with the main PC, the overview can be switched off, the way of the connection is shown | ✅ |
 
 ## For developers
 

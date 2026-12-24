@@ -116,6 +116,12 @@ start_auto	Automatic – the PC directly when only one is shown
 start_overview	Always the PC overview
 start_last	The PC used last
 start_pc	Open %1$s directly
+ov_show	Show the PC overview
+ov_hint	Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab.
+main_pc	Main PC
+via_home	Home network
+via_direct	Direct
+via_now	Connected through: %1$s
 shown_title	PCs in the overview
 shown_hint	Hidden PCs stay paired and keep sending notifications.
 hidden_show	Show %1$d hidden PCs
