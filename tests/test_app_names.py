@@ -91,9 +91,9 @@ class NameTests(unittest.TestCase):
 class ReleasePageTests(unittest.TestCase):
     def test_only_desktop_app_and_phone_app(self):
         text = release_notes.build("4.7.9", "o/r")
-        seen = [re.sub(r"\s*<!--.*?-->", "", h) for h in re.findall(r"^## (.*)$", text, re.M)]
+        seen = [h.partition("<!--")[0].rstrip() for h in re.findall(r"^## (.*)$", text, re.M)]
         self.assertEqual(seen, ["⬇️ Downloads", "✨ Desktop app + phone app", "🖥️ Desktop app", "📱 Phone app"])
-        self.assertNotIn("both programs", re.sub(r"<!--.*?-->", "", text))
+        self.assertEqual(text.count("both programs"), 1)      # only the hidden word for older updaters
         self.assertIn("**desktop app** (Windows, Linux, macOS)", text)
 
     def test_installed_updaters_still_find_their_parts(self):

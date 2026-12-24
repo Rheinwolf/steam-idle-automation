@@ -41,7 +41,6 @@ _VERSION_RE = re.compile(r"(?<!\d)(\d{1,9})\.(\d{1,9})(?:\.(\d{1,9}))?")
 # Downloads only come from GitHub over HTTPS (release files redirect to these hosts).
 TRUSTED_HOSTS = ("github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com")
 _SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$")
-_COMMENT_RE = re.compile(r"<!--.*?-->")
 _DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
 
 # v4.1.4: what to do while the files of the newest version are still being built
@@ -257,7 +256,7 @@ def release_notes(body: str, marker: str = NOTES_MARKER) -> str:
     """
     shared_head, shared = _section(body, SHARED_MARKER)
     own_head, own = _section(body, marker)
-    shared_head, own_head = (_COMMENT_RE.sub("", head).rstrip() for head in (shared_head, own_head))
+    shared_head, own_head = (head.partition("<!--")[0].rstrip() for head in (shared_head, own_head))
     own = "\n".join(l for l in own.splitlines() if not l.startswith("**Single files**")).strip()
     if not shared:
         return own if own_head else edition_notes(body, marker)
