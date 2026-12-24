@@ -207,7 +207,7 @@ class FoldersPart(Part):
                 return
             self.say(self.line, t("fold_wait"))
             self.log(t("fold_wait"))
-            self.win.updates.restart(window_choice.restart_command())
+            self.win.updates.restart(window_choice.restart_command(), card=False)
             return
         self.sync()
         if isinstance(result, fm.MoveError):

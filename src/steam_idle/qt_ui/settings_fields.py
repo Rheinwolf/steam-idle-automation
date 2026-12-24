@@ -697,7 +697,14 @@ GROUPS: tuple[Group, ...] = (
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
+            choice("qt_update_note", _pairs("qt_update_note_", ("system", "window", "both")), hint="qt_update_note_hint"),
         )),
+        Section(items=(
+            switch("qt_title_update"),
+            choice("qt_title_click", _pairs("qt_title_click_", ("now", "window")), needs=on("qt_title_update")),
+            switch("qt_title_log"),
+            switch("qt_update_card", hint="qt_update_card_hint"),
+        ), advanced=True),
         Section("update_mode_auto", (
             choice("update_install_when", _pairs("update_install_when_", update_auto.WHEN), needs=_fits("update_install_when")),
             _auto_number("update_quiet_minutes"),

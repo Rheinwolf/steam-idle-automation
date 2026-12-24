@@ -104,7 +104,7 @@ class VersionBack:
             except Exception as exc:  # noqa: BLE001 - the files are the old ones already: go on
                 dlog_error("update", f"automatic updates not switched off: {exc}")
             dlog_info("update", f"v{info.version} is in place, handing over and restarting")
-            self.restart(tools.restart_command(exe))
+            self.restart(tools.restart_command(exe), info.version)
 
     @staticmethod
     def _keep(settings: Any) -> None:

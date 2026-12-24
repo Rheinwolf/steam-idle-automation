@@ -12,21 +12,24 @@ from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtWidgets import QApplication, QDialog
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarPosition, NavigationItemPosition,
-                                PushButton)
+    from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarIcon, NavigationItemPosition, PushButton,
+                                isDarkTheme)
 
 from .. import __version__, changelog, config as cfg, self_update, setup_live, update_auto, update_tools as tools, \
     update_watch, updater
 from ..debug_log import dlog_error, dlog_info, dlog_warn
 from .changelog_view import ChangelogView
 from .common import ask, in_background, plain, tell
+from .notices import Notices
 from .tool_dialogs import ToolDialog
+from .update_card import RESTART, UPDATE, OldCard
 from .version_back import VersionBack
 
 FIRST_LOOK_MS = 4000
 SWEEP_MS = 10 * 60 * 1000
 AUTO_MS = 1000              # how often it looks for a good moment
 ROUTE = "update"
+NEWS, COUNT, DONE = "news", "count", "done"     # the notices: a version is there, it starts in a moment, it is in
 
 
 class UpdateDialog(ToolDialog):
@@ -105,12 +108,14 @@ class Updates(VersionBack, QObject):
         self.checking = self.busy = False
         self.text = ""                          # what is happening right now
         self.after_exit: Optional[Callable[[], None]] = None    # the very last step of this program
-        self.bar: Optional[InfoBar] = None
+        self.percent: Optional[int] = None      # while loading
+        self.count: Optional[int] = None        # seconds until it starts by itself
+        self.notices = Notices(win, tools.icon_file())
+        self.card: Optional[OldCard] = None     # stands in for the window until the new version is up
         self.watch = update_watch.Watch(cfg.DATA_DIR)   # when to look again
         self.auto = update_auto.Auto(cfg.DATA_DIR)
         self.alone: Optional[bool] = None       # can this copy install by itself? None = not asked yet
         self.quiet = False                      # the change that is running was started by nobody
-        self.count_bar: Optional[InfoBar] = None
         self._auto_timer = QTimer(self)
         self._auto_timer.timeout.connect(self._auto_tick)
         self.setup = setup_live.SetupLive()     # a Setup may ask to swap the files under the running games
@@ -119,6 +124,14 @@ class Updates(VersionBack, QObject):
         self._setup_timer.timeout.connect(self._look_for_setup)
         self.progress.connect(self._show_progress)
         self.changed.connect(self._show_entry)
+
+    @property
+    def bar(self) -> Optional[InfoBar]:
+        return self.notices.bars.get(NEWS)
+
+    @property
+    def count_bar(self) -> Optional[InfoBar]:
+        return self.notices.bars.get(COUNT)
 
     def begin(self) -> None:
         self.sweep()
@@ -140,12 +153,14 @@ class Updates(VersionBack, QObject):
         if self.checking:
             return
         self.checking = True
+        self.changed.emit()
         sign = not manual and self.watch.sign_is_enough(tools.options(self.win.settings))
         in_background(self, lambda: tools.look(self.win.settings, self.seen, sign),
                       lambda seen: self._checked(seen, manual))
 
     def _checked(self, seen: Any, manual: bool) -> None:
         self.checking = False
+        self.changed.emit()
         failed = isinstance(seen, Exception)
         self.watch.looked(tools.options(self.win.settings), failed=failed,
                           building=not failed and seen.building is not None, full=seen is not self.seen)
@@ -192,6 +207,18 @@ class Updates(VersionBack, QObject):
     def open(self) -> None:
         if self.found is not None:
             UpdateDialog(self.win, self.found, self.seen.building, self.seen.releases).exec()
+
+    def go(self, ask_first: bool = False) -> None:
+        """The box in the title bar: change now, or show first what is new."""
+        info = self.found
+        if info is None or self.busy:
+            return
+        if not ask_first and self.count is not None:
+            self._install_quietly()
+        elif not ask_first and (tools.swap_file(info) or tools.setup_file(info)):
+            self.now(info)
+        else:                       # nothing this copy could do by itself: the window has the download page
+            self.open()
 
     def show_log(self) -> None:
         """The change log without an update; versions that are out already are in it."""
@@ -288,24 +315,27 @@ class Updates(VersionBack, QObject):
 
     def _show_count(self, info: Optional[updater.ReleaseInfo]) -> None:
         """The notice before it starts, with a way out."""
+        count = None if info is None else self.auto.left
+        if count == self.count:
+            return
+        first, self.count = self.count is None, count
+        self.changed.emit()             # the box in the title bar counts as well
         if info is None:
-            if self.count_bar is not None:
-                self.count_bar.close()
+            self.notices.close(COUNT)
             return
-        text = self.t("upd_auto_count", version=info.version, seconds=self.auto.left)
-        if self.count_bar is not None:
-            self.count_bar.contentLabel.setText(text)
+        t, whole = self.t, max(1, self.win.settings.update_countdown_seconds)
+        text, left = t("upd_auto_count", version=info.version, seconds=count), t("un_left", seconds=count)
+        fraction = 1 - count / whole
+        if not first:
+            self.notices.count(COUNT, fraction, left, text)
             return
-        bar = InfoBar.info(plain(self.t("update_title")), text, orient=Qt.Orientation.Vertical, duration=-1,
-                           isClosable=False, position=InfoBarPosition.BOTTOM_RIGHT, parent=self.win)
-        now, later = (PushButton(plain(self.t(key)), bar) for key in ("upd_auto_now", "upd_auto_later"))
-        now.clicked.connect(self._install_quietly)
-        later.clicked.connect(self.later)
-        bar.addWidget(now)
-        bar.addWidget(later)
-        bar.closedSignal.connect(lambda: setattr(self, "count_bar", None))
-        self.count_bar = bar
-        self.win.background.notify(plain(self.t("update_title")), text)
+        self.notices.show(COUNT, t("un_count_title", version=info.version), t("uc_text"), (
+            ("now", plain(t("upd_auto_now")), self._count_now), ("later", plain(t("upd_auto_later")), self.later)),
+            status=t("un_count_status"), fraction=fraction, left=left, closable=False, bar_text=text)
+
+    def _count_now(self) -> None:
+        if self.found is not None and self.ready is not None and not self.busy and not self.swapping:
+            self._install_quietly()
 
     def later(self) -> None:
         self.auto.later(tools.options(self.win.settings))
@@ -313,16 +343,18 @@ class Updates(VersionBack, QObject):
 
     def tell_installed(self, old: str) -> None:
         """First thing after an automatic update: what happened while nobody was looking."""
-        text = self.t("upd_auto_done", version=__version__, old=old)
-        bar = InfoBar.success(plain(self.t("update_title")), text, orient=Qt.Orientation.Vertical, duration=20_000,
-                              position=InfoBarPosition.BOTTOM_RIGHT, parent=self.win)
-        btn = PushButton(FIF.HISTORY, plain(self.t("upd_log_btn")), bar)
-        btn.clicked.connect(lambda: (bar.close(), self.show_log()))
-        bar.addWidget(btn)
-        self.win.background.notify(plain(self.t("update_title")), text)
+        self.notices.show(DONE, plain(self.t("update_title")), self.t("upd_auto_done", version=__version__, old=old),
+                          (("log", plain(self.t("un_whats_new")), lambda: self._in_front(self.show_log)),),
+                          icon=InfoBarIcon.SUCCESS, duration=20_000)
+
+    def _in_front(self, step: Callable[[], None]) -> None:
+        """For answers to a notification: the window may be hidden or behind others."""
+        self.win.background.show_window()
+        step()
 
     def _show_progress(self, done: int, total: int) -> None:
         if self.busy and total and self.found is not None:
+            self.percent = done * 100 // total
             text = f"{self.text.split('  ')[0]}  {done * 100 // total} %"
             if text != self.text:
                 self._state(True, text)
@@ -372,10 +404,15 @@ class Updates(VersionBack, QObject):
             QTimer.singleShot(AUTO_MS, lambda: self._swapped(info, exe))    # somebody came back: let them finish
             return
         dlog_info("update", f"v{info.version} is in place, handing over and restarting")
-        self.restart(tools.restart_command(exe))
+        self.restart(tools.restart_command(exe), info.version)
 
-    def restart(self, cmd: list[str]) -> None:
-        """End this program and start ``cmd``, which carries on with the running games."""
+    def restart(self, cmd: list[str], version: str = "", card: bool = True) -> None:
+        """End this program and start ``cmd``, which carries on with the running games.
+
+        ``version``: the one that is started, else it is this one again. ``card``: say so while the window is away.
+        """
+        if card:
+            self.card = OldCard(self.win, version or __version__, UPDATE if version else RESTART, isDarkTheme())
         self.win.live.call(self.win.live.engine.hand_over, self,
                            lambda baton: self._handed_over(baton, lambda: self_update.launch(cmd)))
 
@@ -407,11 +444,16 @@ class Updates(VersionBack, QObject):
 
     def finish(self) -> None:
         """Called by ``main`` when the engine has stopped: start the new version or its Setup."""
+        self.notices.close_all()        # nobody would answer their buttons any more
         step, self.after_exit = self.after_exit, None
         if step is None:
             return
+        card, self.card = self.card, None
         try:
-            step()
+            if card is not None:
+                card.pass_on(step)
+            else:
+                step()
         except OSError as exc:
             from PySide6.QtWidgets import QMessageBox
             dlog_error("update", f"could not start the new version: {exc}")
@@ -421,6 +463,8 @@ class Updates(VersionBack, QObject):
     # -- what the window shows ----------------------------------------------------------------------
     def _state(self, busy: bool, text: str = "") -> None:
         self.busy, self.text = busy, text if busy else ""
+        if not busy or "%" not in text:
+            self.percent = None
         self.changed.emit()
 
     def _log(self, text: str) -> None:
@@ -428,22 +472,16 @@ class Updates(VersionBack, QObject):
         live.post(lambda: live.engine.log(text))
 
     def _announce(self, text: str) -> None:
-        """A notice that stays until it is read; next to the clock if the window is hidden."""
-        if self.bar is not None:
-            self.bar.close()
-        bar = InfoBar.info(plain(self.t("update_title")), text, orient=Qt.Orientation.Vertical, duration=-1,
-                           position=InfoBarPosition.BOTTOM_RIGHT, parent=self.win)
-        btn = PushButton(FIF.UPDATE, plain(self.t("update_now_btn")), bar)
-        btn.clicked.connect(lambda: (bar.close(), self.open()))
-        bar.addWidget(btn)
-        bar.closedSignal.connect(lambda: setattr(self, "bar", None))
-        self.bar = bar
-        self.win.background.notify(plain(self.t("update_title")), text)
+        """A notice that stays until it is read."""
+        look = lambda: self._in_front(self.open)  # noqa: E731
+        self.notices.show(NEWS, plain(self.t("update_title")), text, (("open", plain(self.t("un_look")), look),), click=look)
 
     def _show_entry(self) -> None:
-        """An entry in the navigation as long as a new version waits."""
+        """An entry in the navigation as long as a new version waits; not needed with the box in the title bar."""
         nav = self.win.navigationInterface
-        if self.found is None:
+        if ROUTE in nav.panel.items:
+            nav.widget(ROUTE).setVisible(not self.win.settings.qt_title_update)
+        if self.found is None or self.win.settings.qt_title_update:
             return
         text = self.text or plain(self.t("update_btn_ready", version=self.found.version))
         if ROUTE not in nav.panel.items:

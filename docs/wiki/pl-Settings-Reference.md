@@ -20,6 +20,10 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Dobry moment: `unused` = Gdy przez chwilę nie używam tego programu (zalecane), `away` = Gdy nikogo nie ma przy komputerze (bez myszy i klawiatury), `no_games` = Gdy nie działa tu żadna gra, `start` = Tylko tuż po uruchomieniu programu, `now` = Od razu po pobraniu / Czekaj tyle bez używania (minuty) (1.7.7) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Instaluj tylko o określonych godzinach / Od (godzina, 0–23) / Do (godzina, 0–23) (1.7.7) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Uprzedź tyle wcześniej (sekundy, 0 = wcale) / „Później” oznacza: ponownie po (godziny) / Powiadom potem, co zainstalowano (1.7.7) |
+| `qt_update_note` | `system` | Pokazuj powiadomienia o aktualizacjach: `system` = Jako powiadomienie Windows, `window` = W oknie programu, `both` = Oba. Jeśli Windows zatrzyma powiadomienie (wyłączone, sesja skupienia), pojawi się ono w oknie. (2.3.5) |
+| `qt_title_update` / `qt_title_log` | true / true | Przycisk aktualizacji na pasku tytułu / Przycisk listy zmian na pasku tytułu (2.3.5) |
+| `qt_title_click` | `now` | Kliknięcie „Aktualizuj do v…”: `now` = Aktualizuje od razu, `window` = Najpierw pokazuje, co nowego (2.3.5) |
+| `qt_update_card` | true | Mała karta, gdy okno znika na czas aktualizacji. Informuje, że trwa aktualizacja. Nie pojawia się, gdy okno było ukryte lub zminimalizowane. (2.3.5) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Instaluj tylko wersje wydane co najmniej tyle temu (godziny) / Co najmniej tyle czasu między dwiema automatycznymi aktualizacjami (godziny) (1.7.7) |
 | `update_unfinished` | `previous` | Gdy najnowsza wersja jest jeszcze budowana: `previous` = Weź najnowszą gotową wersję (zalecane), `wait` = Czekaj na najnowszą wersję, `early` = Weź, gdy tylko będzie plik dla tego komputera (1.7.1) |
 | `update_pending_minutes` | 15 | Gdy wersja jest budowana, sprawdzaj co (minuty) (1.7.1) |

@@ -413,6 +413,7 @@ steam-idle serve playtime
 | 2.3.2 | Um só programa para o PC: o programa Flutter não vem mais incluído, os apps de celular ficam | ✅ |
 | 2.3.3 | Histórico de pings: cada medição fica guardada no PC, nas duas direções, e aparece no app do celular | ✅ |
 | 2.3.4 | Novas imagens no README: Um só programa para o PC | ✅ |
+| 2.3.5 | Atualizações bem visíveis: botões na barra de título, notificação do Windows com contagem regressiva e um cartão enquanto a janela some | ✅ |
 
 ## Comunidade
 

@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.3.5] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
 ## [2.3.3] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).
