@@ -49,6 +49,7 @@ Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Itali
 | Login-Fenster schließt sofort | Edge/Chrome-Update; nochmal versuchen oder anderen Browser. |
 | Fenster friert bei *Update suchen* ein (Python, 1.2.5–1.4.3) | Behoben in 1.4.4. 1.4.4 einmal mit dem Windows-Setup von der Release-Seite installieren (nicht über das Update-Fenster). |
 | Steam-Profil-Prüfung fängt immer wieder bei meiner Bibliothek an | Behoben in 1.4.6: Antworten bleiben mindestens 7 Tage frisch. *Themes & Einstellungen → Cache & Steam-Katalog* ③ zeigt beide Etappen. |
+| Zu hohe Achievement-Zahl während eines Laufs (Python, bis 2.1.7) | Behoben in 2.1.8. Die falsche Zahl wurde nur angezeigt, es wurde nichts zusätzlich freigeschaltet. |
 | Cache „App-Details“ hat nur ein paar Dutzend Einträge | Normal: Er füllt sich nur bei Bedarf beim Einlösen von Free Packages, für Apps, die der Steam-Katalog nicht beantworten kann. |
 | Handy verbindet nicht | Gleiches WLAN? Firewall erlaubt? Fernbedienung an? Richtige Adresse (nicht 127.0.0.1)? Unterwegs: *Handy-Fernbedienung unterwegs (ohne VPN)* / Tailscale. |
 | Browser warnt wegen Zertifikat | Normal (selbst erstelltes Zertifikat). Einmal fortfahren. |

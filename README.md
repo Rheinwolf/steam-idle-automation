@@ -346,6 +346,7 @@ steam-idle serve playtime
 | 2.1.5 | Connect an old data folder after a new Windows: recognised and merged, nothing overwritten | ✅ |
 | 2.1.6 | Phone remote on the road without a VPN: through a mailbox in your own free Cloudflare account; Tailscale stays as an option with step-by-step help | ✅ |
 | 2.1.7 | Idle games make room by themselves when you start a game, so it stays at 32; no 33 games after an update | ✅ |
+| 2.1.8 | Achievements are counted once during a run; playtime and status line follow the open view; the classic window redraws without lag | ✅ |
 
 ## For developers
 

@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.1.8] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
 ## [2.1.7] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

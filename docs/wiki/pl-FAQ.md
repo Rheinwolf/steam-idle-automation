@@ -49,6 +49,7 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 | Okno logowania od razu się zamyka | Aktualizacja Edge/Chrome; spróbuj ponownie lub użyj innej przeglądarki. |
 | Okno zawiesza się przy *Sprawdź aktualizacje* (Python, 1.2.5–1.4.3) | Naprawione w 1.4.4. Zainstaluj 1.4.4 raz za pomocą instalatora Windows ze strony wydań (nie przez okno aktualizacji). |
 | Sprawdzanie profilu Steam wciąż zaczyna od mojej biblioteki | Naprawione w 1.4.6: odpowiedzi są aktualne co najmniej 7 dni. *Motywy i ustawienia → Pamięć podręczna i katalog Steam* ③ pokazuje oba etapy. |
+| Za wysoka liczba osiągnięć podczas przebiegu (Python, do 2.1.7) | Naprawiono w 2.1.8. Błędna była tylko wyświetlana liczba, nic dodatkowego nie odblokowano. |
 | Pamięć „Szczegóły aplikacji” ma tylko kilkadziesiąt wpisów | Normalne: zapełnia się tylko w razie potrzeby przy odbieraniu darmowych pakietów, dla aplikacji, na które katalog Steam nie zna odpowiedzi. |
 | Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: *Pilot w telefonie poza domem (bez VPN)* / Tailscale. |
 | Przeglądarka ostrzega o certyfikacie | Normalne (certyfikat własny). Kontynuuj raz. |

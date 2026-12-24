@@ -49,6 +49,7 @@ Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Por
 | Loginvenster sluit meteen | Edge/Chrome-update; opnieuw proberen of andere browser. |
 | Venster bevriest bij *Naar updates zoeken* (Python, 1.2.5–1.4.3) | Opgelost in 1.4.4. Installeer 1.4.4 één keer met de Windows-Setup van de releasepagina (niet via het updatevenster). |
 | Steam-profielcontrole begint steeds opnieuw bij mijn bibliotheek | Opgelost in 1.4.6: antwoorden blijven minstens 7 dagen vers. *Thema's & instellingen → Cache & Steam-catalogus* ③ toont beide etappes. |
+| Te hoog aantal prestaties tijdens een run (Python, t/m 2.1.7) | Opgelost in 2.1.8. Alleen de weergave was fout, er is niets extra ontgrendeld. |
 | Cache 'App-details' heeft maar een paar dozijn items | Normaal: hij vult zich alleen wanneer nodig bij het claimen van gratis pakketten, voor apps waarop de Steam-catalogus geen antwoord heeft. |
 | Telefoon maakt geen verbinding | Zelfde wifi? Firewall toegestaan? Bediening aan? Juist adres (niet 127.0.0.1)? Onderweg: *Afstandsbediening onderweg (zonder VPN)* / Tailscale. |
 | Browser waarschuwt over certificaat | Normaal (zelfgemaakt certificaat). Eén keer doorgaan. |
