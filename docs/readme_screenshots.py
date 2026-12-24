@@ -195,8 +195,8 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
 
 
 def main() -> int:
-    wanted = [a for a in sys.argv[1:] if a in LANGS] or LANGS
-    scenes = tuple(a for a in sys.argv[1:] if a in SCENES) or SCENES
+    wanted = [name for name in LANGS if name in sys.argv[1:]] or LANGS          # file names come from the lists
+    scenes = tuple(name for name in SCENES if name in sys.argv[1:]) or SCENES
     if os.environ.get("SIA_README_SHOT"):
         shoot(wanted[0], scenes)
     env = {**os.environ, "SIA_README_SHOT": "1", "QT_SCALE_FACTOR": SCALE, "STEAM_IDLE_NO_STREAM": "1"}
