@@ -473,7 +473,7 @@ class MarketCatalog:
     def _rate_old(self, opts: dict[str, Any]) -> bool:
         currency, rates = self._currency(), self._head.get("rates") or {}
         old = rates.get(str(currency))
-        return bool(opts["mkt_convert"] and currency not in (0, USD) and self._head.get("things")) \
+        return bool(opts["mkt_convert"] and currency not in (0, USD)) \
             and not (isinstance(old, list) and self._clock() - old[1] < RATE_DAYS * DAY)
 
     def _look_up_rate(self, gen: int) -> None:
