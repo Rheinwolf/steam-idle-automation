@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from . import other_device, safe_store
-from .debug_log import dlog_warn
+from .debug_log import dlog_info, dlog_warn
 
 STATE_FILE = "event_helper.json"
 API = "https://api.steampowered.com/"
@@ -57,6 +57,7 @@ SWITCHES = {"event_queue": True, "event_queue_always": False, "event_sticker": T
 TIMEOUT = 20.0
 DAY = 86400
 CALENDAR_DAYS = 3               # how long a read calendar counts as fresh
+CREDIT_SECONDS = 5.0            # Steam may need a moment to add the item to the account
 BUSY_SECONDS = 900              # an unfinished run of the other app blocks at most this long
 MAX_BYTES = 5_000_000
 MAX_QUEUE = 100
@@ -323,6 +324,7 @@ class Client:
         self.country = ""
         self._token = ""
         self._fresh = False
+        self.last_answer = ""
 
     @property
     def signed_in(self) -> bool:
@@ -405,6 +407,7 @@ class Client:
     def earned(self) -> int:
         response, _result = self._call("ISaleItemRewardsService/GetClaimedSaleRewards",
                                        {"sale_def_type": SALE_DEF_TYPE, "language": self.language}, allow=(42,))
+        self.last_answer = shape(response)
         return max(_int(response.get("num_items_earned")), _int(response.get("num_items_granted")))
 
     def sticker(self) -> tuple[bool, int]:
@@ -434,6 +437,16 @@ class Client:
 
     def seen(self, kind: str, appid: int) -> None:
         self._call("IStoreService/SkipDiscoveryQueueItem", {"queue_type": QUEUE_TYPES[kind], "appid": appid}, post=True)
+
+
+def shape(response: dict[str, Any]) -> str:
+    """Names, counts and lengths of an answer, for the log; no contents that belong to somebody."""
+    def said(value: Any) -> str:
+        if isinstance(value, (list, dict)):
+            return f"[{len(value)}]"
+        return str(value) if isinstance(value, (bool, int)) and abs(value) < 1000 else type(value).__name__
+
+    return ", ".join(f"{key}={said(value)}" for key, value in sorted(response.items())) or "empty"
 
 
 # -- shared memory ----------------------------------------------------------------------
@@ -673,6 +686,10 @@ class Helper:
             self._note(store, account, day=steam_day(now), queues=view.queues_today + 1, capped=view.capped)
             if view.reward is not None:
                 before, earned = view.earned or 0, client.earned()
+                if wanted and earned <= before and not self.stop.wait(CREDIT_SECONDS):
+                    earned = client.earned()
+                    if earned <= before:
+                        dlog_info("events", f"queue finished, but no item was added; Steam's answer: {client.last_answer}")
                 self._note(store, account, earned=earned, reward=view.reward)
                 rep = replace(rep, gained=rep.gained + max(0, earned - before))
                 if wanted and earned <= before:     # Steam counts no more today: do not go on for nothing

@@ -10,6 +10,7 @@ import unittest
 import urllib.error
 import urllib.parse
 from pathlib import Path
+from unittest import mock
 
 from steam_idle import event_helper as eh
 from steam_idle.config import Settings
@@ -169,6 +170,9 @@ class RoundTest(unittest.TestCase):
         self.dir = Path(tmp.name)
         self.now = NOW
         self.steam = FakeSteam()
+        patch = mock.patch.object(eh, "CREDIT_SECONDS", 0.0)
+        patch.start()
+        self.addCleanup(patch.stop)
         self.helper = eh.Helper(lambda: self.dir, opener=self.steam, community=self.steam.open_community,
                                 clock=lambda: self.now)
         self.helper.stop = Now()
@@ -184,6 +188,25 @@ class RoundTest(unittest.TestCase):
         before = self.steam.count("GetDiscoveryQueue")
         self.assertEqual(self.go().report, eh.Report())
         self.assertEqual(self.steam.count("GetDiscoveryQueue"), before)
+
+    def test_waits_a_moment_before_it_gives_up_for_the_day(self):
+        """v4.7.6: the item can reach the account a little after the last game of the queue."""
+        real, asked = eh.Client.earned, []
+
+        def late(client):
+            asked.append(real(client))
+            return 0 if len(asked) == 2 else asked[-1]          # 1 = the look before, 2 = right after the queue
+        with mock.patch.object(eh.Client, "earned", late):
+            out = self.go()
+        self.assertEqual((out.report.capped, out.overview.earned), (False, 3))
+
+    def test_says_what_steam_answered_when_nothing_was_added(self):
+        self.steam.per_day = 0
+        with mock.patch.object(eh, "dlog_info") as said:
+            self.assertTrue(self.go().report.capped)
+        self.assertIn("no item was added; Steam's answer: empty", said.call_args.args[1])
+        self.assertEqual(eh.shape({"b": [1, 2], "a": 3, "id": 76561197960265729, "who": "me", "ok": True}),
+                         "a=3, b=[2], id=int, ok=True, who=str")
 
     def test_stops_when_steam_counts_one_a_day(self):
         self.steam.per_day = 1

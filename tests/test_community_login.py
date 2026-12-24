@@ -62,6 +62,18 @@ class CommunityLoginTest(unittest.TestCase):
         cl.forget()
         self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), COMMUNITY)
 
+    def test_a_refused_cookie_does_not_open_the_browser_over_and_over(self):
+        """v4.7.6: every refused page used to start 20 seconds of waiting for a profile that is signed out."""
+        cl.secure_for(STORE, self.fetch(""))
+        cl.drop()
+        self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), STORE)
+        self.assertEqual(self.asked, 1)
+        cl.remember(COMMUNITY)                              # signed in again: counts at once
+        self.assertEqual(cl.secure_for(STORE, self.fetch("")), COMMUNITY)
+        cl.drop()
+        self.assertEqual(cl.secure_for(STORE, self.fetch(COMMUNITY)), COMMUNITY)
+        self.assertEqual(self.asked, 2)
+
     def test_no_second_browser_while_somebody_signs_in(self):
         steam_login.window_open.set()
         self.addCleanup(steam_login.window_open.clear)

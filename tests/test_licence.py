@@ -256,6 +256,22 @@ class WorkerTests(unittest.TestCase):
         # it can come back into the same run once it is allowed
         self.assertNotIn(220, runner._seen_appids)
 
+    def test_run_hands_over_what_steam_turned_away(self) -> None:
+        """v4.7.6: the worker's second opinion says "not online"; the program asks again itself (headless.py)."""
+        self.state.write_text("offline")
+        lines: list[str] = []
+        with mock.patch.dict(os.environ, {"FAKE_NO_LICENCE": ",220,"}):
+            runner = sch.Scheduler([game(220), game(400)], Settings(steam_path=str(self.steam), max_parallel=1), set(),
+                                   lines.append, lambda *_a: None, dll=str(self.lib), remember=False)
+            runner.seconds_for = lambda _game: 0.2
+            runner.start()
+            end = time.monotonic() + 60
+            while runner.is_alive() and time.monotonic() < end:
+                time.sleep(0.05)
+            runner.stop()
+        self.assertEqual(sorted(runner.turned_away), [220], lines)
+        self.assertEqual(lic.held(220), "")
+
     def test_second_opinion_needs_steam(self) -> None:
         with mock.patch.object(steam_state, "find_steamclient", return_value=None):
             self.assertFalse(steam_state.answers("/nowhere"))

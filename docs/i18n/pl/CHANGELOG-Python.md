@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.7.6] – 2026-12-24
+
+### Naprawiono – Znalezione w dzienniku codziennego użycia
+- **Plik w użyciu nie jest już uznawany za uszkodzony:** gdy program antywirusowy lub synchronizujący na chwilę blokował plik ustawień, program brał starszą kopię zapasową. Teraz chwilę czeka i czyta plik jeszcze raz.
+- **Gry odrzucane przez Steam:** bez licencji na Twoim koncie kończyły się błędem przy każdym uruchomieniu. Jeśli Steam odrzuci grę dwa razy, choć jest online, zostaje ona teraz na pewien czas pominięta i sprawdzona ponownie później.
+- **Ekwipunek i rynek:** jeśli Społeczność Steam nie rozpoznaje Twojego logowania, strona ekwipunku pokazuje teraz przycisk, który do niego prowadzi. Program nie czeka też już w kółko do 20 sekund.
+- **Pomocnik wydarzeń:** po ostatniej grze z listy daje Steam chwilę na dodanie przedmiotu z wyprzedaży, zanim zakończy na dany dzień.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Zmieniono – Tylko jedno okno

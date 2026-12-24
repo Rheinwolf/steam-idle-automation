@@ -12,7 +12,8 @@ writes safe:
   only if it is itself valid, so a damaged file never overwrites the last good backup. There is
   exactly one ``.bak`` per file: nothing grows without limit.
 * **Recovery on load** – an empty or damaged file is kept as ``<name>.corrupt`` (for inspection)
-  and the ``.bak`` copy is used instead.
+  and the ``.bak`` copy is used instead. A file that is only in use (virus scanner, cloud sync) is
+  not damaged: it is read again after a moment, and never overwritten while it cannot be read.
 * **Cross-process lock** – ``<name>.lock`` is created exclusively (works the same in Python and
   Dart, on Windows, Linux and macOS). A lock older than :data:`LOCK_STALE_SECONDS` is treated as
   left over from a crash and taken over.
@@ -44,11 +45,13 @@ TMP_SUFFIX = ".tmp"
 LOCK_STALE_SECONDS = 30.0
 LOCK_WAIT_SECONDS = 5.0
 REPLACE_RETRIES = 8
+READ_RETRIES = 6                # about 1.5 s; a virus scanner lets go of a file much sooner
 
 STATUS_OK = "ok"
 STATUS_MISSING = "missing"
 STATUS_RECOVERED = "recovered"
 STATUS_CORRUPT = "corrupt"
+STATUS_LOCKED = "locked"        # there, but another program did not let us read it
 
 _baselines: dict[str, Any] = {}
 _baseline_lock = threading.Lock()
@@ -150,7 +153,7 @@ def forget(path: Path) -> None:
 
 
 def last_status(path: Path) -> str:
-    """Result of the last :func:`read_json` for ``path`` (``ok``/``missing``/``recovered``/``corrupt``)."""
+    """Result of the last :func:`read_json` for ``path`` (``ok``/``missing``/``recovered``/``corrupt``/``locked``)."""
     return _last_status.get(_key(path), STATUS_MISSING)
 
 
@@ -238,6 +241,20 @@ def _replace_with_retry(src: Path, dst: Path) -> None:
             delay = min(delay * 2, 1.0)
 
 
+def _read_text(path: Path, retries: int = READ_RETRIES) -> str:
+    """The text of a file; waits a moment while another program holds it open (``PermissionError``)."""
+    delay = 0.05
+    for attempt in range(retries):
+        try:
+            return path.read_text(encoding="utf-8")
+        except PermissionError:
+            if attempt == retries - 1:
+                raise
+            time.sleep(delay)
+            delay = min(delay * 2, 1.0)
+    raise AssertionError("unreachable")
+
+
 def _fsync_dir(folder: Path) -> None:
     if os.name != "posix":
         return
@@ -255,7 +272,7 @@ def _fsync_dir(folder: Path) -> None:
 
 def _is_valid(path: Path, validate: Optional[Callable[[str], Any]]) -> bool:
     try:
-        text = path.read_text(encoding="utf-8")
+        text = _read_text(path)
     except (OSError, UnicodeDecodeError):
         return False
     if not text.strip():
@@ -333,17 +350,47 @@ def _keep_corrupt_copy(path: Path) -> None:
         _log("warn", f"Could not keep a copy of damaged {path.name}: {exc.__class__.__name__}")
 
 
+def _read_backup_of_locked(path: Path, key: str, exc: OSError, parse: Optional[Callable[[Path], Any]],
+                           default: Any) -> Any:
+    first = _last_status.get(key) != STATUS_LOCKED
+    _last_status[key] = STATUS_LOCKED
+    if parse is not None:
+        bak = path.with_name(path.name + BACKUP_SUFFIX)
+        try:
+            value = parse(bak)
+            if first:
+                _log("warn", f"{path.name} is in use ({exc.__class__.__name__}); read {bak.name} for now, "
+                             "the file itself is untouched")
+            return value
+        except (OSError, ValueError, UnicodeDecodeError):
+            pass
+    if first:
+        _log("warn", f"{path.name} is in use ({exc.__class__.__name__}) and could not be read")
+    return default
+
+
+def _refuse_locked(path: Path) -> None:
+    """Merging with an old backup would bring back what was changed since: rather save nothing now."""
+    if last_status(path) == STATUS_LOCKED:
+        _log("error", f"Saving {path.name} failed (the file is in use); previous file kept")
+        raise StoreError(f"Could not save {path.name}: it is in use by another program")
+
+
 def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None, recover: bool = True) -> Any:
     """Load JSON; on an empty/damaged file fall back to ``<name>.bak`` (status ``recovered``).
 
     Never raises for missing or damaged files – returns ``default`` then (status ``missing`` or
-    ``corrupt``). :func:`last_status` tells callers what happened.
+    ``corrupt``). A file that stays unreadable because it is in use counts as ``locked``: the backup
+    answers, but nothing is called damaged. :func:`last_status` tells callers what happened.
     """
     path = Path(path)
     key = _key(path)
 
+    # Still held since the last try: do not wait the full time again on every single read.
+    retries = 1 if _last_status.get(key) == STATUS_LOCKED else READ_RETRIES
+
     def parse(p: Path) -> Any:
-        value = json.loads(p.read_text(encoding="utf-8"))
+        value = json.loads(_read_text(p, retries))
         if expect is not None and not isinstance(value, expect):
             raise ValueError(f"expected {expect.__name__}")
         return value
@@ -364,7 +411,11 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
         value = parse(path)
         _last_status[key] = STATUS_OK
         return value
-    except (OSError, ValueError, UnicodeDecodeError) as exc:
+    except FileNotFoundError:           # taken away between the look and the reading
+        return read_json(path, default, expect=expect, recover=recover)
+    except OSError as exc:
+        return _read_backup_of_locked(path, key, exc, parse if recover else None, default)
+    except (ValueError, UnicodeDecodeError) as exc:
         reason = f"{exc.__class__.__name__}"
     _keep_corrupt_copy(path)
     if recover:
@@ -391,6 +442,7 @@ def save_json_merged(path: Path, ours: dict, *, transform: Optional[Callable[[di
     path = Path(path)
     with FileLock(path):
         disk = read_json(path, default={}, expect=dict)
+        _refuse_locked(path)
         if last_status(path) == STATUS_CORRUPT:
             disk = {}
         base = baseline(path)
@@ -410,6 +462,7 @@ def save_id_set_merged(path: Path, ours: Iterable[int], *, indent: Optional[int]
     ours_list = sorted({int(x) for x in ours})
     with FileLock(path):
         disk = read_json(path, default=[], expect=list)
+        _refuse_locked(path)
         try:
             disk_ids = [int(x) for x in disk]
         except (TypeError, ValueError):

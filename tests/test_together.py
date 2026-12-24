@@ -1,13 +1,15 @@
 """v4.1.3: functions that were built apart and met only in the finished program."""
 from __future__ import annotations
 
+import tempfile
 import threading
 import time
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import headless, steam_state
+from steam_idle import headless, licence, steam_state
 from steam_idle.config import Settings
 from steam_idle.library import Game
 
@@ -84,6 +86,8 @@ class FailedGamesTests(unittest.TestCase):
         run = mock.Mock()
         run.snapshot.return_value = SimpleNamespace(history=[("One", "error", ""), ("Two", "done", "")])
         self.run_ = self.engine.runners["playtime"] = run
+        run.turned_away = {}
+        self.engine._turned_away = set()
         self.engine.games = [Game(1, "One"), Game(2, "Two")]
         self.engine._seen_history, self.engine._failed_games, self.engine._error_probe = {}, {}, False
         self.engine._steam_down, self.engine._apply_pauses = False, lambda: None
@@ -116,6 +120,36 @@ class FailedGamesTests(unittest.TestCase):
             self.ask()
             self.run_.enqueue_games.assert_not_called()
             self.assertFalse(self.engine._steam_down)
+
+    def refuse(self, answer=steam_state.OK) -> None:
+        self.answer, self.engine._seen_history = answer, {}
+        self.run_.turned_away = {1: self.engine.games[0]}
+        self.run_.enqueue_games.reset_mock()
+        self.go.clear()
+        self.ask()
+
+    def test_refused_twice_while_steam_is_online_is_left_out(self) -> None:
+        """v4.7.6, seen on a real PC: such games stayed errors, the worker's own question did not notice it."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        licence.reset()
+        self.addCleanup(licence.reset)
+        licence.set_library(Path(tmp.name), "76561190000000001", [], {})
+        self.refuse()
+        self.assertEqual([g.appid for g in self.run_.enqueue_games.call_args.args[0]], [1])
+        self.assertNotIn("front", self.run_.enqueue_games.call_args.kwargs)     # the others go first
+        self.assertEqual(licence.held(1), "")
+        self.refuse()
+        self.run_.enqueue_games.assert_not_called()
+        self.assertEqual(licence.held(1), licence.NO_LICENCE)
+
+    def test_no_connection_or_no_answer_accuses_no_game(self) -> None:
+        licence.reset()
+        self.addCleanup(licence.reset)
+        for answer in (steam_state.OFFLINE, RuntimeError("no answer"), steam_state.NOT_RUNNING):
+            self.engine._steam_down = False
+            self.refuse(answer)
+            self.assertEqual((self.engine._turned_away, licence.held(1)), (set(), ""))
 
 
 if __name__ == "__main__":
