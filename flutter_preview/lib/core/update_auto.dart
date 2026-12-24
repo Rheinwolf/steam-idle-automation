@@ -39,6 +39,7 @@ bool updateFits(String key, Map<String, Object> o, {bool looking = true}) {
           _ => true,
         };
   }
+  if (key == 'update_back_keep') return o['update_back_backup'] == true;
   if (!_onlyAuto.contains(key)) return true;
   return o['update_mode'] == kUpdateAuto &&
       switch (key) {

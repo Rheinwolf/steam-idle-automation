@@ -711,6 +711,9 @@ GROUPS: tuple[Group, ...] = (
             choice("update_log_language", _LOG_LANGUAGES),
             switch("update_log_others"),
             switch("update_log_tests"),
+            choice("update_back_updates", _pairs("update_back_updates_", updater.CHOICES["update_back_updates"])),
+            switch("update_back_backup"),
+            number("update_back_keep", *updater.LIMITS["update_back_keep"], needs=on("update_back_backup")),
         ), advanced=True),
     )),
     Group("schedule", "schedule_group", "CALENDAR", (

@@ -336,6 +336,7 @@ steam-idle serve playtime
 | 2.1.7 | Gry w idle same zwalniają miejsce, gdy uruchomisz grę, i zostają 32; bez 33 gier po aktualizacji | ✅ |
 | 2.1.8 | Osiągnięcia są liczone podczas przebiegu tylko raz; czas gry i wiersz stanu pasują do otwartego widoku; klasyczne okno rysuje się bez zacięć | ✅ |
 | 2.1.9 | Katalog pakietów: każdy pakiet ze Steam w bazie pamięci podręcznej, odświeżany dzięki liście zmian Steam | ✅ |
+| 2.2.0 | Dziennik zmian: nieukończone wersje są oznaczone, a do każdej starszej można wrócić | ✅ |
 
 ## Społeczność
 

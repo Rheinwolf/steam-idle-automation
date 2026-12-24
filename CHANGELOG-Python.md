@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.2.0] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
 ## [2.1.9] – 2026-12-24
 
 ### Fixed

@@ -37,6 +37,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
 | `steam_idle.log` (+ delen) | logbestand |
 | `accounts/` (1.5.9) | lijsten en instellingen van de accounts die niet in gebruik zijn, één map per account, geheimen versleuteld; in `steam_backup/` staan de back-ups van de Steam-instellingen. Het verhuispakket bevat alleen de inloggegevens van het account in gebruik |
+| `version_backups/`, `version_back_*.json` (2.2.0) | Terug naar een oudere versie: Instellingen en lijsten kopiëren vóór een downgrade |
 | `screenshots/` (1.6.3) | back-ups van verwijderde screenshots (`shots_backup_dir` wijzigt de map). Namen van Workshop-items worden zonder je account bij Steam opgevraagd en in de cache bewaard |
 | `control_….json` (1.5.5) | hoe de opdrachtregel het draaiende programma vindt (poort en eenmalige sleutel, alleen voor jou leesbaar, wordt bij afsluiten verwijderd) |
 | `savegames/`, `collections_backup/` | back-ups |

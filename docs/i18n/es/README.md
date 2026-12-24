@@ -336,6 +336,7 @@ steam-idle serve playtime
 | 2.1.7 | Los juegos en idle dejan sitio por sí solos cuando inicias un juego y siguen siendo 32; sin 33 juegos tras una actualización | ✅ |
 | 2.1.8 | Los logros se cuentan una sola vez durante una sesión; tiempo de juego y línea de estado siguen la vista abierta; la ventana clásica se redibuja sin tirones | ✅ |
 | 2.1.9 | Catálogo de paquetes: cada paquete de Steam en la base de datos de la caché, al día gracias a la lista de cambios de Steam | ✅ |
+| 2.2.0 | Registro de cambios: las versiones sin terminar están marcadas y se puede recuperar cualquier versión anterior | ✅ |
 
 ## Comunidad
 

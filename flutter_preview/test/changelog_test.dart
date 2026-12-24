@@ -176,7 +176,7 @@ void main() {
     ]);
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(
-            body: ChangeLogView(palette: p, installed: '1.6.7', upto: '1.6.9', load: () async => log))));
+            body: ChangeLogView(palette: p, installed: '1.6.7', upto: '1.6.9', load: (_, _) async => log))));
     await tester.pumpAndSettle();
     expect(find.text('Text of 1.6.9', findRichText: true), findsOneWidget);
     expect(find.text('Text of 1.6.8', findRichText: true), findsOneWidget);

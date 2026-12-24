@@ -336,6 +336,7 @@ steam-idle serve playtime
 | 2.1.7 | Les jeux en idle laissent leur place d'eux-mêmes quand tu lances un jeu, on reste à 32 ; plus de 33 jeux après une mise à jour | ✅ |
 | 2.1.8 | Les succès sont comptés une seule fois pendant une session ; temps de jeu et ligne d’état suivent la vue ouverte ; la fenêtre classique se redessine sans saccades | ✅ |
 | 2.1.9 | Catalogue des packs : chaque pack de Steam dans la base de cache, tenu à jour par la liste des changements de Steam | ✅ |
+| 2.2.0 | Journal des modifications : les versions inachevées sont signalées, et chaque ancienne version peut être reprise | ✅ |
 
 ## Communauté
 

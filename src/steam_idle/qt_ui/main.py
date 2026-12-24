@@ -24,7 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, update_tools
+    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, \
+        update_tools, version_back
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
@@ -34,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     if SMOKE_TEST in sys.argv:
         _report_crashes()
     update_tools.wait_for_old_version(sys.argv[1:])
+    version_back.come_back()
     if folder_move.pending():
         from .part_folders import finish_move
         set_window_zoom(load_settings().qt_ui_zoom)      # Qt reads it only once
