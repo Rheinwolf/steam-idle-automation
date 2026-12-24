@@ -1,19 +1,15 @@
 # Référence des réglages
 
-Tous les réglages sont stockés dans `config.json` dans le dossier de données et partagés par les deux programmes. Le nom en `code` est la clé dans le fichier.
+Tous les réglages sont stockés dans `config.json` dans le dossier de données. Le nom en `code` est la clé dans le fichier.
 
-Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois colonnes : Python/Tkinter à partir d'environ 2100 px de largeur de fenêtre (deux à partir de 1300 px), Flutter/Dart à partir d'environ 1900 px de largeur de page (deux à partir de 1150 px). Les fenêtres plus étroites gardent une colonne.
+Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois colonnes : Python à partir d'environ 2100 px de largeur de fenêtre (deux à partir de 1300 px). Les fenêtres plus étroites gardent une colonne.
 
 ## Général
 | Clé | Défaut | Signification |
 |---|---|---|
 | `api_key` | vide | clé Steam Web API (facultative, 32 caractères) |
 | `steam_id` | auto | votre SteamID64 à 17 chiffres |
-| `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`  ; Flutter connaît aussi les 17 depuis la 3.8.6 et change aussitôt ; s'applique après un redémarrage (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6) : les textes pas encore traduits s'affichent en `en` (recommandé) ou `de` (texte original allemand) |
-| `text_direction` | `auto` | Flutter (3.8.6) : `auto` = arabe de droite à gauche (recommandé), `ltr` = toujours de gauche à droite, `rtl` = toujours de droite à gauche |
-| `number_format` | `auto` | Flutter (3.8.6) : `auto` = comme la langue (recommandé), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6) : données du Store Steam (genres, noms) dans la langue de l'app (`auto`, recommandé) ou toujours `english` ; le hindi reçoit toujours l'anglais |
+| `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; s'applique après un redémarrage (3.8.3) |
 | `steam_path` | auto | dossier Steam |
 | `steam_library` | `steamclient` | `steamclient` = le `steamclient64.dll` de Steam (recommandé) ; `game` = débogage : le `steam_api64.dll` d'un jeu, sinon celui de Steam. L'ancien `auto` devient `steamclient` |
 | `check_updates` | activé | `update_mode` = `off`: Chercher quand même de nouvelles versions et seulement me prévenir |

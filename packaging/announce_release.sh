@@ -28,5 +28,5 @@ notes="$(mktemp)"
 python3 packaging/release_notes.py --building "$version" "$repo" > "$notes"
 cat "$notes"
 # The programs only ask for the latest finished release (v4.1.4), so nobody is offered an update without a file.
-gh release create "$tag" --prerelease --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" \
+gh release create "$tag" --prerelease --title "Steam Idle Automation $tag" \
   --notes-file "$notes" --target "$sha"

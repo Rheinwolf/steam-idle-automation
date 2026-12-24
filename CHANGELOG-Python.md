@@ -4,6 +4,10 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.7.1] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Changed – One window only

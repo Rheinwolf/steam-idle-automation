@@ -5,7 +5,7 @@
 > ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
 
 ## Unterstützte Versionen
-Nur das **neueste Release** bekommt Sicherheitsupdates. Bitte aktualisiere vor einer Meldung – beide Desktop-Programme und die Handy-App suchen selbst nach Updates.
+Nur das **neueste Release** bekommt Sicherheitsupdates. Bitte aktualisiere vor einer Meldung – das PC-Programm und die Handy-App suchen selbst nach Updates.
 
 | Version | Unterstützt |
 |---|---|

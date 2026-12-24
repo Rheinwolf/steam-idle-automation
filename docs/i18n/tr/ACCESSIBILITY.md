@@ -7,7 +7,7 @@
 Herkesin Steam Idle Automation'ı kullanabilmesini istiyoruz.
 
 ## Ne yapıyoruz
-- **Renkler:** güçlü metin kontrastlı koyu tasarımlar; Flutter programı üç tema sunar (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Renkler:** güçlü metin kontrastlı koyu tasarımlar.
 - **Klavye:** ana işlevlere klavyeyle ulaşılabilir (Tab, Enter, Boşluk, tablolarda ok tuşları).
 - **Anlaşılır metinler:** kısa, sade dil ve fareyle üzerine gelince açıklamalar.
 - **Diller:** programlarda İngilizce ve Almanca; belgeler 17 dilde.
@@ -20,7 +20,7 @@ Herkesin Steam Idle Automation'ı kullanabilmesini istiyoruz.
 
 ## Bilinen sınırlamalar
 - Python programında birkaç açık ve koyu tasarım ile ayarlanabilir metin boyutu vardır. Ekran okuyucularla (NVDA, JAWS, Ekran Okuyucusu, VoiceOver) ne kadar iyi çalıştığı henüz sistemli olarak test edilmedi.
-- Büyük tablolar ekran okuyucuyla zordur; Flutter programı burada daha iyidir.
+- Büyük tablolar ekran okuyucuyla zordur.
 - Bazı durum renkleri (yeşil/kırmızı) renk körleri için anlaşılır olmak üzere yanındaki metne ihtiyaç duyar.
 
 ## Engel bildir

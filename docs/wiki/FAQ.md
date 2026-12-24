@@ -20,8 +20,8 @@ Steam allows 32 at once per account. 30 leaves room for you.
 **Does the PC have to stay on?**
 Yes, playtime only counts while the program runs. Stop and continue any time – progress is saved.
 
-**Python or Flutter?**
-Same features. Flutter looks more modern (Windows only); Python also runs on macOS and Linux. Settings are shared, so you can switch.
+**The Flutter program for the PC has ended**
+Its last version is v4.7.0 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 **Where did the program go when I closed it?**
 With *Window X button: Keep running next to the clock* it keeps idling and sits as a small icon in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). Click it for the overview, use the menu to open the window again or *Quit*. Change it under *Settings → Extras*.
@@ -33,7 +33,7 @@ Bugs: open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/
 Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
 
 **Which languages does the program speak?**
-The Python program speaks 17: English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified and Traditional), Korean, Arabic and Hindi (3.8.3). With *Settings → Language: Auto / System* it follows the Windows display language and uses English if that language is missing. A change applies after a restart. Since 3.8.6 the Flutter program speaks the same 17 languages; there a change applies at once, and *Advanced* sets the fallback for untranslated texts, the text direction, the number format and the language of Steam store data.
+The Python program speaks 17: English, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Japanese, Chinese (Simplified and Traditional), Korean, Arabic and Hindi (3.8.3). With *Settings → Language: Auto / System* it follows the Windows display language and uses English if that language is missing. A change applies after a restart.
 
 ## Problems
 

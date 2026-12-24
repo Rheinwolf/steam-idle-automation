@@ -6,7 +6,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 
 Piensa en MCP como un enchufe universal: el programa es el enchufe y cada app de IA trae la misma clavija.
 
-> En ambos programas: Python desde 3.5.3, Flutter desde 3.9.9.
+> Desde 3.5.3.
 
 ## Activarlo (2 clics)
 

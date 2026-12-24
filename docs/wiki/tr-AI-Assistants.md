@@ -6,7 +6,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 
 MCP'yi evrensel bir priz gibi düşünün: program priz, her yapay zekâ uygulaması aynı fişi getirir.
 
-> Her iki programda: Python 3.5.3'ten, Flutter 3.9.9'dan beri.
+> 3.5.3'ten beri.
 
 ## Açmak (2 tık)
 

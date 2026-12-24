@@ -123,4 +123,4 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 
 Program uczy się, jak szybko naprawdę pracuje i kiedy twój komputer jest zwykle włączony. Czas zakończenia to prawdziwa data. Najedź na kafelek ETA, aby zobaczyć obliczenia.
 
-**Łączny pozostały czas (wszystkie tryby)** (3.5.0): pasek u góry przeglądu (Flutter: kafelek *Łącznie*) łączy Free Packages, Osiągnięcia i Czas gry. Działają równolegle, więc łączny czas to moment, w którym kończy najwolniejszy tryb – *wąskie gardło* – a nie suma. Odebrane gry są najpierw odblokowywane, a potem idlowane; Osiągnięcia i Czas gry dzielą 32 miejsca Steama. Gdy nic nie działa, pokazuje podgląd zaznaczonych kroków Free Packages.
+**Łączny pozostały czas (wszystkie tryby)** (3.5.0): pasek u góry przeglądu łączy Free Packages, Osiągnięcia i Czas gry. Działają równolegle, więc łączny czas to moment, w którym kończy najwolniejszy tryb – *wąskie gardło* – a nie suma. Odebrane gry są najpierw odblokowywane, a potem idlowane; Osiągnięcia i Czas gry dzielą 32 miejsca Steama. Gdy nic nie działa, pokazuje podgląd zaznaczonych kroków Free Packages.
