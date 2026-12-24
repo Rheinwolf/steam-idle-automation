@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "Iniziare davvero a sbloccare obiettivi? Gli obiettivi sbloccati non possono essere bloccati di nuovo da questo programma.",
     "tray_hint_bubble": "Ancora in funzione qui accanto all'orologio. Clicca per una panoramica, clic destro per «Esci».",
     "tray_hidden_log": "Finestra nascosta – il programma continua nell'area di notifica (icona accanto all'orologio).",
-    "check_updates": "Cerca una versione più recente di questa app all'avvio (solo l'edizione Python/Tkinter)",
+    "check_updates": "Cerca una versione più recente di questa app all'avvio",
     "refund_guard": "Protezione rimborso: non far girare giochi ancora rimborsabili",
     "refund_guard_days": "giorni nella libreria",
     "refund_guard_hours": "ore giocate",

@@ -89,6 +89,8 @@ game_toggle	開始或停止這款遊戲
 about	關於
 app_version	App 版本 %1$s · 遙控 API v1
 pc_program	電腦程式
+app_desktop	桌面應用程式
+app_phone	手機應用程式
 n_channel	電腦動態
 n_started	%1$s 已開始
 n_finished	%1$s 已完成 – 沒有剩餘工作
@@ -362,8 +364,8 @@ cl_title	更新內容
 cl_installed	在這支手機上
 cl_on_pc	在電腦上
 cl_offline	目前無法連線 GitHub。顯示的是這支手機上已有的內容。
-cl_nothing	此版本只更改了電腦程式。
-cl_others	同時顯示電腦程式
+cl_nothing	此版本只更改了桌面應用程式。
+cl_others	同時顯示桌面應用程式
 cl_tests	同時顯示測試條目
 cl_search	搜尋更新日誌
 cl_new	新

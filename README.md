@@ -425,6 +425,7 @@ steam-idle serve playtime
 | 4.7.6 | Inventory kept for good: contents, prices, price history, and the whole Steam market if you like | ✅ |
 | 4.7.7 | The window no longer freezes when you open the change log | ✅ |
 | 4.7.8 | History of every inventory item: how many you had, what it cost, and when | ✅ |
+| 4.7.9 | Only two names are left: desktop app and phone app | ✅ |
 
 ## For developers
 

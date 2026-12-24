@@ -2,12 +2,18 @@
 
 > 🌍 [English](../../../CHANGELOG.md) · Deutsch
 
-Änderungen, die beide Programme betreffen, stehen hier **einmal**, die neueste zuerst. Die beiden Programm-Änderungsprotokolle unten nennen nur, was sich nur in diesem Programm geändert hat.
+Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**, das Neueste zuerst. Was sich nur an einer von beiden geändert hat, steht in ihrem eigenen Änderungsprotokoll:
 
-Bis v4.7.0 gab es zwei Programme für den PC. Jedes hat sein eigenes Änderungsprotokoll; das für Flutter endet dort:
+- 🖥️ [Desktop-App](CHANGELOG-Python.md)
+- 📱 [Handy-App](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [4.7.9] – 2026-12-24
+
+### Geändert – Desktop-App und Handy-App, sonst nichts
+- **Neben der Version:** Die Handy-App, die Webseite fürs Handy und das Update-Fenster sagen „Desktop-App“ statt des veralteten „Python/Tkinter“. Ältere Handy-Apps zeigen das auch, sobald der PC diese Version hat (dort auf Englisch).
+- **Das Betriebssystem des PCs:** Es steht hinter dem Namen, zum Beispiel „Desktop-App (Windows 11) v4.7.9“. Der PC schickt es mit, aber nur an Handys, die mit ihm verbunden sind.
+- **Überall dieselbe Einteilung:** Die Release-Seite und das Änderungsprotokoll kennen nur noch die Desktop-App und die Handy-App. Was beide betrifft, steht dort einmal, unter beiden Namen.
 
 ## [4.7.5] – 2026-12-24
 

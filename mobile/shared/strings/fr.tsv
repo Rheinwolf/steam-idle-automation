@@ -89,6 +89,8 @@ game_toggle	Démarrer ou arrêter ce jeu
 about	Infos
 app_version	Version de l'app %1$s · API de télécommande v1
 pc_program	Programme PC
+app_desktop	Application de bureau
+app_phone	Application mobile
 n_channel	Activité du PC
 n_started	%1$s démarré
 n_finished	%1$s terminé – plus rien à faire
@@ -362,8 +364,8 @@ cl_title	Nouveautés
 cl_installed	sur ce téléphone
 cl_on_pc	sur le PC
 cl_offline	GitHub est injoignable pour le moment. Tu vois ce que ce téléphone a déjà.
-cl_nothing	Dans cette version, seuls les programmes PC ont changé.
-cl_others	Afficher aussi les programmes PC
+cl_nothing	Dans cette version, seule l’application de bureau a changé.
+cl_others	Afficher aussi l’application de bureau
 cl_tests	Afficher aussi les lignes de tests
 cl_search	Rechercher dans les modifications
 cl_new	nouvelle

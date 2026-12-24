@@ -1,8 +1,14 @@
-# Dziennik zmian – Steam Idle Automation (Python/Tkinter)
+# Dziennik zmian – Steam Idle Automation (Aplikacja na komputer)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Polski
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
+
+## [4.7.9] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

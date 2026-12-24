@@ -4,6 +4,7 @@
 /// may add fields at any time inside API version 1.
 library;
 
+import '../l10n/l10n.dart';
 import '../shared/relay_letter.dart' show RelayWay;
 
 int _i(Object? v, [int d = 0]) => v is num ? v.toInt() : (v is String ? int.tryParse(v) ?? d : d);
@@ -24,6 +25,7 @@ class Pc {
     required this.token,
     String? name,
     this.app = '',
+    this.os = '',
     this.version = '',
     this.notify = true,
     this.lastSeq = -1,
@@ -62,13 +64,14 @@ class Pc {
 
   bool get encrypted => fp.isNotEmpty;
   String get baseUrl => '${encrypted ? 'https' : 'http'}://${host.contains(':') ? '[$host]' : host}:$port';
-  String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
+  /// "Desktop app (Windows 11)"; the system comes from the PC (v4.7.9), older ones do not send it.
+  String get programLabel => app.isEmpty && os.isEmpty ? '' : '${t('app_desktop')}${os.isEmpty ? '' : ' ($os)'}';
 
-  Pc copyWith({String? host, String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
+  Pc copyWith({String? host, String? token, String? name, String? app, String? os, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
           bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted, RelayWay? Function()? relay}) =>
       Pc(
         id: id, host: host ?? this.host, port: port, token: token ?? this.token, name: name ?? this.name,
-        app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
+        app: app ?? this.app, os: os ?? this.os, version: version ?? this.version, notify: notify ?? this.notify,
         lastSeq: lastSeq ?? this.lastSeq, fp: fp ?? this.fp, secret: secret ?? this.secret,
         offlineAlarm: offlineAlarm ?? this.offlineAlarm, offlineMinutes: offlineMinutes ?? this.offlineMinutes,
         lastOkMs: lastOkMs ?? this.lastOkMs, offlineAlerted: offlineAlerted ?? this.offlineAlerted,
@@ -76,7 +79,7 @@ class Pc {
       );
 
   Map<String, dynamic> toJson() => {
-        'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app,
+        'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app, 'os': os,
         'version': version, 'notify': notify, 'lastSeq': lastSeq, 'fp': fp, 'secret': secret,
         'offlineAlarm': offlineAlarm, 'offlineMinutes': offlineMinutes, 'lastOkMs': lastOkMs, 'offlineAlerted': offlineAlerted,
         'relay': ?relay?.toJson(),
@@ -84,7 +87,7 @@ class Pc {
 
   factory Pc.fromJson(Map<String, dynamic> j) => Pc(
         id: _s(j['id']), host: _s(j['host']), port: _i(j['port'], 8765), token: _s(j['token']),
-        name: _s(j['name'], _s(j['host'])), app: _s(j['app']), version: _s(j['version']),
+        name: _s(j['name'], _s(j['host'])), app: _s(j['app']), os: _s(j['os']), version: _s(j['version']),
         notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1), fp: _s(j['fp']), secret: _s(j['secret']),
         offlineAlarm: _b(j['offlineAlarm'], true), offlineMinutes: _i(j['offlineMinutes'], 30).clamp(15, 24 * 60),
         lastOkMs: _i(j['lastOkMs'], 0), offlineAlerted: _b(j['offlineAlerted'], false),
@@ -222,7 +225,7 @@ class Game {
 
 class Status {
   const Status({
-    this.app = '', this.version = '', this.host = '', this.time = 0, this.library = const Library(),
+    this.app = '', this.os = '', this.version = '', this.host = '', this.time = 0, this.library = const Library(),
     this.playtime = const Playtime(), this.achievements = const Achievements(), this.free = const Free(),
     this.active = const [], this.playPaused = '', this.achPaused = '', this.tripwire, this.events,
   });
@@ -231,7 +234,7 @@ class Status {
 
   /// `null` when the PC does not send them (old version or server mode).
   final Map<String, dynamic>? tripwire, events;
-  final String app, version, host;
+  final String app, os, version, host;
   final int time;
   final Library library;
   final Playtime playtime;
@@ -242,7 +245,7 @@ class Status {
   factory Status.fromJson(Map<String, dynamic> j) {
     final lib = _m(j['library']), pt = _m(j['playtime']), ach = _m(j['achievements']), fr = _m(j['free']);
     return Status(
-      app: _s(j['app']), version: _s(j['version']), host: _s(j['host']), time: _i(j['time']),
+      app: _s(j['app']), os: _s(j['os']), version: _s(j['version']), host: _s(j['host']), time: _i(j['time']),
       library: Library(total: _i(lib['total']), loading: _b(lib['loading']), source: _s(lib['source'])),
       playtime: Playtime(
         running: _b(pt['running']), standby: _b(pt['standby']), slots: _i(pt['slots']), active: _i(pt['active']),

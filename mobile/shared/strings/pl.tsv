@@ -89,6 +89,8 @@ game_toggle	Uruchom lub zatrzymaj tę grę
 about	Informacje
 app_version	Wersja aplikacji %1$s · API pilota v1
 pc_program	Program na komputerze
+app_desktop	Aplikacja na komputer
+app_phone	Aplikacja na telefon
 n_channel	Aktywność komputera
 n_started	%1$s uruchomiono
 n_finished	%1$s zakończono – nic więcej do zrobienia
@@ -362,8 +364,8 @@ cl_title	Co nowego
 cl_installed	na tym telefonie
 cl_on_pc	na komputerze
 cl_offline	GitHub jest teraz nieosiągalny. Widzisz to, co ten telefon już ma.
-cl_nothing	W tej wersji zmieniły się tylko programy na komputer.
-cl_others	Pokaż też programy na komputer
+cl_nothing	W tej wersji zmieniła się tylko aplikacja na komputer.
+cl_others	Pokaż też aplikację na komputer
 cl_tests	Pokaż też wiersze o testach
 cl_search	Szukaj w zmianach
 cl_new	nowa

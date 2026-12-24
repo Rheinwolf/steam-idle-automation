@@ -4,7 +4,7 @@
 
 | Yol | İçerik |
 |---|---|
-| `src/steam_idle/` | Python/Tkinter programı (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = tek oyun, `library.py`, `freepackages.py`, araçlar …) |
+| `src/steam_idle/` | Python/Qt programı (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = tek oyun, `library.py`, `freepackages.py`, araçlar …) |
 | `mobile/` | telefon uygulaması (Flutter, Android + iOS) |
 | `tests/` | Python testleri (`unittest`), C ile sahte Steam kütüphaneleri |
 | `packaging/` | PyInstaller/Inno Setup betikleri, derleme yardımcıları |

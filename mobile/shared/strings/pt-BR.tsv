@@ -89,6 +89,8 @@ game_toggle	Iniciar ou parar este jogo
 about	Sobre
 app_version	Versão do app %1$s · API remota v1
 pc_program	Programa do PC
+app_desktop	App para computador
+app_phone	App de celular
 n_channel	Atividade do PC
 n_started	%1$s iniciado
 n_finished	%1$s concluído – nada mais a fazer
@@ -362,8 +364,8 @@ cl_title	Novidades
 cl_installed	neste celular
 cl_on_pc	no PC
 cl_offline	O GitHub está inacessível no momento. Você vê o que este celular já tem.
-cl_nothing	Nesta versão só os programas do PC mudaram.
-cl_others	Mostrar também os programas do PC
+cl_nothing	Nesta versão só o app para computador mudou.
+cl_others	Mostrar também o app para computador
 cl_tests	Mostrar também as linhas de testes
 cl_search	Pesquisar nas alterações
 cl_new	nova

@@ -1,8 +1,14 @@
-# Änderungsprotokoll – Steam Idle Automation (Python/Tkinter)
+# Änderungsprotokoll – Steam Idle Automation (Desktop-App)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Deutsch
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
+
+## [4.7.9] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

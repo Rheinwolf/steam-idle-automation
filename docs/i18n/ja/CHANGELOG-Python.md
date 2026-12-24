@@ -1,8 +1,14 @@
-# 変更履歴 – Steam Idle Automation (Python/Tkinter)
+# 変更履歴 – Steam Idle Automation (デスクトップアプリ)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · 日本語
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
+
+## [4.7.9] – 2026-12-24
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +9 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

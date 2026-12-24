@@ -172,7 +172,7 @@ class _ChangeLogPageState extends State<ChangeLogPage> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (e.parts.isEmpty) Note(t('cl_nothing')),
               for (final (kind, text) in e.parts) ...[
-                if (ChangeLogs.names[kind] case final name?)
+                if (ChangeLogs.title(kind, e.version, (k) => t(k)) case final name when name.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(name, style: const TextStyle(color: Sia.accent, fontWeight: FontWeight.w700)),

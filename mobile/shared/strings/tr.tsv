@@ -89,6 +89,8 @@ game_toggle	Bu oyunu başlat veya durdur
 about	Hakkında
 app_version	Uygulama sürümü %1$s · kumanda API v1
 pc_program	Bilgisayar programı
+app_desktop	Masaüstü uygulaması
+app_phone	Telefon uygulaması
 n_channel	Bilgisayar etkinliği
 n_started	%1$s başladı
 n_finished	%1$s bitti – yapılacak bir şey kalmadı
@@ -362,8 +364,8 @@ cl_title	Yenilikler
 cl_installed	bu telefonda
 cl_on_pc	PC'de
 cl_offline	GitHub'a şu anda ulaşılamıyor. Bu telefonda zaten olanı görüyorsun.
-cl_nothing	Bu sürümde yalnızca PC programları değişti.
-cl_others	PC programlarını da göster
+cl_nothing	Bu sürümde yalnızca masaüstü uygulaması değişti.
+cl_others	Masaüstü uygulamasını da göster
 cl_tests	Test satırlarını da göster
 cl_search	Değişikliklerde ara
 cl_new	yeni

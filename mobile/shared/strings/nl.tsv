@@ -89,6 +89,8 @@ game_toggle	Dit spel starten of stoppen
 about	Info
 app_version	App-versie %1$s · bedienings-API v1
 pc_program	Pc-programma
+app_desktop	Desktop-app
+app_phone	Telefoon-app
 n_channel	Pc-activiteit
 n_started	%1$s gestart
 n_finished	%1$s klaar – niets meer te doen
@@ -362,8 +364,8 @@ cl_title	Wat is er nieuw
 cl_installed	op deze telefoon
 cl_on_pc	op de pc
 cl_offline	GitHub is nu niet bereikbaar. Je ziet wat deze telefoon al heeft.
-cl_nothing	In deze versie veranderden alleen de pc-programma's.
-cl_others	Ook de pc-programma's tonen
+cl_nothing	In deze versie is alleen de desktop-app veranderd.
+cl_others	Ook de desktop-app tonen
 cl_tests	Ook de testregels tonen
 cl_search	Zoeken in de wijzigingen
 cl_new	nieuw

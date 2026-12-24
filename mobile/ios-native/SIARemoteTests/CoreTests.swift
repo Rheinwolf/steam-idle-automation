@@ -152,6 +152,25 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(list.first?.notify ?? false)
     }
 
+    func testBesideTheVersionStandsTheSystemOfThePC() throws {
+        let name = t("app_desktop")
+        XCTAssertNotEqual(name, "app_desktop")
+        var pc = PC(id: "x", host: "h", port: 1, token: "T")
+        XCTAssertEqual(pc.programLabel, "")
+        pc.app = "python"
+        XCTAssertEqual(pc.programLabel, name)
+        let s = Status(["app": "Desktop app (Windows 11)", "os": "Windows 11"])
+        pc.app = s.app; pc.os = s.os
+        XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)).programLabel, "\(name) (Windows 11)")
+    }
+
+    func testTitlesOfTheChangeLog() {
+        let desktop = t("app_desktop"), phone = t("app_phone")
+        XCTAssertEqual(ChangeLog.title("shared", "4.7.9"), "✨ \(desktop) + \(phone)")
+        XCTAssertEqual(ChangeLog.title("shared", "4.7.0"), "")
+        XCTAssertEqual([ChangeLog.title("python", "4.7.9"), ChangeLog.title("mobile", "4.7.9")], ["🖥️ \(desktop)", "📱 \(phone)"])
+    }
+
     func testPrefsDefaultsAndStartScreen() throws {
         let p = try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"start":"last","hidden":["b"],"lastOpen":"a","cornerRadius":99}"#.utf8))
         XCTAssertEqual(p.cornerRadius, 32)

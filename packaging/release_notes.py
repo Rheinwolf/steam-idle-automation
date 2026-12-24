@@ -8,7 +8,7 @@
 On top a table: the platform on the left, on the right one box for the Setup and
 one for the Portable, each with links and a short description (v3.9.9; GitHub
 needs HTML for the tall platform cell). Below it the changes everybody gets,
-then a section for the PC program and one for the phone app. New tests count as
+then a section for the desktop app and one for the phone app (v4.7.9: nothing but these two). New tests count as
 changes of that program; one without any just says "No individual changes".
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
@@ -26,13 +26,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INTRO = ("One program for the PC with the Qt window, and the phone apps for Android and iPhone. The second PC program "
-         "(Flutter) ended with v4.7.0; its last version stays online as a "
+INTRO = ("Two parts: the **desktop app** (Windows, Linux, macOS) and the **phone app** (Android, iPhone). The second "
+         "PC program (Flutter) ended with v4.7.0; its last version stays online as a "
          "[release of its own](https://github.com/{repo}/releases/tag/last-flutter-pc-app).")
-# heading of the section, change log; installed updaters look for exactly these headings
-SHARED = ("## ✨ What's new in both programs", "CHANGELOG.md")
-OWN = (("## 🐍 Python/Tkinter", "CHANGELOG-Python.md"),
-       ("## 📱 Phone app (Android + iPhone)", "CHANGELOG-Mobile.md"))
+# heading of the section, change log; installed updaters look for the words in the comments (GitHub hides them)
+SHARED = ("## ✨ Desktop app + phone app <!-- in both programs -->", "CHANGELOG.md")
+OWN = (("## 🖥️ Desktop app <!-- python -->", "CHANGELOG-Python.md"),
+       ("## 📱 Phone app", "CHANGELOG-Mobile.md"))
 NOTHING_NEW = "No individual changes."
 _UNZIP = "unzip it anywhere and start the program in it, nothing is installed"
 # platform, [(box, [(label, file)], description)]; packaging/pack_portables.sh makes the Portable ZIPs
@@ -53,14 +53,14 @@ DOWNLOADS = (
          "disk image: drag the program into <i>Applications</i>"),
         ("🎒 Portable", [("macOS Portable (.zip)", "macOS-Portable.zip")], _UNZIP)]),
     ("📱&nbsp;<b>Android</b><br>(phone&nbsp;app)", [
-        ("📱 App", [("Android app (.apk)", "Android.apk")], "remote control for the PC program")]),
+        ("📱 App", [("Android app (.apk)", "Android.apk")], "remote control for the desktop app")]),
     ("📲&nbsp;<b>iPhone</b><br>(phone&nbsp;app)", [
         ("📲 App", [("iPhone app (.ipa)", "iOS-unsigned.ipa")],
-         "remote control for the PC program: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
+         "remote control for the desktop app: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
          "install it with Sideloadly")]),
     ("🎮&nbsp;<b>Steam&nbsp;Deck</b>", [
         ("🧩 Plugin", [("Steam Deck plugin (.zip)", "Steam-Deck.zip")],
-         "shows in Game Mode what the PC program is doing; needs Decky Loader: do not unzip it, choose it in Decky "
+         "shows in Game Mode what the desktop app is doing; needs Decky Loader: do not unzip it, choose it in Decky "
          "under <i>Developer → Install plugin from ZIP file</i>")]),
     ("🤖&nbsp;<b>Claude</b>", [
         ("🧩 Extension", [("Claude extension (.mcpb)", "Claude-Extension.mcpb")],

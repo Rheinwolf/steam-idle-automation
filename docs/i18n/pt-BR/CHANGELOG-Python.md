@@ -1,8 +1,14 @@
-# Registro de alterações – Steam Idle Automation (Python/Tkinter)
+# Registro de alterações – Steam Idle Automation (App para computador)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Português (BR)
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
+
+## [4.7.9] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

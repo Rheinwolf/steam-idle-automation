@@ -27,7 +27,7 @@ SHARED = "shared"
 OWN = "python"
 FILES = {SHARED: "CHANGELOG.md", "python": "CHANGELOG-Python.md", "flutter": "CHANGELOG-Flutter.md",
          "mobile": "CHANGELOG-Mobile.md"}
-NAMES = {"python": "🐍 Python", "flutter": "🎯 Flutter", "mobile": "📱 Android + iPhone"}
+LAST_FLUTTER = "4.7.0"                      # up to this version there was a second program for the PC
 LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v4.5.6; an old file is taken over once
 MAX_BYTES = 4 * 1024 * 1024
@@ -237,14 +237,26 @@ def matches(entry: Entry, words: str) -> bool:
     return all(word in text for word in words.lower().split())
 
 
-def markdown(entries: Iterable[Entry], nothing: str) -> str:
+def title(kind: str, version: str, t: Callable[..., str]) -> str:
+    """Who a part concerns: the desktop app, the phone app or (above the shared changes) both.
+
+    Up to v4.7.0 "shared" meant the two programs for the PC, so nothing is claimed there.
+    """
+    desktop, phone = t("app_desktop"), t("app_phone")
+    if kind == SHARED:
+        return f"✨ {desktop} + {phone}" if updater.is_newer(version, LAST_FLUTTER) else ""
+    return {"python": f"🖥️ {desktop}", "flutter": f"🎯 {desktop} (Flutter)", "mobile": f"📱 {phone}"}[kind]
+
+
+def markdown(entries: Iterable[Entry], nothing: str, t: Callable[..., str]) -> str:
     """The versions one below the other; ``nothing`` = text for a version without changes here."""
     out = []
     for e in entries:
         out.append(f"## v{e.version}" + (f" · {e.date}" if e.date else ""))
         for kind, text in e.parts:
-            if kind != SHARED:
-                out.append(f"### {NAMES[kind]}")
+            head = title(kind, e.version, t)
+            if head and not text.startswith("## "):      # the text of a release brings its own headings
+                out.append(f"### {head}")
             out.append(re.sub(r"^#{1,6} ", "#### ", text, flags=re.M))
         if not e.parts:
             out.append(nothing)

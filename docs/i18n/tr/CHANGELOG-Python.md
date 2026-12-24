@@ -1,8 +1,14 @@
-# Değişiklik günlüğü – Steam Idle Automation (Python/Tkinter)
+# Değişiklik günlüğü – Steam Idle Automation (Masaüstü uygulaması)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Türkçe
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
+
+## [4.7.9] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +9 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

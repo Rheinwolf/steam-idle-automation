@@ -2,12 +2,18 @@
 
 > 🌍 [English](../../../CHANGELOG.md) · Français
 
-Les changements qui concernent les deux programmes sont listés ici **une seule fois**, du plus récent au plus ancien. Les deux journaux des programmes ne listent que ce qui a changé dans ce programme seul.
+Ce qui concerne à la fois l’application de bureau et l’application mobile figure ici **une seule fois**, du plus récent au plus ancien. Ce qui n’a changé que dans l’une d’elles se trouve dans son propre journal :
 
-Jusqu'à la v4.7.0, il y avait deux programmes pour PC. Chacun a son propre journal ; celui de Flutter s'arrête là :
+- 🖥️ [Application de bureau](CHANGELOG-Python.md)
+- 📱 [Application mobile](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [4.7.9] – 2026-12-24
+
+### Modifié – Application de bureau et application mobile, rien d’autre
+- **À côté de la version :** l’application mobile, la page web pour le téléphone et la fenêtre de mise à jour affichent « Application de bureau » au lieu de « Python/Tkinter », devenu obsolète. Les anciennes applications mobiles l’affichent aussi dès que le PC a cette version (en anglais).
+- **Le système d’exploitation du PC :** il figure derrière le nom, par exemple « Application de bureau (Windows 11) v4.7.9 ». Le PC l’envoie, mais seulement aux téléphones qui lui sont associés.
+- **La même répartition partout :** la page de version et le journal ne connaissent plus que l’application de bureau et l’application mobile. Ce qui concerne les deux y figure une seule fois, sous les deux noms.
 
 ## [4.7.5] – 2026-12-24
 

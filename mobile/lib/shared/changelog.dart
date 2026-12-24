@@ -45,7 +45,17 @@ class ChangeLogs {
     'flutter': 'CHANGELOG-Flutter.md',
     'mobile': 'CHANGELOG-Mobile.md',
   };
-  static const names = {'python': '🐍 Python', 'flutter': '🎯 Flutter', 'mobile': '📱 Android + iPhone'};
+
+  /// Who a part concerns, '' = says nothing; [t] looks up `app_desktop` and `app_phone`.
+  static String title(String kind, String version, String Function(String key) t) {
+    final desktop = t('app_desktop'), phone = t('app_phone');
+    return switch (kind) {
+      'python' => '🖥️ $desktop',
+      'flutter' => '🎯 $desktop (Flutter)',
+      'mobile' => '📱 $phone',
+      _ => Versions.isNewer(version, '4.7.0') ? '✨ $desktop + $phone' : '',
+    };
+  }
   static const languages = [
     'de', 'fr', 'es', 'it', 'pt-BR', 'nl', 'pl', 'ru', 'uk', 'tr', 'ja', 'zh-CN', 'zh-TW', 'ko', 'ar', 'hi', //
   ];

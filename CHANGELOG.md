@@ -2,12 +2,18 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG.md) · [Français](docs/i18n/fr/CHANGELOG.md) · [Español](docs/i18n/es/CHANGELOG.md) · [Italiano](docs/i18n/it/CHANGELOG.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG.md) · [Nederlands](docs/i18n/nl/CHANGELOG.md) · [Polski](docs/i18n/pl/CHANGELOG.md) · [Русский](docs/i18n/ru/CHANGELOG.md) · [Українська](docs/i18n/uk/CHANGELOG.md) · [Türkçe](docs/i18n/tr/CHANGELOG.md) · [日本語](docs/i18n/ja/CHANGELOG.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG.md) · [한국어](docs/i18n/ko/CHANGELOG.md) · [العربية](docs/i18n/ar/CHANGELOG.md) · [हिन्दी](docs/i18n/hi/CHANGELOG.md)
 
-Changes that concern both programs are listed here **once**, newest first. The two program change logs below only list what changed in that program alone.
+What concerns the desktop app and the phone app together stands here **once**, newest first. What changed in only one of them is in its own change log:
 
-Up to v4.7.0 there were two programs for the PC. Each one has its own change log; the Flutter one ends there:
+- 🖥️ [Desktop app](CHANGELOG-Python.md)
+- 📱 [Phone app](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [4.7.9] – 2026-12-24
+
+### Changed – Desktop app and phone app, nothing else
+- **Beside the version:** The phone app, the web page for the phone and the update window say “Desktop app” instead of the outdated “Python/Tkinter”. Older phone apps show it as well once the PC has this version.
+- **The operating system of the PC:** It stands behind the name, for example “Desktop app (Windows 11) v4.7.9”. The PC sends it, but only to phones that are paired with it.
+- **Same division everywhere:** The release page and the change log only know the desktop app and the phone app. What concerns both stands there once, under both names.
 
 ## [4.7.5] – 2026-12-24
 
