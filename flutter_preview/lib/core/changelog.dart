@@ -127,6 +127,22 @@ class ChangeLogs {
     ]..sort((a, b) => AppUpdater.compare(b.version, a.version));
   }
 
+  /// How far the window reaches: up to the newest version there is, also one that is still being built.
+  static String newest(Iterable<UpdateInfo> releases, String upto) =>
+      releases.fold(upto, (best, r) => AppUpdater.isNewer(r.version, best) ? r.version : best);
+
+  /// What stands behind a version: new, installed, and "(Preview)" as long as it is not finished (v4.6.3).
+  static String mark(String version, Iterable<UpdateInfo> releases, String installed, String Function(String key) t) {
+    final word = AppUpdater.isNewer(version, installed)
+        ? t('upd_log_is_new')
+        : version == installed
+            ? t('upd_log_installed')
+            : '';
+    final waits = releases.any((r) => r.version == version && r.unfinished);
+    final all = [if (word.isNotEmpty) word, if (waits) '(${t('upd_log_preview')})'].join(' ');
+    return all.isEmpty ? '' : '  ·  $all';
+  }
+
   // -- load ----------------------------------------------------------------------------------
   static Future<(int, String)> _fetch(String url) async {
     final http = HttpClient()..connectionTimeout = const Duration(seconds: 12);

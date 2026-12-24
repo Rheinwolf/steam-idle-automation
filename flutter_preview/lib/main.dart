@@ -92,8 +92,10 @@ import 'core/update_permission.dart';
 import 'core/update_watch.dart';
 import 'core/updater.dart';
 import 'core/changelog.dart';
+import 'core/version_back.dart';
 import 'core/update_texts.dart' show kUpdateDe;
 import 'changelog_view.dart';
+import 'version_back_dialog.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
 import 'free_filter_box.dart';
@@ -157,7 +159,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.6.2';
+const String kAppVersion = '4.6.3';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -170,6 +172,7 @@ Future<void> main(List<String> args) async {
   DebugLogger.instance.installGlobalErrorHooks();
   // Keep decoded image memory bounded when rapidly scrolling 500+ games / 60,000+ Free Packages
   CoverCache.instance.setMemory(kStorePictureDefaults['qt_pic_memory_mb']! as int); // v4.1.7: `qt_pic_memory_mb`
+  await VersionBack.comeBack(ConfigStore.activeDataDir(), kAppVersion); // v4.6.3: before the settings are read
   await finishFolderMove(); // v4.2.6: before anything opens a file of the program
   runApp(const SteamIdlePreviewApp());
 }
@@ -1922,8 +1925,10 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Files of the all-users installation: the permitted task, else Windows asks once.
-  Future<String> _installLocked(UpdateInfo info, String zip, SelfUpdateCopy copy, {required bool quietly}) async {
-    if (await UpdatePermission.granted(copy)) {
+  Future<String> _installLocked(UpdateInfo info, String zip, SelfUpdateCopy copy,
+      {required bool quietly, bool exactly = false}) async {
+    // The task always takes the newest version, so it is no help on the way down (v4.6.3).
+    if (!exactly && await UpdatePermission.granted(copy)) {
       try {
         return await UpdatePermission.install(copy, info.version);
       } on SelfUpdateError catch (e) {
@@ -2021,13 +2026,13 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
-  Future<String> _swapAndRestart(UpdateInfo info, String zip, {required bool quietly}) async {
+  Future<String> _swapAndRestart(UpdateInfo info, String zip, {required bool quietly, bool back = false}) async {
     final copy = SelfUpdate.detectCopy();
     _addLog(tr('⟳ Aktualisiere auf v{0} …', [info.version]));
     String newExe;
     try {
       newExe = ElevatedUpdate.needed(copy)
-          ? await _installLocked(info, zip, copy, quietly: quietly)
+          ? await _installLocked(info, zip, copy, quietly: quietly, exactly: back)
           : SelfUpdate.install(zip, copy);
     } on ElevationDeclined {
       final msg = tr('Du hast die Windows-Abfrage mit „Nein“ beantwortet. Es wurde nichts verändert, laufende Spiele laufen weiter. Du kannst es jederzeit noch einmal versuchen.');
@@ -2047,6 +2052,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
       return tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]);
     }
+    if (back) await _holdUpdates(info.version);
     while (quietly && mounted && (_questionOpen || _tiedUp)) {
       await Future<void>.delayed(const Duration(seconds: 1)); // let them finish first
     }
@@ -2064,6 +2070,81 @@ class _PreviewShellState extends State<PreviewShell>
     }
     DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes to v${info.version}');
     await _endForRestart();
+  }
+
+  // -- v4.6.3: an older version -------------------------------------------------
+
+  /// The button under an older version in the change log. [say] shows one line there.
+  Future<void> _goBack(BuildContext ctx, String version, void Function(String) say) async {
+    final p = AppPalette.of(widget.preset);
+    if (_swappingFiles || _updateDownloading || _closingForUpdate) return;
+    void tell(String text) {
+      say('');
+      _addLog(text);
+      if (!ctx.mounted) return;
+      showDialog<void>(
+        context: ctx,
+        builder: (c) => AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(updateT('vb_title'), style: TextStyle(color: p.text, fontSize: 16)),
+          content: Text(text, style: TextStyle(color: p.text, fontSize: 12.5)),
+          actions: [TextButton(onPressed: () => Navigator.of(c).pop(), child: Text(tr('Schließen')))],
+        ),
+      );
+    }
+
+    say(updateT('vb_looking', {'version': version}));
+    final UpdateInfo info;
+    try {
+      info = await VersionBack.find(version, kAppVersion);
+    } on VersionMissing {
+      return tell(updateT('vb_missing', {'version': version}));
+    } catch (e) {
+      return tell(tr('⚠ Update-Prüfung fehlgeschlagen: {0}', [e.toString()]));
+    }
+    if (!ctx.mounted) return;
+    say('');
+    final asset = _selfUpdateAsset(info), options = Map.of(_updateOpts), copyFirst = options['update_back_backup'] == true;
+    final agreed = await VersionBackDialog.ask(ctx, p, version, kAppVersion, [
+      for (final key in VersionBack.warnings(version, swap: asset != null)) updateT(key),
+      if (copyFirst) updateT('vb_backup', {'folder': '$_dataDir${Platform.pathSeparator}${VersionBack.backups}'}),
+      if (asset != null) '${updateT('update_back_updates')}: ${updateT('update_back_updates_${options['update_back_updates']}')}',
+    ]);
+    if (!agreed || !mounted || _swappingFiles || _updateDownloading || _closingForUpdate) return; // an update was faster
+    _swappingFiles = true;
+    try {
+      say(tr('Update wird geladen…'));
+      if (copyFirst) await VersionBack.backup(_dataDir, kAppVersion, keep: options['update_back_keep']! as int);
+      if (asset == null) {
+        say('');
+        return _openSteamUrl(info.pageUrl);
+      }
+      DebugLogger.instance.info('update', 'going back to v$version: ${asset.$1}');
+      final zip = await AppUpdater.download(asset.$2, asset.$1, sha256: info.digests[asset.$1] ?? '', onProgress: (done, total) {
+        if (total > 0) say(tr('Update wird geladen… {0} %', [done * 100 ~/ total]));
+      });
+      // Only comes back when something went wrong (otherwise the app restarts).
+      tell(await _swapAndRestart(info, zip, quietly: false, back: true));
+    } on BackupFailed catch (e) {
+      tell(updateT('vb_backup_failed', {'error': e.reason}));
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'going back did not work: $e');
+      tell(tr('⚠ Update konnte nicht geladen werden: {0}', [e.toString()]));
+    } finally {
+      _swappingFiles = false;
+    }
+  }
+
+  /// The files are the old ones already: whatever goes wrong here must not stop the restart.
+  Future<void> _holdUpdates(String version) async {
+    try {
+      final now = await VersionBack.hold(_dataDir, version, '${_updateOpts['update_back_updates']}', kAppVersion);
+      if (now.isEmpty) return;
+      _checkUpdates = now['check_updates'] == true;
+      _updateOpts = {..._updateOpts, 'update_mode': kUpdateOff};
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'automatic updates not switched off: $e');
+    }
   }
 
   /// v4.2.6: the same program again, e.g. to finish moving its folders. Comes back only when that did not work.
@@ -2438,11 +2519,14 @@ class _PreviewShellState extends State<PreviewShell>
                   installed: kAppVersion,
                   upto: upto,
                   releases: seen.releases,
-                  stored: () => ChangeLogs.stored(
+                  fetch: () => AppUpdater.fetchReleases(currentVersion: kAppVersion),
+                  goBack: (version, say) => _goBack(ctx, version, say),
+                  stored: (upto, releases) => ChangeLogs.stored(
                       options, upto, L10n.language, CacheDir.file(_dataDir, ChangeLogs.cacheFile),
-                      releases: seen.releases),
-                  load: () => ChangeLogs.read(options, upto, L10n.language, CacheDir.file(_dataDir, ChangeLogs.cacheFile),
-                      releases: seen.releases),
+                      releases: releases),
+                  load: (upto, releases) => ChangeLogs.read(
+                      options, upto, L10n.language, CacheDir.file(_dataDir, ChangeLogs.cacheFile),
+                      releases: releases),
                 ),
               ),
               if (selfAsset != null) ...[

@@ -336,6 +336,7 @@ steam-idle serve playtime
 | 4.6.0 | Les jeux en idle laissent leur place d'eux-mêmes quand tu lances un jeu, on reste à 32 ; plus de 33 jeux après une mise à jour | ✅ |
 | 4.6.1 | Les succès sont comptés une seule fois pendant une session ; temps de jeu et ligne d’état suivent la vue ouverte ; la fenêtre classique se redessine sans saccades | ✅ |
 | 4.6.2 | Catalogue des packs : chaque pack de Steam dans la base de cache, tenu à jour par la liste des changements de Steam | ✅ |
+| 4.6.3 | Journal des modifications : les versions inachevées sont signalées, et chaque ancienne version peut être reprise | ✅ |
 
 ## Communauté
 

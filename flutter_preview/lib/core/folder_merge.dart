@@ -30,7 +30,7 @@ const List<String> _tls = ['remote_tls_cert.pem', 'remote_tls_key.pem', 'remote_
 
 /// What the program noted about itself on this PC; the same notes from another Windows mean nothing.
 final RegExp _here = RegExp(
-    r'^(?:resume|rgb_restore|phone_push|update_(?:auto|watch|handoff|leftovers)_(?:python|flutter))\.json$');
+    r'^(?:resume|rgb_restore|phone_push|update_(?:auto|watch|handoff|leftovers)_(?:python|flutter)|version_back_(?:python|flutter))\.json$');
 const List<String> _paths = ['cache_dir', 'spic_folder', 'spic_place', 'savegame_dir', 'shots_backup_dir', 'log_dir'];
 const List<String> _thisPc = ['autostart'];
 final Map<String, String> _accountFiles = {

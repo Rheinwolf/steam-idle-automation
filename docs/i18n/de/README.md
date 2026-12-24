@@ -341,6 +341,7 @@ steam-idle serve playtime
 | 4.6.0 | Idle-Spiele machen von selbst Platz, wenn du ein Spiel startest, es bleibt bei 32; keine 33 Spiele nach einem Update | ✅ |
 | 4.6.1 | Achievements werden während eines Laufs nur einmal gezählt; Spielzeit und Statuszeile passen zur offenen Ansicht; das klassische Fenster zeichnet ohne Ruckeln | ✅ |
 | 4.6.2 | Paket-Katalog: jedes Paket auf Steam in der Cache-Datenbank, frisch gehalten durch Steams Änderungsliste | ✅ |
+| 4.6.3 | Änderungsprotokoll: unfertige Versionen sind markiert, und jede ältere Version lässt sich zurückholen | ✅ |
 
 ## Community
 

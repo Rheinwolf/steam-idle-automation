@@ -28,6 +28,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
 | `update_pending_minutes` | 15 | While a version is being built, look again every (minutes) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the other program and the phone app / Change log: also show the lines about new tests (4.1.4) |
+| `update_back_updates` | "stay" | Automatic updates after a downgrade: `stay` = Off, but still tell me about new versions / `quiet` = Off, and do not look for new versions / `keep` = Leave as they are (may pull the program up again at once) (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Copy settings and lists before a downgrade / Keep this many of these copies, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | A Setup you start yourself may update the program while it runs: games keep going, the program restarts by itself. Off: the Setup asks and closes the program first, as before. The games stop then. / Wait this long for the Setup at most (minutes), 1–60 (4.1.6) |
 | `autostart` | off | start with the PC (one sign-in entry per edition) |
 | `autostart_resume` | on | after a restart, continue the modes that were running |

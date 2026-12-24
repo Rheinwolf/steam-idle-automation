@@ -37,6 +37,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
 | `steam_idle.log` (+ parties) | fichier journal |
 | `accounts/` (4.0.2) | listes et réglages des comptes non utilisés, un dossier par compte, secrets chiffrés ; `steam_backup/` contient les sauvegardes des réglages de Steam. Le paquet de transfert ne contient que les données de connexion du compte utilisé |
+| `version_backups/`, `version_back_*.json` (4.6.3) | Retour à une ancienne version: Copier réglages et listes avant un retour en arrière |
 | `screenshots/` (4.0.6) | sauvegardes des captures supprimées (`shots_backup_dir` change le dossier). Les noms des éléments du Workshop sont demandés à Steam sans ton compte et mis en cache |
 | `control_….json` (3.9.8) | comment la ligne de commande trouve le programme en cours (port et clé à usage unique, lisible par vous seul, supprimé à la fermeture) |
 | `savegames/`, `collections_backup/` | sauvegardes |

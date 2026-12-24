@@ -28,6 +28,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `update_unfinished` | `previous` | Gdy najnowsza wersja jest jeszcze budowana: `previous` = Weź najnowszą gotową wersję (zalecane), `wait` = Czekaj na najnowszą wersję, `early` = Weź, gdy tylko będzie plik dla tego komputera (4.1.4) |
 | `update_pending_minutes` | 15 | Gdy wersja jest budowana, sprawdzaj co (minuty) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Język listy zmian ("" = Jak program) / Lista zmian: pokazuj też drugi program i aplikację na telefon / Lista zmian: pokazuj też wiersze o nowych testach (4.1.4) |
+| `update_back_updates` | "stay" | Automatyczne aktualizacje po powrocie do starszej wersji: `stay` = Wyłączone, ale informuj o nowych wersjach / `quiet` = Wyłączone, bez szukania nowych wersji / `keep` = Zostaw bez zmian (może od razu wrócić do najnowszej) (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Kopiuj ustawienia i listy przed powrotem do starszej wersji / Ile tych kopii zachować, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Setup uruchomiony samodzielnie może zaktualizować działający program: gry działają dalej, program sam uruchomi się ponownie. Wyłączone: Setup pyta i najpierw zamyka program, jak dotąd. Gry wtedy się zatrzymują. / Najdłuższe czekanie na Setup (minuty), 1–60 (4.1.6) |
 | `autostart` | wył. | uruchamiaj z komputerem (jeden wpis logowania na wersję) |
 | `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |

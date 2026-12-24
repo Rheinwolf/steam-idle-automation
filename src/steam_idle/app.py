@@ -100,6 +100,7 @@ from .start_order_ui import StartOrderMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .changelog_ui import ChangelogFrame, UpdateOptionsMixin
+from .version_back_ui import VersionBackMixin
 from .update_auto_ui import AutoUpdateMixin
 from .playlists_ui import PlaylistsMixin
 from .slot_share_ui import SlotShareMixin
@@ -113,7 +114,7 @@ from .unlock_pacing_ui import UnlockPacingMixin
 from .beat_times_ui import BeatTimesMixin
 from . import claim_reason, handoff, login_pause, self_update, setup_live, update_auto, update_tools
 from . import give_way
-from . import account_switch, ach_extras, ai_connect, bundles, kept, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, changelog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
+from . import account_switch, ach_extras, ai_connect, bundles, kept, ai_server, autostart, beat_times, button_rows, catalog, catalog_part, changelog, ludusavi, save_browser, save_editor, slot_share, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, inventory_tab, other_device, play_detect, playlists, key_redeem, license_cleanup, market, market_window, mcp_core, mcp_setup, price_target, purchase_result, qr, refund_guard, remote_details, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, version_back, wheel_scope, window_choice, wishlist, licence, idle_review, play_history, review_open
 
 POLL_SPARE_MS = 1500            # when a dialog holds the event pump, a second one starts after this
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -457,7 +458,7 @@ class _QuietMessages:
         return None
 
 
-class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, SteamPackagesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
+class App(UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, AccountsMixin, EventsMixin, TripwireMixin, MorningMixin, RgbMixin, RankUiMixin, PushMixin, RelayMixin, PhoneLoginMixin, StoreSearchTabMixin, BundlesTabMixin, FreeFilterMixin, FreeLiveMixin, CollectionsWindowMixin, UnlockPacingMixin, BeatTimesMixin, FamilyMixin, StopAllMixin, StorePicturesMixin, SteamPackagesMixin, FoldersMixin, SlotShareMixin, LimitWatchMixin, PlaylistsMixin, ServerModeMixin, CatalogMemoryMixin, StartOrderMixin):
     _pt_random_seed: Optional[int] = None
     kept = kept.Library()       # v4.5.7: the list of the last time, only shown until Steam has answered
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
@@ -13762,7 +13763,8 @@ class App(UpdateOptionsMixin, AutoUpdateMixin, AccountsMixin, EventsMixin, Tripw
                   wraplength=width - 40, justify="left").pack(side="bottom", fill="x")
         ChangelogFrame(win, t, self.settings, (info or building).version if info or building else __version__,
                        self._update_seen.releases, lambda fn: self.events.put(("call", fn)),
-                       {"field": FIELD, "text": TEXT, "accent": ACCENT, "panel": PANEL}
+                       {"field": FIELD, "text": TEXT, "accent": ACCENT, "panel": PANEL},
+                       fetch=updater.fetch_releases, go_back=self._go_back
                        ).pack(fill="both", expand=True, padx=14)
         ttk.Button(bar, text=t("update_later_btn") if info else t("free_skipped_close"), command=win.destroy).pack(side="right")
         if info is None:
@@ -14555,6 +14557,7 @@ def _wait_for_previous_version(timeout: float = 15.0) -> None:
 
 def main() -> None:
     _wait_for_previous_version()
+    version_back.come_back()
     enable_windows_dpi_awareness()
     root = tk.Tk()
     if sys.platform == "win32":

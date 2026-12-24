@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.3] – 2026-12-24
+
+### Nuevo – Marca de vista previa y vuelta a cualquier versión
+- **Marca de vista previa:** en la ventana del registro de cambios, una versión que aún no está terminada lleva *(vista previa)* detrás del número. La marca desaparece sola en cuanto sus archivos están listos, también con la ventana abierta.
+- **Volver a cualquier versión:** haz clic en una versión anterior y después, por ejemplo, en *Volver a la v3.7.0*. Un aviso dice que los datos nuevos de la caché y de los ajustes pueden ser incompatibles con ella. *Continuar* solo se puede pulsar pasados 10 segundos.
+- **No se pierde nada:** antes se copian tus ajustes y listas, y las actualizaciones automáticas se desactivan para que el programa no vuelva a subir enseguida. Al regresar a esta versión o a una más nueva, se recuperan los ajustes que la antigua descartó. Todo ello se puede cambiar en *Avanzado*, en los ajustes de actualización.
+- **Versiones muy antiguas:** hasta la 3.6.7 no hay ningún archivo al que el programa pueda cambiar por sí solo. En ese caso se abre la página de descarga.
+
 ## [4.6.2] – 2026-12-24
 
 ### Nuevo – Todos los paquetes de Steam en la caché
