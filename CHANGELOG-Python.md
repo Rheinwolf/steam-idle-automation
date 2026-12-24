@@ -6,7 +6,9 @@ Both programs share one version number and come in the same release. A version t
 
 ## [4.6.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+### Fixed – Pack search
+- **Old packs go away:** When the package catalog was complete for the first time, the pack search could go on showing outdated packs. They now disappear right away.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

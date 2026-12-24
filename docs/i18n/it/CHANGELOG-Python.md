@@ -6,7 +6,9 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 
 ## [4.6.7] – 2026-12-24
 
-Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+### Corretto – Ricerca dei pacchetti
+- **I vecchi pacchetti spariscono:** Quando il catalogo dei pacchetti era completo per la prima volta, la ricerca poteva mostrare ancora pacchetti superati. Ora spariscono subito.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 
