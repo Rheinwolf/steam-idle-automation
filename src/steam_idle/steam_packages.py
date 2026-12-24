@@ -18,7 +18,6 @@ Document ``steam_packages``: the maps ``shop`` (key ``sub:469`` / ``bundle:232``
 :func:`bundles._to_row`) and ``hidden`` (``[name, AppIDs, billing, license, status]``) and a head with the
 place of the walk. It is never read as a whole: there are hundreds of thousands of rows.
 
-The Flutter app follows the same rules in ``lib/core/steam_packages.dart``.
 """
 from __future__ import annotations
 
@@ -168,7 +167,7 @@ class Status:
 
 
 class PackageCatalog:
-    """One worker for both windows. The owner calls :meth:`tick` once a second; everything slow has a thread."""
+    """The worker. The owner calls :meth:`tick` once a second; everything slow has a thread."""
 
     def __init__(self, path: Callable[[], Path], settings: Any, *, changed: Callable[[], None] = lambda: None,
                  save: Callable[[], None] = lambda: None,

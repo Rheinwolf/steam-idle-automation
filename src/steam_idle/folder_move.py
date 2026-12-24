@@ -23,7 +23,7 @@ are put together by :mod:`folder_merge`.
 Analogy: a removal firm that carries every box over, ticks it off the list with you, and only hands
 back the keys of the old flat when the list is complete.
 
-No user interface in here. The Flutter app has the same rules in ``lib/core/folder_move.dart``.
+No user interface in here.
 """
 from __future__ import annotations
 

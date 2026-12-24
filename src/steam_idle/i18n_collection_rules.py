@@ -1,6 +1,6 @@
 """Texts of the auto rules for Steam collections (v3.9.6), merged into :data:`i18n.TEXTS` at import.
 
-All 17 languages in one file; the Flutter app gets the same texts (``collection_rules_texts.dart``).
+All 17 languages in one file.
 """
 from __future__ import annotations
 

@@ -1,7 +1,6 @@
 """Texts of the playlists and "paid games only" (v4.5.1) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``. The Flutter app uses the same wording
-(German text = key); ``packaging/playlists_l10n.py`` writes its tables from this file.
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 

@@ -7,8 +7,7 @@ cache overview, deleted there. No sign-in, cookie or key is ever written here.
 What belongs to an account carries its Steam ID and is ignored for any other one. The kept library is only
 *shown*: runs, the refund guard and the family rules wait for Steam's own fresh answer.
 
-``flutter_preview/lib/core/kept.dart`` reads and writes the same documents; both are checked with
-``tests/fixtures/shared/kept.json``.
+It is checked with ``tests/fixtures/shared/kept.json``.
 """
 
 from __future__ import annotations

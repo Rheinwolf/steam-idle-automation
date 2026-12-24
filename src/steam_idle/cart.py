@@ -8,7 +8,7 @@ person's own click on Steam's page.
   not out yet, already in the cart, part of a marked bundle).
 * :class:`Client` – reads the cart and adds to it, with the Steam login of the app.
 
-Nothing here talks to Tk; the Flutter app has the same rules in ``lib/core/cart.dart``.
+Nothing here talks to Tk.
 """
 
 from __future__ import annotations

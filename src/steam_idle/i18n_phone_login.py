@@ -1,7 +1,7 @@
 """Texts of the Steam sign-in through the phone (v4.4.6), in all 17 languages.
 
-One row per key, in the order of ``LANGS``. ``packaging/phone_login_l10n.py`` writes the same wording into
-the Flutter program and the ``login_…`` rows into the phone apps, so all of them say the same thing.
+One row per key, in the order of ``LANGS``. ``packaging/phone_login_l10n.py`` writes the ``login_…`` rows
+into the phone apps, so all of them say the same thing.
 """
 from __future__ import annotations
 

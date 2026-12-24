@@ -85,7 +85,7 @@ class ResumeTests(unittest.TestCase):
         autostart.mark_running("playtime")
         self.assertEqual(autostart.resume_modes(), ["playtime", "achievements"])
         self.assertEqual((Path(self.tmp.name) / "resume.json").read_text(encoding="utf-8"),
-                         '{\n  "modes": ["playtime", "achievements"]\n}\n')  # same text as Flutter
+                         '{\n  "modes": ["playtime", "achievements"]\n}\n')
         autostart.mark_stopped("playtime")
         self.assertEqual(autostart.resume_modes(), ["achievements"])
 

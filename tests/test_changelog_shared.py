@@ -1,8 +1,8 @@
 """Shared changes are written once (Tobias, 2026-12-20).
 
-Since v3.6.4 a change that concerns both programs lives in CHANGELOG.md (and at the
-top of the release notes). The Python and Flutter change logs only list their own
-changes - the same bullet must never stand in both of them again.
+Since v3.6.4 a change that concerns everybody lives in CHANGELOG.md (and at the top of the
+release notes). The logs of the programs only list their own changes - the same bullet must never
+stand in two of them again. CHANGELOG-Flutter.md ends with v4.7.0 (the Flutter program for the PC).
 """
 import re
 import unittest
@@ -57,6 +57,11 @@ class SharedChangelogTest(unittest.TestCase):
                 app = [sections(base / n).get(version, "") for n in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md")]
                 self.assertTrue(version in shared or any(bullets(a) for a in app),
                                 f"{version}: nothing in CHANGELOG.md and no own changes in the app change logs")
+
+    def test_the_flutter_log_is_closed(self):
+        for base in self.bases():
+            with self.subTest(base=str(base.relative_to(ROOT))):
+                self.assertEqual(max(sections(base / "CHANGELOG-Flutter.md"), key=key), "4.7.0")
 
     def test_shared_bullets_not_repeated_in_app_logs(self):
         for base in self.bases():
