@@ -12,13 +12,21 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Zeldzame crash direct na de start:** het geheugen wordt nu alleen nog opgeruimd in de thread die het venster tekent, nooit midden in het tekenen. Dat was de waarschijnlijkste oorzaak.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+### Opgelost – Pakketten zoeken
+- **Oude pakketten verdwijnen:** Was de pakkettencatalogus voor het eerst compleet, dan kon de zoekfunctie verouderde pakketten blijven tonen. Nu verdwijnen ze meteen.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

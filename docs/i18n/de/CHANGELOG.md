@@ -14,6 +14,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 ### Neu – Abschieds-Releases
 - **Eine eigene Seite für die letzten Versionen:** Das letzte klassische Fenster (v4.6.9) und das letzte Flutter-Programm für den PC (v4.7.0) werden noch einmal als eigenes Release hochgeladen, klar als letzte Version gekennzeichnet. Kein Programm bietet sie als Update an.
 
+## [4.6.9] – 2026-12-24
+
+### Behoben – Das richtige Spiel macht Platz für Achievements
+- **Ein fast fertiges Spiel wartet nicht mehr:** Solange Spielzeit Plätze an Achievements verleiht, pausiert jetzt immer das Spiel, das am weitesten vom Ziel entfernt ist. Nach einem Neustart, zum Beispiel für ein Update, konnte ein Spiel mit wenigen Minuten Rest warten, während eins mit vielen Stunden Rest weiterlief. Jetzt tauschen die beiden, und das pausierte Spiel läuft als erstes weiter, sobald ein Platz frei ist. Von Hand gestartete Spiele behalten ihren Platz.
+- **Der Standard für alle:** *Am weitesten vom Ziel entfernt* ist der Standard für das Spiel, das Platz macht, auch bei neuen Installationen. Hast du in den Einstellungen ein anderes Spiel oder eine andere Reihenfolge gewählt, bleibt das so, und es wird nichts getauscht.
+
 ## [4.6.8] – 2026-12-24
 
 ### Neu – Handy-App: Ping und Änderungsliste

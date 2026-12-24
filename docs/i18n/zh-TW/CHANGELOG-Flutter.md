@@ -10,6 +10,12 @@
 - **電腦版 Flutter 程式到此版本為止：** 它可以繼續使用，但不再提供不包含它的版本。手機應用程式會繼續。
 - **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.6.9] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
+
 ## [4.6.8] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

@@ -12,13 +12,21 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Plantage rare juste après le démarrage :** la mémoire n’est plus nettoyée que dans le fil qui dessine la fenêtre, jamais au milieu du dessin. C’était la cause la plus probable.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+### Corrigé – Recherche de packs
+- **Les anciens packs disparaissent :** Une fois le catalogue de packs complet pour la première fois, la recherche pouvait encore afficher des packs périmés. Ils disparaissent maintenant aussitôt.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

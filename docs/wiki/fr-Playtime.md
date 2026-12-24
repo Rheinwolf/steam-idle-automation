@@ -44,6 +44,11 @@ Le temps de jeu occupe toutes les places. Quand des jeux avec de nouveaux succè
 - Si le jeu en attente tourne déjà, il utilise sa propre place.
 - Les 32 places sont prises : un jeu que tu lances toi-même ne compte pas de temps. Baisse le nombre ou active la pause quand tu joues.
 
+### Le bon jeu laisse sa place aux succès (4.6.9)
+
+- **Un jeu presque terminé n'attend plus :** tant que le temps de jeu prête des places aux succès, c'est désormais toujours le jeu le plus éloigné de son objectif qui se met en pause. Après un redémarrage, par exemple pour une mise à jour, un jeu à quelques minutes de la fin pouvait attendre pendant qu'un autre continuait avec encore de nombreuses heures. Maintenant, les deux échangent leur place, et le jeu en pause reprend en premier dès qu'une place se libère. Les jeux lancés à la main gardent leur place.
+- **La valeur par défaut pour tous :** *Le plus loin de son objectif* est la valeur par défaut pour le jeu qui laisse sa place, aussi pour les nouvelles installations. Si tu as choisi un autre jeu ou un autre ordre dans les réglages, cela reste ainsi et rien n'est échangé.
+
 ## Playlists et jeux payants uniquement (4.5.1)
 
 Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils tournent jusqu'à ce que vous les arrêtiez. Steam ne compte pas plus de 32 jeux à la fois.

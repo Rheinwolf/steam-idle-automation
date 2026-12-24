@@ -12,13 +12,21 @@
 - **Başlangıçtan hemen sonra nadir çökme:** bellek artık yalnızca pencereyi çizen iş parçacığında temizlenir, asla çizimin ortasında değil. En olası neden buydu.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## [4.6.7] – 2026-12-24
 
-Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+### Düzeltildi – Paket arama
+- **Eski paketler kayboluyor:** Paket kataloğu ilk kez tamamlandığında arama güncel olmayan paketleri göstermeye devam edebiliyordu. Artık hemen kayboluyorlar.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

@@ -12,13 +12,21 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Raro arresto subito dopo l’avvio:** la memoria viene ora ripulita solo nel thread che disegna la finestra, mai a metà del disegno. Era la causa più probabile.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+### Corretto – Ricerca dei pacchetti
+- **I vecchi pacchetti spariscono:** Quando il catalogo dei pacchetti era completo per la prima volta, la ricerca poteva mostrare ancora pacchetti superati. Ora spariscono subito.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

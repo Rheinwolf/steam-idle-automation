@@ -14,6 +14,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 ### Dodano – Pożegnalne wydania
 - **Osobna strona dla ostatnich wersji:** Ostatnie klasyczne okno (v4.6.9) i ostatni program Flutter na PC (v4.7.0) są jeszcze raz publikowane jako osobne wydania, wyraźnie oznaczone jako ostatnia wersja. Żaden program nie proponuje ich jako aktualizacji.
 
+## [4.6.9] – 2026-12-24
+
+### Naprawiono – Właściwa gra zwalnia miejsce dla osiągnięć
+- **Prawie ukończona gra już nie czeka:** dopóki czas gry użycza miejsc osiągnięciom, wstrzymywana jest teraz zawsze gra najbardziej oddalona od celu. Po ponownym uruchomieniu, na przykład z powodu aktualizacji, gra, której brakowało kilku minut, mogła czekać, a gra z wieloma godzinami do celu działała dalej. Teraz te dwie zamieniają się miejscami, a wstrzymana gra rusza jako pierwsza, gdy tylko zwolni się miejsce. Gry uruchomione ręcznie zachowują swoje miejsce.
+- **Ustawienie domyślne dla wszystkich:** *Najdalej od celu* to domyślny wybór gry, która zwalnia miejsce, także w nowych instalacjach. Jeśli w ustawieniach wybrano inną grę lub inną kolejność, tak zostaje i nic nie jest zamieniane.
+
 ## [4.6.8] – 2026-12-24
 
 ### Dodano – Aplikacja na telefon: ping i lista zmian

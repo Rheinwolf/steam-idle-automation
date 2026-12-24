@@ -12,13 +12,21 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Fallo raro justo tras el inicio:** la memoria solo se limpia ya en el hilo que dibuja la ventana, nunca en mitad del dibujo. Era la causa más probable.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Sin cambios propios – ver el [registro común](CHANGELOG.md).
+### Corregido – Búsqueda de packs
+- **Los packs antiguos desaparecen:** Cuando el catálogo de packs se completaba por primera vez, la búsqueda podía seguir mostrando packs obsoletos. Ahora desaparecen enseguida.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

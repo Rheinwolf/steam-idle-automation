@@ -14,6 +14,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 ### Aggiunto – Versioni d’addio
 - **Una pagina propria per le ultime versioni:** L’ultima finestra classica (v4.6.9) e l’ultimo programma Flutter per PC (v4.7.0) vengono pubblicati ancora una volta separatamente, chiaramente indicati come ultima versione. Nessun programma li propone come aggiornamento.
 
+## [4.6.9] – 2026-12-24
+
+### Corretto – Il gioco giusto fa posto agli obiettivi
+- **Un gioco quasi finito non aspetta più:** finché il tempo di gioco presta posti agli obiettivi, ora va sempre in pausa il gioco più lontano dal suo traguardo. Dopo un riavvio, per esempio per un aggiornamento, un gioco a cui mancavano pochi minuti poteva aspettare mentre uno con molte ore davanti continuava. Ora i due si scambiano il posto, e il gioco in pausa riprende per primo appena si libera un posto. I giochi avviati a mano tengono il loro posto.
+- **Il valore predefinito per tutti:** *Il più lontano dall'obiettivo* è il valore predefinito per il gioco che fa posto, anche nelle nuove installazioni. Se nelle impostazioni hai scelto un altro gioco o un altro ordine, resta così e non viene scambiato nulla.
+
 ## [4.6.8] – 2026-12-24
 
 ### Aggiunto – App per telefono: ping e novità

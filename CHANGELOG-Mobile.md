@@ -4,6 +4,10 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [4.6.9] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.6.8] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

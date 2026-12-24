@@ -1,4 +1,24 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+
+<!-- badges:start -->
+[![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
+[![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
+
+[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+
+[![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+<!-- badges:end -->
 
 > 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **한국어** · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
 
@@ -7,6 +27,43 @@
 **본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. 두 개의 독립 프로그램(Python/Tkinter: Windows, macOS Apple Silicon, Linux / Flutter/Dart: Windows, macOS Apple Silicon, Linux)과 선택 사항인 휴대폰 리모컨(Android/iOS)으로 제공됩니다.
 
 > ✅ **최신 릴리스 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
+
+<!-- tour:start -->
+## 📸 안을 들여다보기
+
+<a href="../../../docs/screenshots/ko/playtime.webp"><img src="../../../docs/screenshots/ko/playtime.webp" alt="플레이타임" width="100%"></a>
+
+**플레이타임:** 최대 30개의 게임이 동시에 실행됩니다. 초록색 줄은 실행 중이고, 막대는 목표까지 얼마나 남았는지, 위쪽 타일은 언제 모두 끝나는지 알려 줍니다.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/achievements.webp"><img src="../../../docs/screenshots/ko/achievements.webp" alt="도전 과제" width="100%"></a><br>
+<b>도전 과제</b><br>
+게임마다 도전 과제가 몇 개 남았는지 볼 수 있습니다. 잠금 해제는 기본적으로 꺼져 있으며, 속도와 순서는 직접 정합니다.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/free-packages.webp"><img src="../../../docs/screenshots/ko/free-packages.webp" alt="무료 패키지" width="100%"></a><br>
+<b>무료 패키지</b><br>
+무료 Steam 패키지를 찾아 Steam의 한도 안에서 백그라운드로 받습니다. 무엇을 받을지는 오른쪽 필터가 정합니다.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/statistics.webp"><img src="../../../docs/screenshots/ko/statistics.webp" alt="통계" width="100%"></a><br>
+<b>통계</b><br>
+총 플레이타임과 다음 목표까지의 카운트다운, 등급, 예상 달성일을 보여 줍니다.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/designs.webp"><img src="../../../docs/screenshots/ko/designs.webp" alt="디자인" width="100%"></a><br>
+<b>디자인</b><br>
+준비된 디자인 10가지 또는 나만의 색상. 한 번 클릭하면 창이 바로 바뀝니다.
+</td>
+</tr>
+</table>
+
+<sub>그림을 클릭하면 크게 볼 수 있습니다. 그림 속 게임과 숫자는 지어낸 것입니다. 그림은 Python 프로그램을 보여 줍니다.</sub>
+<!-- tour:end -->
 
 ## 두 개의 독립 프로그램
 
@@ -342,6 +399,7 @@ steam-idle serve playtime
 | 4.6.6 | 휴대폰 리모컨: 집과 밖을 카드 하나로, 고정 주소, 사용 중인 길 표시 | ✅ |
 | 4.6.7 | 휴대폰 앱: 기본 PC로 바로 열림, 목록 끄기 가능, 연결 경로 표시 | ✅ |
 | 4.6.8 | 휴대폰 앱: PC까지 왕복 밀리초를 보여 주는 핑 버튼, 앱 버전을 탭하면 변경 내역 | ✅ |
+| 4.6.9 | 공유 자리: 목표에서 가장 먼 게임이 일시 정지하고, 거의 끝난 게임은 다시 시작한 뒤에도 기다리지 않음 | ✅ |
 | 4.7.0 | PC 프로그램의 창은 Qt 창 하나뿐; 클래식 창과 PC용 Flutter 프로그램은 작별 릴리스로 공개 | ✅ |
 
 ## 커뮤니티

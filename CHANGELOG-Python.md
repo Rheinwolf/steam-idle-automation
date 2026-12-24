@@ -12,13 +12,21 @@ Both programs share one version number and come in the same release. A version t
 - **Rare crash right after the start:** Memory is now tidied up only in the thread that draws the window, never in the middle of drawing. That was the most likely cause.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+### Fixed – Pack search
+- **Old packs go away:** When the package catalog was complete for the first time, the pack search could go on showing outdated packs. They now disappear right away.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

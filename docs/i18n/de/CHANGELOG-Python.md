@@ -12,13 +12,21 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Seltener Absturz direkt nach dem Start:** Der Speicher wird jetzt nur noch in dem Thread aufgeräumt, der das Fenster zeichnet, nie mitten im Zeichnen. Das war die wahrscheinlichste Ursache.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+### Behoben – Paketsuche
+- **Alte Pakete verschwinden:** War der Paket-Katalog zum ersten Mal vollständig, konnte die Paketsuche weiter veraltete Pakete zeigen. Jetzt verschwinden sie sofort.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

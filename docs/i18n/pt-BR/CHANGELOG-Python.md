@@ -12,13 +12,21 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Falha rara logo após iniciar:** a memória agora só é limpa na thread que desenha a janela, nunca no meio do desenho. Essa era a causa mais provável.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+### Corrigido – Busca de pacotes
+- **Pacotes antigos somem:** Quando o catálogo de pacotes ficava completo pela primeira vez, a busca podia continuar mostrando pacotes desatualizados. Agora eles somem na hora.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 
