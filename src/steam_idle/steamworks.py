@@ -306,6 +306,8 @@ class Steamworks:
         self._stats: Optional[int] = None
         self.initialized = False
         self.last_protected = 0
+        self.last_skipped: list[str] = []
+        self.last_refused = 0
 
     # -- helpers -----------------------------------------------------------
     def _fn(self, name: str, restype=None, argtypes=()):
@@ -364,6 +366,27 @@ class Steamworks:
         if fn is not None:
             fn()
         self.initialized = False
+
+    # -- other apps --------------------------------------------------------
+    def _apps(self) -> Optional[int]:
+        """The ISteamApps interface, or None when this library has no known way to it."""
+        for name in ("SteamAPI_SteamApps_v009", "SteamAPI_SteamApps_v008", "SteamApps"):
+            accessor = self._fn(name, c_void_p)
+            if accessor is not None and (ptr := accessor()):
+                return ptr
+        return None
+
+    def _apps_fn(self, method: str, restype, argtypes=()):
+        return self._fn(f"SteamAPI_ISteamApps_{method}", restype, [c_void_p, *argtypes])
+
+    def owns_app(self, appid: int) -> Optional[bool]:
+        """v4.8.3: does this account have that app or DLC? ``None`` = Steam gives no answer."""
+        apps = self._apps()
+        if not apps:
+            return None
+        answers = [fn(apps, appid) for name in ("BIsSubscribedApp", "BIsDlcInstalled")
+                   if (fn := self._apps_fn(name, c_bool, [c_uint32])) is not None]
+        return any(answers) if answers else None
 
     # -- achievements ------------------------------------------------------
     def _client_user_stats_versions(self) -> tuple[bytes, ...]:
@@ -470,7 +493,11 @@ class Steamworks:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
 
         ``skip`` holds API names that must not be touched (protected, server-only
-        achievements); how many locked ones were skipped ends up in ``self.last_protected``.
+        achievements); how many locked ones were skipped ends up in ``self.last_protected``,
+        their names in ``self.last_skipped``.
+
+        An achievement Steam refuses (``self.last_refused`` counts them) costs no pause: nothing
+        was unlocked, so there is nothing to keep apart (v4.8.3).
 
         Returns ``(newly_unlocked, total, remaining_locked)``. When ``delay_seconds`` > 0,
         ``StoreStats`` is called after each individual achievement so Steam records
@@ -500,7 +527,8 @@ class Steamworks:
             raise SteamworksError("Achievement functions are missing in this DLL.")
 
         skip_names = {n.encode("utf-8") for n in (skip or ())}
-        self.last_protected = 0
+        self.last_protected = self.last_refused = 0
+        self.last_skipped = []
         locked: list[bytes] = []
         achieved_before = 0
         possible: list[str] = []  # everything a client may unlock, done or not
@@ -517,6 +545,7 @@ class Steamworks:
                     continue
             if name in skip_names:
                 self.last_protected += 1
+                self.last_skipped.append(name.decode("utf-8", "replace"))
                 continue
             locked.append(name)
         if on_start is not None and get_state is not None:
@@ -542,6 +571,8 @@ class Steamworks:
                     unlocked += 1
                     if on_unlock is not None:
                         on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
+                else:
+                    self.last_refused += 1
             if unlocked:
                 self._store_stats(stats, store)
         else:
@@ -554,6 +585,9 @@ class Steamworks:
                     self._store_stats(stats, store)
                     if on_unlock is not None:
                         on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
+                else:
+                    self.last_refused += 1
+                    continue
                 if idx + 1 < len(batch):
                     wait_until = time.monotonic() + pause_seconds(delay_seconds, delay_max_seconds, rng)
                     while time.monotonic() < wait_until:
@@ -574,7 +608,10 @@ class Steamworks:
         if max_count > 0:
             batch = batch[:max_count]
         unlocked = attempted = 0
+        refused = False
         for number, (name, wait) in enumerate(batch, 1):
+            if refused:         # its pause was spent on the one before
+                wait = 0.0
             if wait > 0 and on_wait is not None:
                 on_wait(number, len(batch), wait)
             wait_until = time.monotonic() + wait
@@ -584,7 +621,10 @@ class Steamworks:
             if should_stop():
                 break
             attempted += 1
-            if set_ach(stats, name):
+            refused = not set_ach(stats, name)
+            if refused:
+                self.last_refused += 1
+            else:
                 unlocked += 1
                 self._store_stats(stats, store)
                 if on_unlock is not None:

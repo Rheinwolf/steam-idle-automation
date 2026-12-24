@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import family, handoff, licence, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import dlc_sets, family, handoff, licence, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -473,7 +473,7 @@ def select_achievement_games(
             selection.skipped[SKIP_LICENCE].append(game)
         elif family.held(game.appid, True):
             selection.skipped[SKIP_FAMILY].append(game)
-        elif game.appid in done or game.achievements_reachable_done:
+        elif game.appid in done or game.achievements_reachable_done or dlc_sets.held(game.appid):
             selection.skipped[SKIP_DONE].append(game)
         elif not game.has_achievements:
             selection.skipped[SKIP_NO_STATS].append(game)
@@ -499,7 +499,7 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
                    frozen: Optional[bool] = None, achievements_max: int = 0,
                    achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "",
                    achievements_natural: bool = False, achievements_delay_max: float = 0.0,
-                   achievements_pacing: str = "") -> list[str]:
+                   achievements_pacing: str = "", dlc_mode: str = "") -> list[str]:
     from .worker_launch import worker_prefix
 
     prefix = worker_prefix(frozen)
@@ -520,6 +520,8 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
             cmd.append("--achievements-natural")
         if achievements_pacing:
             cmd += ["--achievements-pacing", achievements_pacing]
+        if dlc_mode:
+            cmd += ["--dlc-sets", dlc_mode]
     if dll:
         cmd += ["--dll", dll]
     if stop_file:
@@ -601,6 +603,7 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
 ACHIEVEMENT_LINE = re.compile(
     r"Achievements: (\d+) newly unlocked, (\d+) in total(?:, (\d+) remaining)?(?:, (\d+) protected)?")
 SINGLE_ACHIEVEMENT_LINE = re.compile(r"Achievement (\d+)/(\d+):")
+DLC_LINE = re.compile(r"DEBUG " + dlc_sets.LINE + r"(\{.*\})$")
 START_ACHIEVEMENT_LINE = re.compile(r"Achievements at start: (\d+)/(\d+)")
 
 
@@ -613,7 +616,8 @@ class Job:
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
                  achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False,
                  achievements_natural: bool = False, achievements_delay_max: float = 0.0,
-                 steam_path: str = "", achievements_pacing: str = "", pacing_key: str = "") -> None:
+                 steam_path: str = "", achievements_pacing: str = "", pacing_key: str = "",
+                 dlc_mode: str = "") -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -641,7 +645,7 @@ class Job:
         cmd = worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
                              achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug,
                              achievements_natural=achievements_natural, achievements_delay_max=achievements_delay_max,
-                             steam_path=steam_path, achievements_pacing=achievements_pacing)
+                             steam_path=steam_path, achievements_pacing=achievements_pacing, dlc_mode=dlc_mode)
         self.process = subprocess.Popen(
             cmd,
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -672,6 +676,9 @@ class Job:
         began = START_ACHIEVEMENT_LINE.search(line)
         if began:
             self.start_unlocked, self.achievements_total = int(began.group(1)), int(began.group(2))
+        out_of_reach = DLC_LINE.search(line)
+        if out_of_reach:
+            dlc_sets.note(self.game.appid, out_of_reach.group(1))
         found = ACHIEVEMENT_LINE.search(line)
         if found:
             self.achievements = (int(found.group(1)), int(found.group(2)))
@@ -1586,6 +1593,11 @@ class Scheduler:
                         complete = True
                     elif self.mode == MODE_ACHIEVEMENTS:
                         complete = job.achievements_remaining in (None, 0)
+                        if complete and dlc_sets.finish(job.game.appid):
+                            # v4.8.3: not done, it waits for a DLC. dlc_sets.py says when it may come back.
+                            complete = False
+                            self._seen_appids.discard(job.game.appid)
+                            self.log(dlc_sets.log_line(Translator(self.settings.language), job.game.appid, job.game.name))
                     else:
                         complete = reaches_target(job.game, self.settings) and not playlists.ignores_done(self.settings)
                     if self.remember and complete:
@@ -1720,7 +1732,7 @@ class Scheduler:
                                          achievements_delay_max=float(getattr(self.settings, "achievements_delay_max_seconds", 0.0) or 0.0),
                                          debug=is_debug_all(),
                                          steam_path=getattr(self.settings, "steam_path", "") or "",
-                                         achievements_pacing=pacing,
+                                         achievements_pacing=pacing, dlc_mode=dlc_sets.worker_mode(self.settings),
                                          pacing_key=self.settings.api_key if friend_mode and (ach_only or want_ach)
                                          else ""))
                     started = True

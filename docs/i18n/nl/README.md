@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 4.8.0 | Het venster loopt niet meer vast tijdens het laden van de inventaris; de Steam-markt zegt waarop hij wacht | ✅ |
 | 4.8.1 | Alle cache-instellingen van de hele app staan gesorteerd op één plek in de instellingen | ✅ |
 | 4.8.2 | Als je wilt het prijsverloop van elk voorwerp op de Steam-markt, en aparte intervallen voor je eigen voorwerpen en de hele markt | ✅ |
+| 4.8.3 | Achievements van een ontbrekende DLC houden de run niet meer op, en het programma toont welke DLC de rest bevat en wat die kost | ✅ |
 
 ## Community
 

@@ -39,6 +39,10 @@ Pestañas **Todos / Abiertos / Terminados / Revisados / Omitidos**. *Revisados* 
 
 - **Reintentar protegidos:** las pestañas de Logros tienen un botón nuevo *🔁 Reintentar protegidos (n)*, como *Reintentar omitidos* en Free Packages. Devuelve cada título de *Comprobados* a *Abiertos*, y la siguiente pasada de Logros lo revisa otra vez con la lista actual de Steam. Los logros que Steam marca como protegidos (solo servidor) siguen sin poder desbloquearse con ninguna herramienta – reintentar ayuda si un juego se actualizó o algo falló antes. (3.3.7) Desde 3.3.9 el botón *🔁 Reintentar ▾* solo aparece en la pestaña *Comprobados*, separado y sin número; su menú ofrece todos los títulos protegidos, y un solo título se reintenta con clic derecho.
 - **Sin licencia:** Tras un fin de semana gratuito, un reembolso o un préstamo, el juego sigue en la lista, pero Steam ya no lo inicia. Esos juegos cuentan como comprobados en vez de fallar en cada sesión y vuelven solos en cuanto sean tuyos. (4.1.8)
+- **La sesión sigue:** Steam no desbloquea los logros de un DLC que no está en tu cuenta, y aun así el programa llamaba a cada puerta. Ahora pregunta antes a Steam, los omite, marca el juego en cuanto lo demás está listo y cede su sitio al siguiente. También se omiten los logros archivados por el desarrollador. (4.8.3)
+- **«DLC que faltan»:** un botón sobre la lista de logros muestra cada DLC con su juego, el número de logros y el precio. Uno gratis se abre en Steam con un clic; el programa nunca compra ni añade nada por su cuenta. (4.8.3)
+- **Vuelve solo:** en cuanto el DLC está en la cuenta, 10 minutos después de abrirlo en Steam o tras 7 días, el juego vuelve a estar abierto. Todo se puede ajustar o apagar. (4.8.3)
+- **Sin pausa tras un rechazo:** si Steam rechaza un logro, el programa ya no espera antes del siguiente. (4.8.3)
 - **Números de fila:** el número de la izquierda muestra el lugar en la lista tal como se ve ahora. Solo sirve de orientación al desplazarse y no ordena nada; el orden viene del menú. Se puede desactivar en los ajustes. (4.1.9)
 
 ## Logros protegidos

@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.3] – 2026-12-24
+
+### Düzeltildi – 1001'de 244'te takılma: kalanı bir DLC'ye ait
+- **Çalışma devam ediyor:** Steam, hesabında olmayan bir DLC'nin başarımlarını açmaz; program yine de her kapıyı çalıyordu. Artık önce Steam'e soruyor, bunları atlıyor, geri kalan her şey açılınca oyunu işaretliyor ve yerini sıradakine veriyor. Geliştiricinin arşivlediği başarımlar da atlanıyor.
+- **“Eksik DLC'ler”:** başarım listesinin üstündeki bir düğme, bu DLC'leri oyunu, başarım sayısı ve fiyatıyla gösterir. Ücretsiz olan tek tıkla Steam'de açılır; program kendiliğinden asla bir şey satın almaz veya eklemez.
+- **Kendiliğinden geri gelir:** DLC hesaba gelince, Steam'de açtıktan 10 dakika sonra ya da 7 gün sonra oyun yeniden açık olur. Hepsi ayarlanabilir veya kapatılabilir.
+- **Retten sonra bekleme yok:** Steam bir başarımı reddederse program bir sonrakinden önce artık beklemez.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Eklendi – Tüm pazarın fiyat geçmişi

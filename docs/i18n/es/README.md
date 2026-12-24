@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 4.8.0 | La ventana ya no se congela al cargar el inventario; el mercado de Steam dice a qué espera | ✅ |
 | 4.8.1 | Todos los ajustes de caché de la aplicación están ordenados en un solo lugar de los ajustes | ✅ |
 | 4.8.2 | Si quieres, el historial de precios de todos los artículos del mercado de Steam, e intervalos de actualización separados para tus artículos y todo el mercado | ✅ |
+| 4.8.3 | Los logros de un DLC que falta ya no frenan la sesión, y el programa muestra qué DLC contiene el resto y cuánto cuesta | ✅ |
 
 ## Comunidad
 

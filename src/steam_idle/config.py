@@ -549,6 +549,14 @@ class Settings:
     # v4.1.8 games without a licence (licence.DEFAULTS explains both)
     licence_check: bool = True
     licence_retry_days: int = 7
+    # v4.8.3 achievements of DLCs this account does not have (dlc_sets.DEFAULTS explains all of them)
+    dlc_check: bool = True
+    dlc_archived: bool = True
+    dlc_retry_days: int = 7
+    dlc_click_minutes: int = 10
+    dlc_prices: bool = True
+    dlc_price_hours: int = 24
+    dlc_button: bool = True
     # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
     limit_watch: bool = True
     limit_watch_action: str = "room"
@@ -1590,10 +1598,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import family, licence, playlists, rank_hunter, stop_all
+    from . import dlc_sets, family, licence, playlists, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

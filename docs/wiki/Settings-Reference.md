@@ -167,6 +167,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB access, library column, days until IGDB is asked again (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `licence_check` / `licence_retry_days` | on / 7 | Leave out games without a licence / Ask Steam again after (days) [1–365] (4.1.8) |
+| `dlc_check` | on | Leave out achievements of DLCs that are not on the account (4.8.3) |
+| `dlc_archived` | on | Also leave out archived achievements (4.8.3) |
+| `dlc_button` | on | Show "Missing DLCs" above the list (4.8.3) |
+| `dlc_prices` | on | Look up what the missing DLCs cost (4.8.3) |
+| `dlc_retry_days` | 7 | Check such games again after (days) (4.8.3) |
+| `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (4.8.3) |
+| `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
 | `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |

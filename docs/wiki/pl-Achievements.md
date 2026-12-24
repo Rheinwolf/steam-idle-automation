@@ -39,6 +39,10 @@ Zakładki **Wszystkie / Otwarte / Ukończone / Sprawdzone / Pominięte**. *Spraw
 
 - **Ponów chronione:** karty Osiągnięć mają nowy przycisk *🔁 Ponów chronione (n)*, jak *Ponów pominięte* w Free Packages. Odsyła każdy tytuł z *Sprawdzone* z powrotem do *Otwarte*, a następny przebieg Osiągnięć sprawdza go ponownie z aktualną listą Steam. Osiągnięć, które Steam oznacza jako chronione (tylko serwer), nadal nie odblokuje żadne narzędzie – ponowienie pomaga, gdy gra została zaktualizowana lub wcześniej coś poszło nie tak. (3.3.7) Od 3.3.9 przycisk *🔁 Ponów ▾* pojawia się tylko na karcie *Sprawdzone*, z odstępem i bez liczby; jego menu oferuje wszystkie chronione tytuły, a pojedynczy tytuł ponawia się prawym klikiem.
 - **Brak licencji:** Po darmowym weekendzie, zwrocie lub wypożyczeniu gra zostaje na liście, ale Steam już jej nie uruchamia. Takie gry liczą się jako sprawdzone, zamiast zawodzić w każdym przebiegu, i wracają same, gdy tylko będą Twoje. (4.1.8)
+- **Sesja idzie dalej:** Steam nie odblokowuje osiągnięć z DLC, którego nie ma na koncie, a program i tak pukał do każdych drzwi. Teraz najpierw pyta Steam, pomija je, odhacza grę, gdy cała reszta jest gotowa, i oddaje miejsce następnej. Pomijane są też osiągnięcia zarchiwizowane przez twórcę. (4.8.3)
+- **„Brakujące DLC”:** przycisk nad listą osiągnięć pokazuje każde takie DLC z grą, liczbą osiągnięć i ceną. Darmowe otwiera się w Steam jednym kliknięciem; program sam nigdy niczego nie kupuje ani nie dodaje. (4.8.3)
+- **Wraca sama:** gdy DLC jest już na koncie, 10 minut po otwarciu go w Steam albo po 7 dniach gra znów jest otwarta. Wszystko można ustawić lub wyłączyć. (4.8.3)
+- **Bez przerwy po odmowie:** gdy Steam odrzuci osiągnięcie, program nie czeka już przed następnym. (4.8.3)
 - **Numery wierszy:** numer po lewej stronie pokazuje miejsce na aktualnie wyświetlanej liście. Służy tylko orientacji podczas przewijania i niczego nie sortuje; kolejność ustala menu. Można wyłączyć w ustawieniach. (4.1.9)
 
 ## Chronione osiągnięcia

@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
-from . import config as cfg, licence
+from . import config as cfg, dlc_sets, licence
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .give_way import breathe
 
@@ -705,6 +705,7 @@ def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list
     weekends: dict[int, float] = {}
     packages = read_packageinfo(steam, weekends)
     licence.set_library(cfg.DATA_DIR, steam_id, set(packages) - set(weekends), weekends)
+    dlc_sets.set_library(cfg.DATA_DIR, steam_id, set(packages) - set(weekends))
     playtimes = read_local_playtimes(steam, steam_id)
     names = {aid: info["name"] for aid, info in appinfo.items() if info.get("name")}
 

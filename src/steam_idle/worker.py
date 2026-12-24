@@ -88,6 +88,9 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--achievements-pacing", default="", metavar="mode=global;hours=10;…",
                         help="playthrough pace: order and pauses from the worldwide unlock rates or a public "
                              "profile (replaces the delay options, see unlock_pacing.py)")
+    parser.add_argument("--dlc-sets", default="", choices=("", "missing", "all"),
+                        help="leave out achievements of DLCs this account does not have "
+                             "(all = archived sets as well, see dlc_sets.py)")
     parser.add_argument("--list-achievements", action="store_true",
                         help="print every achievement as 'ACH_ITEM <json>' and exit")
     parser.add_argument("--unlock", default="", help="comma-separated achievement API names to unlock")
@@ -287,6 +290,26 @@ def _protected_names(appid: int, steam_path: str = "") -> set[str]:
         return set()
 
 
+def _closed_sets(steam: Steamworks, appid: int, mode: str) -> tuple[dict, dict]:
+    """v4.8.3: achievement -> the DLC this account lacks, and the sets as Steam lists them.
+
+    Both empty when a question stays unanswered: then nothing is left out."""
+    if not mode:
+        return {}, {}
+    if __package__ in (None, ""):
+        from steam_idle import dlc_sets
+    else:
+        from . import dlc_sets
+    try:
+        sets = dlc_sets.fetch_sets(appid)
+        if any(s.dlc for s in sets.values()) and steam.owns_app(appid) is not True:
+            return {}, {}       # Steam does not even admit the game itself, so its answers mean nothing here
+        return dlc_sets.closed(sets, steam.owns_app, mode), sets
+    except Exception as exc:  # noqa: BLE001 - never let a side question stop the worker
+        say(appid, f"DEBUG DLC sets unknown: {exc.__class__.__name__}")
+        return {}, {}
+
+
 def _global_rates(appid: int) -> dict[str, float]:
     """Worldwide unlock rate per achievement (empty without network)."""
     try:
@@ -461,6 +484,22 @@ def run(args: argparse.Namespace) -> int:
                 if protected:
                     say(appid, f"{len(protected)} protected achievement(s) skipped "
                                "(server-only, Steam ignores a client unlock)")
+                shut, sets = _closed_sets(steam, appid, getattr(args, "dlc_sets", ""))
+
+                def on_start(done: int, count: int) -> None:
+                    # always, not only with --debug: the window counts from this number (v4.6.1)
+                    say(appid, f"DEBUG Achievements at start: {done}/{count}")
+                    if not getattr(args, "dlc_sets", ""):
+                        return
+                    if __package__ in (None, ""):
+                        from steam_idle import dlc_sets
+                    else:
+                        from . import dlc_sets
+                    found = dlc_sets.report((n for n in steam.last_skipped if n not in protected), shut, sets)
+                    say(appid, f"DEBUG {dlc_sets.LINE}{found}")
+                    if text := dlc_sets.sentence(found):
+                        say(appid, f"Out of reach on this account: {text}")
+
                 order = None
                 if planner is None and getattr(args, "achievements_natural", False):
                     order = _global_rates(appid)
@@ -471,17 +510,18 @@ def run(args: argparse.Namespace) -> int:
                     delay_seconds=args.achievements_delay,
                     should_stop=should_stop,
                     on_unlock=on_unlock,
-                    skip=protected,
+                    skip=protected | set(shut),
                     order=order,
                     delay_max_seconds=getattr(args, "achievements_delay_max", 0.0),
                     planner=planner,
                     on_wait=lambda n, planned, wait: say(
                         appid, f"Next achievement ({n}/{planned}) in {format_duration(wait)}"),
-                    # always, not only with --debug: the window counts from this number (v4.6.1)
-                    on_start=lambda done, count: say(appid, f"DEBUG Achievements at start: {done}/{count}"),
+                    on_start=on_start,
                 )
+                if steam.last_refused:
+                    say(appid, f"{steam.last_refused} achievement(s) refused by Steam")
                 say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining, "
-                           f"{steam.last_protected} protected")
+                           f"{sum(1 for n in steam.last_skipped if n in protected)} protected")
             except SteamworksError as exc:
                 say(appid, f"Achievements skipped: {exc}")
                 if args.achievements_only:

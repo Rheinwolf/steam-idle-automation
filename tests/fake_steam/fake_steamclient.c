@@ -28,7 +28,14 @@ static int find(const char *n) { for (int i = 0; i < 3; i++) if (n && strcmp(n, 
 /* ISteamUserStats v012 */
 static bool us_request(object_t *self) { requested++; return true; }
 static bool us_get(object_t *self, const char *n, bool *out) { int i = find(n); if (i < 0) return false; *out = achieved[i]; return true; }
-static bool us_set(object_t *self, const char *n) { int i = find(n); if (i < 0) return false; achieved[i] = true; return true; }
+/* v4.8.3: Steam says no to these (",ACH_ONE,"), as it does for the DLC of somebody else */
+static bool refused(const char *n) {
+    const char *no = getenv("FAKE_REFUSED");
+    char want[64];
+    snprintf(want, sizeof want, ",%s,", n);
+    return no && strstr(no, want);
+}
+static bool us_set(object_t *self, const char *n) { int i = find(n); if (i < 0 || refused(n)) return false; achieved[i] = true; return true; }
 static bool us_clear(object_t *self, const char *n) { int i = find(n); if (i < 0) return false; achieved[i] = false; return true; }
 static bool us_get_time(object_t *self, const char *n, bool *out, uint32_t *t) { int i = find(n); if (i < 0) return false; *out = achieved[i]; *t = achieved[i] ? 1700000000u : 0; return true; }
 static bool us_store(object_t *self) { stored++; return true; }
@@ -97,9 +104,21 @@ static void *c_user_stats(object_t *self, int32_t user, int32_t pipe, const char
     strncpy(last_version, ver, sizeof last_version - 1);
     return (user && pipe && strcmp(ver, "STEAMUSERSTATS_INTERFACE_VERSION012") == 0) ? &stats_obj : NULL;
 }
-static void *client_vtable[14] = {
+/* ISteamApps v008: 6 BIsSubscribedApp, 7 BIsDlcInstalled (v4.8.3). The account has the AppIDs in FAKE_OWNED (",1,2,"). */
+static bool a_owns(object_t *self, uint32_t appid) {
+    const char *owned = getenv("FAKE_OWNED");
+    char want[24];
+    snprintf(want, sizeof want, ",%u,", appid);
+    return owned && strstr(owned, want);
+}
+static void *apps_vtable[8] = {0, 0, 0, 0, 0, 0, (void *)a_owns, (void *)a_owns};
+static object_t apps_obj = {apps_vtable};
+static void *c_apps(object_t *self, int32_t user, int32_t pipe, const char *ver) {
+    return (user && pipe && strcmp(ver, "STEAMAPPS_INTERFACE_VERSION008") == 0) ? &apps_obj : NULL;
+}
+static void *client_vtable[16] = {
     (void *)c_create_pipe, (void *)c_release_pipe, (void *)c_connect, 0, (void *)c_release_user,
-    (void *)c_user, 0, 0, 0, 0, 0, 0, 0, (void *)c_user_stats,
+    (void *)c_user, 0, 0, 0, 0, 0, 0, 0, (void *)c_user_stats, 0, (void *)c_apps,
 };
 static object_t client_obj = {client_vtable};
 

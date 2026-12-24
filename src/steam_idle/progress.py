@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
-from . import family, licence
+from . import dlc_sets, family, licence
 from .config import Settings
 from .give_way import breathe
 from .library import Game
@@ -112,10 +112,11 @@ class Row:
     state: str
     played_hours: float
     fraction: float
-    detail: str = ""  # worker state, or why a game is held back (family.HOLDS, licence.NO_LICENCE)
+    detail: str = ""  # worker state, or why a game is held back (family.HOLDS, licence.NO_LICENCE, dlc_sets.MISSING)
     unlocked: int = 0
     total_achievements: Optional[int] = None
     protected: int = 0  # server-only achievements a client cannot unlock
+    blocked: int = 0    # locked ones that need a missing DLC or are archived (dlc_sets.py)
     target: float = 0.0  # target hours of this game (per game in price-per-hour mode)
 
     @property
@@ -286,6 +287,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             or (total is None and in_done)
         )
         protected = max(0, int(getattr(game, "achievements_protected", 0) or 0))
+        blocked = dlc_sets.blocked(game.appid) if has_ach and not is_complete else 0    # v4.8.3: DLC missing
         # Every achievement a client can reach is unlocked: the rest is protected.
         reachable_done = (total is not None and total > 0 and protected > 0
                           and unlocked + protected >= total)
@@ -318,6 +320,8 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             state = ROW_DONE
         elif no_licence:
             state = ROW_CHECKED  # v4.1.8: Steam refuses it, so there is nothing left to do here
+        elif blocked and dlc_sets.held(game.appid):
+            state, why = ROW_CHECKED, dlc_sets.MISSING
         elif is_checked_partial:
             state = ROW_CHECKED
         else:
@@ -325,7 +329,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
 
         rows.append(Row(game.appid, game.name, game.kind, state, game.playtime_hours, fraction,
                         job.state if job else why, unlocked=unlocked, total_achievements=total,
-                        protected=protected))
+                        protected=protected, blocked=blocked))
 
     def _row_sort_key(r: Row) -> tuple:
         if r.state == ROW_WAITING:

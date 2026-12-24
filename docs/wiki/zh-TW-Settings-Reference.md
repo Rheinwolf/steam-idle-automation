@@ -167,6 +167,13 @@
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 存取、收藏庫中的欄位、多少天後重新詢問 IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
 | `licence_check` / `licence_retry_days` | 開 / 7 | 略過沒有授權的遊戲 / 多少天後再次詢問 Steam [1–365] (4.1.8) |
+| `dlc_check` | 開 | 略過帳戶中沒有的 DLC 的成就 (4.8.3) |
+| `dlc_archived` | 開 | 也略過已封存的成就 (4.8.3) |
+| `dlc_button` | 開 | 在清單上方顯示「缺少的 DLC」 (4.8.3) |
+| `dlc_prices` | 開 | 查詢缺少的 DLC 的價格 (4.8.3) |
+| `dlc_retry_days` | 7 | 多少天後重新檢查此類遊戲 (4.8.3) |
+| `dlc_click_minutes` | 10 | 在 Steam 中開啟 DLC 後多久重新檢查（分鐘） (4.8.3) |
+| `dlc_price_hours` | 24 | 缺少的 DLC 價格保留（小時） (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
 | `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |

@@ -47,7 +47,11 @@ CLIENT_SLOTS = {
     "ConnectToGlobalUser": 2,
     "ReleaseUser": 4,
     "GetISteamUserStats": 13,
+    # 14 GetISteamGameServerStats
+    "GetISteamApps": 15,
 }
+APPS_VERSION = b"STEAMAPPS_INTERFACE_VERSION008"
+APPS_SLOTS = {"BIsSubscribedApp": 6, "BIsDlcInstalled": 7}
 
 # ISteamUserStats v012 (v011 had the same order; v013 dropped slot 0)
 USER_STATS_SLOTS = {
@@ -168,6 +172,8 @@ class SteamClientSession(Steamworks):
         self._stats: Optional[int] = None
         self.initialized = False
         self.last_protected = 0
+        self.last_skipped: list[str] = []
+        self.last_refused = 0
         self._client: Optional[int] = None
         self._pipe = 0
         self._user = 0
@@ -241,6 +247,16 @@ class SteamClientSession(Steamworks):
             if ptr:
                 return bool(_vtable_fn(ptr, 1, c_bool)(ptr))  # 0 GetHSteamUser, 1 BLoggedOn
         raise SteamworksError("Steam refused every known ISteamUser version.")
+
+    # -- other apps --------------------------------------------------------
+    def _apps(self) -> Optional[int]:
+        if not self.initialized or not self._client:
+            return None
+        get = self._client_fn("GetISteamApps", c_void_p, [c_int32, c_int32, c_char_p])
+        return get(self._client, self._user, self._pipe, APPS_VERSION) if get is not None else None
+
+    def _apps_fn(self, method: str, restype, argtypes=()):
+        return _vtable_fn(self._apps(), APPS_SLOTS[method], restype, argtypes)
 
     # -- achievements ------------------------------------------------------
     def _user_stats(self) -> int:

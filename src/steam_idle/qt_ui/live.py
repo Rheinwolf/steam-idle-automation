@@ -18,7 +18,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, give_way, kept, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
+from .. import (beat_times, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -412,7 +412,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._load_library(lambda _games: self._retarget(), silent=True)
         elif keys & TARGET_KEYS:
             self._retarget()
-        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_")) for k in keys):
+        if self.games is not None and not keys & LOAD_KEYS and any(k.startswith(("family_", "licence_", "dlc_")) for k in keys):
             self._family_rules(True)
             self._retarget()
         if keys & set(playlists.KEYS):
@@ -556,6 +556,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if runner is None and library is None:
             return t("dll_missing")
         self.by_hand(mode)
+        dlc_sets.retry([appid])
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         if appid in done:
             done.discard(appid)
@@ -579,6 +580,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if not games:
             return 0
         licence.retry(wanted)
+        dlc_sets.retry(wanted)
         self.ach_done.difference_update(wanted)
         self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         if protected:
@@ -911,6 +913,10 @@ class Live(QObject):
                              else t("lib_ctx_requeued_ach", name=name))
 
         self.post(work)
+
+    def refresh_dlc_offers(self, then: Callable[[int], None]) -> None:
+        """What the missing DLCs cost, right now; ``then`` runs on the engine's thread."""
+        self.post(lambda: None if self.engine.dlc_offers(True, then) else then(0))
 
     def options_changed(self, keys: Iterable[str]) -> None:
         changed = set(keys)

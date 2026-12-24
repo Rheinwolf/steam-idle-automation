@@ -167,6 +167,13 @@
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB की पहुँच, लाइब्रेरी का कॉलम, IGDB से दोबारा पूछने तक के दिन (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `licence_check` / `licence_retry_days` | चालू / 7 | बिना लाइसेंस वाले गेम छोड़ें / Steam से फिर पूछें (दिन बाद) [1–365] (4.1.8) |
+| `dlc_check` | चालू | खाते में न होने वाले DLC की उपलब्धियाँ छोड़ें (4.8.3) |
+| `dlc_archived` | चालू | संग्रहीत उपलब्धियाँ भी छोड़ें (4.8.3) |
+| `dlc_button` | चालू | सूची के ऊपर "गायब DLC" दिखाएँ (4.8.3) |
+| `dlc_prices` | चालू | गायब DLC की कीमत देखें (4.8.3) |
+| `dlc_retry_days` | 7 | ऐसे गेम फिर जाँचें (दिनों बाद) (4.8.3) |
+| `dlc_click_minutes` | 10 | Steam में DLC खोलने के बाद फिर जाँचें (मिनट) (4.8.3) |
+| `dlc_price_hours` | 24 | गायब DLC की कीमतें रखें (घंटे) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
 | `limit_watch` | चालू | जब मैं खुद गेम शुरू करूँ और Steam की सभी जगहें भरी हों तो बताएँ (4.4.2) |
 | `limit_watch_action` | `room` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |

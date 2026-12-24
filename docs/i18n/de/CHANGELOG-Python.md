@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.3] – 2026-12-24
+
+### Behoben – Hänger bei 244 von 1001: Der Rest gehört zu einem DLC
+- **Der Lauf geht weiter:** Achievements eines DLCs, das nicht auf deinem Konto ist, schaltet Steam nicht frei, und das Programm klopfte trotzdem bei jedem einzelnen an. Jetzt fragt es Steam vorher, lässt sie aus, hakt das Spiel ab, sobald alles andere frei ist, und gibt den Platz dem nächsten. Auch vom Entwickler archivierte Achievements werden ausgelassen.
+- **„Fehlende DLCs“:** Ein Knopf über der Achievement-Liste zeigt jedes solche DLC mit Spiel, Zahl der Achievements und Preis. Ein kostenloses öffnet sich mit einem Klick in Steam; von selbst kauft oder holt das Programm nie etwas.
+- **Kommt von selbst zurück:** Sobald das DLC auf dem Konto ist, 10 Minuten nachdem du es in Steam geöffnet hast oder nach 7 Tagen ist das Spiel wieder offen. Alles ist einstellbar und abschaltbar.
+- **Keine Pause nach einer Ablehnung:** Lehnt Steam ein Achievement ab, wartet das Programm vor dem nächsten nicht mehr.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Neu – Der Preisverlauf des ganzen Markts

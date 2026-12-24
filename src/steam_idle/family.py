@@ -28,7 +28,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import cache_store, community_login, licence
+from . import cache_store, community_login, dlc_sets, licence
 from .debug_log import dlog_debug, dlog_warn
 from .library import KIND_APP, KIND_FAMILY, KIND_GAME, SYSTEM_APPIDS, SYSTEM_NAME, Game
 from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_login
@@ -470,6 +470,7 @@ def update_held(games: Iterable[Game], settings: Any, now: Optional[float] = Non
     """Work out once which games stay out of the runs; :func:`held` is then a plain lookup."""
     opts, share, rows = options_from(settings), _share, list(games)
     licence.update(rows, settings)
+    dlc_sets.update(settings)
     for mode in (False, True):
         _held[mode] = {g.appid: why for g in rows
                        if (why := hold_reason(g, share, opts, achievements=mode, now=now))}
