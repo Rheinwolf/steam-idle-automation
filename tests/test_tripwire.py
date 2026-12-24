@@ -26,7 +26,6 @@ HAVE_SCREEN = os.name == "nt" or sys.platform == "darwin" or bool(os.environ.get
 
 
 class SharedCases(unittest.TestCase):
-    """The same file is checked by flutter_preview/test/tripwire_test.dart."""
 
     def test_cases(self) -> None:
         for case in SHARED["cases"]:

@@ -1,7 +1,7 @@
 """Steam event helper (v4.0.5): the discovery queue, free sale stickers and the dates of Steam's events.
 
-No window in here; both desktop windows use :class:`Helper`, the Flutter app has a twin
-(``core/event_helper.dart``) and shares the state file, so nothing is done twice on one day.
+No window in here; the window uses :class:`Helper`, whose state file sees to it that nothing is done
+twice on one day.
 
 What it does is what a person does with the mouse: look through the queue, take the free item.
 It never buys, never spends points, never votes in the Steam Awards and never puts a game on the
@@ -451,7 +451,7 @@ def shape(response: dict[str, Any]) -> str:
 
 # -- shared memory ----------------------------------------------------------------------
 class Store:
-    """``event_helper.json``; both apps read it again before every use."""
+    """``event_helper.json``, read again before every use."""
 
     def __init__(self, path: Path) -> None:
         self.path = path

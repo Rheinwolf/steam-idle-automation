@@ -37,8 +37,8 @@
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
 [Setup]
-; Own AppId since v2.7.2 so the Python and the Flutter edition no longer
-; overwrite each other (same folder, same shortcut) when both are installed.
+; Own AppId since v2.7.2, so an installed Flutter edition (until v4.7.0)
+; and this program never overwrite each other (same folder, same shortcut).
 AppId={{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}
 AppName={#AppName}
 AppVersion={#AppVersion}

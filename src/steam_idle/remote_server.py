@@ -1,8 +1,6 @@
 """Phone remote: a tiny web server that serves the remote page and a JSON API.
 
-The same page (``remote_web/index.html``) and the same API are served by the
-Flutter/Dart edition, so one phone remote works with both programs. The API is
-documented in ``docs/REMOTE_API.md``.
+The API is documented in ``docs/REMOTE_API.md``.
 
 Security: every API call needs the 8-character pairing code (``Authorization:
 Bearer <code>``) or, from v3.6.5, a one-time code made from the pairing secret

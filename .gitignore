@@ -32,9 +32,6 @@ desktop.ini
 # x64 Steam helper handed to the Windows ARM64 build (packaging/build.py --with-x64-worker)
 x64worker/
 
-# v3.7.6: SQLite amalgamation, fetched by `python packaging/sqlite_latest.py --fetch`
-third_party/sqlite/sqlite3.c
-third_party/sqlite/sqlite3.h
 mobile/ios-native/SIARemote.xcodeproj/
 mobile/ios-native/Payload/
 

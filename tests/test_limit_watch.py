@@ -23,7 +23,6 @@ SHARED = json.loads((Path(__file__).parent / "fixtures" / "shared" / "limit_watc
 
 
 class SharedCases(unittest.TestCase):
-    """The same file is checked by flutter_preview/test/limit_watch_test.dart."""
 
     def test_options(self) -> None:
         self.assertEqual(lw.DEFAULTS, SHARED["defaults"])

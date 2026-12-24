@@ -13,8 +13,7 @@ body:
     attributes:
       label: Program
       options:
-        - Python/Tkinter (desktop)
-        - Flutter/Dart (desktop)
+        - PC program (Windows, macOS, Linux)
         - Phone app (Android)
         - Phone app (iPhone)
         - Installer / Setup

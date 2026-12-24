@@ -1,5 +1,5 @@
-"""Checks the combo Setup (packaging/installer_combo.iss) against the two
-normal Setups: it must update exactly the programs they install."""
+"""Checks the Windows Setup (packaging/installer_combo.iss) against the program's
+own Setup: it must update exactly the program that one installs."""
 
 import re
 import unittest
@@ -24,10 +24,10 @@ def define(iss: str, name: str) -> str:
 # AppIds already shipped to users. Inno Setup finds an existing installation
 # (update in place, uninstaller, "is it running?") only through this id: a
 # changed value would install a second copy next to the old one. Values from
-# v2.7.2 (#51, Python), v2.6.0 (#48, Flutter) and v3.0.1 (#57, combo).
+# v2.7.2 (#51, Python) and v3.0.1 (#57, combo). {7E84A2F3-…} belonged to the
+# Flutter program for the PC (v2.6.0 to v4.7.0) and must never be used again.
 PUBLISHED_APP_IDS = {
     "installer.iss": "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}",
-    "installer_flutter.iss": "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}",
     "installer_combo.iss": "{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}",
 }
 
@@ -48,24 +48,19 @@ class ComboInstallerTest(unittest.TestCase):
     def setUpClass(cls):
         cls.combo = (PACK / "installer_combo.iss").read_text(encoding="utf-8")
         cls.py = (PACK / "installer.iss").read_text(encoding="utf-8")
-        cls.fl = (PACK / "installer_flutter.iss").read_text(encoding="utf-8")
 
     def test_app_ids_match_the_single_setups(self):
         self.assertEqual(define(self.combo, "PyAppId"), app_id(self.py))
-        self.assertEqual(define(self.combo, "FlutterAppId"), app_id(self.fl))
 
     def test_combo_has_its_own_app_id(self):
-        self.assertNotIn(app_id(self.combo), {app_id(self.py), app_id(self.fl)})
+        self.assertNotIn(app_id(self.combo), {app_id(self.py), "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}"})
 
     def test_exe_names_match(self):
         self.assertEqual(define(self.combo, "PyExe"), define(self.py, "AppExeName"))
-        self.assertEqual(define(self.combo, "FlutterExe"), define(self.fl, "AppExeName"))
 
     def test_sub_setup_names_match_release_assets(self):
         self.assertIn("-Python-Tkinter-Setup.exe", self.combo)
-        self.assertIn("-Flutter-Dart-Setup.exe", self.combo)
         self.assertIn("-Python-Tkinter-windows-arm64-Setup.exe", self.combo)
-        self.assertIn("-Flutter-Dart-windows-arm64-Setup.exe", self.combo)
         self.assertIn("OutputBaseFilename={#Base}-Windows-Setup", self.combo)
 
     def test_combo_installs_nothing_itself(self):
@@ -73,14 +68,14 @@ class ComboInstallerTest(unittest.TestCase):
         self.assertIn("Uninstallable=no", self.combo)
 
     def test_sub_setups_accept_install_mode_on_command_line(self):
-        for iss in (self.py, self.fl):
+        for iss in (self.py,):
             self.assertIn("PrivilegesRequiredOverridesAllowed=dialog commandline", iss)
         # v3.6.7: no install-mode or language question before the Setup window
         self.assertIn("PrivilegesRequiredOverridesAllowed=commandline", self.combo)
         self.assertIn("ShowLanguageDialog=no", self.combo)
 
     def test_single_setups_are_updaters_too(self):
-        for iss in (self.py, self.fl):
+        for iss in (self.py,):
             self.assertIn('#include "update_mode.isi"', iss)
             key = re.search(r'^#define UninstallKey "(\{[0-9A-F-]+\})_is1"', iss, re.M)
             self.assertIsNotNone(key)
@@ -107,7 +102,6 @@ class SetupSmartsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.combo = (PACK / "installer_combo.iss").read_text(encoding="utf-8")
         cls.py = (PACK / "installer.iss").read_text(encoding="utf-8")
-        cls.fl = (PACK / "installer_flutter.iss").read_text(encoding="utf-8")
         cls.update = (PACK / "update_mode.isi").read_text(encoding="utf-8")
         cls.close = (PACK / "close_running.isi").read_text(encoding="utf-8")
         cls.design = (PACK / "design.isi").read_text(encoding="utf-8")
@@ -123,11 +117,7 @@ class SetupSmartsTest(unittest.TestCase):
         py = define(self.py, "CloseExes").split(",")
         self.assertEqual(py[0], define(self.py, "AppExeName"))
         self.assertIn("steam_worker_x64.exe", py)  # x64 Steam helper of the ARM64 build (v3.6.1)
-        fl = define(self.fl, "CloseExes").split(",")
-        self.assertEqual(fl[0], define(self.fl, "AppExeName"))
-        self.assertIn("steam_worker.exe", fl)
-        for exe in ("{#PyExe}", "{#FlutterExe}", "steam_worker.exe"):
-            self.assertIn(exe, self.combo)
+        self.assertIn("SiaSplit('{#PyExe},steam_worker_x64.exe')", self.combo)
 
     def test_close_is_polite_first_then_firm(self):
         self.assertIn("SiaPoliteWaitMs", self.close)
@@ -140,11 +130,11 @@ class SetupSmartsTest(unittest.TestCase):
         self.assertNotIn("(PageID = wpSelectTasks)", self.update)
         self.assertIn("KeepDesktopIcon", self.update)
         self.assertIn('/MERGETASKS="!desktopicon"', self.combo)
-        for iss in (self.py, self.fl):
+        for iss in (self.py,):
             self.assertIn("#define ShortName", iss)
 
     def test_design_alpha_is_optional_and_complete(self):
-        for iss in (self.py, self.fl):
+        for iss in (self.py,):
             self.assertIn('#include "design.isi"', iss)
             self.assertIn("{#DesignSuffix}", iss)
             self.assertNotIn("\nWizardStyle=", iss)
@@ -155,13 +145,13 @@ class SetupSmartsTest(unittest.TestCase):
         # v3.4.4: live list of copied files instead of the spinner
         self.assertIn("procedure DesignFileCopied", self.design)
         self.assertNotIn("spin", self.design.lower())
-        for iss in (self.py, self.fl):
+        for iss in (self.py,):
             self.assertIn('#define DesignFileHook "; AfterInstall: DesignFileCopied"', iss)
             self.assertIn("{#DesignFileHook}", iss)
 
 
 class WindowsSetupTest(unittest.TestCase):
-    """v3.6.7: one Windows Setup for both programs and both architectures,
+    """v3.6.7: one Windows Setup for both architectures,
     with the animated Setup window (installer_ui/) and the classic wizard as
     fallback."""
 
@@ -173,17 +163,13 @@ class WindowsSetupTest(unittest.TestCase):
     def test_picks_the_architecture_itself(self):
         self.assertIn("ArchitecturesAllowed=x64compatible or arm64", self.combo)
         self.assertIn("if IsArm64 then", self.combo)
-        for name in ("python-x64-setup.exe", "flutter-x64-setup.exe",
-                     "python-arm64-setup.exe", "flutter-arm64-setup.exe"):
+        for name in ("python-x64-setup.exe", "python-arm64-setup.exe"):
             self.assertIn(name, self.combo)
 
-    def test_setup_window_knows_the_same_programs(self):
+    def test_setup_window_knows_the_same_program(self):
         self.assertIn(f"pythonAppId = '{define(self.combo, 'PyAppId')}'", self.ui)
-        self.assertIn(f"flutterAppId = '{define(self.combo, 'FlutterAppId')}'", self.ui)
         self.assertIn("'python-setup.exe'", self.ui)
-        self.assertIn("'flutter-setup.exe'", self.ui)
         self.assertIn("python-setup.exe", self.combo)
-        self.assertIn("flutter-setup.exe", self.combo)
 
     def test_classic_wizard_stays_as_fallback(self):
         # silent runs never start the window; a window that fails falls back

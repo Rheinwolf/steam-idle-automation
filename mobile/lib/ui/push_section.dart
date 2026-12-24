@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:steam_idle_preview/core/phone_push.dart' show kPushAppStore, kPushPlayStore, kPushServer;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../l10n/l10n.dart';
+import '../shared/pc_protocol.dart';
 import 'theme.dart';
 import 'widgets.dart';
 

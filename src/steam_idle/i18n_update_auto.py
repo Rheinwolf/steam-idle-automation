@@ -1,7 +1,6 @@
 """Texts of the automatic updates (v4.2.0) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``. ``packaging/update_auto_l10n.py`` writes the
-same wording into the Flutter app (German text = key).
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 

@@ -1,7 +1,6 @@
 """Texts of the rank hunter (v4.3.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One text per line, in the order of :data:`KEYS`. ``flutter_preview/lib/core/rank_hunter_texts.dart``
-and the l10n tables of the Flutter app are generated from here (``packaging/rank_hunter_l10n.py``).
+One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations
 

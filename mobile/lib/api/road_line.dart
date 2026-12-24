@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:steam_idle_preview/core/relay_letter.dart';
+import '../shared/relay_letter.dart';
 
 /// The phone's line to the letter box (v4.7.7): the box rings when the PC has news, and says when the PC's own
 /// line goes or comes back. It never says what the news are; the phone fetches them sealed, as always.

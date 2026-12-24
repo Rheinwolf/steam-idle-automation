@@ -89,7 +89,7 @@ class WorkflowTests(unittest.TestCase):
         return (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
 
     def test_windows_builds_compile_their_own_bootloader(self):
-        for name, expected in (("release.yml", 4), ("installer-check.yml", 1)):  # +2 ARM64 jobs (v3.6.1)
+        for name, expected in (("release.yml", 2), ("installer-check.yml", 1)):  # x64 and ARM64
             text = self._yml(name)
             self.assertEqual(text.count('PYINSTALLER_COMPILE_BOOTLOADER = "1"'), expected, name)
             self.assertEqual(text.count("--no-binary pyinstaller"), expected, name)
@@ -97,11 +97,6 @@ class WorkflowTests(unittest.TestCase):
             # The old Windows steps installed the stock wheel; they must stay gone.
             self.assertNotIn("run: python -m pip install --upgrade pip pyinstaller cryptography", text, name)
             self.assertNotIn("python -m pip install --upgrade pip pyinstaller\n", text, name)
-
-    def test_flutter_portable_gets_version_info(self):
-        text = self._yml("release.yml")
-        self.assertIn("build.py --version-file", text)
-        self.assertIn('--version-file "$PWD\\build\\version\\$name.txt"', text)
 
 
 if __name__ == "__main__":

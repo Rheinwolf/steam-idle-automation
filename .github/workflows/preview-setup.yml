@@ -1,11 +1,11 @@
 name: Preview Windows Setup
 
-# v3.7.8: builds the Windows Setup (both programs, x64) for every pull request,
+# v3.7.8: builds the Windows Setup (x64) for every pull request,
 # BEFORE it is merged, so a new version can be installed and tried out right
 # away instead of after tests + merge + the whole release run. It runs next to
 # tests.yml and is ready after about 15 minutes. The Setup is uploaded as the
 # artifact "preview-windows-setup" (kept 7 days). It carries only the x64
-# programs (installer_combo.iss leaves out the ARM64 programs when they are
+# program (installer_combo.iss leaves out the ARM64 one when it is
 # missing); the real Setup of the release still has both architectures.
 on:
   pull_request:
@@ -91,88 +91,8 @@ jobs:
           ./packaging/ci_live_setup.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Python-Tkinter-Setup.exe" -Exe "SteamIdleAutomation.exe" `
             -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}"
 
-  flutter-x64:
-    runs-on: windows-latest
-    steps:
-      - name: Check out (SHA-256 repository)
-        # GITHUB_REF is the pull request merged onto main (exactly what a merge would
-        # release); like installer-check.yml, no token with write access is involved
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          # no cache: code from a pull request must never fill a cache main reads
-          cache: false
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Claude extension with this version (v3.9.9, bundled in the app)
-        shell: bash
-        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
-
-      - name: Build Flutter Windows x64 Release + native Dart FFI worker
-        # the Flutter tests run in tests.yml at the same time; this job only builds
-        shell: pwsh
-        run: |
-          $ver = (Get-Content VERSION -Raw).Trim()
-          Set-Location flutter_preview
-          flutter build windows --release --build-name $ver
-          Push-Location worker; dart pub get; dart compile exe bin\steam_worker.dart -o ..\build\windows\x64\runner\Release\steam_worker.exe; Pop-Location
-          if (-not (Test-Path build\windows\x64\runner\Release\steam_worker.exe)) { throw "steam_worker.exe was not built" }
-
-      - name: Flutter Setup + Update ZIP
-        shell: pwsh
-        run: |
-          $ver = (Get-Content VERSION -Raw).Trim()
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Compress-Archive -Path "flutter_preview\build\windows\x64\runner\Release\*" `
-            -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-x64-Update.zip" -Force
-          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
-          if (-not $iscc) {
-            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
-              if (Test-Path $p) { $iscc = $p; break }
-            }
-          }
-          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
-          & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
-          if ($LASTEXITCODE) { throw "Flutter Setup failed" }
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: preview-flutter-x64
-          path: |
-            dist/*-Flutter-Dart-Setup.exe
-            dist/*-Flutter-Dart-windows-x64-Update.zip
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: All-users installation updates itself (v3.9.3)
-        shell: pwsh
-        run: |
-          $ver = (Get-Content VERSION -Raw).Trim()
-          ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Setup.exe" `
-            -Zip "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-x64-Update.zip" -Exe "steam_idle_preview.exe" `
-            -AppId "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}"
-
-      - name: The Setup updates the running program, games keep going (v4.1.6)
-        shell: pwsh
-        run: |
-          $ver = (Get-Content VERSION -Raw).Trim()
-          ./packaging/ci_live_setup.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Setup.exe" -Exe "steam_idle_preview.exe" `
-            -AppId "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}"
-
   windows-setup:
-    needs: [python-x64, flutter-x64]
+    needs: python-x64
     runs-on: windows-latest
     steps:
       - name: Check out (SHA-256 repository)
@@ -209,7 +129,7 @@ jobs:
           flutter build windows --release --build-name $ver
           if (-not (Test-Path build\windows\x64\runner\Release\sia_setup.exe)) { throw "Setup window missing" }
 
-      - name: Build the Windows Setup (x64 programs)
+      - name: Build the Windows Setup (x64)
         shell: pwsh
         run: |
           $ver = (Get-Content VERSION -Raw).Trim()
@@ -218,7 +138,7 @@ jobs:
             $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist\SteamIdleAutomation-v$ver-$name-Update.zip"))
             try { ($z.Entries | Where-Object { $_.Name }).Count + 1 } finally { $z.Dispose() }
           }
-          $counts = @("/DPyFilesX64=$(Count 'Python-Tkinter-windows-x64')", "/DFlFilesX64=$(Count 'Flutter-Dart-windows-x64')")
+          $counts = @("/DPyFilesX64=$(Count 'Python-Tkinter-windows-x64')")
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
           if (-not $iscc) {
             foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {

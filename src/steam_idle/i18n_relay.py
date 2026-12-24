@@ -1,7 +1,7 @@
 """Texts of the way without a VPN and of the Tailscale check (v4.5.9), in all 17 languages.
 
-One row per key, in the order of ``LANGS``. ``packaging/relay_l10n.py`` writes the same wording into the
-Flutter program and the ``pm_…`` rows into the phone apps, so all of them say the same thing.
+One row per key, in the order of ``LANGS``. ``packaging/relay_l10n.py`` writes the ``road_…`` rows into
+the phone apps, so all of them say the same thing.
 """
 from __future__ import annotations
 

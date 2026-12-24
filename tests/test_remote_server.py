@@ -172,12 +172,6 @@ class HelperTests(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             slow.remote_log(1)
 
-    def test_flutter_copy_of_the_page_is_up_to_date(self):
-        import embed_remote_web
-        dart = ROOT / "flutter_preview" / "lib" / "core" / "remote_web_assets.dart"
-        self.assertEqual(dart.read_text(encoding="utf-8"), embed_remote_web.render(),
-                         "run: python packaging/embed_remote_web.py")
-
     def test_qr_code_encodes(self):
         from steam_idle import qr
         rows = qr.matrix(rs.remote_url("192.168.178.20", 8765, "ABCD2345"))

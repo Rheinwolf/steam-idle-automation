@@ -52,7 +52,6 @@ def _worker_add_done(args) -> None:
 
 
 class SharedMergeFixtureTest(unittest.TestCase):
-    """The same JSON fixture runs in flutter_preview/test/safe_store_test.dart."""
 
     def test_dict_cases(self) -> None:
         for case in _merge_cases()["dict_cases"]:
@@ -316,7 +315,7 @@ class ConcurrentProcessesTest(unittest.TestCase):
 
 
 class SettingsCompatibilityTest(unittest.TestCase):
-    """Python <-> Flutter: shared fixtures, unknown keys, interleaved saves."""
+    """This program and the Flutter program (until v4.7.0): shared fixtures, unknown keys, interleaved saves."""
 
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
