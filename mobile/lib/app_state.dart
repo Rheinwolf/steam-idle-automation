@@ -9,6 +9,7 @@ import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
+import 'api/ping_history.dart';
 import 'api/ping_log.dart';
 import 'api/reach.dart';
 import 'background.dart';
@@ -92,15 +93,18 @@ class AppState extends ChangeNotifier {
     final pc = current;
     if (pinging != null || pc == null) return;
     final log = pings..begin(), api = _api(pc);
+    Reach? way;
     unawaited(HapticFeedback.lightImpact());
     for (var n = 0; n < prefs.pingCount; n++) {
       if (n > 0) await Future<void>.delayed(const Duration(milliseconds: 200));
       pinging = Stopwatch()..start();
       notifyListeners();
       PingShot shot;
+      final at = DateTime.now().millisecondsSinceEpoch;
       try {
         final (ms, far) = await api.timedPing();
-        shot = PingShot(ms, Reach.of(pc.host, far: far));
+        shot = PingShot(ms, way = Reach.of(pc.host, far: far));
+        if (identical(log, pings)) _unsent.add({'t': at, 'ms': ms});
       } on RoadError catch (e) {
         shot = PingShot(null, Reach.cloudflare, e.code);
       } on ApiError {
@@ -109,9 +113,54 @@ class AppState extends ChangeNotifier {
       log.add(shot); // of the PC it was started for, also when another one is open by now
       if (shot.ms == null || !identical(log, pings)) break;
     }
+    if (log.result != null && identical(log, pings) && (ping?.canPings ?? false)) await _share(pc, api, log, way);
     pinging = null;
     unawaited(HapticFeedback.mediumImpact());
     notifyListeners();
+    if (identical(log, pings)) await loadPings();
+  }
+
+  // ---- the history on the PC (v4.7.2) ----
+  PingHistory? pingHistory;
+
+  /// Measurements the PC does not know yet, at most what fits into one call.
+  final List<Map<String, Object>> _unsent = [];
+
+  /// Brings the measurements to the PC and lets it measure the other direction: every mark goes straight back.
+  Future<void> _share(Pc pc, Api api, PingLog log, Reach? way) async {
+    if (prefs.pingId.isEmpty) {
+      final dice = Random.secure();
+      await setPrefs(prefs.copyWith(pingId: String.fromCharCodes([for (var i = 0; i < 8; i++) 97 + dice.nextInt(26)])));
+    }
+    if (_unsent.length > 20) _unsent.removeRange(0, _unsent.length - 20);
+    final me = {'phone': prefs.pingId, 'name': defaultTargetPlatform == TargetPlatform.iOS ? 'iPhone' : 'Android', 'way': way?.name ?? ''};
+    final rounds = prefs.pingBoth ? prefs.pingCount : 0, times = <double>[];
+    try {
+      var got = await api.sendPings({...me, 'shots': List.of(_unsent), 'next': rounds > 0});
+      if (!identical(log, pings)) return;
+      _unsent.clear();
+      for (var n = 1; n <= rounds && got['mark'] is String && identical(log, pings); n++) {
+        pinging = Stopwatch()..start();
+        got = await api.sendPings({...me, 'mark': got['mark'] as Object, 'next': n < rounds});
+        if (got['ms'] case final num ms) times.add(ms.toDouble());
+      }
+    } on ApiError {
+      // the phone's own number is there; what the PC missed goes along next time
+    }
+    if (times.isNotEmpty) log.down = times.reduce((a, b) => a + b) / times.length;
+  }
+
+  Future<void> loadPings() async {
+    final pc = current, period = prefs.pingPeriod;
+    if (pc == null || !(ping?.canPings ?? false)) return;
+    try {
+      final got = await _api(pc).pings(since: PingHistory.since(period, DateTime.now()));
+      if (openId != pc.id || prefs.pingPeriod != period) return;
+      pingHistory = got;
+      notifyListeners();
+    } on ApiError {
+      // the last history stays
+    }
   }
 
   /// Short messages for a snackbar; the remote page listens and shows them.
@@ -185,6 +234,8 @@ class AppState extends ChangeNotifier {
     status = null;
     ping = null;
     pings = PingLog();
+    pingHistory = null;
+    _unsent.clear();
     push = null;
     details = null;
     log = [];

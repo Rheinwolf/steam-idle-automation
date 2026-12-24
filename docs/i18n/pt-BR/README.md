@@ -402,6 +402,7 @@ steam-idle serve playtime
 | 4.6.8 | App do celular: botão Ping com os milissegundos de ida e volta ao PC, novidades ao tocar na versão do app | ✅ |
 | 4.6.9 | Vagas compartilhadas: o jogo mais distante da meta pausa, um quase pronto não espera mais depois de um reinício | ✅ |
 | 4.7.0 | Uma só janela para o programa de PC, a de Qt; a janela clássica e o programa Flutter para PC ganham uma versão de despedida | ✅ |
+| 4.7.2 | Histórico de pings: cada medição fica guardada no PC, nas duas direções, e aparece no app do celular | ✅ |
 | 4.7.6 | Falhas do dia a dia: arquivos em uso, jogos que a Steam recusa e o login do mercado | ✅ |
 | 4.7.7 | Notificações direto do app do celular, sem ntfy: na hora no Android, preparadas para o iPhone | ✅ |
 

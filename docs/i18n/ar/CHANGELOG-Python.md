@@ -19,6 +19,12 @@
 - **مساعد الفعاليات:** بعد آخر لعبة في القائمة يمنح Steam لحظة لإضافة عنصر التخفيضات قبل أن يتوقف لذلك اليوم.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.2] – 2026-12-24
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### تغيير – نافذة واحدة فقط

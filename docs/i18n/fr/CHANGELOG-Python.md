@@ -19,6 +19,12 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Assistant d’événements :** après le dernier jeu de la liste, il laisse à Steam un moment pour ajouter l’objet des soldes avant de s’arrêter pour la journée.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.2] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Modifié – Une seule fenêtre

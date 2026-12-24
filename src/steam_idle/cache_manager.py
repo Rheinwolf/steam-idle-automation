@@ -29,7 +29,7 @@ CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cach
                            "prices_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest",
                            "steam_packages", "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache", "changelog_cache",
                            "library_cache", "family", "wishlist_cache", "inventory_cache", "market_prices",
-                           "trade_stock", "mod_releases")
+                           "trade_stock", "mod_releases", "ping_history")
 PACKAGES = "steam_packages"      # v4.6.2: every package; asks with a question of its own before it is deleted
 PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
 TABLE: tuple[str, ...] = CACHES + (PICTURES,)
@@ -43,13 +43,14 @@ ACTION_LIBRARY = "library"       # v4.5.7: read the library from Steam again
 ACTION_WISHLIST = "wishlist"     # v4.5.7: look at the wishlist and its prices again
 ACTION_PICTURES = "pictures"     # v4.5.7: look for the pictures Steam did not have
 ACTION_PACKAGES = "packages"     # v4.6.2: a short walk through every package of Steam
+ACTION_NONE = "none"             # v4.7.2: written here only, nobody to ask again
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "beat_times": ACTION_EMPTY, "protondb_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
           "license_kinds_cache": ACTION_EMPTY, "ludusavi_manifest": ACTION_LUDUSAVI,
           "steam_packages": ACTION_PACKAGES, "store_bundles": ACTION_EMPTY, "steam_tags": ACTION_EMPTY, "workshop_details": ACTION_EMPTY, "ach_extras_cache": ACTION_EMPTY,
           "changelog_cache": ACTION_EMPTY, "library_cache": ACTION_LIBRARY, "family": ACTION_EMPTY, "wishlist_cache": ACTION_WISHLIST,
           "inventory_cache": ACTION_EMPTY, "market_prices": ACTION_EMPTY, "trade_stock": ACTION_EMPTY,
-          "mod_releases": ACTION_EMPTY, PICTURES: ACTION_PICTURES}
+          "mod_releases": ACTION_EMPTY, "ping_history": ACTION_NONE, PICTURES: ACTION_PICTURES}
 
 UNIT_AUTO = "auto"
 UNIT_NEVER = "never"
@@ -67,7 +68,7 @@ PROFILE_MIN_AGE_SECONDS = FLOOR_MINUTES["profile_features_cache"] * 60
 # v3.8.9: caches that only fill when something needs them (no background scan of their own)
 ON_DEMAND: frozenset = frozenset({"appdetails_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "workshop_details",
                                   "ach_extras_cache", "store_bundles", "family", "inventory_cache", "market_prices",
-                                  "trade_stock", "mod_releases", "changelog_cache"})
+                                  "trade_stock", "mod_releases", "changelog_cache", "ping_history"})
 DEFAULT_FLOOR_MINUTES = 15
 TICK_SECONDS = 60                # how often the apps look whether a cache is due
 

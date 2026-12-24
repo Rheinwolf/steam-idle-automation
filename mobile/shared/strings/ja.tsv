@@ -371,6 +371,21 @@ cl_preview	プレビュー
 cl_loading	変更履歴を読み込み中…
 cl_english	一部は現在お使いの言語では利用できないため、英語で表示しています。
 cl_empty	見つかりませんでした。
+# v4.7.2
+ping_up	スマホからPC
+ping_down	PCからスマホ
+ping_dir	方向
+ping_dir_both	両方
+ping_period	期間
+ping_day	24時間
+ping_week	7日間
+ping_everything	すべて
+ping_both	PCからスマホへも測定する
+ping_both_text	どちらの数字も往復の時間です。1つ目はスマホが計ります。2つ目はPCが計ります。PCがスマホにボールを投げ、戻ってくるまで待ちます。片道だけを計るには、ミリ秒まで一致する2つの時計が必要ですが、そんなことはまずありません。
+ping_kept	PCに保存済み: %1$s
+ping_list	個々の測定
+ping_empty	この期間の測定はまだありません。
+ping_off	PCは現在記録していません。PCの設定でオフになっています。
 push_title	別の方法：ntfy アプリ
 push_hint	スマホアプリを閉じていても外出中でも届きます。無料アプリ ntfy がメッセージを表示します。メッセージは ntfy のサーバーを通るため、サーバーは内容を読むことができ、この PC のインターネットアドレスも分かります。
 push_enable	スマホにメッセージを送る

@@ -371,6 +371,21 @@ cl_preview	prévia
 cl_loading	Carregando as alterações…
 cl_english	Uma parte não está disponível no seu idioma no momento e aparece em inglês.
 cl_empty	Nada encontrado.
+# v4.7.2
+ping_up	Celular para PC
+ping_down	PC para celular
+ping_dir	Direção
+ping_dir_both	Ambas
+ping_period	Período
+ping_day	24 horas
+ping_week	7 dias
+ping_everything	Tudo
+ping_both	Medir também do PC para o celular
+ping_both_text	Os dois números são viagens de ida e volta. O primeiro é cronometrado pelo celular. O segundo, pelo PC: ele joga uma bola para o celular e espera ela voltar. Para medir só a ida, dois relógios teriam de concordar no milissegundo, e isso nunca acontece.
+ping_kept	Salvas no PC: %1$s
+ping_list	Medições uma a uma
+ping_empty	Nada medido neste período ainda.
+ping_off	O PC não está anotando nada no momento. Está desativado nas configurações dele.
 push_title	Outro caminho: o app ntfy
 push_hint	Chega mesmo com o app do celular fechado ou quando você está fora de casa. O app gratuito ntfy mostra as mensagens. Elas passam pelo servidor dele, que pode lê-las e vê o endereço de internet deste PC.
 push_enable	Enviar mensagens para o celular

@@ -17,6 +17,12 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Botón de prueba:** En el PC y en la app del móvil. La app ntfy queda como otra vía, pero ya no hace falta.
 - **Si usas el buzón:** Configúralo una vez más en el PC y los avisos llegarán al momento también fuera de casa. Los móviles siguen vinculados.
 
+## [4.7.2] – 2026-12-24
+
+### Añadido – App del móvil: historial de pings
+- **Se guarda cada ping:** El PC anota cada medición en su base de datos de caché y el móvil carga el historial desde allí, de un día, una semana o todo. Un móvil nuevo o una app reinstalada muestra enseguida las mediciones antiguas. En el PC puedes desactivarlo o elegir cuánto tiempo se guardan.
+- **Dos direcciones:** Del móvil al PC cronometra el móvil; del PC al móvil, el PC. Ambas son viajes de ida y vuelta, porque para medir solo la ida harían falta dos relojes iguales al milisegundo.
+
 ## [4.7.0] – 2026-12-24
 
 ### Añadido – Versiones de despedida

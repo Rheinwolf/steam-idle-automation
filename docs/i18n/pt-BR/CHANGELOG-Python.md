@@ -19,6 +19,12 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Ajudante de eventos:** depois do último jogo da lista, ele dá à Steam um momento para creditar o item da promoção antes de parar por aquele dia.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.2] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Alterado – Uma só janela

@@ -64,6 +64,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Botón Ping:** En el resumen, debajo de las tarjetas. Pulsa, espera y aparecen los milisegundos de todo el viaje del móvil al PC y de vuelta, junto con el camino seguido. Un toque en la tarjeta muestra las últimas mediciones, qué se mide y las opciones.
 - **Novedades en la app:** Toca la versión de la app en los ajustes: todas las versiones, la más nueva primero, en tu idioma, con búsqueda y marcas para la versión del móvil y la del PC. Queda una copia en el móvil, así que también se lee sin internet.
 
+## App del móvil: historial de pings (4.7.2)
+
+- **Se guarda cada ping:** El PC anota cada medición en su base de datos de caché y el móvil carga el historial desde allí, de un día, una semana o todo. Un móvil nuevo o una app reinstalada muestra enseguida las mediciones antiguas. En el PC puedes desactivarlo o elegir cuánto tiempo se guardan.
+- **Dos direcciones:** Del móvil al PC cronometra el móvil; del PC al móvil, el PC. Ambas son viajes de ida y vuelta, porque para medir solo la ida harían falta dos relojes iguales al milisegundo.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.

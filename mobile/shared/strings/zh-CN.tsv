@@ -371,6 +371,21 @@ cl_preview	预览
 cl_loading	正在加载更新日志…
 cl_english	部分内容暂时没有你所用语言的版本，因此以英文显示。
 cl_empty	未找到任何内容。
+# v4.7.2
+ping_up	手机到电脑
+ping_down	电脑到手机
+ping_dir	方向
+ping_dir_both	两者
+ping_period	时间段
+ping_day	24 小时
+ping_week	7 天
+ping_everything	全部
+ping_both	同时测量电脑到手机
+ping_both_text	两个数字都是往返时间。第一个由手机计时。第二个由电脑计时：电脑把球抛给手机，等它回来。只测单程需要两个精确到毫秒都一致的时钟，而这从来不会发生。
+ping_kept	已保存在电脑上：%1$s
+ping_list	逐次测量
+ping_empty	这段时间还没有测量。
+ping_off	电脑目前不做记录。这在电脑的设置中已关闭。
 push_title	另一种方式：应用 ntfy
 push_hint	即使手机应用已关闭或你不在家也能收到。消息由免费应用 ntfy 显示，并经过它的服务器；该服务器能读取内容，也能看到这台电脑的互联网地址。
 push_enable	向手机发送消息

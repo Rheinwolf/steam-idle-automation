@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
 | 4.6.9 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
 | 4.7.0 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
+| 4.7.2 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
 | 4.7.6 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 | 4.7.7 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
 

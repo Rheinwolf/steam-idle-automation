@@ -17,6 +17,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Test button:** On the PC and in the phone app. The app ntfy stays as another way, but is no longer needed.
 - **If you use the mailbox:** Set it up once more on the PC, then messages arrive at once on the road too. The phones stay paired.
 
+## [4.7.2] – 2026-12-24
+
+### Added – Phone app: ping history
+- **Every ping is kept:** The PC writes each measurement into its cache database, and the phone loads the history from there, for a day, a week or everything. A new phone or a reinstalled app shows the old measurements at once. On the PC you can switch it off or set how long pings are kept.
+- **Two directions:** Phone to PC is timed by the phone, PC to phone by the PC. Both are round trips, because a one-way time would need two clocks that agree to the millisecond.
+
 ## [4.7.0] – 2026-12-24
 
 ### Added – Goodbye releases

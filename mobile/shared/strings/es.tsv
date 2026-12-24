@@ -371,6 +371,21 @@ cl_preview	vista previa
 cl_loading	Cargando los cambios…
 cl_english	Una parte no está disponible en tu idioma ahora mismo y se muestra en inglés.
 cl_empty	No se encontró nada.
+# v4.7.2
+ping_up	Móvil a PC
+ping_down	PC a móvil
+ping_dir	Dirección
+ping_dir_both	Ambas
+ping_period	Periodo
+ping_day	24 horas
+ping_week	7 días
+ping_everything	Todo
+ping_both	Medir también del PC al móvil
+ping_both_text	Ambas cifras son viajes de ida y vuelta. La primera la cronometra el móvil. La segunda, el PC: le lanza una pelota al móvil y espera a que vuelva. Para medir solo la ida harían falta dos relojes iguales al milisegundo, y nunca lo son.
+ping_kept	Guardadas en el PC: %1$s
+ping_list	Mediciones una a una
+ping_empty	Aún no hay mediciones en este periodo.
+ping_off	El PC no anota nada ahora mismo. Está desactivado en sus ajustes.
 push_title	Otra vía: la app ntfy
 push_hint	Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.
 push_enable	Enviar mensajes al móvil

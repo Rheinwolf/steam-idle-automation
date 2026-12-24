@@ -17,6 +17,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Testknop:** Op de pc en in de telefoonapp. De app ntfy blijft als andere weg, maar is niet meer nodig.
 - **Als je de postbus gebruikt:** Stel hem op de pc nog één keer in, dan komen meldingen ook onderweg meteen aan. De telefoons blijven gekoppeld.
 
+## [4.7.2] – 2026-12-24
+
+### Toegevoegd – Telefoon-app: pinggeschiedenis
+- **Elke ping wordt bewaard:** De pc schrijft elke meting in zijn cachedatabase en de telefoon laadt de geschiedenis daarvandaan, voor een dag, een week of alles. Een nieuwe telefoon of een opnieuw geïnstalleerde app toont de oude metingen meteen. Op de pc kun je dit uitzetten of instellen hoelang pings blijven.
+- **Twee richtingen:** Van telefoon naar pc klokt de telefoon, van pc naar telefoon de pc. Beide zijn heen- en terugreizen, want voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen.
+
 ## [4.7.0] – 2026-12-24
 
 ### Toegevoegd – Afscheidsreleases

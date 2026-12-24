@@ -16,7 +16,13 @@ class PingLog {
   /// How many of the last shots belong to the last press of the button.
   int run = 0;
 
-  void begin() => run = 0;
+  /// What the PC measured on the last press (PC → phone → PC, v4.7.2), `null` = nothing.
+  double? down;
+
+  void begin() {
+    run = 0;
+    down = null;
+  }
 
   void add(PingShot s) {
     shots.add(s);

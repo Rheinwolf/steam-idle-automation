@@ -19,6 +19,12 @@
 - **活動助手：** 看完清單中的最後一個遊戲後，會給 Steam 一點時間發放特賣物品，然後才結束當天的工作。
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.2] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### 變更 – 只有一個視窗

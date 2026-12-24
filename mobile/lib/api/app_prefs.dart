@@ -10,13 +10,16 @@
 /// [live] … [notifyStarted] (v4.7.7): notifications of this app. [live]: Android keeps a line open and hears news at
 /// once, [liveRoad]: through the mailbox too, [roadMinutes]: how often to look there while no line is possible,
 /// [liveAwake]: hold the processor awake. The rest: which news are worth a notification (same as on the iPhone).
+/// [pingBoth], [pingDir], [pingPeriod] (v4.7.2): also let the PC measure, and what the history shows (`both`, `up`, `down`;
+/// `day`, `week`, `all`). [pingId] is a random name of this phone in the PC's history, '' until the first ping.
 /// [hidden]: PCs left out of the overview (still paired, still notifying).
 class AppPrefs {
   const AppPrefs({this.start = 'auto', this.hidden = const {}, this.lastOpen = '', this.road = 'auto', this.overview = true,
       this.pingCount = 1, this.pingJokes = true, this.logOthers = false, this.logTests = false,
       this.live = true, this.liveRoad = true, this.roadMinutes = 15, this.liveAwake = false,
       this.notifyGameFinished = true, this.notifyModuleFinished = true, this.notifyStopped = true,
-      this.notifyStandby = true, this.notifyFreeClaimed = true, this.notifyStarted = false});
+      this.notifyStandby = true, this.notifyFreeClaimed = true, this.notifyStarted = false,
+      this.pingBoth = true, this.pingDir = 'both', this.pingPeriod = 'week', this.pingId = ''});
 
   final String start;
   final Set<String> hidden;
@@ -24,7 +27,8 @@ class AppPrefs {
   final String road;
   final bool overview;
   final int pingCount;
-  final bool pingJokes, logOthers, logTests;
+  final bool pingJokes, logOthers, logTests, pingBoth;
+  final String pingDir, pingPeriod, pingId;
   final bool live, liveRoad, liveAwake;
   final int roadMinutes;
   final bool notifyGameFinished, notifyModuleFinished, notifyStopped, notifyStandby, notifyFreeClaimed, notifyStarted;
@@ -32,6 +36,7 @@ class AppPrefs {
 
   AppPrefs copyWith({String? start, Set<String>? hidden, String? lastOpen, String? road, bool? overview,
           int? pingCount, bool? pingJokes, bool? logOthers, bool? logTests,
+          bool? pingBoth, String? pingDir, String? pingPeriod, String? pingId,
           int? roadMinutes, bool? live, bool? liveRoad, bool? liveAwake, bool? notifyGameFinished, bool? notifyModuleFinished,
           bool? notifyStopped, bool? notifyStandby, bool? notifyFreeClaimed, bool? notifyStarted}) => AppPrefs(
       start: start ?? this.start, hidden: hidden ?? this.hidden, lastOpen: lastOpen ?? this.lastOpen,
@@ -48,10 +53,11 @@ class AppPrefs {
       notifyStandby: notifyStandby ?? this.notifyStandby,
       notifyFreeClaimed: notifyFreeClaimed ?? this.notifyFreeClaimed,
       notifyStarted: notifyStarted ?? this.notifyStarted,
-);
+      pingBoth: pingBoth ?? this.pingBoth, pingDir: pingDir ?? this.pingDir, pingPeriod: pingPeriod ?? this.pingPeriod, pingId: pingId ?? this.pingId);
 
   Map<String, dynamic> toJson() => {'start': start, 'overview': overview, 'hidden': (hidden.toList()..sort()), 'lastOpen': lastOpen, 'road': road,
         'pingCount': pingCount, 'pingJokes': pingJokes, 'logOthers': logOthers, 'logTests': logTests,
+        'pingBoth': pingBoth, 'pingDir': pingDir, 'pingPeriod': pingPeriod, 'pingId': pingId,
         'roadMinutes': roadMinutes, 'live': live, 'liveRoad': liveRoad, 'liveAwake': liveAwake, 'notifyGameFinished': notifyGameFinished, 'notifyModuleFinished': notifyModuleFinished, 'notifyStopped': notifyStopped, 'notifyStandby': notifyStandby, 'notifyFreeClaimed': notifyFreeClaimed, 'notifyStarted': notifyStarted};
 
   factory AppPrefs.fromJson(Map<String, dynamic> j) => AppPrefs(
@@ -74,6 +80,10 @@ class AppPrefs {
         notifyStandby: j['notifyStandby'] != false,
         notifyFreeClaimed: j['notifyFreeClaimed'] != false,
         notifyStarted: j['notifyStarted'] == true,
+        pingBoth: j['pingBoth'] != false,
+        pingDir: const {'up', 'down'}.contains(j['pingDir']) ? j['pingDir'] as String : 'both',
+        pingPeriod: const {'day', 'all'}.contains(j['pingPeriod']) ? j['pingPeriod'] as String : 'week',
+        pingId: j['pingId'] is String && RegExp(r'^[a-z0-9]{4,16}$').hasMatch(j['pingId'] as String) ? j['pingId'] as String : '',
       );
 
   /// Switches the overview. Without it there has to be a main PC: the one chosen before, else the [open] one.

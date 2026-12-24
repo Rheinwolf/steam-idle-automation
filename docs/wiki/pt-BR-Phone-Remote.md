@@ -64,6 +64,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Botão Ping:** Na visão geral, abaixo dos cartões. Toque, espere e aparecem os milissegundos da viagem inteira do celular ao PC e de volta, junto com o caminho usado. Um toque no cartão mostra as últimas medições, o que é medido e as opções.
 - **Novidades no app:** Toque na versão do app nas configurações: todas as versões, a mais nova primeiro, no seu idioma, com busca e marcas para a versão do celular e a do PC. Uma cópia fica no celular, então dá para ler também sem internet.
 
+## App do celular: histórico de pings (4.7.2)
+
+- **Cada ping é guardado:** O PC anota cada medição no banco de cache, e o celular carrega o histórico de lá, de um dia, uma semana ou tudo. Um celular novo ou um app reinstalado mostra as medições antigas na hora. No PC você pode desativar isso ou definir por quanto tempo os pings ficam.
+- **Duas direções:** Do celular para o PC quem cronometra é o celular; do PC para o celular, o PC. As duas são viagens de ida e volta, pois medir só a ida exigiria dois relógios iguais no milissegundo.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

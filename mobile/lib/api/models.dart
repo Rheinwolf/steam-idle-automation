@@ -118,6 +118,9 @@ class Ping {
   bool get canRelay => capabilities.contains('relay');
   bool get canDetails => capabilities.contains('details');
 
+  /// The PC keeps a history of the pings and measures the way to the phone (v4.7.2+).
+  bool get canPings => capabilities.contains('pings');
+
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(
         app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']), tls: _b(j['tls'], false),
         capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),

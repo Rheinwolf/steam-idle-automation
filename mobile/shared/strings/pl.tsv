@@ -371,6 +371,21 @@ cl_preview	podgląd
 cl_loading	Wczytywanie zmian…
 cl_english	Część nie jest teraz dostępna w twoim języku i jest pokazana po angielsku.
 cl_empty	Nic nie znaleziono.
+# v4.7.2
+ping_up	Telefon do komputera
+ping_down	Komputer do telefonu
+ping_dir	Kierunek
+ping_dir_both	Oba
+ping_period	Okres
+ping_day	24 godziny
+ping_week	7 dni
+ping_everything	Wszystko
+ping_both	Mierz też z komputera do telefonu
+ping_both_text	Obie liczby to droga tam i z powrotem. Pierwszą mierzy telefon. Drugą mierzy komputer: rzuca telefonowi piłkę i czeka, aż wróci. Do pomiaru samej drogi w jedną stronę potrzeba dwóch zegarów zgodnych co do milisekundy, a takich nie ma.
+ping_kept	Zapisane na komputerze: %1$s
+ping_list	Pojedyncze pomiary
+ping_empty	W tym okresie nic jeszcze nie zmierzono.
+ping_off	Komputer niczego teraz nie zapisuje. Jest to wyłączone w jego ustawieniach.
 push_title	Inny sposób: aplikacja ntfy
 push_hint	Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
 push_enable	Wysyłaj wiadomości na telefon

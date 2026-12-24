@@ -371,6 +371,21 @@ cl_preview	önizleme
 cl_loading	Değişiklikler yükleniyor…
 cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
 cl_empty	Hiçbir şey bulunamadı.
+# v4.7.2
+ping_up	Telefondan PC'ye
+ping_down	PC'den telefona
+ping_dir	Yön
+ping_dir_both	İkisi de
+ping_period	Dönem
+ping_day	24 saat
+ping_week	7 gün
+ping_everything	Tümü
+ping_both	PC'den telefona da ölç
+ping_both_text	İki sayı da gidiş dönüştür. İlkini telefon ölçer. İkincisini PC ölçer: telefona bir top atar ve geri gelmesini bekler. Yalnızca gidişi ölçmek için milisaniyesine kadar aynı iki saat gerekir, bu da hiç olmaz.
+ping_kept	PC'de kayıtlı: %1$s
+ping_list	Tek tek ölçümler
+ping_empty	Bu dönemde henüz ölçüm yok.
+ping_off	PC şu anda hiçbir şey kaydetmiyor. Bu, ayarlarında kapalı.
 push_title	Başka bir yol: ntfy uygulaması
 push_hint	Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
 push_enable	Telefona ileti gönder

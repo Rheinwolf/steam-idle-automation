@@ -50,6 +50,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
 | GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
+| GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
@@ -206,6 +207,36 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 This feed is what a native app turns into notifications.
 
 **`wait` (4.7.7, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
+
+### `/api/v1/pings` (4.7.2)
+
+Capability `pings`. Two directions, each timed by the side that starts it, so no two clocks have to agree. Both are round trips, connection and encryption included.
+
+- **`up`** (phone → PC): the phone times `GET ping` itself and sends the result afterwards.
+- **`down`** (PC → phone): the PC hands out a *mark* and starts its stopwatch; the phone sends the mark straight back.
+
+`POST` body, everything but `phone` is optional:
+
+| key | meaning |
+| --- | --- |
+| `phone` | random name the app made up for itself, 4–16 characters `a-z0-9` (else `400`) |
+| `name` | shown in the history, e.g. `iPhone` |
+| `way` | `home`, `tailscale`, `cloudflare` or `direct` |
+| `shots` | up to 20 measurements `{"t": <ms since 1970>, "ms": 184.2}` of the direction `up` |
+| `mark` | the mark of the last answer |
+| `next` | `true`: hand out another mark |
+
+Answer `{"ok": true, "ms": 191.4, "mark": "…"}`: `ms` is what the PC measured with the returned mark (missing when it is unknown, used up or older than 10 seconds), `mark` the next one. So `n` measurements take `n + 1` calls. A measurement that arrives twice (same phone, `t` and direction) counts once. A `POST` is allowed on the road even when commands are switched off there.
+
+`GET ?since=<ms since 1970>&phone=<name>&limit=200` (all optional, `limit` 1–1000) answers
+
+```json
+{"ok": true, "keep": true, "total": 2,
+ "up": {"count": 1, "best": 184.2, "mean": 184.2, "slowest": 184.2}, "down": {"count": 1, "best": 191.4, "mean": 191.4, "slowest": 191.4},
+ "pings": [{"t": 1798081200000, "dir": "up", "ms": 184.2, "way": "home", "phone": "abcdefgh", "name": "iPhone"}]}
+```
+
+`pings` holds the newest `limit` entries, oldest first; `total`, `up` and `down` cover all of them. `keep` is `false` when the user switched the history off: measuring still works, nothing is written down. The PC keeps `ping_keep_days` days and at most 4,000 entries.
 
 ### `POST /api/v1/action`
 

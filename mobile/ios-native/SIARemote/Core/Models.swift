@@ -101,6 +101,8 @@ struct Ping {
     var canRelay: Bool { capabilities.contains("relay") }
     /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
     var canDetails: Bool { capabilities.contains("details") }
+    /// The PC keeps a history of the pings and measures the way to the phone (v4.7.2+).
+    var canPings: Bool { capabilities.contains("pings") }
 
     /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
     func can(_ action: String) -> Bool { capabilities.isEmpty || capabilities.contains("action:\(action)") }

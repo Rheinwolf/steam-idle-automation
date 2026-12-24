@@ -371,6 +371,21 @@ cl_preview	Vorschau
 cl_loading	Änderungsprotokoll wird geladen…
 cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
 cl_empty	Nichts gefunden.
+# v4.7.2
+ping_up	Handy zu PC
+ping_down	PC zu Handy
+ping_dir	Richtung
+ping_dir_both	Beide
+ping_period	Zeitraum
+ping_day	24 Stunden
+ping_week	7 Tage
+ping_everything	Alles
+ping_both	Auch vom PC zum Handy messen
+ping_both_text	Beide Zahlen sind Hin- und Rückwege. Die erste stoppt das Handy. Die zweite stoppt der PC: Er wirft dem Handy einen Ball zu und wartet, bis er zurückkommt. Für einen einzelnen Weg müssten zwei Uhren auf die Millisekunde gleich gehen, und das tun sie nie.
+ping_kept	Auf dem PC gespeichert: %1$s
+ping_list	Einzelne Messungen
+ping_empty	In diesem Zeitraum noch nichts gemessen.
+ping_off	Der PC schreibt gerade nichts mit. Das ist in seinen Einstellungen ausgeschaltet.
 push_title	Ein anderer Weg: die App ntfy
 push_hint	Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
 push_enable	Meldungen aufs Handy schicken

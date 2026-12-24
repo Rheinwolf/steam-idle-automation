@@ -371,6 +371,21 @@ cl_preview	anteprima
 cl_loading	Caricamento delle modifiche…
 cl_english	Una parte al momento non è disponibile nella tua lingua ed è mostrata in inglese.
 cl_empty	Nessun risultato.
+# v4.7.2
+ping_up	Telefono a PC
+ping_down	PC a telefono
+ping_dir	Direzione
+ping_dir_both	Entrambe
+ping_period	Periodo
+ping_day	24 ore
+ping_week	7 giorni
+ping_everything	Tutto
+ping_both	Misura anche dal PC al telefono
+ping_both_text	Entrambi i numeri sono viaggi di andata e ritorno. Il primo lo cronometra il telefono. Il secondo il PC: lancia una palla al telefono e aspetta che torni. Per la sola andata servirebbero due orologi uguali al millisecondo, e non lo sono mai.
+ping_kept	Salvate sul PC: %1$s
+ping_list	Singole misurazioni
+ping_empty	Ancora nessuna misura in questo periodo.
+ping_off	Al momento il PC non annota nulla. È disattivato nelle sue impostazioni.
 push_title	Un'altra via: l'app ntfy
 push_hint	Arriva anche se l'app del telefono è chiusa o sei fuori casa. L'app gratuita ntfy mostra i messaggi. Passano dal suo server, che può leggerli e vede l'indirizzo Internet di questo PC.
 push_enable	Invia messaggi al telefono
