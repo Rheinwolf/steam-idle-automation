@@ -862,5 +862,340 @@
     ]
    ]
   }
+ ],
+ "swaps": [
+  {
+   "name": "nearly done waits, twelve hours left runs",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     600
+    ],
+    [
+     21,
+     300
+    ]
+   ],
+   "swap": [
+    10,
+    21
+   ]
+  },
+  {
+   "name": "an endless run gives its place",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ],
+    [
+     13,
+     0,
+     50,
+     true
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     90000
+    ]
+   ],
+   "swap": [
+    13,
+    20
+   ]
+  },
+  {
+   "name": "only a little closer",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     42600
+    ]
+   ],
+   "swap": null
+  },
+  {
+   "name": "just enough closer",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     42599
+    ]
+   ],
+   "swap": [
+    10,
+    20
+   ]
+  },
+  {
+   "name": "the one that waits is the furthest",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     50000
+    ]
+   ],
+   "swap": null
+  },
+  {
+   "name": "endless games do not push",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     0
+    ]
+   ],
+   "swap": null
+  },
+  {
+   "name": "nobody waits",
+   "options": {},
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [],
+   "swap": null
+  },
+  {
+   "name": "another pick is left alone",
+   "options": {
+    "slot_share_pick": "least_left"
+   },
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     600
+    ]
+   ],
+   "swap": null
+  },
+  {
+   "name": "just started games are protected",
+   "options": {
+    "slot_share_min_run_minutes": 60
+   },
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     600
+    ]
+   ],
+   "swap": [
+    10,
+    20
+   ]
+  },
+  {
+   "name": "every game is protected",
+   "options": {
+    "slot_share_min_run_minutes": 600
+   },
+   "games": [
+    [
+     10,
+     43200,
+     9000,
+     false
+    ],
+    [
+     11,
+     1200,
+     3000,
+     false
+    ],
+    [
+     12,
+     20000,
+     100,
+     false
+    ]
+   ],
+   "waiting": [
+    [
+     20,
+     600
+    ]
+   ],
+   "swap": null
+  }
  ]
 }

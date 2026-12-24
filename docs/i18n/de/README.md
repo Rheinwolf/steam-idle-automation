@@ -405,6 +405,7 @@ steam-idle serve playtime
 | 2.2.4 | Handy-App: startet direkt beim Haupt-PC, die Übersicht ist abschaltbar, der Verbindungsweg wird angezeigt | ✅ |
 | 2.2.5 | Neue README: Abzeichen, App-Symbol und Bilder | ✅ |
 | 2.2.6 | Handy-App: Ping-Knopf mit den Millisekunden zum PC und zurück, Änderungsliste per Tipp auf die App-Version | ✅ |
+| 2.2.7 | Geteilte Plätze: Das am weitesten vom Ziel entfernte Spiel pausiert, ein fast fertiges wartet nach einem Neustart nicht mehr | ✅ |
 
 ## Community
 

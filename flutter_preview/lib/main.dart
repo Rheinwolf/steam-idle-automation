@@ -161,7 +161,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.2.6';
+const String kAppVersion = '2.2.7';
 
 Future<void> main(List<String> args) async {
   // v1.5.0: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -482,6 +482,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _shareWasOn = false; // Playtime runs (or ran a moment ago) with shared places
   final Set<int> _shareStopping = {}; // playtime games that are just making room
   final Set<int> _shareLent = {}; // ... and wait to go on
+  final Set<int> _shareSwappedIn = {}; // v2.2.7: got a place because they are closer to the target, once per run
   final Set<int> _limitStopping = {}; // games that make room for the person's own game
   bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
@@ -10078,6 +10079,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// next queued games whenever a worker finishes, honours "Standby / auf neue
   /// Spiele warten" and the automatic library refresh.
   Future<void> _runRealPlaytimeLoop() async {
+    _shareSwappedIn.clear();
     while (_playtimeRunning && !_disposed) {
       await _pumpPlaytimeSlots();
       if (!_playtimeRunning) break;
@@ -10093,6 +10095,7 @@ class _PreviewShellState extends State<PreviewShell>
     try {
       await _shareGive();
       final room = _ptSlotsNow - _workerMgr.activeCountForOwner('idle');
+      if (room == 0) await _shareSwap();
       final todo = RunControl.nextPlaytimeGames(
         _games,
         room,
@@ -10527,6 +10530,42 @@ class _PreviewShellState extends State<PreviewShell>
       _addLog(shareT('share_log_paused', {'name': name}), tag: 'sched');
       await _workerMgr.stopGame(id);
     }
+  }
+
+  /// v2.2.7: while a place is lent, the game furthest from its target waits, not one that is nearly
+  /// done (after a restart, or when a game joins the list). One pair at a time.
+  Future<void> _shareSwap() async {
+    final cfg = _runConfig;
+    if (!SlotShare.isOn(_shareOpts) ||
+        _shareLoan.borrowed <= 0 ||
+        RunControl.normalizePlaytimeOrder(_ptOrder) != 'least_left' ||
+        (cfg is RunConfig && cfg.ranks.isNotEmpty)) {
+      return;
+    }
+    final running = _workerMgr.runningAppIdsForOwner('idle');
+    if (running.any((id) => _shareStopping.contains(id) || _limitStopping.contains(id))) return;
+    final near = RunControl.nextPlaytimeGames(
+      _games,
+      1,
+      _slotPool.isRunning,
+      cfg: cfg,
+      skip: {..._shareWanted, ..._shareSwappedIn},
+      borrowed: Family.room(running, _familyOpts),
+    ).where((g) => !RunControl.alreadyAtTarget(g, cfg));
+    final now = DateTime.now();
+    final swap = SlotShare.pickSwap([
+      for (final id in running)
+        if (!_byHand.contains(id)) _shareRunning(id, now)
+    ], [
+      for (final g in near) (g.appid, EtaEngine.runSecondsForGame(g, cfg))
+    ], _shareOpts);
+    if (swap == null) return;
+    final (far, next) = swap;
+    _shareStopping.add(far);
+    _shareSwappedIn.add(next);
+    _shareLent.addAll([far, next]); // both go first, the closer one before the other
+    _addLog(shareT('share_log_paused', {'name': _gameName(far)}), tag: 'sched');
+    await _workerMgr.stopGame(far);
   }
 
   /// v1.7.0: shared places were switched off while more games run than Playtime may have on its own.

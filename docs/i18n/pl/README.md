@@ -400,6 +400,7 @@ steam-idle serve playtime
 | 2.2.4 | Aplikacja na telefon: otwiera się od razu na głównym komputerze, listę można wyłączyć, widać drogę połączenia | ✅ |
 | 2.2.5 | Nowy README: Odznaki, ikona i obrazy | ✅ |
 | 2.2.6 | Aplikacja na telefon: przycisk Ping z milisekundami do komputera i z powrotem, lista zmian po dotknięciu wersji aplikacji | ✅ |
+| 2.2.7 | Wspólne miejsca: wstrzymywana jest gra najdalej od celu, prawie ukończona nie czeka już po ponownym uruchomieniu | ✅ |
 
 ## Społeczność
 

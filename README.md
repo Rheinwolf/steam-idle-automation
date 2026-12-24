@@ -412,6 +412,7 @@ steam-idle serve playtime
 | 2.2.4 | Phone app: opens straight with the main PC, the overview can be switched off, the way of the connection is shown | ✅ |
 | 2.2.5 | New README: Badges, app icon and pictures | ✅ |
 | 2.2.6 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
+| 2.2.7 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
 
 ## For developers
 
