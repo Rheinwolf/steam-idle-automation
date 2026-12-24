@@ -195,6 +195,8 @@ class LineTest(unittest.TestCase):
         self.server.feed.emit("notice", title="another", text="one")
         self.relay.tick()
         self.assertTrue(until(lambda: words[2:] == ["ring"]), words)     # one ring, and nothing about the content
+        if not REAL:
+            self.assertEqual(self.box.rings, ["ring notice"])            # the box knows the kind, for an iPhone
         self.relay.tick()
         self.assertGreater(self.relay.check(), 0)                       # the phone's line is not taken for the PC's
         self.assertEqual(len(self.call("GET", "/api/v1/events?since=0")[1]["events"]), 2)

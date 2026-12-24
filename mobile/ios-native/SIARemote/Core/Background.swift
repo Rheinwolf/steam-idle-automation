@@ -1,5 +1,6 @@
 import BackgroundTasks
 import Foundation
+import UIKit
 import UserNotifications
 
 /// Runs when iOS lets the app wake up ("Background App Refresh", usually a few times per hour):
@@ -27,7 +28,22 @@ enum Background {
         _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
     }
 
-    static func checkAll() async {
+    /// One check after the other: a push and the visit of iOS at the same time would report everything twice.
+    private actor Turn {
+        private var last: Task<Void, Never>?
+        func run(_ work: @escaping @Sendable () async -> Void) async {
+            let before = last
+            let mine = Task { await before?.value; await work() }
+            last = mine
+            await withTaskCancellationHandler { await mine.value } onCancel: { mine.cancel() }
+        }
+    }
+    private static let turn = Turn()
+
+    /// [pushed]: the PC Apple's push was about; its first news takes the place of that message.
+    static func checkAll(pushed: String? = nil) async { await turn.run { await check(pushed: pushed) } }
+
+    private static func check(pushed: String?) async {
         let store = Store.shared
         let prefs = store.loadPrefs()
         _ = try? await Remote.status() // also refreshes the Live Activity and the widgets
@@ -39,8 +55,11 @@ enum Background {
                 if pc.lastSeq < 0 || ev.seq < pc.lastSeq {
                     store.update(pc.id) { $0.lastSeq = ev.seq }
                 } else {
+                    var place = pushed == pc.id ? "news-\(pc.id)" : nil
                     for e in ev.events where e.seq > pc.lastSeq {
-                        if let body = text(e, prefs: prefs) { await notify(title: pc.name, body: body, id: "\(pc.id)-\(e.seq)", route: route(e)) }
+                        guard let body = text(e, prefs: prefs) else { continue }
+                        await notify(title: pc.name, body: body, id: place ?? "\(pc.id)-\(e.seq)", route: route(e))
+                        place = nil
                     }
                     store.update(pc.id) { $0.lastSeq = max($0.lastSeq, ev.seq) }
                 }
@@ -111,5 +130,44 @@ enum Background {
         c.title = title; c.body = body; c.sound = .default
         if !route.isEmpty { c.userInfo = ["route": route] }
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: c, trigger: nil))
+    }
+}
+
+/// Apple's push (v4.7.7): the letter box asks Apple to ring, the app then fetches the news sealed as always.
+/// Only a box whose owner has the key of the app's publisher can do that; everybody else's says "push": false,
+/// and nothing is sent there. An app from Sideloadly gets no token from Apple, so this ends before it begins.
+@MainActor
+enum ApplePush {
+    private static var token = ""
+
+    static func register() { UIApplication.shared.registerForRemoteNotifications() }
+
+    static func got(_ data: Data) async {
+        token = data.map { String(format: "%02x", $0) }.joined()
+        await sync()
+    }
+
+    /// Tells every box what this iPhone wants to hear about. Also after a change in the settings.
+    static func sync() async {
+        guard !token.isEmpty else { return }
+        let texts = words(Store.shared.loadPrefs())
+        for pc in Store.shared.loadPCs() { await tell(pc, pc.notify ? texts : [:]) }
+    }
+
+    static func tell(_ pc: PC, _ texts: [String: String]) async {
+        guard !token.isEmpty, let way = pc.relay, await way.canPush() else { return }
+        await way.registerDevice(["id": pc.id, "token": token, "texts": texts])
+    }
+
+    /// Every kind of news the user wants, with words that give nothing away: the box and Apple can read them.
+    nonisolated static func words(_ prefs: AppPrefs) -> [String: String] {
+        let kinds = ["notice", "game_finished", "free_claimed"]
+            + ["playtime", "achievements", "free"].flatMap { m in ["finished", "stopped", "standby", "started"].map { "\(m)_\($0)" } }
+        var out: [String: String] = [:]
+        for kind in kinds {
+            guard let text = Background.text(RemoteEvent(["kind": kind, "text": "-", "name": "-", "count": 1]), prefs: prefs) else { continue }
+            out[kind] = ["notice", "game_finished", "free_claimed"].contains(kind) ? t("n_channel") : text
+        }
+        return out
     }
 }

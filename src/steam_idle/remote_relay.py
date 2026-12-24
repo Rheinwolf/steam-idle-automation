@@ -36,7 +36,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, NamedTuple, Optional
+from typing import Any, Callable, Iterable, NamedTuple, Optional
 from urllib.parse import urlsplit
 
 from . import __version__, remote_tls
@@ -351,9 +351,10 @@ class RelayLine(WebSocketLine):
         self._out.append((frame, 0x2))
         self.wake()
 
-    def ring(self) -> None:
-        """There is news: the box passes this bell, and nothing else, to the phones that listen (v4.7.7)."""
-        self._out.append((b"ring", 0x1))
+    def ring(self, kinds: Iterable[str] = ()) -> None:
+        """There is news (v4.7.7): the box rings at the phones that listen, and at iPhones that want these kinds.
+        It learns the kinds of news, never what they say."""
+        self._out.append((" ".join(["ring", ",".join(sorted(set(kinds)))]).strip().encode(), 0x1))
         self.wake()
 
     def wake(self) -> None:
@@ -466,7 +467,7 @@ class Relay:
             return                      # without a line the phones ask by themselves once it is back
         self._rung = now
         if before[0] is feed or feed.seq:
-            line.ring()
+            line.ring(e["kind"] for e in feed.since(before[1] if before[0] is feed else 0)["events"])
 
     def _end(self) -> None:
         self._stop.set()

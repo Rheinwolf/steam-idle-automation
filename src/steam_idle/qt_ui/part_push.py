@@ -14,6 +14,26 @@ from .common import ask, plain
 from .part_base import Part
 
 
+class OwnPushPart(Part):
+    """v4.7.7: the phone app shows the news itself, there is nothing to set up here; only a test."""
+
+    def build(self) -> None:
+        self.test_button = self.button("pp_test", self._test, FIF.SEND, primary=True)
+        self.row(self.test_button)
+        self.state = BodyLabel("", self)
+        self.state.setWordWrap(True)
+        self.lay.addWidget(self.state)
+
+    def sync(self) -> None:
+        self.test_button.setEnabled(self.s.remote_enabled)      # without the remote no phone app hears anything
+
+    def tick(self) -> None:
+        self.sync()
+
+    def _test(self) -> None:
+        self.say(self.state, str(self.win.live.engine.remote_action("notify_test", {}).get("message") or ""))
+
+
 class PhonePushPart(Part):
     def build(self) -> None:
         self.push = self.win.live.engine.phone_push

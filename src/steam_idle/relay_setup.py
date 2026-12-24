@@ -166,6 +166,8 @@ def set_up(token: str, old_url: str = "", keep: tuple[str, str] = ("", ""), *, s
                      {"type": "secret_text", "name": "ACCESS", "text": rr.phone_access(access)}]}
     if not (script and script.get("migration_tag") == MIGRATION):
         metadata["migrations"] = {"new_tag": MIGRATION, "new_sqlite_classes": [CLASS]}
+    if script:              # what the owner added by hand (Apple's push key, docs/APPLE.md) stays
+        metadata["keep_bindings"] = ["secret_text"]
     body, kind = _multipart(metadata, worker_source())
     cf.call("PUT", f"{account}/scripts/{name}", body, kind)
     cf.call("POST", f"{account}/scripts/{name}/subdomain", {"enabled": True, "previews_enabled": False})

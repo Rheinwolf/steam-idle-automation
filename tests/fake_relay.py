@@ -27,6 +27,7 @@ class FakeRelay(ThreadingHTTPServer):
         self.pc_key, self.phone_key = access, rr.phone_access(access)
         self.line = None
         self.phones: list = []
+        self.rings: list[str] = []
         self.lock = threading.Lock()
         self.waiting: dict[bytes, tuple[threading.Event, list[bytes]]] = {}
         self.letters: list[bytes] = []      # what Cloudflare would see
@@ -158,7 +159,8 @@ class _Handler(BaseHTTPRequestHandler):
             box.send(self, b"v%d" % box.version, 0x1)
         box.tell(b"pc:1")
         for data in self._frames():
-            if data == b"ring":
+            if data.split(b" ")[0] == b"ring":
+                box.rings.append(data.decode())
                 if box.version > 1:
                     box.tell(b"ring")
             elif data[:16] in box.waiting:

@@ -133,6 +133,7 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(second["remote_relay_url"], first["remote_relay_url"])
         self.assertNotEqual(second["remote_relay_access"], first["remote_relay_access"])
         self.assertNotIn("migrations", self.cf.uploads[1][0])
+        self.assertEqual([m.get("keep_bindings") for m, _ in self.cf.uploads], [None, ["secret_text"]])
         self.assertEqual(len(self.cf.scripts), 1)
         keys = second["remote_relay_access"], second["remote_relay_key"]        # only a new program: phones stay
         self.assertEqual(self.set_up(old=first["remote_relay_url"], keep=keys), second)
