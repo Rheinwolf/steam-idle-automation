@@ -345,6 +345,7 @@ steam-idle serve playtime
 | 4.6.9 | Wspólne miejsca: wstrzymywana jest gra najdalej od celu, prawie ukończona nie czeka już po ponownym uruchomieniu | ✅ |
 | 4.7.0 | Jedno okno programu na PC, to z Qt; klasyczne okno i program Flutter na PC dostają pożegnalne wydanie | ✅ |
 | 4.7.6 | Usterki z codziennego użycia: pliki w użyciu, gry odrzucane przez Steam i logowanie do rynku | ✅ |
+| 4.7.8 | Ekwipunek zapamiętany na stałe: zawartość, ceny, historia cen i na życzenie cały rynek Steam | ✅ |
 
 ## Społeczność
 

@@ -104,6 +104,42 @@ class InventoryPageTest(unittest.TestCase):
         self.price()
         self.assertIn("EUR", self.page.card_value.value.text())
 
+    def test_prices_stay_visible_when_they_are_old(self):
+        """v4.7.8: contents, prices and history stay; an old price is grey, not gone."""
+        self.price()
+        self.page.desk.book.put(self.page.desk.items[0].market_key, self.page.desk.currency,
+                                mk.Price(70, 70, 1, time.time() - 90 * 86400))
+        self.page.refresh()
+        self.assertTrue(self.page.desk.is_old(self.page.desk.items[0]))
+        self.assertIn("EUR", self.page.card_value.value.text())
+
+    def test_history_worth_and_market_views(self):
+        self.price()
+        day = int(time.time() // 86400)
+        self.client.history = lambda _key: {"ecurrency": 3, "prices": [
+            {"time": (day - n) * 86400, "price_median": 2.0 - n / 100, "purchases": 3} for n in range(60)]}
+        self.page.load_history()
+        self.wait()
+        item = next(i for i in self.page.desk.items if i.marketable)
+        self.assertEqual(self.page.desk.trend(item).month, 18)
+        self.page.show_history(item.market_key, item.name)
+        self.spin()
+        self.assertEqual(len(self.page.prices.history.days), 60)
+        self.assertIn("EUR", self.page.prices.numbers.text())
+        self.page.prices.reject()
+        self.page.desk.load()
+        self.wait()
+        self.page.set_view("worth")
+        self.assertEqual(len(self.page.worth.days), 1)
+        self.assertIn("EUR", self.page.worth.numbers.text())
+        self.page.set_view("market")
+        self.spin()
+        self.assertTrue(self.page.market.run_btn.isVisible())
+        self.assertFalse(self.page.panel.isVisible())       # it only filters the inventory
+        self.assertFalse(self.page.market.pause_btn.isVisible())
+        self.page.set_view("items")
+        self.assertEqual(self.page.panel.isVisible(), self.page.filter_btn.isChecked())
+
     def test_filter_views_and_columns(self):
         self.page.set_view("games")
         rows = self.page.games.model.rows()

@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.8] – 2026-12-24
+
+### Eklendi – Envanter her şeyi hatırlıyor
+- **İçerik ve fiyatlar kalıyor:** Envanter sayfası internet veya oturum olmadan bile son bilinen durumla hemen açılıyor. Eski fiyatlar kaybolmak yerine griye dönüyor. Eski bir fiyata göre asla satış yapılmıyor; önce Steam'e yeniden soruluyor.
+- **“Fiyat geçmişi”:** Bir eşyaya sağ tıklamak, satılan adetlerle birlikte grafiğini gösteriyor; ayrıca 30 günlük eğilim sütunu ve CSV olarak dışa aktarma var. “Değerin seyri” envanterinin günden güne ne kadar ettiğini gösteriyor.
+- **“Tüm pazar” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyayı fiyat ve teklifleriyle önbelleğe koyuyor ve aranabilir yapıyor. Yavaşça ve senin girişin olmadan soruyor, kaldığı yeri hatırlıyor ve duraklatılabiliyor. Tüm sınırlar ayarlanabilir.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Düzeltildi – Günlük kullanımın kaydında bulundu

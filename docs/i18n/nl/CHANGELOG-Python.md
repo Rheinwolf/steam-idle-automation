@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.7.8] – 2026-12-24
+
+### Toegevoegd – De inventaris onthoudt alles
+- **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
+- **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.
+- **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Opgelost – Gevonden in het logboek van dagelijks gebruik

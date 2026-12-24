@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.7.8] – 2026-12-24
+
+### Added – The inventory remembers everything
+- **Contents and prices stay:** The Inventory page opens at once with what it knew last, even offline or without a sign-in. Old prices turn grey instead of disappearing. Nothing is ever sold by an old price; Steam is asked again first.
+- **“Price history”:** Right-click an item for its chart with pieces sold, a 30-day trend column, and export as CSV. “Worth over time” shows what your inventory was worth day by day.
+- **“Whole market” (off by default):** Puts about 460,000 items with price and offers into the cache and makes them searchable. It asks slowly and without your login, remembers its place, and can be paused. All limits are options.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Fixed – Found in the log of everyday use

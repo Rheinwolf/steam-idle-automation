@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import threading
 import time
@@ -556,6 +557,39 @@ def iter_keys(path: Path, part: str) -> Iterator[str]:
         if len(rows) < PAGE_ROWS:
             return
         last = rows[-1][0]
+
+
+def find_rows(path: Path, part: str, words: Iterable[str], order: str, limit: int, *, prefix: bool = False,
+              ) -> tuple[list[tuple[str, str, str]], int]:
+    """v4.7.8: ``(part, key, JSON text)`` of the entries that have every word in their key or value, and how
+    many there are. ``prefix``: in every map whose name begins with ``part``. ``order`` is SQL of the program's
+    own, never something typed. Goes through every row: call it from a thread."""
+    folder, doc = _split(path)
+    marks, args = ["doc=?"], [doc]
+    if prefix:
+        marks += ["part>=?", "part<?"]
+        args += [part, part + "\U0010ffff"]
+    else:
+        marks.append("part=?")
+        args.append(part)
+    for word in words:
+        marks.append("(key LIKE ? ESCAPE '\\' OR value LIKE ? ESCAPE '\\')")
+        args += ["%" + re.sub(r"([\\%_])", r"\\\1", word) + "%"] * 2
+    where = " AND ".join(marks)
+    with _lock:
+        conn = _reader(folder)
+        if conn is None:                # RAM only: there is no second connection
+            return _find(_connect(folder), where, args, order, limit)
+    try:
+        return _find(conn, where, args, order, limit)
+    finally:
+        conn.close()
+
+
+def _find(conn: sqlite3.Connection, where: str, args: list, order: str, limit: int) -> tuple[list, int]:
+    total = int(conn.execute(f"SELECT COUNT(*) FROM docs WHERE {where}", args).fetchone()[0])
+    return conn.execute(f"SELECT part, key, value FROM docs WHERE {where} ORDER BY {order} LIMIT ?",
+                        (*args, limit)).fetchall(), total
 
 
 def count_rows(path: Path, part: str) -> int:

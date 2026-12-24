@@ -345,6 +345,7 @@ steam-idle serve playtime
 | 4.6.9 | Paylaşılan yerler: hedefine en uzak oyun duraklar, neredeyse biten oyun yeniden başlatmadan sonra beklemez | ✅ |
 | 4.7.0 | PC programı için tek pencere, Qt penceresi; klasik pencere ve PC için Flutter programı birer veda sürümü alıyor | ✅ |
 | 4.7.6 | Günlük kullanımdan hatalar: kullanımdaki dosyalar, Steam’in reddettiği oyunlar ve pazar oturumu | ✅ |
+| 4.7.8 | Envanter kalıcı olarak saklanıyor: içerik, fiyatlar, fiyat geçmişi ve istersen tüm Steam pazarı | ✅ |
 
 ## Topluluk
 

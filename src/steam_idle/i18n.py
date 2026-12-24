@@ -3551,6 +3551,12 @@ from .i18n_packages import TEXTS as _PACKAGES_TEXTS  # noqa: E402
 for _lang, _texts in _PACKAGES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.7.8: price history and the catalog of the market, also in their own file (all 17 languages)
+from .i18n_price_cache import TEXTS as _PRICE_CACHE_TEXTS  # noqa: E402
+
+for _lang, _texts in _PRICE_CACHE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 

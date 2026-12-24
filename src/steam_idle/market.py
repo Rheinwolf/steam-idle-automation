@@ -962,6 +962,10 @@ class MarketClient:
             raise MarketError("login")
         return parse_card_set(page)
 
+    def history(self, key: str) -> Any:
+        """Every day since the item exists (see :mod:`price_history`); ``None`` for what was never sold."""
+        return self._ask("/market/actions", "QueryPriceHistory", *split_key(key))
+
     # Steam's data address of the new market: a method name and its arguments
     def _ask(self, path: str, method: str, *args: Any, change: bool = False) -> Any:
         kind = {"x-valve-request-type": "mutationAction" if change else "queryAction"}
@@ -1075,6 +1079,15 @@ class MarketClient:
             referer=f"{HOST}/profiles/{self.steamid}/gamecards/{badge.appid}/")
         if not isinstance(data, dict) or data.get("success") not in (1, True):
             raise MarketError("refused", _message(json.dumps(data)))
+
+
+class OpenMarket(MarketClient):
+    """What Steam tells everybody about the market. No login is ever sent, so no account can be held back for it.
+
+    Do not ask for compressed answers here: Steam refuses such questions at once with "too many requests" (24 Dec 2026)."""
+
+    def __init__(self, opener: Optional[Callable[..., Any]] = None) -> None:
+        super().__init__(None, 0, opener or urllib.request.urlopen)
 
 
 def _result_text(answer: Any) -> str:

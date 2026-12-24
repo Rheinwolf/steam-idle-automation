@@ -345,6 +345,7 @@ steam-idle serve playtime
 | 4.6.9 | Gedeelde plaatsen: het spel dat het verst van zijn doel is pauzeert, een bijna klaar spel wacht niet meer na een herstart | ✅ |
 | 4.7.0 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
 | 4.7.6 | Fouten uit het dagelijks gebruik: bestanden in gebruik, spellen die Steam weigert en de aanmelding bij de markt | ✅ |
+| 4.7.8 | Inventaris blijvend bewaard: inhoud, prijzen, prijsverloop en als je wilt de hele Steam-markt | ✅ |
 
 ## Community
 

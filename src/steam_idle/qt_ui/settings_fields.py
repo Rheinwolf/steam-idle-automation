@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -954,6 +954,22 @@ GROUPS: tuple[Group, ...] = (
             number("pkgs_recent", *steam_packages.LIMITS["pkgs_recent"][1:], 10_000),
             number("pkgs_pause_ms", *steam_packages.LIMITS["pkgs_pause_ms"][1:], 50),
             switch("pkgs_single"),
+        ), advanced=True),
+        Section("mc_title", (
+            switch("mkt_on"),
+            Part("market", ("mc_start", "mc_update", "mc_go_on", "pk_pause", "mc_delete")),
+            choice("mkt_scope", _pairs("mkt_scope_", market_catalog.SCOPES)),
+            switch("mkt_auto"),
+            number("mkt_days", *market_catalog.LIMITS["mkt_days"][1:], needs=on("mkt_auto")),
+        ), "mc_hint"),
+        Section("mc_title", (
+            number("mkt_pause", *market_catalog.LIMITS["mkt_pause"][1:]),
+            number("mkt_rest_minutes", *market_catalog.LIMITS["mkt_rest_minutes"][1:]),
+            Field("mkt_only", TEXT, hint="mkt_ids_hint", clean=str.strip),
+            Field("mkt_skip", TEXT, clean=str.strip),
+            number("mkt_points", *market_catalog.LIMITS["mkt_points"][1:], 10),
+            number("mkt_results", *market_catalog.LIMITS["mkt_results"][1:], 100),
+            switch("mkt_convert"),
         ), advanced=True),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
