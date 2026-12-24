@@ -9,18 +9,20 @@
 ## الإبلاغ عن خطأ أو طلب ميزة
 1. ابحث أولًا في [البلاغات الموجودة](https://github.com/Rheinwolf/steam-idle-automation/issues).
 2. افتح بلاغًا جديدًا باستخدام نموذج **Bug report** أو **Feature request**.
-3. اذكر البرنامج (Python أو تطبيق الهاتف) والإصدار ونظامك.
+3. اذكر البرنامج (Python/Tkinter أو Flutter/Dart أو تطبيق الهاتف) والإصدار ونظامك.
 4. أرفق إن أمكن الملف `steam_idle.log` من `المستندات/Steam Idle Automation` – **احذف أولًا مفاتيح API وملفات تعريف الارتباط وكلمات المرور.**
 
 مشكلات الأمان لا تُنشر أبدًا في بلاغ عام: راجع [SECURITY.md](SECURITY.md).
 
 ## إجراء تغيير
 1. انسخ المستودع (Fork) وأنشئ فرعًا من `main`.
-2. شغّل الاختبارات:
+2. حافظ على تطابق برنامجَي سطح المكتب: الميزة في `src/steam_idle/` تحتاج عادة إلى مثيلها في `flutter_preview/lib/`.
+3. شغّل الاختبارات:
    - Python: `python -m unittest discover -s tests` (اكتب الاختبارات الجديدة كـ `unittest.TestCase`).
+   - Flutter: `cd flutter_preview && flutter test`.
    - تطبيق الهاتف: `cd mobile && flutter test`.
-3. أضف سطرًا إلى `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
-4. افتح طلب دمج واملأ القالب.
+4. أضف سطرًا إلى `CHANGELOG-Python.md` / `CHANGELOG-Flutter.md` / `CHANGELOG-Mobile.md`.
+5. افتح طلب دمج واملأ القالب.
 
 ## قواعد المشروع
 - **اللغة:** الشيفرة والتعليقات والوثائق بالإنجليزية. توجد النصوص والوثائق أيضًا في 16 ترجمة (`docs/i18n/<اللغة>/`)؛ حدّثها أو اذكر في طلب الدمج أنها ما زالت ناقصة.

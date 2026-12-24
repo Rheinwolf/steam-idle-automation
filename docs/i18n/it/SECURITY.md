@@ -5,7 +5,7 @@
 > ℹ️ Questa è una traduzione. Fa fede la versione inglese.
 
 ## Versioni supportate
-Solo l'**ultima release** riceve correzioni di sicurezza. Aggiorna prima di segnalare: il programma per PC e l'app per telefono cercano gli aggiornamenti da soli.
+Solo l'**ultima release** riceve correzioni di sicurezza. Aggiorna prima di segnalare: i due programmi desktop e l'app per telefono cercano gli aggiornamenti da soli.
 
 | Versione | Supportata |
 |---|---|

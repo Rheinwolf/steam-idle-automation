@@ -1,6 +1,6 @@
 # AI assistants – MCP server
 
-The program is an **MCP server** ([Model Context Protocol](https://modelcontextprotocol.io/)), the open standard AI apps use to talk to tools, since 3.5.3. Any MCP client – Claude Desktop, Claude Code, ChatGPT/Codex CLI, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, your own script – gets the same tools. There is no AI-specific interface to build: an AI that speaks MCP can use the program.
+Both programs are an **MCP server** ([Model Context Protocol](https://modelcontextprotocol.io/)), the open standard AI apps use to talk to tools: Python since 3.5.3, Flutter since 3.9.9. Any MCP client – Claude Desktop, Claude Code, ChatGPT/Codex CLI, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, your own script – gets the same tools. There is no AI-specific interface to build: an AI that speaks MCP can use the program.
 
 User guide: [wiki → AI assistants](https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants). Phone remote API (a different, older interface): [REMOTE_API.md](REMOTE_API.md).
 
@@ -12,21 +12,21 @@ User guide: [wiki → AI assistants](https://github.com/Rheinwolf/steam-idle-aut
                                 │ HTTP POST, Bearer <ai key>
  AI app ──HTTP──────────────────┼──► http://127.0.0.1:8766/mcp  (AI server, inside the running program)
  AI app ──stdio──► SteamIdleAutomation.exe --mcp ┘          │
-          (bridge, reads port+key                    MCP core ──► the app's remote bridge (UI thread)
+          (Python only: bridge, reads port+key       MCP core ──► the app's remote bridge (UI thread)
            from config.json)                                      status / list / log / action
 ```
 
-| File | Job |
-|---|---|
-| `src/steam_idle/mcp_core.py` | JSON-RPC 2.0 / MCP: tools, resources, prompts, header checks, redaction of secrets |
-| `src/steam_idle/ai_server.py` | Streamable HTTP endpoint on `127.0.0.1`, key check, lockout, Host/Origin check, self test |
-| `src/steam_idle/mcp_setup.py` | ready-made settings per AI app, `ai-connection.json`, handing the extension to Claude |
-| `src/steam_idle/ai_connect.py` | *Connect Claude* window with the three lamps |
-| `src/steam_idle/mcp_stdio.py` | stdio transport for apps that start a program |
+| Python | Flutter | Job |
+|---|---|---|
+| `src/steam_idle/mcp_core.py` | `lib/core/mcp_core.dart`, `lib/core/mcp_tools.dart` (generated) | JSON-RPC 2.0 / MCP: tools, resources, prompts, header checks, redaction of secrets |
+| `src/steam_idle/ai_server.py` | `lib/core/ai_server.dart` | Streamable HTTP endpoint on `127.0.0.1`, key check, lockout, Host/Origin check, self test |
+| `src/steam_idle/mcp_setup.py` | `lib/core/mcp_setup.dart` | ready-made settings per AI app, `ai-connection.json`, handing the extension to Claude |
+| `src/steam_idle/ai_connect.py` | `lib/ai_panel.dart` | *Connect Claude* window with the three lamps |
+| `src/steam_idle/mcp_stdio.py` | – | stdio transport for apps that start a program |
 
-The program uses only the standard library here, the bridge only Node's own modules.
+Python uses only the standard library here, Flutter only `dart:io`, the bridge only Node's own modules.
 
-**One source:** tools, texts and prompts live in `mcp_core.py`. `python packaging/gen_mcp_files.py` makes the rest from it: the bridge's `offline.json` and the extension `steam-idle.mcpb`. `--check` compares (tests), `--mcpb` writes only the extension, named like on the release page.
+**One source:** tools, texts and prompts live in `mcp_core.py`. `python packaging/gen_mcp_files.py` makes the rest from it: `mcp_tools.dart`, the bridge's `offline.json` and the extension `steam-idle.mcpb` for both programs. `--check` compares (tests), `--mcpb` writes only the extension, named like on the release page.
 
 ## Claude extension and plugin
 
@@ -55,7 +55,7 @@ The program uses only the standard library here, the bridge only Node's own modu
 
 **Streamable HTTP** – `POST http://127.0.0.1:<ai_port>/mcp`, header `Authorization: Bearer <ai_key>`, body one JSON-RPC message (a batch array is accepted too). The answer is `application/json`; notifications get `202 Accepted` without a body. `GET /mcp` and `DELETE /mcp` answer `405` (no server-sent stream, no sessions: the server is stateless). `GET /` is a small health answer.
 
-**stdio** – `SteamIdleAutomation.exe --mcp` (packaged; also works in the windowed `.exe`, which gets its pipes as Windows standard handles) or `python -m steam_idle.mcp_stdio` with `PYTHONPATH=src`. One JSON message per line. `SIA_DATA_DIR` overrides the data folder (tests, build smoke test), but only for a folder inside the system temp folder; a `config.json` that links out of the data folder is ignored. The bridge reads only `ai_enabled`, `ai_port` and `ai_key` from `config.json`, at every message.
+**stdio (Python program)** – `SteamIdleAutomation.exe --mcp` (packaged; also works in the windowed `.exe`, which gets its pipes as Windows standard handles) or `python -m steam_idle.mcp_stdio` with `PYTHONPATH=src`. One JSON message per line. `SIA_DATA_DIR` overrides the data folder (tests, build smoke test), but only for a folder inside the system temp folder; a `config.json` that links out of the data folder is ignored. The bridge reads only `ai_enabled`, `ai_port` and `ai_key` from `config.json`, at every message.
 
 **Older direct entry of Claude Desktop** – up to 3.9.8 *Connect Claude Desktop* wrote the `--mcp` command into `claude_desktop_config.json`. That entry keeps working; the connect window removes it as soon as Claude has come in through the extension, so nothing appears twice.
 
@@ -103,7 +103,7 @@ Item fields are those of the phone API (`appid`, `name`, `state`, `hours`, `targ
 ## Resources and prompts
 
 - `sia://status` – live overview (JSON).
-- `sia://help/<lang>/<page>` – manual pages from `docs/wiki/`, 17 languages (bundled into the executable); `resources/list` names the English ones.
+- `sia://help/<lang>/<page>` – manual pages from `docs/wiki/`, 17 languages (Python: bundled into the executable; Flutter: loaded from the repository when asked, the pages of its own version first); `resources/list` names the English ones.
 - Prompts: `status_report`, `what_next` (read-only suggestion).
 
 ## Try it
@@ -113,11 +113,11 @@ Item fields are those of the phone API (`appid`, `name`, `state`, `hours`, `targ
 curl -s http://127.0.0.1:8766/mcp -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
      -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_status","arguments":{}}}'
 
-# stdio
+# stdio (Python)
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | PYTHONPATH=src python -m steam_idle.mcp_stdio
 
 # official inspector
 npx @modelcontextprotocol/inspector node integrations/claude-plugin/server/index.js
 ```
 
-Tests: `tests/test_mcp.py`, `tests/test_mcp_plugin.py` (bridge, extension, generated files), `claude plugin test integrations/claude-plugin` (status line). The release build runs `--mcp` once per executable (`packaging/build.py`, smoke test).
+Tests: `tests/test_mcp.py`, `tests/test_mcp_plugin.py` (bridge, extension, generated files), `claude plugin test integrations/claude-plugin` (status line), `flutter_preview/test/mcp_test.dart`. The release build runs `--mcp` once per executable (`packaging/build.py`, smoke test).

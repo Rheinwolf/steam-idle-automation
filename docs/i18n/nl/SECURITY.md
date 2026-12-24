@@ -5,7 +5,7 @@
 > ℹ️ Dit is een vertaling. De Engelse versie is leidend.
 
 ## Ondersteunde versies
-Alleen de **nieuwste release** krijgt beveiligingsfixes. Werk bij voordat je iets meldt – het pc-programma en de telefoon-app zoeken zelf naar updates.
+Alleen de **nieuwste release** krijgt beveiligingsfixes. Werk bij voordat je iets meldt – beide desktopprogramma's en de telefoon-app zoeken zelf naar updates.
 
 | Versie | Ondersteund |
 |---|---|

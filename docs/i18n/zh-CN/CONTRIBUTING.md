@@ -9,18 +9,20 @@
 ## 报告错误或请求功能
 1. 先搜索[已有的 issue](https://github.com/Rheinwolf/steam-idle-automation/issues)。
 2. 用 **Bug report** 或 **Feature request** 表单新建 issue。
-3. 说明程序（Python 或手机应用）、版本和你的系统。
+3. 说明程序（Python/Tkinter、Flutter/Dart 或手机应用）、版本和你的系统。
 4. 如果可以，请附上 `文档/Steam Idle Automation` 中的 `steam_idle.log` – **先删除 API 密钥、Cookie 和密码。**
 
 安全问题绝不要发在公开 issue 中：见 [SECURITY.md](SECURITY.md)。
 
 ## 提交修改
 1. Fork 仓库并从 `main` 创建分支。
-2. 运行测试：
+2. 保持两个桌面程序一致：`src/steam_idle/` 中的功能通常在 `flutter_preview/lib/` 中也需要。
+3. 运行测试：
    - Python：`python -m unittest discover -s tests`（新测试写成 `unittest.TestCase`）。
+   - Flutter：`cd flutter_preview && flutter test`。
    - 手机应用：`cd mobile && flutter test`。
-3. 在 `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` 中添加条目。
-4. 打开拉取请求并填写模板。
+4. 在 `CHANGELOG-Python.md` / `CHANGELOG-Flutter.md` / `CHANGELOG-Mobile.md` 中添加条目。
+5. 打开拉取请求并填写模板。
 
 ## 项目规则
 - **语言：** 代码、注释和文档使用英语。文本和文档另有 16 种翻译（`docs/i18n/<语言>/`）；请更新它们，或在拉取请求中注明仍需翻译。

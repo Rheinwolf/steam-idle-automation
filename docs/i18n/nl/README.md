@@ -24,7 +24,7 @@
 
 > ℹ️ Dit is een vertaling. De Engelse versie is leidend.
 
-Een alles-in-één-gereedschapskist met grafische interface voor **je eigen** Steam-bibliotheek: hij verzamelt speeltijd, ontgrendelt achievements in jouw tempo (optioneel, standaard uit), claimt gratis Steam-pakketten en biedt nog veel meer Steam-hulpmiddelen – zonder dat een spel echt start, zonder terminal en zonder configuratiebestanden met de hand te bewerken. Het is één programma voor Windows, macOS (Apple Silicon) en Linux, plus een optionele afstandsbediening voor je telefoon (Android/iOS).
+Een alles-in-één-gereedschapskist met grafische interface voor **je eigen** Steam-bibliotheek: hij verzamelt speeltijd, ontgrendelt achievements in jouw tempo (optioneel, standaard uit), claimt gratis Steam-pakketten en biedt nog veel meer Steam-hulpmiddelen – zonder dat een spel echt start, zonder terminal en zonder configuratiebestanden met de hand te bewerken. Er zijn twee zelfstandige programma's – Python/Tkinter (Windows, macOS Apple Silicon & Linux) en Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus een optionele afstandsbediening voor je telefoon (Android/iOS).
 
 > ✅ **Huidige release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
 
@@ -65,27 +65,22 @@ Tien kant-en-klare ontwerpen of je eigen kleuren. Eén klik is genoeg, het venst
 <sub>Klik op een afbeelding om die groot te zien. De games en getallen op de afbeeldingen zijn verzonnen. De afbeeldingen tonen het Python-programma.</sub>
 <!-- tour:end -->
 
-## Eén programma voor de pc
+## Twee zelfstandige programma's
 
-Steam Idle Automation is **één programma** voor Windows, macOS en Linux, overal met hetzelfde venster.
+Steam Idle Automation bestaat uit **twee onafhankelijke programma's** die je apart kunt installeren, gebruiken en bijwerken, of naast elkaar:
 
-| | 🐍 **Steam Idle Automation** |
-|---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
-| Wijzigingslog | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| Naam | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
+| Wijzigingslog | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-De bestanden hebben nog steeds “Python-Tkinter” in hun naam, zodat oudere versies hun update vinden. Tkinter zelf is sinds 4.7.0 weg.
-
-**🧩 Eén Setup per systeem:** Windows `…-Windows-Setup.exe` (geanimeerd, kiest zelf x64 of ARM64), Linux `…-Linux-Setup.run` (geanimeerd, kiest zelf x86_64 of ARM64, start met `sh <bestand>`) en macOS `…-macOS-Setup.dmg`. Alle losse bestanden uit de tabel hierboven (Setups, Portables, pakketten) staan in `…-All-Files.zip` op de releasepagina.
+**🧩 Eén Setup per systeem:** Windows `…-Windows-Setup.exe` (geanimeerd, kiest zelf x64 of ARM64), Linux `…-Linux-Setup.run` (geanimeerd, kiest zelf x86_64 of ARM64, start met `sh <bestand>`) en macOS `…-macOS-Setup.dmg` – elk bevat beide programma's. Je kiest welk(e) programma('s) je wilt, en de Setups voor Windows en Linux tonen per programma of het nieuw wordt geïnstalleerd of bijgewerkt. Elk programma houdt zijn eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Alle losse bestanden uit de tabel hierboven (Setups, Portables, pakketten) staan in `…-All-Files.zip` op de releasepagina.
 
 **🎒 Portable op Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (of `-arm64-`) is ÉÉN bestand – maak het uitvoerbaar (`chmod +x`, of *Eigenschappen → Uitvoeren toestaan*) en dubbelklik, niets te installeren. Op een Mac pak je `…-Python-Tkinter-macos-arm64-Portable.zip` uit en start je `SteamIdleAutomation.app` (eerste keer: rechtsklik → **Open**, omdat de app niet door Apple ondertekend is).
 
-Het programma zoekt zelf naar updates. Sinds 3.6.8 werkt het zichzelf in seconden bij zonder Setup: het downloadt `…-Update.zip` op de achtergrond en **⟳ Update now** wisselt die in terwijl draaiende spellen doorgaan.
-
-**Het Flutter-programma voor de pc is gestopt:** de laatste versie is v4.7.0 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
+Elke release bevat beide programma's met één gedeeld versienummer. Elk programma zoekt zelf naar updates, toont alleen de eigen wijzigingen en downloadt alleen de eigen Setup. Instellingen en voortgang (`Documenten/Steam Idle Automation`) worden gedeeld. Sinds 3.6.8 werkt elk programma zichzelf in seconden bij zonder Setup: het downloadt zijn eigen `…-Update.zip` op de achtergrond en **⟳ Update now** zet hem over terwijl lopende games doorgaan.
 
 ## Wat het doet
 
@@ -126,7 +121,7 @@ Het programma zoekt zelf naar updates. Sinds 3.6.8 werkt het zichzelf in seconde
 
 ## 📱 Afstandsbediening via telefoon (nieuw in 3.0.0)
 
-Bedien het programma vanuit de browser van je telefoon – zonder app store, zonder account, zonder cloud.
+Bedien beide programma's vanuit de browser van je telefoon – zonder app store, zonder account, zonder cloud.
 
 1. **Op de pc:** *Instellingen → Afstandsbediening via telefoon → Inschakelen*. Er verschijnen een QR-code en een koppelcode van 8 tekens.
 2. **Op de telefoon (zelfde wifi):** scan de QR-code met de camera. Bij de eerste start vraagt Windows naar de firewall – klik op *Toegang toestaan*.
@@ -406,7 +401,6 @@ steam-idle serve playtime
 | 4.6.8 | Telefoon-app: pingknop met de milliseconden naar de pc en terug, wijzigingen via een tik op de app-versie | ✅ |
 | 4.6.9 | Gedeelde plaatsen: het spel dat het verst van zijn doel is pauzeert, een bijna klaar spel wacht niet meer na een herstart | ✅ |
 | 4.7.0 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
-| 4.7.1 | Eén programma voor de pc: het Flutter-programma zit er niet meer bij, de telefoon-apps blijven | ✅ |
 
 ## Community
 

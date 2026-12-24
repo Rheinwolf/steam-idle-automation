@@ -8,7 +8,7 @@
 
 ## What gets signed
 
-Only Windows files that GitHub Actions builds from this repository's own source code: the Python Portable `.exe` files and Setups and the Combo Setup. Nothing built on a personal computer is signed, and files made by others are never signed by this project.
+Only Windows files that GitHub Actions builds from this repository's own source code: the Python and Flutter Portable `.exe` files and Setups and the Combo Setup. Nothing built on a personal computer is signed, and files made by others are never signed by this project.
 
 ## Team roles
 

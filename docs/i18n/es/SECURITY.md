@@ -5,7 +5,7 @@
 > ℹ️ Esta es una traducción. La versión en inglés es la que prevalece.
 
 ## Versiones compatibles
-Solo la **última versión** recibe correcciones de seguridad. Actualiza antes de informar: el programa para PC y la app móvil buscan actualizaciones por sí solos.
+Solo la **última versión** recibe correcciones de seguridad. Actualiza antes de informar: los dos programas de escritorio y la app móvil buscan actualizaciones por sí solos.
 
 | Versión | Compatible |
 |---|---|

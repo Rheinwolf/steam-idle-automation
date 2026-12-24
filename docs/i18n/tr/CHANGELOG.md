@@ -9,12 +9,6 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.7.1] – 2026-12-24
-
-### Değiştirildi – PC için tek program
-- **PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
-- **Daha basit kurulumlar:** Windows, Linux ve Mac kurulumları tek bir program içerir ve artık hangisini istediğini sormaz. Kurulu bir Flutter programına dokunulmaz; onu diğer programlar gibi kaldırabilirsin.
-
 ## [4.7.0] – 2026-12-24
 
 ### Eklendi – Veda sürümleri

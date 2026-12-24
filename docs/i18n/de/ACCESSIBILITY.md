@@ -7,7 +7,7 @@
 Alle sollen Steam Idle Automation benutzen können.
 
 ## Was wir tun
-- **Farben:** dunkle Designs mit starkem Textkontrast.
+- **Farben:** dunkle Designs mit starkem Textkontrast; das Flutter-Programm bietet drei Themes (Steam Neon, Arcade Trophy, Minimal Studio).
 - **Tastatur:** die Hauptfunktionen sind per Tastatur erreichbar (Tab, Enter, Leertaste, Pfeiltasten in Tabellen).
 - **Klare Texte:** kurze, einfache Sprache und Erklärungen beim Drüberfahren mit der Maus.
 - **Sprachen:** Englisch und Deutsch in den Programmen; Doku in 17 Sprachen.
@@ -20,7 +20,7 @@ Alle sollen Steam Idle Automation benutzen können.
 
 ## Bekannte Einschränkungen
 - Das Python-Programm hat mehrere helle und dunkle Designs und eine einstellbare Schriftgröße. Wie gut es mit Screenreadern (NVDA, JAWS, Sprachausgabe, VoiceOver) zusammenarbeitet, ist noch nicht systematisch getestet.
-- Große Tabellen sind mit Screenreader mühsam.
+- Große Tabellen sind mit Screenreader mühsam; das Flutter-Programm ist hier besser.
 - Manche Statusfarben (grün/rot) brauchen den Text daneben, damit sie für Farbenblinde eindeutig sind.
 
 ## Barriere melden

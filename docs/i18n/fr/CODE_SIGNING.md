@@ -10,7 +10,7 @@
 
 ## Ce qui est signé
 
-Uniquement les fichiers Windows que GitHub Actions construit à partir du code source de ce dépôt : les `.exe` Portable et les Setup Python, ainsi que le Setup combiné. Rien de ce qui est construit sur un ordinateur personnel n'est signé, et ce projet ne signe jamais les fichiers d'autrui.
+Uniquement les fichiers Windows que GitHub Actions construit à partir du code source de ce dépôt : les `.exe` Portable et les Setup Python et Flutter, ainsi que le Setup combiné. Rien de ce qui est construit sur un ordinateur personnel n'est signé, et ce projet ne signe jamais les fichiers d'autrui.
 
 ## Rôles de l'équipe
 

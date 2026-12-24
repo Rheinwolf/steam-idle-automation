@@ -9,18 +9,20 @@ Merci de vouloir aider ! Chaque rapport de bug, idée, traduction et pull reques
 ## Signaler un bug ou demander une fonction
 1. Cherche d'abord dans les [issues existantes](https://github.com/Rheinwolf/steam-idle-automation/issues).
 2. Ouvre une nouvelle issue avec le formulaire **Bug report** ou **Feature request**.
-3. Indique le programme (Python ou application mobile), la version et ton système.
+3. Indique le programme (Python/Tkinter, Flutter/Dart ou application mobile), la version et ton système.
 4. Joins si possible `steam_idle.log` depuis `Documents/Steam Idle Automation` – **retire d'abord les clés API, cookies et mots de passe.**
 
 Les problèmes de sécurité ne vont jamais dans une issue publique : voir [SECURITY.md](SECURITY.md).
 
 ## Proposer une modification
 1. Fais un fork du dépôt et crée une branche depuis `main`.
-2. Lance les tests :
+2. Garde les deux programmes de bureau alignés : une fonction dans `src/steam_idle/` demande en général la même dans `flutter_preview/lib/`.
+3. Lance les tests :
    - Python : `python -m unittest discover -s tests` (nouveaux tests en `unittest.TestCase`).
+   - Flutter : `cd flutter_preview && flutter test`.
    - Application mobile : `cd mobile && flutter test`.
-3. Ajoute une entrée dans `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
-4. Ouvre une pull request et remplis le modèle.
+4. Ajoute une entrée dans `CHANGELOG-Python.md` / `CHANGELOG-Flutter.md` / `CHANGELOG-Mobile.md`.
+5. Ouvre une pull request et remplis le modèle.
 
 ## Règles du projet
 - **Langue :** code, commentaires et docs en anglais. Les textes et docs existent aussi en 16 traductions (`docs/i18n/<langue>/`) ; mets-les à jour ou indique dans la pull request qu'elles restent à faire.

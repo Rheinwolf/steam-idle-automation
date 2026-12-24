@@ -24,7 +24,7 @@
 
 > ℹ️ यह एक अनुवाद है। अंग्रेज़ी संस्करण ही मान्य है।
 
-**आपकी अपनी** Steam लाइब्रेरी के लिए ग्राफ़िकल इंटरफ़ेस वाला ऑल-इन-वन टूलबॉक्स: यह प्लेटाइम जोड़ता है, आपकी चुनी गति से अचीवमेंट अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद), मुफ़्त Steam पैकेज क्लेम करता है और कई अन्य Steam सहायक सुविधाएँ देता है – बिना कोई गेम वास्तव में चलाए, बिना टर्मिनल और बिना कॉन्फ़िगरेशन फ़ाइलें हाथ से बदले। यह Windows, macOS (Apple Silicon) और Linux के लिए एक ही प्रोग्राम है, साथ में एक वैकल्पिक फ़ोन रिमोट (Android/iOS)।
+**आपकी अपनी** Steam लाइब्रेरी के लिए ग्राफ़िकल इंटरफ़ेस वाला ऑल-इन-वन टूलबॉक्स: यह प्लेटाइम जोड़ता है, आपकी चुनी गति से अचीवमेंट अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद), मुफ़्त Steam पैकेज क्लेम करता है और कई अन्य Steam सहायक सुविधाएँ देता है – बिना कोई गेम वास्तव में चलाए, बिना टर्मिनल और बिना कॉन्फ़िगरेशन फ़ाइलें हाथ से बदले। यह दो स्वतंत्र प्रोग्राम के रूप में आता है – Python/Tkinter (Windows, macOS Apple Silicon और Linux) और Flutter/Dart (Windows, macOS Apple Silicon और Linux) – साथ में एक वैकल्पिक फ़ोन रिमोट (Android/iOS)।
 
 > ✅ **वर्तमान रिलीज़ ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
 
@@ -65,27 +65,22 @@
 <sub>बड़ा देखने के लिए किसी तस्वीर पर क्लिक करें। तस्वीरों के गेम और आँकड़े काल्पनिक हैं। तस्वीरें Python प्रोग्राम की हैं।</sub>
 <!-- tour:end -->
 
-## PC के लिए एक प्रोग्राम
+## दो स्वतंत्र प्रोग्राम
 
-Steam Idle Automation Windows, macOS और Linux के लिए **एक ही प्रोग्राम** है, हर जगह एक जैसी विंडो के साथ।
+Steam Idle Automation **दो स्वतंत्र प्रोग्रामों** के रूप में आता है, जिन्हें आप अलग-अलग या साथ-साथ इंस्टॉल, उपयोग और अपडेट कर सकते हैं:
 
-| | 🐍 **Steam Idle Automation** |
-|---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
-| बदलाव सूची | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| नाम | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
+| बदलाव सूची | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-फ़ाइलों के नाम में अब भी “Python-Tkinter” है, ताकि पुराने संस्करण अपना अपडेट ढूँढ सकें। Tkinter खुद 4.7.0 से हट चुका है।
-
-**🧩 हर सिस्टम के लिए एक Setup:** Windows `…-Windows-Setup.exe` (एनिमेटेड, x64 या ARM64 खुद चुनता है), Linux `…-Linux-Setup.run` (एनिमेटेड, x86_64 या ARM64 खुद चुनता है, `sh <फ़ाइल>` से चलाएँ) और macOS `…-macOS-Setup.dmg`। ऊपर की तालिका की सभी अलग फ़ाइलें (Setups, Portables, पैकेज) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
+**🧩 हर सिस्टम के लिए एक Setup:** Windows `…-Windows-Setup.exe` (एनिमेटेड, x64 या ARM64 खुद चुनता है), Linux `…-Linux-Setup.run` (एनिमेटेड, x86_64 या ARM64 खुद चुनता है, `sh <फ़ाइल>` से चलाएँ) और macOS `…-macOS-Setup.dmg` – हर एक में दोनों प्रोग्राम हैं। आप चुनते हैं कि कौन-सा प्रोग्राम चाहिए, और Windows व Linux के Setup हर प्रोग्राम के लिए दिखाते हैं कि नया इंस्टॉल होगा या अपडेट। हर प्रोग्राम का अपना नाम, फ़ोल्डर, शॉर्टकट, अनइंस्टॉलर और अपडेट जाँच बनी रहती है। ऊपर की तालिका की सभी अलग फ़ाइलें (Setups, Portables, पैकेज) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
 
 **🎒 Linux और Mac पर पोर्टेबल:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (या `-arm64-`) सिर्फ़ एक फ़ाइल है – इसे चलाने योग्य बनाएँ (`chmod +x`, या *Properties → Allow executing*) और डबल-क्लिक करें, कुछ भी इंस्टॉल नहीं करना। Mac पर `…-Python-Tkinter-macos-arm64-Portable.zip` खोलें और `SteamIdleAutomation.app` चलाएँ (पहली बार: राइट-क्लिक → **Open**, क्योंकि यह Apple से साइन नहीं है)।
 
-प्रोग्राम खुद अपडेट ढूँढता है। 3.6.8 से यह बिना Setup के कुछ सेकंड में अपडेट होता है: `…-Update.zip` बैकग्राउंड में डाउनलोड करता है और **⟳ Update now** उसे बदल देता है, जबकि गेम चलते रहते हैं।
-
-**PC का Flutter प्रोग्राम समाप्त हो गया है:** इसका आखिरी संस्करण v4.7.0 है और [अपने अलग पेज](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) पर मिलता रहेगा। इंस्टॉल की हुई कॉपी चलती रहेगी, पर उसे अब अपडेट नहीं मिलेंगे। सेटिंग्स और प्रगति साझा हैं: इस रिलीज़ का प्रोग्राम इंस्टॉल करें और आगे बढ़ें। फ़ोन ऐप बने रहेंगे और हर रिलीज़ के साथ आते हैं।
+हर रिलीज़ में दोनों प्रोग्राम एक साझा संस्करण संख्या के साथ होते हैं। हर प्रोग्राम खुद अपडेट खोजता है, केवल अपने बदलाव दिखाता है और केवल अपना Setup डाउनलोड करता है। सेटिंग्स और प्रगति (`Documents/Steam Idle Automation`) साझा हैं। 3.6.8 से हर प्रोग्राम बिना Setup के कुछ सेकंड में खुद अपडेट होता है: वह अपना `…-Update.zip` बैकग्राउंड में डाउनलोड करता है और **⟳ Update now** गेम चलते-चलते उसे बदल देता है।
 
 ## यह क्या करता है
 
@@ -126,7 +121,7 @@ Steam Idle Automation Windows, macOS और Linux के लिए **एक ह�
 
 ## 📱 फ़ोन रिमोट (3.0.0 में नया)
 
-अपने फ़ोन के ब्राउज़र से प्रोग्राम चलाएँ – न ऐप स्टोर, न अकाउंट, न क्लाउड।
+अपने फ़ोन के ब्राउज़र से दोनों प्रोग्राम चलाएँ – न ऐप स्टोर, न अकाउंट, न क्लाउड।
 
 1. **PC पर:** *सेटिंग्स → फ़ोन रिमोट → चालू करें*। एक QR कोड और 8 अक्षरों का पेयरिंग कोड दिखता है।
 2. **फ़ोन पर (वही Wi-Fi):** कैमरे से QR कोड स्कैन करें। पहली बार Windows फ़ायरवॉल के बारे में पूछे तो *पहुँच की अनुमति दें* पर क्लिक करें।
@@ -406,7 +401,6 @@ steam-idle serve playtime
 | 4.6.8 | फ़ोन ऐप: PC तक और वापस के मिलीसेकंड दिखाने वाला पिंग बटन, ऐप संस्करण पर टैप से बदलावों की सूची | ✅ |
 | 4.6.9 | साझा जगहें: लक्ष्य से सबसे दूर वाला गेम रुकता है, लगभग पूरा गेम दोबारा शुरू होने के बाद इंतज़ार नहीं करता | ✅ |
 | 4.7.0 | PC प्रोग्राम की अब एक ही विंडो, Qt वाली; क्लासिक विंडो और PC का Flutter प्रोग्राम एक विदाई रिलीज़ पाते हैं | ✅ |
-| 4.7.1 | PC के लिए एक प्रोग्राम: Flutter प्रोग्राम अब शामिल नहीं है, फ़ोन ऐप बने रहेंगे | ✅ |
 
 ## समुदाय
 

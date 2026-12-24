@@ -5,7 +5,7 @@
 > ℹ️ To jest tłumaczenie. Wiążąca jest wersja angielska.
 
 ## Wspierane wersje
-Poprawki bezpieczeństwa dostaje tylko **najnowsze wydanie**. Zaktualizuj przed zgłoszeniem – program na PC i aplikacja na telefon same szukają aktualizacji.
+Poprawki bezpieczeństwa dostaje tylko **najnowsze wydanie**. Zaktualizuj przed zgłoszeniem – oba programy desktopowe i aplikacja na telefon same szukają aktualizacji.
 
 | Wersja | Wspierana |
 |---|---|

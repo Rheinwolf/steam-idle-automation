@@ -10,7 +10,7 @@
 
 ## Wat wordt ondertekend
 
-Alleen Windows-bestanden die GitHub Actions bouwt uit de eigen broncode van deze repository: de Portable-`.exe`'s en Setups van Python en de Combo-Setup. Niets wat op een eigen computer is gebouwd wordt ondertekend, en dit project ondertekent nooit bestanden van anderen.
+Alleen Windows-bestanden die GitHub Actions bouwt uit de eigen broncode van deze repository: de Portable-`.exe`'s en Setups van Python en Flutter en de Combo-Setup. Niets wat op een eigen computer is gebouwd wordt ondertekend, en dit project ondertekent nooit bestanden van anderen.
 
 ## Rollen in het team
 

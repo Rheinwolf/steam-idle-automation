@@ -24,7 +24,7 @@
 
 > ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
 
-**Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. Windows, macOS (Apple Silicon) ve Linux için tek bir programdır; ayrıca isteğe bağlı bir telefon kumandası (Android/iOS) vardır.
+**Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. İki bağımsız program olarak gelir – Python/Tkinter (Windows, macOS Apple Silicon ve Linux) ve Flutter/Dart (Windows, macOS Apple Silicon ve Linux) – ayrıca isteğe bağlı bir telefon kumandası (Android/iOS).
 
 > ✅ **Güncel sürüm ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
 
@@ -65,27 +65,22 @@ On hazır tasarım ya da kendi renkleriniz. Bir tıklama yeter, pencere hemen de
 <sub>Büyük görmek için bir resme tıklayın. Resimlerdeki oyunlar ve sayılar uydurmadır. Resimler Python programını gösterir.</sub>
 <!-- tour:end -->
 
-## PC için tek program
+## İki bağımsız program
 
-Steam Idle Automation, Windows, macOS ve Linux için **tek bir programdır** ve her yerde aynı pencereyi kullanır.
+Steam Idle Automation, ayrı ayrı ya da yan yana kurup kullanabileceğin ve güncelleyebileceğin **iki bağımsız program** olarak gelir:
 
-| | 🐍 **Steam Idle Automation** |
-|---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
-| Değişiklik günlüğü | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| Ad | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
+| Değişiklik günlüğü | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-Eski sürümler güncellemelerini bulabilsin diye dosya adlarında hâlâ “Python-Tkinter” geçer. Tkinter'ın kendisi 4.7.0'dan beri yok.
-
-**🧩 Sistem başına bir Setup:** Windows `…-Windows-Setup.exe` (animasyonlu, x64 veya ARM64'ü kendisi seçer), Linux `…-Linux-Setup.run` (animasyonlu, x86_64 veya ARM64'ü kendisi seçer, `sh <dosya>` ile başlatın) ve macOS `…-macOS-Setup.dmg`. Yukarıdaki tablodaki tüm tekil dosyalar (Setup'lar, Portable'lar, paketler) sürüm sayfasındaki `…-All-Files.zip` içindedir.
+**🧩 Sistem başına bir Setup:** Windows `…-Windows-Setup.exe` (animasyonlu, x64 veya ARM64'ü kendisi seçer), Linux `…-Linux-Setup.run` (animasyonlu, x86_64 veya ARM64'ü kendisi seçer, `sh <dosya>` ile başlatın) ve macOS `…-macOS-Setup.dmg` – her biri iki programı da içerir. Hangi program(lar)ı istediğinizi seçersiniz; Windows ve Linux Setup'ları her biri için yeni kurulum mu güncelleme mi olduğunu gösterir. Her program kendi adını, klasörünü, kısayolunu, kaldırıcısını ve güncelleme denetimini korur. Yukarıdaki tablodaki tüm tekil dosyalar (Setup'lar, Portable'lar, paketler) sürüm sayfasındaki `…-All-Files.zip` içindedir.
 
 **🎒 Linux ve Mac'te taşınabilir:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (veya `-arm64-`) TEK bir dosyadır – çalıştırılabilir yapın (`chmod +x` ya da *Özellikler → Çalıştırmaya izin ver*) ve çift tıklayın, kurulum yok. Mac'te `…-Python-Tkinter-macos-arm64-Portable.zip` dosyasını açın ve `SteamIdleAutomation.app`'i başlatın (ilk sefer: sağ tık → **Aç**, çünkü Apple tarafından imzalı değil).
 
-Program güncellemeleri kendisi arar. 3.6.8'den beri Setup olmadan saniyeler içinde güncellenir: `…-Update.zip` dosyasını arka planda indirir ve **⟳ Update now**, oyunlar çalışmaya devam ederken dosyaları değiştirir.
-
-**PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
+Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program güncellemeleri kendisi denetler, yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup dosyasını indirir. Ayarlar ve ilerleme (`Belgeler/Steam Idle Automation`) ortaktır. 3.6.8'den beri her program Setup olmadan saniyeler içinde kendini günceller: kendi `…-Update.zip` dosyasını arka planda indirir ve **⟳ Update now** oyunlar devam ederken onu uygular.
 
 ## Neler yapar
 
@@ -126,7 +121,7 @@ Program güncellemeleri kendisi arar. 3.6.8'den beri Setup olmadan saniyeler iç
 
 ## 📱 Telefondan uzaktan kumanda (3.0.0'da yeni)
 
-Programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve bulut yok.
+Her iki programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve bulut yok.
 
 1. **PC'de:** *Ayarlar → Telefondan uzaktan kumanda → Aç*. Bir QR kodu ve 8 karakterli eşleştirme kodu görünür.
 2. **Telefonda (aynı Wi-Fi):** QR kodunu kamerayla tara. İlk başlatmada Windows güvenlik duvarını sorar – *Erişime izin ver*'e tıkla.
@@ -406,7 +401,6 @@ steam-idle serve playtime
 | 4.6.8 | Telefon uygulaması: PC'ye gidiş dönüş milisaniyesini gösteren Ping düğmesi, uygulama sürümüne dokununca yenilikler | ✅ |
 | 4.6.9 | Paylaşılan yerler: hedefine en uzak oyun duraklar, neredeyse biten oyun yeniden başlatmadan sonra beklemez | ✅ |
 | 4.7.0 | PC programı için tek pencere, Qt penceresi; klasik pencere ve PC için Flutter programı birer veda sürümü alıyor | ✅ |
-| 4.7.1 | PC için tek program: Flutter programı artık dahil değil, telefon uygulamaları kalıyor | ✅ |
 
 ## Topluluk
 

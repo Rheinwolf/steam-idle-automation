@@ -9,18 +9,20 @@
 ## バグ報告や機能の要望
 1. まず[既存の issue](https://github.com/Rheinwolf/steam-idle-automation/issues) を検索してください。
 2. **Bug report** または **Feature request** フォームで新しい issue を作ってください。
-3. プログラム（Python、スマホアプリ）、バージョン、お使いのシステムを書いてください。
+3. プログラム（Python/Tkinter、Flutter/Dart、スマホアプリ）、バージョン、お使いのシステムを書いてください。
 4. 可能なら `ドキュメント/Steam Idle Automation` の `steam_idle.log` を添付してください – **先に API キー、Cookie、パスワードを消してください。**
 
 セキュリティ問題は公開 issue に書かないでください：[SECURITY.md](SECURITY.md) を参照。
 
 ## 変更を加える
 1. リポジトリをフォークし、`main` からブランチを作ります。
-2. テストを実行します：
+2. 2 つのデスクトッププログラムをそろえてください：`src/steam_idle/` の機能は、たいてい `flutter_preview/lib/` にも必要です。
+3. テストを実行します：
    - Python: `python -m unittest discover -s tests`（新しいテストは `unittest.TestCase` で）。
+   - Flutter: `cd flutter_preview && flutter test`。
    - スマホアプリ: `cd mobile && flutter test`。
-3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` に記載を追加します。
-4. プルリクエストを作り、テンプレートを埋めます。
+4. `CHANGELOG-Python.md` / `CHANGELOG-Flutter.md` / `CHANGELOG-Mobile.md` に記載を追加します。
+5. プルリクエストを作り、テンプレートを埋めます。
 
 ## プロジェクトのルール
 - **言語:** コード、コメント、ドキュメントは英語。テキストとドキュメントは 16 の翻訳（`docs/i18n/<言語>/`）もあります。更新するか、まだ必要だとプルリクエストに書いてください。
