@@ -2,12 +2,18 @@
 
 > 🌍 [English](../../../CHANGELOG.md) · Nederlands
 
-Wijzigingen die beide programma's betreffen staan hier **één keer**, nieuwste eerst. De twee programmalogboeken hieronder noemen alleen wat in dat programma alleen veranderde.
+Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, nieuwste eerst. Wat alleen in een van beide veranderde, staat in het eigen logboek:
 
-Tot en met v2.2.8 waren er twee programma's voor de pc. Elk heeft een eigen wijzigingslog; dat van Flutter eindigt daar:
+- 🖥️ [Desktop-app](CHANGELOG-Python.md)
+- 📱 [Telefoon-app](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [2.4.1] – 2026-12-24
+
+### Gewijzigd – Desktop-app en telefoon-app, verder niets
+- **Naast de versie:** de telefoon-app, de webpagina voor de telefoon en het updatevenster zeggen ‘Desktop-app’ in plaats van het verouderde ‘Python/Tkinter’. Oudere telefoon-apps tonen dat ook zodra de pc deze versie heeft (in het Engels).
+- **Het besturingssysteem van de pc:** het staat achter de naam, bijvoorbeeld ‘Desktop-app (Windows 11) v2.4.1’. De pc stuurt het mee, maar alleen naar telefoons die ermee gekoppeld zijn.
+- **Overal dezelfde indeling:** de releasepagina en het wijzigingslogboek kennen alleen nog de desktop-app en de telefoon-app. Wat beide betreft, staat er één keer, onder beide namen.
 
 ## [2.3.7] – 2026-12-24
 

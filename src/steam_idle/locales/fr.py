@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "Vraiment commencer à débloquer des succès ? Les succès débloqués ne peuvent pas être reverrouillés par ce programme.",
     "tray_hint_bubble": "Toujours en marche ici près de l'horloge. Clique pour un aperçu, clic droit pour « Quitter ».",
     "tray_hidden_log": "Fenêtre cachée – le programme continue dans la zone de notification (icône près de l'horloge).",
-    "check_updates": "Rechercher une version plus récente de cette app au démarrage (édition Python/Tkinter seulement)",
+    "check_updates": "Rechercher une version plus récente de cette app au démarrage",
     "refund_guard": "Protection remboursement : ne pas faire tourner les jeux encore remboursables",
     "refund_guard_days": "jours dans la bibliothèque",
     "refund_guard_hours": "heures jouées",

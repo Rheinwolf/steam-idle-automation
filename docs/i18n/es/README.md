@@ -420,6 +420,7 @@ steam-idle serve playtime
 | 2.3.8 | Inventario guardado de forma permanente: contenido, precios, historial y, si quieres, todo el mercado de Steam | ✅ |
 | 2.3.9 | La ventana ya no se congela al abrir el registro de cambios | ✅ |
 | 2.4.0 | Historial de cada objeto del inventario: cuántos tenías, cuánto costaba y cuándo | ✅ |
+| 2.4.1 | Solo quedan dos nombres: aplicación de escritorio y aplicación móvil | ✅ |
 
 ## Comunidad
 

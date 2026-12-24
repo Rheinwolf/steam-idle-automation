@@ -4,7 +4,7 @@
 
 | Ścieżka | Zawartość |
 |---|---|
-| `src/steam_idle/` | program Python/Tkinter (`app.py` interfejs, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = jedna gra, `library.py`, `freepackages.py`, narzędzia …) |
+| `src/steam_idle/` | program Python/Qt (`app.py` interfejs, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = jedna gra, `library.py`, `freepackages.py`, narzędzia …) |
 | `mobile/` | aplikacja na telefon (Flutter, Android + iOS) |
 | `tests/` | testy Pythona (`unittest`), fałszywe biblioteki Steam w C |
 | `packaging/` | skrypty PyInstaller/Inno Setup, pomocniki budowania |

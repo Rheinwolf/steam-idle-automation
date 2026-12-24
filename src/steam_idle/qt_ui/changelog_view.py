@@ -162,7 +162,7 @@ class ChangelogView(QWidget):
             return
         wanted = set(item.data(Qt.ItemDataRole.UserRole))
         self.text.setMarkdown(changelog.markdown((e for e in self.entries if e.version in wanted),
-                                                 self.t("upd_log_nothing")))
+                                                 self.t("upd_log_nothing"), self.t))
         self.text.verticalScrollBar().setValue(0)
         self._offer(next(iter(wanted)) if len(wanted) == 1 else "")
 

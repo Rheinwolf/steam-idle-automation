@@ -89,6 +89,8 @@ game_toggle	이 게임 시작 또는 중지
 about	정보
 app_version	앱 버전 %1$s · 리모컨 API v1
 pc_program	PC 프로그램
+app_desktop	데스크톱 앱
+app_phone	휴대폰 앱
 n_channel	PC 활동
 n_started	%1$s 시작됨
 n_finished	%1$s 완료 – 더 할 일이 없습니다
@@ -362,8 +364,8 @@ cl_title	새로운 기능
 cl_installed	이 휴대폰
 cl_on_pc	PC
 cl_offline	지금은 GitHub에 연결할 수 없습니다. 이 휴대폰에 이미 있는 내용을 보여 줍니다.
-cl_nothing	이 버전에서는 PC 프로그램만 바뀌었습니다.
-cl_others	PC 프로그램도 표시
+cl_nothing	이 버전에서는 데스크톱 앱만 바뀌었습니다.
+cl_others	데스크톱 앱도 표시
 cl_tests	테스트 줄도 표시
 cl_search	변경 기록 검색
 cl_new	새 버전

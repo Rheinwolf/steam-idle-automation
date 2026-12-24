@@ -291,8 +291,8 @@ class AppState extends ChangeNotifier {
       roadError = '';
       _fails = 0;
       if (ping == null) unawaited(_loadPing());
-      if (s.host.isNotEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app)) {
-        await _saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(name: s.host, version: s.version, app: s.app) : p]);
+      if (s.host.isNotEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os)) {
+        await _saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(name: s.host, version: s.version, app: s.app, os: s.os) : p]);
       }
     } on AuthError {
       conn = Conn.auth;

@@ -224,7 +224,7 @@ nav.tabs button.on .ico { filter: none; }
   'use strict';
   var I18N = {
     en: {
-      title: 'Steam Idle Remote', pairTitle: 'Connect to your PC',
+      title: 'Steam Idle Remote', app: 'Desktop app', pairTitle: 'Connect to your PC',
       pairHelp: 'Enter the remote code shown in Steam Idle Automation under Settings › Remote control (or scan the QR code there).',
       pairBtn: 'Connect', pairWrong: 'Wrong code. Please check it and try again.', pairLocked: 'Too many wrong codes – wait a minute.',
       offline: 'No connection to the PC. Is the app running and the PC awake? Retrying…',
@@ -254,7 +254,7 @@ nav.tabs button.on .ico { filter: none; }
       ev_game_finished: '✅ {name} reached its target'
     },
     de: {
-      title: 'Steam Idle Fernbedienung', pairTitle: 'Mit deinem PC verbinden',
+      title: 'Steam Idle Fernbedienung', app: 'Desktop-App', pairTitle: 'Mit deinem PC verbinden',
       pairHelp: 'Gib den Fernbedienungs-Code ein, den Steam Idle Automation unter Einstellungen › Fernbedienung anzeigt (oder scanne dort den QR-Code).',
       pairBtn: 'Verbinden', pairWrong: 'Falscher Code. Bitte prüfen und nochmal versuchen.', pairLocked: 'Zu viele falsche Codes – bitte eine Minute warten.',
       offline: 'Keine Verbindung zum PC. Läuft die App und ist der PC wach? Ich versuche es weiter…',
@@ -374,7 +374,7 @@ nav.tabs button.on .ico { filter: none; }
   var last = null;
   function render(s) {
     last = s;
-    $('hdrSub').textContent = (s.app === 'python' ? 'Python/Tkinter' : 'Flutter/Dart') + ' v' + s.version + ' · ' + (s.host || '');
+    $('hdrSub').textContent = t('app') + (s.os ? ' (' + s.os + ')' : '') + ' v' + s.version + ' · ' + (s.host || '');
     var pt = s.playtime || {}, ach = s.achievements || {}, fr = s.free || {}, lib = s.library || {};
     tag('ptTag', pt.running, pt.standby);
     $('ptActive').textContent = pt.active; $('ptOpen').textContent = pt.open;

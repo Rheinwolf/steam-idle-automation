@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "Naprawdę zacząć odblokowywać osiągnięcia? Odblokowanych osiągnięć ten program nie może ponownie zablokować.",
     "tray_hint_bubble": "Nadal działa tutaj obok zegara. Kliknij, by zobaczyć przegląd, prawy klik dla \"Zakończ\".",
     "tray_hidden_log": "Okno ukryte – program działa dalej w obszarze powiadomień (ikona obok zegara).",
-    "check_updates": "Przy starcie sprawdzaj, czy jest nowsza wersja tej aplikacji (tylko edycja Python/Tkinter)",
+    "check_updates": "Przy starcie sprawdzaj, czy jest nowsza wersja tej aplikacji",
     "refund_guard": "Ochrona zwrotu: nie idluj gier, które nadal można zwrócić",
     "refund_guard_days": "dni w bibliotece",
     "refund_guard_hours": "rozegranych godzin",

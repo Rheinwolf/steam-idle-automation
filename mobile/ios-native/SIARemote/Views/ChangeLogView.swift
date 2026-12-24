@@ -135,7 +135,8 @@ struct ChangeLogView: View {
             if open {
                 if e.parts.isEmpty { Text(t("cl_nothing")).font(.subheadline).foregroundStyle(Color.soft) }
                 ForEach(e.parts, id: \.kind) { part in
-                    if let name = ChangeLog.names[part.kind] { Text(name).font(.subheadline.weight(.bold)).foregroundStyle(d.accent) }
+                    let title = ChangeLog.title(part.kind, e.version)
+                    if !title.isEmpty { Text(title).font(.subheadline.weight(.bold)).foregroundStyle(d.accent) }
                     ForEach(Array(ChangeLog.lines(part.text).enumerated()), id: \.offset) { line($0.element) }
                 }
             }

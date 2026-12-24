@@ -27,7 +27,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Alleen versies installeren die minstens zo lang uit zijn (uren) / Minstens zo veel tijd tussen twee automatische updates (uren) (1.7.7) |
 | `update_unfinished` | `previous` | Als de nieuwste versie nog wordt gebouwd: `previous` = Nieuwste voltooide versie nemen (aanbevolen), `wait` = Op de nieuwste versie wachten, `early` = Nemen zodra het bestand voor deze pc er is (1.7.1) |
 | `update_pending_minutes` | 15 | Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (1.7.1) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Taal van de wijzigingen ("" = Zelfde als het programma) / Wijzigingen: ook het andere programma en de telefoon-app tonen / Wijzigingen: ook de regels over nieuwe tests tonen (1.7.1) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Taal van de wijzigingen ("" = Zelfde als het programma) / Wijzigingen: ook de telefoon-app tonen / Wijzigingen: ook de regels over nieuwe tests tonen (1.7.1) |
 | `update_back_updates` | "stay" | Automatische updates na een downgrade: `stay` = Uit, maar wel nieuwe versies melden / `quiet` = Uit, en ook niet naar nieuwe versies zoeken / `keep` = Laten zoals ze zijn (kan meteen weer de nieuwste halen) (2.2.0) |
 | `update_back_backup` / `update_back_keep` | true / 5 | Instellingen en lijsten kopiëren vóór een downgrade / Zoveel van deze kopieën bewaren, 1–50 (2.2.0) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Een zelf gestarte Setup mag het programma bijwerken terwijl het draait: games lopen door, het programma start vanzelf opnieuw. Uit: de Setup vraagt het en sluit het programma eerst, zoals voorheen. De games stoppen dan. / Maximaal zo lang op de Setup wachten (minuten), 1–60 (1.7.3) |
@@ -347,7 +347,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (1.9.0) |
 | `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (1.9.0) |
 | `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (1.9.0) |
-| `bundles_auto` | aan | Vanzelf opnieuw laden als de lijst te oud is (2.1.1) |
+| `bundles_auto` | aan | Automatisch bijwerken als de lijst te oud is (2.1.1) |
 | `bundles_cache_hours` | 24 | Te oud na (uren) (2.1.1) |
 | `bundles_full_days` | 14 | Alle nummers opnieuw doorlopen na (dagen) (2.1.1) |
 | `bundles_pause_ms` | 500 | Pauze tussen twee vragen (ms) (2.1.1) |
@@ -370,8 +370,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pkgs_single` | off | Ook pakketten met maar één game tonen bij het zoeken naar pakketten (2.1.9) |
 | `mkt_on` | off | De hele Steam-markt in de cache houden (2.3.8) |
 | `mkt_scope` | all | Wat laden (2.3.8) |
-| `mkt_auto` | on | Alles vanzelf opnieuw laden (2.3.8) |
-| `mkt_days` | 30 | Opnieuw laden na (dagen) (2.3.8) |
+| `mkt_auto` | on | Automatisch bijwerken (2.3.8) |
+| `mkt_days` | 30 | Bijwerken om de (dagen) (2.3.8) |
 | `mkt_pause` | 5 | Pauze tussen twee vragen (seconden) (2.3.8) |
 | `mkt_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (2.3.8) |
 | `mkt_only` | "" | Alleen deze spellen (AppID's) (2.3.8) |

@@ -27,7 +27,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Yalnızca en az bu kadar süredir yayında olan sürümleri kur (saat) / İki otomatik güncelleme arasında en az bu kadar süre bırak (saat) (1.7.7) |
 | `update_unfinished` | `previous` | En yeni sürüm hâlâ hazırlanıyorsa: `previous` = Tamamlanmış en yeni sürümü al (önerilen), `wait` = En yeni sürümü bekle, `early` = Bu bilgisayarın dosyası gelir gelmez al (1.7.1) |
 | `update_pending_minutes` | 15 | Sürüm hazırlanırken yeniden bakma aralığı (dakika) (1.7.1) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Değişiklik günlüğünün dili ("" = Programla aynı) / Değişiklik günlüğü: diğer programı ve telefon uygulamasını da göster / Değişiklik günlüğü: yeni testlerle ilgili satırları da göster (1.7.1) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Değişiklik günlüğünün dili ("" = Programla aynı) / Değişiklik günlüğü: telefon uygulamasını da göster / Değişiklik günlüğü: yeni testlerle ilgili satırları da göster (1.7.1) |
 | `update_back_updates` | "stay" | Eski sürüme dönüşten sonra otomatik güncellemeler: `stay` = Kapalı, ama yeni sürümleri haber ver / `quiet` = Kapalı, yeni sürüm de aranmasın / `keep` = Olduğu gibi bırak (hemen yeni sürüme geri çekebilir) (2.2.0) |
 | `update_back_backup` / `update_back_keep` | true / 5 | Eski sürüme dönmeden önce ayarları ve listeleri kopyala / Bu kopyalardan kaç tane saklansın, 1–50 (2.2.0) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Sizin başlattığınız kurulum, programı çalışırken güncelleyebilir: oyunlar sürer, program kendiliğinden yeniden başlar. Kapalı: kurulum eskisi gibi sorar ve önce programı kapatır. O zaman oyunlar durur. / Kurulum için en fazla bekleme (dakika), 1–60 (1.7.3) |
@@ -347,7 +347,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `store_search_facts_limit` | 200 | mağaza aramasında “Bitirme sürelerini ve ProtonDB'yi yükle” düğmesine bir tıklamayla sorulan oyun sayısı (1.9.0) |
 | `proton_cache_days` | 30 | ProtonDB'ye bir oyunun yeniden sorulmasına kadar geçen gün (1.9.0) |
 | `proton_pause_ms` | 300 | ProtonDB'ye iki soru arasındaki bekleme, milisaniye (1.9.0) |
-| `bundles_auto` | açık | Liste eskiyince kendiliğinden yeniden yükle (2.1.1) |
+| `bundles_auto` | açık | Liste eskiyince otomatik güncelle (2.1.1) |
 | `bundles_cache_hours` | 24 | Şu kadar saat sonra eski (2.1.1) |
 | `bundles_full_days` | 14 | Tüm numaraları şu kadar gün sonra yeniden tara (2.1.1) |
 | `bundles_pause_ms` | 500 | İki soru arasındaki ara (ms) (2.1.1) |
@@ -370,8 +370,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `pkgs_single` | off | Paket aramasında tek oyunlu paketleri de göster (2.1.9) |
 | `mkt_on` | off | Tüm Steam pazarını önbellekte tut (2.3.8) |
 | `mkt_scope` | all | Ne yüklensin (2.3.8) |
-| `mkt_auto` | on | Her şeyi kendiliğinden yeniden yükle (2.3.8) |
-| `mkt_days` | 30 | Şu kadar gün sonra yeniden yükle (2.3.8) |
+| `mkt_auto` | on | Otomatik güncelle (2.3.8) |
+| `mkt_days` | 30 | Güncelleme aralığı (gün) (2.3.8) |
 | `mkt_pause` | 5 | İki soru arasındaki ara (saniye) (2.3.8) |
 | `mkt_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (2.3.8) |
 | `mkt_only` | "" | Yalnızca bu oyunlar (AppID) (2.3.8) |

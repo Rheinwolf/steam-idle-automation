@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "本当に実績の解除を始めますか？ 解除した実績はこのプログラムでは再ロックできません。",
     "tray_hint_bubble": "ここ、時計の横でまだ実行中です。クリック – 概要、右クリック –「終了」。",
     "tray_hidden_log": "ウィンドウを隠しました – プログラムは通知領域で実行を続けています（時計の横のアイコン）。",
-    "check_updates": "起動時にこのアプリの新しいバージョンを確認（Python/Tkinter 版のみ）",
+    "check_updates": "起動時にこのアプリの新しいバージョンを確認",
     "refund_guard": "返金ガード：まだ返金できるゲームはアイドルしない",
     "refund_guard_days": "日間ライブラリに",
     "refund_guard_hours": "時間プレイ済み",

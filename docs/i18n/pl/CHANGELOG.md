@@ -2,12 +2,18 @@
 
 > 🌍 [English](../../../CHANGELOG.md) · Polski
 
-Zmiany dotyczące obu programów są tu podane **raz**, od najnowszych. Dwa dzienniki programów poniżej podają tylko to, co zmieniło się w danym programie.
+To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest tu zapisane **jeden raz**, od najnowszych. To, co zmieniło się tylko w jednej z nich, jest w jej własnej liście zmian:
 
-Do wersji v2.2.8 były dwa programy na PC. Każdy ma własny dziennik zmian; ten dla Fluttera tam się kończy:
+- 🖥️ [Aplikacja na komputer](CHANGELOG-Python.md)
+- 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [2.4.1] – 2026-12-24
+
+### Zmieniono – Aplikacja na komputer i aplikacja na telefon, nic więcej
+- **Obok wersji:** aplikacja na telefon, strona internetowa dla telefonu i okno aktualizacji pokazują „Aplikacja na komputer” zamiast przestarzałego „Python/Tkinter”. Starsze aplikacje na telefon też to pokażą, gdy tylko komputer będzie miał tę wersję (po angielsku).
+- **System operacyjny komputera:** jest podany za nazwą, na przykład „Aplikacja na komputer (Windows 11) v2.4.1”. Komputer go wysyła, ale tylko do sparowanych z nim telefonów.
+- **Wszędzie ten sam podział:** strona wydania i lista zmian znają już tylko aplikację na komputer i aplikację na telefon. To, co dotyczy obu, jest tam raz, pod obiema nazwami.
 
 ## [2.3.7] – 2026-12-24
 

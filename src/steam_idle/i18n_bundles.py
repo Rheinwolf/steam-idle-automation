@@ -50,7 +50,7 @@ Everything up to 1 €
 Well reviewed, up to 2 € per game
 90 % off or more
 Discount ends soon
-Load again by itself when the list is too old
+Update automatically when the list is too old
 Too old after (hours):
 Look through all numbers again after (days):
 Pause between questions (ms):
@@ -134,7 +134,7 @@ Ab 3 Spielen für bis zu 5 €
 Gut bewertet, bis 2 € pro Spiel
 90 % Rabatt oder mehr
 Rabatt endet bald
-Von selbst neu laden, wenn die Liste zu alt ist
+Automatisch aktualisieren, wenn die Liste zu alt ist
 Zu alt nach (Stunden):
 Alle Nummern neu durchgehen nach (Tagen):
 Pause zwischen zwei Fragen (ms):
@@ -218,7 +218,7 @@ Tout jusqu'à 1 €
 Bien notés, jusqu'à 2 € par jeu
 90 % de remise ou plus
 La promo se termine bientôt
-Recharger tout seul quand la liste est trop vieille
+Mettre à jour automatiquement quand la liste est trop vieille
 Trop vieille après (heures) :
 Reparcourir tous les numéros après (jours) :
 Pause entre deux questions (ms) :
@@ -302,7 +302,7 @@ Todo hasta 1 €
 Bien valorados, hasta 2 € por juego
 90 % de descuento o más
 El descuento acaba pronto
-Cargar de nuevo por sí solo cuando la lista sea antigua
+Actualizar automáticamente cuando la lista sea antigua
 Antigua tras (horas):
 Recorrer todos los números de nuevo tras (días):
 Pausa entre dos preguntas (ms):
@@ -386,7 +386,7 @@ Tutto fino a 1 €
 Ben recensiti, fino a 2 € per gioco
 Sconto del 90 % o più
 Lo sconto finisce presto
-Ricarica da solo quando l'elenco è troppo vecchio
+Aggiorna automaticamente quando l'elenco è troppo vecchio
 Troppo vecchio dopo (ore):
 Ripassa tutti i numeri dopo (giorni):
 Pausa tra due domande (ms):
@@ -470,7 +470,7 @@ Tudo até 1 €
 Bem avaliados, até 2 € por jogo
 90 % de desconto ou mais
 O desconto acaba logo
-Carregar de novo sozinho quando a lista estiver velha
+Atualizar automaticamente quando a lista estiver velha
 Velha depois de (horas):
 Percorrer todos os números de novo após (dias):
 Pausa entre duas perguntas (ms):
@@ -554,7 +554,7 @@ Alles tot 1 €
 Goed beoordeeld, tot 2 € per spel
 90 % korting of meer
 Korting eindigt binnenkort
-Vanzelf opnieuw laden als de lijst te oud is
+Automatisch bijwerken als de lijst te oud is
 Te oud na (uren):
 Alle nummers opnieuw doorlopen na (dagen):
 Pauze tussen twee vragen (ms):
@@ -638,7 +638,7 @@ Co najmniej 3 gry za maks. 5 €
 Dobrze oceniane, do 2 € za grę
 Zniżka 90 % lub więcej
 Zniżka wkrótce się kończy
-Wczytuj ponownie samo, gdy lista jest za stara
+Aktualizuj automatycznie, gdy lista jest za stara
 Za stara po (godzinach):
 Przejdź wszystkie numery od nowa po (dniach):
 Przerwa między pytaniami (ms):
@@ -722,7 +722,7 @@ pokazano pierwsze {n}
 Хорошие отзывы, до 2 € за игру
 Скидка от 90 %
 Скидка скоро закончится
-Загружать заново самостоятельно, когда список устарел
+Обновлять автоматически, когда список устарел
 Устарел через (часов):
 Снова пройти все номера через (дней):
 Пауза между вопросами (мс):
@@ -806,7 +806,7 @@ Steam перегружен. Попробуй ещё раз через неско
 Гарні відгуки, до 2 € за гру
 Знижка від 90 %
 Знижка скоро закінчиться
-Завантажувати знову самостійно, коли список застарів
+Оновлювати автоматично, коли список застарів
 Застарів через (годин):
 Знову пройти всі номери через (днів):
 Пауза між запитами (мс):
@@ -890,7 +890,7 @@ En fazla 5 € ile 3 veya daha çok oyun
 İyi puanlı, oyun başına en fazla 2 €
 %90 veya daha fazla indirim
 İndirim yakında bitiyor
-Liste eskiyince kendiliğinden yeniden yükle
+Liste eskiyince otomatik güncelle
 Şu kadar saat sonra eski:
 Tüm numaraları şu kadar gün sonra yeniden tara:
 İki soru arasındaki ara (ms):
@@ -974,7 +974,7 @@ Steam ストアのすべてのバンドルとパッケージを、ゲーム 1 �
 高評価、1 本 2 € 以下
 90 % 以上の割引
 割引がもうすぐ終了
-リストが古くなったら自動で読み込み直す
+リストが古くなったら自動で更新
 古いとみなすまで（時間）：
 全番号を調べ直す間隔（日）：
 問い合わせの間隔（ms）：
@@ -1058,7 +1058,7 @@ Steam 商店里的所有捆绑包和礼包，并显示每款游戏的平均价�
 好评，每款不超过 2 €
 折扣 90 % 以上
 折扣即将结束
-列表过旧时自动重新加载
+列表过旧时自动更新
 多少小时后算过旧：
 多少天后重新遍历全部编号：
 两次询问的间隔（毫秒）：
@@ -1142,7 +1142,7 @@ Steam 商店裡的所有同捆包與套件，並顯示每款遊戲的平均價�
 好評，每款不超過 2 €
 折扣 90 % 以上
 折扣即將結束
-清單過舊時自動重新載入
+清單過舊時自動更新
 多少小時後算過舊：
 多少天後重新走遍全部編號：
 兩次詢問的間隔（毫秒）：
@@ -1226,7 +1226,7 @@ Steam 상점의 모든 번들과 패키지를 게임당 가격과 함께 보여 
 평가 좋음, 게임당 2 € 이하
 90 % 이상 할인
 할인이 곧 끝남
-목록이 오래되면 자동으로 다시 불러오기
+목록이 오래되면 자동으로 업데이트
 오래됨 기준(시간):
 모든 번호를 다시 훑는 간격(일):
 질문 사이 간격(ms):
@@ -1310,7 +1310,7 @@ Steam 상점의 모든 번들과 패키지의 가격과 게임 수. 새로고침
 تقييم جيد، حتى 2 € لكل لعبة
 خصم 90 % أو أكثر
 الخصم ينتهي قريبًا
-التحميل من جديد تلقائيًا عندما تصبح القائمة قديمة
+التحديث تلقائيًا عندما تصبح القائمة قديمة
 قديمة بعد (ساعات):
 المرور على كل الأرقام من جديد بعد (أيام):
 فاصل بين سؤالين (مللي ثانية):
@@ -1394,7 +1394,7 @@ Steam स्टोर का हर बंडल और पैकेज, प्�
 अच्छी समीक्षा, प्रति गेम 2 € तक
 90 % या अधिक छूट
 छूट जल्द खत्म
-सूची पुरानी होने पर अपने आप फिर से लोड करें
+सूची पुरानी होने पर अपने आप अपडेट करें
 पुरानी मानें (घंटे बाद):
 सभी नंबर फिर से देखें (दिन बाद):
 दो सवालों के बीच विराम (ms):

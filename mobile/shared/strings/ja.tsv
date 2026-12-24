@@ -89,6 +89,8 @@ game_toggle	このゲームを開始/停止
 about	情報
 app_version	アプリのバージョン %1$s · リモコンAPI v1
 pc_program	PCのプログラム
+app_desktop	デスクトップアプリ
+app_phone	スマホアプリ
 n_channel	PCのアクティビティ
 n_started	%1$s を開始しました
 n_finished	%1$s が完了しました – もうやることはありません
@@ -362,8 +364,8 @@ cl_title	更新情報
 cl_installed	このスマホ
 cl_on_pc	PC
 cl_offline	今はGitHubに接続できません。このスマホに保存済みの内容を表示しています。
-cl_nothing	このバージョンではPC用プログラムだけが変わりました。
-cl_others	PC用プログラムも表示
+cl_nothing	このバージョンではデスクトップアプリだけが変わりました。
+cl_others	デスクトップアプリも表示
 cl_tests	テストの行も表示
 cl_search	変更履歴を検索
 cl_new	新着

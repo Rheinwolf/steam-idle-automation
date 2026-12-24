@@ -71,7 +71,7 @@ def windows_command_line(args: list[str]) -> str:
     return subprocess.list2cmdline(args)
 
 
-def desktop_entry(args: list[str], name: str = "Steam Idle Automation (Python/Tkinter)") -> str:
+def desktop_entry(args: list[str], name: str = "Steam Idle Automation") -> str:
     exec_line = " ".join(_desktop_quote(a) for a in args)
     return ("[Desktop Entry]\n"
             "Type=Application\n"

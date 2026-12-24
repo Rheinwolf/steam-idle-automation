@@ -4,7 +4,7 @@
 
 | पथ | सामग्री |
 |---|---|
-| `src/steam_idle/` | Python/Tkinter प्रोग्राम (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = एक गेम, `library.py`, `freepackages.py`, टूल …) |
+| `src/steam_idle/` | Python/Qt प्रोग्राम (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = एक गेम, `library.py`, `freepackages.py`, टूल …) |
 | `mobile/` | फ़ोन ऐप (Flutter, Android + iOS) |
 | `tests/` | Python टेस्ट (`unittest`), C में बनी नकली Steam लाइब्रेरी |
 | `packaging/` | PyInstaller/Inno Setup स्क्रिप्ट, बिल्ड सहायक |

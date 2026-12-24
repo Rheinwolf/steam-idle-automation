@@ -1,8 +1,13 @@
-# Registro de cambios – Steam Idle Automation (Python/Tkinter)
+# Registro de cambios – Steam Idle Automation (Aplicación de escritorio)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Español
 
 Una versión que falta aquí no contiene cambios en este programa.
+
+## [2.4.1] – 2026-12-24
+
+- **Ajustes más claros:** «Volver a cargarlo todo automáticamente» se llama ahora «Actualizar automáticamente», en el mercado de Steam y en los packs. En el mercado de Steam no se borra nada. La tarjeta del mercado dice además qué juego está leyendo: empieza por el propio Steam.
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [2.4.0] – 2026-12-24
 

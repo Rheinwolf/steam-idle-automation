@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "Iniciar mesmo o desbloqueio de conquistas? Conquistas desbloqueadas não podem ser bloqueadas de novo por este programa.",
     "tray_hint_bubble": "Ainda rodando aqui ao lado do relógio. Clique para uma visão geral, clique direito para \"Sair\".",
     "tray_hidden_log": "Janela escondida – o programa continua rodando na área de notificação (ícone ao lado do relógio).",
-    "check_updates": "Procurar uma versão mais nova deste app ao iniciar (só a edição Python/Tkinter)",
+    "check_updates": "Procurar uma versão mais nova deste app ao iniciar",
     "refund_guard": "Proteção de reembolso: não rodar jogos que ainda podem ser reembolsados",
     "refund_guard_days": "dias na biblioteca",
     "refund_guard_hours": "horas jogadas",

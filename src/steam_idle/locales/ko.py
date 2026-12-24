@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "정말 도전 과제 해제를 시작하시겠습니까? 해제된 도전 과제는 이 프로그램으로 다시 잠글 수 없습니다.",
     "tray_hint_bubble": "여기 시계 옆에서 계속 실행 중입니다. 클릭하면 개요, 오른쪽 클릭하면 \"종료\".",
     "tray_hidden_log": "창을 숨겼습니다 – 프로그램은 알림 영역에서 계속 실행됩니다 (시계 옆 아이콘).",
-    "check_updates": "시작할 때 이 앱의 새 버전 확인 (Python/Tkinter 버전만)",
+    "check_updates": "시작할 때 이 앱의 새 버전 확인",
     "refund_guard": "환불 보호: 아직 환불 가능한 게임은 아이들링하지 않음",
     "refund_guard_days": "라이브러리 보유 일수",
     "refund_guard_hours": "플레이 시간",

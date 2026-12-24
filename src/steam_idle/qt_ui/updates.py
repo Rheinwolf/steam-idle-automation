@@ -41,7 +41,7 @@ class UpdateDialog(ToolDialog):
         t, self.info = self.t, info
         lines = []
         if info is not None:
-            lines.append(t("update_available", version=info.version, current=__version__, edition=updater.EDITION))
+            lines.append(t("update_available", version=info.version, current=__version__, edition=t("app_desktop")))
             if building is not None:
                 lines.append(t("upd_building_offer", newer=building.version, version=info.version))
         elif building is not None:
@@ -50,7 +50,7 @@ class UpdateDialog(ToolDialog):
                          + (t("upd_building_auto", minutes=win.settings.update_pending_minutes) if auto
                             else t("upd_building_manual")))
         else:
-            lines.append(t("update_current", version=__version__, edition=updater.EDITION))
+            lines.append(t("update_current", version=__version__, edition=t("app_desktop")))
         text = BodyLabel("\n".join(lines), self)
         text.setWordWrap(True)
         self.viewLayout.addWidget(text)
@@ -185,7 +185,7 @@ class Updates(VersionBack, QObject):
         if info is None:
             dlog_info("update", f"up to date (v{__version__})")
             if manual:
-                tell(self.win, self.t("update_none", version=__version__, edition=updater.EDITION),
+                tell(self.win, self.t("update_none", version=__version__, edition=self.t("app_desktop")),
                      title=self.t("update_title"))
             return
         if self.found is not None and self.found.version == info.version and (self.ready or self.busy):
@@ -195,14 +195,14 @@ class Updates(VersionBack, QObject):
         known = self.found is not None and self.found.version == info.version
         self.found, self.ready = info, None
         if not known:
-            self._log(self.t("update_available_log", version=info.version, edition=updater.EDITION))
+            self._log(self.t("update_available_log", version=info.version, edition=self.t("app_desktop")))
         self.changed.emit()
         if manual:
             self.open()
         elif self.win.settings.update_mode != update_auto.OFF and tools.swap_file(info):
             self.load(info)
         elif not known:
-            self._announce(self.t("update_available_log", version=info.version, edition=updater.EDITION))
+            self._announce(self.t("update_available_log", version=info.version, edition=self.t("app_desktop")))
 
     def open(self) -> None:
         if self.found is not None:

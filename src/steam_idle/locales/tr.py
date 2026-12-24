@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "Başarımların kilidini açmaya gerçekten başlansın mı? Açılan başarımları bu program yeniden kilitleyemez.",
     "tray_hint_bubble": "Hâlâ burada, saatin yanında çalışıyor. Tık – genel bakış, sağ tık – \"Çıkış\".",
     "tray_hidden_log": "Pencere gizlendi – program bildirim alanında çalışmaya devam ediyor (saatin yanındaki simge).",
-    "check_updates": "Başlangıçta bu uygulamanın yeni sürümünü kontrol et (yalnızca Python/Tkinter sürümü)",
+    "check_updates": "Başlangıçta bu uygulamanın yeni sürümünü kontrol et",
     "refund_guard": "İade koruması: hâlâ iade edilebilecek oyunları idle etme",
     "refund_guard_days": "gün kütüphanede",
     "refund_guard_hours": "saat oynandı",

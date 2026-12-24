@@ -90,7 +90,7 @@ class ServerTests(unittest.TestCase):
         status, st = call(self.port, "GET", "/api/v1/status", token="abcd-2345")
         self.assertEqual(status, 200)
         self.assertEqual(st["playtime"]["slots"], 29)
-        self.assertEqual(st["app"], "python")
+        self.assertTrue(st["app"].startswith("Desktop app"))
         self.assertEqual(st["api"], 1)
 
     def test_push_channel_only_over_an_encrypted_line(self):

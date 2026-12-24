@@ -4,7 +4,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `src/steam_idle/` | Python/Tkinter 程序（`app.py` 图形界面、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 一款游戏、`library.py`、`freepackages.py`、工具 …） |
+| `src/steam_idle/` | Python/Qt 程序（`app.py` 图形界面、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 一款游戏、`library.py`、`freepackages.py`、工具 …） |
 | `mobile/` | 手机应用（Flutter，Android + iOS） |
 | `tests/` | Python 测试（`unittest`），用 C 写的假 Steam 库 |
 | `packaging/` | PyInstaller/Inno Setup 脚本、构建辅助工具 |

@@ -26,7 +26,7 @@ final class Demo: @unchecked Sendable {
 
     static func pc() -> PC {
         var pc = PC(id: id, host: host, port: 1, token: "DEMO", name: t("ios_demo_pc"))
-        pc.app = "python"; pc.version = AppInfo.version; pc.notify = false; pc.offlineAlarm = false
+        pc.app = "python"; pc.os = "Windows 11"; pc.version = AppInfo.version; pc.notify = false; pc.offlineAlarm = false
         return pc
     }
 
@@ -122,7 +122,7 @@ final class Demo: @unchecked Sendable {
         let done = rows.filter { $0.hours >= $0.target }.count
         let left = rows.reduce(0) { $0 + $1.target - $1.hours } / Double(slots)
         let withAch = rows.filter { $0.achTotal > 0 }
-        return ["ok": true, "api": 1, "app": "python", "version": AppInfo.version, "host": t("ios_demo_pc"), "time": Int(Date().timeIntervalSince1970),
+        return ["ok": true, "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": AppInfo.version, "host": t("ios_demo_pc"), "time": Int(Date().timeIntervalSince1970),
                 "library": ["total": rows.count, "loading": false, "source": "Demo"],
                 "playtime": ["running": playtimeOn, "standby": false, "slots": slots, "active": run.count, "open": rows.count - done, "done": done,
                              "total": rows.count, "progress": Double(done) / Double(rows.count), "eta": "\(Int(left.rounded(.up))) h", "eta_sub": ""] as JSON,

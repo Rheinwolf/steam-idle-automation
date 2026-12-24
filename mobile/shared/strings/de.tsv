@@ -89,6 +89,8 @@ game_toggle	Dieses Spiel starten oder stoppen
 about	Info
 app_version	App-Version %1$s · Fernbedienungs-API v1
 pc_program	PC-Programm
+app_desktop	Desktop-App
+app_phone	Handy-App
 n_channel	PC-Aktivität
 n_started	%1$s gestartet
 n_finished	%1$s fertig – nichts mehr zu tun
@@ -362,8 +364,8 @@ cl_title	Was ist neu
 cl_installed	auf diesem Handy
 cl_on_pc	auf dem PC
 cl_offline	GitHub ist gerade nicht erreichbar. Du siehst, was dieses Handy schon hat.
-cl_nothing	In dieser Version hat sich nur an den PC-Programmen etwas geändert.
-cl_others	Auch die PC-Programme zeigen
+cl_nothing	In dieser Version hat sich nur an der Desktop-App etwas geändert.
+cl_others	Auch die Desktop-App zeigen
 cl_tests	Auch die Test-Zeilen zeigen
 cl_search	Änderungen durchsuchen
 cl_new	neu

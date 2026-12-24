@@ -89,6 +89,8 @@ game_toggle	Iniciar o detener este juego
 about	Información
 app_version	Versión de la app %1$s · API remota v1
 pc_program	Programa del PC
+app_desktop	Aplicación de escritorio
+app_phone	Aplicación móvil
 n_channel	Actividad del PC
 n_started	%1$s iniciado
 n_finished	%1$s terminado – no queda nada por hacer
@@ -362,8 +364,8 @@ cl_title	Novedades
 cl_installed	en este móvil
 cl_on_pc	en el PC
 cl_offline	No se puede acceder a GitHub ahora mismo. Ves lo que este móvil ya tiene.
-cl_nothing	En esta versión solo cambiaron los programas de PC.
-cl_others	Mostrar también los programas de PC
+cl_nothing	En esta versión solo cambió la aplicación de escritorio.
+cl_others	Mostrar también la aplicación de escritorio
 cl_tests	Mostrar también las líneas de pruebas
 cl_search	Buscar en los cambios
 cl_new	nueva

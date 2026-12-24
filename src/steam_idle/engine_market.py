@@ -7,7 +7,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from . import config as cfg, market_catalog as mc
+from . import config as cfg, market as mk, market_catalog as mc
 from .engine_catalog import num
 from .eta import format_eta_duration
 
@@ -21,12 +21,13 @@ def _clock(stamp: float) -> str:
 
 
 def state_text(t: Any, st: mc.Status) -> str:
-    """What the catalog is doing, one line."""
+    """What the catalog is doing; while it runs the game it is at comes first, on a line of its own."""
     if st.state == mc.RUNNING:
         if not st.game:
             return t("mc_st_begin")
         done, total = min(st.done, st.total), max(1, st.total)
-        return t("mc_running", game=st.game, done=num(t, done), total=num(t, total), percent=int(100 * done / total),
+        now = t("mc_now", game=t("mc_steam") if st.app == mk.STEAM_APP else st.game, n=num(t, st.nth), all=num(t, st.wanted))
+        return now + "\n" + t("mc_running", done=num(t, done), total=num(t, total), percent=int(100 * done / total),
                  left=format_eta_duration(t, st.seconds) if st.seconds > 0 else "…")
     if st.state == mc.RESTING:
         return t("mc_st_error", error=st.error, when=_clock(st.until)) if st.error else t("mc_st_resting", when=_clock(st.until))
@@ -37,7 +38,7 @@ def state_text(t: Any, st: mc.Status) -> str:
 
 def stock_text(t: Any, st: mc.Status) -> str:
     """What is in the database, "" when nothing is."""
-    return "\n".join((t("mc_counts", things=num(t, st.things), games=num(t, st.games)),
+    return "\n".join((t("mc_counts_one" if st.games == 1 else "mc_counts", things=num(t, st.things), games=num(t, st.games)),
                       t("pk_dates", when=_day(t, st.updated), full=_day(t, st.full)))) if st.things else ""
 
 

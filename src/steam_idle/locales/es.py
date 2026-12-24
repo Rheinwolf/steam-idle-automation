@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "¿De verdad empezar a desbloquear logros? Este programa no puede volver a bloquear los logros desbloqueados.",
     "tray_hint_bubble": "Sigue funcionando aquí junto al reloj. Clic para un resumen, clic derecho para «Salir».",
     "tray_hidden_log": "Ventana oculta: el programa sigue en el área de notificación (icono junto al reloj).",
-    "check_updates": "Buscar una versión más reciente de esta app al iniciar (solo la edición Python/Tkinter)",
+    "check_updates": "Buscar una versión más reciente de esta app al iniciar",
     "refund_guard": "Protección de reembolso: no dejar en marcha juegos aún reembolsables",
     "refund_guard_days": "días en la biblioteca",
     "refund_guard_hours": "horas jugadas",

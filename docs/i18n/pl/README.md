@@ -420,6 +420,7 @@ steam-idle serve playtime
 | 2.3.8 | Ekwipunek zapamiętany na stałe: zawartość, ceny, historia cen i na życzenie cały rynek Steam | ✅ |
 | 2.3.9 | Okno nie zawiesza się już przy otwieraniu listy zmian | ✅ |
 | 2.4.0 | Historia każdego przedmiotu w ekwipunku: ile sztuk, za ile i kiedy | ✅ |
+| 2.4.1 | Zostały tylko dwie nazwy: aplikacja na komputer i aplikacja na telefon | ✅ |
 
 ## Społeczność
 

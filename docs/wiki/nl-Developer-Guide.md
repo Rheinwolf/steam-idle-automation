@@ -4,7 +4,7 @@
 
 | Pad | Inhoud |
 |---|---|
-| `src/steam_idle/` | Python/Tkinter-programma (`app.py` interface, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = één game, `library.py`, `freepackages.py`, hulpmiddelen …) |
+| `src/steam_idle/` | Python/Qt-programma (`app.py` interface, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = één game, `library.py`, `freepackages.py`, hulpmiddelen …) |
 | `mobile/` | telefoon-app (Flutter, Android + iOS) |
 | `tests/` | Python-tests (`unittest`), nep-Steam-bibliotheken in C |
 | `packaging/` | PyInstaller/Inno Setup-scripts, bouwhulpen |

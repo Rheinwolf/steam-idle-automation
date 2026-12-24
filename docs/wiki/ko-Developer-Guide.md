@@ -4,7 +4,7 @@
 
 | 경로 | 내용 |
 |---|---|
-| `src/steam_idle/` | Python/Tkinter 프로그램(`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = 게임 하나, `library.py`, `freepackages.py`, 도구 …) |
+| `src/steam_idle/` | Python/Qt 프로그램(`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = 게임 하나, `library.py`, `freepackages.py`, 도구 …) |
 | `mobile/` | 휴대폰 앱(Flutter, Android + iOS) |
 | `tests/` | Python 테스트(`unittest`), C로 만든 가짜 Steam 라이브러리 |
 | `packaging/` | PyInstaller/Inno Setup 스크립트, 빌드 도우미 |
