@@ -141,6 +141,7 @@ Una app de verdad en lugar de la página web – las mismas funciones, más esc�
 - **Android:** descarga `SteamIdleAutomation-vX.Y.Z-Android.apk` de la versión, ábrelo y permite una vez *Instalar apps desconocidas*. Las actualizaciones se instalan sobre la versión anterior.
 - **iPhone:** descarga `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e instálalo con [Sideloadly](https://sideloadly.io/) y tu propio Apple ID (gratis). Apple deja funcionar estas apps 7 días; Sideloadly las renueva automáticamente mientras se ejecuta en el PC.
 - **Vincular:** en el PC activa *Ajustes → Mando del móvil*, en la app toca *Añadir PC → Escanear código QR*.
+- **Notificaciones – directamente desde la app del móvil (4.7.7):** La app del móvil mantiene su propia línea con el PC, en casa directamente y fuera a través de tu propio buzón. Android muestra para ello un pequeño aviso silencioso que puedes ocultar. Tú eliges qué se avisa. El push de verdad necesita una cuenta de desarrollador de Apple de pago y una clave en tu propio buzón de Cloudflare. Hasta entonces iOS decide cuándo puede mirar la app, así que un aviso puede llegar tarde.
 - **Mensajes push al teléfono (4.3.1):** un juego alcanzó su objetivo, todo ha terminado, algo se detuvo, se añadieron paquetes gratuitos nuevos. El mensaje te llega ahora también fuera de casa, sin que la app esté en marcha. Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
 
 ## 🤖 Asistentes de IA (MCP) (nuevo en 3.5.3)
@@ -402,6 +403,7 @@ steam-idle serve playtime
 | 4.6.9 | Plazas compartidas: se pausa el juego más alejado de su objetivo, uno casi terminado ya no espera tras un reinicio | ✅ |
 | 4.7.0 | Una sola ventana para el programa de PC, la de Qt; la ventana clásica y el programa Flutter para PC reciben una versión de despedida | ✅ |
 | 4.7.6 | Fallos del día a día: archivos en uso, juegos que Steam rechaza y el inicio de sesión del mercado | ✅ |
+| 4.7.7 | Avisos directamente desde la app del móvil, sin ntfy: al momento en Android, preparados para el iPhone | ✅ |
 
 ## Comunidad
 

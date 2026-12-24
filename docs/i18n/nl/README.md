@@ -141,6 +141,7 @@ Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` uit de release, open hem en sta één keer *Onbekende apps installeren* toe. Updates installeren over de oude versie heen.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.
 - **Koppelen:** zet op de pc *Instellingen → Telefoon-afstandsbediening* aan, tik in de app op *Pc toevoegen → QR-code scannen*.
+- **Meldingen – rechtstreeks uit de telefoonapp (4.7.7):** De telefoonapp houdt een eigen lijn met de pc open, thuis rechtstreeks en onderweg via je eigen postbus. Android toont daarvoor een kleine stille melding, die je kunt verbergen. Jij kiest wat er gemeld wordt. Echte push vraagt een betaald Apple-ontwikkelaarsaccount en een sleutel in je eigen Cloudflare-postbus. Tot die tijd bepaalt iOS wanneer de app mag kijken, dus een melding kan later komen.
 - **Pushberichten naar de telefoon (4.3.1):** een spel heeft zijn doel bereikt, alles is klaar, iets is gestopt, er zijn nieuwe gratis pakketten. Het bericht bereikt je nu ook onderweg, zonder dat de telefoon-app draait. Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen.
 
 ## 🤖 AI-assistenten (MCP) (nieuw in 3.5.3)
@@ -402,6 +403,7 @@ steam-idle serve playtime
 | 4.6.9 | Gedeelde plaatsen: het spel dat het verst van zijn doel is pauzeert, een bijna klaar spel wacht niet meer na een herstart | ✅ |
 | 4.7.0 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
 | 4.7.6 | Fouten uit het dagelijks gebruik: bestanden in gebruik, spellen die Steam weigert en de aanmelding bij de markt | ✅ |
+| 4.7.7 | Meldingen rechtstreeks uit de telefoonapp, zonder ntfy: meteen op Android, voorbereid voor de iPhone | ✅ |
 
 ## Community
 

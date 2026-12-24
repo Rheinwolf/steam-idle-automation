@@ -9,6 +9,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.7] – 2026-12-24
+
+### Neu – Benachrichtigungen – direkt aus der Handy-App
+- **Android: sofort und ohne zweite App:** Die Handy-App hält ihre eigene Leitung zum PC, zu Hause direkt und unterwegs über dein eigenes Postfach. Android zeigt dafür eine kleine stumme Meldung, die du ausblenden kannst. Du wählst, was gemeldet wird.
+- **iPhone: vorbereitet, noch nicht fertig:** Echter Push braucht ein bezahltes Apple-Entwicklerkonto und einen Schlüssel in deinem eigenen Cloudflare-Postfach. Bis dahin entscheidet iOS, wann die App nachsehen darf, eine Meldung kann also später kommen.
+- **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
+- **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
+
 ## [4.7.0] – 2026-12-24
 
 ### Neu – Abschieds-Releases

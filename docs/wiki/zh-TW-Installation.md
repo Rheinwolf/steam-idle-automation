@@ -48,6 +48,8 @@
 
 **自 3.9.3 起——為所有使用者安裝（Program Files）時也可以：** Windows 會詢問一次是否允許程式進行變更；選擇*是*後更新方式相同，不需要 Setup，遊戲繼續執行。資料就放在程式旁邊的副本以及從原始碼執行的副本仍使用 Setup 或下載頁面。
 
+**4.7.7 – 通知 – 直接來自手機應用程式:** **Android：不需第二個應用程式，立即送達：** 手機應用程式與電腦保持自己的連線，在家直接連線，外出時透過您自己的信箱。為此 Android 會顯示一則小的靜音通知，可以隱藏。您可以選擇要通知的內容。 **iPhone：已準備好，尚未完成：** 真正的推播需要付費的 Apple 開發者帳號，以及放在您自己的 Cloudflare 信箱中的金鑰。在此之前由 iOS 決定應用程式何時可以查看，因此訊息可能會晚到。 **測試按鈕：** 電腦和手機應用程式中都有。應用程式 ntfy 仍可作為另一種方式，但不再需要。 **如果您使用信箱：** 請在電腦上重新設定一次，外出時訊息也會立即送達。手機保持配對。
+
 **4.7.0 – 只有一個視窗:** **經典視窗已移除：** 它以 Tkinter 繪製，會卡頓。先前使用它的人更新後不必做任何事就會得到新視窗（Qt）；設定和正在執行的遊戲都會保留。可以透過更新視窗中的舊版本或告別版本返回。 最後的經典視窗（v4.6.9）和最後的電腦版 Flutter 程式（v4.7.0）會各自作為單獨的版本再發布一次，並明確標為最後版本。任何程式都不會把它們當作更新提供。 ([v4.6.9](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
 
 **4.4.9 – iPhone App：名稱、示範與 AltStore：** **iPhone 上的新名稱：** App 現在叫 *Idle Remote*。它不是 Valve 的官方產品。電腦程式和 Android App 名稱不變，已配對的電腦會保留。 **沒有電腦也能試用：** 開始畫面或關於頁面中的示範會用虛構的電腦和遊戲開啟所有頁面。橫幅會註明，不會傳送任何內容給 Steam，一秒算作一分鐘。 **TestFlight 和 AltStore PAL 已準備好，但尚未開放。** 需要付費的 Apple 帳號，且每個版本都要由 Apple 檢查。在此之前請照舊用 Sideloadly 安裝。AltStore PAL 僅在歐盟、日本和巴西提供。

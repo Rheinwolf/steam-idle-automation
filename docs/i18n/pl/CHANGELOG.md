@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.7] – 2026-12-24
+
+### Dodano – Powiadomienia – prosto z aplikacji w telefonie
+- **Android: od razu i bez drugiej aplikacji:** Aplikacja w telefonie utrzymuje własną linię z komputerem, w domu bezpośrednio, a poza domem przez twoją własną skrzynkę. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć. Sam wybierasz, co jest zgłaszane.
+- **iPhone: przygotowany, jeszcze nie gotowy:** Prawdziwy push wymaga płatnego konta deweloperskiego Apple i klucza we własnej skrzynce Cloudflare. Do tego czasu to iOS decyduje, kiedy aplikacja może sprawdzić, więc wiadomość może się spóźnić.
+- **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
+- **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
+
 ## [4.7.0] – 2026-12-24
 
 ### Dodano – Pożegnalne wydania
