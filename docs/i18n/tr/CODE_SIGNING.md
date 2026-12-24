@@ -10,7 +10,7 @@
 
 ## Neler imzalanır
 
-Yalnızca GitHub Actions'ın bu deponun kendi kaynak kodundan derlediği Windows dosyaları: Python ve Flutter Portable `.exe` dosyaları ile kurulumları ve Combo kurulumu. Kişisel bir bilgisayarda derlenen hiçbir şey imzalanmaz ve bu proje başkalarının dosyalarını asla imzalamaz.
+Yalnızca GitHub Actions'ın bu deponun kendi kaynak kodundan derlediği Windows dosyaları: Python Portable `.exe` dosyaları ile kurulumları ve Combo kurulumu. Kişisel bir bilgisayarda derlenen hiçbir şey imzalanmaz ve bu proje başkalarının dosyalarını asla imzalamaz.
 
 ## Ekip rolleri
 

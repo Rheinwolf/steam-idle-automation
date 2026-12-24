@@ -25,15 +25,11 @@ Kibar bir dublör gibi düşünün: saat işlesin diye oyunun koltuğunda oturur
 | bir sorunu çözmek | [SSS ve sorun giderme](tr-FAQ) |
 | kodu derlemek veya değiştirmek | [Geliştirici kılavuzu](tr-Developer-Guide) |
 
-## İki program, tek sürüm
+## PC için tek program
 
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| Sistemler | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| Görünüm | klasik, hafif | modern, 3 tema |
-| Özellikler | aynı – iki program da aynı seviyede tutulur | aynı |
+Steam Idle Automation, Windows, macOS ve Linux için **tek bir programdır** ve her yerde aynı pencereyi kullanır.
 
-Her sürümde ortak sürüm numarasıyla iki program da bulunur; ayarları ve ilerlemeyi paylaşırlar (`Belgeler/Steam Idle Automation`). Her sürümde ayrıca Android ve iPhone uygulaması da vardır.
+**PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
 
 ## Önemli
 

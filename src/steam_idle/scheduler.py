@@ -607,7 +607,7 @@ START_ACHIEVEMENT_LINE = re.compile(r"Achievements at start: (\d+)/(\d+)")
 class Job:
     """One running worker process."""
 
-    turned_away = False             # v4.7.6: Steam did not let this game connect
+    turned_away = False             # v4.7.4: Steam did not let this game connect
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,

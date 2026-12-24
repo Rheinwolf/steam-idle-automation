@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Español
 
-Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
+Una versión que falta aquí no contiene cambios en este programa.
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Corregido – Encontrado en el registro del día a día
 - **Un archivo en uso ya no cuenta como dañado:** cuando un antivirus o un programa de sincronización retenía un momento un archivo de ajustes, el programa usaba la copia de seguridad más antigua. Ahora espera un poco y vuelve a leer el archivo.
@@ -12,6 +12,10 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Inventario y mercado:** si la Comunidad de Steam no reconoce tu sesión, la página del inventario muestra ahora el botón que te lleva a iniciarla. El programa tampoco espera ya hasta 20 segundos una y otra vez.
 - **Ayudante de eventos:** tras el último juego de la lista da a Steam un momento para añadir el objeto de las rebajas antes de parar por ese día.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

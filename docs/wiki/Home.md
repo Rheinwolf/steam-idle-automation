@@ -25,15 +25,11 @@ Think of it as a polite stand-in: it sits in the game's seat so the clock keeps 
 | fix a problem | [FAQ and troubleshooting](FAQ) |
 | build or change the code | [Developer guide](Developer-Guide) |
 
-## Two programs, one version
+## One program for the PC
 
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| Systems | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| Look | classic, light-weight | modern, 3 themes |
-| Features | the same – both programs are kept on the same level | the same |
+Steam Idle Automation is **one program** for Windows, macOS and Linux, with the same window everywhere.
 
-Both programs come in every release with one shared version number and share their settings and progress (`Documents/Steam Idle Automation`). A phone app for Android and iPhone comes with every release, too.
+**The Flutter program for the PC has ended:** Its last version is v4.7.0 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 ## Important
 

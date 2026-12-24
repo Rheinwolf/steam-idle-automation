@@ -2,9 +2,9 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Deutsch
 
-Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
+Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Behoben – Im Log aus dem Alltag gefunden
 - **Eine Datei in Benutzung gilt nicht mehr als beschädigt:** Hielt ein Virenscanner oder ein Sync-Programm eine Einstellungsdatei kurz fest, nahm das Programm die ältere Sicherungskopie. Jetzt wartet es kurz und liest die Datei noch einmal.
@@ -12,6 +12,10 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Inventar und Markt:** Kennt die Steam Community deine Anmeldung nicht, zeigt die Inventar-Seite jetzt den Knopf, der dich dorthin bringt. Außerdem wartet das Programm nicht mehr immer wieder bis zu 20 Sekunden.
 - **Event-Helfer:** Nach dem letzten Spiel der Liste gibt er Steam einen Moment, um den Sale-Gegenstand gutzuschreiben, bevor er für den Tag aufhört.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.1] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

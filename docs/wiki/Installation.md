@@ -6,11 +6,10 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 
 | System | File | What it is |
 |---|---|---|
-| Windows – both programs | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | one animated installer for both programs and both architectures (x64/ARM64), tick what you want |
-| Linux – both programs | `…-Linux-Setup.run` | one Setup for both programs: `sh <file>`, pick Python, Flutter or both; shows new install or update; animated, picks x86_64 or ARM64 by itself |
-| macOS – both programs | `…-macOS-Setup.dmg` | both apps in one disk image: drag the one(s) you want into *Applications* |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / one file, no install |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / one file, no install |
+| Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | one animated installer for x64 and ARM64 |
+| Linux | `…-Linux-Setup.run` | `sh <file>`; shows new install or update; animated, picks x86_64 or ARM64 by itself |
+| macOS | `…-macOS-Setup.dmg` | disk image: drag the app into *Applications* |
+| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / one file, no install |
 | Windows ARM64 (e.g. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | native ARM64 window; the Steam part runs in Windows' x64 emulation |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | drag to *Applications* / unzip and start |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | package / archive with `install.sh` / one file |
@@ -27,7 +26,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 - **Windows Setup:** double-click, confirm the Windows question (UAC), click *Next* until *Finish*. Running a newer Setup later simply updates the program: it skips the licence and folder pages and only shows *Keep the desktop shortcut* (ticked when the shortcut is on your desktop now – untick it to remove the shortcut). If the program is running, the Setup asks first and closes it (gently, firmly after 6 seconds).
 - **Windows Setup (animated):** `…-Windows-Setup.exe` shows for each program whether it is installed new or updated, closes a running program first and copies with a live file list. If the animation cannot start (or with `/VERYSILENT`) the classic wizard runs. All other files in the table – single Setups, Portables, macOS, Linux – are inside `…-All-Files.zip` on the release page.
 - **Tidier release page (3.9.4):** each platform has one row with a Setup and a Portable box. New is one `…-Portable.zip` per platform with both programs. Mac and iPhone files follow after the release.
-- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. Since 4.0.3 one file for x86_64 and ARM64 with the same animated window as on Windows. Without a desktop, or if the window cannot open, a simple menu asks instead (`--classic` always uses it). It shows new install or update for each program, asks which one(s) you want (window or text menu), closes a running program first and installs into your home folder (no `sudo`). Without questions: `--yes --all` (or `--python` / `--flutter`).
+- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. Since 4.0.3 one file for x86_64 and ARM64 with the same animated window as on Windows. Without a desktop, or if the window cannot open, a simple menu asks instead (`--classic` always uses it). It shows whether this is a new install or an update, closes a running program first and installs into your home folder (no `sudo`). Without questions: `--yes`.
 - **Windows Portable:** double-click the `.exe`. SmartScreen may warn ("unknown publisher") – *More info → Run anyway*.
 - **macOS:** open the `.dmg`, drag the app into *Applications*. First start: right-click → **Open** (the app is not signed by Apple). Or in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
@@ -42,11 +41,13 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 
 ## Updates
 
-Each program checks for a newer release on start (can be turned off: `check_updates`). It shows the changes of both programs together first, then its own, and downloads only its own files.
+The program checks for a newer release on start (can be turned off: `check_updates`) and shows what is new before it updates.
 
-**Since 3.6.8 – update in seconds, no installer:** a found update is downloaded in the background (`…-Update.zip`, setting `update_mode`). Then **⟳ Update now** appears; one click swaps the program files and restarts the app in a few seconds. Running Playtime and Achievement games keep running and are taken over by the new version. A portable copy moves into a folder `Steam Idle Automation (Python)` / `(Flutter)` next to it at its first update.
+**Since 3.6.8 – update in seconds, no installer:** a found update is downloaded in the background (`…-Update.zip`, setting `update_mode`). Then **⟳ Update now** appears; one click swaps the program files and restarts the app in a few seconds. Running Playtime and Achievement games keep running and are taken over by the new version. A portable copy moves into a folder `Steam Idle Automation (Python)` next to it at its first update.
 
 **Since 3.9.3 – also when installed for all users (Program Files):** Windows asks once whether the program may make changes; after *Yes* the update runs the same way, without a Setup and with the games running on. A copy with its data right next to the program and a copy run from source keep using the Setup or the download page.
+
+**4.7.1 – One program for the PC:** **The Flutter program for the PC has ended:** Its last version is v4.7.0 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release. **Simpler Setups:** The Setups for Windows, Linux and Mac hold one program and no longer ask which one you want. An installed Flutter program is left alone; you can uninstall it like any other program.
 
 **4.7.0 – One window only:** **The classic window is gone:** It was drawn with Tkinter, which stuttered. Whoever used it gets the new window (Qt) after the update without doing anything; settings and running games stay. You can go back with the older versions in the update window, or with the goodbye release. The last classic window (v4.6.9) and the last Flutter program for the PC (v4.7.0) are each uploaded once more as a separate release, clearly marked as the last version. No program offers them as an update. ([v4.6.9](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
 

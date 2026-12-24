@@ -1,19 +1,15 @@
 # Einstellungen – Nachschlagewerk
 
-Alle Einstellungen liegen in `config.json` im Datenordner und gelten für beide Programme. Der Name in `code` ist der Schlüssel in der Datei.
+Alle Einstellungen liegen in `config.json` im Datenordner. Der Name in `code` ist der Schlüssel in der Datei.
 
-Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu drei Spalten: Python/Tkinter ab etwa 2100 px Fensterbreite (zwei ab 1300 px), Flutter/Dart ab etwa 1900 px Seitenbreite (zwei ab 1150 px). Schmalere Fenster behalten eine Spalte.
+Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu drei Spalten: Python ab etwa 2100 px Fensterbreite (zwei ab 1300 px). Schmalere Fenster behalten eine Spalte.
 
 ## Allgemein
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
 | `api_key` | leer | Steam-Web-API-Key (optional, 32 Zeichen) |
 | `steam_id` | auto | deine 17-stellige SteamID64 |
-| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter kennt seit 3.8.6 ebenfalls alle 17 und wechselt sofort; gilt nach einem Neustart (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): noch nicht übersetzte Texte erscheinen auf `en` (empfohlen) oder `de` (deutscher Originaltext) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = Arabisch von rechts nach links (empfohlen), `ltr` = immer links nach rechts, `rtl` = immer rechts nach links |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = wie die Sprache (empfohlen), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): Steam-Store-Daten (Genres, Namen) in der App-Sprache (`auto`, empfohlen) oder immer `english`; Hindi bekommt immer Englisch |
+| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; gilt nach einem Neustart (3.8.3) |
 | `steam_path` | auto | Steam-Ordner |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigene `steamclient64.dll` (empfohlen); `game` = Debug: `steam_api64.dll` eines Spiels, sonst Steams eigene. Das alte `auto` wird zu `steamclient` |
 | `check_updates` | an | `update_mode` = `off`: Trotzdem nach neuen Versionen suchen und nur Bescheid sagen |

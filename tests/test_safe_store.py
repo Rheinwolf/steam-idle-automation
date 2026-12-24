@@ -196,7 +196,7 @@ class RecoveryTest(unittest.TestCase):
         return mock.patch.object(Path, "read_text", read)
 
     def test_a_file_in_use_for_a_moment_is_not_damaged(self) -> None:
-        """v4.7.6, seen on a real PC: a good file was called damaged and older values were used."""
+        """v4.7.4, seen on a real PC: a good file was called damaged and older values were used."""
         safe_store.atomic_write_json(self.path, {"v": 1})
         safe_store.atomic_write_json(self.path, {"v": 2})
         with self.held(3):

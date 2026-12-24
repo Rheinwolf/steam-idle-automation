@@ -6,11 +6,10 @@
 
 | 시스템 | 파일 | 설명 |
 |---|---|---|
-| Windows – 두 프로그램 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 두 프로그램과 두 아키텍처(x64/ARM64)를 위한 애니메이션 설치 프로그램 하나, 원하는 것을 체크 |
-| Linux – 두 프로그램 | `…-Linux-Setup.run` | 두 프로그램용 Setup 하나: `sh <파일>`, Python, Flutter 또는 둘 다 선택; 새로 설치/업데이트 표시; 애니메이션, x86_64/ARM64 자동 선택 |
-| macOS – 두 프로그램 | `…-macOS-Setup.dmg` | 두 앱을 디스크 이미지 하나에: 원하는 앱을 *응용 프로그램*으로 끌어 놓기 |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
+| Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | x64와 ARM64용 애니메이션 설치 프로그램 하나 |
+| Linux | `…-Linux-Setup.run` | `sh <파일>`; 새로 설치/업데이트 표시; 애니메이션, x86_64/ARM64 자동 선택 |
+| macOS | `…-macOS-Setup.dmg` | 디스크 이미지: 앱을 *응용 프로그램*으로 끌어 놓기 |
+| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
 | Windows ARM64(예: Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 창은 네이티브 ARM64, Steam 부분은 Windows의 x64 에뮬레이션에서 실행 |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *응용 프로그램*으로 드래그 / 압축 해제 후 실행 |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | 패키지 / `install.sh`가 든 압축 파일 / 단일 파일 |
@@ -27,7 +26,7 @@
 - **Windows 설치 프로그램:** 두 번 클릭하고 Windows 확인(UAC)을 승인한 뒤 *마침*까지 *다음*을 클릭합니다. 나중에 더 새로운 설치 프로그램을 실행하면 그대로 업데이트됩니다. 라이선스와 폴더 페이지는 건너뛰고 *바탕 화면 바로 가기 유지*만 표시합니다(지금 바로 가기가 바탕 화면에 있으면 체크됨 – 해제하면 삭제). 프로그램이 실행 중이면 설치 프로그램이 먼저 묻고 종료합니다(부드럽게, 6초 뒤에는 강제로).
 - **Windows 설치 프로그램(애니메이션):** `…-Windows-Setup.exe`는 프로그램마다 새로 설치인지 업데이트인지 보여 주고, 실행 중인 프로그램을 먼저 종료한 뒤 실시간 파일 목록과 함께 복사합니다. 애니메이션을 시작할 수 없으면(또는 `/VERYSILENT`) 기존 마법사가 실행됩니다. 표의 다른 모든 파일(개별 설치 프로그램, 포터블, macOS, Linux)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 - **더 깔끔한 릴리스 페이지 (3.9.4):** 플랫폼마다 한 줄에 Setup 칸과 Portable 칸이 있습니다. 두 프로그램이 모두 들어 있는 `…-Portable.zip`이 플랫폼마다 새로 생겼습니다. Mac 및 iPhone 파일은 릴리스 후에 추가됩니다.
-- **Linux Setup(.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. 4.0.3부터 x86_64와 ARM64가 한 파일이며 Windows와 같은 애니메이션 창이 열립니다. 데스크톱이 없거나 창을 열 수 없으면 간단한 메뉴가 묻습니다(`--classic`은 항상 이 메뉴 사용). 프로그램마다 새로 설치/업데이트를 보여 주고, 무엇을 설치할지 묻고(창 또는 텍스트 메뉴), 실행 중인 프로그램을 먼저 닫은 뒤 홈 폴더에 설치합니다(`sudo` 불필요). 질문 없이: `--yes --all`(또는 `--python` / `--flutter`).
+- **Linux Setup(.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. 4.0.3부터 x86_64와 ARM64가 한 파일이며 Windows와 같은 애니메이션 창이 열립니다. 데스크톱이 없거나 창을 열 수 없으면 간단한 메뉴가 묻습니다(`--classic`은 항상 이 메뉴 사용). 새로 설치인지 업데이트인지 보여 주고, 실행 중인 프로그램을 먼저 닫은 뒤 홈 폴더에 설치합니다(`sudo` 불필요). 질문 없이: `--yes`.
 - **Windows Portable:** `.exe`를 더블클릭. SmartScreen이 경고할 수 있습니다("알 수 없는 게시자") – *추가 정보 → 실행*.
 - **macOS:** `.dmg`를 열고 앱을 *응용 프로그램*으로 드래그. 첫 실행: 오른쪽 클릭 → **열기**(Apple 서명이 없음). 또는 터미널에서: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
@@ -42,11 +41,13 @@
 
 ## 업데이트
 
-각 프로그램은 시작할 때 새 릴리스를 확인합니다(끌 수 있음: `check_updates`). 먼저 두 프로그램의 공통 변경 사항을, 그다음 자체 변경 사항을 보여 주며 자신의 파일만 내려받습니다.
+프로그램은 시작할 때 새 릴리스를 확인하고(끌 수 있음: `check_updates`) 업데이트 전에 새로운 내용을 보여 줍니다.
 
-**3.6.8부터 – 설치 프로그램 없이 몇 초 만에 업데이트:** 찾은 업데이트는 백그라운드에서 내려받습니다(`…-Update.zip`, 설정 `update_mode`). 그러면 **⟳ Update now**가 나타나고, 클릭 한 번으로 프로그램 파일을 교체해 몇 초 안에 앱을 다시 시작합니다. 실행 중인 플레이 시간 및 업적 게임은 계속 실행되며 새 버전이 이어받습니다. 포터블 사본은 첫 업데이트 때 옆의 `Steam Idle Automation (Python)` / `(Flutter)` 폴더로 옮겨집니다.
+**3.6.8부터 – 설치 프로그램 없이 몇 초 만에 업데이트:** 찾은 업데이트는 백그라운드에서 내려받습니다(`…-Update.zip`, 설정 `update_mode`). 그러면 **⟳ Update now**가 나타나고, 클릭 한 번으로 프로그램 파일을 교체해 몇 초 안에 앱을 다시 시작합니다. 실행 중인 플레이 시간 및 업적 게임은 계속 실행되며 새 버전이 이어받습니다. 포터블 사본은 첫 업데이트 때 옆의 `Steam Idle Automation (Python)` 폴더로 옮겨집니다.
 
 **3.9.3부터 – 모든 사용자용으로 설치한 경우(Program Files)에도:** Windows가 프로그램의 변경을 허용할지 한 번 묻습니다. *예*를 누르면 Setup 없이, 게임이 계속 실행되는 상태로 똑같이 업데이트됩니다. 데이터가 프로그램 바로 옆에 있는 사본과 소스에서 실행하는 사본은 계속 Setup이나 다운로드 페이지를 사용합니다.
+
+**4.7.1 – PC용 프로그램은 하나:** **PC용 Flutter 프로그램은 종료되었습니다:** 마지막 버전은 v4.7.0이며 [전용 페이지](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)에서 계속 받을 수 있습니다. 설치된 프로그램은 계속 작동하지만 더 이상 업데이트를 받지 않습니다. 설정과 진행 상황은 공유되므로 이 릴리스의 프로그램을 설치하고 이어서 쓰면 됩니다. 휴대폰 앱은 유지되며 모든 릴리스에 포함됩니다. **더 간단한 설치 프로그램:** Windows, Linux, Mac용 설치 프로그램에는 프로그램이 하나만 들어 있어 더 이상 무엇을 설치할지 묻지 않습니다. 이미 설치된 Flutter 프로그램은 건드리지 않으며, 다른 프로그램처럼 제거할 수 있습니다.
 
 **4.7.0 – 창은 하나뿐:** **클래식 창이 사라졌습니다:** Tkinter로 그려져 버벅거렸습니다. 이 창을 쓰던 사람은 업데이트 후 아무것도 하지 않아도 새 창(Qt)을 받으며, 설정과 실행 중인 게임은 그대로입니다. 업데이트 창의 이전 버전이나 작별 릴리스로 되돌아갈 수 있습니다. 마지막 클래식 창(v4.6.9)과 마지막 PC용 Flutter 프로그램(v4.7.0)을 마지막 버전임을 분명히 표시해 각각 별도의 릴리스로 한 번 더 올립니다. 어떤 프로그램도 이것을 업데이트로 제안하지 않습니다. ([v4.6.9](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
 

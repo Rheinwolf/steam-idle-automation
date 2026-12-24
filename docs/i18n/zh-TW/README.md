@@ -24,7 +24,7 @@
 
 > ℹ️ 這是翻譯版本，以英文版本為準。
 
-一個具有圖形介面、針對**你自己的** Steam 遊戲庫的一體化工具箱：累計遊戲時數、依你選擇的節奏解鎖成就（可選，預設關閉）、領取免費 Steam 套件，並提供更多 Steam 輔助功能——無需真正啟動遊戲，無需終端機，也無需手動編輯設定檔。它包含兩個獨立程式——Python/Tkinter（Windows、macOS Apple Silicon 與 Linux）與 Flutter/Dart（Windows、macOS Apple Silicon 與 Linux）——以及可選的手機遙控（Android/iOS）。
+一個具有圖形介面、針對**你自己的** Steam 遊戲庫的一體化工具箱：累計遊戲時數、依你選擇的節奏解鎖成就（可選，預設關閉）、領取免費 Steam 套件，並提供更多 Steam 輔助功能——無需真正啟動遊戲，無需終端機，也無需手動編輯設定檔。它是適用於 Windows、macOS（Apple Silicon）與 Linux 的一個程式，另有可選的手機遙控（Android/iOS）。
 
 > ✅ **最新版本 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 與 Linux ARM64。** 提供全 4 平台開箱即用安裝包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支援本機/API 收藏庫、遊戲時數、成就（7 種排序）、內建登入的 Free Packages 以及共用資料夾 `Documents/Steam Idle Automation`。
 
@@ -65,22 +65,27 @@
 <sub>點擊圖片可查看大圖。圖片中的遊戲和數字皆為虛構。 圖片展示的是 Python 版程式。</sub>
 <!-- tour:end -->
 
-## 兩個獨立程式
+## 電腦上只有一個程式
 
-Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝、使用與更新，也可以並列安裝：
+Steam Idle Automation 是適用於 Windows、macOS 與 Linux 的 **一個程式**，各處視窗相同。
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| 名稱 | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`、`…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| 更新日誌 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| 更新日誌 | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 每個系統一個安裝程式：** Windows `…-Windows-Setup.exe`（有動畫，自動選擇 x64 或 ARM64）、Linux `…-Linux-Setup.run`（有動畫，自動選擇 x86_64 或 ARM64，用 `sh <檔案>` 啟動）與 macOS `…-macOS-Setup.dmg`——每個都包含兩個程式。你選擇需要的程式，Windows 與 Linux 的安裝程式會為每個程式顯示是全新安裝還是更新。每個程式仍保有各自的名稱、資料夾、捷徑、解除安裝程式與更新檢查。上表中的所有個別檔案（安裝程式、可攜版、套件）都在發行頁面的 `…-All-Files.zip` 中。
+檔名中仍保留「Python-Tkinter」，讓舊版本能找到更新。Tkinter 本身自 4.7.0 起已移除。
+
+**🧩 每個系統一個安裝程式：** Windows `…-Windows-Setup.exe`（有動畫，自動選擇 x64 或 ARM64）、Linux `…-Linux-Setup.run`（有動畫，自動選擇 x86_64 或 ARM64，用 `sh <檔案>` 啟動）與 macOS `…-macOS-Setup.dmg`。上表中的所有個別檔案（安裝程式、可攜版、套件）都在發行頁面的 `…-All-Files.zip` 中。
 
 **🎒 Linux 與 Mac 可攜版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一個檔案——設為可執行(`chmod +x`,或 *內容 → 允許執行*)後按兩下即可,不需安裝。在 Mac 上解壓 `…-Python-Tkinter-macos-arm64-Portable.zip` 並啟動 `SteamIdleAutomation.app`(第一次:右鍵 → **打開**,因為它沒有 Apple 簽署)。
 
-每個發佈都以共同的版本號包含兩個程式。每個程式自行檢查更新，只顯示自己的變更，只下載自己的 Setup。設定與進度（`文件/Steam Idle Automation`）是共用的。 自 3.6.8 起，每個程式不需 Setup 即可在幾秒內自我更新：它在背景下載自己的 `…-Update.zip`，**⟳ Update now** 在遊戲繼續執行時完成替換。
+程式會自行檢查更新。從 3.6.8 起無需安裝程式，幾秒即可更新：在背景下載 `…-Update.zip`，點擊 **⟳ Update now** 即可替換，執行中的遊戲不會中斷。
+
+**電腦版 Flutter 程式已停止：** 它的最後版本是 v4.7.0，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。
 
 ## 功能
 
@@ -121,7 +126,7 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 
 ## 📱 手機遙控（3.0.0 新增）
 
-用手機瀏覽器控制兩個程式——不需要應用程式商店、不需要帳號、不經過雲端。
+用手機瀏覽器控制程式——不需要應用程式商店、不需要帳號、不經過雲端。
 
 1. **在電腦上：** *設定 → 手機遙控 → 開啟*。會顯示一個 QR 碼和 8 位配對碼。
 2. **在手機上（同一個 Wi-Fi）：** 用相機掃描 QR 碼。第一次啟動時 Windows 會詢問防火牆——點選 *允許存取*。
@@ -401,7 +406,8 @@ steam-idle serve playtime
 | 4.6.8 | 手機應用程式：Ping 按鈕顯示到電腦往返的毫秒數，點按應用程式版本查看更新內容 | ✅ |
 | 4.6.9 | 共用位置：離目標最遠的遊戲暫停，快完成的遊戲在重新啟動後不再等待 | ✅ |
 | 4.7.0 | 電腦程式只保留一個視窗，即 Qt 視窗；經典視窗和電腦版 Flutter 程式各發布一個告別版本 | ✅ |
-| 4.7.6 | 日常使用中發現的問題：被占用的檔案、被 Steam 拒絕的遊戲以及市集登入 | ✅ |
+| 4.7.1 | 電腦上只有一個程式：不再包含 Flutter 程式，手機應用程式保留 | ✅ |
+| 4.7.4 | 日常使用中發現的問題：被占用的檔案、被 Steam 拒絕的遊戲以及市集登入 | ✅ |
 
 ## 社群
 

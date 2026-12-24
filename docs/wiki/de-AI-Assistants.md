@@ -6,7 +6,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 
 Stell dir MCP wie eine Universal-Steckdose vor: Das Programm ist die Steckdose, jede KI-App bringt denselben Stecker mit.
 
-> In beiden Programmen: Python seit 3.5.3, Flutter seit 3.9.9.
+> Seit 3.5.3.
 
 ## Einschalten (2 Klicks)
 

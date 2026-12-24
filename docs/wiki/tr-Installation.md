@@ -6,11 +6,10 @@
 
 | Sistem | Dosya | Nedir |
 |---|---|---|
-| Windows – iki program | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | iki program ve iki mimari (x64/ARM64) için tek animasyonlu kurulum, istediğinizi işaretleyin |
-| Linux – iki program | `…-Linux-Setup.run` | iki program için tek Setup: `sh <dosya>`, Python, Flutter veya ikisini seçin; yeni kurulum ya da güncellemeyi gösterir; animasyonlu, x86_64 veya ARM64'ü kendisi seçer |
-| macOS – iki program | `…-macOS-Setup.dmg` | iki uygulama tek disk görüntüsünde: istediğinizi *Uygulamalar*'a sürükleyin |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | kurulum / tek dosya, kurulumsuz |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | kurulum / tek dosya, kurulumsuz |
+| Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | x64 ve ARM64 için tek animasyonlu kurulum |
+| Linux | `…-Linux-Setup.run` | `sh <dosya>`; yeni kurulum ya da güncellemeyi gösterir; animasyonlu, x86_64 veya ARM64'ü kendisi seçer |
+| macOS | `…-macOS-Setup.dmg` | disk görüntüsü: uygulamayı *Uygulamalar*'a sürükleyin |
+| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | kurulum / tek dosya, kurulumsuz |
 | Windows ARM64 (ör. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | yerel ARM64 pencere; Steam kısmı Windows'un x64 öykünmesinde çalışır |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Uygulamalar*'a sürükleyin / açın ve başlatın |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | paket / `install.sh` içeren arşiv / tek dosya |
@@ -27,7 +26,7 @@
 - **Windows Setup:** çift tıklayın, Windows sorusunu (UAC) onaylayın, *Son*'a kadar *İleri*'ye tıklayın. Daha yeni bir Setup sonradan programı basitçe günceller: lisans ve klasör sayfalarını atlar ve yalnızca *Masaüstü kısayolunu koru* seçeneğini gösterir (kısayol şu an masaüstündeyse işaretli – kaldırmak için işareti kaldırın). Program çalışıyorsa Setup önce sorar ve kapatır (nazikçe, 6 saniye sonra zorla).
 - **Windows kurulumu (animasyonlu):** `…-Windows-Setup.exe` her program için yeni mi kurulacağını yoksa güncelleneceğini mi gösterir, çalışan bir programı önce kapatır ve canlı bir dosya listesiyle kopyalar. Animasyon açılamazsa (ya da `/VERYSILENT` ile) klasik sihirbaz çalışır. Tablodaki diğer tüm dosyalar – ayrı kurulumlar, Portable'lar, macOS, Linux – sürüm sayfasındaki `…-All-Files.zip` içindedir.
 - **Daha düzenli sürüm sayfası (3.9.4):** her platformun bir Setup ve bir Portable kutusu olan tek bir satırı var. Yeni: her platform için iki programı da içeren bir `…-Portable.zip`. Mac ve iPhone dosyaları sürümden sonra eklenir.
-- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. 4.0.3'ten beri x86_64 ve ARM64 için, Windows'taki animasyonlu pencereyle tek dosya. Masaüstü yoksa veya pencere açılamazsa basit bir menü sorar (`--classic` her zaman onu kullanır). Her program için yeni kurulum ya da güncellemeyi gösterir, hangisini istediğinizi sorar (pencere veya metin menüsü), çalışan programı önce kapatır ve ev klasörünüze kurar (`sudo` gerekmez). Sorusuz: `--yes --all` (veya `--python` / `--flutter`).
+- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. 4.0.3'ten beri x86_64 ve ARM64 için, Windows'taki animasyonlu pencereyle tek dosya. Masaüstü yoksa veya pencere açılamazsa basit bir menü sorar (`--classic` her zaman onu kullanır). Yeni kurulum mu yoksa güncelleme mi olduğunu gösterir, çalışan programı önce kapatır ve ev klasörünüze kurar (`sudo` gerekmez). Sorusuz: `--yes`.
 - **Windows Portable:** `.exe`'ye çift tıklayın. SmartScreen uyarabilir ("bilinmeyen yayımcı") – *Daha fazla bilgi → Yine de çalıştır*.
 - **macOS:** `.dmg`'yi açın, uygulamayı *Uygulamalar*'a sürükleyin. İlk başlatma: sağ tık → **Aç** (uygulama Apple tarafından imzalı değil). Ya da Terminal'de: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
@@ -42,11 +41,13 @@
 
 ## Güncellemeler
 
-Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). Önce iki programın ortak değişikliklerini, sonra kendininkileri gösterir ve yalnızca kendi dosyalarını indirir.
+Program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`) ve güncellemeden önce yenilikleri gösterir.
 
-**3.6.8'den beri – yükleyici olmadan saniyeler içinde güncelleme:** bulunan bir güncelleme arka planda indirilir (`…-Update.zip`, ayar `update_mode`). Ardından **⟳ Update now** görünür; tek tık program dosyalarını değiştirir ve uygulamayı birkaç saniyede yeniden başlatır. Çalışan Oyun süresi ve Başarım oyunları devam eder ve yeni sürüm tarafından devralınır. Taşınabilir bir kopya ilk güncellemede yanındaki `Steam Idle Automation (Python)` / `(Flutter)` klasörüne taşınır.
+**3.6.8'den beri – yükleyici olmadan saniyeler içinde güncelleme:** bulunan bir güncelleme arka planda indirilir (`…-Update.zip`, ayar `update_mode`). Ardından **⟳ Update now** görünür; tek tık program dosyalarını değiştirir ve uygulamayı birkaç saniyede yeniden başlatır. Çalışan Oyun süresi ve Başarım oyunları devam eder ve yeni sürüm tarafından devralınır. Taşınabilir bir kopya ilk güncellemede yanındaki `Steam Idle Automation (Python)` klasörüne taşınır.
 
 **3.9.3'ten beri – tüm kullanıcılar için kurulduğunda da (Program Files):** Windows bir kez programın değişiklik yapıp yapamayacağını sorar; *Evet* dendikten sonra güncelleme aynı şekilde, Setup olmadan ve oyunlar sürerken yapılır. Verileri programın hemen yanında olan bir kopya ve kaynak koddan çalıştırılan bir kopya Setup'ı veya indirme sayfasını kullanmaya devam eder.
+
+**4.7.1 – PC için tek program:** **PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir. **Daha basit kurulumlar:** Windows, Linux ve Mac kurulumları tek bir program içerir ve artık hangisini istediğini sormaz. Kurulu bir Flutter programına dokunulmaz; onu diğer programlar gibi kaldırabilirsin.
 
 **4.7.0 – Artık tek pencere:** **Klasik pencere kaldırıldı:** Tkinter ile çiziliyordu ve takılıyordu. Onu kullananlar güncellemeden sonra hiçbir şey yapmadan yeni pencereyi (Qt) alır; ayarlar ve çalışan oyunlar kalır. Güncelleme penceresindeki eski sürümlerle veya veda sürümüyle geri dönülebilir. Son klasik pencere (v4.6.9) ve PC için son Flutter programı (v4.7.0) bir kez daha ayrı birer sürüm olarak yüklenir ve açıkça son sürüm diye işaretlenir. Hiçbir program bunları güncelleme olarak önermez. ([v4.6.9](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
 

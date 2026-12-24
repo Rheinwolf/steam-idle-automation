@@ -5,7 +5,7 @@
 We want everyone to be able to use Steam Idle Automation.
 
 ## What we do
-- **Colours:** dark designs with strong text contrast; the Flutter program offers three themes (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Colours:** dark designs with strong text contrast.
 - **Keyboard:** the main functions can be reached with the keyboard (Tab, Enter, Space, arrow keys in tables).
 - **Clear texts:** short, plain language and explanations on hover.
 - **Languages:** English and German in the programs; documentation in 17 languages.
@@ -18,7 +18,7 @@ We want everyone to be able to use Steam Idle Automation.
 
 ## Known limitations
 - The Python program has several light and dark designs and an adjustable text size. How well it works with screen readers (NVDA, JAWS, Narrator, VoiceOver) has not been tested systematically yet.
-- Large tables can be hard to use with a screen reader; the Flutter program works better here.
+- Large tables can be hard to use with a screen reader.
 - Some status colours (green/red) also need the text next to them to be clear for colour-blind people.
 
 ## Report a barrier

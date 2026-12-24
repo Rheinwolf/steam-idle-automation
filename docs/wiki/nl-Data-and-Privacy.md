@@ -2,7 +2,7 @@
 
 ## Waar staan mijn gegevens?
 
-Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide programma's en alle versies. *Instellingen → Gegevensmap* kan omschakelen naar: naast het programma (portable), de app-gegevensmap van het systeem of een map naar keuze. Bestaande bestanden worden gekopieerd, niets wordt verwijderd.
+Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versies. *Instellingen → Gegevensmap* kan omschakelen naar: naast het programma (portable), de app-gegevensmap van het systeem of een map naar keuze. Bestaande bestanden worden gekopieerd, niets wordt verwijderd.
 
 ## Bestanden
 
@@ -22,7 +22,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `steam_packages` / `steam_cache.db` (4.6.2) | Pakkettencatalogus: elk pakket van Steam: naam, prijs, inhoud, ook buiten de winkel. Verversen vraagt prijzen en wijzigingen op en verwijdert niets. |
 | `own_games.json` (4.1.5) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
-| `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
+| `window_python.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |
 | `own_times.json` (4.0.7) | je eigen uitspeeltijden |
@@ -51,7 +51,6 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 
 - Elk bestand wordt eerst naar een tijdelijk bestand met een unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie ongemoeid.
 - Vóór elke keer opslaan blijft de laatste goede versie bewaard als `<bestand>.bak` (één kopie per bestand). Is een bestand bij het starten beschadigd, dan herstelt het programma het automatisch uit `.bak`, bewaart het beschadigde als `<bestand>.corrupt` en laat je dat weten.
-- Beide programma's mogen tegelijk draaien: bij opslaan worden alleen de instellingen geschreven die je echt hebt gewijzigd en blijven de wijzigingen van het andere programma behouden (bij dezelfde instelling wint de latere opslag). Lijsten met voltooide spellen worden samengevoegd, er gaat niets verloren.
 - Mislukt het opslaan (schijf vol, geen schrijfrechten), dan zie je een duidelijke melding – het wordt nooit als opgeslagen getoond.
 
 ## Wat gaat waarheen

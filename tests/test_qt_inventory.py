@@ -59,7 +59,7 @@ class InventoryPageTest(unittest.TestCase):
         return desk
 
     def test_the_way_to_the_login_when_the_community_does_not_know_it(self):
-        """v4.7.6: signed in at the store only; the red line alone did not say where to click."""
+        """v4.7.4: signed in at the store only; the red line alone did not say where to click."""
         self.assertFalse(self.page.login_row.isVisible())
 
         def refuse():

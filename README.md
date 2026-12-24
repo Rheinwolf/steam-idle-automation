@@ -22,9 +22,9 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Italiano](docs/i18n/it/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [Nederlands](docs/i18n/nl/README.md) · [Polski](docs/i18n/pl/README.md) · [Русский](docs/i18n/ru/README.md) · [Українська](docs/i18n/uk/README.md) · [Türkçe](docs/i18n/tr/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [한국어](docs/i18n/ko/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md)
 
-An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It comes as two independent programs – Python/Tkinter (Windows, macOS Apple Silicon & Linux) and Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus an optional phone remote (Android/iOS).
+An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It is one program for Windows, macOS (Apple Silicon) and Linux, plus an optional phone remote (Android/iOS).
 
-> ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Python Edition (Windows x64 & ARM64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+> ✅ **Current release: [GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)** for Windows (x64 & ARM64), macOS (Apple Silicon), Linux (x86_64 & ARM64), Android and iPhone.
 
 <!-- tour:start -->
 ## 📸 A look inside
@@ -63,23 +63,27 @@ Ten ready-made designs or your own colours. A click is enough, the window change
 <sub>Click a picture to see it large. The games and numbers in the pictures are made up. The pictures show the Python program.</sub>
 <!-- tour:end -->
 
-## Two separate programs
+## One program for the PC
 
-Steam Idle Automation comes as **two independent programs** that you can install, use and update separately – or side by side:
+Steam Idle Automation is **one program** for Windows, macOS and Linux, with the same window everywhere.
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| Name | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Change log | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-Setup.run` (animated, picks x86_64 or ARM64 by itself, start with `sh <file>`) and macOS `…-macOS-Setup.dmg` – each holds both programs. You pick which program(s) you want, and the Windows and Linux Setups show for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
+The files still have “Python-Tkinter” in their names so that older versions find their update. Tkinter itself has been gone since 4.7.0.
+
+**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-Setup.run` (animated, picks x86_64 or ARM64 by itself, start with `sh <file>`) and macOS `…-macOS-Setup.dmg`. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
 
 **🎒 Portable on Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-Python-Tkinter-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
 
-Every release contains both programs and uses one shared version number. Each program checks for updates on its own, shows only its own changes and downloads only its own Setup. Settings and progress (`Documents/Steam Idle Automation`) are shared. Since 3.6.8 each program updates itself in seconds without a Setup: it downloads its own `…-Update.zip` in the background, and **⟳ Update now** swaps it in while running games keep going.
+The program looks for updates by itself. Since 3.6.8 it updates itself in seconds without a Setup: it downloads `…-Update.zip` in the background, and **⟳ Update now** swaps it in while running games keep going.
+
+**The Flutter program for the PC has ended:** Its last version is v4.7.0 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
 
 ## What it does
 
@@ -118,9 +122,8 @@ Every release contains both programs and uses one shared version number. Each pr
 
 | Platform | Ready-to-use Downloads | Notes |
 |---|---|---|
-| **Windows (x64) – Flutter app (recommended)** | `SteamIdleAutomation-v…-Flutter-Dart-Setup.exe` *(Installer)* or `…-Flutter-Dart-Portable.zip` *(extract, then start `steam_idle_preview.exe`)* | The modern app |
-| **Windows (x64) – Python app** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Both apps can be installed side by side |
-| **Windows ARM64 (e.g. Snapdragon X)** | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`, `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Native ARM64 window. The per-game Steam worker stays x64 (Valve ships `steam_api64.dll` for x64 only) and runs in Windows' x64 emulation, like Steam itself. |
+| **Windows (x64)** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Installer, or one file without installation |
+| **Windows ARM64 (e.g. Snapdragon X)** | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Native ARM64 window. The per-game Steam worker stays x64 (Valve ships `steam_api64.dll` for x64 only) and runs in Windows' x64 emulation, like Steam itself. |
 | **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-Python-Tkinter-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
 | **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-amd64.deb` or `…-Python-Tkinter-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
 | **Linux (`arm64`)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-arm64.deb` or `…-Python-Tkinter-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
@@ -133,7 +136,7 @@ Every release contains both programs and uses one shared version number. Each pr
 
 ## 📱 Phone remote (new in 3.0.0)
 
-Control both programs from your phone's browser – no app store, no account, nothing in the cloud.
+Control the program from your phone's browser – no app store, no account, nothing in the cloud.
 
 1. **On the PC:** *Settings → Phone remote* → turn it on. A QR code and an 8-character pairing code appear.
 2. **On the phone (same Wi-Fi):** scan the QR code with the camera. On the first start Windows asks about the firewall – click *Allow access*.
@@ -148,7 +151,7 @@ You get the overview with progress and time left, start/stop for ⏱ Playtime, �
 
 ### 📱 Phone app for Android and iPhone (new in 3.0.8)
 
-A real app instead of the browser page – same features, plus a QR scanner, several PCs, and notifications in the background. One Flutter code base for both phones (`mobile/`); every release ships it with the same version number as the PC programs.
+A real app instead of the browser page – same features, plus a QR scanner, several PCs, and notifications in the background. One Flutter code base for both phones (`mobile/`); every release ships it with the same version number as the PC program.
 
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` from the release, open it, allow *Install unknown apps* once. Updates install over the old version.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` and install it with [Sideloadly](https://sideloadly.io/) and your own Apple ID (free). Apple lets such apps run for 7 days; Sideloadly renews them automatically while it runs on the PC.
@@ -413,7 +416,8 @@ steam-idle serve playtime
 | 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
 | 4.6.9 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
 | 4.7.0 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
-| 4.7.6 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
+| 4.7.1 | One program for the PC: the Flutter program is no longer included, the phone apps stay | ✅ |
+| 4.7.4 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 
 ## For developers
 
