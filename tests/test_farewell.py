@@ -8,6 +8,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from shutil import which
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packaging"))
@@ -37,6 +38,38 @@ class TagTest(unittest.TestCase):
             self.assertIn("LAST VERSION", note)
             self.assertIn("LETZTE VERSION", note)
             self.assertEqual("start-classic-window.sh" in note, key == "classic")
+
+
+class PublishTest(unittest.TestCase):
+    def test_a_refused_tag_on_an_old_commit_goes_on_main_instead(self):
+        calls, latest = [], {"tag_name": "v4.7.0"}
+
+        def gh(*args):
+            calls.append(args)
+            if "--target" in args:
+                raise fw.GhError("not allowed")
+            if args[0] == "api":
+                return json.dumps(latest if args[1].endswith("/latest") else {"sha": "a" * 64} if "/commits/" in args[1] else
+                                  {"prerelease": False, "assets": [{"name": f"SteamIdleAutomation-v4.6.9-{x}-Portable.zip"}
+                                                                   for x in ("Windows-x64", "Linux-x86_64")]})
+            return ""
+
+        def pack(program, version, platform, portable, out):
+            Path(portable).touch()
+            made = Path(out) / fw.asset(program, version, platform)
+            made.touch()
+            return made
+
+        missing = subprocess.CompletedProcess([], 1)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fw, "_gh", gh), mock.patch.object(fw, "pack", pack), \
+                mock.patch.object(fw, "Path", lambda *_a: Path(tmp) / "farewell"), \
+                mock.patch.object(fw.subprocess, "run", return_value=missing), \
+                mock.patch.dict(fw.os.environ, {"GH_REPO": "o/r"}):
+            fw.main("classic", "4.6.9")
+        created = [c for c in calls if c[:2] == ("release", "create")]
+        self.assertEqual(["--target" in c for c in created], [True, False])
+        self.assertTrue(all("--latest=false" in c for c in created))
+        self.assertTrue(any(c[:2] == ("release", "upload") for c in calls))
 
 
 @unittest.skipUnless(which("zip") and which("unzip"), "needs zip and unzip")
