@@ -4,6 +4,8 @@
 /// may add fields at any time inside API version 1.
 library;
 
+import 'package:steam_idle_preview/core/relay_letter.dart' show RelayWay;
+
 int _i(Object? v, [int d = 0]) => v is num ? v.toInt() : (v is String ? int.tryParse(v) ?? d : d);
 double _d(Object? v, [double d = 0]) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) ?? d : d);
 double? _dn(Object? v) => v is num ? v.toDouble() : null;
@@ -31,6 +33,7 @@ class Pc {
     this.offlineMinutes = 30,
     this.lastOkMs = 0,
     this.offlineAlerted = false,
+    this.relay,
   }) : name = name ?? host;
 
   final String id, host, token, name, app, version;
@@ -54,24 +57,29 @@ class Pc {
   /// The offline alarm was already shown for this outage (no repeat until the PC is back).
   final bool offlineAlerted;
 
+  /// v4.5.9: the way to this PC on the road, learned from it at home; `null` = none.
+  final RelayWay? relay;
+
   bool get encrypted => fp.isNotEmpty;
   String get baseUrl => '${encrypted ? 'https' : 'http'}://${host.contains(':') ? '[$host]' : host}:$port';
   String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
 
   Pc copyWith({String? host, String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
-          bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted}) =>
+          bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted, RelayWay? Function()? relay}) =>
       Pc(
         id: id, host: host ?? this.host, port: port, token: token ?? this.token, name: name ?? this.name,
         app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
         lastSeq: lastSeq ?? this.lastSeq, fp: fp ?? this.fp, secret: secret ?? this.secret,
         offlineAlarm: offlineAlarm ?? this.offlineAlarm, offlineMinutes: offlineMinutes ?? this.offlineMinutes,
         lastOkMs: lastOkMs ?? this.lastOkMs, offlineAlerted: offlineAlerted ?? this.offlineAlerted,
+        relay: relay == null ? this.relay : relay(),
       );
 
   Map<String, dynamic> toJson() => {
         'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app,
         'version': version, 'notify': notify, 'lastSeq': lastSeq, 'fp': fp, 'secret': secret,
         'offlineAlarm': offlineAlarm, 'offlineMinutes': offlineMinutes, 'lastOkMs': lastOkMs, 'offlineAlerted': offlineAlerted,
+        'relay': ?relay?.toJson(),
       };
 
   factory Pc.fromJson(Map<String, dynamic> j) => Pc(
@@ -80,6 +88,7 @@ class Pc {
         notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1), fp: _s(j['fp']), secret: _s(j['secret']),
         offlineAlarm: _b(j['offlineAlarm'], true), offlineMinutes: _i(j['offlineMinutes'], 30).clamp(15, 24 * 60),
         lastOkMs: _i(j['lastOkMs'], 0), offlineAlerted: _b(j['offlineAlerted'], false),
+        relay: RelayWay.from(j['relay']),
       );
 
   @override
@@ -98,10 +107,46 @@ class Ping {
   /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
   bool can(String action) => capabilities.isEmpty || capabilities.contains('action:$action');
 
+  /// v4.3.1: the PC can send push messages through ntfy (an old PC cannot).
+  bool get canPush => capabilities.contains('push');
+
+  /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
+  /// The PC can be reached on the road (v4.5.9).
+  bool get canRelay => capabilities.contains('relay');
+  bool get canDetails => capabilities.contains('details');
+
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(
         app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']), tls: _b(j['tls'], false),
         capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),
       );
+}
+
+/// Answer of `GET /api/v1/push`. [topic] is empty when the line is not encrypted.
+class PushInfo {
+  const PushInfo({this.enabled = false, this.topic = '', this.server = '', this.subscribe = '', this.state = '', this.error = ''});
+  final bool enabled;
+  final String topic, server, subscribe, state, error;
+
+  factory PushInfo.fromJson(Map<String, dynamic> j) => PushInfo(
+        enabled: _b(j['enabled'], false), topic: _s(j['topic']), server: _s(j['server']),
+        subscribe: _s(j['subscribe']), state: _s(j['state']), error: _s(j['error']),
+      );
+}
+
+/// Answer of `GET /api/v1/steam_login` (v4.4.6). [url] is empty until Steam has answered and when the line is not encrypted.
+class LoginInfo {
+  const LoginInfo({this.login = '', this.state = 'idle', this.url = '', this.device = '', this.text = ''});
+  final String login, state, url, device, text;
+
+  bool get busy => !const ['idle', 'done', 'failed'].contains(state);
+
+  factory LoginInfo.fromJson(Map<String, dynamic> j) {
+    final url = _s(j['url']);
+    return LoginInfo(
+      login: _s(j['login']), state: _s(j['state'], 'idle'), device: _s(j['device']), text: _s(j['text']),
+      url: RegExp(r'^https://s\.team/q/\d{1,4}/\d{1,20}$').hasMatch(url) ? url : '', // only ever Steam's own sign-in
+    );
+  }
 }
 
 class Library {
@@ -136,11 +181,14 @@ class Achievements {
 class Free {
   const Free({
     this.running = false, this.available = true, this.waiting = 0, this.claimed = 0, this.skipped = 0,
-    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil,
+    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil, this.login = '',
   });
   final bool running, available;
   final int waiting, claimed, skipped, total, claimedSession;
   final String pauseReason;
+
+  /// v4.4.6: '' (older PC), off, ok, none, needed or running.
+  final String login;
   final int? pauseUntil;
 }
 
@@ -170,8 +218,13 @@ class Status {
   const Status({
     this.app = '', this.version = '', this.host = '', this.time = 0, this.library = const Library(),
     this.playtime = const Playtime(), this.achievements = const Achievements(), this.free = const Free(),
-    this.active = const [],
+    this.active = const [], this.playPaused = '', this.achPaused = '', this.tripwire, this.events,
   });
+  /// Why a running mode waits: own_play, other_device, schedule, steam or ''.
+  final String playPaused, achPaused;
+
+  /// `null` when the PC does not send them (old version or server mode).
+  final Map<String, dynamic>? tripwire, events;
   final String app, version, host;
   final int time;
   final Library library;
@@ -198,10 +251,13 @@ class Status {
       free: Free(
         running: _b(fr['running']), available: _b(fr['available'], true), waiting: _i(fr['waiting']),
         claimed: _i(fr['claimed']), skipped: _i(fr['skipped']), total: _i(fr['total']),
-        claimedSession: _i(fr['claimed_session']), pauseReason: _s(fr['pause_reason']),
+        claimedSession: _i(fr['claimed_session']), login: _s(fr['login']), pauseReason: _s(fr['pause_reason']),
         pauseUntil: fr['pause_until'] is num ? (fr['pause_until'] as num).toInt() : null,
       ),
       active: _ml(j['active']).map(Game.fromJson).toList(),
+      playPaused: _s(pt['paused']), achPaused: _s(ach['paused']),
+      tripwire: j['tripwire'] is Map ? _m(j['tripwire']) : null,
+      events: j['steam_events'] is Map ? _m(j['steam_events']) : null,
     );
   }
 }

@@ -32,6 +32,7 @@
 | `steam-idle list` | список ігор; також `running`, `open`, `done`, `checked` |
 | `steam-idle log` | показує останні рядки журналу |
 | `steam-idle remote on` | вмикає пульт на телефоні, показує адресу, код і QR-код |
+| `steam-idle relay show` | пульт поза домом: також `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | показує налаштування або змінює одне |
 | `steam-idle check` | перевіряє Steam, вхід і папку даних |
 | `steam-idle quit` | завершує режим сервера й акуратно закриває його ігри |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 Усе інше береться з налаштувань; `steam-idle serve --help` показує параметри для одного запуску. Якщо Steam закриється або вийде з облікового запису, сервер стане на паузу, а потім продовжить сам. *Ctrl+C* або `steam-idle quit` акуратно завершує його.
+
+`steam-idle serve playtime --playlist "Name"` запускає плейлист за назвою. `paid` бере лише платні ігри, `library` усю бібліотеку. (4.5.1)
 
 Автозапуск у Linux: збережіть це як `~/.config/systemd/user/steam-idle.service` і виконайте `systemctl --user enable --now steam-idle`.
 

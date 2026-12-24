@@ -15,6 +15,9 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 - gier, które wciąż można **zwrócić** (ochrona zwrotu, patrz niżej),
 - gier pominiętych prawym kliknięciem.
 
+- **Karty nad listą czasu gry:** *Wszystkie*, *Otwarte*, *Gotowe* i *Pominięte*, każda z liczbą gier, tak jak w Osiągnięciach i Free Packages.
+- **Zawsze na żywo:** gra, która osiągnie cel, sama przechodzi z *Otwarte* do *Gotowe*. Wybrana kolejność zostaje, a czas gry i osiągnięcia pamiętają każde swoją kartę.
+
 ## Cel i limity
 
 | Ustawienie | Znaczenie |
@@ -41,6 +44,39 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - Jeśli czekająca gra sama właśnie działa, używa własnego miejsca.
 - Wszystkie 32 miejsca są zajęte: gra, którą uruchomisz samodzielnie, nie naliczy czasu. Zmniejsz liczbę lub włącz wstrzymanie podczas własnej gry.
 
+### Właściwa gra zwalnia miejsce dla osiągnięć (4.6.9)
+
+- **Prawie ukończona gra już nie czeka:** dopóki czas gry użycza miejsc osiągnięciom, wstrzymywana jest teraz zawsze gra najbardziej oddalona od celu. Po ponownym uruchomieniu, na przykład z powodu aktualizacji, gra, której brakowało kilku minut, mogła czekać, a gra z wieloma godzinami do celu działała dalej. Teraz te dwie zamieniają się miejscami, a wstrzymana gra rusza jako pierwsza, gdy tylko zwolni się miejsce. Gry uruchomione ręcznie zachowują swoje miejsce.
+- **Ustawienie domyślne dla wszystkich:** *Najdalej od celu* to domyślny wybór gry, która zwalnia miejsce, także w nowych instalacjach. Jeśli w ustawieniach wybrano inną grę lub inną kolejność, tak zostaje i nic nie jest zamieniane.
+
+## Playlisty i tylko płatne gry (4.5.1)
+
+Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działają, dopóki ich nie zatrzymasz. Steam nie liczy więcej niż 32 gier naraz.
+
+- **Playlisty:** włóż do 32 ulubionych gier na listę z własną nazwą, naciśnij jeden przycisk, a będą działać, dopóki ich nie zatrzymasz. List może być dowolnie wiele; kliknięcie gry prawym przyciskiem dodaje ją do jednej z nich.
+- **Tylko płatne gry:** czas gry obejmuje wtedy tylko gry, które mają cenę, na Steam lub wpisaną przez ciebie. Darmowe gry, tytuły bez ceny i gry pożyczone od rodziny zostają na zewnątrz.
+- **Ty decydujesz:** zamiast działać do zatrzymania, lista może też dojść do określonej liczby godzin na grę. Kolejność, liczbę gier naraz i listę wykluczeń ustawiasz osobno dla każdej listy. Możesz przełączać także wtedy, gdy gry działają.
+- **Co działa:** *Cała biblioteka* / *Tylko płatne gry* / *Playlisty* → *Edytuj playlisty …* → *Uruchom teraz*
+- **Jak długo:**
+  - aż zatrzymasz
+  - aż każda gra będzie mieć X h
+  - X h na grę, potem koniec
+  - cel z ustawień
+- **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
+
+## Sam uruchamiasz 33. grę (4.4.2)
+
+- **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.
+- **Zwolnienie miejsca (opcjonalnie):** jeśli chcesz, miejsce zwalnia gra w idle najdalsza od swojego celu. Zachowuje godziny i działa dalej, gdy tylko zamkniesz swoją grę. Która gra ustępuje, od ilu gier, jak szybko i jak często dostajesz komunikat: wszystko można ustawić.
+- Steam liczy najwyżej 32 gry naraz, więc twoja własna gra może nie dostać czasu gry. Przy grach pełnoekranowych Windows może wstrzymać komunikaty; znajdziesz je w centrum powiadomień.
+- „Wstrzymaj, gdy sam gram” jest włączone: wtedy i tak zatrzymują się wszystkie gry w idle.
+
+### Zostają 32 gry, gdy sam uruchomisz jedną (4.6.0)
+
+- **Miejsce zwalnia się samo:** gdy uruchomisz grę, a wszystkie 32 miejsca są zajęte, gra w idle najdalsza od celu sama ustępuje miejsca, zwykle w kilka sekund. Twoja gra i gry w idle to razem znowu 32, a lista to pokazuje. Gdy zamkniesz swoją grę, gra w idle działa dalej ze swoimi godzinami. Jeśli „Wstrzymaj, gdy sam gram” jest włączone, jak dotąd zatrzymują się wszystkie gry w idle.
+- **Twoje ustawienia też się zmienią:** dotąd program tylko powiadamiał, chyba że to zmieniono. Przy pierwszym uruchomieniu każda instalacja jednorazowo przechodzi na zwalnianie miejsca. Jeśli wolisz tylko komunikat, wybierz w ustawieniach *Tylko powiadom*; ten wybór już zostanie.
+- **Bez 33 gier po aktualizacji:** po ponownym uruchomieniu z powodu aktualizacji czas gry oddawał innej grze miejsce wciąż działającej gry z osiągnięciami i przez chwilę działały 33. Gry, które działają dalej podczas aktualizacji, zachowują teraz swoje miejsca.
+
 ## Gry z rodziny Steam (4.1.2)
 
 - **Widać, czyja jest gra:** gry pożyczone od rodziny Steam pojawiają się teraz w bibliotece razem z właścicielem. Tabela pokazuje, kto ile posiada, udostępnia i pożycza oraz w które twoje gry rodzina nie może grać i dlaczego.
@@ -59,11 +95,29 @@ Czas gry zajmuje wszystkie miejsca. Gdy czekają gry z nowymi osiągnięciami, w
 - **Granie na innym urządzeniu** (3.9.5): Idle wstrzymuje się, gdy gra działa na Twoim Steam Decku, laptopie lub drugim komputerze, i rusza dalej dwie minuty po jej zamknięciu. Gry idlowane przez ten program nigdy się nie liczą, choć Steam też pokazuje je jako „w grze”.
 - **Prawy klik** na grze: uruchom tylko tę, pomiń, otwórz stronę sklepu, skopiuj AppID, ustaw własną cenę.
 
+## Czujka: pilnowanie czasu gry (4.3.7)
+
+- **Sama to zauważa:** co 10 minut aplikacja pyta Steam o jego własne godziny. Daje znać, gdy przez dwie godziny nic nie przybywa mimo działających gier, gdy pojedyncze gry nic nie dostają albo gdy różnica względem Steam przekracza 3 godziny. Wiadomość trafia do dziennika, na komputer i na telefon, a potem przychodzi odwołanie alarmu.
+- **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
+- **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
+
 ## Ochrona
 
 - **Ochrona zwrotu** (3.0.6): gry kupione mniej niż 14 dni temu **i** grane krócej niż 2 godziny pozostają nietknięte – idle nigdy nie odbierze ci prawa do zwrotu.
 - **Lista wykluczeń:** gry z anty-cheatem nigdy nie są uruchamiane.
 - Steam pozwala na 32 gry jednocześnie na konto; program nigdy tego nie przekracza.
+
+## Jeden przycisk zatrzymuje wszystko (4.4.0)
+
+- **Zatrzymaj wszystko:** jednym kliknięciem kończy całą trwającą pracę: gry, osiągnięcia, Free Packages, karty kolekcjonerskie, wyszukiwania i pobieranie. Program pozostaje otwarty, a automatyczne starty są wstrzymane, dopóki sam czegoś nie uruchomisz.
+- **Zatrzymaj wszystko i zakończ:** kończy wszystko bezpiecznie, zapisuje, a potem naprawdę zamyka program razem ze wszystkim, co działa w tle. W przeciwieństwie do X nigdy nie chowa się tylko obok zegara.
+- **Twój wybór:** co ma się zatrzymać, czy najpierw pytać, jak długo wstrzymane są automatyczne starty i ile czasu mają gry na zamknięcie. Oba przyciski są też w menu ikony obok zegara.
+
+## 🏆 Łowca rankingów (4.3.8)
+
+- **Łączny czas gry z odliczaniem na żywo:** strona statystyk sumuje offline godziny całej biblioteki i odlicza co do sekundy czas do następnego celu: 10 000, 20 000, 50 000 … albo co 2 000 godzin, jak wolisz. Odliczanie rusza się tylko wtedy, gdy działają gry.
+- **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
+- **Twoje miejsce w Steam Ladder (4.5.5):** z własnym kluczem Steam Ladder widzisz też swoje miejsce na świecie, w regionie i w kraju oraz kogo i kiedy wyprzedzisz jako następnego. Bez klucza cała reszta działa tak samo. Klucz pochodzi z twojego konta na steamladder.com, jest zapisywany w postaci zaszyfrowanej i nie trafia nigdzie indziej. Sam program pyta raz dziennie (można zmienić), częściej tylko po naciśnięciu przycisku, a obok liczb jest link do steamladder.com.
 
 ## Szacowany czas (ETA)
 

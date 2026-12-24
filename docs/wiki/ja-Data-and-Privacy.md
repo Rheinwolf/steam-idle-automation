@@ -14,21 +14,30 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ。`free_cache.json` と `appdetails_cache.json` は 1 行に 1 件の読みやすい形式で保存(3.3.8) |
 | `steam_catalog.json` (3.6.2) | すべてのキャッシュ（専用フォルダー、既定 `<データフォルダー>\cache`、設定で変更可）。3.6.2 で追加: `steam_catalog.json` = Steam の全アプリとその実績数 |
 | `steam_cache.db` (3.7.4) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
-| `cover_cache/` (4.1.1) | ゲーム画像 (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | ゲーム画像 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | ゲーム一覧, Steamファミリー, ウィッシュリスト, インベントリ, マーケット価格, トレードボットの在庫, MODの最新バージョン |
 | `store_pictures.db` (4.1.7) | Steamストア全体の画像（オンにした場合のみ） |
 | `family.json` (4.1.2) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
-| `changelog_cache.json` (4.1.4) | 変更履歴, GitHub から読み込み |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 変更履歴, GitHub から読み込み |
+| `steam_packages` / `steam_cache.db` (4.6.2) | パッケージカタログ: Steam のすべてのパッケージ：名前、価格、内容（ストア外も含む）。更新は価格と変更を問い合わせるだけで、何も削除しません。 |
 | `own_games.json` (4.1.5) | 直近数分間の自分のゲーム（次のプログラムが別の端末と間違えないように） |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |
 | `own_times.json` (4.0.7) | 自分で入力したクリア時間 |
+| `rank_hunter.json` (4.3.8) | 測定した総プレイ時間と Steam Ladder の最後の回答 |
 | `free_watch.json`、`wishlist_alerts.json` | ウォッチャーとセールアラームの記録 |
+| `free_live.json` (4.2.7) | ライブで見つけたものと未発売の無料パッケージ（Steam の変更リスト） |
+| `phone_push.json` (4.3.1) | 送信待ちのプッシュ通知、今日の件数、オフラインアラームの時刻 |
+| `morning_report.json` (4.3.9) | おはようレポート用のライブラリの記録と、前回のレポート |
+| `rgb_restore.json` (4.5.2) | 元に戻すための以前のPC照明。プログラムが制御している間だけ存在します |
+| `steam_login_profile/phone_login.json` (4.4.6) | スマホで Steam にサインイン： このサインインを暗号化して保存し、自動で更新する |
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |
 | `steam_idle.log`（＋分割ファイル） | ログファイル |
 | `accounts/` (4.0.2) | 使用していないアカウントのリストと設定。アカウントごとに 1 フォルダー、秘密情報は暗号化。`steam_backup/` には Steam の設定のバックアップが入ります。移行パッケージに含まれるログイン情報は使用中のアカウントの分だけです |
+| `version_backups/`, `version_back_*.json` (4.6.3) | 以前のバージョンに戻す: 以前のバージョンに戻す前に設定とリストをコピー |
 | `screenshots/` (4.0.6) | 削除したスクリーンショットのバックアップ (`shots_backup_dir` でフォルダーを変更)。ワークショップのアイテム名はアカウントを使わずに Steam に問い合わせ、キャッシュします |
 | `control_….json` (3.9.8) | コマンドラインが動作中のプログラムを見つけるための情報（ポートと使い捨てキー。本人だけが読め、終了時に削除） |
 | `savegames/`、`collections_backup/` | バックアップ |
@@ -47,9 +56,11 @@
 
 ## 何がどこへ送られるか
 
-- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB と GitHub（更新確認）**だけ**です。
+- プログラムが通信するのは **Steam**（ストア、コミュニティ、Web API）と――使う場合のみ――IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder と GitHub（更新確認）**だけ**です。
+- アップデートでプッシュを選んだ場合（4.2.8）は ntfy.sh とも通信します。相手に見えるのは IP アドレスとプログラムのバージョンで、それ以外はプログラムから送られません。
 - テレメトリーなし、私たちのアカウントなし、クラウドなし。
 - スマホリモコン：スマホ ↔ PC を直接、暗号化。
+- 外出先のスマホリモコン（4.5.9、用意した場合のみ）: 封をしたメッセージが自分の Cloudflare アカウントを通ります。Cloudflare に見えるのはインターネットアドレス、時刻、サイズで、内容は見えません。
 
 ## 秘密情報
 

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'card_farming.dart';
+import 'inventory.dart' show kInventoryDefaults;
+import 'inventory.dart' as inv show inventoryOptions;
 import 'market.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -10,8 +12,14 @@ import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
 import 'free_filter.dart';
+import 'free_live.dart';
 import 'beat_times.dart';
+import 'phone_login.dart' show phoneLoginOptions;
+import 'phone_push.dart' show pushOptions;
+import 'remote_relay.dart' show relayOptions;
+import 'remote_server.dart' show RemoteServer;
 import 'price_target.dart';
+import 'protondb.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
 import 'media_library.dart' show MediaOptions;
@@ -19,14 +27,21 @@ import 'account_switch.dart';
 import 'event_helper.dart';
 import 'licence.dart' show kLicenceDefaults, normalizeLicence;
 import 'family.dart' show kFamilyDefaults, normalizeFamily;
+import 'morning_report.dart';
 import 'other_device.dart';
+import 'playlists.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
 import 'ach_extras.dart';
 import 'picture_finder.dart';
 import 'store_pictures.dart' show kStorePictureDefaults, normalizeStorePictures;
+import 'limit_watch.dart';
+import 'ach_reach.dart';
+import 'rank_hunter.dart';
 import 'slot_share.dart';
+import 'stop_all.dart';
+import 'tripwire.dart';
 import 'updater.dart';
 import 'unlock_pacing.dart';
 import 'cache_dir.dart';
@@ -56,10 +71,12 @@ class AppConfig {
     this.autostartDelay = 60,
     this.closeAction = 'ask',
     this.minimizeToTray = false,
+    this.trayAlways = true,
     this.rememberWindow = true,
     // Phone remote
     this.remoteEnabled = false,
     this.remotePort = 8765,
+    this.remoteAddress = '',
     this.remoteToken = '',
     this.remoteTls = true,
     this.remoteCertRenew = 'start',
@@ -85,6 +102,7 @@ class AppConfig {
     this.nameFilter = '',
     this.excluded = const {},
     // Playtime
+    this.playlists = const PlaylistState(),
     this.hoursPerGame = 12.0,
     this.skipAboveHours = 100.0,
     this.maxParallel = 30,
@@ -103,8 +121,13 @@ class AppConfig {
     this.editorOptions = kStatsEditorDefaults,
     this.paceOptions = kPaceDefaults,
     this.beatOptions = kBeatDefaults,
+    this.protonOptions = kProtonDefaults,
     this.extrasOptions = kExtrasDefaults,
     this.shareOptions = kShareDefaults,
+    this.limitOptions = kLimitDefaults,
+    this.reachOptions = kReachDefaults,
+    this.tripwire = kTripDefaults,
+    this.stopOptions = kStopDefaults,
     this.familyOptions = kFamilyDefaults,
     this.licenceOptions = kLicenceDefaults,
     this.pictureOptions = kPictureDefaults,
@@ -112,6 +135,8 @@ class AppConfig {
     this.storePicturePlace = '',
     this.updateOptions = kUpdateDefaults,
     this.sgdbKey = '',
+    this.rankOptions = kRankDefaults,
+    this.ladderKey = '',
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -147,6 +172,7 @@ class AppConfig {
     this.cardsWarmupHours = 0,
     this.cardsWarmupParallel = 20,
     this.marketOptions = kMarketDefaults,
+    this.inventoryOptions = kInventoryDefaults,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.scheduleEnabled = false,
@@ -157,6 +183,10 @@ class AppConfig {
     this.otherDevice = const OdOptions(),
     this.accounts,
     this.events,
+    this.morning,
+    this.push = const {},
+    this.relay = const {},
+    this.phoneLogin = const {},
     this.media,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
@@ -166,7 +196,10 @@ class AppConfig {
     this.saveTab = const {},
     this.cheats = const {},
     this.storeSearch = const {},
+    this.packs = const {},
+    this.packages = const {},
     this.freeFilter = const {},
+    this.freeLive = kLiveDefaults,
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.collectionsAutoRules = const [],
@@ -213,6 +246,7 @@ class AppConfig {
     this.logKeepFiles = 3,
     this.logDir = '', // v4.2.6: '' = data folder
     this.moveCompare = 'content',
+    this.connectSettings = 'old',
     this.moveOriginals = 'delete',
     // Flutter UI & Gaming Extras
     this.uiTheme = 'steamNeon',
@@ -263,12 +297,18 @@ class AppConfig {
   /// v3.5.5: the minimize button also hides next to the clock (`minimize_to_tray`).
   final bool minimizeToTray;
 
+  /// v4.3.0: the icon next to the clock is there as long as the program runs (`tray_always`).
+  final bool trayAlways;
+
   /// v3.5.5: reopen on the same monitor, spot, size, maximized/fullscreen (`remember_window`).
   final bool rememberWindow;
 
   /// Phone remote (`remote_enabled`, `remote_port`, `remote_token`, shared with the Python app).
   final bool remoteEnabled;
   final int remotePort;
+
+  /// `remote_address`: the address in the QR code, '' = the first one (home network).
+  final String remoteAddress;
   final String remoteToken;
 
   /// Encryption of the phone remote (`remote_tls`, `remote_cert_renew` never/start/interval,
@@ -298,6 +338,9 @@ class AppConfig {
   final List<int> extraAppIds;
   final String nameFilter;
   final Set<int> excluded;
+
+  /// v4.5.1: playlists and "paid games only" (see playlists.dart; same keys as Python).
+  final PlaylistState playlists;
 
   final double hoursPerGame;
   final double skipAboveHours;
@@ -330,10 +373,24 @@ class AppConfig {
   /// v4.0.7: playthrough time as target and column (`beat_*`).
   final Map<String, Object> beatOptions;
 
+  /// v4.3.3: ProtonDB ratings (`proton_*`, see protondb.dart).
+  final Map<String, int> protonOptions;
+
   /// v4.0.8: quickest 100 %, guide search, chart (`ach_fast_*` … keys, see ach_extras.dart).
   final Map<String, Object> extrasOptions;
   /// v4.0.9: shared places (`slot_share*` keys, see slot_share.dart).
   final Map<String, Object> shareOptions;
+
+  /// v4.4.2: your own game while Steam's places are full (`limit_watch*` keys, see limit_watch.dart).
+  final Map<String, Object> limitOptions;
+
+  /// v4.6.4: table of possible achievements (`ach_table_*` keys, see ach_reach.dart).
+  final Map<String, Object> reachOptions;
+  /// v4.4.0: "Stop everything" (`stop_all_*`, `stop_quit_*`, see stop_all.dart).
+  final Map<String, Object> stopOptions;
+
+  /// v4.3.7: the tripwire for the playtime (see tripwire.dart; same keys as Python).
+  final Map<String, Object> tripwire;
 
   /// v4.1.2: Steam family (`family_*` keys and `include_family`, see family.dart).
   final Map<String, Object> familyOptions;
@@ -351,6 +408,10 @@ class AppConfig {
   /// v4.1.4: updates and their change log (`update_*` keys, see updater.dart).
   final Map<String, Object> updateOptions;
   final String sgdbKey;
+
+  /// v4.3.8: rank hunter (`rank_*` keys, see rank_hunter.dart) and the own Steam Ladder key.
+  final Map<String, Object> rankOptions;
+  final String ladderKey;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -422,6 +483,7 @@ class AppConfig {
   final double cardsWarmupHours;
   final int cardsWarmupParallel;
   final Map<String, Object> marketOptions;
+  final Map<String, Object> inventoryOptions; // v4.3.6
 
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
@@ -442,6 +504,19 @@ class AppConfig {
 
   /// v4.0.5: Steam events (see event_helper.dart; same keys as Python).
   final EvOptions? events;
+
+  /// v4.3.9: good-morning report (see morning_report.dart; same keys as Python).
+  final MrOptions? morning;
+
+  /// v4.3.1: push messages to the phone (see phone_push.dart; same keys as Python).
+  final Map<String, dynamic> push;
+
+  /// v4.5.9: the phone remote on the road (see remote_relay.dart; same keys as Python).
+  final Map<String, dynamic> relay;
+
+  /// v4.4.6: Steam sign-in with the phone (see phone_login.dart; same keys as Python).
+  final Map<String, Object> phoneLogin;
+
   /// v4.0.6: screenshots and Workshop (see media_library.dart; same keys as Python).
   final MediaOptions? media;
 
@@ -465,8 +540,16 @@ class AppConfig {
 
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
+
+  /// v4.5.4: the `bundles_*` and `cart_*` keys as stored (read through `packOptions`).
+  final Map<String, dynamic> packs;
+
+  /// v4.6.2: every `pkgs_*` option of the package catalog (steam_packages.dart checks them).
+  final Map<String, dynamic> packages;
   /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
   final Map<String, dynamic> freeFilter;
+  /// v4.2.7: new free packages from Steam's list of changes (see free_live.dart).
+  final Map<String, Object> freeLive;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -524,7 +607,7 @@ class AppConfig {
 
   /// Old log parts kept after a split (0 = keep all of them).
   final int logKeepFiles;
-  final String logDir, moveCompare, moveOriginals;
+  final String logDir, moveCompare, moveOriginals, connectSettings;
 
   /// steam_idle.log, in the data folder or in the folder chosen for it.
   String get logFilePath =>
@@ -625,6 +708,7 @@ class ConfigStore {
     'claimed_free.json',
     'free_cache.json',
     'eta_stats.json',
+    'rank_hunter.json',
   ];
 
   /// Test hook: pretend the pointer file lives here.
@@ -694,7 +778,11 @@ class ConfigStore {
     if (!await source.exists()) return copied;
     if (target.absolute.path == source.absolute.path) return copied;
     await target.create(recursive: true);
-    for (final name in dataFiles) {
+    final runs = [
+      for (final e in source.listSync())
+        if (e is File && RegExp(r'play_history_\d{4}\.json$').hasMatch(e.path)) e.uri.pathSegments.last,
+    ];
+    for (final name in [...dataFiles, ...runs]) {
       final src = File('$sourceDir$sep$name');
       final dst = File('$targetDir$sep$name');
       if (!await src.exists()) continue;
@@ -812,9 +900,11 @@ class ConfigStore {
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
             closeAction: const ['ask', 'tray', 'quit'].contains(raw['close_action']) ? raw['close_action'] as String : 'ask',
             minimizeToTray: raw['minimize_to_tray'] == true,
+            trayAlways: raw['tray_always'] != false,
             rememberWindow: raw['remember_window'] != false,
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
+            remoteAddress: RemoteServer.plainIp(raw['remote_address']),
             remoteToken: (raw['remote_token'] ?? '').toString().trim(),
             remoteTls: raw['remote_tls'] != false,
             remoteCertRenew: const ['never', 'start', 'interval'].contains(raw['remote_cert_renew'])
@@ -839,6 +929,7 @@ class ConfigStore {
             extraAppIds: extra,
             nameFilter: (raw['name_filter'] ?? '').toString(),
             excluded: excl,
+            playlists: PlaylistState.from(raw),
             hoursPerGame: _toDouble(raw['hours_per_game'], 12.0).clamp(0.0, 10000.0),
             skipAboveHours: _toDouble(raw['skip_above_hours'], 100.0).clamp(0.0, 100000.0),
             maxParallel: _toInt(raw['max_parallel'], 30).clamp(1, 32),
@@ -858,8 +949,13 @@ class ConfigStore {
             editorOptions: StatsEditor.normalizeOptions(raw),
             paceOptions: UnlockPacing.normalize(raw),
             beatOptions: BeatTimes.normalize(raw),
+            protonOptions: ProtonDb.normalize(raw),
             extrasOptions: AchExtras.normalize(raw),
             shareOptions: SlotShare.normalize(raw),
+            limitOptions: limitWatchFrom(raw),
+            reachOptions: normalizeReach(raw),
+            tripwire: normalizeTripwire(raw),
+            stopOptions: normalizeStopAll(raw),
             familyOptions: normalizeFamily(raw),
             licenceOptions: normalizeLicence(raw),
             pictureOptions: PictureFinder.normalize(raw),
@@ -867,6 +963,8 @@ class ConfigStore {
             storePicturePlace: '${raw['spic_place'] ?? ''}'.trim(),
             updateOptions: AppUpdater.normalize(raw),
             sgdbKey: '${raw['sgdb_key'] ?? ''}'.trim(),
+            rankOptions: normalizeRank(raw),
+            ladderKey: '${raw['ladder_key'] ?? ''}'.trim(),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
@@ -901,6 +999,7 @@ class ConfigStore {
             cardsWarmupHours: _toDouble(raw['cards_warmup_hours'], 0).clamp(0, CardFarming.warmupMaxHours).toDouble(),
             cardsWarmupParallel: _toInt(raw['cards_warmup_parallel'], 20).clamp(1, 32),
             marketOptions: marketOptions(raw),
+            inventoryOptions: inv.inventoryOptions(raw),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             scheduleEnabled: raw['schedule_enabled'] == true,
@@ -911,6 +1010,10 @@ class ConfigStore {
             otherDevice: OdOptions.fromConfig(raw),
             accounts: AccOptions.fromConfig(raw),
             events: EvOptions.fromConfig(raw),
+            morning: MrOptions.fromConfig(raw),
+            push: pushOptions(raw),
+            relay: relayOptions(raw),
+            phoneLogin: phoneLoginOptions(raw),
             media: MediaOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
@@ -931,11 +1034,20 @@ class ConfigStore {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('cheats_')) key: value
             },
+            packages: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('pkgs_')) key: value
+            },
+            packs: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('bundles_') || key.startsWith('cart_')) key: value
+            },
             storeSearch: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('store_search_')) key: value
             },
             freeFilter: ffNormalize(raw),
+            freeLive: liveNormalize(raw),
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],
@@ -988,6 +1100,7 @@ class ConfigStore {
             logKeepFiles: _toInt(raw['log_keep_files'], 3).clamp(0, 999),
             logDir: '${raw['log_dir'] ?? ''}'.trim(),
             moveCompare: _choice(raw['move_compare'], const ['content', 'size'], 'content'),
+            connectSettings: _choice(raw['connect_settings'], const ['old', 'new'], 'old'),
             moveOriginals: _choice(raw['move_originals'], const ['delete', 'keep'], 'delete'),
             uiTheme: (raw['ui_theme'] ?? 'steamNeon').toString(),
             uiOsdSafe: raw['ui_osd_safe'] == true,

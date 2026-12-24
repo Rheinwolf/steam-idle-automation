@@ -4,12 +4,10 @@ from __future__ import annotations
 
 import gzip
 import json
-import os
 import plistlib
 import sqlite3
 import sys
 import tempfile
-import time
 import unittest
 import zlib
 from pathlib import Path
@@ -295,78 +293,6 @@ class BackupSearchTests(Base):
         import base64
         self.assertEqual(se.b64_view(base64.b64encode(b'{"gold": 5}').decode()), '{"gold": 5}')
         self.assertIsNone(se.b64_view("hello"))
-
-
-class SaveEditorGuiTests(unittest.TestCase):
-    def test_window_opens_file_edits_and_saves(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        try:
-            import tkinter as tk
-        except ImportError:
-            self.skipTest("no tkinter")
-        from unittest import mock
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle import savegames
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        orig = cfg.DATA_DIR
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                remote = Path(tmp) / "remote"
-                remote.mkdir()
-                slot = remote / "slot.json"
-                slot.write_text('{"gold": 1}')
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    with mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
-                            mock.patch.object(app_mod.messagebox, "showwarning", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                        app._open_save_editor(root, savegames.SaveSet(1, 4242, remote, name="Game"))
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def walk(widget):
-                            for child in widget.winfo_children():
-                                yield child
-                                yield from walk(child)
-                        root.update()
-                        trees = [w for w in walk(win) if w.winfo_class() == "Treeview"]
-                        files_tree, entries_tree = trees
-                        leaf = [c for g in files_tree.get_children() for c in files_tree.get_children(g)]
-                        self.assertEqual(len(leaf), 1)
-                        files_tree.selection_set(leaf[0])
-                        root.update()
-                        end = time.monotonic() + 3
-                        while time.monotonic() < end and not entries_tree.get_children():
-                            root.update()
-                        self.assertEqual(entries_tree.item("0")["values"][0], "gold")
-                        buttons = {str(w.cget("text")): w for w in walk(win) if w.winfo_class() == "TButton"}
-                        # change through the document the window holds, then press Save
-                        entries_tree.selection_set("0")
-                        entries_tree.sed_edit()
-                        root.update()
-                        dlg = [w for w in win.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        entry = [w for w in walk(dlg) if w.winfo_class() == "TEntry"][0]
-                        entry.delete(0, "end")
-                        entry.insert(0, "777")
-                        [b for b in walk(dlg) if b.winfo_class() == "TButton" and b.cget("text") == "OK"][0].invoke()
-                        root.update()
-                        buttons[app.t("sed_save_btn")].invoke()
-                        root.update()
-                        self.assertEqual(json.loads(slot.read_text()), {"gold": 777})
-                        backups = se.list_edit_backups(Path(tmp) / "savegames" / "editor", 4242)
-                        self.assertEqual(len(backups), 1)
-                        win.destroy()
-                finally:
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig)
 
 
 if __name__ == "__main__":

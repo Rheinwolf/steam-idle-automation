@@ -14,21 +14,30 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches de dados da loja Steam; `free_cache.json` e `appdetails_cache.json` são salvos legíveis, um item por linha (3.3.8) |
 | `steam_catalog.json` (3.6.2) | todos os caches, em pasta própria (padrão `<pasta de dados>\cache`, alterável nas configurações); novo na 3.6.2: `steam_catalog.json` = todo app da Steam com sua contagem de conquistas |
 | `steam_cache.db` (3.7.4) | todos os caches em um arquivo SQLite na pasta de cache (catálogo, verificação do perfil, busca de Free Packages, detalhes da loja, preços, tags, tipos de licença); os caches JSON acima são assumidos uma vez e depois apagados. *Configurações → Gerenciamento de caches*: atualizar, apagar, exportar como JSON, só memória |
-| `cover_cache/` (4.1.1) | Imagens dos jogos (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Imagens dos jogos (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Lista de jogos, Família Steam, Lista de desejos, Inventário, Preços do mercado, Estoque do bot de trocas, Versões mais novas dos mods |
 | `store_pictures.db` (4.1.7) | Imagens de toda a loja Steam, só se você as ligou |
 | `family.json` (4.1.2) | Família Steam: membros, jogos compartilhados, últimas partidas |
-| `changelog_cache.json` (4.1.4) | Registro de alterações, carregado do GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Registro de alterações, carregado do GitHub |
+| `steam_packages` / `steam_cache.db` (4.6.2) | Catálogo de pacotes: todos os pacotes da Steam: nome, preço, conteúdo, também fora da loja. Atualizar pergunta preços e mudanças e não exclui nada. |
 | `own_games.json` (4.1.5) | seus próprios jogos dos últimos minutos, para o próximo programa não achar que é outro dispositivo |
 | `eta_stats.json` | o que a estimativa de tempo aprendeu |
 | `window_python.json`, `window_flutter.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
+| `rank_hunter.json` (4.3.8) | tempo de jogo total medido e a última resposta do Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
+| `free_live.json` (4.2.7) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |
+| `phone_push.json` (4.3.1) | mensagens push pendentes, contagem de hoje e horário do alarme offline |
+| `morning_report.json` (4.3.9) | Imagem da sua biblioteca para o relatório de bom dia e o último relatório |
+| `rgb_restore.json` (4.5.2) | A iluminação antiga do PC, para poder restaurá-la; só existe enquanto o programa a controla |
+| `steam_login_profile/phone_login.json` (4.4.6) | Login na Steam pelo celular: Guardar este login criptografado e renová-lo sozinho |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
 | `steam_idle.log` (+ partes) | arquivo de log |
 | `accounts/` (4.0.2) | listas e configurações das contas que não estão em uso, uma pasta por conta, segredos criptografados; `steam_backup/` guarda os backups das configurações da Steam. O pacote de transferência só contém os dados de login da conta em uso |
+| `version_backups/`, `version_back_*.json` (4.6.3) | Voltar a uma versão anterior: Copiar configurações e listas antes de voltar de versão |
 | `screenshots/` (4.0.6) | backups das capturas excluídas (`shots_backup_dir` muda a pasta). Os nomes dos itens da Oficina são pedidos à Steam sem a sua conta e ficam em cache |
 | `control_….json` (3.9.8) | como a linha de comando encontra o programa em execução (porta e chave de uso único, legível só por você, apagado ao encerrar) |
 | `savegames/`, `collections_backup/` | backups |
@@ -47,9 +56,11 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 
 ## O que vai para onde
 
-- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB e GitHub (verificação de atualizações).
+- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder e GitHub (verificação de atualizações).
+- Se você escolher push para as atualizações (4.2.8), também com o ntfy.sh: ele vê o seu endereço IP e a versão do programa. Não recebe mais nada do programa.
 - Sem telemetria, sem conta conosco, sem nuvem.
 - Controle pelo celular: celular ↔ PC direto, criptografado.
+- Controle fora de casa (4.5.9, só se você configurar): mensagens lacradas passam pela sua própria conta da Cloudflare. A Cloudflare vê endereços de internet, horário e tamanho, mas não o conteúdo.
 
 ## Segredos
 

@@ -1,4 +1,24 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+
+<!-- badges:start -->
+[![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
+[![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
+
+[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+
+[![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+<!-- badges:end -->
 
 > 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · **日本語** · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
 
@@ -7,6 +27,43 @@
 **ご自身の** Steam ライブラリのための、GUI 付きオールインワン・ツールボックスです。プレイ時間を積み上げ、実績を好みのペースで解除し（任意・初期設定はオフ）、無料の Steam パッケージを受け取り、ほかにも多数の Steam 補助機能を備えています。ゲームを実際に起動することも、ターミナルを使うことも、設定ファイルを手で編集することもありません。2 つの独立したプログラム（Python/Tkinter：Windows・macOS Apple Silicon・Linux、Flutter/Dart：Windows・macOS Apple Silicon・Linux）と、任意のスマホ用リモコン（Android/iOS）があります。
 
 > ✅ **最新リリース ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64 / macOS Apple Silicon (ARM64) / Linux x86_64・ARM64。** 4 プラットフォーム向けネイティブパッケージ（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`）、ローカル/Web API ライブラリ、プレイ時間・実績（7 種の並び順）・Free Packages 自動化と共有データフォルダ `Documents/Steam Idle Automation` に対応。
+
+<!-- tour:start -->
+## 📸 画面を見てみる
+
+<a href="../../../docs/screenshots/ja/playtime.webp"><img src="../../../docs/screenshots/ja/playtime.webp" alt="プレイ時間" width="100%"></a>
+
+**プレイ時間:** 最大 30 本のゲームを同時に実行します。緑の行は実行中、バーは目標までの進み具合、上のタイルはすべてが終わる時期を示します。
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/achievements.webp"><img src="../../../docs/screenshots/ja/achievements.webp" alt="実績" width="100%"></a><br>
+<b>実績</b><br>
+各ゲームに残っている実績の数がわかります。解除は初期設定ではオフで、ペースと順番は自分で決められます。
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/free-packages.webp"><img src="../../../docs/screenshots/ja/free-packages.webp" alt="無料パッケージ" width="100%"></a><br>
+<b>無料パッケージ</b><br>
+無料の Steam パッケージを見つけ、Steam の上限内でバックグラウンドで受け取ります。何を受け取るかは右側のフィルターで決まります。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/statistics.webp"><img src="../../../docs/screenshots/ja/statistics.webp" alt="統計" width="100%"></a><br>
+<b>統計</b><br>
+合計プレイ時間、次の節目までのカウントダウン、ランク、到達予定日を表示します。
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ja/designs.webp"><img src="../../../docs/screenshots/ja/designs.webp" alt="デザイン" width="100%"></a><br>
+<b>デザイン</b><br>
+10 種類のデザインから選ぶか、自分の色を使えます。クリックするだけで、ウィンドウがすぐに変わります。
+</td>
+</tr>
+</table>
+
+<sub>画像をクリックすると大きく表示されます。画像内のゲームと数字は架空のものです。 表示しているのは Python 版のプログラムです。</sub>
+<!-- tour:end -->
 
 ## 2つの独立したプログラム
 
@@ -84,6 +141,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 - **Android:** リリースから `SteamIdleAutomation-vX.Y.Z-Android.apk` をダウンロードして開き、*不明なアプリのインストール* を一度許可します。更新は古いバージョンの上にインストールされます。
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` をダウンロードし、[Sideloadly](https://sideloadly.io/) と自分の Apple ID（無料）でインストールします。Apple はこうしたアプリを 7 日間動かせます。Sideloadly は PC で動いている間、自動で更新します。
 - **ペアリング:** PC で *設定 → スマホリモコン* をオンにし、アプリで *PC を追加 → QR コードを読み取る* をタップします。
+- **スマホへのプッシュ通知 (4.3.1):** ゲームが目標に到達、すべて完了、何かが停止、新しい無料パッケージの追加。外出先でも、スマホアプリを起動していなくても通知が届きます。 Sideloadly で入れたアプリには Apple がプッシュを許可しないため、無料アプリ *ntfy*（iPhone・Android）が通知を受け取ります。オンにして、非公開チャンネルを ntfy に一度入力し、テストを送るだけです。
 
 ## 🤖 AIアシスタント（MCP） （3.5.3 の新機能）
 
@@ -299,7 +357,50 @@ steam-idle serve playtime
 | 4.2.4 | Steam ログインを保存していなくても、アップデート後に Free Packages が続行 | ✅ |
 | 4.2.5 | プレイ時間を一度だけ数える：アップデート、停止、一時停止の後も正しい時間 | ✅ |
 | 4.2.6 | すべてのフォルダーを一つの一覧で：それぞれ別の場所へ、安全にコピー・比較して移動 | ✅ |
-| 4.2.7 | 自分のライブラリの画像と4ページのアニメーション紹介があるウェルカム画面 | ✅ |
+| 4.2.7 | 新しい無料パッケージが Steam の変更リストからライブで届き、列の先頭に入る | ✅ |
+| 4.2.8 | アップデートを探す代わりにプッシュで受け取れるように、固定の確認時刻は廃止 | ✅ |
+| 4.2.9 | 更新後、最小化されていてもウィンドウは最大化された状態で元のモニターに戻る | ✅ |
+| 4.3.0 | プログラムの動作中は時計の横のアイコンを常に表示 | ✅ |
+| 4.3.1 | アプリを閉じていてもスマホに届くプッシュ通知と、PC が沈黙したときのアラーム | ✅ |
+| 4.3.2 | カードのマーケット:最高の買い注文、自分の出品の新しい価格、ブースターパックの作成と開封、コミュニティのログインを修復 | ✅ |
+| 4.3.3 | ストア検索とコレクションのルールにクリア時間、Steam Deck、ProtonDB、テンプレート「マスター済み」と「中断」 | ✅ |
+| 4.3.4 | 足りないカードのうち SteamCardExchange のボットに在庫があるものをバッジに表示、リンク付き(トレードオファーは送信しない) | ✅ |
+| 4.3.5 | Steam Deck：Decky プラグインがゲームモードで放置状況を表示し、PC を開始・停止 | ✅ |
+| 4.3.6 | メインページになったインベントリ：絞り込み、保護、使わないものの一括販売 | ✅ |
+| 4.3.7 | 見張り番：Steam がプレイ時間を加算しないときや時間が違うときに、アプリが自分で気づく | ✅ |
+| 4.3.8 | 統計ページにランキングハンター: 総プレイ時間、次の目標までのリアルタイムカウントダウン、自分の称号 | ✅ |
+| 4.3.9 | 毎朝スマホにレポート：昨日からの時間、新しい無料ゲーム、実績、エラー | ✅ |
+| 4.4.0 | ボタン一つですべて停止、もう一つのボタンでプログラムも完全に終了 | ✅ |
+| 4.4.1 | 一年の振り返り：時間、シフト、推薦状が入ったあなたのPCの人事ファイル。記録されたデータだけを使用 | ✅ |
+| 4.4.2 | 自分で 33 本目のゲームを起動すると通知。放置中のゲームが枠を譲ることも可能 | ✅ |
+| 4.4.3 | Steam ログインを期限前に自動更新。期限が切れても待つのは Free Packages だけ | ✅ |
+| 4.4.4 | ランキングハンターをクラシックウィンドウにも追加、合計プレイ時間を統一、Steam の上限をあなたの言語で説明 | ✅ |
+| 4.4.5 | メモリを大幅に節約: Steam カタログは RAM に 1 つだけ、希望すれば使用中の部分だけ | ✅ |
+| 4.4.6 | スマホから Steam にサインイン：1 回のタップで Steam アプリが開き、Free Packages が再開 | ✅ |
+| 4.4.7 | Python 版の起動を高速化：まずウィンドウ、概要、実行中のゲーム、残りは一つずつ | ✅ |
+| 4.4.8 | iPhone アプリ：どのカードもゲームもページが開く、iOS 27 デザイン、ライブアクティビティ、ウィジェット、Siri。Android にも同じページ | ✅ |
+| 4.4.9 | iPhoneアプリの名前が *Idle Remote* に、PCなしのデモ、TestFlightとAltStore PALの準備 | ✅ |
+| 4.5.0 | Python プログラムの新しいウィンドウがなめらかに：デザイン、ページ、リストがすぐに反応し、実行中のゲームは緑色で表示 | ✅ |
+| 4.5.1 | 止めるまで動く最大 32 本のプレイリストと、有料ゲームのみのモード | ✅ |
+| 4.5.2 | PCの照明（RGB）：キーボード、マウス、ファンがウィンドウの周回ライトを表示 | ✅ |
+| 4.5.3 | プレイ時間リストに「すべて」「未完了」「完了」「スキップ」のタブ、常にリアルタイム | ✅ |
+| 4.5.4 | 新しいゲーム1本あたりの価格で安いゲームパックを検索し、選んだゲームをまとめて Steam のカートへ | ✅ |
+| 4.5.5 | ランキングハンターに Steam Ladder:世界・地域・国での順位と、次に追い抜く相手 | ✅ |
+| 4.5.6 | フォルダー移動：バーが常に進む。ウィンドウはプログラムのある場所に開く。変更履歴全体をオフラインで表示 | ✅ |
+| 4.5.7 | 全ウィンドウ共通の画像保管庫。ゲーム一覧、ウィッシュリスト、インベントリ、価格が起動直後に表示。全キャッシュを一つの表に | ✅ |
+| 4.5.8 | Windows を入れ直した後に以前のデータフォルダーを接続：認識して統合し、何も上書きしない | ✅ |
+| 4.5.9 | VPN なしで外出先からスマホリモコン：自分の無料 Cloudflare アカウントの郵便受けを経由。Tailscale も手順の案内つきで引き続き選べます | ✅ |
+| 4.6.0 | 自分でゲームを起動すると放置中のゲームが自動で枠を譲り、32 本のまま。更新後に 33 本になる問題も解消 | ✅ |
+| 4.6.1 | 実行中の実績を一度だけ数えるように。プレイ時間とステータス行は開いている表示に対応。クラシック画面がカクつかずに描画 | ✅ |
+| 4.6.2 | パッケージカタログ：Steam のすべてのパッケージをキャッシュデータベースに保存し、Steam の変更リストで最新に保つ | ✅ |
+| 4.6.3 | 変更履歴：未完成のバージョンに印が付き、以前のどのバージョンにも戻せる | ✅ |
+| 4.6.4 | 実績タブの表：ライブラリ、無料パッケージ、Steam の全ゲームと、それぞれ Steam プロフィールが数える分 | ✅ |
+| 4.6.5 | スマホリモコン：アドレス一覧に Cloudflare の説明と設定状態を表示 | ✅ |
+| 4.6.6 | スマホリモコン：自宅と外出先を 1 枚のカードに、固定アドレス、使用中の経路の表示 | ✅ |
+| 4.6.7 | スマホアプリ: メイン PC を直接表示、一覧はオフ可能、接続経路を表示 | ✅ |
+| 4.6.8 | スマホアプリ: PC までの往復ミリ秒を測る Ping ボタン、アプリのバージョンをタップして更新情報を表示 | ✅ |
+| 4.6.9 | 共有枠：目標から最も遠いゲームが一時停止し、もうすぐ終わるゲームは再起動後も待たされません | ✅ |
+| 4.7.0 | PC プログラムのウィンドウは Qt の 1 つだけに。クラシックウィンドウと PC 用 Flutter プログラムは最終版を別リリースで公開 | ✅ |
 
 ## コミュニティ
 
@@ -313,4 +414,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 法的拘束力を持つのは英語のライセンス文のみです。
 
-配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+配布用の Python プログラムには PySide6 (LGPLv3) と PySide6-Fluent-Widgets (GPLv3) も含まれるため、GPLv3 の条件で配布されます。このリポジトリのソースコードは MIT のままです。 QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -19,7 +19,7 @@ from .common import IntBox, apply_scrolling, guard_wheel, mnemonic_safe, plain
 
 
 def name_of(t, key: str) -> str:
-    """Label of the classic window without its icon and the colon at the end."""
+    """Label without its icon and the colon at the end."""
     text = plain(t(key)).rstrip(" :：")
     return text[:1].upper() + text[1:]
 
@@ -101,13 +101,24 @@ class PickDialog(MessageBoxBase):
 NARROW = 1000            # a page narrower than this has no room for a list and a panel side by side
 
 
+class Panels:
+    """Several panels that open and close together."""
+
+    def __init__(self, panels: Iterable[QWidget]) -> None:
+        self.panels = tuple(panels)
+
+    def setVisible(self, on: bool) -> None:  # noqa: N802 (Qt name)
+        for panel in self.panels:
+            panel.setVisible(on)
+
+
 class RoomForList(QObject):
     """Folds the panel beside a list away while the page is narrow, and brings it back when it is wide again.
 
     Only the view changes, not the saved choice. A click on the button still opens the panel.
     """
 
-    def __init__(self, page: QWidget, panel: QWidget, button) -> None:
+    def __init__(self, page: QWidget, panel: Any, button) -> None:
         super().__init__(page)
         self.page, self.panel, self.button = page, panel, button
         self.narrow = False

@@ -1,9 +1,7 @@
 """Auto rules for collections (v3.9.6): engine, shared fixture, window and rule editor."""
 import json
-import os
 import sys
 import tempfile
-import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -15,6 +13,7 @@ from steam_idle import catalog as cat  # noqa: E402
 from steam_idle import collection_rules as cr  # noqa: E402
 from steam_idle import collections_tidy as ct  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
+from steam_idle.protondb import Rating  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "shared" / "collection_rules.json"
 
@@ -38,7 +37,10 @@ def fixture_world():
     store = {int(k): cat._app_from_json(v) for k, v in data["store"].items()}
     tags = {int(k): v for k, v in data["tags"].items()}
     facts = cr.Facts(store=store, installed=set(data["installed"]),
-                     mine={k: set(v) for k, v in data["mine"].items()}, tag_name=lambda t: tags.get(t, f"#{t}"))
+                     mine={k: set(v) for k, v in data["mine"].items()}, tag_name=lambda t: tags.get(t, f"#{t}"),
+                     beat={int(k): v for k, v in data["beat"].items()},
+                     proton={int(k): Rating(v["tier"], v["n"]) for k, v in data["proton"].items()},
+                     played={int(k): v for k, v in data["played"].items()}, now=data["now"])
     return data, games, facts
 
 
@@ -52,6 +54,18 @@ class SharedFixtureTests(unittest.TestCase):
             with self.subTest(case=case["what"]):
                 got = cr.build_auto(games, cr.normalize_auto_rules(case["rules"]), facts, prefix="S · ")
                 self.assertEqual({c.name: c.added for c in got}, {"S · " + k: v for k, v in case["want"].items()})
+
+    def test_what_has_to_be_asked_for(self):
+        data, games, facts = fixture_world()
+        for case in data["open"]:
+            with self.subTest(case=case["what"]):
+                self.assertEqual(cr.open_facts(cr.normalize_auto_rules(case["rules"]), games, facts), case["want"])
+
+    def test_mastered_and_abandoned(self):
+        _data, games, facts = fixture_world()
+        got = cr.build_auto(games, [cr.template("mastered", "M"), cr.template("abandoned", "A"),
+                                    cr.template("beaten", "F")], facts)
+        self.assertEqual({c.name: c.added for c in got}, {"M": [1, 7], "A": [3], "F": [1]})
 
     def test_every_field_split_and_order_is_covered(self):
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
@@ -152,163 +166,6 @@ class PlanTests(unittest.TestCase):
     def test_merge_joins_equal_names(self):
         a, b = ct.Collection("uc-sia1", "A", [1], True), ct.Collection("uc-sia1", "A", [2], True)
         self.assertEqual(cr.merge([a], [b]), [ct.Collection("uc-sia1", "A", [1, 2], True)])
-
-
-class WindowTests(unittest.TestCase):
-    """The real Tk window: lock without store data, preview, editor, write."""
-
-    def test_window(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import gc
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, load_settings, save_settings
-        from steam_idle.debug_log import get_logger
-        from test_collections_tidy import ACC, STEAMID64_BASE, make_steam
-
-        games = [Game(10, "Alpha", playtime_minutes=700, achievements_total=4, achievements_unlocked=4),
-                 Game(11, "Beta Demo"), Game(12, "Gamma Demo"), Game(13, "Delta", achievements_total=9)]
-        online = {"ok": False}
-
-        def fetch(chunk, opener):
-            if not online["ok"]:
-                raise cat.CatalogError("offline")
-            return {a: {"success": 1, "type": 1 if a in (11, 12) else 0, "tagids": [19]} for a in chunk}
-
-        def refresh(tags, lang, *a, **k):
-            tags.tags, tags.language, tags.fetched_at = {19: "Aktion"}, lang, time.time()
-
-        warned, asked, errors = [], [], []
-        orig_data_dir, dlog = cfg.DATA_DIR, get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        real_sleep = time.sleep
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                steam = make_steam(Path(tmp))
-                folder = ct.cloud_dir(steam, ACC)
-                before = (folder / ct.NS_FILE).read_bytes()
-                cfg.set_data_dir(Path(tmp) / "data")
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       steam_id=str(STEAMID64_BASE + ACC), collections_rules=[]), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                app.games = list(games)
-
-                def settle(win):
-                    end = time.time() + 10
-                    while True:
-                        root.update()
-                        if not win._sia["state"]["busy"]:
-                            break
-                        self.assertLess(time.time(), end, "store data never arrived")
-                        real_sleep(0.02)
-                    root.update()
-                try:
-                    with mock.patch("steam_idle.library.find_steam_folder", lambda *a, **k: steam), \
-                            mock.patch("steam_idle.cleanup.steam_is_running", lambda: False), \
-                            mock.patch("steam_idle.cleanup.installed_appids", lambda s: {10}), \
-                            mock.patch.object(cat, "fetch_store_items", fetch), \
-                            mock.patch.object(cr.time, "sleep", lambda s: None), \
-                            mock.patch.object(cr.load_store, "__kwdefaults__",
-                                              {**cr.load_store.__kwdefaults__, "sleep": lambda s: None}), \
-                            mock.patch("steam_idle.store_search.TagNames.refresh", refresh), \
-                            mock.patch.object(app_mod.messagebox, "askyesno",
-                                              lambda *a, **k: asked.append(a[1]) or True), \
-                            mock.patch.object(app_mod.messagebox, "showinfo", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showwarning",
-                                              lambda *a, **k: warned.append(a[1])), \
-                            mock.patch.object(app_mod.messagebox, "showerror",
-                                              lambda *a, **k: errors.append(a[1])):
-                        app._open_collections()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        sia = win._sia
-                        # offline: the demo rule cannot know anything -> writing stays locked
-                        sia["add"](cr.template("demos", "Demos"))
-                        settle(win)
-                        self.assertEqual(str(sia["write_btn"]["state"]), "disabled")
-                        sia["write"]()
-                        self.assertEqual(len(warned), 1)
-                        self.assertEqual((folder / ct.NS_FILE).read_bytes(), before)
-                        self.assertEqual(ct.list_backups(cfg.DATA_DIR), [])
-                        # online again
-                        online["ok"] = True
-                        sia["state"]["loaded"] = False
-                        sia["preview"]()
-                        settle(win)
-                        self.assertEqual(str(sia["write_btn"]["state"]), "normal")
-                        rows = [sia["tree"].item(i, "values") for i in sia["tree"].get_children()]
-                        self.assertIn(("SIA · Demos", "2", app.t("coll_state_new"), "+2"), rows)
-                        sia["tree"].selection_set(sia["tree"].get_children()[0])
-                        root.update()
-                        self.assertEqual([sia["games"].item(i, "values")[0] for i in sia["games"].get_children()],
-                                         ["＋ Beta Demo", "＋ Gamma Demo"])
-                        sia["write"]()
-                        self.assertIn(app.t("cr_confirm_games", a=2, r=0), asked[-1])
-                        self.assertEqual([c.added for c in ct.read_collections(folder) if c.own], [[11, 12]])
-                        self.assertEqual(len(ct.list_backups(cfg.DATA_DIR)), 1)
-                        n = len(asked)
-                        sia["write"]()                       # nothing changed: no question, no second backup
-                        self.assertEqual((len(asked), len(ct.list_backups(cfg.DATA_DIR))), (n, 1))
-
-                        # editor: every field can be chosen, the count is live, saving adds the rule
-                        sia["new"]()
-                        dlg = [w for w in win.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        ed = dlg._sia
-                        ed["save"]()
-                        self.assertEqual(warned[-1], app.t("cr_err_name"))
-                        for i in range(len(cr.FIELDS)):
-                            ed["rows"][0]["box"].current(i)
-                            ed["rows"][0]["fill"](None, "")
-                            root.update()
-                        ed["rows"][0]["box"].current(list(cr.FIELDS).index("ach_pct"))
-                        ed["rows"][0]["fill"](100, ">=")
-                        ed["name"].set("Fertig")
-                        ed["recount"]()
-                        self.assertEqual(ed["fits"].get(), app.t("cr_fits", n=1, c=1))
-                        ed["add"](cond("tag", "is", []))
-                        ed["save"]()
-                        self.assertEqual(warned[-1], app.t("cr_err_cond", n=2))
-                        ed["rows"][1]["text"].set("aktion")
-                        ed["save"]()
-                        settle(win)
-                        saved = load_settings(cfg.CONFIG_FILE).collections_auto_rules
-                        self.assertEqual([r["name"] for r in saved], ["Demos", "Fertig"])
-                        self.assertEqual(saved[1]["conds"], [cond("ach_pct", ">=", 100), cond("tag", "is", [19])])
-
-                        # every template works in the window; copy, switch off, delete
-                        for key in cr.TEMPLATES:
-                            sia["add"](cr.template(key, key))
-                        settle(win)
-                        count = len(app.settings.collections_auto_rules)
-                        sia["auto"].selection_set("0")
-                        sia["copy"]()
-                        self.assertEqual(app.settings.collections_auto_rules[1]["name"],
-                                         app.t("cr_copy_name", name="Demos"))
-                        sia["toggle"]()
-                        self.assertFalse(app.settings.collections_auto_rules[1]["on"])
-                        sia["edit"]()
-                        dlg = [w for w in win.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        self.assertEqual(dlg._sia["read"]("x")[0]["conds"], [cond("kind", "is", ["demo"])])
-                        dlg.destroy()
-                        sia["delete"]()
-                        self.assertEqual(len(app.settings.collections_auto_rules), count)
-                        names = [sia["tree"].item(i, "values")[0] for i in sia["tree"].get_children()]
-                        self.assertIn("SIA · genres – Aktion", names)
-                        self.assertEqual([e for e in errors if e.startswith(app.t("coll_err", err=""))], [])
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-                    del app
-                    gc.collect()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

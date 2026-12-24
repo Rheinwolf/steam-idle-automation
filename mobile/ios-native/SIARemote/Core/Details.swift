@@ -1,0 +1,223 @@
+import Foundation
+
+// What the detail views show (PC v4.4.8+): `GET /details`, `GET /game`, `GET /achievements`.
+// Same rules as Models.swift: every field has a default, unknown fields are ignored.
+
+/// A game in one of the short lists of the statistics.
+struct RankedGame: Identifiable, Equatable {
+    var appid = 0, name = ""
+    var hours = 0.0
+    var price: Double?, perHour: Double?
+    var id: Int { appid }
+    init(_ j: JSON) {
+        appid = J.i(j["appid"]); name = J.s(j["name"]); hours = J.d(j["hours"]); price = J.dn(j["price"]); perHour = J.dn(j["per_hour"])
+    }
+}
+
+struct HourBucket: Identifiable, Equatable {
+    var key = "", from = 0.0, count = 0
+    var to: Double?
+    var id: String { key }
+    init(_ j: JSON) { key = J.s(j["key"]); from = J.d(j["from"]); to = J.dn(j["to"]); count = J.i(j["count"]) }
+
+    /// "0", "1–5", "100+": reads the same in every language.
+    var label: String {
+        if key == "never" { return "0" }
+        guard let to else { return "\(Int(from))+" }
+        return from <= 0 ? "<\(Int(to))" : "\(Int(from))–\(Int(to))"
+    }
+}
+
+struct LibraryStats: Equatable {
+    var games = 0, played = 0, unplayed = 0
+    var hours = 0.0, avgHours = 0.0, medianHours = 0.0, recentHours = 0.0
+    var buckets: [HourBucket] = []
+    var top: [RankedGame] = [], closest: [RankedGame] = [], worst: [RankedGame] = []
+    var achGames = 0, achUnlocked = 0, achTotal = 0, perfect = 0, started = 0, achPercent = 0.0
+    var currency = "EUR", priced = 0, atGoal = 0
+    var regular = 0.0, currentValue = 0.0, chosen = 0.0, unplayedValue = 0.0
+    var lowest: Double?, perHour: Double?
+
+    init() {}
+    init(_ j: JSON) {
+        games = J.i(j["games"]); played = J.i(j["played"]); unplayed = J.i(j["unplayed"])
+        hours = J.d(j["hours"]); avgHours = J.d(j["avg_hours"]); medianHours = J.d(j["median_hours"]); recentHours = J.d(j["recent_hours"])
+        buckets = J.ml(j["buckets"]).map(HourBucket.init)
+        top = J.ml(j["top"]).map(RankedGame.init); closest = J.ml(j["closest"]).map(RankedGame.init); worst = J.ml(j["worst"]).map(RankedGame.init)
+        let a = J.m(j["achievements"]), v = J.m(j["value"])
+        achGames = J.i(a["games"]); achUnlocked = J.i(a["unlocked"]); achTotal = J.i(a["total"])
+        perfect = J.i(a["perfect"]); started = J.i(a["started"]); achPercent = J.d(a["percent"])
+        currency = J.s(v["currency"], "EUR"); priced = J.i(v["priced"]); atGoal = J.i(v["at_goal"])
+        regular = J.d(v["regular"]); currentValue = J.d(v["current"]); chosen = J.d(v["chosen"]); unplayedValue = J.d(v["unplayed"])
+        lowest = J.dn(v["lowest"]); perHour = J.dn(v["per_hour"])
+    }
+}
+
+/// The way to the next round number of total hours.
+struct RankInfo: Equatable {
+    struct Step: Identifiable, Equatable {
+        var hours = 0.0, name = "", place = 0, missing = 0.0
+        var days: Double?
+        var beyond = false
+        var id: String { "\(hours)-\(name)" }
+        init(_ j: JSON) {
+            hours = J.d(j["hours"]); name = J.s(j["name"]); place = J.i(j["place"]); missing = J.d(j["missing"])
+            days = J.dn(j["days"]); beyond = J.b(j["beyond"])
+        }
+    }
+    var total = 0.0, perDay = 0.0, reached = 0.0
+    var steps: [Step] = []
+
+    init() {}
+    init(_ j: JSON) {
+        total = J.d(j["total_hours"]); perDay = J.d(j["per_day"]); reached = J.d(j["reached"])
+        steps = J.ml(j["steps"]).map(Step.init)
+    }
+
+    /// How far it is from the last goal to the next one.
+    var share: Double {
+        guard let next = steps.first, next.hours > reached else { return 0 }
+        return min(1, max(0, (total - reached) / (next.hours - reached)))
+    }
+}
+
+/// Does Steam really count? (the tripwire of the PC program)
+struct Tripwire: Equatable {
+    var state = "", checked = 0, games = 0, learned = 0
+    init() {}
+    init(_ j: JSON) { state = J.s(j["state"]); checked = J.i(j["checked"]); games = J.i(j["games"]); learned = J.i(j["learned_minutes"]) }
+    var alarm: Bool { state == "bad" }
+}
+
+struct SteamEvents: Equatable {
+    struct Entry: Identifiable, Equatable {
+        var kind = "", name = "", start = 0, end = 0, now = false
+        var id: String { "\(name)-\(start)" }
+        init(_ j: JSON) { kind = J.s(j["kind"]); name = J.s(j["name"]); start = J.i(j["start"]); end = J.i(j["end"]); now = J.b(j["now"]) }
+    }
+    var mode = "off", running = false, total = 0, earned = 0, ends = 0, checked = 0, error = ""
+    var entries: [Entry] = []
+    init() {}
+    init(_ j: JSON) {
+        mode = J.s(j["mode"], "off"); running = J.b(j["running"]); total = J.i(j["items_total"]); earned = J.i(j["items_earned"])
+        ends = J.i(j["ends"]); checked = J.i(j["checked"]); error = J.s(j["error"])
+        entries = J.ml(j["events"]).map(Entry.init)
+    }
+}
+
+struct ScheduleInfo: Equatable {
+    struct Mode: Equatable { var allowed = true, next = 0 }
+    var enabled = false, rules = 0
+    var modes: [String: Mode] = [:]
+    init() {}
+    init(_ j: JSON) {
+        enabled = J.b(j["enabled"]); rules = J.i(j["rules"])
+        modes = J.m(j["modes"]).mapValues { let m = J.m($0); return Mode(allowed: J.b(m["allowed"], true), next: J.i(m["next"])) }
+    }
+}
+
+struct Details: Equatable {
+    var stats: LibraryStats?
+    var rank: RankInfo?
+    var schedule = ScheduleInfo()
+    init() {}
+    init(_ j: JSON) {
+        stats = (j["stats"] as? JSON).map(LibraryStats.init)
+        rank = (j["rank"] as? JSON).map(RankInfo.init)
+        schedule = ScheduleInfo(J.m(j["schedule"]))
+    }
+}
+
+// MARK: - one game
+
+struct GameDetails: Equatable {
+    struct Run: Equatable { var elapsed = 0, remaining = 0, unlocked = 0 }
+    struct Price: Equatable {
+        var currency = "EUR", free = false
+        var regular: Double?, current: Double?, lowest: Double?, own: Double?, chosen: Double?, perHour: Double?, targetHours: Double?
+    }
+    struct Beat: Equatable { var main: Double?, extra: Double?, full: Double?, own: Double? }
+
+    var appid = 0, name = "", kind = ""
+    var hours = 0.0, recentHours = 0.0
+    var playtime: Game?, achievements: Game?
+    var protected = 0
+    var playRun: Run?, achRun: Run?
+    var price: Price?, beat: Beat?
+    var proton = "", protonReports = 0
+
+    init() {}
+    init(_ j: JSON) {
+        appid = J.i(j["appid"]); name = J.s(j["name"]); kind = J.s(j["kind"]); hours = J.d(j["hours"]); recentHours = J.d(j["recent_hours"])
+        func run(_ v: Any?) -> Run? {
+            (v as? JSON).map { Run(elapsed: J.i($0["elapsed"]), remaining: J.i($0["remaining"]), unlocked: J.i($0["unlocked_now"])) }
+        }
+        if let p = j["playtime"] as? JSON { playtime = Game(p); playRun = run(p["run"]) }
+        if let a = j["achievements"] as? JSON { achievements = Game(a); achRun = run(a["run"]); protected = J.i(a["protected"]) }
+        if let p = j["price"] as? JSON {
+            price = Price(currency: J.s(p["currency"], "EUR"), free: J.b(p["free"]), regular: J.dn(p["regular"]), current: J.dn(p["current"]),
+                          lowest: J.dn(p["lowest"]), own: J.dn(p["own"]), chosen: J.dn(p["chosen"]), perHour: J.dn(p["per_hour"]),
+                          targetHours: J.dn(p["target_hours"]))
+        }
+        if let b = j["beat"] as? JSON { beat = Beat(main: J.dn(b["main"]), extra: J.dn(b["extra"]), full: J.dn(b["full"]), own: J.dn(b["own"])) }
+        let pr = J.m(j["proton"]); proton = J.s(pr["tier"]); protonReports = J.i(pr["reports"])
+    }
+}
+
+struct AchievementItem: Identifiable, Equatable {
+    var name = "", display = "", desc = ""
+    var hidden = false
+    var unlocked: Bool?          // nil = the PC does not know
+    var time = 0
+    var percent: Double?
+    var icon: URL?
+    var id: String { name }
+
+    init(_ j: JSON) {
+        name = J.s(j["name"]); display = J.s(j["display"], name); desc = J.s(j["desc"]); hidden = J.b(j["hidden"])
+        unlocked = (j["unlocked"] is NSNull || j["unlocked"] == nil) ? nil : J.b(j["unlocked"])
+        time = J.i(j["time"]); percent = J.dn(j["percent"])
+        let locked = J.s(j["icon_locked"])
+        icon = URL(string: unlocked == false && !locked.isEmpty ? locked : J.s(j["icon"]))
+    }
+
+    /// Worldwide under 10 %: worth a golden frame.
+    var rare: Bool { (percent ?? 100) < 10 }
+}
+
+struct AchievementList: Equatable { var items: [AchievementItem] = []; var error = "" }
+
+// MARK: - where a tap leads
+
+/// Every card and every row leads to one of these.
+enum Route: Hashable {
+    case playtime, achievements, free, library, rank, tripwire, events, ping, changelog
+    case game(appid: Int, name: String)
+
+    /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
+    init?(url: URL) {
+        guard url.scheme == "steamidle", let host = url.host() else { return nil }
+        switch host {
+        case "playtime": self = .playtime
+        case "achievements": self = .achievements
+        case "free": self = .free
+        case "library": self = .library
+        case "rank": self = .rank
+        case "tripwire": self = .tripwire
+        case "events": self = .events
+        case "ping": self = .ping
+        case "changelog": self = .changelog
+        case "game":
+            guard let id = Int(url.lastPathComponent), id > 0 else { return nil }
+            self = .game(appid: id, name: "")
+        default: return nil
+        }
+    }
+
+    var url: URL {
+        switch self {
+        case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
+        default: return URL(string: "steamidle://\(self)")!
+        }
+    }
+}

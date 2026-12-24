@@ -4,14 +4,284 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [4.2.7] – 2026-12-22
+## [4.7.0] – 2026-12-24
 
-### Added – Welcome screen with an animated introduction
-- **A nice first minute:** when you open the program, the logo appears first, then the covers of your own library move past. On the left you choose language, window, design and Steam account, everything shown at once in the new colours.
-- **Introduction in four pages:** four small animated scenes show what the program does: let games run, unlock achievements, grab free games, lean back. One click skips it.
-- **Only once, and never in the way:** it opens the first time you start the program yourself, not at an automatic start and not after an update. *Settings → Welcome screen* shows it again and has 14 options, from “at every start” to “no animations”.
-- **Light on the computer:** pictures come only from Steam's own folder on your PC, nothing is downloaded. Everything is drawn without the graphics card, so game overlays stay asleep.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+### Changed – One window only
+- **The classic window is gone:** It was drawn with Tkinter, which stuttered. Whoever used it gets the new window (Qt) after the update without doing anything; settings and running games stay. You can go back with the older versions in the update window, or with the goodbye release.
+- **Now in the new window too:** A button for the free IsThereAnyDeal key, “32/32 full” at the top, a hint when an API key has the wrong length, a message when saving fails, and more lines in the log.
+- **Rare crash right after the start:** Memory is now tidied up only in the thread that draws the window, never in the middle of drawing. That was the most likely cause.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
+## [4.6.9] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
+## [4.6.8] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+## [4.6.7] – 2026-12-24
+
+### Fixed – Pack search
+- **Old packs go away:** When the package catalog was complete for the first time, the pack search could go on showing outdated packs. They now disappear right away.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
+## [4.6.6] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+## [4.6.5] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+## [4.6.4] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_ach_reach.py`)
+
+## [4.6.3] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
+## [4.6.2] – 2026-12-24
+
+### Fixed
+- **Settings in the new window:** options below a folded *Advanced* block disappeared with it, for example the cache table. They are visible again.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
+## [4.6.1] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
+## [4.6.0] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
+## [4.5.9] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
+
+## [4.5.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
+
+## [4.5.7] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
+
+## [4.5.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.5.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Added – Filter the playtime list
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages. In the classic and the new window.
+- **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Added – PC lighting in the colours of the window
+- **Keyboard, mouse, fans and memory join in:** they show the same moving colours as the running light of the window, in step with it. A slow comet glides from lamp to lamp instead of jumping.
+- **Two ways, nothing to install:** through OpenRGB if you already use it (switch on “SDK Server” there), otherwise through Windows Dynamic Lighting, which only works while the window is in front.
+- **The old lighting comes back:** when you switch it off, when the program closes and, after a crash, at the next start. The colours are never written into the memory of the devices.
+- **Off by default, with many options:** effect, colours, direction, speed, brightness, one light through all devices or a full lap on each, only while games are running, and a tick for every device. In both windows.
+- Experimental: not tested with real RGB devices yet. Whether it works for you or not, please tell us in a GitHub issue.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Improved – The new window runs smoothly
+- **Designs and pages:** a new design no longer freezes the window. What you see changes at once, the rest follows. Pages and menus open without a slow animation, and large groups of settings build up bit by bit.
+- **Running light:** a slow comet now glides evenly instead of moving in jerks.
+- **Lists:** all running games are green. A click on empty space clears the mark, and the mark stays on its game when the list gets shorter or longer. Enter opens the marked game, the game menu says when a licence is missing, and copying an AppID is confirmed.
+- **Tests:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Improved – Window first, everything else after
+- **The window no longer hangs after the start:** the hidden settings page used to be laid out at every start and blocked the window as long as the library was being read. That now happens when you open the page. In a test with an 8-second library the longest hang fell from 8 seconds to half a second (Linux).
+- **One after the other:** running games and the overview come first. The Steam sign-in, the Steam catalog and the profile check follow one by one. The library also no longer waits up to 20 seconds for the invisible browser that renews the sign-in. You can choose *Everything at once* and set the pauses under “General” (new window) or “Extras” (classic window).
+- **Fixed – a start just before an update got lost:** if you pressed Start and the program restarted for an update while the library was still being read, the new version did not know about it. Now it starts the run. After an update the library is read once instead of twice.
+- **Fixed – the closed window now really ends:** on one PC the classic window's program stayed behind invisibly after closing and kept 2 GB reserved for hours. It now ends right after saving, like the new window.
+- **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Improved – A quarter of the memory
+- **Much less RAM:** with the whole Steam catalog (317,000 apps) the window needed 1,393 MB, now 331 MB (measured on Linux).
+- **You choose:** under “Cache & Steam catalog” there are *Automatic*, *Everything in RAM* and *Only the active part* (210 MB in the same test). *Automatic* keeps everything from 24 GB of built-in RAM on; the limit and the number of apps that stay can be set. With *Only the active part* a store search with filters takes a few seconds.
+- **Lighter game processes:** the small process of each game no longer loads the settings. With 32 games at once that adds up.
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Fixed
+- **New window and server mode:** answering “Yes” to end a running server mode did nothing but claim it had ended. Now it really ends.
+
+## [4.4.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Fixed – Qt
+- **The new window (Qt) hangs far less often:** background work now steps aside while the window draws.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Added – Year in review
+- **Your PC's personnel file:** the *Year in review* button on the statistics page opens a file with five pages: Time card, Shifts, Duties, Awards, Reference. Every page can be saved as a picture.
+- **Only what is proven:** it counts recorded runs and the unlock times from Steam, estimates nothing and says from which day on there are data. On the first start it reads older runs from the program's own log. With several Steam accounts it leaves that out, because the log does not say whose run it was.
+- **Six options:** for example the number of games on the list, hiding game names, or plain sentences instead of the wink.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
+## [4.3.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Fixed – Cache list
+- A click on *Tag names* or *Workshop names and versions* in the cache list shows what the cache is for again, instead of nothing.
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### Fixed – The window stays on its monitor
+- **After an update while minimized:** a small window could open on the main monitor afterwards. It is now put in its place before it is minimized.
+- **Moved or hidden:** a maximized window that was moved to another monitor with Win + Shift + arrow key opens there next time, and a window hidden next to the clock keeps its latest place.
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

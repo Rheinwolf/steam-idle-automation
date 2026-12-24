@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'remote_details.dart';
 import 'remote_tls.dart';
 import 'remote_web_assets.dart';
 import 'debug_log.dart';
@@ -17,6 +18,9 @@ const List<String> kRemoteCapabilities = [
   'action:playtime_start', 'action:playtime_stop', 'action:achievements_start', 'action:achievements_stop',
   'action:free_start', 'action:free_stop', 'action:library_reload', 'action:set_playtime_slots',
   'action:game_toggle', 'otp', 'discover',
+  'push', 'relay', 'action:push_on', 'action:push_off', 'action:push_test',
+  'game', 'achievements', 'details',
+  'steam_login', 'action:steam_login_start', 'action:steam_login_cancel',
 ];
 
 /// v3.6.5: the phone app broadcasts this on UDP (same port as the web server) to find
@@ -125,6 +129,14 @@ class RemoteEventFeed {
   }
 }
 
+/// `paused` of a mode in the status (v4.3.5): why its games wait, '' when they do not.
+String pauseReason(String mode,
+    {required bool ownPlay, required Set<String> other, required Set<String> schedule}) {
+  if (ownPlay) return 'own_play';
+  if (other.contains(mode)) return 'other_device';
+  return schedule.contains(mode) ? 'schedule' : '';
+}
+
 /// What the phone remote may read and do. The app's main state implements it;
 /// tests use a fake. Every method runs on the UI isolate, so implementations
 /// may read and change widget state directly.
@@ -140,6 +152,18 @@ abstract class RemoteBridge {
 
   /// Runs an action; returns `{'ok': true, 'message': ...}` or `{'ok': false, 'error': ...}`.
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body);
+
+  /// `GET /api/v1/push` (v4.3.1): state and channel of the push messages; the channel only when [encrypted].
+  Map<String, dynamic> remotePush(bool encrypted);
+
+  /// `GET /api/v1/steam_login` (v4.4.6): the sign-in handed to the phone; its address only when [encrypted].
+  Map<String, dynamic> remoteSteamLogin(bool encrypted);
+}
+
+/// v4.5.9: a bridge that knows the way on the road (see remote_relay.dart).
+abstract class RemoteOnTheRoad {
+  /// `GET /api/v1/relay`: address and keys of the letter box; only when [encrypted].
+  Map<String, dynamic> remoteRelay(bool encrypted);
 }
 
 /// Pairing codes: 8 characters without look-alikes (no 0/O, 1/I/L).
@@ -222,6 +246,7 @@ class RemoteServer {
 
   RemoteCertInfo? _tls;
   String _pairSecret = '';
+  String get pairSecret => _pairSecret;
 
   bool get running => _server != null;
 
@@ -328,6 +353,30 @@ class RemoteServer {
     } catch (_) {}
     out.sort((a, b) => a.kind.index.compareTo(b.kind.index));
     return out;
+  }
+
+  /// An IPv4 address in its plain form, else ''.
+  static String plainIp(Object? value) {
+    final ip = '${value ?? ''}'.trim(), parts = ip.split('.');
+    final good = parts.length == 4 && parts.every((p) => RegExp(r'^\d{1,3}$').hasMatch(p) && '${int.parse(p)}' == p && int.parse(p) < 256);
+    return good ? ip : '';
+  }
+
+  /// Index of the address for the QR code: the chosen one; while it is gone, one of the same kind,
+  /// else the first. -1 = there is none.
+  static int usedAddress(List<RemoteAddress> addresses, String wanted) {
+    final same = addresses.indexWhere((a) => a.ip == wanted);
+    if (same >= 0) return same;
+    final kind = wanted.isEmpty ? -1 : addresses.indexWhere((a) => a.kind == kindOf(wanted));
+    return kind >= 0 ? kind : (addresses.isEmpty ? -1 : 0);
+  }
+
+  /// Kind of address -> when a phone with the right code asked last.
+  final Map<RemoteAddressKind, DateTime> seen = {};
+
+  /// Letters from the road come from this PC itself; the letter box counts those.
+  void notePhone(String ip) {
+    if (!ip.startsWith('127.')) seen[kindOf(ip)] = DateTime.now();
   }
 
   static RemoteAddressKind kindOf(String ip) {
@@ -442,6 +491,7 @@ class RemoteServer {
       return;
     }
     _failures.remove(ip);
+    notePhone(ip);
 
     final q = req.uri.queryParameters;
     if (req.method == 'GET' && endpoint == 'status') {
@@ -464,6 +514,21 @@ class RemoteServer {
     } else if (req.method == 'GET' && endpoint == 'pairing') {
       // Lets a phone that was paired by typing learn the secret for later renewals.
       _json(res, 200, {'fingerprint': _tls?.fingerprint ?? '', 'secret': _tls != null ? _pairSecret : ''});
+    } else if (req.method == 'GET' && endpoint == 'push') {
+      // The channel name of the push messages is a secret, so it needs the encrypted line.
+      _json(res, 200, bridge.remotePush(encrypted));
+    } else if (req.method == 'GET' && endpoint == 'relay' && bridge is RemoteOnTheRoad) {
+      _json(res, 200, (bridge as RemoteOnTheRoad).remoteRelay(encrypted));
+    } else if (req.method == 'GET' && endpoint == 'details' && bridge is RemoteDetails) {
+      _json(res, 200, await (bridge as RemoteDetails).remoteDetails());
+    } else if (req.method == 'GET' && (endpoint == 'game' || endpoint == 'achievements') && bridge is RemoteDetails) {
+      // v4.4.8: what the phone shows when a game is tapped
+      final appid = int.tryParse(q['appid'] ?? '') ?? 0, details = bridge as RemoteDetails;
+      final found = endpoint == 'game' ? await details.remoteGame(appid) : await details.remoteAchievements(appid);
+      _json(res, found == null ? 404 : 200, found ?? {'error': 'unknown game'});
+    } else if (req.method == 'GET' && endpoint == 'steam_login') {
+      // Whoever has this address could offer their own login to the PC, so encrypted only.
+      _json(res, 200, bridge.remoteSteamLogin(encrypted));
     } else if (req.method == 'GET' && endpoint == 'events') {
       _json(res, 200, feed.since(math.max(0, int.tryParse(q['since'] ?? '') ?? 0)));
     } else if (req.method == 'GET' && endpoint == 'log') {
@@ -488,6 +553,7 @@ class RemoteServer {
         _json(res, 400, {'ok': false, 'error': 'missing action'});
         return;
       }
+      if (action.startsWith('steam_login')) body['encrypted'] = encrypted; // ours to say, not the phone's
       final r = await bridge.remoteAction(action, body);
       _json(res, r['ok'] == false ? 400 : 200, r);
     } else {

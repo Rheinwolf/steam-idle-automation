@@ -16,16 +16,18 @@ with contextlib.redirect_stdout(io.StringIO()):
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, InfoBar,
                                 InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
-                                TitleLabel)
+                                TitleLabel, ToggleButton)
 
-from .. import beat_times, config as cfg, family, game_cheats, slot_share
+from .. import beat_times, config as cfg, family, game_cheats, licence, playlists, slot_share
+from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
-from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, LibraryView, Row,
+from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import gpu_guard, scrolling
+from . import gpu_guard, playlists_dialog, scrolling
+from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
-from .common import add_tabs, flow_row, mnemonic_safe, plain, tell
+from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
@@ -78,10 +80,14 @@ class RunButton(PrimaryPushButton):
             self.setText(self.texts[on])
             self.setIcon(FIF.PAUSE_BOLD if on else FIF.PLAY_SOLID)
 
+GPU_EVERY_S = 60.0      # how often the program looks whether something started to draw through the graphics card
+
 
 class OverviewPage(QWidget):
     """One page for playtime and achievements: the menu has an entry for each, :meth:`set_mode` switches."""
     REFRESH_MS = 1000
+    TIGHT = 740         # below this height the notes of that table move into its tooltip
+    LIST_LEFT = 110     # what the list keeps before the table of achievements comes up by itself
     LOW = 640           # below this height the numbers above the list get smaller
     mode_changed = Signal(str)
 
@@ -92,11 +98,12 @@ class OverviewPage(QWidget):
         t, s = win.t, win.settings
         self.mode = PLAYTIME
         self.last: Optional[Snapshot] = None
+        self._table_asked = False        # the table of achievements was opened by hand
         self._waiting: Optional[Snapshot] = None   # arrived while the list was scrolling
         self._views: dict[str, Snapshot] = {}      # the last numbers of each view, shown at once after a switch
         self._places: dict[str, int] = {}          # the row at the top of the list of each view
         self._ach_loaded = False
-        self._not_before = 0.0
+        self._not_before = self._next_gpu = 0.0
         self._mode_of_boxes = ""
         self._linked = False
 
@@ -115,6 +122,14 @@ class OverviewPage(QWidget):
         for mode, btn in self.run_buttons.items():
             btn.clicked.connect(lambda _c=False, m=mode: self.toggle_run(m))
             run.addWidget(btn)
+        self.what = ComboBox(self)               # v4.5.1: whole library, paid games or a playlist
+        self.what.setMinimumWidth(220)
+        self.what.currentIndexChanged.connect(self._what_changed)
+        self.what_pair = self._pair(CaptionLabel(plain(t("pl_what")), self), self.what)
+        run.addWidget(self.what_pair)
+        self.lists_btn = PushButton(FIF.MUSIC, plain(t("pl_manage")), self)
+        self.lists_btn.clicked.connect(lambda: playlists_dialog.open_playlists(win))
+        run.addWidget(self.lists_btn)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
         self.slots.setRange(1, STEAM_PARALLEL_LIMIT)
@@ -164,6 +179,8 @@ class OverviewPage(QWidget):
         below.addWidget(self.overall_text, 1)
         below.addWidget(self.total_text)
         root.addLayout(below)
+        self.ach_table = AchTable(self)
+        root.addWidget(self.ach_table)
 
         # what belongs to the run
         flt = flow_row(12)
@@ -190,16 +207,21 @@ class OverviewPage(QWidget):
         flt.addWidget(self.zoom_bar)
         root.addLayout(flt)
 
-        # the status tabs of the achievements view
+        # the status tabs; each view keeps its own choice
         bar = QHBoxLayout()
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((tab, t("ach_tab_" + tab, n=0)) for tab in ACH_TABS), self.set_tab)
         self.tabs.setCurrentItem(ACH_TAB_ALL)
+        self._tab_of = {PLAYTIME: ACH_TAB_ALL, ACHIEVEMENTS: ACH_TAB_ALL}
         bar.addWidget(self.tabs)
         self.retry_btn = PushButton(FIF.UPDATE, t("ach_retry_menu_all", n=0), self)
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
         bar.addWidget(self.retry_btn)
         bar.addStretch(1)
+        self.ach_table_btn = ToggleButton(FIF.CERTIFICATE, t("ar_btn"), self)
+        self.ach_table_btn.setToolTip(t("ach_table_on"))
+        self.ach_table_btn.clicked.connect(self._fold_ach_table)
+        bar.addWidget(self.ach_table_btn)
         root.addLayout(bar)
 
         # the table
@@ -295,6 +317,28 @@ class OverviewPage(QWidget):
                 card.set_low(low)
             self.title.setHidden(low)       # the menu says it as well
             self._show_search_row()
+        QTimer.singleShot(0, self, self._show_ach_table)       # the list knows its new height only then
+
+    def _fold_ach_table(self) -> None:
+        self._table_asked = self.ach_table_btn.isChecked()
+        self.win.set_option("ach_table_on", self._table_asked)
+        self._show_ach_table()
+        self.refresh()
+
+    def _show_ach_table(self) -> None:
+        """Library, free packages, all of Steam. In a low window the list needs the place, unless somebody asks."""
+        achievements, card = self.mode == ACHIEVEMENTS, self.ach_table
+        table = self.last.ach_table if self.last is not None and achievements and self.win.settings.ach_table_on else None
+        if table is not None:
+            card.set_tight(self.height() < self.TIGHT)
+            card.fill(table)
+            if not self._table_asked:
+                left = self.table.height() - (0 if card.isVisible() else card.sizeHint().height() + 10)
+                if self.isVisible() and left < self.LIST_LEFT:
+                    table = None
+        card.show_table(table)
+        self.ach_table_btn.setVisible(achievements)
+        self.ach_table_btn.setChecked(table is not None)
 
     def _show_search_row(self) -> None:
         """A low window needs the place for the list; a search that is in use stays visible."""
@@ -391,6 +435,10 @@ class OverviewPage(QWidget):
             return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
+        if snap.used >= STEAM_PARALLEL_LIMIT:
+            running = [f"{sign}{self._state(mode).active}" for mode, sign in ((PLAYTIME, "⏱"), (ACHIEVEMENTS, "🏆"))
+                       if self._state(mode).on]
+            return t("pill_pool_full", parts=" · ".join(running) or str(snap.used))
         return t("standby_card_value") if state.standby else ""
 
     def _update_numbers(self) -> None:
@@ -428,13 +476,16 @@ class OverviewPage(QWidget):
             else:
                 text = t("overall_text", percent=f"{view.fraction * 100:.1f}", done=number(view.done),
                          total=number(view.counted), all=number(len(view.rows)))
+            if snap.kept:
+                text += "  ·  " + t("kept_from", age=age_text(snap.kept))
             if snap.loading:
                 text += "  ·  " + t("library_loading")
             self.overall_text.setText(text)
+        self._show_ach_table()
+        counts = count_achievement_tabs(self.model.all_rows())
+        for tab, n in counts.items():
+            self.tabs.setItemText(tab, t("ach_tab_" + tab, n=number(n)))
         if achievements:
-            counts = count_achievement_tabs(self.model.all_rows())
-            for tab, n in counts.items():
-                self.tabs.setItemText(tab, t("ach_tab_" + tab, n=number(n)))
             self.retry_btn.setText(t("ach_retry_menu_all", n=number(counts[ACH_TAB_CHECKED])))
             self.retry_btn.setVisible(self.model.tab == ACH_TAB_CHECKED and counts[ACH_TAB_CHECKED] > 0)
         self.count_label.setText(t("qt_rows_shown", shown=number(self.model.rowCount()),
@@ -444,9 +495,21 @@ class OverviewPage(QWidget):
         if total and total.why:
             self.total_text.setText(f"{t('total_eta_title')}: {total.value}" + (f" · {total.sub}" if total.sub else ""))
             self.total_text.setToolTip(total.why)
-        gpu = gpu_guard.gpu_render_modules()
-        self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu
-                                  else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
+        self._look_for_gpu()
+
+    def _look_for_gpu(self) -> None:
+        """Windows needs several hundred calls to name the libraries of a program, and after each of them the window
+        waits for Python's lock. Once a second and in the window that made it hang."""
+        now = time.monotonic()
+        if now < self._next_gpu:
+            return
+        self._next_gpu = now + GPU_EVERY_S
+
+        def show(gpu: object) -> None:
+            t = self.win.t
+            self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu and isinstance(gpu, list)
+                                      else t("qt_render_info", backend=gpu_guard.qt_render_backend()))
+        in_background(self, gpu_guard.gpu_render_modules, show)
 
     def _load_failed(self, text: str) -> None:
         InfoBar.warning(self.win.t("library"), text, duration=8000, position=InfoBarPosition.TOP_RIGHT,
@@ -505,7 +568,7 @@ class OverviewPage(QWidget):
             self.table.updateGeometries()       # the scroll bar learns the new length now, not later
             bar.setValue(self._places.get(mode, 0) * height)
         elif last is not None:      # never the list of the other view: it looked as if the switch did nothing
-            self._show(replace(last, mode=mode, view=LibraryView([], 0.0, 0, 0), loading=True, ach_line=""))
+            self._show(replace(last, mode=mode, view=LibraryView([], 0.0, 0, 0), loading=True, ach_line="", ach_table=None))
         else:
             self._update_numbers()
         self.refresh()
@@ -532,23 +595,52 @@ class OverviewPage(QWidget):
         """Order list and number of games at once belong to the shown mode."""
         s, t = self.win.settings, self.win.t
         key, prefix, orders, random_order = ORDERS[self.mode]
-        for w in (self.order, self.slots):
-            w.blockSignals(True)
+        self.order.blockSignals(True)
         if self._mode_of_boxes != self.mode:
             self._mode_of_boxes = self.mode
             self.order.clear()
             self.order.addItems([t(prefix + o) for o in orders])
         value = getattr(s, key)
         self.order.setCurrentIndex(orders.index(value) if value in orders else 0)
-        self.slots.setValue(getattr(s, self._slots_key()))
-        for w in (self.order, self.slots):
-            w.blockSignals(False)
+        self.order.blockSignals(False)
         self.slots_label.setText(t("achievements_max_parallel") + ":")
         self.shuffle_btn.setVisible(value == random_order)
-        self.tabs.setVisible(self.mode == ACHIEVEMENTS)
+        for tab in ACH_TABS:
+            self.tabs.widget(tab).setVisible(self.mode == ACHIEVEMENTS or tab in PT_TABS)
+        self.model.tab = self._tab_of[self.mode]     # the rows follow in _show()
+        self.tabs.setCurrentItem(self.model.tab)
         self.fast_btn.setVisible(self.mode == ACHIEVEMENTS)
         self.test_btn.setVisible(self.mode == PLAYTIME)
+        self.what_pair.setVisible(self.mode == PLAYTIME)
+        self.lists_btn.setVisible(self.mode == PLAYTIME)
+        self.sync_playlists()               # and the number of games at once
         self.retry_btn.setVisible(False)
+
+    def sync_playlists(self) -> None:
+        """The box shows the lists as they are now."""
+        s = self.win.settings
+        self.what.blockSignals(True)
+        self.what.clear()
+        for ident, text in playlists.choices(self.win.t, s):
+            self.what.addItem(plain(text), userData=ident)
+        self.what.setCurrentIndex(max(0, self.what.findData(s.playlist_active)))
+        self.what.blockSignals(False)
+        self._show_slots()
+
+    def _show_slots(self) -> None:
+        """A playlist brings its own number of games at once; then the box only shows it."""
+        s, value, own = self.win.settings, getattr(self.win.settings, self._slots_key()), False
+        chosen = playlists.active(s) if self.mode == PLAYTIME else None
+        if chosen is not None and (chosen["id"] != playlists.PAID or chosen["parallel"] > 0):
+            value, own = slot_share.playtime_slots(playlists.view(s)), True
+        self.slots.blockSignals(True)
+        self.slots.setValue(value)
+        self.slots.setEnabled(not own)
+        self.slots.blockSignals(False)
+
+    def _what_changed(self, _i: int) -> None:
+        playlists_dialog.choose(self.win, self.what.currentData() or "")
+        self.refresh()
 
     def _order_changed(self, i: int) -> None:
         key, _prefix, orders, _random = ORDERS[self.mode]
@@ -565,6 +657,7 @@ class OverviewPage(QWidget):
 
     def set_tab(self, tab: str) -> None:
         self._stand_still()
+        self._tab_of[self.mode] = tab
         self.model.set_filter(tab=tab)
         self.table.verticalScrollBar().setValue(0)
         self._update_numbers()
@@ -576,7 +669,7 @@ class OverviewPage(QWidget):
 
     def apply_search(self) -> None:
         text = self.search.text().strip()
-        # As in the classic window the name search also limits what a start includes; a number is only looked up.
+        # The name search also limits what a start includes; a number is only looked up.
         name = "" if text.isdigit() else text
         if name != self.win.settings.name_filter:
             self.win.set_option("name_filter", name)
@@ -598,6 +691,12 @@ class OverviewPage(QWidget):
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
 
+        missing = licence.tip(t, row.appid)
+        if missing:
+            why = Action(FIF.INFO, mnemonic_safe(plain(missing)), menu)
+            why.setEnabled(False)
+            menu.addAction(why)
+            menu.addSeparator()
         if self.mode == ACHIEVEMENTS:
             add(FIF.CERTIFICATE, "lib_ctx_start_ach", lambda: self._start_single_achievements(row))
             if row.state in ("done", "checked"):
@@ -610,6 +709,7 @@ class OverviewPage(QWidget):
                 add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
                 add(FIF.HISTORY, "beat_ctx_own", lambda: self.ask_own_time(row))
                 add(FIF.SEARCH, "beat_ctx_lookup", lambda: webbrowser.open(beat_times.LOOKUP_PAGE + quote(row.name)))
+                menu.addMenu(playlists_dialog.menu(self.win, menu, row.appid))
         menu.addSeparator()
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.CERTIFICATE, "lib_ctx_ach_view", lambda: self.win.open_achievements(row.appid, row.name))
@@ -620,8 +720,12 @@ class OverviewPage(QWidget):
                 menu.addAction(Action(FIF.GAME, mnemonic_safe(plain(game_cheats.menu_label(t.language))), menu,
                                       triggered=lambda *_a: self.win.open_cheats(row.appid)))
             add(FIF.SAVE, "save_open", lambda: self.win.open_saves(row.appid))
-        add(FIF.COPY, "lib_ctx_copy_appid", lambda: QApplication.clipboard().setText(str(row.appid)), appid=row.appid)
+        add(FIF.COPY, "lib_ctx_copy_appid", lambda: self._copy(str(row.appid)), appid=row.appid)
         return menu
+
+    def _copy(self, appid: str) -> None:
+        QApplication.clipboard().setText(appid)
+        tell(self.win, self.win.t("free_copied_id", id_label=f"App {appid}"))
 
     def ask_own_time(self, row: Row) -> None:
         t, path = self.win.t, cfg.DATA_DIR / beat_times.OWN_FILE_NAME

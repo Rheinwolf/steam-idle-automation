@@ -55,6 +55,68 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Pairing.prettyFingerprint("abcdef0123456789", groups: 2), "ABCD EF01")
     }
 
+    func testSteamLogin() {
+        let good = "https://s.team/q/1/12345678901234567890"
+        let p = LoginInfo(["login": "running", "state": "code", "url": good, "device": "PC", "new": 1])
+        XCTAssertEqual(p.url?.absoluteString, good)
+        XCTAssertTrue(p.busy)
+        for bad in ["http://s.team/q/1/2", "https://s.team.evil.example/q/1/2", "https://s.team/q/1/2\n", "https://s.team/q/1/2?x=1", "steam://q/1/2", ""] {
+            XCTAssertNil(LoginInfo(["url": bad]).url, bad)
+        }
+        XCTAssertEqual(LoginInfo([:]), LoginInfo())
+        XCTAssertFalse(LoginInfo(["state": "failed"]).busy)
+        XCTAssertEqual(Status(["free": ["login": "needed"]]).free.login, "needed")
+        XCTAssertEqual(Status([:]).free.login, "")
+    }
+
+    // v4.5.9: the same sealed letters as in both PC programs and the Flutter app
+    func testRelayLetters() throws {
+        let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "relay_vectors", withExtension: "json"))
+        let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
+        func raw(_ name: String) -> Data {
+            let hex = Array(J.s(v[name]).utf8)
+            return Data(stride(from: 0, to: hex.count, by: 2).compactMap { UInt8(String(decoding: hex[$0..<$0 + 2], as: UTF8.self), radix: 16) })
+        }
+        let keys = try XCTUnwrap(Letter.keys(J.s(v["key"]), pairSecret: J.s(v["pair_secret"])))
+        XCTAssertEqual(keys.up.withUnsafeBytes { Data($0) }, raw("up"))
+        XCTAssertEqual(keys.down.withUnsafeBytes { Data($0) }, raw("down"))
+        let ask = raw("ask_letter"), answer = raw("answer_letter")
+        XCTAssertEqual(try XCTUnwrap(Letter.open(keys.up, ask, bound: Letter.ask)) as NSDictionary, v["ask"] as? NSDictionary)
+        XCTAssertEqual(try XCTUnwrap(Letter.open(keys.down, answer, bound: Letter.replyTo(ask))) as NSDictionary, v["answer"] as? NSDictionary)
+        let ours = try Letter.seal(keys.up, ["v": 1, "p": "/api/v1/ping"], bound: Letter.ask)
+        XCTAssertEqual(J.s(Letter.open(keys.up, ours, bound: Letter.ask)?["p"]), "/api/v1/ping")
+        XCTAssertNil(Letter.open(keys.down, ours, bound: Letter.ask))
+        XCTAssertNil(Letter.open(keys.down, answer, bound: Letter.replyTo(ours)))
+        XCTAssertNil(Letter.open(keys.up, ask.prefix(20), bound: Letter.ask))
+        XCTAssertNil(Letter.keys(J.s(v["key"]), pairSecret: ""))
+    }
+
+    func testRelayWay() throws {
+        let key = String(repeating: "A", count: 43)
+        let answer: JSON = ["enabled": true, "url": "https://a.b.workers.dev", "access": key, "key": key]
+        let way = try XCTUnwrap(RelayWay(answer))
+        for (name, bad) in [("enabled", false), ("url", "http://a.b.workers.dev"), ("url", "https://a/b"), ("url", ""), ("key", "x")] as [(String, Any)] {
+            XCTAssertNil(RelayWay(answer.merging([name: bad]) { $1 }), "\(name) \(bad)")
+        }
+        var pc = PC(id: "a", host: "h", port: 1, token: "t")
+        pc.relay = way
+        XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)), pc)
+        XCTAssertTrue(Ping(["capabilities": ["relay"]]).canRelay)
+        var p = AppPrefs(); p.road = "only"; p.resetDesign()
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)).road, "only")
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"road":"x"}"#.utf8)).road, "auto")
+        XCTAssertEqual([401, 404, 409, 429, 503, 504, 502].map(RelayWay.problem), ["gone", "gone", "key", "limit", "offline", "silent", "net"])
+    }
+
+    func testPushInfoAndCapability() {
+        XCTAssertFalse(Ping([:]).canPush)
+        XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)
+        let p = PushInfo(["enabled": true, "topic": "sia-a", "server": PushInfo.defaultServer, "state": "ok", "error": "", "new": 1])
+        XCTAssertTrue(p.enabled)
+        XCTAssertEqual(p.topic, "sia-a")
+        XCTAssertEqual(PushInfo([:]), PushInfo())
+    }
+
     func testFormatPlaceholders() {
         XCTAssertEqual(L10n.format("%1$s of %2$d", ["a", 3]), "a of 3")
         XCTAssertEqual(L10n.format("%2$s-%1$s", ["a", "b"]), "b-a")
@@ -101,6 +163,38 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(q.look, "auto"); XCTAssertEqual(q.start, "last")
     }
 
+    func testWithoutTheOverviewThereIsAlwaysAPC() throws {
+        var p = AppPrefs()
+        p.setOverview(false, ["a", "b"], open: "b")
+        XCTAssertEqual(p.start, "b")
+        XCTAssertEqual(p.startPC(["a", "b"]), "b")
+        XCTAssertEqual(p.startPC(["a"]), "a") // the main PC was removed
+        XCTAssertNil(p.startPC([]))
+        p.lastOpen = "a"
+        XCTAssertEqual(p.startPC(["a", "b"]), "b")
+        p.start = "last"
+        XCTAssertEqual(p.startPC(["a", "b"]), "a")
+        p.setOverview(false, ["a", "b"], open: "b")
+        XCTAssertEqual(p.start, "last")
+        p.resetDesign()
+        XCTAssertFalse(p.overview)
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
+        XCTAssertTrue(try JSONDecoder().decode(AppPrefs.self, from: Data("{}".utf8)).overview)
+    }
+
+    func testReach() throws {
+        // the same cases as mobile/test/overview_test.dart
+        let cases: [(String, Reach)] = [
+            ("192.168.1.20", .home), ("10.0.0.2", .home), ("172.31.0.1", .home), ("172.32.0.1", .direct), ("100.101.102.103", .tailscale),
+            ("100.128.0.1", .direct), ("8.8.8.8", .direct), ("gaming-pc", .home), ("PC.local", .home), ("pc.tail1234.ts.net", .tailscale),
+            ("pc.example.com", .direct), ("fd7a:115c:a1e0::1", .tailscale), ("[fe80::1]", .home), ("2a02::1", .direct),
+        ]
+        for (host, way) in cases {
+            XCTAssertEqual(Reach.of(host, far: false), way, host)
+            XCTAssertEqual(Reach.of(host, far: true), .cloudflare)
+        }
+    }
+
     func testOfflineAlarm() {
         L10n.setUp(preferred: ["en"])
         var pc = PC(id: "x", host: "h", port: 1, token: "t")
@@ -122,5 +216,192 @@ final class CoreTests: XCTestCase {
         XCTAssertNotNil(Background.text(RemoteEvent(["kind": "game_finished", "name": "TF2"])))
         XCTAssertEqual(Background.text(RemoteEvent(["kind": "notice", "text": "Winter Sale"])), "Winter Sale")
         XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
+    }
+
+    // v4.4.9: the demo answers every request of the app, without a network
+    func testDemoAnswersEveryPage() async throws {
+        let api = API(pc: Demo.pc())
+        let ping = try await api.ping()
+        XCTAssertTrue(ping.canDetails); XCTAssertFalse(ping.canPush)
+        let status = try await api.status()
+        XCTAssertTrue(status.playtime.running)
+        XCTAssertEqual(status.active.count, status.playtime.active)
+        for list in GameList.allCases {
+            let page = try await api.games(list, filter: "all", query: "", offset: 0)
+            XCTAssertEqual(page.items.count, page.total); XCTAssertGreaterThan(page.total, 5)
+            for g in page.items { XCTAssertTrue(Demo.isDemo(g.appid)); XCTAssertNil(g.headerURL); XCTAssertNil(g.capsuleURL) }
+            let past = try await api.games(list, filter: "all", query: "potato", offset: 99)
+            XCTAssertEqual(past.total, 1); XCTAssertTrue(past.items.isEmpty)
+        }
+        let details = try await api.details()
+        XCTAssertEqual(details.stats?.buckets.reduce(0) { $0 + $1.count }, details.stats?.games)
+        XCTAssertEqual(details.rank?.steps.count, 3)
+        let first = try XCTUnwrap(status.active.first)
+        let game = try await api.game(first.appid)
+        XCTAssertNotNil(game.playRun); XCTAssertNotNil(game.price)
+        let ach = try await api.achievements(first.appid)
+        XCTAssertEqual(ach.items.filter { $0.unlocked == true }.count, first.achUnlocked)
+        let events = try await api.events(since: 0)
+        XCTAssertTrue(events.events.isEmpty)
+        _ = try await api.log()
+    }
+
+    func testDemoObeysAndAsksBeforeUnlocking() async throws {
+        let api = API(pc: Demo.pc())
+        do { try await api.action("achievements_start"); XCTFail("must ask first") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
+        try await api.action("playtime_stop")
+        var s = try await api.status()
+        XCTAssertFalse(s.playtime.running); XCTAssertTrue(s.active.isEmpty)
+        try await api.action("playtime_start")
+        try await api.action("set_playtime_slots", ["value": 2])
+        s = try await api.status()
+        XCTAssertEqual(s.active.count, 2)
+        try await api.action("set_playtime_slots", ["value": 4])
+    }
+
+    func testOnlyTheDemoAddressIsTheDemo() {
+        XCTAssertTrue(Demo.handles(Demo.pc().baseURL))
+        XCTAssertFalse(Demo.handles("https://192.168.1.5:8765"))
+        XCTAssertFalse(Demo.handles("http://demo.invalid.example.com:1"))
+        XCTAssertFalse(Demo.isDemo(440))
+    }
+
+    func testAppSaysWhoseProductItIs() {
+        for lang in L10n.languages {
+            L10n.setUp(preferred: [lang])
+            XCTAssertTrue(t("ios_not_valve").contains("Valve"), lang)
+            XCTAssertLessThanOrEqual(t("ios_app_name").count, 30, lang)  // Apple's limit for names
+        }
+        L10n.setUp(preferred: ["en"])
+    }
+
+    // MARK: - v4.4.8
+
+    func testRoutes() {
+        XCTAssertEqual(Route(url: URL(string: "steamidle://game/440")!), .game(appid: 440, name: ""))
+        XCTAssertEqual(Route(url: URL(string: "steamidle://rank")!), .rank)
+        XCTAssertNil(Route(url: URL(string: "steamidle://game/none")!))
+        XCTAssertNil(Route(url: URL(string: "https://game/440")!))
+        XCTAssertEqual(Route.playtime.url.absoluteString, "steamidle://playtime")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "game_finished", "appid": 440])), "steamidle://game/440")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "free_claimed"])), "steamidle://free")
+        XCTAssertEqual(Background.route(RemoteEvent(["kind": "notice"])), "")
+    }
+
+    func testGlanceCountsDownToTheNextGoal() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        func game(_ id: Int, _ hours: Double, _ goal: Double) -> JSON {
+            ["appid": id, "name": "G\(id)", "mode": "playtime", "hours": hours, "target_hours": goal, "progress": hours / goal]
+        }
+        var status = Status(["playtime": ["running": true, "progress": 0.5], "active": [game(1, 1, 10), game(2, 8, 10), game(3, 12, 10)]])
+        let g = Glance(status, pc: "PC", now: now)
+        XCTAssertEqual(g.next?.appid, 2)
+        XCTAssertEqual(g.next?.until, now.addingTimeInterval(2 * 3600))
+        XCTAssertEqual(g.next?.from, now.addingTimeInterval(-8 * 3600))
+        XCTAssertNil(g.games.first { $0.appid == 3 }?.until) // already past its goal
+        status.playtime.paused = "own_play"
+        XCTAssertNil(Glance(status, pc: "PC", now: now).next?.until) // the clock must not run while the PC waits
+        XCTAssertFalse(g.differs(from: Glance(Status(["playtime": ["running": true, "progress": 0.5], "active": [game(2, 8.001, 10), game(1, 1, 10), game(3, 12, 10)]]), pc: "PC", now: now + 9)))
+        XCTAssertTrue(g.differs(from: Glance()))
+    }
+
+    @MainActor func testLiveActivityFollowsTheSwitches() {
+        var g = Glance(); g.free = true
+        var p = AppPrefs()
+        XCTAssertFalse(LiveKeeper.wanted(g, p))
+        p.liveFree = true
+        XCTAssertTrue(LiveKeeper.wanted(g, p))
+        p.liveActivity = false
+        XCTAssertFalse(LiveKeeper.wanted(g, p))
+    }
+
+    func testGroupNameFromTheProfile() {
+        let plist = "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>Entitlements</key><dict><key>com.apple.security.application-groups</key><array><string>group.x.steamidle.AB12</string></array></dict></dict></plist>"
+        XCTAssertEqual(SharedBox.groups(inProfile: Data([1, 2, 255]) + Data(plist.utf8) + Data([0, 9])), ["group.x.steamidle.AB12"])
+        XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
+    }
+
+    // MARK: - v4.6.8: ping and change log (Android: mobile/test/ping_changelog_test.dart)
+
+    func testPingLog() {
+        var log = PingLog()
+        XCTAssertNil(log.result); XCTAssertNil(log.best); XCTAssertNil(log.mean)
+        log.begin(); log.add(PingShot(ms: 100)); log.add(PingShot(ms: 200))
+        XCTAssertEqual(log.result, 150); XCTAssertEqual(log.best, 100); XCTAssertEqual(log.slowest, 200)
+        log.begin(); log.add(PingShot(ms: nil))
+        XCTAssertNil(log.result); XCTAssertEqual(log.mean, 150); XCTAssertEqual(log.run, 1)
+        for _ in 0..<50 { log.add(PingShot(ms: 1)) }
+        XCTAssertEqual(log.shots.count, PingLog.keep)
+        XCTAssertEqual([5, 30, 99, 100, 250, 600, 1500].map { PingLog.remark($0) }, [1, 2, 2, 3, 4, 5, 6])
+    }
+
+    func testPingAnswersInTheDemoAndFailsWithoutAPC() async throws {
+        let got = try await API(pc: Demo.pc()).timedPing()
+        XCTAssertGreaterThanOrEqual(got.ms, 0); XCTAssertFalse(got.far)
+        do {
+            _ = try await API(baseURL: "http://127.0.0.1:1", token: "t").timedPing()
+            XCTFail("nobody lives there")
+        } catch {}
+    }
+
+    func testOptionsOfPingAndChangeLog() throws {
+        var p = AppPrefs(); p.pingCount = 5; p.pingJokes = false; p.logOthers = true; p.logTests = true
+        var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
+        back.resetDesign() // the design goes back, these stay
+        XCTAssertEqual(back.pingCount, 5); XCTAssertFalse(back.pingJokes); XCTAssertTrue(back.logOthers); XCTAssertTrue(back.logTests)
+        let old = try JSONDecoder().decode(AppPrefs.self, from: Data("{\"pingCount\": 999}".utf8))
+        XCTAssertEqual(old.pingCount, 1); XCTAssertTrue(old.pingJokes); XCTAssertFalse(old.logOthers)
+    }
+
+    func testChangeLogReadsLikeThePCPrograms() throws {
+        let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "changelog", withExtension: "json"))
+        let fx = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
+        let files = try XCTUnwrap(fx["files"] as? [String: String]), cases = J.ml(fx["build"])
+        XCTAssertFalse(cases.isEmpty)
+        for c in cases {
+            let want = J.ml(c["entries"]).map { e in
+                LogEntry(version: J.s(e["version"]), date: J.s(e["date"]), parts: (e["parts"] as? [[String]] ?? []).map { .init(kind: $0[0], text: $0[1]) })
+            }
+            XCTAssertEqual(ChangeLog.build(files, upto: J.s(c["upto"]), own: J.s(c["own"]), others: J.b(c["others"], false), tests: J.b(c["tests"], false)), want)
+        }
+        let lines = try XCTUnwrap(fx["lines"] as? JSON), out = try XCTUnwrap(lines["out"] as? [[Any]])
+        XCTAssertEqual(ChangeLog.lines(J.s(lines["text"])), out.map { l in
+            ChangeLog.Line(kind: J.s(l[0]), spans: (l[1] as? [[String]] ?? []).map { .init(text: $0[0], style: $0[1]) })
+        })
+        let e = LogEntry(version: "1.0.1", parts: [.init(kind: "shared", text: "- vier versteckt")])
+        XCTAssertTrue(ChangeLog.matches(e, "versteckt VIER")); XCTAssertFalse(ChangeLog.matches(e, "fünf"))
+        XCTAssertTrue(ChangeLog.isNewer("4.10.0", "4.9.9")); XCTAssertFalse(ChangeLog.isNewer("4.6.8", "4.6.8"))
+    }
+
+    func testChangeLogIsKeptOnThePhone() async {
+        final class Web { var files: [String: String] = [:]; var down = false; var asked: [(String, String)] = [] }
+        let web = Web(), file = FileManager.default.temporaryDirectory.appendingPathComponent("cl-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+        web.files = ["docs/i18n/de/CHANGELOG.md": "## [1.0.2]\n\n- neu\n", "CHANGELOG-Mobile.md": "## [1.0.1]\n\n- phone\n"]
+        let loader = LogLoader(file: file, fetch: { url, tag in
+            web.asked.append((url, tag))
+            if web.down { throw URLError(.notConnectedToInternet) }
+            if url.hasPrefix("https://api.github.com/") {
+                return (200, "", Data("[{\"tag_name\":\"v99.0.0\",\"prerelease\":true},{\"tag_name\":\"v1.0.2\",\"prerelease\":false}]".utf8))
+            }
+            guard let text = web.files[url.components(separatedBy: "/main/").last ?? ""] else { return (404, "", Data()) }
+            return tag == "e" ? (304, "", Data()) : (200, "e", Data(text.utf8))
+        })
+        var got = await loader.load("de", others: false)
+        XCTAssertFalse(got.offline); XCTAssertEqual(got.cache.unfinished, ["99.0.0"])
+        XCTAssertEqual(Set(got.cache.texts("de").texts.keys), ["shared", "mobile"]); XCTAssertTrue(got.cache.texts("de").english)
+        XCTAssertFalse(web.asked.contains { $0.0.contains("Python") })
+        let first = got.cache
+        web.asked = []
+        got = await loader.load("de", others: false)
+        XCTAssertEqual(web.asked.first?.1, "e"); XCTAssertEqual(got.cache, first) // 304: the copy stays
+        web.down = true
+        got = await loader.load("de", others: false)
+        XCTAssertTrue(got.offline); XCTAssertEqual(got.cache, first); XCTAssertEqual(loader.stored(), first)
+    }
+
+    func testRoutesToPingAndChangeLog() {
+        XCTAssertEqual(Route(url: URL(string: "steamidle://ping")!), .ping)
+        XCTAssertEqual(Route(url: Route.changelog.url), .changelog)
     }
 }

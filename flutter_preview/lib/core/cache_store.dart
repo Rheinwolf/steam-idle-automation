@@ -30,7 +30,24 @@ class CacheStore {
 
   static final Map<String, Database> _conns = {};
   static final Map<String, Map<String, String>> _rows = {}; // "<folder>|<doc>" -> "part\u0000key" -> text
+  /// v4.4.5: only small documents keep a copy of their rows. For the Steam catalog and the prices
+  /// it was a second copy of the whole cache file in RAM; they are compared with the file instead.
+  static const int keepRows = 5000;
   static bool _memoryOnly = false;
+
+  static void _remember(String key, Map<String, String> rows) {
+    if (rows.length <= keepRows) {
+      _rows[key] = rows;
+    } else {
+      _rows.remove(key);
+    }
+  }
+
+  /// How many rows are kept in RAM for the cache file [path] (tests).
+  static int rememberedRows(String path) {
+    final (folder, doc) = _split(path);
+    return _rows['${_folderKey(folder)}|$doc']?.length ?? 0;
+  }
 
   static String get _sep => Platform.pathSeparator;
 
@@ -187,6 +204,89 @@ class CacheStore {
     }
   }
 
+  /// v4.6.2: writes and removes single entries of big maps without ever reading the document
+  /// (Python: `write_rows`). The document and its maps come into being with the first row.
+  static void writeRows(String path, Map<String, Map<String, Object?>> parts,
+      {Map<String, Iterable<String>> gone = const {}, Map<String, Object?> head = const {}}) {
+    final (folder, doc) = _split(path);
+    try {
+      final db = _connect(folder);
+      final before = <(String, String, String)>[], after = <(String, String, String)>[];
+      for (final part in parts.keys) {
+        final mark = db.select("SELECT value FROM docs WHERE doc=? AND part='' AND key=?", [doc, part]);
+        if (mark.isNotEmpty && mark.first['value'] == mapMarker) continue;
+        final small = mark.isEmpty ? null : jsonDecode(mark.first['value'] as String);
+        if (small is Map) before.addAll([for (final e in small.entries) (part, '${e.key}', dumps(e.value))]);
+        after.add(('', part, mapMarker));
+      }
+      db.execute('BEGIN IMMEDIATE');
+      try {
+        final del = db.prepare('DELETE FROM docs WHERE doc=? AND part=? AND key=?');
+        for (final MapEntry(key: part, value: keys) in gone.entries) {
+          for (final k in keys) {
+            del.execute([doc, part, k]);
+          }
+        }
+        del.close();
+        final ins = db.prepare('INSERT OR REPLACE INTO docs (doc, part, key, value) VALUES (?, ?, ?, ?)');
+        for (final (p, k, v) in [
+          ...before,
+          for (final e in parts.entries)
+            for (final x in e.value.entries) (e.key, x.key, dumps(x.value)),
+          for (final e in head.entries) ('', e.key, dumps(e.value)),
+          ...after,
+        ]) {
+          ins.execute([doc, p, k, v]);
+        }
+        ins.close();
+        db.execute('INSERT OR REPLACE INTO doc_info (doc, updated_at) VALUES (?, ?)',
+            [doc, DateTime.now().millisecondsSinceEpoch / 1000.0]);
+        db.execute('COMMIT');
+      } catch (_) {
+        try {
+          db.execute('ROLLBACK');
+        } catch (_) {}
+        rethrow;
+      }
+      _rows.remove('${_folderKey(folder)}|$doc');
+      _checkpoint(db, 'PASSIVE');
+    } on SqliteException catch (e) {
+      throw FileSystemException('cache database: ${e.message}', dbPath(folder));
+    }
+  }
+
+  /// v4.6.2: the plain top-level values of a document, without its maps.
+  static Map<String, Object?> loadHead(String path) {
+    final (folder, doc) = _split(path);
+    return {
+      for (final r in _connect(folder).select("SELECT key, value FROM docs WHERE doc=? AND part=''", [doc]))
+        if (r['value'] != mapMarker) r['key'] as String: jsonDecode(r['value'] as String),
+    };
+  }
+
+  /// v4.6.2: `(key, JSON text)` of a big map, never more than a page of it in memory.
+  /// Without [values] only the keys.
+  static Iterable<(String, String)> rowsOf(String path, String part, {bool values = true}) sync* {
+    final (folder, doc) = _split(path);
+    const page = 1000;
+    var last = '';
+    while (true) {
+      final rows = _connect(folder).select(
+          "SELECT key, ${values ? 'value' : "'' AS value"} FROM docs WHERE doc=? AND part=? AND key>? ORDER BY key LIMIT $page",
+          [doc, part, last]);
+      for (final r in rows) {
+        yield (r['key'] as String, r['value'] as String);
+      }
+      if (rows.length < page) return;
+      last = rows.last['key'] as String;
+    }
+  }
+
+  static int countRows(String path, String part) {
+    final (folder, doc) = _split(path);
+    return _connect(folder).select('SELECT COUNT(*) AS n FROM docs WHERE doc=? AND part=?', [doc, part]).first['n'] as int;
+  }
+
   static Database _open(String folder, bool memory) {
     final Database db;
     if (memory) {
@@ -316,7 +416,12 @@ class CacheStore {
       if (!known) return null;
       final rs = db.select('SELECT part, key, value FROM docs WHERE doc=? ORDER BY part, key', [doc]);
       final rows = [for (final r in rs) (r['part'] as String, r['key'] as String, r['value'] as String)];
-      _rows['${_folderKey(folder)}|$doc'] = {for (final (p, k, v) in rows) '$p\u0000$k': v};
+      final key = '${_folderKey(folder)}|$doc';
+      if (rows.length <= keepRows) {
+        _rows[key] = {for (final (p, k, v) in rows) '$p\u0000$k': v};
+      } else {
+        _rows.remove(key);
+      }
       return _rowsToDoc(rows);
     } catch (_) {
       return null;
@@ -393,7 +498,7 @@ class CacheStore {
       _rows.remove(key);
       rethrow;
     }
-    _rows[key] = fresh;
+    _remember(key, fresh);
     _checkpoint(db, 'PASSIVE');
     return gone.length + changed.length;
   }
@@ -421,7 +526,7 @@ class CacheStore {
 
   // v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
   // again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
-  static const stampKeys = {'t', 'checked_at', 'fetched', 'fetched_at', 'details_at', 'names_time'};
+  static const stampKeys = {'t', 'checked_at', 'fetched', 'fetched_at', 'details_at', 'names_time', 'time', 'orders_time'};
 
   static Object? _expired(Object? node) {
     if (node is Map) {
@@ -442,11 +547,26 @@ class CacheStore {
     final payload = load(path);
     if (payload == null || payload.isEmpty) return false;
     save(path, _expired(payload) as Map);
+    _wipe(path);
     return true;
   }
 
+  static final Map<String, int> _wiped = {}; // how often a document was marked old or deleted in this run
+
+  static String _wipeKey(String path) {
+    final (folder, doc) = _split(path);
+    return '${_folderKey(folder)}|$doc';
+  }
+
+  static void _wipe(String path) => _wiped[_wipeKey(path)] = generation(path) + 1;
+
+  /// v4.5.7: changes when the cache was refreshed or deleted by hand. An object that keeps the document in
+  /// memory reads it again then, instead of writing its old state back.
+  static int generation(String path) => _wiped[_wipeKey(path)] ?? 0;
+
   /// Forget one cache (the old JSON file counts too).
   static bool delete(String path) {
+    _wipe(path);
     final (folder, doc) = _split(path);
     final db = _connect(folder);
     db.execute('DELETE FROM docs WHERE doc=?', [doc]);
@@ -466,6 +586,7 @@ class CacheStore {
     db.execute('DELETE FROM doc_info');
     for (final d in docs) {
       _rows.remove('${_folderKey(folder)}|$d');
+      _wipe('$folder$_sep$d.json');
     }
     vacuum(folder);
     return docs.length;
@@ -517,7 +638,36 @@ class CacheStore {
     for (final m in out.values) {
       m.remove('main');
     }
+    // v4.5.7: a list that is still small lies in one row; its entries count all the same
+    for (final e in out.entries) {
+      if (e.value['rows'] != 0) continue;
+      e.value['rows'] = _smallEntries([
+        for (final r in db.select("SELECT value FROM docs WHERE doc=? AND part=''", [e.key])) r['value'] as String,
+      ]);
+    }
     return out;
+  }
+
+  /// The entries of the longest map or list among the top-level values. A map of whole lists
+  /// (`{"badges": {"rows": [...]}, ...}`, the inventory) counts what is in them.
+  static int _smallEntries(Iterable<String> values) {
+    var longest = 0;
+    for (final text in values) {
+      if (!text.startsWith('{') && !text.startsWith('[')) continue;
+      final Object? value;
+      try {
+        value = jsonDecode(text);
+      } on FormatException {
+        continue;
+      }
+      var n = value is Map ? value.length : (value as List).length;
+      if (value is Map) {
+        final lists = [for (final v in value.values) if (v is Map && v['rows'] is List) (v['rows'] as List).length];
+        if (lists.isNotEmpty) n = lists.fold(0, (a, b) => a + b);
+      }
+      if (n > longest) longest = n;
+    }
+    return longest;
   }
 
   /// Bytes the database takes on disk (with its write-ahead log); 0 in RAM-only mode.

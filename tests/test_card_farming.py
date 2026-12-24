@@ -1,11 +1,5 @@
 import io
-import os
-import sys
-import tempfile
-import time
 import unittest
-from pathlib import Path
-from unittest import mock
 
 from steam_idle import card_farming as cf
 
@@ -160,68 +154,6 @@ class FarmerTests(unittest.TestCase):
         farmer.run()
         self.assertEqual(released, [1])
         self.assertEqual(farmer.jobs, {})
-
-
-class CardWindowTests(unittest.TestCase):
-    def test_window_lists_games_with_drops(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       free_sessionid="s", free_steam_login_secure=LOGIN), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    games = cf.parse_badges_page(PAGE1) + cf.parse_badges_page(PAGE2)
-                    with mock.patch.object(app_mod.card_farming, "fetch_card_games", lambda *_a, **_k: games), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showwarning",
-                                              lambda *a, **k: self.fail("no login in test")):
-                        for key, val in (("free_sessionid", "s"), ("free_steam_login_secure", LOGIN)):
-                            if key in app.vars:
-                                app.vars[key].set(val)
-                        app.settings.free_sessionid, app.settings.free_steam_login_secure = "s", LOGIN
-                        app._open_card_farming()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def find(widget, cls):
-                            for child in widget.winfo_children():
-                                if child.winfo_class() == cls:
-                                    return child
-                                hit = find(child, cls)
-                                if hit is not None:
-                                    return hit
-                            return None
-
-                        tree = find(win, "Treeview")
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and len(tree.get_children()) < 2:
-                            root.update()
-                            time.sleep(0.02)
-                        self.assertEqual(list(tree.get_children()), ["10", "400"])
-                        app._open_card_farming()  # second call only raises the open window
-                        self.assertEqual(len([w for w in root.winfo_children() if isinstance(w, tk.Toplevel)]), 1)
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

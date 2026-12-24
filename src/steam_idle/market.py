@@ -10,6 +10,11 @@ switched off until the person turns it on, and even then nothing leaves the inve
 * one request after the other with pauses; "too many requests" means waiting for minutes,
 * a sale whose answer got lost is **never** repeated: the queue stops instead.
 
+Since v4.3.2 also the buy orders (the highest one, and selling straight to it), changing the price of
+an own listing without taking it back, opening booster packs and making them from gems. Steam rebuilt
+the market in November 2026: listings and buy orders come from its new data address (``_ask``), a
+sale still goes the old way.
+
 Steam asks for every listing in its own mobile app. That stays with Steam: this module neither
 confirms listings nor knows anything about authenticators. Everything stays on this computer.
 
@@ -44,6 +49,8 @@ GEMS_PER_SACK = 1000
 PRICES_FILE = "market_prices.json"          # a document in steam_cache.db
 LOG_FILE = "market_log.json"                # what was listed, for the daily limits
 LOG_KEEP = 2000
+LISTING_PAGE = 50
+_COOLDOWN = 84                              # Steam's number for "changed too often"
 
 CARD, FOIL, BOOSTER, BACKGROUND, EMOTICON, GEMS, OTHER = (
     "card", "foil", "booster", "background", "emoticon", "gems", "other")
@@ -77,12 +84,39 @@ DEFAULTS: dict[str, Any] = {
     "market_backoff_minutes": 5,        # wait after "too many requests"
     "market_price_hours": 12,           # a price counts this long
     "market_currency": 3,               # only used while the wallet is unknown
-    "market_destroy_enabled": False,    # gems and badges: cannot be undone
+    "market_destroy_enabled": False,    # gems, badges and boosters: cannot be undone
+    # v4.3.2: buy orders
+    "market_orders_with_prices": False,  # "get prices" also asks for the highest buy order
+    "market_order_min_percent": 70,     # sell to a buy order only from this share of the cheapest offer, 0 = always
+    "market_order_levels": 1,           # how many price steps of buy orders are used, from the highest down
+    # v4.3.2: new prices for own listings
+    "market_reprice_raise": True,       # a price may also go up
+    "market_reprice_max_drop": 50,      # never lower a price by more than this (percent)
+    "market_reprice_min_change": 1,     # smaller changes (hundredths) are left alone
+    "market_reprice_min_days": 0,       # only listings that are at least this old
+    # v4.3.2: booster packs
+    "market_booster_keep": 0,           # of every booster pack stay closed
+    "market_booster_gems_keep": 0,      # gems that stay
+    "market_booster_untradable": False,  # also use gems that make an untradable pack
+    "market_booster_max": 10,           # packs made in one go, 0 = no limit
+    # v4.3.4 missing cards at the exchange bot (trade_stock.py); only shown, nothing is offered
+    "market_trade_bot": True,           # show the column and the buttons
+    "market_trade_auto": False,         # ask for the list together with the badges
+    "market_trade_details": True,       # opening a set also reads the bot's page of that game
+    "market_trade_hours": 6,            # list and pages count this long
+    "market_trade_filter": "all",       # badge list: all | some (cards there) | complete (all of them)
+    "market_trade_max_missing": 0,      # with a filter: at most this many missing cards, 0 = any
+    "market_trade_max_credits": 0,      # with a filter: at most this many credits per card, 0 = any
 }
+TRADE_FILTERS = ("all", "some", "complete")
 _RANGES = {"market_undercut": (0, 1000), "market_adjust_percent": (-50, 200), "market_min_price": (0.03, 10000.0),
            "market_review_above": (0.0, 100000.0), "market_keep_copies": (0, 100), "market_daily_items": (0, 1000),
            "market_daily_value": (0.0, 1000000.0), "market_price_pause": (2.0, 60.0), "market_sell_pause": (2.0, 120.0),
-           "market_backoff_minutes": (1, 120), "market_price_hours": (1, 720)}
+           "market_backoff_minutes": (1, 120), "market_price_hours": (1, 720), "market_order_min_percent": (0, 100),
+           "market_order_levels": (1, 20), "market_reprice_max_drop": (1, 100), "market_reprice_min_change": (1, 10000),
+           "market_reprice_min_days": (0, 365), "market_booster_keep": (0, 1000),
+           "market_booster_gems_keep": (0, 10000000), "market_booster_max": (0, 1000),
+           "market_trade_hours": (1, 168), "market_trade_max_missing": (0, 100), "market_trade_max_credits": (0, 1000)}
 
 
 def to_number(value: Any, default: Any) -> Any:
@@ -114,6 +148,8 @@ def options_from(source: Any) -> dict[str, Any]:
             out[key] = value
     if out["market_strategy"] not in STRATEGIES:
         out["market_strategy"] = DEFAULTS["market_strategy"]
+    if out["market_trade_filter"] not in TRADE_FILTERS:
+        out["market_trade_filter"] = DEFAULTS["market_trade_filter"]
     wanted = set(re.findall(r"[a-z]+", str(out["market_kinds"] or "")))
     out["market_kinds"] = ",".join(k for k in KINDS if k in wanted)
     out["market_exclude"] = ", ".join(str(n) for n in sorted(app_ids(out["market_exclude"])))
@@ -200,10 +236,18 @@ class Item:
     game_fee: Optional[float] = None
     gem_type: tuple[int, int, int] = (0, 0, 0)      # app, item type, border: for the gem value
     note: str = ""                      # e.g. "Tradable After: …" from Steam
+    app: int = STEAM_APP                # whose inventory it lies in; Steam's own items by default
+    context: int = STEAM_CONTEXT
+    type: str = ""                      # Steam's own word for it, e.g. "Base Grade Container"
+
+    @property
+    def market_key(self) -> str:
+        """Its name on the market, unique over all games (see :func:`split_key`)."""
+        return market_key(self.app, self.hash_name)
 
     @property
     def key(self) -> str:
-        return f"{self.hash_name}|{int(self.marketable)}{int(self.tradable)}"
+        return f"{self.market_key}|{int(self.marketable)}{int(self.tradable)}"
 
     @property
     def is_foil(self) -> bool:
@@ -214,10 +258,21 @@ class Item:
         return self.count > len(self.assets)
 
 
+def market_key(app: int, hash_name: str) -> str:
+    """Steam's own items keep their plain name, those of a game get its number in front: ``730:Glove Case``."""
+    return hash_name if app == STEAM_APP or not hash_name else f"{app}:{hash_name}"
+
+
+def split_key(key: str) -> tuple[int, str]:
+    """The game and the plain market name of a :func:`market_key`."""
+    found = re.match(r"(\d+):(.+)", key, re.S)
+    return (int(found[1]), found[2]) if found else (STEAM_APP, key)
+
+
 _GOO_RE = re.compile(r"GetGooValue\(\s*'[^']*'\s*,\s*'[^']*'\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)")
 
 
-def _describe(d: Mapping[str, Any]) -> Item:
+def _describe(d: Mapping[str, Any], app_id: int = STEAM_APP, context: int = STEAM_CONTEXT, owner: str = "") -> Item:
     tags = {str(t.get("category")): t for t in d.get("tags") or [] if isinstance(t, dict)}
     kind = _CLASSES.get(str(tags.get("item_class", {}).get("internal_name", "")), OTHER)
     if kind == CARD and str(tags.get("cardborder", {}).get("internal_name", "")) == "cardborder_1":
@@ -231,20 +286,26 @@ def _describe(d: Mapping[str, Any]) -> Item:
                  for o in d.get("owner_descriptions") or [] if isinstance(o, dict)
                  and "after" in str(o.get("value", "")).lower()), "")
     fee = d.get("market_fee")
+    more = {"app": app_id, "context": context, "type": str(d.get("type") or "")}
+    if app_id != STEAM_APP:         # the item belongs to the game whose inventory this is
+        return Item(hash_name, str(d.get("name") or hash_name), owner or f"App {app_id}", app_id, OTHER,
+                    str(d.get("marketable", 0)) in ("1", "True"), str(d.get("tradable", 0)) in ("1", "True"),
+                    game_fee=None if fee is None else to_number(fee, 0.10), note=note, **more)
     return Item(hash_name, str(d.get("name") or hash_name),
                 str(game.get("localized_tag_name") or game.get("name") or d.get("type") or ""),
                 int(app.group()) if app else 0, kind, str(d.get("marketable", 0)) in ("1", "True"),
                 str(d.get("tradable", 0)) in ("1", "True"), game_fee=None if fee is None else to_number(fee, 0.10),
-                gem_type=(int(goo[1]), int(goo[2]), int(goo[3])) if goo else (0, 0, 0), note=note)
+                gem_type=(int(goo[1]), int(goo[2]), int(goo[3])) if goo else (0, 0, 0), note=note, **more)
 
 
-def parse_inventory(pages: Iterable[Mapping[str, Any]]) -> list[Item]:
+def parse_inventory(pages: Iterable[Mapping[str, Any]], app: int = STEAM_APP, context: int = STEAM_CONTEXT,
+                    owner: str = "") -> list[Item]:
     """Steam's inventory answers as lines, sorted by game and name."""
     about: dict[tuple[str, str], Item] = {}
     found: dict[str, tuple[Item, list[str], int]] = {}
     for page in pages:
         for d in page.get("descriptions") or []:
-            about[str(d.get("classid")), str(d.get("instanceid", "0"))] = _describe(d)
+            about[str(d.get("classid")), str(d.get("instanceid", "0"))] = _describe(d, app, context, owner)
         for a in page.get("assets") or []:
             item = about.get((str(a.get("classid")), str(a.get("instanceid", "0"))))
             if item is None or not str(a.get("assetid", "")).isdigit():
@@ -276,26 +337,83 @@ def parse_price(data: Any, now: float) -> Price:
                  int(re.sub(r"\D", "", str(data.get("volume", ""))) or 0), now)
 
 
+@dataclass(frozen=True)
+class Orders:
+    """Buy orders of one item: ``levels`` are price and pieces wanted, the highest price first."""
+    levels: tuple[tuple[int, int], ...] = ()
+    count: int = 0              # pieces wanted altogether
+    lowest: Optional[int] = None        # cheapest offer at the same moment
+    time: float = 0.0
+
+    @property
+    def highest(self) -> Optional[int]:
+        return self.levels[0][0] if self.levels else None
+
+
+ORDER_LEVELS_KEPT = 20
+
+
+def parse_orders(data: Any, currency: int, now: float) -> Orders:
+    """The order book of one item. Steam answers in the wallet's currency; any other is an error."""
+    book = data.get("data") if isinstance(data, dict) and data.get("success") in (1, True) else None
+    if not isinstance(book, dict):
+        return Orders(time=now)         # nobody ever traded it
+    if to_number(book.get("eCurrency"), 0) != currency:
+        raise MarketError("currency", CURRENCIES.get(to_number(book.get("eCurrency"), 0), ""))
+    flat = [to_number(n, 0) for n in book.get("rgCompactBuyOrders") or []]
+    levels = sorted(((p, n) for p, n in zip(flat[::2], flat[1::2]) if p > 0 and n > 0), reverse=True)
+    top = to_number(book.get("amtMaxBuyOrder"), 0)
+    if top > 0 and not levels:
+        levels = [(top, 1)]
+    return Orders(tuple(levels[:ORDER_LEVELS_KEPT]), to_number(book.get("cBuyOrders"), 0),
+                  to_number(book.get("amtMinSellOrder"), 0) or None, now)
+
+
 class PriceBook:
-    """Prices already asked for, in the cache database next to the other caches."""
+    """Prices and buy orders already asked for, in the cache database next to the other caches."""
 
     def __init__(self, path: Path) -> None:
         self.path = path
         self._lock = threading.Lock()
-        raw = cache_store.load(path, {}) or {}
+        self._read()
+
+    def _read(self) -> None:
+        self._seen = cache_store.generation(self.path)
+        raw = cache_store.load(self.path, {}) or {}
         self.entries: dict[str, dict] = {k: v for k, v in (raw.get("prices") or {}).items() if isinstance(v, dict)}
 
+    def _look_again(self) -> None:
+        """The cache overview refreshed or deleted the prices: what was in memory does not come back."""
+        if self._seen != cache_store.generation(self.path):
+            self._read()
+
     def get(self, hash_name: str, currency: int, hours: float, now: Optional[float] = None) -> Optional[Price]:
+        self._look_again()
         e = self.entries.get(f"{currency}|{hash_name}")
         now = time.time() if now is None else now
-        if e is None or not 0 <= now - float(e.get("time", 0)) < hours * 3600:
+        if e is None or "time" not in e or not 0 <= now - float(e["time"]) < hours * 3600:
             return None
         return Price(e.get("lowest"), e.get("median"), int(e.get("volume", 0)), float(e["time"]))
 
     def put(self, hash_name: str, currency: int, price: Price) -> None:
         with self._lock:
-            self.entries[f"{currency}|{hash_name}"] = {"lowest": price.lowest, "median": price.median,
-                                                       "volume": price.volume, "time": price.time}
+            self.entries.setdefault(f"{currency}|{hash_name}", {}).update(
+                {"lowest": price.lowest, "median": price.median, "volume": price.volume, "time": price.time})
+
+    def orders(self, hash_name: str, currency: int, hours: float, now: Optional[float] = None) -> Optional[Orders]:
+        self._look_again()
+        e = self.entries.get(f"{currency}|{hash_name}")
+        now = time.time() if now is None else now
+        if e is None or "orders_time" not in e or not 0 <= now - float(e["orders_time"]) < hours * 3600:
+            return None
+        return Orders(tuple((int(p), int(n)) for p, n in e.get("orders") or []), int(e.get("orders_count", 0)),
+                      e.get("orders_lowest"), float(e["orders_time"]))
+
+    def put_orders(self, hash_name: str, currency: int, orders: Orders) -> None:
+        with self._lock:
+            self.entries.setdefault(f"{currency}|{hash_name}", {}).update(
+                {"orders": [list(x) for x in orders.levels], "orders_count": orders.count,
+                 "orders_lowest": orders.lowest, "orders_time": orders.time})
 
     def save(self) -> None:
         with self._lock:
@@ -330,6 +448,7 @@ class Line:
 # why an item is not in the plan
 SKIP_NOT_MARKETABLE, SKIP_FOIL, SKIP_EXCLUDED, SKIP_KEPT, SKIP_NO_PRICE, SKIP_TOO_CHEAP, SKIP_REVIEW, SKIP_LIMIT, \
     SKIP_STACK = ("not_marketable", "foil", "excluded", "kept", "no_price", "too_cheap", "review", "limit", "stack")
+SKIP_NO_ORDER, SKIP_ORDER_LOW = "no_order", "order_low"
 
 
 @dataclass
@@ -337,6 +456,7 @@ class Plan:
     lines: list[Line] = field(default_factory=list)
     skipped: list[tuple[Item, str]] = field(default_factory=list)
     currency: int = 3
+    to_orders: bool = False         # priced for the buy orders, not by the price rule
 
     @property
     def pieces(self) -> int:
@@ -358,38 +478,65 @@ def suggested(items: Iterable[Item], opts: Mapping[str, Any]) -> list[Item]:
             and i.count > opts["market_keep_copies"] and not (i.is_foil and opts["market_keep_foil"])]
 
 
+def _order_steps(orders: Optional[Orders], price: Optional[Price], opts: Mapping[str, Any],
+                 ) -> tuple[list[tuple[int, int]], str]:
+    """Prices with the pieces wanted there, or why there is none."""
+    if orders is None or not orders.levels:
+        return [], SKIP_NO_ORDER
+    offer = orders.lowest or (price.lowest if price is not None else None) or 0
+    steps = [(p, n) for p, n in orders.levels[:opts["market_order_levels"]]
+             if p * 100 >= offer * opts["market_order_min_percent"]]
+    return steps, "" if steps else SKIP_ORDER_LOW
+
+
 def make_plan(items: Iterable[Item], prices: Mapping[str, Price], wallet: Wallet, opts: Mapping[str, Any],
-              sold_items: int = 0, sold_value: int = 0) -> Plan:
-    """What would be listed at which price. Nothing is sent."""
-    chosen, plan = list(items), Plan(currency=wallet.currency)
+              sold_items: int = 0, sold_value: int = 0, orders: Optional[Mapping[str, Orders]] = None) -> Plan:
+    """What would be listed at which price. Nothing is sent.
+
+    With ``orders`` every piece gets the price of the buy order it would meet: it sells at once, and if
+    that order is gone by then it stays on the market at this price. It is never sold for less.
+    """
+    chosen, plan = list(items), Plan(currency=wallet.currency, to_orders=orders is not None)
     never = app_ids(opts["market_exclude"])
     floor, review = round(opts["market_min_price"] * 100), round(opts["market_review_above"] * 100)
     room = opts["market_daily_items"] - sold_items if opts["market_daily_items"] else 10 ** 9
     budget = round(opts["market_daily_value"] * 100) - sold_value if opts["market_daily_value"] else 10 ** 12
     keep: dict[str, int] = {}       # pieces of one kind can be spread over two lines (one still locked)
     for item in chosen:
-        spare = min(item.count, len(item.assets)) - max(0, opts["market_keep_copies"] - keep.get(item.hash_name, 0))
-        price = asking_price(prices.get(item.hash_name), opts)
-        net = seller_gets(price, wallet, item.game_fee) if price else 0
-        pays = buyer_pays(net, wallet, item.game_fee) if net else 0
+        spare = min(item.count, len(item.assets)) - max(0, opts["market_keep_copies"] - keep.get(item.market_key, 0))
+        if orders is None:
+            price = asking_price(prices.get(item.market_key), opts)
+            steps, missing = ([(price, 10 ** 9)], "") if price is not None else ([], SKIP_NO_PRICE)
+        else:
+            steps, missing = _order_steps(orders.get(item.market_key), prices.get(item.market_key), opts)
+        priced = []         # what the buyer pays, what the seller gets, pieces wanted
+        for price, wanted in steps:
+            net = seller_gets(price, wallet, item.game_fee)
+            pays = buyer_pays(net, wallet, item.game_fee) if net > 0 else 0
+            if net > 0 and pays >= floor:
+                priced.append((pays, net, wanted))
+        dear = bool(review and priced and priced[0][0] > review)
         why = (SKIP_NOT_MARKETABLE if not item.marketable else
                SKIP_STACK if item.stacked else
                SKIP_EXCLUDED if item.game_appid in never else
                SKIP_FOIL if item.is_foil and opts["market_keep_foil"] else
                SKIP_KEPT if spare <= 0 else
-               SKIP_NO_PRICE if price is None else
-               SKIP_TOO_CHEAP if net <= 0 or pays < floor else
-               SKIP_REVIEW if review and pays > review and len(chosen) > 1 else "")
-        if not why:
-            pieces = min(1 if review and pays > review else spare, room, max(0, budget) // net)
-            why = "" if pieces > 0 else SKIP_LIMIT
-        if why:
-            plan.skipped.append((item, why))
+               missing if missing else
+               SKIP_TOO_CHEAP if not priced else
+               SKIP_REVIEW if dear and len(chosen) > 1 else "")
+        taken, most = 0, 1 if dear else spare
+        for pays, net, wanted in [] if why else priced:
+            pieces = min(most - taken, wanted, room, max(0, budget) // net)
+            if pieces <= 0:
+                break
+            plan.lines.append(Line(item, item.assets[taken:taken + pieces], pays, net))
+            taken += pieces
+            room -= pieces
+            budget -= pieces * net
+        if not taken:
+            plan.skipped.append((item, why or SKIP_LIMIT))
             continue
-        keep[item.hash_name] = keep.get(item.hash_name, 0) + item.count - pieces
-        room -= pieces
-        budget -= pieces * net
-        plan.lines.append(Line(item, item.assets[:pieces], pays, net))
+        keep[item.market_key] = keep.get(item.market_key, 0) + item.count - taken
     return plan
 
 
@@ -407,7 +554,7 @@ class SalesLog:
         with safe_store.FileLock(self.path):
             sales = self.entries()
             sales.append({"time": round(time.time() if now is None else now), "account": str(steamid),
-                          "name": line.item.name, "hash_name": line.item.hash_name, "price": line.price,
+                          "name": line.item.name, "hash_name": line.item.market_key, "price": line.price,
                           "net": line.net, "currency": currency})
             safe_store.atomic_write_json(self.path, {"sales": sales[-LOG_KEEP:]})
 
@@ -503,26 +650,190 @@ class Listing:
     created: float = 0.0
     waiting: bool = False       # not confirmed in the Steam app yet
     hash_name: str = ""
+    held: bool = False          # Steam keeps it back for some days
+    currency: int = 0           # Steam's number for it, 0 = unknown
+    game_part: int = 0          # the game's share of the price
+
+    @property
+    def active(self) -> bool:
+        return not self.waiting and not self.held
 
 
-def parse_listings(data: Any) -> list[Listing]:
+LISTING_PARTS = ("pendingconfirmation", "active", "onhold")
+_CURRENCY_BASE = 2000           # listings number their currency 2003 instead of 3
+
+
+def parse_listings(data: Any, part: str = "active") -> list[Listing]:
+    """One page of the own listings. ``price`` there is what the seller gets, the fees come on top."""
     out: list[Listing] = []
-    for part in ("listings_to_confirm", "listings", "listings_on_hold"):
-        for row in (data.get(part) if isinstance(data, dict) else None) or []:
-            if not isinstance(row, dict) or not str(row.get("listingid", "")).isdigit():
-                continue
-            asset = row.get("asset") if isinstance(row.get("asset"), dict) else {}
-            net = to_number(row.get("price"), 0)
-            out.append(Listing(str(row["listingid"]), str(asset.get("name") or asset.get("market_name") or "?"),
-                               str(asset.get("type") or ""), net + to_number(row.get("fee"), 0), net,
-                               float(to_number(row.get("time_created"), 0)), part == "listings_to_confirm",
-                               str(asset.get("market_hash_name") or "")))
+    for entry in (data.get("rgItems") if isinstance(data, dict) else None) or []:
+        row = entry.get("listing") if isinstance(entry, dict) else None
+        if not isinstance(row, dict) or not str(row.get("listingid", "")).isdigit():
+            continue
+        about = entry.get("description") if isinstance(entry.get("description"), dict) else {}
+        net, steam, game = (to_number(row.get(k + "_per_unit", row.get(k)), 0)
+                            for k in ("price", "steam_fee", "publisher_fee"))
+        net = to_number(row.get("original_price_per_unit"), 0) or net
+        currency = to_number(row.get("currencyid"), 0)
+        out.append(Listing(str(row["listingid"]), str(about.get("name") or about.get("market_name") or "?"),
+                           str(about.get("type") or ""), net + steam + game, net,
+                           float(to_number(row.get("time_created"), 0)), part == "pendingconfirmation",
+                           market_key(to_number(about.get("appid"), STEAM_APP),
+                                       str(about.get("market_hash_name") or "")),
+                           part == "onhold",
+                           currency - _CURRENCY_BASE if currency > _CURRENCY_BASE else currency, game))
     return out
+
+
+SKIP_WAITING, SKIP_SAME, SKIP_CHEAPEST, SKIP_DROP, SKIP_RAISE, SKIP_YOUNG, SKIP_CURRENCY = (
+    "waiting", "same", "cheapest", "drop", "raise", "young", "currency")
+
+
+@dataclass(frozen=True)
+class NewPrice:
+    listing: Listing
+    price: int
+    net: int
+
+
+@dataclass
+class PricePlan:
+    lines: list[NewPrice] = field(default_factory=list)
+    skipped: list[tuple[Listing, str]] = field(default_factory=list)
+    currency: int = 3
+
+
+def listing_fee(listing: Listing, wallet: Wallet) -> Optional[float]:
+    """The game's share as a rate; ``None`` = the usual one."""
+    if buyer_pays(listing.net, wallet) == listing.price or listing.net <= 0:
+        return None
+    return listing.game_part / listing.net
+
+
+def make_price_plan(listings: Iterable[Listing], every: Iterable[Listing], prices: Mapping[str, Price],
+                    wallet: Wallet, opts: Mapping[str, Any], now: Optional[float] = None) -> PricePlan:
+    """New prices for own listings by the price rule. ``every`` = all own ones: nobody undercuts themselves."""
+    plan, now = PricePlan(currency=wallet.currency), time.time() if now is None else now
+    floor = round(opts["market_min_price"] * 100)
+    mine: dict[str, int] = {}
+    for x in every:
+        if x.active and x.hash_name:
+            mine[x.hash_name] = min(x.price, mine.get(x.hash_name, x.price))
+    for x in listings:
+        price = prices.get(x.hash_name)
+        wanted = asking_price(price, opts)
+        own = mine.get(x.hash_name)
+        if wanted is not None and price is not None and own is not None and price.lowest is not None \
+                and wanted < own <= price.lowest:
+            wanted = own            # the cheapest offer is already an own one
+        fee = listing_fee(x, wallet)
+        net = seller_gets(wanted, wallet, fee) if wanted else 0
+        pays = buyer_pays(net, wallet, fee) if net > 0 else 0
+        change = pays - x.price
+        why = (SKIP_WAITING if not x.active else
+               SKIP_CURRENCY if x.currency != wallet.currency else
+               SKIP_YOUNG if now - x.created < opts["market_reprice_min_days"] * 86400 else
+               SKIP_NO_PRICE if wanted is None else
+               SKIP_CHEAPEST if wanted == own == x.price else
+               SKIP_TOO_CHEAP if net <= 0 or pays < floor else
+               SKIP_SAME if net == x.net or abs(change) < opts["market_reprice_min_change"] else
+               SKIP_RAISE if change > 0 and not opts["market_reprice_raise"] else
+               SKIP_DROP if -change * 100 > x.price * opts["market_reprice_max_drop"] else "")
+        if why:
+            plan.skipped.append((x, why))
+        else:
+            plan.lines.append(NewPrice(x, pays, net))
+    return plan
+
+
+# -- booster packs -------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Booster:
+    """A game whose booster pack can be made from gems."""
+    appid: int
+    name: str
+    series: int = 1
+    gems: int = 0
+    ready: bool = True
+    when: str = ""              # Steam's own words when it is possible again
+
+    @property
+    def hash_name(self) -> str:
+        return f"{self.appid}-{self.name.replace('/', '-')} Booster Pack"
+
+
+@dataclass(frozen=True)
+class GemPurse:
+    total: int = 0
+    tradable: int = 0
+    untradable: int = 0
+
+
+SKIP_LATER, SKIP_GEMS, SKIP_MANY = "later", "gems", "many"
+
+
+def _array_end(text: str, start: int) -> int:
+    """Where the JSON array that begins at ``start`` ends (0 = never)."""
+    depth, quoted, i = 0, False, start
+    while i < len(text):
+        c = text[i]
+        if quoted:
+            if c == "\\":
+                i += 1
+            elif c == '"':
+                quoted = False
+        elif c == '"':
+            quoted = True
+        elif c == "[":
+            depth += 1
+        elif c == "]":
+            depth -= 1
+            if not depth:
+                return i + 1
+        i += 1
+    return 0
+
+
+def parse_booster_page(page: str) -> Optional[tuple[list[Booster], GemPurse]]:
+    """Steam's booster creator: the games with their price, and the own gems. ``None`` = not that page."""
+    call = (page or "").find("CBoosterCreatorPage.Init(")
+    start = page.find("[", call) if call >= 0 else -1
+    end = _array_end(page, start) if start >= 0 else 0
+    if not end:
+        return None
+    try:
+        rows = json.loads(page[start:end])
+    except ValueError:
+        return None
+    games = [Booster(to_number(r["appid"], 0), str(r.get("name") or r["appid"]), to_number(r.get("series"), 1),
+                     to_number(r.get("price"), 0), not r.get("unavailable"), str(r.get("available_at_time") or ""))
+             for r in rows if isinstance(r, dict) and to_number(r.get("appid"), 0) > 0]
+    gems = [to_number(n, 0) for n in re.findall(r"parseFloat\(\s*\"?([\d.]+)", page[end:end + 600])[:3]]
+    return sorted(games, key=lambda b: b.name.lower()), GemPurse(*gems)
+
+
+def plan_boosters(chosen: Iterable[Booster], purse: GemPurse, opts: Mapping[str, Any],
+                  ) -> tuple[list[Booster], list[tuple[Booster, str]]]:
+    """Which packs the gems are enough for, and why the others are left out."""
+    left = (purse.total if opts["market_booster_untradable"] else purse.tradable) - opts["market_booster_gems_keep"]
+    most = opts["market_booster_max"] or 10 ** 9
+    take: list[Booster] = []
+    skipped: list[tuple[Booster, str]] = []
+    for b in chosen:
+        why = (SKIP_LATER if not b.ready else SKIP_MANY if len(take) >= most else
+               SKIP_GEMS if b.gems <= 0 or b.gems > left else "")
+        if why:
+            skipped.append((b, why))
+        else:
+            take.append(b)
+            left -= b.gems
+    return take, skipped
 
 
 # -- requests ------------------------------------------------------------------------------------
 class MarketError(Exception):
-    """``code``: login | limit | refused | unknown | private | offline; ``detail`` is Steam's own text."""
+    """``code``: login | limit | refused | unknown | private | offline | currency | cooldown;
+    ``detail`` is Steam's own text."""
 
     def __init__(self, code: str, detail: str = "") -> None:
         super().__init__(detail or code)
@@ -542,16 +853,20 @@ class MarketClient:
         self._open = opener or session.open
 
     def _send(self, path: str, query: Optional[Mapping[str, Any]] = None, form: Optional[Mapping[str, Any]] = None,
-              referer: str = "") -> tuple[str, str]:
+              referer: str = "", body: Optional[Mapping[str, Any]] = None, extra: Optional[Mapping[str, str]] = None,
+              ) -> tuple[str, str]:
         url = HOST + path + ("?" + urllib.parse.urlencode(query) if query else "")
-        headers = {"User-Agent": USER_AGENT, "Accept-Language": "en"}
-        body = None
-        if form is not None:
-            body = urllib.parse.urlencode({**form, "sessionid": self.session.current_sessionid()}).encode()
+        headers = {"User-Agent": USER_AGENT, "Accept-Language": "en", **(extra or {})}
+        data = None
+        if body is not None:
+            data = json.dumps(body, separators=(",", ":")).encode()
+            headers.update({"Origin": HOST, "Referer": referer, "Content-Type": "application/json; charset=utf-8"})
+        elif form is not None:
+            data = urllib.parse.urlencode({**form, "sessionid": self.session.current_sessionid()}).encode()
             headers.update({"Origin": HOST, "Referer": referer or f"{HOST}/profiles/{self.steamid}/inventory/",
                             "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
         try:
-            with self._open(urllib.request.Request(url, data=body, headers=headers), timeout=30) as resp:
+            with self._open(urllib.request.Request(url, data=data, headers=headers), timeout=30) as resp:
                 return resp.read().decode("utf-8", errors="replace"), str(getattr(resp, "geturl", lambda: "")())
         except urllib.error.HTTPError as exc:
             text = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
@@ -589,7 +904,7 @@ class MarketClient:
         return found
 
     def inventory(self, app: int = STEAM_APP, context: int = STEAM_CONTEXT, pause: Callable[[], None] = lambda: None,
-                  limit: int = 50) -> list[Item]:
+                  limit: int = 50, owner: str = "") -> list[Item]:
         pages, start = [], ""
         for number in range(limit):
             if number:
@@ -604,9 +919,10 @@ class MarketClient:
             start = str(page.get("last_assetid") or "")
             if not page.get("more_items") or not start:
                 break
-        return parse_inventory(pages)
+        return parse_inventory(pages, app, context, owner)
 
-    def price(self, hash_name: str, currency: int, app: int = STEAM_APP) -> Price:
+    def price(self, key: str, currency: int) -> Price:
+        app, hash_name = split_key(key)
         try:
             data = self._json("/market/priceoverview/",
                               {"appid": app, "currency": currency, "market_hash_name": hash_name})
@@ -646,19 +962,50 @@ class MarketClient:
             raise MarketError("login")
         return parse_card_set(page)
 
+    # Steam's data address of the new market: a method name and its arguments
+    def _ask(self, path: str, method: str, *args: Any, change: bool = False) -> Any:
+        kind = {"x-valve-request-type": "mutationAction" if change else "queryAction"}
+        if change:
+            answer = self._json(path, body={"m": method, "mp": list(args)}, extra=kind, referer=f"{HOST}/market/")
+        else:
+            answer = self._json(path, {"q": method, "qp": json.dumps(list(args), separators=(",", ":"))}, extra=kind)
+        if not isinstance(answer, dict) or "data" not in answer:
+            raise MarketError("unknown")
+        return answer["data"]
+
+    def orders(self, key: str, currency: int) -> Orders:
+        """The buy orders of one item, highest first."""
+        return parse_orders(self._ask("/market/orderbook", "Load", *split_key(key)), currency, time.time())
+
     def listings(self, pause: Callable[[], None] = lambda: None, limit: int = 50) -> list[Listing]:
         out: dict[str, Listing] = {}
-        for number in range(limit):
-            if number:
-                pause()
-            data = self._json("/market/mylistings/", {"norender": 1, "start": number * 100, "count": 100})
-            if not isinstance(data, dict) or not data.get("success"):
-                raise MarketError("refused", _message(json.dumps(data)))
-            for row in parse_listings(data):
-                out.setdefault(row.listing_id, row)
-            if (number + 1) * 100 >= to_number(data.get("total_count"), 0):
-                break
+        asked = False
+        for part in LISTING_PARTS:
+            start = 0
+            for _number in range(limit):
+                if asked:
+                    pause()
+                asked = True
+                data = self._ask("/market/actions", "QueryMyListings", start, LISTING_PAGE,
+                                 {"category": part, "bGetAllData": True})
+                if not isinstance(data, dict) or to_number(data.get("eResult"), 0) != 1:
+                    raise MarketError("refused", _result_text(data))
+                for row in parse_listings(data, part):
+                    out.setdefault(row.listing_id, row)
+                got = len(data.get("rgItems") or [])
+                start += got
+                if not got or start >= to_number(data.get("cTotal"), 0):
+                    break
         return list(out.values())
+
+    def booster_games(self) -> tuple[list[Booster], GemPurse]:
+        page, url = self._send("/tradingcards/boostercreator/", {"l": "english"})
+        if looks_logged_out(page, url):
+            raise MarketError("login")
+        found = parse_booster_page(page)
+        if found is None:
+            raise MarketError("unknown")
+        return found
 
     # changing – only ever called by :class:`market_desk.MarketDesk` after a confirmation
     def sell(self, asset: str, net: int, app: int = STEAM_APP, context: int = STEAM_CONTEXT) -> Sold:
@@ -670,7 +1017,48 @@ class MarketClient:
                     "email" if data.get("needs_email_confirmation") else "")
 
     def cancel(self, listing_id: str) -> None:
-        self._send(f"/market/removelisting/{int(listing_id)}", form={}, referer=f"{HOST}/market/")
+        answer = self._ask("/market/actions", "CancelSellListing", str(int(listing_id)), change=True)
+        code = to_number(answer.get("eResult"), 0) if isinstance(answer, dict) else to_number(answer, 0)
+        if code != 1:
+            raise MarketError("refused", _result_text(answer))
+
+    def reprice(self, listing: Listing, net: int) -> Sold:
+        """Change the price of an own listing. It stays on the market the whole time."""
+        answer = self._ask("/market/actions", "UpdateSellListingPrice", listing.listing_id, int(net),
+                           _CURRENCY_BASE + listing.currency, change=True)
+        if not isinstance(answer, dict):
+            raise MarketError("unknown")
+        whole, update = to_number(answer.get("eResult"), 0), to_number(answer.get("eUpdateResult"), 0)
+        if _COOLDOWN in (whole, update):
+            raise MarketError("cooldown", f"{max(1, -(-to_number(answer.get('csecCooldown'), 60) // 60))} min")
+        if whole != 1 or update != 1:
+            raise MarketError("refused", _result_text(answer))
+        if not answer.get("bRequiresConfirmation"):
+            return Sold()
+        return Sold("mobile" if to_number(answer.get("eConfirmationMethod"), 0) == 2 else "email")
+
+    def open_booster(self, item: Item, asset: str) -> list[str]:
+        """Opens one pack for good; the names of the cards that were inside."""
+        data = self._json(f"/profiles/{self.steamid}/ajaxunpackbooster/",
+                          form={"appid": item.game_appid, "communityitemid": asset})
+        cards = data.get("rgItems") if isinstance(data, dict) else None
+        if not isinstance(cards, list) or not cards:
+            raise MarketError("refused", _message(json.dumps(data)))
+        return [str(c.get("name") or "?") + (" ★" if c.get("foil") else "") for c in cards if isinstance(c, dict)]
+
+    def create_booster(self, booster: Booster, purse: GemPurse) -> GemPurse:
+        """Spends gems on one pack; the gems that are left. ``purse`` decides which gems Steam may take."""
+        # 1 = tradable gems only, 2 = no difference (there are no others), 3 = the others too
+        kind = 2 if not purse.untradable else 1 if purse.tradable >= booster.gems else 3
+        data = self._json("/tradingcards/ajaxcreatebooster/", form={
+            "appid": booster.appid, "series": booster.series, "tradability_preference": kind},
+            referer=f"{HOST}/tradingcards/boostercreator/")
+        made = data.get("purchase_result") if isinstance(data, dict) else None
+        if not isinstance(made, dict) or made.get("success", 1) not in (1, True):
+            raise MarketError("refused", _message(json.dumps(data)))
+        return GemPurse(to_number(data.get("goo_amount"), max(0, purse.total - booster.gems)),
+                        to_number(data.get("tradable_goo_amount"), max(0, purse.tradable - booster.gems)),
+                        to_number(data.get("untradable_goo_amount"), purse.untradable))
 
     def to_gems(self, item: Item, asset: str, expected: int) -> int:
         """Destroys one item. Steam refuses when it would give anything else than ``expected``."""
@@ -689,6 +1077,15 @@ class MarketClient:
             raise MarketError("refused", _message(json.dumps(data)))
 
 
+def _result_text(answer: Any) -> str:
+    """Steam's own words or at least its number for what went wrong."""
+    said = _message(json.dumps(answer))
+    if said or not isinstance(answer, dict):
+        return said or f"Steam: {answer}"
+    codes = [to_number(answer.get(k), 0) for k in ("eUpdateResult", "eResult")]
+    return f"Steam: {next((c for c in codes if c not in (0, 1)), codes[-1])}"
+
+
 def _message(text: str) -> str:
     """Steam's own explanation inside an answer, without markup."""
     try:
@@ -699,5 +1096,6 @@ def _message(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", str(found))).strip()[:300]
 
 
-def market_url(item_hash: str, app: int = STEAM_APP) -> str:
+def market_url(key: str) -> str:
+    app, item_hash = split_key(key)
     return f"{HOST}/market/listings/{app}/{urllib.parse.quote(item_hash, safe='')}"

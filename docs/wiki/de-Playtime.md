@@ -15,6 +15,9 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 - Spiele, die noch **erstattet** werden könnten (Rückerstattungs-Schutz, siehe unten),
 - Spiele, die du per Rechtsklick übersprungen hast.
 
+- **Reiter über der Spielzeit-Liste:** *Alle*, *Offen*, *Fertig* und *Übersprungen*, jeweils mit der Zahl der Spiele, genau wie bei Achievements und Free Packages.
+- **Immer live:** Ein Spiel, das sein Ziel erreicht, wandert von selbst von *Offen* nach *Fertig*. Die gewählte Reihenfolge bleibt, und Spielzeit und Achievements merken sich jeweils ihren eigenen Reiter.
+
 ## Ziel und Grenzen
 
 | Einstellung | Bedeutung |
@@ -41,6 +44,39 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - Läuft das wartende Spiel selbst gerade, nutzt es seinen eigenen Platz.
 - Alle 32 Plätze sind belegt: Ein Spiel, das du selbst startest, zählt dann keine Spielzeit. Zahl senken oder die Pause beim Selberspielen einschalten.
 
+### Das richtige Spiel macht Platz für Achievements (4.6.9)
+
+- **Ein fast fertiges Spiel wartet nicht mehr:** Solange Spielzeit Plätze an Achievements verleiht, pausiert jetzt immer das Spiel, das am weitesten vom Ziel entfernt ist. Nach einem Neustart, zum Beispiel für ein Update, konnte ein Spiel mit wenigen Minuten Rest warten, während eins mit vielen Stunden Rest weiterlief. Jetzt tauschen die beiden, und das pausierte Spiel läuft als erstes weiter, sobald ein Platz frei ist. Von Hand gestartete Spiele behalten ihren Platz.
+- **Der Standard für alle:** *Am weitesten vom Ziel entfernt* ist der Standard für das Spiel, das Platz macht, auch bei neuen Installationen. Hast du in den Einstellungen ein anderes Spiel oder eine andere Reihenfolge gewählt, bleibt das so, und es wird nichts getauscht.
+
+## Playlists und nur bezahlte Spiele (4.5.1)
+
+In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und sie laufen, bis du sie stoppst. Mehr als 32 Spiele gleichzeitig zählt Steam nicht.
+
+- **Playlists:** Pack bis zu 32 Lieblingsspiele in eine Liste mit eigenem Namen, drück einen Knopf, und sie laufen, bis du sie stoppst. So viele Listen, wie du willst; ein Rechtsklick auf ein Spiel legt es in eine hinein.
+- **Nur bezahlte Spiele:** Die Spielzeit nimmt dann nur Spiele, die einen Preis haben, bei Steam oder von dir eingetragen. Gratis-Spiele, Titel ohne Preis und aus der Familie geliehene Spiele bleiben draußen.
+- **Du entscheidest:** Statt zu laufen, bis du stoppst, kann eine Liste auch bis zu einer Stundenzahl je Spiel gehen. Reihenfolge, Spiele gleichzeitig und Ausschlussliste sind je Liste einstellbar. Umschalten geht auch, während Spiele laufen.
+- **Was läuft:** *Ganze Bibliothek* / *Nur bezahlte Spiele* / *Playlists* → *Playlists bearbeiten …* → *Das jetzt starten*
+- **Wie lange:**
+  - bis du stoppst
+  - bis jedes Spiel X h hat
+  - X h je Spiel, dann Schluss
+  - Ziel aus den Einstellungen
+- **Auch Spiele von der Ausschlussliste laufen lassen:** Vorsicht: Auf dieser Liste stehen Online-Spiele mit Cheat-Schutz, zum Beispiel Counter-Strike 2. Sie bleiben draußen, solange du es nicht anders willst.
+
+## Du startest selbst ein 33. Spiel (4.4.2)
+
+- **Du startest selbst ein 33. Spiel:** Steam zählt höchstens 32 Spiele gleichzeitig. Belegt das Idlen alle und du startest noch eins, sagen dir das jetzt eine Windows-Benachrichtigung, die Handy-App und das Protokoll, denn dein eigenes Spiel bekommt dann womöglich keine Spielzeit.
+- **Platz machen (optional):** Auf Wunsch macht das Idle-Spiel Platz, das am weitesten von seinem Ziel entfernt ist. Es behält seine Stunden und läuft weiter, sobald du dein Spiel schließt. Welches Spiel geht, ab wie vielen Spielen, wie schnell und wie oft du Bescheid bekommst: alles einstellbar.
+- Steam zählt höchstens 32 Spiele gleichzeitig, dein eigenes Spiel bekommt dann womöglich keine Spielzeit. Bei Vollbildspielen kann Windows Meldungen zurückhalten, du findest sie dann im Benachrichtigungscenter.
+- „Pausieren, während ich selbst spiele“ ist an: Dann pausieren ohnehin alle Idle-Spiele.
+
+### Es bleibt bei 32 Spielen, wenn du selbst eins startest (4.6.0)
+
+- **Platz ganz von selbst:** Startest du ein Spiel, während alle 32 Plätze belegt sind, macht das am weitesten vom Ziel entfernte Idle-Spiel jetzt von selbst Platz, meist nach wenigen Sekunden. Dein Spiel und die Idle-Spiele sind zusammen wieder 32, und die Liste zeigt es. Schließt du dein Spiel, läuft das Idle-Spiel mit seinen Stunden weiter. Ist „Pausieren, während ich selbst spiele“ an, pausieren wie bisher alle Idle-Spiele.
+- **Deine Einstellung zieht mit um:** Bisher hat das Programm nur Bescheid gesagt, außer du hattest es umgestellt. Beim ersten Start wird jede Installation einmal auf Platz machen umgestellt. Willst du nur die Meldung, wähle in den Einstellungen *Nur melden*; diese Wahl bleibt dann.
+- **Keine 33 nach einem Update:** Nach dem Neustart für ein Update vergab Spielzeit den Platz eines noch laufenden Achievement-Spiels an ein anderes Spiel, eine Zeit lang liefen 33. Spiele, die ein Update überdauern, behalten jetzt ihren Platz.
+
 ## Spiele aus der Steam-Familie (4.1.2)
 
 - **Sehen, wem ein Spiel gehört:** Spiele, die deine Steam-Familie dir leiht, stehen jetzt mit ihrem Besitzer in der Bibliothek. Eine Tabelle zeigt, wer wie viel besitzt, teilt und leiht und welche deiner Spiele die Familie warum nicht spielen kann.
@@ -59,11 +95,29 @@ Spielzeit belegt alle Plätze. Warten Spiele mit neuen Achievements, pausieren s
 - **Spielen auf einem anderen Gerät** (3.9.5): Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft, und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
 - **Rechtsklick** auf ein Spiel: nur dieses starten, überspringen, Store-Seite öffnen, AppID kopieren, eigenen Preis festlegen.
 
+## Stolperdraht: Spielzeit überwachen (4.3.7)
+
+- **Merkt es selbst:** Alle 10 Minuten fragt die App Steam nach dessen eigenen Stunden. Sie meldet sich, wenn trotz laufender Spiele zwei Stunden lang nichts dazukommt, wenn einzelne Spiele leer ausgehen oder wenn App und Steam mehr als 3 Stunden auseinanderliegen. Die Meldung kommt ins Protokoll, auf den PC und aufs Handy, danach folgt die Entwarnung.
+- **Kaum Fehlalarme:** Steam meldet oft verspätet. Deshalb zählt nur echte Laufzeit, eine Meldung braucht mehrere auffällige Prüfungen in Folge, nach einer Pause, einem schlafenden PC oder ausbleibenden Antworten von Steam beginnt das Warten neu, und die App lernt, wie spät Steam sonst dran ist.
+- **Deine Wahl:** Alle Grenzen stehen in den Einstellungen unter „Stolperdraht“. Auf Wunsch startet die App ein stummes Spiel einmal neu. Nötig ist der Steam-Web-API-Schlüssel; geliehene Familienspiele lassen sich nicht prüfen.
+
 ## Schutz
 
 - **Rückerstattungs-Schutz** (3.0.6): Spiele, die vor weniger als 14 Tagen gekauft **und** weniger als 2 Stunden gespielt wurden, bleiben unangetastet – Idlen kostet dich nie dein Rückgaberecht.
 - **Ausschlussliste:** Anti-Cheat-Spiele werden nie gestartet.
 - Steam erlaubt 32 Spiele gleichzeitig pro Konto; das Programm geht nie darüber.
+
+## Ein Knopf stoppt alles (4.4.0)
+
+- **Alles stoppen:** beendet mit einem Klick alle laufenden Arbeiten: Spiele, Achievements, Free Packages, Sammelkarten, Suchläufe und Downloads. Das Programm bleibt offen, und automatische Starts ruhen, bis du selbst etwas startest.
+- **Alles stoppen und beenden:** beendet alles sauber, speichert und schließt danach das Programm wirklich, samt allem im Hintergrund. Anders als das X verschwindet es nie bloß neben die Uhr.
+- **Deine Wahl:** was gestoppt wird, ob vorher gefragt wird, wie lange automatische Starts ruhen und wie viel Zeit Spiele zum Schließen bekommen. Beide Knöpfe stehen auch im Menü des Symbols neben der Uhr.
+
+## 🏆 Ranglisten-Jäger (4.3.8)
+
+- **Gesamtspielzeit mit laufendem Countdown:** Die Statistikseite zählt offline die Stunden deiner ganzen Bibliothek zusammen und zeigt auf die Sekunde, wie lange es bis zum nächsten Ziel dauert: 10.000, 20.000, 50.000 … oder alle 2.000 Stunden eines, ganz wie du willst. Der Countdown läuft nur, solange Spiele laufen.
+- **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
+- **Dein Platz bei Steam Ladder (4.5.5):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
 
 ## Geschätzte Zeit (ETA)
 

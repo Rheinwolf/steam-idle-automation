@@ -7,8 +7,13 @@ import '../api/models.dart';
 import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
-import '../version.dart';
+import 'change_log_page.dart';
+import 'detail_page.dart';
+import 'pair_page.dart';
+import 'ping_page.dart';
+import 'push_section.dart';
 import 'settings_page.dart';
+import 'steam_login_section.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -85,21 +90,24 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
         final st = s.status;
         final dot = switch (s.conn) { Conn.online => Sia.ok, Conn.connecting => Sia.muted, _ => Sia.bad };
         return PopScope(
-          canPop: false,
+          canPop: !s.prefs.overview && s.openId == s.startPc,
           onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) s.close();
+            if (!didPop) s.back();
           },
           child: Scaffold(
             appBar: AppBar(
-              leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: s.close),
-              titleSpacing: 0,
+              automaticallyImplyLeading: false,
+              leading: s.prefs.overview ? IconButton(icon: const Icon(Icons.arrow_back), onPressed: s.close) : null,
+              titleSpacing: s.prefs.overview ? 0 : 16,
               title: Row(children: [
                 Container(width: 10, height: 10, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(pc.name, style: const TextStyle(fontSize: 17)),
-                    Text(st != null ? '${pc.programLabel} v${st.version}' : '${pc.host}:${pc.port}',
+                    Text((st != null ? '${pc.programLabel} v${st.version}' : '${pc.host}:${pc.port}') + (s.reach == null ? '' : ' · ${reachText(s.reach!)}'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 12, color: Sia.muted)),
                   ]),
                 ),
@@ -124,7 +132,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
               ],
             ),
             body: Column(children: [
-              _ConnBanner(s.conn),
+              _ConnBanner(s.conn, s.roadError),
               Expanded(
                 child: switch (tab) {
                   _Tab.home => _Overview(s),
@@ -142,12 +150,17 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
 }
 
 class _ConnBanner extends StatelessWidget {
-  const _ConnBanner(this.conn);
+  const _ConnBanner(this.conn, this.road);
   final Conn conn;
+  final String road;
   @override
   Widget build(BuildContext context) {
     final key = switch (conn) {
-      Conn.offline => 'offline_banner',
+      Conn.offline => switch (road) {
+          'offline' || 'silent' => 'road_offline',
+          'key' || 'limit' || 'gone' => 'road_$road',
+          _ => 'offline_banner',
+        },
       Conn.auth => 'err_auth',
       Conn.locked => 'err_locked',
       Conn.tooNew => 'err_api',
@@ -200,7 +213,7 @@ class _Overview extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: s.refresh,
       child: ListView(padding: const EdgeInsets.all(14), children: [
-        Section(title: t('sec_playtime'), running: pt.running, standby: pt.standby, children: [
+        Section(title: t('sec_playtime'), onTap: () => openDetail(context, s, Detail.playtime), running: pt.running, standby: pt.standby, children: [
           Kpis([
             (t('k_active'), '${pt.active} / ${pt.slots}'),
             (t('k_open'), '${pt.open}'),
@@ -212,7 +225,7 @@ class _Overview extends StatelessWidget {
               onStart: () => s.action('playtime_start'), onStop: () => s.action('playtime_stop')),
         ]),
         const SizedBox(height: 12),
-        Section(title: t('sec_achievements'), running: ach.running, standby: ach.standby, children: [
+        Section(title: t('sec_achievements'), onTap: () => openDetail(context, s, Detail.achievements), running: ach.running, standby: ach.standby, children: [
           Kpis([
             (t('k_active'), '${ach.active} / ${ach.slots}'),
             (t('k_open'), '${ach.openGames}'),
@@ -224,17 +237,19 @@ class _Overview extends StatelessWidget {
               onStart: () => _askAchievements(context), onStop: () => s.action('achievements_stop')),
         ]),
         const SizedBox(height: 12),
-        Section(title: t('sec_free'), running: fr.running, standby: fr.pauseReason.isNotEmpty, children: [
+        Section(title: t('sec_free'), onTap: () => openDetail(context, s, Detail.free), running: fr.running, standby: fr.pauseReason.isNotEmpty, children: [
           Kpis([(t('k_waiting'), '${fr.waiting}'), (t('k_claimed'), '${fr.claimed}'), (t('k_session'), '${fr.claimedSession}')]),
           if (fr.pauseReason.isNotEmpty)
             Note(fr.pauseReason + (fr.pauseUntil != null ? ' · ${t('free_pause_until', [time(fr.pauseUntil!)])}' : ''), color: Sia.warn),
           if (!fr.available) Note(t('free_no_session'), color: Sia.warn),
+          SteamLoginSection(key: ValueKey(s.openId), s: s),
           StartStop(running: fr.running, canStart: can('free_start') && fr.available, canStop: can('free_stop'),
               onStart: () => s.action('free_start'), onStop: () => s.action('free_stop')),
         ]),
         const SizedBox(height: 12),
         Section(
           title: t('sec_library'),
+          onTap: () => openDetail(context, s, Detail.library),
           tag: lib.loading ? t('lib_loading') : t('lib_titles', [lib.total]),
           children: [
             Note(t('lib_source', [lib.source.isNotEmpty ? lib.source : '–'])),
@@ -242,6 +257,22 @@ class _Overview extends StatelessWidget {
               FilledButton.tonal(onPressed: lib.loading ? null : () => s.action('library_reload'), child: Text(t('reload_library'))),
           ],
         ),
+        if (s.ping?.canDetails ?? false) ...[
+          const SizedBox(height: 12),
+          Section(title: t('d_hours'), tag: '', onTap: () => openDetail(context, s, Detail.rank), children: const []),
+        ],
+        if (st.tripwire != null && st.tripwire!['state'] != 'off') ...[
+          const SizedBox(height: 12),
+          Section(title: t('d_tripwire'), tag: '', onTap: () => openDetail(context, s, Detail.tripwire), children: [
+            Note(tripwireText(st.tripwire!), color: st.tripwire!['state'] == 'bad' ? Sia.bad : Sia.muted),
+          ]),
+        ],
+        if (st.events != null && st.events!['mode'] != 'off') ...[
+          const SizedBox(height: 12),
+          Section(title: t('d_events'), tag: '', onTap: () => openDetail(context, s, Detail.events), children: [Note(eventsText(st.events!))]),
+        ],
+        const SizedBox(height: 12),
+        PingCard(s),
         const SizedBox(height: 16),
         Text('${t('active_title')} (${st.active.length})', key: ValueKey(locale), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -249,8 +280,7 @@ class _Overview extends StatelessWidget {
         for (final g in st.active)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: GameRow(g,
-                onTap: can('game_toggle') && g.mode != 'achievements' ? () => s.action('game_toggle', {'appid': g.appid}) : null),
+            child: GameRow(g, onTap: () => openGame(context, s, g)),
           ),
       ]),
     );
@@ -291,7 +321,6 @@ class _ListsState extends State<_Lists> {
   Widget build(BuildContext context) {
     final s = widget.s;
     final ls = s.lists;
-    final canToggle = s.ping?.can('game_toggle') ?? true;
     final advanced = isAdvancedQuery(ls.query);
     // Same search rules as the tables on the PC (shared code: column_filter.dart).
     final items = advanced ? ls.items.where((g) => cellMatches(ls.query, '${g.name} ${g.appid} ${gameLine(g)}')).toList() : ls.items;
@@ -359,8 +388,7 @@ class _ListsState extends State<_Lists> {
               final g = items[i];
               return Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: GameRow(g,
-                    onTap: canToggle && ls.list == GameList.playtime ? () => s.action('game_toggle', {'appid': g.appid}) : null),
+                child: GameRow(g, onTap: () => openGame(context, s, g)),
               );
             },
           ),
@@ -461,11 +489,37 @@ class _SettingsState extends State<_Settings> {
         ],
       ]),
       const SizedBox(height: 12),
+      if (s.ping?.canPush ?? false) ...[
+        PushSection(key: ValueKey('push_${pc.id}'), s: s),
+        const SizedBox(height: 12),
+      ],
       Section(title: t('about'), tag: '', children: [
-        Note(t('app_version', [kAppVersion])),
         Note('${t('pc_program')}: ${pc.programLabel} v${st?.version ?? pc.version} · ${pc.host}:${pc.port}'),
+        if (s.reach != null) Note(t('via_now', [reachText(s.reach!)])),
         Note(pc.encrypted ? '🔒 ${t('enc_on')} · ${Pairing.prettyFingerprint(pc.fp, 4)}' : '⚠ ${t('enc_off')}'),
+        VersionTile(s),
       ]),
+      if (!s.prefs.overview) ...[
+        // the overview is switched off: its list lives here
+        const SizedBox(height: 12),
+        Section(title: t('pcs_title'), tag: '', children: [
+          for (final p in s.pcs)
+            ListTile(
+              key: ValueKey('pc_${p.id}'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.computer, color: Sia.accent),
+              title: Text(p.name),
+              subtitle: Text('${p.host}:${p.port}', style: const TextStyle(color: Sia.muted)),
+              trailing: p.id == pc.id ? const Icon(Icons.check, color: Sia.ok) : null,
+              onTap: p.id == pc.id ? null : () => s.open(p.id),
+            ),
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PairPage(state: s))),
+            icon: const Icon(Icons.add),
+            label: Text(t('add_pc')),
+          ),
+        ]),
+      ],
       const SizedBox(height: 16),
       OutlinedButton(
         style: OutlinedButton.styleFrom(foregroundColor: Sia.bad),

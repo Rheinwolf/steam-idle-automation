@@ -4,15 +4,16 @@ import 'dart:math' as math;
 
 import '../models.dart';
 import 'cache_dir.dart';
+import 'cache_store.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
 import 'family_texts.dart';
 import 'licence.dart';
 import 'licence_texts.dart';
 import 'other_device.dart';
+import 'playlists.dart' show kPlaylistHold, playlistT;
 import 'price_target.dart';
 import 'run_control.dart';
-import 'safe_store.dart';
 
 /// Steam Families (v4.1.2): which games come from the family, whose they are, and when to leave them alone.
 ///
@@ -447,8 +448,7 @@ class Family {
 
     if (opts['family_enabled'] != true) return done(FamState.off, null);
     final path = '$cacheDir${Platform.pathSeparator}$kFamilyFile';
-    final read = await SafeStore.readJson(path, fallback: null);
-    final raw = read is Map ? read : const <String, Object?>{};
+    final raw = CacheStore.load(path) ?? const <String, dynamic>{}; // v4.5.7: in steam_cache.db; an old file is taken over
     final me = steamId.isNotEmpty ? steamId : familyLoginId(loginSecure);
     final mine = me.isNotEmpty && raw['steam_id'] == me;
     final none = raw['state'] == FamState.none;
@@ -466,9 +466,7 @@ class Family {
     _failed.remove(me);
     if (fresh == FamState.member || fresh == FamState.none) {
       try {
-        await SafeStore.atomicWriteJson(
-            path, found?.toJson() ?? {'version': _version, 'steam_id': me, 'fetched': stamp, 'state': FamState.none},
-            keepBackup: false);
+        CacheStore.save(path, found?.toJson() ?? {'version': _version, 'steam_id': me, 'fetched': stamp, 'state': FamState.none});
       } catch (e) {
         DebugLogger.instance.warn('lib', '$kFamilyFile not saved: ${e.runtimeType}');
       }
@@ -563,15 +561,21 @@ class Family {
   }
 
   // -- texts -------------------------------------------------------------------------------
-  static String holdText(String hold) => hold == Licence.noLicence ? licT('fam_hold_no_licence') : famT('fam_hold_$hold');
+  static String holdText(String hold) => switch (hold) {
+        Licence.noLicence => licT('fam_hold_no_licence'),
+        kPlaylistHold => playlistT('pl_state_out'),
+        _ => famT('fam_hold_$hold'),
+      };
 
   /// Short tag of a game that stays out of the run.
   static String holdTag(String hold) =>
-      hold == Licence.noLicence ? licT('fam_hold_no_licence') : '👪 ${famT('st_kind_family')}';
+      hold == Licence.noLicence || hold == kPlaylistHold ? holdText(hold) : '👪 ${famT('st_kind_family')}';
 
   /// Everything known about a game that stays out: missing licence, or the rule with the owner.
   static String holdTip(PreviewGame g, String hold) => hold == Licence.noLicence
       ? Licence.tip(g)
+      : hold == kPlaylistHold
+      ? holdText(hold)
       : [holdText(hold), tip(g.appid)].where((s) => s.isNotEmpty).join('\n');
 
   /// The "Owner" column: only borrowed games have somebody else's name there.

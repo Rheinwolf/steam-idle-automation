@@ -4,14 +4,284 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [4.2.7] – 2026-12-22
+## [4.7.0] – 2026-12-24
 
-### Ajouté – Écran d'accueil avec une introduction animée
-- **Une belle première minute:** à l'ouverture, le logo apparaît d'abord, puis les jaquettes de votre propre bibliothèque défilent. À gauche, vous choisissez la langue, la fenêtre, le design et le compte Steam, et tout s'affiche aussitôt dans les nouvelles couleurs.
-- **Introduction en quatre pages:** quatre petites scènes animées montrent ce que fait le programme : laisser tourner les jeux, débloquer des succès, récolter des jeux gratuits, se détendre. Un clic suffit pour la passer.
-- **Une seule fois et jamais gênant:** il s'ouvre la première fois que vous lancez vous-même le programme, pas au démarrage automatique ni après une mise à jour. *Paramètres → Écran d'accueil* le montre à nouveau et propose 14 options.
-- **Léger pour l'ordinateur:** les images viennent uniquement du dossier de Steam sur votre PC, rien n'est téléchargé. Tout est dessiné sans la carte graphique, les overlays de jeu restent donc endormis.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+### Modifié – Une seule fenêtre
+- **La fenêtre classique disparaît :** elle était dessinée avec Tkinter et saccadait. Ceux qui l’utilisaient obtiennent la nouvelle fenêtre (Qt) après la mise à jour, sans rien faire ; les réglages et les jeux en cours restent. Le retour est possible avec les anciennes versions dans la fenêtre de mise à jour ou avec la version d’adieu.
+- **Désormais aussi dans la nouvelle fenêtre :** un bouton pour la clé gratuite IsThereAnyDeal, « 32/32 plein » en haut, un avertissement si une clé API n’a pas la bonne longueur, un message si l’enregistrement échoue et plus de lignes dans le journal.
+- **Plantage rare juste après le démarrage :** la mémoire n’est plus nettoyée que dans le fil qui dessine la fenêtre, jamais au milieu du dessin. C’était la cause la plus probable.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
+## [4.6.9] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
+## [4.6.8] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+## [4.6.7] – 2026-12-24
+
+### Corrigé – Recherche de packs
+- **Les anciens packs disparaissent :** Une fois le catalogue de packs complet pour la première fois, la recherche pouvait encore afficher des packs périmés. Ils disparaissent maintenant aussitôt.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
+## [4.6.6] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+## [4.6.5] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+## [4.6.4] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_ach_reach.py`)
+
+## [4.6.3] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
+## [4.6.2] – 2026-12-24
+
+### Corrigé
+- **Réglages dans la nouvelle fenêtre :** les options placées sous un bloc *Avancé* replié disparaissaient avec lui, par exemple le tableau des caches. Elles sont de nouveau visibles.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
+## [4.6.1] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
+## [4.6.0] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
+## [4.5.9] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
+
+## [4.5.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
+
+## [4.5.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
+
+## [4.5.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.5.4] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Nouveau – Filtrer la liste du temps de jeu
+- **Onglets au-dessus de la liste du temps de jeu :** *Tous*, *Restants*, *Terminés* et *Ignorés*, chacun avec son nombre de jeux, comme pour les succès et Free Packages. Dans la fenêtre classique et la nouvelle.
+- **Toujours en direct :** un jeu qui atteint son objectif passe de lui-même de *Restants* à *Terminés*. L'ordre choisi est conservé, et le temps de jeu et les succès gardent chacun leur propre onglet.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Nouveau – L'éclairage du PC aux couleurs de la fenêtre
+- **Clavier, souris, ventilateurs et mémoire participent :** ils affichent les mêmes couleurs en mouvement que la lumière tournante de la fenêtre, au même rythme. Une comète lente glisse de lampe en lampe au lieu de sauter.
+- **Deux voies, rien à installer :** via OpenRGB si vous l'utilisez déjà (activez-y « SDK Server »), sinon via l'éclairage dynamique de Windows, qui n'agit que lorsque la fenêtre est au premier plan.
+- **L'ancien éclairage revient :** à la désactivation, à la fermeture du programme et, après un plantage, au démarrage suivant. Les couleurs ne sont jamais écrites dans la mémoire des appareils.
+- **Désactivé par défaut, avec de nombreuses options :** effet, couleurs, sens, vitesse, luminosité, une lumière à travers tous les appareils ou un tour complet sur chacun, seulement quand des jeux tournent, et une case par appareil. Dans les deux fenêtres.
+- Expérimental : pas encore testé avec de vrais appareils RGB. Que cela fonctionne ou non chez vous, dites-le-nous dans une issue GitHub.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### Amélioré – La nouvelle fenêtre est fluide
+- **Thèmes et pages :** un nouveau thème ne fige plus la fenêtre. Ce que vous voyez change aussitôt, le reste suit. Les pages et les menus s’ouvrent sans animation lente, et les grands groupes de réglages se construisent peu à peu.
+- **Lumière tournante :** une comète lente glisse maintenant régulièrement au lieu d’avancer par à-coups.
+- **Listes :** tous les jeux en cours sont en vert. Un clic dans le vide annule la sélection, et celle-ci reste sur son jeu quand la liste raccourcit ou s’allonge. Entrée ouvre le jeu sélectionné, le menu du jeu signale une licence manquante, et la copie d’un AppID est confirmée.
+- **Tests :** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### Amélioré – La fenêtre d'abord, le reste ensuite
+- **La fenêtre ne se fige plus après le démarrage :** la page des réglages, invisible, était construite à chaque démarrage et bloquait la fenêtre pendant la lecture de la bibliothèque. Cela se fait maintenant quand tu ouvres la page. Dans un test avec une bibliothèque de 8 secondes, le plus long blocage est passé de 8 secondes à une demi-seconde (Linux).
+- **L'un après l'autre :** les jeux en cours et l'aperçu passent d'abord. La connexion Steam, le catalogue Steam et la vérification du profil suivent un par un. La bibliothèque n'attend plus non plus jusqu'à 20 secondes le navigateur invisible qui renouvelle la connexion. Dans les réglages généraux, tu peux choisir *Tout en même temps* et régler les pauses.
+- **Corrigé – un démarrage juste avant une mise à jour était perdu :** si tu appuyais sur Démarrer et que le programme redémarrait pour une mise à jour pendant la lecture de la bibliothèque, la nouvelle version n'en savait rien. Maintenant, elle lance les jeux. Après une mise à jour, la bibliothèque est lue une fois au lieu de deux.
+- **Corrigé – la fenêtre fermée se termine vraiment :** sur un PC, le programme de la fenêtre classique restait en arrière-plan, invisible, après la fermeture et gardait 2 Go réservés pendant des heures. Il se termine maintenant juste après l'enregistrement, comme la nouvelle fenêtre.
+- **Tests :** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### Amélioré – Un quart de la mémoire
+- **Beaucoup moins de RAM :** avec tout le catalogue Steam (317 000 apps), la fenêtre prenait 1 393 Mo, maintenant 331 Mo (mesuré sous Linux).
+- **À toi de choisir :** sous « Cache et catalogue Steam », il y a *Automatique*, *Tout en RAM* et *Seulement la partie active* (210 Mo dans le même test). *Automatique* garde tout à partir de 24 Go de RAM installée ; la limite et le nombre d'apps gardées sont réglables. Avec *Seulement la partie active*, une recherche filtrée dans le magasin prend quelques secondes.
+- **Processus de jeu plus légers :** le petit processus de chaque jeu ne charge plus les réglages. Avec 32 jeux à la fois, cela compte.
+- **Tests :** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Corrigé
+- **Nouvelle fenêtre et mode serveur :** répondre « Oui » pour arrêter un mode serveur en cours affichait seulement qu'il était arrêté. Il s'arrête maintenant vraiment.
+
+## [4.4.4] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Corrigé – Qt
+- **La nouvelle fenêtre (Qt) se fige beaucoup moins souvent :** le travail en arrière-plan cède la place pendant que la fenêtre se dessine.
+- **Tests :** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Nouveau – Bilan de l'année
+- **Le dossier du personnel de votre PC :** le bouton *Bilan de l’année* de la page des statistiques ouvre un dossier de cinq pages : Pointage, Horaires, Missions, Mérites, Certificat. Chaque page peut être enregistrée comme image.
+- **Seulement ce qui est prouvé :** il compte les sessions enregistrées et les heures de déblocage de Steam, n'estime rien et indique à partir de quel jour il y a des données. Au premier démarrage, il lit les sessions plus anciennes dans le journal du programme. Avec plusieurs comptes Steam, il s'en abstient, car le journal ne dit pas à qui appartient une session.
+- **Six options :** par exemple le nombre de jeux dans la liste, masquer les noms des jeux ou des phrases sobres au lieu du clin d'œil.
+- **Tests :** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
+## [4.3.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Corrigé – Liste des caches
+- Un clic sur les noms de tags ou les noms du Workshop dans la liste des caches montre de nouveau à quoi sert le cache, au lieu de rien.
+- **Tests :** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### Corrigé – La fenêtre reste sur son écran
+- **Après une mise à jour, fenêtre réduite :** une petite fenêtre pouvait ensuite s'ouvrir sur l'écran principal. Elle est maintenant mise à sa place avant d'être réduite.
+- **Déplacée ou masquée :** une fenêtre agrandie déplacée vers un autre écran avec Win + Maj + flèche s'y ouvre la fois suivante, et une fenêtre masquée à côté de l'horloge garde sa dernière place.
+- **Tests :** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests :** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

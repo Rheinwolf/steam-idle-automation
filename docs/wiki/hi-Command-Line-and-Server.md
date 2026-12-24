@@ -32,6 +32,7 @@
 | `steam-idle list` | गेम की सूची; `running`, `open`, `done`, `checked` भी |
 | `steam-idle log` | लॉग की नई लाइनें दिखाता है |
 | `steam-idle remote on` | फ़ोन रिमोट चालू करता है; पता, कोड और QR कोड दिखाता है |
+| `steam-idle relay show` | घर से बाहर फ़ोन रिमोट: `setup`, `test`, `on`, `off`, `remove` भी |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | सेटिंग्स की सूची दिखाता है या एक बदलता है |
 | `steam-idle check` | Steam, लॉगिन और डेटा फ़ोल्डर जाँचता है |
 | `steam-idle quit` | सर्वर मोड ख़त्म करता है और उसके गेम ठीक से बंद करता है |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 बाक़ी सब सेटिंग्स से आता है; `steam-idle serve --help` एक बार के लिए विकल्प दिखाता है। Steam बंद हो या लॉग आउट हो, तो सर्वर रुक जाता है और बाद में अपने आप जारी रखता है। *Ctrl+C* या `steam-idle quit` उसे ठीक से बंद करता है।
+
+`steam-idle serve playtime --playlist "Name"` नाम से प्लेलिस्ट शुरू करता है। `paid` केवल पेड गेम लेता है, `library` पूरी लाइब्रेरी। (4.5.1)
 
 Linux पर अपने आप शुरू करना: इसे `~/.config/systemd/user/steam-idle.service` के रूप में सेव करें, फिर `systemctl --user enable --now steam-idle` चलाएँ।
 

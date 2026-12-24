@@ -14,6 +14,13 @@ import 'package:steam_idle_preview/core/remote_server.dart';
 import 'package:steam_idle_preview/theme.dart';
 
 class _FakeBridge implements RemoteBridge {
+  @override
+  Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
+
+  @override
+  Map<String, dynamic> remoteSteamLogin(bool encrypted) =>
+      {'state': 'code', 'url': encrypted ? 'https://s.team/q/1/2' : ''};
+
   final List<(String, Map<String, dynamic>)> actions = [];
   final rows = [
     {'appid': 10, 'name': 'Alpha', 'state': 'queued', 'hours': 1.5, 'progress': 0.9, 'ach_total': 10, 'ach_unlocked': 4, 'ach_tab': 'open'},
@@ -257,7 +264,7 @@ void main() {
         'clientInfo': {'name': 'Claude', 'version': '1.0'}
       })));
       await node.stdin.flush();
-      final res = jsonDecode(await first.timeout(const Duration(seconds: 10))) as Map;
+      final res = jsonDecode(await first.timeout(const Duration(seconds: 40))) as Map;
       expect(((res['result'] as Map)['serverInfo'] as Map)['version'], '9.9.9');
       expect(server.lastBridge, startsWith('claude-plugin/'));
       expect(aiSteps((true, '12'), server, opened: true).map((s) => s.$1), everyElement(AiLamp.ok));
@@ -265,7 +272,9 @@ void main() {
       node.kill();
       removeAiConnection();
       expect(aiConnectionFile().existsSync(), isFalse);
-    }, skip: Process.runSync('which', ['node'], runInShell: true).exitCode != 0 ? 'no Node here' : false);
+      // Node's first start on a busy Windows machine takes a while, and the extension itself waits up to 30 s.
+    }, timeout: const Timeout(Duration(minutes: 1)),
+        skip: Process.runSync('which', ['node'], runInShell: true).exitCode != 0 ? 'no Node here' : false);
   });
 
   test('keys and texts for other apps', () {

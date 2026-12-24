@@ -4,34 +4,37 @@ from __future__ import annotations
 import contextlib
 import io
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtCore import Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (Action, CaptionLabel, ComboBox, FluentIcon as FIF, PrimaryPushButton, PushButton,
-                                RoundMenu, SearchLineEdit, TitleLabel, ToggleButton)
+                                RoundMenu, SearchLineEdit, SegmentedWidget, TitleLabel, ToggleButton)
 
-from .. import catalog, store_search as ss
+from .. import beat_times, bundles, cart, catalog, config as cfg, game_facts, protondb, store_search as ss
 from ..engine_catalog import CatalogStatus, num
 from ..library import own_appids
-from .common import NameDialog, TextDialog, guard_wheel, in_background, mnemonic_safe, plain, tell
-from .side_panel import RoomForList, name_of
+from .cart_bar import CartBar, mark_column
+from .common import NameDialog, TextDialog, add_tabs, guard_wheel, in_background, mnemonic_safe, plain, tell
+from .packs_view import PacksView
+from .side_panel import Panels, RoomForList, name_of
 from .store_filters import KIND_CHOICES, StorePanel
 from .tables import Column, ListTable, ZoomBar
 from .tool_dialogs import AMBER, GREEN, GREY
 
+GAMES, PACKS = "games", "packs"
 ROW_KINDS = KIND_CHOICES + ("no_store", "unknown")     # singular names in the list ("Game", not "Games")
 WIDTHS = {"appid": 86, "name": 0, "kind": 88, "ach": 70, "price": 98, "orig": 98, "discount": 76, "ppa": 86,
-          "reviews": 96, "votes": 88, "released": 104, "platforms": 116, "deck": 66, "cards": 74, "tags": 200,
+          "reviews": 96, "votes": 88, "released": 104, "platforms": 116, "deck": 66, "beat": 148, "proton": 118, "cards": 74, "tags": 200,
           "dev": 150, "pub": 150, "owned": 70}
-RIGHT = {"appid", "ach", "price", "orig", "discount", "ppa", "reviews", "votes"}
-UNSORTED = {"platforms", "cards", "tags"}
-HIGH_FIRST = {"ach", "discount", "reviews", "votes", "released", "owned"}
+RIGHT = {"appid", "ach", "price", "orig", "discount", "ppa", "reviews", "votes", "beat"}
+UNSORTED = {"mark", "platforms", "cards", "tags"}
+HIGH_FIRST = {"ach", "discount", "reviews", "votes", "released", "proton", "owned"}
 POINT_LANGUAGES = {"en", "ja", "zh-CN", "zh-TW", "ko", "hi"}     # 0.99 €, everywhere else 0,99 €
 DECK_SIGNS = {3: "✔", 2: "◐", 1: "✖"}
 
@@ -40,6 +43,7 @@ DECK_SIGNS = {3: "✔", 2: "◐", 1: "✖"}
 class Found:
     result: ss.Result
     upgrading: int      # apps whose search fields are still being fetched
+    facts: game_facts.GameFacts
 
 
 class RowText:
@@ -68,6 +72,8 @@ class RowText:
     def released(self, h): return self.t("ss_soon_short") if h.app.coming_soon else ss.fmt_date(h.app.released)
     def platforms(self, h): return ss.platforms_text(h.app.platforms)
     def deck(self, h): return DECK_SIGNS.get(h.app.deck, "")
+    def beat(self, h): return ss.beat_text(h.beat, self.comma)
+    def proton(self, h): return "" if h.proton is None else self.t(f"proton_{h.proton.tier}")
     def cards(self, h): return "✔" if h.app.cards else ""
     def dev(self, h): return h.app.dev
     def pub(self, h): return h.app.pub
@@ -86,6 +92,8 @@ class RowText:
 
 
 class StorePage(QWidget):
+    facts_moved = Signal(int, int)      # from the thread that asks ProtonDB
+
     def __init__(self, win) -> None:
         super().__init__(win)
         self.setObjectName("store")
@@ -96,10 +104,15 @@ class StorePage(QWidget):
         self._gen = 0
         self._owned: Optional[set[int]] = None
         self._filling = False
+        self._facts_stop: Optional[list[bool]] = None     # set while playthrough times and ratings are being loaded
         t, s = self.t, win.settings
 
-        outer = QHBoxLayout(self)
-        outer.setContentsMargins(28, 20, 28, 16)
+        whole = QVBoxLayout(self)
+        whole.setContentsMargins(28, 20, 28, 16)
+        whole.setSpacing(8)
+        self.games_view = QWidget(self)
+        outer = QHBoxLayout(self.games_view)
+        outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(12)
         root = QVBoxLayout()
         root.setSpacing(8)
@@ -107,15 +120,19 @@ class StorePage(QWidget):
         top = QHBoxLayout()
         top.setSpacing(8)
         top.addWidget(TitleLabel(plain(t("ss_tab")), self))
+        top.addSpacing(12)
+        self.switch = SegmentedWidget(self)
+        top.addWidget(self.switch)
         top.addStretch(1)
-        top.addWidget(self._button(FIF.HELP, "ss_help_btn", self.show_help))
+        self.help_btn = self._button(FIF.HELP, "ss_help_btn", self.show_help)
+        top.addWidget(self.help_btn)
         self.export_btn = self._button(FIF.SAVE_AS, "ss_export", self.export)
         top.addWidget(self.export_btn)
         self.filter_btn = ToggleButton(FIF.FILTER, t("qt_filter"), self)
         self.filter_btn.setChecked(bool(s.qt_store_panel))
         self.filter_btn.toggled.connect(self._panel_toggled)
         top.addWidget(self.filter_btn)
-        root.addLayout(top)
+        whole.addLayout(top)
 
         row = QHBoxLayout()
         row.setSpacing(8)
@@ -151,6 +168,8 @@ class StorePage(QWidget):
         row.setSpacing(8)
         self.info = self._caption("")
         row.addWidget(self.info, 1)
+        self.facts_btn = self._button(FIF.CLOUD_DOWNLOAD, "ss_facts_btn", self.load_facts)
+        row.addWidget(self.facts_btn)
         row.addWidget(ZoomBar(win, self))
         self.catalog_btn = PrimaryPushButton(FIF.DOWNLOAD, plain(t("ss_catalog_on")), self)
         self.catalog_btn.clicked.connect(self.enable_catalog)
@@ -160,12 +179,16 @@ class StorePage(QWidget):
         root.addWidget(self.state)
 
         self.cells = RowText(win)
-        self.keys = tuple(ss.COLUMNS)
-        self.list = ListTable([Column(t(f"ss_col_{k}"), self.cells.text(k), WIDTHS[k], right=k in RIGHT,
-                                      color=self.cells.color) for k in self.keys],
+        self.cart = CartBar(win, self, self.shown_marks)
+        self.keys = ("mark", *ss.COLUMNS)
+        self.list = ListTable([mark_column(self.cart, lambda h: f"{cart.APP}:{h.appid}"),
+                               *(Column(t(f"ss_col_{k}"), self.cells.text(k), WIDTHS[k], right=k in RIGHT,
+                                      color=self.cells.color) for k in ss.COLUMNS)],
                               lambda h: h.appid, t, self, on_header=self._header_clicked)
         self.table = self.list.table
         self.list.show_pictures(win.pictures, self.keys.index("name"), lambda h: h.appid)
+        self.list.show_marks(0)
+        self.list.marked.connect(lambda rows, extend: self.cart.tick([cart.of_app(h.appid, h.app) for h in rows], extend))
         self.list.activated.connect(self.activate)
         self.list.menu.connect(lambda hit, pos: self.row_menu(hit).exec(pos))
         root.addWidget(self.list, 1)
@@ -173,7 +196,18 @@ class StorePage(QWidget):
         outer.addLayout(root, 1)
         self.panel = StorePanel(self, win)
         self.panel.setVisible(self.filter_btn.isChecked())
-        self.room = RoomForList(self, self.panel, self.filter_btn)
+        self.packs = PacksView(win, self, self.cart)
+        self.packs.panel.setVisible(self.filter_btn.isChecked())
+        self.views = QStackedWidget(self)
+        self.views.addWidget(self.games_view)
+        self.views.addWidget(self.packs)
+        whole.addWidget(self.views, 1)
+        whole.addWidget(self.cart)
+        self.cart.changed.connect(self.list.repaint_rows)
+        self.cart.changed.connect(self.packs.list.repaint_rows)
+        add_tabs(self.switch, ((GAMES, plain(t("ss_kind_game"))), (PACKS, plain(t("bd_tab_packs")))), self.show_view)
+        self.switch.setCurrentItem(GAMES)
+        self.room = RoomForList(self, Panels((self.panel, self.packs.panel)), self.filter_btn)
         self.panel.filtered.connect(self._filtered)
         self.panel.looked.connect(self._looked)
         outer.addWidget(self.panel)
@@ -187,6 +221,8 @@ class StorePage(QWidget):
         win.live.library.connect(lambda _games: self._library())
         win.live.tags.connect(lambda _x: self.table.viewport().update())
         self.apply_look()
+        self._name_facts_btn()
+        self.facts_moved.connect(lambda done, total: self.state.setText(t("fx_loading", done=done, total=total)))
         self._show_info()
 
     # -- building blocks ---------------------------------------------------------------------------------
@@ -204,14 +240,38 @@ class StorePage(QWidget):
     def apply_look(self) -> None:
         self.list.apply_look(self.win.settings)
         self.panel.apply_look()
+        self.packs.apply_look()
+
+    # -- games or packs ------------------------------------------------------------------------------------
+    @property
+    def on_packs(self) -> bool:
+        return self.views.currentWidget() is self.packs
+
+    def show_view(self, name: str) -> None:
+        self.switch.setCurrentItem(name)
+        self.views.setCurrentWidget(self.packs if name == PACKS else self.games_view)
+        self.export_btn.setVisible(name == GAMES)
+        self.help_btn.setVisible(name == GAMES)
+
+    def find_packs(self, appid: int) -> None:
+        """Which packs hold this game?"""
+        self.packs.use(bundles.Query(text=f"app:{appid}", owned="any", min_games=None, adult=True))
+        self.show_view(PACKS)
+
+    def shown_marks(self) -> list[cart.Mark]:
+        """What "mark everything shown" means right now. Games that are already owned stay out."""
+        if self.on_packs:
+            return [cart.of_pack(h.pack) for h in self.packs.list.model.rows()]
+        return [cart.of_app(h.appid, h.app) for h in self.list.model.rows() if not h.owned]
 
     def _panel_toggled(self, on: bool) -> None:
         self.panel.setVisible(on)
+        self.packs.panel.setVisible(on)
         self.win.set_option("qt_store_panel", bool(on))
 
     def _columns(self) -> None:
         wanted = self.win.settings.store_search_columns
-        self.list.show_columns(lambda i: self.keys[i] == "name" or self.keys[i] in wanted)
+        self.list.show_columns(lambda i: self.keys[i] in ("mark", "name") or self.keys[i] in wanted)
 
     # -- the catalog ---------------------------------------------------------------------------------------
     def showEvent(self, e) -> None:  # noqa: N802
@@ -256,6 +316,8 @@ class StorePage(QWidget):
         self.info.setText("\n".join(p for p in parts if p))
         self.info.setVisible(bool(self.info.text()))
         self.export_btn.setEnabled(bool(self.hits))
+        self.facts_btn.setVisible(on)
+        self.facts_btn.setEnabled(self.found is not None)
 
     # -- searching --------------------------------------------------------------------------------------------
     def _typed_line(self, text: str) -> None:
@@ -280,7 +342,8 @@ class StorePage(QWidget):
         gen, engine = self._gen, self.win.live.engine
         query = ss.Query.from_dict(self.panel.query.to_dict())
         self.win.set_option("store_search_query", query.to_dict())
-        owned = self._owned = self._own_games()
+        owned, settings = self._own_games(), replace(self.win.settings)
+        self._owned = owned
         self.state.setText(self.t("ss_searching"))
         self._mark_sorted()
 
@@ -288,10 +351,11 @@ class StorePage(QWidget):
             cat = engine.catalog
             if cat is None:
                 return None
-            result = ss.search(cat, query, owned, engine.tags, should_stop=lambda: gen != self._gen)
-            old = sum(1 for a in list(cat.apps.values())
+            facts = game_facts.load(cfg.CACHE_DIR, cfg.DATA_DIR, settings)
+            result = ss.search(cat, query, owned, engine.tags, should_stop=lambda: gen != self._gen, facts=facts)
+            old = sum(1 for a in list(cat.core.values())
                       if a.kind is not None and a.kind >= 0 and a.dv < catalog.DETAILS_VERSION)
-            return Found(result, old)
+            return Found(result, old, facts)
 
         self.win.live.study(work, self, lambda answer: self._answer(gen, answer, keep_place))
 
@@ -326,7 +390,54 @@ class StorePage(QWidget):
             parts.append(t("ss_status_missing", n=num(t, res.missing_details)))
         if res.warnings:
             parts.append(t("ss_status_unknown", words=" ".join(res.warnings)))
+        if res.open_facts:
+            parts.append(t("ss_facts_open", n=num(t, ss.open_count(res))))
+            if game_facts.BEAT in res.open_facts and not beat_times.has_key(self.win.settings):
+                parts.append(t("ss_facts_no_key"))
         self.state.setText(" · ".join(parts))
+
+    # -- playthrough times and ProtonDB ratings ------------------------------------------------------------------
+    def load_facts(self) -> None:
+        """Ask for the games of this search; a second click stops, what is there stays."""
+        t = self.t
+        if self._facts_stop is not None:
+            self._facts_stop[0] = True
+            return
+        if self.found is None:
+            return
+        settings = replace(self.win.settings)
+        beat, proton = ss.to_load(self.found.result, self.found.facts, settings.store_search_facts_limit,
+                                  beat_times.has_key(settings))
+        if not beat and not proton:
+            tell(self.win, t("ss_facts_nothing"))
+            return
+        stop = self._facts_stop = [False]
+        self.facts_btn.setText(mnemonic_safe(plain(t("xt_stop"))))
+        self.win.live.engine.stop_tools["store-facts"] = (lambda: stop.__setitem__(0, True),
+                                                          lambda: self._facts_stop is stop)       # v4.4.0
+
+        def moved(done: int, total: int) -> None:
+            with contextlib.suppress(RuntimeError):      # the window is gone
+                self.facts_moved.emit(done, total)
+
+        def done(answer: Any) -> None:
+            self._facts_stop = None
+            self._name_facts_btn()
+            errors = {"": str(answer)} if isinstance(answer, Exception) else answer[1]
+            if errors:
+                names = {game_facts.BEAT: "IGDB", game_facts.PROTON: "ProtonDB"}
+                tell(self.win, t("ss_facts_failed", error=", ".join(f"{names.get(k, k)} ({e})".strip()
+                                                                    for k, e in errors.items())), error=True)
+            elif not stop[0]:
+                tell(self.win, t("ss_facts_done", n=num(t, len({*beat, *proton}))))
+            self.run(keep_place=True)
+
+        in_background(self, lambda: game_facts.fetch(beat, proton, cfg.CACHE_DIR, cfg.DATA_DIR, settings,
+                                                     should_stop=lambda: stop[0], on_progress=moved), done)
+
+    def _name_facts_btn(self) -> None:
+        self.facts_btn.setText(mnemonic_safe(plain(self.t("ss_facts_btn"))))
+        self.facts_btn.setToolTip(self.t("ss_facts_tip", n=self.win.settings.store_search_facts_limit))
 
     def _show_query(self, query: ss.Query) -> None:
         self._filling = True
@@ -421,6 +532,8 @@ class StorePage(QWidget):
             self._columns()
         elif key == "store_search_limit":
             self._show_hits(keep_place=True)
+        elif key == "store_search_facts_limit":
+            self._name_facts_btn()
         elif key == "store_search_tag_language":
             engine = self.win.live.engine
             self.win.live.post(lambda: engine.refresh_tags(force=True))
@@ -458,8 +571,14 @@ class StorePage(QWidget):
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
 
+        marked = f"{cart.APP}:{hit.appid}" in self.cart.marks
+        add(FIF.SHOPPING_CART, "cart_unmark" if marked else "cart_mark",
+            lambda: self.cart.tick([cart.of_app(hit.appid, hit.app)]))
+        add(FIF.SEARCH, "bd_ctx_find", lambda: self.find_packs(hit.appid))
+        menu.addSeparator()
         add(FIF.GLOBE, "ss_ctx_store", lambda: self.open_store(hit.appid))
         add(FIF.LINK, "ss_ctx_steamdb", lambda: self.open_steamdb(hit.appid))
+        add(FIF.LINK, "ss_ctx_protondb", lambda: webbrowser.open(protondb.PAGE_URL.format(appid=hit.appid)))
         add(FIF.GAME, "ss_ctx_steam", lambda: QDesktopServices.openUrl(QUrl(f"steam://store/{hit.appid}")))
         if hit.owned and hit.app.achievements:
             add(FIF.CERTIFICATE, "ss_ctx_achievements", lambda: self.win.open_achievements(hit.appid, hit.app.name))

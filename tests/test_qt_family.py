@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 import test_family as base
-from steam_idle import config as cfg, family as fam, headless
+from steam_idle import cache_store, config as cfg, family as fam, headless
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
 from steam_idle.library import KIND_FAMILY, Game
@@ -104,6 +104,7 @@ class EngineTest(base.Clean):
         old = cfg.DATA_DIR
         cfg.set_data_dir(Path(tmp.name))
         self.addCleanup(cfg.set_data_dir, old)
+        self.addCleanup(cache_store.close_all)       # Windows does not delete an open database
         s = Settings(language="en", steam_id=ME, free_steam_login_secure=base.LOGIN)
         with mock.patch.object(cfg, "load_settings", return_value=s):
             engine = headless.Engine()
@@ -133,67 +134,6 @@ class EngineTest(base.Clean):
                 self.assertEqual(len(steam.asked), asked, "the saved answer is still good")
                 load(engine.reload_family)
                 self.assertEqual(len(steam.asked), 2 * asked)
-
-
-class ClassicTest(base.Clean):
-    def test_form(self):
-        try:
-            import tkinter as tk
-            from tkinter import ttk
-            root = tk.Tk()
-        except Exception as exc:  # noqa: BLE001 - no Tk or no screen
-            self.skipTest(str(exc))
-        # Free Tk here: Tcl ends the whole process (Tcl_AsyncDelete) when the garbage collector
-        # does it later inside a thread of another test.
-        self.addCleanup(gc.collect)
-        self.addCleanup(root.destroy)
-        from steam_idle.family_ui import FamilyMixin
-        from steam_idle.progress import ROW_FILTERED
-
-        class Window(FamilyMixin):
-            ROW_KEYS = {ROW_FILTERED: "row_filtered"}
-
-            def __init__(self) -> None:
-                self.t, self.settings, self.vars, self._settings_groups = Translator("en"), Settings(), {}, {}
-                self.games = [base.game(a) for a in (10, 20)]
-                self.playtime_scheduler = self.ach_scheduler = None
-                self.lines, self.fed, self.loads = [], 0, []
-                self._append = self.lines.append
-                self._build_family_group(ttk.Frame(root))
-
-            def _render(self) -> None:
-                pass
-
-            def _feed_active_schedulers(self, _games) -> None:
-                self.fed += 1
-
-            def _load_library(self, _then, **kw) -> None:
-                self.loads.append(kw)
-
-        w = Window()
-        fam.set_current(fam.MEMBER, base.share())
-        w._family_rules(w.games, True)
-        self.assertEqual(len(w._family_tree.get_children()), 4)
-        self.assertIn("4 members", w.vars["family_state"].get())
-        self.assertEqual(len(w.lines), 1)
-        w._family_apply()
-        self.assertEqual((w.fed, w.loads), (0, []), "nothing changed")
-        for key, value in (("family_idle", True), ("family_quiet_days", "nonsense"), ("family_max_parallel", "99"),
-                           ("family_skip_members", "Ben, Anna")):
-            w.vars[key].set(value)
-        w._family_apply()
-        s = w.settings
-        self.assertEqual((s.family_idle, s.family_quiet_days, s.family_max_parallel, s.family_skip_members),
-                         (True, 14, 32, ["Ben", "Anna"]))
-        self.assertEqual((w.fed, w.loads, fam.held(20)), (1, [], "member"))
-        w.vars["family_show_all"].set(False)
-        w._family_apply()
-        self.assertEqual(w.loads, [{"force": True, "silent": True}])
-        row = mock.Mock(appid=20, kind=KIND_FAMILY, state=ROW_FILTERED, detail="member")
-        self.assertEqual(w._row_state(row), w.t("fam_hold_member"))
-        self.assertTrue(w._kind_label(row).endswith("Anna"))
-        s.family_owner_column = False
-        self.assertEqual(w._kind_label(row), w.t("kind_family"))
 
 
 if __name__ == "__main__":

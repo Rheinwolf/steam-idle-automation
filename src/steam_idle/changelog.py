@@ -1,7 +1,8 @@
 """The change log inside the program (v4.1.4): every version, in the language of the program.
 
 The change logs lie translated in the repository (``docs/i18n/<language>/CHANGELOG*.md``). They are
-read from the tag of the version in question, kept in the cache folder and put together here: per
+read from the tag of the version in question, kept in the cache folder (loaded in the background as
+soon as a version is known, :func:`keep`) and put together here: per
 version first what both programs share, then what only this program got. Without a translation the
 English file is shown, without a connection the last loaded one plus the release texts.
 
@@ -12,13 +13,14 @@ from __future__ import annotations
 
 import re
 import threading
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from . import __version__, safe_store, updater
+from . import __version__, cache_store, updater
 from .debug_log import dlog_info, dlog_warn
 
 RAW_URL = f"https://raw.githubusercontent.com/{updater.REPO}/v{{version}}/{{path}}"
@@ -28,7 +30,7 @@ FILES = {SHARED: "CHANGELOG.md", "python": "CHANGELOG-Python.md", "flutter": "CH
          "mobile": "CHANGELOG-Mobile.md"}
 NAMES = {"python": "🐍 Python", "flutter": "🎯 Flutter", "mobile": "📱 Android + iPhone"}
 LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
-CACHE_FILE = "changelog_cache.json"
+CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v4.5.6; an old file is taken over once
 MAX_BYTES = 4 * 1024 * 1024
 
 _HEAD_RE = re.compile(r"^## \[(\d{1,9}\.\d{1,9}\.\d{1,9})\](.*)$")
@@ -105,6 +107,19 @@ def with_releases(entries: list[Entry], releases: Iterable[updater.ReleaseInfo],
     return sorted([*entries, *extra], key=lambda e: updater.parse_version(e.version), reverse=True)
 
 
+def newest(releases: Iterable[updater.ReleaseInfo], upto: str) -> str:
+    """How far the window reaches: up to the newest version there is, also one that is still being built."""
+    return max([upto, *(r.version for r in releases)], key=updater.parse_version)
+
+
+def mark(version: str, releases: Iterable[updater.ReleaseInfo], t: Callable, current: str = __version__) -> str:
+    """What stands behind a version: new, installed, and "(Preview)" as long as it is not finished (v4.6.3)."""
+    word = t("upd_log_is_new") if updater.is_newer(version, current) else t("upd_log_installed") if version == current else ""
+    if any(r.version == version and r.unfinished for r in releases):
+        word = f"{word} ({t('upd_log_preview')})".strip()
+    return f"  ·  {word}" if word else ""
+
+
 # -- load ------------------------------------------------------------------------------------
 def _fetch(url: str, opener: Callable[..., object]) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": f"SteamIdleAutomation-Python/{__version__}"})
@@ -116,10 +131,45 @@ def _fetch(url: str, opener: Callable[..., object]) -> str:
 
 
 def _read_cache(path: Path) -> tuple[str, dict[str, str]]:
-    data = safe_store.read_json(path, default={}, expect=dict) or {}
+    """(version, files). No version: "Refresh" in the cache table marked it old, the texts are still good."""
+    try:
+        data = cache_store.load(path, {})
+    except Exception as exc:  # noqa: BLE001 - a broken database must not hide the change log
+        dlog_warn("update", f"change log not read from the cache: {exc}")
+        data = {}
+    data = data if isinstance(data, dict) else {}
     files = data.get("files")
     files = {str(k): v for k, v in files.items() if isinstance(v, str)} if isinstance(files, dict) else {}
-    return str(data.get("version") or ""), files
+    return "" if data.get("fetched") == 0 else str(data.get("version") or ""), files
+
+
+def _language(settings: object, app_language: str) -> str:
+    return updater.options_from(settings)["update_log_language"] or app_language
+
+
+def keep(settings: object, version: str, app_language: str, cache_dir: Path,
+         opener: Callable[..., object] = urllib.request.urlopen) -> None:
+    """v4.5.6: put the whole change log into the cache now, not only when somebody opens it."""
+    load(version, _language(settings, app_language), cache_dir / CACHE_FILE, opener)
+
+
+def keep_in_background(settings: object, version: str, app_language: str, cache_dir: Path) -> None:
+    threading.Thread(target=keep, args=(settings, version, app_language, cache_dir),
+                     name="changelog-keep", daemon=True).start()
+
+
+def stored(settings: object, version: str, app_language: str, cache_dir: Path,
+           releases: Iterable[updater.ReleaseInfo] = ()) -> Optional[Log]:
+    """What the cache holds, at once and without the internet; None: nothing yet."""
+    files = {}
+    old = _read_cache(cache_dir / CACHE_FILE)[1]
+    language = _language(settings, app_language)
+    for kind in FILES:
+        for path in dict.fromkeys((file_path(kind, language), file_path(kind, "en"))):
+            if old.get(path):
+                files[kind] = old[path]
+                break
+    return _log(settings, app_language, version, Loaded(files), releases) if files else None
 
 
 def load(version: str, language: str, cache: Path,
@@ -139,6 +189,8 @@ def load(version: str, language: str, cache: Path,
                         files[path] = _fetch(RAW_URL.format(version=version, path=path), opener)
                     except urllib.error.HTTPError as exc:
                         dlog_info("update", f"change log {path} of v{version}: HTTP {exc.code}")
+                        if exc.code == 404:
+                            files[path] = ""            # there is none in this version: do not ask again
                     except (OSError, ValueError) as exc:
                         dlog_warn("update", f"change log not loaded: {exc}")
                         out.offline = True
@@ -149,8 +201,8 @@ def load(version: str, language: str, cache: Path,
                     break
         if not out.offline and files and (not current or files != old):
             try:
-                safe_store.atomic_write_json(cache, {"version": old_version if current else version, "files": files},
-                                             keep_backup=False)
+                cache_store.save(cache, {"version": old_version if current else version, "files": files,
+                                         "fetched": round(time.time())})
             except Exception as exc:  # noqa: BLE001 - only loaded again next time
                 dlog_warn("update", f"change log not kept: {exc}")
     return out
@@ -166,8 +218,13 @@ class Log:
 def read(settings: object, version: str, app_language: str, cache_dir: Path,
          releases: Iterable[updater.ReleaseInfo] = (), **kwargs) -> Log:
     """Everything the window shows, with the person's options."""
+    return _log(settings, app_language, version,
+                load(version, _language(settings, app_language), cache_dir / CACHE_FILE, **kwargs), releases)
+
+
+def _log(settings: object, app_language: str, version: str, got: Loaded,
+         releases: Iterable[updater.ReleaseInfo]) -> Log:
     opts = updater.options_from(settings)
-    got = load(version, opts["update_log_language"] or app_language, cache_dir / CACHE_FILE, **kwargs)
     entries = build(got.files, version, OWN, opts["update_log_others"], opts["update_log_tests"])
     full = with_releases(entries, releases, version)
     wants_english = (opts["update_log_language"] or app_language) not in LANGUAGES

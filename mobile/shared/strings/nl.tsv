@@ -11,8 +11,8 @@ pair_port	Poort
 pair_code	Koppelcode
 pair_connect	Verbinden
 pair_checking	Controleren…
-pair_tailscale	Onderweg? Installeer Tailscale op pc en telefoon en gebruik het 100.x-adres van de pc.
-err_offline	Pc niet bereikbaar. Staat hij aan en in hetzelfde netwerk (of in Tailscale)?
+pair_tailscale	Onderweg? Koppel eerst thuis en stel daarna "Afstandsbediening onderweg (zonder VPN)" in bij de instellingen van de pc. Of installeer Tailscale op beide apparaten en gebruik het 100.x-adres van de pc.
+err_offline	Pc niet bereikbaar. Staat hij aan en in hetzelfde netwerk? Onderweg is de postbus of Tailscale nodig.
 err_auth	Verkeerde koppelcode. Koppel de pc opnieuw.
 err_locked	Te veel verkeerde codes. Wacht een minuut en probeer het opnieuw.
 err_api	Deze pc gebruikt een nieuwere versie van de bediening. Werk deze app bij.
@@ -116,6 +116,12 @@ start_auto	Automatisch – direct de pc als er maar één wordt getoond
 start_overview	Altijd het pc-overzicht
 start_last	De laatst gebruikte pc
 start_pc	%1$s direct openen
+ov_show	Pc-overzicht tonen
+ov_hint	Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen.
+main_pc	Hoofd-pc
+via_home	Thuisnetwerk
+via_direct	Direct
+via_now	Verbonden via: %1$s
 shown_title	Pc's in het overzicht
 shown_hint	Verborgen pc's blijven gekoppeld en sturen nog meldingen.
 hidden_show	%1$d verborgen pc's tonen
@@ -172,3 +178,223 @@ ios_reset_design	Uiterlijk terugzetten naar aanbevolen
 ios_notify_kinds	Waarover melden
 ios_preview	Voorbeeld
 ios_done	Gereed
+push_title	Push naar de telefoon
+push_hint	Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
+push_enable	Berichten naar de telefoon sturen
+push_topic	Privékanaal (houd het geheim, net als een wachtwoord)
+push_copy	Kanaal kopiëren
+push_test	Test sturen
+push_step1	1. Haal de gratis app ntfy op.
+push_step2	2. Kopieer het kanaal, tik in ntfy op + en plak het.
+push_step3	3. Stuur een test.
+push_get	ntfy ophalen
+push_open	Kanaal openen in ntfy
+push_copied	Kanaal gekopieerd
+push_plain	Het kanaal is geheim en wordt alleen via de versleutelde verbinding getoond. Zet versleuteling aan op de pc of lees het daar af.
+push_twice	De eigen meldingen van deze app voor deze pc zijn uitgezet, zodat niets dubbel aankomt.
+ios_app_name	Idle Remote – voor Steam
+ios_not_valve	Geen officieel product van Valve. Steam is een merk van Valve Corporation.
+ios_what_title	Wat deze app doet
+ios_what_text	Dit is de afstandsbediening voor het gratis programma Steam Idle Automation op je eigen pc. Het programma laat Steam speeltijd tellen zonder dat iemand speelt, kan prestaties ontgrendelen en gratis games ophalen. Deze app toont wat het doet en start of stopt het.
+ios_terms_text	De regels van Steam staan dit soort automatisering niet toe. Steam kan je account beperken. Je gebruikt het op eigen risico.
+ios_demo_start	Demo proberen
+ios_demo_hint	Toont alle pagina's met een verzonnen pc en verzonnen games. Er gaat niets naar Steam of een echte pc, en één seconde telt als één minuut.
+ios_demo_banner	Demo · verzonnen gegevens
+ios_demo_pc	Demo-pc
+ios_demo_done	Klaar (alleen in de demo)
+ios_privacy	Privacybeleid
+ios_source	Broncode op GitHub
+login_title	Bij Steam aanmelden met de telefoon
+login_plain	Aanmelden met de telefoon werkt alleen via de versleutelde verbinding. Zet op de pc de versleuteling van de afstandsbediening aan.
+login_needed	‘%1$s’ is afgemeld bij Steam en Free Packages wacht.
+login_none	‘%1$s’ is niet bij Steam aangemeld.
+login_open	Bevestigen in de Steam-app
+login_again	Steam-app opnieuw openen
+login_renew	Steam-aanmelding vernieuwen
+login_starting	De pc vraagt het aan Steam …
+login_wait	Wachten op je bevestiging in de Steam-app …
+login_check	Steam toont het apparaat ‘%1$s’. Bevestig alleen als je hier net zelf hebt getikt.
+login_scanned	Geopend in de Steam-app. Bevestig het nu daar.
+login_finishing	Bevestigd. De pc meldt zich aan …
+login_done	Klaar, ‘%1$s’ is weer bij Steam aangemeld.
+login_offline	De pc kan Steam nu niet bereiken en blijft het proberen.
+login_noapp	De Steam-app ging niet open. Installeer hem, meld je daar aan en tik opnieuw.
+d_store	Winkelpagina
+d_old_pc	Je pc draait nog versie %1$s. Werk hem bij om hier alle details te zien.
+d_done_of	%1$d van %2$d klaar
+d_of_n	van %1$s
+d_games	games
+d_games_n	%1$d games
+d_hours	Totaal aantal uren
+d_tripwire	Struikeldraad
+d_events	Steam-evenementen
+d_wait_own	Wacht: je speelt zelf
+d_wait_device	Wacht: je account speelt op een ander apparaat
+d_wait_schedule	Wacht op het schema
+d_wait_steam	Wacht op Steam
+d_tw_ok	Steam telt goed (%1$d games gecontroleerd)
+d_tw_bad	Steam telt minder dan verwacht
+d_tw_no_key	Heeft een Steam Web API-sleutel op de pc nodig
+d_tw_error	Steam gaf geen antwoord bij de laatste controle
+d_tw_wait	De eerste controle loopt nog
+d_tw_off	Uitgeschakeld
+d_tw_idle	Controleert zodra er games draaien
+d_tw_hint	De pc vergelijkt zijn eigen klok met de speeltijd die Steam meldt. Lopen die uit elkaar, dan zie je het hier.
+d_ev_items	%1$d van %2$d items verzameld
+d_ev_none	Nu geen evenement
+d_ev_dates	Data
+d_rate	%1$d uur speeltijd per uur
+d_schedule	Schema
+d_sched_on	Toegestaan tot
+d_sched_off	Pauze tot
+d_stats	Statistieken
+d_perfect	Helemaal voltooid
+d_started	Begonnen
+d_ach_avg	Gemiddelde
+d_played_sub	%1$s gespeeld, %2$s nooit gestart
+d_buckets	Games per speeltijd
+d_buckets_unit	Gespeelde uren
+d_nonstop	Zonder pauze gespeeld
+d_days_n	%1$s dagen
+d_two_weeks	Laatste twee weken
+d_avg	Gemiddeld per game
+d_value	Waarde van de bibliotheek
+d_regular	Normale prijs
+d_now	Prijs vandaag
+d_lowest	Laagste prijs ooit
+d_shame	Nooit gespeeld
+d_per_hour	Prijs per uur
+d_at_goal	Games op je prijsdoel
+d_top	Meest gespeeld
+d_closest	Dicht bij het prijsdoel
+d_worst	Duurste uren
+d_more	Meer tonen
+d_less	Minder tonen
+d_per_day	ongeveer %1$s uur per dag
+d_goals	Volgende doelen
+d_checked	Laatste controle
+d_goal	Doel
+d_left	Nog
+d_price	Prijs
+d_paid	Jij betaalde
+d_zero_at	Prijsdoel bereikt bij
+d_length	Speelduur
+d_beat_main	Hoofdverhaal
+d_beat_extra	Verhaal en extra’s
+d_beat_full	Alles
+d_own	Je eigen waarde
+d_proton_native	Draait van zichzelf
+d_proton_platinum	Platina
+d_proton_gold	Goud
+d_proton_silver	Zilver
+d_proton_bronze	Brons
+d_proton_borked	Werkt niet
+d_reports	%1$d meldingen van spelers
+d_kind_free	Gratis game
+d_kind_app	Programma
+d_kind_family	Van je familie
+d_protected	%1$d zijn door Steam beschermd en kunnen niet worden ontgrendeld
+d_ach_all	Alle
+d_ach_got	Behaald
+d_ach_open	Open
+d_ach_hidden	Verborgen prestatie
+d_ach_none	Hier zijn geen prestaties
+d_tap_reveal	Tik om te onthullen
+lv_title	Toegangsscherm en Dynamic Island
+lv_on	Live-activiteit tonen zolang de pc bezig is
+lv_button	Stopknop
+lv_clock	Lopende klok van de volgende game
+lv_hint	Hij start als je de app opent en blijft tot acht uur staan. De klok loopt vanzelf; de andere cijfers volgen als iOS de app laat kijken, meestal een paar keer per uur.
+lv_sentence	%1$s staat op %2$d procent, %3$d van %4$d games zijn klaar.
+lv_left	Nog ongeveer %1$s.
+lv_nothing	Er draait nu niets.
+lv_old	Stand van %1$s
+ios_haptic_strength	Sterkte van de trilling
+w_title	Voortgang
+w_text	Hoe ver je pc is en welke games draaien.
+w_choice	Wat te tonen
+w_covers	Covers tonen
+w_open_once	Open de app één keer om de widget te vullen.
+w_no_group	Widgets op het beginscherm blijven op deze iPhone leeg: deze kopie van de app is zonder gedeelde map ondertekend. De live-activiteit, Siri en het bedieningspaneel werken wel.
+w_group_ok	Widgets zijn klaar: houd een vrije plek op je beginscherm ingedrukt en zoek deze app.
+in_part	Onderdeel
+in_on	Aan
+in_no_pc	Er is nog geen pc gekoppeld. Open de app en koppel er eerst een.
+in_stop_all	Alles stoppen
+in_stop_all_text	Stopt speeltijd, prestaties en gratis pakketten op de pc.
+in_switch_playtime	Speeltijd aan of uit
+in_switch_free	Gratis pakketten aan of uit
+in_start_text	Start speeltijd, prestaties of gratis pakketten op de pc.
+in_start_sum	%1$s starten
+in_stop_text	Stopt speeltijd, prestaties of gratis pakketten op de pc.
+in_stop_sum	%1$s stoppen
+in_status	Hoe ver is mijn pc?
+in_status_text	Vertelt hoeveel klaar is, wat er draait en hoelang het nog duurt.
+in_slots	Aantal games tegelijk instellen
+in_slots_text	Verandert hoeveel games tegelijk speeltijd verzamelen.
+in_number	Aantal
+in_game	Game
+in_open_game	Game openen
+in_open_game_text	Opent de pagina van een game in de app.
+in_start_playtime	Speeltijd starten
+in_stop_playtime	Speeltijd stoppen
+say_status	Hoe ver is %1$s
+say_status2	Status van %1$s
+say_start	Start de speeltijd met %1$s
+say_start2	Start %1$s
+say_stop	Stop de speeltijd met %1$s
+say_stop_all	Stop alles met %1$s
+say_stop_all2	Stop %1$s
+say_game	Open een game in %1$s
+lv_stop	Alles stoppen
+in_start	Start
+in_stop	Stop
+# v4.6.8
+ping_title	Ping naar de pc
+ping_go	Ping!
+ping_hint	Druk, wacht en zie hoeveel milliseconden je pc nodig heeft om te antwoorden.
+ping_wait	Onderweg …
+ping_none	Geen antwoord. De pc staat uit, slaapt of houdt zich dood.
+ping_avg	Gemiddelde van %1$s
+ping_history	Laatste metingen
+ping_best	Snelste
+ping_mean	Gemiddeld
+ping_slowest	Langzaamste
+ping_what	Wat wordt er gemeten?
+ping_what_text	De hele reis: de telefoon belt de pc, beide spreken de versleuteling af, het pc-programma antwoordt en het antwoord komt terug. Elke tik in deze app maakt diezelfde reis. De ping in een spel is kleiner, omdat de lijn daar al open is.
+ping_far_text	Nu loopt het via je postvak bij Cloudflare. De pc houdt daar een lijn mee open, dus de brief wordt meteen doorgegeven en blijft niet liggen. De tijd gaat op aan de omweg, en een VPN op de telefoon of pc voegt er nog een toe.
+ping_options	Opties
+ping_count	Metingen per druk
+ping_jokes	Grappige opmerkingen
+ping_j1	Sneller dan een knipoog. Zit je bovenop de pc?
+ping_j2	Heel vlot. De pc verveelde zich duidelijk.
+ping_j3	Goed. Ongeveer zo lang als een mens nodig heeft om te schrikken.
+ping_j4	Prima. Het signaal nam de toeristische route.
+ping_j5	Traag. Ergens staat een postduif op adem te komen.
+ping_j6	Au. De postduif is overleden, we sturen de erfgenamen.
+cl_title	Wat is er nieuw
+cl_installed	op deze telefoon
+cl_on_pc	op de pc
+cl_offline	GitHub is nu niet bereikbaar. Je ziet wat deze telefoon al heeft.
+cl_nothing	In deze versie veranderden alleen de pc-programma's.
+cl_others	Ook de pc-programma's tonen
+cl_tests	Ook de testregels tonen
+cl_search	Zoeken in de wijzigingen
+cl_new	nieuw
+cl_preview	voorvertoning
+cl_loading	Wijzigingen worden geladen…
+cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
+cl_empty	Niets gevonden.
+road_title	Afstandsbediening onderweg (zonder VPN)
+road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
+road_auto	Zelf kiezen (aanbevolen)
+road_home	Alleen rechtstreeks (thuisnetwerk of VPN)
+road_only	Alleen via de postbus
+road_none	Nog niet ingesteld op de pc: Instellingen → "Afstandsbediening onderweg".
+road_ready	Deze telefoon kent de weg en mag de deur uit.
+road_direct	Rechtstreeks verbonden.
+road_relay	Verbonden via je postbus.
+road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen internet.
+road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
+road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
+road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.

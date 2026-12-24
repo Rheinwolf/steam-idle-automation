@@ -1,4 +1,4 @@
-"""The moving part of the welcome screen (v4.4.4): a camera in a small painted room.
+"""The moving part of the welcome screen (v4.7.4): a camera in a small painted room.
 
 It starts inside the monitor, which boots, and backs out into the room. Every page of the introduction looks
 at another corner of it, and at the end it goes back into the monitor, where the chosen window opens.

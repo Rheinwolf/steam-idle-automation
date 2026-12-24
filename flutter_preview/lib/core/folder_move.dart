@@ -2,11 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'cache_dir.dart';
 import 'config_store.dart';
+import 'folder_merge.dart';
 import 'handoff.dart';
+import 'master_key.dart';
 import 'safe_store.dart';
 import 'store_pictures.dart' show PictureEngine;
 
@@ -39,7 +42,7 @@ const Map<String, String> _subfolder = {
 };
 const List<String> kMoveCompare = ['content', 'size'];
 const List<String> kMoveOriginals = ['delete', 'keep'];
-const String kAdopt = 'adopt', kReplace = 'replace';
+const String kAdopt = 'adopt', kReplace = 'replace', kMerge = 'merge';
 const String _app = 'Steam Idle Automation';
 const String _part = '.sia-part', _replaced = '_replaced';
 const int _chunk = 4 * 1024 * 1024, _spare = 200 * 1024 * 1024;
@@ -61,19 +64,19 @@ class MoveError implements Exception {
 // -- which files are ours ------------------------------------------------------------------------------
 const String _side = r'(?:\.(?:bak|corrupt)[\w.-]*)?';
 final RegExp _dataFile = RegExp(
-    '^(?:(?:config|done|achievements_done|claimed_free|free_watch|eta_stats|first_seen|event_helper|own_games|own_prices|'
-    'own_times|keys_redeemed|licence|market_log|wishlist_alerts|resume|remote_tls|window_python|window_qt|window_flutter|'
+    '^(?:(?:config|done|achievements_done|claimed_free|free_watch|free_live|eta_stats|first_seen|event_helper|own_games|own_prices|tripwire|'
+    'own_times|rank_hunter|keys_redeemed|licence|market_log|morning_report|rgb_restore|wishlist_alerts|phone_push|resume|remote_tls|window_python|window_qt|window_flutter|'
     'update_auto_python|update_auto_flutter|update_watch_python|update_watch_flutter|update_handoff_python|'
-    'update_handoff_flutter|update_leftovers_python|update_leftovers_flutter)\\.json$_side'
+    'update_handoff_flutter|update_leftovers_python|update_leftovers_flutter|version_back_python|version_back_flutter|play_history_\\d{4})\\.json$_side'
     r'|remote_tls_(?:cert|key)\.pem|(?:lib)?steam_api(?:64)?\.(?:dll|so|dylib))$',
     caseSensitive: false);
-const List<String> _dataDirs = ['accounts', 'collections_backup', 'stats_backups', 'steam_login_profile'];
+const List<String> _dataDirs = ['accounts', 'collections_backup', 'stats_backups', 'steam_login_profile', 'version_backups'];
 final RegExp _cacheFile = RegExp(
     '^(?:${[
       ...CacheDir.files,
-      'family.json',
       'workshop_details.json',
       'market_prices.json',
+      'trade_stock.json',
       'ludusavi_manifest.json',
     ].map(RegExp.escape).join('|')})(?:-wal|$_side)\$',
     caseSensitive: false);
@@ -136,7 +139,7 @@ Iterable<String> filesOf(String place, String folder) sync* {
 // -- where everything lies -----------------------------------------------------------------------------
 /// What the plan needs to know about the settings.
 class FolderSettings {
-  FolderSettings({required this.data, required Map<String, String> values, this.compare = 'content', this.originals = 'delete'})
+  FolderSettings({required this.data, required Map<String, String> values, this.compare = 'content', this.originals = 'delete', this.connect = kPreferOld})
       : values = {for (final e in values.entries) e.key: e.value.trim()};
 
   /// Straight from the values of config.json.
@@ -145,9 +148,13 @@ class FolderSettings {
         values: {for (final k in [...kFolderKey.values, 'spic_place']) k: '${raw[k] ?? ''}'},
         compare: kMoveCompare.contains(raw['move_compare']) ? '${raw['move_compare']}' : kMoveCompare.first,
         originals: kMoveOriginals.contains(raw['move_originals']) ? '${raw['move_originals']}' : kMoveOriginals.first,
+        connect: kConnectSettings.contains(raw['connect_settings']) ? '${raw['connect_settings']}' : kPreferOld,
       );
 
   final String data, compare, originals;
+
+  /// v4.5.8: whose settings count when an old folder is connected.
+  final String connect;
   final Map<String, String> values;
 
   String own(String place) => values[kFolderKey[place]] ?? '';
@@ -225,7 +232,7 @@ class MoveStep {
 
   final String place, src, dst;
 
-  /// [kAdopt], [kReplace]; '' = keep both sides.
+  /// [kAdopt], [kReplace], [kMerge]; '' = keep both sides.
   String conflict;
 
   List<String> files() => conflict == kAdopt ? const [] : filesOf(place, src).toList();
@@ -255,6 +262,7 @@ class MovePlan {
   }
 
   /// [kAdopt]: use what lies there. [kReplace]: ours counts, the other files are set aside.
+  /// [kMerge]: both, see `folder_merge.dart`.
   void answer(String conflict) {
     final there = taken();
     for (final s in steps) {
@@ -296,6 +304,23 @@ MovePlan makeMovePlan(Map<String, String> targets, FolderSettings s) {
     steps.add(MoveStep(place, src, goal));
     if (place == kPictures && (s.values['spic_place'] ?? '').isNotEmpty) changes['spic_place'] = goal;
   }
+  checkInside(steps);
+  if (steps.isEmpty && changes.isEmpty) throw MoveError('same', data);
+  if (steps.isEmpty || steps.first.place != kData) return MovePlan(steps, changes);
+  final (mode, custom) = storageModeOf(data);
+  return MovePlan(steps, changes, mode, custom);
+}
+
+/// What `location.json` says when [data] is the data folder.
+(String, String) storageModeOf(String data) {
+  for (final mode in const ['documents', 'appdata', 'local']) {
+    if (samePath(data, ConfigStore.resolveDirForMode(mode))) return (mode, '');
+  }
+  return ('custom', data);
+}
+
+/// Nobody can carry a box into itself.
+void checkInside(List<MoveStep> steps) {
   final trees = [
     for (final step in steps) ...[
       if (step.place == kData) for (final d in _dataDirs) _join(step.src, d),
@@ -308,12 +333,6 @@ MovePlan makeMovePlan(Map<String, String> targets, FolderSettings s) {
   for (final step in steps) {
     if (trees.any((t) => samePath(step.dst, t) || _below(step.dst, t))) throw MoveError('inside', step.dst);
   }
-  if (steps.isEmpty && changes.isEmpty) throw MoveError('same', data);
-  if (steps.isEmpty || steps.first.place != kData) return MovePlan(steps, changes);
-  for (final mode in const ['documents', 'appdata', 'local']) {
-    if (samePath(data, ConfigStore.resolveDirForMode(mode))) return MovePlan(steps, changes, mode);
-  }
-  return MovePlan(steps, changes, 'custom', data);
 }
 
 /// (files, bytes)
@@ -328,13 +347,20 @@ MovePlan makeMovePlan(Map<String, String> targets, FolderSettings s) {
   return (files, size);
 }
 
+/// What opening, naming and deleting one file weighs in the bar, next to its bytes.
+const int kPerFile = 64 * 1024;
+
 class MoveProgress {
-  const MoveProgress({this.files = 0, this.totalFiles = 0, this.size = 0, this.totalSize = 0, this.name = ''});
+  const MoveProgress({this.files = 0, this.totalFiles = 0, this.work = 0, this.totalWork = 0, this.name = '', this.deleting = false, this.merging = false});
 
-  final int files, totalFiles, size, totalSize;
+  final int files, totalFiles;
+
+  /// v4.5.6: what the bar shows: bytes copied, bytes compared and files.
+  final int work, totalWork;
   final String name;
+  final bool deleting, merging;
 
-  double get share => totalSize == 0 ? 0 : (size / totalSize).clamp(0.0, 1.0);
+  double get share => totalWork == 0 ? 0 : (work / totalWork).clamp(0.0, 1.0);
 }
 
 class MoveResult {
@@ -346,6 +372,8 @@ class MoveResult {
     this.both = const [],
     this.replaced = const [],
     this.adopted = const [],
+    this.merged = const [],
+    this.lost = const [],
     this.error,
   });
 
@@ -355,6 +383,9 @@ class MoveResult {
 
   /// Originals that could not be deleted / another file of that name lay there / folders with what lay there before.
   final List<String> left, both, replaced, adopted;
+
+  /// v4.5.8: places where both sides were put together / keys of secrets this PC cannot open.
+  final List<String> merged, lost;
   final MoveError? error;
 }
 
@@ -377,12 +408,19 @@ class Mover {
 
   final Map<FileRow, FileSig> done = {};
   final Set<FileRow> wrote = {}, both = {}, aside = {};
+
+  /// Merging: both sides have it / written by the merger / browser profiles only we have / stands for "nothing there".
+  Set<FileRow> merge = {};
+  final Set<FileRow> made = {}, logins = {}, blank = {};
+  String prefer = kPreferOld;
+  List<String> lost = [];
+  bool _merging = false;
   void Function(MoveProgress p)? report;
 
   /// A file that says "stop": the only thing an isolate that never waits can look at.
   String cancelFile = '';
 
-  int _files = 0, _total = 0, _size = 0, _totalSize = 0;
+  int _files = 0, _total = 0, _work = 0, _totalWork = 0, _goal = 0;
   String _name = '';
 
   static Future<Map<int, int>> spaceFor(List<MoveStep> steps) async => {
@@ -395,6 +433,7 @@ class Mover {
         'compare': compare,
         'originals': originals,
         'stamp': stamp,
+        'prefer': prefer,
         'done': [for (final e in done.entries) [e.key.$1, e.key.$2, e.value.$1, e.value.$2]],
         'wrote': [for (final f in wrote) [f.$1, f.$2]],
         'both': [for (final f in both) [f.$1, f.$2]],
@@ -409,7 +448,7 @@ class Mover {
       originals: '${j['originals']}',
       stamp: '${j['stamp']}'.replaceAll(RegExp(r'[^\d_-]'), ''),
       free: free,
-    );
+    )..prefer = j['prefer'] == kPreferNew ? kPreferNew : kPreferOld;
     for (final d in rows('done')) {
       m.done[(d[0]! as int, d[1]! as String)] = (d[2]! as int, d[3]! as int);
     }
@@ -427,7 +466,8 @@ class Mover {
 
   String _src(FileRow f) => _join(steps[f.$1].src, f.$2);
   String _dst(FileRow f) => _join(steps[f.$1].dst, f.$2);
-  String _away(FileRow f) => _join(_join(steps[f.$1].dst, '$_replaced $stamp'), f.$2);
+  String _asideName(int i) => '${steps[i].conflict == kMerge ? kBeforeMerge : _replaced} $stamp';
+  String _away(FileRow f) => _join(_join(steps[f.$1].dst, _asideName(f.$1)), f.$2);
 
   static FileSig? _signature(String path) {
     final st = FileStat.statSync(path);
@@ -437,8 +477,8 @@ class Mover {
   static bool _exists(String path) => FileSystemEntity.typeSync(path, followLinks: false) != FileSystemEntityType.notFound;
 
   void _watch([int more = 0]) {
-    _size += more;
-    report?.call(MoveProgress(files: _files, totalFiles: _total, size: _size, totalSize: _totalSize, name: _name));
+    _work = math.min(_work + more, _goal);
+    report?.call(MoveProgress(files: _files, totalFiles: _total, work: _work, totalWork: _totalWork, name: _name, merging: _merging));
     if (cancelFile.isNotEmpty && File(cancelFile).existsSync()) throw const MoveError('cancel');
   }
 
@@ -461,7 +501,7 @@ class Mover {
           for (var i = words << 2; i < n; i++) {
             if (ba[i] != bb[i]) return false;
           }
-          _watch();
+          _watch(n);
         }
       } finally {
         fb.closeSync();
@@ -500,7 +540,11 @@ class Mover {
   void _setAside(FileRow f) {
     final away = File(_away(f));
     away.parent.createSync(recursive: true);
-    File(_dst(f)).renameSync(away.path);
+    if (steps[f.$1].conflict == kMerge && away.existsSync()) {
+      File(_dst(f)).deleteSync(); // a second try after a crash: the first one counts
+    } else {
+      File(_dst(f)).renameSync(away.path);
+    }
     aside.add(f);
   }
 
@@ -510,15 +554,16 @@ class Mover {
     for (var i = 0; i < steps.length; i++) {
       final step = steps[i];
       if (step.conflict == kAdopt || !kAfterRestart.contains(step.place)) continue;
+      bool has(String name) => File(_join(step.dst, name)).existsSync();
       for (final rel in filesOf(step.place, step.dst).toList()) {
         final f = (i, rel);
-        if (!wrote.contains(f) && !done.containsKey(f) && (step.conflict == kReplace || rel.endsWith('.db-wal'))) {
+        if (!wrote.contains(f) && !done.containsKey(f) && (step.conflict == kReplace || rel.endsWith('.db-wal') && !has(rel.substring(0, rel.length - 4)))) {
           _setAside(f);
         }
       }
       if (step.place == kData) continue;
       for (final name in const ['steam_cache.db-shm', 'store_pictures.db-shm']) {
-        _drop(_join(step.dst, name));
+        if (!has(name.substring(0, name.length - 4))) _drop(_join(step.dst, name));
       }
     }
   }
@@ -594,21 +639,30 @@ class Mover {
     } on FileSystemException catch (e) {
       throw MoveError('write', e.path ?? steps.first.dst, e.message); // another program has it open
     }
-    final open = <FileRow>[], room = <int, int>{};
+    logins.addAll({for (final f in wrote) if (loginFolderOf(f.$2) case final l when l.isNotEmpty) (f.$1, l)});
+    merge = {
+      for (var i = 0; i < steps.length; i++)
+        if (steps[i].conflict == kMerge)
+          for (final rel in steps[i].files()) if (mergeClaims(this, (i, rel))) (i, rel),
+    };
+    final open = <(FileRow, int)>[], room = <int, int>{};
     for (var i = 0; i < steps.length; i++) {
       for (final rel in steps[i].files()) {
         final sig = _signature(_join(steps[i].src, rel));
         if (sig == null || done[(i, rel)] == sig) continue;
-        open.add((i, rel));
+        if (!merge.contains((i, rel))) open.add(((i, rel), sig.$1));
         room[i] = (room[i] ?? 0) + sig.$1;
       }
     }
     _files = 0;
-    _size = 0;
+    _work = 0;
+    _goal = 0;
     _total = open.length;
-    _totalSize = room.values.fold(0, (a, b) => a + b);
+    final passes = compare == 'size' ? 1 : 2; // every byte is written, then read again
+    _totalWork = open.fold(0, (a, o) => a + o.$2) * passes + _total * kPerFile;
     if (!last) _space(room);
-    for (final f in open) {
+    for (final (f, bytes) in open) {
+      _goal += bytes * passes + kPerFile;
       try {
         _copy(f, last);
       } on MoveError catch (e) {
@@ -621,12 +675,13 @@ class Mover {
         if (last || !Directory(steps[f.$1].dst).existsSync()) throw MoveError('read', _src(f), e.message);
       }
       _files++;
+      _work = _goal; // also when there was nothing to copy
       _watch();
     }
     if (!last) return;
     for (var i = 0; i < steps.length; i++) {
       for (final rel in steps[i].files()) {
-        final sig = both.contains((i, rel)) ? null : _signature(_join(steps[i].src, rel));
+        final sig = both.contains((i, rel)) || merge.contains((i, rel)) ? null : _signature(_join(steps[i].src, rel));
         if (sig == null || done[(i, rel)] == sig) continue;
         if (rounds <= 0) throw MoveError('busy', _join(steps[i].src, rel));
         return copy(rounds: rounds - 1); // written to while we were busy with the others
@@ -659,10 +714,55 @@ class Mover {
     });
   }
 
+  // -- for the merger (folder_merge.dart) --
+  String src(FileRow f) => _src(f);
+  String dst(FileRow f) => _dst(f);
+
+  /// Where the version from before the merge lies.
+  String away(FileRow f) => _away(f);
+  String get nameNow => _name;
+  void setAside(FileRow f) => _setAside(f);
+  void copyOne(FileRow f) => _copy(f, true);
+  bool same(FileRow f) => _equal(_src(f), _dst(f));
+  void tick() => _watch();
+
+  /// The bar starts again: now the files both sides have.
+  void startMerge(List<FileRow> todo) {
+    _merging = true;
+    _files = _work = _goal = 0;
+    _total = todo.length;
+    _totalWork = todo.fold(0, (a, f) => a + (_signature(_src(f))?.$1 ?? 0) + kPerFile);
+  }
+
+  void nextMerge(FileRow f, void Function() work) {
+    _name = f.$2;
+    _goal += (_signature(_src(f))?.$1 ?? 0) + kPerFile;
+    work();
+    _files++;
+    _work = _goal;
+    _watch();
+  }
+
+  /// Everything in our file is over there: it may go like any other original.
+  void finished(FileRow f) {
+    if (_signature(_src(f)) case final sig?) done[f] = sig;
+  }
+
   /// Takes back what we made at the new place; what lay there before comes back.
   void undo() {
     for (final f in wrote) {
       if (_exists(_src(f))) _drop(_dst(f)); // never delete the only copy
+    }
+    for (final f in made) {
+      // merged files: the version from before counts again
+      final away = File(_away(f)), empty = blank.contains(f);
+      if (empty) aside.remove(f);
+      try {
+        if (empty && away.existsSync()) away.deleteSync();
+        aside.contains(f) ? away.renameSync(_dst(f)) : File(_dst(f)).deleteSync();
+      } on FileSystemException {
+        // stays in the folder "_before_merge …"
+      }
     }
     for (final f in aside) {
       try {
@@ -672,10 +772,12 @@ class Mover {
       }
     }
     for (var i = 0; i < steps.length; i++) {
-      _prune([for (final f in [...wrote, ...aside]) if (f.$1 == i) _dst(f)], steps[i].dst);
-      _prune([for (final f in aside) if (f.$1 == i) _away(f)], steps[i].dst);
+      _prune([for (final f in [...wrote, ...made, ...aside]) if (f.$1 == i) _dst(f)], steps[i].dst);
+      _prune([for (final f in [...aside, ...blank]) if (f.$1 == i) _away(f)], steps[i].dst);
     }
     wrote.clear();
+    made.clear();
+    blank.clear();
     aside.clear();
     done.clear();
   }
@@ -684,10 +786,14 @@ class Mover {
   List<String> clean() {
     final left = <String>[];
     if (originals == 'keep') return left;
+    var gone = 0;
     done.forEach((f, sig) {
+      gone++;
+      report?.call(MoveProgress(
+          files: gone, totalFiles: done.length, work: gone, totalWork: done.length, name: f.$2, deleting: true));
       final src = _src(f);
       if (!_exists(src)) return;
-      if (_signature(src) != sig || !File(_dst(f)).existsSync()) {
+      if (_signature(src) != sig || !merge.contains(f) && !File(_dst(f)).existsSync()) {
         left.add(src); // changed since it was compared: keep it
         return;
       }
@@ -699,6 +805,7 @@ class Mover {
     });
     for (var i = 0; i < steps.length; i++) {
       _prune([for (final f in done.keys) if (f.$1 == i) _src(f)], steps[i].src);
+      if (steps[i].conflict != kAdopt && !samePath(steps[i].src, steps[i].dst)) _dropEmptyTrees(steps[i]);
     }
     for (var i = 0; i < steps.length; i++) {
       // litter of the old program, then the empty folder
@@ -723,13 +830,43 @@ class Mover {
         size: done.values.fold(0, (a, s) => a + s.$1),
         left: left,
         both: [for (final f in both) _src(f)],
-        replaced: {for (final f in aside) _join(steps[f.$1].dst, '$_replaced $stamp')}.toList(),
+        replaced: {for (final f in aside) _join(steps[f.$1].dst, _asideName(f.$1))}.toList(),
         adopted: [for (final s in steps) if (s.conflict == kAdopt) s.place],
+        merged: [for (final s in steps) if (s.conflict == kMerge) s.place],
+        lost: lost,
         error: error,
       );
 }
 
 /// Removes folders that became empty, up to (not including) [top].
+/// v4.5.6: a browser profile has folders that never held a file; they stayed behind as an empty skeleton.
+void _dropEmptyTrees(MoveStep step) {
+  final tops = [
+    if (step.place == kData) for (final d in _dataDirs) _join(step.src, d),
+    if (step.place == kSaves)
+      for (final e in _names(step.src))
+        if (e is Directory && _saveDir.hasMatch(_base(e.path))) e.path,
+  ];
+  for (final top in tops) {
+    if (FileSystemEntity.typeSync(top, followLinks: false) != FileSystemEntityType.directory) continue;
+    final folders = [top];
+    try {
+      for (final e in Directory(top).listSync(recursive: true, followLinks: false)) {
+        if (e is Directory) folders.add(e.path);
+      }
+    } on FileSystemException {
+      continue;
+    }
+    for (final folder in folders..sort((a, b) => b.length.compareTo(a.length))) {
+      try {
+        Directory(folder).deleteSync(); // only works when nothing is in it
+      } on FileSystemException {
+        // something is
+      }
+    }
+  }
+}
+
 void _prune(Iterable<String> files, String top) {
   final folders = <String>{};
   for (final file in files) {
@@ -766,7 +903,7 @@ class FolderMove {
       throw StateError('MovePlan.answer() first: settings or caches already lie there');
     }
     final free = await Mover.spaceFor(plan.steps);
-    final start = Mover(plan.steps, compare: s.compare, originals: s.originals).toJson();
+    final start = (Mover(plan.steps, compare: s.compare, originals: s.originals)..prefer = s.connect).toJson();
     final done = await _inIsolate(_copyBeside, [start, free, cancelFile], report);
     return Mover.fromJson((done as Map).cast<String, Object?>());
   }
@@ -881,6 +1018,7 @@ class FolderMove {
     final data = plan.newData ?? old;
     try {
       mover.copy();
+      if (mover.merge.isNotEmpty) mergeFolders(mover, plan.changes, data);
       _changeSettings(data, plan.changes); // in the copy when the data folder moves
       if (plan.mode.isNotEmpty) {
         final baton = File(Handoff.appFile(old));
@@ -893,7 +1031,7 @@ class FolderMove {
         SafeStore.atomicWriteTextSync(
             pointer.path, SafeStore.encode({'mode': plan.mode, 'custom_dir': plan.custom}));
       }
-    } on Exception catch (e) {
+    } on Object catch (e) {
       mover.undo();
       dropJournal();
       return mover.result(error: e is MoveError ? e : MoveError('write', data, '$e'));
@@ -905,7 +1043,7 @@ class FolderMove {
   /// [resume] beside the window that shows the progress.
   static Future<MoveResult?> resumeBeside(void Function(MoveProgress p) report) async {
     try {
-      final r = await _inIsolate(_resumeBeside, [ConfigStore.pointerFileOverride], report);
+      final r = await _inIsolate(_resumeBeside, [ConfigStore.pointerFileOverride, MasterKey.keyDir()], report);
       return r as MoveResult?;
     } on Object {
       return null; // a start must never fail because of this
@@ -914,6 +1052,7 @@ class FolderMove {
 
   static Object? _resumeBeside(List<Object?> a, void Function(MoveProgress) report) {
     ConfigStore.pointerFileOverride = a[0] as String?;
+    MasterKey.setKeyDir(a[1]! as String); // merging has to know which secrets open here
     return resume(report: report);
   }
 

@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Optional
 
-from . import __version__, config as cfg, folder_desk
+from . import __version__, config as cfg, folder_desk, playlists, version_back
 from .secret_box import SECRET_KEYS
 
 EXIT_OK, EXIT_FAILED, EXIT_USAGE, EXIT_NOT_RUNNING, EXIT_STEAM, EXIT_BUSY = 0, 1, 2, 3, 4, 5
@@ -288,6 +288,60 @@ def cmd_remote(args) -> int:
     return EXIT_OK
 
 
+# -- phone remote on the road ------------------------------------------------------------------------------
+def cmd_relay(args) -> int:
+    """The mailbox in the user's own Cloudflare account, for computers without a window."""
+    from . import relay_setup, remote_relay
+    from .i18n import Translator
+    t = Translator("en")
+    s = cfg.load_settings()
+    if args.what == "setup":
+        if sys.stdin.isatty():
+            out(f"1. Free account:      {relay_setup.SIGN_UP}\n2. Create the token:  {relay_setup.token_url()}")
+            token = getpass.getpass("3. Paste it here (it is used once and not stored): ")
+        else:
+            token = sys.stdin.readline()
+        try:
+            got = relay_setup.set_up(token, s.remote_relay_url, step=lambda n: out(t(f"rl_step_{n}")))
+        except relay_setup.SetupError as exc:
+            err(t("rl_setup_" + exc.code, error=exc.detail))
+            return EXIT_FAILED
+        code = _config_store(got | {"remote_relay": True})
+        if code == EXIT_OK:
+            out(t("rl_done"))
+        return code
+    if args.what in ("on", "off", "remove"):
+        code = _config_store(relay_setup.FORGET if args.what == "remove" else {"remote_relay": args.what == "on"})
+        if code != EXIT_OK:
+            return code
+        s = cfg.load_settings()
+    o = remote_relay.options_from(s)
+    if not remote_relay.is_set_up(o):
+        out(t("rl_state_setup") + " steam-idle relay setup")
+        return EXIT_OK
+    out(f"{t('rl_url')}: {o['remote_relay_url']}")
+    if not o["remote_relay"]:
+        out(t("rl_state_off") + " steam-idle relay on")
+        return EXIT_OK
+    if not (s.remote_enabled and s.remote_tls and s.remote_pair_secret):
+        out(t("rl_state_home"))
+        return EXIT_OK
+    if args.what != "test":
+        return EXIT_OK
+    begin = time.monotonic()
+    try:
+        status, _content = remote_relay.call_as_phone(
+            o["remote_relay_url"], remote_relay.phone_access(o["remote_relay_access"]), o["remote_relay_key"],
+            s.remote_pair_secret, "GET", remote_relay.API + "ping")
+        if status != 200:
+            raise remote_relay.RelayError("http", f"HTTP {status}")
+    except remote_relay.RelayError as exc:
+        err(t("rl_err_" + exc.code, error=exc.detail))
+        return EXIT_FAILED
+    out(t("rl_test_ok", ms=round((time.monotonic() - begin) * 1000)))
+    return EXIT_OK
+
+
 # -- settings ----------------------------------------------------------------------------------------------
 def _shown(key: str, value: Any) -> Any:
     if key in SECRET_KEYS:
@@ -324,20 +378,27 @@ def _convert(key: str, text: str) -> Any:
 
 
 def _config_set(key: str, value: Any, quiet: bool = False) -> int:
+    return _config_store({key: value}, quiet)
+
+
+def _config_store(values: dict[str, Any], quiet: bool = True) -> int:
     s = cfg.load_settings()
-    setattr(s, key, value)
+    for key, value in values.items():
+        setattr(s, key, value)
     bad = s.validate()
-    if key in bad:
-        err(f"{key}: this value is not allowed")
-        return EXIT_USAGE
+    for key in values:
+        if key in bad:
+            err(f"{key}: this value is not allowed")
+            return EXIT_USAGE
     try:
         cfg.save_settings(s)
     except (OSError, RuntimeError) as exc:
         err(f"config.json could not be written: {exc}")
         return EXIT_FAILED
-    now = getattr(cfg.load_settings(), key)
     if not quiet:
-        out(f"{key} = {json.dumps(_shown(key, now), ensure_ascii=False)}")
+        stored = cfg.load_settings()
+        for key in values:
+            out(f"{key} = {json.dumps(_shown(key, getattr(stored, key)), ensure_ascii=False)}")
     client = _client()
     if client is not None and client.kind == "server":
         client.call("reload")
@@ -437,7 +498,24 @@ def _serve_overrides(args) -> dict:
     found = {k: v for k, v in values.items() if v is not None}
     if args.exit_when_done:
         found["watch_for_new_games"] = False
+    if args.playlist is not None:
+        found["playlist_active"] = _playlist_id(args.playlist)
     return found
+
+
+def _playlist_id(wanted: str) -> str:
+    """``--playlist``: the name of a list, "paid" or "library"; an unknown name ends the command."""
+    key, lists = wanted.strip().casefold(), cfg.load_settings().playlists
+    for p in lists:
+        if key in (p["name"].casefold(), p["id"].casefold()):
+            return p["id"]
+    if key in ("paid", playlists.PAID):
+        return playlists.PAID
+    if key in ("", "library"):
+        return ""
+    names = ", ".join(p["name"] for p in lists) or "none"
+    err(f"No playlist is called {wanted!r}. Known: {names}; also: paid, library.")
+    raise SystemExit(EXIT_USAGE)
 
 
 def self_command() -> list[str]:
@@ -489,6 +567,7 @@ def cmd_serve(args) -> int:
         err("Steam Idle Automation is already running (window or server mode). Two at the same time would "
             "fight over the same games. Use: steam-idle status / start / stop")
         return EXIT_BUSY
+    version_back.come_back()
     folder_desk.finish_at_start()                # a move of folders that waited for this start
     s = cfg.load_settings()
     choice = args.mode or s.server_start
@@ -613,6 +692,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--hours", type=_positive, help="hours per game and run, 0 = no limit")
     p.add_argument("--target", type=_positive, help="idle each game up to this playtime in hours, 0 = no target")
     p.add_argument("--only", type=_appids, metavar="APPIDS", help="only these games, e.g. 440,570")
+    p.add_argument("--playlist", metavar="NAME",
+                   help='what Playtime takes: the name of a playlist, "paid" or "library"')
     p.add_argument("--duration", type=_positive, metavar="HOURS", help="end the server after so many hours")
     p.add_argument("--exit-when-done", action="store_true", help="end when nothing is left to do")
     p.add_argument("--wait-steam", type=_positive, metavar="MINUTES", help="wait so long for Steam, 0 = forever")
@@ -629,6 +710,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("switch", nargs="?", choices=("show", "on", "off"), default="show")
     p.add_argument("--address", help="address the phone should use")
     p.add_argument("--no-qr", action="store_true")
+
+    p = add("relay", cmd_relay, "phone remote on the road through your own Cloudflare account, without a VPN", json_flag=False)
+    p.add_argument("what", nargs="?", choices=("show", "setup", "test", "on", "off", "remove"), default="show")
 
     p = add("config", None, "read and change settings", json_flag=False)
     p.set_defaults(fn=cmd_config)

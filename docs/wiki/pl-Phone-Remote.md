@@ -54,13 +54,102 @@ Przegląd z postępem i pozostałym czasem; start/stop Czasu gry, Osiągnięć i
 
 Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC, gdy wyświetlany jest tylko jeden), zawsze przegląd, ostatnio otwarty PC lub stały PC. **Wyświetlane PC** – ukryj PC, których nie używasz; pozostają sparowane.
 
+## Aplikacja na telefon: od razu do głównego komputera (4.6.7)
+
+- **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
+- **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
+
+## Aplikacja na telefon: ping i lista zmian (4.6.8)
+
+- **Przycisk Ping:** W przeglądzie, pod kartami. Naciśnij, poczekaj, a pojawią się milisekundy całej drogi z telefonu do komputera i z powrotem oraz użyta droga. Dotknięcie karty pokazuje ostatnie pomiary, co jest mierzone i opcje.
+- **Lista zmian w aplikacji:** Dotknij wersji aplikacji w ustawieniach: wszystkie wersje, najnowsza na górze, w twoim języku, z wyszukiwaniem i oznaczeniem wersji na telefonie i na komputerze. Kopia zostaje na telefonie, więc można ją czytać także bez internetu.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.
 - **Ustawienia → Wygląd** wybiera styl (automatycznie, Liquid Glass, szkło matowe, pełne karty), szkło przezroczyste lub zwykłe, kolor akcentu, tło (zorza, gradient, okładka gry, jednolite), ciemny/jasny i wibrację. **Zaawansowane** rozwija zaokrąglenie, odstęp, łączenie, pasek kart i stanu (iOS 26), okładki, pierścień lub pasek, odświeżanie, rozmiar dziennika i *pytaj przed zatrzymaniem*. Zalecane wartości są oznaczone.
 - Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files).
 
+## Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem (4.4.8)
+
+- **Każda karta się otwiera:** Czas gry, osiągnięcia, Free Packages, biblioteka, łączne godziny, czujka i wydarzenia Steam mają teraz własne strony. Każda gra też, z ceną, czasem przejścia, ProtonDB i osiągnięciami. Tajne pozostają zakryte, dopóki ich nie dotkniesz. Aplikacja na Androida ma te same strony.
+- **Nowy wygląd dla iOS 27:** Okładki wypełniają się kolorem od dołu aż do celu, duże liczby od razu pokazują, co się dzieje, a karty i przyciski są z Liquid Glass. Starsze iPhone'y od iOS 17 dostają matowe szkło.
+- **Także poza aplikacją:** Aktywność na żywo na ekranie blokady i w Dynamic Island, widżety, przełączniki w centrum sterowania, Siri i Skróty oraz wibracje. Wszystko można wyłączyć lub dostosować w ustawieniach.
+- **Uczciwie mówiąc:** Po instalacji przez Sideloadly widżety prawdopodobnie pokażą tylko wskazówkę zamiast liczb, bo niepodpisanemu plikowi brakuje zgody Apple na wspólny folder. Dodatki działały dotąd tylko w symulatorze Apple, nie na prawdziwym iPhonie.
+
+## Aplikacja na iPhone'a: nazwa, demo i AltStore (4.4.9)
+
+- **Nowa nazwa na iPhonie:** aplikacja nazywa się teraz *Idle Remote*. Nie jest oficjalnym produktem Valve. Program na PC i aplikacja na Androida zachowują nazwy, a sparowane komputery zostają.
+- **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
+- **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
+
+## Push na telefon (4.3.1)
+
+Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.
+
+1. Zainstaluj na telefonie darmową aplikację ntfy (App Store lub Google Play).
+2. Dotknij + i wpisz poniższą nazwę kanału.
+3. Wyślij test.
+
+- **Jak to działa:** Apple nie pozwala na push w aplikacjach zainstalowanych przez Sideloadly, dlatego wiadomości odbiera darmowa aplikacja *ntfy* (iPhone i Android). Włącz, wpisz raz prywatny kanał w ntfy, wyślij test.
+- **Alarm, gdy komputer zamilknie:** jeśli komputer się zawiesi albo straci prąd lub internet, telefon odezwie się po 30 minutach (można zmienić). Alarm czeka na serwerze, a komputer odsuwa go, dopóki działa.
+- **Także z telefonu:** aplikacje mobilne mają nową sekcję, która włącza push, pokazuje i kopiuje kanał oraz wysyła test.
+- **Ty decydujesz:** domyślnie wyłączone, bo wiadomości przechodzą przez serwer ntfy. Można ustawić między innymi, co ma być zgłaszane, ciche godziny, zbieranie, ważność, dzienny limit i własny serwer, także w trybie serwera bez okna.
+- ntfy.sh ogranicza liczbę wiadomości na adres internetowy i dzień. Za VPN-em dzielisz ją z obcymi. Darmowe konto ntfy i jego token dają własny limit.
+
+## Poranny raport (4.3.9)
+
+Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, nowe darmowe gry, osiągnięcia i błędy. To, co idzie przez obcy serwer push, zawiera tylko liczby, chyba że zezwolisz tam na nazwy gier.
+
+- **Co rano na telefonie:** ile godzin przybyło od ostatniego raportu i w których grach, nowe darmowe gry, osiągnięcia, błędy i to, co właśnie działa. Raport przychodzi do aplikacji na telefonie, a także przez ntfy, jeśli wiadomości push są włączone.
+- **Nic nie liczy się podwójnie:** program zapamiętuje zdjęcie twojej biblioteki i porównuje je następnego ranka. Zatrzymania, pauzy i aktualizacje w międzyczasie niczego nie zmieniają.
+- **Niewiele opuszcza twój dom:** to, co idzie przez serwer ntfy, zawiera tylko liczby. Nazwy gier trafiają tam tylko wtedy, gdy sam to włączysz.
+- **Ty decydujesz:** godzina i dni, zawartość, liczba nazw, jak późno raport może jeszcze przyjść, gdy komputer był wyłączony, brak wiadomości, gdy nic się nie wydarzyło. Przycisk pokazuje raport w każdej chwili.
+
+## Logowanie do Steam przez telefon (4.4.6)
+
+Gdy Free Packages potrzebuje nowego logowania, jedno dotknięcie w aplikacji na telefonie otwiera oficjalną aplikację Steam i tam potwierdzasz. Żadne hasło nie przechodzi przez ten program. Wymaga szyfrowanego pilota.
+
+- **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
+- **Hasło zostaje w Steam:** Nigdy nie przechodzi przez ten program. Link trafia na telefon tylko szyfrowanym połączeniem, nigdy przez ntfy ani do dziennika. Potwierdzaj tylko wtedy, gdy przed chwilą sam dotknąłeś przycisku.
+- **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
+- **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.
+
+## Steam Deck (4.3.5)
+
+Wtyczka do [Decky Loader](https://decky.xyz/) pokazuje stan idle w trybie gry. Deck tylko patrzy i wydaje polecenia; idle nadal odbywa się na komputerze.
+
+1. **Zdobądź Decky:** zainstaluj Decky Loader w trybie pulpitu, jeśli jeszcze go nie masz.
+2. **Pobierz wtyczkę:** nadal w trybie pulpitu pobierz z wydania `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip`. Nie rozpakowuj.
+3. **Zainstaluj:** wróć do trybu gry, przycisk **…** → Decky (ikona wtyczki) → koło zębate. Włącz tryb programisty w ustawieniach ogólnych, potem *Developer → Install Plugin from ZIP File → Browse*.
+4. **Sparuj:** włącz na komputerze pilota w telefonie. We wtyczce wybierz *Szukaj w sieci domowej* albo wpisz adres, porównaj odcisk z tym na komputerze i wpisz 8-znakowy kod.
+
+- **Pokazuje:** czas gry, osiągnięcia i darmowe pakiety z postępem i pozostałym czasem, działające gry oraz powód wstrzymania. Kropka na ikonie mówi wszystko od razu: zielona = działa, żółta = czeka, szara = wyłączone, czerwona = komputer nieosiągalny.
+- **Powiadomienia:** cel osiągnięty, wszystko gotowe, dodane pakiety, zatrzymano; więcej w *Ustawieniach*, dalsze opcje w *Zaawansowane*.
+- **Bezpieczeństwo:** to samo szyfrowanie, sprawdzanie certyfikatu i kody jednorazowe co w aplikacji na telefon. Parowanie jest zapisane na Decku w pliku, który może czytać tylko użytkownik Decka; sam plik nie jest zaszyfrowany. *Nowy kod* lub nowe hasło na komputerze odcina zgubionego Decka.
+- **Aktualizacje:** Decky nie aktualizuje sam wtyczek z pliku ZIP. Zainstaluj nowy ZIP tak samo; parowanie zostaje.
+- **Szczerze:** dotąd testowano bez prawdziwego Steam Decka. Obsługa kontrolerem, klawiatura ekranowa i uśpienie to miejsca, gdzie niespodzianka jest najbardziej prawdopodobna.
+
 ## W drodze
+
+### Pilot w telefonie poza domem (bez VPN) (4.5.9)
+
+Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają się przy skrzynce na Twoim własnym, bezpłatnym koncie Cloudflare. Cloudflare przenosi tylko zapieczętowane listy: są zaszyfrowane, a klucz mają tylko ten komputer i Twoje sparowane telefony.
+
+1. Załóż bezpłatne konto w Cloudflare (lub użyj swojego).
+2. Otwórz stronę tokenu. Wszystko jest już wypełnione: „Continue to summary”, potem „Create Token” i skopiuj go.
+3. Wklej go tutaj i skonfiguruj. Program używa tokenu tylko raz i go nie zapisuje.
+4. Otwórz raz aplikację w telefonie w domu. Sama pozna drogę, bez nowego kodu QR.
+
+- **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
+- **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
+- **Sprawdzone na prawdziwym iPhonie:** droga przez Cloudflare działa w sieci komórkowej, nawet gdy komputer i telefon są każde w swoim VPN (Proton VPN). VPN może pozostać włączony na obu urządzeniach.
+- **Jedna karta zamiast dwóch:** Wi-Fi w domu i Cloudflare poza domem są teraz razem, z prostszymi objaśnieniami. Gdy skrzynka jest skonfigurowana, kroki konfiguracji znikają.
+- **Adres zostaje:** program pamięta adres w kodzie QR. Inny zaczyna działać dopiero po potwierdzeniu. Nie dotyczy to już sparowanych telefonów.
+- **Którędy działa teraz?** Karta pokazuje, czy telefon jest połączony przez Wi-Fi, Tailscale czy Cloudflare, albo kiedy był ostatnio. We wszystkich trzech oknach na PC.
+- Zwykle zostawiasz to bez zmian. Inny adres jest potrzebny tylko do Tailscale albo drugiej sieci, a program pyta przed zmianą. Cloudflare nie ma na liście, bo telefon sam znajduje tę drogę. (4.6.6)
+
+### Druga droga: Tailscale (VPN)
 
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.
 

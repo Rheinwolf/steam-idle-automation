@@ -17,6 +17,7 @@ from typing import Iterable, Optional
 
 STEAM_LIMIT = 32
 ASK_SECONDS = 30.0
+SWAP_MARGIN_SECONDS = 600.0  # a waiting game has to be this much closer to its target to take a place
 PICK_MOST_LEFT, PICK_LEAST_LEFT, PICK_NEWEST, PICK_LONGEST_RUN = "most_left", "least_left", "newest", "longest_run"
 PICKS = (PICK_MOST_LEFT, PICK_LEAST_LEFT, PICK_NEWEST, PICK_LONGEST_RUN)
 RESUME_FIRST, RESUME_QUEUE = "first", "queue"
@@ -133,6 +134,26 @@ def pick_to_pause(games: Iterable[Running], count: int, opts: dict,
     }[opts["slot_share_pick"]]
     rest.sort(key=order)
     return own + [g.appid for g in rest[:max(0, count - len(own))]]
+
+
+def pick_swap(games: Iterable[Running], waiting: Iterable[tuple[int, float]], opts: dict) -> Optional[tuple[int, int]]:
+    """v4.6.9: (AppID that makes room, AppID that starts instead), or None when the places are right.
+
+    While Playtime lends places, the game furthest from its target is the one that has to wait. After
+    a restart or a new game in the list that is not always so: then a nearly finished game waits while
+    one with many hours left runs. ``waiting`` = (AppID, seconds left); 0 seconds = endless.
+    """
+    if opts["slot_share_pick"] != PICK_MOST_LEFT:
+        return None
+    near = min(((left, appid) for appid, left in waiting if left > 0), default=None)
+    games = list(games)
+    far = pick_to_pause(games, 1, opts)
+    if near is None or not far:
+        return None
+    game = next(g for g in games if g.appid == far[0])
+    if not game.endless and game.left - near[0] <= SWAP_MARGIN_SECONDS:
+        return None
+    return game.appid, near[1]
 
 
 class Loan:

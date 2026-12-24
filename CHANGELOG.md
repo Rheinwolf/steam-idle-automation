@@ -9,6 +9,299 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.0] – 2026-12-24
+
+### Added – Goodbye releases
+- **A page of their own for the last versions:** The last classic window (v4.6.9) and the last Flutter program for the PC (v4.7.0) are each uploaded once more as a separate release, clearly marked as the last version. No program offers them as an update.
+
+## [4.6.9] – 2026-12-24
+
+### Fixed – The right game makes room for Achievements
+- **A nearly finished game no longer waits:** while Playtime lends places to Achievements, the game furthest from its target is now always the one that pauses. After a restart, for example for an update, a game with a few minutes left could wait while one with many hours left kept running. Now the two swap places, and the paused game goes on first as soon as a place is free. Games you started by hand keep their place.
+- **The default for everyone:** *Furthest from its target* is the default for the game that makes room, also for new installations. If you chose another game or another order in the settings, that stays as it is and nothing is swapped.
+
+## [4.6.8] – 2026-12-24
+
+### Added – Phone app: ping and change log
+- **Ping button:** On the overview, below the cards. Press it, wait, and the milliseconds for the whole trip from the phone to the PC and back appear, together with the way it took. A tap on the card shows the last measurements, what is measured and the options.
+- **Change log in the app:** Tap the app version in the settings: every version, newest first, in your language, with search and marks for the version on the phone and on the PC. A copy stays on the phone, so it can also be read without internet.
+
+## [4.6.7] – 2026-12-24
+
+### Added – Phone app: straight to the main PC
+- **The overview can be switched off:** Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab. You find it at the top of the app settings, under *Start screen*, and the main PC is chosen there too.
+- **The way is shown:** Under the name of the PC you now see how the phone is connected: home network, Tailscale or Cloudflare.
+
+## [4.6.6] – 2026-12-24
+
+### Added – The phone remote in one card
+- **One card instead of two:** Wi-Fi at home and Cloudflare on the road now stand together, with simpler explanations. Once the mailbox is set up, its setup steps disappear.
+- **The address stays:** the address in the QR code is remembered. Another one is only used after you confirm it. Phones that are already paired are not affected.
+- **Which way is it using?** The card shows whether your phone is connected over Wi-Fi, Tailscale or Cloudflare right now, or when it was last there. In all three PC windows.
+- **Tested on a real iPhone:** the way through Cloudflare works on mobile data, even with PC and phone each in their own VPN (Proton VPN). A VPN may stay on, on both devices.
+
+## [4.6.5] – 2026-12-24
+
+### Added – Cloudflare next to the phone addresses
+- **No more searching for Cloudflare:** the address list of the phone remote only offered the home network and Tailscale, and nothing said why. Now a note below it explains that this choice is only about the QR code. A second line shows whether the way through Cloudflare is set up and connected, and where to set it up. In all three PC windows.
+- **Tested with a real account:** Setting it up with a real Cloudflare account has worked, and no credit card was asked for. A phone on mobile data has not been tested yet.
+
+## [4.6.4] – 2026-12-24
+
+### Added – Table: what is possible on all of Steam
+- **Everything at a glance:** a small table in the Achievements tab has three rows: *Library*, *With every free package* and *Every game on Steam*. Each shows the games, their achievements, what you already have, and under *Steam counts* the part that shows up on your profile. Each row contains the one above it.
+- **No invented numbers:** the last row needs the cached Steam catalog; until then it says so instead of showing a zero. As long as games are unchecked, *≥* means "at least". Games that are no longer sold are left out, and a note says how many achievements that is.
+- **Adjustable:** the button *Table* folds it away, and columns, games no longer sold and demos can be switched in the settings. In a low window the list comes first, a click on the button shows the table anyway.
+
+## [4.6.3] – 2026-12-24
+
+### Added – Preview mark and the way back to any version
+- **Preview mark:** in the change log window, a version that is not finished yet carries *(Preview)* behind its number. The mark goes away by itself as soon as its files are there, even while the window is open.
+- **Back to any version:** click an older version, then for example *Downgrade to v3.7.0*. A warning says that newer cache and settings data may be incompatible with it. *Continue* can only be clicked after 10 seconds.
+- **Nothing gets lost:** your settings and lists are copied first, and automatic updates are switched off so that the program does not climb straight back up. When you return to this version or a newer one, settings the old one dropped are filled in again. All of this can be changed under *Advanced* in the update settings.
+- **Very old versions:** up to 3.6.7 there is no file the program can change to by itself. There the download page opens.
+
+## [4.6.2] – 2026-12-24
+
+### Added – Every Steam package in the cache
+- **Package catalog:** the cache options have a new block below the Steam catalog. *Cache the whole package catalog* asks Steam about every package number there is and keeps the answers in `steam_cache.db`: name, price, contents and discount of everything in the store, plus what Steam reveals about packages outside the store. About many of those Steam only says that they exist.
+- **At your pace:** you start, pause and refresh it separately from everything else. The first pass takes about five to six hours; after a pause or a restart it goes on at the same place. It is off until you switch it on, and you choose how much is loaded.
+- **Stays fresh by itself:** packages that Steam's list of changes names are asked for again within minutes. On top of that there are short passes by the rule in the cache table and a complete one every 30 days. Refreshing never deletes anything.
+- **Pack search included:** while the catalog is on, the pack search uses its list and no longer loads its own.
+
+## [4.6.1] – 2026-12-24
+
+### Fixed – Playtime and achievement numbers are right and stop lagging
+- **Achievements are counted once (Python windows):** when the library was refreshed during a run, everything unlocked so far was added a second time. In one real run 628 were unlocked and 1093 were shown. The windows now count from the start of the run, also after an update, a stop or a pause. The time left no longer shrinks by mistake either.
+- **Numbers that match:** a game that runs under Achievements now gains its hours in the playtime list too. A late answer from Steam no longer takes numbers back. After you lock or unlock achievements by hand, the list shows the right count at once. The line at the bottom belongs to the view you have open.
+- **Less lag in the classic window:** the background now steps aside while the window redraws once a second, and a list nobody sees is not drawn. Measured on a test machine with 3,955 games and a busy background: about 0.05 instead of 0.4 to 1.2 seconds per redraw.
+
+## [4.6.0] – 2026-12-24
+
+### Fixed – It stays at 32 games when you start one yourself
+- **Room by itself:** if you start a game while all 32 places are taken, the idle game furthest from its target now steps aside by itself, usually within a few seconds. Your game and the idle games together make 32 again, and the list shows it. When you close your game, the idle game carries on with its hours. If “Pause while I play a game myself” is on, all idle games pause as before.
+- **Your settings move along:** until now the program only told you, unless you had changed that. On the first start every installation is switched to making room, once. If you prefer only the message, choose *Only tell me* in the settings; that choice then stays.
+- **No 33 after an update:** after a restart for an update, Playtime gave the place of an achievement game that was still running to another game, so 33 ran for a while. Games that carry on through an update now keep their places.
+- **New versions are listed sooner:** a version is on the release page soon after it is merged, with a note that its programs are still being built. The programs offer it only once their files are there, as before.
+
+## [4.5.9] – 2026-12-24
+
+### Added – Phone remote on the road, without a VPN
+- **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
+- **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
+- **Good to know:** it is off until you set it up, and everybody uses their own account. Tailscale still works, now with steps and a check that says what is missing. So far the mailbox has been tested with Cloudflare's software on a computer, not yet with a real account and a phone on mobile data.
+
+## [4.5.8] – 2026-12-23
+
+### Added – Connect your old data folder, like a Steam library
+- **New Windows, everything still there:** press *Connect an existing folder* in Settings, group Folders, and choose the folder you used before, for example on an external drive. The program recognises settings, lists, caches and store pictures, shows what it found and uses the folder from then on. Also when you move to a folder that already holds data. In all windows, the classic one included.
+- **Merged, not overwritten:** what the fresh program has collected so far is put together with the old data. Lists are united, playtime is never counted twice, for prices and other cached answers the newer one counts, for pictures the larger one. The old version of every changed list is kept in the folder `_before_merge …`, and if something fails everything is as before. Under *Advanced* you choose whose settings count.
+- **Good to know:** keys and sign-ins are encrypted with the key of the old Windows. The program tells you which ones to enter again; a transfer pack (`.siapack`) from back then brings them back. If the folder belongs to another Steam account, its lists are stored for that account and never mixed with yours.
+
+## [4.5.7] – 2026-12-23
+
+### Improved – One cache for everything
+- **One place for all pictures:** every window now takes its game pictures from the same file, `store_pictures.db`, and no picture is loaded twice. The old folder `cover_cache` is taken over: each picture is copied and compared, and only then is the old file deleted. Nothing is downloaded again.
+- **There at once:** game list, Steam Family, wishlist, inventory, market prices, stock of the trading bot and mod versions are kept in `steam_cache.db`. After a start you see the last state with its age until Steam has answered. Games are started only with the fresh list, and before a sale Steam is asked again.
+- **One table for all caches:** each one shows entries, size and age, and can be refreshed or deleted there. *Refresh* never deletes anything. Sign-ins, cookies and keys are never kept in the cache.
+- **Your choice for pictures in advance:** only your own games, or the whole store with your own games first. The whole store is about 12 GB and starts only when you switch it on.
+
+## [4.5.6] – 2026-12-23
+
+### Fixed – Progress while folders move, and pop-ups in the right place
+- **The bar runs along:** while folders move, bar and percentage now follow copying, comparing and deleting the old files. Before, they stood at 0 % during the last part although everything was fine. Empty folders left at the old place go too.
+- **Pop-ups where you are looking:** every window that opens appears centred where the program is, or was before a restart, no longer on the main monitor. If that monitor is gone, the main monitor is used. Windows itself places its small message boxes; they come to the same monitor.
+- **Change log always there:** the program loads the whole change log in the background and keeps it in the cache database `steam_cache.db`. It opens at once, also without internet.
+
+## [4.5.5] – 2026-12-23
+
+### Added – Your place on Steam Ladder
+- **Place in the country and the world (optional):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. In all windows, the classic one included. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
+
+## [4.5.4] – 2026-12-23
+
+### Added – Find cheap game packs and fill the Steam cart
+- **Packs next to Games in the store search:** every bundle and package on Steam (about 49,500) with its number of games, how many of them are new for you, and the price per new game. Ready-made searches such as *Cheapest per game* or *Everything up to 1 €*, filters and sorting included. The first load takes about ten minutes, after that the list is there at once.
+- **Mark and collect:** tick games and packs in both lists, for example all the 49-cent ones, and *Put into the cart* puts them into your Steam cart together. Before that you see the list with today's prices. What you own, what is already in the cart or in a marked pack is left out.
+- **The program never pays:** it only fills the cart. You complete the purchase yourself on Steam's page.
+- **Honest note:** loading packs and prices was tested with the real Steam. Filling the cart of a signed-in account has so far only been tested with a simulated Steam.
+
+## [4.5.1] – 2026-12-23
+
+### Added – Playlists and paid games only
+- **Playlists:** put up to 32 favourite games into a named list, press one button, and they run until you stop them. As many lists as you like; a right-click on a game adds it to one.
+- **Paid games only:** Playtime then takes only games that have a price, on Steam or entered by you. Free games, titles without a price and games borrowed from the family stay out.
+- **Your choice:** instead of running until you stop them, a list can also go up to a number of hours per game. Order, games at the same time and the exclude list can be set for each list. You can switch while games are running.
+
+## [4.5.0] – 2026-12-23
+
+### Improved – The new window runs smoothly
+- Smooth new window of the Python program: designs, pages and lists react at once, running games are green.
+
+## [4.4.9] – 2026-12-23
+
+### Improved – iPhone app: name, demo and AltStore
+- **New name on the iPhone:** the app is now called *Idle Remote*. It is not an official product of Valve. PC program and Android app keep their names, and your paired PCs stay.
+- **Try it without a PC:** *Try the demo* on the start screen or under *About* opens every page with an invented PC and invented games. A banner says so, nothing goes to Steam, and one second counts as one minute.
+- **TestFlight and AltStore PAL are prepared, but not open yet.** They need a paid Apple account and Apple's check of each version. Until then install with Sideloadly as before. AltStore PAL is available in the EU, Japan and Brazil only.
+
+## [4.4.8] – 2026-12-23
+
+### Improved – iPhone app with every detail and a new design
+- **Every card opens:** playtime, achievements, Free Packages, library, total hours, tripwire and Steam events each have a page of their own now. So does every game, with price, playthrough time, ProtonDB and its achievements. Secret ones stay covered until you tap them. The Android app has the same pages.
+- **New look for iOS 27:** covers fill with colour from the bottom until the goal is reached, big figures say at a glance what is going on, and cards and buttons are Liquid Glass. Older iPhones from iOS 17 get frosted glass.
+- **Outside the app too:** Live Activity on the Lock Screen and in the Dynamic Island, widgets, switches in Control Center, Siri and Shortcuts, and vibration. Everything can be switched off or adjusted in the settings.
+- **Honest note:** installed with Sideloadly, the widgets will probably show only a hint instead of numbers, because the unsigned file lacks Apple's permission for a shared folder. So far the extras have only run in Apple's simulator, not on a real iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Improved – Window first, everything else after
+- Quicker start of the Python program: window, overview and running games first, the rest one by one.
+
+## [4.4.6] – 2026-12-23
+
+### Added – Steam sign-in with the phone
+- **One tap instead of a walk to the PC:** when Steam's sign-in has run out, the phone app shows which PC is asking. One tap opens the official Steam app, you approve there, and Free Packages goes on where it stopped.
+- **Your password stays with Steam:** it never passes through this program. The link travels only over the encrypted connection to your phone, never through ntfy and never into the log. Only approve when you have just tapped yourself.
+- **Renews itself:** the PC keeps the approved sign-in encrypted with AES-256 and renews it without a browser. You can switch that off, and also set the message to the phone, the waiting time and the name Steam shows.
+- **Honest note:** asking Steam for the link was tested for real. Everything after the approval has so far only been tested with a simulated Steam.
+
+## [4.4.5] – 2026-12-23
+
+### Improved – Less memory
+- **Big caches lie in RAM only once:** both programs kept a second copy of the whole Steam catalog and of all prices as text. It is gone; when saving, only what changed is written.
+
+## [4.4.4] – 2026-12-23
+
+### Added – The rank hunter in the classic window
+- **On the statistics page of the classic window:** Total playtime, pace, live countdown to the second, rank title and all goals are now there too, with their own group in the settings. In a small window the page scrolls instead of squeezing everything.
+
+### Fixed
+- **One total playtime:** The “Total playtime” tile counts the same games and hours as the rank hunter, so both always show the same number.
+- **One language in the status line:** Why Steam takes no more free packages was always written in English. Now the whole line is in your language, in all 17.
+
+## [4.4.3] – 2026-12-23
+
+### Fixed – The Steam sign-in no longer stops the program
+- **Renewed in time:** up to three hours before the Steam sign-in runs out, the program fetches a fresh one in the background, without interrupting Free Packages. For this, tick *Remember me* once when you sign in. The small browser window is now closed properly, so the sign-in is really kept.
+- **Only Free Packages waits:** if you do have to sign in again, playtime and achievements keep running. After the sign-in Free Packages goes on with the same package. No message holds the whole program up any more.
+
+## [4.4.2] – 2026-12-23
+
+### Added – You start a 33rd game yourself
+- **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.
+- **Make room (optional):** if you like, the idle game furthest from its target steps aside. It keeps its hours and goes on as soon as you close your game. Which game goes, from how many games on, how soon and how often you are told: all adjustable.
+
+## [4.4.1] – 2026-12-23
+
+### Added – A record of every run
+- **Both programs write it down:** which game ran when, and when a free package was claimed, is now kept for good in one small file per year in the data folder (`play_history_2026.json`). It stays on your computer.
+
+## [4.4.0] – 2026-12-23
+
+### Added – One button stops everything
+- **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
+- **Stop everything and quit:** ends everything cleanly, saves and then closes the program for good, with everything in the background. Unlike the X, it never just moves next to the clock.
+- **Your choice:** what gets stopped, whether it asks first, how long automatic starts rest and how much time games get to close. Both buttons are also in the menu of the icon next to the clock.
+
+## [4.3.9] – 2026-12-23
+
+### Added – Good-morning report
+- **Every morning on your phone:** how many hours came in since the last report and for which games, new free games, achievements, errors and what is running right now. The report arrives in the phone app, and also through ntfy if push messages are switched on.
+- **Nothing is counted twice:** the program remembers a picture of your library and compares it the next morning. Stops, pauses and updates in between change nothing.
+- **Little leaves your home:** what passes through the ntfy server contains only numbers. Names of games go there only if you switch that on yourself.
+- **You decide:** time and days, what is in it, how many names, how late it may still come when the PC was off, no message when nothing has happened. A button shows the report at any time.
+
+## [4.3.8] – 2026-12-23
+
+### Added – Rank hunter
+- **Total playtime with a live countdown:** the statistics page adds up the hours of your whole library, offline, and counts down to the second until the next goal: 10,000, 20,000, 50,000 … or one every 2,000 hours, as you like. The countdown only moves while games are running.
+- **Your real pace:** the program measures how many hours a day really come together instead of assuming 32 games around the clock. If your playtime target is reached before the next goal, it says so. A rank title comes with it, from “Newcomer” to “Lord of the clocks”.
+
+## [4.3.7] – 2026-12-23
+
+### Added – The app watches its own playtime
+- **Notices by itself:** every 10 minutes the app asks Steam for its own hours. It speaks up when nothing is added for two hours although games run, when single games are left out, or when the app and Steam are more than 3 hours apart. The message goes to the log, the PC and the phone, and an all-clear follows.
+- **Hardly any false alarms:** Steam often reports late. So only real running time counts, an alarm needs several checks in a row, a pause, a sleeping PC or missing answers from Steam start the waiting again, and the app learns how late Steam usually is.
+- **Your choice:** all limits are in the settings under “Tripwire”. If you like, the app starts a silent game again once. The Steam Web API key is needed; borrowed family games cannot be checked.
+
+## [4.3.6] – 2026-12-23
+
+### Added – Inventory as a page of its own
+- **Everything in one list:** the new *Inventory* page in the main window shows all your Steam inventories together: cards, backgrounds, emoticons, booster packs and the items of your games. Each with its value after Steam's fees, as a list or summed up by game, with filters for game, kind, state and price.
+- **Clear it all out:** *Sell everything shown* offers whatever your filter leaves. Before that you see every item, the number of pieces and what you get after the fees; without your yes nothing is sold. Depending on the account Steam then wants each listing confirmed in its phone app. The program tells you so, but cannot do it for you.
+- **Favourites stay safe:** *Protect / unprotect* keeps an item from being sold, turned into gems or opened. *Never sell items of this game* leaves out a whole game. Items above a price you set (default 2) are only offered one at a time.
+- **Rules of its own:** lowest price, copies that stay, kinds, daily limits, pauses, columns and double-click are set right on the page. The market window keeps its own, more careful rules. The list can be saved as a CSV file.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+
+## [4.3.5] – 2026-12-23
+
+### Added – Idle status on the Steam Deck
+- **Right in Game Mode:** a plugin for Decky Loader shows in the Quick Access menu (the … button) what your PC is doing: playtime, achievements, Free Packages, time left and the games running now. It can start and stop them and tells you when something is finished.
+- **Encrypted like the phone app:** the same check of the PC's certificate and the same one-time codes. You compare the fingerprint once and type the 8-character code.
+- **Your way:** what is shown, which messages come, how often it looks and the language can be set, with recommended values.
+- **Not tried on a real Steam Deck yet:** it was tested against the real PC program part and an imitated Steam screen. Please report what looks wrong on your Deck.
+
+## [4.3.4] – 2026-12-23
+
+### Added – Missing cards at the trade bot
+- **Missing cards at the trade bot:** the badge list shows which missing cards the bot of SteamCardExchange has in stock. Open a set and every missing card shows its stock and price in credits. It is only shown and linked, the app never sends a trade offer.
+- **Easy on the site:** one request covers all games and is kept for 6 hours. It only runs when you ask for it, without login or account data. Filter, limits and automatic lookup are adjustable (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Added – Playthrough time, Steam Deck and ProtonDB as filters
+- **In the store search:** two new columns, *Playthrough time* and *ProtonDB* (how well a game runs on Linux and the Steam Deck). Both can be sorted, filtered in the form and typed into the search line, for example `deck:verified beat<=10` or `proton:gold`. The button *Load playthrough times and ProtonDB* asks for the games of the current search.
+- **In the collection rules:** playthrough time, share of it you have played, days since you last played and ProtonDB are new conditions, so “Steam Deck verified and under 10 hours” is one rule. New templates include *Mastered* (100 % achievements and longer played than a playthrough takes) and *Abandoned* (started, not finished and untouched for months).
+- **Careful with other sites:** ProtonDB is asked for one game at a time and only for games that pass every other condition. Answers are kept. While a rating is missing, writing collections stays locked, so no game drops out by mistake. Playthrough times come from IGDB with your own free key or from times you typed in.
+
+## [4.3.2] – 2026-12-23
+
+### Added – More for cards and market
+- **Highest buy order:** the inventory shows what someone would pay for an item right now. *Sell to buy orders* sells at once at that price, but only from a share of the cheapest offer that you set (default 70 %).
+- **New prices for your own listings:** the program works out new prices by your price rule and shows old and new side by side. Only what you confirm is changed. You set how far a price may fall, from which age and from which difference it is touched.
+- **Booster packs:** a new tab shows for which games you can make packs, how many gems they cost and whether that pays off. Make and open packs right there, after a preview and your yes. Because neither can be undone, both are off until you allow them.
+- **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
+
+### Fixed – Inventory, cards and market recognise your login again
+- **“Not signed in” although you are:** Steam issues a login of its own for its community pages. The program now fetches it by itself through its login window; before, it sent the store's login, which Steam refuses there. Card farming and the count of free sale items in the event helper had the same cause. If the program has no saved login window yet, sign in once more.
+
+## [4.3.1] – 2026-12-23
+
+### New – Push messages to the phone
+- **Arrives even when the phone app is closed:** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running.
+- **How it works:** Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
+- **Alarm when the PC falls silent:** if the PC freezes or loses power or internet, the phone rings after 30 minutes (adjustable). The alarm lies ready on the server, and the PC keeps pushing it back for as long as it lives.
+- **From the phone too:** the phone apps have a new section that switches push on, shows and copies the channel and sends a test.
+- **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
+
+## [4.3.0] – 2026-12-23
+
+### Fixed – Icon next to the clock
+- **Icon next to the clock:** it is now there as long as the program runs. Until now it only showed up while the window was hidden or when the X or the minimize button was set to hide it there. You can switch this off in the settings (`tray_always`).
+- **Finds its way back:** if the taskbar is not ready after signing in, or restarts, the program puts the icon back by itself. If Windows hides it behind the ^ arrow, a new button opens the right Windows page, because only you can change that.
+
+## [4.2.9] – 2026-12-23
+
+### Fixed – The window comes back the way it was
+- **After an update while minimized:** if the window was minimized when an update installed itself, it came back small instead of maximized. The program now remembers how the window looked before it was minimized.
+
+## [4.2.8] – 2026-12-23
+
+### Added – Updates are announced (push)
+- **Told instead of asking:** new choice under *Settings → Updates → While it is running*: “As soon as a version comes out (push)”. The program keeps a line open to the free service ntfy.sh and is told once a version is ready. It still looks at GitHub itself, loads and checks everything there, and looks once a day in case a message got lost. It is off until you choose it, because ntfy.sh sees your IP address.
+- **Every 5 minutes means every 5 minutes:** the fixed time with day, hour and minute is gone. If you had chosen it, the interval next to it now applies.
+- **Only what counts:** the classic window hides update options that have no effect with your choice.
+
+## [4.2.7] – 2026-12-23
+
+### New – New free packages live from Steam
+- **Minutes instead of the next search:** Steam keeps a public list of everything that changes in its store. The program now reads it every five minutes, and a new free package goes to the front of the queue in Free Packages, before the thousands that are already waiting. Until now it only turned up when the whole list was searched again.
+- **No login:** the list is read anonymously, without your account, name or password. Only claiming needs your Steam login, as before.
+- **Free, but not out yet:** such packages are remembered and added once they are released. What was missed while the program was closed is made up for at the next start.
+- **The Steam catalog stays fresh too:** the same list names every game, DLC and demo that has just changed. With the Steam catalog switched on, the program looks them up in the Store and writes the answers straight into the cache: price, discount, release date, reviews, new titles. The regular catalog update stays on for what Steam's list no longer covers.
+- **You decide:** nine options in the new box *Live from Steam* in Free Packages: how often, what goes to the front, what is reported, whether finds are claimed at once even while Free Packages is not running (off by default), and how long everything is remembered.
+
 ## [4.2.6] – 2026-12-22
 
 ### Added – One place for all folders

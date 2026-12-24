@@ -10,6 +10,7 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 2. Zaloguj się normalnie (ze Steam Guard). Okno zamknie się samo.
 3. Pliki cookie są zapisywane w `config.json`, zaszyfrowane AES-256-GCM w każdym systemie (od 3.7.9; wcześniej Windows trzymał je w Menedżerze poświadczeń), nigdy jawnym tekstem. *Zapamiętaj mnie* odnawia je co 24 godziny w tle.
 4. **Od 3.7.0** logowanie przetrwa też aktualizacje i ponowne uruchomienia: gdy program startuje bez ciasteczek, odczytuje je w tle z mini-przeglądarki (która trzyma własne logowanie Steam). Zamknięcie okna liczy się jako *anulowanie*.
+5. **Odnawiane na czas:** do trzech godzin przed wygaśnięciem logowania do Steam program pobiera w tle nowe, bez przerywania Free Packages. W tym celu zaznacz raz *Zapamiętaj mnie* przy logowaniu. Małe okno przeglądarki jest teraz poprawnie zamykane, więc logowanie naprawdę zostaje zachowane. **Czeka tylko Free Packages:** jeśli mimo to musisz zalogować się ponownie, czas gry i osiągnięcia działają dalej. Po zalogowaniu Free Packages kontynuuje od tego samego pakietu. Żaden komunikat nie zatrzymuje już całego programu. (4.4.3)
 
 ## Wyszukiwanie i filtry
 
@@ -25,6 +26,14 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 - **Playtesty są osobnym rodzajem:** domyślnie wyłączonym. Do otwartych playtestów program dołącza od razu, o dostęp do zamkniętych prosi tylko za twoją zgodą. Nie wliczają się do limitu aktywacji Steam.
 - **Odbieranie pauzuje, gdy grasz:** gdy działa gra, której program nie uruchomił, odbieranie czeka i rusza dalej po jej zamknięciu, w razie potrzeby dopiero po kilku dodatkowych minutach. Domyślnie włączone.
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
+
+### Nowe darmowe pakiety na żywo ze Steam (4.2.7)
+
+- **Minuty zamiast następnego wyszukiwania:** Steam prowadzi publiczną listę wszystkiego, co zmienia się w sklepie. Program czyta ją teraz co pięć minut, a nowy darmowy pakiet trafia na początek kolejki w Free Packages, przed tysiące już czekających. Dotąd pojawiał się dopiero po ponownym przeszukaniu całej listy.
+- **Bez logowania:** lista jest czytana anonimowo, bez Twojego konta, nazwy i hasła. Tylko odbieranie wymaga logowania do Steam, tak jak dotąd.
+- **Darmowe, ale jeszcze przed premierą:** takie pakiety są zapamiętywane i dodawane, gdy tylko się ukażą. To, co wydarzyło się przy zamkniętym programie, jest nadrabiane przy następnym uruchomieniu.
+- **Katalog Steam też pozostaje świeży:** ta sama lista wymienia każdą grę, DLC i demo, które właśnie się zmieniły. Gdy katalog Steam jest włączony, program sprawdza je w sklepie i zapisuje odpowiedzi prosto do pamięci podręcznej: cenę, zniżkę, datę premiery, recenzje, nowe tytuły. Zwykła aktualizacja katalogu działa dalej dla tego, czego lista Steam już nie obejmuje.
+- **Ty decydujesz:** dziewięć opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
 
 ## Sprawdzenia przed odebraniem (3.0.5)
 

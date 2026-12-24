@@ -13,7 +13,8 @@ import 'unlock_pacing.dart';
 class SteamSlotPool {
   SteamSlotPool({this.maxSlots = 32});
 
-  final int maxSlots;
+  /// v4.4.2: fewer while the person plays a game of their own (see limit_watch.dart).
+  int maxSlots;
   final Map<int, String> _active = {};
 
   int get activeCount => _active.length;
@@ -28,6 +29,9 @@ class SteamSlotPool {
     _active[appid] = owner;
     return true;
   }
+
+  /// v4.6.0: a game that runs already has its place, even in a full pool.
+  void hold(int appid, String owner) => _active.putIfAbsent(appid, () => owner);
 
   void release(int appid) {
     _active.remove(appid);
@@ -114,11 +118,22 @@ class NativeWorkerManager {
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
+  Iterable<ActiveWorkerJob> get jobs => _jobs.values;
   bool get hasRunning => _jobs.isNotEmpty;
+  int get count => _jobs.length;
   bool hasRunningForOwner(String owner) => _jobs.values.any((j) => j.owner == owner);
   int activeCountForOwner(String owner) => _jobs.values.where((j) => j.owner == owner).length;
   Set<int> runningAppIdsForOwner(String owner) =>
       _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toSet();
+
+  /// v4.4.8: how long the job of a game runs and how long it still will (for the phone); `null` = not running.
+  Map<String, dynamic>? runOf(int appid, String owner) {
+    final job = _jobs[appid];
+    if (job == null || job.owner != owner) return null;
+    final elapsed = DateTime.now().difference(job.startedAt).inSeconds;
+    final left = job.seconds.round() - elapsed;
+    return {'elapsed': elapsed, 'remaining': left > 0 ? left : 0, 'unlocked_now': job.unlockedNow};
+  }
 
   static String? findWorkerExe() {
     final dir = File(Platform.resolvedExecutable).parent.path;
@@ -354,7 +369,7 @@ class NativeWorkerManager {
       return false;
     }
     Handoff.claimWorker(rec.stopFile, pid);
-    pool.tryAcquire(rec.appid, rec.mode);
+    pool.hold(rec.appid, rec.mode);
     final job = ActiveWorkerJob(
       appid: rec.appid,
       owner: rec.mode,
@@ -394,13 +409,14 @@ class NativeWorkerManager {
     return true;
   }
 
-  Future<void> stopGame(int appid) async {
+  /// [grace]: how long the worker may take to end cleanly before it is killed.
+  Future<void> stopGame(int appid, {Duration grace = const Duration(seconds: 3)}) async {
     final job = _jobs[appid];
     if (job == null) return;
     try {
       await job.stopFile.writeAsString('stop');
     } catch (_) {}
-    Future<void>.delayed(const Duration(seconds: 3), () {
+    Future<void>.delayed(grace, () {
       if (_jobs[appid] == job) {
         job.kill();
       }
@@ -409,10 +425,17 @@ class NativeWorkerManager {
 
   /// Stops ONLY workers belonging to [owner] (`'idle'` or `'achievements'`),
   /// leaving the other mode running untouched!
-  Future<void> stopOwner(String owner) async {
+  Future<void> stopOwner(String owner, {Duration grace = const Duration(seconds: 3)}) async {
     final ids = _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toList();
     for (final id in ids) {
-      await stopGame(id);
+      await stopGame(id, grace: grace);
+    }
+  }
+
+  /// Whatever did not listen is ended the hard way (v4.4.0).
+  void killAll() {
+    for (final job in _jobs.values.toList()) {
+      job.kill();
     }
   }
 

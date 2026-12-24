@@ -2,7 +2,7 @@
 
 A game's wide picture (460 x 215) is looked for in this order:
 
-1. the cache folder (``cover_cache/<appid>.jpg``, shared with the Flutter app),
+1. the picture database (``store_pictures.db``, see :mod:`store_pictures`, shared with the Flutter app),
 2. Steam's fixed address (``…/apps/<appid>/header.jpg``). Newer games do not have it any more,
 3. Steam's store details (``GetItems`` with ``include_assets``), which name the real address.
    No key needed, up to 100 games per question,
@@ -10,19 +10,22 @@ A game's wide picture (460 x 215) is looked for in this order:
 
 SteamGridDB's terms allow personal, non-commercial use and forbid heavy load and passing its
 pictures on. So it is only asked for games Steam has no picture for, one after the other with a
-pause, only for rows on the screen, and its pictures stay in the cache folder: they are never
+pause, only for rows on the screen, and its pictures stay in the database: they are never
 sent to the phone. The author's name is kept and shown.
 
-What was found where is noted in ``cover_cache/pictures.json``; "nobody has one" is asked again
-after ``pic_retry_days``. Losing that file only means asking again. The same rules are in
+What was found where is noted in the same database (table ``notes``); "nobody has one" is asked again
+after ``pic_retry_days``. Losing a note only means asking again. The same rules are in
 ``flutter_preview/lib/core/picture_finder.dart``.
+
+Up to v4.5.6 the lists kept their pictures as single files in ``cover_cache/`` and the notes in
+``pictures.json`` there. :func:`store_pictures.take_over` brings them into the database, and until
+that is done the old files are still found here.
 """
 
 from __future__ import annotations
 
 import json
-import os
-import secrets
+import sqlite3
 import threading
 import time
 import urllib.error
@@ -30,11 +33,10 @@ import urllib.parse
 import urllib.request
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Optional
-
-from . import safe_store
+from typing import Any, Callable, Iterable, Iterator, Mapping, Optional
 
 USER_AGENT = "SteamIdleAutomation (game pictures)"
 FOLDER = "cover_cache"
@@ -61,7 +63,7 @@ STEAM_ASSETS = "https://shared.steamstatic.com/store_item_assets/"
 SGDB_GRIDS = "https://www.steamgriddb.com/api/v2/grids/steam/"
 SGDB_HOST = "steamgriddb.com"
 SGDB_SIZES = "460x215,920x430"
-SRC_STEAM, SRC_SGDB, SRC_NONE = "steam", "sgdb", "none"
+SRC_SGDB, SRC_NONE = "sgdb", "none"
 ERR_KEY = "key"
 
 DETAILS_BATCH = 100
@@ -176,7 +178,7 @@ def _is_sgdb(address: str) -> bool:
     return parts.scheme == "https" and (host == SGDB_HOST or host.endswith("." + SGDB_HOST))
 
 
-# -- the folder ----------------------------------------------------------------------------
+# -- the pictures and the notes about them ---------------------------------------------------
 @dataclass(frozen=True)
 class Stats:
     files: int = 0
@@ -186,96 +188,53 @@ class Stats:
 
 
 class Store:
-    """Picture files and the notes about them."""
+    """The picture database as the lists use it. ``archive`` tells which one: it can move to another folder."""
 
-    def __init__(self, cache_dir: Path) -> None:
-        self.folder = Path(cache_dir) / FOLDER
-        self._lock = threading.Lock()
-        self._notes: Optional[dict[str, dict]] = None
-        self.elsewhere: Callable[[int], bool] = lambda _appid: False     # e.g. in the archive of the whole store
-
-    def path(self, appid: int) -> Path:
-        return self.folder / f"{int(appid)}.jpg"
+    def __init__(self, archive: Callable[[], Any], old_folder: Optional[Path] = None) -> None:
+        self._archive = archive                      # -> store_pictures.Archive
+        self.old_folder = old_folder                 # single files from before v4.5.7, until they are taken over
+        self.damaged: set[int] = set()               # there, but not readable as a picture: load it again
 
     def has(self, appid: int) -> bool:
+        if appid in self.damaged:
+            return False
+        if self._archive().has(appid):
+            return True
         try:
-            return self.path(appid).stat().st_size > MIN_BYTES
+            return self.old_folder is not None and (self.old_folder / f"{int(appid)}.jpg").stat().st_size > MIN_BYTES
         except OSError:
-            return self.elsewhere(appid)
-
-    def _read(self) -> dict[str, dict]:
-        raw = safe_store.read_json(self.folder / NOTES_FILE, {}, expect=dict, recover=False)
-        return {k: v for k, v in raw.items() if k.isdigit() and isinstance(v, dict)}
-
-    def _all(self) -> dict[str, dict]:
-        if self._notes is None:
-            self._notes = self._read()
-        return self._notes
+            return False
 
     def note(self, appid: int) -> dict:
-        with self._lock:
-            return dict(self._all().get(str(appid), {}))
+        return self._archive().note(appid)
 
     def write_notes(self, new: Mapping[int, Mapping[str, Any]]) -> None:
-        """Add to what is in the file now: the other app may have written meanwhile."""
-        if not new:
-            return
-        with self._lock:
-            self._notes = {**self._all(), **self._read(), **{str(a): dict(n) for a, n in new.items()}}
-            safe_store.atomic_write_json(self.folder / NOTES_FILE, self._notes, indent=None, keep_backup=False)
+        if new:
+            with _as_os_error():
+                self._archive().write_notes(new)
 
-    def save(self, appid: int, data: bytes) -> None:
-        target = self.path(appid)
-        self.folder.mkdir(parents=True, exist_ok=True)
-        part = target.with_name(f"{target.name}.{secrets.token_hex(4)}.tmp")
-        try:
-            part.write_bytes(data)
-            os.replace(part, target)
-        finally:
-            part.unlink(missing_ok=True)
+    def save(self, appid: int, data: bytes, author: Optional[str] = None) -> None:
+        """``author``: only for pictures from SteamGridDB."""
+        with _as_os_error():
+            self._archive().keep(appid, data, author)
+        self.damaged.discard(appid)
 
     def forget_missing(self) -> int:
         """Games nobody had a picture for are asked again. Pictures stay."""
-        with self._lock:
-            notes = {**self._all(), **self._read()}
-            keep = {k: v for k, v in notes.items() if v.get("src") != SRC_NONE}
-            self._notes = keep
-            if len(keep) != len(notes):
-                safe_store.atomic_write_json(self.folder / NOTES_FILE, keep, indent=None, keep_backup=False)
-            return len(notes) - len(keep)
-
-    def clear(self) -> int:
-        """Delete the pictures and the notes; only files this module or the Flutter app wrote."""
-        count = 0
-        with self._lock:
-            self._notes = {}
-            for file in self._files():
-                try:
-                    file.unlink()
-                    count += 1
-                except OSError:
-                    pass
-            (self.folder / NOTES_FILE).unlink(missing_ok=True)
-        return count
-
-    def _files(self) -> list[Path]:
-        try:
-            return [f for f in self.folder.iterdir() if f.suffix == ".jpg" and f.stem.isdigit()]
-        except OSError:
-            return []
+        with _as_os_error():
+            return self._archive().forget_missing()
 
     def stats(self) -> Stats:
-        size, have = 0, set()
-        for file in self._files():
-            try:
-                size += file.stat().st_size
-                have.add(file.stem)
-            except OSError:
-                pass
-        with self._lock:
-            notes = self._all()
-            return Stats(len(have), size, sum(1 for k, v in notes.items() if v.get("src") == SRC_SGDB and k in have),
-                         sum(1 for k, v in notes.items() if v.get("src") == SRC_NONE and k not in have))
+        with _as_os_error():
+            return Stats(*self._archive().stats())
+
+
+@contextmanager
+def _as_os_error() -> Iterator[None]:
+    try:
+        yield
+    except sqlite3.Error as exc:
+        raise OSError(f"picture database: {exc}") from exc
 
 
 # -- looking for pictures ----------------------------------------------------------------------
@@ -395,7 +354,7 @@ class Finder:
                         self._from_sgdb(late)
                     else:
                         self._fill(spare, pool)
-                except (OSError, safe_store.StoreError) as exc:     # folder not writable: no pictures, no harm
+                except OSError as exc:              # folder not writable, disk full, just being moved: no pictures, no harm
                     self._say(f"cannot be saved: {exc.__class__.__name__}")
                     self._later([late, *batch, *spare])
                     self._spare.clear()
@@ -408,11 +367,11 @@ class Finder:
         until = self._clock() + OFFLINE_PAUSE
         self._wait_until.update((a, until) for a in appids)
 
-    def _download(self, appid: int, address: str) -> bool:
+    def _download(self, appid: int, address: str, author: Optional[str] = None) -> bool:
         data = _get(address, self._opener)
         if data is None or not is_picture(data):
             return False
-        self.store.save(appid, data)
+        self.store.save(appid, data, author)
         return True
 
     def _try(self, job: tuple[int, str]) -> Optional[bool]:
@@ -465,17 +424,14 @@ class Finder:
 
     def _fetch(self, places: Mapping[int, str], pool: ThreadPoolExecutor) -> list[int]:
         """Load these addresses; returns the games that have nothing there."""
-        missing, found = [], {}
+        missing = []
         for appid, result in zip(places, pool.map(self._try, places.items())):
             if result:
-                if self.store.note(appid):
-                    found[appid] = {"src": SRC_STEAM}
                 self._ready(appid)
             elif result is None:
                 self._later([appid])
             else:
                 missing.append(appid)
-        self.store.write_notes(found)
         return missing
 
     def _nobody(self, appids: list[int]) -> None:
@@ -488,8 +444,7 @@ class Finder:
             return
         try:
             choice = sgdb_choice(appid, self._key, self._opts, self._opener)
-            if choice and self._download(appid, choice[0]):
-                self.store.write_notes({appid: {"src": SRC_SGDB, "by": choice[1]}})
+            if choice and self._download(appid, *choice):
                 self._ready(appid)
             else:
                 self._nobody([appid])

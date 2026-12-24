@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:steam_idle_preview/core/relay_letter.dart';
 import 'package:steam_idle_preview/core/remote_server.dart' show kDiscoverMagic, kDiscoverMinBytes, kRemoteApiVersion;
 import 'package:steam_idle_preview/core/remote_tls.dart' show RemoteTls;
 
@@ -17,6 +18,15 @@ sealed class ApiError implements Exception {
 class OfflineError extends ApiError {
   const OfflineError([this.cause]);
   final Object? cause;
+}
+
+/// The way through the letter box failed too (v4.5.9). code: offline | silent | key | limit | gone | net | http
+class RoadError extends OfflineError {
+  const RoadError(this.code) : super(code);
+  final String code;
+
+  /// Only these say something about the PC; the others are about the letter box.
+  bool get pcOffline => const {'offline', 'silent', 'net'}.contains(code);
 }
 
 class AuthError extends ApiError {
@@ -65,11 +75,14 @@ class ServerError extends ApiError {
 /// PC that does not know it gets the pairing code. When the PC cannot be
 /// reached, the app looks for it on the home network ([discover]) and, if it
 /// answers at a new address, stores it ([onHostChanged]) and repeats the call.
+///
+/// v4.5.9: when the PC told the phone its letter box ([relay]), a PC that does not answer directly is asked
+/// through it (docs/REMOTE_API.md, "On the road"). The way found is remembered for all calls ([wayOf]).
 class Api {
-  Api(this.baseUrl, this.token, {this.fp = '', this.secret = '', this.onPinChanged, this.onHostChanged, this.pcPort = 0});
+  Api(this.baseUrl, this.token, {this.fp = '', this.secret = '', this.onPinChanged, this.onHostChanged, this.pcPort = 0, this.relay});
   Api.forPc(Pc pc, {void Function(String fp)? onPinChanged, void Function(String host)? onHostChanged})
       : this(pc.baseUrl, pc.token,
-            fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged, onHostChanged: onHostChanged, pcPort: pc.port);
+            fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged, onHostChanged: onHostChanged, pcPort: pc.port, relay: pc.relay);
   Api.forTarget(PairTarget t)
       : this(Pc(id: '', host: t.host, port: t.port, token: t.token, fp: t.fp).baseUrl, t.token, fp: t.fp, secret: t.secret);
 
@@ -79,6 +92,22 @@ class Api {
   final String secret;
   final void Function(String fp)? onPinChanged;
   final void Function(String host)? onHostChanged;
+
+  final RelayWay? relay;
+
+  /// `auto`, `home` (never through the letter box) or `only` (never directly): AppPrefs.road.
+  static String roadMode = 'auto';
+
+  /// The way that worked last, per pairing secret: through the letter box or not, and until when that counts.
+  static final Map<String, (bool, DateTime)> _ways = {};
+  static final Set<String> _looking = {};
+  static const wayFor = Duration(seconds: 60);
+
+  /// `true` = through the letter box, `false` = directly, `null` = not known yet.
+  static bool? wayOf(Pc pc) => pc.relay == null || roadMode == 'home' ? null : _ways[pc.secret]?.$1;
+
+  /// The phone may be in another network now: look again.
+  static void forgetWays() => _ways.clear();
 
   /// Port of the PC, for finding it at a new address (0 = don't search).
   final int pcPort;
@@ -138,6 +167,17 @@ class Api {
     return (j['lines'] is List ? j['lines'] as List : const []).map((e) => '$e').toList();
   }
 
+  /// Statistics, rank and schedules, one game, its achievements (PC v4.4.8+).
+  Future<Map<String, dynamic>> details() => _call('GET', 'details');
+  Future<Map<String, dynamic>> game(int appid) => _call('GET', 'game?appid=$appid');
+  Future<Map<String, dynamic>> achievements(int appid) => _call('GET', 'achievements?appid=$appid');
+
+  /// State and channel of the push messages (PC v4.3.1+).
+  Future<PushInfo> push() async => PushInfo.fromJson(await _call('GET', 'push'));
+
+  /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+  Future<LoginInfo> steamLogin() async => LoginInfo.fromJson(await _call('GET', 'steam_login'));
+
   Future<EventPage> events(int since) async => EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}'));
 
   /// Runs a command. Returns the PC's (translated) message; a refusal throws [ServerError].
@@ -146,7 +186,118 @@ class Api {
     return '${j['message'] ?? ''}';
   }
 
+  /// The letter box of the PC, `null` = none (v4.5.9).
+  Future<RelayWay?> road() async => RelayWay.from(await _call('GET', 'relay'));
+
   Future<Map<String, dynamic>> _call(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+    final way = relay;
+    if (way == null || secret.isEmpty || roadMode == 'home') return _near(method, path, body: body, auth: auth);
+    final known = _ways[secret];
+    if (roadMode == 'only' || known?.$1 == true) {
+      if (roadMode != 'only' && known!.$2.isBefore(DateTime.now())) unawaited(_lookNear());
+      try {
+        return await _far(way, method, path, body);
+      } on RoadError {
+        _ways.remove(secret); // look again next time
+        rethrow;
+      }
+    }
+    // Before a command it has to be sure who answers: a command is never sent twice.
+    if ((known == null || known.$2.isBefore(DateTime.now())) && !await _knock()) {
+      try {
+        final got = await _far(way, method, path, body);
+        _ways[secret] = (true, DateTime.now().add(wayFor));
+        return got;
+      } on RoadError {
+        if (!await _lookNear()) rethrow; // the PC may just have a new address at home
+      } on ServerError {
+        _ways[secret] = (true, DateTime.now().add(wayFor)); // the PC did answer
+        rethrow;
+      }
+    }
+    try {
+      return await _near(method, path, body: body, auth: auth);
+    } on ApiError catch (e) {
+      if (e is! OfflineError && e is! CertError) rethrow;
+      _ways.remove(secret);
+      if (method != 'GET') rethrow;
+      return await _far(way, method, path, body);
+    }
+  }
+
+  /// One round trip phone → PC → phone with a stopwatch (v4.6.8), over the way every call takes right now;
+  /// `true` = through the letter box. Finding out which way that is does not count; connecting, encrypting
+  /// and the PC's answer do. Same rules as `timedPing` in `API.swift`.
+  Future<(double, bool)> timedPing() async {
+    Future<double> stop(Future<Object?> Function() work) async {
+      final watch = Stopwatch()..start();
+      await work();
+      return watch.elapsedMicroseconds / 1000;
+    }
+
+    final way = secret.isEmpty || roadMode == 'home' ? null : relay, known = _ways[secret];
+    var direct = way == null || (roadMode != 'only' && known?.$1 != true);
+    if (direct && way != null && (known == null || known.$2.isBefore(DateTime.now()))) direct = await _knock();
+    if (direct) {
+      try {
+        return (await stop(() => _callPinned('GET', 'ping', auth: false)), false);
+      } on ApiError catch (e) {
+        if (way == null || (e is! OfflineError && e is! CertError)) rethrow;
+        _ways.remove(secret);
+      }
+    }
+    try {
+      final ms = await stop(() => _far(way!, 'GET', 'ping', null));
+      if (roadMode != 'only') _ways.putIfAbsent(secret, () => (true, DateTime.now().add(wayFor)));
+      return (ms, true);
+    } on RoadError {
+      _ways.remove(secret); // look again next time
+      rethrow;
+    }
+  }
+
+  /// Does the PC answer directly? Quick, so the way through the letter box starts soon.
+  Future<bool> _knock() async {
+    try {
+      await _callPinned('GET', 'ping', auth: false).timeout(const Duration(milliseconds: 2500));
+      _ways[secret] = (false, DateTime.now().add(wayFor));
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Back home? Runs beside the calls through the letter box.
+  Future<bool> _lookNear() async {
+    if (!_looking.add(secret)) return false;
+    try {
+      if (await _knock() || await _findMovedPc() && await _knock()) return true;
+      if (_ways[secret]?.$1 == true) _ways[secret] = (true, DateTime.now().add(wayFor));
+      return false;
+    } finally {
+      _looking.remove(secret);
+    }
+  }
+
+  Future<Map<String, dynamic>> _far(RelayWay way, String method, String path, Map<String, Object>? body) async {
+    final int code;
+    final Object? content;
+    try {
+      (code, content) = await relayCall(way, secret, method, '/api/v1/$path',
+          body: body, clockOffset: _clockOffset[way.url] ?? 0, onClock: (o) => _clockOffset[way.url] = o);
+    } on RelayError catch (e) {
+      throw RoadError(e.code);
+    }
+    final json = content is Map ? content.cast<String, dynamic>() : <String, dynamic>{};
+    final err = '${json['error'] ?? ''}';
+    if (code == 429) throw const LockedError();
+    if (code == 401 || code == 408) throw const RoadError('key');
+    if (code >= 400) throw ServerError(code, err.isEmpty ? 'HTTP $code' : err);
+    if (json['ok'] == false) throw ServerError(code, err);
+    return json;
+  }
+
+  Future<Map<String, dynamic>> _near(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
     try {
       return await _callAuth(method, path, body: body, auth: auth);
     } on OfflineError {

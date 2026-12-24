@@ -10,17 +10,17 @@ import webbrowser
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QRect, QSize, Qt
-from PySide6.QtGui import QColor, QPainter, QPixmap
+from PySide6.QtCore import QRect, QSize, Qt, QUrl
+from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon as FIF, LineEdit, MessageBoxBase,
                                 PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
-                                TitleLabel)
+                                TitleLabel, StrongBodyLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
-                remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, unlock_pacing as up,
+                rank_hunter, remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
                 update_auto, update_permission, __version__, welcome)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
@@ -31,12 +31,18 @@ from .common import TextDialog, ask, in_background, mnemonic_safe, plain, tell
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
+from .part_packages import PackagesPart
 from .part_store_pictures import StorePicturesPart
 from .part_cache import CachePlace, CacheTable
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
+from .part_morning import MorningReport
+from .part_rgb import RgbDevices
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
+from .part_push import PhonePushPart
+from .part_relay import RelayPart, TailscalePart
+from .part_tripwire import Tripwire
 from .part_schedule import ScheduleRules
 from .storage_dialog import open_storage
 
@@ -88,13 +94,20 @@ class Login(Part):
             "free_session_ready_badge" if login.configured else "free_session_missing_badge")))
 
 
+ITAD_KEYS = "https://isthereanydeal.com/apps/my/"
+
+
 class Prices(Part):
     def build(self) -> None:
-        self.row(self.button("price_reload", self.win.live.reload_prices, FIF.SYNC),
+        self.key = self.button("itad_get_key", lambda: QDesktopServices.openUrl(QUrl(ITAD_KEYS)), FIF.CERTIFICATE)
+        self.row(self.key, self.button("price_reload", self.win.live.reload_prices, FIF.SYNC),
                  self.button("price_import_csv", self._import, FIF.DOCUMENT))
 
     def shown(self) -> bool:
         return sf._prices(self.s)
+
+    def sync(self) -> None:
+        self.key.setVisible(self.s.price_source == price_target.SOURCE_LOWEST)
 
     def _import(self) -> None:
         file = self.pick_file("price_import_csv", "CSV (*.csv *.txt);;* (*)")
@@ -146,7 +159,7 @@ class GamePictures(Part):
 
     def build(self) -> None:
         self.row(self.button("sgdb_get_key", lambda: webbrowser.open(pictures.KEY_PAGE), FIF.LINK),
-                 self.button("pic_retry_now", self._again, FIF.SYNC), self.button("pic_clear", self._clear, FIF.DELETE))
+                 self.button("pic_retry_now", self._again, FIF.SYNC))
         self.state = self.note()
         self.problem = self.note()
         self._counting = False
@@ -168,10 +181,10 @@ class GamePictures(Part):
         self.win.pictures.search_again()
         self.tick()
 
-    def _clear(self) -> None:
-        if ask(self.win, self.t("pic_clear") + "?", self.t("pic_title")):
-            self.win.pictures.clear()
-            self.tick()
+
+class RankKey(Part):
+    def build(self) -> None:
+        self.row(self.button("rk_key_btn", lambda: webbrowser.open(rank_hunter.LADDER_KEY_PAGE), FIF.LINK))
 
 
 class PaceFriend(Part):
@@ -285,6 +298,22 @@ class Autostart(Part):
         self.box.blockSignals(True)
         self.box.setChecked(autostart.is_enabled())
         self.box.blockSignals(False)
+
+
+class TrayIconPlace(Part):
+    """Windows decides which icons are visible; the button opens the page where the user can change that."""
+
+    def build(self) -> None:
+        self.row(self.button("tray_taskbar_btn", self._open, FIF.SETTING))
+
+    def shown(self) -> bool:
+        return tray.is_supported()
+
+    def _open(self) -> None:
+        try:
+            tray.open_taskbar_settings()
+        except OSError as exc:
+            self.done(str(exc), error=True)
 
 
 class SteamTools(Part):
@@ -432,6 +461,10 @@ class Remote(Part):
     def build(self) -> None:
         t = self.t
         self.state = self.note()
+        self.way = BodyLabel("", self)
+        self.lay.addWidget(self.way)
+        self.home = StrongBodyLabel(t("rl_part_home"), self)
+        self.lay.addWidget(self.home)
         self.body = QWidget(self)
         lay = QHBoxLayout(self.body)
         lay.setContentsMargins(0, 4, 0, 0)
@@ -443,10 +476,8 @@ class Remote(Part):
         side = QVBoxLayout()
         side.setSpacing(6)
         lay.addLayout(side, 1)
-        for key in ("remote_step1", "remote_step2", "remote_step3"):
-            label = CaptionLabel(t(key), self.body)
-            label.setWordWrap(True)
-            side.addWidget(label)
+        steps = BodyLabel(t("rl_home_steps"), self.body)
+        side.addWidget(steps)
         code = QHBoxLayout()
         code.addWidget(BodyLabel(plain(t("remote_code")) + ":", self.body))
         self.code = TitleLabel("", self.body)
@@ -459,11 +490,15 @@ class Remote(Part):
         buttons.addWidget(self.button("remote_otp_password", self._password, FIF.FINGERPRINT))
         buttons.addStretch(1)
         side.addLayout(buttons)
-        side.addWidget(CaptionLabel(plain(t("remote_addresses")), self.body))
+        side.addWidget(CaptionLabel(plain(t("rl_addr_title")), self.body))
         self.places = QVBoxLayout()
         side.addLayout(self.places)
+        hint = CaptionLabel(t("rl_pick_hint"), self.body)
+        side.addWidget(hint)
+        for label in (self.way, steps, hint):
+            label.setWordWrap(True)
         self.group = QButtonGroup(self)
-        self.group.idToggled.connect(lambda _i, on: self._draw() if on else None)
+        self.group.idClicked.connect(self._choose)
         self.finger = CaptionLabel("", self.body)
         self.finger.setWordWrap(True)
         side.addWidget(self.finger)
@@ -479,9 +514,11 @@ class Remote(Part):
 
     def tick(self) -> None:
         s, server = self.s, self.server
-        self.body.setVisible(bool(s.remote_enabled and server is not None))
+        for w in (self.way, self.home, self.body):
+            w.setVisible(bool(s.remote_enabled and server is not None))
         self.say(self.state, "" if not s.remote_enabled else self.t("remote_active" if server else "remote_off"))
-        now = (server, server.encrypted, s.remote_port, s.remote_token, s.remote_pair_secret,
+        self.say(self.way, self.win.live.engine.phone_relay.way_line())
+        now = (server, server.encrypted, s.remote_port, s.remote_token, s.remote_pair_secret, s.remote_address,
                server.tls.fingerprint if server.encrypted and server.tls else "") if server else ()
         if now != self._seen:
             self._seen = now
@@ -504,7 +541,7 @@ class Remote(Part):
             b = RadioButton(f"{scheme}://{ip}:{self.s.remote_port}   ({self.t('remote_kind_' + kind)})", self.body)
             self.group.addButton(b, i)
             self.places.addWidget(b)
-            b.setChecked(i == 0)
+            b.setChecked(i == self.used())
         if not self.addresses:
             self.places.addWidget(CaptionLabel(self.t("remote_no_address"), self.body))
         tls = self._tls()
@@ -515,9 +552,25 @@ class Remote(Part):
         server = self.server
         return server.tls if server is not None and server.encrypted else None
 
+    def used(self) -> int:
+        return remote_server.used_address(self.addresses, self.s.remote_address)
+
+    def _choose(self, new: int) -> None:
+        """The address in the QR code stays until another one is confirmed."""
+        used = self.used()
+        if new == used or not 0 <= new < len(self.addresses):
+            return
+        ip = self.addresses[new][0]
+        if ask(self.win, self.t("rl_addr_ask", old=self.addresses[used][0], new=ip)):
+            self.win.set_option("remote_address", ip)
+        button = self.group.button(self.used())
+        if button is not None:
+            button.setChecked(True)
+        self._draw()
+
     def link(self) -> str:
-        i = self.group.checkedId()
-        if not 0 <= i < len(self.addresses):
+        i = self.used()
+        if i < 0:
             return ""
         tls = self._tls()
         return remote_server.remote_url(self.addresses[i][0], self.s.remote_port, self.s.remote_token,
@@ -687,11 +740,13 @@ class Welcome(Part):
 
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
-    "beat_times": BeatTimes, "pictures": GamePictures, "store_pictures": StorePicturesPart,
+    "beat_times": BeatTimes, "pictures": GamePictures, "rank_key": RankKey,
+    "store_pictures": StorePicturesPart, "packages": PackagesPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
-    "autostart": Autostart, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
+    "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
-    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "family": SteamFamily,
+    "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
+    "push": PhonePushPart, "relay": RelayPart, "tailscale": TailscalePart,
     "welcome": Welcome,
 }

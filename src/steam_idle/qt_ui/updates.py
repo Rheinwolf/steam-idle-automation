@@ -15,12 +15,13 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, FluentIcon as FIF, InfoBar, InfoBarPosition, NavigationItemPosition,
                                 PushButton)
 
-from .. import __version__, config as cfg, self_update, setup_live, update_auto, update_tools as tools, \
+from .. import __version__, changelog, config as cfg, self_update, setup_live, update_auto, update_tools as tools, \
     update_watch, updater
 from ..debug_log import dlog_error, dlog_info, dlog_warn
 from .changelog_view import ChangelogView
 from .common import ask, in_background, plain, tell
 from .tool_dialogs import ToolDialog
+from .version_back import VersionBack
 
 FIRST_LOOK_MS = 4000
 SWEEP_MS = 10 * 60 * 1000
@@ -50,7 +51,8 @@ class UpdateDialog(ToolDialog):
         text = BodyLabel("\n".join(lines), self)
         text.setWordWrap(True)
         self.viewLayout.addWidget(text)
-        self.log = ChangelogView(win, (info or building).version if info or building else __version__, releases, self)
+        self.log = ChangelogView(win, (info or building).version if info or building else __version__, releases, self,
+                                 fetch=updater.fetch_releases, go_back=win.updates.go_back)
         self.viewLayout.addWidget(self.log, 1)
         self.viewLayout.addWidget(self.status)
         self.now_btn: Optional[PushButton] = None
@@ -89,7 +91,7 @@ class UpdateDialog(ToolDialog):
             self.status.setText(updates.text or self.hint)
 
 
-class Updates(QObject):
+class Updates(VersionBack, QObject):
     """States: nothing new -> found -> loading -> ready -> applying. ``changed`` after every step."""
     changed = Signal()
     progress = Signal(int, int)         # from the loading thread
@@ -124,8 +126,9 @@ class Updates(QObject):
         QTimer.singleShot(FIRST_LOOK_MS, lambda: self._auto_timer.start(AUTO_MS))
 
     def _look_again(self) -> None:
-        if update_auto.looks(self.win.settings) and not self.busy and not self.checking \
-                and self.watch.due(tools.options(self.win.settings)):
+        opts, looking = tools.options(self.win.settings), update_auto.looks(self.win.settings)
+        self.watch.listen(opts, looking)
+        if looking and not self.busy and not self.checking and self.watch.due(opts):
             self.check()
 
     def sweep(self) -> None:
@@ -151,6 +154,9 @@ class Updates(QObject):
             if manual:
                 tell(self.win, self.t("update_failed", error=str(seen)), error=True, title=self.t("update_title"))
             return
+        newest = seen.offer or seen.building
+        changelog.keep_in_background(self.win.settings, newest.version if newest else __version__,
+                                     self.t.language, cfg.CACHE_DIR)
         if seen is self.seen and not manual:        # the door sign says: nothing new
             return
         self.seen, info = seen, seen.offer
@@ -375,7 +381,7 @@ class Updates(QObject):
 
     def _look_for_setup(self) -> None:
         """Somebody started the Setup by hand: hand the games over, wait outside and come back."""
-        if self.after_exit is not None or self.setup.tick(self.win.settings.setup_live_update) is None:
+        if self.after_exit is not None or self.win.stopper.quitting or self.setup.tick(self.win.settings.setup_live_update) is None:
             return
         if self.swapping:
             self.setup.refuse()
@@ -395,7 +401,7 @@ class Updates(QObject):
             dlog_error("update", f"hand-over failed: {baton}")
             baton = ([], [])
         tools.save_baton(*baton, tools.window_extra(self.win.background.state(), self.win.page_key(), self.quiet,
-                                                    self.win.live.engine.free_left))
+                                                    self.win.live.engine.free_left, self.win.live.engine.stop_note()))
         self.after_exit = last_step
         self.win.leave(ask_first=False)
 
@@ -409,7 +415,7 @@ class Updates(QObject):
         except OSError as exc:
             from PySide6.QtWidgets import QMessageBox
             dlog_error("update", f"could not start the new version: {exc}")
-            QMessageBox.warning(None, plain(self.t("update_title")),
+            QMessageBox.warning(self.win, plain(self.t("update_title")),
                                 self.t("update_restart_failed", path=sys.executable, error=str(exc)))
 
     # -- what the window shows ----------------------------------------------------------------------

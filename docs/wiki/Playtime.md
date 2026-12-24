@@ -15,6 +15,9 @@ The queue contains your whole library – bought games, free licenses, installed
 - games that may still be **refunded** (refund protection, see below),
 - games you skipped by right-click.
 
+- **Tabs above the playtime list:** *All*, *Open*, *Done* and *Skipped*, each with its number of games, just like Achievements and Free Packages.
+- **Always live:** a game that reaches its target moves from *Open* to *Done* by itself. The chosen order stays, and Playtime and Achievements each remember their own tab.
+
 ## Target and limits
 
 | Setting | Meaning |
@@ -41,6 +44,39 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - If the waiting game is idling itself, it uses its own place.
 - All 32 places are taken: a game you start yourself records no playtime. Lower the number or switch on the pause while you play.
 
+### The right game makes room for Achievements (4.6.9)
+
+- **A nearly finished game no longer waits:** while Playtime lends places to Achievements, the game furthest from its target is now always the one that pauses. After a restart, for example for an update, a game with a few minutes left could wait while one with many hours left kept running. Now the two swap places, and the paused game goes on first as soon as a place is free. Games you started by hand keep their place.
+- **The default for everyone:** *Furthest from its target* is the default for the game that makes room, also for new installations. If you chose another game or another order in the settings, that stays as it is and nothing is swapped.
+
+## Playlists and paid games only (4.5.1)
+
+A playlist holds up to 32 favourites. One button starts them, and they run until you stop them. Steam counts no more than 32 games at once.
+
+- **Playlists:** put up to 32 favourite games into a named list, press one button, and they run until you stop them. As many lists as you like; a right-click on a game adds it to one.
+- **Paid games only:** Playtime then takes only games that have a price, on Steam or entered by you. Free games, titles without a price and games borrowed from the family stay out.
+- **Your choice:** instead of running until you stop them, a list can also go up to a number of hours per game. Order, games at the same time and the exclude list can be set for each list. You can switch while games are running.
+- **What runs:** *Whole library* / *Paid games only* / *Playlists* → *Edit playlists …* → *Start this now*
+- **How long:**
+  - until you stop it
+  - until every game has X h
+  - X h per game, then stop
+  - target from the settings
+- **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
+
+## You start a 33rd game yourself (4.4.2)
+
+- **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.
+- **Make room (optional):** if you like, the idle game furthest from its target steps aside. It keeps its hours and goes on as soon as you close your game. Which game goes, from how many games on, how soon and how often you are told: all adjustable.
+- Steam counts at most 32 games at once, so your own game may get no playtime. Windows can hold messages back while a full-screen game runs; you then find them in the notification center.
+- “Pause while I play a game myself” is on: all idle games pause then anyway.
+
+### It stays at 32 games when you start one yourself (4.6.0)
+
+- **Room by itself:** if you start a game while all 32 places are taken, the idle game furthest from its target now steps aside by itself, usually within a few seconds. Your game and the idle games together make 32 again, and the list shows it. When you close your game, the idle game carries on with its hours. If “Pause while I play a game myself” is on, all idle games pause as before.
+- **Your settings move along:** until now the program only told you, unless you had changed that. On the first start every installation is switched to making room, once. If you prefer only the message, choose *Only tell me* in the settings; that choice then stays.
+- **No 33 after an update:** after a restart for an update, Playtime gave the place of an achievement game that was still running to another game, so 33 ran for a while. Games that carry on through an update now keep their places.
+
 ## Games from the Steam family (4.1.2)
 
 - **See whose game it is:** games your Steam family lends you now appear in the library with their owner. A table shows who owns, shares and borrows how much, and which of your games the family cannot play and why.
@@ -59,11 +95,29 @@ Playtime fills every place. When games with new achievements are waiting, as man
 - **Playing on another device** (3.9.5): Idling pauses when a game runs on your Steam Deck, laptop or second PC and continues two minutes after you close it. Games this program idles itself never count, although Steam shows them as “playing” too.
 - **Right-click** a game: start only this one, skip, open the store page, copy the AppID, set an own price.
 
+## Tripwire: watch the playtime (4.3.7)
+
+- **Notices by itself:** every 10 minutes the app asks Steam for its own hours. It speaks up when nothing is added for two hours although games run, when single games are left out, or when the app and Steam are more than 3 hours apart. The message goes to the log, the PC and the phone, and an all-clear follows.
+- **Hardly any false alarms:** Steam often reports late. So only real running time counts, an alarm needs several checks in a row, a pause, a sleeping PC or missing answers from Steam start the waiting again, and the app learns how late Steam usually is.
+- **Your choice:** all limits are in the settings under “Tripwire”. If you like, the app starts a silent game again once. The Steam Web API key is needed; borrowed family games cannot be checked.
+
 ## Protection
 
 - **Refund protection** (3.0.6): games bought less than 14 days ago **and** played less than 2 hours are left alone, so idling never costs you your refund right.
 - **Exclusion list:** anti-cheat games are never started.
 - Steam allows 32 games at once per account; the program never goes beyond that.
+
+## One button stops everything (4.4.0)
+
+- **Stop everything:** ends all running work with one click: games, achievements, Free Packages, trading cards, searches and downloads. The program stays open, and automatic starts rest until you start something yourself.
+- **Stop everything and quit:** ends everything cleanly, saves and then closes the program for good, with everything in the background. Unlike the X, it never just moves next to the clock.
+- **Your choice:** what gets stopped, whether it asks first, how long automatic starts rest and how much time games get to close. Both buttons are also in the menu of the icon next to the clock.
+
+## 🏆 Rank hunter (4.3.8)
+
+- **Total playtime with a live countdown:** the statistics page adds up the hours of your whole library, offline, and counts down to the second until the next goal: 10,000, 20,000, 50,000 … or one every 2,000 hours, as you like. The countdown only moves while games are running.
+- **Your real pace:** the program measures how many hours a day really come together instead of assuming 32 games around the clock. If your playtime target is reached before the next goal, it says so. A rank title comes with it, from “Newcomer” to “Lord of the clocks”.
+- **Your place on Steam Ladder (4.5.5):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
 
 ## Estimated time (ETA)
 

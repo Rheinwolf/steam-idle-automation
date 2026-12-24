@@ -54,13 +54,102 @@ PC programını telefonunuzdan kontrol edin – bulut yok, hesap yok. Telefon do
 
 Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca biri gösteriliyorsa doğrudan o bilgisayara), her zaman genel bakış, son açılan bilgisayar veya sabit bir bilgisayar. **Gösterilen bilgisayarlar** – kullanmadığınız bilgisayarları gizleyin; eşleşmeleri kalır.
 
+## Telefon uygulaması: doğrudan ana PC'ye (4.6.7)
+
+- **PC listesi kapatılabilir:** Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir. Seçenek, uygulama ayarlarının en üstünde, başlangıç ekranı bölümündedir; ana PC de orada seçilir.
+- **Bağlantı yolu görünür:** PC adının altında artık telefonun nasıl bağlandığı yazıyor: ev ağı, Tailscale veya Cloudflare.
+
+## Telefon uygulaması: ping ve yenilikler (4.6.8)
+
+- **Ping düğmesi:** Genel bakışta, kartların altında. Dokunun, bekleyin; telefondan PC'ye ve geri giden tüm yolun milisaniyesi, kullanılan yolla birlikte görünür. Karta dokununca son ölçümler, neyin ölçüldüğü ve seçenekler açılır.
+- **Uygulamada yenilikler:** Ayarlarda uygulama sürümüne dokunun: tüm sürümler, en yenisi üstte, kendi dilinizde, arama ve telefondaki ile PC'deki sürüm için işaretlerle. Bir kopya telefonda kalır, internet olmadan da okunabilir.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.
 - **Ayarlar → Tasarım** görünümü (otomatik, Liquid Glass, buzlu cam, düz kartlar), şeffaf ya da normal camı, vurgu rengini, arka planı (kutup ışığı, geçiş, oyun kapağı, düz), koyu/açık modu ve titreşimi seçer. **Gelişmiş** köşe yarıçapını, boşluğu, birleşmeyi, sekme ve durum çubuğunu (iOS 26), kapakları, halka ya da çubuğu, yenilemeyi, günlük boyutunu ve *durdurmadan önce sor*u açar. Önerilen değerler işaretlidir.
 - Simge ana ekrana uyar: açık, koyu, renklendirilmiş ve iOS 26'da şeffaf ya da renkli cam. iOS 17'den eski iPhone'lar klasik Flutter sürümünü kullanabilir (All-Files ZIP'indeki `…-iOS-Flutter-classic.ipa`).
 
+## Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması (4.4.8)
+
+- **Her kart açılıyor:** Oynama süresi, başarımlar, Free Packages, kütüphane, toplam saat, tuzak teli ve Steam etkinliklerinin artık kendi sayfaları var. Her oyunun da: fiyat, bitirme süresi, ProtonDB ve başarımlar. Gizli olanlar siz dokunana kadar kapalı kalır. Android uygulamasında da aynı sayfalar var.
+- **iOS 27 için yeni görünüm:** Kapaklar hedefe kadar alttan renkle dolar, büyük sayılar neler olduğunu bir bakışta gösterir, kartlar ve düğmeler Liquid Glass'tır. iOS 17'den itibaren eski iPhone'lar buzlu cam alır.
+- **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
+- **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
+
+## iPhone uygulaması: ad, demo ve AltStore (4.4.9)
+
+- **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
+- **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
+- **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
+
+## Telefona anlık bildirim (4.3.1)
+
+Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
+
+1. Telefona ücretsiz ntfy uygulamasını kurun (App Store veya Google Play).
+2. Orada + simgesine dokunup aşağıdaki kanal adını girin.
+3. Bir deneme gönderin.
+
+- **Nasıl çalışır:** Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
+- **PC sustuğunda alarm:** PC donarsa ya da elektriği veya interneti kesilirse telefon 30 dakika sonra uyarır (ayarlanabilir). Alarm sunucuda hazır bekler, PC çalıştığı sürece onu hep ileri atar.
+- **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
+- **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
+- ntfy.sh, internet adresi ve gün başına sınırlı sayıda iletiye izin verir. VPN arkasında bunu yabancılarla paylaşırsınız. Ücretsiz bir ntfy hesabı ve anahtarıyla kendi hakkınız olur.
+
+## Günaydın raporu (4.3.9)
+
+Her sabah kısa bir mesaj: son rapordan beri eklenen saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar. Yabancı bir push sunucusundan geçenler, orada oyun adlarına izin vermediğin sürece yalnızca sayı içerir.
+
+- **Her sabah telefonunda:** son rapordan beri kaç saat eklendiği ve hangi oyunlarda, yeni ücretsiz oyunlar, başarımlar, hatalar ve şu anda ne çalıştığı. Rapor telefon uygulamasına gelir; push mesajları açıksa ntfy üzerinden de gelir.
+- **Hiçbir şey iki kez sayılmaz:** program kütüphanenin bir görüntüsünü hatırlar ve ertesi sabah karşılaştırır. Aradaki durdurmalar, duraklatmalar ve güncellemeler hiçbir şeyi değiştirmez.
+- **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
+- **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
+
+## Telefonla Steam girişi (4.4.6)
+
+Free Packages yeni bir giriş istediğinde telefon uygulamasında tek dokunuş resmi Steam uygulamasını açar ve orada onaylarsınız. Bu programdan hiçbir parola geçmez. Şifreli telefon kumandası gerekir.
+
+- **Bilgisayara gitmek yerine tek dokunuş:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuş resmi Steam uygulamasını açar, orada onaylarsınız ve Free Packages kaldığı yerden devam eder.
+- **Parolanız Steam'de kalır:** Bu programdan asla geçmez. Bağlantı telefona yalnızca şifreli bağlantıyla gider, asla ntfy üzerinden veya günlüğe gitmez. Yalnızca az önce kendiniz dokunduysanız onaylayın.
+- **Kendini yeniler:** Bilgisayar onaylanan girişi AES-256 ile şifreli saklar ve tarayıcı olmadan yeniler. Bu kapatılabilir. Telefona bildirim, bekleme süresi ve Steam'in gösterdiği ad da ayarlanabilir.
+- **Dürüst olmak gerekirse:** Steam'den bağlantı alma gerçekten test edildi. Onaydan sonraki her şey şimdiye kadar yalnızca taklit bir Steam ile test edildi.
+
+## Steam Deck (4.3.5)
+
+[Decky Loader](https://decky.xyz/) için bir eklenti, idle durumunu Oyun Modunda gösterir. Deck yalnızca bakar ve komut verir; idle hâlâ bilgisayarda çalışır.
+
+1. **Decky'yi edin:** henüz yoksa Decky Loader'ı Masaüstü Modunda kur.
+2. **Eklentiyi indir:** yine Masaüstü Modunda, sürümden `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` dosyasını indir. Arşivi açma.
+3. **Kur:** Oyun Moduna dön, **…** düğmesi → Decky (fiş simgesi) → dişli. Genel ayarlarda geliştirici modunu aç, sonra *Developer → Install Plugin from ZIP File → Browse*.
+4. **Eşleştir:** bilgisayarda telefon kumandasını aç. Eklentide *Ev ağında ara* seçeneğini kullan ya da adresi yaz, parmak izini bilgisayardakiyle karşılaştır ve 8 karakterlik kodu yaz.
+
+- **Gösterir:** ilerleme ve kalan süreyle oynama süresi, başarımlar ve ücretsiz paketler, çalışan oyunlar ve duraklatma nedeni. Simgedeki nokta her şeyi bir bakışta anlatır: yeşil = çalışıyor, sarı = bekliyor, gri = kapalı, kırmızı = bilgisayara ulaşılamıyor.
+- **Bildirimler:** hedefe ulaşıldı, her şey bitti, paketler eklendi, durduruldu; fazlası *Ayarlar*'da, diğer seçenekler *Gelişmiş* altında.
+- **Güvenlik:** telefon uygulamasıyla aynı şifreleme, sertifika denetimi ve tek kullanımlık kodlar. Eşleştirme, Deck'te yalnızca Deck kullanıcısının okuyabildiği bir dosyada durur; dosyanın kendisi şifreli değildir. Bilgisayarda *Yeni kod* ya da yeni bir parola, kaybolan Deck'i dışarıda bırakır.
+- **Güncellemeler:** Decky, ZIP'ten kurulan eklentileri kendiliğinden güncellemez. Yeni ZIP'i aynı şekilde kur; eşleştirme kalır.
+- **Dürüstçe:** şimdiye kadar gerçek bir Steam Deck olmadan test edildi. Kontrolcüyle kullanım, ekran klavyesi ve uyku modu sürpriz çıkması en olası yerlerdir.
+
 ## Yolda
+
+### Dışarıdayken telefon kumandası (VPN olmadan) (4.5.9)
+
+Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabınızdaki bir posta kutusunda buluşur. Cloudflare yalnızca mühürlü mektuplar taşır: şifrelidirler ve anahtar yalnızca bu bilgisayarda ve eşleştirilmiş telefonlarınızdadır.
+
+1. Cloudflare'de ücretsiz bir hesap açın (ya da mevcut hesabınızı kullanın).
+2. Belirteç sayfasını açın. Her şey zaten doldurulmuştur: "Continue to summary", ardından "Create Token" ve kopyalayın.
+3. Buraya yapıştırıp kurun. Program belirteci bir kez kullanır ve saklamaz.
+4. Telefon uygulamasını evde bir kez açın. Yolu kendiliğinden öğrenir, yeni QR kodu gerekmez.
+
+- **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
+- **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
+- **Gerçek bir iPhone ile denendi:** Cloudflare yolu mobil veride çalışıyor, bilgisayar ve telefonun her biri kendi VPN'indeyken bile (Proton VPN). VPN her iki cihazda da açık kalabilir.
+- **İki yerine tek kart:** evdeki Wi-Fi ile dışarıdaki Cloudflare artık bir arada ve açıklamalar daha basit. Posta kutusu kurulduktan sonra kurulum adımları kaybolur.
+- **Adres kalıcı:** program QR kodundaki adresi hatırlar. Başka bir adres ancak siz onaylayınca geçerli olur. Zaten eşleştirilmiş telefonlar etkilenmez.
+- **Şu anda hangi yol kullanılıyor?** Kart, telefonun Wi-Fi, Tailscale veya Cloudflare üzerinden bağlı olup olmadığını ya da en son ne zaman bağlandığını gösterir. Üç PC penceresinde de.
+- Normalde bunu olduğu gibi bırakırsınız. Başka bir adres yalnızca Tailscale veya ikinci bir ağ için gerekir ve program değiştirmeden önce sorar. Cloudflare listede yoktur, çünkü telefon o yolu kendiliğinden bulur. (4.6.6)
+
+### Diğer yol: Tailscale (VPN)
 
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.
 

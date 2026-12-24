@@ -2,13 +2,10 @@
 import importlib.util
 import os
 import sys
-import tempfile
 import time
 import unittest
-from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg
 from steam_idle.config import Settings
 from steam_idle.freepackages import FreeItem
 from steam_idle.i18n import Translator
@@ -17,77 +14,6 @@ from steam_idle.progress import Row
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 NAMES = ("Celeste", "Astro", "Braid", "Doom")
-
-
-@unittest.skipIf(sys.platform != "win32" and not os.environ.get("DISPLAY"), "needs a display")
-class ClassicWindowTest(unittest.TestCase):
-    def setUp(self):
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        old = cfg.DATA_DIR
-        cfg.set_data_dir(Path(tmp.name))
-        self.addCleanup(cfg.set_data_dir, old)
-        cfg.save_settings(Settings(steam_path="__nonexistent__", language="en"), cfg.CONFIG_FILE)
-        root = tk.Tk()
-        self.addCleanup(root.destroy)
-        root.withdraw()
-        apply_theme(root)
-        self.app = App(root)
-        self.addCleanup(self.app._dlog.remove_listener, self.app._on_dlog_entry)
-
-    @staticmethod
-    def cells(table, n=2):
-        return [tuple(str(v) for v in table.tree.item(iid, "values")[:n]) for iid in table._slot_iids]
-
-    def rows(self, names):
-        self.app._show_rows([(n, (n, "Game", "1.0", "", "0 %", "Open"), ()) for n in names])
-
-    def test_library_counts_the_shown_rows(self):
-        table = self.app.lib_vtable
-        self.rows(NAMES)
-        self.assertEqual(self.cells(table), [("1", "Celeste"), ("2", "Astro"), ("3", "Braid"), ("4", "Doom")])
-        self.rows(sorted(NAMES))                    # another order from the menu: counted from 1 again
-        self.assertEqual(self.cells(table), [("1", "Astro"), ("2", "Braid"), ("3", "Celeste"), ("4", "Doom")])
-        table.set_filter("name", "e")               # the search boxes still belong to their columns
-        table._run_filter()
-        self.assertEqual(self.cells(table), [("1", "Celeste")])
-        self.assertEqual(table.tree.heading("place", "text"), "#")
-        self.assertFalse(str(table.tree.heading("place", "command")))
-        self.assertNotIn("place", table._filter_entries)
-
-    def test_place_while_scrolling(self):
-        table = self.app.lib_vtable
-        self.rows([f"Game {i}" for i in range(1, 2001)])
-        table.scroll_to(1233)
-        self.assertEqual(self.cells(table)[0], ("1,234", "Game 1234"))
-
-    def test_a_hint_has_no_number(self):
-        self.app._render()                          # nothing loaded yet: one line of text instead of games
-        (number, text), = self.cells(self.app.lib_vtable)
-        self.assertEqual(number, "")
-        self.assertTrue(text)
-
-    def test_free_packages(self):
-        table = self.app.free_vtable
-        entries = [(FreeItem(appid=i, subid=i, name=n), "waiting", "") for i, n in enumerate(NAMES, 1)]
-        table.set_data(entries, self.app._format_free_entry, key_fn=lambda e: e[0].key)
-        table.set_filter("name", "a")
-        table._run_filter()
-        self.assertEqual(self.cells(table), [("1", "Astro"), ("2", "Braid")])
-        self.assertNotIn("place", table._filter_entries)        # there is nothing to search in a counter
-
-    def test_switch(self):
-        app = self.app
-        for on in (False, True):
-            app.vars["row_numbers"].set(on)
-            app._on_window_setting_changed()
-            for table in (app.lib_vtable, app.free_vtable):
-                shown = str(table.tree.cget("displaycolumns"))
-                self.assertEqual("place" in shown, on, shown)
-            self.assertIs(cfg.load_settings(cfg.CONFIG_FILE).row_numbers, on)
 
 
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and PySide6-Fluent-Widgets")

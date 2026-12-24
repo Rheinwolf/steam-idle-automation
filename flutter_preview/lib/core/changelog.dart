@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'cache_store.dart';
 import 'debug_log.dart';
-import 'safe_store.dart';
 import 'updater.dart';
 
 /// One version. [parts] = (program, Markdown text); empty: nothing changed in what is shown.
@@ -127,6 +127,22 @@ class ChangeLogs {
     ]..sort((a, b) => AppUpdater.compare(b.version, a.version));
   }
 
+  /// How far the window reaches: up to the newest version there is, also one that is still being built.
+  static String newest(Iterable<UpdateInfo> releases, String upto) =>
+      releases.fold(upto, (best, r) => AppUpdater.isNewer(r.version, best) ? r.version : best);
+
+  /// What stands behind a version: new, installed, and "(Preview)" as long as it is not finished (v4.6.3).
+  static String mark(String version, Iterable<UpdateInfo> releases, String installed, String Function(String key) t) {
+    final word = AppUpdater.isNewer(version, installed)
+        ? t('upd_log_is_new')
+        : version == installed
+            ? t('upd_log_installed')
+            : '';
+    final waits = releases.any((r) => r.version == version && r.unfinished);
+    final all = [if (word.isNotEmpty) word, if (waits) '(${t('upd_log_preview')})'].join(' ');
+    return all.isEmpty ? '' : '  ·  $all';
+  }
+
   // -- load ----------------------------------------------------------------------------------
   static Future<(int, String)> _fetch(String url) async {
     final http = HttpClient()..connectionTimeout = const Duration(seconds: 12);
@@ -145,18 +161,61 @@ class ChangeLogs {
     }
   }
 
+  static String _language(Map<String, Object> options, String appLanguage) {
+    final wish = '${options['update_log_language'] ?? ''}';
+    return wish.isEmpty ? appLanguage : wish;
+  }
+
+  /// v4.5.6: puts the whole change log into the cache now, not only when somebody opens it.
+  static Future<void> keep(Map<String, Object> options, String version, String appLanguage, String cachePath,
+      {LogFetch? fetch}) async {
+    try {
+      await load(version, _language(options, appLanguage), cachePath, fetch: fetch);
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'change log not kept: $e');
+    }
+  }
+
+  /// The texts in `steam_cache.db` (an old `changelog_cache.json` is taken over once). No version: "Refresh" in the
+  /// cache table marked them old, they are still good to read.
+  static (String, Map<String, String>) _readCache(String cachePath) {
+    Map<String, dynamic> data = const {};
+    try {
+      data = CacheStore.load(cachePath) ?? const {};
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'change log not read from the cache: $e');
+    }
+    return (
+      data['fetched'] == 0 ? '' : '${data['version'] ?? ''}',
+      {
+        if (data['files'] case final Map m)
+          for (final e in m.entries)
+            if (e.value is String) '${e.key}': e.value as String,
+      },
+    );
+  }
+
+  /// What the cache holds, at once and without the internet; null: nothing yet.
+  static Future<ChangeLog?> stored(Map<String, Object> options, String version, String appLanguage, String cachePath,
+      {List<UpdateInfo> releases = const []}) async {
+    final (_, old) = _readCache(cachePath);
+    final language = _language(options, appLanguage), texts = <String, String>{};
+    for (final kind in files.keys) {
+      final text = [old[filePath(kind, language)], old[filePath(kind, 'en')]]
+          .whereType<String>()
+          .where((t) => t.isNotEmpty)
+          .firstOrNull;
+      if (text != null) texts[kind] = text;
+    }
+    if (texts.isEmpty) return null;
+    return _log(options, version, language, (texts: texts, english: false, offline: false), releases);
+  }
+
   /// The four change logs as of [version]: from the cache, else from GitHub.
   static Future<({Map<String, String> texts, bool english, bool offline})> load(
       String version, String language, String cachePath,
       {LogFetch? fetch}) async {
-    final raw = await SafeStore.readJson(cachePath, expect: (v) => v is Map);
-    final data = raw is Map ? raw : const {};
-    final oldVersion = '${data['version'] ?? ''}';
-    final old = {
-      if (data['files'] case final Map m)
-        for (final e in m.entries)
-          if (e.value is String) '${e.key}': e.value as String,
-    };
+    final (oldVersion, old) = _readCache(cachePath);
     // Newer files hold the older versions too.
     final current = oldVersion.isNotEmpty && !AppUpdater.isNewer(version, oldVersion);
     final kept = current ? Map.of(old) : <String, String>{};
@@ -173,6 +232,10 @@ class ChangeLogs {
               changed = true;
             } else {
               DebugLogger.instance.info('update', 'change log $path of v$version: HTTP $status');
+              if (status == 404) {
+                kept[path] = ''; // there is none in this version: do not ask again
+                changed = true;
+              }
             }
           } catch (e) {
             DebugLogger.instance.warn('update', 'change log not loaded: $e');
@@ -189,8 +252,11 @@ class ChangeLogs {
     }
     if (!offline && kept.isNotEmpty && changed) {
       try {
-        await SafeStore.atomicWriteJson(cachePath, {'version': current ? oldVersion : version, 'files': kept},
-            keepBackup: false);
+        CacheStore.save(cachePath, {
+          'version': current ? oldVersion : version,
+          'files': kept,
+          'fetched': DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        });
       } catch (e) {
         DebugLogger.instance.warn('update', 'change log not kept: $e'); // only loaded again next time
       }
@@ -201,9 +267,12 @@ class ChangeLogs {
   /// Everything the window shows, with the person's options.
   static Future<ChangeLog> read(Map<String, Object> options, String version, String appLanguage, String cachePath,
       {List<UpdateInfo> releases = const [], LogFetch? fetch}) async {
-    final wish = '${options['update_log_language'] ?? ''}';
-    final language = wish.isEmpty ? appLanguage : wish;
-    final got = await load(version, language, cachePath, fetch: fetch);
+    final language = _language(options, appLanguage);
+    return _log(options, version, language, await load(version, language, cachePath, fetch: fetch), releases);
+  }
+
+  static ChangeLog _log(Map<String, Object> options, String version, String language,
+      ({Map<String, String> texts, bool english, bool offline}) got, List<UpdateInfo> releases) {
     final entries = build(got.texts, version,
         others: options['update_log_others'] == true, tests: options['update_log_tests'] == true);
     final full = withReleases(entries, releases, version);

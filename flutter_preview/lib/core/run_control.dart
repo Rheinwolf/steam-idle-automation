@@ -4,6 +4,7 @@ import '../models.dart';
 import 'config_store.dart';
 import 'eta.dart';
 import 'family.dart';
+import 'playlists.dart' show RunConfig;
 import 'l10n.dart';
 import 'price_target.dart';
 import 'licence.dart';
@@ -43,6 +44,10 @@ class RunControl {
       return c != 0 ? c : a.appid.compareTo(b.appid);
     }
 
+    if (cfg is RunConfig && cfg.ranks.isNotEmpty) {
+      final c = (cfg.ranks[a.appid] ?? 1 << 20).compareTo(cfg.ranks[b.appid] ?? 1 << 20); // v4.5.1: as in the playlist
+      if (c != 0) return c;
+    }
     switch (normalizePlaytimeOrder(order)) {
       case 'name_asc':
         return byName();
@@ -229,16 +234,21 @@ class RunControl {
         continue;
       }
       old.isFamily = f.isFamily;
+      old.isExtra = f.isExtra;
+      old.onlyPlaylist = f.onlyPlaylist;
       // Steam is the source of truth for playtime and achievements.
       if (f.playtimeMinutes > old.playtimeMinutes) old.playtimeMinutes = f.playtimeMinutes;
       if (f.achTotal >= 0) {
         old.achTotal = f.achTotal;
-        old.achUnlocked = f.achUnlocked;
+        old.achUnlocked = achKnown(old, f.achUnlocked);
       }
       if (f.achProtected > 0) old.achProtected = f.achProtected;
     }
     return added;
   }
+
+  /// Steam's number of unlocked achievements, but never less than a run here has already reached (v4.6.1).
+  static int achKnown(PreviewGame g, int fromSteam) => fromSteam > g.achReached ? fromSteam : g.achReached;
 
   /// Human readable duration, e.g. "3 T 4 Std." / "5 Std. 12 Min." / "42 Min.".
   static String formatDuration(double seconds) {

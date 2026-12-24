@@ -30,15 +30,16 @@ const _onlyAuto = {
 
 /// Does this option change anything together with the others? (the settings hide it otherwise)
 bool updateFits(String key, Map<String, Object> o, {bool looking = true}) {
-  if (key.startsWith('update_check_')) {
-    final byClock = o['update_check_plan'] == 'clock';
+  if (key.startsWith('update_check_') || key.startsWith('update_push_')) {
+    final push = o['update_check_plan'] == 'push';
     return looking &&
         switch (key) {
-          'update_check_every' || 'update_check_unit' => !byClock,
-          'update_check_day' || 'update_check_hour' || 'update_check_minute' => byClock,
+          'update_check_every' || 'update_check_unit' => !push,
+          'update_push_rest_hours' || 'update_push_spread_seconds' => push,
           _ => true,
         };
   }
+  if (key == 'update_back_keep') return o['update_back_backup'] == true;
   if (!_onlyAuto.contains(key)) return true;
   return o['update_mode'] == kUpdateAuto &&
       switch (key) {

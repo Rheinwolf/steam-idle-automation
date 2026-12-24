@@ -4,6 +4,44 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [4.6.9] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+## [4.6.8] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.6.7] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.5.0] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+## [4.4.9] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.4.8] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.3.1] – 2026-12-23
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Pruebas:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Añadido – App nativa para iPhone con Liquid Glass

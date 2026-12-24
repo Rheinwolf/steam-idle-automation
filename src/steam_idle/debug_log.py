@@ -57,7 +57,8 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 # v3.7.0: every secret of config.json (ai_key and itad_key were missing and showed up in the log).
 _SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
                                  "itad_key", "igdb_client_secret", "ai_key", "remote_token",
-                                 "remote_pair_secret", "sgdb_key"})
+                                 "remote_pair_secret", "sgdb_key", "push_topic", "push_token", "ladder_key",
+                                 "remote_relay_access", "remote_relay_key"})
 
 
 def normalize_log_level(value: Any) -> str:
@@ -518,7 +519,7 @@ class DebugLogger:
                 return False
 
     # -- crash / uncaught exception hooks ------------------------------------
-    def install_exception_hooks(self, tk_root: Any = None) -> None:
+    def install_exception_hooks(self) -> None:
         with self._lock:
             if not self._hooks_installed:
                 self._orig_sys_excepthook = sys.excepthook
@@ -547,17 +548,6 @@ class DebugLogger:
 
                     threading.excepthook = _thread_hook
                 self._hooks_installed = True
-
-        if tk_root is not None:
-            orig_tk_hook = getattr(tk_root, "report_callback_exception", None)
-
-            def _tk_hook(exc_type, exc_value, exc_tb):
-                self.log(LVL_ERROR, "tk", f"Uncaught Tkinter callback exception: {exc_value}",
-                         exc_info=(exc_type, exc_value, exc_tb))
-                if orig_tk_hook is not None:
-                    orig_tk_hook(exc_type, exc_value, exc_tb)
-
-            tk_root.report_callback_exception = _tk_hook
 
 
 # Global singleton — starts in LOG_OFF so unit tests never touch user log files until App configures it.

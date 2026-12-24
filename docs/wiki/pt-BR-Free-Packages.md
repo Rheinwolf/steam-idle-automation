@@ -10,6 +10,7 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 2. Faça login normalmente (com Steam Guard). A janela fecha sozinha.
 3. Os cookies ficam em `config.json`, criptografados com AES-256-GCM em todo sistema (desde a 3.7.9; antes, o Windows os guardava no Gerenciador de Credenciais), nunca em texto puro. *Lembrar de mim* os renova a cada 24 horas em segundo plano.
 4. **Desde a 3.7.0** o login também sobrevive a atualizações e reinícios: se o programa iniciar sem cookies, ele os lê em segundo plano do mininavegador (que mantém seu próprio login da Steam). Fechar a janela conta como *cancelado*.
+5. **Renovado a tempo:** até três horas antes de o login da Steam expirar, o programa busca um novo em segundo plano, sem interromper o Free Packages. Para isso, marque uma vez *Lembrar de mim* ao entrar. A pequena janela do navegador agora é fechada corretamente, então o login é mesmo mantido. **Só o Free Packages espera:** se você precisar entrar de novo, o tempo de jogo e as conquistas continuam. Depois do login, o Free Packages segue no mesmo pacote. Nenhuma mensagem trava mais o programa inteiro. (4.4.3)
 
 ## Busca e filtros
 
@@ -25,6 +26,14 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 - **Playtests são um tipo próprio:** desligado por padrão. O programa entra direto nos playtests abertos; nos fechados só pede acesso se você permitir. Eles não contam para o limite de ativações da Steam.
 - **O resgate pausa enquanto você joga:** quando roda um jogo que o programa não iniciou, o resgate espera e continua assim que você o fecha, se quiser só depois de alguns minutos extras. Ligado por padrão.
 - **Depois de atualizar:** o catálogo pergunta uma vez à Steam os idiomas de todos os títulos (cerca de 25 minutos em segundo plano). Todas as opções ficam em `config.json` (`free_*`).
+
+### Novos pacotes grátis ao vivo da Steam (4.2.7)
+
+- **Minutos em vez da próxima busca:** a Steam mantém uma lista pública de tudo o que muda na loja. O programa agora a lê a cada cinco minutos, e um novo pacote grátis vai para o começo da fila no Free Packages, antes dos milhares que já esperam. Até agora ele só aparecia quando a lista inteira era pesquisada de novo.
+- **Sem login:** a lista é lida de forma anônima, sem sua conta, seu nome ou sua senha. Só para resgatar é preciso o login da Steam, como antes.
+- **Grátis, mas ainda não lançado:** esses pacotes são lembrados e adicionados assim que saem. O que aconteceu com o programa fechado é recuperado na próxima vez que ele abrir.
+- **O catálogo da Steam também fica em dia:** a mesma lista cita cada jogo, DLC e demo que acabou de mudar. Com o catálogo da Steam ligado, o programa os consulta na loja e grava as respostas direto no cache: preço, desconto, data de lançamento, análises, novos títulos. A atualização normal do catálogo continua para o que a lista da Steam não cobre mais.
+- **Você decide:** nove opções no novo quadro *Ao vivo da Steam* do Free Packages: com que frequência, o que vai para o começo, o que é avisado, se os achados são resgatados na hora mesmo com o Free Packages parado (desligado por padrão) e por quanto tempo tudo é lembrado.
 
 ## Verificações antes de resgatar (3.0.5)
 

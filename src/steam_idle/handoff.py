@@ -239,6 +239,13 @@ def claim_worker(stop_file: str | os.PathLike, new_parent: int) -> bool:
         return False
 
 
+def hold_places(pool, jobs: Iterable["HandoffJob"]) -> None:
+    """v4.6.0: games of the previous version keep their places until their run takes them over. Without
+    this, the run that is ready first gave the place of a waiting game away and 33 games ran."""
+    for job in jobs:
+        pool.hold(job.appid, job.mode, lambda pid=job.pid, created=job.created: same_process(pid, created))
+
+
 # -- app side --------------------------------------------------------------------
 
 @dataclass

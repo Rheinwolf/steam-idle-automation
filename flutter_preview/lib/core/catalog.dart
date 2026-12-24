@@ -550,6 +550,24 @@ class SteamCatalog {
     return true;
   }
 
+  /// v4.2.7: store answers about apps Steam has just changed (free_live.dart). [save] writes them.
+  /// True when the list of free apps is another one now.
+  bool takeLive(Map<int, Map> items, double now) {
+    Set<int> free() => {
+          for (final a in items.keys)
+            if (apps[a] case final e? when e.freeNow && e.comingSoon == false) a
+        };
+    final before = free();
+    items.forEach((appid, item) {
+      final there = item['success'] == 1;
+      if (!there && !apps.containsKey(appid)) return; // tools, servers, depots: nothing the Store knows
+      setDetails(appid, item, now).forEach(addFound);
+      if (there && '${item['name'] ?? ''}'.isNotEmpty) apps[appid]!.name = '${item['name']}';
+    });
+    final after = free();
+    return after.length != before.length || !after.containsAll(before);
+  }
+
   bool mergeApp(int appid, String name, int modified) {
     final e = apps[appid];
     if (e != null && e.modified == modified && e.name == name) return false;

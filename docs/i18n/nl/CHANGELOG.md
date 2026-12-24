@@ -9,6 +9,299 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.0] – 2026-12-24
+
+### Toegevoegd – Afscheidsreleases
+- **Een eigen pagina voor de laatste versies:** Het laatste klassieke venster (v4.6.9) en het laatste Flutter-programma voor de pc (v4.7.0) worden nog één keer als aparte release geplaatst, duidelijk gemarkeerd als laatste versie. Geen enkel programma biedt ze als update aan.
+
+## [4.6.9] – 2026-12-24
+
+### Opgelost – Het juiste spel maakt plaats voor prestaties
+- **Een bijna klaar spel wacht niet meer:** zolang Speeltijd plaatsen uitleent aan prestaties, pauzeert nu altijd het spel dat het verst van zijn doel is. Na een herstart, bijvoorbeeld voor een update, kon een spel met nog een paar minuten wachten terwijl een spel met nog vele uren bleef draaien. Nu wisselen die twee van plaats, en het gepauzeerde spel gaat als eerste verder zodra er een plaats vrij is. Spellen die je met de hand hebt gestart, houden hun plaats.
+- **De standaard voor iedereen:** *Het verst van zijn doel* is de standaard voor het spel dat plaatsmaakt, ook bij nieuwe installaties. Heb je in de instellingen een ander spel of een andere volgorde gekozen, dan blijft dat zo en wordt er niets gewisseld.
+
+## [4.6.8] – 2026-12-24
+
+### Toegevoegd – Telefoon-app: ping en wijzigingen
+- **Pingknop:** In het overzicht, onder de kaarten. Druk, wacht, en de milliseconden voor de hele reis van de telefoon naar de pc en terug verschijnen, samen met de gebruikte weg. Een tik op de kaart toont de laatste metingen, wat er gemeten wordt en de opties.
+- **Wijzigingen in de app:** Tik in de instellingen op de app-versie: alle versies, de nieuwste eerst, in jouw taal, met zoeken en markeringen voor de versie op de telefoon en op de pc. Een kopie blijft op de telefoon, dus ook zonder internet te lezen.
+
+## [4.6.7] – 2026-12-24
+
+### Toegevoegd – Telefoon-app: meteen naar de hoofd-pc
+- **Het overzicht kan uit:** Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen. De schakelaar staat bovenaan in de app-instellingen bij het startscherm; daar kies je ook de hoofd-pc.
+- **De weg is zichtbaar:** Onder de naam van de pc zie je nu hoe de telefoon verbonden is: thuisnetwerk, Tailscale of Cloudflare.
+
+## [4.6.6] – 2026-12-24
+
+### Toegevoegd – De afstandsbediening in één kaart
+- **Eén kaart in plaats van twee:** wifi thuis en Cloudflare onderweg staan nu bij elkaar, met eenvoudigere uitleg. Is de postbus ingesteld, dan verdwijnen de instelstappen.
+- **Het adres blijft:** het programma onthoudt het adres in de QR-code. Een ander geldt pas als je het bevestigt. Telefoons die al gekoppeld zijn, merken hier niets van.
+- **Welke weg gebruikt hij nu?** De kaart toont of je telefoon nu via wifi, Tailscale of Cloudflare verbonden is, of wanneer dat voor het laatst was. In alle drie de pc-vensters.
+- **Getest op een echte iPhone:** de weg via Cloudflare werkt op mobiele data, zelfs als pc en telefoon elk in hun eigen VPN zitten (Proton VPN). Een VPN mag op beide apparaten aan blijven.
+
+## [4.6.5] – 2026-12-24
+
+### Toegevoegd – Cloudflare bij de telefoonadressen
+- **Niet meer zoeken naar Cloudflare:** de adreslijst van de afstandsbediening bood alleen het thuisnetwerk en Tailscale, zonder te zeggen waarom. Nu legt een opmerking eronder uit dat deze keuze alleen over de QR-code gaat. Een tweede regel toont of de weg via Cloudflare is ingesteld en verbonden, en waar je die instelt. In alle drie de pc-vensters.
+- **Getest met een echt account:** Het instellen met een echt Cloudflare-account is gelukt en er werd geen creditcard gevraagd. Een telefoon op mobiele data is nog niet getest.
+
+## [4.6.4] – 2026-12-24
+
+### Nieuw – Tabel: wat er op heel Steam mogelijk is
+- **Alles in één oogopslag:** een kleine tabel op het tabblad Prestaties heeft drie rijen: *Bibliotheek*, *Met alle gratis pakketten* en *Alle spellen op Steam*. Elke rij toont de spellen, hun prestaties, wat je al hebt en onder *Telt voor Steam* het deel dat op je profiel verschijnt. Elke rij bevat de rij erboven.
+- **Geen verzonnen getallen:** de laatste rij heeft de Steam-catalogus in de cache nodig; tot dan staat dat er in plaats van een nul. Zolang er spellen niet gecontroleerd zijn, betekent *≥* "minstens". Spellen die niet meer te koop zijn tellen niet mee, en een opmerking zegt om hoeveel prestaties het gaat.
+- **Instelbaar:** de knop *Tabel* klapt de tabel in; kolommen, niet meer verkochte spellen en demo's zijn in de instellingen om te schakelen. In een laag venster gaat de lijst voor, een klik op de knop toont de tabel toch.
+
+## [4.6.3] – 2026-12-24
+
+### Nieuw – Voorvertoningsmerk en terug naar elke versie
+- **Voorvertoningsmerk:** in het venster met het wijzigingenlogboek staat achter een versie die nog niet klaar is *(voorvertoning)*. Het merk verdwijnt vanzelf zodra de bestanden er zijn, ook als het venster open is.
+- **Terug naar elke versie:** klik op een oudere versie en dan bijvoorbeeld op *Terug naar v3.7.0*. Een waarschuwing zegt dat nieuwere cache- en instellingsgegevens er mogelijk niet bij passen. *Doorgaan* is pas na 10 seconden aan te klikken.
+- **Er gaat niets verloren:** eerst worden je instellingen en lijsten gekopieerd, en automatische updates gaan uit zodat het programma niet meteen weer omhoog klimt. Keer je terug naar deze versie of een nieuwere, dan worden instellingen die de oude had weggelaten weer aangevuld. Dit is allemaal te wijzigen onder *Geavanceerd* in de update-instellingen.
+- **Heel oude versies:** tot en met 3.6.7 is er geen bestand waarnaar het programma zelf kan overstappen. Dan gaat de downloadpagina open.
+
+## [4.6.2] – 2026-12-24
+
+### Nieuw – Elk Steam-pakket in de cache
+- **Pakkettencatalogus:** de cache-opties hebben een nieuw blok onder de Steam-catalogus. *De hele pakkettencatalogus cachen* vraagt Steam naar elk pakketnummer dat bestaat en bewaart de antwoorden in `steam_cache.db`: naam, prijs, inhoud en korting van alles in de winkel, plus wat Steam prijsgeeft over pakketten buiten de winkel. Van veel daarvan zegt Steam alleen dat ze bestaan.
+- **In je eigen tempo:** je start, pauzeert en ververst hem los van al het andere. De eerste ronde duurt ongeveer vijf tot zes uur; na een pauze of herstart gaat hij op dezelfde plek verder. Hij staat uit tot je hem aanzet, en jij kiest hoeveel er wordt geladen.
+- **Blijft vanzelf actueel:** pakketten die in de wijzigingenlijst van Steam staan, worden binnen enkele minuten opnieuw opgevraagd. Daarnaast zijn er korte rondes volgens de regel in de cachetabel en elke 30 dagen een volledige. Verversen wist nooit iets.
+- **Pakketzoeker inbegrepen:** zolang de catalogus aanstaat, gebruikt de pakketzoeker zijn lijst en laadt hij geen eigen lijst meer.
+
+## [4.6.1] – 2026-12-24
+
+### Opgelost – Speeltijd- en prestatiecijfers kloppen en haperen niet meer
+- **Prestaties tellen maar één keer (Python-vensters):** werd de bibliotheek tijdens een run ververst, dan werd alles wat al ontgrendeld was nog eens opgeteld. In een echte run waren er 628 ontgrendeld en werden er 1093 getoond. De vensters tellen nu vanaf het begin van de run, ook na een update, een stop of een pauze. Ook de resterende tijd krimpt niet meer ten onrechte.
+- **Cijfers die bij elkaar passen:** een spel dat onder Prestaties draait, krijgt zijn uren nu ook in de speeltijdlijst. Een laat antwoord van Steam neemt geen cijfers meer terug. Na handmatig vergrendelen of ontgrendelen toont de lijst meteen het juiste aantal. De regel onderaan hoort bij de weergave die open is.
+- **Minder haperen in het klassieke venster:** de achtergrond gaat opzij terwijl het venster één keer per seconde opnieuw tekent, en een lijst die niemand ziet wordt niet getekend. Gemeten op een testcomputer met 3.955 spellen en een drukke achtergrond: ongeveer 0,05 in plaats van 0,4 tot 1,2 seconde per keer.
+
+## [4.6.0] – 2026-12-24
+
+### Opgelost – Het blijven 32 spellen als je er zelf een start
+- **Vanzelf plaats:** start je een spel terwijl alle 32 plaatsen bezet zijn, dan maakt het idle-spel dat het verst van zijn doel is nu vanzelf plaats, meestal binnen een paar seconden. Jouw spel en de idle-spellen zijn samen weer 32, en de lijst laat het zien. Sluit je je spel, dan gaat het idle-spel verder met zijn uren. Staat 'Pauzeren als ik zelf een game speel' aan, dan pauzeren zoals voorheen alle idle-spellen.
+- **Je instelling gaat mee:** tot nu toe meldde het programma het alleen, tenzij je dat had veranderd. Bij de eerste start gaat elke installatie één keer over op plaats maken. Wil je alleen de melding, kies dan *Alleen melden* in de instellingen; die keuze blijft daarna staan.
+- **Geen 33 na een update:** na de herstart voor een update gaf speeltijd de plaats van een nog lopend achievement-spel aan een ander spel, zodat er een tijdje 33 liepen. Spellen die tijdens een update doorlopen, houden nu hun plaats.
+- **Nieuwe versies staan eerder in de lijst:** een versie staat kort na het samenvoegen op de releasepagina, met de opmerking dat de programma's nog worden gebouwd. Net als voorheen wordt ze pas als update aangeboden als de bestanden er zijn.
+
+## [4.5.9] – 2026-12-24
+
+### Toegevoegd – Telefoonbediening onderweg, zonder VPN
+- **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
+- **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
+- **Goed om te weten:** het staat uit tot je het instelt, en iedereen gebruikt een eigen account. Tailscale werkt nog steeds, nu met stappen en een controle die zegt wat er ontbreekt. Tot nu toe is de postbus getest met de software van Cloudflare op een computer, nog niet met een echt account en een telefoon op mobiel internet.
+
+## [4.5.8] – 2026-12-23
+
+### Toegevoegd – Je oude gegevensmap verbinden, zoals een Steam-bibliotheek
+- **Nieuwe Windows, alles is er nog:** klik in de instellingen, groep Mappen, op *Bestaande map koppelen* en kies de map die je eerder gebruikte, bijvoorbeeld op een externe schijf. Het programma herkent instellingen, lijsten, caches en winkelafbeeldingen, laat zien wat het heeft gevonden en gebruikt die map vanaf dan. Dat werkt ook als je verhuist naar een map waar al gegevens in staan. In alle vensters, ook in het klassieke.
+- **Samengevoegd, niet overschreven:** wat het verse programma tot dan toe heeft verzameld, komt bij de oude gegevens. Lijsten worden verenigd, speeltijd telt nooit dubbel, bij prijzen en andere bewaarde antwoorden geldt de nieuwste, bij afbeeldingen de grootste. De oude versie van elke gewijzigde lijst blijft in de map `_before_merge …`, en als er iets misgaat, is alles zoals voorheen. Onder *Geavanceerd* kies je wiens instellingen gelden.
+- **Goed om te weten:** sleutels en aanmeldingen zijn versleuteld met de sleutel van de oude Windows. Het programma zegt welke je opnieuw moet invoeren; een verhuispakket (`.siapack`) van toen brengt ze terug. Hoort de map bij een ander Steam-account, dan worden die lijsten voor dat account bewaard en nooit met de jouwe gemengd.
+
+## [4.5.7] – 2026-12-23
+
+### Verbeterd – Eén cache voor alles
+- **Eén plek voor alle afbeeldingen:** elk venster haalt zijn spelafbeeldingen nu uit hetzelfde bestand, `store_pictures.db`, en geen afbeelding wordt twee keer geladen. De oude map `cover_cache` wordt overgenomen: elke afbeelding wordt gekopieerd en vergeleken, en pas dan wordt het oude bestand verwijderd. Er wordt niets opnieuw gedownload.
+- **Meteen aanwezig:** spellenlijst, Steam-gezin, verlanglijst, inventaris, marktprijzen, voorraad van de ruilbot en modversies staan in `steam_cache.db`. Na de start zie je de laatste stand met de leeftijd ervan, tot Steam heeft geantwoord. Games starten alleen met de verse lijst, en vóór een verkoop wordt Steam opnieuw gevraagd.
+- **Eén tabel voor alle caches:** elke cache toont aantal, grootte en leeftijd en is daar te vernieuwen of te verwijderen. *Vernieuwen* verwijdert nooit iets. Aanmeldingen, cookies en sleutels komen nooit in de cache.
+- **Jouw keuze voor afbeeldingen vooraf:** alleen je eigen games, of de hele winkel met jouw games eerst. De hele winkel is ongeveer 12 GB en laadt alleen als je dat inschakelt.
+
+## [4.5.6] – 2026-12-23
+
+### Opgelost – Voortgang bij het verplaatsen van mappen, vensters op de juiste plek
+- **De balk loopt mee:** bij het verplaatsen van mappen volgen balk en percentage nu het kopiëren, vergelijken en verwijderen van de oude bestanden. Eerst stonden ze in het laatste deel op 0 %, terwijl alles goed ging. Lege mappen op de oude plek verdwijnen ook.
+- **Vensters waar je kijkt:** elk venster dat opent, verschijnt in het midden waar het programma is, of vóór een herstart was, en niet meer op het hoofdscherm. Is dat scherm er niet meer, dan wordt het hoofdscherm gebruikt. Kleine meldingen plaatst Windows zelf; ze komen op hetzelfde scherm.
+- **Wijzigingen altijd bij de hand:** het programma laadt de hele lijst met wijzigingen op de achtergrond en bewaart die in de cachedatabase `steam_cache.db`. Ze opent meteen, ook zonder internet.
+
+## [4.5.5] – 2026-12-23
+
+### Toegevoegd – Je plaats op Steam Ladder
+- **Plaats in het land en de wereld (optioneel):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. In alle vensters, ook in het klassieke. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
+
+## [4.5.4] – 2026-12-23
+
+### Nieuw – Goedkope gamepakketten vinden en het Steam-winkelwagentje vullen
+- **Pakketten naast Games in de winkelzoeker:** elke bundel en elk pakket op Steam (ongeveer 49.500) met het aantal games, hoeveel daarvan nieuw voor je zijn en de prijs per nieuwe game. Met kant-en-klare zoekopdrachten zoals *Goedkoopst per spel* of *Alles tot 1 €*, filters en sortering. De eerste keer laden duurt ongeveer tien minuten, daarna is de lijst er meteen.
+- **Aanvinken en verzamelen:** vink in beide lijsten games en pakketten aan, bijvoorbeeld alles van 49 cent, en *In de winkelwagen leggen* legt ze samen in je Steam-winkelwagentje. Eerst zie je de lijst met de prijzen van vandaag. Wat je al hebt, wat al in het wagentje ligt of in een aangevinkt pakket zit, blijft weg.
+- **Het programma betaalt nooit:** het vult alleen het wagentje. De aankoop rond je zelf af op de pagina van Steam.
+- **Eerlijke opmerking:** het laden van pakketten en prijzen is met het echte Steam getest. Het vullen van het wagentje met een aangemeld account is tot nu toe alleen met een nagebootst Steam getest.
+
+## [4.5.1] – 2026-12-23
+
+### Nieuw – Playlists en alleen betaalde games
+- **Playlists:** zet maximaal 32 favoriete games in een lijst met een eigen naam, druk op één knop en ze draaien tot je ze stopt. Zoveel lijsten als je wilt; met een rechtsklik op een game voeg je die toe.
+- **Alleen betaalde games:** de speeltijd neemt dan alleen games met een prijs, op Steam of door jou ingevuld. Gratis games, titels zonder prijs en uit de familie geleende games blijven buiten.
+- **Jij beslist:** in plaats van te draaien tot je stopt, kan een lijst ook tot een aantal uren per game gaan. Volgorde, games tegelijk en de uitsluitlijst stel je per lijst in. Wisselen kan ook terwijl er games draaien.
+
+## [4.5.0] – 2026-12-23
+
+### Verbeterd – Het nieuwe venster loopt soepel
+- Soepel nieuw venster van het Python-programma: thema’s, pagina’s en lijsten reageren meteen, actieve games zijn groen.
+
+## [4.4.9] – 2026-12-23
+
+### Verbeterd – iPhone-app: naam, demo en AltStore
+- **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
+- **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
+- **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
+
+## [4.4.8] – 2026-12-23
+
+### Verbeterd – iPhone-app met alle details en een nieuw ontwerp
+- **Elke kaart gaat open:** Speeltijd, prestaties, Free Packages, bibliotheek, totale uren, struikeldraad en Steam-evenementen hebben nu elk een eigen pagina. Elk spel ook, met prijs, speelduur, ProtonDB en zijn prestaties. Geheime blijven bedekt tot je erop tikt. De Android-app heeft dezelfde pagina's.
+- **Nieuw uiterlijk voor iOS 27:** De covers vullen zich van onderaf met kleur tot het doel is bereikt, grote cijfers tonen in één oogopslag wat er loopt, kaarten en knoppen zijn van Liquid Glass. Oudere iPhones vanaf iOS 17 krijgen matglas.
+- **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
+- **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
+
+## [4.4.7] – 2026-12-23
+
+### Verbeterd – Eerst het venster, dan de rest
+- Snellere start van het Python-programma: eerst venster, overzicht en lopende spellen, de rest één voor één.
+
+## [4.4.6] – 2026-12-23
+
+### Nieuw – Bij Steam aanmelden met de telefoon
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
+
+## [4.4.5] – 2026-12-23
+
+### Verbeterd – Minder geheugen
+- **Grote caches staan nog maar één keer in het RAM:** beide programma's hielden een tweede kopie, als tekst, van de hele Steam-catalogus en alle prijzen vast. Die is weg; bij het opslaan wordt alleen geschreven wat veranderd is.
+
+## [4.4.4] – 2026-12-23
+
+### Toegevoegd – De ranglijstjager in het klassieke venster
+- **Op de statistiekpagina van het klassieke venster:** Totale speeltijd, tempo, aftellen tot op de seconde, rangtitel en alle doelen staan er nu ook, met een eigen groep in de instellingen. In een klein venster scrolt de pagina in plaats van alles samen te persen.
+
+### Opgelost
+- **Eén totale speeltijd:** De tegel “Totale speeltijd” telt dezelfde games en uren als de ranglijstjager, dus beide tonen altijd hetzelfde getal.
+- **Eén taal in de statusregel:** Waarom Steam geen gratis pakketten meer aanneemt, stond er altijd in het Engels. Nu is de hele regel in jouw taal, in alle 17.
+
+## [4.4.3] – 2026-12-23
+
+### Opgelost – De Steam-aanmelding legt het programma niet meer stil
+- **Op tijd vernieuwd:** tot drie uur voordat de Steam-aanmelding verloopt, haalt het programma op de achtergrond een nieuwe op, zonder Free Packages te onderbreken. Vink daarvoor bij het aanmelden één keer *Onthoud mij* aan. Het kleine browservenster wordt nu netjes gesloten, zodat de aanmelding echt bewaard blijft.
+- **Alleen Free Packages wacht:** moet je je toch opnieuw aanmelden, dan lopen speeltijd en achievements door. Daarna gaat Free Packages verder met hetzelfde pakket. Geen melding houdt nog het hele programma tegen.
+
+## [4.4.2] – 2026-12-23
+
+### Nieuw – Je start zelf een 33e spel
+- **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.
+- **Plaats maken (optioneel):** als je wilt, maakt het idle-spel dat het verst van zijn doel is plaats. Het houdt zijn uren en gaat verder zodra je je spel sluit. Welk spel weggaat, vanaf hoeveel spellen, hoe snel en hoe vaak je het hoort: alles is instelbaar.
+
+## [4.4.1] – 2026-12-23
+
+### Nieuw – Elke sessie wordt vastgelegd
+- **Beide programma's schrijven mee:** welk spel wanneer draaide en wanneer een gratis pakket is opgehaald, blijft nu voorgoed bewaard in één klein bestand per jaar in de gegevensmap (`play_history_2026.json`). Het blijft op je computer.
+
+## [4.4.0] – 2026-12-23
+
+### Nieuw – Eén knop stopt alles
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
+## [4.3.9] – 2026-12-23
+
+### Nieuw – Goedemorgenrapport
+- **Elke ochtend op je telefoon:** hoeveel uren er sinds het vorige rapport bijkwamen en bij welke games, nieuwe gratis games, prestaties, fouten en wat er nu draait. Het rapport komt aan in de telefoon-app, en ook via ntfy als pushberichten aan staan.
+- **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
+- **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
+- **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
+## [4.3.8] – 2026-12-23
+
+### Nieuw – Ranglijstjager
+- **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
+- **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
+
+## [4.3.7] – 2026-12-23
+
+### Nieuw – De app bewaakt de eigen speeltijd
+- **Merkt het zelf:** elke 10 minuten vraagt de app Steam naar de eigen uren. De app meldt zich als er twee uur lang niets bijkomt terwijl er spellen draaien, als losse spellen niets krijgen of als app en Steam meer dan 3 uur verschillen. De melding komt in het logboek, op de pc en op de telefoon, daarna volgt het sein veilig.
+- **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
+- **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
+
+## [4.3.6] – 2026-12-23
+
+### Nieuw – De inventaris heeft een eigen pagina
+- **Alles in één lijst:** de nieuwe pagina *Inventaris* in het hoofdvenster toont al je Steam-inventarissen samen: kaarten, achtergronden, emoticons, boosterpacks en de items van je games. Met de waarde na Steams kosten, als lijst of opgeteld per game, en met filters voor game, soort, status en prijs.
+- **Alles eruit:** *Alles wat getoond wordt verkopen* biedt aan wat je filter overlaat. Eerst zie je elk item, het aantal stuks en wat je na de kosten krijgt; zonder jouw ja wordt er niets verkocht. Afhankelijk van het account wil Steam daarna elke aanbieding bevestigd zien in de telefoon-app. Het programma zegt het je, maar kan het niet voor je doen.
+- **Favorieten blijven:** *Beschermen / vrijgeven* voorkomt dat een item wordt verkocht, in edelstenen veranderd of geopend. *Items van deze game nooit verkopen* slaat een hele game over. Wat duurder is dan een prijs die jij instelt (standaard 2), wordt alleen per stuk aangeboden.
+- **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+
+## [4.3.5] – 2026-12-23
+
+### Nieuw – Idle-status op de Steam Deck
+- **Direct in de Spelmodus:** een plugin voor Decky Loader toont in het snelmenu (knop …) wat je pc doet: speeltijd, prestaties, gratis pakketten, resterende tijd en de spellen die nu lopen. Hij kan ze starten en stoppen en meldt het als iets klaar is.
+- **Versleuteld zoals de telefoon-app:** dezelfde controle van het certificaat van de pc en dezelfde eenmalige codes. Je vergelijkt één keer de vingerafdruk en typt de code van 8 tekens.
+- **Zoals jij wilt:** wat er te zien is, welke meldingen komen, hoe vaak er gekeken wordt en de taal zijn instelbaar, met aanbevolen waarden.
+- **Nog niet op een echte Steam Deck geprobeerd:** getest met het echte deel van het pc-programma en een nagebootst Steam-scherm. Meld wat er op jouw Deck niet klopt.
+
+## [4.3.4] – 2026-12-23
+
+### Toegevoegd – Ontbrekende kaarten bij de ruilbot
+- **Ontbrekende kaarten bij de ruilbot:** de badgelijst toont welke ontbrekende kaarten de bot van SteamCardExchange op voorraad heeft. Open een set en bij elke ontbrekende kaart staan de voorraad en de prijs in credits. Het wordt alleen getoond en gelinkt, het programma verstuurt nooit een ruilaanbod.
+- **Licht voor de site:** één verzoek geldt voor alle games en blijft 6 uur bewaard. Het gebeurt alleen als je erom vraagt, zonder inloggen en zonder accountgegevens. Filter, grenzen en automatisch opzoeken zijn instelbaar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nieuw – Uitspeeltijd, Steam Deck en ProtonDB als filter
+- **In de winkelzoekfunctie:** twee nieuwe kolommen, de uitspeeltijd en *ProtonDB* (hoe goed een spel draait onder Linux en op de Steam Deck). Beide kun je sorteren, in het formulier filteren en in de zoekregel typen, bijvoorbeeld `deck:verified beat<=10` of `proton:gold`. De knop *Uitspeeltijden en ProtonDB laden* vraagt de spellen van de huidige zoekopdracht op.
+- **In de collectieregels:** uitspeeltijd, het deel dat je al gespeeld hebt, dagen sinds je laatst speelde en ProtonDB zijn nieuwe voorwaarden, dus “geverifieerd voor Steam Deck en onder 10 uur” is één regel. Nieuwe sjablonen zijn onder andere *Gemeesterd* (100 % achievements en langer gespeeld dan uitspelen duurt) en *Gestopt* (begonnen, niet af en maandenlang niet aangeraakt).
+- **Rekening houden met andere sites:** ProtonDB wordt spel voor spel gevraagd, en alleen voor spellen die aan alle andere voorwaarden voldoen. Antwoorden blijven bewaard. Zolang een score ontbreekt, is het schrijven van collecties geblokkeerd, zodat er geen spel per ongeluk uitvalt. Uitspeeltijden komen van IGDB met je eigen gratis sleutel of uit tijden die je zelf hebt ingevuld.
+
+## [4.3.2] – 2026-12-23
+
+### Nieuw – Meer voor kaarten en markt
+- **Hoogste kooporder:** de inventaris toont wat iemand nu meteen voor een voorwerp zou betalen. *Aan kooporders verkopen* verkoopt direct voor die prijs, maar alleen vanaf een deel van het goedkoopste aanbod dat jij instelt (standaard 70 %).
+- **Nieuwe prijzen voor je eigen aanbiedingen:** het programma berekent nieuwe prijzen volgens jouw prijsregel en toont oud en nieuw naast elkaar. Alleen wat je bevestigt wordt gewijzigd. Je stelt in hoever een prijs mag dalen en vanaf welke leeftijd en welk verschil hij wordt aangepast.
+- **Boosterpakketten:** een nieuw tabblad toont voor welke spellen je pakketten kunt maken, hoeveel edelstenen ze kosten en of het loont. Maken en openen kan daar meteen, na een voorbeeld en jouw ja. Omdat geen van beide ongedaan te maken is, staat het uit tot je het toestaat.
+- **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
+
+### Opgelost – Inventaris, kaarten en markt herkennen je aanmelding weer
+- **„Niet aangemeld” terwijl je dat wel bent:** Steam geeft voor zijn communitypagina's een eigen aanmelding uit. Het programma haalt die nu zelf op via zijn aanmeldvenster; eerder stuurde het de aanmelding van de winkel, die Steam daar weigert. Kaarten farmen en de telling van saleartikelen in de evenementhulp hadden dezelfde oorzaak. Heeft het programma nog geen opgeslagen aanmeldvenster, meld je dan nog één keer aan.
+
+## [4.3.1] – 2026-12-23
+
+### Nieuw – Pushberichten naar de telefoon
+- **Komt ook aan als de telefoon-app dicht is:** een spel heeft zijn doel bereikt, alles is klaar, iets is gestopt, er zijn nieuwe gratis pakketten. Het bericht bereikt je nu ook onderweg, zonder dat de telefoon-app draait.
+- **Zo werkt het:** Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen.
+- **Alarm als de pc stilvalt:** loopt de pc vast of valt de stroom of het internet uit, dan gaat de telefoon na 30 minuten af (instelbaar). Het alarm ligt klaar op de server en de pc schuift het steeds vooruit zolang hij leeft.
+- **Ook vanaf de telefoon:** de telefoon-apps hebben een nieuw onderdeel dat push inschakelt, het kanaal toont en kopieert en een test stuurt.
+- **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
+
+## [4.3.0] – 2026-12-23
+
+### Opgelost – Pictogram naast de klok
+- **Pictogram naast de klok:** het staat er nu zolang het programma draait. Tot nu toe verscheen het alleen als het venster verborgen was of als de X of de minimaliseerknop het daar moest verbergen. Uit te zetten in de instellingen (`tray_always`).
+- **Komt vanzelf terug:** is de taakbalk na het aanmelden nog niet klaar of start die opnieuw, dan zet het programma het pictogram terug. Verbergt Windows het achter het pijltje ^, dan opent een nieuwe knop de juiste Windows-pagina, want alleen jij mag dat wijzigen.
+
+## [4.2.9] – 2026-12-23
+
+### Opgelost – Het venster komt terug zoals het was
+- **Na een update terwijl het geminimaliseerd was:** was het venster geminimaliseerd toen een update werd geïnstalleerd, dan kwam het klein terug in plaats van gemaximaliseerd. Het programma onthoudt nu hoe het venster eruitzag voordat het werd geminimaliseerd.
+
+## [4.2.8] – 2026-12-23
+
+### Nieuw – Updates melden zich (push)
+- **Bericht krijgen in plaats van vragen:** nieuwe keuze onder *Instellingen → Updates → Tijdens het draaien*: “Zodra er een versie uitkomt (push)”. Het programma houdt een lijn open met de gratis dienst ntfy.sh en krijgt bericht zodra een versie klaar is. Kijken, downloaden en controleren gebeurt nog steeds bij GitHub, en één keer per dag kijkt het zelf, voor het geval een bericht verloren ging. Uit totdat je het kiest, want ntfy.sh ziet je IP-adres.
+- **Elke 5 minuten betekent elke 5 minuten:** het vaste tijdstip met dag, uur en minuut is weg. Had je dat gekozen, dan geldt nu de tussentijd die ernaast staat.
+- **Alleen wat telt:** het klassieke venster verbergt update-opties die bij jouw keuze niets doen.
+
+## [4.2.7] – 2026-12-23
+
+### Nieuw – Nieuwe gratis pakketten live van Steam
+- **Minuten in plaats van de volgende zoekronde:** Steam houdt een openbare lijst bij van alles wat in de winkel verandert. Het programma leest die nu elke vijf minuten, en een nieuw gratis pakket komt vooraan in de rij van Free Packages, vóór de duizenden die al wachten. Tot nu toe dook het pas op als de hele lijst opnieuw werd doorzocht.
+- **Zonder aanmelden:** de lijst wordt anoniem gelezen, zonder je account, naam of wachtwoord. Alleen voor het ophalen is zoals altijd je Steam-login nodig.
+- **Gratis, maar nog niet uit:** zulke pakketten worden onthouden en toegevoegd zodra ze verschijnen. Wat gebeurde terwijl het programma dicht was, wordt bij de volgende start ingehaald.
+- **Ook de Steam-catalogus blijft vers:** dezelfde lijst noemt elke game, DLC en demo die net is gewijzigd. Staat de Steam-catalogus aan, dan zoekt het programma ze op in de winkel en schrijft het de antwoorden meteen in de cache: prijs, korting, verschijningsdatum, recensies, nieuwe titels. De gewone catalogusupdate blijft lopen voor alles wat Steams lijst niet meer dekt.
+- **Jij beslist:** negen opties in het nieuwe vak *Live van Steam* in Free Packages: hoe vaak, wat vooraan komt, wat wordt gemeld, of vondsten meteen worden opgehaald, ook als Free Packages niet loopt (standaard uit), en hoe lang alles wordt onthouden.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nieuw – Eén plek voor alle mappen

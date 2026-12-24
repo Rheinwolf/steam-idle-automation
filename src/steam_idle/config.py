@@ -16,6 +16,8 @@ from typing import Iterable, Optional
 from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
+from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS
+from .stop_all import PARTS as _STOP_PARTS
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -25,12 +27,12 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json")
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -193,7 +195,7 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
         except OSError:
             continue
         found_any = False
-        for name in DATA_FILES:
+        for name in (*DATA_FILES, *sorted(p.name for p in src.glob("play_history_*.json"))):
             src_file = src / name
             dst_file = target_dir / name
             if src_file.is_file() and (overwrite or not dst_file.is_file()):
@@ -476,7 +478,7 @@ DEFAULT_EXCLUDED = {
 
 
 _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "ppa", "reviews", "released",
-                         "tags", "owned")
+                         "deck", "beat", "proton", "tags", "owned")
 
 
 # AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
@@ -510,6 +512,26 @@ class Settings:
     slot_share_return_seconds: float = 30.0
     slot_share_slow_minutes: float = 30.0
     slot_share_slow_max: int = 0
+    # v4.3.8 rank hunter (rank_hunter.DEFAULTS explains every key)
+    rank_card: bool = True
+    rank_goal_mode: str = "list"
+    rank_goals: str = "10000; 20000; 50000; 100000; 250000; 500000; 1000000"
+    rank_step_hours: int = 2000
+    rank_step_rows: int = 5
+    rank_clock: str = "seconds"
+    rank_titles: bool = True
+    rank_pace: str = "auto"
+    rank_window_days: int = 7
+    rank_min_hours: int = 12
+    rank_history_days: int = 0
+    rank_count_free: bool = True
+    rank_count_apps: bool = True
+    rank_count_family: bool = False
+    rank_ladder: bool = False
+    rank_ladder_area: str = "country"
+    rank_ladder_hours: int = 24
+    rank_ladder_rows: int = 5
+    ladder_key: str = ""                   # own Steam Ladder key
     # v4.1.2 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
     include_family: bool = True
@@ -527,6 +549,24 @@ class Settings:
     # v4.1.8 games without a licence (licence.DEFAULTS explains both)
     licence_check: bool = True
     licence_retry_days: int = 7
+    # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
+    limit_watch: bool = True
+    limit_watch_action: str = "room"
+    limit_watch_room_default: bool = True    # v4.6.0: False/missing = "tell" may be the old default (limit_watch.py)
+    limit_watch_pick: str = "most_left"
+    limit_watch_total: int = 32
+    limit_watch_seconds: float = 5.0
+    limit_watch_after_seconds: float = 0.0
+    limit_watch_repeat_minutes: float = 0.0
+    limit_watch_desktop: bool = True
+    limit_watch_phone: bool = True
+    # v4.4.1 year in review (idle_review.DEFAULTS)
+    review_top: int = 8                      # games on the duty list, 3-12
+    review_ach_runs: bool = True             # runs that only unlock achievements count as well
+    review_names: bool = True                # names of games, also in saved pictures
+    review_humor: bool = True                # the reference letter with a wink
+    review_animate: bool = True              # pages turn, the stamp comes down
+    review_remind: bool = True               # a line on the statistics page around New Year
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -569,13 +609,22 @@ class Settings:
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
+    ach_table_on: bool = True                # v4.6.4: table library / free packages / all of Steam in the Achievements tab
+    ach_table_games: bool = True             # … with the number of games
+    ach_table_have: bool = True              # … with what is unlocked already
+    ach_table_gone: bool = False             # … count games that are no longer sold as well
+    ach_table_only_games: bool = False       # … last row without demos and software
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     log_dir: str = ""                        # v4.2.6: own folder for steam_idle.log ("" = data folder)
+    connect_settings: str = "old"            # v4.5.8: connecting an old folder: whose settings count: old (the folder) | new (this PC)
     move_compare: str = "content"            # v4.2.6: moving folders compares: content (SHA-256) | size
     move_originals: str = "delete"           # v4.2.6: originals after the comparison: delete | keep
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_memory: str = "auto"             # v4.4.5: "full" = whole catalog in RAM · "part" = most of it stays in the file
+    catalog_memory_auto_gb: int = 24         # "auto": the whole catalog from this much built-in RAM on (2–1024)
+    catalog_memory_entries: int = 5000       # "part": full entries that stay in RAM (500–400000)
     catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
     profile_scan_scope: str = "catalog"      # v3.8.9: Steam-profile check: "library" only or library + "catalog"
     profile_page_delay: float = 2.0          # v3.8.9: seconds between two store pages of the profile check
@@ -603,12 +652,11 @@ class Settings:
     update_log_tests: bool = False        # also the lines about new tests
     # v4.2.0 (updater.OPTIONS, update_auto): automatic updates like on a phone
     update_check_start: bool = True       # update_watch: look right after the start
-    update_check_plan: str = "every"      # every ... | clock = at a fixed time
+    update_check_plan: str = "every"      # every ... | push = when told (update_push)
     update_check_every: int = 6
     update_check_unit: str = "hours"      # minutes | hours | days | weeks | months
-    update_check_day: str = "any"         # clock: any | mon ... sun
-    update_check_hour: int = 3
-    update_check_minute: int = 0
+    update_push_rest_hours: int = 24      # v4.2.8, push: look this often anyway
+    update_push_spread_seconds: int = 30  # push: wait a random time up to this after the message
     update_mode: str = "load"             # off | load (and tell) | auto (install by itself, games keep running)
     update_install_when: str = "unused"   # unused | away | no_games | start | now
     update_quiet_minutes: int = 5         # unused/away: for this long
@@ -620,21 +668,44 @@ class Settings:
     update_min_age_hours: int = 0         # let others try a new version first
     update_min_gap_hours: int = 0         # at least this long between two automatic updates
     update_tell_after: bool = True        # say afterwards what was installed
+    update_back_updates: str = "stay"     # v4.6.3, after a downgrade: stay = off, but told | quiet = off | keep
+    update_back_backup: bool = True       # copy settings and lists before a downgrade ...
+    update_back_keep: int = 5             # ... and keep so many copies
     setup_live_update: bool = True        # v4.1.6: a Setup may swap the files of the running program, games keep going
     setup_live_wait_minutes: int = 10     # v4.1.6: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
+    start_order: str = "staged"           # v4.4.7: "staged" = window and overview first, the rest after · "together"
+    start_wait_seconds: int = 3           # staged: pause after the overview is there (0-120)
+    start_pause_seconds: int = 2          # staged: pause between two parts (0-60)
+    start_limit_seconds: int = 90         # staged: go on without the overview after this long (10-600)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
+    tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
     remember_window: bool = True          # v3.5.5: reopen on the same monitor, spot, size and maximized/fullscreen
     tray_hint_shown: bool = False         # v3.5.5: the "still running next to the clock" bubble was shown once
+    # v4.4.0: "Stop everything" / "Stop everything and quit" (stop_all.py)
+    stop_all_buttons: str = "both"        # at the top of the window: "both" | "stop" | "quit" | "none"
+    stop_all_ask: str = "never"           # "never" | "running" | "always"
+    stop_all_parts: list = field(default_factory=lambda: list(_STOP_PARTS))
+    stop_all_hold: str = "manual"         # automatic starts afterwards: "manual" (rest) | "minutes" | "none"
+    stop_all_hold_minutes: int = 60
+    stop_quit_ask: str = "never"
+    stop_quit_wait_seconds: int = 15      # what games get to end cleanly before they are killed
+    stop_quit_resume: bool = True         # the next autostart carries on with what ran
+    stop_quit_server: bool = True         # also ends a server mode that runs on its own
+    # v4.5.1: playlists and "paid games only" (playlists.py explains every key)
+    playlists: list = field(default_factory=list)
+    playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
+    playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
     remote_enabled: bool = False          # phone remote: serve the remote page + API on remote_port
     remote_port: int = 8765
+    remote_address: str = ""              # address in the QR code, "" = the first one (home network)
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
     remote_tls: bool = True               # HTTPS with the PC's own certificate (pinned by the phone)
     remote_cert_renew: str = "start"      # "never" | "start" (every program start) | "interval"
@@ -695,6 +766,16 @@ class Settings:
     free_reload_manual_skips: bool = False # skips you chose yourself (right-click)
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
+    # v4.2.7: new free packages from Steam's own list of changes, read without an account (free_live.py)
+    free_live: bool = True
+    free_live_minutes: int = 5             # look every N minutes
+    free_live_first: str = "all"           # in front of the queue: all | timed (limited giveaways) | off
+    free_live_claim: bool = False          # add finds at once, also while Free Packages is not running
+    free_live_tell: str = "all"            # announce: all | timed | off
+    free_live_unreleased: bool = True      # remember packages that are not out yet
+    free_live_recheck_hours: int = 6       # look at those again every N hours
+    free_live_keep_days: int = 30          # drop a find nobody added after N days
+    free_live_catalog: bool = True         # write changed games into the Steam catalog (needs catalog_cache)
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
@@ -736,6 +817,9 @@ class Settings:
     beat_missing: str = "skip"             # games without a time: skip | fixed (skip_above_hours)
     beat_column: bool = True               # show the times in the library
     beat_cache_days: int = 30              # ask IGDB again after this many days
+    # v4.3.3 ProtonDB ratings (protondb.DEFAULTS)
+    proton_cache_days: int = 30            # ask ProtonDB again after this many days
+    proton_pause_ms: int = 300             # pause between two questions
     igdb_client_id: str = ""               # own Twitch application (free), for IGDB
     igdb_client_secret: str = ""
     # v4.1.1 game pictures (pictures.DEFAULTS)
@@ -797,6 +881,44 @@ class Settings:
     market_price_hours: int = 12
     market_currency: int = 3
     market_destroy_enabled: bool = False
+    # v4.3.2: buy orders, new prices for own listings, booster packs
+    market_orders_with_prices: bool = False
+    market_order_min_percent: int = 70
+    market_order_levels: int = 1
+    market_reprice_raise: bool = True
+    market_reprice_max_drop: int = 50
+    market_reprice_min_change: int = 1
+    market_reprice_min_days: int = 0
+    market_booster_keep: int = 0
+    market_booster_gems_keep: int = 0
+    market_booster_untradable: bool = False
+    market_booster_max: int = 10
+    # v4.3.4 missing cards at the exchange bot, only shown
+    market_trade_bot: bool = True
+    market_trade_auto: bool = False
+    market_trade_details: bool = True
+    market_trade_hours: int = 6
+    market_trade_filter: str = "all"
+    market_trade_max_missing: int = 0
+    market_trade_max_credits: int = 0
+    # v4.3.6 inventory tab (inventory.DEFAULTS explains every key); it sells by the market rules and these
+    inventory_filter: dict = field(default_factory=dict)
+    inventory_protect: list[str] = field(default_factory=list)      # never sold, never turned into gems
+    inventory_kinds: str = "card,foil,booster,background,emoticon,other"
+    inventory_keep_copies: int = 0
+    inventory_keep_foil: bool = False
+    inventory_min_price: float = 0.03
+    inventory_review_above: float = 2.0
+    inventory_daily_items: int = 0
+    inventory_daily_value: float = 0.0
+    inventory_fresh_hours: int = 6
+    inventory_autoload: bool = True
+    inventory_autoprice: bool = False
+    inventory_skip_games: str = ""
+    inventory_load_pause: float = 3.0
+    inventory_double: str = "market"
+    inventory_columns: list[str] = field(default_factory=lambda: [
+        "name", "game", "kind", "count", "net", "total", "state"])
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -838,6 +960,81 @@ class Settings:
     event_last_days: int = 2               # warn this many days before the end, 0-14
     event_desktop: bool = True             # message on the PC
     event_phone: bool = True               # message on the phone
+    # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
+    push_enabled: bool = False             # off: nothing goes to the ntfy server
+    push_server: str = "https://ntfy.sh"   # or an ntfy server of your own
+    push_topic: str = ""                   # secret channel name, made by itself (stored encrypted)
+    push_token: str = ""                   # access token of an ntfy account, optional (stored encrypted)
+    push_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "notice",
+                                                          "offline"])   # + started
+    push_offline_minutes: int = 30         # alarm when the PC is silent that long, 20-1440
+    push_offline_running: bool = True      # only while a run is active
+    push_names: bool = True                # name the games
+    push_pc_name: bool = False             # name this PC
+    push_collect_minutes: int = 5          # finished games in one message, 0-120
+    push_priority: int = 3                 # 1 (silent) - 5 (urgent); the alarm has at least 4
+    push_quiet: bool = False               # no sound between push_quiet_from and push_quiet_to (hours, 0-23)
+    push_quiet_from: int = 22
+    push_quiet_to: int = 8
+    push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
+    push_day_max: int = 100                # messages per day, 1-1000
+    push_click: bool = True                # a tap opens the phone app of this program
+    # v4.5.9 phone remote on the road through a mailbox in the user's own Cloudflare account (see remote_relay.py)
+    remote_relay: bool = False             # needs remote_enabled and remote_tls
+    remote_relay_url: str = ""             # https://steam-idle-relay-….workers.dev, filled in by the setup
+    remote_relay_access: str = ""          # this PC's key to the mailbox (stored encrypted)
+    remote_relay_key: str = ""             # seals the letters, Cloudflare never sees it (stored encrypted)
+    remote_relay_actions: bool = True      # off: on the road the phone may only look
+    remote_relay_login: bool = True        # Steam sign-in on the road too
+    remote_relay_log: bool = True          # show the log on the road too
+    # v4.4.6 Steam sign-in approved in the Steam app of the phone (see phone_login.py)
+    phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
+    phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
+    phone_login_notify: bool = True        # tell the phone when Free Packages needs a sign-in
+    phone_login_minutes: int = 5           # wait for the approval, 1-30
+    phone_login_name: str = ""             # name of this PC in the Steam app ("" = program + computer name)
+    # v4.3.7 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)
+    tripwire: bool = True
+    tripwire_stall: bool = True            # Steam counts no time for a running game
+    tripwire_diff: bool = True             # the app shows other hours than Steam
+    tripwire_minutes: int = 120            # running time without a new minute from Steam, 30-1440
+    tripwire_diff_hours: float = 3.0       # 0.5-100
+    tripwire_check_minutes: int = 10       # 5-120
+    tripwire_confirm: int = 3              # answers in a row before an alarm, 1-20
+    tripwire_learn: bool = True            # wait longer when Steam usually reports later
+    tripwire_repeat_hours: int = 24        # tell the same problem again, 0 = never (0-720)
+    tripwire_recovered: bool = True        # say so when it is fine again
+    tripwire_action: str = "notify"        # notify | restart (start the game again once)
+    tripwire_ignore: list[int] = field(default_factory=list)
+    tripwire_desktop: bool = True
+    tripwire_phone: bool = True
+    # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
+    morning_enabled: bool = True
+    morning_hour: int = 8                  # 0-23
+    morning_minute: int = 0                # 0-59
+    morning_days: list[int] = field(default_factory=lambda: list(range(7)))     # 0 = Monday
+    morning_late_hours: int = 6            # the PC was off: still send it this many hours later, 0-23
+    morning_parts: list[str] = field(default_factory=lambda: ["hours", "games", "free", "ach", "errors", "now", "total", "joke"])
+    morning_top: int = 3                   # names per line, 1-10
+    morning_skip_empty: bool = False       # no message when nothing has happened
+    morning_phone: bool = True             # message on the phone
+    morning_push_names: bool = False       # game names in what passes through the ntfy server
+    morning_desktop: bool = False          # message on the PC
+    # v4.5.2: keyboard, mouse, fans … show the running light of the window (see rgb_sync.py)
+    rgb_sync: bool = False
+    rgb_source: str = "auto"               # auto · openrgb · windows (Dynamic Lighting)
+    rgb_host: str = "127.0.0.1"            # where the SDK server of OpenRGB runs
+    rgb_port: int = 6742
+    rgb_effect: str = "app"                # app (like the window) · loop · comet · pulse · static
+    rgb_colors: str = "app"                # app (like the window) · design · accent · rainbow
+    rgb_spread: str = "device"             # device = a full lap on each · chain = one lap across all · same = one colour
+    rgb_when: str = "always"               # always · window (only while it is in front) · games (only while one runs)
+    rgb_brightness: int = 100              # percent, 5-100
+    rgb_seconds: int = 0                   # seconds per lap, 0 = like the window
+    rgb_reverse: bool = False              # other way round
+    rgb_fps: int = 30                      # pictures per second, 5-60
+    rgb_restore: bool = True               # put the old lighting back afterwards
+    rgb_skip: list[str] = field(default_factory=list)      # names of devices that are left alone
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -893,6 +1090,8 @@ class Settings:
     store_search_query: dict = field(default_factory=dict)      # the last search (form + search line)
     store_search_presets: list = field(default_factory=list)    # own saved searches [{"name", "query"}]
     store_search_columns: list = field(default_factory=lambda: list(_STORE_SEARCH_COLUMNS))
+    store_search_columns_rev: int = 0      # v4.3.3: 1 = the columns were checked for the new default ones
+    store_search_facts_limit: int = 200    # playthrough times / ProtonDB ratings fetched per click at most
     store_search_limit: int = 5000         # rows shown at most (0 = every hit; CSV export always gets all)
     store_search_live: bool = True         # search while typing
     store_search_delay_ms: int = 400       # pause after the last key before searching
@@ -901,6 +1100,31 @@ class Settings:
     store_search_mark_owned: bool = True   # owned apps in green
     store_search_cheap_max: float = 1.0    # "Many games for little money": highest price in euros
     store_search_tag_language: str = ""    # "" = the language of the app
+    # v4.5.4 cheap packs (bundles.py) and the Steam cart (cart.py)
+    bundles_query: dict = field(default_factory=dict)      # the last search
+    bundles_auto: bool = True              # load the list again when it is shown and too old
+    bundles_cache_hours: int = 24          # too old after this many hours
+    bundles_full_days: int = 14            # look through every bundle number again after this many days
+    bundles_pause_ms: int = 500            # pause between two questions to Steam
+    bundles_limit: int = 5000              # rows shown at most (0 = all)
+    bundles_double: str = "store"          # double-click: store | content | mark | steamdb
+    # v4.6.2: every package of Steam in the cache (steam_packages.LIMITS and SWITCHES have the same values)
+    pkgs_on: bool = False
+    pkgs_paused: bool = False
+    pkgs_scope: str = "hidden"             # hidden = every number that exists | all = what the Store shows | store = its lists
+    pkgs_stream: bool = True               # changed packages at once, from Steam's list of changes
+    pkgs_minutes: int = 5                  # own look at that list while Free Packages does not listen
+    pkgs_full_days: int = 30               # through every number again after this many days
+    pkgs_recent: int = 100_000             # newest numbers the short walk looks at again
+    pkgs_pause_ms: int = 500               # pause between two questions
+    pkgs_single: bool = False              # pack search: also packages with only one game
+    cart_max_items: int = 50               # into the cart with one click at most
+    cart_batch: int = 10                   # sent to Steam together
+    cart_pause_ms: int = 1000              # pause between two of these
+    cart_confirm: bool = True              # show the list with today's prices first
+    cart_warn_total: float = 50.0          # ask once more above this sum in euros (0 = never)
+    cart_unmark: bool = True               # take the marks off what lies in the cart
+    cart_open: str = "browser"             # afterwards: browser | steam | none
     save_editor_hex_width: int = 16        # bytes per hex row
     save_editor_endian: str = "little"     # little | big (hex number search)
     save_editor_json_indent: str = "auto"  # auto (keep layout) | 0 | 2 | 4 | tab
@@ -968,7 +1192,6 @@ class Settings:
     pipeline_playtime: bool = False
     pipeline_loop: bool = True
     # The Qt window (PySide6 + QFluentWidgets), see src/steam_idle/qt_ui/
-    ui_window: str = "qt"                   # window that opens: qt (recommended) · classic (Tk), see window_choice.py
     qt_theme: str = "auto"                  # auto (like the system) · light · dark
     qt_design: str = "fluent"               # colour scheme, see qt_ui/designs.py (fluent, deepblue, neon, …, custom)
     qt_bg1: str = "#1d2233"                 # window colour top left (design "custom")
@@ -1008,7 +1231,7 @@ class Settings:
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
-    # v4.4.4 welcome screen (welcome.DEFAULTS explains every key)
+    # v4.7.4 welcome screen (welcome.DEFAULTS explains every key)
     welcome_show: str = "first"
     welcome_seen: int = 0
     welcome_animation: bool = True
@@ -1026,11 +1249,14 @@ class Settings:
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
+    qt_packs_open: list[str] = field(default_factory=lambda: ["price", "mine"])    # Packs: its unfolded parts
     qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
     qt_saves_panel: bool = True             # Savegames: the options panel is open
     qt_saves_open: list[str] = field(default_factory=lambda: ["list", "backups", "places"])   # its unfolded parts
     qt_media_panel: bool = True             # Screenshots & Workshop: the options panel is open
     qt_media_open: list[str] = field(default_factory=lambda: ["shots", "workshop"])   # its unfolded parts
+    qt_inventory_panel: bool = True         # Inventory: the filter panel is open
+    qt_inventory_open: list[str] = field(default_factory=lambda: ["filter", "rules"])   # its unfolded parts
     qt_editor_panel: bool = False           # Savegame editor: the options panel is open
     qt_editor_open: list[str] = field(default_factory=lambda: ["search", "safety"])   # its unfolded parts
     qt_cheats_panel: bool = False           # Cheat menu: the options panel is open
@@ -1080,6 +1306,13 @@ class Settings:
 
 # AppID lists in config.json whose order means nothing; saved sorted (v3.6.0).
 ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore", "welcome_skip_games")
+
+
+def _ip4(value: object) -> str:
+    """An IPv4 address in its plain form, else ""."""
+    parts = str(value or "").strip().split(".")
+    good = len(parts) == 4 and all(p.isascii() and p.isdigit() and str(int(p)) == p and int(p) < 256 for p in parts)
+    return ".".join(parts) if good else ""
 
 
 def parse_excluded(text: str) -> list[int]:
@@ -1137,6 +1370,11 @@ def load_settings(path: Optional[Path] = None) -> Settings:
                                                                    if key_vault.last_error() else ""))
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
+    from . import limit_watch
+    old_room = {}
+    if limit_watch.room_by_default(data):
+        settings.limit_watch_action, settings.limit_watch_room_default = limit_watch.ACTION_ROOM, True
+        old_room = {"limit_watch_action": data.get("limit_watch_action"), limit_watch.ROOM_KEY: False}
     from .update_auto import mode_from
     settings.update_mode = mode_from(data)      # before v4.2.0: two switches
     if "update_check_every" not in data and "update_check_hours" in data:   # v4.1.4 to v4.1.9: hours only
@@ -1145,6 +1383,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pipeline_reload = settings.pipeline_achievements = settings.pipeline_playtime = False
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
+    from .free_live import normalize as _normalize_live
+    _normalize_live(settings)
     try:
         from . import wishlist as _wl
         settings.wishlist_check_hours = _wl.normalize_hours(settings.wishlist_check_hours)
@@ -1217,8 +1457,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
-        from . import beat_times as _bt
-        for key, value in _bt.options_from(settings).items():
+        from . import beat_times as _bt, protondb as _pdb
+        for key, value in {**_bt.options_from(settings), **_pdb.options_from(settings)}.items():
             setattr(settings, key, value)
         settings.igdb_client_id = str(settings.igdb_client_id or "").strip()
         settings.igdb_client_secret = str(settings.igdb_client_secret or "").strip()
@@ -1227,6 +1467,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     try:
         from . import store_search as _ss
         for key, value in _ss.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import bundles as _bd, cart as _cart, steam_packages as _sp
+        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass
@@ -1245,6 +1491,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
+    from . import inventory
+    for key, value in inventory.options_from(settings).items():
+        setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device
     for key, value in other_device.options_from(settings).items():
@@ -1252,8 +1501,19 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import welcome
     for key, value in welcome.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper
+    from . import event_helper, phone_push, remote_relay
+    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings)).items():
+        setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import tripwire
+    for key, value in tripwire.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import rgb_sync
+    for key, value in rgb_sync.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import morning_report
+    for key, value in morning_report.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
@@ -1277,26 +1537,42 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)
-    from . import store_pictures
+    from . import idle_review, store_pictures
+    for key, value in idle_review.options_from(settings).items():
+        setattr(settings, key, value)
     for key, value in (*pictures.options_from(settings).items(), *store_pictures.options_from(settings).items()):
         setattr(settings, key, value)
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
-    from . import family, licence
-    for key, value in (*slot_share.options_from(settings).items(), *family.options_from(settings).items(),
-                       *licence.options_from(settings).items()):
+    settings.ladder_key = str(settings.ladder_key or "").strip()
+    from . import family, licence, playlists, rank_hunter, stop_all
+    for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+                       *family.options_from(settings).items(),
+                       *licence.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
+    from . import ach_reach
+    for key, value in ach_reach.options_from(settings).items():
+        setattr(settings, key, value)
     settings.catalog_cache = bool(settings.catalog_cache)
     settings.cache_dir = str(settings.cache_dir or "").strip()
     settings.log_dir = str(settings.log_dir or "").strip()
     settings.move_compare = settings.move_compare if settings.move_compare in ("content", "size") else "content"
+    settings.connect_settings = settings.connect_settings if settings.connect_settings in ("old", "new") else "old"
     settings.move_originals = settings.move_originals if settings.move_originals in ("delete", "keep") else "delete"
-    from . import cache_manager
+    from . import cache_manager, catalog_part, start_order
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    settings.start_order = start_order.normalize_mode(settings.start_order)
+    for key in start_order.LIMITS:
+        setattr(settings, key, start_order.clamp(key, getattr(settings, key)))
+    settings.catalog_memory = catalog_part.normalize_mode(settings.catalog_memory)
+    settings.catalog_memory_auto_gb = catalog_part.clamp(
+        settings.catalog_memory_auto_gb, catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, catalog_part.DEFAULT_AUTO_GB)
+    settings.catalog_memory_entries = catalog_part.clamp(
+        settings.catalog_memory_entries, catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, catalog_part.DEFAULT_ENTRIES)
     scope = str(settings.profile_scan_scope or "").strip().lower()
     settings.profile_scan_scope = scope if scope in PROFILE_SCAN_SCOPES else "catalog"
     try:
@@ -1343,6 +1619,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if settings.close_action not in CLOSE_ACTIONS:
         settings.close_action = "ask"
     settings.minimize_to_tray = settings.minimize_to_tray is True
+    settings.tray_always = settings.tray_always is not False
     settings.remember_window = settings.remember_window is not False
     settings.tray_hint_shown = settings.tray_hint_shown is True
     try:
@@ -1350,6 +1627,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except (TypeError, ValueError):
         settings.remote_port = 8765
     settings.remote_token = str(settings.remote_token or "").strip()
+    settings.remote_address = _ip4(settings.remote_address)
     settings.remote_tls = settings.remote_tls is not False
     if settings.remote_cert_renew not in ("never", "start", "interval"):
         settings.remote_cert_renew = "start"
@@ -1387,7 +1665,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     # What this process now believes is in the file: the base of the three-way merge on save,
     # so settings changed meanwhile by the Flutter app (or another window) are not overwritten.
-    safe_store.remember(target, secret_box.seal_dict(asdict(settings)))
+    # ``old_room`` is what the file really says, so the next save writes the new default.
+    safe_store.remember(target, secret_box.seal_dict({**asdict(settings), **old_room}))
     if secret_box.has_plain(data):
         # Plain-text secrets of an older version (or of an older app next to this one): seal them now.
         try:

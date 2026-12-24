@@ -14,21 +14,30 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam mağaza verisi önbellekleri; `free_cache.json` ve `appdetails_cache.json` okunabilir biçimde, satır başına bir kayıt olarak kaydedilir (3.3.8) |
 | `steam_catalog.json` (3.6.2) | tüm önbellekler, kendi klasöründe (varsayılan `<veri klasörü>\cache`, ayarlardan değiştirilebilir); 3.6.2'de yeni: `steam_catalog.json` = Steam'deki her uygulama ve başarım sayısı |
 | `steam_cache.db` (3.7.4) | tüm önbellekler önbellek klasöründe tek bir SQLite dosyasında (katalog, profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri); yukarıdaki JSON önbellekleri bir kez devralınır ve sonra silinir. *Ayarlar → Önbellek yönetimi*: yenile, sil, JSON olarak dışa aktar, yalnızca bellek |
-| `cover_cache/` (4.1.1) | Oyun resimleri (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Oyun resimleri (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Oyun listesi, Steam Ailesi, İstek listesi, Envanter, Pazar fiyatları, Takas botunun stoku, En yeni mod sürümleri |
 | `store_pictures.db` (4.1.7) | Tüm Steam mağazasının resimleri, yalnızca siz açtıysanız |
 | `family.json` (4.1.2) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
-| `changelog_cache.json` (4.1.4) | Değişiklik günlüğü, GitHub'dan yüklenir |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Değişiklik günlüğü, GitHub'dan yüklenir |
+| `steam_packages` / `steam_cache.db` (4.6.2) | Paket kataloğu: Steam'in her paketi: ad, fiyat, içerik, mağaza dışındakiler de. Yenileme fiyatları ve değişiklikleri sorar, hiçbir şeyi silmez. |
 | `own_games.json` (4.1.5) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `own_times.json` (4.0.7) | kendi bitirme sürelerin |
+| `rank_hunter.json` (4.3.8) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
+| `free_live.json` (4.2.7) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
+| `phone_push.json` (4.3.1) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |
+| `morning_report.json` (4.3.9) | Günaydın raporu için kütüphanenin görüntüsü ve son rapor |
+| `rgb_restore.json` (4.5.2) | Geri gelebilmesi için eski PC aydınlatması; yalnızca program onu denetlerken bulunur |
+| `steam_login_profile/phone_login.json` (4.4.6) | Telefonla Steam girişi: Bu girişi şifreli sakla ve kendiliğinden yenile |
 | `keys_redeemed.json` | etkinleştirilen anahtarlar, **maskelenmiş** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | telefon kumandası sertifikası |
 | `steam_idle.log` (+ parçalar) | günlük dosyası |
 | `accounts/` (4.0.2) | kullanılmayan hesapların listeleri ve ayarları, hesap başına bir klasör, gizli bilgiler şifreli; `steam_backup/` Steam ayarlarının yedeklerini içerir. Taşıma paketi yalnızca kullanılan hesabın giriş bilgilerini içerir |
+| `version_backups/`, `version_back_*.json` (4.6.3) | Eski sürüme dönüş: Eski sürüme dönmeden önce ayarları ve listeleri kopyala |
 | `screenshots/` (4.0.6) | silinen ekran görüntülerinin yedekleri (`shots_backup_dir` klasörü değiştirir). Atölye öğelerinin adları hesabın olmadan Steam'e sorulur ve önbelleğe alınır |
 | `control_….json` (3.9.8) | komut satırının çalışan programı nasıl bulduğu (bağlantı noktası ve tek kullanımlık anahtar, yalnızca siz okuyabilirsiniz, kapanışta silinir) |
 | `savegames/`, `collections_backup/` | yedekler |
@@ -47,9 +56,11 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 ## Ne nereye gider
 
-- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB ve GitHub (güncelleme kontrolü) ile konuşur.
+- Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder ve GitHub (güncelleme kontrolü) ile konuşur.
+- Güncellemeler için push seçerseniz (4.2.8) ntfy.sh ile de: IP adresinizi ve programın sürümünü görür. Programdan başka bir şey almaz.
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
+- Dışarıdayken telefon kumandası (4.5.9, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
 
 ## Gizli bilgiler
 

@@ -54,13 +54,102 @@ Overzicht met voortgang en resterende tijd; Speeltijd, Prestaties en Free Packag
 
 Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er maar één wordt getoond), altijd het overzicht, de laatst geopende pc of een vaste pc. **Getoonde pc's** – verberg pc's die je niet gebruikt; ze blijven gekoppeld.
 
+## Telefoon-app: meteen naar de hoofd-pc (4.6.7)
+
+- **Het overzicht kan uit:** Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen. De schakelaar staat bovenaan in de app-instellingen bij het startscherm; daar kies je ook de hoofd-pc.
+- **De weg is zichtbaar:** Onder de naam van de pc zie je nu hoe de telefoon verbonden is: thuisnetwerk, Tailscale of Cloudflare.
+
+## Telefoon-app: ping en wijzigingen (4.6.8)
+
+- **Pingknop:** In het overzicht, onder de kaarten. Druk, wacht, en de milliseconden voor de hele reis van de telefoon naar de pc en terug verschijnen, samen met de gebruikte weg. Een tik op de kaart toont de laatste metingen, wat er gemeten wordt en de opties.
+- **Wijzigingen in de app:** Tik in de instellingen op de app-versie: alle versies, de nieuwste eerst, in jouw taal, met zoeken en markeringen voor de versie op de telefoon en op de pc. Een kopie blijft op de telefoon, dus ook zonder internet te lezen.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.
 - **Instellingen → Uiterlijk** kiest de stijl (automatisch, Liquid Glass, matglas, effen kaarten), helder of normaal glas, accentkleur, achtergrond (noorderlicht, verloop, spelafbeelding, effen), donker/licht en trillen. **Geavanceerd** klapt hoekradius, ruimte, samensmelten, tabbalk en statusbalk (iOS 26), afbeeldingen, ring of balk, verversen, loggrootte en *vragen voor stoppen* open. Aanbevolen waarden zijn gemarkeerd.
 - Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP).
 
+## iPhone-app met alle details en een nieuw ontwerp (4.4.8)
+
+- **Elke kaart gaat open:** Speeltijd, prestaties, Free Packages, bibliotheek, totale uren, struikeldraad en Steam-evenementen hebben nu elk een eigen pagina. Elk spel ook, met prijs, speelduur, ProtonDB en zijn prestaties. Geheime blijven bedekt tot je erop tikt. De Android-app heeft dezelfde pagina's.
+- **Nieuw uiterlijk voor iOS 27:** De covers vullen zich van onderaf met kleur tot het doel is bereikt, grote cijfers tonen in één oogopslag wat er loopt, kaarten en knoppen zijn van Liquid Glass. Oudere iPhones vanaf iOS 17 krijgen matglas.
+- **Ook buiten de app:** Live-activiteit op het toegangsscherm en in het Dynamic Island, widgets, knoppen in het bedieningspaneel, Siri en Opdrachten, en trillingen. Alles is in de instellingen uit te zetten of aan te passen.
+- **Eerlijk gezegd:** Met Sideloadly geïnstalleerd tonen de widgets waarschijnlijk alleen een hint in plaats van cijfers, omdat het niet-ondertekende bestand Apples toestemming voor een gedeelde map mist. De extra's draaiden tot nu toe alleen in Apples simulator, niet op een echte iPhone.
+
+## iPhone-app: naam, demo en AltStore (4.4.9)
+
+- **Nieuwe naam op de iPhone:** de app heet nu *Idle Remote*. Het is geen officieel product van Valve. Het pc-programma en de Android-app houden hun naam, je gekoppelde pc's blijven.
+- **Proberen zonder pc:** de demo op het startscherm of onder *Over* opent alle pagina's met een verzonnen pc en verzonnen spellen. Een banner zegt dat, er gaat niets naar Steam, en een seconde telt als een minuut.
+- **TestFlight en AltStore PAL zijn voorbereid, maar nog niet open.** Daarvoor zijn een betaald Apple-account en Apples controle van elke versie nodig. Installeer tot die tijd met Sideloadly zoals voorheen. AltStore PAL bestaat alleen in de EU, Japan en Brazilië.
+
+## Push naar de telefoon (4.3.1)
+
+Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
+
+1. Installeer de gratis app ntfy op de telefoon (App Store of Google Play).
+2. Tik daar op + en vul de kanaalnaam hieronder in.
+3. Stuur een test.
+
+- **Zo werkt het:** Apple staat geen push toe voor apps die met Sideloadly zijn geïnstalleerd. Daarom ontvangt de gratis app *ntfy* (iPhone en Android) de berichten. Inschakelen, het privékanaal één keer in ntfy invoeren, een test sturen.
+- **Alarm als de pc stilvalt:** loopt de pc vast of valt de stroom of het internet uit, dan gaat de telefoon na 30 minuten af (instelbaar). Het alarm ligt klaar op de server en de pc schuift het steeds vooruit zolang hij leeft.
+- **Ook vanaf de telefoon:** de telefoon-apps hebben een nieuw onderdeel dat push inschakelt, het kanaal toont en kopieert en een test stuurt.
+- **Jij beslist:** standaard uit, omdat de berichten via de ntfy-server lopen. Instelbaar zijn onder meer wat er gemeld wordt, stille uren, bundelen, belang, een daglimiet en een eigen server, ook in de servermodus zonder venster.
+- ntfy.sh staat per internetadres en dag maar een beperkt aantal berichten toe. Achter een VPN deel je die met vreemden. Met een gratis ntfy-account en het token daarvan heb je je eigen tegoed.
+
+## Goedemorgenrapport (4.3.9)
+
+Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rapport, nieuwe gratis games, prestaties en fouten. Wat via een vreemde pushserver gaat, bevat alleen getallen, tenzij je daar namen van games toestaat.
+
+- **Elke ochtend op je telefoon:** hoeveel uren er sinds het vorige rapport bijkwamen en bij welke games, nieuwe gratis games, prestaties, fouten en wat er nu draait. Het rapport komt aan in de telefoon-app, en ook via ntfy als pushberichten aan staan.
+- **Niets telt dubbel:** het programma onthoudt een foto van je bibliotheek en vergelijkt die de volgende ochtend. Stoppen, pauzes en updates ertussen veranderen niets.
+- **Weinig verlaat je huis:** wat via de ntfy-server gaat, bevat alleen getallen. Namen van games gaan er alleen heen als je dat zelf aanzet.
+- **Jij bepaalt:** tijd en dagen, wat erin staat, hoeveel namen, hoe laat het nog mag komen als de pc uit was, en geen bericht als er niets is gebeurd. Een knop toont het rapport op elk moment.
+
+## Bij Steam aanmelden met de telefoon (4.4.6)
+
+Als Free Packages een nieuwe aanmelding nodig heeft, opent één tik in de telefoonapp de officiële Steam-app en bevestig je daar. Er gaat geen wachtwoord door dit programma. Vereist de versleutelde afstandsbediening.
+
+- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
+- **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
+- **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.
+
+## Steam Deck (4.3.5)
+
+Een plugin voor [Decky Loader](https://decky.xyz/) toont de idle-status in de Spelmodus. De Deck kijkt alleen en geeft opdrachten; het idlen gebeurt nog steeds op de pc.
+
+1. **Decky halen:** installeer Decky Loader in de Bureaubladmodus, als je het nog niet hebt.
+2. **Plugin downloaden:** download, nog in de Bureaubladmodus, `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` uit de release. Niet uitpakken.
+3. **Installeren:** terug in de Spelmodus de knop **…** → Decky (stekker) → tandwiel. Zet bij de algemene instellingen de ontwikkelaarsmodus aan en kies *Developer → Install Plugin from ZIP File → Browse*.
+4. **Koppelen:** zet op de pc de telefoonbediening aan. Kies in de plugin *Thuisnetwerk doorzoeken* of typ het adres, vergelijk de vingerafdruk met die op de pc en typ de code van 8 tekens.
+
+- **Toont:** speeltijd, prestaties en gratis pakketten met voortgang en resterende tijd, de lopende spellen en waarom iets gepauzeerd is. Een stip op het pictogram zegt het in één blik: groen = bezig, geel = wacht, grijs = uit, rood = pc onbereikbaar.
+- **Meldingen:** doel bereikt, alles klaar, pakketten toegevoegd, gestopt; meer bij *Instellingen*, verdere opties onder *Geavanceerd*.
+- **Beveiliging:** dezelfde versleuteling, certificaatcontrole en eenmalige codes als de telefoon-app. De koppeling staat op de Deck in een bestand dat alleen de gebruiker van de Deck kan lezen; het bestand zelf is niet versleuteld. *Nieuwe code* of een nieuw wachtwoord op de pc sluit een verloren Deck buiten.
+- **Updates:** Decky werkt plugins uit een ZIP-bestand niet vanzelf bij. Installeer de nieuwe ZIP op dezelfde manier; de koppeling blijft.
+- **Eerlijk gezegd:** tot nu toe zonder echte Steam Deck getest. Bediening met de controller, het schermtoetsenbord en de slaapstand zijn de waarschijnlijkste plekken voor verrassingen.
+
 ## Onderweg
+
+### Afstandsbediening onderweg (zonder VPN) (4.5.9)
+
+Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus in je eigen gratis Cloudflare-account. Cloudflare vervoert alleen verzegelde brieven: ze zijn versleuteld, en alleen deze pc en je gekoppelde telefoons hebben de sleutel.
+
+1. Maak een gratis account bij Cloudflare (of gebruik je bestaande).
+2. Open de tokenpagina. Alles is daar al ingevuld: "Continue to summary", dan "Create Token", en kopieer het.
+3. Plak het hier en stel in. Het programma gebruikt het token één keer en bewaart het niet.
+4. Open de telefoon-app één keer thuis. Die leert de weg vanzelf, zonder nieuwe QR-code.
+
+- **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
+- **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
+- **Getest op een echte iPhone:** de weg via Cloudflare werkt op mobiele data, zelfs als pc en telefoon elk in hun eigen VPN zitten (Proton VPN). Een VPN mag op beide apparaten aan blijven.
+- **Eén kaart in plaats van twee:** wifi thuis en Cloudflare onderweg staan nu bij elkaar, met eenvoudigere uitleg. Is de postbus ingesteld, dan verdwijnen de instelstappen.
+- **Het adres blijft:** het programma onthoudt het adres in de QR-code. Een ander geldt pas als je het bevestigt. Telefoons die al gekoppeld zijn, merken hier niets van.
+- **Welke weg gebruikt hij nu?** De kaart toont of je telefoon nu via wifi, Tailscale of Cloudflare verbonden is, of wanneer dat voor het laatst was. In alle drie de pc-vensters.
+- Normaal laat je dit zo. Een ander adres heb je alleen nodig voor Tailscale of een tweede netwerk, en het programma vraagt het voordat het wisselt. Cloudflare staat niet in de lijst, omdat de telefoon die weg vanzelf vindt. (4.6.6)
+
+### De andere weg: Tailscale (VPN)
 
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.
 

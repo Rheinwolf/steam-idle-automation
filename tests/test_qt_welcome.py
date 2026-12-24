@@ -1,4 +1,4 @@
-"""Welcome screen (v4.4.4) as a real Qt window: choices, account, introduction, handover, drawing."""
+"""Welcome screen (v4.7.4) as a real Qt window: choices, account, introduction, handover, drawing."""
 import importlib.util
 import os
 import subprocess

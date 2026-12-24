@@ -1,6 +1,26 @@
 <div dir="rtl">
 
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+
+<!-- badges:start -->
+[![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
+[![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
+
+[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+
+[![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+<!-- badges:end -->
 
 > 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · **العربية** · [हिन्दी](../hi/README.md)
 
@@ -9,6 +29,43 @@
 صندوق أدوات متكامل بواجهة رسومية لمكتبة Steam **الخاصة بك**: يجمع وقت اللعب، ويفتح الإنجازات بالوتيرة التي تختارها (اختياري، معطّل افتراضيًا)، ويحصل على حزم Steam المجانية، ويقدّم العديد من أدوات Steam المساعدة الأخرى – دون تشغيل أي لعبة فعليًا، ودون طرفية، ودون تعديل ملفات الإعدادات يدويًا. يأتي كبرنامجين مستقلين – Python/Tkinter (Windows وmacOS Apple Silicon وLinux) وFlutter/Dart (Windows وmacOS Apple Silicon وLinux) – بالإضافة إلى جهاز تحكم اختياري عبر الهاتف (Android/iOS).
 
 > ✅ **الإصدار الحالي ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64 و macOS Apple Silicon (ARM64) و Linux x86_64 و Linux ARM64.** حزم جاهزة للمنصات الأربع (Windows `.exe` و macOS ARM64 `.dmg` و Linux `.tar.gz` + `.deb`) مع مكتبة محلية/API ووقت اللعب والإنجازات (7 أوضاع ترتيب) و Free Packages بالمتصفح المصغّر ومجلد البيانات المشترك `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 نظرة من الداخل
+
+<a href="../../../docs/screenshots/ar/playtime.webp"><img src="../../../docs/screenshots/ar/playtime.webp" alt="وقت اللعب" width="100%"></a>
+
+**وقت اللعب:** يعمل ما يصل إلى 30 لعبة في الوقت نفسه. الصفوف الخضراء قيد التشغيل، ويُظهر الشريط المسافة المتبقية إلى الهدف، وتخبرك البطاقات في الأعلى متى ينتهي كل شيء.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/achievements.webp"><img src="../../../docs/screenshots/ar/achievements.webp" alt="الإنجازات" width="100%"></a><br>
+<b>الإنجازات</b><br>
+اعرف عدد الإنجازات المتبقية في كل لعبة. فتح الإنجازات متوقف افتراضيًا، وأنت تحدد السرعة والترتيب.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/free-packages.webp"><img src="../../../docs/screenshots/ar/free-packages.webp" alt="الحزم المجانية" width="100%"></a><br>
+<b>الحزم المجانية</b><br>
+يعثر على حزم Steam المجانية ويحصل عليها في الخلفية ضمن حد Steam. وتحدد المرشحات الجانبية ما ستحصل عليه.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/statistics.webp"><img src="../../../docs/screenshots/ar/statistics.webp" alt="الإحصاءات" width="100%"></a><br>
+<b>الإحصاءات</b><br>
+إجمالي وقت لعبك مع عد تنازلي إلى المرحلة التالية، ورتبتك، والتاريخ التقريبي لبلوغها.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ar/designs.webp"><img src="../../../docs/screenshots/ar/designs.webp" alt="التصاميم" width="100%"></a><br>
+<b>التصاميم</b><br>
+عشرة تصاميم جاهزة أو ألوانك الخاصة. نقرة واحدة تكفي، وتتغير النافذة فورًا.
+</td>
+</tr>
+</table>
+
+<sub>انقر على صورة لعرضها بحجم كبير. الألعاب والأرقام في الصور مختلقة. وتُظهر الصور برنامج Python.</sub>
+<!-- tour:end -->
 
 ## برنامجان مستقلان
 
@@ -86,6 +143,7 @@
 - **أندرويد:** نزّل `SteamIdleAutomation-vX.Y.Z-Android.apk` من الإصدار، وافتحه، واسمح مرة واحدة بـ *تثبيت التطبيقات غير المعروفة*. التحديثات تُثبَّت فوق الإصدار القديم.
 - **آيفون:** نزّل `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` وثبّته باستخدام [Sideloadly](https://sideloadly.io/) ومعرّف Apple الخاص بك (مجانًا). تسمح Apple بتشغيل هذه التطبيقات 7 أيام؛ ويجدّدها Sideloadly تلقائيًا ما دام يعمل على الكمبيوتر.
 - **الاقتران:** فعّل على الكمبيوتر *الإعدادات ← التحكم من الهاتف*، وفي التطبيق اضغط *إضافة كمبيوتر ← مسح رمز QR*.
+- **رسائل فورية إلى الهاتف (4.3.1):** بلغت لعبة هدفها، انتهى كل شيء، توقف شيء ما، أُضيفت حزم مجانية جديدة. تصلك الرسالة الآن خارج المنزل أيضًا دون تشغيل تطبيق الهاتف. لا تسمح Apple بالرسائل الفورية للتطبيقات المثبتة عبر Sideloadly، لذلك يستقبلها التطبيق المجاني *ntfy* (iPhone وAndroid). فعّل الميزة، وأدخل القناة الخاصة مرة واحدة في ntfy، ثم أرسل رسالة تجريبية.
 
 ## 🤖 مساعدو الذكاء الاصطناعي (MCP) (جديد في 3.5.3)
 
@@ -301,7 +359,50 @@ steam-idle serve playtime
 | 4.2.4 | يواصل Free Packages العمل بعد التحديث حتى عندما لا يكون تسجيل الدخول إلى Steam محفوظًا | ✅ |
 | 4.2.5 | يُحسب وقت اللعب مرة واحدة فقط: ساعات صحيحة بعد التحديث والإيقاف والإيقاف المؤقت | ✅ |
 | 4.2.6 | كل المجلدات في نظرة عامة واحدة: انقل كلًا منها إلى مكانه الخاص، مع نسخ ومقارنة آمنين | ✅ |
-| 4.2.7 | شاشة ترحيب بصور من مكتبتك ومقدمة متحركة من أربع صفحات | ✅ |
+| 4.2.7 | تصل الحزم المجانية الجديدة مباشرة من قائمة تغييرات Steam وتنتقل إلى مقدمة الطابور | ✅ |
+| 4.2.8 | يمكن للتحديثات أن تُعلن عن نفسها بإشعار فوري بدل البحث عنها، وأُزيل وقت البحث الثابت | ✅ |
+| 4.2.9 | بعد التحديث تعود النافذة مكبّرة وعلى شاشتها، حتى لو كانت مصغّرة | ✅ |
+| 4.3.0 | الأيقونة بجانب الساعة موجودة ما دام البرنامج يعمل | ✅ |
+| 4.3.1 | رسائل فورية إلى الهاتف حتى عندما يكون التطبيق مغلقًا، مع إنذار عندما ينقطع الحاسوب | ✅ |
+| 4.3.2 | سوق البطاقات: أعلى طلب شراء، أسعار جديدة لعروضك، صنع حزم البطاقات وفتحها، إصلاح تسجيل الدخول إلى المجتمع | ✅ |
+| 4.3.3 | وقت الإنهاء وSteam Deck وProtonDB في بحث المتجر وقواعد المجموعات، وقالبا «متقنة» و«متروكة» | ✅ |
+| 4.3.4 | تعرض الشارات أي البطاقات الناقصة متوفرة لدى بوت SteamCardExchange مع رابط (لا تُرسل أي عروض تبادل) | ✅ |
+| 4.3.5 | Steam Deck: إضافة Decky تعرض حالة التشغيل الخامل في وضع الألعاب وتشغّل الحاسوب أو توقفه | ✅ |
+| 4.3.6 | المخزون كصفحة رئيسية: تصفية وحماية وبيع كل ما لا تستخدمه أبدًا | ✅ |
+| 4.3.7 | سلك الإنذار: يلاحظ التطبيق بنفسه إذا لم يُضف Steam وقت لعب أو أظهر ساعات مختلفة | ✅ |
+| 4.3.8 | صياد الترتيب في صفحة الإحصاءات: إجمالي وقت اللعب وعد تنازلي مباشر حتى الهدف التالي ولقب خاص بك | ✅ |
+| 4.3.9 | تقرير كل صباح على الهاتف: الساعات والألعاب المجانية الجديدة والإنجازات والأخطاء منذ الأمس | ✅ |
+| 4.4.0 | زر واحد يوقف كل شيء، وزر ثانٍ يغلق البرنامج فعلًا أيضًا | ✅ |
+| 4.4.1 | مراجعة السنة: الملف الوظيفي لحاسوبك مع الساعات والمناوبات ورسالة توصية، من البيانات المسجّلة فقط | ✅ |
+| 4.4.2 | إشعار عندما تشغّل لعبة رقم 33 بنفسك، ويمكن للعبة خاملة أن تفسح المكان | ✅ |
+| 4.4.3 | تسجيل الدخول إلى Steam يتجدد في الوقت المناسب، وإذا انتهى ينتظر Free Packages وحده | ✅ |
+| 4.4.4 | صياد الترتيب في النافذة الكلاسيكية أيضًا، إجمالي واحد لوقت اللعب في كل مكان، وشرح حد Steam بلغتك | ✅ |
+| 4.4.5 | ذاكرة أقل بكثير: كتالوج Steam في الذاكرة مرة واحدة فقط، أو جزؤه النشط فقط إن أردت | ✅ |
+| 4.4.6 | تسجيل الدخول إلى Steam من الهاتف: لمسة واحدة تفتح تطبيق Steam ويتابع Free Packages | ✅ |
+| 4.4.7 | بدء أسرع لبرنامج Python: النافذة والنظرة العامة والألعاب الجارية أولاً، والباقي بالتتابع | ✅ |
+| 4.4.8 | تطبيق iPhone: كل بطاقة وكل لعبة تفتح صفحة، وتصميم iOS 27، ونشاط مباشر، وأدوات، وSiri؛ والصفحات نفسها على Android | ✅ |
+| 4.4.9 | أصبح اسم تطبيق iPhone هو *Idle Remote*، وعرض تجريبي دون كمبيوتر، وتجهيز لـTestFlight وAltStore PAL | ✅ |
+| 4.5.0 | نافذة جديدة سلسة لبرنامج Python: التصاميم والصفحات والقوائم تستجيب فورًا، والألعاب قيد التشغيل باللون الأخضر | ✅ |
+| 4.5.1 | قوائم تشغيل حتى 32 لعبة مفضلة تعمل حتى توقفها، ووضع للألعاب المدفوعة فقط | ✅ |
+| 4.5.2 | إضاءة الحاسوب (RGB): لوحة المفاتيح والفأرة والمراوح تعرض الضوء الدائر للنافذة | ✅ |
+| 4.5.3 | قائمة وقت اللعب مع تبويبات الكل والمتبقية والمنتهية والمتخطّاة، مباشرة دائمًا | ✅ |
+| 4.5.4 | بحث عن حزم ألعاب رخيصة مع السعر لكل لعبة جديدة، والألعاب المحددة تذهب معًا إلى سلة Steam | ✅ |
+| 4.5.5 | Steam Ladder في صياد الترتيب: ترتيبك في العالم والمنطقة والبلد، ومن ستتجاوزه بعد ذلك | ✅ |
+| 4.5.6 | نقل المجلدات: الشريط يتحرك طوال الوقت؛ النوافذ تُفتح حيث يوجد البرنامج؛ سجل التغييرات كاملًا دون اتصال | ✅ |
+| 4.5.7 | مخزن صور واحد لكل النوافذ؛ قائمة الألعاب وقائمة الرغبات والمخزون والأسعار تظهر فور التشغيل؛ كل الذواكر المؤقتة في جدول واحد | ✅ |
+| 4.5.8 | ربط مجلد بيانات قديم بعد تثبيت Windows جديد: يُتعرَّف عليه ويُدمج دون الكتابة فوق أي شيء | ✅ |
+| 4.5.9 | التحكم من الهاتف خارج المنزل بدون VPN: عبر صندوق بريد في حسابك المجاني الخاص لدى Cloudflare؛ ويبقى Tailscale خيارًا مع مساعدة خطوة بخطوة | ✅ |
+| 4.6.0 | تفسح الألعاب الخاملة المكان تلقائيًا عندما تشغّل لعبة فيبقى العدد 32، ولا 33 لعبة بعد التحديث | ✅ |
+| 4.6.1 | تُحسب الإنجازات مرة واحدة أثناء التشغيل؛ وقت اللعب وسطر الحالة يتبعان العرض المفتوح؛ النافذة الكلاسيكية تُرسم دون تقطّع | ✅ |
+| 4.6.2 | كتالوج الحزم: كل حزمة على Steam في قاعدة بيانات التخزين المؤقت، وتبقى محدّثة عبر قائمة تغييرات Steam | ✅ |
+| 4.6.3 | سجل التغييرات: الإصدارات غير المكتملة معلَّمة، ويمكن استعادة أي إصدار أقدم | ✅ |
+| 4.6.4 | جدول في تبويب الإنجازات: المكتبة والحزم المجانية وكل الألعاب على Steam، مع ما يحتسبه ملف Steam الشخصي | ✅ |
+| 4.6.5 | التحكم من الهاتف: قائمة العناوين توضح دور Cloudflare وهل تم إعداده | ✅ |
+| 4.6.6 | التحكم من الهاتف: بطاقة واحدة للمنزل وخارجه وعنوان ثابت والطريق المستخدم | ✅ |
+| 4.6.7 | تطبيق الهاتف: يفتح مباشرة على الجهاز الرئيسي، ويمكن إيقاف القائمة، وتظهر طريقة الاتصال | ✅ |
+| 4.6.8 | تطبيق الهاتف: زر بينغ يعرض الميلي ثواني إلى الكمبيوتر والعودة، وقائمة التغييرات بالضغط على إصدار التطبيق | ✅ |
+| 4.6.9 | الأماكن المشتركة: تتوقف اللعبة الأبعد عن هدفها، ولم تعد اللعبة شبه المكتملة تنتظر بعد إعادة التشغيل | ✅ |
+| 4.7.0 | نافذة واحدة لبرنامج الحاسوب، نافذة Qt؛ والنافذة الكلاسيكية وبرنامج Flutter للحاسوب يحصلان على إصدار وداعي | ✅ |
 
 ## المجتمع
 
@@ -315,6 +416,6 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – النص الإنجليزي للترخيص هو وحده الملزم قانونيًا.
 
-يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
 
 </div>

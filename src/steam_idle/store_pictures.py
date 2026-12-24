@@ -1,16 +1,17 @@
-"""Pictures of the whole Steam store on the disk (v4.1.7). Optional and off by default.
+"""The picture database: every game picture of every window, in one file.
 
-The lists normally fetch a picture when its row is on the screen. Whoever has room to spare can let
-the app collect the pictures of all games, DLC, demos ... in the background instead: some 290,000
-of them, about 12 GB in the normal size.
+The lists put each picture they fetch in here (:meth:`Archive.keep`, v4.5.7; before, they had a folder
+of their own, ``cover_cache``, and the same picture could be loaded twice). Whoever has room to spare
+can let the app collect the pictures of all games, DLC, demos ... in the background as well (v4.1.7,
+off by default): some 290,000 of them, about 12 GB in the normal size.
 
 They live in **one** database file (``store_pictures.db``) and not in a folder: hundreds of thousands
 of tiny files make Explorer, backups and virus scanners crawl. Both apps use the same file, format and
 options (``flutter_preview/lib/core/store_pictures.dart``); a small note in it ("this app is at work")
 keeps them from loading the same pictures twice.
 
-Analogy: the picture cache of the lists is a photo wallet, this here is the archive in the basement.
-The archivist (:class:`Worker`) carries boxes of 100 down, puts the ledger straight after every box and
+Analogy: this is the archive in the basement. The lists drop off single photos at the counter; the
+archivist (:class:`Worker`) carries boxes of 100 down, puts the ledger straight after every box and
 goes home whenever asked. Next time work goes on with the first gap in the ledger.
 
 Good manners: Steam's public store details name the addresses (no key), pictures come from Steam's own
@@ -24,6 +25,7 @@ import http.client
 import json
 import os
 import random
+import re
 import secrets
 import shutil
 import sqlite3
@@ -34,13 +36,15 @@ import urllib.parse
 import urllib.request
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Mapping, Optional
 
-from . import config as cfg
-from .pictures import MAX_APPID, MAX_BYTES, STEAM_ASSETS, STEAM_ITEMS, USER_AGENT, is_picture
+from . import config as cfg, safe_store
+from .pictures import (FOLDER, MAX_APPID, MAX_BYTES, NOTES_FILE, SRC_NONE, SRC_SGDB, STEAM_ASSETS, STEAM_ITEMS,
+                       USER_AGENT, Store, is_picture)
 
 FILE_NAME = "store_pictures.db"
 SIZES = ("small", "normal", "large")
@@ -89,6 +93,10 @@ SAMPLE = 40                          # pictures loaded to estimate size and dura
 LEASE_SECONDS = 120.0
 WAIT_FIRST, WAIT_MAX = 60.0, 1800.0  # after "too many requests"
 REPLAN_SECONDS, REPLAN_SOON = 6 * 3600.0, 600.0
+NORMAL = SIZES.index("normal")       # the size the lists fetch
+OLD_PICTURE = re.compile(r"[1-9]\d{0,9}\.jpg", re.ASCII)
+OLD_PART = re.compile(r"\d{1,10}\.jpg\.[0-9A-Za-z_-]{1,40}\.tmp", re.ASCII)
+OLD_BATCH = 50                       # single files from before v4.5.7 taken over at once
 NONE_DAYS = 14                       # ask again for apps without a picture
 
 # states of the archive; texts: "spic_st_<state>"
@@ -308,8 +316,21 @@ class Archive:
             raise
         return con
 
+    @staticmethod
+    def _tables(con: sqlite3.Connection) -> None:
+        con.execute("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID")
+        # state 1 = picture there, 0 = Steam has none; ver = "" (fetched by a list), "sgdb" or Steam's version
+        con.execute("CREATE TABLE IF NOT EXISTS pics(appid INTEGER PRIMARY KEY, state INTEGER NOT NULL, "
+                    "size INTEGER NOT NULL, ver TEXT NOT NULL, at INTEGER NOT NULL, q INTEGER NOT NULL)")
+        con.execute("CREATE TABLE IF NOT EXISTS data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL)")
+        # v4.5.7: what the lists know about a game: src "sgdb" (with the author) or "none" (when, asked where)
+        con.execute("CREATE TABLE IF NOT EXISTS notes(appid INTEGER PRIMARY KEY, src TEXT NOT NULL, "
+                    "t INTEGER NOT NULL, places TEXT NOT NULL, author TEXT NOT NULL)")
+
     def open(self) -> sqlite3.Connection:
         with self._lock:
+            if self.away:                    # never a new, empty file at the place it is just leaving
+                raise OSError("the pictures are being moved")
             if self._con is None:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
                 if not self.path.exists():
@@ -321,10 +342,7 @@ class Archive:
                     finally:
                         con.close()
                 con = self._connect()
-                con.execute("CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID")
-                con.execute("CREATE TABLE IF NOT EXISTS pics(appid INTEGER PRIMARY KEY, state INTEGER NOT NULL, "
-                            "size INTEGER NOT NULL, ver TEXT NOT NULL, at INTEGER NOT NULL, q INTEGER NOT NULL)")
-                con.execute("CREATE TABLE IF NOT EXISTS data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL)")
+                self._tables(con)
                 self._con = con
             return self._con
 
@@ -343,8 +361,8 @@ class Archive:
                 con.close()
 
     # -- pictures -----------------------------------------------------------------------------------
-    def read(self, appid: int) -> Optional[bytes]:
-        """The picture, or ``None``. Costs next to nothing while there is no archive."""
+    def _look(self, sql: str, appid: int) -> Optional[tuple]:
+        """One row, or ``None``. Costs next to nothing while there is no file."""
         with self._eye_lock:
             if self.away:
                 return None
@@ -356,35 +374,138 @@ class Archive:
                     if not self.path.is_file():
                         self._look_again = now + 5.0
                         return None
-                    self._eye = self._connect()
-                row = self._eye.execute("SELECT body FROM data WHERE appid=?", (int(appid),)).fetchone()
+                    eye = self._connect()
+                    try:
+                        self._tables(eye)            # a file from before v4.5.7 has no notes yet
+                    except sqlite3.Error:
+                        eye.close()
+                        raise
+                    self._eye = eye
+                return self._eye.execute(sql, (int(appid),)).fetchone()
             except (sqlite3.Error, OSError):         # damaged or just being made: no picture, no harm
                 self._look_again = time.monotonic() + 5.0
                 return None
-            return bytes(row[0]) if row else None
+
+    def read(self, appid: int) -> Optional[bytes]:
+        row = self._look("SELECT body FROM data WHERE appid=?", appid)
+        return bytes(row[0]) if row else None
 
     def has(self, appid: int) -> bool:
-        return self.read(appid) is not None
+        return self._look("SELECT 1 FROM data WHERE appid=?", appid) is not None
+
+    @contextmanager
+    def _writing(self) -> Iterator[sqlite3.Connection]:
+        """All or nothing."""
+        with self._lock:
+            con = self.open()
+            con.execute("BEGIN IMMEDIATE")
+            try:
+                yield con
+                con.execute("COMMIT")
+            except BaseException:
+                con.execute("ROLLBACK")
+                raise
+            self._look_again = 0.0           # there is a file now, readers need not wait
+
+    @staticmethod
+    def _store(con: sqlite3.Connection, appid: int, body: bytes, ver: str, now: int, step: int) -> None:
+        con.execute("REPLACE INTO data VALUES(?,?)", (appid, body))
+        con.execute("REPLACE INTO pics VALUES(?,1,?,?,?,?)", (appid, len(body), ver, now, step))
+        con.execute("DELETE FROM notes WHERE appid=?", (appid,))      # an author or a "nobody has one" of before
 
     def put(self, new: Iterable[tuple[int, bytes, str, int]], none: Iterable[int], same: Iterable[int], q: int,
             ) -> None:
         """One box: new pictures ``(app, picture, version, size step)``, apps without one, unchanged ones."""
         now = int(self._clock())
+        with self._writing() as con:
+            for appid, body, ver, step in new:
+                self._store(con, appid, body, ver, now, step)
+            for appid in none:               # a picture that Steam has taken down stays
+                con.execute("INSERT INTO pics VALUES(?,0,0,'',?,?) ON CONFLICT(appid) DO UPDATE SET at=excluded.at",
+                            (appid, now, q))
+            con.executemany("UPDATE pics SET at=? WHERE appid=?", [(now, a) for a in same])
+
+    # -- the counter for the lists (v4.5.7) ---------------------------------------------------------
+    def keep(self, appid: int, body: bytes, author: Optional[str] = None) -> None:
+        """A picture a list has fetched. It counts as loaded: the worker does not fetch it once more."""
+        with self._writing() as con:
+            self._store(con, appid, body, "" if author is None else SRC_SGDB, int(self._clock()), NORMAL)
+            if author is not None:
+                self._note(con, appid, {"src": SRC_SGDB, "by": author})
+
+    @staticmethod
+    def _note(con: sqlite3.Connection, appid: int, note: Mapping[str, Any], word: str = "REPLACE") -> None:
+        stamp = note.get("t")
+        con.execute(f"{word} INTO notes VALUES(?,?,?,?,?)", (
+            int(appid), str(note.get("src") or ""), int(stamp) if isinstance(stamp, (int, float)) else 0,
+            str(note.get("at") or ""), str(note.get("by") or "")))
+
+    def note(self, appid: int) -> dict:
+        """``{"src": "none", "t": when, "at": asked where}``, ``{"src": "sgdb", "by": author}`` or nothing."""
+        row = self._look("SELECT src, t, places, author FROM notes WHERE appid=?", appid)
+        if row is None:
+            return {}
+        return {"src": row[0], "by": row[3]} if row[0] == SRC_SGDB else {"src": row[0], "t": row[1], "at": row[2]}
+
+    def write_notes(self, new: Mapping[int, Mapping[str, Any]]) -> None:
+        with self._writing() as con:
+            for appid, note in new.items():
+                self._note(con, appid, note)
+
+    def forget_missing(self) -> int:
+        """Look again for games nobody had a picture for."""
+        if not self.path.is_file():
+            return 0
+        with self._writing() as con:
+            return con.execute("DELETE FROM notes WHERE src=?", (SRC_NONE,)).rowcount
+
+    def expire(self) -> None:
+        """"Refresh": nothing is deleted. Steam is asked again which pictures are new or have changed."""
+        if not self.path.is_file():
+            return
+        with self._writing() as con:
+            con.execute("DELETE FROM notes WHERE src=?", (SRC_NONE,))
+            # those a list fetched have no version to compare: leave them, or all would travel again
+            con.execute("UPDATE pics SET at=0 WHERE state=0 OR ver<>''")
+
+    def stats(self) -> tuple[int, int, int, int]:
+        """Pictures, their bytes, how many of them from SteamGridDB, games nobody has one for."""
+        if not self.path.is_file():
+            return 0, 0, 0, 0
+        files, size = self.totals()
         with self._lock:
-            con = self.open()
-            con.execute("BEGIN IMMEDIATE")
-            try:
-                for appid, body, ver, step in new:
-                    con.execute("REPLACE INTO data VALUES(?,?)", (appid, body))
-                    con.execute("REPLACE INTO pics VALUES(?,1,?,?,?,?)", (appid, len(body), ver, now, step))
-                for appid in none:           # a picture that Steam has taken down stays
-                    con.execute("INSERT INTO pics VALUES(?,0,0,'',?,?) ON CONFLICT(appid) DO UPDATE SET at=excluded.at",
-                                (appid, now, q))
-                con.executemany("UPDATE pics SET at=? WHERE appid=?", [(now, a) for a in same])
-                con.execute("COMMIT")
-            except BaseException:
-                con.execute("ROLLBACK")
-                raise
+            counts = dict(self.open().execute("SELECT src, COUNT(*) FROM notes GROUP BY src").fetchall())
+        return files, size, int(counts.get(SRC_SGDB, 0)), int(counts.get(SRC_NONE, 0))
+
+    def adopt(self, files: Mapping[int, bytes], notes: Mapping[int, Mapping[str, Any]]) -> set[int]:
+        """Take pictures over from single files; what is here already stays. Returns those that are safely here."""
+        now, copied = int(self._clock()), set()
+        with self._writing() as con:
+            for appid, body in files.items():
+                row = con.execute("SELECT body FROM data WHERE appid=?", (appid,)).fetchone()
+                if row is None or not is_picture(bytes(row[0])):
+                    note = notes.get(appid, {})
+                    ours = note.get("src") == SRC_SGDB
+                    self._store(con, appid, body, SRC_SGDB if ours else "", now, NORMAL)
+                    copied.add(appid)
+                    if ours:
+                        self._note(con, appid, note)
+        with self._lock:                     # really on the disk, not only on its way there
+            self.open().execute("PRAGMA wal_checkpoint(PASSIVE)").fetchall()
+        return {a for a, body in files.items() if (got := self.read(a)) is not None
+                and (got == body if a in copied else is_picture(got))}
+
+    def adopt_missing(self, notes: Mapping[int, Mapping[str, Any]]) -> None:
+        with self._writing() as con:
+            for appid, note in notes.items():
+                if note.get("src") == SRC_NONE and \
+                        con.execute("SELECT 1 FROM data WHERE appid=?", (appid,)).fetchone() is None:
+                    self._note(con, appid, note, "INSERT OR IGNORE")
+
+    def changed_at(self) -> int:
+        """When the last picture came in."""
+        with self._lock:
+            return int(self.open().execute("SELECT COALESCE(MAX(at),0) FROM pics WHERE state=1").fetchone()[0])
 
     def known(self, appids: Iterable[int]) -> dict[int, tuple[str, int]]:
         """Version and size step of the pictures that are there."""
@@ -426,19 +547,12 @@ class Archive:
     def lease(self, token: str) -> bool:
         """Take or keep the job; ``False`` while the other app has it."""
         now = self._clock()
-        with self._lock:
-            con = self.open()
-            con.execute("BEGIN IMMEDIATE")
-            try:
-                row = con.execute("SELECT value FROM meta WHERE key='worker'").fetchone()
-                who, _, at = (row[0] if row else "").partition("|")
-                mine = who in ("", token) or not 0 <= now - float(at or 0) < LEASE_SECONDS
-                if mine:
-                    con.execute("REPLACE INTO meta VALUES('worker',?)", (f"{token}|{int(now)}",))
-                con.execute("COMMIT")
-            except BaseException:
-                con.execute("ROLLBACK")
-                raise
+        with self._writing() as con:
+            row = con.execute("SELECT value FROM meta WHERE key='worker'").fetchone()
+            who, _, at = (row[0] if row else "").partition("|")
+            mine = who in ("", token) or not 0 <= now - float(at or 0) < LEASE_SECONDS
+            if mine:
+                con.execute("REPLACE INTO meta VALUES('worker',?)", (f"{token}|{int(now)}",))
         return mine
 
     def release(self, token: str) -> None:
@@ -459,9 +573,84 @@ class Archive:
             con = self.open()
             con.execute("DROP TABLE data")
             con.execute("DELETE FROM pics")
+            con.execute("DELETE FROM notes")
             con.execute("CREATE TABLE data(appid INTEGER PRIMARY KEY, body BLOB NOT NULL)")
             con.execute("PRAGMA incremental_vacuum").fetchall()
             self.close()
+
+
+# -- the single files from before v4.5.7 ----------------------------------------------------------------------
+def _old_folder(folder: Path) -> str:
+    """The old folder itself, reached through a checked file path."""
+    return os.path.dirname(_inside(folder, NOTES_FILE))
+
+
+def _old_files(folder: Path) -> tuple[list[str], list[str]]:
+    """Pictures (``620.jpg``) and unfinished downloads of the app in the old folder; nothing else is touched."""
+    try:
+        names = [e.name for e in os.scandir(_old_folder(folder)) if e.is_file(follow_symlinks=False)]
+    except (OSError, ValueError):
+        return [], []
+    return ([n for n in names if OLD_PICTURE.fullmatch(n)], [n for n in names if OLD_PART.fullmatch(n)])
+
+
+def _old_notes(folder: Path) -> dict[int, dict]:
+    raw = safe_store.read_json(Path(_inside(folder, NOTES_FILE)), {}, expect=dict, recover=False)
+    return {int(k): v for k, v in raw.items() if k.isascii() and k.isdigit() and isinstance(v, dict)}
+
+
+def _drop(path: str) -> None:
+    try:
+        os.unlink(path)
+    except OSError:                          # in use or read-only: next start
+        pass
+
+
+def take_over(archive: Archive, folder: Path, halt: Callable[[], bool] = lambda: False) -> int:
+    """Bring the pictures and notes of ``cover_cache`` into the database: copy, read back, compare, and only
+    then delete the file. May be interrupted at any time and goes on with what is left. Both apps may do it
+    at once. Returns the number of pictures; raises ``OSError``/``sqlite3.Error`` when the disk is full ..."""
+    names, parts = _old_files(folder)
+    notes, count = _old_notes(folder), 0
+    for start in range(0, len(names), OLD_BATCH):
+        if halt():
+            return count
+        files: dict[int, bytes] = {}
+        for name in names[start:start + OLD_BATCH]:
+            full = _inside(folder, name)
+            try:
+                with open(full, "rb") as fh:
+                    body = fh.read(MAX_BYTES + 1)
+            except OSError:
+                continue
+            if is_picture(body):
+                files[int(name[:-4])] = body
+            else:
+                _drop(full)                  # a torn download: it is fetched again when it is needed
+        safe = archive.adopt(files, notes) if files else set()
+        for appid in safe:
+            _drop(_inside(folder, f"{appid}.jpg"))
+        count += len(safe)
+    if halt():
+        return count
+    if notes:
+        archive.adopt_missing(notes)
+    clear_old(folder, pictures=False, parts=parts)
+    return count
+
+
+def clear_old(folder: Path, *, pictures: bool = True, parts: Optional[Iterable[str]] = None) -> None:
+    """Delete the app's own files in the old folder, and the folder when nothing else is in it."""
+    names, found = _old_files(folder)
+    left = [*(names if pictures else ()), *(found if parts is None else parts)]
+    if pictures or not names:
+        left.append(NOTES_FILE)
+    for name in left:
+        _drop(_inside(folder, name))
+    try:
+        os.rmdir(_inside(folder.parent, folder.name))
+    except (OSError, ValueError):
+        pass
 
 
 # -- what is to be loaded ----------------------------------------------------------------------------------
@@ -743,14 +932,17 @@ class StorePictures:
         self._lock = threading.RLock()
         self._status = Status()
         self._worker: Optional[Worker] = None
+        self.held = False           # v4.4.0: "Stop everything" was pressed
         self._next = 0.0                             # when to start again
         self._why = ""                               # how the last run ended
         self._used: Optional[dict[str, Any]] = None
-        self._moving = self._closed = self._held = False
+        self._moving = self._closed = self._held = self._leaving = False
         self._next_play, self._plays = 0.0, False
         self._moving_failed = 0.0
         self._chosen: tuple = ()
         self._wish: tuple[float, tuple[int, ...]] = (-1.0, ())
+        self._taking: Optional[threading.Thread] = None      # v4.5.7: the old single files come in
+        self._taken, self._take_next = "", 0.0
         self.archive = Archive(self._place() / FILE_NAME, clock)
 
     # -- where it lies ----------------------------------------------------------------------------------
@@ -773,14 +965,17 @@ class StorePictures:
         want, now = folder_for(self.options) if chosen != self._chosen else self.archive.path.parent, \
             self.archive.path.parent
         if want == now:
-            self._chosen = chosen
+            self._chosen, self._leaving = chosen, False
             if self.src.settings.spic_place != str(want) and self.archive.path.is_file():
                 self.src.settings.spic_place = str(want)
                 self.src.save()
             return
-        if self._worker is not None:                 # the next tick finds it gone
-            self._worker.stop()
+        if self._worker is not None or self._taking is not None:     # the next tick finds them gone
+            if self._worker is not None:
+                self._worker.stop()
+            self._leaving = True
             return
+        self._leaving = False
         self.archive.away = True
         self.archive.close()
         self._moving = True
@@ -806,6 +1001,45 @@ class StorePictures:
             self.src.changed()
 
         threading.Thread(target=work, name="store-pictures-move", daemon=True).start()
+
+    # -- the old single files (v4.5.7) --------------------------------------------------------------------
+    def _take_over(self) -> None:
+        """Once per start and folder: what still lies in ``cover_cache`` moves into the database."""
+        folder = Path(cfg.CACHE_DIR) / FOLDER
+        if self._taking is not None or self._moving or self._leaving or str(folder) == self._taken \
+                or time.monotonic() < self._take_next:
+            return
+        try:
+            there = os.path.isdir(_old_folder(folder))
+        except ValueError:                       # its notes are a link to somewhere else: not our folder
+            there = False
+        if not there:
+            self._taken = str(folder)
+            return
+        archive = self.archive
+
+        def stop() -> bool:
+            return self._closed or self._held or self._leaving
+
+        def work() -> None:
+            count, error = 0, ""
+            try:
+                count = take_over(archive, folder, stop)
+            except (sqlite3.Error, OSError, ValueError) as exc:
+                error = f"{exc.__class__.__name__}: {exc}"
+            if error or stop():
+                self._take_next = time.monotonic() + (600.0 if error else 0.0)
+            else:
+                self._taken = str(folder)
+            self._taking = None
+            if error:
+                self.src.log(f"[pictures] {folder}: {error}")
+            if count:
+                self.src.log(f"[pictures] {count} single files are now in {archive.path.name}")
+                self.count()
+
+        self._taking = threading.Thread(target=work, name="pictures-take-over", daemon=True)
+        self._taking.start()
 
     # -- status ---------------------------------------------------------------------------------------------
     @property
@@ -840,7 +1074,7 @@ class StorePictures:
             if self._wish[0] < 0 or now - self._wish[0] > 3600.0:
                 self._wish = (now, tuple(self.src.wishes()))
             wishes = self._wish[1]
-        return wanted(opts, cat.apps if cat is not None else {}, list(self.src.library()), wishes, pause)
+        return wanted(opts, cat.core if cat is not None else {}, list(self.src.library()), wishes, pause)
 
     def _fresh(self, opts: Mapping[str, Any], pause: Callable[[], None]) -> set[int]:
         now, days = int(self.clock()), opts["spic_refresh_days"]
@@ -855,7 +1089,7 @@ class StorePictures:
         """Why nothing may be loaded right now, "" = go."""
         if not opts["spic_on"]:
             return OFF
-        if opts["spic_paused"]:
+        if opts["spic_paused"] or self.held:
             return PAUSED
         if self._moving:
             return W_MOVING
@@ -884,6 +1118,7 @@ class StorePictures:
         opts = self.options
         if not self._moving and time.monotonic() >= self._moving_failed:
             self._follow()
+        self._take_over()
         why, worker = self._gate(opts), self._worker
         if why:
             if worker is not None:
@@ -910,6 +1145,9 @@ class StorePictures:
         if worker is not None:
             worker.stop()
             worker.join(timeout=wait)
+        taking = self._taking
+        if taking is not None:                       # ends after the box in its hands
+            taking.join(timeout=wait)
 
     # -- orders ------------------------------------------------------------------------------------------------
     def read(self, appid: int) -> Optional[bytes]:
@@ -918,6 +1156,10 @@ class StorePictures:
     def has(self, appid: int) -> bool:
         return self.archive.has(appid)
 
+    def lists(self) -> Store:
+        """The same pictures as the lists use them."""
+        return Store(lambda: self.archive, Path(cfg.CACHE_DIR) / FOLDER)
+
     def count(self) -> None:
         """Fill the numbers of the status when nothing is running. Not in the window thread."""
         try:
@@ -925,6 +1167,22 @@ class StorePictures:
         except (sqlite3.Error, OSError):
             return
         self._show(files=files, size=size)
+
+    def overview(self) -> dict[str, Any]:
+        """For the table of all caches: like one row of :func:`cache_store.info`. Not in the window thread."""
+        archive = self.archive
+        try:
+            if not archive.path.is_file():
+                return {}
+            files, size = archive.totals()
+            return {"rows": files, "bytes": size, "updated_at": archive.changed_at()} if files else {}
+        except (sqlite3.Error, OSError):
+            return {}
+
+    def look_again(self) -> None:
+        """"Refresh": nothing is deleted; ask again what is missing or has changed. Not in the window thread."""
+        self.archive.expire()
+        self._next = 0.0
 
     def estimate(self, opts: Optional[Mapping[str, Any]] = None) -> Estimate:
         """How many, how big, how long: measured with a few real pictures. Not in the window thread."""
@@ -977,11 +1235,16 @@ class StorePictures:
                         + len(todo) / BATCH * asked, free)
 
     def delete(self) -> None:
-        """All pictures of the archive. Not in the window thread; the caller has asked before."""
-        self._halt(30.0)
-        with self._lock:
-            self.archive.delete()
-            self._next, self._why = 0.0, ""
+        """All pictures. Not in the window thread; the caller has asked before."""
+        self._leaving = True                         # stops the old files from coming in
+        try:
+            self._halt(30.0)
+            with self._lock:
+                self.archive.delete()
+                self._next, self._why = 0.0, ""
+            clear_old(Path(cfg.CACHE_DIR) / FOLDER)
+        finally:
+            self._leaving = False
         self._show(done=0, total=0, files=0, size=0)
 
     def hold(self, on: bool) -> None:
@@ -990,11 +1253,13 @@ class StorePictures:
         if on:
             self._halt(30.0)
             self.archive.close()
+        self.archive.away = on
 
     def close(self) -> None:
         self._closed = True
         self._halt(3.0)
         self.archive.close()
+        self.archive.away = True                     # a list that is still busy does not open it again
 
 
 def move_file(old: Path, new: Path) -> str:

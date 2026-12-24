@@ -1,0 +1,71 @@
+{
+  "wait_seconds": 10,
+  "possible": [
+    {"version": "4.6.2", "installed": "4.6.4", "unfinished": [], "want": true},
+    {"version": "2.7.0", "installed": "4.6.4", "unfinished": [], "want": true},
+    {"version": "4.6.4", "installed": "4.6.4", "unfinished": [], "want": false},
+    {"version": "4.6.5", "installed": "4.6.4", "unfinished": [], "want": false},
+    {"version": "4.6.2", "installed": "4.6.4", "unfinished": ["4.6.2"], "want": false},
+    {"version": "", "installed": "4.6.4", "unfinished": [], "want": false}
+  ],
+  "warnings": [
+    {"version": "4.6.2", "swap": true, "want": ["vb_warn_data", "vb_warn_swap"]},
+    {"version": "3.7.9", "swap": true, "want": ["vb_warn_data", "vb_warn_swap"]},
+    {"version": "3.7.8", "swap": true, "want": ["vb_warn_data", "vb_warn_secrets", "vb_warn_swap"]},
+    {"version": "3.0.1", "swap": false, "want": ["vb_warn_data", "vb_warn_secrets", "vb_warn_page"]}
+  ],
+  "marks": [
+    {"version": "4.6.5", "installed": "4.6.4", "unfinished": ["4.6.5"], "want": "  ·  new (Preview)"},
+    {"version": "4.6.5", "installed": "4.6.4", "unfinished": [], "want": "  ·  new"},
+    {"version": "4.6.4", "installed": "4.6.4", "unfinished": ["4.6.4"], "want": "  ·  installed (Preview)"},
+    {"version": "4.6.4", "installed": "4.6.4", "unfinished": [], "want": "  ·  installed"},
+    {"version": "4.6.3", "installed": "4.6.4", "unfinished": ["4.6.3"], "want": "  ·  (Preview)"},
+    {"version": "4.6.3", "installed": "4.6.4", "unfinished": [], "want": ""}
+  ],
+  "held": [
+    {"config": {"update_mode": "auto"}, "choice": "stay", "want": {"check_updates": true, "update_auto_download": false, "update_mode": "off"}},
+    {"config": {"update_mode": "auto"}, "choice": "quiet", "want": {"check_updates": false, "update_auto_download": false, "update_mode": "off"}},
+    {"config": {"check_updates": false, "update_mode": "off"}, "choice": "stay", "want": {"check_updates": false, "update_auto_download": false, "update_mode": "off"}},
+    {"config": {"update_mode": "auto"}, "choice": "keep", "want": {}}
+  ],
+  "round_trips": [
+    {
+      "name": "the old version dropped a new setting and the update mode",
+      "before": {"check_updates": true, "hours": 5, "new_thing": [1, 2], "update_auto_download": true, "update_mode": "auto"},
+      "choice": "stay",
+      "after": {"check_updates": true, "hours": 7, "update_auto_download": false},
+      "want": {"check_updates": true, "hours": 7, "new_thing": [1, 2], "update_auto_download": true, "update_mode": "auto"}
+    },
+    {
+      "name": "somebody switched the updates on again in the old version: that counts",
+      "before": {"check_updates": true, "update_auto_download": true, "update_mode": "auto"},
+      "choice": "stay",
+      "after": {"check_updates": true, "update_auto_download": true, "update_mode": "load"},
+      "want": {"check_updates": true, "update_auto_download": true, "update_mode": "load"}
+    },
+    {
+      "name": "left alone",
+      "before": {"update_auto_download": true, "update_mode": "auto"},
+      "choice": "keep",
+      "after": {"update_auto_download": false, "update_mode": "off"},
+      "want": {"update_auto_download": false, "update_mode": "off"}
+    }
+  ],
+  "second_step": {
+    "old": {"from": "4.7.0", "held": {}, "settings": {"check_updates": true, "from_470": 1, "hours": 5, "update_mode": "auto"}, "to": "4.6.6"},
+    "config": {"check_updates": true, "hours": 6, "update_auto_download": false, "update_mode": "off"},
+    "installed": "4.6.6",
+    "to": "4.6.4",
+    "want": {
+      "from": "4.7.0",
+      "held": {"check_updates": true, "update_auto_download": false, "update_mode": "off"},
+      "settings": {"check_updates": true, "from_470": 1, "hours": 6, "update_mode": "auto"},
+      "to": "4.6.4"
+    }
+  },
+  "due": [
+    {"from": "4.6.4", "installed": "4.6.4", "want": true},
+    {"from": "4.6.4", "installed": "4.6.5", "want": true},
+    {"from": "4.7.0", "installed": "4.6.5", "want": false}
+  ]
+}

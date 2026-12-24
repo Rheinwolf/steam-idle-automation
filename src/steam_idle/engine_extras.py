@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import card_farming as cf, config as cfg, schedule, slot_share, store_search as ss, wishlist
+from . import card_farming as cf, config as cfg, kept, schedule, slot_share, store_search as ss, wishlist
 from .debug_log import dlog_warn
 from .i18n import steam_language
 from .library import Game, detect_local_steam_id, find_steam_folder
@@ -45,6 +45,7 @@ class WishResult:
     items: list = field(default_factory=list)
     deals: list = field(default_factory=list)
     error: str = ""
+    fetched: float = 0.0        # when Steam said so, 0 = just now
 
 
 class CardRun:
@@ -60,6 +61,12 @@ class CardRun:
 
     def start(self) -> None:
         self.farmer.start()
+
+    def ask_stop(self) -> None:
+        self.farmer.stop()
+
+    def card_jobs(self) -> list[Job]:
+        return list(self.farmer.jobs.values())
 
     def stop(self, wait: float = 15.0) -> None:
         self.farmer.stop()
@@ -273,7 +280,7 @@ class ExtrasMixin:
                 continue
             name = t("schedule_mode_" + mode)
             active = CARDS in self.runners if mode == CARDS else self.free.claiming
-            if state == "allowed" and opts[mode]["auto_start"] and not active:
+            if state == "allowed" and opts[mode]["auto_start"] and not active and not self._holds(mode):
                 self.log(t("schedule_log_autostart", mode=name))
                 problem = self.start_cards() if mode == CARDS else {
                     "login": t("free_need_cookies"), "source": t("free_need_source")}.get(self.free.start_claiming(), "")
@@ -286,12 +293,18 @@ class ExtrasMixin:
     # -- wishlist ----------------------------------------------------------------------------------
     def _maybe_check_wishlist(self) -> None:
         hours = self.settings.wishlist_check_hours
-        if hours <= 0 or self._wish_busy:
+        if hours <= 0 or self._wish_busy or self._holds("scans"):
             return
         if self._wish_last is None:
             self._wish_last = wishlist.load_last_check(cfg.DATA_DIR / wishlist.ALERTS_FILE)
         if wishlist.is_due(self._wish_last, hours):
             self.check_wishlist()
+
+    def kept_wishlist(self) -> Optional[WishResult]:
+        """The wishlist as it was last time (v4.5.7), to be shown before Steam is asked. Not for the window's thread."""
+        s = self.settings
+        found = kept.load_wishlist(kept.owner(s))
+        return WishResult(wishlist.sort_items(found.items), fetched=found.fetched) if found.items else None
 
     def check_wishlist(self, manual: bool = False) -> None:
         """Wishlist with today's prices; every new deal is reported once."""
@@ -314,6 +327,7 @@ class ExtrasMixin:
                 return WishResult(error=t("wish_error" if wish is None else "wish_empty"))
             items = wishlist.sort_items(wishlist.merge(wish, wishlist.fetch_prices([w.appid for w in wish], country,
                                                                                    language)))
+            kept.save_wishlist(steam_id, items)
             deals, reported = wishlist.new_deals(items, wishlist.load_alerts(alerts), *limits)
             wishlist.save_alerts(alerts, reported, time.time())
             return WishResult(items, deals)

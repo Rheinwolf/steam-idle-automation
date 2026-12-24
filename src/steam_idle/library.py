@@ -17,6 +17,7 @@ from typing import Callable, Iterable, Mapping, Optional
 
 from . import config as cfg, licence
 from .debug_log import dlog_debug, dlog_info, dlog_warn
+from .give_way import breathe
 
 API_URL = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/"
 TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchievementsForGames/v1/"
@@ -65,6 +66,7 @@ class Game:
     achievements_unlocked: int = 0
     achievements_total: Optional[int] = None  # None = not loaded yet; 0 = confirmed no achievements
     achievements_protected: int = 0  # server-only achievements a client cannot unlock
+    recent_minutes: int = 0  # v4.3.8: played in the last two weeks, as Steam says
 
     @property
     def achievements_reachable_done(self) -> bool:
@@ -100,7 +102,7 @@ def parse_owned_games(payload: dict) -> list[Game]:
         )
     games = [
         Game(int(g["appid"]), str(g.get("name") or f"App {g['appid']}"), int(g.get("playtime_forever", 0)),
-             bool(g.get("has_community_visible_stats", False)))
+             bool(g.get("has_community_visible_stats", False)), recent_minutes=int(g.get("playtime_2weeks") or 0))
         for g in response["games"]
     ]
     return sorted(games, key=lambda g: g.name.lower())
@@ -217,8 +219,12 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
 
 
 def apply_achievement_progress(games: Iterable[Game],
-                               progress: Mapping[int, tuple[int, int]]) -> list[Game]:
-    """Return a copy of ``games`` enriched with fetched ``(unlocked, total)`` counts."""
+                               progress: Mapping[int, tuple[int, int]], *, keep: bool = False) -> list[Game]:
+    """Return a copy of ``games`` enriched with fetched ``(unlocked, total)`` counts.
+
+    ``keep``: ``games`` already holds what was unlocked here. Steam reports that late, so a
+    lower number does not replace it (v4.6.1).
+    """
     out: list[Game] = []
     for game in games:
         counts = progress.get(game.appid)
@@ -226,9 +232,18 @@ def apply_achievement_progress(games: Iterable[Game],
             out.append(game)
         else:
             unlocked, total = counts
+            if keep:
+                unlocked = min(max(unlocked, game.achievements_unlocked), total)
             out.append(replace(game, achievements_unlocked=unlocked, achievements_total=total,
                                has_stats=(total > 0)))
     return out
+
+
+def with_achievement_count(games: Iterable[Game], appid: int, unlocked: int, total: int) -> list[Game]:
+    """``games`` with the numbers just read from Steam's client for one game. They may be lower
+    than before: achievements can be locked again."""
+    return [replace(g, achievements_unlocked=unlocked, achievements_total=total, has_stats=total > 0)
+            if g.appid == appid else g for g in games]
 
 
 # -- installed apps and tools ---------------------------------------------------
@@ -606,6 +621,27 @@ _VDF_TOKEN = re.compile(r'"([^"\\]*(?:\\.[^"\\]*)*)"|\{|\}')
 _PLAYTIME_RE = re.compile(r'"Playtime"\s+"(\d+)"', re.I)
 
 
+_LAST_PLAYED_RE = re.compile(r'"LastPlayed"\s+"(\d+)"', re.I)
+
+
+def read_last_played(path: Path) -> dict[int, int]:
+    """AppID -> when it was last started (Unix time), from Steam's ``localconfig.vdf``.
+
+    Steam writes 0 or 86400 for "never"; those games are left out.
+    """
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    played: dict[int, int] = {}
+    for appid, block in _local_app_blocks(text):
+        found = _LAST_PLAYED_RE.search(block)
+        when = int(found.group(1)) if found else 0
+        if when > 86400:
+            played[appid] = max(played.get(appid, 0), when)
+    return played
+
+
 def read_local_playtimes(steam: Optional[Path], steam_id: str) -> dict[int, int]:
     """Read per-AppID playtime (in minutes) from ``userdata/<account>/config/localconfig.vdf``."""
     if steam is None or not steam_id.strip().isdigit():
@@ -620,6 +656,14 @@ def read_local_playtimes(steam: Optional[Path], steam_id: str) -> dict[int, int]
         return {}
 
     playtimes: dict[int, int] = {}
+    for appid, block in _local_app_blocks(text):
+        found = _PLAYTIME_RE.search(block)
+        playtimes[appid] = max(playtimes.get(appid, 0), int(found.group(1)) if found else 0)
+    return playtimes
+
+
+def _local_app_blocks(text: str) -> Iterable[tuple[int, str]]:
+    """(AppID, its block) for every game in the "apps" sections of ``localconfig.vdf``."""
     for match in re.finditer(r'"apps"\s*\{', text, re.I):
         i, depth = match.end(), 1
         while i < len(text) and depth > 0:
@@ -642,15 +686,11 @@ def read_local_playtimes(steam: Optional[Path], steam_id: str) -> dict[int, int]
             elif s == "}":
                 d -= 1
                 if d == 0 and cur_id is not None and cur_start is not None:
-                    sub = block[cur_start:tok.start()]
-                    pm = _PLAYTIME_RE.search(sub)
-                    minutes = int(pm.group(1)) if pm else 0
-                    playtimes[cur_id] = max(playtimes.get(cur_id, 0), minutes)
+                    yield cur_id, block[cur_start:tok.start()]
                     cur_id = cur_start = None
             elif d == 0:
                 val = tok.group(1)
                 cur_id = int(val) if val.isdigit() else None
-    return playtimes
 
 
 def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list[Game], dict[int, int], dict[int, str]]:
@@ -796,6 +836,7 @@ def _skip_bvdf(buf: bytes, pos: int) -> int:
 
 def _read_bvdf_skipping(buf: bytes, pos: int, skip_keys: set[str]) -> tuple[dict, int]:
     """Parse binary VDF while skipping heavy subtrees such as localized ``display`` blocks."""
+    breathe()
     out: dict = {}
     length = len(buf)
     while pos < length:
@@ -898,6 +939,9 @@ def read_local_achievement_progress(steam: Optional[Path], steam_id: str) -> dic
 # trying them again and again is pointless (Steam Achievement Manager shows them as
 # "protected" for the same reason).
 ACH_PERMISSION_PROTECTED_MASK = 3
+# v4.4.7: the same as bytes, for a look before the slow parsing: an int32 or a text field
+_PROTECTED_FIELD = re.compile(rb"\x02permission\x00[^\x00\x04\x08\x0c\x10\x14\x18\x1c]|\x01permission\x00[^\x00]*[1-9]",
+                              re.IGNORECASE)
 
 
 def _as_int(value: object) -> int:
@@ -958,7 +1002,10 @@ def read_protected_counts(steam: Optional[Path]) -> dict[int, int]:
             continue
         appid = int(aid_str)
         try:
-            names, _ = parse_protected_achievements(schema_path.read_bytes(), appid)
+            blob = schema_path.read_bytes()
+            if not _PROTECTED_FIELD.search(blob):
+                continue     # nearly every game: taking its schema apart took seconds at every start
+            names, _ = parse_protected_achievements(blob, appid)
         except (OSError, ValueError, struct.error, IndexError):
             continue
         if names:

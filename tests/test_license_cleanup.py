@@ -1,13 +1,9 @@
 import io
 import json
-import os
-import sys
 import tempfile
-import time
 import unittest
 import urllib.parse
 from pathlib import Path
-from unittest import mock
 
 from steam_idle import license_cleanup as lc
 from steam_idle.freepackages import SteamWebSession
@@ -144,87 +140,6 @@ class LicenseKindTests(unittest.TestCase):
             lc.apply_kinds(again, Path(tmp), opener=opener, now=2000)
             self.assertEqual(len(calls), 1)            # answered from the cache
             self.assertEqual(again[0].kind, lc.KIND_GAME)
-
-
-class LicenseCleanupWindowTests(unittest.TestCase):
-    def test_window_lists_and_removes_selected(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        removed: list[int] = []
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       free_sessionid="s", free_steam_login_secure="x"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    with mock.patch.object(app_mod.license_cleanup, "fetch_free_licenses",
-                                           lambda *_a, **_k: lc.parse_licenses_page(PAGE)), \
-                            mock.patch.object(app_mod.license_cleanup, "remove_free_license",
-                                              lambda pid, *_a, **_k: (removed.append(pid), (lc.REMOVE_OK, ""))[1]), \
-                            mock.patch.object(app_mod.license_cleanup, "REMOVE_DELAY_SECONDS", 0.0), \
-                            mock.patch.object(app_mod.license_cleanup, "apply_kinds", _fake_kinds), \
-                            mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showwarning",
-                                              lambda *a, **k: self.fail("no login in test")):
-                        for key, val in (("free_sessionid", "s"), ("free_steam_login_secure", "x")):
-                            if key in app.vars:
-                                app.vars[key].set(val)
-                        app.settings.free_sessionid, app.settings.free_steam_login_secure = "s", "x"
-                        app._open_license_cleanup()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def find(widget, cls):
-                            for child in widget.winfo_children():
-                                if child.winfo_class() == cls:
-                                    return child
-                                hit = find(child, cls)
-                                if hit is not None:
-                                    return hit
-                            return None
-
-                        def pump(cond):
-                            end = time.monotonic() + 5
-                            while time.monotonic() < end and not cond():
-                                root.update()
-                                time.sleep(0.02)
-
-                        tree = find(win, "Treeview")
-                        # "only claimed" is on by default and nothing was claimed by the app -> switch it off
-                        check = find(win, "TCheckbutton")
-                        check.invoke()
-                        pump(lambda: len(tree.get_children()) == 2)
-                        self.assertEqual(list(tree.get_children()), ["12345", "777"])
-                        # the game with achievements is protected: selecting both removes only the demo
-                        self.assertEqual(tree.item("12345", "tags"), ("protected",))
-                        tree.selection_set(["777", "12345"])
-                        btn = [b for b in win.winfo_children()[0].winfo_children()[-1].winfo_children()
-                               if "entfernen" in str(b.cget("text")).lower() or "remove" in str(b.cget("text")).lower()][0]
-                        btn.invoke()
-                        pump(lambda: list(tree.get_children()) == ["12345"])
-                        self.assertEqual(removed, [777])
-                        self.assertEqual(list(tree.get_children()), ["12345"])
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

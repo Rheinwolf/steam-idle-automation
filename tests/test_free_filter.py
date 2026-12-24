@@ -2,8 +2,6 @@
 
 import io
 import json
-import os
-import sys
 import tempfile
 import threading
 import time
@@ -322,71 +320,6 @@ class PlayGateTest(unittest.TestCase):
         gate.playing([10])
         stop.set()
         self.assertFalse(gate.wait(stop, step=0.001))
-
-
-class FineFilterWindowTest(unittest.TestCase):
-    """Smoke test: the box in the Free Packages view filters the list and saves everything."""
-
-    def test_box_filters_the_list(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from unittest import mock
-
-        from steam_idle import app as app_mod
-        from steam_idle import store_search as ss
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                cfg.save_settings(cfg.Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                               free_only_achievements=False), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                app_mod.apply_theme(root)
-                with mock.patch.object(ss.TagNames, "refresh", lambda *a, **k: None), \
-                        mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                    app = app_mod.App(root)
-                    try:
-                        app._ss_tags = ss.TagNames(None)
-                        app._ss_tags.tags = {19: "Action", 1667: "Horror"}
-                        app._catalog = SteamCatalog(None)
-                        app._catalog.apps = {
-                            1: _entry(rv_pct=95, rv_count=100, tags=(19,), langs=(0, 1)),
-                            2: _entry(rv_pct=50, rv_count=100, tags=(19,), langs=(0, 1)),
-                            3: _entry(rv_pct=95, rv_count=100, tags=(1667,), langs=(0,)),
-                        }
-                        app._free_catalog_items = [fp.FreeItem(appid=n, name=f"G{n}") for n in (1, 2, 3)]
-
-                        app._ff_toggle()
-                        self.assertTrue(app.settings.free_refine_open)
-                        self.assertTrue(app._ff_box.grid_info())
-                        app._ff_vars["free_min_rating"].set("90")
-                        app._ff_changed()
-                        self.assertEqual([app._ff.reason(n) is None for n in (1, 2, 3)], [True, False, True])
-                        app._ff_vars["free_tags_exclude"].set("horror, nonsense")
-                        app._ff_lang_vars[1].set(True)
-                        app._ff_changed()
-                        self.assertEqual([app._ff.reason(n) is None for n in (1, 2, 3)], [True, False, False])
-                        self.assertEqual(app.settings.free_tags_exclude, [1667])
-                        self.assertEqual(app._ff_vars["free_tags_exclude"].get(), "Horror")
-                        saved = cfg.load_settings(cfg.CONFIG_FILE)
-                        self.assertEqual((saved.free_min_rating, saved.free_languages), (90, [1]))
-
-                        app._ff_reset()
-                        self.assertFalse(app._ff.options.active)
-                        self.assertEqual(app.settings.free_tags_exclude, [])
-                        self.assertTrue(app.settings.free_pause_when_playing)
-                    finally:
-                        app._dlog.remove_listener(app._on_dlog_entry)
-                        root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(level=orig_level, path=orig_path)
 
 
 if __name__ == "__main__":

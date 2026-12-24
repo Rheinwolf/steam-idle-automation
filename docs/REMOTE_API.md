@@ -6,7 +6,7 @@ Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same
 
 ## Turning it on
 
-Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
+Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_address` (4.6.6, the address in the QR code, empty = the first one), `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
 
 ## Pairing (QR code / link)
 
@@ -26,7 +26,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
-- On the road use **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
+- On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-459)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
 - Every `/api/v1/*` call except `ping` and `cert` needs `Authorization: Bearer <CODE>`. The comparison is constant-time.
 - After **10 wrong codes** from one address, that address gets `429` for **60 seconds**.
 - CORS: `/api/` answers `OPTIONS` preflights and sends `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Headers: Authorization, Content-Type`, `Access-Control-Allow-Methods: GET, POST, OPTIONS`. (The code is still required; CORS only lets a client from another origin ask.)
@@ -45,6 +45,11 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
 | GET | `/api/v1/events?since=N` | ✔ | events after sequence number `N` |
+| GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
+| GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
+| GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
+| GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
+| GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
@@ -64,12 +69,13 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 {
   "api": 1, "app": "python", "version": "3.0.0", "host": "GAMING-PC", "time": 1766000000,
   "library": {"total": 1532, "loading": false, "source": "Steam Web API"},
-  "playtime": {"running": true, "standby": false, "slots": 32, "active": 32, "open": 410,
+  "playtime": {"running": true, "standby": false, "paused": "", "slots": 32, "active": 32, "open": 410,
                "done": 1100, "total": 1510, "progress": 0.73, "eta": "3 d 4 h", "eta_sub": "…"},
-  "achievements": {"running": false, "standby": false, "slots": 4, "active": 0, "open_games": 12,
+  "achievements": {"running": false, "standby": false, "paused": "", "slots": 4, "active": 0, "open_games": 12,
                    "unlocked": 3400, "total": 5100, "eta": "–", "eta_sub": ""},
   "free": {"running": false, "available": true, "waiting": 0, "claimed": 120, "skipped": 3,
-           "total": 123, "claimed_session": 0, "pause_reason": "", "pause_until": null},
+           "total": 123, "claimed_session": 0, "pause_reason": "", "pause_until": null,
+           "login": "ok"},
   "active": [{"appid": 440, "name": "Team Fortress 2", "mode": "playtime", "state": "running",
               "hours": 25.4, "target_hours": 26.0, "progress": 0.97,
               "ach_unlocked": 0, "ach_total": -1, "ach_tab": "open"}]
@@ -77,6 +83,9 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 ```
 
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
+
+`paused` (since 4.3.5; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
+`other_device`, `schedule`, `steam` (Steam is closed, server mode only) or `""` when it does not wait.
 
 ### `GET /api/v1/games`
 
@@ -89,6 +98,91 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 | free | `all`, `waiting` (waiting + claiming), `claimed`, `cooldown`, `skipped` |
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
+
+### Detail pages (4.4.8)
+
+Announced as `details`, `game` and `achievements` in `capabilities`. The PC answers from its own files; only `achievements` may ask Steam, and it remembers the answer for 30 minutes. Hours are decimal hours, times are Unix seconds, money is in `currency`. **Any part can be `null`** when the PC does not know it (no price loaded, no library yet).
+
+`GET /api/v1/details`
+
+```jsonc
+{
+  "stats": {
+    "games": 1284, "by_kind": {"paid": 1131, "free": 118, "family": 35}, "played": 902, "unplayed": 382,
+    "hours": 18420.4, "avg_hours": 14.35, "median_hours": 3.1, "recent_hours": 5210.5,   // recent: last two weeks
+    "buckets": [{"key": "h1_5", "from": 1, "to": 5, "count": 263}],                       // to: null = no upper end
+    "top": [{"appid": 440, "name": "…", "hours": 812.4}],
+    "achievements": {"games": 811, "unlocked": 21340, "total": 48912, "perfect": 146, "started": 498, "percent": 47.6},
+    "value": {"currency": "EUR", "source": "current", "priced": 1066, "regular": 18211.4, "current": 11384.2,
+              "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
+    "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
+  },
+  "rank": {"total_hours": 18420.4, "title": 3, "per_day": 768.0, "source": "measured", "reached": 1, "limit": null,
+           "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}]},
+  "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
+  "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
+  "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []}
+}
+```
+
+`tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
+
+`GET /api/v1/game?appid=N`
+
+```jsonc
+{
+  "appid": 1245620, "name": "…", "kind": "paid", "hours": 12.5, "recent_hours": 11.4,
+  "playtime":     {/* like a row of /games */ "protected": 0, "detail": "", "counts": true,
+                   "run": {"elapsed": 5400, "remaining": 48600, "unlocked_now": 0}},     // run: null = not running
+  "achievements": {/* same shape */},
+  "price":  {"currency": "EUR", "free": false, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": null,
+             "chosen": 8.99, "per_hour": 0.72, "target_hours": 18.0},
+  "beat":   {"main": 24.5, "extra": 51.0, "full": 103.0, "own": null, "chosen": 24.5},
+  "proton": {"tier": "platinum", "reports": 1893}
+}
+```
+
+`GET /api/v1/achievements?appid=N`
+
+```jsonc
+{
+  "appid": 1245620,
+  "error": "",            // why the list is empty or incomplete: "", "no_data", "no_times" or a code of Steam's answer
+  "items": [{"name": "ACH_1", "display": "First steps", "desc": "…", "hidden": false,
+             "icon": "https://…jpg", "icon_locked": "https://…jpg",
+             "unlocked": true,      // null = the PC does not know
+             "time": 1797900000, "percent": 81.3}]
+}
+```
+
+### `GET /api/v1/push`
+
+Announced as `push` in `capabilities` (4.3.1). A phone app installed with Sideloadly gets no push from Apple, so the PC posts its messages to a private channel of the free app [ntfy](https://ntfy.sh/).
+
+```json
+{"enabled": true, "server": "https://ntfy.sh", "topic": "sia-…", "subscribe": "ntfy://ntfy.sh/sia-…",
+ "encrypted": true, "state": "a ready-made line in the language of the PC program", "error": ""}
+```
+
+- The channel is a secret like a password. Without encryption `topic` and `subscribe` are empty and `encrypted` is `false`.
+- `subscribe` opens the channel in the ntfy app on Android. On the iPhone the name has to be pasted.
+- Actions: `push_on` (makes a channel if there is none), `push_off`, `push_test`.
+
+### `GET /api/v1/steam_login`
+
+Announced as `steam_login` in `capabilities` (4.4.6). The PC starts Steam's own QR sign-in and hands its link to the phone, which opens it in the official Steam app. After the approval there the PC gets the login from Steam itself; nothing goes back through the phone.
+
+```json
+{"enabled": true, "encrypted": true, "login": "running", "state": "code", "url": "https://s.team/q/1/1234567890",
+ "device": "Steam Idle Automation (GAMING-PC)", "seconds_left": 287, "text": ""}
+```
+
+- `login` is also in `status.free.login`: `off` (switched off, or the server mode), `ok`, `none` (not signed in), `needed` (Free Packages is waiting for it) or `running`.
+- `state`: `idle`, `starting`, `code` (waiting for the approval), `scanned`, `offline` (the PC cannot reach Steam and keeps trying), `finishing`, `done` or `failed`. `text` then holds the result in the language of the PC program.
+- `url` changes about every 20 seconds, so ask every 2 seconds. Without encryption it stays empty and starting is refused. Open it only if it matches `https://s.team/q/<number>/<number>`, and only in the Steam app, never in a browser.
+- `device` is the name the Steam app shows. Show it, so that nobody approves a sign-in somebody else has started.
+- Actions: `steam_login_start`, `steam_login_cancel`.
+- The link is never written to the log and never sent as an event or through ntfy. When a sign-in is needed, the phone only gets a `notice` without a link.
 
 ### `GET /api/v1/events?since=N`
 
@@ -176,3 +270,44 @@ Capability `discover`. Used by the phone app when a paired PC stops answering (a
 3. The phone compares `id` with the one it computes from its own secret and switches to the sender's address. Certificate pinning and the one-time code still apply, so a fake answer leads nowhere.
 
 iOS needs the multicast entitlement for broadcasts; sideloaded apps may not have it, so there the user types the new address.
+
+## On the road: the mailbox (4.5.9)
+
+PC and phones meet at a small relay in the user's **own** Cloudflare account: a Worker with one SQLite Durable Object, one Worker per PC (`src/steam_idle/relay_worker.js`). It passes sealed letters on and keeps none. Both PC programs and both phone apps use the same format; `tests/fixtures/shared/relay_vectors.json` holds the shared test cases.
+
+### `GET /api/v1/relay`
+
+How a phone learns the way. It asks at home, over the encrypted line only; the capability `relay` in `ping` says that the PC knows this call.
+
+```json
+{ "enabled": true, "encrypted": true, "url": "https://steam-idle-relay-ab12c.example.workers.dev", "access": "<43 chars>", "key": "<43 chars>" }
+```
+
+`access` opens the mailbox for phones, `key` seals the letters. Both are 32 bytes in base64url without padding. With `"enabled": false` the phone forgets the way. The key of the PC itself is never handed out; the phone's `access` is `base64url(HMAC-SHA256(PC key, "sia-relay-phone-v1"))`.
+
+### The mailbox
+
+| Call | Who | Meaning |
+| --- | --- | --- |
+| `GET /pc` | PC | WebSocket; text `ping` is answered with `pong`. A new PC connection replaces the old one (close code `4001`) |
+| `POST /call` | phone | one letter in the body, the PC's letter as the answer |
+| `GET /health` | both | is the PC connected? |
+
+All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
+
+### The letter
+
+`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. The pairing secret never travels through the mailbox: a phone that was not paired at home cannot make a valid letter.
+
+```json
+{ "v": 1, "t": 1766500000, "m": "POST", "p": "/api/v1/action", "b": { "action": "playtime_stop" } }
+{ "v": 1, "t": 1766500001, "s": 200, "b": { "ok": true } }
+```
+
+`t` may differ by 120 seconds. Special statuses: `408` the clock is off (set it by the answer's `t`, send once more), `409` this letter was used before, `403` switched off on the road (`remote_relay_actions`, `_login`, `_log`).
+
+### Which way a phone takes
+
+1. The way that worked last counts for 60 seconds.
+2. Otherwise it knocks at the PC directly (`ping`, 2.5 s). If the PC answers, the call goes directly, else through the mailbox. While the mailbox is in use, the app looks for the direct way in the background.
+3. A `GET` that fails directly is asked again through the mailbox. A `POST` is **never** sent twice.

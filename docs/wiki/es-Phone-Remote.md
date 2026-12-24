@@ -54,13 +54,102 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 
 Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC si solo se muestra uno), siempre la vista general, el último PC abierto o un PC fijo. **PC mostrados**: oculta los PC que no usas; siguen emparejados.
 
+## App del móvil: directo al PC principal (4.6.7)
+
+- **La lista de PC se puede desactivar:** Si se desactiva, la app se abre siempre con tu PC principal y desaparece la flecha de arriba a la izquierda. Tus otros PC y la opción de añadir un PC están entonces en la pestaña de ajustes. La opción está arriba del todo en los ajustes de la app, en la pantalla de inicio; allí también se elige el PC principal.
+- **Se muestra el camino:** Bajo el nombre del PC ves ahora cómo está conectado el móvil: red doméstica, Tailscale o Cloudflare.
+
+## App del móvil: ping y novedades (4.6.8)
+
+- **Botón Ping:** En el resumen, debajo de las tarjetas. Pulsa, espera y aparecen los milisegundos de todo el viaje del móvil al PC y de vuelta, junto con el camino seguido. Un toque en la tarjeta muestra las últimas mediciones, qué se mide y las opciones.
+- **Novedades en la app:** Toca la versión de la app en los ajustes: todas las versiones, la más nueva primero, en tu idioma, con búsqueda y marcas para la versión del móvil y la del PC. Queda una copia en el móvil, así que también se lee sin internet.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.
 - **Ajustes → Diseño** elige el estilo (automático, Liquid Glass, vidrio esmerilado, tarjetas sólidas), vidrio transparente o normal, color de acento, fondo (aurora, degradado, portada, liso), oscuro/claro y vibración. **Avanzado** despliega radio, espacio, fusión, barra de pestañas y de estado (iOS 26), portadas, anillo o barra, actualización, tamaño del registro y *preguntar antes de detener*. Los valores recomendados están marcados.
 - El icono sigue a la pantalla de inicio: claro, oscuro, teñido y, en iOS 26, vidrio transparente o teñido. Los iPhone con menos de iOS 17 pueden usar la versión Flutter clásica (`…-iOS-Flutter-classic.ipa` en el ZIP All-Files).
 
+## App de iPhone con todos los detalles y un nuevo diseño (4.4.8)
+
+- **Cada tarjeta se abre:** Tiempo de juego, logros, Free Packages, biblioteca, horas totales, alarma y eventos de Steam tienen ahora su propia página. Cada juego también, con precio, duración, ProtonDB y sus logros. Los secretos siguen tapados hasta que los tocas. La app de Android tiene las mismas páginas.
+- **Nuevo aspecto para iOS 27:** Las carátulas se llenan de color desde abajo hasta alcanzar el objetivo, las cifras grandes muestran de un vistazo qué pasa, y tarjetas y botones son de Liquid Glass. Los iPhone más antiguos, desde iOS 17, tienen cristal esmerilado.
+- **También fuera de la app:** Actividad en vivo en la pantalla bloqueada y en la Dynamic Island, widgets, botones en el centro de control, Siri y Atajos, y vibración. Todo se puede desactivar o ajustar en los ajustes.
+- **Con sinceridad:** Instalados con Sideloadly, los widgets probablemente solo muestren un aviso en lugar de cifras, porque al archivo sin firmar le falta el permiso de Apple para una carpeta compartida. Los extras solo han funcionado hasta ahora en el simulador de Apple, no en un iPhone real.
+
+## App para iPhone: nombre, demo y AltStore (4.4.9)
+
+- **Nuevo nombre en el iPhone:** la app se llama ahora *Idle Remote*. No es un producto oficial de Valve. El programa de PC y la app de Android conservan su nombre, y tus PC emparejados siguen ahí.
+- **Probar sin PC:** la demo, en la pantalla de inicio o en *Acerca de*, abre todas las páginas con un PC y juegos inventados. Un aviso lo indica, nada va a Steam, y un segundo cuenta como un minuto.
+- **TestFlight y AltStore PAL están preparados, pero aún no abiertos.** Hacen falta una cuenta de Apple de pago y la revisión de cada versión por Apple. Hasta entonces, instala con Sideloadly como antes. AltStore PAL solo existe en la UE, Japón y Brasil.
+
+## Push al móvil (4.3.1)
+
+Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.
+
+1. Instala la app gratuita ntfy en el móvil (App Store o Google Play).
+2. Toca + e introduce el nombre del canal de abajo.
+3. Envía una prueba.
+
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+- ntfy.sh limita los mensajes por dirección de Internet y día. Detrás de una VPN los compartes con desconocidos. Con una cuenta gratuita de ntfy y su token tienes tu propio cupo.
+
+## Informe de buenos días (4.3.9)
+
+Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos juegos gratis, logros y errores. Lo que pasa por un servidor push ajeno solo contiene números, salvo que permitas allí los nombres de los juegos.
+
+- **Cada mañana en tu móvil:** cuántas horas se sumaron desde el último informe y en qué juegos, nuevos juegos gratis, logros, errores y lo que está en marcha ahora mismo. El informe llega a la aplicación del móvil y también por ntfy si los mensajes push están activados.
+- **Nada se cuenta dos veces:** el programa recuerda una imagen de tu biblioteca y la compara a la mañana siguiente. Las paradas, pausas y actualizaciones intermedias no cambian nada.
+- **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
+- **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
+
+## Inicio de sesión en Steam con el móvil (4.4.6)
+
+Cuando Free Packages necesita un nuevo inicio de sesión, un toque en la app del móvil abre la app oficial de Steam y allí lo confirmas. Ninguna contraseña pasa por este programa. Requiere el control remoto cifrado.
+
+- **Un toque en vez de ir al PC:** Cuando caduca la sesión de Steam, la app del móvil muestra qué PC la pide. Un toque abre la app oficial de Steam, lo confirmas allí y Free Packages sigue donde se quedó.
+- **Tu contraseña se queda en Steam:** Nunca pasa por este programa. El enlace solo viaja por la conexión cifrada hasta el móvil, nunca por ntfy ni al registro. Confirma solo si acabas de tocar tú mismo.
+- **Se renueva sola:** El PC guarda la sesión confirmada cifrada con AES-256 y la renueva sin navegador. Se puede desactivar. También se ajustan el aviso al móvil, el tiempo de espera y el nombre que muestra Steam.
+- **Con sinceridad:** Pedir el enlace a Steam se probó de verdad. Todo lo posterior a la confirmación solo se ha probado con un Steam simulado.
+
+## Steam Deck (4.3.5)
+
+Un plugin para [Decky Loader](https://decky.xyz/) muestra el estado del idle en el modo Juego. La Deck solo mira y da órdenes; el idle sigue ocurriendo en el PC.
+
+1. **Conseguir Decky:** instala Decky Loader en el modo Escritorio, si aún no lo tienes.
+2. **Descargar el plugin:** todavía en el modo Escritorio, descarga `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` de la versión. No lo descomprimas.
+3. **Instalar:** de vuelta en el modo Juego, botón **…** → Decky (icono de enchufe) → engranaje. Activa el modo desarrollador en los ajustes generales y elige *Developer → Install Plugin from ZIP File → Browse*.
+4. **Emparejar:** activa el mando desde el móvil en el PC. En el plugin elige *Buscar en la red local* o escribe la dirección, compara la huella con la del PC y escribe el código de 8 caracteres.
+
+- **Muestra:** tiempo de juego, logros y paquetes gratis con progreso y tiempo restante, los juegos en marcha y por qué algo está en pausa. Un punto en el icono lo resume: verde = en marcha, amarillo = en espera, gris = apagado, rojo = PC inaccesible.
+- **Avisos:** objetivo alcanzado, todo terminado, paquetes añadidos, detenido; más en *Ajustes* y otras opciones en *Avanzado*.
+- **Seguridad:** el mismo cifrado, comprobación del certificado y códigos de un solo uso que la app móvil. El emparejamiento se guarda en la Deck en un archivo que solo puede leer el usuario de la Deck; el archivo en sí no está cifrado. *Nuevo código* o una nueva contraseña en el PC deja fuera a una Deck perdida.
+- **Actualizaciones:** Decky no actualiza solo los plugins instalados desde un ZIP. Instala el nuevo ZIP igual; el emparejamiento se conserva.
+- **Con sinceridad:** hasta ahora probado sin una Steam Deck real. El manejo con el mando, el teclado en pantalla y la suspensión son los puntos donde es más probable una sorpresa.
+
 ## Fuera de casa
+
+### Control remoto fuera de casa (sin VPN) (4.5.9)
+
+Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buzón de tu propia cuenta gratuita de Cloudflare. Cloudflare solo lleva cartas selladas: están cifradas, y solo este PC y tus móviles vinculados tienen la clave.
+
+1. Crea una cuenta gratuita en Cloudflare (o usa la que tienes).
+2. Abre la página del token. Todo está ya rellenado: «Continue to summary», después «Create Token», y cópialo.
+3. Pégalo aquí y configura. El programa usa el token una sola vez y no lo guarda.
+4. Abre la app del móvil una vez en casa. Aprende el camino por sí sola, sin un código QR nuevo.
+
+- **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.
+- **Nadie lee nada:** cada mensaje se sella con AES-256 antes de salir del PC o del móvil. Cloudflare solo transporta sobres cerrados. No se abre ningún puerto en tu router y tú decides si fuera de casa el móvil puede controlar, iniciar sesión en Steam y ver el registro, o solo mirar.
+- **Probado con un iPhone real:** el camino por Cloudflare funciona con datos móviles, incluso con el PC y el móvil cada uno en su propia VPN (Proton VPN). La VPN puede quedar activa en ambos dispositivos.
+- **Una tarjeta en vez de dos:** el Wi-Fi en casa y Cloudflare fuera ahora están juntos, con explicaciones más sencillas. Cuando el buzón está configurado, los pasos de configuración desaparecen.
+- **La dirección se queda:** el programa recuerda la dirección del código QR. Otra solo se usa cuando la confirmas. Los móviles ya vinculados no se ven afectados.
+- **¿Por dónde funciona ahora?** La tarjeta muestra si el móvil está conectado por Wi-Fi, Tailscale o Cloudflare, o cuándo lo estuvo por última vez. En las tres ventanas del PC.
+- Normalmente se deja así. Otra dirección solo hace falta para Tailscale o una segunda red, y el programa pregunta antes de cambiar. Cloudflare no está en la lista porque el móvil encuentra ese camino solo. (4.6.6)
+
+### El otro camino: Tailscale (VPN)
 
 Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la dirección marcada *Tailscale* (100.x.x.x). No abras puertos en el router.
 

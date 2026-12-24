@@ -15,6 +15,9 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 - los juegos que aún podrían **reembolsarse** (protección de reembolso, ver abajo),
 - los juegos omitidos con clic derecho.
 
+- **Pestañas sobre la lista de tiempo de juego:** *Todos*, *Pendientes*, *Hechos* y *Omitidos*, cada una con su número de juegos, igual que en Logros y Free Packages.
+- **Siempre en directo:** un juego que alcanza su objetivo pasa solo de *Pendientes* a *Hechos*. El orden elegido se mantiene, y el tiempo de juego y los logros recuerdan cada uno su propia pestaña.
+
 ## Objetivo y límites
 
 | Ajuste | Significado |
@@ -41,6 +44,39 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - Si el juego en espera ya está en marcha, usa su propia plaza.
 - Las 32 plazas están ocupadas: un juego que inicies tú no contará tiempo. Baja el número o activa la pausa mientras juegas.
 
+### El juego correcto deja sitio a los logros (4.6.9)
+
+- **Un juego casi terminado ya no espera:** mientras el tiempo de juego presta plazas a los logros, ahora siempre se pausa el juego más alejado de su objetivo. Tras un reinicio, por ejemplo por una actualización, un juego al que le quedaban unos minutos podía esperar mientras otro con muchas horas por delante seguía en marcha. Ahora los dos intercambian su sitio, y el juego en pausa continúa el primero en cuanto queda una plaza libre. Los juegos iniciados a mano conservan su plaza.
+- **El valor predeterminado para todos:** *El más alejado de su objetivo* es el valor predeterminado para el juego que deja sitio, también en instalaciones nuevas. Si elegiste otro juego u otro orden en los ajustes, se queda así y no se intercambia nada.
+
+## Listas de juegos y solo juegos de pago (4.5.1)
+
+Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan hasta que los detengas. Steam no cuenta más de 32 juegos a la vez.
+
+- **Listas de juegos:** mete hasta 32 juegos favoritos en una lista con nombre, pulsa un botón y funcionan hasta que los detengas. Tantas listas como quieras; con un clic derecho en un juego lo añades a una.
+- **Solo juegos de pago:** el tiempo de juego usa entonces solo los juegos que tienen precio, en Steam o puesto por ti. Los juegos gratis, los títulos sin precio y los prestados por la familia quedan fuera.
+- **Tú decides:** en vez de funcionar hasta que la detengas, una lista también puede llegar a un número de horas por juego. El orden, los juegos a la vez y la lista de exclusión se ajustan en cada lista. Puedes cambiar mientras hay juegos en marcha.
+- **Qué se ejecuta:** *Toda la biblioteca* / *Solo juegos de pago* / *Listas de juegos* → *Editar listas …* → *Iniciar esto ahora*
+- **Cuánto tiempo:**
+  - hasta que lo detengas
+  - hasta que cada juego tenga X h
+  - X h por juego y parar
+  - objetivo de los ajustes
+- **Ejecutar también juegos de la lista de exclusión:** Cuidado: esa lista contiene juegos en línea con antitrampas, como Counter-Strike 2. Quedan fuera salvo que quieras lo contrario.
+
+## Inicias tú mismo un juego número 33 (4.4.2)
+
+- **Inicias tú mismo un juego número 33:** Steam cuenta como máximo 32 juegos a la vez. Si el idle los ocupa todos e inicias uno más, ahora te avisan una notificación de Windows, la app del móvil y el registro, porque tu propio juego podría no sumar tiempo.
+- **Dejar sitio (opcional):** si quieres, el juego en idle más alejado de su objetivo deja sitio. Conserva sus horas y sigue en cuanto cierras tu juego. Qué juego se va, a partir de cuántos juegos, con qué rapidez y con qué frecuencia se te avisa: todo se puede ajustar.
+- Steam cuenta como máximo 32 juegos a la vez, así que tu propio juego podría no sumar tiempo. Con juegos a pantalla completa Windows puede retener los avisos; los encontrarás en el centro de notificaciones.
+- «Pausar mientras juego yo» está activado: entonces se pausan de todos modos todos los juegos en idle.
+
+### Siguen siendo 32 juegos cuando inicias uno tú mismo (4.6.0)
+
+- **Sitio sin hacer nada:** si inicias un juego con las 32 plazas ocupadas, el juego en idle más alejado de su objetivo deja sitio por sí solo, normalmente en unos segundos. Tu juego y los juegos en idle vuelven a sumar 32, y la lista lo muestra. Cuando cierras tu juego, el juego en idle sigue con sus horas. Si «Pausar mientras juego yo» está activado, se pausan todos los juegos en idle como hasta ahora.
+- **Tus ajustes también cambian:** hasta ahora el programa solo avisaba, salvo que lo hubieras cambiado. En el primer inicio, cada instalación pasa una sola vez a dejar sitio. Si prefieres solo el aviso, elige *Solo avisarme* en los ajustes; esa elección se mantiene.
+- **Sin 33 tras una actualización:** al reiniciar por una actualización, el tiempo de juego daba a otro juego la plaza de un juego de logros que seguía en marcha, y durante un rato corrían 33. Los juegos que siguen durante una actualización conservan ahora su plaza.
+
 ## Juegos de la familia de Steam (4.1.2)
 
 - **Ver de quién es un juego:** los juegos que te presta tu familia de Steam aparecen ahora en la biblioteca con su propietario. Una tabla muestra cuánto posee, comparte y toma prestado cada uno, y qué juegos tuyos no puede jugar la familia y por qué.
@@ -59,11 +95,29 @@ El tiempo de juego ocupa todas las plazas. Si esperan juegos con logros nuevos, 
 - **Jugar en otro dispositivo** (3.9.5): El idle se pausa cuando un juego se ejecuta en tu Steam Deck, portátil o segundo PC y continúa dos minutos después de cerrarlo. Los juegos que este programa mantiene en idle nunca cuentan, aunque Steam también los muestre como «jugando».
 - **Clic derecho** en un juego: iniciar solo este, omitir, abrir la tienda, copiar el AppID, fijar un precio propio.
 
+## Alarma: vigilar el tiempo de juego (4.3.7)
+
+- **Se da cuenta sola:** cada 10 minutos la aplicación pregunta a Steam por sus propias horas. Avisa si durante dos horas no se suma nada aunque haya juegos en marcha, si algunos juegos se quedan sin tiempo o si la diferencia con Steam supera las 3 horas. El aviso llega al registro, al PC y al móvil, y después el fin de la alarma.
+- **Casi sin falsas alarmas:** Steam suele informar tarde. Por eso solo cuenta el tiempo real de ejecución, hacen falta varias comprobaciones seguidas, una pausa, un PC en suspensión o la falta de respuesta de Steam reinician la espera, y la aplicación aprende cuánto suele tardar Steam.
+- **Tú decides:** todos los límites están en los ajustes, en «Alarma». Si quieres, la aplicación reinicia una vez un juego que no suma. Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
+
 ## Protección
 
 - **Protección de reembolso** (3.0.6): los juegos comprados hace menos de 14 días **y** jugados menos de 2 horas no se tocan, para que nunca pierdas tu derecho a reembolso.
 - **Lista de exclusión:** los juegos con antitrampas nunca se inician.
 - Steam permite 32 juegos a la vez por cuenta; el programa nunca lo supera.
+
+## Un solo botón lo detiene todo (4.4.0)
+
+- **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.
+- **Detener todo y salir:** lo termina todo limpiamente, guarda y luego cierra el programa de verdad, con todo lo que hay en segundo plano. A diferencia de la X, nunca se queda sin más junto al reloj.
+- **Tú eliges:** qué se detiene, si pregunta antes, cuánto descansan los inicios automáticos y cuánto tiempo tienen los juegos para cerrarse. Los dos botones están también en el menú del icono junto al reloj.
+
+## 🏆 Cazador de puestos (4.3.8)
+
+- **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
+- **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
+- **Tu puesto en Steam Ladder (4.5.5):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual. La clave viene de tu cuenta en steamladder.com, se guarda cifrada y no va a ningún otro sitio. Por sí solo el programa pregunta una vez al día (ajustable), más a menudo solo con el botón, y junto a los números hay un enlace a steamladder.com.
 
 ## Tiempo estimado (ETA)
 

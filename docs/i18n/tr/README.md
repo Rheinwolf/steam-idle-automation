@@ -1,4 +1,24 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+
+<!-- badges:start -->
+[![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
+[![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
+
+[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+
+[![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+<!-- badges:end -->
 
 > 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · **Türkçe** · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
 
@@ -7,6 +27,43 @@
 **Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. İki bağımsız program olarak gelir – Python/Tkinter (Windows, macOS Apple Silicon ve Linux) ve Flutter/Dart (Windows, macOS Apple Silicon ve Linux) – ayrıca isteğe bağlı bir telefon kumandası (Android/iOS).
 
 > ✅ **Güncel sürüm ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
+
+<!-- tour:start -->
+## 📸 İçeriye bir bakış
+
+<a href="../../../docs/screenshots/tr/playtime.webp"><img src="../../../docs/screenshots/tr/playtime.webp" alt="Oyun süresi" width="100%"></a>
+
+**Oyun süresi:** Aynı anda 30 oyuna kadar çalışır. Yeşil satırlar şu anda çalışıyor, çubuk hedefe ne kadar kaldığını gösterir, üstteki kutular ise her şeyin ne zaman biteceğini söyler.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/achievements.webp"><img src="../../../docs/screenshots/tr/achievements.webp" alt="Başarımlar" width="100%"></a><br>
+<b>Başarımlar</b><br>
+Her oyunda kaç başarımın eksik olduğunu görün. Kilit açma varsayılan olarak kapalıdır; hızı ve sırayı siz belirlersiniz.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/free-packages.webp"><img src="../../../docs/screenshots/tr/free-packages.webp" alt="Ücretsiz paketler" width="100%"></a><br>
+<b>Ücretsiz paketler</b><br>
+Ücretsiz Steam paketlerini bulur ve Steam'in sınırı içinde arka planda alır. Sağdaki filtreler ne alacağınızı belirler.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/statistics.webp"><img src="../../../docs/screenshots/tr/statistics.webp" alt="İstatistikler" width="100%"></a><br>
+<b>İstatistikler</b><br>
+Toplam oyun süreniz, bir sonraki hedefe geri sayım, rütbeniz ve hedefe ulaşacağınız yaklaşık tarih.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/tr/designs.webp"><img src="../../../docs/screenshots/tr/designs.webp" alt="Tasarımlar" width="100%"></a><br>
+<b>Tasarımlar</b><br>
+On hazır tasarım ya da kendi renkleriniz. Bir tıklama yeter, pencere hemen değişir.
+</td>
+</tr>
+</table>
+
+<sub>Büyük görmek için bir resme tıklayın. Resimlerdeki oyunlar ve sayılar uydurmadır. Resimler Python programını gösterir.</sub>
+<!-- tour:end -->
 
 ## İki bağımsız program
 
@@ -84,6 +141,7 @@ Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca Q
 - **Android:** sürümden `SteamIdleAutomation-vX.Y.Z-Android.apk` dosyasını indirin, açın ve bir kez *Bilinmeyen uygulamaları yükle* izni verin. Güncellemeler eski sürümün üzerine kurulur.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.
 - **Eşleştirme:** PC'de *Ayarlar → Telefon kumandası*'nı açın, uygulamada *PC ekle → QR kodu tara*'ya dokunun.
+- **Telefona anlık bildirimler (4.3.1):** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır. Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
 
 ## 🤖 Yapay zekâ asistanları (MCP) (3.5.3'te yeni)
 
@@ -299,7 +357,50 @@ steam-idle serve playtime
 | 4.2.4 | Free Packages, Steam oturumu kayıtlı değilken de güncellemeden sonra devam ediyor | ✅ |
 | 4.2.5 | Oynama süresi bir kez sayılıyor: güncelleme, durdurma ve duraklatmadan sonra doğru saatler | ✅ |
 | 4.2.6 | Tüm klasörler tek genel bakışta: her birini kendi yerine taşı, güvenle kopyalanır ve karşılaştırılır | ✅ |
-| 4.2.7 | Kendi kütüphanenden resimler ve dört sayfalık animasyonlu tanıtım içeren karşılama ekranı | ✅ |
+| 4.2.7 | Yeni ücretsiz paketler Steam'in değişiklik listesinden canlı gelir ve sıranın başına geçer | ✅ |
+| 4.2.8 | Güncellemeler aranmak yerine push ile bildirilebilir; sabit arama saati kaldırıldı | ✅ |
+| 4.2.9 | Güncellemeden sonra pencere, simge durumunda olsa bile ekranı kaplayarak kendi monitöründe geri gelir | ✅ |
+| 4.3.0 | Saatin yanındaki simge program çalıştığı sürece orada | ✅ |
+| 4.3.1 | Uygulama kapalıyken bile telefona anlık bildirimler ve PC sustuğunda alarm | ✅ |
+| 4.3.2 | Kart pazarı: en yüksek alım emri, kendi ilanların için yeni fiyatlar, deste paketi yapma ve açma, topluluk girişi onarıldı | ✅ |
+| 4.3.3 | Mağaza aramasında ve koleksiyon kurallarında bitirme süresi, Steam Deck ve ProtonDB, “Ustalaşılan” ve “Yarım bırakılan” şablonları | ✅ |
+| 4.3.4 | Rozetler, SteamCardExchange botunun hangi eksik kartları stokta tuttuğunu bağlantıyla gösterir (takas teklifi gönderilmez) | ✅ |
+| 4.3.5 | Steam Deck: bir Decky eklentisi Oyun Modunda idle durumunu gösterir, bilgisayarı başlatır veya durdurur | ✅ |
+| 4.3.6 | Ana sayfa olarak envanter: filtrele, koru ve hiç kullanmadığın her şeyi sat | ✅ |
+| 4.3.7 | Tuzak teli: Steam oyun süresi eklemediğinde veya farklı saat gösterdiğinde uygulama bunu kendisi fark eder | ✅ |
+| 4.3.8 | İstatistik sayfasında sıralama avcısı: toplam oynama süresi, sonraki hedefe canlı geri sayım, kendi unvanın | ✅ |
+| 4.3.9 | Her sabah telefona bir rapor: dünden beri saatler, yeni ücretsiz oyunlar, başarımlar ve hatalar | ✅ |
+| 4.4.0 | Bir düğme her şeyi durdurur, ikincisi programı da gerçekten kapatır | ✅ |
+| 4.4.1 | Yılın özeti: saatler, vardiyalar ve referans mektubuyla bilgisayarının personel dosyası, yalnızca kaydedilen verilerden | ✅ |
+| 4.4.2 | 33. oyunu kendin başlattığında bildirim; bekleyen bir oyun yer açabilir | ✅ |
+| 4.4.3 | Steam girişi zamanında yenilenir; süresi dolarsa yalnızca Free Packages bekler | ✅ |
+| 4.4.4 | Sıralama avcısı klasik pencerede de var, her yerde aynı toplam süre, Steam sınırı kendi dilinde açıklanıyor | ✅ |
+| 4.4.5 | Çok daha az bellek: Steam kataloğu RAM'de yalnızca bir kez, isterseniz yalnızca etkin kısmı durur | ✅ |
+| 4.4.6 | Telefondan Steam girişi: tek dokunuş Steam uygulamasını açar, Free Packages devam eder | ✅ |
+| 4.4.7 | Python programı daha hızlı başlıyor: önce pencere, genel bakış ve çalışan oyunlar, gerisi sırayla | ✅ |
+| 4.4.8 | iPhone uygulaması: her kart ve her oyun bir sayfa açar, iOS 27 tasarımı, canlı etkinlik, araç takımları, Siri; aynı sayfalar Android'de | ✅ |
+| 4.4.9 | iPhone uygulamasının adı artık *Idle Remote*, PC'siz demo, TestFlight ve AltStore PAL için hazırlandı | ✅ |
+| 4.5.0 | Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir | ✅ |
+| 4.5.1 | Sen durdurana kadar çalışan, en fazla 32 favori oyunluk listeler ve yalnızca ücretli oyunlar için bir mod | ✅ |
+| 4.5.2 | PC aydınlatması (RGB): klavye, fare ve fanlar pencerenin dönen ışığını gösterir | ✅ |
+| 4.5.3 | Oynama süresi listesi Tümü, Açık, Biten ve Atlanan sekmeleriyle, her zaman canlı | ✅ |
+| 4.5.4 | Yeni oyun başına fiyatla ucuz oyun paketi araması; işaretli oyunlar birlikte Steam sepetine gider | ✅ |
+| 4.5.5 | Sıralama avcısında Steam Ladder: dünyadaki, bölgedeki ve ülkedeki yerin ve sırada kimi geçeceğin | ✅ |
+| 4.5.6 | Klasör taşıma: çubuk sürekli ilerler; pencereler programın olduğu yerde açılır; tüm değişiklik günlüğü çevrimdışı | ✅ |
+| 4.5.7 | Tüm pencereler için tek resim deposu; oyunlar, istek listesi, envanter ve fiyatlar açılışta hemen görünür; tüm önbellekler tek tabloda | ✅ |
+| 4.5.8 | Yeni Windows sonrası eski veri klasörünü bağlama: tanınır ve birleştirilir, hiçbir şeyin üzerine yazılmaz | ✅ |
+| 4.5.9 | Dışarıdayken VPN'siz telefon kumandası: kendi ücretsiz Cloudflare hesabındaki bir posta kutusu üzerinden; Tailscale adım adım yardımla seçenek olarak kalıyor | ✅ |
+| 4.6.0 | Bir oyun başlattığında bekleyen oyunlar kendiliğinden yer açar ve 32 kalır; güncellemeden sonra 33 oyun yok | ✅ |
+| 4.6.1 | Başarımlar bir çalışma sırasında yalnızca bir kez sayılır; oyun süresi ve durum satırı açık görünüme uyar; klasik pencere takılmadan çizilir | ✅ |
+| 4.6.2 | Paket kataloğu: Steam'deki her paket önbellek veritabanında, Steam'in değişiklik listesiyle güncel tutulur | ✅ |
+| 4.6.3 | Değişiklik günlüğü: bitmemiş sürümler işaretlenir ve her eski sürüm geri getirilebilir | ✅ |
+| 4.6.4 | Başarımlar sekmesinde tablo: kütüphane, ücretsiz paketler ve Steam'deki tüm oyunlar, Steam profilinin saydığıyla birlikte | ✅ |
+| 4.6.5 | Telefon kumandası: adres listesi Cloudflare'in yerini ve kurulu olup olmadığını söylüyor | ✅ |
+| 4.6.6 | Telefon kumandası: ev ve dışarısı için tek kart, sabit adres ve kullanılan yol | ✅ |
+| 4.6.7 | Telefon uygulaması: doğrudan ana PC ile açılır, PC listesi kapatılabilir, bağlantı yolu görünür | ✅ |
+| 4.6.8 | Telefon uygulaması: PC'ye gidiş dönüş milisaniyesini gösteren Ping düğmesi, uygulama sürümüne dokununca yenilikler | ✅ |
+| 4.6.9 | Paylaşılan yerler: hedefine en uzak oyun duraklar, neredeyse biten oyun yeniden başlatmadan sonra beklemez | ✅ |
+| 4.7.0 | PC programı için tek pencere, Qt penceresi; klasik pencere ve PC için Flutter programı birer veda sürümü alıyor | ✅ |
 
 ## Topluluk
 
@@ -313,4 +414,4 @@ Bu proje yalnızca **kendi** Steam hesabınızla kullanılmak içindir. Oynama s
 
 [MIT](../../../LICENSE) – yalnızca lisansın İngilizce metni hukuken bağlayıcıdır.
 
-Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

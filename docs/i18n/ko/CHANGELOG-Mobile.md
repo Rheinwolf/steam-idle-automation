@@ -4,6 +4,44 @@
 
 휴대폰 앱은 PC 프로그램과 같은 버전 번호를 쓰며 릴리스마다 새로 빌드됩니다. 여기에 없는 버전은 앱에 변경 사항이 없습니다.
 
+## [4.6.9] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.6.8] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.6.7] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.5.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.4.9] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.4.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.3.1] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.8.5] – 2026-12-21
 
 ### 추가 – Liquid Glass를 지원하는 네이티브 iPhone 앱

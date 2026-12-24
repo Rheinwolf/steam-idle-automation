@@ -1,7 +1,7 @@
-"""Welcome screen before the main window (v4.4.4): when it opens, its options, its pictures.
+"""Welcome screen before the main window (v4.7.4): when it opens, its options, its pictures.
 
-It is a small program of its own (``--welcome``, drawn by :mod:`qt_ui.welcome_window`), so the new
-and the classic window share it, and what is chosen there (language, window, design, account) is
+It is a small program of its own (``--welcome``, drawn by :mod:`qt_ui.welcome_window`), and what is chosen
+there (language, window, design, account) is
 already in ``config.json`` when the main window is built:
 
 * the starting program calls :func:`show_first` and waits for the button,
@@ -126,7 +126,7 @@ def show_first(argv: Iterable[str]) -> bool:
         if _old_data_waits() or not wanted(argv, options_from(cfg.load_settings())):
             return True
         from . import window_choice
-        why = window_choice.problem(window_choice.QT)
+        why = window_choice.problem()
         if why:
             dlog_info("welcome", f"no welcome screen without Qt: {why}")
             return True

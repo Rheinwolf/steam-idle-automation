@@ -1,7 +1,9 @@
 """The archive with the pictures of the whole Steam store (v4.1.7). No network."""
 import io
 import json
+import os
 import re
+import sqlite3
 import tempfile
 import threading
 import time
@@ -22,6 +24,8 @@ class FakeCatalog:
 
     def __init__(self, apps):
         self.apps = apps
+
+    core = property(lambda self: self.apps)
 
 
 class FakeSteam:
@@ -518,6 +522,136 @@ class FileTest(Base):
         self.assertIsNone(o.read(1))
         self.until(o, sp.W_ERROR)
         self.assertTrue(self.logged)
+
+
+class OneStockTest(Base):
+    """v4.5.7: the lists and the archive share one stock; the single files of before move in."""
+
+    def setUp(self):
+        super().setUp()
+        self.old = self.dir / "cover_cache"
+
+    def fill(self, *appids, notes=None):
+        self.old.mkdir(exist_ok=True)
+        for appid in appids:
+            (self.old / f"{appid}.jpg").write_bytes(JPEG + str(appid).encode())
+        if notes is not None:
+            (self.old / "pictures.json").write_text(json.dumps(notes), encoding="utf-8")
+
+    def taken(self, o):
+        end = time.monotonic() + 20
+        while time.monotonic() < end:
+            o.tick()
+            if o._taken and o._taking is None:
+                return
+            time.sleep(0.01)
+        self.fail(f"not taken over: {self.logged}")
+
+    def test_what_a_list_has_fetched_is_not_loaded_again(self):
+        o = self.make()
+        o.lists().save(7, JPEG)
+        o.lists().save(8, JPEG, "Ada")
+        self.until(o, sp.DONE)
+        loaded = self.steam.apps_loaded()
+        self.assertNotIn(7, loaded)
+        self.assertNotIn(8, loaded)
+        self.assertEqual(len(loaded), 248)
+        self.assertEqual(o.lists().note(8)["by"], "Ada")
+
+    def test_single_files_move_in_and_are_not_loaded_again(self):
+        self.s.spic_on = False
+        self.fill(*range(1, 121), notes={"3": {"src": "sgdb", "by": "Ada"}, "900": {"src": "none", "t": 5, "at": "s"},
+                                         "4": {"src": "steam"}, "x": 1})
+        (self.old / "5.jpg").write_bytes(b"torn")
+        (self.old / "6.jpg.0a1b.tmp").write_bytes(b"half")
+        o = self.make()
+        self.taken(o)
+        self.assertFalse(self.old.exists())
+        self.assertEqual(o.archive.totals()[0], 119)
+        self.assertEqual(o.read(120), JPEG + b"120")
+        self.assertIsNone(o.read(5))
+        store = o.lists()
+        self.assertEqual((store.note(3), store.note(900), store.note(4)),
+                         ({"src": "sgdb", "by": "Ada"}, {"src": "none", "t": 5, "at": "s"}, {}))
+        self.assertEqual(self.steam.loaded, [])
+        self.s.spic_on = True
+        self.until(o, sp.DONE)
+        self.assertEqual(len(self.steam.loaded), 250 - 119)
+
+    def test_foreign_files_stay_and_so_does_what_is_in_the_database(self):
+        self.s.spic_on = False
+        self.fill(1, 2)
+        (self.old / "holiday.jpg").write_bytes(JPEG)
+        o = self.make()
+        o.lists().save(1, JPEG + b"newer")
+        self.taken(o)
+        self.assertEqual([f.name for f in self.old.iterdir()], ["holiday.jpg"])
+        self.assertEqual((o.read(1), o.read(2)), (JPEG + b"newer", JPEG + b"2"))
+
+    def test_nothing_is_deleted_when_the_copy_is_not_right(self):
+        self.fill(1, 2)
+        archive = sp.Archive(self.dir / sp.FILE_NAME)
+        self.addCleanup(archive.close)
+        with mock.patch.object(archive, "read", return_value=JPEG + b"wrong"):
+            self.assertEqual(sp.take_over(archive, self.old), 0)
+        self.assertEqual(len(list(self.old.glob("*.jpg"))), 2)
+        with mock.patch.object(archive, "open", side_effect=sqlite3.OperationalError("database or disk is full")):
+            with self.assertRaises(sqlite3.Error):
+                sp.take_over(archive, self.old)
+        self.assertEqual(len(list(self.old.glob("*.jpg"))), 2)
+
+    def test_interrupted_it_goes_on_with_the_rest(self):
+        self.fill(*range(1, 121))
+        archive = sp.Archive(self.dir / sp.FILE_NAME)
+        self.addCleanup(archive.close)
+        rounds = iter([False, True])
+        self.assertEqual(sp.take_over(archive, self.old, lambda: next(rounds)), sp.OLD_BATCH)
+        self.assertEqual(len(list(self.old.glob("*.jpg"))), 120 - sp.OLD_BATCH)
+        self.assertEqual(sp.take_over(archive, self.old), 120 - sp.OLD_BATCH)
+        self.assertEqual((archive.totals()[0], self.old.exists()), (120, False))
+
+    @unittest.skipIf(os.name == "nt", "links need special rights on Windows")
+    def test_a_folder_whose_notes_lead_elsewhere_is_left_alone(self):
+        self.s.spic_on = False
+        self.fill(1)
+        other = self.dir.parent / (self.dir.name + "-other.json")
+        other.write_text("{}", encoding="utf-8")
+        self.addCleanup(other.unlink)
+        (self.old / sp.NOTES_FILE).unlink(missing_ok=True)
+        (self.old / sp.NOTES_FILE).symlink_to(other)
+        o = self.make()
+        o._take_over()
+        self.assertIsNone(o._taking)
+        self.assertTrue((self.old / "1.jpg").exists() and other.exists())
+
+    def test_delete_takes_the_old_files_too(self):
+        self.s.spic_on = False
+        self.fill(1, 2, notes={})
+        o = self.make()
+        o.delete()
+        self.assertEqual(list(self.dir.iterdir()), [])
+
+    def test_while_the_file_moves_nothing_new_is_made(self):
+        self.s.spic_on = False
+        o = self.make()
+        o.hold(True)
+        with self.assertRaises(OSError):
+            o.lists().save(1, JPEG)
+        self.assertEqual(list(self.dir.iterdir()), [])
+        o.hold(False)
+        o.lists().save(1, JPEG)
+        self.assertTrue(o.has(1))
+
+    def test_refresh_deletes_nothing(self):
+        o = self.make()
+        o.lists().save(7, JPEG)
+        o.lists().write_notes({999: {"src": "none", "t": 1, "at": "s"}})
+        self.until(o, sp.DONE)
+        o.look_again()
+        self.assertEqual((o.archive.totals()[0], o.lists().note(999)), (250, {}))
+        self.until(o, sp.DONE)
+        self.assertEqual(len(self.steam.loaded), 249)        # asked again, but nothing had changed
+        self.assertEqual(o.overview()["rows"], 250)
 
 
 class OptionsTest(unittest.TestCase):

@@ -13,8 +13,8 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle import changelog as cl, update_tools, updater  # noqa: E402
-from steam_idle.config import Settings, load_settings  # noqa: E402
+from steam_idle import cache_store, changelog as cl, update_tools, updater  # noqa: E402
+from steam_idle.config import load_settings  # noqa: E402
 
 SHARED = json.loads((ROOT / "tests/fixtures/shared/changelog.json").read_text(encoding="utf-8"))
 
@@ -121,6 +121,37 @@ class LoadTests(unittest.TestCase):
         self.load("4.1.3")
         self.assertEqual(len(self.asked), 4)
 
+    def test_kept_before_anybody_opens_it(self):
+        """v4.5.6: the whole log lies in the cache as soon as a version is known, and is shown from there."""
+        self.assertIsNone(cl.stored({}, "4.1.2", "de", self.dir))
+        self.offline = True
+        cl.keep({}, "4.1.2", "de", self.dir, self.opener)
+        self.offline = False
+        cl.keep({}, "4.1.2", "de", self.dir, self.opener)       # offline does not count as done
+        self.asked.clear()
+        cl.keep({}, "4.1.2", "de", self.dir, self.opener)
+        kept = cl.stored({}, "4.1.2", "de", self.dir)
+        self.assertEqual(kept.entries, cl.read({}, "4.1.2", "de", self.dir, opener=self.opener).entries)
+        self.assertEqual((self.asked, kept.offline), ([], False))
+        self.assertEqual([p.name for p in self.dir.glob("*.json")], [])     # one database for every cache
+        self.assertIn("changelog_cache", cache_store.info(self.dir))
+        cache_store.expire(self.dir / cl.CACHE_FILE)            # "Refresh" in the cache table
+        self.assertEqual(cl.stored({}, "4.1.2", "de", self.dir).entries, kept.entries)
+        self.load()
+        self.assertEqual(len(self.asked), 4)
+        self.asked.clear()
+        newer = cl.stored({}, "4.1.3", "de", self.dir, [release("4.1.3", notes="- News")])
+        self.assertEqual(newer.entries[0].version, "4.1.3")
+        self.assertEqual(self.asked, [])
+
+    def test_the_file_of_older_versions_is_taken_over(self):
+        old = self.dir / cl.CACHE_FILE
+        old.write_text(json.dumps({"version": "4.1.2", "files": {
+            cl.file_path(kind, "de"): text for kind, text in SHARED["files"].items()}}), encoding="utf-8")
+        self.offline = True
+        self.assertTrue(cl.read({}, "4.1.2", "de", self.dir, opener=self.opener).entries)
+        self.assertEqual((self.asked, old.exists()), ([], False))
+
     def test_english_when_there_is_no_translation(self):
         self.missing = {"docs/i18n/de/CHANGELOG.md"}
         got = self.load()
@@ -139,41 +170,11 @@ class LoadTests(unittest.TestCase):
         fresh = cl.read({}, "4.1.3", "de", self.dir / "empty", [release("4.1.3", notes="- News")], opener=self.opener)
         self.assertEqual([e.version for e in fresh.entries], ["4.1.3"])
         self.assertTrue(fresh.english)
-        self.assertFalse((self.dir / "empty").exists())     # nothing half-loaded is kept
+        self.assertIsNone(cl.stored({}, "4.1.3", "de", self.dir / "empty"))     # nothing half-loaded is kept
 
     def test_own_language_for_the_log(self):
         cl.read({"update_log_language": "fr"}, "4.1.2", "de", self.dir, opener=self.opener)
         self.assertIn("/docs/i18n/fr/", self.asked[0])
-
-
-class ClassicWindowTest(unittest.TestCase):
-    def test_versions_search_and_text(self):
-        import queue
-        import tkinter as tk
-        from steam_idle import __version__, changelog_ui
-        from steam_idle.i18n import Translator
-        try:
-            root = tk.Tk()
-        except tk.TclError as exc:
-            self.skipTest(str(exc))
-        self.addCleanup(root.destroy)
-        root.withdraw()
-        log = cl.Log([cl.Entry(v, "2026-12-22", (("shared", f"- **Text** {v}"),))
-                      for v in ("9.9.9", "9.9.8", __version__, "1.0.0")], offline=True)
-        jobs = queue.Queue()
-        with mock.patch.object(cl, "read", lambda *_a: log):
-            view = changelog_ui.ChangelogFrame(root, Translator("en"), Settings(), "9.9.9", (), jobs.put,
-                                               dict.fromkeys(("field", "text", "accent", "panel"), "#808080"))
-            jobs.get(timeout=10)()
-        text = lambda: view.text.get("1.0", "end")  # noqa: E731
-        self.assertEqual(view.list.size(), 5)
-        self.assertIn("• Text 9.9.8", text())
-        self.assertNotIn("1.0.0", text())
-        self.assertIn("could not be loaded completely", view.note.cget("text"))
-        view.search.set("1.0.0")
-        self.assertIn("• Text 1.0.0", text())
-        view.search.set("nowhere")
-        self.assertIn("Nothing found", text())
 
 
 if __name__ == "__main__":

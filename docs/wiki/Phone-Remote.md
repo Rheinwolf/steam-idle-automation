@@ -54,13 +54,102 @@ Overview with progress and time left; start/stop Playtime, Achievements and Free
 
 Gear icon in the app: **Start screen** – automatic (straight to the PC when only one is shown), always the overview, the PC opened last, or one fixed PC. **Shown PCs** – hide PCs you don't use; they stay paired.
 
+## Phone app: straight to the main PC (4.6.7)
+
+- **The overview can be switched off:** Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab. You find it at the top of the app settings, under *Start screen*, and the main PC is chosen there too.
+- **The way is shown:** Under the name of the PC you now see how the phone is connected: home network, Tailscale or Cloudflare.
+
+## Phone app: ping and change log (4.6.8)
+
+- **Ping button:** On the overview, below the cards. Press it, wait, and the milliseconds for the whole trip from the phone to the PC and back appear, together with the way it took. A tap on the card shows the last measurements, what is measured and the options.
+- **Change log in the app:** Tap the app version in the settings: every version, newest first, in your language, with search and marks for the version on the phone and on the PC. A copy stays on the phone, so it can also be read without internet.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.
 - **Settings → Design** chooses the look (automatic, Liquid Glass, frosted glass, solid cards), clear or regular glass, accent colour, background (aurora, gradient, game cover, plain), dark/light and vibration. **Advanced** folds out corner radius, spacing, morphing, tab bar and status bar (iOS 26), covers, ring or bar, refresh interval, log size, *ask before stopping*. Recommended values are marked.
 - The app icon follows the Home Screen: light, dark, tinted, and on iOS 26 clear or tinted glass. iPhones older than iOS 17 can use the classic Flutter build (`…-iOS-Flutter-classic.ipa` in the All-Files ZIP).
 
+## iPhone app with every detail and a new design (4.4.8)
+
+- **Every card opens:** playtime, achievements, Free Packages, library, total hours, tripwire and Steam events each have a page of their own now. So does every game, with price, playthrough time, ProtonDB and its achievements. Secret ones stay covered until you tap them. The Android app has the same pages.
+- **New look for iOS 27:** covers fill with colour from the bottom until the goal is reached, big figures say at a glance what is going on, and cards and buttons are Liquid Glass. Older iPhones from iOS 17 get frosted glass.
+- **Outside the app too:** Live Activity on the Lock Screen and in the Dynamic Island, widgets, switches in Control Center, Siri and Shortcuts, and vibration. Everything can be switched off or adjusted in the settings.
+- **Honest note:** installed with Sideloadly, the widgets will probably show only a hint instead of numbers, because the unsigned file lacks Apple's permission for a shared folder. So far the extras have only run in Apple's simulator, not on a real iPhone.
+
+## iPhone app: name, demo and AltStore (4.4.9)
+
+- **New name on the iPhone:** the app is now called *Idle Remote*. It is not an official product of Valve. PC program and Android app keep their names, and your paired PCs stay.
+- **Try it without a PC:** *Try the demo* on the start screen or under *About* opens every page with an invented PC and invented games. A banner says so, nothing goes to Steam, and one second counts as one minute.
+- **TestFlight and AltStore PAL are prepared, but not open yet.** They need a paid Apple account and Apple's check of each version. Until then install with Sideloadly as before. AltStore PAL is available in the EU, Japan and Brazil only.
+
+## Push to the phone (4.3.1)
+
+Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
+
+1. Install the free app ntfy on the phone (App Store or Google Play).
+2. Tap + there and enter the channel name below.
+3. Send a test.
+
+- **How it works:** Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
+- **Alarm when the PC falls silent:** if the PC freezes or loses power or internet, the phone rings after 30 minutes (adjustable). The alarm lies ready on the server, and the PC keeps pushing it back for as long as it lives.
+- **From the phone too:** the phone apps have a new section that switches push on, shows and copies the channel and sends a test.
+- **You decide:** off by default, because the messages pass through the ntfy server. What is reported, quiet hours, collecting, importance, a daily limit, an own server and more can be set, in the server mode without a window too.
+- ntfy.sh allows a limited number of messages per internet address and day. Behind a VPN you share them with strangers. With a free ntfy account and its token you have your own allowance.
+
+## Good-morning report (4.3.9)
+
+A short message every morning: how many hours came in since the last report, new free games, achievements and errors. What goes to your phone through a foreign push server contains only numbers, unless you allow game names there.
+
+- **Every morning on your phone:** how many hours came in since the last report and for which games, new free games, achievements, errors and what is running right now. The report arrives in the phone app, and also through ntfy if push messages are switched on.
+- **Nothing is counted twice:** the program remembers a picture of your library and compares it the next morning. Stops, pauses and updates in between change nothing.
+- **Little leaves your home:** what passes through the ntfy server contains only numbers. Names of games go there only if you switch that on yourself.
+- **You decide:** time and days, what is in it, how many names, how late it may still come when the PC was off, no message when nothing has happened. A button shows the report at any time.
+
+## Steam sign-in with the phone (4.4.6)
+
+When Free Packages needs a new sign-in, one tap in the phone app opens the official Steam app and you approve there. No password passes through this program. Needs the encrypted phone remote.
+
+- **One tap instead of a walk to the PC:** when Steam's sign-in has run out, the phone app shows which PC is asking. One tap opens the official Steam app, you approve there, and Free Packages goes on where it stopped.
+- **Your password stays with Steam:** it never passes through this program. The link travels only over the encrypted connection to your phone, never through ntfy and never into the log. Only approve when you have just tapped yourself.
+- **Renews itself:** the PC keeps the approved sign-in encrypted with AES-256 and renews it without a browser. You can switch that off, and also set the message to the phone, the waiting time and the name Steam shows.
+- **Honest note:** asking Steam for the link was tested for real. Everything after the approval has so far only been tested with a simulated Steam.
+
+## Steam Deck (4.3.5)
+
+A plugin for [Decky Loader](https://decky.xyz/) shows the idle status in Game Mode. The Deck only looks and gives commands; the idling itself still happens on the PC.
+
+1. **Get Decky:** install Decky Loader in Desktop Mode, if you do not have it yet.
+2. **Load the plugin:** still in Desktop Mode, download `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` from the release. Do not unzip it.
+3. **Install:** back in Game Mode press the **…** button → Decky (plug icon) → gear. Turn on *Developer mode* under *General*, then choose *Developer → Install Plugin from ZIP File → Browse*.
+4. **Pair:** turn on the phone remote on the PC. In the plugin choose *Search the home network* or type the address, compare the fingerprint with the one on the PC and type the 8-character code.
+
+- **Shows:** playtime, achievements and Free Packages with progress and time left, the games running now, and why something is paused. A dot on the icon shows it at a glance: green = running, yellow = waiting, grey = off, red = PC not reachable.
+- **Messages:** target reached, everything finished, packages added, stopped; more under *Settings*, further options under *Advanced*.
+- **Security:** same encryption, certificate check and one-time codes as the phone app. The pairing is stored on the Deck in a file that only the Deck's user can read; the file itself is not encrypted. *New code* or a new password on the PC locks a lost Deck out.
+- **Updates:** Decky does not update plugins from a ZIP file by itself. Install the new ZIP the same way; your pairing stays.
+- **Honest note:** so far tested without a real Steam Deck. Controller focus, the on-screen keyboard and standby are the likeliest places for surprises.
+
 ## On the road
+
+### Phone remote on the road (without a VPN) (4.5.9)
+
+Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Cloudflare account. Cloudflare only carries sealed letters: they are encrypted, and only this PC and your paired phones have the key.
+
+1. Create a free account at Cloudflare (or use the one you have).
+2. Open the token page. Everything is already filled in: "Continue to summary", then "Create Token", and copy it.
+3. Paste it here and set up. The program uses the token once and does not keep it.
+4. Open the phone app once at home. It learns the way by itself, without a new QR code.
+
+- **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
+- **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
+- **Tested on a real iPhone:** the way through Cloudflare works on mobile data, even with PC and phone each in their own VPN (Proton VPN). A VPN may stay on, on both devices.
+- **One card instead of two:** Wi-Fi at home and Cloudflare on the road now stand together, with simpler explanations. Once the mailbox is set up, its setup steps disappear.
+- **The address stays:** the address in the QR code is remembered. Another one is only used after you confirm it. Phones that are already paired are not affected.
+- **Which way is it using?** The card shows whether your phone is connected over Wi-Fi, Tailscale or Cloudflare right now, or when it was last there. In all three PC windows.
+- You normally leave this as it is. Another address is only needed for Tailscale or a second network, and the program asks before it changes. Cloudflare is not in this list because the phone finds that way by itself. (4.6.6)
+
+### The other way: Tailscale (VPN)
 
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.
 

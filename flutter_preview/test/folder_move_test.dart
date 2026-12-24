@@ -22,7 +22,7 @@ void main() {
 
   void fill(String root, [String mark = 'mine']) {
     for (final rel in const [
-      'config.json', 'config.json.bak', 'done.json', 'remote_tls_key.pem', 'accounts/a/config.json', //
+      'config.json', 'config.json.bak', 'done.json', 'play_history_2026.json', 'remote_tls_key.pem', 'accounts/a/config.json', //
       'steam_login_profile/Default/deep/Cookies', 'steam_idle.log', 'steam_idle.log.1', 'cache/steam_cache.db',
       'cache/cover_cache/620.jpg', 'savegames/620/name.sav', 'savegames/editor/1.bak', 'screenshots/screenshots-1.zip',
     ]) {
@@ -77,6 +77,30 @@ void main() {
     expect(ConfigStore.activeDataDir(), fresh);
     expect(result.files, before.length);
     expect(FolderMove.resume(), isNull);
+  });
+
+  test('the bar moves all the time, also while the old files are deleted', () async {
+    for (var n = 0; n < 30; n++) {
+      write(at(old, 'cache/cover_cache/${n + 1000}.jpg'), 'small');
+    }
+    write(at(old, 'cache/steam_cache.db'), 'x' * (3 * 1024 * 1024));
+    Directory(at(old, 'steam_login_profile/Default/never a file/in here')).createSync(recursive: true);
+    for (final compare in ['content', 'size']) {
+      final seen = <double>[];
+      final mover = Mover([MoveStep(kCache, at(old, 'cache'), at(top.path, compare))], compare: compare, originals: 'keep')
+        ..report = (p) => seen.add(p.share);
+      mover.copy();
+      expect(seen, [...seen]..sort());
+      expect(seen.last, 1.0);
+      expect(seen.toSet().length, greaterThan(32));
+    }
+    await start({kData: fresh});
+    final gone = <MoveProgress>[];
+    expect(FolderMove.resume(report: (p) => p.deleting ? gone.add(p) : null)!.error, isNull);
+    expect([for (final p in gone) p.share].toSet(), hasLength(gone.length));
+    expect(gone.last.share, 1.0);
+    expect(foldProgress(gone.last), startsWith(foldT('fold_deleting').split(' ').first));
+    expect(Directory(old).existsSync(), isFalse); // not even the empty folders of the browser
   });
 
   test('unknown files stay', () async {

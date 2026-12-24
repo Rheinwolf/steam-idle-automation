@@ -32,6 +32,7 @@ Pencereyi bir arabanın gösterge paneli gibi düşünün. Komut satırı uzakta
 | `steam-idle list` | oyunları listeler; ayrıca `running`, `open`, `done`, `checked` |
 | `steam-idle log` | son günlük satırlarını gösterir |
 | `steam-idle remote on` | telefon kumandasını açar; adresi, kodu ve QR kodunu gösterir |
+| `steam-idle relay show` | dışarıdayken telefon kumandası: ayrıca `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | ayarları listeler veya birini değiştirir |
 | `steam-idle check` | Steam'i, oturumu ve veri klasörünü denetler |
 | `steam-idle quit` | sunucu modunu bitirir ve oyunlarını düzgünce kapatır |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 Geri kalan her şey ayarlardan gelir; `steam-idle serve --help` tek bir çalıştırma için seçenekleri listeler. Steam kapanırsa veya oturumu kapanırsa sunucu duraklar, sonra kendiliğinden devam eder. *Ctrl+C* veya `steam-idle quit` onu düzgünce bitirir.
+
+`steam-idle serve playtime --playlist "Name"` bir listeyi adıyla başlatır. `paid` yalnızca ücretli oyunları, `library` tüm kütüphaneyi alır. (4.5.1)
 
 Linux'ta kendiliğinden başlatma: bunu `~/.config/systemd/user/steam-idle.service` olarak kaydedin, sonra `systemctl --user enable --now steam-idle` çalıştırın.
 

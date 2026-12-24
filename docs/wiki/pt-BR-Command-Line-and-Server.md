@@ -32,6 +32,7 @@ Pense na janela como o painel de um carro. A linha de comando é a chave com con
 | `steam-idle list` | lista os jogos; também `running`, `open`, `done`, `checked` |
 | `steam-idle log` | mostra as últimas linhas do registro |
 | `steam-idle remote on` | liga o controle pelo celular, mostra endereço, código e QR code |
+| `steam-idle relay show` | controle fora de casa: também `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lista as configurações ou altera uma |
 | `steam-idle check` | verifica Steam, login e pasta de dados |
 | `steam-idle quit` | encerra o modo servidor e fecha os jogos dele corretamente |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 Todo o resto vem das configurações; `steam-idle serve --help` lista as opções para uma única execução. Se a Steam fechar ou sair da conta, o servidor pausa e depois continua sozinho. *Ctrl+C* ou `steam-idle quit` encerra corretamente.
+
+`steam-idle serve playtime --playlist "Name"` inicia uma playlist pelo nome. `paid` usa só jogos pagos e `library` a biblioteca inteira. (4.5.1)
 
 Início automático no Linux: salve isto como `~/.config/systemd/user/steam-idle.service` e execute `systemctl --user enable --now steam-idle`.
 

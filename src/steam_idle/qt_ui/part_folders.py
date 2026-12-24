@@ -12,8 +12,9 @@ from PySide6.QtWidgets import QApplication, QLabel, QProgressBar, QVBoxLayout, Q
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, FluentIcon as FIF, MessageBox, ProgressBar, PushButton, StrongBodyLabel
 
-from .. import config as cfg, folder_desk as fd, folder_move as fm, update_auto, window_choice
+from .. import config as cfg, folder_desk as fd, folder_merge, folder_move as fm, update_auto, window_choice, window_memory
 from ..cache_manager import describe_bytes
+from .background import monitors, window_file
 from .common import ask, mnemonic_safe, plain, show_path, tell
 from .part_base import Part
 from .part_cache import three_answers
@@ -53,6 +54,8 @@ class FoldersPart(Part):
             self.rows[place] = (name, path, new)
         self.row(self._chooser("fold_all", self._all, FIF.FOLDER_ADD),
                  self._chooser("fold_all_standard", lambda: self._do(self.desk.all_in_one, "")))
+        self.row(self._chooser("fold_connect", self.connect_folder, FIF.LINK))
+        self.note(self.t("fold_connect_hint"))
         self.apply = self.button("fold_apply", self.confirm, FIF.ACCEPT, primary=True)
         self.discard = self.button("fold_discard", self._stop)
         self.row(self.apply, self.discard)
@@ -141,18 +144,47 @@ class FoldersPart(Part):
             tell(self.win, t("fold_busy"), error=True, title=title)
             return
         if plan.taken():
-            use = self._use_theirs(fd.taken_text(t, plan))
+            both = self._three_ways(fd.merge_question(t, plan))
+            if both is None:
+                return
+            if both:
+                self._join(lambda: self.desk.merge(plan))
+                return
+            use = self._three_ways(fd.taken_text(t, plan))
             if use is None:
                 return
             plan.answer(fm.ADOPT if use else fm.REPLACE)
-        if not ask(self.win, self.desk.question(t, plan), title):
+        if ask(self.win, self.desk.question(t, plan), title):
+            self._start(plan)
+
+    def connect_folder(self) -> None:
+        folder = self.pick_folder("fold_connect", str(cfg.DATA_DIR.parent))
+        if folder:
+            self.win.flush()
+            self._join(lambda: self.desk.connect(folder))
+
+    def _join(self, look: Callable[[], tuple[fm.Plan, folder_merge.Found]]) -> None:
+        """Say what was found, then merge."""
+        t, title = self.t, plain(self.t("fold_title"))
+        try:
+            plan, found = look()
+        except fm.MoveError as exc:
+            tell(self.win, fd.error_text(t, exc), error=True, title=title)
             return
+        engine = self.win.live.engine
+        if engine.account_busy or engine.account_moved() or (plan.restart and self._tied_up()):
+            tell(self.win, t("fold_busy"), error=True, title=title)
+            return
+        if ask(self.win, fd.connect_text(t, plan, found), title):
+            self._start(plan)
+
+    def _start(self, plan: fm.Plan) -> None:
         self.desk.start(plan, self._done)
         self.show_rows()
         self._clock.start()
 
-    def _use_theirs(self, text: str) -> Optional[bool]:
-        """True = go on with the data that lies there, False = replace it, None = change nothing."""
+    def _three_ways(self, text: str) -> Optional[bool]:
+        """True = the first answer of the question, False = the second one, None = change nothing."""
         yes, no, cancel = three_answers(text)
         box = MessageBox(plain(self.t("fold_title")), text, self.win)
         box.yesButton.setText(yes)
@@ -166,6 +198,8 @@ class FoldersPart(Part):
         t, title = self.t, plain(self.t("fold_title"))
         self._clock.stop()
         if result == fd.RESTART:
+            if self.win.stopper.quitting:
+                return                           # the next start finishes it
             if self._tied_up():                  # started while we copied
                 tell(self.win, t("fold_busy"), error=True, title=title)
                 self.desk.give_up()
@@ -186,6 +220,7 @@ def finish_move(app: QApplication) -> Optional[fm.Result]:
     """Before the window is built: finish a move of the settings or caches, with a word of comfort if it takes long."""
     latest: list[fm.Progress] = [fm.Progress()]
     out: list[Any] = []
+    saved = window_memory.load(window_file())       # the file with the place of the window moves along
 
     def report(p: fm.Progress) -> None:
         latest[0] = p
@@ -207,6 +242,14 @@ def finish_move(app: QApplication) -> Optional[fm.Result]:
         for w in (QLabel(t("fold_wait"), box), bar, line):
             lay.addWidget(w)
         box.setFixedWidth(520)
+        box.adjustSize()
+        screens = monitors()
+        if screens:
+            over = window_memory.last_place(saved, screens)
+            x, y, w, h = over
+            size = box.size()
+            box.move(*window_memory.keep_inside(x + (w - size.width()) // 2, y + (h - size.height()) // 2,
+                                                size.width(), size.height(), over, screens))
         box.show()
         while worker.is_alive():
             bar.setValue(round(1000 * latest[0].share))

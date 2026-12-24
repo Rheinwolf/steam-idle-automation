@@ -1,4 +1,24 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+
+<!-- badges:start -->
+[![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
+[![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
+
+[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+
+[![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+<!-- badges:end -->
 
 > 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **한국어** · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
 
@@ -7,6 +27,43 @@
 **본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. 두 개의 독립 프로그램(Python/Tkinter: Windows, macOS Apple Silicon, Linux / Flutter/Dart: Windows, macOS Apple Silicon, Linux)과 선택 사항인 휴대폰 리모컨(Android/iOS)으로 제공됩니다.
 
 > ✅ **최신 릴리스 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
+
+<!-- tour:start -->
+## 📸 안을 들여다보기
+
+<a href="../../../docs/screenshots/ko/playtime.webp"><img src="../../../docs/screenshots/ko/playtime.webp" alt="플레이타임" width="100%"></a>
+
+**플레이타임:** 최대 30개의 게임이 동시에 실행됩니다. 초록색 줄은 실행 중이고, 막대는 목표까지 얼마나 남았는지, 위쪽 타일은 언제 모두 끝나는지 알려 줍니다.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/achievements.webp"><img src="../../../docs/screenshots/ko/achievements.webp" alt="도전 과제" width="100%"></a><br>
+<b>도전 과제</b><br>
+게임마다 도전 과제가 몇 개 남았는지 볼 수 있습니다. 잠금 해제는 기본적으로 꺼져 있으며, 속도와 순서는 직접 정합니다.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/free-packages.webp"><img src="../../../docs/screenshots/ko/free-packages.webp" alt="무료 패키지" width="100%"></a><br>
+<b>무료 패키지</b><br>
+무료 Steam 패키지를 찾아 Steam의 한도 안에서 백그라운드로 받습니다. 무엇을 받을지는 오른쪽 필터가 정합니다.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/statistics.webp"><img src="../../../docs/screenshots/ko/statistics.webp" alt="통계" width="100%"></a><br>
+<b>통계</b><br>
+총 플레이타임과 다음 목표까지의 카운트다운, 등급, 예상 달성일을 보여 줍니다.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/ko/designs.webp"><img src="../../../docs/screenshots/ko/designs.webp" alt="디자인" width="100%"></a><br>
+<b>디자인</b><br>
+준비된 디자인 10가지 또는 나만의 색상. 한 번 클릭하면 창이 바로 바뀝니다.
+</td>
+</tr>
+</table>
+
+<sub>그림을 클릭하면 크게 볼 수 있습니다. 그림 속 게임과 숫자는 지어낸 것입니다. 그림은 Python 프로그램을 보여 줍니다.</sub>
+<!-- tour:end -->
 
 ## 두 개의 독립 프로그램
 
@@ -84,6 +141,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 - **Android:** 릴리스에서 `SteamIdleAutomation-vX.Y.Z-Android.apk`를 내려받아 열고 *알 수 없는 앱 설치*를 한 번 허용하세요. 업데이트는 이전 버전 위에 설치됩니다.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`를 내려받아 [Sideloadly](https://sideloadly.io/)와 본인 Apple ID(무료)로 설치하세요. Apple은 이런 앱을 7일 동안 실행하도록 허용하며, Sideloadly가 PC에서 실행 중이면 자동으로 갱신합니다.
 - **페어링:** PC에서 *설정 → 휴대폰 리모컨*을 켜고, 앱에서 *PC 추가 → QR 코드 스캔*을 누르세요.
+- **휴대폰으로 푸시 메시지 (4.3.1):** 게임이 목표에 도달했거나, 모두 끝났거나, 무언가 멈췄거나, 새 무료 패키지가 추가되면 이제 밖에서도 휴대폰 앱을 켜 두지 않고 메시지를 받습니다. Apple은 Sideloadly로 설치한 앱에 푸시를 허용하지 않으므로 무료 앱 *ntfy*(iPhone 및 Android)가 메시지를 받습니다. 켜고, ntfy에 비공개 채널을 한 번 입력하고, 테스트를 보내면 됩니다.
 
 ## 🤖 AI 어시스턴트 (MCP) (3.5.3 신규)
 
@@ -299,7 +357,50 @@ steam-idle serve playtime
 | 4.2.4 | Steam 로그인을 저장하지 않아도 업데이트 후 Free Packages가 이어짐 | ✅ |
 | 4.2.5 | 플레이 시간을 한 번만 계산: 업데이트, 중지, 일시정지 후에도 올바른 시간 | ✅ |
 | 4.2.6 | 모든 폴더를 하나의 개요에서: 각각 원하는 위치로, 안전하게 복사하고 비교해 이동 | ✅ |
-| 4.2.7 | 내 라이브러리의 그림과 네 페이지 애니메이션 소개가 있는 환영 화면 | ✅ |
+| 4.2.7 | 새 무료 패키지가 Steam 변경 목록에서 실시간으로 들어와 대기열 맨 앞에 섭니다 | ✅ |
+| 4.2.8 | 업데이트를 찾는 대신 푸시로 알림 받기, 고정 확인 시각은 제거 | ✅ |
+| 4.2.9 | 업데이트 후 창이 최소화되어 있었더라도 최대화된 상태로 원래 모니터에 돌아옴 | ✅ |
+| 4.3.0 | 프로그램이 실행되는 동안 시계 옆 아이콘이 항상 있음 | ✅ |
+| 4.3.1 | 앱을 닫아도 휴대폰으로 오는 푸시 메시지와 PC가 조용해지면 울리는 알람 | ✅ |
+| 4.3.2 | 카드 장터: 최고 구매 주문, 내 판매 등록의 새 가격, 부스터 팩 만들기와 열기, 커뮤니티 로그인 수리 | ✅ |
+| 4.3.3 | 상점 검색과 모음집 규칙에 클리어 시간, Steam Deck, ProtonDB, 템플릿 “마스터함”과 “중단함” | ✅ |
+| 4.3.4 | SteamCardExchange 봇이 가진 없는 카드를 배지에 링크와 함께 표시(거래 제안은 보내지 않음) | ✅ |
+| 4.3.5 | Steam Deck: Decky 플러그인이 게임 모드에서 방치 상태를 보여 주고 PC를 시작하거나 중지 | ✅ |
+| 4.3.6 | 기본 페이지가 된 보관함: 거르고, 보호하고, 쓰지 않는 것을 모두 판매 | ✅ |
+| 4.3.7 | 감시선: Steam이 플레이 시간을 더하지 않거나 시간이 다르면 앱이 스스로 알아챔 | ✅ |
+| 4.3.8 | 통계 페이지의 순위 사냥꾼: 총 플레이 시간, 다음 목표까지 실시간 카운트다운, 나만의 칭호 | ✅ |
+| 4.3.9 | 매일 아침 휴대폰으로 보고서: 어제 이후의 시간, 새 무료 게임, 도전 과제, 오류 | ✅ |
+| 4.4.0 | 버튼 하나로 모두 중지, 다른 버튼은 프로그램까지 완전히 종료 | ✅ |
+| 4.4.1 | 올해 돌아보기: 시간, 근무, 추천서가 담긴 내 PC의 인사 기록, 기록된 데이터만 사용 | ✅ |
+| 4.4.2 | 직접 33번째 게임을 시작하면 알림, 방치 중인 게임이 자리를 내줄 수 있음 | ✅ |
+| 4.4.3 | Steam 로그인이 제때 자동 갱신되고, 만료되면 Free Packages만 대기 | ✅ |
+| 4.4.4 | 클래식 창에도 랭킹 헌터, 어디서나 같은 총 플레이 시간, Steam 한도를 내 언어로 설명 | ✅ |
+| 4.4.5 | 메모리 대폭 절약: Steam 카탈로그가 RAM에 한 번만, 원하면 사용 중인 부분만 남습니다 | ✅ |
+| 4.4.6 | 휴대폰에서 Steam 로그인: 한 번 누르면 Steam 앱이 열리고 Free Packages가 계속됩니다 | ✅ |
+| 4.4.7 | Python 프로그램의 더 빠른 시작: 창, 개요, 실행 중인 게임 먼저, 나머지는 하나씩 | ✅ |
+| 4.4.8 | iPhone 앱: 모든 카드와 게임이 페이지를 열고, iOS 27 디자인, 실시간 현황, 위젯, Siri. Android에도 같은 페이지 | ✅ |
+| 4.4.9 | iPhone 앱 이름이 이제 *Idle Remote*, PC 없는 데모, TestFlight와 AltStore PAL 준비 | ✅ |
+| 4.5.0 | Python 프로그램의 부드러운 새 창: 디자인, 페이지, 목록이 바로 반응하고 실행 중인 게임은 초록색으로 표시 | ✅ |
+| 4.5.1 | 멈출 때까지 실행되는 최대 32개 게임의 플레이리스트와 유료 게임만 모드 | ✅ |
+| 4.5.2 | PC 조명(RGB): 키보드, 마우스, 팬이 창의 회전 조명을 보여 줌 | ✅ |
+| 4.5.3 | 플레이 시간 목록에 전체, 남음, 완료, 건너뜀 탭 추가, 항상 실시간 | ✅ |
+| 4.5.4 | 새 게임당 가격으로 저렴한 게임 패키지를 검색하고, 표시한 게임을 한꺼번에 Steam 장바구니에 담기 | ✅ |
+| 4.5.5 | 랭킹 헌터에 Steam Ladder: 세계, 지역, 국가에서의 내 순위와 다음에 앞지를 사람 | ✅ |
+| 4.5.6 | 폴더 이동: 막대가 계속 움직임; 창은 프로그램이 있는 곳에 열림; 전체 변경 기록을 오프라인으로 | ✅ |
+| 4.5.7 | 모든 창이 함께 쓰는 이미지 저장소; 게임 목록, 찜 목록, 보관함, 가격이 시작 직후 표시; 모든 캐시를 한 표에 | ✅ |
+| 4.5.8 | Windows를 새로 설치한 뒤 예전 데이터 폴더 연결: 알아보고 합치며 아무것도 덮어쓰지 않음 | ✅ |
+| 4.5.9 | 밖에서 VPN 없이 휴대폰 리모컨: 자신의 무료 Cloudflare 계정에 있는 우편함을 통해; Tailscale도 단계별 도움말과 함께 계속 선택 가능 | ✅ |
+| 4.6.0 | 직접 게임을 시작하면 방치 중인 게임이 스스로 자리를 내주어 32개 유지, 업데이트 후 33개 문제 해결 | ✅ |
+| 4.6.1 | 실행 중 도전 과제를 한 번만 계산, 플레이 시간과 상태 줄이 열린 보기에 맞음, 클래식 창이 끊김 없이 그려짐 | ✅ |
+| 4.6.2 | 패키지 카탈로그: Steam의 모든 패키지를 캐시 데이터베이스에 저장하고 Steam의 변경 목록으로 최신 상태 유지 | ✅ |
+| 4.6.3 | 변경 기록: 완성되지 않은 버전이 표시되고, 이전의 어떤 버전으로도 되돌릴 수 있음 | ✅ |
+| 4.6.4 | 도전 과제 탭의 표: 라이브러리, 무료 패키지, Steam의 모든 게임과 각각 Steam 프로필이 세는 수 | ✅ |
+| 4.6.5 | 휴대폰 리모컨: 주소 목록에서 Cloudflare의 역할과 설정 여부를 알려 줌 | ✅ |
+| 4.6.6 | 휴대폰 리모컨: 집과 밖을 카드 하나로, 고정 주소, 사용 중인 길 표시 | ✅ |
+| 4.6.7 | 휴대폰 앱: 기본 PC로 바로 열림, 목록 끄기 가능, 연결 경로 표시 | ✅ |
+| 4.6.8 | 휴대폰 앱: PC까지 왕복 밀리초를 보여 주는 핑 버튼, 앱 버전을 탭하면 변경 내역 | ✅ |
+| 4.6.9 | 공유 자리: 목표에서 가장 먼 게임이 일시 정지하고, 거의 끝난 게임은 다시 시작한 뒤에도 기다리지 않음 | ✅ |
+| 4.7.0 | PC 프로그램의 창은 Qt 창 하나뿐; 클래식 창과 PC용 Flutter 프로그램은 작별 릴리스로 공개 | ✅ |
 
 ## 커뮤니티
 
@@ -313,4 +414,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.
 
-패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT).
+패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

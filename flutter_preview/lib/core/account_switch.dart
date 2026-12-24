@@ -5,6 +5,7 @@ import 'dart:io';
 import 'beat_times.dart';
 import 'debug_log.dart';
 import 'family.dart' show kFamilyDefaults;
+import 'playlists.dart' show kPlaylistKeys;
 import 'safe_store.dart';
 import 'steam_paths.dart';
 import 'slot_share.dart';
@@ -50,7 +51,7 @@ final Map<String, List<String>> kAccPartKeys = {
     'achievements_max', 'achievements_delay_seconds', 'achievements_delay_max_seconds', 'achievements_natural',
     'achievements_order', ...kPaceDefaults.keys,
     ...kBeatDefaults.keys.where((k) => !kBeatNoTarget.contains(k)),
-    ...kShareDefaults.keys,
+    ...kShareDefaults.keys, ...kPlaylistKeys,
   ],
   kAccLibrary: [
     'excluded', 'extra_appids', 'name_filter', 'include_games', 'include_free', 'include_apps', //
@@ -555,6 +556,7 @@ class ProfileStore {
 
   static List<String> _files(List<String> parts) =>
       [for (final p in kAccParts) if (parts.contains(p)) ...?kAccPartFiles[p]];
+  static List<String> keysOf(List<String> parts) => _keys(parts);
   static List<String> _keys(List<String> parts) =>
       [...kAccLoginKeys, for (final p in kAccParts) if (parts.contains(p)) ...?kAccPartKeys[p]];
 

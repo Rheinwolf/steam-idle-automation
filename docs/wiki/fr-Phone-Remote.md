@@ -54,13 +54,102 @@ Vue d'ensemble avec progression et temps restant ; démarrer/arrêter Temps de j
 
 Roue dentée dans l'application : **Écran de démarrage** – automatique (directement au PC si un seul est affiché), toujours la vue d'ensemble, le dernier PC ouvert ou un PC fixe. **PC affichés** – masquez les PC que vous n'utilisez pas ; ils restent appairés.
 
+## Application mobile : directement au PC principal (4.6.7)
+
+- **La liste des PC peut être désactivée :** Si désactivé, l'application s'ouvre toujours sur votre PC principal et la flèche en haut à gauche disparaît. Vos autres PC et l'ajout d'un PC se trouvent alors dans l'onglet des réglages. L'option se trouve tout en haut des réglages de l'application, à l'écran de démarrage, où l'on choisit aussi le PC principal.
+- **Le chemin est affiché :** Sous le nom du PC, vous voyez maintenant comment le téléphone est connecté : réseau domestique, Tailscale ou Cloudflare.
+
+## Application mobile : ping et nouveautés (4.6.8)
+
+- **Bouton Ping :** Dans la vue d'ensemble, sous les cartes. Appuyez, attendez, et les millisecondes du trajet complet entre le téléphone et le PC, aller et retour, s'affichent avec le chemin emprunté. Un appui sur la carte montre les dernières mesures, ce qui est mesuré et les options.
+- **Nouveautés dans l'application :** Touchez la version de l'application dans les réglages : toutes les versions, la plus récente d'abord, dans votre langue, avec recherche et repères pour la version du téléphone et celle du PC. Une copie reste sur le téléphone, lisible aussi sans Internet.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.
 - **Réglages → Apparence** choisit le style (automatique, Liquid Glass, verre dépoli, cartes pleines), verre transparent ou normal, couleur d'accent, fond (aurore, dégradé, image de jeu, uni), sombre/clair et vibration. **Avancé** déplie arrondi, espacement, fusion, barre d'onglets et barre d'état (iOS 26), images, anneau ou barre, actualisation, taille du journal et *confirmer l'arrêt*. Les valeurs recommandées sont signalées.
 - L'icône suit l'écran d'accueil : claire, sombre, teintée et, sur iOS 26, verre transparent ou teinté. Les iPhone sous iOS 17 peuvent utiliser la version Flutter classique (`…-iOS-Flutter-classic.ipa` dans le ZIP All-Files).
 
+## Application iPhone avec tous les détails et un nouveau design (4.4.8)
+
+- **Chaque carte s'ouvre:** Temps de jeu, succès, Free Packages, bibliothèque, heures totales, fil d'alerte et événements Steam ont désormais chacun leur page. Chaque jeu aussi, avec prix, durée de jeu, ProtonDB et ses succès. Les succès secrets restent cachés jusqu'à ce que vous les touchiez. L'application Android a les mêmes pages.
+- **Nouvelle apparence pour iOS 27:** Les jaquettes se remplissent de couleur depuis le bas jusqu'à l'objectif, de grands chiffres montrent d'un coup d'œil ce qui se passe, cartes et boutons sont en Liquid Glass. Les iPhone plus anciens, à partir d'iOS 17, ont du verre dépoli.
+- **En dehors de l'application aussi:** Activité en direct sur l'écran verrouillé et dans la Dynamic Island, widgets, boutons du centre de contrôle, Siri et Raccourcis, vibrations. Tout se désactive ou se règle dans les paramètres.
+- **En toute franchise:** Installés avec Sideloadly, les widgets n'afficheront probablement qu'une indication au lieu des chiffres, car le fichier non signé n'a pas l'autorisation d'Apple pour un dossier partagé. Les extras n'ont tourné que dans le simulateur d'Apple, pas sur un vrai iPhone.
+
+## App iPhone : nom, démo et AltStore (4.4.9)
+
+- **Nouveau nom sur l'iPhone :** l'app s'appelle désormais *Idle Remote*. Ce n'est pas un produit officiel de Valve. Le programme PC et l'app Android gardent leur nom, vos PC associés restent.
+- **Essayer sans PC :** la démo, sur l'écran de départ ou dans *À propos*, ouvre toutes les pages avec un PC et des jeux inventés. Une bannière le signale, rien ne part vers Steam, et une seconde compte pour une minute.
+- **TestFlight et AltStore PAL sont préparés, mais pas encore ouverts.** Il faut un compte Apple payant et le contrôle de chaque version par Apple. D'ici là, installez avec Sideloadly comme avant. AltStore PAL n'existe que dans l'UE, au Japon et au Brésil.
+
+## Push vers le téléphone (4.3.1)
+
+Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.
+
+1. Installez l'application gratuite ntfy sur le téléphone (App Store ou Google Play).
+2. Touchez + et saisissez le nom du canal ci-dessous.
+3. Envoyez un test.
+
+- **Comment ça marche :** Apple n'autorise pas le push pour les applications installées avec Sideloadly, c'est donc l'application gratuite *ntfy* (iPhone et Android) qui reçoit les messages. Activez, saisissez une fois le canal privé dans ntfy, envoyez un test.
+- **Alarme quand le PC ne répond plus :** si le PC se bloque ou perd le courant ou Internet, le téléphone sonne après 30 minutes (réglable). L'alarme attend sur le serveur, et le PC la repousse sans cesse tant qu'il est en vie.
+- **Depuis le téléphone aussi :** les applications mobiles ont une nouvelle section qui active le push, affiche et copie le canal et envoie un test.
+- **À vous de choisir :** désactivé par défaut, car les messages passent par le serveur ntfy. Ce qui est signalé, les heures calmes, le regroupement, l'importance, une limite par jour, votre propre serveur et d'autres points sont réglables, aussi en mode serveur sans fenêtre.
+- ntfy.sh limite le nombre de messages par adresse Internet et par jour. Derrière un VPN, vous le partagez avec des inconnus. Un compte ntfy gratuit et son jeton vous donnent votre propre quota.
+
+## Rapport du matin (4.3.9)
+
+Un court message chaque matin : heures gagnées depuis le dernier rapport, nouveaux jeux gratuits, succès et erreurs. Ce qui passe par un serveur push externe ne contient que des chiffres, sauf si vous y autorisez les noms de jeux.
+
+- **Chaque matin sur votre téléphone :** combien d'heures se sont ajoutées depuis le dernier rapport et pour quels jeux, les nouveaux jeux gratuits, les succès, les erreurs et ce qui tourne en ce moment. Le rapport arrive dans l'application mobile, et aussi par ntfy si les messages push sont activés.
+- **Rien n'est compté deux fois :** le programme garde une image de votre bibliothèque et la compare le lendemain matin. Les arrêts, pauses et mises à jour entre-temps n'y changent rien.
+- **Peu de choses quittent votre maison :** ce qui passe par le serveur ntfy ne contient que des chiffres. Les noms de jeux n'y vont que si vous l'activez vous-même.
+- **C'est vous qui décidez :** heure et jours, contenu, nombre de noms, retard permis quand le PC était éteint, aucun message quand rien ne s'est passé. Un bouton affiche le rapport à tout moment.
+
+## Connexion à Steam avec le téléphone (4.4.6)
+
+Quand Free Packages a besoin d'une nouvelle connexion, un appui dans l'application du téléphone ouvre l'application officielle Steam, où vous confirmez. Aucun mot de passe ne passe par ce programme. Nécessite la télécommande chiffrée.
+
+- **Un appui au lieu d'aller au PC:** Quand la connexion à Steam a expiré, l'application du téléphone montre quel PC la demande. Un appui ouvre l'application officielle Steam, vous confirmez, et Free Packages reprend là où il s'était arrêté.
+- **Votre mot de passe reste chez Steam:** Il ne passe jamais par ce programme. Le lien ne circule que par la connexion chiffrée vers le téléphone, jamais par ntfy ni dans le journal. Ne confirmez que si vous venez d'appuyer vous-même.
+- **Se renouvelle toute seule:** Le PC conserve la connexion confirmée, chiffrée en AES-256, et la renouvelle sans navigateur. Cela peut être désactivé. Le message au téléphone, le temps d'attente et le nom affiché par Steam sont aussi réglables.
+- **En toute franchise:** L'obtention du lien auprès de Steam a été testée pour de vrai. Tout ce qui suit la confirmation n'a été testé qu'avec un Steam simulé.
+
+## Steam Deck (4.3.5)
+
+Un plugin pour [Decky Loader](https://decky.xyz/) affiche l'état de l'idle en mode Jeu. Le Deck ne fait que regarder et donner des ordres ; l'idle a toujours lieu sur le PC.
+
+1. **Obtenir Decky :** installez Decky Loader en mode Bureau, si ce n'est pas déjà fait.
+2. **Télécharger le plugin :** toujours en mode Bureau, téléchargez `SteamIdleAutomation-vX.Y.Z-Steam-Deck.zip` depuis la version. Ne le décompressez pas.
+3. **Installer :** de retour en mode Jeu, bouton **…** → Decky (icône de prise) → engrenage. Activez le mode développeur dans les réglages généraux, puis *Developer → Install Plugin from ZIP File → Browse*.
+4. **Appairer :** activez la télécommande mobile sur le PC. Dans le plugin, choisissez *Chercher sur le réseau local* ou saisissez l'adresse, comparez l'empreinte avec celle du PC et saisissez le code de 8 caractères.
+
+- **Affiche :** temps de jeu, succès et paquets gratuits avec progression et temps restant, les jeux en cours et la raison d'une pause. Un point sur l'icône résume tout : vert = en marche, jaune = en attente, gris = arrêté, rouge = PC injoignable.
+- **Notifications :** objectif atteint, tout terminé, paquets ajoutés, arrêt ; le reste dans *Paramètres*, d'autres options sous *Avancé*.
+- **Sécurité :** même chiffrement, même vérification du certificat et mêmes codes à usage unique que l'application mobile. L'appairage est enregistré sur le Deck dans un fichier que seul l'utilisateur du Deck peut lire ; le fichier lui-même n'est pas chiffré. *Nouveau code* ou un nouveau mot de passe sur le PC bloque un Deck perdu.
+- **Mises à jour :** Decky ne met pas à jour seul les plugins installés depuis un ZIP. Installez le nouveau ZIP de la même façon ; l'appairage reste.
+- **En toute honnêteté :** testé jusqu'ici sans vrai Steam Deck. La navigation à la manette, le clavier à l'écran et la veille sont les endroits où une surprise est la plus probable.
+
 ## En déplacement
+
+### Télécommande en déplacement (sans VPN) (4.5.9)
+
+Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boîte aux lettres dans votre propre compte Cloudflare gratuit. Cloudflare ne transporte que des lettres scellées : elles sont chiffrées, et seuls ce PC et vos téléphones associés ont la clé.
+
+1. Créez un compte gratuit chez Cloudflare (ou utilisez le vôtre).
+2. Ouvrez la page du jeton. Tout y est déjà rempli : « Continue to summary », puis « Create Token », et copiez-le.
+3. Collez-le ici et lancez la configuration. Le programme utilise le jeton une seule fois et ne le garde pas.
+4. Ouvrez l'application du téléphone une fois à la maison. Elle apprend le chemin toute seule, sans nouveau QR code.
+
+- **Votre PC accessible de partout :** le téléphone et le PC se retrouvent dans une petite boîte aux lettres, dans votre propre compte Cloudflare gratuit. Elle se configure une fois en quelques clics dans les réglages, groupe Télécommande. Les applis apprennent le chemin d'elles-mêmes à la prochaine ouverture à la maison, sans nouveau QR code. À la maison, elles parlent toujours directement au PC.
+- **Personne ne lit :** chaque message est scellé en AES-256 avant de quitter le PC ou le téléphone. Cloudflare ne transporte que des enveloppes fermées. Aucun port n'est ouvert dans votre box, et vous décidez si le téléphone peut commander, se connecter à Steam et voir le journal en déplacement, ou seulement regarder.
+- **Testé sur un vrai iPhone :** le chemin par Cloudflare fonctionne sur réseau mobile, même si le PC et le téléphone sont chacun dans leur propre VPN (Proton VPN). Un VPN peut rester actif sur les deux appareils.
+- **Une carte au lieu de deux :** le Wi-Fi à la maison et Cloudflare en déplacement sont maintenant réunis, avec des explications plus simples. Une fois la boîte aux lettres configurée, les étapes de configuration disparaissent.
+- **L'adresse reste :** l'adresse du QR code est mémorisée. Une autre n'est utilisée qu'après votre confirmation. Les téléphones déjà associés ne sont pas concernés.
+- **Par où passe la connexion ?** La carte indique si le téléphone est connecté par Wi-Fi, Tailscale ou Cloudflare, ou quand il l'était pour la dernière fois. Dans les trois fenêtres du PC.
+- Normalement, laissez ceci tel quel. Une autre adresse ne sert que pour Tailscale ou un deuxième réseau, et le programme demande avant de changer. Cloudflare n'est pas dans la liste, car le téléphone trouve ce chemin de lui-même. (4.6.6)
+
+### L'autre chemin : Tailscale (VPN)
 
 Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x). N'ouvrez pas de port sur votre box.
 

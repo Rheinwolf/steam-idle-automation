@@ -14,8 +14,9 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, free_filter as ff, handoff, play_detect
-from .debug_log import dlog_debug, dlog_warn
+from . import claim_reason, config as cfg, free_filter as ff, handoff, login_pause, play_detect, problems
+from .debug_log import dlog_debug, dlog_info, dlog_warn
+from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, SKIP_CAT_BASE_GAME, SKIP_CAT_NO_FREE_SUB,
                            SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_PAID, SKIP_CAT_REJECTED, BatchClaimStats,
@@ -23,7 +24,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            claim_free_batch, claim_free_license, internet_available, join_playtest, load_claimed,
                            no_free_sub_detail, probe_cooldown_ready, resolve_free_subid, save_claimed,
                            sort_view_items, store_page_reason, verify_session, wait_for_internet)
-from .steam_login import refresh_steam_cookies_headless
+from .steam_login import refresh_steam_cookies_headless, window_open
 from .store_userdata import (PRE_BASE_GAME, USERDATA_TTL_SECONDS, AppDetailsCache, base_appid_from_reason,
                              base_game_is_free, cost_filter_reason, fetch_appdetails, fetch_store_parent,
                              fetch_userdata, paid_reason, precheck_reason)
@@ -49,6 +50,8 @@ class ClaimMixin:
     def _claim_init(self) -> None:
         self.claim_stop = threading.Event()
         self._claim_thread: Optional[threading.Thread] = None
+        self._run: Optional[ClaimRun] = None
+        self._early_renewal = login_pause.EarlyRenewal()
         self._live: Optional[ClaimedHistory] = None     # the history a running claimer works with
         self._single_keys: set[str] = set()
         self.gate = ff.PlayGate()
@@ -98,7 +101,7 @@ class ClaimMixin:
                 self.reload_from_cache()
             if not self.complete:
                 self.scan()                                # new packages stream in while the first are added
-        run = ClaimRun(self, flt, session, list(self.imported), use_store)
+        run = self._run = ClaimRun(self, flt, session, list(self.imported), use_store)
         run.claimed, run.carried = note["claimed"] if note else 0, self.rest
         self._claim_thread = threading.Thread(target=run.work, name="free-claim", daemon=True)
         self._claim_thread.start()
@@ -112,7 +115,7 @@ class ClaimMixin:
     # -- once a second -----------------------------------------------------------------------------
     def _tick_claimer(self, now: float) -> None:
         """The estimate learns how long the claimer really runs, waiting included."""
-        if not self.claiming:
+        if not self.claiming or self._status.waits_for_login:
             self._claim_tick = None
             return
         if self._claim_tick is not None:
@@ -122,6 +125,27 @@ class ClaimMixin:
                     self._eta_saved = now
                     self._save_eta()
         self._claim_tick = now
+
+    def _renew_login_early(self) -> None:
+        """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v4.4.3)."""
+        s, old = self.settings, self.settings.free_steam_login_secure
+        if self.held or self.rests() or window_open.is_set() or not self.saved_login() or not self._early_renewal.due(old):
+            return
+
+        def work() -> None:
+            dlog_info("login", "the Steam login ends soon - renewing it from the Mini-Browser profile")
+            res = refresh_steam_cookies_headless(cfg.LOGIN_PROFILE_DIR, stop_event=self.closed, timeout_seconds=22.0,
+                                                 ignore_expired_token=old)
+            if not res.ok or self.held or s.free_steam_login_secure != old:
+                return
+            run = self._run if self.claiming else None
+            if run is not None and run.session.steam_login_secure == old:
+                run.session.sessionid, run.session.steam_login_secure = res.sessionid, res.steam_login_secure
+                run.session._opener = run.session._jar = None
+            self._new_login(res.sessionid, res.steam_login_secure)
+            self.log(self.t("free_login_restored", user=res.account_name))
+
+        threading.Thread(target=work, name="login-renew", daemon=True).start()
 
     def _check_play(self, now: float, force: bool = False) -> None:
         """Every few seconds while claiming: is a game running that this program did not start?"""
@@ -301,7 +325,8 @@ class ClaimMixin:
 
     def _single_failed(self, item: FreeItem, code: str, detail: str) -> None:
         self._state(item, code, detail)
-        self.tell(self.t("free_single_failed", name=item.display_name, detail=detail), True)
+        self.tell(self.t("free_single_failed", name=item.display_name,
+                             detail=claim_reason.shown(detail, self.t)), True)
 
     def _single_owned(self, item: FreeItem, detail: str) -> None:
         self.edit_history(lambda h: h.record_skipped(item, detail, category=SKIP_CAT_OWNED))
@@ -353,7 +378,8 @@ class ClaimMixin:
             self._single_owned(item, detail)
         elif status == CLAIM_RATE_LIMITED:
             self._state(item, status, detail)
-            self.tell(self.t("free_single_cooldown", name=item.display_name, detail=detail), True)
+            self.tell(self.t("free_single_cooldown", name=item.display_name,
+                             detail=claim_reason.shown(detail, self.t)), True)
         elif status == CLAIM_AUTH_ERROR:
             self._single_login(item, detail)
         else:
@@ -418,10 +444,6 @@ class ClaimMixin:
         self.tell(f"🧪 {item.display_name}: {detail}")
 
 
-class _LoginLost(Exception):
-    """Steam does not accept the login any more and it could not be renewed."""
-
-
 class ClaimRun:
     """One run of the claimer, from "Start" until everything is added or you press "Stop"."""
 
@@ -435,6 +457,7 @@ class ClaimRun:
         self.offline_since: Optional[float] = None
         self.offline_logged = False
         self.renewals: list[float] = []
+        self.braked = ""            # text of the emergency brake once it was pulled
         self.history = ClaimedHistory()
         self.owned_apps: set[int] = set()
         self.owned_subs: set[int] = set()
@@ -491,7 +514,8 @@ class ClaimRun:
         now = time.monotonic()
         self.renewals = [ts for ts in self.renewals if now - ts < RENEW_BRAKE_WINDOW]
         if len(self.renewals) >= RENEW_BRAKE_MAX:
-            self.log(t("free_renew_brake", count=len(self.renewals), minutes=int(RENEW_BRAKE_WINDOW // 60)))
+            self.braked = t("free_renew_brake", count=len(self.renewals), minutes=int(RENEW_BRAKE_WINDOW // 60))
+            self.log(self.braked)
             return False
         self.renewals.append(now)
         self.log(t("free_auto_renew_trying"))
@@ -528,7 +552,40 @@ class ClaimRun:
         self.log(f"Free Packages: {text}")
         self.e._set(badge=text)
         if not ok:
-            raise _LoginLost(str(info))
+            self.wait_for_login()
+
+    def wait_for_login(self) -> bool:
+        """Only Free Packages pauses; it goes on by itself with the next working login (v4.4.3)."""
+        problems.note(problems.LOGIN)
+        if self.braked:
+            return False            # Steam refuses something else, a new sign-in would not help
+        e, t, text = self.e, self.t, self.t("free_login_paused")
+        self.log(text)
+        e._set(badge=t("free_session_expired_badge"), waits_for_login=True)
+        e.notice(text, True)
+        e._login_needed()
+
+        def current() -> tuple[str, str]:
+            return self.s.free_sessionid, self.s.free_steam_login_secure
+
+        def accept(sessionid: str, secure: str) -> bool:
+            session = SteamWebSession(sessionid, secure)
+            ok, info = verify_session(session)
+            if ok:
+                self.session.sessionid, self.session.steam_login_secure = session.sessionid, secure
+                self.session._opener = self.session._jar = None
+                e._set(badge=t("free_verify_ok", user=info))
+            return ok
+
+        try:
+            back = login_pause.wait_for_login(
+                self.stop, self.session.steam_login_secure, current=current, accept=accept, renew=self.renew_login,
+                online=internet_available, show=lambda: self.phase(t("free_login_phase"), text))
+        finally:
+            e._set(waits_for_login=False)
+        if back:
+            self.log(t("free_login_back"))
+        return back
 
     # -- what is left to add -----------------------------------------------------------------------------------
     def read_account(self) -> None:
@@ -546,10 +603,11 @@ class ClaimRun:
         e, hist = self.e, self.history
         with e._lock:
             items = list(e.items)
-        left = []
-        for it in items:
-            if it.key in hist.skipped:
+        left, seen = [], set()
+        for it in e.live_items() + items:
+            if it.key in hist.skipped or it.key in seen:
                 continue
+            seen.add(it.key)
             if self.flt.skip_owned and (
                     it.playtest_of is not None and it.playtest_of in hist.playtests
                     or it.appid is not None and (it.appid in self.owned_apps or it.appid in hist.appids)
@@ -557,7 +615,7 @@ class ClaimRun:
                     or e.filtered_out(it) is not None):
                 continue
             left.append(it)
-        return sort_view_items(left, self.s.free_sort_by, e.seed)
+        return finds_first(sort_view_items(left, self.s.free_sort_by, e.seed), e.live.front(), lambda it: it.key)
 
     def next_item(self, tried: set[str]) -> Optional[FreeItem]:
         while not self.stop.is_set():
@@ -580,7 +638,7 @@ class ClaimRun:
 
     # -- the work ---------------------------------------------------------------------------------------------
     def work(self) -> None:
-        login_lost = failed = ""
+        failed = ""
         try:
             if self.s.pipeline_claim:
                 self.check_login()
@@ -593,16 +651,13 @@ class ClaimRun:
                 again = True
             while not self.stop.is_set() and self.one_round(again):
                 again = True
-        except _LoginLost as exc:
-            login_lost = str(exc) or "expired"
-            self.log(self.t("free_auth_failed"))
         except Exception as exc:  # noqa: BLE001 - the page must never hang in "running"
             failed = f"{exc.__class__.__name__}: {exc}"
             dlog_warn("free", f"claimer: {failed}")
         finally:
-            self.finish(login_lost, failed)
+            self.finish(failed)
 
-    def finish(self, login_lost: str, failed: str) -> None:
+    def finish(self, failed: str) -> None:
         e, t = self.e, self.t
         with e._eta_lock:
             e._save_eta()
@@ -612,21 +667,18 @@ class ClaimRun:
             for key in [k for k, (code, _d) in e.states.items() if code in IN_WORK]:
                 e.states.pop(key)
         numbers = {"claimed": self.claimed, "skipped": self.skipped}
-        if login_lost:
-            phase, text = t("free_phase_auth_expired"), t("free_auth_failed")
-        elif self.stop.is_set():
-            phase, text = t("free_phase_stopped"), t("free_pipeline_stopped", **numbers)
+        if self.braked or self.stop.is_set():
+            phase, text = t("free_phase_stopped"), self.braked or t("free_pipeline_stopped", **numbers)
         else:
             phase, text = t("free_phase_done"), failed or t("free_pipeline_finished", **numbers)
         e.forget_owned()
         e.rest = None
         e._set(claiming=False, stopping=False, phase=phase, line=text, skipped=e._skipped_count())
         e._changed()
-        if not login_lost:
-            self.log(text)
+        self.log(text)
         self.log(t("steam_installed_log_hint"))
         if not e.closed.is_set():
-            e.notice(text, bool(login_lost or failed))
+            e.notice(text, bool(failed or self.braked))
 
     def one_round(self, again: bool) -> bool:
         """Add until Steam says stop, then wait. ``True``: start over from the top of the list."""
@@ -667,9 +719,7 @@ class ClaimRun:
         e._set(claimed=self.claimed, skipped=max(len(self.history.skipped), self.skipped))
         e._changed()
         if stats.auth_error:
-            if self.renew_login():
-                return True
-            raise _LoginLost
+            return self.renew_login() or self.wait_for_login()
         if stop.is_set() or not s.pipeline_loop:
             return False
         if refused or left:
@@ -759,10 +809,11 @@ class Cooldown:
                 next_try = time.monotonic() + self.pause
                 continue
             if trying:
-                line = t("free_cooldown_probe_banner", reason=self.reason or t("free_limit_short"), clock=clock,
+                line = t("free_cooldown_probe_banner", clock=clock,
+                         reason=claim_reason.shown(self.reason, t) or t("free_limit_short"),
                          probe_clock=format_clock(next_try - now), attempt=self.attempt + 1)
             elif self.reason:
-                line = t("free_cooldown_banner", reason=self.reason, clock=clock)
+                line = t("free_cooldown_banner", reason=claim_reason.shown(self.reason, t), clock=clock)
             else:
                 line = t("free_phase_cooldown", clock=clock)
             run.phase(t("free_phase_cooldown", clock=clock), line)
@@ -793,9 +844,7 @@ class Cooldown:
         if outcome == "exhausted":
             return False
         if outcome == "auth_error":
-            if not run.renew_login():
-                raise _LoginLost
-            return None
+            return None if run.renew_login() or run.wait_for_login() else False
         if outcome == "offline":
             if run.offline_since is None:
                 run.offline_since = time.monotonic()

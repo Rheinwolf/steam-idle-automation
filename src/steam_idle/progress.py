@@ -7,6 +7,7 @@ from typing import Iterable, Mapping, Optional
 
 from . import family, licence
 from .config import Settings
+from .give_way import breathe
 from .library import Game
 from .scheduler import (Snapshot, achievement_sort_key, game_target, lacks_price, note_hours, passes_filter,
                         playtime_sort_key)
@@ -47,6 +48,8 @@ ACH_TAB_DONE = "done"
 ACH_TAB_CHECKED = "checked"
 ACH_TAB_SKIPPED = "skipped"
 ACH_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_CHECKED, ACH_TAB_SKIPPED)
+# The Playtime table has the same tabs, only nothing to check there (v4.5.3).
+PT_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_SKIPPED)
 _ACH_TAB_OF_STATE = {
     ROW_RUNNING: ACH_TAB_OPEN,
     ROW_WAITING: ACH_TAB_OPEN,
@@ -60,12 +63,12 @@ _ACH_TAB_OF_STATE = {
 
 
 def achievement_tab_of(state: str) -> str:
-    """The status tab a row of the Achievements table belongs to."""
+    """The status tab a row of the Playtime or Achievements table belongs to."""
     return _ACH_TAB_OF_STATE.get(state, ACH_TAB_OPEN)
 
 
 def count_achievement_tabs(rows: Iterable["Row"]) -> dict[str, int]:
-    """Number of rows per Achievements status tab (``all`` counts every row)."""
+    """Number of rows per status tab (``all`` counts every row)."""
     counts = {tab: 0 for tab in ACH_TABS}
     for row in rows:
         counts[ACH_TAB_ALL] += 1
@@ -95,7 +98,7 @@ def without_protected(games: Optional[list[Game]], appids: Iterable[int]) -> Opt
 
 
 def filter_achievement_tab(rows: list["Row"], tab: str) -> list["Row"]:
-    """Only the rows of one Achievements status tab, in their current order."""
+    """Only the rows of one status tab, in their current order."""
     if tab not in ACH_TABS or tab == ACH_TAB_ALL:
         return list(rows)
     return [r for r in rows if achievement_tab_of(r.state) == tab]
@@ -146,14 +149,27 @@ def live_played_hours(library_hours: float, job) -> float:
     return max(library_hours, start + job.elapsed / 3600)
 
 
+def live_unlocked(library_count: int, job) -> int:
+    """Achievements of a running game, counted once like :func:`live_played_hours` (v4.6.1).
+
+    Seen with "Zup! X": 628 of 2880 unlocked, the window showed 1093, because the library was
+    read again after 465 of them and the whole run was added on top.
+    """
+    start = getattr(job, "start_unlocked", -1)
+    if start is None or start < 0:
+        return library_count + job.unlocked_now
+    return max(library_count, start + job.unlocked_now)
+
+
 def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapshot: Optional[Snapshot],
                session_hours: Optional[Mapping[int, float]] = None, active: bool = False,
-               *, random_seed: Optional[int] = None) -> LibraryView:
+               *, random_seed: Optional[int] = None, other: Optional[Snapshot] = None) -> LibraryView:
     """Playtime overview of the whole library.
 
     ``session_hours``: hours the titles had when their run in this session ended.
     Steam reports late, so the higher number of the two is shown. They are never added
     up: a library loaded during the run already contains part of it (v4.2.5).
+    ``other``: the achievements run. Steam counts the time of its games too (v4.6.1).
     """
     session = dict(session_hours or {})
     running = {}
@@ -163,9 +179,15 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         if active:
             running = {job.appid: job for job in snapshot.running}
             pending = {g.appid: i for i, g in enumerate(snapshot.pending)}
+    if other is not None:
+        note_hours(session, other.completed)
+        note_hours(session, {j.appid: j.start_hours + j.elapsed / 3600 for j in other.running
+                             if j.start_hours >= 0 and j.state != "starting"})
     excluded = set(settings.excluded)
     rows = []
-    for game in games:
+    for count, game in enumerate(games):
+        if count % 64 == 0:
+            breathe()
         target = game_target(game.appid, settings)
         job = running.get(game.appid)
         played = max(game.playtime_hours, session.get(game.appid, 0.0))
@@ -215,24 +237,34 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
                            active: bool = False,
                            session_totals: Optional[Mapping[int, int]] = None,
                            *,
-                           random_seed: Optional[int] = None) -> LibraryView:
-    """Achievements overview of the whole library: running, waiting, open, done and no-achievement titles."""
+                           random_seed: Optional[int] = None, other: Optional[Snapshot] = None) -> LibraryView:
+    """Achievements overview of the whole library: running, waiting, open, done and no-achievement titles.
+
+    ``session_unlocked``: how many achievements the titles had when their run in this session
+    ended. Like the hours in :func:`build_view` they are never added up (v4.6.1).
+    ``other``: the playtime run, which can unlock achievements along the way.
+    """
     extra_unlocked = dict(session_unlocked or {})
     totals_map = dict(session_totals or {})
     running = {}
     pending_pos: dict[int, int] = {}
     if snapshot is not None:
-        for appid, count in snapshot.completed_unlocked.items():
-            extra_unlocked[appid] = extra_unlocked.get(appid, 0) + count
+        note_hours(extra_unlocked, snapshot.completed_unlocked)
         for appid, total in snapshot.known_totals.items():
             totals_map[appid] = total
         if active:
             running = {job.appid: job for job in snapshot.running}
             pending_pos = {g.appid: idx for idx, g in enumerate(snapshot.pending)}
+    if other is not None:
+        note_hours(extra_unlocked, other.completed_unlocked)
+        note_hours(extra_unlocked, {j.appid: j.start_unlocked + j.unlocked_now for j in other.running
+                                    if j.start_unlocked >= 0 and j.unlocked_now > 0})
 
     excluded = set(settings.excluded)
     rows: list[Row] = []
-    for game in games:
+    for count, game in enumerate(games):
+        if count % 64 == 0:
+            breathe()
         job = running.get(game.appid)
         total = game.achievements_total
         if total is None:
@@ -241,8 +273,9 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             elif game.appid in totals_map:
                 total = totals_map[game.appid]
 
-        live_add = extra_unlocked.get(game.appid, 0) + (job.unlocked_now if job else 0)
-        unlocked = game.achievements_unlocked + live_add
+        unlocked = max(game.achievements_unlocked, extra_unlocked.get(game.appid, 0))
+        if job is not None:
+            unlocked = live_unlocked(unlocked, job)
         if total is not None and total >= 0:
             unlocked = min(unlocked, total)
 

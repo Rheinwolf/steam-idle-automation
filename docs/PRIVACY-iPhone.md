@@ -1,0 +1,224 @@
+<!-- v4.4.9: Apple and the app link here. Keep it true: change it together with the app. -->
+
+# Privacy policy of the iPhone app “Idle Remote – for Steam”
+
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी
+
+- We collect nothing. There is no server of ours, no account, no advertising and no tracking.
+- The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
+- Camera: only to scan the QR code of your PC. Pictures are not stored. Local network: only to reach your PC.
+- Game pictures come from Steam's picture server, which sees your IP address and which picture was asked for. You can switch pictures off in the design settings.
+- Widgets and the Live Activity keep the last status and small game pictures only on this iPhone, until you delete the app.
+- Push messages are optional and go through the separate app ntfy, with its own rules.
+- The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along.
+- The demo uses invented data and sends nothing.
+
+Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Datenschutzerklärung der iPhone-App „Idle Remote – für Steam“
+
+- Wir sammeln nichts. Es gibt keinen Server von uns, kein Konto, keine Werbung und kein Tracking.
+- Die App spricht direkt mit deinem eigenen PC. Kopplungsdaten und Einstellungen bleiben im Schlüsselbund deines iPhones und verschwinden, wenn du den PC in der App entfernst.
+- Kamera: nur zum Scannen des QR-Codes deines PCs. Bilder werden nicht gespeichert. Lokales Netzwerk: nur, um deinen PC zu erreichen.
+- Spielbilder kommen vom Bilder-Server von Steam. Er sieht deine IP-Adresse und welches Bild angefragt wurde. Du kannst Bilder in den Design-Einstellungen abschalten.
+- Widgets und Live-Aktivität speichern den letzten Stand und kleine Spielbilder nur auf diesem iPhone, bis du die App löschst.
+- Push-Nachrichten sind freiwillig und laufen über die eigene App ntfy mit deren Regeln.
+- Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt.
+- Die Demo benutzt erfundene Daten und sendet nichts.
+
+Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Politique de confidentialité de l'app iPhone « Idle Remote – pour Steam »
+
+- Nous ne collectons rien. Pas de serveur à nous, pas de compte, pas de publicité, pas de suivi.
+- L'app parle directement à votre propre PC. Les données d'association et les réglages restent dans le trousseau de votre iPhone et disparaissent quand vous retirez le PC dans l'app.
+- Appareil photo : seulement pour scanner le code QR de votre PC, sans enregistrer d'image. Réseau local : seulement pour joindre votre PC.
+- Les images des jeux viennent du serveur d'images de Steam, qui voit votre adresse IP et l'image demandée. Vous pouvez les désactiver dans les réglages d'apparence.
+- Les widgets et l'activité en direct gardent le dernier état et de petites images de jeux uniquement sur cet iPhone, jusqu'à la suppression de l'app.
+- Les notifications push sont facultatives et passent par l'app séparée ntfy, avec ses propres règles.
+- La liste des nouveautés est chargée depuis GitHub quand tu l'ouvres. GitHub voit alors ton adresse IP ; rien sur toi ou ton PC n'est envoyé.
+- La démo utilise des données inventées et n'envoie rien.
+
+Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Política de privacidad de la app para iPhone «Idle Remote – para Steam»
+
+- No recopilamos nada. No hay servidor nuestro, ni cuenta, ni publicidad, ni rastreo.
+- La app habla directamente con tu propio PC. Los datos de emparejamiento y los ajustes quedan en el llavero de tu iPhone y desaparecen al quitar el PC en la app.
+- Cámara: solo para escanear el código QR de tu PC, sin guardar imágenes. Red local: solo para llegar a tu PC.
+- Las imágenes de los juegos vienen del servidor de imágenes de Steam, que ve tu dirección IP y la imagen pedida. Puedes desactivarlas en los ajustes de diseño.
+- Los widgets y la actividad en vivo guardan el último estado y pequeñas imágenes de juegos solo en este iPhone, hasta que borres la app.
+- Los avisos push son opcionales y pasan por la app aparte ntfy, con sus propias normas.
+- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC.
+- La demo usa datos inventados y no envía nada.
+
+Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Informativa sulla privacy dell'app per iPhone «Idle Remote – per Steam»
+
+- Non raccogliamo nulla. Nessun nostro server, nessun account, nessuna pubblicità, nessun tracciamento.
+- L'app parla direttamente con il tuo PC. I dati di abbinamento e le impostazioni restano nel portachiavi dell'iPhone e spariscono quando rimuovi il PC nell'app.
+- Fotocamera: solo per leggere il codice QR del PC, senza salvare immagini. Rete locale: solo per raggiungere il PC.
+- Le immagini dei giochi arrivano dal server di immagini di Steam, che vede il tuo indirizzo IP e l'immagine richiesta. Puoi disattivarle nelle impostazioni dell'aspetto.
+- I widget e l'attività in tempo reale conservano l'ultimo stato e piccole immagini dei giochi solo su questo iPhone, finché non elimini l'app.
+- Le notifiche push sono facoltative e passano dall'app separata ntfy, con le sue regole.
+- L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC.
+- La demo usa dati inventati e non invia nulla.
+
+Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Política de privacidade do app para iPhone “Idle Remote – para Steam”
+
+- Não coletamos nada. Não há servidor nosso, conta, publicidade nem rastreamento.
+- O app fala diretamente com o seu próprio PC. Os dados de pareamento e os ajustes ficam nas Chaves do seu iPhone e somem quando você remove o PC no app.
+- Câmera: só para ler o código QR do seu PC, sem guardar imagens. Rede local: só para alcançar o seu PC.
+- As imagens dos jogos vêm do servidor de imagens da Steam, que vê seu endereço IP e a imagem pedida. Você pode desativá-las nos ajustes de aparência.
+- Os widgets e a atividade ao vivo guardam o último estado e pequenas imagens de jogos só neste iPhone, até você apagar o app.
+- As notificações push são opcionais e passam pelo app separado ntfy, com regras próprias.
+- A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado.
+- A demonstração usa dados inventados e não envia nada.
+
+Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Privacybeleid van de iPhone-app “Idle Remote – voor Steam”
+
+- We verzamelen niets. Er is geen server van ons, geen account, geen reclame en geen tracking.
+- De app praat rechtstreeks met je eigen pc. Koppelgegevens en instellingen blijven in de sleutelhanger van je iPhone en verdwijnen als je de pc in de app verwijdert.
+- Camera: alleen om de QR-code van je pc te scannen, zonder beelden te bewaren. Lokaal netwerk: alleen om je pc te bereiken.
+- Spelafbeeldingen komen van de afbeeldingsserver van Steam, die je IP-adres en de gevraagde afbeelding ziet. Je kunt ze uitzetten in de uiterlijkinstellingen.
+- Widgets en de live-activiteit bewaren de laatste stand en kleine spelafbeeldingen alleen op deze iPhone, tot je de app verwijdert.
+- Pushberichten zijn optioneel en lopen via de aparte app ntfy, met eigen regels.
+- De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd.
+- De demo gebruikt verzonnen gegevens en verstuurt niets.
+
+Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Polityka prywatności aplikacji na iPhone'a „Idle Remote – dla Steam”
+
+- Niczego nie zbieramy. Nie ma naszego serwera, konta, reklam ani śledzenia.
+- Aplikacja łączy się bezpośrednio z twoim komputerem. Dane parowania i ustawienia pozostają w pęku kluczy iPhone'a i znikają po usunięciu komputera w aplikacji.
+- Aparat: tylko do zeskanowania kodu QR komputera, bez zapisywania zdjęć. Sieć lokalna: tylko do połączenia z komputerem.
+- Obrazy gier pochodzą z serwera obrazów Steam, który widzi twój adres IP i żądany obraz. Możesz je wyłączyć w ustawieniach wyglądu.
+- Widżety i aktywność na żywo przechowują ostatni stan i małe obrazki gier tylko na tym iPhonie, do usunięcia aplikacji.
+- Powiadomienia push są dobrowolne i idą przez osobną aplikację ntfy, z jej zasadami.
+- Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane.
+- Demo używa zmyślonych danych i niczego nie wysyła.
+
+Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Политика конфиденциальности приложения для iPhone «Idle Remote – для Steam»
+
+- Мы ничего не собираем. Нет нашего сервера, аккаунта, рекламы и слежки.
+- Приложение связывается напрямую с вашим ПК. Данные сопряжения и настройки хранятся в связке ключей iPhone и исчезают, когда вы удаляете ПК в приложении.
+- Камера: только для сканирования QR-кода ПК, снимки не сохраняются. Локальная сеть: только для связи с ПК.
+- Картинки игр приходят с сервера изображений Steam, который видит ваш IP-адрес и запрошенную картинку. Их можно отключить в настройках оформления.
+- Виджеты и Live Activity хранят последнее состояние и маленькие картинки игр только на этом iPhone, пока вы не удалите приложение.
+- Push-сообщения необязательны и идут через отдельное приложение ntfy по его правилам.
+- Список изменений загружается с GitHub, когда ты его открываешь. GitHub при этом видит твой IP-адрес; о тебе или твоём ПК ничего не передаётся.
+- Демо использует вымышленные данные и ничего не отправляет.
+
+Вопросы: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Політика конфіденційності застосунку для iPhone «Idle Remote – для Steam»
+
+- Ми нічого не збираємо. Немає нашого сервера, акаунта, реклами та стеження.
+- Застосунок зв'язується напряму з вашим ПК. Дані сполучення та налаштування зберігаються у в'язці ключів iPhone і зникають, коли ви видаляєте ПК у застосунку.
+- Камера: лише для сканування QR-коду ПК, знімки не зберігаються. Локальна мережа: лише для зв'язку з ПК.
+- Зображення ігор надходять із сервера зображень Steam, який бачить вашу IP-адресу та запитане зображення. Їх можна вимкнути в налаштуваннях оформлення.
+- Віджети та Live Activity зберігають останній стан і маленькі зображення ігор лише на цьому iPhone, доки ви не видалите застосунок.
+- Push-повідомлення необов'язкові й ідуть через окремий застосунок ntfy за його правилами.
+- Список змін завантажується з GitHub, коли ти його відкриваєш. GitHub при цьому бачить твою IP-адресу; про тебе чи твій ПК нічого не надсилається.
+- Демо використовує вигадані дані й нічого не надсилає.
+
+Запитання: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## iPhone uygulaması “Idle Remote – Steam için” gizlilik politikası
+
+- Hiçbir şey toplamıyoruz. Bize ait sunucu, hesap, reklam veya izleme yoktur.
+- Uygulama doğrudan kendi bilgisayarınızla konuşur. Eşleştirme verileri ve ayarlar iPhone'unuzun anahtar zincirinde kalır ve bilgisayarı uygulamadan kaldırınca silinir.
+- Kamera: yalnızca bilgisayarınızın QR kodunu taramak için; görüntü saklanmaz. Yerel ağ: yalnızca bilgisayarınıza ulaşmak için.
+- Oyun görselleri Steam'in görsel sunucusundan gelir; sunucu IP adresinizi ve istenen görseli görür. Görselleri tasarım ayarlarından kapatabilirsiniz.
+- Araç takımları ve Canlı Etkinlik, son durumu ve küçük oyun resimlerini uygulamayı silene kadar yalnızca bu iPhone'da saklar.
+- Anlık bildirimler isteğe bağlıdır ve kendi kuralları olan ayrı ntfy uygulamasından geçer.
+- Değişiklik listesi açtığında GitHub'dan yüklenir. GitHub bu sırada IP adresini görür; sen ya da PC'n hakkında hiçbir şey gönderilmez.
+- Demo uydurma veriler kullanır ve hiçbir şey göndermez.
+
+Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## iPhoneアプリ「Idle Remote – Steam用」プライバシーポリシー
+
+- 何も収集しません。当方のサーバー、アカウント、広告、追跡はありません。
+- アプリはご自分のPCと直接通信します。ペアリング情報と設定はiPhoneのキーチェーンに保存され、アプリでPCを削除すると消えます。
+- カメラ：PCのQRコードを読み取るためだけに使い、画像は保存しません。ローカルネットワーク：PCに接続するためだけに使います。
+- ゲーム画像はSteamの画像サーバーから取得され、サーバーにはIPアドレスと要求された画像が伝わります。画像はデザイン設定でオフにできます。
+- ウィジェットとライブアクティビティは、最後の状態と小さなゲーム画像をこのiPhoneにのみ保存し、アプリを削除すると消えます。
+- プッシュ通知は任意で、別アプリntfyを通り、その規約に従います。
+- 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。
+- デモは架空のデータを使い、何も送信しません。
+
+お問い合わせ: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## iPhone 应用“Idle Remote – 适用于 Steam”隐私政策
+
+- 我们不收集任何数据。没有我们的服务器，没有账户、广告或跟踪。
+- 应用直接与您自己的电脑通信。配对数据和设置保存在 iPhone 的钥匙串中，在应用中移除电脑后即删除。
+- 相机：仅用于扫描电脑的二维码，不保存图像。本地网络：仅用于连接您的电脑。
+- 游戏图片来自 Steam 的图片服务器，它会看到您的 IP 地址和所请求的图片。可在外观设置中关闭图片。
+- 小组件和实时活动仅在此 iPhone 上保存最近状态和小幅游戏图片，删除应用后即消失。
+- 推送消息为可选项，通过独立应用 ntfy 发送，适用其规则。
+- 打开更新内容时会从 GitHub 加载。GitHub 此时会看到你的 IP 地址；不会发送任何关于你或你电脑的信息。
+- 演示使用虚构数据，不发送任何内容。
+
+问题: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## iPhone App「Idle Remote – 適用於 Steam」隱私權政策
+
+- 我們不蒐集任何資料。沒有我們的伺服器，沒有帳號、廣告或追蹤。
+- App 直接與您自己的電腦通訊。配對資料與設定保存在 iPhone 的鑰匙圈中，在 App 中移除電腦後即刪除。
+- 相機：僅用於掃描電腦的 QR 碼，不儲存影像。區域網路：僅用於連接您的電腦。
+- 遊戲圖片來自 Steam 的圖片伺服器，它會看到您的 IP 位址和所要求的圖片。可在外觀設定中關閉圖片。
+- 小工具和即時動態只在這部 iPhone 上儲存最近狀態和小型遊戲圖片，刪除 App 後即消失。
+- 推播訊息為選用功能，透過獨立的 ntfy App 傳送，適用其規則。
+- 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到你的 IP 位址；不會傳送任何關於你或你電腦的資訊。
+- 示範使用虛構資料，不傳送任何內容。
+
+問題: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## iPhone 앱 “Idle Remote – Steam용” 개인정보 처리방침
+
+- 아무것도 수집하지 않습니다. 자체 서버, 계정, 광고, 추적이 없습니다.
+- 앱은 사용자의 PC와 직접 통신합니다. 페어링 정보와 설정은 iPhone의 키체인에 저장되며 앱에서 PC를 제거하면 삭제됩니다.
+- 카메라: PC의 QR 코드를 스캔할 때만 사용하며 이미지를 저장하지 않습니다. 로컬 네트워크: PC에 연결할 때만 사용합니다.
+- 게임 이미지는 Steam 이미지 서버에서 가져오며, 서버는 IP 주소와 요청한 이미지를 볼 수 있습니다. 디자인 설정에서 끌 수 있습니다.
+- 위젯과 실시간 현황은 마지막 상태와 작은 게임 그림을 이 iPhone에만 저장하며, 앱을 삭제하면 사라집니다.
+- 푸시 메시지는 선택 사항이며 별도 앱 ntfy를 통해 그 규칙에 따라 전송됩니다.
+- 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다.
+- 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
+
+문의: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## سياسة خصوصية تطبيق iPhone ‏«Idle Remote – لـ Steam»
+
+- لا نجمع أي شيء. لا يوجد خادم لنا ولا حساب ولا إعلانات ولا تتبّع.
+- يتواصل التطبيق مباشرة مع حاسوبك. تبقى بيانات الاقتران والإعدادات في سلسلة مفاتيح iPhone وتُحذف عند إزالة الحاسوب من التطبيق.
+- الكاميرا: لمسح رمز QR الخاص بحاسوبك فقط، دون حفظ صور. الشبكة المحلية: للوصول إلى حاسوبك فقط.
+- تأتي صور الألعاب من خادم صور Steam الذي يرى عنوان IP الخاص بك والصورة المطلوبة. يمكنك إيقافها من إعدادات التصميم.
+- تحفظ الأدوات والنشاط المباشر آخر حالة وصور ألعاب صغيرة على هذا الـ iPhone فقط، حتى تحذف التطبيق.
+- الإشعارات الفورية اختيارية وتمر عبر تطبيق ntfy المنفصل وفق قواعده.
+- تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن جهازك.
+- يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
+
+أسئلة: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## iPhone ऐप “Idle Remote – Steam के लिए” की गोपनीयता नीति
+
+- हम कुछ भी इकट्ठा नहीं करते। हमारा कोई सर्वर, खाता, विज्ञापन या ट्रैकिंग नहीं है।
+- ऐप सीधे आपके अपने PC से बात करता है। पेयरिंग डेटा और सेटिंग्स आपके iPhone के कीचेन में रहती हैं और ऐप में PC हटाने पर मिट जाती हैं।
+- कैमरा: केवल आपके PC का QR कोड स्कैन करने के लिए, तस्वीरें सहेजी नहीं जातीं। स्थानीय नेटवर्क: केवल आपके PC तक पहुँचने के लिए।
+- गेम की तस्वीरें Steam के इमेज सर्वर से आती हैं, जो आपका IP पता और माँगी गई तस्वीर देखता है। इन्हें डिज़ाइन सेटिंग्स में बंद किया जा सकता है।
+- विजेट और लाइव ऐक्टिविटी आख़िरी स्थिति और छोटे गेम चित्र केवल इसी iPhone पर रखते हैं, जब तक आप ऐप नहीं हटाते।
+- पुश संदेश वैकल्पिक हैं और अलग ऐप ntfy से, उसके नियमों के अनुसार जाते हैं।
+- बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता।
+- डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
+
+प्रश्न: <https://github.com/rheinwolf/steam-idle-automation/issues>

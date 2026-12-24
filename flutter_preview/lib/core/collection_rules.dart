@@ -9,6 +9,8 @@ import 'dart:async';
 
 import 'catalog.dart';
 import 'collections_tidy.dart';
+import 'game_facts.dart';
+import 'protondb.dart';
 
 enum CollType { number, choice, text, flag }
 
@@ -17,13 +19,16 @@ const Map<String, CollType> kCollFields = {
   'platform': CollType.choice, 'deck': CollType.choice,
   'reviews': CollType.number, 'votes': CollType.number,
   'ach_pct': CollType.number, 'ach_total': CollType.number, 'ach_left': CollType.number,
-  'hours': CollType.number, 'year': CollType.number, 'price': CollType.number,
+  'hours': CollType.number, 'last_days': CollType.number, 'beat': CollType.number, 'beat_pct': CollType.number,
+  'year': CollType.number, 'price': CollType.number,
+  'proton': CollType.choice, 'proton_total': CollType.number,
   'installed': CollType.flag, 'free_license': CollType.flag, 'f2p': CollType.flag, 'cards': CollType.flag,
   'vr': CollType.flag,
   'name': CollType.text, 'dev': CollType.text, 'pub': CollType.text, 'mine': CollType.text,
 };
 const Map<CollType, List<String>> kCollOps = {
-  CollType.number: ['>=', '<=', '='],
+  // '<|' = less than, or the game has no such number at all (no achievements, never played, no reviews …)
+  CollType.number: ['>=', '<=', '=', '<|'],
   CollType.choice: ['is', 'not'],
   CollType.text: ['has', 'hasnot'],
   CollType.flag: ['yes', 'no'],
@@ -33,6 +38,12 @@ const Set<String> kCollStoreFields = {
   'dev', 'pub',
 };
 const Set<String> kCollAchFields = {'ach_pct', 'ach_total', 'ach_left'};
+// facts that somebody else than Steam knows, one question per game
+const Map<String, String> kCollExtraFields = {
+  'beat': kFactBeat, 'beat_pct': kFactBeat, 'proton': kFactProton, 'proton_total': kFactProton, //
+};
+const Map<String, String> _extraSplits = {'beat': kFactBeat, 'proton': kFactProton};
+const Map<String, String> _extraBy = {'beat_short': kFactBeat, 'beat_long': kFactBeat};
 const Set<String> kCollIdFields = {'genre', 'tag', 'cat'};
 const List<String> kCollKinds = ['game', 'demo', 'dlc', 'software', 'music', 'mod', 'video', 'tool', 'no_store'];
 const List<String> kCollPlatforms = ['windows', 'mac', 'linux'];
@@ -43,11 +54,12 @@ const Map<int, String> kCollGenres = {
   122: 'RPG', 599: 'Simulation', 701: 'Sports', 9: 'Strategy', 113: 'Free to Play', 493: 'Early Access',
 };
 const List<String> kCollSplits = [
-  '', 'genre', 'tag', 'reviews', 'ach', 'hours', 'kind', 'year', 'decade', 'deck', 'dev', //
+  '', 'genre', 'tag', 'reviews', 'ach', 'hours', 'kind', 'year', 'decade', 'deck', 'dev', 'beat', 'proton', //
 ];
 const Set<String> _storeSplits = {'genre', 'tag', 'reviews', 'kind', 'year', 'decade', 'deck', 'dev'};
 const List<String> kCollBy = [
-  'name', 'reviews', 'votes', 'hours_most', 'hours_least', 'ach_pct', 'newest', 'oldest', //
+  'name', 'reviews', 'votes', 'hours_most', 'hours_least', 'ach_pct', 'newest', 'oldest', 'beat_short',
+  'beat_long', 'played_new', 'played_old', //
 ];
 const Set<String> _storeBy = {'reviews', 'votes', 'newest', 'oldest'};
 const int kCollMaxRules = 200;
@@ -61,6 +73,12 @@ const Map<String, CollRule> kCollTemplates = {
   'demos': {'conds': [{'f': 'kind', 'op': 'is', 'v': ['demo']}]},
   'ach100': {'conds': [{'f': 'ach_pct', 'op': '>=', 'v': 100}]},
   'ach80': {'conds': [{'f': 'ach_pct', 'op': '>=', 'v': 80}, {'f': 'ach_left', 'op': '>=', 'v': 1}]},
+  'mastered': {'conds': [{'f': 'ach_pct', 'op': '>=', 'v': 85}]},
+  'beaten': {'conds': [{'f': 'beat_pct', 'op': '>=', 'v': 100}]},
+  'abandoned': {'conds': [
+    {'f': 'last_days', 'op': '>=', 'v': 365}, {'f': 'hours', 'op': '>=', 'v': 0.1},
+    {'f': 'ach_pct', 'op': '<|', 'v': 85}, {'f': 'kind', 'op': 'is', 'v': ['game']},
+  ]},
   'genres': {'split': 'genre', 'min': 2, 'conds': [{'f': 'kind', 'op': 'is', 'v': ['game']}]},
   'levels': {'split': 'reviews', 'conds': [{'f': 'kind', 'op': 'is', 'v': ['game']}]},
   'gems': {'conds': [
@@ -70,6 +88,11 @@ const Map<String, CollRule> kCollTemplates = {
   'bad': {'conds': [{'f': 'reviews', 'op': '<=', 'v': 40}]},
   'coop': {'conds': [{'f': 'cat', 'op': 'is', 'v': [9, 38, 39, 48]}]},
   'deck': {'conds': [{'f': 'deck', 'op': 'is', 'v': ['verified']}]},
+  'deck_short': {'conds': [
+    {'f': 'deck', 'op': 'is', 'v': ['verified']}, {'f': 'beat', 'op': '<=', 'v': 10},
+    {'f': 'kind', 'op': 'is', 'v': ['game']},
+  ]},
+  'proton': {'split': 'proton', 'conds': [{'f': 'kind', 'op': 'is', 'v': ['game']}]},
   'extras': {'split': 'kind', 'conds': [
     {'f': 'kind', 'op': 'is', 'v': ['software', 'music', 'video', 'tool', 'mod', 'dlc']},
   ]},
@@ -118,7 +141,7 @@ CollRule? normalizeCollCond(Object? raw) {
       if (kCollIdFields.contains(name)) {
         value = _appids(items);
       } else {
-        final allowed = {'kind': kCollKinds, 'platform': kCollPlatforms, 'deck': kCollDecks}[name]!;
+        final allowed = {'kind': kCollKinds, 'platform': kCollPlatforms, 'deck': kCollDecks, 'proton': kProtonTiers}[name]!;
         value = [for (final v in allowed) if (items.contains(v)) v];
       }
       if ((value as List).isEmpty) return null;
@@ -180,14 +203,22 @@ bool _complete(CatalogApp? app) =>
 // -- facts ---------------------------------------------------------------------------------------
 class CollFacts {
   CollFacts({this.store = const {}, this.installed = const {}, this.mine = const {}, String Function(String)? label,
-      String Function(int)? tagName})
+      String Function(int)? tagName, this.beat = const {}, this.proton = const {}, this.played = const {}, double? now})
       : label = label ?? ((k) => k),
-        tagName = tagName ?? ((t) => '#$t');
+        tagName = tagName ?? ((t) => '#$t'),
+        now = now ?? ProtonDb.now();
   final Map<int, CatalogApp> store;
   final Set<int> installed;
   final Map<String, Set<int>> mine; // the user's own collections: name -> AppIDs
   final String Function(String key) label;
   final String Function(int id) tagName;
+  Map<int, double?> beat; // playthrough hours; null = nobody knows them
+  Map<int, ProtonRating> proton;
+  Map<int, int> played; // last started (Unix time)
+  double now;
+
+  /// Never asked for (that is not the same as "has none").
+  bool lacks(String kind, int appid) => !(kind == kFactBeat ? beat : proton).containsKey(appid);
 
   CatalogApp? known(int appid) => _complete(store[appid]) ? store[appid] : null;
 }
@@ -267,10 +298,22 @@ int? _year(CatalogApp? app) => app == null || app.released <= 0
     ? null
     : DateTime.fromMillisecondsSinceEpoch(app.released * 1000, isUtc: true).year;
 
-num? _numberOf(String name, TidyGame g, CatalogApp? app) {
+num? _numberOf(String name, TidyGame g, CatalogApp? app, CollFacts facts) {
   switch (name) {
     case 'hours':
       return g.playtimeMinutes / 60;
+    case 'beat':
+      return facts.beat[g.appid];
+    case 'beat_pct':
+      final hours = facts.beat[g.appid] ?? 0;
+      return hours > 0 ? 100 * g.playtimeMinutes / 60 / hours : null;
+    case 'last_days':
+      final when = facts.played[g.appid];
+      if (when == null) return null;
+      final days = (facts.now - when) ~/ 86400;
+      return days < 0 ? 0 : days;
+    case 'proton_total':
+      return facts.proton[g.appid]?.reports;
     case 'ach_pct':
       return collAchPercent(g);
     case 'ach_total':
@@ -292,6 +335,14 @@ num? _numberOf(String name, TidyGame g, CatalogApp? app) {
   }
   if (app.free) return 0; // price
   return app.price >= 0 ? app.price / 100 : null;
+}
+
+/// No number: is that certain, or is it only not known yet? (Store facts are known at this point.)
+bool _hasNone(String name, TidyGame g, CollFacts facts) {
+  final kind = kCollExtraFields[name];
+  if (kind != null) return !facts.lacks(kind, g.appid);
+  if (kCollAchFields.contains(name)) return g.achTotal == 0 || !g.hasStats;
+  return kCollStoreFields.contains(name) || (name == 'last_days' && g.playtimeMinutes <= 0);
 }
 
 Set<Object> _choicesOf(String name, CatalogApp app) {
@@ -320,10 +371,15 @@ bool collMatches(CollRule cond, TidyGame g, CollFacts facts) {
   if (kCollStoreFields.contains(name) && app == null) return false;
   switch (kCollFields[name]!) {
     case CollType.number:
-      final n = _numberOf(name, g, app);
-      if (n == null) return false;
-      return op == '>=' ? n >= (value as num) : op == '<=' ? n <= (value as num) : n == value;
+      final n = _numberOf(name, g, app, facts);
+      if (n == null) return op == '<|' && _hasNone(name, g, facts);
+      value as num;
+      return switch (op) { '>=' => n >= value, '<|' => n < value, '<=' => n <= value, _ => n == value };
     case CollType.choice:
+      if (name == 'proton') {
+        final rating = facts.proton[g.appid];
+        return rating != null && (value as List).contains(rating.tier) == (op == 'is');
+      }
       final have = _choicesOf(name, app!);
       return (value as List).any(have.contains) == (op == 'is');
     case CollType.flag:
@@ -359,6 +415,47 @@ bool collRuleMatches(CollRule rule, TidyGame g, CollFacts facts) {
       : conds.every((c) => collMatches(c, g, facts));
 }
 
+/// Playthrough times and ProtonDB ratings that decide something but are not here: kind -> AppIDs.
+///
+/// ProtonDB answers one game at a time. So a game that already fails another condition is not asked
+/// for. Needs the store facts first. [lacks] replaces [CollFacts.lacks].
+Map<String, List<int>> collOpenFacts(Iterable<CollRule> rules, Iterable<TidyGame> games, CollFacts facts,
+    [bool Function(String kind, int appid)? lacks]) {
+  final open = lacks ?? facts.lacks;
+  final pool = {for (final g in games) g.appid: g}.values;
+  final found = {for (final k in kFactKinds) k: <int>{}};
+  for (final rule in rules) {
+    if (rule['on'] != true) continue;
+    final conds = _conds(rule);
+    final later = {_extraSplits[rule['split']], if ((rule['limit'] as int) > 0) _extraBy[rule['by']]}.nonNulls;
+    if (later.isEmpty && !conds.any((c) => kCollExtraFields.containsKey(c['f']))) continue;
+    for (final g in pool) {
+      if ((rule['skip'] as List).contains(g.appid)) continue;
+      final wants = <String>{};
+      if (!(rule['add'] as List).contains(g.appid) && conds.isNotEmpty) {
+        final sure = <bool>[];
+        for (final c in conds) {
+          final kind = kCollExtraFields[c['f']];
+          kind != null && open(kind, g.appid) ? wants.add(kind) : sure.add(collMatches(c, g, facts));
+        }
+        if (rule['match'] == 'any') {
+          if (sure.contains(true)) {
+            wants.clear();
+          } else if (wants.isEmpty) {
+            continue;
+          }
+        } else if (sure.contains(false)) {
+          continue;
+        }
+      }
+      for (final kind in [...wants, ...later.where((k) => open(k, g.appid))]) {
+        found[kind]!.add(g.appid);
+      }
+    }
+  }
+  return {for (final e in found.entries) e.key: e.value.toList()..sort()};
+}
+
 /// The names of the part collections a game goes into (a game can have several genres).
 List<String> collSplitKeys(String split, TidyGame g, CollFacts facts) {
   if (split == 'hours') {
@@ -369,6 +466,14 @@ List<String> collSplitKeys(String split, TidyGame g, CollFacts facts) {
     final pct = collAchPercent(g);
     if (pct == null) return const [];
     return [facts.label('ach_${pct >= 100 ? '100' : pct >= 50 ? '50' : pct > 0 ? '1' : '0'}')];
+  }
+  if (split == 'proton') {
+    final rating = facts.proton[g.appid];
+    return [if (rating != null) facts.label('proton_${rating.tier}')];
+  }
+  if (split == 'beat') {
+    final h = facts.beat[g.appid] ?? 0;
+    return [if (h > 0) facts.label('beat_${h < 5 ? '5' : h < 15 ? '15' : h <= 40 ? '40' : 'more'}')];
   }
   final app = facts.known(g.appid);
   if (app == null) return const [];
@@ -404,6 +509,14 @@ num? _orderValue(String by, TidyGame g, CollFacts facts) {
     case 'ach_pct':
       final pct = collAchPercent(g);
       return pct == null ? null : -pct;
+    case 'beat_short':
+    case 'beat_long':
+      final h = facts.beat[g.appid] ?? 0;
+      return h <= 0 ? null : by == 'beat_short' ? h : -h;
+    case 'played_new':
+    case 'played_old':
+      final when = facts.played[g.appid];
+      return when == null ? null : by == 'played_old' ? when : -when;
   }
   final app = facts.known(g.appid);
   if (app == null) return null;

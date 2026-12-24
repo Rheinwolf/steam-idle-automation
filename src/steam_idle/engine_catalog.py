@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (ach_extras, cache_manager as cm, cache_store, catalog, config as cfg, ludusavi, price_target,
+from . import (ach_extras, ach_reach, bundles, cache_manager as cm, cache_store, catalog, catalog_part, config as cfg, ludusavi, price_target,
                profile_features as pf, store_search as ss)
 from .debug_log import dlog_debug, dlog_error, dlog_info, dlog_warn
 from .freepackages import AchievementPotential, achievement_potential
@@ -25,8 +25,10 @@ from .i18n import TEXTS, decimal_comma
 from .library import KIND_FAMILY, own_appids
 
 PROFILE_FILE = "profile_features_cache.json"
+MEMORY_KEYS = {"catalog_memory", "catalog_memory_auto_gb", "catalog_memory_entries"}
 CATALOG_KEYS = {"catalog_cache", "api_key", "steam_id"}
 PROFILE_KEYS = {"ach_count_steam", "profile_scan_scope", "profile_page_delay"}
+LIVE_LATER_MAX = 2_000       # changed apps kept while the catalog is being updated
 POTENTIAL_SECONDS = 60.0     # the sum over the whole catalog is work: once a minute is enough
 
 
@@ -60,6 +62,7 @@ class CatalogMixin:
         self._cat_waiting: list[Callable[[], None]] = []
         self._cat_loading = self._cat_running = self._cat_stop = False
         self._cat_gen = 0
+        self._cat_later: dict[int, dict] = {}
         self._cat_prog: Optional[catalog.CatalogProgress] = None
         self.profile_cache: Optional[pf.ProfileFeaturesCache] = None
         self.profile_statuses: dict[int, str] = {}
@@ -68,6 +71,7 @@ class CatalogMixin:
         self._prices_running = self._prices_stop = False
         self._ludusavi: Optional[ludusavi.Manifest] = None
         self._ludusavi_busy = False
+        self._reach = ach_reach.Desk()
         self._rules = dict(self.settings.cache_refresh)
         self._cache_next = 0.0
         self._potential: Optional[tuple[float, AchievementPotential]] = None
@@ -110,6 +114,8 @@ class CatalogMixin:
                 self._with_catalog(lambda: (self._maybe_start_catalog(), self._scan_again()))
             else:
                 self._cat_stop = True
+        if changed & MEMORY_KEYS:
+            self._catalog_memory()
         if "catalog_prices" in changed:
             self._prices_stop = not s.catalog_prices
             self._maybe_start_prices()
@@ -127,6 +133,8 @@ class CatalogMixin:
             return
         first, self._cache_next = not self._cache_next, now + cm.TICK_SECONDS
         if first:
+            return
+        if self._holds("scans"):
             return
         rules = self.settings.cache_refresh
         if rules:
@@ -181,11 +189,23 @@ class CatalogMixin:
                 for fn in waiting:
                     fn()
                 self._status_changed()
+                self._catalog_memory()      # the choice changed while it was read
 
             self.post(done)
 
         self._spawn("catalog-load", work)
         self._status_changed()
+
+    def _catalog_memory(self) -> None:
+        """v4.4.5: read the catalog again if it lies in memory another way than chosen (not during its update)."""
+        catalog_part.configure(self.settings)
+        cat = self.catalog
+        if cat is None or self._cat_running or self._cat_loading or cat.fits_memory():
+            return
+        cat.save()
+        cat.detach()      # a thread that still holds it can read on, but not write
+        self.catalog = None
+        self._with_catalog(self._status_changed)
 
     def open_catalog(self) -> None:
         """The store search is on screen: the catalog is needed now."""
@@ -195,7 +215,7 @@ class CatalogMixin:
 
     def _maybe_start_catalog(self) -> None:
         """On: bring the catalog up to date once a day, or finish an interrupted run."""
-        if not self.settings.catalog_cache or self._cat_running:
+        if not self.settings.catalog_cache or self._cat_running or self._holds("scans"):
             return
         if self.catalog is None:
             self._with_catalog(self._maybe_start_catalog)
@@ -208,6 +228,7 @@ class CatalogMixin:
         """By hand. Returns "" or what is missing. ``rebuild`` starts from zero, profile check included."""
         if not self._web_login():
             return self.t("catalog_need_key")
+        self.by_hand("scans")
         if rebuild:
             self._forget("steam_catalog")
             self._forget("profile_features_cache")
@@ -277,8 +298,28 @@ class CatalogMixin:
                        new=self._num(prog.new_or_changed)))
         self._potential = None
         self.free.catalog_changed()
+        later, self._cat_later = self._cat_later, {}
+        if later:
+            self.take_live_apps(later)
         if self.settings.catalog_cache:
             self._scan_again()
+        self._status_changed()
+        self._catalog_memory()      # the choice changed during the update
+
+    def take_live_apps(self, items: dict[int, dict]) -> None:
+        """Apps Steam has just changed, fresh from the Store (:mod:`free_live`)."""
+        cat = self.catalog
+        if cat is None or not self.settings.catalog_cache:
+            return
+        if self._cat_running:        # the update reads the same entries on its own thread
+            self._cat_later.update(items)
+            while len(self._cat_later) > LIVE_LATER_MAX:
+                self._cat_later.pop(next(iter(self._cat_later)))
+            return
+        taken, free = cat.take_live(items, time.time())
+        self._spawn("catalog-live", lambda: cat.save_apps(taken))
+        if free:
+            self.free.catalog_touched()
         self._status_changed()
 
     # -- the Steam-profile check --------------------------------------------------------------------
@@ -298,6 +339,7 @@ class CatalogMixin:
 
     def restart_profile_scan(self) -> None:
         """Forget every answer and check all games again."""
+        self.by_hand("scans")
         self._forget("profile_features_cache")
         removed = pf.delete_cache(cfg.CACHE_DIR / PROFILE_FILE)
         dlog_info("profile", f"profile cache deleted by user ({removed} file(s))")
@@ -308,7 +350,7 @@ class CatalogMixin:
     def start_profile_scan(self) -> None:
         """Find out which games the Steam profile counts: own library first, then the catalog."""
         s = self.settings
-        if not s.ach_count_steam or not self.games or self._prof_running:
+        if not s.ach_count_steam or not self.games or self._prof_running or self._holds("scans"):
             return
         cache, totals = self._open_profile(), dict(self._own_totals())
         if not totals:
@@ -364,7 +406,7 @@ class CatalogMixin:
     def _maybe_start_prices(self) -> None:
         """Prices for every paid app of the catalog: slowly, and once a day at most."""
         s, cat = self.settings, self.catalog
-        if not s.catalog_prices or self._prices_running or self._cat_running or cat is None or not cat.complete:
+        if self._holds("scans") or not s.catalog_prices or self._prices_running or self._cat_running or cat is None or not cat.complete:
             return
         last = self._refreshed_at("catalog_prices")
         if last and time.time() - last < price_target.CACHE_MAX_AGE:
@@ -379,7 +421,7 @@ class CatalogMixin:
                 have = price_target.load_cache(folder / price_target.CACHE_FILE_NAME)
                 fresh = {a for a, p in have.items() if time.time() - p.fetched < price_target.CACHE_MAX_AGE
                          and (p.lowest is not None or not key.strip())}
-                todo = [a for a in cm.catalog_price_apps(dict(cat.apps), have) if a not in fresh]
+                todo = [a for a in cm.catalog_price_apps(dict(cat.core), have) if a not in fresh]
                 dlog_info("cache", f"catalog prices: {len(todo)} apps ({source})")
                 for start in range(0, len(todo), cm.CATALOG_PRICE_CHUNK):
                     if self._prices_stop:
@@ -427,11 +469,14 @@ class CatalogMixin:
     def cache_busy(self) -> dict[str, bool]:
         return {"steam_catalog": self._cat_running, "profile_features_cache": self._prof_running,
                 "free_cache": bool(self.free.scanning or self.free.claiming), "prices_cache": self._prices_running,
-                "ludusavi_manifest": self._ludusavi_busy, "ach_extras_cache": self.extras.running}
+                "ludusavi_manifest": self._ludusavi_busy, "ach_extras_cache": self.extras.running,
+                "steam_packages": self.packages.running}
 
     def refresh_cache(self, doc: str, manual: bool = True) -> str:
         """Refresh one cache the way that fits it; nothing is deleted. Returns "" or why not."""
         action, s = cm.ACTION.get(doc), self.settings
+        if manual:
+            self.by_hand("scans")
         self._mark_refreshed(doc)
         if action == cm.ACTION_CATALOG:
             if manual:
@@ -452,6 +497,14 @@ class CatalogMixin:
         elif action == cm.ACTION_LUDUSAVI:
             if manual or s.savegame_ludusavi:
                 self.update_ludusavi()
+        elif action == cm.ACTION_LIBRARY:
+            self._load_library(lambda _games: self._retarget(), silent=not manual)
+        elif action == cm.ACTION_WISHLIST:
+            self.check_wishlist(manual)
+        elif action == cm.ACTION_PICTURES:
+            self._spawn("pictures-refresh", self.store_pictures.look_again)
+        elif action == cm.ACTION_PACKAGES:
+            return self.refresh_packages(manual)
         elif doc == "prices_cache" and manual:
             self.reload_prices()
         else:     # filled on demand: every entry is old now, the next use asks Steam again
@@ -460,7 +513,7 @@ class CatalogMixin:
         return ""
 
     def refresh_all_caches(self) -> int:
-        started = sum(1 for doc in cm.CACHES if not self.refresh_cache(doc))
+        started = sum(1 for doc in cm.TABLE if not self.refresh_cache(doc))
         self.log(self.t("cache_refreshed_all", n=started))
         return started
 
@@ -499,6 +552,10 @@ class CatalogMixin:
             self._ludusavi = None
         elif doc == "ach_extras_cache":
             self.extras.forget()
+        elif doc == "store_bundles":
+            bundles.forget()
+        elif doc == "steam_packages":
+            self.packages.forget()
         elif doc == "steam_tags":
             self.tags = ss.TagNames(None)
             self.tags.path = cfg.CACHE_DIR / ss.TAGS_FILE
@@ -624,12 +681,14 @@ class CatalogMixin:
             elif counts.unchecked:
                 text += " " + t("overall_ach_steam_approx")
             parts.append(text)
-        now = time.monotonic()
-        if self._potential is None or now - self._potential[0] >= POTENTIAL_SECONDS:
-            self._potential = (now, self.achievement_potential(rows))
-        pot = self._potential[1]
-        if pot.free_achievements:
-            parts.append(t("overall_ach_potential", total=self._num(pot.total), free=self._num(pot.free_achievements)))
+        if not s.ach_table_on:       # the table says it as well
+            now = time.monotonic()
+            if self._potential is None or now - self._potential[0] >= POTENTIAL_SECONDS:
+                self._potential = (now, self.achievement_potential(rows))
+            pot = self._potential[1]
+            if pot.free_achievements:
+                parts.append(t("overall_ach_potential", total=self._num(pot.total),
+                               free=self._num(pot.free_achievements)))
         parts.append(t("overall_ach_all", all=self._num(len(rows))))
         return "  ·  ".join(parts)
 
@@ -640,14 +699,39 @@ class CatalogMixin:
         for r in rows:
             if getattr(r, "kind", "") != KIND_FAMILY:
                 owned[r.appid] = (r.unlocked or 0, r.total_achievements)
+        return achievement_potential(owned, self._free_apps())
+
+    def _free_apps(self) -> list[tuple[int, str, Optional[int]]]:
+        """Everything that is free right now, with its achievements (``None`` = not known yet)."""
         found: list[tuple[int, str, Optional[int]]] = self.free.known_apps()
         cat = self.catalog
         if cat is not None and cat.apps:
             for appid, _package, name in catalog.free_candidates(cat, set(catalog.FREE_KINDS.values())):
-                e = cat.apps[appid]
+                e = cat.core[appid]
                 found.append((appid, name, e.achievements if e.achievements is not None
                               else (0 if e.store_ach is False else None)))
-        return achievement_potential(owned, found)
+        return found
+
+    def achievement_table(self, view: Any) -> Optional[ach_reach.Table]:
+        """v4.6.4: library, with every free package, all of Steam. The last two come from a thread of their own."""
+        s, cat = self.settings, self.catalog
+        if not s.ach_table_on:
+            return None
+        if self.profile_cache is None:
+            self._open_profile()
+        o, state, statuses = ach_reach.options_from(s), ach_reach.catalog_state(s, cat), self.profile_statuses
+        own = own_appids(self.games or ()) | {r.appid for r in view.rows if r.kind != KIND_FAMILY}
+        apps = cat if state == ach_reach.CATALOG_READY else None
+
+        def work() -> ach_reach.Beyond:
+            return ach_reach.beyond(own, ((a, n) for a, _name, n in self._free_apps()), apps.core if apps else {},
+                                    statuses, gone=o["ach_table_gone"], only_games=o["ach_table_only_games"],
+                                    complete=apps is None or apps.complete)
+
+        rest = self._reach.get((frozenset(own), id(cat), state, bool(statuses), o["ach_table_gone"], o["ach_table_only_games"]), work)
+        mine = ach_reach.own(((r.appid, r.unlocked or 0, r.total_achievements) for r in view.rows
+                              if r.kind != KIND_FAMILY), statuses)
+        return ach_reach.table(self.t, s, mine, rest, state, self._num, decimal_comma(self.t.language))
 
     def _percent(self, part: float, whole: float) -> str:
         text = f"{part * 100 / whole:.1f}" if whole else "0.0"

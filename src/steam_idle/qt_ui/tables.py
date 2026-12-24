@@ -8,8 +8,8 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import (QAbstractTableModel, QEvent, QItemSelection, QItemSelectionModel, QModelIndex, QObject, QPoint, QPointF,
                             QRect, QRectF, Qt, QTimer, Signal)
-from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QStaticText
-from PySide6.QtWidgets import QHBoxLayout, QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QKeySequence, QPainter, QShortcut, QStaticText
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QStyleOptionViewItem, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, LineEdit, SimpleCardWidget, TableItemDelegate, TableView,
@@ -22,7 +22,9 @@ from . import scrolling
 from .common import LIST_ZOOM, apply_scrolling, list_text_percent, list_zoom, plain, size_rows
 from .fast_table import FastTable
 from .list_pictures import VisibleRows
-from .models import CELL_ROLE, NO_SORT, PLACE_COLOR, ROW_ROLE
+from .models import CELL_ROLE, LIVE, NO_SORT, PLACE_COLOR, ROW_ROLE
+
+LIVE_COLORS = ("#8fd694", "#1e7d32")        # games that run right now: dark, light
 
 
 class ListDelegate(TableItemDelegate):
@@ -64,6 +66,8 @@ class ListDelegate(TableItemDelegate):
             self._texts[key] = found
         return found
 
+    cell_role = CELL_ROLE
+
     def _row_alpha(self, row: int, dark: bool) -> int:
         pressed, hover = self.pressedRow == row, self.hoverRow == row
         if row in self.selectedRows:
@@ -94,13 +98,20 @@ class ListDelegate(TableItemDelegate):
         if cell is None:
             return
         text, right, color, progress = cell
+        live = color == LIVE
         row, column = index.row(), index.column()
         dark = isDarkTheme()
+        if live:
+            color = LIVE_COLORS[0 if dark else 1]
         rect = QRect(option.rect)               # the background below makes option.rect smaller
         painter.save()
         painter.setClipRect(rect)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
+        if live:
+            tint = QColor(color)
+            tint.setAlpha(34 if dark else 26)
+            painter.fillRect(rect.adjusted(0, 1, 0, -1), tint)
         alpha = self._row_alpha(row, dark)
         if alpha:
             c = 255 if dark else 0
@@ -119,7 +130,7 @@ class ListDelegate(TableItemDelegate):
             painter.setBrush(QColor(255, 255, 255, 30) if dark else QColor(0, 0, 0, 25))
             painter.drawRoundedRect(bar, 3, 3)
             if progress > 0:
-                painter.setBrush(QColor("#5fb85f") if progress >= 1.0 else themeColor())
+                painter.setBrush(QColor(color) if live else QColor("#5fb85f") if progress >= 1.0 else themeColor())
                 painter.drawRoundedRect(QRectF(bar.left(), bar.top(), max(bar_h, bar.width() * progress), bar_h), 3, 3)
             left, width = int(bar.right()) + 10, rect.right() - int(bar.right()) - 14
         if text and width > 0:
@@ -361,6 +372,7 @@ class Column:
     right: bool = False
     color: Optional[Callable[[Any], str]] = None
     number: bool = False                                # shows the place in the list
+    search: bool = True                                 # has a search box above it
 
 
 class ListModel(QAbstractTableModel):
@@ -448,6 +460,7 @@ class ListTable(QWidget):
     """A ready list: search row, table, double click and right-click."""
     activated = Signal(object)          # the row
     menu = Signal(object, QPoint)       # the row, where on the screen
+    marked = Signal(list, bool)         # rows to tick or untick; True = all of them on (Shift)
     shown = Signal()                    # another set of rows is visible
 
     def __init__(self, columns: Iterable[Column], key: Callable[[Any], Any], tr: Callable[..., str], parent=None, *,
@@ -487,7 +500,9 @@ class ListTable(QWidget):
             header.setSectionsClickable(True)
             header.setSortIndicatorShown(True)
             header.sectionClicked.connect(on_header)
-        self.table.doubleClicked.connect(lambda ix: self.activated.emit(ix.data(ROW_ROLE)))
+        self.mark_column, self._mark_from = -1, -1
+        self.table.doubleClicked.connect(lambda ix: self._mark(ix) if ix.column() == self.mark_column
+                                         else self.activated.emit(ix.data(ROW_ROLE)))
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._menu)
         lay = QVBoxLayout(self)
@@ -495,8 +510,8 @@ class ListTable(QWidget):
         lay.setSpacing(4)
         self.search: Optional[ColumnSearch] = None
         if search:
-            self.search = ColumnSearch(self, self.table, (i for i, c in enumerate(self.model.columns) if not c.number),
-                                       tr)
+            self.search = ColumnSearch(self, self.table, (i for i, c in enumerate(self.model.columns)
+                                                          if c.search and not c.number), tr)
             self.search.changed.connect(self._searched)
             lay.addWidget(self.search)
         lay.addWidget(self.table, 1)
@@ -511,6 +526,29 @@ class ListTable(QWidget):
         self.visible_rows = VisibleRows(self.table, pictures, lambda i: appid_of(rows()[i]) if i < len(rows()) else None,
                                         self.scrolling)
         delegate.no_picture = self.visible_rows.painted_without
+
+    def show_marks(self, column: int) -> None:
+        """This column holds check marks (v4.5.4): a click, or the space bar on the chosen row, ticks it."""
+        self.mark_column = column
+        self.table.clicked.connect(lambda ix: self._mark(ix) if ix.column() == column else None)
+        key = QShortcut(QKeySequence(Qt.Key.Key_Space), self.table, context=Qt.ShortcutContext.WidgetShortcut)
+        key.activated.connect(lambda: self._mark(self.table.currentIndex()))
+
+    def _mark(self, ix: QModelIndex) -> None:
+        """With Shift every row since the last tick."""
+        rows, row = self.model.rows(), ix.row()
+        if not 0 <= row < len(rows):
+            return
+        shift = bool(QApplication.keyboardModifiers() & Qt.KeyboardModifier.ShiftModifier)
+        extend = shift and 0 <= self._mark_from < len(rows)
+        low, high = sorted((self._mark_from, row)) if extend else (row, row)
+        self._mark_from = row
+        self.marked.emit(rows[low:high + 1], extend)
+
+    def repaint_rows(self) -> None:
+        """The rows are the same but look different, e.g. another one is marked."""
+        self.table.forget_rows()
+        self.table.viewport().update()
 
     def apply_look(self, s: Settings) -> None:
         apply_list_look(s, self.table)

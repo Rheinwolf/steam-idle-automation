@@ -4,6 +4,8 @@ import Security
 /// Why a call failed, so the screen can say it in the user's words.
 enum ApiError: Error, Equatable {
     case offline(String)
+    /// The way through the letter box failed too (v4.5.9): offline, silent, key, limit, gone, net or http.
+    case road(String)
     /// [serverTime]: Unix time the PC sent with the refusal; [otp] false = the PC takes no one-time codes.
     case auth(serverTime: Int?, otp: Bool)
     case locked
@@ -60,14 +62,16 @@ final class API: @unchecked Sendable {
     let token: String
     var fp: String
     let secret: String
+    let relay: RelayWay?
     var onPinChanged: ((String) -> Void)?
 
-    init(baseURL: String, token: String, fp: String = "", secret: String = "", onPinChanged: ((String) -> Void)? = nil) {
+    init(baseURL: String, token: String, fp: String = "", secret: String = "", relay: RelayWay? = nil, onPinChanged: ((String) -> Void)? = nil) {
+        self.relay = relay
         self.baseURL = baseURL; self.token = token; self.fp = fp; self.secret = secret; self.onPinChanged = onPinChanged
     }
 
     convenience init(pc: PC, onPinChanged: ((String) -> Void)? = nil) {
-        self.init(baseURL: pc.baseURL, token: pc.token, fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged)
+        self.init(baseURL: pc.baseURL, token: pc.token, fp: pc.fp, secret: pc.secret, relay: pc.relay, onPinChanged: onPinChanged)
     }
 
     convenience init(target: PairTarget) {
@@ -115,6 +119,19 @@ final class API: @unchecked Sendable {
         ((try await call("GET", "log?n=\(n)"))["lines"] as? [Any] ?? []).map { "\($0)" }
     }
 
+    /// State and channel of the push messages (PC v4.3.1+).
+    func push() async throws -> PushInfo { PushInfo(try await call("GET", "push")) }
+
+    /// Statistics, rank and schedules (PC v4.4.8+).
+    func details() async throws -> Details { Details(try await call("GET", "details")) }
+    func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
+    func achievements(_ appid: Int) async throws -> AchievementList {
+        let j = try await call("GET", "achievements?appid=\(appid)")
+        return AchievementList(items: J.ml(j["items"]).map(AchievementItem.init), error: J.s(j["error"]))
+    }
+    /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
+    func steamLogin() async throws -> LoginInfo { LoginInfo(try await call("GET", "steam_login")) }
+
     func events(since: Int) async throws -> EventPage {
         let j = try await call("GET", "events?since=\(max(0, since))")
         return EventPage(seq: J.i(j["seq"]), events: J.ml(j["events"]).map(RemoteEvent.init))
@@ -127,9 +144,106 @@ final class API: @unchecked Sendable {
         return J.s(try await call("POST", "action", body: body)["message"])
     }
 
+    /// The letter box of the PC, nil = none (v4.5.9).
+    func road() async throws -> RelayWay? { RelayWay(try await call("GET", "relay")) }
+
+    /// One round trip phone → PC → phone with a stopwatch (v4.6.8), over the way every call takes right now.
+    /// Finding out which way that is does not count; connecting, encrypting and the PC's answer do.
+    func timedPing() async throws -> (ms: Double, far: Bool) {
+        func stop(_ work: () async throws -> JSON) async throws -> Double {
+            let start = ContinuousClock.now
+            _ = try await work()
+            return (ContinuousClock.now - start) / .milliseconds(1)
+        }
+        let roads = Roads.shared, mode = roads.mode
+        let box = secret.isEmpty || mode == "home" ? nil : relay
+        let known = roads.way(secret)
+        var direct = box == nil || (mode != "only" && known?.far != true)
+        if direct, box != nil, known?.fresh != true { direct = await knock() }
+        if direct {
+            do {
+                return (try await stop { try await callPinned("GET", "ping", body: nil, auth: false) }, false)
+            } catch let e as ApiError {
+                guard box != nil else { throw e }
+                switch e { case .offline, .cert: roads.set(secret, far: nil); default: throw e }
+            }
+        }
+        guard let box else { throw ApiError.offline("") }
+        do {
+            let ms = try await stop { try await far(box, "GET", "ping", nil) }
+            if mode != "only", roads.way(secret) == nil { roads.set(secret, far: true) }
+            return (ms, true)
+        } catch ApiError.road(let code) {
+            if mode != "only" { roads.set(secret, far: nil) } // look again next time
+            throw ApiError.road(code)
+        }
+    }
+
     // MARK: - plumbing
 
+    /// Directly, or through the letter box when the PC does not answer (docs/REMOTE_API.md, "On the road").
     private func call(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true) async throws -> JSON {
+        let roads = Roads.shared, mode = roads.mode
+        guard let relay, !secret.isEmpty, mode != "home" else { return try await near(method, path, body: body, auth: auth) }
+        let known = roads.way(secret)
+        if mode == "only" || known?.far == true {
+            if mode != "only", known?.fresh == false { Task { await self.lookNear() } }
+            do {
+                return try await far(relay, method, path, body)
+            } catch ApiError.road(let code) {
+                roads.set(secret, far: nil) // look again next time
+                throw ApiError.road(code)
+            }
+        }
+        // Before a command it has to be sure who answers: a command is never sent twice.
+        if known?.fresh != true, await !knock() {
+            do {
+                let got = try await far(relay, method, path, body)
+                roads.set(secret, far: true)
+                return got
+            } catch ApiError.server(let code, let text) {
+                roads.set(secret, far: true) // the PC did answer
+                throw ApiError.server(code: code, text: text)
+            }
+        }
+        do {
+            return try await near(method, path, body: body, auth: auth)
+        } catch let e as ApiError {
+            switch e {
+            case .offline, .cert:
+                roads.set(secret, far: nil)
+                if method != "GET" { throw e }
+                return try await far(relay, method, path, body)
+            default: throw e
+            }
+        }
+    }
+
+    /// Does the PC answer directly? Quick, so the way through the letter box starts soon.
+    private func knock() async -> Bool {
+        guard (try? await callPinned("GET", "ping", body: nil, auth: false, timeout: 2.5)) != nil else { return false }
+        Roads.shared.set(secret, far: false)
+        return true
+    }
+
+    /// Back home? Runs beside the calls through the letter box.
+    private func lookNear() async {
+        guard Roads.shared.beginLook(secret) else { return }
+        if await !knock() { Roads.shared.set(secret, far: true) }
+        Roads.shared.endLook(secret)
+    }
+
+    private func far(_ relay: RelayWay, _ method: String, _ path: String, _ body: JSON?) async throws -> JSON {
+        let (code, json) = try await relay.call(pairSecret: secret, method, path, body: body)
+        let err = J.s(json["error"])
+        if code == 429 { throw ApiError.locked }
+        if code == 401 || code == 408 { throw ApiError.road("key") }
+        if code >= 400 { throw ApiError.server(code: code, text: err.isEmpty ? "HTTP \(code)" : err) }
+        if json["ok"] != nil && !J.b(json["ok"], true) { throw ApiError.server(code: code, text: err) }
+        return json
+    }
+
+    private func near(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true) async throws -> JSON {
         do {
             return try await callPinned(method, path, body: body, auth: auth)
         } catch ApiError.auth(let serverTime, let otp) {
@@ -145,9 +259,9 @@ final class API: @unchecked Sendable {
         }
     }
 
-    private func callPinned(_ method: String, _ path: String, body: JSON?, auth: Bool) async throws -> JSON {
+    private func callPinned(_ method: String, _ path: String, body: JSON?, auth: Bool, timeout: TimeInterval = 12) async throws -> JSON {
         do {
-            return try await once(method, path, body: body, auth: auth).0
+            return try await once(method, path, body: body, auth: auth, timeout: timeout).0
         } catch ApiError.cert(let seen) {
             guard !secret.isEmpty, baseURL.hasPrefix("https") else { throw ApiError.cert(seen: seen) }
             fp = try await renewPin(seen)
@@ -166,16 +280,18 @@ final class API: @unchecked Sendable {
         return got
     }
 
-    func once(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true, trustAny: Bool = false) async throws -> (JSON, String) {
+    func once(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true, trustAny: Bool = false,
+              timeout: TimeInterval = 12) async throws -> (JSON, String) {
+        if Demo.handles(baseURL) { return (try Demo.shared.answer(method, path, body), "") }
         guard let url = URL(string: "\(baseURL)/api/v1/\(path)") else { throw ApiError.offline("bad address") }
         let delegate = PinDelegate(expected: fp, trustAny: trustAny)
         let cfg = URLSessionConfiguration.ephemeral
-        cfg.timeoutIntervalForRequest = 12
+        cfg.timeoutIntervalForRequest = timeout
         cfg.timeoutIntervalForResource = 20
         cfg.waitsForConnectivity = false
         let session = URLSession(configuration: cfg, delegate: delegate, delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }
-        var req = URLRequest(url: url, timeoutInterval: 12)
+        var req = URLRequest(url: url, timeoutInterval: timeout)
         req.httpMethod = method
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         if auth { req.setValue(authHeader(), forHTTPHeaderField: "Authorization") }

@@ -65,16 +65,9 @@ TEXTS = {
         "storage_migrated": "Imported existing data into {path}: {files}",
         "storage_changed": "Data folder set to: {path}",
         "test_appid": "AppID for the Test button",
-        "tab_dashboard": "📊  Overview",
-        "tab_free": "🎁  Free Packages",
         "tab_settings": "⚙  Settings",
         "tab_log": "📜  Log",
-        "pill_idle": "●  Ready",
-        "pill_running": "▶  Running",
-        "pill_pool": "▶  {used}/32 slots ({parts})",
-        "pill_standby": "⏸  Standby ({parts})",
         "pill_pool_full": "⚠  32/32 FULL ({parts}) – real games won't track!",
-        "pill_free_only": "▶  🎁 Free Packages",
         "auto_refresh_minutes": "Auto-refresh while running (min, 0 = off)",
         "hint_auto_refresh": "0 = off · Start always refreshes once automatically",
         "watch_for_new_games": "When finished, stay in Pause / Standby and wait for new games (until manual Stop)",
@@ -83,8 +76,6 @@ TEXTS = {
         "standby_next_check": "Checking for new games in {clock}",
         "standby_checking_now": "Checking library for new games …",
         "standby_manual_hint": "Waiting for new games (Stop to end)",
-        "standby_entered_playtime": "⏸ Playtime: all open games finished – now in Standby waiting for new games (click Stop to end).",
-        "standby_entered_ach": "⏸ Achievements: all open games finished – now in Standby waiting for new games (click Stop to end).",
         "standby_started_playtime": "⏸ Playtime started in Standby: no open games right now – waiting automatically for new games (click Stop to end).",
         "standby_started_ach": "⏸ Achievements started in Standby: no open games right now – waiting automatically for new games (click Stop to end).",
         "auto_refresh_enqueued_playtime": "🔄 Auto-refresh: {count} new game(s) added to Playtime queue automatically!",
@@ -101,19 +92,15 @@ TEXTS = {
         "started_endless": "Started (endless): {todo} games, {parallel} at once – runs indefinitely until Stop.",
         "started_target_unlimited": "Started: {todo} games, {parallel} at once, each straight to {target} h (+6 min).",
         "busy_playtime": "Playtime idling is already running.",
-        "busy_ach": "Achievements mode is already running.",
         "busy_free": "Free Packages is already running.",
         "stopping_playtime": "Stopping playtime games …",
         "stopping_ach": "Stopping achievements …",
-        "stopping_free": "Stopping Free Packages …",
         "stopped_playtime": "Playtime stopped.",
         "stopped_ach": "Achievements stopped.",
         "finished_playtime": "All playtime games are finished. 🎉",
         "finished_ach": "All achievement games are finished. 🎉",
         "start": "▶ Start (Playtime)",
         "start_ach": "▶ Start (Achievements)",
-        "start_hint": "Start loads your whole Steam library automatically – you never have to type AppIDs.",
-        "start_hint_ach": "Start unlocks open achievements across your library (limit & delay in Settings).",
         "card_running": "Running now",
         "card_queue": "Waiting",
         "card_done": "Done (library)",
@@ -175,7 +162,6 @@ TEXTS = {
         "free_scan_rate_limit": "⏳ Steam Store rate limit (429) at {loaded} / {total} – auto-resuming in {clock} (cache saved)",
         "free_scan_retry": "⏳ Steam Store temporarily unavailable (#{attempt}) at {loaded} / {total} – retrying automatically in {clock} …",
         "overall": "Overall progress (whole library)",
-        "overall_ach": "Overall progress (achievements)",
         "view_playtime": "⏱ Playtime",
         "view_achievements": "🏆 Achievements",
         "view_free": "🎁 Free Packages",
@@ -244,7 +230,6 @@ TEXTS = {
         "catalog_status_list": "Loading the app list from Steam: {n} apps so far …",
         "catalog_status_counts": "Counting achievements: {done} of {total} apps (about {minutes} min left) …",
         "catalog_status_details": "Reading store details: {done} of {total} apps (about {minutes} min left) …",
-        "catalog_stats_btn": "Catalog statistics …",
         "ach_pot_btn": "Potential …",
         "ach_pot_title": "Achievement potential with every free package",
         "ach_pot_owned": "Your achievements (unlocked / total)",
@@ -261,7 +246,6 @@ TEXTS = {
         "ach_pot_col_ach": "Achievements",
         "ach_pot_hint": "Assumes every free package from the Free Packages list (and, with the whole Steam catalog on, every free app in the catalog) is redeemed and every achievement in it can be unlocked. Apps you already own are counted only once.",
         "overall_ach_potential": "Possible with all free packages: {total} (+{free})",
-        "catalog_stats_title": "Steam catalog statistics",
         "catalog_stats_col_what": "What",
         "catalog_stats_col_count": "Number",
         "catalog_stats_apps": "Apps in the catalog",
@@ -300,8 +284,6 @@ TEXTS = {
         "catalog_kind_unknown": "Store details not read yet",
         "free_catalog_added": "Catalog: {n} more free item(s) added that the store search did not show.",
         "free_catalog_instant": "⚡ {n} free items straight from the catalog – the Store search adds the rest …",
-        "catalog_status_ready": "Catalog: {apps} apps, {ach} with achievements · profile check {checked} of {ach} done ({limited} \"Steam is learning about this game\") · about {left} left",
-        "catalog_status_ready_noscan": "Catalog: {apps} apps, {ach} with achievements · the profile check is off (turn on \"Steam profile\" above).",
         "catalog_left_h": "{n} h",
         "catalog_left_min": "{n} min",
         "catalog_hint": "What this does: instead of looking up every new game when it arrives, the app learns the answers for ALL apps on Steam once – like taking stock of the whole supermarket instead of asking for the price of 30 new tins every day. Your own games always come first. The app list and the achievement counts (also used by Free Packages) take about half an hour; the profile check reads one store page every 2.5 seconds, so the very first full run takes about two days in the background – after that only new games are added. \"Update catalog\" asks only for new and changed apps (also automatically once a day), \"Rebuild catalog\" deletes the files and starts from zero. Everything is saved, sorted 0 to ∞, in your cache folder: {folder}. App updates never touch these files.",
@@ -336,8 +318,6 @@ TEXTS = {
         "cache_export_btn": "Export as JSON …",
         "cache_refresh_all_btn": "Refresh all",
         "cache_delete_all_btn": "Delete all",
-        "cache_delete_catalog_btn": "Delete catalog",
-        "cache_overview_reload_btn": "Reload list",
         "cache_rule_hint": "Refresh rules only start once a cache is complete, and never while it is still loading. \"Automatically\" keeps the timers of before (catalog once a day, profile answers 7–60 days, prices one day …). Every N minutes/hours/days: the catalog runs an update, the profile check asks answers older than that again, the Free Packages search runs again, and the caches that fill themselves (App details, prices, tags, license kinds) keep their entries but count as old, so their next use asks Steam again. Refreshing never deletes anything – only \"Delete\" empties a cache. So that Steam never blocks the app, the catalog, the profile check and the Free Packages search wait at least one hour, the others at least 15 minutes.",
         "catalog_prices": "Keep prices (current + lowest ever) for the whole catalog",
         "catalog_prices_hint": "Off by default. Once the catalog is complete, the app fetches the price of every paid app on Steam in the background (200 apps every 2 seconds, about once a day) – with an IsThereAnyDeal key also the lowest price ever (key: Playtime tab → price target). Then \"price per hour\" and the statistics know every game, not only yours. Costs a few MB in steam_cache.db.",
@@ -353,7 +333,6 @@ TEXTS = {
         "cache_refreshed_all": "{n} caches are being refreshed.",
         "cache_delete_confirm": "Delete the cache \"{name}\"?\n\nIt is loaded again from Steam the next time it is needed.",
         "cache_deleted": "Cache \"{name}\" deleted.",
-        "cache_delete_catalog_confirm": "Delete the Steam catalog?\n\nIt frees the most space. With \"Cache the whole Steam catalog\" switched on it is loaded again (about half an hour for list and counts) – switch that off to work without it.",
         "cache_delete_all_confirm": "Delete EVERY cache?\n\nNothing personal is lost (settings, claimed packages, skips and logs are not caches), but everything is asked from Steam again.",
         "cache_deleted_all": "{n} caches deleted, steam_cache.db shrunk.",
         "cache_exported": "Exported: {file}",
@@ -385,10 +364,6 @@ TEXTS = {
         "hint_target": "runs until just past it (+6 min)",
         "hint_hours_per_game": "0 = off (only target playtime applies)",
         "started_target": "Started: {todo} games, {parallel} at the same time, each until just past {target} h – closest to the target first.",
-        "empty_table": "Nothing running yet – click Start (or Test for a 2-minute trial).",
-        "next_up": "Up next",
-        "recently_done": "Finished in this run",
-        "list_empty": "–",
         "state_starting": "⏳ starting",
         "state_achievements": "🏆 achievements",
         "state_running": "▶ running",
@@ -397,8 +372,6 @@ TEXTS = {
         "state_error": "✖ error",
         "duration_short": "{hours} h {minutes} min",
         "group_account": "Steam account (optional – works without API key too)",
-        "group_run": "How to idle",
-        "group_extras": "Extras",
         "hint_api_key": "optional · steamcommunity.com/dev/apikey",
         "hint_steam_id": "optional · 17 digits, auto-detected from Steam",
         "api_mode_label": "Active mode",
@@ -434,7 +407,6 @@ TEXTS = {
         "hint_language": "applies after a restart",
         "save_button": "Save",
         "library": "Your library",
-        "filter_label": "Idle:",
         "include_games": "Games",
         "include_free": "Free",
         "include_apps": "Apps & tools",
@@ -467,7 +439,6 @@ TEXTS = {
         "retarget_sum_pass": "{hours} h per game",
         "retarget_sum_hours": "fixed target playtime {target} h (per pass: {limit})",
         "retarget_no_limit": "no limit",
-        "start_waits_for_prices": "Loading prices first – the run starts as soon as every game has its target.",
         "hint_target_mode": "Price mode: each game gets its own target from its price. Free games and games without a price are left out. Combined: games with a price run until the price per hour, free games, apps and tools until the fixed target playtime above.",
         "price_source": "Price",
         "price_source_regular": "Normal Steam price (no discount)",
@@ -498,7 +469,6 @@ TEXTS = {
         "playtime_mode_combo": "Combined: games with a price run until the price per hour (box below), free games, apps and tools until {target} h.",
         "playtime_mode_combo_no_free": "Combined, but the target playtime is 0: only games with a price are idled. Enter hours for free games, apps and tools.",
         "tab_stats": "📈  Statistics",
-        "stats_title": "Statistics of your library",
         "stats_refresh": "Refresh",
         "stats_load_prices": "Load prices",
         "stats_empty": "Load your library first (Overview tab) – then all numbers appear here.",
@@ -708,7 +678,6 @@ TEXTS = {
         "test": "Test (2 min)",
         "stop": "Stop",
         "reset": "Reset done lists",
-        "show_key": "show",
         "status": "Running: {running}   Done: {done}   Total: {total}",
         "idle": "Ready.",
         "loading": "Loading your library from Steam …",
@@ -726,7 +695,6 @@ TEXTS = {
         "finished": "All games are finished. 🎉",
         "nothing": "Nothing to do – every game is done, excluded or already at the target.",
         "confirm_quit": "Games are still running. Stop them and quit?",
-        "confirm_achievements": "Achievements will be unlocked for every game. This shows up on your Steam profile and is hard to undo. Continue?",
         "test_started": "Test started: AppID {appid} for 2 minutes.",
         "busy": "A run is already in progress.",
         "save": "Settings saved.",
@@ -793,14 +761,10 @@ TEXTS = {
         "refund_held": ("Refund protection: {count} game(s) wait (less than {hours} h played, in the library for less "
                         "than {days} days): {names}"),
         "remote_group": "📱 Phone remote (iPhone & Android)",
-        "remote_intro": "Control Playtime, Achievements and Free Packages from your phone. This PC serves the remote page: open it in Safari on the iPhone and choose \"Add to Home Screen\". On the go it works with the free Tailscale app on PC and phone.",
         "remote_enable": "Turn on the phone remote",
         "remote_port": "Port",
         "remote_active": "● Active",
         "remote_off": "● Off",
-        "remote_step1": "1. Point the iPhone camera at the QR code and tap the link.",
-        "remote_step2": "2. In Safari: Share › \"Add to Home Screen\".",
-        "remote_step3": "3. The first time, Windows asks about the firewall: \"Allow access\" (private networks).",
         "remote_code": "Code",
         "remote_new_code": "New code",
         "remote_otp_password": "Password for one-time codes …",
@@ -815,7 +779,6 @@ TEXTS = {
         "remote_otp_use": "Use this password",
         "remote_otp_confirm": "Use the new password?\n\nEvery paired phone is disconnected and has to scan the QR code again.",
         "remote_new_code_confirm": "Create a new code?\n\nAll connected phones are disconnected and have to enter the new code or scan the QR code again.",
-        "remote_addresses": "Addresses (pick one for its QR code):",
         "remote_kind_home": "home network (Wi-Fi)",
         "remote_kind_tailscale": "Tailscale (on the go)",
         "remote_kind_other": "other network",
@@ -861,7 +824,6 @@ TEXTS = {
         "update_downloading": "Downloading the setup…",
         "update_portable_hint": "This copy was not installed with the Setup (portable or source). Download the new version from the download page.",
         "update_auto_download": "Load a new version in the background and switch to it with one click – no Setup, running games keep going",
-        "update_btn_downloading": "⬇ Loading v{version}…{pct}",
         "update_btn_ready": "⟳ Update to v{version} now",
         "update_downloading_zip": "Loading the update…",
         "update_ready_log": "Version {version} is downloaded – click “Update now” at the top whenever it suits you.",
@@ -877,7 +839,6 @@ TEXTS = {
         "update_done_log": "Updated: v{old} → v{version}.",
         "update_games_kept": "{count} game(s) kept running through the update.",
         "update_adopted": "Taken over from the previous version: {count} running game(s) ({games}).",
-        "pill_takeover": "↻  {count} running – being taken over",
         "takeover_row": "{count} game(s) keep running and are being taken over from the previous version …",
         "cleanup_steam_leftovers": "Automatically clean Steam leftovers for uninstalled games (empty shader cache & registry)",
         "cleanup_now_btn": "🧹 Clean Steam leftovers now",
@@ -1025,7 +986,6 @@ TEXTS = {
         "coll_kind_app": "Apps & tools",
         "coll_done": "100 % achievements",
         "save_title": "Savegames (Steam Cloud)",
-        "save_hint": "Steam keeps a local copy of every game's cloud saves. Back them up here as ZIP files, restore an older state or take them to another PC (copy the backup folder, choose it there, restore). With the Ludusavi database the backup also covers saves outside Steam Cloud (AppData, Documents, the game folder, registry). Before every restore the current files are backed up first. Close the game, and best close Steam too, before restoring; if Steam then asks about a cloud conflict, choose the files on this computer.",
         "save_col_source": "Source",
         "cache_name_ludusavi_manifest": "Ludusavi savegame paths",
         "cache_intro": "Everything the app remembers from Steam so that it does not have to ask again – all in one place. Think of it as the app's notepad: whatever is written here can always be loaded from Steam again, so deleting it never loses progress. Your settings and your progress are NOT in here.",
@@ -1111,7 +1071,6 @@ TEXTS = {
         "save_dir_pick": "Choose …",
         "save_keep": "Keep per game",
         "save_keep_hint": "(0 = keep all; safety backups before a restore are never deleted)",
-        "save_tab_games": "Games with saves",
         "save_tab_backups": "Backups",
         "save_col_name": "Game",
         "save_col_appid": "AppID",
@@ -1125,7 +1084,6 @@ TEXTS = {
         "save_tag_before-restore": "Before restore",
         "save_loading": "Reading saves …",
         "save_summary": "{n} games with cloud saves ({size}), {b} backups in the backup folder.",
-        "save_backup_btn": "Back up selected",
         "save_backup_all": "Back up all",
         "save_restore_btn": "Restore selected backup",
         "save_import_btn": "Restore from file …",
@@ -1403,9 +1361,6 @@ TEXTS = {
         "free_col_status": "Status",
         "free_col_detail": "Detail / Reason",
         "free_list_range": "Rows {start}–{end} of {total}  ·  Click = highlight · Double-click = Steam page",
-        "open_steam_page": "🌐 Opened Steam page: {name}",
-        "free_session_expired_badge": "⚠ Session expired (update cookies in Settings)",
-        "free_phase_auth_expired": "Session expired",
         "free_overview_title": "Live Free Packages Overview",
         "free_progress_text": "Overall: {done} / {total} ({percent} %)  ·  Added: {claimed}  ·  Open: {open}  ·  Skipped: {skipped}",
         "free_progress_scan": "Loaded: {loaded} / ~{total} ({percent} %)  ·  Added: {claimed}  ·  Open: {open}  ·  Skipped: {skipped}",
@@ -1458,7 +1413,6 @@ TEXTS = {
         "free_need_source": "Please select at least one package type or paste a SteamDB SubID list.",
         "free_confirm_clear_history": "Reset claimed history AND clear the local Free Packages disk cache (free_cache.json)?",
         "free_history_cleared": "Free Packages history cleared.",
-        "free_auth_failed": "Steam web session expired or invalid. Please copy fresh 'sessionid' and 'steamLoginSecure' cookies from store.steampowered.com.",
         "free_pipeline_started": "Free Packages started – claiming only (Achievements and Playtime run on their own tabs).",
         "free_pipeline_finished": "Pipeline finished. Added: {claimed}, skipped/owned: {skipped}.",
         "free_pipeline_stopped": "Pipeline stopped. Added: {claimed}, skipped/owned: {skipped}.",
@@ -1549,7 +1503,6 @@ TEXTS = {
         "ai_log_connected": "AI assistants: Claude Desktop connected ({file}).",
         "ai_connect_done": "Done! Claude Desktop now knows Steam Idle Automation.\n\n1. Quit Claude Desktop completely (tray icon → Quit).\n2. Start it again.\n3. Ask: \"How far is Steam Idle Automation?\"\n\nFile: {file}\n(The old file was kept as .bak.)",
         "ai_setup_intro": "Pick your AI app, copy the text and paste it where it says. Keep this program running – the AI talks to it while it is open.",
-        "ai_setup_app": "AI app",
         "ai_setup_hint_file": "Paste into the file shown above (if it already has an \"mcpServers\" section, add only the \"steam-idle\" part to it), save, restart the AI app. No key needed: the program gives it to the bridge itself.",
         "ai_setup_hint_cli": "Run this line once in PowerShell or a terminal. Then start Claude Code and type /mcp to check.",
         "ai_setup_hint_http": "For apps that only take a URL: address + header with the key. Only apps on this PC can reach it. Websites in the cloud (chatgpt.com, gemini.google.com) cannot reach your PC directly – use their desktop/CLI apps or one of the entries above.",
@@ -1700,16 +1653,9 @@ TEXTS = {
         "storage_migrated": "Vorhandene Daten nach {path} übernommen: {files}",
         "storage_changed": "Speicherort geändert auf: {path}",
         "test_appid": "AppID für den Test-Knopf",
-        "tab_dashboard": "📊  Übersicht",
-        "tab_free": "🎁  Free Packages",
         "tab_settings": "⚙  Einstellungen",
         "tab_log": "📜  Protokoll",
-        "pill_idle": "●  Bereit",
-        "pill_running": "▶  Läuft",
-        "pill_pool": "▶  {used}/32 Slots ({parts})",
-        "pill_standby": "⏸  Standby ({parts})",
         "pill_pool_full": "⚠  32/32 VOLL ({parts}) – echte Spiele zählen nicht!",
-        "pill_free_only": "▶  🎁 Free Packages",
         "auto_refresh_minutes": "Auto-Aktualisierung im Lauf (Min., 0 = aus)",
         "hint_auto_refresh": "0 = aus · beim Start wird immer einmal aktualisiert",
         "watch_for_new_games": "Wenn fertig, in Pause / Standby gehen und auf neue Spiele warten (bis manueller Stop)",
@@ -1718,8 +1664,6 @@ TEXTS = {
         "standby_next_check": "Prüft in {clock} auf neue Spiele",
         "standby_checking_now": "Prüfe Bibliothek auf neue Spiele …",
         "standby_manual_hint": "Wartet auf neue Spiele (Stop beendet)",
-        "standby_entered_playtime": "⏸ Spielzeit: alle offenen Spiele erledigt – gehe in Standby und warte auf neue Spiele (Stop beendet).",
-        "standby_entered_ach": "⏸ Achievements: alle offenen Spiele erledigt – gehe in Standby und warte auf neue Spiele (Stop beendet).",
         "standby_started_playtime": "⏸ Spielzeit im Standby gestartet: aktuell keine offenen Spiele – warte automatisch auf neue Spiele (Stop beendet).",
         "standby_started_ach": "⏸ Achievements im Standby gestartet: aktuell keine offenen Spiele – warte automatisch auf neue Spiele (Stop beendet).",
         "auto_refresh_enqueued_playtime": "🔄 Auto-Aktualisierung: {count} neue(s) Spiel(e) automatisch für Spielzeit eingereiht!",
@@ -1736,17 +1680,13 @@ TEXTS = {
         "started_endless": "Gestartet (Endlos): {todo} Spiele, {parallel} gleichzeitig – läuft unendlich bis Stop.",
         "started_target_unlimited": "Gestartet: {todo} Spiele, {parallel} gleichzeitig, jedes am Stück bis {target} Std. (+6 Min.).",
         "busy_playtime": "Spielzeit-Idlen läuft bereits.",
-        "busy_ach": "Achievements-Modus läuft bereits.",
         "busy_free": "Free Packages läuft bereits.",
         "stopping_playtime": "Beende Spielzeit-Spiele …",
         "stopping_ach": "Beende Achievements …",
-        "stopping_free": "Beende Free Packages …",
         "stopped_playtime": "Spielzeit gestoppt.",
         "stopped_ach": "Achievements gestoppt.",
         "finished_playtime": "Alle Spielzeit-Spiele sind fertig. 🎉",
         "finished_ach": "Alle Achievement-Spiele sind fertig. 🎉",
-        "start_hint": "Start lädt deine ganze Steam-Bibliothek automatisch – du musst nie AppIDs eintippen.",
-        "start_hint_ach": "Start schaltet die offenen Achievements deiner Bibliothek frei (Limit & Abstand unter Einstellungen).",
         "start_ach": "▶ Start (Achievements)",
         "card_running": "Läuft gerade",
         "card_queue": "Wartet",
@@ -1809,7 +1749,6 @@ TEXTS = {
         "free_scan_rate_limit": "⏳ Steam-Store Rate-Limit (429) bei {loaded} / {total} – setzt automatisch fort in {clock} (Cache gespeichert)",
         "free_scan_retry": "⏳ Steam-Store kurz nicht erreichbar (#{attempt}) bei {loaded} / {total} – neuer Versuch automatisch in {clock} …",
         "overall": "Gesamtfortschritt (ganze Bibliothek)",
-        "overall_ach": "Gesamtfortschritt (Achievements)",
         "view_playtime": "⏱ Spielzeit",
         "view_achievements": "🏆 Achievements",
         "view_free": "🎁 Free Packages",
@@ -1879,7 +1818,6 @@ TEXTS = {
         "catalog_status_list": "Lade die App-Liste von Steam: bisher {n} Apps …",
         "catalog_status_counts": "Zähle Achievements: {done} von {total} Apps (noch etwa {minutes} Min.) …",
         "catalog_status_details": "Lese Store-Details: {done} von {total} Apps (noch etwa {minutes} Min.) …",
-        "catalog_stats_btn": "Katalog-Statistik …",
         "ach_pot_btn": "Potenzial …",
         "ach_pot_title": "Achievement-Potenzial mit allen Free Packages",
         "ach_pot_owned": "Deine Achievements (freigeschaltet / gesamt)",
@@ -1896,7 +1834,6 @@ TEXTS = {
         "ach_pot_col_ach": "Achievements",
         "ach_pot_hint": "Annahme: Jedes Free Package aus der Free-Packages-Liste (und mit ganzem Steam-Katalog jede kostenlose App im Katalog) wird eingelöst, und jedes Achievement darin lässt sich freischalten. Apps, die du schon besitzt, zählen nur einmal.",
         "overall_ach_potential": "Möglich mit allen Free Packages: {total} (+{free})",
-        "catalog_stats_title": "Steam-Katalog-Statistik",
         "catalog_stats_col_what": "Was",
         "catalog_stats_col_count": "Anzahl",
         "catalog_stats_apps": "Apps im Katalog",
@@ -1935,8 +1872,6 @@ TEXTS = {
         "catalog_kind_unknown": "Store-Details noch nicht gelesen",
         "free_catalog_added": "Katalog: {n} weitere kostenlose Einträge ergänzt, die die Store-Suche nicht gezeigt hat.",
         "free_catalog_instant": "⚡ {n} kostenlose Einträge sofort aus dem Katalog – die Store-Suche ergänzt den Rest …",
-        "catalog_status_ready": "Katalog: {apps} Apps, {ach} mit Achievements · Profil-Prüfung {checked} von {ach} erledigt ({limited} „Steam lernt dieses Spiel noch kennen“) · noch etwa {left}",
-        "catalog_status_ready_noscan": "Katalog: {apps} Apps, {ach} mit Achievements · die Profil-Prüfung ist aus (oben „Steam-Profil“ einschalten).",
         "catalog_left_h": "{n} Std.",
         "catalog_left_min": "{n} Min.",
         "catalog_hint": "Was das macht: Statt jedes neue Spiel erst nachzuschlagen, wenn es ankommt, lernt die App die Antworten für ALLE Apps auf Steam einmal vorab – wie eine Inventur im ganzen Supermarkt, statt jeden Tag bei 30 neuen Dosen nach dem Preis zu fragen. Deine eigenen Spiele kommen immer zuerst dran. App-Liste und Achievement-Zahlen (nutzt auch Free Packages) dauern etwa eine halbe Stunde; die Profil-Prüfung liest eine Store-Seite alle 2,5 Sekunden, darum braucht der allererste komplette Durchlauf etwa zwei Tage im Hintergrund – danach kommen nur noch neue Spiele dazu. „Katalog aktualisieren“ fragt nur neue und geänderte Apps ab (auch automatisch einmal am Tag), „Katalog neu erstellen“ löscht die Dateien und fängt bei null an. Alles liegt sortiert (0 bis ∞) in deinem Cache-Ordner: {folder}. App-Updates fassen diese Dateien nie an.",
@@ -1971,8 +1906,6 @@ TEXTS = {
         "cache_export_btn": "Als JSON exportieren …",
         "cache_refresh_all_btn": "Alle aktualisieren",
         "cache_delete_all_btn": "Alle löschen",
-        "cache_delete_catalog_btn": "Katalog löschen",
-        "cache_overview_reload_btn": "Liste neu laden",
         "cache_rule_hint": "Aktualisierungs-Regeln greifen erst, wenn ein Cache fertig ist, und nie, während er noch lädt. „Automatisch“ behält die bisherigen Takte (Katalog einmal am Tag, Profil-Antworten 7–60 Tage, Preise einen Tag …). Alle N Minuten/Stunden/Tage: Der Katalog macht ein Update, die Profil-Prüfung fragt Antworten, die älter sind, neu ab, die Free-Packages-Suche läuft neu, und die Caches, die sich selbst füllen (App-Details, Preise, Tags, Lizenzarten), behalten ihre Einträge, gelten aber als alt und fragen bei der nächsten Nutzung neu bei Steam. Aktualisieren löscht nie etwas – nur „Löschen“ leert einen Cache. Damit Steam die App nie sperrt, warten Katalog, Profil-Prüfung und Free-Packages-Suche mindestens eine Stunde, die anderen mindestens 15 Minuten.",
         "catalog_prices": "Preise (aktuell + historisch tiefster) für den ganzen Katalog speichern",
         "catalog_prices_hint": "Standard aus. Sobald der Katalog fertig ist, holt die App im Hintergrund den Preis jeder kostenpflichtigen App auf Steam (200 Apps alle 2 Sekunden, etwa einmal am Tag) – mit IsThereAnyDeal-Key auch den historisch tiefsten Preis (Key: Tab Spielzeit → Preis-Ziel). Dann kennen „Preis pro Stunde“ und die Statistik jedes Spiel, nicht nur deine. Kostet ein paar MB in steam_cache.db.",
@@ -1988,7 +1921,6 @@ TEXTS = {
         "cache_refreshed_all": "{n} Caches werden aktualisiert.",
         "cache_delete_confirm": "Cache „{name}“ löschen?\n\nEr wird beim nächsten Bedarf neu von Steam geladen.",
         "cache_deleted": "Cache „{name}“ gelöscht.",
-        "cache_delete_catalog_confirm": "Steam-Katalog löschen?\n\nDas spart am meisten Platz. Ist „Ganzen Steam-Katalog cachen“ an, wird er neu geladen (etwa eine halbe Stunde für Liste und Zahlen) – zum Arbeiten ohne Katalog das Häkchen ausschalten.",
         "cache_delete_all_confirm": "ALLE Caches löschen?\n\nNichts Persönliches geht verloren (Einstellungen, eingelöste Pakete, Übersprungene und Logs sind keine Caches), aber alles wird neu bei Steam abgefragt.",
         "cache_deleted_all": "{n} Caches gelöscht, steam_cache.db verkleinert.",
         "cache_exported": "Exportiert: {file}",
@@ -2020,10 +1952,6 @@ TEXTS = {
         "hint_target": "läuft bis knapp darüber (+6 Min.)",
         "hint_hours_per_game": "0 = aus (dann wirkt nur Ziel-Spielzeit)",
         "started_target": "Gestartet: {todo} Spiele, {parallel} gleichzeitig, jedes bis knapp über {target} Std. – die kürzesten zuerst.",
-        "empty_table": "Noch läuft nichts – klicke auf Start (oder Test für eine 2-Minuten-Probe).",
-        "next_up": "Als Nächstes",
-        "recently_done": "In diesem Durchgang fertig",
-        "list_empty": "–",
         "state_starting": "⏳ startet",
         "state_achievements": "🏆 Achievements",
         "state_running": "▶ läuft",
@@ -2032,8 +1960,6 @@ TEXTS = {
         "state_error": "✖ Fehler",
         "duration_short": "{hours} Std. {minutes} Min.",
         "group_account": "Steam-Konto (optional – funktioniert auch ohne API-Key)",
-        "group_run": "Ablauf",
-        "group_extras": "Extras",
         "hint_api_key": "optional · steamcommunity.com/dev/apikey",
         "hint_steam_id": "optional · 17 Ziffern, sonst automatisch aus Steam",
         "api_mode_label": "Aktiver Modus",
@@ -2069,7 +1995,6 @@ TEXTS = {
         "hint_language": "gilt nach einem Neustart",
         "save_button": "Speichern",
         "library": "Deine Bibliothek",
-        "filter_label": "Idlen:",
         "include_games": "Spiele",
         "include_free": "Kostenlos",
         "include_apps": "Apps & Werkzeuge",
@@ -2102,7 +2027,6 @@ TEXTS = {
         "retarget_sum_pass": "{hours} h pro Spiel",
         "retarget_sum_hours": "feste Ziel-Spielzeit {target} h (pro Durchgang: {limit})",
         "retarget_no_limit": "ohne Grenze",
-        "start_waits_for_prices": "Lade zuerst die Preise – der Lauf startet, sobald jedes Spiel sein Ziel hat.",
         "hint_target_mode": "Preis-Modus: Jedes Spiel bekommt sein eigenes Ziel aus dem Preis. Gratisspiele und Spiele ohne Preis bleiben außen vor. Kombiniert: Spiele mit Preis laufen bis zum Preis pro Stunde, Gratisspiele, Apps und Tools bis zur festen Ziel-Spielzeit oben.",
         "price_source": "Preis",
         "price_source_regular": "Steam-Normalpreis (ohne Rabatt)",
@@ -2133,7 +2057,6 @@ TEXTS = {
         "playtime_mode_combo": "Kombiniert: Spiele mit Preis laufen bis zum Preis pro Stunde (Kasten unten), Gratisspiele, Apps und Tools bis {target} h.",
         "playtime_mode_combo_no_free": "Kombiniert, aber die Ziel-Spielzeit ist 0: Es laufen nur Spiele mit Preis. Trag Stunden für Gratisspiele, Apps und Tools ein.",
         "tab_stats": "📈  Statistik",
-        "stats_title": "Statistik deiner Bibliothek",
         "stats_refresh": "Aktualisieren",
         "stats_load_prices": "Preise laden",
         "stats_empty": "Lade zuerst deine Bibliothek (Reiter Übersicht) – dann erscheinen hier alle Zahlen.",
@@ -2344,7 +2267,6 @@ TEXTS = {
         "start": "▶ Start (Spielzeit)",
         "stop": "Stop",
         "reset": "Erledigt-Listen zurücksetzen",
-        "show_key": "anzeigen",
         "status": "Laufend: {running}   Fertig: {done}   Gesamt: {total}",
         "idle": "Bereit.",
         "loading": "Lade deine Bibliothek von Steam …",
@@ -2362,7 +2284,6 @@ TEXTS = {
         "finished": "Alle Spiele sind fertig. 🎉",
         "nothing": "Nichts zu tun – jedes Spiel ist erledigt, ausgeschlossen oder hat das Ziel schon erreicht.",
         "confirm_quit": "Es laufen noch Spiele. Beenden und schließen?",
-        "confirm_achievements": "Für jedes Spiel werden die Achievements freigeschaltet. Das sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?",
         "test_started": "Test gestartet: AppID {appid} für 2 Minuten.",
         "busy": "Es läuft bereits ein Durchgang.",
         "save": "Einstellungen gespeichert.",
@@ -2430,14 +2351,10 @@ TEXTS = {
         "refund_held": ("Refund-Schutz: {count} Spiel(e) warten (unter {hours} h gespielt, seit weniger als {days} "
                         "Tagen in der Bibliothek): {names}"),
         "remote_group": "📱 Handy-Fernbedienung (iPhone & Android)",
-        "remote_intro": "Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite kommt von diesem PC: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.",
         "remote_enable": "Handy-Fernbedienung einschalten",
         "remote_port": "Port",
         "remote_active": "● Aktiv",
         "remote_off": "● Aus",
-        "remote_step1": "1. iPhone-Kamera auf den QR-Code richten und den Link antippen.",
-        "remote_step2": "2. In Safari: Teilen › „Zum Home-Bildschirm“.",
-        "remote_step3": "3. Beim ersten Mal fragt Windows nach der Firewall: „Zugriff zulassen“ (private Netzwerke).",
         "remote_code": "Code",
         "remote_new_code": "Neuer Code",
         "remote_otp_password": "Passwort für Einmal-Codes …",
@@ -2452,7 +2369,6 @@ TEXTS = {
         "remote_otp_use": "Dieses Passwort verwenden",
         "remote_otp_confirm": "Neues Passwort verwenden?\n\nJedes gekoppelte Handy wird getrennt und muss den QR-Code neu scannen.",
         "remote_new_code_confirm": "Neuen Code erzeugen?\n\nAlle verbundenen Handys werden getrennt und müssen den neuen Code eingeben oder den QR-Code neu scannen.",
-        "remote_addresses": "Adressen (eine wählen für ihren QR-Code):",
         "remote_kind_home": "Heimnetz (WLAN)",
         "remote_kind_tailscale": "Tailscale (unterwegs)",
         "remote_kind_other": "sonstiges Netz",
@@ -2498,7 +2414,6 @@ TEXTS = {
         "update_downloading": "Setup wird geladen…",
         "update_portable_hint": "Diese Kopie wurde nicht mit dem Setup installiert (Portable oder Quellcode). Lade die neue Version auf der Download-Seite herunter.",
         "update_auto_download": "Neue Version im Hintergrund laden und mit einem Klick wechseln – ohne Setup, laufende Spiele laufen weiter",
-        "update_btn_downloading": "⬇ Lade v{version}…{pct}",
         "update_btn_ready": "⟳ Jetzt auf v{version} aktualisieren",
         "update_downloading_zip": "Update wird geladen…",
         "update_ready_log": "Version {version} ist geladen – klick oben auf „Jetzt aktualisieren“, wann es dir passt.",
@@ -2514,7 +2429,6 @@ TEXTS = {
         "update_done_log": "Aktualisiert: v{old} → v{version}.",
         "update_games_kept": "{count} Spiel(e) sind während des Updates weitergelaufen.",
         "update_adopted": "Von der vorigen Version übernommen: {count} laufende(s) Spiel(e) ({games}).",
-        "pill_takeover": "↻  {count} laufen – wird übernommen",
         "takeover_row": "{count} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …",
         "cleanup_steam_leftovers": "Steam-Reste bei nicht installierten Spielen automatisch aufräumen (leerer Shader-Cache & Registry)",
         "cleanup_now_btn": "🧹 Steam-Reste jetzt aufräumen",
@@ -2662,7 +2576,6 @@ TEXTS = {
         "coll_kind_app": "Apps & Tools",
         "coll_done": "100 % Achievements",
         "save_title": "Spielstände (Steam Cloud)",
-        "save_hint": "Steam hält von jedem Spiel eine lokale Kopie der Cloud-Spielstände. Hier sicherst du sie als ZIP-Dateien, spielst einen älteren Stand zurück oder nimmst sie auf einen anderen PC mit (Sicherungsordner kopieren, dort auswählen, zurückspielen). Mit der Ludusavi-Datenbank umfasst die Sicherung auch Spielstände außerhalb der Steam Cloud (AppData, Dokumente, Spielordner, Registry). Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert. Schließe vorher das Spiel, am besten auch Steam; fragt Steam danach nach einem Cloud-Konflikt, wähle die Dateien auf diesem Computer.",
         "save_col_source": "Quelle",
         "cache_name_ludusavi_manifest": "Ludusavi-Spielstandpfade",
         "cache_intro": "Alles, was sich die App von Steam merkt, damit sie nicht noch einmal fragen muss – an einem Platz. Stell es dir als Notizblock der App vor: Was hier steht, lässt sich jederzeit neu von Steam laden; Löschen kostet also nie Fortschritt. Deine Einstellungen und dein Fortschritt liegen NICHT hier.",
@@ -2748,7 +2661,6 @@ TEXTS = {
         "save_dir_pick": "Auswählen …",
         "save_keep": "Pro Spiel behalten",
         "save_keep_hint": "(0 = alle behalten; Sicherheitskopien vor dem Zurückspielen werden nie gelöscht)",
-        "save_tab_games": "Spiele mit Spielständen",
         "save_tab_backups": "Sicherungen",
         "save_col_name": "Spiel",
         "save_col_appid": "AppID",
@@ -2762,7 +2674,6 @@ TEXTS = {
         "save_tag_before-restore": "Vor Zurückspielen",
         "save_loading": "Lese Spielstände …",
         "save_summary": "{n} Spiele mit Cloud-Spielständen ({size}), {b} Sicherungen im Sicherungsordner.",
-        "save_backup_btn": "Auswahl sichern",
         "save_backup_all": "Alle sichern",
         "save_restore_btn": "Gewählte Sicherung zurückspielen",
         "save_import_btn": "Aus Datei zurückspielen …",
@@ -3040,9 +2951,6 @@ TEXTS = {
         "free_col_status": "Status",
         "free_col_detail": "Grund / Detail",
         "free_list_range": "Zeilen {start}–{end} von {total}  ·  Klick = markieren · Doppelklick = Steam-Seite",
-        "open_steam_page": "🌐 Steam-Seite geöffnet: {name}",
-        "free_session_expired_badge": "⚠ Session abgelaufen (Cookies in Einstellungen erneuern)",
-        "free_phase_auth_expired": "Session abgelaufen",
         "free_overview_title": "Live-Übersicht Free Packages",
         "free_progress_text": "Gesamt: {done} / {total} ({percent} %)  ·  Hinzugefügt: {claimed}  ·  Offen: {open}  ·  Übersprungen: {skipped}",
         "free_progress_scan": "Geladen: {loaded} / ~{total} ({percent} %)  ·  Hinzugefügt: {claimed}  ·  Offen: {open}  ·  Übersprungen: {skipped}",
@@ -3095,7 +3003,6 @@ TEXTS = {
         "free_need_source": "Bitte mindestens einen Paket-Typ auswählen oder eine SteamDB-SubID-Liste einfügen.",
         "free_confirm_clear_history": "Verlauf der hinzugefügten Pakete UND den lokalen Free-Packages-Cache (free_cache.json) zurücksetzen?",
         "free_history_cleared": "Free-Packages-Verlauf zurückgesetzt.",
-        "free_auth_failed": "Steam-Web-Session abgelaufen oder ungültig. Bitte kopiere frische „sessionid“- und „steamLoginSecure“-Cookies von store.steampowered.com.",
         "free_pipeline_started": "Free Packages gestartet – nur Pakete holen (Achievements und Spielzeit startest du in ihren eigenen Tabs).",
         "free_pipeline_finished": "Pipeline abgeschlossen. Hinzugefügt: {claimed}, übersprungen/vorhanden: {skipped}.",
         "free_pipeline_stopped": "Pipeline gestoppt. Hinzugefügt: {claimed}, übersprungen/vorhanden: {skipped}.",
@@ -3186,7 +3093,6 @@ TEXTS = {
         "ai_log_connected": "KI-Assistenten: Claude Desktop verbunden ({file}).",
         "ai_connect_done": "Fertig! Claude Desktop kennt jetzt Steam Idle Automation.\n\n1. Claude Desktop ganz beenden (Symbol unten rechts → Beenden).\n2. Neu starten.\n3. Fragen: „Wie weit ist Steam Idle Automation?“\n\nDatei: {file}\n(Die alte Datei liegt daneben als .bak.)",
         "ai_setup_intro": "Wähle deine KI-App, kopiere den Text und füge ihn dort ein, wo es steht. Lass dieses Programm laufen – die KI redet mit ihm, solange es offen ist.",
-        "ai_setup_app": "KI-App",
         "ai_setup_hint_file": "In die oben genannte Datei einfügen (gibt es dort schon einen Abschnitt \"mcpServers\", nur den Teil \"steam-idle\" ergänzen), speichern, KI-App neu starten. Kein Schlüssel nötig: Das Programm gibt ihn der Brücke selbst.",
         "ai_setup_hint_cli": "Diese Zeile einmal in PowerShell oder einem Terminal ausführen. Dann Claude Code starten und zur Kontrolle /mcp eingeben.",
         "ai_setup_hint_http": "Für Apps, die nur eine URL nehmen: Adresse + Header mit dem Schlüssel. Erreichbar nur für Apps auf diesem PC. Webseiten in der Cloud (chatgpt.com, gemini.google.com) erreichen deinen PC nicht direkt – nimm deren Desktop-/CLI-Apps oder einen der Einträge oben.",
@@ -3298,6 +3204,12 @@ from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.3.0: the icon next to the clock (all 17 languages)
+from .i18n_tray import TEXTS as _TRAY_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRAY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Qt interface preview texts (all 17 languages)
 from .i18n_qt import TEXTS as _QT_TEXTS  # noqa: E402
 
@@ -3340,6 +3252,12 @@ from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 for _lang, _texts in _SLOT_SHARE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.4.2: your own game while Steam's places are full, also in its own file (all 17 languages)
+from .i18n_limit_watch import TEXTS as _LIMIT_WATCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _LIMIT_WATCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.2: the Steam family, also in its own file (all 17 languages)
 from .i18n_family import TEXTS as _FAMILY_TEXTS  # noqa: E402
 
@@ -3364,6 +3282,18 @@ from .i18n_store_pictures import TEXTS as _STORE_PICTURES_TEXTS  # noqa: E402
 for _lang, _texts in _STORE_PICTURES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.5.7: everything Steam and GitHub said is kept for the next start, also in their own file (all 17 languages)
+from .i18n_kept import TEXTS as _KEPT_TEXTS  # noqa: E402
+
+for _lang, _texts in _KEPT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.6.4: table "what is possible" in the Achievements tab, also in their own file (all 17 languages)
+from .i18n_ach_reach import TEXTS as _ACH_REACH_TEXTS  # noqa: E402
+
+for _lang, _texts in _ACH_REACH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.2.6: moving every folder of the program, also in their own file (all 17 languages)
 from .i18n_folders import TEXTS as _FOLDERS_TEXTS  # noqa: E402
 
@@ -3382,6 +3312,12 @@ from .i18n_update_auto import TEXTS as _UPDATE_AUTO_TEXTS  # noqa: E402
 for _lang, _texts in _UPDATE_AUTO_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.2.7: new free packages from Steam's list of changes, also in their own file (all 17 languages)
+from .i18n_free_live import TEXTS as _FREE_LIVE_TEXTS  # noqa: E402
+
+for _lang, _texts in _FREE_LIVE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.6: a Setup that updates the running program, also in their own file (all 17 languages)
 from .i18n_setup_live import TEXTS as _SETUP_LIVE_TEXTS  # noqa: E402
 
@@ -3392,6 +3328,12 @@ for _lang, _texts in _SETUP_LIVE_TEXTS.items():
 from .i18n_ach_extras import TEXTS as _ACH_EXTRAS_TEXTS  # noqa: E402
 
 for _lang, _texts in _ACH_EXTRAS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.8: rank hunter, also in their own file (all 17 languages)
+from .i18n_rank_hunter import TEXTS as _RANK_TEXTS  # noqa: E402
+
+for _lang, _texts in _RANK_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v3.9.8: command line and server mode, also in their own file (all 17 languages)
@@ -3416,6 +3358,20 @@ for _lang, _texts in _ACCOUNT_TEXTS.items():
 from .i18n_events import TEXTS as _EVENT_TEXTS  # noqa: E402
 
 for _lang, _texts in _EVENT_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.9: the good-morning report, also in its own file (all 17 languages)
+from .i18n_morning import TEXTS as _MORNING_TEXTS  # noqa: E402
+
+for _lang, _texts in _MORNING_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+    for _i, _day in enumerate(TEXTS[_lang]["schedule_days_short"].split(",")):
+        TEXTS[_lang][f"mr_day_{_i}"] = _day.strip()
+
+# v4.5.2: PC lighting in the colours of the window, also in its own file (all 17 languages)
+from .i18n_rgb import TEXTS as _RGB_TEXTS  # noqa: E402
+
+for _lang, _texts in _RGB_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.0.6: screenshots and Workshop, also in their own file (all 17 languages)
@@ -3547,13 +3503,109 @@ class Translator:
         text = TEXTS[self.language].get(key) or TEXTS["en"][key]
         return text.format(**values) if values else text
 
+# v4.3.6: the inventory tab, also in its own file
+from .i18n_inventory import TEXTS as _INVENTORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _INVENTORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.0.4: inventory and market, also in their own file (all 17 languages)
 from .i18n_market import TEXTS as _MARKET_TEXTS  # noqa: E402
 
 for _lang, _texts in _MARKET_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.4.4: the welcome screen, also in its own file (all 17 languages)
+# v4.3.1: push messages to the phone, also in their own file (all 17 languages)
+from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
+
+for _lang, _texts in _PUSH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.5.9: the phone remote on the road without a VPN, also in its own file (all 17 languages)
+from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
+
+for _lang, _texts in _RELAY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)
+from .i18n_phone_login import TEXTS as _PHONE_LOGIN_TEXTS  # noqa: E402
+
+for _lang, _texts in _PHONE_LOGIN_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.3: playthrough time and ProtonDB in the store search and the collections (needs the tables above)
+from .i18n_game_facts import TEXTS as _GAME_FACTS_TEXTS  # noqa: E402
+
+for _lang, _texts in _GAME_FACTS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.5.4: cheap game packs and the Steam cart, also in their own file (all 17 languages)
+from .i18n_bundles import TEXTS as _BUNDLES_TEXTS  # noqa: E402
+
+for _lang, _texts in _BUNDLES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.6.2: the package catalog, also in its own file (all 17 languages)
+from .i18n_packages import TEXTS as _PACKAGES_TEXTS  # noqa: E402
+
+for _lang, _texts in _PACKAGES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
+from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRADE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.3.7: tripwire for the playtime, also in its own file (all 17 languages)
+from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
+
+for _lang, _texts in _TRIPWIRE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.0: stop everything, also in their own file (all 17 languages)
+from .i18n_stop_all import TEXTS as _STOP_ALL_TEXTS  # noqa: E402
+
+for _lang, _texts in _STOP_ALL_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.1: the year in review, also in its own file (all 17 languages)
+from .i18n_review import TEXTS as _REVIEW_TEXTS  # noqa: E402
+
+for _lang, _texts in _REVIEW_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.3: an expired sign-in only pauses Free Packages, also in its own file (all 17 languages)
+from .i18n_login_pause import TEXTS as _LOGIN_PAUSE_TEXTS  # noqa: E402
+
+for _lang, _texts in _LOGIN_PAUSE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.4: why Steam takes no more free packages, also in its own file (all 17 languages)
+from .i18n_claim_reason import TEXTS as _CLAIM_REASON_TEXTS  # noqa: E402
+
+for _lang, _texts in _CLAIM_REASON_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.5: how much of the catalog lies in memory, also in its own file (all 17 languages)
+from .i18n_memory import TEXTS as _MEMORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _MEMORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.4.7: the start in stages, also in its own file (all 17 languages)
+from .i18n_start_order import TEXTS as _START_TEXTS  # noqa: E402
+
+for _lang, _texts in _START_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.5.1: playlists and "paid games only", also in their own file (all 17 languages)
+from .i18n_playlists import TEXTS as _PLAYLIST_TEXTS  # noqa: E402
+
+for _lang, _texts in _PLAYLIST_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.7.4: the welcome screen, also in its own file (all 17 languages)
 from .i18n_welcome import TEXTS as _WELCOME_TEXTS  # noqa: E402
 
 for _lang, _texts in _WELCOME_TEXTS.items():

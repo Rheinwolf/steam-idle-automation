@@ -15,6 +15,9 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 - hâlâ **iade edilebilecek** oyunlar (iade koruması, aşağıya bakın),
 - sağ tıkla atladığınız oyunlar.
 
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi.
+- **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
+
 ## Hedef ve sınırlar
 
 | Ayar | Anlamı |
@@ -41,6 +44,39 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
 - 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
 
+### Başarımlara doğru oyun yer açıyor (4.6.9)
+
+- **Neredeyse biten oyun artık beklemiyor:** Oynama süresi başarımlara yer ödünç verdiği sürece artık her zaman hedefine en uzak oyun duraklar. Örneğin bir güncelleme için yeniden başlatıldıktan sonra, birkaç dakikası kalan bir oyun beklerken saatlerce süresi kalan bir oyun çalışmaya devam edebiliyordu. Şimdi ikisi yer değiştirir ve duraklatılan oyun, bir yer boşalır boşalmaz ilk olarak devam eder. Elle başlattığın oyunlar yerini korur.
+- **Herkes için varsayılan:** Yer açan oyun için varsayılan, yeni kurulumlarda da *Hedefine en uzak olan* seçeneğidir. Ayarlarda başka bir oyun ya da başka bir sıra seçtiysen öyle kalır ve hiçbir şey yer değiştirmez.
+
+## Oynatma listeleri ve yalnızca ücretli oyunlar (4.5.1)
+
+Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve siz durdurana kadar çalışırlar. Steam aynı anda 32 oyundan fazlasını saymaz.
+
+- **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
+- **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
+- **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
+- **Ne çalışsın:** *Tüm kütüphane* / *Yalnızca ücretli oyunlar* / *Oynatma listeleri* → *Listeleri düzenle …* → *Şimdi başlat*
+- **Ne kadar süre:**
+  - siz durdurana kadar
+  - her oyun X saate ulaşana kadar
+  - oyun başına X saat, sonra dur
+  - ayarlardaki hedef
+- **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
+
+## 33. oyunu kendin başlatıyorsun (4.4.2)
+
+- **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
+- **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
+- Steam aynı anda en fazla 32 oyun sayar, bu yüzden kendi oyunun oyun süresi almayabilir. Tam ekran oyunlarda Windows iletileri bekletebilir; onları bildirim merkezinde bulursun.
+- “Ben oynarken duraklat” açık: o zaman bekleyen tüm oyunlar zaten duraklar.
+
+### Kendin bir oyun başlatınca da 32 oyun kalır (4.6.0)
+
+- **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
+- **Ayarın da taşınır:** şimdiye kadar program, sen değiştirmediysen yalnızca bildiriyordu. İlk açılışta her kurulum bir kez yer açmaya geçirilir. Yalnızca bildirimi istersen ayarlarda *Yalnızca bildir* seç; bu seçim sonra kalır.
+- **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
+
 ## Steam ailesinden oyunlar (4.1.2)
 
 - **Oyunun kime ait olduğu görünüyor:** Steam ailenin ödünç verdiği oyunlar artık sahipleriyle birlikte kütüphanede yer alıyor. Bir tablo kimin ne kadar oyuna sahip olduğunu, paylaştığını ve ödünç aldığını, ayrıca ailenin hangi oyunlarını neden oynayamadığını gösteriyor.
@@ -59,11 +95,29 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - **Başka bir cihazda oynama** (3.9.5): Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
 - Bir oyuna **sağ tık**: yalnızca bunu başlat, atla, mağaza sayfasını aç, AppID'yi kopyala, kendi fiyatını belirle.
 
+## Tuzak teli: oyun süresini izle (4.3.7)
+
+- **Kendisi fark eder:** uygulama her 10 dakikada bir Steam'e kendi saatlerini sorar. Oyunlar çalıştığı hâlde iki saat boyunca süre eklenmezse, tek tek oyunlar süre almazsa veya Steam ile fark 3 saati aşarsa haber verir. Mesaj günlüğe, bilgisayara ve telefona gelir, ardından her şeyin düzeldiği bildirilir.
+- **Neredeyse hiç yanlış alarm yok:** Steam çoğu zaman geç bildirir. Bu yüzden yalnızca gerçek çalışma süresi sayılır, uyarı için art arda birkaç şüpheli kontrol gerekir, duraklama, uyuyan bilgisayar veya Steam'den gelmeyen yanıtlar beklemeyi baştan başlatır ve uygulama Steam'in olağan gecikmesini öğrenir.
+- **Seçim sizin:** tüm sınırlar ayarlarda “Tuzak teli” altındadır. İsterseniz uygulama sessiz kalan bir oyunu bir kez yeniden başlatır. Steam Web API anahtarı gerekir; aileden ödünç alınan oyunlar kontrol edilemez.
+
 ## Koruma
 
 - **İade koruması** (3.0.6): 14 günden kısa süre önce satın alınan **ve** 2 saatten az oynanan oyunlara dokunulmaz, böylece idle size asla iade hakkınızı kaybettirmez.
 - **Hariç tutma listesi:** hile korumalı oyunlar asla başlatılmaz.
 - Steam hesap başına aynı anda 32 oyuna izin verir; program bunu asla aşmaz.
+
+## Tek düğme her şeyi durdurur (4.4.0)
+
+- **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
+- **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
+- **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
+
+## 🏆 Sıralama avcısı (4.3.8)
+
+- **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.
+- **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
+- **Steam Ladder'daki yerin (4.5.5):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
 
 ## Tahmini süre (ETA)
 

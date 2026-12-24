@@ -10,6 +10,7 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 2. Accedi come al solito (Steam Guard incluso). La finestra si chiude da sola.
 3. I cookie sono salvati in `config.json`, cifrati con AES-256-GCM su ogni sistema (dalla 3.7.9; prima Windows li teneva in Gestione credenziali), mai in chiaro. *Ricordami* li rinnova ogni 24 ore in background.
 4. **Dalla 3.7.0** l'accesso sopravvive anche ad aggiornamenti e riavvii: se il programma parte senza cookie, li legge in background dal mini-browser (che mantiene il proprio accesso a Steam). Chiudere la finestra conta come *annullato*.
+5. **Rinnovato in tempo:** fino a tre ore prima che l'accesso a Steam scada, il programma ne ottiene uno nuovo in background, senza interrompere Free Packages. Per questo, spunta una volta *Ricordami* quando accedi. La piccola finestra del browser ora viene chiusa correttamente, così l'accesso resta davvero salvato. **Aspetta solo Free Packages:** se devi comunque accedere di nuovo, tempo di gioco e achievement continuano. Dopo l'accesso Free Packages riprende dallo stesso pacchetto. Nessun messaggio blocca più tutto il programma. (4.4.3)
 
 ## Ricerca e filtri
 
@@ -25,6 +26,14 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 - **I playtest sono un tipo a sé:** disattivato per impostazione predefinita. Il programma entra direttamente nei playtest aperti; per quelli chiusi chiede l'accesso solo se lo permetti. Non contano per il limite di attivazioni di Steam.
 - **Il riscatto va in pausa mentre giochi:** se è in esecuzione un gioco non avviato dal programma, il riscatto aspetta e riprende appena lo chiudi, volendo dopo qualche minuto in più. Attivo per impostazione predefinita.
 - **Dopo l'aggiornamento:** il catalogo chiede una volta a Steam le lingue di tutti i titoli (circa 25 minuti in background). Tutte le opzioni sono in `config.json` (`free_*`).
+
+### Nuovi pacchetti gratuiti in diretta da Steam (4.2.7)
+
+- **Minuti invece della prossima ricerca:** Steam tiene un elenco pubblico di tutto ciò che cambia nel suo negozio. Ora il programma lo legge ogni cinque minuti e un nuovo pacchetto gratuito passa in testa alla coda in Free Packages, prima delle migliaia già in attesa. Finora compariva solo rifacendo la ricerca su tutto l'elenco.
+- **Senza accesso:** l'elenco viene letto in modo anonimo, senza il tuo account, il tuo nome o la tua password. Solo per ottenere i pacchetti serve l'accesso a Steam, come prima.
+- **Gratis, ma non ancora uscito:** questi pacchetti vengono ricordati e aggiunti appena escono. Ciò che è successo a programma chiuso viene recuperato al prossimo avvio.
+- **Anche il catalogo di Steam resta aggiornato:** lo stesso elenco nomina ogni gioco, DLC e demo appena modificati. Con il catalogo di Steam attivo, il programma li consulta nel negozio e scrive le risposte direttamente nella cache: prezzo, sconto, data di uscita, recensioni, nuovi titoli. Il normale aggiornamento del catalogo resta attivo per ciò che l'elenco di Steam non copre più.
+- **Decidi tu:** nove opzioni nel nuovo riquadro *In diretta da Steam* di Free Packages: ogni quanto, che cosa passa in testa, che cosa viene segnalato, se le scoperte vengono prese subito anche quando Free Packages non è in funzione (disattivato di norma) e per quanto tempo tutto viene ricordato.
 
 ## Controlli prima del riscatto (3.0.5)
 

@@ -9,26 +9,33 @@ SMOKE_TEST = "--qt-smoke-test"
 ZOOM_MARK = "SIA_WINDOW_ZOOM"
 
 
-def main(argv: list[str] | None = None) -> int:
+def software_only() -> None:
     # Qt Widgets must paint in software (raster): never let a leftover environment
     # variable switch them to Direct3D/OpenGL – that would wake up GPU overlays.
     for var in ("QT_WIDGETS_RHI", "QT_WIDGETS_RHI_BACKEND", "QT_QUICK_BACKEND"):
         os.environ.pop(var, None)
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
+
+def main(argv: list[str] | None = None) -> int:
+    software_only()
+
     from PySide6.QtCore import Qt, QTimer
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
-    from .. import cache_manager, cache_store, config as cfg, folder_move, purchase_result, update_tools, welcome
+    from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, \
+        update_tools, version_back, welcome
     from ..config import load_settings
     from ..i18n import Translator
     from . import designs
-    from .window import THEMES, MainWindow, apply_font_scale, setTheme, setThemeColor
+    from .window import THEMES, MainWindow, apply_font_scale
+    from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
 
     if SMOKE_TEST in sys.argv:
         _report_crashes()
     update_tools.wait_for_old_version(sys.argv[1:])
+    version_back.come_back()
     if folder_move.pending():
         from .part_folders import finish_move
         set_window_zoom(load_settings().qt_ui_zoom)      # Qt reads it only once
@@ -42,6 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg.set_log_dir(settings.log_dir)
     moved = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
     cache_store.set_memory_only(settings.cache_storage == cache_manager.STORAGE_MEMORY)
+    catalog_part.configure(settings)
     tr = Translator(settings.language)
     purchase_result.set_message_language(tr.language)
     _start_log(settings)
@@ -79,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
 
         QTimer.singleShot(4000, report)
     code = app.exec()
-    win.live.stop(wait=40)   # closes the running games cleanly and ends the log session
+    win.live.stop(wait=win.stopper.exit_wait)   # closes the running games cleanly and ends the log session
     cache_store.close_all()
     win.updates.finish()     # the new version or its Setup, if that is why we end
     if SMOKE_TEST in sys.argv:
@@ -102,20 +110,6 @@ def set_window_zoom(percent, env=None) -> None:
         env["QT_SCALE_FACTOR"], env[ZOOM_MARK] = f"{percent / 100:g}", "1"
 
 
-def end_process(code: int) -> None:
-    """End at once, after ``main`` has saved and closed everything.
-
-    Python would first take itself apart while threads (a price lookup, a scan) may still hand
-    their answer to a Qt object that is just being deleted; now and then that crashes the program.
-    """
-    for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.flush()
-        except (AttributeError, OSError, ValueError):    # a windowed .exe has no console
-            pass
-    os._exit(code)
-
-
 def _report_crashes() -> None:
     """Smoke test: say where a crash happened, also what Qt says just before it gives up."""
     import faulthandler
@@ -128,7 +122,7 @@ def _report_crashes() -> None:
 
 
 def _start_log(settings) -> None:
-    """Same log file, level and limits as the classic window."""
+    """Log file, level and limits from the settings."""
     from .. import __version__
     from .. import config as cfg
     from ..debug_log import LOG_ALL, format_settings_summary, get_logger
@@ -136,7 +130,9 @@ def _start_log(settings) -> None:
     logger = get_logger()
     logger.set_secrets((settings.api_key, settings.free_sessionid, settings.free_steam_login_secure,
                         settings.remote_token, settings.remote_pair_secret, settings.itad_key,
-                        settings.igdb_client_secret, settings.ai_key, settings.sgdb_key))
+                        settings.igdb_client_secret, settings.ai_key, settings.sgdb_key,
+                        settings.push_topic, settings.push_token, settings.ladder_key,
+                        settings.remote_relay_access, settings.remote_relay_key))
     logger.install_exception_hooks()
     level = settings.debug_log_level
     logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,

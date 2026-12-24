@@ -24,10 +24,10 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Callable, Optional, Protocol
+from typing import Any, Callable, Collection, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import remote_tls
+from . import remote_details, remote_tls
 
 API_VERSION = 1
 # What a client (the web page today, a native app later) may rely on. Bump
@@ -37,6 +37,10 @@ CAPABILITIES = (
     "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
     "action:game_toggle", "otp", "discover",
+    "push", "action:push_on", "action:push_off", "action:push_test",
+    "game", "achievements", "details",
+    "steam_login", "action:steam_login_start", "action:steam_login_cancel",
+    "relay",
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
@@ -123,6 +127,18 @@ def local_addresses() -> list[tuple[str, str]]:
     return out
 
 
+def used_address(addresses: list[tuple[str, str]], wanted: str) -> int:
+    """Index of the address for the QR code: the chosen one; while it is gone, one of the same kind,
+    else the first. -1 = there is none."""
+    kinds = [kind for _ip, kind in addresses]
+    for i, (ip, _kind) in enumerate(addresses):
+        if ip == wanted:
+            return i
+    if wanted and address_kind(wanted) in kinds:
+        return kinds.index(address_kind(wanted))
+    return 0 if addresses else -1
+
+
 def remote_url(ip: str, port: int, token: str = "", fingerprint: str = "", secret: str = "") -> str:
     """Link for the QR code. With a certificate fingerprint it is ``https`` and carries
     the fingerprint (``fp``, base64url) and the pairing secret (``s``) for pinning."""
@@ -141,6 +157,18 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
     total = len(rows)
     start = min(max(0, offset), total)
     return {"total": total, "offset": start, "items": rows[start:start + limit]}
+
+
+def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule: Collection[str],
+                 steam_down: bool = False) -> str:
+    """``paused`` of a mode in the status (v4.3.5): why its games wait, "" when they do not."""
+    if steam_down:
+        return "steam"
+    if own_play:
+        return "own_play"
+    if mode in other:
+        return "other_device"
+    return "schedule" if mode in schedule else ""
 
 
 def ping_info(app_kind: str, version: str, tls: bool = False) -> dict:
@@ -330,6 +358,7 @@ class RemoteServer:
         self.pair_secret = ""
         self._ssl: Optional[ssl.SSLContext] = None
         self.discovery = DiscoveryResponder(self)
+        self.seen: dict[str, float] = {}        # kind of address -> when a phone with the right code asked last
 
     @property
     def running(self) -> bool:
@@ -401,6 +430,11 @@ class RemoteServer:
             httpd.shutdown()
             httpd.server_close()
         self._thread = None
+
+    def note_phone(self, ip: str) -> None:
+        """Letters from the road come from this PC itself; the letter box counts those."""
+        if not ip.startswith("127."):
+            self.seen[address_kind(ip)] = time.time()
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> int:
@@ -547,6 +581,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # Server time: a phone whose clock is off can correct its one-time codes.
                 self._json(401, {"error": "wrong code", "time": int(time.time()), "otp": bool(server.pair_secret)})
                 return
+            server.note_phone(self.client_address[0])
             bridge = server.bridge
             if method == "GET" and endpoint == "status":
                 s = dict(bridge.remote_status())
@@ -565,6 +600,22 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # Lets a phone that was paired by typing learn the secret for later renewals.
                 self._json(200, {"fingerprint": server.tls.fingerprint if server.tls else "",
                                  "secret": server.pair_secret if server.tls else ""})
+            elif method == "GET" and endpoint == "push" and hasattr(bridge, "remote_push"):
+                # v4.3.1: the channel name of the push messages is a secret, so it needs the encrypted line.
+                self._json(200, bridge.remote_push(server.encrypted))
+            elif method == "GET" and endpoint == "relay" and hasattr(bridge, "remote_relay"):
+                # v4.5.9: the way on the road, with its keys: encrypted line only
+                self._json(200, bridge.remote_relay(server.encrypted))
+            elif method == "GET" and endpoint == "details" and hasattr(bridge, "remote_details"):
+                self._json(200, bridge.remote_details())
+            elif method == "GET" and endpoint in ("game", "achievements") and hasattr(bridge, "remote_details"):
+                # v4.4.8: what the phone shows when a game is tapped
+                appid = _int(q("appid"), 0)
+                found = bridge.remote_game(appid) if endpoint == "game" else bridge.remote_achievements(appid)
+                self._json(200 if found is not None else 404, found or {"error": "unknown game"})
+            elif method == "GET" and endpoint == "steam_login" and hasattr(bridge, "remote_steam_login"):
+                # v4.4.6: whoever has this address could offer their own login to the PC, so encrypted only.
+                self._json(200, bridge.remote_steam_login(server.encrypted))
             elif method == "GET" and endpoint == "events":
                 self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
             elif method == "GET" and endpoint == "log":
@@ -586,6 +637,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 if not action:
                     self._json(400, {"ok": False, "error": "missing action"})
                     return
+                if action.startswith("steam_login"):
+                    body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
                 res = bridge.remote_action(action, body)
                 self._json(400 if res.get("ok") is False else 200, res)
             else:
@@ -641,3 +694,25 @@ class UiThreadBridge:
 
     def remote_action(self, action: str, body: dict) -> dict:
         return self._call(lambda: self.inner.remote_action(action, body))
+
+    def remote_push(self, encrypted: bool) -> dict:
+        return self._call(lambda: self.inner.remote_push(encrypted))
+
+    def remote_relay(self, encrypted: bool) -> dict:
+        return self._call(lambda: self.inner.remote_relay(encrypted))  # type: ignore[attr-defined]
+
+    # v4.4.8: the window's thread only copies what it knows, the reading happens here
+    def _snapshot(self, appid: int = 0) -> remote_details.Snapshot:
+        return self._call(lambda: self.inner.remote_snapshot(appid))  # type: ignore[attr-defined]
+
+    def remote_details(self) -> dict:
+        return remote_details.overview(self._snapshot())
+
+    def remote_game(self, appid: int) -> Optional[dict]:
+        return remote_details.game(self._snapshot(appid), appid)
+
+    def remote_achievements(self, appid: int) -> Optional[dict]:
+        return remote_details.achievements(self._snapshot(appid), appid)
+
+    def remote_steam_login(self, encrypted: bool) -> dict:
+        return self._call(lambda: self.inner.remote_steam_login(encrypted))

@@ -10,6 +10,7 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 2. Connectez-vous normalement (Steam Guard inclus). La fenêtre se ferme toute seule.
 3. Les cookies sont stockés dans `config.json`, chiffrés en AES-256-GCM sur chaque système (depuis 3.7.9 ; avant, Windows les gardait dans le Gestionnaire d'identification), jamais en clair. *Se souvenir de moi* les renouvelle toutes les 24 heures en arrière-plan.
 4. **Depuis 3.7.0**, la connexion survit aussi aux mises à jour et redémarrages : si le programme démarre sans cookies, il les lit en arrière-plan dans le mini-navigateur (qui garde sa propre connexion Steam). Fermer la fenêtre de connexion compte comme *annulé*.
+5. **Renouvelée à temps :** jusqu'à trois heures avant l'expiration de la connexion Steam, le programme en récupère une nouvelle en arrière-plan, sans interrompre Free Packages. Pour cela, coche une fois *Se souvenir de moi* en te connectant. La petite fenêtre du navigateur est désormais fermée proprement, la connexion est donc vraiment conservée. **Seul Free Packages attend :** si tu dois quand même te reconnecter, le temps de jeu et les succès continuent. Après la connexion, Free Packages reprend au même paquet. Aucun message ne bloque plus tout le programme. (4.4.3)
 
 ## Recherche et filtres
 
@@ -25,6 +26,14 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 - **Les playtests sont un type à part :** désactivé par défaut. Le programme rejoint directement les playtests ouverts ; pour les fermés, il ne demande l'accès que si vous l'autorisez. Ils ne comptent pas dans la limite d'activation de Steam.
 - **La récupération fait une pause pendant que vous jouez :** quand un jeu que le programme n'a pas lancé est en cours, la récupération attend et reprend dès que vous le fermez, au choix après quelques minutes de plus. Activé par défaut.
 - **Après la mise à jour :** le catalogue demande une fois à Steam les langues de tous les titres (environ 25 minutes en arrière-plan). Toutes les options sont dans `config.json` (`free_*`).
+
+### Les nouveaux paquets gratuits en direct de Steam (4.2.7)
+
+- **Quelques minutes au lieu de la prochaine recherche :** Steam tient une liste publique de tout ce qui change dans son magasin. Le programme la lit désormais toutes les cinq minutes, et un nouveau paquet gratuit passe en tête de la file dans Free Packages, avant les milliers qui attendent déjà. Jusqu'ici, il n'apparaissait qu'après une nouvelle recherche complète.
+- **Sans connexion :** la liste est lue anonymement, sans votre compte, votre nom ni votre mot de passe. Seule la récupération demande votre connexion Steam, comme avant.
+- **Gratuit, mais pas encore sorti :** ces paquets sont retenus et ajoutés dès leur sortie. Ce qui s'est passé pendant que le programme était fermé est rattrapé au démarrage suivant.
+- **Le catalogue Steam reste frais lui aussi :** la même liste nomme chaque jeu, DLC et démo qui vient de changer. Si le catalogue Steam est activé, le programme les consulte dans le magasin et écrit les réponses directement dans le cache : prix, remise, date de sortie, évaluations, nouveaux titres. La mise à jour habituelle du catalogue continue pour ce que la liste de Steam ne couvre plus.
+- **À vous de choisir :** neuf options dans le nouveau cadre *En direct de Steam* de Free Packages : à quelle fréquence, ce qui passe en tête, ce qui est signalé, si les trouvailles sont récupérées aussitôt même quand Free Packages est arrêté (désactivé par défaut), et combien de temps tout est retenu.
 
 ## Vérifications avant récupération (3.0.5)
 

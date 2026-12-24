@@ -32,6 +32,7 @@ Stell dir das Fenster als Armaturenbrett eines Autos vor. Die Kommandozeile ist 
 | `steam-idle list` | listet die Spiele auf; auch `running`, `open`, `done`, `checked` |
 | `steam-idle log` | zeigt die neuesten Protokollzeilen |
 | `steam-idle remote on` | schaltet die Handy-Fernbedienung ein, zeigt Adresse, Code und QR-Code |
+| `steam-idle relay show` | Handy-Fernbedienung unterwegs: auch `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | listet Einstellungen auf oder ändert eine |
 | `steam-idle check` | prüft Steam, Anmeldung und Datenordner |
 | `steam-idle quit` | beendet den Server-Modus und schließt seine Spiele sauber |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 Alles andere kommt aus den Einstellungen; `steam-idle serve --help` listet die Optionen für einen einzelnen Lauf auf. Schließt sich Steam oder meldet es sich ab, pausiert der Server und macht danach von selbst weiter. *Strg+C* oder `steam-idle quit` beendet ihn sauber.
+
+`steam-idle serve playtime --playlist "Name"` startet eine Playlist über ihren Namen. `paid` nimmt nur bezahlte Spiele, `library` die ganze Bibliothek. (4.5.1)
 
 Unter Linux von selbst starten: Speichere das als `~/.config/systemd/user/steam-idle.service` und führe `systemctl --user enable --now steam-idle` aus.
 

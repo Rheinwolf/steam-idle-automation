@@ -9,8 +9,23 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 
 ## 🛒 Inventario y mercado (4.0.4)
 - **Inventario y mercado** (junto a los cromos): todos tus objetos de Steam con la oferta más barata, lo que recibes tras las comisiones de Steam, su valor en gemas y si rinde más vender o convertir en gemas. Las insignias muestran qué cromos faltan y cuánto cuestan. Tus propias ofertas se comparan con la más barata.
+- **Cromos que faltan en el bot de intercambio:** la lista de insignias muestra qué cromos que faltan tiene el bot de SteamCardExchange. Al abrir un conjunto, cada cromo que falta muestra sus existencias y su precio en créditos. Solo se muestra y se enlaza, el programa nunca envía una oferta de intercambio. una sola consulta sirve para todos los juegos y vale 6 horas. Solo se hace cuando la pides, sin inicio de sesión ni datos de la cuenta. El filtro, los límites y la consulta automática se pueden ajustar (`market_trade_*`). (4.3.4)
 - **Solo se vende tras tu sí:** está desactivado hasta que lo permitas. Después ves la lista exacta con precios y la confirmas, y Steam pregunta otra vez en su propia app del móvil. Se queda una copia de cada objeto y todos los cromos reflectantes, los objetos caros solo se ofrecen de uno en uno, hay un límite diario y una venta cuya respuesta se perdió nunca se repite.
 - **Ajustable:** regla de precio, precio mínimo, pausas, límites y más (`market_*`, `cards_order`, `cards_warmup_*` en `config.json`). Probado con datos de ejemplo, todavía no con una venta real en Steam.
+
+### Más para cromos y mercado (4.3.2)
+- **Orden de compra más alta:** el inventario muestra lo que alguien pagaría ahora mismo por un objeto. *Vender a órdenes de compra* vende al momento a ese precio, pero solo a partir de una parte de la oferta más barata que tú fijas (70 % de serie).
+- **Precios nuevos para tus ofertas:** el programa calcula precios nuevos según tu regla y muestra el antiguo y el nuevo lado a lado. Solo cambia lo que confirmas. Tú fijas cuánto puede bajar un precio y desde qué antigüedad y qué diferencia se toca.
+- **Sobres de cromos:** una pestaña nueva muestra para qué juegos puedes crear sobres, cuántas gemas cuestan y si compensa. Se crean y se abren allí mismo, tras una vista previa y tu sí. Como nada de eso se puede deshacer, está desactivado hasta que lo permitas.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
+- **«Sin sesión» aunque la tengas:** Steam da una sesión propia para sus páginas de la comunidad. El programa la obtiene ahora por sí mismo con su ventana de inicio de sesión; antes enviaba la de la tienda, que Steam rechaza allí. Conseguir cromos y el recuento de objetos de las rebajas en el ayudante de eventos tenían la misma causa. Si el programa aún no tiene guardada una ventana de inicio de sesión, inicia sesión una vez más.
+
+### El inventario tiene su propia página (4.3.6)
+- **Todo en una lista:** la nueva página *Inventario* de la ventana principal reúne todos tus inventarios de Steam: cromos, fondos, emoticonos, sobres de cromos y los objetos de tus juegos. Con el valor tras las comisiones de Steam, como lista o sumado por juego, y con filtros por juego, tipo, estado y precio.
+- **Vaciarlo todo:** *Vender todo lo mostrado* ofrece lo que deje tu filtro. Antes ves cada objeto, el número de piezas y lo que recibes tras las comisiones; sin tu sí no se vende nada. Según la cuenta, Steam pide después confirmar cada oferta en su aplicación móvil. El programa te avisa, pero no puede hacerlo por ti.
+- **Tus favoritos se quedan:** *Proteger / desproteger* evita que un objeto se venda, se convierta en gemas o se abra. *No vender nunca objetos de este juego* excluye un juego entero. Lo que supere el precio que fijes (2 por defecto) solo se ofrece de uno en uno.
+- **Reglas propias:** precio mínimo, copias que se quedan, tipos, límites diarios, pausas, columnas y doble clic se ajustan en la misma página. La ventana del mercado conserva sus propias reglas, más prudentes. La lista se puede guardar como archivo CSV.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
 
 ## 💖 Lista de deseados y alarma de ofertas (3.1.9)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
@@ -41,8 +56,9 @@ Crea colecciones de Steam adicionales según reglas que marques: género, grupos
 
 ### Colecciones que se llenan solas según reglas (3.9.6)
 - **«Todas las demos», «todos con el 100 % de logros», «todo con un 90 % o más de reseñas positivas»:** en *🏷 Ordenar colecciones* cada regla mantiene llena una colección de Steam, o una por género, etiqueta principal, valoración, tipo, año de lanzamiento o desarrollador.
-- **Plantillas y editor de reglas:** 11 reglas listas en *Desde plantilla* o las tuyas con 23 condiciones (tipo, género, etiquetas, valoración, logros, tiempo de juego, precio, Steam Deck, colecciones propias …), unidas con «todas» o «al menos una». El tamaño mínimo, «solo los 20 mejores» y las excepciones están en *Avanzado*; el número de juegos que encajan se muestra en directo.
+- **Plantillas y editor de reglas:** 16 reglas listas en *Desde plantilla* o las tuyas con 28 condiciones (tipo, género, etiquetas, valoración, logros, tiempo de juego, precio, Steam Deck, colecciones propias …), unidas con «todas» o «al menos una». El tamaño mínimo, «solo los 20 mejores» y las excepciones están en *Avanzado*; el número de juegos que encajan se muestra en directo.
 - **Nada sin vista previa ni copia de seguridad:** la vista previa nombra cada juego que entra (＋) o sale (−), solo se escriben las colecciones que cambian y la copia se compara antes con el original. Mientras falten datos de la tienda, la escritura está bloqueada. Tus propias colecciones nunca se tocan.
+- **En las reglas de colecciones (4.3.3):** la duración, la parte ya jugada, los días desde la última partida y ProtonDB son condiciones nuevas, así que «verificado en Steam Deck y menos de 10 horas» es una sola regla. Entre las plantillas nuevas están *Dominados* (100 % de logros y más tiempo jugado del que hace falta para terminarlo) y *Abandonados* (empezado, sin terminar y sin tocar durante meses). a ProtonDB se le pregunta juego por juego y solo por los que cumplen todas las demás condiciones. Las respuestas se guardan. Mientras falte una nota, la escritura de colecciones queda bloqueada para que ningún juego salga por error. Las duraciones vienen de IGDB con tu propia clave gratuita o de los tiempos que hayas escrito.
 
 ## 🧹 Restos de Steam
 Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos desinstalados (activado por defecto, `cleanup_steam_leftovers`). Botones *Limpiar restos de Steam* y *Reiniciar Steam*.
@@ -73,10 +89,28 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **Conoces el tamaño antes de empezar:** el programa carga unas cuantas imágenes reales y dice cuánto espacio y tiempo necesita el resto. Medido en diciembre de 2026 para toda la tienda: unos 12 GB en tamaño normal, 3 GB en pequeño, 25 GB en grande, varias horas en segundo plano.
 - **Tú eliges:** toda la tienda, solo tu biblioteca o solo tu lista de deseados; juegos, DLC, demos y más; tamaño de imagen, carpeta, límite en GB, velocidad y horario (`spic_*`). Hace una pausa mientras juegas tú.
 - **Parar y seguir:** pausa cuando quieras, tras un reinicio continúa donde se quedó. Los dos programas comparten el archivo y nunca cargan dos veces la misma imagen. Antes de borrar siempre se pregunta.
-- **Más memoria para imágenes:** 256 MB en lugar de 64, hasta 8 GB (`qt_pic_memory_mb`). La ventana clásica de Python no muestra imágenes, pero puede cargarlas para las demás.
+- **Más memoria para imágenes:** 256 MB en lugar de 64, hasta 8 GB (`qt_pic_memory_mb`).
+
+## 🗃️ Resumen del año (4.4.1)
+- **El expediente laboral de tu PC:** el botón *Resumen del año* de la página de estadísticas abre un expediente con cinco hojas: Fichajes, Turnos, Tareas, Méritos, Informe. Cada hoja se puede guardar como imagen.
+- **Solo lo demostrado:** cuenta las sesiones registradas y las horas de desbloqueo de Steam, no estima nada e indica desde qué día hay datos. En el primer inicio lee sesiones anteriores del propio registro del programa. Con varias cuentas de Steam lo omite, porque el registro no dice de quién era cada sesión.
+- **Ambos programas toman nota:** qué juego funcionó y cuándo, y cuándo se obtuvo un paquete gratuito, ahora se guarda para siempre en un pequeño archivo por año en la carpeta de datos (`play_history_2026.json`). Se queda en tu ordenador.
+- **Seis opciones:** por ejemplo, el número de juegos de la lista, ocultar los nombres de los juegos o frases sobrias en lugar del guiño.
 
 ## 🔎 Búsqueda en la tienda (3.9.2)
 Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el catálogo de Steam en caché (~200 000 apps). Filtros por tipo, precio, descuento, logros, reseñas, fecha de lanzamiento, plataformas, Steam Deck, etiquetas, categorías, desarrollador y editor, o una línea de búsqueda como `trofeos>=5000 precio<=2`. **Ocultar juegos de la biblioteca** está activado por defecto. Plantillas: *5000+ logros*, *juegos más baratos para el contador de juegos* (juegos de pago reales, sin free-to-play, ordenados por precio), *bien valorados y baratos* y más; puedes guardar las tuyas. Columnas, orden y límite en *Opciones de visualización*; exportación CSV. La primera vez el catálogo obtiene una sola vez los campos extra (unos 25 minutos en segundo plano).
+
+**En la búsqueda de la tienda (4.3.3):** dos columnas nuevas, la duración para terminar un juego y *ProtonDB* (lo bien que funciona un juego en Linux y Steam Deck). Ambas se pueden ordenar, filtrar en el formulario y escribir en la línea de búsqueda, por ejemplo `deck:verified beat<=10` o `proton:gold`. El botón *Cargar tiempos y ProtonDB* consulta los juegos de la búsqueda actual.
+
+- **Packs junto a Juegos en la búsqueda de la tienda:** todos los bundles y paquetes de Steam (unos 49.500) con su número de juegos, cuántos son nuevos para ti y el precio por juego nuevo. Con búsquedas ya preparadas como *Lo más barato por juego* o *Todo hasta 1 €*, filtros y orden. La primera carga tarda unos diez minutos; después la lista aparece al instante. (4.5.4)
+- **Marcar y reunir:** marca juegos y paquetes en las dos listas, por ejemplo todos los de 49 céntimos, y *Poner en el carrito* los pone juntos en tu carrito de Steam. Antes ves la lista con los precios de hoy. Lo que ya tienes, lo que ya está en el carrito o en un paquete marcado se deja fuera.
+- **El programa nunca paga:** solo llena el carrito. La compra la terminas tú en la página de Steam.
+- **Nota honesta:** la carga de paquetes y precios se probó con el Steam real. Llenar el carrito de una cuenta con sesión iniciada solo se ha probado por ahora con un Steam simulado.
+
+- **Catálogo de paquetes:** las opciones de caché tienen un bloque nuevo debajo del catálogo de Steam. *Guardar en caché todo el catálogo de paquetes* pregunta a Steam por cada número de paquete que existe y guarda las respuestas en `steam_cache.db`: nombre, precio, contenido y descuento de todo lo que hay en la tienda, y lo que Steam revela de los paquetes fuera de la tienda. De muchos de ellos Steam solo dice que existen. (4.6.2)
+- **A tu ritmo:** lo inicias, lo pausas y lo actualizas por separado de todo lo demás. La primera pasada dura unas cinco o seis horas; tras una pausa o un reinicio sigue en el mismo punto. Está apagado hasta que lo enciendas, y tú eliges cuánto se carga.
+- **Se mantiene al día solo:** los paquetes que nombra la lista de cambios de Steam se vuelven a consultar en pocos minutos. Además hay pasadas cortas según la regla de la tabla de cachés y una completa cada 30 días. Actualizar nunca borra nada.
+- **Búsqueda de paquetes incluida:** mientras el catálogo está encendido, la búsqueda de paquetes usa su lista y ya no carga una propia.
 
 ## 🔎 Búsqueda en cada columna (3.0.2)
 Cada tabla tiene un buscador por columna: texto, `!palabra` (sin), `>20`, `<5`, `5..10`, `a | b` (o).

@@ -17,6 +17,9 @@ much as possible at once, writes down what it did (:func:`save_journal`) and sta
 program copies what changed meanwhile, switches and cleans up before it opens its window
 (:func:`resume`). Backups and logs move while the program runs (:func:`finish_now`).
 
+A folder with data of its own at the new place can also be *connected* (:data:`MERGE`, v4.5.8): both sides
+are put together by :mod:`folder_merge`.
+
 Analogy: a removal firm that carries every box over, ticks it off the list with you, and only hands
 back the keys of the old flat when the list is complete.
 
@@ -35,7 +38,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Mapping, Optional
 
-from . import config as cfg, safe_store
+from . import config as cfg, folder_merge, safe_store
 from .debug_log import dlog_info, dlog_warn
 
 DATA, CACHE, PICTURES, SAVES, SHOTS, LOGS = "data", "cache", "pictures", "saves", "shots", "logs"
@@ -49,8 +52,8 @@ SUBFOLDER = {CACHE: "cache", PICTURES: "cache", SAVES: "savegames", SHOTS: "scre
 
 COMPARE = ("content", "size")            # setting move_compare
 ORIGINALS = ("delete", "keep")           # setting move_originals
-ADOPT, REPLACE = "adopt", "replace"      # the new place already holds such files
-CONFLICTS = (ADOPT, REPLACE)
+ADOPT, REPLACE, MERGE = "adopt", "replace", "merge"      # the new place already holds such files
+CONFLICTS = (ADOPT, REPLACE, MERGE)
 
 PART = ".sia-part"
 REPLACED = "_replaced"                   # what lay at the new place before, never deleted by the program
@@ -61,21 +64,23 @@ JOURNAL = "folder_move_python.json"
 # error codes; texts: "fold_err_<code>"
 E_SAME, E_INSIDE, E_REFUSED, E_SPACE, E_WRITE = "same", "inside", "refused", "space", "write"
 E_READ, E_DIFFERENT, E_BUSY, E_CANCEL = "read", "different", "busy", "cancel"
+E_NOTHING, E_NEWER = "nothing", "newer"                  # connecting: no folder of ours, or of a newer program
 
 # -- which files are ours --------------------------------------------------------------------------
-_DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "eta_stats", "first_seen",
-              "event_helper", "own_games", "own_prices", "own_times", "keys_redeemed", "licence", "market_log",
-              "wishlist_alerts", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
+_DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live",
+              "eta_stats", "first_seen",
+              "event_helper", "own_games", "own_prices", "tripwire", "own_times", "rank_hunter", "keys_redeemed",
+              "licence", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "phone_push", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",
               "update_handoff_python", "update_handoff_flutter", "update_leftovers_python",
-              "update_leftovers_flutter")
+              "update_leftovers_flutter", "version_back_python", "version_back_flutter", r"play_history_\d{4}")
 # ".bak", ".corrupt", ".corrupt-2" … of a file belong to it; ".lock" and ".tmp" are litter of a running program
 _SIDE = r"(?:\.(?:bak|corrupt)[\w.-]*)?"
 _DATA_FILE = re.compile(r"(?:" + "|".join(_DATA_JSON) + r")\.json" + _SIDE + r"|remote_tls_(?:cert|key)\.pem"
                         r"|(?:lib)?steam_api(?:64)?\.(?:dll|so|dylib)", re.IGNORECASE)
-_DATA_DIRS = ("accounts", "collections_backup", "stats_backups", "steam_login_profile")
-_CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("family.json", "workshop_details.json", "market_prices.json",
-                                         "ludusavi_manifest.json")
+_DATA_DIRS = ("accounts", "collections_backup", "stats_backups", "steam_login_profile", "version_backups")
+_CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices.json",
+                                         "trade_stock.json", "ludusavi_manifest.json")
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
@@ -269,7 +274,7 @@ class Plan:
         return [s.place for s in self.steps if s.place in main and (s.dst / main[s.place]).is_file()]
 
     def answer(self, conflict: str) -> None:
-        """ADOPT: use what lies there. REPLACE: ours counts, the other files are set aside."""
+        """ADOPT: use what lies there. REPLACE: ours counts, the other files are set aside. MERGE: both."""
         taken = self.taken()
         for step in self.steps:
             if step.place in taken or DATA in taken:
@@ -324,16 +329,21 @@ def make_plan(targets: Mapping[str, str], settings: Any) -> Plan:
             steps.append(Step(place, src, goal))
             if place == PICTURES and getattr(settings, "spic_place", ""):
                 changes["spic_place"] = str(goal)
+    check_inside(steps)
+    if not steps and not changes:
+        raise MoveError(E_SAME, data)
+    mode, custom = _storage_mode(data) if steps and steps[0].place == DATA else ("", "")
+    return Plan(steps, changes, mode, custom)
+
+
+def check_inside(steps: list[Step]) -> None:
+    """Nobody can carry a box into itself."""
     trees = [s.src / d for s in steps for d in (_DATA_DIRS if s.place == DATA else ("cover_cache",)
                                                 if s.place == CACHE else ())]
     trees += [Path(e.path) for s in steps if s.place == SAVES for e in _names(s.src) if _SAVE_DIR.fullmatch(e.name)]
     for step in steps:
         if any(_same(step.dst, t) or _below(step.dst, t) for t in trees):
             raise MoveError(E_INSIDE, step.dst)
-    if not steps and not changes:
-        raise MoveError(E_SAME, data)
-    mode, custom = _storage_mode(data) if steps and steps[0].place == DATA else ("", "")
-    return Plan(steps, changes, mode, custom)
 
 
 def measure(steps: Iterable[Step]) -> tuple[int, int]:
@@ -373,6 +383,9 @@ def _long(path: Any) -> str:
     return text
 
 
+PER_FILE = 64 * 1024     # what opening, naming and deleting one file weighs in the bar, next to its bytes
+
+
 @dataclass
 class Progress:
     files: int = 0
@@ -380,11 +393,13 @@ class Progress:
     size: int = 0
     total_size: int = 0
     name: str = ""
-    phase: str = "copy"                      # copy | finish | delete
+    phase: str = "copy"                      # copy | finish | merge | delete
+    work: int = 0                            # v4.5.6: what the bar shows: bytes copied, bytes compared and files
+    total_work: int = 0
 
     @property
     def share(self) -> float:
-        return min(1.0, self.size / self.total_size) if self.total_size else 0.0
+        return min(1.0, self.work / self.total_work) if self.total_work else 0.0
 
 
 @dataclass
@@ -396,6 +411,8 @@ class Result:
     both: list[str] = field(default_factory=list)      # another file of that name lay there: original kept
     replaced: list[str] = field(default_factory=list)  # folders with what lay at the new place before
     adopted: list[str] = field(default_factory=list)   # places that use what already lay there
+    merged: list[str] = field(default_factory=list)    # places where both sides were put together
+    lost: list[str] = field(default_factory=list)      # config keys of secrets this PC cannot open
     error: Optional[MoveError] = None
 
 
@@ -410,12 +427,19 @@ class Mover:
         self.originals = originals if originals in ORIGINALS else ORIGINALS[0]
         self.cancel = cancel or threading.Event()
         self.progress = Progress()
+        self._goal = 0                                        # the bar when the current file is done
         self._report = report or (lambda _p: None)
         self.done: dict[tuple[int, str], Signature] = {}      # compared: this state of the original is over there
         self.wrote: set[tuple[int, str]] = set()              # files at the new place that we made
         self.both: set[tuple[int, str]] = set()
         self.stamp = time.strftime("%Y-%m-%d_%H-%M-%S")
         self.replaced: dict[tuple[int, str], Path] = {}
+        self.merge: set[tuple[int, str]] = set()              # both sides have it: folder_merge decides
+        self.made: set[tuple[int, str]] = set()               # written by folder_merge
+        self.logins: set[tuple[int, str]] = set()             # browser profiles that only we have
+        self.prefer = ""                                      # whose settings count when merging
+        self.lost: list[str] = []
+        self.blank: dict[tuple[int, str], Path] = {}          # stands for "no such file was there"
 
     # -- copying -----------------------------------------------------------------------------------
     def _paths(self, i: int, rel: str) -> tuple[Path, Path]:
@@ -423,10 +447,14 @@ class Mover:
         return step.src / rel, Path(safe_store.inside(step.dst, rel))
 
     def _aside(self, i: int, rel: str) -> Path:
-        return Path(safe_store.inside(self.steps[i].dst, os.path.join(f"{REPLACED} {self.stamp}", rel)))
+        return Path(safe_store.inside(self.steps[i].dst, os.path.join(self._aside_name(i), rel)))
 
-    def _watch(self, more: int = 0) -> None:
+    def _aside_name(self, i: int) -> str:
+        return f"{folder_merge.BEFORE if self.steps[i].conflict == MERGE else REPLACED} {self.stamp}"
+
+    def _watch(self, more: int = 0, work: int = 0) -> None:
         self.progress.size += more
+        self.progress.work = min(self.progress.work + more + work, self._goal)
         self._report(self.progress)
         if self.cancel.is_set():
             raise MoveError(E_CANCEL)
@@ -436,7 +464,7 @@ class Mover:
         with open(_long(path), "rb") as fh:
             while block := fh.read(CHUNK):
                 digest.update(block)
-                self._watch()
+                self._watch(work=len(block))
         return digest.hexdigest()
 
     def _equal(self, a: Path, b: Path) -> bool:
@@ -459,7 +487,10 @@ class Mover:
     def _set_aside(self, i: int, rel: str) -> None:
         dst, away = self._paths(i, rel)[1], self._aside(i, rel)
         os.makedirs(_long(away.parent), exist_ok=True)
-        os.replace(_long(dst), _long(away))
+        if self.steps[i].conflict == MERGE and os.path.lexists(_long(away)):
+            os.unlink(_long(dst))                             # a second try after a crash: the first one counts
+        else:
+            os.replace(_long(dst), _long(away))
         self.replaced[(i, rel)] = away
 
     def _clear(self) -> None:
@@ -472,10 +503,10 @@ class Mover:
                 continue
             for rel in list(files_of(step.place, step.dst)):
                 if (i, rel) not in self.wrote and (i, rel) not in self.done and \
-                        (step.conflict == REPLACE or rel.endswith(".db-wal")):
+                        (step.conflict == REPLACE or rel.endswith(".db-wal") and not _has(step.dst, rel[:-4])):
                     self._set_aside(i, rel)
             for name in ("steam_cache.db-shm", "store_pictures.db-shm"):
-                if step.place in (CACHE, PICTURES) and (step.dst / name).is_file():
+                if step.place in (CACHE, PICTURES) and (step.dst / name).is_file() and not _has(step.dst, name[:-4]):
                     try:
                         (step.dst / name).unlink()
                     except OSError:
@@ -545,6 +576,9 @@ class Mover:
             self._clear()
         except OSError as exc:                                # another program has it open
             raise MoveError(E_WRITE, exc.filename or self.steps[0].dst, str(exc)) from exc
+        self.logins |= {(i, folder_merge._login(rel)) for i, rel in self.wrote if folder_merge._login(rel)}
+        self.merge = {(i, rel) for i, rel in self._all()
+                      if self.steps[i].conflict == MERGE and folder_merge.claims(self, i, rel)}
         open_, room = [], {}
         for i, rel in self._all():
             try:
@@ -552,12 +586,17 @@ class Mover:
             except OSError:
                 continue
             if self.done.get((i, rel)) != sig:
-                open_.append((i, rel))
+                if (i, rel) not in self.merge:
+                    open_.append((i, rel, sig[0]))
                 room[i] = room.get(i, 0) + sig[0]
-        size = sum(room.values())
+        size = sum(room.values()) - sum(self._size(i, rel) for i, rel in self.merge)
         self.progress = Progress(total_files=len(open_), total_size=size, phase="finish" if self.done else "copy")
+        passes = 2 if self.compare == "content" else 1        # every byte is written, then read again
+        self.progress.total_work = size * passes + len(open_) * PER_FILE
+        self._goal = 0
         self._space(room)
-        for i, rel in open_:
+        for i, rel, bytes_ in open_:
+            self._goal += bytes_ * passes + PER_FILE
             try:
                 self._copy(i, rel, final)
             except MoveError as exc:
@@ -570,6 +609,7 @@ class Mover:
                     raise MoveError(E_READ, self.steps[i].src / rel, str(exc)) from exc
                 dlog_info("folders", f"later: {rel}: {exc}")
             self.progress.files += 1
+            self.progress.work = self._goal                   # also when there was nothing to copy
             self._watch()
         changed = [(i, rel) for i, rel in self._all() if self._stale(i, rel)] if final else []
         if changed:                                           # written to while we were busy with the others
@@ -577,8 +617,14 @@ class Mover:
                 raise MoveError(E_BUSY, self.steps[changed[0][0]].src / changed[0][1])
             self.copy(final=True, rounds=rounds - 1)
 
+    def _size(self, i: int, rel: str) -> int:
+        try:
+            return os.lstat(self.steps[i].src / rel).st_size
+        except OSError:
+            return 0
+
     def _stale(self, i: int, rel: str) -> bool:
-        if (i, rel) in self.both:
+        if (i, rel) in self.both or (i, rel) in self.merge:
             return False
         try:
             return self.done.get((i, rel)) != _signature(self.steps[i].src / rel)
@@ -618,6 +664,16 @@ class Mover:
                 os.unlink(_long(dst))
             except OSError:
                 pass
+        for i, rel in sorted(self.made):                      # merged files: the version from before counts again
+            dst, away = self._paths(i, rel)[1], self.replaced.get((i, rel))
+            if (i, rel) in self.blank:
+                self.replaced.pop((i, rel), None)
+                away.unlink(missing_ok=True)
+                away = None
+            try:
+                os.replace(_long(away), _long(dst)) if away is not None else os.unlink(_long(dst))
+            except OSError:
+                pass
         for (i, rel), away in self.replaced.items():
             dst = self._paths(i, rel)[1]
             try:
@@ -626,9 +682,11 @@ class Mover:
             except OSError:
                 pass
         for i, step in enumerate(self.steps):
-            _prune([step.dst / rel for j, rel in (*self.wrote, *self.replaced) if j == i], step.dst)
-            _prune([a for (j, _r), a in self.replaced.items() if j == i], step.dst)
+            _prune([step.dst / rel for j, rel in (*self.wrote, *self.made, *self.replaced) if j == i], step.dst)
+            _prune([a for (j, _r), a in (*self.replaced.items(), *self.blank.items()) if j == i], step.dst)
         self.wrote.clear()
+        self.made.clear()
+        self.blank.clear()
         self.replaced.clear()
         self.done.clear()
 
@@ -637,14 +695,15 @@ class Mover:
         left: list[str] = []
         if self.originals == "keep":
             return left
-        self.progress = Progress(total_files=len(self.done), phase="delete")
+        self.progress = Progress(total_files=len(self.done), phase="delete", total_work=len(self.done))
         for (i, rel), sig in sorted(self.done.items()):
             src, dst = self._paths(i, rel)
             self.progress.files += 1
+            self.progress.work += 1
             self.progress.name = rel
             self._report(self.progress)
             try:
-                if _signature(src) != sig or not os.path.isfile(_long(dst)):
+                if _signature(src) != sig or (i, rel) not in self.merge and not os.path.isfile(_long(dst)):
                     left.append(str(src))                     # changed since it was compared: keep it
                     continue
                 os.unlink(_long(src))
@@ -655,6 +714,8 @@ class Mover:
                 left.append(str(src))
         for i, step in enumerate(self.steps):
             _prune([step.src / rel for j, rel in self.done if j == i], step.src)
+            if step.conflict != ADOPT and not _same(step.src, step.dst):
+                _drop_empty_trees(step)
         for i, step in enumerate(self.steps):                 # litter of the old program, then the empty folder
             ours = {os.path.basename(rel) for j, rel in self.done if j == i}
             for e in _names(step.src):
@@ -673,10 +734,29 @@ class Mover:
 
     def result(self, left: Iterable[str] = ()) -> Result:
         size = sum(sig[0] for sig in self.done.values())
-        replaced = sorted({str(self.steps[i].dst / f"{REPLACED} {self.stamp}") for i, _rel in self.replaced})
+        replaced = sorted({str(self.steps[i].dst / self._aside_name(i)) for i, _rel in self.replaced})
         return Result([(s.place, str(s.src), str(s.dst)) for s in self.steps], len(self.done), size, list(left),
                       [str(self.steps[i].src / rel) for i, rel in sorted(self.both)], replaced,
-                      adopted=[s.place for s in self.steps if s.conflict == ADOPT])
+                      adopted=[s.place for s in self.steps if s.conflict == ADOPT],
+                      merged=[s.place for s in self.steps if s.conflict == MERGE], lost=list(self.lost))
+
+
+def _drop_empty_trees(step: Step) -> None:
+    """v4.5.6: a browser profile has folders that never held a file; they stayed behind as an empty skeleton."""
+    if step.place == DATA:
+        tops = [step.src / name for name in _DATA_DIRS]
+    elif step.place == SAVES:
+        tops = [step.src / e.name for e in _names(step.src) if _SAVE_DIR.fullmatch(e.name)]
+    else:
+        return
+    for top in tops:
+        if top.is_symlink():
+            continue
+        for here, _dirs, _files in os.walk(_long(top), topdown=False):
+            try:
+                os.rmdir(here)                                # only works when nothing is in it
+            except OSError:
+                pass
 
 
 def _prune(files: Iterable[Path], top: Path) -> None:
@@ -698,8 +778,10 @@ def _prune(files: Iterable[Path], top: Path) -> None:
 def mover_for(plan: Plan, settings: Any, **more: Any) -> Mover:
     if any(s.conflict not in CONFLICTS for s in plan.steps if s.place in plan.taken()):
         raise ValueError("Plan.answer() first: settings or caches already lie there")
-    return Mover(plan.steps, compare=getattr(settings, "move_compare", ""),
-                 originals=getattr(settings, "move_originals", ""), **more)
+    mover = Mover(plan.steps, compare=getattr(settings, "move_compare", ""),
+                  originals=getattr(settings, "move_originals", ""), **more)
+    mover.prefer = str(getattr(settings, "connect_settings", "") or folder_merge.OLD)
+    return mover
 
 
 def finish_now(plan: Plan, mover: Mover, settings: Any, save: Callable[[Any], None]) -> Result:
@@ -738,7 +820,7 @@ def save_journal(plan: Plan, mover: Mover, settings: Any) -> None:
         "version": 1, "mode": plan.mode, "custom_dir": plan.custom, "changes": plan.changes,
         "before": {"data": str(cfg.DATA_DIR), "settings": {k: getattr(settings, k, "") for k in plan.changes}},
         "steps": [[s.place, str(s.src), str(s.dst), s.conflict] for s in plan.steps],
-        "compare": mover.compare, "originals": mover.originals, "stamp": mover.stamp,
+        "compare": mover.compare, "originals": mover.originals, "stamp": mover.stamp, "prefer": mover.prefer,
         "done": [[i, rel, *sig] for (i, rel), sig in sorted(mover.done.items())],
         "wrote": [list(k) for k in sorted(mover.wrote)],
         "replaced": [list(k) for k in sorted(mover.replaced)],
@@ -775,6 +857,7 @@ def _read_journal() -> Optional[tuple[Plan, Mover]]:
             return None
         mover = Mover(steps, compare=data["compare"], originals=data["originals"])
         mover.stamp = re.sub(r"[^\d_-]", "", str(data["stamp"])) or mover.stamp
+        mover.prefer = str(data.get("prefer") or folder_merge.OLD)
         mover.done = {(int(i), str(rel)): (int(a), int(b)) for i, rel, a, b in data["done"]}
         mover.wrote = {(int(i), str(rel)) for i, rel in data["wrote"]}
         mover.replaced = {(int(i), str(rel)): mover._aside(int(i), str(rel)) for i, rel in data["replaced"]}
@@ -815,6 +898,8 @@ def resume(report: Optional[Callable[[Progress], None]] = None) -> Optional[Resu
     old, new = Path(cfg.DATA_DIR), plan.data
     try:
         mover.copy(final=True)
+        if mover.merge:
+            mover.lost = folder_merge.run(mover, mover.prefer, plan.changes)
         _change_settings(new, plan.changes)                   # in the copy when the data folder moves
         if plan.mode:
             if plan.steps[0].conflict == ADOPT:

@@ -1,17 +1,14 @@
 """Both windows of the store picture archive (v4.1.7): settings block, question before the start, lists. No network."""
-import gc
 import importlib.util
 import os
 import sys
 import tempfile
 import time
-import types
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from steam_idle import config as cfg, store_pictures as sp
-from steam_idle.catalog import CatalogApp
 from steam_idle.config import Settings
 from steam_idle.engine_pictures import estimate_text, state_text
 from steam_idle.i18n import TEXTS, Translator
@@ -90,9 +87,9 @@ class QtTest(unittest.TestCase):
 
     def part(self):
         self.win.switchTo(self.win.settings_page)
-        self.win.settings_page.open("library")
+        self.win.settings_page.open("cache")
         self.pump(0.1)
-        return self.win.settings_page.pages["library"].parts()["store_pictures"]
+        return self.win.settings_page.pages["cache"].parts()["store_pictures"]
 
     def shown(self, part):
         return [n for n in ("start", "pause", "go_on", "off", "remove") if not getattr(part, n).isHidden()]
@@ -171,89 +168,6 @@ class QtTest(unittest.TestCase):
 
 def put(archive, pictures):
     archive.put([(appid, blob, "v1", 1) for appid, blob in pictures.items()], (), (), 1)
-
-
-class ClassicTest(unittest.TestCase):
-    def test_form_and_orders(self):
-        try:
-            import tkinter as tk
-            from tkinter import ttk
-            root = tk.Tk()
-        except Exception as exc:  # noqa: BLE001 - no Tk or no screen
-            self.skipTest(str(exc))
-        self.addCleanup(gc.collect)          # see tests/test_qt_family.py
-        self.addCleanup(root.destroy)
-        import queue
-        from steam_idle import store_pictures_ui as ui
-        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-        self.addCleanup(tmp.cleanup)
-        folder = mock.patch.object(cfg, "CACHE_DIR", Path(tmp.name).resolve())
-        folder.start()
-        self.addCleanup(folder.stop)
-
-        class Window(ui.StorePicturesMixin):
-            def __init__(self) -> None:
-                self.root, self.t, self.settings = root, Translator("en"), Settings()
-                self.vars, self._settings_groups, self.games = {}, {}, None
-                self.events, self.lines, self.saves = queue.Queue(), [], 0
-                self._append = self.log = self.lines.append
-                self._catalog = types.SimpleNamespace(apps={1: CatalogApp(name="a", kind=0, coming_soon=False)})
-                self.pipeline_active, self.card_farmer = False, None
-                self.slot_pool = types.SimpleNamespace(active_appids=set)
-                self._spic_init()
-                self.store_pictures.tick = lambda: None       # nothing is loaded here
-                self._build_store_pictures_group(ttk.Frame(root))
-
-            def _idle_runners(self) -> list:
-                return []
-
-            def _load_catalog_async(self) -> None:
-                pass
-
-            def _save_settings(self, _s=None) -> None:
-                self.saves += 1
-
-            def turn(self, until) -> None:
-                end = time.monotonic() + 5
-                while time.monotonic() < end and not until():
-                    try:
-                        self.events.get(timeout=0.02)[1]()
-                    except queue.Empty:
-                        pass
-
-        w = Window()
-        self.addCleanup(w._spic_close)
-        s = w.settings
-        w._spic_apply()
-        self.assertEqual(s, Settings(), "only looking must not change anything")
-        w.vars["spic_size"].set(w.t("spic_size_large"))
-        w.vars["spic_min_reviews"].set("nonsense")
-        w.vars["spic_parallel"].set("99")
-        w.vars["spic_demos"].set(not sp.DEFAULTS["spic_demos"])
-        w._spic_apply()
-        self.assertEqual((s.spic_size, s.spic_min_reviews, s.spic_parallel, s.spic_demos),
-                         ("large", 0, 16, not sp.DEFAULTS["spic_demos"]))
-        with mock.patch.object(w.store_pictures, "estimate", return_value=ASK), \
-                mock.patch.object(ui.messagebox, "askyesno", return_value=False) as ask:
-            w._spic_measure()
-            w.turn(lambda: ask.called)
-            self.assertIn("1,000", ask.call_args.args[1])
-            self.assertFalse(s.spic_on)
-            ask.return_value = True
-            w._spic_measure()
-            w.turn(lambda: s.spic_on)
-        self.assertTrue(s.spic_on)
-        w._spic_buttons["pause"].invoke()
-        self.assertTrue(s.spic_paused)
-        self.assertTrue(w._spic_buttons["pause"].instate(["disabled"]))
-        put(w.store_pictures.archive, {7: b"x" * 500})
-        w.store_pictures.count()
-        w._spic_show()
-        with mock.patch.object(ui.messagebox, "askyesno", return_value=True):
-            w._spic_buttons["delete"].invoke()
-            w.turn(lambda: bool(w.lines))
-        self.assertEqual(w.lines, [w.t("spic_deleted")])
-        self.assertFalse(s.spic_on or w.store_pictures.has(7))
 
 
 if __name__ == "__main__":

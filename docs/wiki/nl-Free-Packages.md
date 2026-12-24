@@ -10,6 +10,7 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 2. Log gewoon in (met Steam Guard). Het venster sluit vanzelf.
 3. De cookies staan in `config.json`, op elk systeem versleuteld met AES-256-GCM (sinds 3.7.9; daarvoor bewaarde Windows ze in Referentiebeheer), nooit als platte tekst. *Onthoud mij* vernieuwt ze elke 24 uur op de achtergrond.
 4. **Sinds 3.7.0** overleeft de aanmelding ook updates en herstarts: start het programma zonder cookies, dan leest het ze op de achtergrond uit de mini-browser (die zijn eigen Steam-aanmelding houdt). Het venster sluiten telt als *geannuleerd*.
+5. **Op tijd vernieuwd:** tot drie uur voordat de Steam-aanmelding verloopt, haalt het programma op de achtergrond een nieuwe op, zonder Free Packages te onderbreken. Vink daarvoor bij het aanmelden één keer *Onthoud mij* aan. Het kleine browservenster wordt nu netjes gesloten, zodat de aanmelding echt bewaard blijft. **Alleen Free Packages wacht:** moet je je toch opnieuw aanmelden, dan lopen speeltijd en achievements door. Daarna gaat Free Packages verder met hetzelfde pakket. Geen melding houdt nog het hele programma tegen. (4.4.3)
 
 ## Zoeken en filters
 
@@ -25,6 +26,14 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 - **Playtests zijn een eigen soort:** standaard uit. Aan open playtests doet het programma direct mee, bij gesloten vraagt het alleen toegang aan als je dat toestaat. Ze tellen niet mee voor Steams activeringslimiet.
 - **Claimen pauzeert terwijl je speelt:** draait er een spel dat het programma niet heeft gestart, dan wacht het claimen en gaat het verder zodra je het sluit, desgewenst pas na een paar extra minuten. Standaard aan.
 - **Na de update:** de catalogus vraagt Steam één keer naar de talen van alle titels (ongeveer 25 minuten op de achtergrond). Alle opties staan in `config.json` (`free_*`).
+
+### Nieuwe gratis pakketten live van Steam (4.2.7)
+
+- **Minuten in plaats van de volgende zoekronde:** Steam houdt een openbare lijst bij van alles wat in de winkel verandert. Het programma leest die nu elke vijf minuten, en een nieuw gratis pakket komt vooraan in de rij van Free Packages, vóór de duizenden die al wachten. Tot nu toe dook het pas op als de hele lijst opnieuw werd doorzocht.
+- **Zonder aanmelden:** de lijst wordt anoniem gelezen, zonder je account, naam of wachtwoord. Alleen voor het ophalen is zoals altijd je Steam-login nodig.
+- **Gratis, maar nog niet uit:** zulke pakketten worden onthouden en toegevoegd zodra ze verschijnen. Wat gebeurde terwijl het programma dicht was, wordt bij de volgende start ingehaald.
+- **Ook de Steam-catalogus blijft vers:** dezelfde lijst noemt elke game, DLC en demo die net is gewijzigd. Staat de Steam-catalogus aan, dan zoekt het programma ze op in de winkel en schrijft het de antwoorden meteen in de cache: prijs, korting, verschijningsdatum, recensies, nieuwe titels. De gewone catalogusupdate blijft lopen voor alles wat Steams lijst niet meer dekt.
+- **Jij beslist:** negen opties in het nieuwe vak *Live van Steam* in Free Packages: hoe vaak, wat vooraan komt, wat wordt gemeld, of vondsten meteen worden opgehaald, ook als Free Packages niet loopt (standaard uit), en hoe lang alles wordt onthouden.
 
 ## Controles vóór het claimen (3.0.5)
 

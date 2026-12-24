@@ -14,8 +14,8 @@ class S {
   String get setupWord => _('Setup', 'Einrichtung');
   String get welcomeHeadline => _('Ready when you are.', 'Bereit, wenn du es bist.');
   String get welcomeText => _(
-    'This Setup installs or updates Steam Idle Automation. You choose which program you want: the classic one, the modern one, or both side by side.',
-    'Dieses Setup installiert oder aktualisiert Steam Idle Automation. Du wählst, welches Programm du willst: das klassische, das moderne oder beide nebeneinander.',
+    'This Setup installs or updates Steam Idle Automation. You choose which program you want: the main one (Python), the Flutter one, or both side by side.',
+    'Dieses Setup installiert oder aktualisiert Steam Idle Automation. Du wählst, welches Programm du willst: das Hauptprogramm (Python), das mit Flutter oder beide nebeneinander.',
   );
   String get detected => _('Detected automatically', 'Automatisch erkannt');
   String get system => _('System', 'System');
@@ -39,11 +39,11 @@ class S {
   );
   String get pythonName => 'Python / Tkinter';
   String get flutterName => 'Flutter / Dart';
-  String get pythonTag => _('Classic & clear', 'Klassisch & übersichtlich');
-  String get flutterTag => _('Modern & animated', 'Modern & animiert');
+  String get pythonTag => _('The main program', 'Das Hauptprogramm');
+  String get flutterTag => _('Last version for the PC', 'Letzte Version für den PC');
   String get pythonBlurb => _(
-    'The original program: compact window, everything on one screen, fastest to start.',
-    'Das Original: kompaktes Fenster, alles auf einen Blick, startet am schnellsten.',
+    'Smooth window (Qt) with light and dark designs. All new features arrive here.',
+    'Flüssiges Fenster (Qt) mit hellen und dunklen Designs. Alle Neuerungen landen hier.',
   );
   String get flutterBlurb => _(
     'The new program: modern design, themes, smooth animations.',

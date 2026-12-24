@@ -30,7 +30,7 @@ Für den Achievements-Modus: Reihenfolge und Pausen folgen einem echten Durchspi
 ## Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf (4.0.8)
 
 - **Welches Spiel ist fast fertig?** *Schnellste 100 % …* in der Übersicht und in der Statistik sortiert deine unfertigen Spiele danach, wie viel noch im Weg steht, berechnet aus den weltweiten Freischaltquoten der Achievements, die dir noch fehlen. Der Aufwand ist eine Punktzahl zum Vergleichen, keine Stundenzahl.
-- **Eine Anleitung zu jedem Achievement:** *Anleitung suchen* öffnet eine Suche nach genau diesem Achievement, bei Steam, Google, DuckDuckGo, Bing, YouTube oder unter einer eigenen Adresse. Den Knopf hat auch das klassische Python-Fenster; Liste und Diagramm gibt es nur im neuen Fenster und in Flutter.
+- **Eine Anleitung zu jedem Achievement:** *Anleitung suchen* öffnet eine Suche nach genau diesem Achievement, bei Steam, Google, DuckDuckGo, Bing, YouTube oder unter einer eigenen Adresse.
 - **Achievements im Zeitverlauf:** ein Balkendiagramm in der Statistik zeigt deine Freischaltungen pro Tag, Woche, Monat oder Jahr, mit bestem Tag und Tagen in Folge. Mit API-Key kommen die Zeiten von Steam, ohne aus den Dateien des Steam-Clients auf diesem PC. Alle Optionen stehen in den Einstellungen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listen
@@ -58,6 +58,8 @@ Mit API-Key siehst du *freigeschaltet / gesamt* für jedes Spiel sofort, und Spi
 **Steam-Profil-Prüfung umfasst wieder den ganzen Katalog (Zahlen zuerst, 429 bremst)** (3.7.1): Spiele, die im Store *Steam-Errungenschaften* haben, werden auch geprüft, solange ihre genaue Anzahl noch fehlt, und die Prüfung nimmt den ganzen Katalog auf, sobald die Zahlen da sind, statt auf die Store-Details zu warten.
 
 **Achievement-Potenzial** (3.6.3): der Achievements-Tab zeigt jetzt auch, wie viele Achievements du hättest, wenn alle Free Packages eingelöst und jedes Achievement darin freigeschaltet wäre (*Potenzial …*: deine Achievements, die Free Packages, die du noch nicht besitzt, deren Achievements, die Summe, was noch offen ist und die Free Packages mit den meisten Achievements). Apps, die du schon besitzt, zählen nur einmal.
+
+**Tabelle: was auf ganz Steam möglich ist** (4.6.4): **Alles auf einen Blick:** Eine kleine Tabelle im Achievements-Reiter hat drei Zeilen: *Bibliothek*, *Mit allen Free Packages* und *Alle Spiele auf Steam*. Jede zeigt die Spiele, ihre Achievements, was du davon schon hast, und unter *Zählt für Steam* den Teil, der in deinem Profil auftaucht. Jede Zeile enthält die darüber. **Keine erfundenen Zahlen:** Die letzte Zeile braucht den gecachten Steam-Katalog; bis dahin steht das dort, statt einer Null. Solange Spiele ungeprüft sind, heißt *≥* „mindestens“. Spiele, die es nicht mehr zu kaufen gibt, bleiben draußen, und ein Hinweis nennt, wie viele Achievements das sind. **Einstellbar:** Der Knopf *Tabelle* klappt sie weg; Spalten, nicht mehr verkaufte Spiele und Demos lassen sich in den Einstellungen umschalten. In einem niedrigen Fenster geht die Liste vor, ein Klick auf den Knopf zeigt die Tabelle trotzdem.
 
 ## Statistik- & Achievement-Editor (3.8.0)
 

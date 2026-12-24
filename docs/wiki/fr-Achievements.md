@@ -30,7 +30,7 @@ Pour le mode Succès : l'ordre et les pauses suivent une vraie partie au lieu d'
 ## 100 % les plus rapides, recherche de guides et succès au fil du temps (4.0.8)
 
 - **Quel jeu est presque terminé ?** *100 % les plus rapides …* dans l'aperçu et dans les statistiques classe tes jeux inachevés selon ce qui reste à faire, d'après les taux de déblocage mondiaux des succès qui te manquent. L'effort est un nombre de points pour comparer les jeux, pas un nombre d'heures.
-- **Un guide pour chaque succès :** *Chercher un guide* ouvre une recherche sur ce succès précis, sur Steam, Google, DuckDuckGo, Bing, YouTube ou à ta propre adresse. La fenêtre Python classique a aussi ce bouton ; la liste et le graphique n'existent que dans la nouvelle fenêtre et dans Flutter.
+- **Un guide pour chaque succès :** *Chercher un guide* ouvre une recherche sur ce succès précis, sur Steam, Google, DuckDuckGo, Bing, YouTube ou à ta propre adresse.
 - **Succès au fil du temps :** un graphique en barres dans les statistiques montre tes déblocages par jour, semaine, mois ou année, avec le meilleur jour et les jours d'affilée. Avec une clé API, les dates viennent de Steam ; sans clé, des fichiers du client Steam sur ce PC. Toutes les options sont dans les réglages (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listes
@@ -58,6 +58,8 @@ Avec une clé API vous voyez *débloqués / total* pour chaque jeu immédiatemen
 **La vérification du profil Steam couvre de nouveau tout le catalogue (nombres d'abord, 429 ralentit)** (3.7.1): les jeux marqués *Succès Steam* dans la boutique sont vérifiés même si leur nombre exact est encore inconnu, et la vérification intègre tout le catalogue dès que les nombres sont là, sans attendre les détails de la boutique.
 
 **Potentiel de succès** (3.6.3) : l'onglet Succès indique aussi combien de succès vous auriez si chaque free package était activé et chaque succès débloqué (*Potentiel …* : vos succès, les free packages que vous n'avez pas encore, leurs succès, le total, ce qui reste ouvert et les free packages avec le plus de succès). Les applications déjà possédées ne comptent qu'une fois.
+
+**Tableau : ce qui est possible sur tout Steam** (4.6.4): **Tout en un coup d'œil :** un petit tableau dans l'onglet Succès a trois lignes : *Bibliothèque*, *Avec tous les paquets gratuits* et *Tous les jeux sur Steam*. Chacune montre les jeux, leurs succès, ce que tu as déjà et, sous *Compte pour Steam*, la part visible sur ton profil. Chaque ligne contient celle du dessus. **Pas de chiffres inventés :** la dernière ligne a besoin du catalogue Steam en cache ; d'ici là, elle le dit au lieu d'afficher zéro. Tant que des jeux ne sont pas vérifiés, *≥* signifie « au moins ». Les jeux qui ne sont plus en vente sont laissés de côté, et une note indique combien de succès cela représente. **Réglable :** le bouton *Tableau* le replie ; les colonnes, les jeux retirés de la vente et les démos se règlent dans les paramètres. Dans une fenêtre basse, la liste passe d'abord, un clic sur le bouton affiche quand même le tableau.
 
 ## Éditeur de statistiques et de succès (3.8.0)
 

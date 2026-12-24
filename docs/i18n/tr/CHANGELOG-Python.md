@@ -4,14 +4,284 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [4.2.7] – 2026-12-22
+## [4.7.0] – 2026-12-24
 
-### Eklendi – Animasyonlu tanıtımı olan karşılama ekranı
-- **Güzel bir ilk dakika:** açılışta önce logo görünür, sonra kendi kütüphanenin kapakları geçer. Solda dili, pencereyi, tasarımı ve Steam hesabını seçersin; her şey hemen yeni renklerle görünür.
-- **Dört sayfalık tanıtım:** dört küçük animasyonlu sahne programın ne yaptığını gösterir: oyunları çalıştırmak, başarımları açmak, ücretsiz oyunları toplamak, arkana yaslanmak. Tek tıkla geçilir.
-- **Yalnızca bir kez ve asla ayak bağı değil:** programı ilk kez kendin başlattığında açılır, otomatik başlatmada ve güncellemeden sonra açılmaz. *Ayarlar → Karşılama ekranı* onu yeniden gösterir ve 14 seçeneği vardır.
-- **Bilgisayarı yormaz:** resimler yalnızca bilgisayarındaki Steam klasöründen gelir, hiçbir şey indirilmez. Her şey ekran kartı olmadan çizilir, yani oyun katmanları uyumaya devam eder.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+### Değiştirildi – Artık tek pencere
+- **Klasik pencere kaldırıldı:** Tkinter ile çiziliyordu ve takılıyordu. Onu kullananlar güncellemeden sonra hiçbir şey yapmadan yeni pencereyi (Qt) alır; ayarlar ve çalışan oyunlar kalır. Güncelleme penceresindeki eski sürümlerle veya veda sürümüyle geri dönülebilir.
+- **Artık yeni pencerede de var:** ücretsiz IsThereAnyDeal anahtarı için bir düğme, üstte “32/32 dolu”, uzunluğu yanlış API anahtarında bir uyarı, kaydetme başarısız olursa bir mesaj ve günlükte daha fazla satır.
+- **Başlangıçtan hemen sonra nadir çökme:** bellek artık yalnızca pencereyi çizen iş parçacığında temizlenir, asla çizimin ortasında değil. En olası neden buydu.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
+## [4.6.9] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
+## [4.6.8] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [4.6.7] – 2026-12-24
+
+### Düzeltildi – Paket arama
+- **Eski paketler kayboluyor:** Paket kataloğu ilk kez tamamlandığında arama güncel olmayan paketleri göstermeye devam edebiliyordu. Artık hemen kayboluyorlar.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
+## [4.6.6] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [4.6.5] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+## [4.6.4] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +11 (`tests/test_ach_reach.py`)
+
+## [4.6.3] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
+## [4.6.2] – 2026-12-24
+
+### Düzeltildi
+- **Yeni pencerede ayarlar:** kapalı bir *Gelişmiş* bloğunun altındaki seçenekler onunla birlikte kayboluyordu, örneğin önbellek tablosu. Yeniden görünüyorlar.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
+## [4.6.1] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
+## [4.6.0] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
+## [4.5.9] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
+
+## [4.5.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
+
+## [4.5.7] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
+
+## [4.5.6] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.5.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### Yeni – Oynama süresi listesini süzme
+- **Oynama süresi listesinin üstünde sekmeler:** *Tümü*, *Açık*, *Biten* ve *Atlanan*, her birinde oyun sayısıyla, tıpkı Başarımlar ve Free Packages gibi. Klasik ve yeni pencerede.
+- **Her zaman canlı:** hedefine ulaşan oyun *Açık* sekmesinden *Biten* sekmesine kendiliğinden geçer. Seçilen sıra korunur; oynama süresi ve başarımlar kendi sekmesini ayrı ayrı hatırlar.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### Yeni – PC aydınlatması pencerenin renklerinde
+- **Klavye, fare, fanlar ve bellek de katılıyor:** pencerenin dönen ışığıyla aynı hareketli renkleri aynı tempoda gösterirler. Yavaş bir kuyruklu yıldız atlamak yerine lambadan lambaya süzülür.
+- **İki yol, kurulacak bir şey yok:** zaten kullanıyorsan OpenRGB ile (orada “SDK Server”ı aç), yoksa yalnızca pencere öndeyken çalışan Windows dinamik aydınlatması ile.
+- **Eski aydınlatma geri gelir:** kapattığında, programdan çıktığında ve bir çökmeden sonra bir sonraki başlangıçta. Renkler asla cihazların belleğine yazılmaz.
+- **Varsayılan olarak kapalı, çok seçenekli:** efekt, renkler, yön, hız, parlaklık, tüm cihazlardan geçen tek ışık ya da her birinde tam tur, yalnızca oyunlar çalışırken ve her cihaz için bir onay kutusu. Her iki pencerede.
+- Deneysel: henüz gerçek RGB cihazlarla denenmedi. Sende çalışsa da çalışmasa da lütfen bir GitHub issue ile bize yaz.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### İyileştirildi – Yeni pencere akıcı çalışıyor
+- **Temalar ve sayfalar:** Yeni bir tema artık pencereyi dondurmuyor. Gördüğünüz kısım anında değişir, gerisi ardından gelir. Sayfalar ve menüler yavaş animasyon olmadan açılır, büyük ayar grupları parça parça oluşur.
+- **Dönen ışık:** Yavaş bir kuyruklu yıldız artık sarsılarak değil, düzgün biçimde süzülüyor.
+- **Listeler:** Çalışan tüm oyunlar yeşildir. Boş alana tıklamak seçimi kaldırır, liste kısaldığında veya uzadığında seçim kendi oyununda kalır. Enter seçili oyunu açar, oyun menüsü eksik lisansı belirtir ve bir AppID kopyalandığında bu onaylanır.
+- **Testler:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### İyileştirildi – Önce pencere, sonra gerisi
+- **Pencere başlangıçtan sonra artık donmuyor:** görünmeyen ayarlar sayfası her başlangıçta kuruluyor ve kitaplık okunurken pencereyi kilitliyordu. Bu artık sayfayı açtığınızda oluyor. 8 saniyelik kitaplıkla yapılan testte en uzun donma 8 saniyeden yarım saniyeye indi (Linux).
+- **Sırayla:** önce çalışan oyunlar ve genel bakış gelir. Steam girişi, Steam kataloğu ve profil denetimi tek tek ardından gelir. Kitaplık, girişi yenileyen görünmez tarayıcıyı da artık 20 saniyeye kadar beklemiyor. Genel ayarlarda *Hepsi birden* seçilebilir ve aralar ayarlanabilir.
+- **Düzeltildi – güncellemeden hemen önceki başlatma kayboluyordu:** Başlat'a bastıktan sonra kitaplık hâlâ okunurken program güncelleme için yeniden başlarsa yeni sürümün bundan haberi olmuyordu. Artık oyunları yeni sürüm başlatıyor. Güncellemeden sonra kitaplık iki yerine bir kez okunuyor.
+- **Düzeltildi – kapatılan pencere artık gerçekten sonlanıyor:** Bir bilgisayarda klasik pencerenin programı kapatıldıktan sonra görünmeden açık kaldı ve saatlerce 2 GB ayrılmış tuttu. Artık yeni pencere gibi kaydettikten hemen sonra sonlanıyor.
+- **Testler:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### İyileştirildi – Belleğin dörtte biri
+- **Çok daha az RAM:** tüm Steam kataloğuyla (317.000 uygulama) pencere 1.393 MB kullanıyordu, şimdi 331 MB (Linux'ta ölçüldü).
+- **Seçim sizin:** “Önbellek ve Steam kataloğu” altında *Otomatik*, *Her şey RAM'de* ve *Yalnızca etkin kısım* (aynı testte 210 MB) var. *Otomatik*, 24 GB takılı RAM'den itibaren her şeyi tutar; sınır ve kalan uygulama sayısı ayarlanabilir. *Yalnızca etkin kısım* ile filtreli mağaza araması birkaç saniye sürer.
+- **Daha hafif oyun süreçleri:** her oyunun küçük süreci artık ayarları yüklemez. Aynı anda 32 oyunda bu birikir.
+- **Testler:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### Düzeltildi
+- **Yeni pencere ve sunucu modu:** çalışan sunucu modunu bitirmek için “Evet” denince yalnızca bittiği yazılıyordu. Artık gerçekten bitiyor.
+
+## [4.4.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### Düzeltildi – Qt
+- **Yeni pencere (Qt) çok daha seyrek takılıyor:** pencere çizilirken arka plandaki işler yol verir.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### Yeni – Yılın özeti
+- **Bilgisayarının personel dosyası:** istatistik sayfasındaki *Yılın özeti* düğmesi beş sayfalık bir dosya açar: Puantaj, Vardiyalar, Görevler, Ödüller, Referans. Her sayfa resim olarak kaydedilebilir.
+- **Yalnızca kanıtlananlar:** kaydedilen çalışmaları ve Steam'deki başarım zamanlarını sayar, hiçbir şeyi tahmin etmez ve verilerin hangi günden başladığını söyler. İlk açılışta programın kendi günlüğünden daha eski çalışmaları okur. Birden fazla Steam hesabı varsa bunu yapmaz, çünkü günlük çalışmanın kime ait olduğunu söylemez.
+- **Altı seçenek:** örneğin listedeki oyun sayısı, oyun adlarını gizlemek ya da espri yerine sade cümleler.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
+## [4.3.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### Düzeltildi – Önbellek listesi
+- Önbellek listesinde etiket adlarına veya Atölye adlarına tıklamak, boşluk yerine yeniden önbelleğin ne işe yaradığını gösterir.
+- **Testler:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### Düzeltildi – Pencere kendi monitöründe kalıyor
+- **Simge durumundayken yapılan güncellemeden sonra:** küçük bir pencere sonradan ana monitörde açılabiliyordu. Artık önce yerine konuyor, sonra simge durumuna küçültülüyor.
+- **Taşınan veya gizlenen:** Win + Shift + ok tuşuyla başka bir monitöre taşınan, ekranı kaplayan pencere bir sonraki sefer orada açılır; saatin yanına gizlenen pencere de son yerini korur.
+- **Testler:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Testler:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

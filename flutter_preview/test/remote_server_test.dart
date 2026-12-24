@@ -6,6 +6,13 @@ import 'package:steam_idle_preview/core/remote_server.dart';
 import 'package:steam_idle_preview/core/remote_web_assets.dart';
 
 class _FakeBridge implements RemoteBridge {
+  @override
+  Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
+
+  @override
+  Map<String, dynamic> remoteSteamLogin(bool encrypted) =>
+      {'state': 'code', 'url': encrypted ? 'https://s.team/q/1/2' : ''};
+
   final List<String> actions = [];
 
   @override
@@ -154,6 +161,16 @@ void main() {
     expect(evs.map((e) => e['kind']), ['playtime_finished', 'free_stopped', 'game_finished']);
     expect(evs.last['name'], 'Alpha');
     expect((feed.since(4)['events'] as List).first['kind'], 'free_stopped');
+  });
+
+  test('the status says why a mode waits (v4.3.5)', () {
+    String reason(String mode, {bool own = false, Set<String> other = const {}, Set<String> plan = const {}}) =>
+        pauseReason(mode, ownPlay: own, other: other, schedule: plan);
+    expect(reason('playtime'), '');
+    expect(reason('playtime', other: {'playtime'}), 'other_device');
+    expect(reason('achievements', other: {'playtime'}), '');
+    expect(reason('playtime', plan: {'playtime'}), 'schedule');
+    expect(reason('playtime', own: true, other: {'playtime'}, plan: {'playtime'}), 'own_play');
   });
 
   test('pairing codes', () {

@@ -1,4 +1,4 @@
-; Inno Setup script for Steam Idle Automation – classic Python/Tkinter edition (Windows Installer)
+; Inno Setup script for Steam Idle Automation – Python/Tkinter edition (Windows Installer)
 ; Compile with: iscc /DAppVersion=0.8.0 packaging\installer.iss
 
 ; /DDesignAlpha builds the "Design Alpha" look (design.isi, needs Inno Setup 6.7+).
@@ -87,6 +87,11 @@ Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion{#Design
 ; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Python)".
 Type: filesandordirs; Name: "{autoprograms}\Steam Idle Automation (Python)"
 Type: files; Name: "{autodesktop}\Steam Idle Automation (Python).lnk"
+
+; Tk of the classic window (until v4.6.9), nothing loads it any more.
+Type: filesandordirs; Name: "{app}\_internal\_tcl_data"
+Type: filesandordirs; Name: "{app}\_internal\_tk_data"
+Type: files; Name: "{app}\_internal\_tkinter.pyd"
 
 [Icons]
 Name: "{group}\{#ShortName}"; Filename: "{app}\{#AppExeName}"

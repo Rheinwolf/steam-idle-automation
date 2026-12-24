@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'community_login.dart';
 import 'play_detect.dart';
 import 'safe_store.dart';
 
@@ -440,7 +441,7 @@ class OdProber {
     Object? data;
     try {
       data = await _json(Uri.https('steamcommunity.com', '/pointssummary/ajaxgetasyncconfig'),
-          'sessionid=$sessionId; steamLoginSecure=$loginSecure');
+          'sessionid=$sessionId; steamLoginSecure=${await CommunityLogin.secureFor(loginSecure)}');
     } on FormatException {
       throw const _Denied(); // the sign-in page instead of JSON: the login has expired
     }

@@ -1,11 +1,9 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'debug_log.dart';
-import 'safe_store.dart';
 
 /// Settings and defaults, the same keys as in `src/steam_idle/pictures.py`.
 const Map<String, Object> kPictureDefaults = {
@@ -33,13 +31,25 @@ class PictureQuestionFailed implements Exception {
   String toString() => reason;
 }
 
+/// v4.5.7: the one stock of pictures (`store_pictures.db`) as the lists use it, see `StorePictures`.
+abstract interface class PictureStock {
+  Future<Uint8List?> read(int appid);
+
+  /// [author] only for pictures from SteamGridDB. Replaces what was noted about the game.
+  Future<void> keep(int appid, Uint8List body, [String? author]);
+  Future<Map<int, Map<String, Object>>> notes();
+  int get notesVersion;
+  Future<void> writeNotes(Map<int, Map<String, Object>> fresh);
+  Future<void> forgetMissing();
+}
+
 /// v4.1.1: where a game's picture comes from when Steam's fixed address has none.
 ///
 /// Steam's store details know the address of newer games (no key, up to 100 games per
 /// question). What is still missing then is looked for at SteamGridDB, only with the
 /// user's own key, one game after the other with a pause: its terms allow personal use
-/// and forbid heavy load and passing pictures on. What was found is noted in
-/// `cover_cache/pictures.json`, shared with the Python app.
+/// and forbid heavy load and passing pictures on. What was found is noted next to the
+/// pictures in `store_pictures.db`, shared with the Python app.
 class PictureFinder {
   PictureFinder({required this.fetch, DateTime Function()? clock, this.pause = const Duration(milliseconds: 500)})
       : _clock = clock ?? DateTime.now;
@@ -48,7 +58,7 @@ class PictureFinder {
   final Duration pause;
   final DateTime Function() _clock;
 
-  static const notesFile = 'pictures.json';
+  static const notesFile = 'pictures.json'; // before v4.5.7, taken over once
   static const maxBytes = 5 * 1024 * 1024;
   static const _batchSize = 100;
   static const _waitingMax = 60; // while scrolling through a long list only the newest wishes count
@@ -56,8 +66,9 @@ class PictureFinder {
 
   Map<String, Object> _options = kPictureDefaults;
   String _key = '';
-  String _folder = '';
-  Map<String, Map<String, dynamic>> _notes = {};
+  PictureStock? stock;
+  Map<int, Map<String, Object>> _notes = {};
+  (PictureStock?, int)? _read;
   bool keyRefused = false;
   DateTime? _sgdbFrom;
 
@@ -77,7 +88,7 @@ class PictureFinder {
           b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4e && b[3] == 0x47);
 
   /// Returns true when misses from before may be found now.
-  bool configure({required Map<String, Object> options, required String key, required String folder}) {
+  bool configure({required Map<String, Object> options, required String key}) {
     final before = _places;
     if (key.trim() != _key) {
       _key = key.trim();
@@ -85,10 +96,6 @@ class PictureFinder {
       _sgdbFrom = null;
     }
     _options = normalize(options);
-    if (folder != _folder) {
-      _folder = folder;
-      _notes = _read();
-    }
     return before != _places;
   }
 
@@ -102,43 +109,36 @@ class PictureFinder {
   }
 
   // -- notes ----------------------------------------------------------------------------
-  String get _file => '$_folder${Platform.pathSeparator}$notesFile';
-
-  Map<String, Map<String, dynamic>> _read() {
+  /// The notes stay in memory; read again when the stock is another one or has changed by itself.
+  Future<void> _load() async {
+    final from = stock, now = (from, from?.notesVersion ?? 0);
+    if (from == null || _read == now) return;
+    _read = now;
     try {
-      final raw = jsonDecode(File(_file).readAsStringSync());
-      return {
-        if (raw is Map)
-          for (final e in raw.entries)
-            if (int.tryParse('${e.key}') != null && e.value is Map) '${e.key}': (e.value as Map).cast<String, dynamic>(),
-      };
-    } catch (_) {
-      return {}; // none yet, or damaged: then the games are simply asked again
+      _notes = await from.notes();
+    } catch (e) {
+      DebugLogger.instance.debug('cover', 'notes not read: $e'); // then the games are simply asked again
     }
   }
 
-  void _write(Map<String, Map<String, dynamic>> changes, {bool Function(Map<String, dynamic> note)? drop}) {
-    _notes = {..._notes, ..._read(), ...changes};
-    if (drop != null) _notes.removeWhere((_, n) => drop(n));
-    if (_folder.isEmpty) return;
-    try {
-      Directory(_folder).createSync(recursive: true);
-      SafeStore.atomicWriteTextSync(_file, SafeStore.encode(_notes));
-    } catch (e) {
-      DebugLogger.instance.debug('cover', 'notes not saved: ${e.runtimeType}');
-    }
+  void _write(Map<int, Map<String, Object>> fresh) {
+    _notes.addAll(fresh);
+    unawaited(stock?.writeNotes(fresh).catchError((Object e) {
+      DebugLogger.instance.debug('cover', 'notes not saved: $e');
+    }));
   }
 
   /// False while it is known that nobody has a picture of this game.
   bool worthAsking(int appid) {
-    final note = _notes['$appid'];
+    final note = _notes[appid];
     if (note == null || note['src'] != 'none' || note['at'] != _places) return true;
     final asked = note['t'];
     final age = asked is num ? _clock().millisecondsSinceEpoch ~/ 1000 - asked : -1;
     return age < 0 || age >= (_options['pic_retry_days']! as int) * 86400;
   }
 
-  String author(int appid) => _notes['$appid']?['src'] == 'sgdb' ? '${_notes['$appid']!['by'] ?? ''}' : '';
+  /// Who made the picture; null = it is not from SteamGridDB.
+  String? author(int appid) => _notes[appid]?['src'] == 'sgdb' ? '${_notes[appid]!['by'] ?? ''}' : null;
 
   int get fromSteamGridDb => _notes.values.where((n) => n['src'] == 'sgdb').length;
   int get withoutPicture => _notes.values.where((n) => n['src'] == 'none').length;
@@ -146,10 +146,13 @@ class PictureFinder {
   void forgetMissing() {
     keyRefused = false;
     _sgdbFrom = null;
-    if (_notes.values.any((n) => n['src'] == 'none')) _write({}, drop: (n) => n['src'] == 'none');
+    _notes.removeWhere((_, n) => n['src'] == 'none');
+    unawaited(stock?.forgetMissing().catchError((Object e) {
+      DebugLogger.instance.debug('cover', 'notes not forgotten: $e');
+    }));
   }
 
-  void forgetAll() => _notes = {};
+  void forgetAll() => _notes = {}; // the stock was emptied
 
   // -- questions --------------------------------------------------------------------------
   Future<Uint8List?> _get(Uri uri, [Map<String, String> headers = const {}]) async {
@@ -242,8 +245,9 @@ class PictureFinder {
   bool _sgdbBusy = false;
 
   /// A picture for a game that has none at the fixed address, or `null`.
-  Future<Uint8List?> find(int appid) {
-    if (!worthAsking(appid)) return Future.value(null);
+  Future<Uint8List?> find(int appid) async {
+    await _load();
+    if (!worthAsking(appid)) return null;
     final known = _wanted[appid];
     if (known != null) return known.future;
     final wish = _wanted[appid] = Completer<Uint8List?>();
@@ -258,7 +262,7 @@ class PictureFinder {
 
   void _nobody(Iterable<int> appids) {
     final t = _clock().millisecondsSinceEpoch ~/ 1000;
-    _write({for (final a in appids) '$a': {'src': 'none', 't': t, 'at': _places}});
+    _write({for (final a in appids) a: {'src': 'none', 't': t, 'at': _places}});
     for (final a in appids) {
       _finish(a, null);
     }
@@ -281,7 +285,7 @@ class PictureFinder {
               if (picture == null) {
                 missing.add(appid);
               } else {
-                if (_notes.containsKey('$appid')) _write({'$appid': {'src': 'steam'}});
+                _notes.remove(appid); // the stock forgets it with the new picture
                 _finish(appid, picture);
               }
             } on PictureQuestionFailed {
@@ -322,7 +326,7 @@ class PictureFinder {
           if (picture == null) {
             _nobody([appid]);
           } else {
-            _write({'$appid': {'src': 'sgdb', 'by': choice!.$2}});
+            _notes[appid] = {'src': 'sgdb', 'by': choice!.$2}; // goes into the stock with the picture
             _finish(appid, picture);
           }
         } on PictureQuestionFailed catch (e) {

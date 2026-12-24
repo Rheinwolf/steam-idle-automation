@@ -46,11 +46,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up Python + Tkinter (Linux)
+      - name: Set up Python (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-tk python3-pip gcc
+          sudo apt-get install -y python3 python3-pip gcc
           echo "PYTHON_BIN=$(command -v python3)" >> "$GITHUB_ENV"
 
       - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id >= 44)
@@ -63,12 +63,11 @@ jobs:
             python -m pip install "cryptography>=44" qrcodegen==1.8.0
           fi
 
-      - name: Compile & verify Tkinter
+      - name: Compile
         shell: bash
         run: |
           PY="${PYTHON_BIN:-python}"
           "$PY" --version
-          "$PY" -c "import platform, tkinter; print(platform.system(), platform.machine(), 'Tk', tkinter.TkVersion)"
           "$PY" -m compileall -q src tests packaging
 
       - name: Unit tests
@@ -189,7 +188,7 @@ jobs:
       - name: Texts are generated from mobile/shared/strings
         run: |
           python3 packaging/gen_mobile_strings.py
-          git diff --exit-code -- mobile/lib/l10n/strings.g.dart
+          git diff --exit-code -- mobile/lib/l10n/strings.g.dart mobile/ios-native/Localized
 
       - name: Analyze & test against the real remote server
         working-directory: mobile
@@ -197,10 +196,14 @@ jobs:
           python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y python3-cryptography
           python3 tool/fake_pc.py --port 18765 &
           python3 tool/fake_pc.py --port 18766 --tls &
+          box=$(printf 'A%.0s' $(seq 43))
+          python3 ../tests/fake_relay.py --port 18767 --access "$box" &
+          sleep 1
+          python3 tool/fake_pc.py --port 18768 --tls --relay http://127.0.0.1:18767 --relay-access "$box" &
           sleep 2
           flutter pub get
           flutter analyze --no-fatal-infos
-          SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 flutter test
+          SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 SIA_FAKE_PC_ROAD=127.0.0.1:18768 flutter test
 
       - name: Build check (debug APK)
         working-directory: mobile
@@ -451,11 +454,11 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
-      - name: Python + Tkinter + PyInstaller + appimagetool (Linux)
+      - name: Python + PyInstaller + appimagetool (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
+          sudo apt-get install -y python3 python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
           python3 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
           curl -fsSL --retry 4 -o "$RUNNER_TEMP/appimagetool" \

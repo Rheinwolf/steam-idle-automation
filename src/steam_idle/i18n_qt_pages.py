@@ -1,4 +1,4 @@
-"""Texts of the Qt pages that have no counterpart in the classic window (all 17 languages).
+"""Texts of the pages that only the Qt window ever had (all 17 languages).
 
 Same layout as :mod:`i18n_qt_design`: one line per language, in the order of :data:`KEYS`.
 """

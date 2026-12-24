@@ -30,7 +30,7 @@ Para el modo Logros: el orden y las pausas siguen una partida real en vez de un 
 ## 100 % más rápidos, búsqueda de guías y logros a lo largo del tiempo (4.0.8)
 
 - **¿Qué juego está casi terminado?** *100 % más rápidos …* en el resumen y en las estadísticas ordena tus juegos sin terminar según lo que aún falta, a partir de los porcentajes mundiales de desbloqueo de los logros que te faltan. El esfuerzo es una puntuación para comparar juegos, no un número de horas.
-- **Una guía para cada logro:** *Buscar una guía* abre una búsqueda de ese logro exacto en Steam, Google, DuckDuckGo, Bing, YouTube o en una dirección propia. La ventana clásica de Python también tiene este botón; la lista y el gráfico solo están en la ventana nueva y en Flutter.
+- **Una guía para cada logro:** *Buscar una guía* abre una búsqueda de ese logro exacto en Steam, Google, DuckDuckGo, Bing, YouTube o en una dirección propia.
 - **Logros a lo largo del tiempo:** un gráfico de barras en las estadísticas muestra tus desbloqueos por día, semana, mes o año, con el mejor día y los días seguidos. Con una clave API las fechas vienen de Steam; sin ella, de los archivos del cliente de Steam en este PC. Todas las opciones están en los ajustes (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listas
@@ -58,6 +58,8 @@ Con clave API ves *desbloqueados / total* de cada juego al instante, y los juego
 **La comprobación del perfil de Steam vuelve a cubrir todo el catálogo (números primero, 429 frena)** (3.7.1): los juegos marcados con *Logros de Steam* en la tienda se comprueban aunque aún falte su número exacto, y la comprobación incluye todo el catálogo en cuanto llegan los números, sin esperar a los detalles de la tienda.
 
 **Potencial de logros** (3.6.3): la pestaña Logros muestra también cuántos logros tendrías con todos los free packages canjeados y cada logro desbloqueado (*Potencial …*: tus logros, los free packages que aún no tienes, sus logros, el total, lo que queda pendiente y los free packages con más logros). Las aplicaciones que ya tienes cuentan una sola vez.
+
+**Tabla: lo que es posible en todo Steam** (4.6.4): **Todo de un vistazo:** una pequeña tabla en la pestaña Logros tiene tres filas: *Biblioteca*, *Con todos los paquetes gratis* y *Todos los juegos de Steam*. Cada una muestra los juegos, sus logros, lo que ya tienes y, en *Cuenta para Steam*, la parte que aparece en tu perfil. Cada fila contiene la de arriba. **Sin números inventados:** la última fila necesita el catálogo de Steam en caché; hasta entonces lo dice en vez de mostrar un cero. Mientras haya juegos sin comprobar, *≥* significa «al menos». Los juegos que ya no se venden quedan fuera, y una nota dice cuántos logros son. **Ajustable:** el botón *Tabla* la pliega; las columnas, los juegos que ya no se venden y las demos se cambian en los ajustes. En una ventana baja la lista va primero; un clic en el botón muestra la tabla igualmente.
 
 ## Editor de estadísticas y logros (3.8.0)
 

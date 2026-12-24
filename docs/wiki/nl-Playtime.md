@@ -15,6 +15,9 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 - games die nog **terugbetaald** kunnen worden (terugbetalingsbescherming, zie hieronder),
 - games die je met rechtsklik hebt overgeslagen.
 
+- **Tabbladen boven de speeltijdlijst:** *Alle*, *Open*, *Klaar* en *Overgeslagen*, elk met het aantal games, net als bij Achievements en Free Packages.
+- **Altijd live:** een game die zijn doel bereikt, gaat vanzelf van *Open* naar *Klaar*. De gekozen volgorde blijft, en Speeltijd en Achievements onthouden elk hun eigen tabblad.
+
 ## Doel en grenzen
 
 | Instelling | Betekenis |
@@ -41,6 +44,39 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
 - Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
 
+### Het juiste spel maakt plaats voor prestaties (4.6.9)
+
+- **Een bijna klaar spel wacht niet meer:** zolang Speeltijd plaatsen uitleent aan prestaties, pauzeert nu altijd het spel dat het verst van zijn doel is. Na een herstart, bijvoorbeeld voor een update, kon een spel met nog een paar minuten wachten terwijl een spel met nog vele uren bleef draaien. Nu wisselen die twee van plaats, en het gepauzeerde spel gaat als eerste verder zodra er een plaats vrij is. Spellen die je met de hand hebt gestart, houden hun plaats.
+- **De standaard voor iedereen:** *Het verst van zijn doel* is de standaard voor het spel dat plaatsmaakt, ook bij nieuwe installaties. Heb je in de instellingen een ander spel of een andere volgorde gekozen, dan blijft dat zo en wordt er niets gewisseld.
+
+## Playlists en alleen betaalde games (4.5.1)
+
+In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien tot je ze stopt. Steam telt niet meer dan 32 games tegelijk.
+
+- **Playlists:** zet maximaal 32 favoriete games in een lijst met een eigen naam, druk op één knop en ze draaien tot je ze stopt. Zoveel lijsten als je wilt; met een rechtsklik op een game voeg je die toe.
+- **Alleen betaalde games:** de speeltijd neemt dan alleen games met een prijs, op Steam of door jou ingevuld. Gratis games, titels zonder prijs en uit de familie geleende games blijven buiten.
+- **Jij beslist:** in plaats van te draaien tot je stopt, kan een lijst ook tot een aantal uren per game gaan. Volgorde, games tegelijk en de uitsluitlijst stel je per lijst in. Wisselen kan ook terwijl er games draaien.
+- **Wat draait:** *Hele bibliotheek* / *Alleen betaalde games* / *Playlists* → *Playlists bewerken …* → *Nu starten*
+- **Hoe lang:**
+  - tot je stopt
+  - tot elke game X u heeft
+  - X u per game, dan stoppen
+  - doel uit de instellingen
+- **Ook games van de uitsluitingslijst draaien:** Let op: op die lijst staan onlinegames met anti-cheat, zoals Counter-Strike 2. Ze blijven weg tenzij je het anders wilt.
+
+## Je start zelf een 33e spel (4.4.2)
+
+- **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.
+- **Plaats maken (optioneel):** als je wilt, maakt het idle-spel dat het verst van zijn doel is plaats. Het houdt zijn uren en gaat verder zodra je je spel sluit. Welk spel weggaat, vanaf hoeveel spellen, hoe snel en hoe vaak je het hoort: alles is instelbaar.
+- Steam telt hooguit 32 spellen tegelijk, dus je eigen spel krijgt misschien geen speeltijd. Bij spellen op volledig scherm kan Windows meldingen achterhouden; je vindt ze dan in het meldingencentrum.
+- 'Pauzeren als ik zelf een game speel' staat aan: dan pauzeren sowieso alle idle-spellen.
+
+### Het blijven 32 spellen als je er zelf een start (4.6.0)
+
+- **Vanzelf plaats:** start je een spel terwijl alle 32 plaatsen bezet zijn, dan maakt het idle-spel dat het verst van zijn doel is nu vanzelf plaats, meestal binnen een paar seconden. Jouw spel en de idle-spellen zijn samen weer 32, en de lijst laat het zien. Sluit je je spel, dan gaat het idle-spel verder met zijn uren. Staat 'Pauzeren als ik zelf een game speel' aan, dan pauzeren zoals voorheen alle idle-spellen.
+- **Je instelling gaat mee:** tot nu toe meldde het programma het alleen, tenzij je dat had veranderd. Bij de eerste start gaat elke installatie één keer over op plaats maken. Wil je alleen de melding, kies dan *Alleen melden* in de instellingen; die keuze blijft daarna staan.
+- **Geen 33 na een update:** na de herstart voor een update gaf speeltijd de plaats van een nog lopend achievement-spel aan een ander spel, zodat er een tijdje 33 liepen. Spellen die tijdens een update doorlopen, houden nu hun plaats.
+
 ## Spellen van de Steam-familie (4.1.2)
 
 - **Zien van wie een spel is:** spellen die je Steam-familie je uitleent, staan nu met hun eigenaar in de bibliotheek. Een tabel toont wie hoeveel bezit, deelt en leent, en welke van jouw spellen de familie niet kan spelen en waarom.
@@ -59,11 +95,29 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - **Spelen op een ander apparaat** (3.9.5): Het idlen pauzeert als er een game draait op je Steam Deck, laptop of tweede pc en gaat twee minuten na het afsluiten verder. Games die dit programma zelf idlet tellen nooit mee, ook al toont Steam ze als „speelt nu”.
 - **Rechtsklik** op een game: alleen deze starten, overslaan, winkelpagina openen, AppID kopiëren, eigen prijs instellen.
 
+## Struikeldraad: speeltijd bewaken (4.3.7)
+
+- **Merkt het zelf:** elke 10 minuten vraagt de app Steam naar de eigen uren. De app meldt zich als er twee uur lang niets bijkomt terwijl er spellen draaien, als losse spellen niets krijgen of als app en Steam meer dan 3 uur verschillen. De melding komt in het logboek, op de pc en op de telefoon, daarna volgt het sein veilig.
+- **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
+- **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
+
 ## Bescherming
 
 - **Terugbetalingsbescherming** (3.0.6): games die minder dan 14 dagen geleden zijn gekocht **en** minder dan 2 uur gespeeld, blijven onaangeroerd – idlen kost je nooit je recht op terugbetaling.
 - **Uitsluitingslijst:** anti-cheat-games worden nooit gestart.
 - Steam staat 32 games tegelijk per account toe; het programma gaat daar nooit overheen.
+
+## Eén knop stopt alles (4.4.0)
+
+- **Alles stoppen:** beëindigt met één klik al het lopende werk: spellen, prestaties, Free Packages, ruilkaarten, zoekacties en downloads. Het programma blijft open en automatische starts rusten tot je zelf iets start.
+- **Alles stoppen en afsluiten:** beëindigt alles netjes, slaat op en sluit daarna het programma echt af, met alles op de achtergrond. Anders dan het kruisje verdwijnt het nooit alleen maar naast de klok.
+- **Jouw keuze:** wat er stopt, of er eerst wordt gevraagd, hoe lang automatische starts rusten en hoeveel tijd spellen krijgen om te sluiten. Beide knoppen staan ook in het menu van het pictogram naast de klok.
+
+## 🏆 Ranglijstjager (4.3.8)
+
+- **Totale speeltijd met live aftellen:** de statistiekpagina telt offline de uren van je hele bibliotheek op en telt op de seconde af tot het volgende doel: 10.000, 20.000, 50.000 … of elke 2.000 uur een, net wat je wilt. Het aftellen loopt alleen zolang er games draaien.
+- **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
+- **Je plaats op Steam Ladder (4.5.5):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
 
 ## Geschatte tijd (ETA)
 

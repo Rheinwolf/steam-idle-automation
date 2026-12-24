@@ -16,8 +16,15 @@ final class AppModel {
     var openId: String?
     var status: Status?
     var ping: Ping?
+    var push: PushInfo?
     var conn: Conn = .connecting
+    /// Why the letter box did not help either (v4.5.9), "" = not asked.
+    var roadError = ""
     var log: [String] = []
+    /// Statistics and rank; loaded when a card needs them and kept while the PC is open.
+    var details: Details?
+    /// Where a widget, a Shortcut or a tap on the Live Activity wants to go.
+    var wanted: Route?
     private var fails = 0
 
     // lists
@@ -30,6 +37,11 @@ final class AppModel {
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
 
+    // ping (v4.6.8)
+    var pings = PingLog()
+    /// Since when a round trip is on its way, nil = none.
+    var pingSince: Date?
+
     /// Short message for a toast at the bottom (nil = none).
     var toast: String?
     private var toastTask: Task<Void, Never>?
@@ -41,6 +53,8 @@ final class AppModel {
     var pairConfirmTarget: PairTarget?
 
     private let store = Store.shared
+    /// For Shortcuts and tapped notifications, which arrive from outside the views.
+    static weak var running: AppModel?
 
     var current: PC? { pcs.first { $0.id == openId } }
     var shownPCs: [PC] { showHidden ? pcs : pcs.filter { !prefs.hidden.contains($0.id) } }
@@ -48,15 +62,35 @@ final class AppModel {
 
     func start() {
         guard !loaded else { return }
+        AppModel.running = self
         pcs = store.loadPCs()
         prefs = store.loadPrefs()
         loaded = true
         if pcs.contains(where: { $0.notify }) { Background.schedule() }
-        if let id = prefs.startPC(pcs.map(\.id)) { Task { await open(id) } }
+        openStart()
+    }
+
+    /// Shows the PC of the start screen at once, so the overview does not flash up before it.
+    private func openStart() {
+        guard let id = prefs.startPC(pcs.map(\.id)) else { return }
+        openId = id
+        Task { await open(id) }
+    }
+
+    /// The name of a PC; the same PC paired under two addresses also gets its address.
+    func label(_ pc: PC) -> String { pcs.filter { $0.name == pc.name }.count > 1 ? "\(pc.name) (\(pc.host))" : pc.name }
+
+    /// How the open PC is reached right now, nil while it does not answer.
+    var reach: Reach? {
+        guard conn == .online, let pc = current, pc.id != Demo.id else { return nil }
+        let roads = Roads.shared, mode = roads.mode
+        let far = pc.relay != nil && !pc.secret.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.secret)?.far == true)
+        return Reach.of(pc.host, far: far)
     }
 
     func setPrefs(_ p: AppPrefs) {
         prefs = p
+        Roads.shared.mode = p.road
         store.savePrefs(p)
     }
 
@@ -72,7 +106,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        status = nil; ping = nil; log = []; conn = .connecting; fails = 0
+        pings = PingLog(); status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -80,9 +114,31 @@ final class AppModel {
 
     func close() { openId = nil }
 
+    /// Opens the built-in demo PC (Core/Demo.swift). It stays in the list until it is removed there.
+    func openDemo() async {
+        if !pcs.contains(where: { $0.id == Demo.id }) { saveAll(pcs + [Demo.pc()]) }
+        await open(Demo.id)
+    }
+
+    /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
+    func follow(_ url: URL) {
+        guard let route = Route(url: url) else { return }
+        wanted = route
+        if openId == nil, let id = pcs.first(where: { $0.id == prefs.lastOpen })?.id ?? pcs.first?.id { Task { await open(id) } }
+    }
+
     private func loadPing() async {
         guard let pc = current else { return }
-        do { ping = try await api(pc).ping() } catch ApiError.tooNew { conn = .tooNew } catch {}
+        do { ping = try await api(pc).ping(); Task { await loadDetails(); await learnRoad() } } catch ApiError.tooNew { conn = .tooNew } catch {}
+    }
+
+    /// Whenever the PC answers: does it have a letter box for the road, and is it still the same?
+    private func learnRoad() async {
+        guard let pc = current, pc.encrypted, ping?.canRelay == true else { return }
+        do {
+            let way = try await api(pc).road()
+            if openId == pc.id, way != current?.relay { savePC(pc.id) { $0.relay = way } }
+        } catch {} // next time
     }
 
     /// One poll of `GET /status` (every few seconds while the PC is on screen).
@@ -91,7 +147,9 @@ final class AppModel {
         do {
             let s = try await api(pc).status()
             guard openId == pc.id else { return }
-            status = s; conn = .online; fails = 0
+            feel(s)
+            status = s; conn = .online; roadError = ""; fails = 0
+            Task { await LiveKeeper.news(pc, s, prefs: prefs) }
             if ping == nil { Task { await loadPing() } }
             if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app) {
                 savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app }
@@ -103,11 +161,64 @@ final class AppModel {
             case .cert: conn = .cert
             case .tooNew: conn = .tooNew
             default:
+                if case .road(let code) = e { roadError = code } else { roadError = "" }
                 fails += 1
                 if fails >= 2 || status == nil { conn = .offline }
             }
         } catch {}
     }
+
+    /// A game that reached its goal while you are looking gets its own little drum roll.
+    private func feel(_ new: Status) {
+        if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
+    }
+
+    // MARK: - ping (v4.6.8)
+
+    /// Sends one round trip after the other and notes how long each took.
+    func measure() async {
+        guard pingSince == nil, let pc = current else { return }
+        defer { pingSince = nil }
+        Haptics.tap(prefs)
+        pings.begin()
+        let client = api(pc)
+        for n in 0..<prefs.pingCount {
+            if n > 0 { try? await Task.sleep(for: .milliseconds(200)) }
+            let start = Date()
+            pingSince = start
+            var shot = PingShot(ms: nil, reach: nil)
+            do {
+                let got = try await client.timedPing()
+                shot = PingShot(ms: got.ms, reach: pc.id == Demo.id ? nil : Reach.of(pc.host, far: got.far))
+            } catch ApiError.road(let code) {
+                shot = PingShot(ms: nil, reach: .cloudflare, problem: code)
+            } catch {}
+            guard openId == pc.id else { return }
+            pings.add(shot)
+            if shot.ms == nil { return Haptics.error(prefs) }
+        }
+        Haptics.success(prefs)
+    }
+
+    // MARK: - details (v4.4.8)
+
+    func loadDetails() async {
+        guard let pc = current, ping?.canDetails == true, let d = try? await api(pc).details(), openId == pc.id else { return }
+        details = d
+    }
+
+    func gameDetails(_ appid: Int) async -> GameDetails? {
+        guard let pc = current, ping?.canDetails == true else { return nil }
+        return try? await api(pc).game(appid)
+    }
+
+    func achievementList(_ appid: Int) async -> AchievementList? {
+        guard let pc = current, ping?.canDetails == true else { return nil }
+        return try? await api(pc).achievements(appid)
+    }
+
+    /// Opens a list with a filter already set (the numbers of the cards lead there).
+    func showList(_ l: GameList, _ f: String) { list = l; filter = f; query = ""; items = []; reloadList() }
 
     func can(_ action: String) -> Bool { ping?.can(action) ?? true }
 
@@ -116,7 +227,7 @@ final class AppModel {
         do {
             let msg = try await api(pc).action(name, extra)
             show(msg.isEmpty ? t("sent") : msg)
-            Haptics.success(prefs)
+            if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
             switch e {
             case .server(_, let text): show(text); Haptics.error(prefs)
@@ -128,6 +239,40 @@ final class AppModel {
         try? await Task.sleep(for: .milliseconds(600))
         await refresh()
         if !items.isEmpty { reloadList() }
+    }
+
+    // MARK: - push messages through ntfy (v4.3.1)
+
+    func loadPush() async {
+        guard let pc = current, let p = try? await api(pc).push(), openId == pc.id else { return }
+        push = p
+    }
+
+    func pushAction(_ name: String) async {
+        let id = openId
+        await action(name)
+        await loadPush()
+        if name == "push_on", let pc = current, pc.id == id, pc.notify, push?.enabled == true {
+            await setNotify(pc.id, false) // the same news would arrive twice
+            show(t("push_twice"))
+        }
+    }
+
+    // MARK: - Steam sign-in handed to this phone (v4.4.6)
+
+    func steamLogin() async -> LoginInfo? {
+        guard let pc = current, let got = try? await api(pc).steamLogin(), openId == pc.id else { return nil }
+        return got
+    }
+
+    func steamLoginAction(_ name: String) async -> Bool {
+        guard let pc = current else { return false }
+        do {
+            _ = try await api(pc).action(name)
+            return true
+        } catch ApiError.server(_, let text) { show(text) } catch { show(t("err_offline")) }
+        Haptics.error(prefs)
+        return false
     }
 
     func show(_ text: String) {
@@ -168,7 +313,7 @@ final class AppModel {
 
     func loadLog() async {
         guard let pc = current else { return }
-        if let lines = try? await api(pc).log(prefs.logLines) { log = lines }
+        do { log = try await api(pc).log(prefs.logLines) } catch ApiError.server(_, let text) { log = [text] } catch {} // e.g. off on the road
     }
 
     // MARK: - pairing and PC management
@@ -214,7 +359,7 @@ final class AppModel {
             case .tooNew: pairError = t("err_api")
             case .cert: pairError = t("err_cert")
             case .server(_, let text): pairError = text
-            case .offline: pairError = t("err_offline")
+            case .offline, .road: pairError = t("err_offline")
             }
         } catch {
             pairError = t("err_offline")
@@ -242,7 +387,17 @@ final class AppModel {
         if p.start == id { p.start = "auto" }
         setPrefs(p)
         openId = nil
+        if !p.overview { openStart() }
     }
+
+    func setOverview(_ on: Bool) {
+        var p = prefs
+        p.setOverview(on, pcs.map(\.id), open: openId)
+        setPrefs(p)
+    }
+
+    /// The settings were closed on the overview: if it was switched off there, go to the main PC.
+    func leaveOverview() { if !prefs.overview && openId == nil { openStart() } }
 
     func setHidden(_ id: String, _ hidden: Bool) {
         var p = prefs

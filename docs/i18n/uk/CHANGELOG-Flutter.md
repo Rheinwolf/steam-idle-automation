@@ -4,6 +4,239 @@
 
 Обидві програми мають спільний номер версії та виходять в одному релізі. Якщо версії тут немає, у цій програмі нічого не змінилося.
 
+## [4.7.0] – 2026-12-24
+
+### Змінено – Остання версія для ПК
+- **Програма Flutter для ПК закінчується цією версією:** вона працює далі, але більше не пропонує версії, у яких її немає. Застосунки для телефону залишаються.
+- **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
+
+## [4.6.9] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
+
+## [4.6.8] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.6.7] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.6.6] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.6.5] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.6.4] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
+
+## [4.6.3] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/version_back_test.dart`)
+
+## [4.6.2] – 2026-12-24
+
+### Виправлено
+- **Пошук наборів:** після того як його кеш один раз очистили, завантаження одразу переривалося до наступного запуску. Виправлено.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
+## [4.6.1] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
+
+## [4.6.0] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
+
+## [4.5.9] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +8 (`flutter_preview/test/remote_relay_test.dart`)
+
+## [4.5.8] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +23 (`flutter_preview/test/folder_merge_test.dart`)
+
+## [4.5.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** `flutter_preview/test/kept_test.dart`, `flutter_preview/test/picture_finder_test.dart`, `flutter_preview/test/store_pictures_test.dart`
+
+## [4.5.6] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +2 (`flutter_preview/test/folder_move_test.dart`, `flutter_preview/test/changelog_test.dart`)
+
+## [4.5.5] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.5.4] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/bundles_test.dart`)
+
+## [4.5.1] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +6 (`test/playlists_test.dart`)
+
+## [4.5.0] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.4.9] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.4.8] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +5 (`flutter_preview/test/remote_details_test.dart`)
+
+## [4.4.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.4.6] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
+
+## [4.4.5] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +1 (`test/cache_store_test.dart`)
+
+## [4.4.4] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.4.3] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +6 (`test/login_pause_test.dart`)
+
+## [4.4.2] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +6 (`test/limit_watch_test.dart`)
+
+## [4.4.1] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
+
+## [4.4.0] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +10 (`flutter_preview/test/stop_all_test.dart`, `free_live_test.dart`, `collections_dialog_test.dart`)
+
+## [4.3.9] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +6 (`flutter_preview/test/morning_report_test.dart`)
+
+## [4.3.8] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
+
+## [4.3.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +27 (`flutter_preview/test/tripwire_test.dart`)
+
+## [4.3.6] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +13 (`test/inventory_test.dart`)
+
+## [4.3.5] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +1 (`test/remote_server_test.dart`)
+
+## [4.3.4] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +4 (`flutter_preview/test/trade_stock_test.dart`)
+
+## [4.3.3] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
+
+## [4.3.2] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
+
+## [4.3.1] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +24 (`flutter_preview/test/phone_push_test.dart`)
+
+## [4.3.0] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.2.9] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
+
+## [4.2.8] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +5 (`flutter_preview/test/update_auto_test.dart`)
+
+## [4.2.7] – 2026-12-23
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Тести:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
+
 ## [4.2.6] – 2026-12-22
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

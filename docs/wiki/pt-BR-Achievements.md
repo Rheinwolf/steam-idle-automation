@@ -30,7 +30,7 @@ Para o modo Conquistas: a ordem e as pausas seguem uma jogatina real em vez de u
 ## 100 % mais rápidos, busca de guias e conquistas ao longo do tempo (4.0.8)
 
 - **Qual jogo está quase pronto?** *100 % mais rápidos …* na visão geral e nas estatísticas ordena seus jogos inacabados pelo que ainda falta, com base nas taxas mundiais de desbloqueio das conquistas que você não tem. O esforço é uma pontuação para comparar jogos, não um número de horas.
-- **Um guia para cada conquista:** *Procurar um guia* abre uma busca por essa conquista exata no Steam, Google, DuckDuckGo, Bing, YouTube ou em um endereço próprio. A janela Python clássica também tem esse botão; a lista e o gráfico existem só na janela nova e no Flutter.
+- **Um guia para cada conquista:** *Procurar um guia* abre uma busca por essa conquista exata no Steam, Google, DuckDuckGo, Bing, YouTube ou em um endereço próprio.
 - **Conquistas ao longo do tempo:** um gráfico de barras nas estatísticas mostra seus desbloqueios por dia, semana, mês ou ano, com o melhor dia e os dias seguidos. Com uma chave de API as datas vêm do Steam; sem ela, dos arquivos do cliente Steam neste PC. Todas as opções estão nas configurações (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listas
@@ -58,6 +58,8 @@ Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos
 **Verificação do perfil Steam volta a cobrir todo o catálogo (números primeiro, 429 desacelera)** (3.7.1): jogos com *Conquistas Steam* na loja são verificados mesmo sem o número exato, e a verificação inclui todo o catálogo assim que os números chegam, sem esperar os detalhes da loja.
 
 **Potencial de conquistas** (3.6.3): a aba Conquistas mostra também quantas conquistas você teria com todos os free packages resgatados e cada conquista desbloqueada (*Potencial …*: suas conquistas, os free packages que você ainda não tem, as conquistas deles, o total, o que falta e os free packages com mais conquistas). Apps que você já tem contam só uma vez.
+
+**Tabela: o que é possível em toda a Steam** (4.6.4): **Tudo de relance:** uma pequena tabela na aba Conquistas tem três linhas: *Biblioteca*, *Com todos os pacotes grátis* e *Todos os jogos da Steam*. Cada uma mostra os jogos, suas conquistas, o que você já tem e, em *Conta para a Steam*, a parte que aparece no seu perfil. Cada linha contém a de cima. **Sem números inventados:** a última linha precisa do catálogo da Steam em cache; até lá, ela diz isso em vez de mostrar zero. Enquanto houver jogos não verificados, *≥* significa "pelo menos". Jogos que não são mais vendidos ficam de fora, e uma nota diz quantas conquistas são. **Ajustável:** o botão *Tabela* a recolhe; colunas, jogos fora de venda e demos podem ser trocados nas configurações. Em uma janela baixa a lista vem primeiro; um clique no botão mostra a tabela mesmo assim.
 
 ## Editor de estatísticas e conquistas (3.8.0)
 

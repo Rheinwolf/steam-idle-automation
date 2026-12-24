@@ -9,8 +9,6 @@
 
 Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce durur ve bir sonraki başlatma kaldığı yerden devam eder.
 
-> 👋 İlk başlatmada bir karşılama ekranı açılır: orada dili, pencereyi, tasarımı ve hesabı seç, kısa tanıtımı izle ya da geç. Onu yine *Ayarlar → Karşılama ekranı* altında bulursun.
-
 ## Sekmeler
 
 | Sekme | Neler var |
@@ -41,3 +39,9 @@ Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce dur
 - **Hariç tutma listesi:** hile korumalı oyunları içinde bırakın.
 
 Her alanın ayrıntıları: [Ayarlar başvurusu](tr-Settings-Reference).
+
+## Yeni pencere akıcı çalışıyor (4.5.0)
+
+- **Temalar ve sayfalar:** Yeni bir tema artık pencereyi dondurmuyor. Gördüğünüz kısım anında değişir, gerisi ardından gelir. Sayfalar ve menüler yavaş animasyon olmadan açılır, büyük ayar grupları parça parça oluşur.
+- **Dönen ışık:** Yavaş bir kuyruklu yıldız artık sarsılarak değil, düzgün biçimde süzülüyor.
+- **Listeler:** Çalışan tüm oyunlar yeşildir. Boş alana tıklamak seçimi kaldırır, liste kısaldığında veya uzadığında seçim kendi oyununda kalır. Enter seçili oyunu açar, oyun menüsü eksik lisansı belirtir ve bir AppID kopyalandığında bu onaylanır.

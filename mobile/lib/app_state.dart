@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import 'api/api.dart';
 import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
+import 'api/ping_log.dart';
+import 'api/reach.dart';
 import 'background.dart';
 
 /// True when the search box uses the PC's column-filter rules instead of a plain word.
@@ -51,7 +54,9 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setPrefs(AppPrefs p) async {
+    if (p.road != prefs.road) Api.forgetWays();
     prefs = p;
+    Api.roadMode = p.road;
     await _store.savePrefs(p);
     notifyListeners();
   }
@@ -60,12 +65,52 @@ class AppState extends ChangeNotifier {
   String? openId;
   Status? status;
   Ping? ping;
+  PushInfo? push;
+
+  /// Statistics, rank and schedules; loaded when a page needs them.
+  Map<String, dynamic>? details;
   Conn conn = Conn.connecting;
+
+  /// Why the letter box did not help either (v4.5.9), '' = not asked. A `road_…` text exists for some.
+  String roadError = '';
   ListState lists = const ListState();
   List<String> log = [];
   int _fails = 0;
   int _listToken = 0;
   Timer? _debounce;
+
+  // ---- ping (v4.6.8) ----
+  PingLog pings = PingLog();
+
+  /// Runs while a round trip is on its way.
+  Stopwatch? pinging;
+
+  /// Sends one round trip after the other and notes how long each took.
+  Future<void> measure() async {
+    final pc = current;
+    if (pinging != null || pc == null) return;
+    final log = pings..begin(), api = _api(pc);
+    unawaited(HapticFeedback.lightImpact());
+    for (var n = 0; n < prefs.pingCount; n++) {
+      if (n > 0) await Future<void>.delayed(const Duration(milliseconds: 200));
+      pinging = Stopwatch()..start();
+      notifyListeners();
+      PingShot shot;
+      try {
+        final (ms, far) = await api.timedPing();
+        shot = PingShot(ms, Reach.of(pc.host, far: far));
+      } on RoadError catch (e) {
+        shot = PingShot(null, Reach.cloudflare, e.code);
+      } on ApiError {
+        shot = const PingShot(null);
+      }
+      log.add(shot); // of the PC it was started for, also when another one is open by now
+      if (shot.ms == null || !identical(log, pings)) break;
+    }
+    pinging = null;
+    unawaited(HapticFeedback.mediumImpact());
+    notifyListeners();
+  }
 
   /// Short messages for a snackbar; the remote page listens and shows them.
   final messages = StreamController<String>.broadcast();
@@ -92,11 +137,40 @@ class AppState extends ChangeNotifier {
   Future<void> init() async {
     pcs = await _store.load();
     prefs = await _store.loadPrefs();
+    Api.roadMode = prefs.road;
     loaded = true;
-    openId = prefs.startPc([for (final p in pcs) p.id]);
+    openId = startPc;
     notifyListeners();
     if (pcs.any((p) => p.notify)) unawaited(Background.schedule());
     if (openId != null) unawaited(open(openId!));
+  }
+
+  String? get startPc => prefs.startPc([for (final p in pcs) p.id]);
+
+  /// The name of a PC; the same PC paired under two addresses also gets its address.
+  String label(Pc pc) => pcs.where((p) => p.name == pc.name).length > 1 ? '${pc.name} (${pc.host})' : pc.name;
+
+  /// How the open PC is reached right now, `null` while it does not answer.
+  Reach? get reach {
+    final pc = current;
+    if (pc == null || conn != Conn.online) return null;
+    final only = Api.roadMode == 'only' && pc.relay != null && pc.secret.isNotEmpty;
+    return Reach.of(pc.host, far: only || Api.wayOf(pc) == true);
+  }
+
+  Future<void> setOverview(bool on) => setPrefs(prefs.withOverview(on, [for (final p in pcs) p.id], open: openId));
+
+  /// The settings were closed on the overview: if it was switched off there, go to the main PC.
+  void leaveOverview() {
+    final id = startPc;
+    if (!prefs.overview && openId == null && id != null) unawaited(open(id));
+  }
+
+  /// The back key: to the overview, or without it from another PC to the main PC.
+  void back() {
+    if (prefs.overview) return close();
+    final id = startPc;
+    if (id != null && id != openId) unawaited(open(id));
   }
 
   Future<void> open(String id) async {
@@ -108,8 +182,12 @@ class AppState extends ChangeNotifier {
     }
     status = null;
     ping = null;
+    pings = PingLog();
+    push = null;
+    details = null;
     log = [];
     conn = Conn.connecting;
+    roadError = '';
     _fails = 0;
     lists = const ListState();
     notifyListeners();
@@ -127,12 +205,25 @@ class AppState extends ChangeNotifier {
     if (pc == null) return;
     try {
       ping = await _api(pc).ping();
+      if (ping!.canRelay && pc.encrypted) unawaited(_learnRoad(pc));
     } on TooNewError {
       conn = Conn.tooNew;
     } on ApiError {
       // try again with the next status poll
     }
     notifyListeners();
+  }
+
+  /// Whenever the PC answers: does it have a letter box for the road, and is it still the same?
+  Future<void> _learnRoad(Pc pc) async {
+    try {
+      final way = await _api(pc).road();
+      if (way == current?.relay || openId != pc.id) return;
+      await _saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(relay: () => way) : p]);
+      notifyListeners();
+    } on ApiError {
+      // next time
+    }
   }
 
   /// One poll of `GET /status` (every 3 seconds while the overview is on screen).
@@ -144,6 +235,7 @@ class AppState extends ChangeNotifier {
       if (openId != pc.id) return;
       status = s;
       conn = Conn.online;
+      roadError = '';
       _fails = 0;
       if (ping == null) unawaited(_loadPing());
       if (s.host.isNotEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app)) {
@@ -155,7 +247,8 @@ class AppState extends ChangeNotifier {
       conn = Conn.locked;
     } on CertError {
       conn = Conn.cert;
-    } on ApiError {
+    } on ApiError catch (e) {
+      roadError = e is RoadError ? e.code : '';
       _fails++;
       if (_fails >= 2 || status == null) conn = Conn.offline;
     }
@@ -182,6 +275,83 @@ class AppState extends ChangeNotifier {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     await refresh();
     if (lists.items.isNotEmpty) reloadList();
+  }
+
+  // ---- detail pages (v4.4.8) ----
+  Future<T?> _ask<T>(Future<T> Function(Api api) call) async {
+    final pc = current;
+    if (pc == null || !(ping?.canDetails ?? false)) return null;
+    try {
+      final got = await call(_api(pc));
+      return openId == pc.id ? got : null;
+    } on ApiError {
+      return null; // the page keeps what it shows
+    }
+  }
+
+  Future<void> loadDetails() async {
+    final d = await _ask((a) => a.details());
+    if (d == null) return;
+    details = d;
+    notifyListeners();
+  }
+
+  Future<Map<String, dynamic>?> gameDetails(int appid) => _ask((a) => a.game(appid));
+
+  Future<List<Map<String, dynamic>>?> achievementList(int appid) => _ask((a) async {
+        final items = (await a.achievements(appid))['items'];
+        return [for (final x in items is List ? items : const []) if (x is Map) x.cast<String, dynamic>()];
+      });
+
+  // ---- push messages through ntfy (v4.3.1) ----
+  Future<void> loadPush() async {
+    final pc = current;
+    if (pc == null) return;
+    try {
+      final p = await _api(pc).push();
+      if (openId != pc.id) return;
+      push = p;
+      notifyListeners();
+    } on ApiError {
+      // keep what is shown
+    }
+  }
+
+  Future<void> pushAction(String name) async {
+    final id = openId;
+    await action(name);
+    await loadPush();
+    final pc = current;
+    if (name == 'push_on' && pc != null && pc.id == id && pc.notify && push?.enabled == true) {
+      await setNotify(pc.id, false); // the same news would arrive twice
+      messages.add('push_twice');
+    }
+  }
+
+  // ---- Steam sign-in handed to this phone (v4.4.6) ----
+  /// `null` = no answer.
+  Future<LoginInfo?> steamLogin() async {
+    final pc = current;
+    if (pc == null) return null;
+    try {
+      return await _api(pc).steamLogin();
+    } on ApiError {
+      return null;
+    }
+  }
+
+  Future<bool> steamLoginAction(String name) async {
+    final pc = current;
+    if (pc == null) return false;
+    try {
+      await _api(pc).action(name);
+      return true;
+    } on ServerError catch (e) {
+      messages.add('=${e.text}');
+    } on ApiError {
+      messages.add('err_offline');
+    }
+    return false;
   }
 
   // ---- lists ----
@@ -231,6 +401,9 @@ class AppState extends ChangeNotifier {
     if (pc == null) return;
     try {
       log = await _api(pc).log(200);
+      notifyListeners();
+    } on ServerError catch (e) {
+      log = [e.text]; // e.g. switched off on the road
       notifyListeners();
     } on ApiError {
       // keep the old lines
@@ -333,8 +506,9 @@ class AppState extends ChangeNotifier {
     if (prefs.hidden.contains(id) || prefs.start == id) {
       await setPrefs(prefs.copyWith(start: prefs.start == id ? 'auto' : null, hidden: {...prefs.hidden}..remove(id)));
     }
-    openId = null;
+    openId = prefs.overview ? null : startPc;
     notifyListeners();
+    if (openId != null) await open(openId!);
   }
 
   Future<void> _saveAll(List<Pc> list) async {

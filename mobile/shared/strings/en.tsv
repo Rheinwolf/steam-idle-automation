@@ -11,8 +11,8 @@ pair_port	Port
 pair_code	Pairing code
 pair_connect	Connect
 pair_checking	Checking…
-pair_tailscale	On the road? Install Tailscale on the PC and the phone and use the PC's 100.x address.
-err_offline	PC not reachable. Is it on and in the same network (or in Tailscale)?
+pair_tailscale	On the road? Pair at home first, then set up "Phone remote on the road (without a VPN)" in the PC's settings. Or install Tailscale on both devices and use the PC's 100.x address.
+err_offline	PC not reachable. Is it on and in the same network? On the road it needs the mailbox or Tailscale.
 err_auth	Wrong pairing code. Pair the PC again.
 err_locked	Too many wrong codes. Wait a minute and try again.
 err_api	This PC speaks a newer remote version. Please update this app.
@@ -116,6 +116,12 @@ start_auto	Automatic – the PC directly when only one is shown
 start_overview	Always the PC overview
 start_last	The PC used last
 start_pc	Open %1$s directly
+ov_show	Show the PC overview
+ov_hint	Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab.
+main_pc	Main PC
+via_home	Home network
+via_direct	Direct
+via_now	Connected through: %1$s
 shown_title	PCs in the overview
 shown_hint	Hidden PCs stay paired and keep sending notifications.
 hidden_show	Show %1$d hidden PCs
@@ -172,3 +178,223 @@ ios_reset_design	Reset design to recommended
 ios_notify_kinds	What to notify about
 ios_preview	Preview
 ios_done	Done
+push_title	Push to the phone
+push_hint	Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
+push_enable	Send messages to the phone
+push_topic	Private channel (keep it secret like a password)
+push_copy	Copy channel
+push_test	Send a test
+push_step1	1. Get the free app ntfy.
+push_step2	2. Copy the channel, tap + in ntfy and paste it.
+push_step3	3. Send a test.
+push_get	Get ntfy
+push_open	Open channel in ntfy
+push_copied	Channel copied
+push_plain	The channel is secret and only shown over the encrypted connection. Turn on encryption on the PC or read the channel there.
+push_twice	This app's own notifications for this PC were turned off so that nothing arrives twice.
+d_store	Store page
+d_old_pc	Your PC still runs version %1$s. Update it to see all details here.
+d_done_of	%1$d of %2$d finished
+d_of_n	of %1$s
+d_games	games
+d_games_n	%1$d games
+d_hours	Total hours
+d_tripwire	Tripwire
+d_events	Steam events
+d_wait_own	Waits: you are playing yourself
+d_wait_device	Waits: your account is playing on another device
+d_wait_schedule	Waits for the schedule
+d_wait_steam	Waits for Steam
+d_tw_ok	Steam counts correctly (%1$d games checked)
+d_tw_bad	Steam counts less than expected
+d_tw_no_key	Needs a Steam Web API key on the PC
+d_tw_error	Steam did not answer the last check
+d_tw_wait	The first check is still running
+d_tw_off	Switched off
+d_tw_idle	Checks as soon as games are running
+d_tw_hint	The PC compares its own clock with the playtime Steam reports. If the two drift apart, you see it here.
+d_ev_items	%1$d of %2$d items collected
+d_ev_none	No event right now
+d_ev_dates	Dates
+d_rate	%1$d hours of playtime every hour
+d_schedule	Schedule
+d_sched_on	Allowed until
+d_sched_off	Paused until
+d_stats	Statistics
+d_perfect	Completed games
+d_started	Started
+d_ach_avg	Average
+d_played_sub	%1$s played, %2$s never started
+d_buckets	Games by playtime
+d_buckets_unit	Hours played
+d_nonstop	Played nonstop
+d_days_n	%1$s days
+d_two_weeks	Last two weeks
+d_avg	Average per game
+d_value	Library value
+d_regular	Regular price
+d_now	Price today
+d_lowest	Lowest price ever
+d_shame	Never played
+d_per_hour	Price per hour
+d_at_goal	Games at your price goal
+d_top	Most played
+d_closest	Close to the price goal
+d_worst	Most expensive per hour
+d_more	Show more
+d_less	Show less
+d_per_day	about %1$s hours a day
+d_goals	Next goals
+d_checked	Last check
+d_goal	Goal
+d_left	Left
+d_price	Price
+d_paid	You paid
+d_zero_at	Price goal reached at
+d_length	Time to beat
+d_beat_main	Main story
+d_beat_extra	Story and extras
+d_beat_full	Everything
+d_own	Your own value
+d_proton_native	Runs natively
+d_proton_platinum	Platinum
+d_proton_gold	Gold
+d_proton_silver	Silver
+d_proton_bronze	Bronze
+d_proton_borked	Broken
+d_reports	%1$d reports from players
+d_kind_free	Free game
+d_kind_app	Program
+d_kind_family	From your family
+d_protected	%1$d are protected by Steam and cannot be unlocked
+d_ach_all	All
+d_ach_got	Unlocked
+d_ach_open	Open
+d_ach_hidden	Hidden achievement
+d_ach_none	No achievements here
+d_tap_reveal	Tap to reveal
+ios_app_name	Idle Remote – for Steam
+ios_not_valve	Not an official product of Valve. Steam is a trademark of Valve Corporation.
+ios_what_title	What this app does
+ios_what_text	This is the remote control for the free program Steam Idle Automation on your own PC. The program makes Steam count playtime for your games without anyone playing them, can unlock achievements and can claim free games. This app shows what it is doing and starts or stops it.
+ios_terms_text	Steam's rules do not allow this kind of automation. Steam can restrict your account. You use it at your own risk.
+ios_demo_start	Try the demo
+ios_demo_hint	Shows every page with a made-up PC and invented games. Nothing is sent to Steam or to a real PC, and one second counts as one minute.
+ios_demo_banner	Demo · invented data
+ios_demo_pc	Demo PC
+ios_demo_done	Done (only in the demo)
+ios_privacy	Privacy policy
+ios_source	Source code on GitHub
+login_title	Steam sign-in with the phone
+login_plain	Signing in with the phone only works over the encrypted connection. Turn on encryption for the phone remote on the PC.
+login_needed	“%1$s” is signed out of Steam and Free Packages is waiting.
+login_none	“%1$s” is not signed in to Steam.
+login_open	Approve in the Steam app
+login_again	Open the Steam app again
+login_renew	Renew the Steam sign-in
+login_starting	The PC is asking Steam …
+login_wait	Waiting for your approval in the Steam app …
+login_check	Steam shows the device “%1$s”. Only approve if you have just tapped here yourself.
+login_scanned	Opened in the Steam app. Now approve it there.
+login_finishing	Approved. The PC is signing in …
+login_done	Done, “%1$s” is signed in to Steam again.
+login_offline	The PC cannot reach Steam right now and keeps trying.
+login_noapp	The Steam app did not open. Install it, sign in there and tap again.
+lv_title	Lock screen and Dynamic Island
+lv_on	Show a Live Activity while the PC is running
+lv_button	Stop button
+lv_clock	Running clock of the next game
+lv_hint	It starts when you look into the app and stays for up to eight hours. The clock counts by itself; the other numbers follow when iOS lets the app check, usually a few times an hour.
+lv_sentence	%1$s is at %2$d percent, %3$d of %4$d games are finished.
+lv_left	About %1$s left.
+lv_nothing	Nothing is running right now.
+lv_stop	Stop everything
+lv_old	As of %1$s
+ios_haptic_strength	Strength of the vibration
+w_title	Progress
+w_text	How far your PC is and which games are running.
+w_choice	What to show
+w_covers	Show covers
+w_open_once	Open the app once to fill the widget.
+w_no_group	Home screen widgets stay empty on this phone: this copy of the app was signed without a shared folder. The Live Activity, Siri and Control Center work anyway.
+w_group_ok	Widgets are ready: hold a free spot on your home screen and look for this app.
+in_part	Area
+in_on	On
+in_no_pc	No PC is paired yet. Open the app and pair one first.
+in_stop_all	Stop everything
+in_stop_all_text	Stops playtime, achievements and free packages on the PC.
+in_switch_playtime	Playtime on or off
+in_switch_free	Free packages on or off
+in_start	Start
+in_start_text	Starts playtime, achievements or free packages on the PC.
+in_start_sum	Start %1$s
+in_stop	Stop
+in_stop_text	Stops playtime, achievements or free packages on the PC.
+in_stop_sum	Stop %1$s
+in_status	How far is my PC?
+in_status_text	Tells how much is done, what is running and how long it still takes.
+in_slots	Set number of games at once
+in_slots_text	Changes how many games collect playtime at the same time.
+in_number	Number
+in_game	Game
+in_open_game	Open game
+in_open_game_text	Opens the page of a game in the app.
+in_start_playtime	Start playtime
+in_stop_playtime	Stop playtime
+say_status	How far is %1$s
+say_status2	Status of %1$s
+say_start	Start playtime with %1$s
+say_start2	Start %1$s
+say_stop	Stop playtime with %1$s
+say_stop_all	Stop everything with %1$s
+say_stop_all2	Stop %1$s
+say_game	Open a game in %1$s
+# v4.6.8
+ping_title	Ping to the PC
+ping_go	Ping!
+ping_hint	Press it, wait, and see how many milliseconds your PC needs to answer.
+ping_wait	On its way …
+ping_none	No answer. The PC is off, asleep or playing dead.
+ping_avg	Average of %1$s
+ping_history	Last measurements
+ping_best	Fastest
+ping_mean	Average
+ping_slowest	Slowest
+ping_what	What is measured?
+ping_what_text	The whole trip: the phone calls the PC, both agree on the encryption, the PC program answers, and the answer comes back. Every tap in this app takes that same trip. A ping in a game is smaller because its line is already open.
+ping_far_text	Right now it goes through your mailbox at Cloudflare. The PC keeps a line open to it, so the letter is passed on at once and does not lie around. The time is spent on the detour, and a VPN on the phone or the PC adds another one.
+ping_options	Options
+ping_count	Measurements per press
+ping_jokes	Funny remarks
+ping_j1	Faster than a blink. Are you sitting on the PC?
+ping_j2	Very quick. The PC was obviously bored.
+ping_j3	Good. About as long as a human needs to be startled.
+ping_j4	All right. The signal took the scenic route.
+ping_j5	Slow. Somewhere a carrier pigeon is catching its breath.
+ping_j6	Ouch. The pigeon has died, we are sending the heirs.
+cl_title	What's new
+cl_installed	on this phone
+cl_on_pc	on the PC
+cl_offline	GitHub cannot be reached right now. You see what this phone already has.
+cl_nothing	Only the PC programs changed in this version.
+cl_others	Also show the PC programs
+cl_tests	Also show the test lines
+cl_search	Search the change log
+cl_new	new
+cl_preview	Preview
+cl_loading	Loading the change log…
+cl_english	Part of it is not available in your language right now and is shown in English.
+cl_empty	Nothing found.
+road_title	Phone remote on the road (without a VPN)
+road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
+road_auto	Choose by itself (recommended)
+road_home	Only directly (home network or VPN)
+road_only	Only through the mailbox
+road_none	Not set up on the PC yet: Settings → "Phone remote on the road".
+road_ready	This phone knows the way and can leave the house.
+road_direct	Connected directly.
+road_relay	Connected through your mailbox.
+road_offline	The mailbox answers, but the PC does not. It is switched off or has no internet.
+road_key	The PC has a new pairing code. Open the app once at home or pair the PC again.
+road_limit	The free daily limit of your mailbox is used up. It starts again at midnight UTC.
+road_gone	The mailbox is gone or was set up again. Open the app once at home, then it knows the new one.

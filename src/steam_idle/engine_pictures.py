@@ -7,7 +7,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from . import card_farming, config as cfg, play_detect, wishlist
+from . import card_farming, config as cfg, kept, play_detect, wishlist
 from .cache_manager import describe_bytes
 from .engine_catalog import num
 from .eta import format_eta_duration
@@ -23,6 +23,9 @@ def wishes(settings: Any, log=lambda _text: None) -> list[int]:
     if not steam_id:
         return []
     try:
+        known = kept.load_wishlist(steam_id)
+        if known.items and kept.is_young(known.fetched, kept.hours_for(settings, kept.WISHLIST, kept.WISHLIST_HOURS)):
+            return [w.appid for w in known.items]
         return [w.appid for w in wishlist.fetch_wishlist(steam_id, settings.api_key) or ()]
     except Exception as exc:  # noqa: BLE001 - only the order of the pictures depends on it
         log(f"[store pictures] wishlist: {exc.__class__.__name__}")
@@ -103,6 +106,7 @@ class PicturesMixin:
     def _pictures_tick(self, now: float) -> None:
         if now >= self._spic_next:
             self._spic_next = now + 1.0
+            self.store_pictures.held = self._holds("pictures")
             self.store_pictures.tick()
 
     def _pictures_options(self, keys: set[str]) -> None:

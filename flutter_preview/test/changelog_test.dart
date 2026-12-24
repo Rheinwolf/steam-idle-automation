@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/changelog_view.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/changelog.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
@@ -55,8 +56,27 @@ void main() {
     final other = _release('4.1.1', files: ['SteamIdleAutomation-v4.1.1-Python-Tkinter-windows-x64-Update.zip']);
     if (!isWindowsArm64Build) expect(AppUpdater.hasFile(own, canSwap: true, system: 'windows'), isTrue);
     expect(AppUpdater.hasFile(other, canSwap: true, system: 'windows'), isFalse);
-    expect(AppUpdater.hasFile(other, canSwap: false, system: 'windows'), isTrue);
+    expect(AppUpdater.hasFile(other, canSwap: false, system: 'windows'), isFalse);
+    expect(AppUpdater.hasFile(own, canSwap: false, system: 'windows'), isTrue);
     expect(AppUpdater.hasFile(own, canSwap: false, system: 'linux'), isFalse);
+  });
+
+  test('the last version of this program does not offer one without it (v4.7.0)', () {
+    const own = 'SteamIdleAutomation-v4.7.0-Flutter-Dart-windows-x64-Update.zip';
+    const setup = 'SteamIdleAutomation-v4.7.1-Windows-Setup.exe';
+    final now = DateTime.now().toUtc().toIso8601String();
+    UpdateLook at(String current, List<UpdateInfo> releases) =>
+        AppUpdater.choose(releases, current, (r) => AppUpdater.hasFile(r, canSwap: false, system: 'windows'), ships: AppUpdater.ships);
+    final releases = [
+      _release('4.7.2', unfinished: true, published: now),
+      _release('4.7.1', published: now, files: [setup]),
+      _release('4.7.0', files: [own]),
+      _release('4.6.9', files: [own]),
+    ];
+    expect(at('4.7.0', releases).offer, isNull);
+    expect(at('4.7.0', releases).building, isNull);
+    expect(at('4.6.9', releases).offer?.version, '4.7.0'); // an older copy still gets the last one
+    expect(at('4.7.0', [_release('4.7.1', published: now, files: [own]), releases[2]]).offer?.version, '4.7.1');
   });
 
   test('options: broken values fall back', () {
@@ -98,7 +118,10 @@ void main() {
       missing = {};
       offline = false;
     });
-    tearDown(() => dir.deleteSync(recursive: true));
+    tearDown(() {
+      CacheStore.closeAll();
+      dir.deleteSync(recursive: true);
+    });
     String cache([String name = 'a']) => '${dir.path}${Platform.pathSeparator}$name.json';
     Future<(int, String)> fetch(String url) async {
       asked.add(url);
@@ -140,7 +163,22 @@ void main() {
       expect([for (final e in log.entries) e.version], isNot(contains('4.1.4')));
       final fresh = await ChangeLogs.read(kUpdateDefaults, '4.1.3', 'de', cache('b'), releases: releases, fetch: fetch);
       expect([for (final e in fresh.entries) e.version], ['4.1.3']);
-      expect(File(cache('b')).existsSync(), isFalse);
+      expect(CacheStore.exists(cache('b')), isFalse);
+    });
+
+    test('kept before anybody opens it, in the database of all caches', () async {
+      expect(await ChangeLogs.stored(kUpdateDefaults, '4.1.2', 'de', cache()), isNull);
+      await ChangeLogs.keep(kUpdateDefaults, '4.1.2', 'de', cache(), fetch: fetch);
+      asked.clear();
+      await ChangeLogs.keep(kUpdateDefaults, '4.1.2', 'de', cache(), fetch: fetch);
+      final kept = (await ChangeLogs.stored(kUpdateDefaults, '4.1.2', 'de', cache()))!;
+      expect(asked, isEmpty);
+      expect(kept.entries.first.version, '4.1.2');
+      expect(File(cache()).existsSync(), isFalse);
+      CacheStore.expire(cache()); // "Refresh" in the cache table
+      expect((await ChangeLogs.stored(kUpdateDefaults, '4.1.2', 'de', cache()))!.entries, hasLength(kept.entries.length));
+      await ChangeLogs.keep(kUpdateDefaults, '4.1.2', 'de', cache(), fetch: fetch);
+      expect(asked, hasLength(4));
     });
 
     test('own language for the change log', () async {
@@ -157,7 +195,7 @@ void main() {
     ]);
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(
-            body: ChangeLogView(palette: p, installed: '4.1.0', upto: '4.1.2', load: () async => log))));
+            body: ChangeLogView(palette: p, installed: '4.1.0', upto: '4.1.2', load: (_, _) async => log))));
     await tester.pumpAndSettle();
     expect(find.text('Text of 4.1.2', findRichText: true), findsOneWidget);
     expect(find.text('Text of 4.1.1', findRichText: true), findsOneWidget);

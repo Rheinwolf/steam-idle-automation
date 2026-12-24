@@ -9,6 +9,299 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.0] – 2026-12-24
+
+### Añadido – Versiones de despedida
+- **Una página propia para las últimas versiones:** La última ventana clásica (v4.6.9) y el último programa Flutter para PC (v4.7.0) se publican una vez más por separado, claramente marcados como última versión. Ningún programa los ofrece como actualización.
+
+## [4.6.9] – 2026-12-24
+
+### Corregido – El juego correcto deja sitio a los logros
+- **Un juego casi terminado ya no espera:** mientras el tiempo de juego presta plazas a los logros, ahora siempre se pausa el juego más alejado de su objetivo. Tras un reinicio, por ejemplo por una actualización, un juego al que le quedaban unos minutos podía esperar mientras otro con muchas horas por delante seguía en marcha. Ahora los dos intercambian su sitio, y el juego en pausa continúa el primero en cuanto queda una plaza libre. Los juegos iniciados a mano conservan su plaza.
+- **El valor predeterminado para todos:** *El más alejado de su objetivo* es el valor predeterminado para el juego que deja sitio, también en instalaciones nuevas. Si elegiste otro juego u otro orden en los ajustes, se queda así y no se intercambia nada.
+
+## [4.6.8] – 2026-12-24
+
+### Añadido – App del móvil: ping y novedades
+- **Botón Ping:** En el resumen, debajo de las tarjetas. Pulsa, espera y aparecen los milisegundos de todo el viaje del móvil al PC y de vuelta, junto con el camino seguido. Un toque en la tarjeta muestra las últimas mediciones, qué se mide y las opciones.
+- **Novedades en la app:** Toca la versión de la app en los ajustes: todas las versiones, la más nueva primero, en tu idioma, con búsqueda y marcas para la versión del móvil y la del PC. Queda una copia en el móvil, así que también se lee sin internet.
+
+## [4.6.7] – 2026-12-24
+
+### Añadido – App del móvil: directo al PC principal
+- **La lista de PC se puede desactivar:** Si se desactiva, la app se abre siempre con tu PC principal y desaparece la flecha de arriba a la izquierda. Tus otros PC y la opción de añadir un PC están entonces en la pestaña de ajustes. La opción está arriba del todo en los ajustes de la app, en la pantalla de inicio; allí también se elige el PC principal.
+- **Se muestra el camino:** Bajo el nombre del PC ves ahora cómo está conectado el móvil: red doméstica, Tailscale o Cloudflare.
+
+## [4.6.6] – 2026-12-24
+
+### Añadido – El control desde el móvil en una sola tarjeta
+- **Una tarjeta en vez de dos:** el Wi-Fi en casa y Cloudflare fuera ahora están juntos, con explicaciones más sencillas. Cuando el buzón está configurado, los pasos de configuración desaparecen.
+- **La dirección se queda:** el programa recuerda la dirección del código QR. Otra solo se usa cuando la confirmas. Los móviles ya vinculados no se ven afectados.
+- **¿Por dónde funciona ahora?** La tarjeta muestra si el móvil está conectado por Wi-Fi, Tailscale o Cloudflare, o cuándo lo estuvo por última vez. En las tres ventanas del PC.
+- **Probado con un iPhone real:** el camino por Cloudflare funciona con datos móviles, incluso con el PC y el móvil cada uno en su propia VPN (Proton VPN). La VPN puede quedar activa en ambos dispositivos.
+
+## [4.6.5] – 2026-12-24
+
+### Añadido – Cloudflare junto a las direcciones del móvil
+- **Ya no hay que buscar Cloudflare:** la lista de direcciones del control desde el móvil solo ofrecía la red doméstica y Tailscale, sin decir por qué. Ahora una nota explica que esta elección solo afecta al código QR. Una segunda línea muestra si el camino por Cloudflare está configurado y conectado, y dónde configurarlo. En las tres ventanas del PC.
+- **Probado con una cuenta real:** La configuración con una cuenta real de Cloudflare ha funcionado y no se pidió tarjeta de crédito. Aún no se ha probado un móvil con datos móviles.
+
+## [4.6.4] – 2026-12-24
+
+### Nuevo – Tabla: lo que es posible en todo Steam
+- **Todo de un vistazo:** una pequeña tabla en la pestaña Logros tiene tres filas: *Biblioteca*, *Con todos los paquetes gratis* y *Todos los juegos de Steam*. Cada una muestra los juegos, sus logros, lo que ya tienes y, en *Cuenta para Steam*, la parte que aparece en tu perfil. Cada fila contiene la de arriba.
+- **Sin números inventados:** la última fila necesita el catálogo de Steam en caché; hasta entonces lo dice en vez de mostrar un cero. Mientras haya juegos sin comprobar, *≥* significa «al menos». Los juegos que ya no se venden quedan fuera, y una nota dice cuántos logros son.
+- **Ajustable:** el botón *Tabla* la pliega; las columnas, los juegos que ya no se venden y las demos se cambian en los ajustes. En una ventana baja la lista va primero; un clic en el botón muestra la tabla igualmente.
+
+## [4.6.3] – 2026-12-24
+
+### Nuevo – Marca de vista previa y vuelta a cualquier versión
+- **Marca de vista previa:** en la ventana del registro de cambios, una versión que aún no está terminada lleva *(vista previa)* detrás del número. La marca desaparece sola en cuanto sus archivos están listos, también con la ventana abierta.
+- **Volver a cualquier versión:** haz clic en una versión anterior y después, por ejemplo, en *Volver a la v3.7.0*. Un aviso dice que los datos nuevos de la caché y de los ajustes pueden ser incompatibles con ella. *Continuar* solo se puede pulsar pasados 10 segundos.
+- **No se pierde nada:** antes se copian tus ajustes y listas, y las actualizaciones automáticas se desactivan para que el programa no vuelva a subir enseguida. Al regresar a esta versión o a una más nueva, se recuperan los ajustes que la antigua descartó. Todo ello se puede cambiar en *Avanzado*, en los ajustes de actualización.
+- **Versiones muy antiguas:** hasta la 3.6.7 no hay ningún archivo al que el programa pueda cambiar por sí solo. En ese caso se abre la página de descarga.
+
+## [4.6.2] – 2026-12-24
+
+### Nuevo – Todos los paquetes de Steam en la caché
+- **Catálogo de paquetes:** las opciones de caché tienen un bloque nuevo debajo del catálogo de Steam. *Guardar en caché todo el catálogo de paquetes* pregunta a Steam por cada número de paquete que existe y guarda las respuestas en `steam_cache.db`: nombre, precio, contenido y descuento de todo lo que hay en la tienda, y lo que Steam revela de los paquetes fuera de la tienda. De muchos de ellos Steam solo dice que existen.
+- **A tu ritmo:** lo inicias, lo pausas y lo actualizas por separado de todo lo demás. La primera pasada dura unas cinco o seis horas; tras una pausa o un reinicio sigue en el mismo punto. Está apagado hasta que lo enciendas, y tú eliges cuánto se carga.
+- **Se mantiene al día solo:** los paquetes que nombra la lista de cambios de Steam se vuelven a consultar en pocos minutos. Además hay pasadas cortas según la regla de la tabla de cachés y una completa cada 30 días. Actualizar nunca borra nada.
+- **Búsqueda de paquetes incluida:** mientras el catálogo está encendido, la búsqueda de paquetes usa su lista y ya no carga una propia.
+
+## [4.6.1] – 2026-12-24
+
+### Corregido – Las cifras de tiempo de juego y logros son correctas y ya no van a tirones
+- **Los logros se cuentan una sola vez (ventanas de Python):** si la biblioteca se actualizaba durante una sesión, todo lo desbloqueado hasta entonces se sumaba otra vez. En una sesión real había 628 desbloqueados y se mostraban 1093. Las ventanas cuentan ahora desde el inicio de la sesión, también tras una actualización, una parada o una pausa. El tiempo restante tampoco se reduce ya por error.
+- **Cifras que encajan:** un juego que se ejecuta en Logros suma ahora sus horas también en la lista de tiempo de juego. Una respuesta tardía de Steam ya no hace retroceder las cifras. Tras bloquear o desbloquear logros a mano, la lista muestra enseguida el número correcto. La línea de abajo corresponde a la vista abierta.
+- **Menos tirones en la ventana clásica:** el trabajo en segundo plano cede el paso mientras la ventana se redibuja una vez por segundo, y una lista que nadie ve no se dibuja. Medido en un equipo de prueba con 3955 juegos y mucho trabajo de fondo: unos 0,05 en lugar de 0,4 a 1,2 segundos por redibujado.
+
+## [4.6.0] – 2026-12-24
+
+### Corregido – Siguen siendo 32 juegos cuando inicias uno tú mismo
+- **Sitio sin hacer nada:** si inicias un juego con las 32 plazas ocupadas, el juego en idle más alejado de su objetivo deja sitio por sí solo, normalmente en unos segundos. Tu juego y los juegos en idle vuelven a sumar 32, y la lista lo muestra. Cuando cierras tu juego, el juego en idle sigue con sus horas. Si «Pausar mientras juego yo» está activado, se pausan todos los juegos en idle como hasta ahora.
+- **Tus ajustes también cambian:** hasta ahora el programa solo avisaba, salvo que lo hubieras cambiado. En el primer inicio, cada instalación pasa una sola vez a dejar sitio. Si prefieres solo el aviso, elige *Solo avisarme* en los ajustes; esa elección se mantiene.
+- **Sin 33 tras una actualización:** al reiniciar por una actualización, el tiempo de juego daba a otro juego la plaza de un juego de logros que seguía en marcha, y durante un rato corrían 33. Los juegos que siguen durante una actualización conservan ahora su plaza.
+- **Las versiones nuevas aparecen antes:** una versión está en la página de versiones poco después de integrarse, con una nota de que sus programas aún se están creando. Como antes, solo se ofrece como actualización cuando sus archivos están listos.
+
+## [4.5.9] – 2026-12-24
+
+### Añadido – Control remoto desde el móvil fuera de casa, sin VPN
+- **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.
+- **Nadie lee nada:** cada mensaje se sella con AES-256 antes de salir del PC o del móvil. Cloudflare solo transporta sobres cerrados. No se abre ningún puerto en tu router y tú decides si fuera de casa el móvil puede controlar, iniciar sesión en Steam y ver el registro, o solo mirar.
+- **Conviene saber:** está desactivado hasta que lo configures y cada persona usa su propia cuenta. Tailscale sigue funcionando, ahora con pasos y una comprobación que dice qué falta. Hasta ahora el buzón se ha probado con el software de Cloudflare en un ordenador, todavía no con una cuenta real y un móvil con datos.
+
+## [4.5.8] – 2026-12-23
+
+### Añadido – Conectar tu antigua carpeta de datos, como una biblioteca de Steam
+- **Windows nuevo, todo sigue ahí:** en los ajustes, grupo Carpetas, pulsa *Conectar una carpeta existente* y elige la carpeta que usabas antes, por ejemplo en un disco externo. El programa reconoce ajustes, listas, cachés e imágenes de la tienda, muestra lo que ha encontrado y usa esa carpeta desde entonces. También funciona al mudarte a una carpeta que ya contiene datos. En todas las ventanas, incluida la clásica.
+- **Fusionado, no sobrescrito:** lo que el programa recién instalado haya reunido se suma a los datos antiguos. Las listas se unen, el tiempo de juego nunca se cuenta dos veces, en precios y otras respuestas guardadas vale la más nueva, en imágenes la más grande. La versión antigua de cada lista cambiada queda en la carpeta `_before_merge …`, y si algo falla todo queda como antes. En *Avanzado* eliges qué ajustes cuentan.
+- **Conviene saber:** las claves y los inicios de sesión están cifrados con la clave del Windows antiguo. El programa te dice cuáles debes introducir de nuevo; un paquete de traslado (`.siapack`) de entonces los recupera. Si la carpeta pertenece a otra cuenta de Steam, sus listas se guardan para esa cuenta y nunca se mezclan con las tuyas.
+
+## [4.5.7] – 2026-12-23
+
+### Mejorado – Una sola caché para todo
+- **Un solo lugar para las imágenes:** todas las ventanas toman ahora las imágenes de los juegos del mismo archivo, `store_pictures.db`, y ninguna se descarga dos veces. La carpeta antigua `cover_cache` se incorpora: cada imagen se copia y se compara, y solo entonces se borra el archivo antiguo. No se vuelve a descargar nada.
+- **Al instante:** lista de juegos, familia de Steam, lista de deseados, inventario, precios del mercado, existencias del bot de intercambio y versiones de los mods se guardan en `steam_cache.db`. Tras iniciar ves el último estado con su antigüedad hasta que Steam responde. Los juegos solo se inician con la lista actual, y antes de una venta se vuelve a preguntar a Steam.
+- **Una tabla para todas las cachés:** cada una muestra entradas, tamaño y antigüedad, y allí se puede actualizar o borrar. *Actualizar* nunca borra nada. Los inicios de sesión, las cookies y las claves nunca van a la caché.
+- **Tú eliges las imágenes por adelantado:** solo tus juegos, o toda la tienda con tus juegos primero. Toda la tienda ocupa unos 12 GB y solo se descarga si lo activas.
+
+## [4.5.6] – 2026-12-23
+
+### Corregido – Progreso al mover carpetas y ventanas en su sitio
+- **La barra avanza:** al mover carpetas, la barra y el porcentaje siguen ahora la copia, la comparación y el borrado de los archivos antiguos. Antes se quedaban en 0 % en la última parte aunque todo iba bien. Las carpetas vacías del lugar antiguo también desaparecen.
+- **Ventanas donde estás mirando:** cada ventana que se abre aparece centrada donde está el programa, o donde estaba antes de un reinicio, y ya no en el monitor principal. Si ese monitor ya no está, se usa el principal. Windows coloca por sí mismo sus pequeños mensajes; aparecen en el mismo monitor.
+- **Registro de cambios siempre disponible:** el programa carga todo el registro en segundo plano y lo guarda en la base de datos de caché `steam_cache.db`. Se abre al instante, también sin internet.
+
+## [4.5.5] – 2026-12-23
+
+### Añadido – Tu puesto en Steam Ladder
+- **Puesto en el país y en el mundo (opcional):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual. En todas las ventanas, también en la clásica. La clave viene de tu cuenta en steamladder.com, se guarda cifrada y no va a ningún otro sitio. Por sí solo el programa pregunta una vez al día (ajustable), más a menudo solo con el botón, y junto a los números hay un enlace a steamladder.com.
+
+## [4.5.4] – 2026-12-23
+
+### Nuevo – Encontrar paquetes de juegos baratos y llenar el carrito de Steam
+- **Packs junto a Juegos en la búsqueda de la tienda:** todos los bundles y paquetes de Steam (unos 49.500) con su número de juegos, cuántos son nuevos para ti y el precio por juego nuevo. Con búsquedas ya preparadas como *Lo más barato por juego* o *Todo hasta 1 €*, filtros y orden. La primera carga tarda unos diez minutos; después la lista aparece al instante.
+- **Marcar y reunir:** marca juegos y paquetes en las dos listas, por ejemplo todos los de 49 céntimos, y *Poner en el carrito* los pone juntos en tu carrito de Steam. Antes ves la lista con los precios de hoy. Lo que ya tienes, lo que ya está en el carrito o en un paquete marcado se deja fuera.
+- **El programa nunca paga:** solo llena el carrito. La compra la terminas tú en la página de Steam.
+- **Nota honesta:** la carga de paquetes y precios se probó con el Steam real. Llenar el carrito de una cuenta con sesión iniciada solo se ha probado por ahora con un Steam simulado.
+
+## [4.5.1] – 2026-12-23
+
+### Nuevo – Listas de juegos y solo juegos de pago
+- **Listas de juegos:** mete hasta 32 juegos favoritos en una lista con nombre, pulsa un botón y funcionan hasta que los detengas. Tantas listas como quieras; con un clic derecho en un juego lo añades a una.
+- **Solo juegos de pago:** el tiempo de juego usa entonces solo los juegos que tienen precio, en Steam o puesto por ti. Los juegos gratis, los títulos sin precio y los prestados por la familia quedan fuera.
+- **Tú decides:** en vez de funcionar hasta que la detengas, una lista también puede llegar a un número de horas por juego. El orden, los juegos a la vez y la lista de exclusión se ajustan en cada lista. Puedes cambiar mientras hay juegos en marcha.
+
+## [4.5.0] – 2026-12-23
+
+### Mejorado – La nueva ventana va fluida
+- Nueva ventana fluida del programa Python: diseños, páginas y listas responden al instante, los juegos en marcha se ven en verde.
+
+## [4.4.9] – 2026-12-23
+
+### Mejorado – App para iPhone: nombre, demo y AltStore
+- **Nuevo nombre en el iPhone:** la app se llama ahora *Idle Remote*. No es un producto oficial de Valve. El programa de PC y la app de Android conservan su nombre, y tus PC emparejados siguen ahí.
+- **Probar sin PC:** la demo, en la pantalla de inicio o en *Acerca de*, abre todas las páginas con un PC y juegos inventados. Un aviso lo indica, nada va a Steam, y un segundo cuenta como un minuto.
+- **TestFlight y AltStore PAL están preparados, pero aún no abiertos.** Hacen falta una cuenta de Apple de pago y la revisión de cada versión por Apple. Hasta entonces, instala con Sideloadly como antes. AltStore PAL solo existe en la UE, Japón y Brasil.
+
+## [4.4.8] – 2026-12-23
+
+### Mejorado – App de iPhone con todos los detalles y un nuevo diseño
+- **Cada tarjeta se abre:** Tiempo de juego, logros, Free Packages, biblioteca, horas totales, alarma y eventos de Steam tienen ahora su propia página. Cada juego también, con precio, duración, ProtonDB y sus logros. Los secretos siguen tapados hasta que los tocas. La app de Android tiene las mismas páginas.
+- **Nuevo aspecto para iOS 27:** Las carátulas se llenan de color desde abajo hasta alcanzar el objetivo, las cifras grandes muestran de un vistazo qué pasa, y tarjetas y botones son de Liquid Glass. Los iPhone más antiguos, desde iOS 17, tienen cristal esmerilado.
+- **También fuera de la app:** Actividad en vivo en la pantalla bloqueada y en la Dynamic Island, widgets, botones en el centro de control, Siri y Atajos, y vibración. Todo se puede desactivar o ajustar en los ajustes.
+- **Con sinceridad:** Instalados con Sideloadly, los widgets probablemente solo muestren un aviso en lugar de cifras, porque al archivo sin firmar le falta el permiso de Apple para una carpeta compartida. Los extras solo han funcionado hasta ahora en el simulador de Apple, no en un iPhone real.
+
+## [4.4.7] – 2026-12-23
+
+### Mejorado – Primero la ventana, después el resto
+- Inicio más rápido del programa Python: primero ventana, resumen y juegos en marcha, el resto uno a uno.
+
+## [4.4.6] – 2026-12-23
+
+### Nuevo – Inicio de sesión en Steam con el móvil
+- **Un toque en vez de ir al PC:** Cuando caduca la sesión de Steam, la app del móvil muestra qué PC la pide. Un toque abre la app oficial de Steam, lo confirmas allí y Free Packages sigue donde se quedó.
+- **Tu contraseña se queda en Steam:** Nunca pasa por este programa. El enlace solo viaja por la conexión cifrada hasta el móvil, nunca por ntfy ni al registro. Confirma solo si acabas de tocar tú mismo.
+- **Se renueva sola:** El PC guarda la sesión confirmada cifrada con AES-256 y la renueva sin navegador. Se puede desactivar. También se ajustan el aviso al móvil, el tiempo de espera y el nombre que muestra Steam.
+- **Con sinceridad:** Pedir el enlace a Steam se probó de verdad. Todo lo posterior a la confirmación solo se ha probado con un Steam simulado.
+
+## [4.4.5] – 2026-12-23
+
+### Mejorado – Menos memoria
+- **Las cachés grandes están solo una vez en la RAM:** ambos programas guardaban una segunda copia, como texto, de todo el catálogo de Steam y de todos los precios. Ya no existe; al guardar solo se escribe lo que cambió.
+
+## [4.4.4] – 2026-12-23
+
+### Añadido – El cazador de clasificaciones en la ventana clásica
+- **En la página de estadísticas de la ventana clásica:** El tiempo de juego total, el ritmo, la cuenta atrás al segundo, el título y todas las metas están ahora también allí, con su propio grupo en los ajustes. En una ventana pequeña la página se desplaza en lugar de apretarlo todo.
+
+### Corregido
+- **Un único tiempo de juego total:** El recuadro «Tiempo de juego total» cuenta los mismos juegos y horas que el cazador de clasificaciones, así que ambos muestran siempre el mismo número.
+- **Un solo idioma en la línea de estado:** El motivo por el que Steam no acepta más paquetes gratuitos aparecía siempre en inglés. Ahora toda la línea está en tu idioma, en los 17.
+
+## [4.4.3] – 2026-12-23
+
+### Corregido – La sesión de Steam ya no detiene el programa
+- **Renovada a tiempo:** hasta tres horas antes de que caduque la sesión de Steam, el programa obtiene una nueva en segundo plano, sin interrumpir Free Packages. Para ello, marca una vez *Recordarme* al iniciar sesión. La pequeña ventana del navegador ahora se cierra correctamente, así que la sesión se conserva de verdad.
+- **Solo espera Free Packages:** si aun así tienes que iniciar sesión de nuevo, el tiempo de juego y los logros siguen. Después, Free Packages continúa con el mismo paquete. Ningún mensaje detiene ya todo el programa.
+
+## [4.4.2] – 2026-12-23
+
+### Nuevo – Inicias tú mismo un juego número 33
+- **Inicias tú mismo un juego número 33:** Steam cuenta como máximo 32 juegos a la vez. Si el idle los ocupa todos e inicias uno más, ahora te avisan una notificación de Windows, la app del móvil y el registro, porque tu propio juego podría no sumar tiempo.
+- **Dejar sitio (opcional):** si quieres, el juego en idle más alejado de su objetivo deja sitio. Conserva sus horas y sigue en cuanto cierras tu juego. Qué juego se va, a partir de cuántos juegos, con qué rapidez y con qué frecuencia se te avisa: todo se puede ajustar.
+
+## [4.4.1] – 2026-12-23
+
+### Nuevo – Cada sesión queda registrada
+- **Ambos programas toman nota:** qué juego funcionó y cuándo, y cuándo se obtuvo un paquete gratuito, ahora se guarda para siempre en un pequeño archivo por año en la carpeta de datos (`play_history_2026.json`). Se queda en tu ordenador.
+
+## [4.4.0] – 2026-12-23
+
+### Nuevo – Un solo botón lo detiene todo
+- **Detener todo:** termina con un clic todo lo que está en marcha: juegos, logros, Free Packages, cromos, búsquedas y descargas. El programa sigue abierto y los inicios automáticos descansan hasta que inicies algo tú mismo.
+- **Detener todo y salir:** lo termina todo limpiamente, guarda y luego cierra el programa de verdad, con todo lo que hay en segundo plano. A diferencia de la X, nunca se queda sin más junto al reloj.
+- **Tú eliges:** qué se detiene, si pregunta antes, cuánto descansan los inicios automáticos y cuánto tiempo tienen los juegos para cerrarse. Los dos botones están también en el menú del icono junto al reloj.
+
+## [4.3.9] – 2026-12-23
+
+### Nuevo – Informe de buenos días
+- **Cada mañana en tu móvil:** cuántas horas se sumaron desde el último informe y en qué juegos, nuevos juegos gratis, logros, errores y lo que está en marcha ahora mismo. El informe llega a la aplicación del móvil y también por ntfy si los mensajes push están activados.
+- **Nada se cuenta dos veces:** el programa recuerda una imagen de tu biblioteca y la compara a la mañana siguiente. Las paradas, pausas y actualizaciones intermedias no cambian nada.
+- **Poco sale de tu casa:** lo que pasa por el servidor ntfy solo contiene números. Los nombres de los juegos solo van allí si tú lo activas.
+- **Tú decides:** hora y días, contenido, cuántos nombres, con cuánto retraso puede llegar si el PC estaba apagado, ningún mensaje si no ha pasado nada. Un botón muestra el informe en cualquier momento.
+
+## [4.3.8] – 2026-12-23
+
+### Nuevo – Cazador de puestos
+- **Tiempo de juego total con cuenta atrás en directo:** la página de estadísticas suma sin conexión las horas de toda tu biblioteca y cuenta al segundo lo que falta para la próxima meta: 10.000, 20.000, 50.000 … o una cada 2.000 horas, como prefieras. La cuenta atrás solo avanza mientras hay juegos en marcha.
+- **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
+
+## [4.3.7] – 2026-12-23
+
+### Nuevo – La aplicación vigila su propio tiempo de juego
+- **Se da cuenta sola:** cada 10 minutos la aplicación pregunta a Steam por sus propias horas. Avisa si durante dos horas no se suma nada aunque haya juegos en marcha, si algunos juegos se quedan sin tiempo o si la diferencia con Steam supera las 3 horas. El aviso llega al registro, al PC y al móvil, y después el fin de la alarma.
+- **Casi sin falsas alarmas:** Steam suele informar tarde. Por eso solo cuenta el tiempo real de ejecución, hacen falta varias comprobaciones seguidas, una pausa, un PC en suspensión o la falta de respuesta de Steam reinician la espera, y la aplicación aprende cuánto suele tardar Steam.
+- **Tú decides:** todos los límites están en los ajustes, en «Alarma». Si quieres, la aplicación reinicia una vez un juego que no suma. Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
+
+## [4.3.6] – 2026-12-23
+
+### Nuevo – El inventario tiene su propia página
+- **Todo en una lista:** la nueva página *Inventario* de la ventana principal reúne todos tus inventarios de Steam: cromos, fondos, emoticonos, sobres de cromos y los objetos de tus juegos. Con el valor tras las comisiones de Steam, como lista o sumado por juego, y con filtros por juego, tipo, estado y precio.
+- **Vaciarlo todo:** *Vender todo lo mostrado* ofrece lo que deje tu filtro. Antes ves cada objeto, el número de piezas y lo que recibes tras las comisiones; sin tu sí no se vende nada. Según la cuenta, Steam pide después confirmar cada oferta en su aplicación móvil. El programa te avisa, pero no puede hacerlo por ti.
+- **Tus favoritos se quedan:** *Proteger / desproteger* evita que un objeto se venda, se convierta en gemas o se abra. *No vender nunca objetos de este juego* excluye un juego entero. Lo que supere el precio que fijes (2 por defecto) solo se ofrece de uno en uno.
+- **Reglas propias:** precio mínimo, copias que se quedan, tipos, límites diarios, pausas, columnas y doble clic se ajustan en la misma página. La ventana del mercado conserva sus propias reglas, más prudentes. La lista se puede guardar como archivo CSV.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
+
+## [4.3.5] – 2026-12-23
+
+### Nuevo – Estado del idle en la Steam Deck
+- **Directamente en el modo Juego:** un plugin para Decky Loader muestra en el menú de acceso rápido (botón …) lo que hace el PC: tiempo de juego, logros, paquetes gratis, tiempo restante y juegos en marcha. Puede iniciarlos y detenerlos, y avisa cuando algo termina.
+- **Cifrado como la app móvil:** la misma comprobación del certificado del PC y los mismos códigos de un solo uso. Comparas la huella una vez y escribes el código de 8 caracteres.
+- **A tu manera:** lo que se muestra, los avisos, la frecuencia y el idioma se pueden ajustar, con valores recomendados.
+- **Aún sin probar en una Steam Deck real:** se probó con la parte real del programa del PC y una pantalla de Steam imitada. Avísanos de lo que no se vea bien en tu Deck.
+
+## [4.3.4] – 2026-12-23
+
+### Añadido – Cromos que faltan en el bot de intercambio
+- **Cromos que faltan en el bot de intercambio:** la lista de insignias muestra qué cromos que faltan tiene el bot de SteamCardExchange. Al abrir un conjunto, cada cromo que falta muestra sus existencias y su precio en créditos. Solo se muestra y se enlaza, el programa nunca envía una oferta de intercambio.
+- **Sin cargar la página:** una sola consulta sirve para todos los juegos y vale 6 horas. Solo se hace cuando la pides, sin inicio de sesión ni datos de la cuenta. El filtro, los límites y la consulta automática se pueden ajustar (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Nuevo – Duración, Steam Deck y ProtonDB como filtros
+- **En la búsqueda de la tienda:** dos columnas nuevas, la duración para terminar un juego y *ProtonDB* (lo bien que funciona un juego en Linux y Steam Deck). Ambas se pueden ordenar, filtrar en el formulario y escribir en la línea de búsqueda, por ejemplo `deck:verified beat<=10` o `proton:gold`. El botón *Cargar tiempos y ProtonDB* consulta los juegos de la búsqueda actual.
+- **En las reglas de colecciones:** la duración, la parte ya jugada, los días desde la última partida y ProtonDB son condiciones nuevas, así que «verificado en Steam Deck y menos de 10 horas» es una sola regla. Entre las plantillas nuevas están *Dominados* (100 % de logros y más tiempo jugado del que hace falta para terminarlo) y *Abandonados* (empezado, sin terminar y sin tocar durante meses).
+- **Con cuidado con otras páginas:** a ProtonDB se le pregunta juego por juego y solo por los que cumplen todas las demás condiciones. Las respuestas se guardan. Mientras falte una nota, la escritura de colecciones queda bloqueada para que ningún juego salga por error. Las duraciones vienen de IGDB con tu propia clave gratuita o de los tiempos que hayas escrito.
+
+## [4.3.2] – 2026-12-23
+
+### Nuevo – Más para cromos y mercado
+- **Orden de compra más alta:** el inventario muestra lo que alguien pagaría ahora mismo por un objeto. *Vender a órdenes de compra* vende al momento a ese precio, pero solo a partir de una parte de la oferta más barata que tú fijas (70 % de serie).
+- **Precios nuevos para tus ofertas:** el programa calcula precios nuevos según tu regla y muestra el antiguo y el nuevo lado a lado. Solo cambia lo que confirmas. Tú fijas cuánto puede bajar un precio y desde qué antigüedad y qué diferencia se toca.
+- **Sobres de cromos:** una pestaña nueva muestra para qué juegos puedes crear sobres, cuántas gemas cuestan y si compensa. Se crean y se abren allí mismo, tras una vista previa y tu sí. Como nada de eso se puede deshacer, está desactivado hasta que lo permitas.
+- **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
+
+### Corregido – Inventario, cromos y mercado vuelven a reconocer tu sesión
+- **«Sin sesión» aunque la tengas:** Steam da una sesión propia para sus páginas de la comunidad. El programa la obtiene ahora por sí mismo con su ventana de inicio de sesión; antes enviaba la de la tienda, que Steam rechaza allí. Conseguir cromos y el recuento de objetos de las rebajas en el ayudante de eventos tenían la misma causa. Si el programa aún no tiene guardada una ventana de inicio de sesión, inicia sesión una vez más.
+
+## [4.3.1] – 2026-12-23
+
+### Nuevo – Mensajes push al teléfono
+- **Llega aunque la app del teléfono esté cerrada:** un juego alcanzó su objetivo, todo ha terminado, algo se detuvo, se añadieron paquetes gratuitos nuevos. El mensaje te llega ahora también fuera de casa, sin que la app esté en marcha.
+- **Cómo funciona:** Apple no permite push en las apps instaladas con Sideloadly, así que la app gratuita *ntfy* (iPhone y Android) recibe los mensajes. Actívalo, introduce una vez el canal privado en ntfy y envía una prueba.
+- **Alarma cuando el PC deja de responder:** si el PC se cuelga o se queda sin corriente o sin Internet, el teléfono suena a los 30 minutos (ajustable). La alarma espera en el servidor y el PC la va aplazando mientras siga vivo.
+- **También desde el teléfono:** las apps móviles tienen una sección nueva que activa el push, muestra y copia el canal y envía una prueba.
+- **Tú decides:** desactivado por defecto, porque los mensajes pasan por el servidor de ntfy. Se puede ajustar qué se avisa, las horas de silencio, la agrupación, la importancia, un límite diario, un servidor propio y más, también en el modo servidor sin ventana.
+
+## [4.3.0] – 2026-12-23
+
+### Corregido – Icono junto al reloj
+- **Icono junto al reloj:** ahora está siempre mientras el programa esté abierto. Hasta ahora solo aparecía con la ventana oculta o si la X o el botón Minimizar debían ocultarla ahí. Se puede desactivar en los ajustes (`tray_always`).
+- **Vuelve solo:** si la barra de tareas aún no está lista al iniciar sesión, o se reinicia, el programa vuelve a poner el icono. Si Windows lo oculta tras la flecha ^, un botón nuevo abre la página correcta de Windows, porque solo tú puedes cambiarlo.
+
+## [4.2.9] – 2026-12-23
+
+### Corregido – La ventana vuelve como estaba
+- **Tras una actualización con la ventana minimizada:** si la ventana estaba minimizada cuando se instalaba una actualización, volvía pequeña en lugar de maximizada. Ahora el programa recuerda cómo estaba antes de minimizarla.
+
+## [4.2.8] – 2026-12-23
+
+### Nuevo – Las actualizaciones avisan (push)
+- **Recibir aviso en vez de preguntar:** nueva opción en *Ajustes → Actualizaciones → Mientras se ejecuta*: «En cuanto salga una versión (push)». El programa mantiene una línea abierta con el servicio gratuito ntfy.sh y recibe el aviso cuando una versión está lista. Sigue mirando, descargando y comprobando todo en GitHub, y mira por sí mismo una vez al día por si se pierde un mensaje. Está apagado hasta que lo elijas, porque ntfy.sh ve tu dirección IP.
+- **Cada 5 minutos significa cada 5 minutos:** la hora fija con día, hora y minuto ha desaparecido. Si la habías elegido, ahora vale el intervalo que está al lado.
+- **Solo lo que cuenta:** la ventana clásica oculta las opciones de actualización que no tienen efecto con tu elección.
+
+## [4.2.7] – 2026-12-23
+
+### Nuevo – Paquetes gratuitos nuevos en directo desde Steam
+- **Minutos en lugar de la próxima búsqueda:** Steam lleva una lista pública de todo lo que cambia en su tienda. El programa la lee ahora cada cinco minutos, y un paquete gratuito nuevo pasa al principio de la cola en Free Packages, antes que los miles que ya esperan. Hasta ahora solo aparecía al volver a buscar en toda la lista.
+- **Sin iniciar sesión:** la lista se lee de forma anónima, sin tu cuenta, tu nombre ni tu contraseña. Solo para obtener los paquetes hace falta tu sesión de Steam, como antes.
+- **Gratis, pero aún no disponible:** esos paquetes se recuerdan y se añaden en cuanto salen. Lo que pasó con el programa cerrado se recupera en el siguiente inicio.
+- **El catálogo de Steam también se mantiene al día:** la misma lista nombra cada juego, DLC y demo que acaba de cambiar. Con el catálogo de Steam activado, el programa los consulta en la tienda y escribe las respuestas directamente en la caché: precio, descuento, fecha de lanzamiento, reseñas, títulos nuevos. La actualización normal del catálogo sigue funcionando para lo que la lista de Steam ya no cubre.
+- **Tú decides:** nueve opciones en el nuevo cuadro *En directo desde Steam* de Free Packages: con qué frecuencia, qué pasa al principio, de qué se avisa, si los hallazgos se obtienen al momento aunque Free Packages no esté en marcha (desactivado por defecto) y cuánto tiempo se recuerda todo.
+
 ## [4.2.6] – 2026-12-22
 
 ### Nuevo – Un solo lugar para todas las carpetas

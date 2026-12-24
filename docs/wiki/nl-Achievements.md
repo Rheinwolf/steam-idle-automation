@@ -30,7 +30,7 @@ Voor de Achievements-modus: volgorde en pauzes volgen een echte speelbeurt in pl
 ## Snelste 100 %, gidsen zoeken en achievements door de tijd (4.0.8)
 
 - **Welke game is bijna klaar?** *Snelste 100 % …* in het overzicht en in de statistieken sorteert je onafgemaakte games op wat er nog in de weg staat, op basis van de wereldwijde ontgrendelpercentages van de achievements die je nog mist. Inspanning is een puntenaantal om games te vergelijken, geen aantal uren.
-- **Een gids voor elke achievement:** *Gids zoeken* opent een zoekopdracht naar precies deze achievement, op Steam, Google, DuckDuckGo, Bing, YouTube of een eigen adres. Het klassieke Python-venster heeft deze knop ook; lijst en grafiek zijn er alleen in het nieuwe venster en in Flutter.
+- **Een gids voor elke achievement:** *Gids zoeken* opent een zoekopdracht naar precies deze achievement, op Steam, Google, DuckDuckGo, Bing, YouTube of een eigen adres.
 - **Achievements door de tijd:** een staafdiagram in de statistieken toont je ontgrendelingen per dag, week, maand of jaar, met de beste dag en dagen op rij. Met een API-sleutel komen de tijden van Steam, zonder sleutel uit de bestanden van de Steam-client op deze pc. Alle opties staan in de instellingen (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Lijsten
@@ -58,6 +58,8 @@ Met een API-key zie je *ontgrendeld / totaal* voor elke game direct, en games op
 **Steam-profielcontrole omvat weer de hele catalogus (aantallen eerst, 429 remt af)** (3.7.1): games met *Steam-prestaties* in de winkel worden ook gecontroleerd zolang hun precieze aantal nog ontbreekt, en de controle neemt de hele catalogus op zodra de aantallen er zijn, zonder op de winkeldetails te wachten.
 
 **Prestatiepotentieel** (3.6.3): het tabblad Prestaties toont nu ook hoeveel prestaties je zou hebben als elk free package ingewisseld en elke prestatie ontgrendeld is (*Potentieel …*: jouw prestaties, de free packages die je nog niet hebt, hun prestaties, het totaal, wat nog openstaat en de free packages met de meeste prestaties). Apps die je al hebt tellen één keer.
+
+**Tabel: wat er op heel Steam mogelijk is** (4.6.4): **Alles in één oogopslag:** een kleine tabel op het tabblad Prestaties heeft drie rijen: *Bibliotheek*, *Met alle gratis pakketten* en *Alle spellen op Steam*. Elke rij toont de spellen, hun prestaties, wat je al hebt en onder *Telt voor Steam* het deel dat op je profiel verschijnt. Elke rij bevat de rij erboven. **Geen verzonnen getallen:** de laatste rij heeft de Steam-catalogus in de cache nodig; tot dan staat dat er in plaats van een nul. Zolang er spellen niet gecontroleerd zijn, betekent *≥* "minstens". Spellen die niet meer te koop zijn tellen niet mee, en een opmerking zegt om hoeveel prestaties het gaat. **Instelbaar:** de knop *Tabel* klapt de tabel in; kolommen, niet meer verkochte spellen en demo's zijn in de instellingen om te schakelen. In een laag venster gaat de lijst voor, een klik op de knop toont de tabel toch.
 
 ## Statistieken- & prestatie-editor (3.8.0)
 

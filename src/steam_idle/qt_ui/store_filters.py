@@ -19,8 +19,8 @@ KIND_CHOICES = ("game", "dlc", "demo", "software", "music", "mod", "video", "too
 PLATFORMS = ("windows", "mac", "linux")
 TRI_TEXTS = {k: f"ss_tri_{k}" for k in ss.TRI}
 DECK_TEXTS = {k: f"ss_deck_{k}" for k in ss.DECK}
+PROTON_TEXTS = {k: f"ss_proton_{k}" for k in ss.PROTON_MIN}
 WHOLE = ("ach_min", "ach_max", "discount_min", "reviews_min", "votes_min", "year_from", "year_to")
-OWN_FIELDS = frozenset(ss.Query().to_dict())
 
 
 def column_name(t, key: str) -> str:
@@ -35,12 +35,15 @@ def number_text(value: Any) -> str:
 class StorePanel(SidePanel):
     """Filters live in ``self.query``, display options in the settings."""
     OPEN_KEY = "qt_store_open"
+    QUERY: Any = ss.Query                # the kind of search, and the option that remembers it
+    QUERY_KEY = "store_search_query"
     filtered = Signal(bool)      # a filter changed; True = by typing
     looked = Signal(str)         # this display option changed
 
     def __init__(self, page: QWidget, win) -> None:
         super().__init__(page, win)
-        self.query = ss.Query.from_dict(win.settings.store_search_query)
+        self.query = self.QUERY.from_dict(getattr(win.settings, self.QUERY_KEY))
+        self.own = frozenset(self.QUERY().to_dict())
         self.edits: dict[str, LineEdit] = {}
         self.picks: dict[str, QLabel] = {}
         self._says: dict[str, list[Callable[[], str]]] = {}
@@ -51,12 +54,12 @@ class StorePanel(SidePanel):
 
     # -- where the values live ------------------------------------------------------------------------
     def value(self, key: str) -> Any:
-        return getattr(self.query, key) if key in OWN_FIELDS else super().value(key)
+        return getattr(self.query, key) if key in self.own else super().value(key)
 
     def change(self, key: str, value: Any, typed: bool = False) -> None:
         if self.value(key) == value:
             return
-        if key in OWN_FIELDS:
+        if key in self.own:
             setattr(self.query, key, value)
             self._hints()
             self.filtered.emit(typed)
@@ -64,7 +67,7 @@ class StorePanel(SidePanel):
             self.win.set_option(key, value)
             self.looked.emit(key)
 
-    def set_query(self, query: ss.Query) -> None:
+    def set_query(self, query: Any) -> None:
         self.query = query
         self.sync()
 
@@ -192,9 +195,11 @@ class StorePanel(SidePanel):
         self._switch("mine", "owned", "ss_owned", TRI_TEXTS)
         self._switch("mine", "cards", "ss_cards", TRI_TEXTS)
 
-        self._part("platforms", "ss_platforms")
+        self._part("platforms", "ss_platforms", "ss_col_beat")
         self._ticks("platforms", "platforms", {p: plain(t(f"ss_plat_{p}")) for p in PLATFORMS})
         self._switch("platforms", "deck", "ss_deck", DECK_TEXTS)
+        self._switch("platforms", "proton", "ss_proton", PROTON_TEXTS)
+        self._range("platforms", "ss_beat", "beat_min", "beat_max")
         self._switch("platforms", "vr", "ss_vr", TRI_TEXTS)
 
         fold = self._part("tags", "ss_col_tags", "ss_col_dev")
@@ -219,6 +224,9 @@ class StorePanel(SidePanel):
         self._choice(fold, "store_search_double", {k: f"ss_dbl_{k}" for k in ss.DOUBLE_ACTIONS}, "ss_opt_double")
         self._check(fold, "store_search_mark_owned", "ss_opt_mark_owned")
         self._number(fold, "store_search_tag_count", "ss_opt_tag_count", 20)
+        self._number(fold, "store_search_facts_limit", "ss_opt_facts_limit", 5000, 50, 10)
+        self._number(fold, "proton_cache_days", "ss_opt_proton_days", 365, 1, 1)
+        self._number(fold, "proton_pause_ms", "ss_opt_proton_pause", 5000, 100, 100)
         self.cheap = self._option_edit(fold, "store_search_cheap_max", "ss_opt_cheap_max",
                                        lambda text: ss._num(text) or 1.0)
         self.language = self._option_edit(fold, "store_search_tag_language", "ss_opt_tag_lang", str)

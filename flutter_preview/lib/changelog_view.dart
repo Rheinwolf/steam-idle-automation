@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'core/changelog.dart';
@@ -5,6 +7,7 @@ import 'core/l10n.dart';
 import 'core/update_auto.dart';
 import 'core/update_texts.dart';
 import 'core/updater.dart';
+import 'core/version_back.dart';
 import 'theme.dart';
 import 'unlock_pacing_card.dart' show paceT;
 
@@ -23,7 +26,10 @@ class ChangeLogView extends StatefulWidget {
     required this.installed,
     required this.upto,
     required this.load,
+    this.stored,
     this.releases = const [],
+    this.fetch,
+    this.goBack,
   });
 
   final AppPalette palette;
@@ -31,8 +37,18 @@ class ChangeLogView extends StatefulWidget {
 
   /// The version that is offered; everything above [installed] counts as new.
   final String upto;
-  final Future<ChangeLog> Function() load;
+  final Future<ChangeLog> Function(String upto, List<UpdateInfo> releases) load;
+
+  /// v4.5.6: what the cache holds; shown until [load] has the newest.
+  final Future<ChangeLog?> Function(String upto, List<UpdateInfo> releases)? stored;
   final List<UpdateInfo> releases;
+
+  /// v4.6.3: asks GitHub which versions are finished; again every [lookEvery] while one is not.
+  final Future<List<UpdateInfo>> Function()? fetch;
+  static const lookEvery = Duration(minutes: 3);
+
+  /// v4.6.3: changes to an older version. `say` shows one line next to the button, `''` = press again.
+  final Future<void> Function(String version, void Function(String text) say)? goBack;
 
   @override
   State<ChangeLogView> createState() => _ChangeLogViewState();
@@ -43,22 +59,62 @@ class _ChangeLogViewState extends State<ChangeLogView> {
   String _words = '';
   String _picked = '';
   final _scroll = ScrollController();
+  List<UpdateInfo> _releases = const [];
+  String _upto = '', _said = '';
+  Timer? _again;
 
   static const _allNew = 'new';
 
   @override
   void initState() {
     super.initState();
-    widget.load().catchError((Object _) {
-      return ChangeLog(
-          entries: ChangeLogs.withReleases(const [], widget.releases, widget.upto), english: true, offline: true);
+    _releases = widget.releases;
+    _upto = ChangeLogs.newest(_releases, widget.upto);
+    _load();
+    unawaited(_look());
+  }
+
+  void _load() {
+    final upto = _upto, releases = _releases;
+    widget.stored?.call(upto, releases).then((log) {
+      if (mounted && log != null && _log == null) setState(() => _log = log);
+    }, onError: (Object _) {}); // then it is loaded
+    widget.load(upto, releases).catchError((Object _) {
+      return ChangeLog(entries: ChangeLogs.withReleases(const [], releases, upto), english: true, offline: true);
     }).then((log) {
-      if (mounted) setState(() => _log = log);
+      if (mounted && upto == _upto) setState(() => _log = log);
+    });
+  }
+
+  /// Marks change by themselves, a version that just came is added.
+  Future<void> _look() async {
+    final fetch = widget.fetch;
+    if (fetch == null) return;
+    var found = const <UpdateInfo>[];
+    try {
+      found = await fetch();
+    } catch (_) {} // the marks stay as they are
+    if (!mounted) return;
+    if (found.isNotEmpty) {
+      final before = _upto;
+      setState(() {
+        _releases = found;
+        _upto = ChangeLogs.newest(found, before);
+      });
+      if (_upto != before || (_log?.entries.isEmpty ?? false)) _load();
+    }
+    if (_releases.any((r) => r.unfinished)) _again = Timer(ChangeLogView.lookEvery, () => unawaited(_look()));
+  }
+
+  Future<void> _goBack(String version) async {
+    await widget.goBack!(version, (text) {
+      if (mounted) setState(() => _said = text);
     });
   }
 
   @override
   void dispose() {
+    _again?.cancel();
     _scroll.dispose();
     super.dispose();
   }
@@ -81,14 +137,13 @@ class _ChangeLogViewState extends State<ChangeLogView> {
     final rows = <(String, String)>[
       if (fresh.length > 1) (_allNew, updateT('upd_log_new', {'count': fresh.length})),
       for (final e in found)
-        (
-          e.version,
-          'v${e.version}${_isNew(e) ? '  ·  ${updateT('upd_log_is_new')}' : e.version == widget.installed ? '  ·  ${updateT('upd_log_installed')}' : ''}'
-        ),
+        (e.version, 'v${e.version}${ChangeLogs.mark(e.version, _releases, widget.installed, updateT)}'),
     ];
     final picked = rows.any((r) => r.$1 == _picked) ? _picked : (rows.isEmpty ? '' : rows.first.$1);
     final shown = picked == _allNew ? fresh : found.where((e) => e.version == picked);
     final lines = ChangeLogs.lines(ChangeLogs.markdown(shown, updateT('upd_log_nothing')));
+    final back = widget.goBack != null &&
+        VersionBack.possible(picked, widget.installed, [for (final r in _releases) if (r.unfinished) r.version]);
     final note = log.offline ? 'upd_log_offline' : (log.english ? 'upd_log_english' : '');
 
     final list = Column(children: [
@@ -154,7 +209,24 @@ class _ChangeLogViewState extends State<ChangeLogView> {
           return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SizedBox(width: box.maxWidth < 620 ? box.maxWidth * 0.36 : 230, child: list),
             const SizedBox(width: 12),
-            Expanded(child: text),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Expanded(child: text),
+                if (back)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Wrap(spacing: 12, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      OutlinedButton.icon(
+                        key: const ValueKey('version_back'),
+                        onPressed: _said.isEmpty ? () => unawaited(_goBack(picked)) : null,
+                        icon: const Icon(Icons.history_rounded, size: 17),
+                        label: Text(updateT('vb_btn', {'version': picked})),
+                      ),
+                      if (_said.isNotEmpty) Text(_said, key: const ValueKey('version_back_said'), style: muted),
+                    ]),
+                  ),
+              ]),
+            ),
           ]);
         }),
       ),
@@ -209,9 +281,9 @@ class _ChangeLogViewState extends State<ChangeLogView> {
 /// v4.2.0: always visible, as far as they change something; all others are behind "Advanced".
 const _basicOptions = [
   'update_mode', 'update_check_start', 'update_check_plan', 'update_check_every', 'update_check_unit', //
-  'update_check_day', 'update_check_hour', 'update_check_minute', 'update_unfinished',
+  'update_unfinished',
 ];
-const _optionHints = {'update_mode': 'update_mode_hint', 'update_check_unit': 'update_check_unit_hint'};
+const _optionHints = {'update_mode': 'update_mode_hint', 'update_check_plan': 'update_check_plan_hint', 'update_check_unit': 'update_check_unit_hint'};
 
 /// v4.1.4: the options for updates and the change log.
 class UpdateOptionsBox extends StatefulWidget {

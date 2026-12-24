@@ -32,6 +32,7 @@ Think of the window as the dashboard of a car. The command line is the remote ke
 | `steam-idle list` | lists the games; also `running`, `open`, `done`, `checked` |
 | `steam-idle log` | shows the latest log lines |
 | `steam-idle remote on` | switches the phone remote on, shows address, code and QR code |
+| `steam-idle relay show` | phone remote on the road: also `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lists settings, or changes one |
 | `steam-idle check` | checks Steam, login and data folder |
 | `steam-idle quit` | ends the server mode and closes its games cleanly |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 Everything else comes from the settings; `steam-idle serve --help` lists the options for a single run. If Steam closes or signs out, the server pauses and carries on by itself afterwards. *Ctrl+C* or `steam-idle quit` ends it cleanly.
+
+`steam-idle serve playtime --playlist "Name"` starts a playlist by its name. `paid` takes only paid games, `library` the whole library. (4.5.1)
 
 Start by itself on Linux: save this as `~/.config/systemd/user/steam-idle.service`, then run `systemctl --user enable --now steam-idle`.
 

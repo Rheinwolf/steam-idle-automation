@@ -40,7 +40,32 @@ permissions:
   packages: write
 
 jobs:
-  # Gate: no release is published unless the core checks pass on this exact commit
+  # v4.6.0: the version is on the release page right after the merge, as a pre-release that says its programs
+  # are still being built. Nothing waits for the tests here and nothing fails with it: job "release" does the
+  # same again if this did not work.
+  announce:
+    name: put the version on the release page (pre-release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Pre-release with its text
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash packaging/announce_release.sh
+
+  # Gate: no release gets files or is finished unless the core checks pass on this exact commit
   # (the full matrix runs in tests.yml; this is the minimum that must be green).
   # Each step fails the job on the first error (bash -e, no pipes that hide exit codes).
   verify:
@@ -61,7 +86,7 @@ jobs:
       - name: Python unit tests
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q python3 python3-tk python3-pip gcc
+          sudo apt-get install -y -q python3 python3-pip gcc
           # v3.7.9: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip >= 44.
           python3 -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
           # Same command as tests.yml (GUI tests skip themselves without a display).
@@ -113,28 +138,16 @@ jobs:
         # The newest plugin file goes into every release by itself, with its own link in the notes.
         run: python3 packaging/gen_mcp_files.py --mcpb
 
-      - name: Build release notes (packaging/release_notes.py)
-        env:
-          V: ${{ steps.v.outputs.version }}
-          REPO: ${{ github.repository }}
-        run: |
-          python3 packaging/release_notes.py "$V" "$REPO" > notes.md
-          cat notes.md
+      - name: Steam Deck plugin (Decky, v4.3.5)
+        run: python3 packaging/steam_deck.py
 
-      - name: Create GitHub release
+      - name: GitHub release (packaging/announce_release.sh) with the first files
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          tag="v${{ steps.v.outputs.version }}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release $tag already exists – uploading the ZIP again."
-            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb --clobber
-          else
-            # v4.1.4: "pre-release" until the Windows files are attached (job "publish"). The programs only
-            # ask for the latest finished release, so nobody is offered an update without a file.
-            gh release create "$tag" --prerelease steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb \
-              --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
-          fi
+          bash packaging/announce_release.sh
+          gh release upload "v${{ steps.v.outputs.version }}" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb SteamIdleAutomation-*-Steam-Deck.zip --clobber
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -709,10 +722,43 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: v${{ needs.release.outputs.version }}
         run: |
-          gh release edit "$TAG" --prerelease=false
+          gh release view "$TAG" --json body --jq .body | python3 packaging/release_notes.py --finished > notes.md
+          [ -s notes.md ]
+          gh release edit "$TAG" --prerelease=false --notes-file notes.md
           newest="$(bash packaging/newest_release.sh "$TAG")"
           echo "newest: $newest"
           gh release edit "$newest" --latest
+
+  ring:
+    # v4.2.8: tell running programs that a version is out (src/steam_idle/update_push.py). Only the number
+    # goes out; they look at GitHub themselves. If this fails they find it with their daily look.
+    needs: [release, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Wait until everybody can see the release, then ring
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          latest="https://github.com/${GITHUB_REPOSITORY}/releases/latest"
+          for _ in $(seq 20); do
+            seen="$(curl -sS -o /dev/null -w '%{redirect_url}' "$latest" || true)"
+            [ "${seen##*/tag/}" = "v$VERSION" ] && break
+            sleep 15
+          done
+          if [ "${seen##*/tag/}" != "v$VERSION" ]; then
+            echo "::notice::latest is ${seen##*/}, not v$VERSION: nobody is told"
+            exit 0
+          fi
+          sleep 60    # GitHub's list of releases is up to a minute behind
+          for wait in 20 60 120 0; do
+            if curl -fsS -m 20 -H "Title: Steam Idle Automation" -d "$VERSION" https://ntfy.sh/steam-idle-automation-releases-x7q4m2; then
+              exit 0
+            fi
+            sleep "$wait"
+          done
+          echo "::warning::ntfy did not take the message, the programs will find v$VERSION with their daily look"
 
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
@@ -741,12 +787,11 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
-      - name: Install Python 3 + Tkinter + PyInstaller + packaging tools
+      - name: Install Python 3 + PyInstaller + packaging tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 dpkg-dev
+          sudo apt-get install -y python3 python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 dpkg-dev
           python3 -m venv .venv
-          .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
           .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
 
       - name: Get appimagetool

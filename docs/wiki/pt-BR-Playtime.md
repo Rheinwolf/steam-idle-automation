@@ -15,6 +15,9 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 - jogos que ainda podem ser **reembolsados** (proteção de reembolso, veja abaixo),
 - jogos pulados com clique direito.
 
+- **Abas acima da lista de tempo de jogo:** *Todos*, *Abertos*, *Concluídos* e *Pulados*, cada uma com o número de jogos, como em Conquistas e Free Packages.
+- **Sempre ao vivo:** um jogo que atinge a meta passa sozinho de *Abertos* para *Concluídos*. A ordem escolhida permanece, e tempo de jogo e conquistas lembram cada um a sua própria aba.
+
 ## Alvo e limites
 
 | Configuração | Significado |
@@ -41,6 +44,39 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - Se o jogo em espera já está em execução, ele usa a própria vaga.
 - Todas as 32 vagas estão ocupadas: um jogo que você iniciar não contará tempo. Diminua o número ou ative a pausa enquanto você joga.
 
+### O jogo certo cede a vaga para as conquistas (4.6.9)
+
+- **Um jogo quase pronto não espera mais:** enquanto o tempo de jogo empresta vagas para as conquistas, agora quem pausa é sempre o jogo mais distante da meta. Depois de um reinício, por exemplo por uma atualização, um jogo com poucos minutos restantes podia ficar esperando enquanto outro com muitas horas pela frente continuava rodando. Agora os dois trocam de lugar, e o jogo pausado continua primeiro assim que houver uma vaga. Jogos iniciados à mão mantêm a vaga.
+- **O padrão para todos:** *O mais distante da meta* é o padrão para o jogo que cede a vaga, também em instalações novas. Se você escolheu outro jogo ou outra ordem nas configurações, isso fica como está e nada é trocado.
+
+## Playlists e só jogos pagos (4.5.1)
+
+Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam até você parar. A Steam não conta mais de 32 jogos ao mesmo tempo.
+
+- **Playlists:** coloque até 32 jogos favoritos em uma lista com nome, aperte um botão e eles rodam até você parar. Quantas listas quiser; um clique direito em um jogo o adiciona a uma delas.
+- **Só jogos pagos:** o tempo de jogo usa então só os jogos que têm preço, no Steam ou informado por você. Jogos grátis, títulos sem preço e jogos emprestados da família ficam de fora.
+- **Você decide:** em vez de rodar até você parar, uma lista também pode ir até um número de horas por jogo. Ordem, jogos ao mesmo tempo e lista de exclusão são ajustados em cada lista. Dá para trocar enquanto os jogos rodam.
+- **O que roda:** *Biblioteca inteira* / *Só jogos pagos* / *Playlists* → *Editar playlists …* → *Iniciar agora*
+- **Por quanto tempo:**
+  - até você parar
+  - até cada jogo ter X h
+  - X h por jogo e parar
+  - meta das configurações
+- **Rodar também jogos da lista de exclusão:** Cuidado: essa lista contém jogos online com antitrapaça, como Counter-Strike 2. Eles ficam de fora, a menos que você queira diferente.
+
+## Você mesmo inicia um 33º jogo (4.4.2)
+
+- **Você mesmo inicia um 33º jogo:** o Steam conta no máximo 32 jogos ao mesmo tempo. Se o idle ocupar todos e você iniciar mais um, agora uma notificação do Windows, o app do celular e o registro avisam, pois o seu próprio jogo pode não receber tempo de jogo.
+- **Ceder a vaga (opcional):** se você quiser, o jogo em idle mais distante da meta cede a vaga. Ele mantém as horas e continua assim que você fechar o seu jogo. Qual jogo sai, a partir de quantos jogos, em quanto tempo e com que frequência você é avisado: tudo ajustável.
+- O Steam conta no máximo 32 jogos ao mesmo tempo, então o seu próprio jogo pode não receber tempo de jogo. Em jogos de tela cheia o Windows pode reter as mensagens; elas ficam na central de notificações.
+- “Pausar enquanto eu mesmo jogo” está ativado: nesse caso todos os jogos em idle pausam de qualquer forma.
+
+### Continuam 32 jogos quando você mesmo inicia um (4.6.0)
+
+- **A vaga se abre sozinha:** se você iniciar um jogo com as 32 vagas ocupadas, o jogo em idle mais distante da meta agora cede a vaga sozinho, normalmente em poucos segundos. O seu jogo e os jogos em idle voltam a somar 32, e a lista mostra isso. Quando você fecha o seu jogo, o jogo em idle continua com as horas dele. Se “Pausar enquanto eu mesmo jogo” estiver ativado, todos os jogos em idle pausam como antes.
+- **Suas configurações acompanham:** até agora o programa só avisava, a menos que você tivesse mudado isso. No primeiro início, cada instalação passa uma única vez a ceder a vaga. Se preferir só o aviso, escolha *Apenas avisar* nas configurações; essa escolha então fica.
+- **Sem 33 depois de uma atualização:** ao reiniciar para uma atualização, o tempo de jogo dava a outro jogo a vaga de um jogo de conquistas que ainda rodava, e por um tempo rodavam 33. Jogos que continuam durante uma atualização agora mantêm a vaga.
+
 ## Jogos da família Steam (4.1.2)
 
 - **Ver de quem é um jogo:** os jogos que a sua família Steam empresta agora aparecem na biblioteca com o dono. Uma tabela mostra quanto cada um possui, compartilha e pega emprestado, e quais jogos seus a família não pode jogar e por quê.
@@ -59,11 +95,29 @@ O tempo de jogo ocupa todas as vagas. Quando há jogos com novas conquistas espe
 - **Jogando em outro dispositivo** (3.9.5): O idle pausa quando um jogo roda no seu Steam Deck, notebook ou segundo PC e continua dois minutos depois de você fechá-lo. Jogos em idle neste programa nunca contam, embora a Steam também os mostre como «jogando».
 - **Clique direito** num jogo: iniciar só este, pular, abrir a loja, copiar o AppID, definir um preço próprio.
 
+## Alarme: vigiar o tempo de jogo (4.3.7)
+
+- **Percebe sozinho:** a cada 10 minutos o aplicativo pergunta à Steam pelas horas dela. Ele avisa quando nada é somado por duas horas com jogos em execução, quando alguns jogos ficam sem tempo ou quando a diferença para a Steam passa de 3 horas. O aviso vai para o registro, o PC e o celular, e depois vem o fim do alarme.
+- **Quase sem alarmes falsos:** a Steam costuma atualizar com atraso. Por isso só conta o tempo real de execução, são necessárias várias verificações seguidas, uma pausa, um PC suspenso ou a falta de resposta da Steam reiniciam a espera, e o aplicativo aprende o atraso habitual da Steam.
+- **Você decide:** todos os limites estão nas configurações, em “Alarme”. Se quiser, o aplicativo reinicia uma vez um jogo parado. É necessária a chave da Steam Web API; jogos emprestados da família não podem ser verificados.
+
 ## Proteção
 
 - **Proteção de reembolso** (3.0.6): jogos comprados há menos de 14 dias **e** jogados menos de 2 horas não são tocados, para você nunca perder o direito ao reembolso.
 - **Lista de exclusão:** jogos com anti-cheat nunca são abertos.
 - A Steam permite 32 jogos ao mesmo tempo por conta; o programa nunca passa disso.
+
+## Um só botão para tudo (4.4.0)
+
+- **Parar tudo:** encerra com um clique tudo o que está em execução: jogos, conquistas, Free Packages, cartas colecionáveis, buscas e downloads. O programa continua aberto, e os inícios automáticos ficam suspensos até você iniciar algo.
+- **Parar tudo e sair:** encerra tudo de forma limpa, salva e depois fecha o programa de verdade, com tudo o que está em segundo plano. Ao contrário do X, ele nunca vai apenas para perto do relógio.
+- **Você escolhe:** o que é parado, se deve perguntar antes, por quanto tempo os inícios automáticos ficam suspensos e quanto tempo os jogos têm para fechar. Os dois botões também estão no menu do ícone perto do relógio.
+
+## 🏆 Caçador de ranking (4.3.8)
+
+- **Tempo de jogo total com contagem regressiva ao vivo:** a página de estatísticas soma offline as horas de toda a sua biblioteca e conta até o segundo quanto falta para a próxima meta: 10.000, 20.000, 50.000 … ou uma a cada 2.000 horas, como você quiser. A contagem só anda enquanto há jogos rodando.
+- **Seu ritmo real:** o programa mede quantas horas por dia realmente se acumulam em vez de supor 32 jogos dia e noite. Se a sua meta de tempo de jogo for atingida antes do próximo marco, ele avisa. Também há um título, de “Novato” a “Senhor dos relógios”.
+- **Sua posição no Steam Ladder (4.5.5):** com a sua própria chave do Steam Ladder você também vê a sua posição no mundo, na região e no país, e quem vai ultrapassar em seguida e quando. Sem chave, todo o resto funciona do mesmo jeito. A chave vem da sua conta em steamladder.com, é salva criptografada e não vai para nenhum outro lugar. Sozinho, o programa pergunta uma vez por dia (ajustável), mais vezes só com o botão, e ao lado dos números há um link para steamladder.com.
 
 ## Tempo estimado (ETA)
 

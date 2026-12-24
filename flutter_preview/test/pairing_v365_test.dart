@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -35,7 +36,28 @@ class _FakeVault implements SecretVault {
   }
 }
 
+/// Calls [use] with ports from anywhere until one works. Windows can lock whole ranges for only TCP or only UDP, and
+/// the ports it hands out itself follow each other: all of them can lie in one locked range.
+Future<void> _onSomePort(Future<bool> Function(int port) use) async {
+  final random = Random();
+  for (var i = 0; i < 200; i++) {
+    try {
+      if (await use(20000 + random.nextInt(40001))) return;
+    } on SocketException {
+      continue;
+    }
+  }
+  throw StateError('no port is free for TCP and UDP');
+}
+
 class _Bridge implements RemoteBridge {
+  @override
+  Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
+
+  @override
+  Map<String, dynamic> remoteSteamLogin(bool encrypted) =>
+      {'state': 'code', 'url': encrypted ? 'https://s.team/q/1/2' : ''};
+
   @override
   Map<String, dynamic> remoteStatus() => {};
   @override
@@ -201,10 +223,10 @@ void main() {
 
     setUp(() async {
       server = RemoteServer(bridge: _Bridge(), appKind: 'flutter', version: '3.6.5', maxFailures: 3);
-      // Port 0 picks a free TCP port; the same UDP number can be taken, then another one is needed.
-      for (var i = 0; i < 20 && !server.discoverable; i++) {
-        await server.start(port: 0, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
-      }
+      await _onSomePort((port) async {
+        await server.start(port: port, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
+        return server.discoverable;
+      });
       client = HttpClient();
     });
     tearDown(() async {
@@ -251,15 +273,15 @@ void main() {
 
     test('a taken UDP port only switches the discovery off', () async {
       await server.stop();
-      final tcp = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
-      final port = tcp.port;
-      final udp = await RawDatagramSocket.bind(InternetAddress.loopbackIPv4, port, reuseAddress: false);
-      await tcp.close();
-      await server.start(port: port, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
+      await _onSomePort((port) async {
+        final udp = await RawDatagramSocket.bind(InternetAddress.loopbackIPv4, port, reuseAddress: false);
+        addTearDown(udp.close);
+        await server.start(port: port, token: 'ABCD2345', address: InternetAddress.loopbackIPv4, pairSecret: secret);
+        return true;
+      });
       expect(server.running, isTrue);
       expect(server.discoverable, isFalse);
       expect((await status('Bearer ABCD2345')).$1, 200);
-      udp.close();
     });
   });
 

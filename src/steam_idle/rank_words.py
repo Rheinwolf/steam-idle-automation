@@ -1,0 +1,91 @@
+"""The sentences and rows of the rank hunter (no window code in here)."""
+from __future__ import annotations
+
+from typing import Callable, Optional
+
+from . import rank_hunter as rh, stats_dashboard
+from .eta import format_eta_duration
+from .i18n import decimal_comma
+
+REFRESH_SECONDS = 60.0      # read again this often, count every second in between
+CLOCK_KEYS = ("rk_days", "rk_hours", "rk_minutes", "rk_seconds")
+CLOCK_PARTS = {"seconds": 4, "minutes": 3, "days": 1}
+FAR_DAYS = 365 * 500        # no calendar date beyond this, it would only be a joke
+
+
+def live_total(report: rh.Report, running: int, seconds: float) -> float:
+    return report.total + running * max(0.0, seconds) / 3600
+
+
+class Words:
+    def __init__(self, t: Callable[..., str]) -> None:
+        self.t, self.german = t, decimal_comma(t.language)
+
+    def hours(self, value: float, digits: Optional[int] = None) -> str:
+        if digits is None:
+            return stats_dashboard.hours_text(value, self.german)
+        text = f"{value:,.{digits}f}"
+        return (text.translate(str.maketrans(",.", ".,")) if self.german else text) + " h"
+
+    def goal(self, goal: rh.Goal) -> str:
+        name = f"#{goal.place} {goal.name}" if goal.place else goal.name
+        return f"{name} ({self.hours(goal.hours)})" if name else self.hours(goal.hours)
+
+    def until(self, r: rh.Report) -> str:
+        return self.t("rk_until", goal=self.goal(r.next.goal)) if r.next else self.t("rk_all_reached")
+
+    def way(self, r: rh.Report, total: float) -> tuple[float, str, str, str]:
+        """(share of the way to the next goal, the last goal, percent, the next goal)."""
+        goal = r.next.goal
+        span = goal.hours - r.reached
+        share = max(0.0, min(1.0, (total - r.reached) / span)) if span > 0 else 1.0
+        percent = f"{int(share * 1000) / 10:.1f} %"
+        return (share, self.hours(r.reached), percent.replace(".", ",") if self.german else percent,
+                self.hours(goal.hours))
+
+    def pace(self, r: rh.Report, running: int) -> str:
+        t = self.t
+        source = t("rk_src_" + r.pace.source, span=format_eta_duration(t, r.pace.span_hours * 3600),
+                   n=round(r.pace.per_day / 24))
+        return " ".join((t("rk_now", n=running) if running else t("rk_still"),
+                         t("rk_pace", hours=self.hours(r.pace.per_day), source=source)))
+
+    def limit(self, r: rh.Report) -> str:
+        first = next((x for x in r.steps if x.beyond), None)
+        if first is None or r.limit is None:
+            return ""
+        text = self.t("rk_limit", hours=self.hours(r.limit))
+        if r.target > 0:
+            text += " " + self.t("rk_limit_target", goal=self.goal(first.goal), target=self.hours(r.target))
+        return text
+
+    def place(self, number: int) -> str:
+        return "#" + (f"{number:,}".replace(",", ".") if self.german else f"{number:,}")
+
+    def ladder(self, s, error: str, ladder: Optional[rh.Ladder], when: Callable[[float], str]) -> str:
+        """The line about Steam Ladder. ``when``: a time stamp as text."""
+        if not s.rank_ladder:
+            return self.t("rk_ladder_off")
+        if not s.ladder_key.strip():
+            return self.t("rk_ladder_no_key")
+        if error:
+            return self.t("rk_err_" + error)
+        return self.t("rk_ladder_state", when=when(ladder.at), hours=self.hours(ladder.hours)) if ladder else ""
+
+    def rank(self, total: float) -> tuple[str, str]:
+        """The own title and where the next one starts."""
+        n = rh.title_of(total)
+        return self.t(f"rk_title_{n}"), (self.t("rk_next_rank", hours=self.hours(rh.TITLES[n + 1]))
+                                         if n + 1 < len(rh.TITLES) else self.t("rk_top_rank"))
+
+    def rows(self, r: rh.Report, date: Callable[[int], str]) -> list[tuple[str, ...]]:
+        """The table of goals with its heading. ``date``: the day in so many days as text."""
+        if not r.steps:
+            return []
+        rows = [tuple(self.t("rk_col_" + key) for key in ("goal", "missing", "time", "date"))]
+        for step in r.steps:
+            never = step.days is None
+            rows.append((("⚠ " if step.beyond else "") + self.goal(step.goal), self.hours(step.missing),
+                         self.t("rk_never") if never else format_eta_duration(self.t, step.days * 86400),
+                         "–" if never or step.days > FAR_DAYS else date(round(step.days))))
+        return rows

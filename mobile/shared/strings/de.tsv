@@ -11,8 +11,8 @@ pair_port	Port
 pair_code	Kopplungscode
 pair_connect	Verbinden
 pair_checking	Prüfe…
-pair_tailscale	Unterwegs? Installiere Tailscale auf PC und Handy und nimm die 100.x-Adresse des PCs.
-err_offline	PC nicht erreichbar. Ist er an und im selben Netz (oder in Tailscale)?
+pair_tailscale	Unterwegs? Kopple zuerst zu Hause und richte dann am PC in den Einstellungen „Handy-Fernbedienung unterwegs (ohne VPN)“ ein. Oder installiere Tailscale auf beiden Geräten und nimm die 100.x-Adresse des PCs.
+err_offline	PC nicht erreichbar. Ist er an und im selben Netz? Unterwegs braucht es das Postfach oder Tailscale.
 err_auth	Falscher Kopplungscode. Bitte den PC neu koppeln.
 err_locked	Zu viele falsche Codes. Warte eine Minute und versuch es nochmal.
 err_api	Dieser PC spricht eine neuere Fernbedienungs-Version. Bitte aktualisiere diese App.
@@ -116,6 +116,12 @@ start_auto	Automatisch – direkt der PC, wenn nur einer angezeigt wird
 start_overview	Immer die PC-Übersicht
 start_last	Der zuletzt benutzte PC
 start_pc	%1$s direkt öffnen
+ov_show	PC-Übersicht anzeigen
+ov_hint	Ausgeschaltet öffnet die App immer direkt deinen Haupt-PC, und der Pfeil oben links verschwindet. Deine anderen PCs und „PC hinzufügen“ stehen dann im Reiter „Einstellungen“.
+main_pc	Haupt-PC
+via_home	Heimnetz
+via_direct	Direkt
+via_now	Verbunden über: %1$s
 shown_title	PCs in der Übersicht
 shown_hint	Ausgeblendete PCs bleiben gekoppelt und melden sich weiter.
 hidden_show	%1$d ausgeblendete PCs zeigen
@@ -172,3 +178,223 @@ ios_reset_design	Design auf Empfehlung zurücksetzen
 ios_notify_kinds	Worüber benachrichtigen
 ios_preview	Vorschau
 ios_done	Fertig
+push_title	Push aufs Handy
+push_hint	Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
+push_enable	Meldungen aufs Handy schicken
+push_topic	Privater Kanal (geheim halten wie ein Passwort)
+push_copy	Kanal kopieren
+push_test	Test schicken
+push_step1	1. Die kostenlose App ntfy holen.
+push_step2	2. Den Kanal kopieren, in ntfy auf + tippen und einfügen.
+push_step3	3. Einen Test schicken.
+push_get	ntfy holen
+push_open	Kanal in ntfy öffnen
+push_copied	Kanal kopiert
+push_plain	Der Kanal ist geheim und wird nur über die verschlüsselte Verbindung angezeigt. Schalte am PC die Verschlüsselung ein oder lies ihn dort ab.
+push_twice	Die eigenen Benachrichtigungen dieser App für diesen PC sind jetzt aus, damit nichts doppelt kommt.
+d_store	Store-Seite
+d_old_pc	Dein PC läuft noch mit Version %1$s. Nach einem Update siehst du hier alle Details.
+d_done_of	%1$d von %2$d fertig
+d_of_n	von %1$s
+d_games	Spiele
+d_games_n	%1$d Spiele
+d_hours	Gesamtstunden
+d_tripwire	Stolperdraht
+d_events	Steam-Events
+d_wait_own	Wartet: du spielst gerade selbst
+d_wait_device	Wartet: dein Konto spielt auf einem anderen Gerät
+d_wait_schedule	Wartet auf den Zeitplan
+d_wait_steam	Wartet auf Steam
+d_tw_ok	Steam zählt richtig (%1$d Spiele geprüft)
+d_tw_bad	Steam zählt weniger als erwartet
+d_tw_no_key	Braucht einen Steam-Web-API-Key am PC
+d_tw_error	Steam hat bei der letzten Prüfung nicht geantwortet
+d_tw_wait	Die erste Prüfung läuft noch
+d_tw_off	Ausgeschaltet
+d_tw_idle	Prüft, sobald Spiele laufen
+d_tw_hint	Der PC vergleicht seine eigene Uhr mit der Spielzeit, die Steam meldet. Laufen die beiden auseinander, siehst du es hier.
+d_ev_items	%1$d von %2$d Gegenständen gesammelt
+d_ev_none	Gerade kein Event
+d_ev_dates	Termine
+d_rate	%1$d Stunden Spielzeit pro Stunde
+d_schedule	Zeitplan
+d_sched_on	Erlaubt bis
+d_sched_off	Pause bis
+d_stats	Statistik
+d_perfect	Komplett geschafft
+d_started	Angefangen
+d_ach_avg	Durchschnitt
+d_played_sub	%1$s gespielt, %2$s nie gestartet
+d_buckets	Spiele nach Spielzeit
+d_buckets_unit	Gespielte Stunden
+d_nonstop	Am Stück gespielt
+d_days_n	%1$s Tage
+d_two_weeks	Letzte zwei Wochen
+d_avg	Durchschnitt pro Spiel
+d_value	Wert der Bibliothek
+d_regular	Normalpreis
+d_now	Preis heute
+d_lowest	Tiefster Preis
+d_shame	Nie gespielt
+d_per_hour	Preis pro Stunde
+d_at_goal	Spiele am Preisziel
+d_top	Meistgespielt
+d_closest	Kurz vor dem Preisziel
+d_worst	Teuerste Stunden
+d_more	Mehr zeigen
+d_less	Weniger zeigen
+d_per_day	rund %1$s Stunden am Tag
+d_goals	Nächste Ziele
+d_checked	Letzte Prüfung
+d_goal	Ziel
+d_left	Noch
+d_price	Preis
+d_paid	Du hast bezahlt
+d_zero_at	Preisziel erreicht bei
+d_length	Durchspielzeit
+d_beat_main	Hauptgeschichte
+d_beat_extra	Geschichte und Extras
+d_beat_full	Alles
+d_own	Dein eigener Wert
+d_proton_native	Läuft nativ
+d_proton_platinum	Platin
+d_proton_gold	Gold
+d_proton_silver	Silber
+d_proton_bronze	Bronze
+d_proton_borked	Läuft nicht
+d_reports	%1$d Berichte von Spielern
+d_kind_free	Gratis-Spiel
+d_kind_app	Programm
+d_kind_family	Aus der Familie
+d_protected	%1$d sind von Steam geschützt und lassen sich nicht freischalten
+d_ach_all	Alle
+d_ach_got	Geschafft
+d_ach_open	Offen
+d_ach_hidden	Versteckter Erfolg
+d_ach_none	Hier gibt es keine Erfolge
+d_tap_reveal	Antippen zum Aufdecken
+ios_app_name	Idle Remote – für Steam
+ios_not_valve	Kein offizielles Produkt von Valve. Steam ist eine Marke der Valve Corporation.
+ios_what_title	Was diese App macht
+ios_what_text	Das ist die Fernbedienung für das kostenlose Programm Steam Idle Automation auf deinem eigenen PC. Das Programm lässt Steam Spielzeit für deine Spiele zählen, ohne dass jemand sie spielt, kann Erfolge freischalten und Gratis-Spiele abholen. Diese App zeigt, was es gerade tut, und startet oder stoppt es.
+ios_terms_text	Steams Regeln erlauben solche Automatik nicht. Steam kann dein Konto einschränken. Du benutzt sie auf eigene Gefahr.
+ios_demo_start	Demo ausprobieren
+ios_demo_hint	Zeigt alle Seiten mit einem ausgedachten PC und erfundenen Spielen. Nichts geht an Steam oder an einen echten PC, und eine Sekunde zählt als eine Minute.
+ios_demo_banner	Demo · erfundene Daten
+ios_demo_pc	Demo-PC
+ios_demo_done	Erledigt (nur in der Demo)
+ios_privacy	Datenschutzerklärung
+ios_source	Quellcode auf GitHub
+login_title	Steam-Anmeldung übers Handy
+login_plain	Das Anmelden übers Handy geht nur über die verschlüsselte Verbindung. Schalte am PC die Verschlüsselung der Handy-Fernbedienung ein.
+login_needed	„%1$s“ ist bei Steam abgemeldet und Free Packages wartet.
+login_none	„%1$s“ ist nicht bei Steam angemeldet.
+login_open	In der Steam-App bestätigen
+login_again	Steam-App noch einmal öffnen
+login_renew	Steam-Anmeldung erneuern
+login_starting	Der PC fragt bei Steam nach …
+login_wait	Warte auf deine Bestätigung in der Steam-App …
+login_check	Steam zeigt das Gerät „%1$s“. Bestätige nur, wenn du gerade selbst hier getippt hast.
+login_scanned	In der Steam-App geöffnet. Jetzt dort bestätigen.
+login_finishing	Bestätigt. Der PC meldet sich an …
+login_done	Geschafft, „%1$s“ ist wieder bei Steam angemeldet.
+login_offline	Der PC erreicht Steam gerade nicht und versucht es weiter.
+login_noapp	Die Steam-App ging nicht auf. Installiere sie, melde dich dort an und tippe noch einmal.
+lv_title	Sperrbildschirm und Dynamic Island
+lv_on	Live-Aktivität zeigen, solange der PC läuft
+lv_button	Stopp-Knopf
+lv_clock	Laufende Uhr des nächsten Spiels
+lv_hint	Sie startet, wenn du in die App schaust, und bleibt bis zu acht Stunden. Die Uhr zählt von allein. Die übrigen Zahlen ziehen nach, wenn iOS die App nachsehen lässt, meist ein paar Mal pro Stunde.
+lv_sentence	%1$s steht bei %2$d Prozent, %3$d von %4$d Spielen sind fertig.
+lv_left	Noch etwa %1$s.
+lv_nothing	Gerade läuft nichts.
+lv_stop	Alles stoppen
+lv_old	Stand %1$s
+ios_haptic_strength	Stärke der Vibration
+w_title	Fortschritt
+w_text	Wie weit dein PC ist und welche Spiele laufen.
+w_choice	Was angezeigt wird
+w_covers	Cover zeigen
+w_open_once	Öffne die App einmal, dann füllt sich das Widget.
+w_no_group	Widgets auf dem Home-Bildschirm bleiben auf diesem iPhone leer: Diese Kopie der App wurde ohne gemeinsamen Ordner signiert. Live-Aktivität, Siri und Kontrollzentrum gehen trotzdem.
+w_group_ok	Widgets sind bereit: Halte eine freie Stelle auf dem Home-Bildschirm gedrückt und suche nach dieser App.
+in_part	Bereich
+in_on	An
+in_no_pc	Noch kein PC gekoppelt. Öffne zuerst die App und kopple einen.
+in_stop_all	Alles stoppen
+in_stop_all_text	Stoppt Spielzeit, Erfolge und Gratis-Pakete am PC.
+in_switch_playtime	Spielzeit an oder aus
+in_switch_free	Gratis-Pakete an oder aus
+in_start	Starten
+in_start_text	Startet Spielzeit, Erfolge oder Gratis-Pakete am PC.
+in_start_sum	%1$s starten
+in_stop	Stoppen
+in_stop_text	Stoppt Spielzeit, Erfolge oder Gratis-Pakete am PC.
+in_stop_sum	%1$s stoppen
+in_status	Wie weit ist mein PC?
+in_status_text	Sagt, wie viel geschafft ist, was läuft und wie lange es noch dauert.
+in_slots	Anzahl gleichzeitiger Spiele setzen
+in_slots_text	Ändert, wie viele Spiele gleichzeitig Spielzeit sammeln.
+in_number	Anzahl
+in_game	Spiel
+in_open_game	Spiel öffnen
+in_open_game_text	Öffnet die Seite eines Spiels in der App.
+in_start_playtime	Spielzeit starten
+in_stop_playtime	Spielzeit stoppen
+say_status	Wie weit ist %1$s
+say_status2	Status von %1$s
+say_start	Starte die Spielzeit mit %1$s
+say_start2	Starte %1$s
+say_stop	Stoppe die Spielzeit mit %1$s
+say_stop_all	Stoppe alles mit %1$s
+say_stop_all2	Stoppe %1$s
+say_game	Öffne ein Spiel in %1$s
+# v4.6.8
+ping_title	Ping zum PC
+ping_go	Ping!
+ping_hint	Drücken, warten, und schon siehst du, wie viele Millisekunden dein PC für die Antwort braucht.
+ping_wait	Unterwegs …
+ping_none	Keine Antwort. Der PC ist aus, schläft oder stellt sich tot.
+ping_avg	Durchschnitt aus %1$s
+ping_history	Letzte Messungen
+ping_best	Schnellste
+ping_mean	Durchschnitt
+ping_slowest	Langsamste
+ping_what	Was wird gemessen?
+ping_what_text	Der ganze Weg: Das Handy ruft beim PC an, beide einigen sich auf die Verschlüsselung, das PC-Programm antwortet, und die Antwort kommt zurück. Genau diesen Weg nimmt jeder Tipp in dieser App. Ein Ping in einem Spiel ist kleiner, weil dort die Leitung schon steht.
+ping_far_text	Gerade läuft es über dein Postfach bei Cloudflare. Der PC hält dorthin ständig eine Leitung offen, der Brief wird also sofort durchgereicht und liegt nicht herum. Die Zeit geht für den Umweg drauf, und ein VPN auf Handy oder PC hängt noch einen dran.
+ping_options	Optionen
+ping_count	Messungen pro Druck
+ping_jokes	Lustige Kommentare
+ping_j1	Schneller als ein Wimpernschlag. Sitzt du auf dem PC?
+ping_j2	Sehr flott. Der PC hatte offensichtlich Langeweile.
+ping_j3	Gut. Ungefähr so lange braucht ein Mensch zum Erschrecken.
+ping_j4	Geht klar. Das Signal hat die Panoramastraße genommen.
+ping_j5	Zäh. Irgendwo verschnauft gerade eine Brieftaube.
+ping_j6	Autsch. Die Brieftaube ist verstorben, wir schicken die Erben.
+cl_title	Was ist neu
+cl_installed	auf diesem Handy
+cl_on_pc	auf dem PC
+cl_offline	GitHub ist gerade nicht erreichbar. Du siehst, was dieses Handy schon hat.
+cl_nothing	In dieser Version hat sich nur an den PC-Programmen etwas geändert.
+cl_others	Auch die PC-Programme zeigen
+cl_tests	Auch die Test-Zeilen zeigen
+cl_search	Änderungen durchsuchen
+cl_new	neu
+cl_preview	Vorschau
+cl_loading	Änderungsprotokoll wird geladen…
+cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
+cl_empty	Nichts gefunden.
+road_title	Handy-Fernbedienung unterwegs (ohne VPN)
+road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
+road_auto	Selbst wählen (empfohlen)
+road_home	Nur direkt (Heimnetz oder VPN)
+road_only	Nur über das Postfach
+road_none	Am PC noch nicht eingerichtet: Einstellungen → „Handy-Fernbedienung unterwegs“.
+road_ready	Dieses Handy kennt den Weg und darf aus dem Haus.
+road_direct	Direkt verbunden.
+road_relay	Über dein Postfach verbunden.
+road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein Internet.
+road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
+road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
+road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.

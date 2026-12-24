@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import time
 from typing import Any, Callable, Optional
 
 from PySide6.QtCore import QSize, Qt, QTimer
@@ -24,6 +25,8 @@ from ..i18n import Translator
 from . import settings_fields as sf, settings_parts
 from .common import DecimalBox, IntBox, apply_scrolling, ask, mnemonic_safe, plain, tell
 from .part_base import Part
+
+BUILD_S = 0.03      # a page with many options shows its first cards after this time
 
 
 def muted(text: str, parent) -> CaptionLabel:
@@ -254,8 +257,33 @@ class GroupPage(ScrollArea):
             lay.addWidget(head)
         self.more: Optional[TransparentPushButton] = None
         self.fold: Optional[QWidget] = None
+        apply_scrolling(page.win.settings, self.scrollDelagate, self)
+        self.unmade = self._build(body, lay, blocks)       # what is still to be made
+        self._next = QTimer(self, singleShot=True, interval=0)
+        self._next.timeout.connect(self._go_on)
+        self._go_on()
+
+    def _go_on(self) -> None:
+        """Make cards for a moment, then let the window show them. The rest follows below them."""
+        end = time.perf_counter() + BUILD_S
+        while self.unmade is not None:
+            if next(self.unmade, None) is None:
+                self.unmade = None
+            elif time.perf_counter() > end:
+                self._next.start()
+                return
+
+    def finish(self) -> None:
+        """Somebody needs all of it now."""
+        while self.unmade is not None:
+            if next(self.unmade, None) is None:
+                self.unmade = None
+
+    def _build(self, body: QWidget, lay: QVBoxLayout, blocks):
+        page, t = self.page, self.page.t
         target, last = lay, ""
-        for heading, hint, items, advanced, jump in blocks:
+        # v4.6.2: the rare options stand last; what came after them used to be folded away with them
+        for heading, hint, items, advanced, jump in sorted(blocks, key=lambda block: bool(block[3])):
             if advanced and self.fold is None:
                 self.more = TransparentPushButton(FIF.CHEVRON_RIGHT, plain(t("pace_advanced")), body)
                 self.more.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
@@ -286,13 +314,14 @@ class GroupPage(ScrollArea):
             card = Card(page, items, home)
             target.addWidget(card)
             self.cards.append(card)
+            yield card
         lay.addStretch(1)
-        apply_scrolling(page.win.settings, self.scrollDelagate, self)
 
     def is_open(self) -> bool:
         return self.fold is not None and not self.fold.isHidden()
 
     def set_open(self, on: bool) -> None:
+        self.finish()
         if self.fold is not None and self.more is not None:
             self.fold.setVisible(on)
             self.more.setIcon(FIF.CHEVRON_DOWN_MED if on else FIF.CHEVRON_RIGHT)
@@ -302,9 +331,14 @@ class GroupPage(ScrollArea):
             card.sync()
 
     def rows(self) -> dict[str, Row]:
+        self.finish()
         return {w.field.key: w for c in self.cards for w, _l, _i in c.entries if isinstance(w, Row)}
 
     def parts(self) -> dict[str, Part]:
+        self.finish()
+        return self.made_parts()
+
+    def made_parts(self) -> dict[str, Part]:
         return {i.name: w for c in self.cards for w, _l, i in c.entries if isinstance(w, Part)}
 
 
@@ -469,6 +503,7 @@ class SettingsPage(QWidget):
             if hits or by_part or all(w in name.lower() for w in words):
                 blocks.append((name, "", hits, False, lambda _c=False, k=group.key: self.open(k)))
         self.results = GroupPage(self, "" if blocks else t("qt_set_none"), blocks, self.stack)
+        self.results.finish()       # empty cards must not show up one after the other
         for card in self.results.cards:
             card.setVisible(bool(card.entries))
         self.stack.addWidget(self.results)
@@ -486,7 +521,7 @@ class SettingsPage(QWidget):
     def _refresh_parts(self) -> None:
         page = self.visible_page()
         if page is not None:
-            for part in page.parts().values():
+            for part in page.made_parts().values():
                 part.tick()
 
     def apply_look(self) -> None:

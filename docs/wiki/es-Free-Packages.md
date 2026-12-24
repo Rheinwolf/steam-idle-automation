@@ -10,6 +10,7 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 2. Inicia sesión como siempre (Steam Guard incluido). La ventana se cierra sola.
 3. Las cookies se guardan en `config.json`, cifradas con AES-256-GCM en cada sistema (desde 3.7.9; antes, Windows las guardaba en el Administrador de credenciales), nunca en texto plano. *Recordarme* las renueva cada 24 horas en segundo plano.
 4. **Desde 3.7.0** la sesión también sobrevive a actualizaciones y reinicios: si el programa arranca sin cookies, las lee en segundo plano del mininavegador (que conserva su propia sesión de Steam). Cerrar la ventana cuenta como *cancelado*.
+5. **Renovada a tiempo:** hasta tres horas antes de que caduque la sesión de Steam, el programa obtiene una nueva en segundo plano, sin interrumpir Free Packages. Para ello, marca una vez *Recordarme* al iniciar sesión. La pequeña ventana del navegador ahora se cierra correctamente, así que la sesión se conserva de verdad. **Solo espera Free Packages:** si aun así tienes que iniciar sesión de nuevo, el tiempo de juego y los logros siguen. Después, Free Packages continúa con el mismo paquete. Ningún mensaje detiene ya todo el programa. (4.4.3)
 
 ## Búsqueda y filtros
 
@@ -25,6 +26,14 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 - **Los playtests son un tipo propio:** desactivado por defecto. El programa se une directamente a los playtests abiertos; en los cerrados solo solicita acceso si lo permites. No cuentan para el límite de activaciones de Steam.
 - **El canje se pausa mientras juegas:** si se ejecuta un juego que el programa no ha iniciado, el canje espera y sigue en cuanto lo cierras, si quieres tras unos minutos más. Activado por defecto.
 - **Después de actualizar:** el catálogo pregunta una vez a Steam por los idiomas de todos los títulos (unos 25 minutos en segundo plano). Todas las opciones están en `config.json` (`free_*`).
+
+### Paquetes gratuitos nuevos en directo desde Steam (4.2.7)
+
+- **Minutos en lugar de la próxima búsqueda:** Steam lleva una lista pública de todo lo que cambia en su tienda. El programa la lee ahora cada cinco minutos, y un paquete gratuito nuevo pasa al principio de la cola en Free Packages, antes que los miles que ya esperan. Hasta ahora solo aparecía al volver a buscar en toda la lista.
+- **Sin iniciar sesión:** la lista se lee de forma anónima, sin tu cuenta, tu nombre ni tu contraseña. Solo para obtener los paquetes hace falta tu sesión de Steam, como antes.
+- **Gratis, pero aún no disponible:** esos paquetes se recuerdan y se añaden en cuanto salen. Lo que pasó con el programa cerrado se recupera en el siguiente inicio.
+- **El catálogo de Steam también se mantiene al día:** la misma lista nombra cada juego, DLC y demo que acaba de cambiar. Con el catálogo de Steam activado, el programa los consulta en la tienda y escribe las respuestas directamente en la caché: precio, descuento, fecha de lanzamiento, reseñas, títulos nuevos. La actualización normal del catálogo sigue funcionando para lo que la lista de Steam ya no cubre.
+- **Tú decides:** nueve opciones en el nuevo cuadro *En directo desde Steam* de Free Packages: con qué frecuencia, qué pasa al principio, de qué se avisa, si los hallazgos se obtienen al momento aunque Free Packages no esté en marcha (desactivado por defecto) y cuánto tiempo se recuerda todo.
 
 ## Comprobaciones antes de reclamar (3.0.5)
 

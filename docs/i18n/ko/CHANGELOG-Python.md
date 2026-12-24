@@ -4,14 +4,284 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
-## [4.2.7] – 2026-12-22
+## [4.7.0] – 2026-12-24
 
-### 추가 – 애니메이션 소개가 있는 환영 화면
-- **멋진 첫 1분:** 열면 먼저 로고가 나타나고, 이어서 내 라이브러리의 표지들이 지나갑니다. 왼쪽에서 언어, 창, 디자인, Steam 계정을 고르면 모두 곧바로 새 색상으로 보입니다.
-- **네 페이지 소개:** 네 개의 작은 애니메이션 장면이 프로그램이 하는 일을 보여 줍니다: 게임 돌려 두기, 도전 과제 달성, 무료 게임 챙기기, 편히 쉬기. 클릭 한 번이면 건너뜁니다.
-- **한 번만, 절대 방해되지 않게:** 직접 프로그램을 처음 시작할 때 열리며, 자동 시작이나 업데이트 후에는 열리지 않습니다. *설정 → 환영 화면*에서 다시 볼 수 있고 옵션이 14개 있습니다.
-- **컴퓨터에 부담 없음:** 그림은 PC에 있는 Steam 폴더에서만 가져오며 아무것도 내려받지 않습니다. 그래픽 카드 없이 그리므로 게임 오버레이는 계속 잠들어 있습니다.
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+### 변경 – 창은 하나뿐
+- **클래식 창이 사라졌습니다:** Tkinter로 그려져 버벅거렸습니다. 이 창을 쓰던 사람은 업데이트 후 아무것도 하지 않아도 새 창(Qt)을 받으며, 설정과 실행 중인 게임은 그대로입니다. 업데이트 창의 이전 버전이나 작별 릴리스로 되돌아갈 수 있습니다.
+- **이제 새 창에도 있습니다:** 무료 IsThereAnyDeal 키 버튼, 위쪽의 “32/32 가득 참”, API 키 길이가 틀릴 때의 안내, 저장에 실패했을 때의 메시지, 로그의 더 많은 줄.
+- **시작 직후의 드문 충돌:** 이제 메모리는 창을 그리는 스레드에서만 정리되며, 그리는 도중에는 정리되지 않습니다. 이것이 가장 유력한 원인이었습니다.
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
+## [4.6.9] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
+## [4.6.8] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.6.7] – 2026-12-24
+
+### 수정 – 패키지 검색
+- **오래된 패키지가 사라집니다:** 패키지 카탈로그가 처음 완성되었을 때 검색에 오래된 패키지가 계속 보일 수 있었습니다. 이제 바로 사라집니다.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
+## [4.6.6] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.6.5] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.6.4] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +11 (`tests/test_ach_reach.py`)
+
+## [4.6.3] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
+## [4.6.2] – 2026-12-24
+
+### 수정
+- **새 창의 설정:** 접힌 *고급* 항목 아래의 옵션이 함께 사라졌습니다(예: 캐시 표). 이제 다시 보입니다.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
+## [4.6.1] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
+## [4.6.0] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
+## [4.5.9] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
+
+## [4.5.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
+
+## [4.5.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
+
+## [4.5.6] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.5.4] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### 추가 – 플레이 시간 목록 필터
+- **플레이 시간 목록 위의 탭:** *전체*, *남음*, *완료*, *건너뜀* 탭에 각각 게임 수가 표시되며, 도전 과제와 Free Packages와 같습니다. 클래식 창과 새 창 모두에 있습니다.
+- **항상 실시간:** 목표에 도달한 게임은 *남음*에서 *완료*(으)로 저절로 옮겨집니다. 선택한 순서는 그대로이고, 플레이 시간과 도전 과제는 각자의 탭을 기억합니다.
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### 추가 – 창의 색으로 빛나는 PC 조명
+- **키보드, 마우스, 팬, 메모리도 함께:** 창의 회전 조명과 같은 움직이는 색을 같은 박자로 보여 줍니다. 느린 혜성도 건너뛰지 않고 램프에서 램프로 부드럽게 흐릅니다.
+- **두 가지 방법, 설치할 것 없음:** 이미 OpenRGB를 쓰고 있다면 OpenRGB로(거기서 ‘SDK Server’ 켜기), 아니면 창이 맨 앞에 있을 때만 작동하는 Windows 동적 조명으로 연결합니다.
+- **이전 조명이 돌아옵니다:** 끌 때, 프로그램을 닫을 때, 그리고 충돌 후에는 다음 시작 때 돌아옵니다. 색은 기기의 메모리에 절대 기록되지 않습니다.
+- **기본값은 꺼짐, 다양한 옵션:** 효과, 색상, 방향, 속도, 밝기, 모든 기기를 지나는 빛 하나 또는 기기마다 한 바퀴, 게임이 실행 중일 때만, 기기별 체크. 두 창 모두에서 사용할 수 있습니다.
+- 실험 기능: 아직 실제 RGB 기기로 테스트하지 않았습니다. 작동하든 안 하든 GitHub 이슈로 알려 주세요.
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### 개선 – 새 창이 부드럽게 작동합니다
+- **디자인과 페이지:** 새 디자인을 골라도 창이 더 이상 멈추지 않습니다. 보이는 부분은 바로 바뀌고 나머지는 뒤따릅니다. 페이지와 메뉴는 느린 애니메이션 없이 열리고, 큰 설정 그룹은 조금씩 만들어집니다.
+- **흐르는 빛:** 느린 혜성이 이제 끊기지 않고 고르게 움직입니다.
+- **목록:** 실행 중인 모든 게임이 초록색입니다. 빈 곳을 클릭하면 선택이 해제되고, 목록이 짧아지거나 길어져도 선택은 해당 게임에 남습니다. Enter로 선택한 게임을 열고, 게임 메뉴는 없는 라이선스를 알려 주며, AppID 복사는 확인 메시지로 표시됩니다.
+- **테스트:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### 개선 – 창 먼저, 나머지는 나중에
+- **시작한 뒤 창이 더는 멈추지 않습니다:** 보이지 않는 설정 페이지를 시작할 때마다 만들면서 라이브러리를 읽는 동안 창을 막고 있었습니다. 이제는 페이지를 열 때 만듭니다. 라이브러리 읽기에 8초가 걸리는 테스트에서 가장 긴 멈춤이 8초에서 0.5초로 줄었습니다(Linux).
+- **차례대로:** 실행 중인 게임과 개요가 먼저입니다. Steam 로그인, Steam 카탈로그, 프로필 확인은 그 뒤에 하나씩 진행됩니다. 로그인을 갱신하는 보이지 않는 브라우저를 라이브러리가 최대 20초까지 기다리는 일도 없어졌습니다. 일반 설정에서 *모두 한꺼번에*를 고르고 간격을 정할 수 있습니다.
+- **수정 – 업데이트 직전의 시작이 사라졌습니다:** 시작을 누른 뒤 라이브러리를 읽는 동안 업데이트로 프로그램이 다시 시작되면 새 버전은 이를 몰랐습니다. 이제 새 버전이 게임을 시작합니다. 업데이트 뒤 라이브러리도 두 번이 아니라 한 번만 읽습니다.
+- **수정 – 닫은 창이 이제 확실히 종료됨:** 한 PC에서 클래식 창의 프로그램이 닫은 뒤에도 보이지 않게 남아 몇 시간 동안 2 GB를 예약하고 있었습니다. 이제 새 창처럼 저장한 직후 종료됩니다.
+- **테스트:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### 개선 – 메모리가 4분의 1로
+- **RAM 대폭 감소:** Steam 카탈로그 전체(앱 317,000개)를 쓰면 창이 1,393MB를 차지했지만 이제 331MB입니다(Linux에서 측정).
+- **선택은 직접:** ‘캐시 및 Steam 카탈로그’에 *자동*, *모두 RAM에 보관*, *사용 중인 부분만*(같은 테스트에서 210MB)이 있습니다. *자동*은 설치된 RAM이 24GB 이상이면 모두 보관하며, 이 기준과 남겨 둘 앱 수를 정할 수 있습니다. *사용 중인 부분만*을 쓰면 필터를 쓴 상점 검색에 몇 초가 걸립니다.
+- **가벼워진 게임 프로세스:** 게임마다 뜨는 작은 프로세스가 더는 설정을 불러오지 않습니다. 게임 32개를 함께 돌리면 차이가 큽니다.
+- **테스트:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### 수정됨
+- **새 창과 서버 모드:** 실행 중인 서버 모드를 끝내려고 “예”를 눌러도 끝났다는 메시지만 나왔습니다. 이제 실제로 끝납니다.
+
+## [4.4.4] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### 수정 – Qt
+- **새 창(Qt)이 멈추는 일이 훨씬 줄어듦:** 창을 그리는 동안 백그라운드 작업이 양보합니다.
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### 새 기능 – 올해 돌아보기
+- **내 PC의 인사 기록:** 통계 페이지의 *연간 결산* 버튼을 누르면 다섯 장짜리 기록이 열립니다: 출근 카드, 근무표, 업무, 표창, 추천서. 모든 장을 그림으로 저장할 수 있습니다.
+- **증명된 것만:** 기록된 실행과 Steam의 도전 과제 달성 시각만 세고, 아무것도 추정하지 않으며, 언제부터 데이터가 있는지 알려 줍니다. 처음 시작할 때 프로그램 자체 로그에서 더 오래된 실행을 읽습니다. Steam 계정이 여러 개이면 로그에 누구의 실행인지 적혀 있지 않으므로 건너뜁니다.
+- **여섯 가지 옵션:** 예를 들어 목록의 게임 수, 게임 이름 숨기기, 농담 대신 담백한 문장.
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
+## [4.3.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### 수정 – 캐시 목록
+- 캐시 목록에서 태그 이름이나 창작마당 이름을 클릭하면 빈칸 대신 캐시의 용도가 다시 표시됩니다.
+- **테스트:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### 수정 – 창이 원래 모니터에 남음
+- **최소화된 상태에서 업데이트한 뒤:** 작은 창이 나중에 주 모니터에서 열릴 수 있었습니다. 이제 먼저 제자리에 놓은 다음 최소화합니다.
+- **옮기거나 숨긴 창:** Win + Shift + 화살표 키로 다른 모니터로 옮긴 최대화된 창은 다음에 그곳에서 열리고, 시계 옆에 숨긴 창도 마지막 위치를 유지합니다.
+- **테스트:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **테스트:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

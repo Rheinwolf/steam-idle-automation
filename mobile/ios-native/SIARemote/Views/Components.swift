@@ -145,7 +145,7 @@ struct StartStop: View {
     }
 }
 
-func fmtH(_ h: Double) -> String { h >= 100 ? String(format: "%.0f", h) : String(format: "%.1f", h) }
+func fmtH(_ h: Double) -> String { h.formatted(.number.precision(.fractionLength(h >= 100 ? 0 : 1))) }
 
 func stateLabel(_ s: String) -> String {
     switch s {
@@ -167,42 +167,175 @@ func gameLine(_ g: Game) -> String {
     return parts.joined(separator: " · ")
 }
 
-/// One game: cover, name, state line and a thin progress bar.
+/// One game in a list. A tap opens its page; the round button starts or stops it.
 struct GameRow: View {
     @Environment(\.design) private var d
+    @Environment(AppModel.self) private var model
     var game: Game
     var onTap: (() -> Void)? = nil
 
+    private var running: Bool { game.state == "running" }
+
     var body: some View {
-        let running = game.state == "running"
-        Button { onTap?() } label: {
-            HStack(spacing: 12) {
-                if d.covers {
-                    AsyncImage(url: game.capsuleURL) { img in
-                        img.resizable().scaledToFill()
-                    } placeholder: {
-                        Rectangle().fill(.white.opacity(0.08)).overlay(Image(systemName: "gamecontroller").foregroundStyle(.secondary))
+        HStack(spacing: 0) {
+            NavigationLink(value: game.route) {
+                HStack(spacing: 12) {
+                    if d.covers {
+                        GameArt(urls: SteamArt.small(game.appid), name: game.name)
+                            .frame(width: 92, height: 35)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
-                    .frame(width: 92, height: 35)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(game.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                        Text(gameLine(game)).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        if game.progress > 0 { Bar(value: game.progress, color: running ? Sia.ok : d.accent, height: 4) }
+                    }
+                    Spacer(minLength: 0)
                 }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(game.name).font(.subheadline.weight(.semibold)).lineLimit(1)
-                    Text(gameLine(game)).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                    if game.progress > 0 { Bar(value: game.progress, color: running ? Sia.ok : d.accent, height: 4) }
-                }
-                Spacer(minLength: 0)
-                if onTap != nil {
+                .padding(.vertical, 12).padding(.leading, 12)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(game.appid <= 0)
+            if let onTap {
+                Button { Haptics.tap(model.prefs); onTap() } label: {
                     Image(systemName: running ? "stop.circle.fill" : "play.circle.fill")
-                        .font(.title3).foregroundStyle(running ? Sia.bad : Sia.ok).symbolRenderingMode(.hierarchical)
+                        .font(.title2).foregroundStyle(running ? Sia.bad : Sia.ok).symbolRenderingMode(.hierarchical)
+                        .contentTransition(.symbolEffect(.replace))
+                        .frame(width: 52, height: 52).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(running ? t("stop") : t("start"))
+            } else {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    .padding(.horizontal, 14).accessibilityHidden(true)
+            }
+        }
+        .siaCard(d, tint: running ? Sia.ok : nil, radius: max(12, d.radius - 6))
+        .contextMenu {
+            if let onTap {
+                Button { onTap() } label: { Label(running ? t("stop") : t("start"), systemImage: running ? "stop.fill" : "play.fill") }
+            }
+            if let url = storeURL(game.appid) { Link(destination: url) { Label(t("d_store"), systemImage: "cart") } }
+        }
+        .siaSwipe(onTap != nil, label: running ? t("stop") : t("start"), icon: running ? "stop.fill" : "play.fill",
+                  tint: running ? Sia.bad : Sia.ok) { onTap?() }
+    }
+}
+
+func storeURL(_ appid: Int) -> URL? { appid > 0 ? URL(string: "https://store.steampowered.com/app/\(appid)/") : nil }
+
+func fmtMoney(_ v: Double, _ currency: String) -> String { v.formatted(.currency(code: currency.isEmpty ? "EUR" : currency)) }
+
+/// "3 d 4 h", "2 h 10 min" in the phone's language.
+func fmtSpan(_ seconds: Int) -> String {
+    let f = DateComponentsFormatter()
+    f.unitsStyle = .abbreviated; f.maximumUnitCount = 2
+    f.allowedUnits = seconds >= 86400 ? [.day, .hour] : [.hour, .minute]
+    return f.string(from: TimeInterval(max(60, seconds))) ?? "–"
+}
+
+func fmtWhen(_ unix: Int) -> String {
+    Date(timeIntervalSince1970: TimeInterval(unix)).formatted(date: .abbreviated, time: .shortened)
+}
+
+/// The round button on a card: one thumb is enough, and it never opens the card by accident.
+struct RunButton: View {
+    @Environment(\.design) private var d
+    @Environment(AppModel.self) private var model
+    var running: Bool
+    var enabled: Bool = true
+    var what: String
+    var start: () -> Void
+    var stop: () -> Void
+    @State private var askStop = false
+
+    var body: some View {
+        Button {
+            Haptics.tap(model.prefs)
+            if !running { start() } else if model.prefs.confirmStop { askStop = true } else { stop() }
+        } label: {
+            Image(systemName: running ? "stop.fill" : "play.fill")
+                .font(.headline).contentTransition(.symbolEffect(.replace))
+        }
+        .buttonStyle(RoundButton(color: running ? Sia.bad : Sia.ok))
+        .disabled(!enabled)
+        .accessibilityLabel("\(running ? t("stop") : t("start")) \(what)")
+        .confirmationDialog(t("ios_stop_confirm", what), isPresented: $askStop, titleVisibility: .visible) {
+            Button(t("stop"), role: .destructive, action: stop)
+            Button(t("cancel"), role: .cancel) {}
+        }
+    }
+}
+
+/// Solid on purpose: glass on a glass card melts into it and loses its edge.
+private struct RoundButton: ButtonStyle {
+    var color: Color
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(.white)
+            .frame(width: 46, height: 46)
+            .background(Circle().fill(color.gradient))
+            .overlay(Circle().strokeBorder(.white.opacity(0.35), lineWidth: 1))
+            .contentShape(Circle())
+            .scaleEffect(configuration.isPressed ? 0.9 : 1)
+            .opacity(enabled ? 1 : 0.35)
+            .animation(.spring(duration: 0.25), value: configuration.isPressed)
+    }
+}
+
+/// A line of a detail page: what it is on the left, the value on the right.
+struct FactRow: View {
+    var label: String
+    var value: String
+    var icon: String? = nil
+    var color: Color? = nil
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            if let icon { Image(systemName: icon).foregroundStyle(.secondary).frame(width: 22).accessibilityHidden(true) }
+            Text(label).foregroundStyle(Color.soft)
+            Spacer(minLength: 12)
+            Text(value).fontWeight(.semibold).monospacedDigit().multilineTextAlignment(.trailing).foregroundStyle(color ?? .primary)
+        }
+        .font(.subheadline)
+        .padding(.vertical, 7)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A titled glass card on a detail page.
+struct DetailCard<Content: View>: View {
+    @Environment(\.design) private var d
+    var title: String
+    var trailing: String = ""
+    @ViewBuilder var content: Content
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !title.isEmpty {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(title).font(.headline)
+                    Spacer()
+                    if !trailing.isEmpty { Text(trailing).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(.secondary) }
                 }
             }
-            .padding(12)
-            .contentShape(Rectangle())
+            content
         }
-        .buttonStyle(.plain)
-        .disabled(onTap == nil)
-        .siaCard(d, tint: running ? Sia.ok : nil, radius: max(12, d.radius - 6))
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .siaCard(d)
+    }
+}
+
+/// "Your PC runs an older version" – shown instead of numbers that PC cannot deliver.
+struct OldPCNote: View {
+    @Environment(\.design) private var d
+    @Environment(AppModel.self) private var model
+    var body: some View {
+        if let ping = model.ping, !ping.canDetails {
+            Label(t("d_old_pc", ping.version), systemImage: "arrow.down.app")
+                .font(.footnote).padding(14).frame(maxWidth: .infinity, alignment: .leading).siaCard(d, tint: Sia.warn, radius: 16)
+        }
     }
 }
 
@@ -223,10 +356,18 @@ struct Toast: View {
 struct ConnBanner: View {
     @Environment(\.design) private var d
     var conn: Conn
+    /// Why the letter box did not help either (v4.5.9).
+    var road = ""
     var body: some View {
         let key: String? = {
             switch conn {
-            case .offline: return "offline_banner"; case .auth: return "err_auth"; case .locked: return "err_locked"
+            case .offline:
+                switch road {
+                case "offline", "silent": return "road_offline"
+                case "key", "limit", "gone": return "road_\(road)"
+                default: return "offline_banner"
+                }
+            case .auth: return "err_auth"; case .locked: return "err_locked"
             case .tooNew: return "err_api"; case .cert: return "conn_cert"; default: return nil
             }
         }()

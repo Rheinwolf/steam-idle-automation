@@ -1,0 +1,127 @@
+{
+  "library_cache": {
+    "fetched": 100.0,
+    "games": {
+      "440": {
+        "kind": "free",
+        "minutes": 0,
+        "name": "Team Fortress 2",
+        "protected": 0,
+        "recent": 0,
+        "stats": true,
+        "total": null,
+        "unlocked": 0
+      },
+      "620": {
+        "kind": "game",
+        "minutes": 90,
+        "name": "Portal 2",
+        "protected": 0,
+        "recent": 5,
+        "stats": true,
+        "total": 51,
+        "unlocked": 3
+      }
+    },
+    "steam_id": "76561198000000001",
+    "version": 1
+  },
+  "wishlist_cache": {
+    "fetched": 50.0,
+    "items": {
+      "620": {
+        "date_added": 7,
+        "discount_end": 5,
+        "discount_pct": 80,
+        "final_cents": 199,
+        "final_text": "1,99€",
+        "name": "Portal 2",
+        "original_cents": 999,
+        "original_text": "9,99€",
+        "priority": 1
+      }
+    },
+    "steam_id": "76561198000000001",
+    "version": 1
+  },
+  "inventory_cache": {
+    "lists": {
+      "badges": {
+        "fetched": 7.0,
+        "rows": [
+          {
+            "appid": 5,
+            "drops": 4,
+            "foil": true,
+            "have": 2,
+            "level": 1,
+            "name": "G",
+            "ready": true,
+            "total": 3
+          }
+        ]
+      },
+      "boosters": {
+        "fetched": 7.0,
+        "rows": [
+          {
+            "appid": 5,
+            "gems": 750,
+            "name": "G",
+            "ready": false,
+            "series": 2,
+            "when": "tomorrow"
+          }
+        ]
+      },
+      "listings": {
+        "fetched": 7.0,
+        "rows": [
+          {
+            "created": 5.5,
+            "game": "G",
+            "hash_name": "753-A",
+            "listing_id": "9",
+            "name": "A",
+            "net": 100,
+            "price": 115
+          }
+        ]
+      },
+      "steam_items": {
+        "fetched": 7.0,
+        "rows": [
+          {
+            "assets": [
+              "1",
+              "2"
+            ],
+            "count": 2,
+            "game": "Game",
+            "game_appid": 1,
+            "hash_name": "753-A",
+            "kind": "card",
+            "marketable": true,
+            "name": "A",
+            "tradable": true
+          }
+        ]
+      }
+    },
+    "steam_id": "76561198000000001",
+    "version": 1
+  },
+  "mod_releases": {
+    "releases": {
+      "m": {
+        "fetched": 60.0,
+        "name": "mod.zip",
+        "page": "https://github.com/x",
+        "sha256": "abababababababababababababababababababababababababababababababab",
+        "url": "https://github.com/x/mod.zip",
+        "version": "v1.2"
+      }
+    },
+    "version": 1
+  }
+}

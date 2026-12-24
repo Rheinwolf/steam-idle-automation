@@ -14,21 +14,30 @@
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (3.3.8) |
 | `steam_catalog.json` (3.6.2) | 모든 캐시, 전용 폴더에 저장(기본값 `<데이터 폴더>\cache`, 설정에서 변경 가능). 3.6.2 신규: `steam_catalog.json` = Steam의 모든 앱과 도전 과제 수 |
 | `steam_cache.db` (3.7.4) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
-| `cover_cache/` (4.1.1) | 게임 이미지 (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | 게임 이미지 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 게임 목록, Steam 가족, 찜 목록, 보관함, 장터 가격, 교환 봇 재고, 최신 모드 버전 |
 | `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
 | `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
-| `changelog_cache.json` (4.1.4) | 변경 기록, GitHub에서 불러옴 |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |
+| `steam_packages` / `steam_cache.db` (4.6.2) | 패키지 카탈로그: Steam의 모든 패키지: 이름, 가격, 내용, 상점 밖의 것도 포함. 새로 고침은 가격과 변경 사항만 물어보고 아무것도 삭제하지 않습니다. |
 | `own_games.json` (4.1.5) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `own_times.json` (4.0.7) | 직접 입력한 클리어 시간 |
+| `rank_hunter.json` (4.3.8) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답 |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
+| `free_live.json` (4.2.7) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |
+| `phone_push.json` (4.3.1) | 대기 중인 푸시 메시지, 오늘 개수, 오프라인 알람 시각 |
+| `morning_report.json` (4.3.9) | 아침 인사 보고서용 라이브러리 기록과 마지막 보고서 |
+| `rgb_restore.json` (4.5.2) | 되돌리기 위한 이전 PC 조명. 프로그램이 조명을 제어하는 동안에만 있음 |
+| `steam_login_profile/phone_login.json` (4.4.6) | 휴대폰으로 Steam 로그인: 이 로그인을 암호화해 저장하고 자동으로 갱신 |
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |
 | `steam_idle.log` (+ 조각) | 로그 파일 |
 | `accounts/` (4.0.2) | 사용 중이 아닌 계정의 목록과 설정, 계정마다 폴더 하나, 비밀 정보는 암호화됨. `steam_backup/`에는 Steam 설정 백업이 있습니다. 이전 패키지에는 사용 중인 계정의 로그인 데이터만 들어 있습니다 |
+| `version_backups/`, `version_back_*.json` (4.6.3) | 이전 버전으로 되돌리기: 되돌리기 전에 설정과 목록 복사 |
 | `screenshots/` (4.0.6) | 삭제한 스크린샷의 백업(`shots_backup_dir`로 폴더 변경). 창작마당 항목 이름은 내 계정 없이 Steam에 물어보고 캐시에 저장합니다 |
 | `control_….json` (3.9.8) | 명령줄이 실행 중인 프로그램을 찾는 방법(포트와 일회용 키, 본인만 읽을 수 있으며 종료 시 삭제) |
 | `savegames/`, `collections_backup/` | 백업 |
@@ -47,9 +56,11 @@
 
 ## 무엇이 어디로 가나요
 
-- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB, GitHub(업데이트 확인)와만 통신합니다.
+- 프로그램은 **오직** Steam(상점, 커뮤니티, Web API)과 – 사용하는 경우 – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder, GitHub(업데이트 확인)와만 통신합니다.
+- 업데이트에 푸시를 선택하면(4.2.8) ntfy.sh와도 통신합니다. IP 주소와 프로그램 버전을 볼 수 있으며, 그 밖에는 프로그램에서 아무것도 받지 않습니다.
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.
+- 밖에서 쓰는 휴대폰 리모컨(4.5.9, 설정한 경우에만): 봉인된 메시지가 자신의 Cloudflare 계정을 거칩니다. Cloudflare는 인터넷 주소, 시간, 크기를 보지만 내용은 볼 수 없습니다.
 
 ## 비밀 정보
 

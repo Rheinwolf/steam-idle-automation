@@ -10,6 +10,7 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 2. Her zamanki gibi giriş yapın (Steam Guard dahil). Pencere kendiliğinden kapanır.
 3. Çerezler `config.json` içinde, her sistemde AES-256-GCM ile şifrelenmiş olarak saklanır (3.7.9'dan beri; önce Windows bunları Kimlik Bilgileri Yöneticisi'nde tutuyordu), asla düz metin olarak değil. *Beni hatırla* onları arka planda her 24 saatte yeniler.
 4. **3.7.0'dan beri** giriş güncellemelerden ve yeniden başlatmalardan sonra da kalır: program çerezsiz başlarsa onları arka planda mini tarayıcıdan okur (kendi Steam girişini saklar). Pencereyi kapatmak *iptal* sayılır.
+5. **Zamanında yenilenir:** Steam girişinin süresi dolmadan en fazla üç saat önce program, Free Packages'ı kesmeden arka planda yenisini alır. Bunun için giriş yaparken bir kez *Beni hatırla* seçeneğini işaretleyin. Küçük tarayıcı penceresi artık düzgün kapatılıyor, böylece giriş gerçekten korunuyor. **Yalnızca Free Packages bekler:** yine de yeniden giriş yapmanız gerekirse oyun süresi ve başarımlar devam eder. Girişten sonra Free Packages aynı paketten sürer. Artık hiçbir mesaj programın tamamını durdurmuyor. (4.4.3)
 
 ## Arama ve filtreler
 
@@ -25,6 +26,14 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 - **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
 - **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
 - **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
+
+### Yeni ücretsiz paketler Steam'den canlı (4.2.7)
+
+- **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
+- **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.
+- **Ücretsiz ama henüz çıkmamış:** bu tür paketler hatırlanır ve çıkar çıkmaz eklenir. Program kapalıyken olanlar bir sonraki açılışta telafi edilir.
+- **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
+- **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
 
 ## Almadan önce kontroller (3.0.5)
 

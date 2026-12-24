@@ -11,8 +11,8 @@ pair_port	ポート
 pair_code	ペアリングコード
 pair_connect	接続
 pair_checking	確認中…
-pair_tailscale	外出先では? PCとスマホにTailscaleを入れて、PCの100.xアドレスを使ってください。
-err_offline	PCに接続できません。電源が入っていて同じネットワーク(またはTailscale)にありますか?
+pair_tailscale	外出先で使うには、まず家でペアリングし、PC の設定で「外出先でのスマホリモコン（VPN 不要）」をセットアップします。または両方の端末に Tailscale を入れて PC の 100.x アドレスを使います。
+err_offline	PC に接続できません。電源が入っていて同じネットワークにありますか？外出先では郵便受けか Tailscale が必要です。
 err_auth	ペアリングコードが違います。PCをもう一度ペアリングしてください。
 err_locked	間違ったコードが多すぎます。1分待ってからもう一度試してください。
 err_api	このPCは新しいバージョンのリモコンを使っています。アプリを更新してください。
@@ -116,6 +116,12 @@ start_auto	自動 – 表示中のPCが1台だけならそのPCを直接
 start_overview	常にPC一覧
 start_last	最後に使ったPC
 start_pc	%1$s を直接開く
+ov_show	PC の一覧を表示
+ov_hint	オフにすると、アプリは常にメイン PC の画面で開き、左上の矢印は消えます。ほかの PC と PC の追加は設定タブにあります。
+main_pc	メイン PC
+via_home	ホームネットワーク
+via_direct	直接
+via_now	接続経路: %1$s
 shown_title	一覧に表示するPC
 shown_hint	非表示にしたPCもペアリングは保たれ、通知も届きます。
 hidden_show	非表示のPCを表示（%1$d台）
@@ -172,3 +178,223 @@ ios_reset_design	デザインを推奨値に戻す
 ios_notify_kinds	通知する内容
 ios_preview	プレビュー
 ios_done	完了
+push_title	スマホへのプッシュ通知
+push_hint	スマホアプリを閉じていても外出中でも届きます。無料アプリ ntfy がメッセージを表示します。メッセージは ntfy のサーバーを通るため、サーバーは内容を読むことができ、この PC のインターネットアドレスも分かります。
+push_enable	スマホにメッセージを送る
+push_topic	専用チャンネル（パスワードと同じく秘密に）
+push_copy	チャンネルをコピー
+push_test	テストを送る
+push_step1	1. 無料アプリ ntfy を入手します。
+push_step2	2. チャンネルをコピーし、ntfy で + をタップして貼り付けます。
+push_step3	3. テストを送ります。
+push_get	ntfy を入手
+push_open	ntfy でチャンネルを開く
+push_copied	チャンネルをコピーしました
+push_plain	チャンネルは秘密のため、暗号化された接続でのみ表示します。PC で暗号化をオンにするか、PC 上で確認してください。
+push_twice	二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。
+ios_app_name	Idle Remote – Steam用
+ios_not_valve	Valveの公式製品ではありません。SteamはValve Corporationの商標です。
+ios_what_title	このアプリの機能
+ios_what_text	自分のPCで動く無料プログラム「Steam Idle Automation」のリモコンです。このプログラムは、誰も遊んでいなくてもSteamにプレイ時間を記録させ、実績の解除や無料ゲームの受け取りもできます。このアプリは動作状況を表示し、開始や停止を行います。
+ios_terms_text	Steamの規約ではこのような自動化は認められていません。アカウントが制限される場合があります。自己責任でご利用ください。
+ios_demo_start	デモを試す
+ios_demo_hint	架空のPCと架空のゲームですべての画面を表示します。Steamや実際のPCには何も送信されず、1秒が1分として進みます。
+ios_demo_banner	デモ · 架空のデータ
+ios_demo_pc	デモPC
+ios_demo_done	完了（デモ内のみ）
+ios_privacy	プライバシーポリシー
+ios_source	GitHubのソースコード
+login_title	スマホで Steam にサインイン
+login_plain	スマホでのサインインは暗号化された接続でのみ使えます。PC でスマホリモコンの暗号化をオンにしてください。
+login_needed	「%1$s」が Steam からサインアウトされ、Free Packages が待機しています。
+login_none	「%1$s」は Steam にサインインしていません。
+login_open	Steam アプリで承認
+login_again	Steam アプリをもう一度開く
+login_renew	Steam のサインインを更新
+login_starting	PC が Steam に問い合わせています…
+login_wait	Steam アプリでの承認を待っています…
+login_check	Steam には端末「%1$s」と表示されます。今ここをご自身でタップした場合にだけ承認してください。
+login_scanned	Steam アプリで開きました。そこで承認してください。
+login_finishing	承認されました。PC がサインインしています…
+login_done	完了しました。「%1$s」は再び Steam にサインインしています。
+login_offline	PC は現在 Steam に接続できず、再試行を続けています。
+login_noapp	Steam アプリが開きませんでした。インストールしてサインインし、もう一度タップしてください。
+d_store	ストアページ
+d_old_pc	PCはまだバージョン %1$s です。更新すると、ここにすべての詳細が表示されます。
+d_done_of	%2$d 本中 %1$d 本完了
+d_of_n	/ %1$s
+d_games	ゲーム
+d_games_n	ゲーム %1$d 本
+d_hours	合計時間
+d_tripwire	見張り番
+d_events	Steamイベント
+d_wait_own	待機中：自分でプレイしています
+d_wait_device	待機中：アカウントが別の端末でプレイ中です
+d_wait_schedule	スケジュールを待っています
+d_wait_steam	Steamを待っています
+d_tw_ok	Steamは正しく記録しています（%1$d 本を確認）
+d_tw_bad	Steamの記録が予想より少なくなっています
+d_tw_no_key	PCにSteam Web APIキーが必要です
+d_tw_error	前回の確認でSteamから応答がありませんでした
+d_tw_wait	最初の確認を実行中です
+d_tw_off	オフ
+d_tw_idle	ゲームが動くと確認を始めます
+d_tw_hint	PCは自分の時計とSteamが報告するプレイ時間を比べます。ずれが出ると、ここに表示されます。
+d_ev_items	アイテム %2$d 個中 %1$d 個を獲得
+d_ev_none	現在イベントはありません
+d_ev_dates	日程
+d_rate	1時間あたり %1$d 時間のプレイ時間
+d_schedule	スケジュール
+d_sched_on	許可（終了時刻）
+d_sched_off	休止（終了時刻）
+d_stats	統計
+d_perfect	完全クリア
+d_started	開始済み
+d_ach_avg	平均
+d_played_sub	プレイ済み %1$s、未起動 %2$s
+d_buckets	プレイ時間別のゲーム
+d_buckets_unit	プレイ時間
+d_nonstop	休まず続けた場合
+d_days_n	%1$s 日
+d_two_weeks	この2週間
+d_avg	1本あたりの平均
+d_value	ライブラリの価値
+d_regular	通常価格
+d_now	今日の価格
+d_lowest	過去最安値
+d_shame	未プレイ
+d_per_hour	1時間あたりの価格
+d_at_goal	価格目標に達したゲーム
+d_top	最もプレイしたゲーム
+d_closest	価格目標まであと少し
+d_worst	1時間が最も高いゲーム
+d_more	もっと見る
+d_less	閉じる
+d_per_day	1日およそ %1$s 時間
+d_goals	次の目標
+d_checked	前回の確認
+d_goal	目標
+d_left	残り
+d_price	価格
+d_paid	支払った金額
+d_zero_at	価格目標に達する時間
+d_length	クリア時間
+d_beat_main	メインストーリー
+d_beat_extra	ストーリーと寄り道
+d_beat_full	すべて
+d_own	自分で設定した値
+d_proton_native	ネイティブで動作
+d_proton_platinum	プラチナ
+d_proton_gold	ゴールド
+d_proton_silver	シルバー
+d_proton_bronze	ブロンズ
+d_proton_borked	動作しない
+d_reports	プレイヤーの報告 %1$d 件
+d_kind_free	無料ゲーム
+d_kind_app	プログラム
+d_kind_family	ファミリーから
+d_protected	%1$d 個はSteamに保護されていて解除できません
+d_ach_all	すべて
+d_ach_got	獲得済み
+d_ach_open	未獲得
+d_ach_hidden	隠し実績
+d_ach_none	ここには実績がありません
+d_tap_reveal	タップして表示
+lv_title	ロック画面とDynamic Island
+lv_on	PCの動作中にライブアクティビティを表示
+lv_button	停止ボタン
+lv_clock	次のゲームの時計を動かす
+lv_hint	アプリを開くと始まり、最長8時間表示されます。時計は自動で進みます。ほかの数字は、iOSがアプリに確認を許可したとき（通常は1時間に数回）に更新されます。
+lv_sentence	%1$sは%2$dパーセントです。%4$d本中%3$d本が完了しました。
+lv_left	残り約%1$sです。
+lv_nothing	今は何も動いていません。
+lv_old	%1$s 時点
+ios_haptic_strength	振動の強さ
+w_title	進み具合
+w_text	PCの進み具合と動作中のゲーム。
+w_choice	表示する内容
+w_covers	カバーを表示
+w_open_once	一度アプリを開くとウィジェットに表示されます。
+w_no_group	このiPhoneではホーム画面のウィジェットは空のままです。このアプリは共有フォルダなしで署名されています。ライブアクティビティ、Siri、コントロールセンターは使えます。
+w_group_ok	ウィジェットの準備ができました。ホーム画面の空いている場所を長押しして、このアプリを探してください。
+in_part	項目
+in_on	オン
+in_no_pc	まだPCがペアリングされていません。先にアプリを開いてペアリングしてください。
+in_stop_all	すべて停止
+in_stop_all_text	PCのプレイ時間、実績、無料パッケージを停止します。
+in_switch_playtime	プレイ時間のオン・オフ
+in_switch_free	無料パッケージのオン・オフ
+in_start_text	PCのプレイ時間、実績、無料パッケージのいずれかを開始します。
+in_start_sum	%1$sを開始
+in_stop_text	PCのプレイ時間、実績、無料パッケージのいずれかを停止します。
+in_stop_sum	%1$sを停止
+in_status	PCの進み具合は？
+in_status_text	どこまで終わったか、何が動いているか、あとどれくらいかを伝えます。
+in_slots	同時に動かすゲームの数を設定
+in_slots_text	同時にプレイ時間をためるゲームの数を変えます。
+in_number	数
+in_game	ゲーム
+in_open_game	ゲームを開く
+in_open_game_text	アプリでゲームのページを開きます。
+in_start_playtime	プレイ時間を開始
+in_stop_playtime	プレイ時間を停止
+say_status	%1$sの進み具合は
+say_status2	%1$sの状態
+say_start	%1$sでプレイ時間を開始
+say_start2	%1$sを開始
+say_stop	%1$sでプレイ時間を停止
+say_stop_all	%1$sですべて停止
+say_stop_all2	%1$sを停止
+say_game	%1$sでゲームを開く
+lv_stop	すべて停止
+in_start	開始
+in_stop	停止
+# v4.6.8
+ping_title	PCへのPing
+ping_go	Ping!
+ping_hint	押して待つだけ。PCの返事に何ミリ秒かかるかが分かります。
+ping_wait	移動中…
+ping_none	返事がありません。PCは電源が切れているか、眠っているか、死んだふりをしています。
+ping_avg	%1$s回の平均
+ping_history	最近の測定
+ping_best	最速
+ping_mean	平均
+ping_slowest	最遅
+ping_what	何を測っているの？
+ping_what_text	往復のすべてです。スマホがPCを呼び出し、暗号化を取り決め、PCのプログラムが返事をし、それが戻ってきます。このアプリのタップはどれも同じ道を通ります。ゲームのPingが小さいのは、回線がすでにつながっているからです。
+ping_far_text	今はCloudflareの郵便受けを経由しています。PCはそこへの回線を開いたままにしているので、手紙はすぐに渡され、置きっぱなしにはなりません。時間がかかるのは遠回りのためで、スマホやPCのVPNがあるとさらに遠回りになります。
+ping_options	オプション
+ping_count	1回の押下での測定数
+ping_jokes	おもしろコメント
+ping_j1	まばたきより速い。PCの上に座っていますか？
+ping_j2	とても速い。PCはどうやら暇だったようです。
+ping_j3	良好。人がびっくりするのにかかる時間とほぼ同じです。
+ping_j4	まあまあ。信号は景色のいい道を選んだようです。
+ping_j5	遅め。どこかで伝書鳩がひと休みしています。
+ping_j6	うわっ。鳩は亡くなりました。相続人を送ります。
+cl_title	更新情報
+cl_installed	このスマホ
+cl_on_pc	PC
+cl_offline	今はGitHubに接続できません。このスマホに保存済みの内容を表示しています。
+cl_nothing	このバージョンではPC用プログラムだけが変わりました。
+cl_others	PC用プログラムも表示
+cl_tests	テストの行も表示
+cl_search	変更履歴を検索
+cl_new	新着
+cl_preview	プレビュー
+cl_loading	変更履歴を読み込み中…
+cl_english	一部は現在お使いの言語では利用できないため、英語で表示しています。
+cl_empty	見つかりませんでした。
+road_title	外出先でのスマホリモコン（VPN 不要）
+road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
+road_auto	自動で選ぶ（推奨）
+road_home	直接のみ（自宅ネットワークまたは VPN）
+road_only	郵便受け経由のみ
+road_none	PC でまだ設定されていません：設定 →「外出先でのスマホリモコン」。
+road_ready	このスマホは行き方を知っています。外出しても大丈夫です。
+road_direct	直接接続しています。
+road_relay	郵便受け経由で接続しています。
+road_offline	郵便受けは応答しますが、PC が応答しません。電源が切れているか、インターネットにつながっていません。
+road_key	PC のペアリングコードが新しくなりました。自宅でアプリを一度開くか、もう一度ペアリングしてください。
+road_limit	郵便受けの無料の 1 日の上限に達しました。UTC の午前 0 時に再開します。
+road_gone	郵便受けがなくなったか、設定し直されました。自宅でアプリを一度開くと、新しいものを覚えます。

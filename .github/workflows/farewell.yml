@@ -1,0 +1,39 @@
+name: Farewell release
+
+# v4.7.0: the classic window and later the Flutter program for the PC are put on a release of their own once more,
+# marked as the last version (packaging/farewell.py). Started by hand, after the version it is taken from is finished.
+
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: Which program ends
+        type: choice
+        options: [classic, flutter]
+        required: true
+      version:
+        description: Its last version, e.g. 4.6.9
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  farewell:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Pack and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROGRAM: ${{ inputs.program }}
+          VERSION: ${{ inputs.version }}
+        run: python3 packaging/farewell.py "$PROGRAM" "$VERSION"

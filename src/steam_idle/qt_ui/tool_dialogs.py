@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import threading
 import time
 import webbrowser
 from typing import Any, Callable, Iterable, Optional
@@ -15,6 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PrimaryPushButton, PushButton, SearchLineEdit, SubtitleLabel)
 
 from .. import card_farming as cf, config as cfg, key_redeem, license_cleanup as lc, wishlist
+from ..cache_manager import age_text
 from ..freepackages import SteamWebSession, parse_subid_import
 from ..i18n import TEXTS
 from ..library import find_steam_folder, read_owned_package_ids
@@ -55,6 +57,10 @@ class ToolDialog(MessageBoxBase):
         self.cancelButton.setText(plain(self.t("free_skipped_close")))
         self.status = CaptionLabel("", self)
         self.status.setWordWrap(True)
+
+    def stoppable(self, name: str, stop: Callable[[], Any], busy: Callable[[], bool]) -> None:
+        """"Stop everything" reaches the work of this page as well, also after it was closed."""
+        self.win.live.engine.stop_tools[name] = (stop, busy)
 
     @property
     def s(self) -> cfg.Settings:
@@ -127,6 +133,7 @@ class KeysDialog(ToolDialog):
         self.stop_btn.setText(mnemonic_safe(plain(t("free_stop"))))
         self.stop_btn.setEnabled(False)
         self.answered.connect(self._show)
+        self.stoppable("keys", lambda: setattr(self, "stopped", True), lambda: self.busy)
         self.text.setFocus()
 
     def keys(self) -> list[str]:
@@ -293,10 +300,14 @@ class LicensesDialog(ToolDialog):
         if left_out:
             log(left_out)
         self._busy(True)
+        stop, running = threading.Event(), [True]
+        self.stoppable("licences", stop.set, lambda: running[0])
 
         def work() -> set[int]:
             removed: set[int] = set()
             for i, lic in enumerate(picked, 1):
+                if stop.is_set():
+                    break
                 self._say(t("lic_removing", i=i, n=len(picked), name=lic.name))
                 result, detail = lc.remove_free_license(lic.packageid, session)
                 if result == lc.REMOVE_OK:
@@ -307,12 +318,13 @@ class LicensesDialog(ToolDialog):
                     if result == lc.REMOVE_AUTH:
                         break
                 if i < len(picked):
-                    time.sleep(lc.REMOVE_DELAY_SECONDS)
+                    stop.wait(lc.REMOVE_DELAY_SECONDS)
             log(t("lic_done", removed=len(removed), n=len(picked)))
             free.forget_owned()
             return removed
 
         def done(removed: Any) -> None:
+            running[0] = False
             if self.closed:
                 return
             self._busy(False)
@@ -362,6 +374,15 @@ class WishlistDialog(ToolDialog):
         last = win.last_wishlist
         if last is not None:
             self.show_result(last)
+        else:       # v4.5.7: the list of the last time, until "Check now" is pressed
+            in_background(self, win.live.engine.kept_wishlist, self._show_kept)
+
+    def _show_kept(self, res) -> None:
+        if res is None or isinstance(res, Exception) or self.closed or self.win.last_wishlist is not None \
+                or not self.check_btn.isEnabled():
+            return
+        self.show_result(res)
+        self.status.setText(self.t("kept_from", age=age_text(res.fetched)))
 
     def _color(self, item: wishlist.WishItem) -> str:
         return GREEN if wishlist.is_deal(item, self.s.wishlist_min_discount, self.s.wishlist_max_price) else ""
@@ -444,7 +465,7 @@ class CardsDialog(ToolDialog):
 
     def start(self) -> None:
         self.win.flush()
-        self.win.live.call(self.win.live.engine.start_cards, self,
+        self.win.live.call(self.win.live.engine.start_cards_by_hand, self,
                            lambda missing: self.status.setText(missing) if isinstance(missing, str) and missing else None)
 
     def show_status(self, st) -> None:

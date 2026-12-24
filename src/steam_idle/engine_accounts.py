@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Optional
 
-from . import account_switch as acc, config as cfg, family, price_target, safe_store, steam_state
+from . import account_switch as acc, config as cfg, family, kept, price_target, safe_store, steam_state
 from .debug_log import LVL_WARN, dlog_warn
 from .engine_extras import CARDS, FREE
 from .library import find_steam_folder
@@ -159,7 +159,8 @@ class AccountsMixin:
             modes = acc.ProfileStore(cfg.DATA_DIR).last_modes(a.steam_id)
         if after == acc.AFTER_NONE or out.code not in ("lists", acc.OK):
             modes = []                  # never start anything on an account nobody confirmed
-        self._load_library(lambda _games: self._account_resume(modes))
+        stops = self.stops              # v4.4.0: "Stop everything" while the library loads calls it off
+        self._load_library(lambda _games: self._account_resume(modes) if stops == self.stops else None)
 
     def _account_resume(self, modes: list[str]) -> None:
         self.resume(m for m in modes if m in GAMES)
@@ -195,7 +196,7 @@ class AccountsMixin:
             done.update(now)
         price_target.clear()
         family.set_current(family.UNKNOWN, None)
-        self.games = None
+        self.games, self.kept = None, kept.Library()
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
         self._new_games = {}
         self._feed_at = self._reload_at = 0.0

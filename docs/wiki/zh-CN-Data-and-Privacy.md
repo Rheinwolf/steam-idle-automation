@@ -14,21 +14,30 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店数据缓存;`free_cache.json` 和 `appdetails_cache.json` 以易读格式保存,每行一条(3.3.8) |
 | `steam_catalog.json` (3.6.2) | 所有缓存，放在独立文件夹（默认 `<数据文件夹>\cache`，可在设置中更改）；3.6.2 新增：`steam_catalog.json` = Steam 上每个应用及其成就数量 |
 | `steam_cache.db` (3.7.4) | 缓存文件夹中的一个 SQLite 文件包含所有缓存（目录、个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）；上面的 JSON 缓存会被接管一次，然后删除。*设置 → 缓存管理*：刷新、删除、导出为 JSON、仅内存 |
-| `cover_cache/` (4.1.1) | 游戏图片 (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | 游戏图片 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 游戏列表, Steam 家庭, 愿望单, 库存, 市场价格, 交换机器人的库存, 模组最新版本 |
 | `store_pictures.db` (4.1.7) | 整个 Steam 商店的图片，仅在你开启后 |
 | `family.json` (4.1.2) | Steam 家庭：成员、共享游戏、最近游玩时间 |
-| `changelog_cache.json` (4.1.4) | 更新日志, 从 GitHub 加载 |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |
+| `steam_packages` / `steam_cache.db` (4.6.2) | 礼包目录: Steam 的每一个礼包：名称、价格、内容，也包括商店之外的。刷新只询问价格和变更，不删除任何内容。 |
 | `own_games.json` (4.1.5) | 最近几分钟你自己的游戏，避免下一个程序误认为是其他设备 |
 | `eta_stats.json` | 时间估算学到的内容 |
 | `window_python.json`、`window_flutter.json` | 窗口上次的位置（显示器、位置、大小、最大化/全屏） |
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |
 | `own_prices.json` | 你自己的价格（每小时价格目标） |
 | `own_times.json` (4.0.7) | 你自己填写的通关时间 |
+| `rank_hunter.json` (4.3.8) | 测得的总游戏时间和 Steam Ladder 的最后一次回复 |
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |
+| `free_live.json` (4.2.7) | 实时发现和尚未发行的免费包（Steam 的变更列表） |
+| `phone_push.json` (4.3.1) | 待发送的推送消息、今日计数和离线警报的时间 |
+| `morning_report.json` (4.3.9) | 用于早安报告的游戏库快照，以及上一份报告 |
+| `rgb_restore.json` (4.5.2) | 原来的电脑灯光，以便恢复；仅在程序控制灯光期间存在 |
+| `steam_login_profile/phone_login.json` (4.4.6) | 用手机登录 Steam： 加密保存此登录并自动续期 |
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
 | `steam_idle.log`（+ 分段） | 日志文件 |
 | `accounts/` (4.0.2) | 当前未使用的账户的列表和设置，每个账户一个文件夹，机密信息已加密；`steam_backup/` 中是 Steam 设置的备份。迁移包只包含当前使用账户的登录数据 |
+| `version_backups/`, `version_back_*.json` (4.6.3) | 降级: 降级前复制设置和列表 |
 | `screenshots/` (4.0.6) | 已删除截图的备份（`shots_backup_dir` 可更改文件夹）。创意工坊物品的名称在不使用你账户的情况下向 Steam 查询并缓存 |
 | `control_….json` (3.9.8) | 命令行如何找到正在运行的程序（端口和一次性密钥，只有你能读取，程序结束时删除） |
 | `savegames/`、`collections_backup/` | 备份 |
@@ -47,9 +56,11 @@
 
 ## 数据流向
 
-- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB 和 GitHub（检查更新）。
+- 程序**只**与 Steam（商店、社区、Web API）通信，以及——如果你使用的话——IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder 和 GitHub（检查更新）。
+- 如果你为更新选择推送（4.2.8），还会与 ntfy.sh 通信：它会看到你的 IP 地址和程序版本。程序不会向它发送其他任何内容。
 - 没有遥测，没有我们这边的账户，没有云端。
 - 手机遥控：手机 ↔ 电脑直连，加密。
+- 外出时的手机遥控（4.5.9，仅在你设置后）：封好的消息经过你自己的 Cloudflare 账户。Cloudflare 能看到互联网地址、时间和大小，但看不到内容。
 
 ## 机密信息
 

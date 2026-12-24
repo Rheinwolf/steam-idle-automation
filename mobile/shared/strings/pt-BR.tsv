@@ -11,8 +11,8 @@ pair_port	Porta
 pair_code	Código de pareamento
 pair_connect	Conectar
 pair_checking	Verificando…
-pair_tailscale	Fora de casa? Instale o Tailscale no PC e no celular e use o endereço 100.x do PC.
-err_offline	PC inacessível. Ele está ligado e na mesma rede (ou no Tailscale)?
+pair_tailscale	Fora de casa? Pareie primeiro em casa e depois configure "Controle remoto fora de casa (sem VPN)" nas configurações do PC. Ou instale o Tailscale nos dois aparelhos e use o endereço 100.x do PC.
+err_offline	PC inacessível. Está ligado e na mesma rede? Fora de casa é preciso a caixa postal ou o Tailscale.
 err_auth	Código de pareamento errado. Pareie o PC de novo.
 err_locked	Códigos errados demais. Espere um minuto e tente de novo.
 err_api	Este PC usa uma versão mais nova do controle remoto. Atualize este app.
@@ -116,6 +116,12 @@ start_auto	Automático – direto o PC quando só um é mostrado
 start_overview	Sempre a lista de PCs
 start_last	O último PC usado
 start_pc	Abrir %1$s direto
+ov_show	Mostrar a lista de PCs
+ov_hint	Desativada, o app sempre abre no seu PC principal e a seta no canto superior esquerdo some. Seus outros PCs e a opção de adicionar um PC ficam então na aba de configurações.
+main_pc	PC principal
+via_home	Rede doméstica
+via_direct	Direto
+via_now	Conectado por: %1$s
 shown_title	PCs na lista
 shown_hint	PCs ocultos continuam pareados e enviando notificações.
 hidden_show	Mostrar %1$d PCs ocultos
@@ -172,3 +178,223 @@ ios_reset_design	Restaurar o visual recomendado
 ios_notify_kinds	Sobre o que avisar
 ios_preview	Pré-visualização
 ios_done	OK
+push_title	Push no celular
+push_hint	Chega mesmo com o app do celular fechado ou quando você está fora de casa. O app gratuito ntfy mostra as mensagens. Elas passam pelo servidor dele, que pode lê-las e vê o endereço de internet deste PC.
+push_enable	Enviar mensagens para o celular
+push_topic	Canal privado (mantenha em segredo como uma senha)
+push_copy	Copiar canal
+push_test	Enviar teste
+push_step1	1. Baixe o app gratuito ntfy.
+push_step2	2. Copie o canal, toque em + no ntfy e cole.
+push_step3	3. Envie um teste.
+push_get	Baixar o ntfy
+push_open	Abrir o canal no ntfy
+push_copied	Canal copiado
+push_plain	O canal é secreto e só aparece pela conexão criptografada. Ative a criptografia no PC ou leia-o lá.
+push_twice	As notificações próprias deste app para este PC foram desativadas para nada chegar em dobro.
+ios_app_name	Idle Remote – para Steam
+ios_not_valve	Não é um produto oficial da Valve. Steam é uma marca da Valve Corporation.
+ios_what_title	O que este app faz
+ios_what_text	É o controle remoto do programa gratuito Steam Idle Automation no seu próprio PC. O programa faz a Steam contar tempo de jogo sem ninguém jogar, pode desbloquear conquistas e resgatar jogos grátis. Este app mostra o que ele está fazendo e o inicia ou para.
+ios_terms_text	As regras da Steam não permitem esse tipo de automação. A Steam pode restringir sua conta. O uso é por sua conta e risco.
+ios_demo_start	Experimentar a demonstração
+ios_demo_hint	Mostra todas as páginas com um PC fictício e jogos inventados. Nada é enviado à Steam nem a um PC real, e um segundo conta como um minuto.
+ios_demo_banner	Demonstração · dados fictícios
+ios_demo_pc	PC de demonstração
+ios_demo_done	Feito (só na demonstração)
+ios_privacy	Política de privacidade
+ios_source	Código-fonte no GitHub
+login_title	Login na Steam pelo celular
+login_plain	O login pelo celular só funciona pela conexão criptografada. Ative a criptografia do controle remoto no PC.
+login_needed	“%1$s” está desconectado da Steam e o Free Packages está esperando.
+login_none	“%1$s” não está conectado à Steam.
+login_open	Confirmar no app da Steam
+login_again	Abrir o app da Steam de novo
+login_renew	Renovar o login na Steam
+login_starting	O PC está consultando a Steam…
+login_wait	Esperando sua confirmação no app da Steam…
+login_check	A Steam mostra o dispositivo “%1$s”. Só confirme se foi você quem acabou de tocar aqui.
+login_scanned	Aberto no app da Steam. Agora confirme por lá.
+login_finishing	Confirmado. O PC está entrando…
+login_done	Pronto, “%1$s” está conectado à Steam de novo.
+login_offline	O PC não consegue acessar a Steam agora e continua tentando.
+login_noapp	O app da Steam não abriu. Instale-o, entre nele e toque de novo.
+d_store	Página da loja
+d_old_pc	Seu PC ainda usa a versão %1$s. Atualize para ver todos os detalhes aqui.
+d_done_of	%1$d de %2$d concluídos
+d_of_n	de %1$s
+d_games	jogos
+d_games_n	%1$d jogos
+d_hours	Horas no total
+d_tripwire	Alarme
+d_events	Eventos da Steam
+d_wait_own	Aguardando: você está jogando
+d_wait_device	Aguardando: sua conta joga em outro dispositivo
+d_wait_schedule	Aguardando o horário
+d_wait_steam	Aguardando a Steam
+d_tw_ok	A Steam conta certo (%1$d jogos verificados)
+d_tw_bad	A Steam conta menos do que o esperado
+d_tw_no_key	Precisa de uma chave da Steam Web API no PC
+d_tw_error	A Steam não respondeu à última verificação
+d_tw_wait	A primeira verificação ainda está em andamento
+d_tw_off	Desligado
+d_tw_idle	Verifica assim que houver jogos rodando
+d_tw_hint	O PC compara o próprio relógio com o tempo de jogo informado pela Steam. Se os dois se afastarem, você vê aqui.
+d_ev_items	%1$d de %2$d itens coletados
+d_ev_none	Nenhum evento agora
+d_ev_dates	Datas
+d_rate	%1$d horas de jogo por hora
+d_schedule	Horário
+d_sched_on	Permitido até
+d_sched_off	Em pausa até
+d_stats	Estatísticas
+d_perfect	Jogos completos
+d_started	Iniciados
+d_ach_avg	Média
+d_played_sub	%1$s jogados, %2$s nunca abertos
+d_buckets	Jogos por tempo de jogo
+d_buckets_unit	Horas jogadas
+d_nonstop	Jogado sem parar
+d_days_n	%1$s dias
+d_two_weeks	Últimas duas semanas
+d_avg	Média por jogo
+d_value	Valor da biblioteca
+d_regular	Preço normal
+d_now	Preço de hoje
+d_lowest	Menor preço
+d_shame	Nunca jogados
+d_per_hour	Preço por hora
+d_at_goal	Jogos na sua meta de preço
+d_top	Mais jogados
+d_closest	Perto da meta de preço
+d_worst	Horas mais caras
+d_more	Mostrar mais
+d_less	Mostrar menos
+d_per_day	cerca de %1$s horas por dia
+d_goals	Próximas metas
+d_checked	Última verificação
+d_goal	Meta
+d_left	Falta
+d_price	Preço
+d_paid	Você pagou
+d_zero_at	Meta de preço atingida em
+d_length	Duração
+d_beat_main	História principal
+d_beat_extra	História e extras
+d_beat_full	Tudo
+d_own	Seu próprio valor
+d_proton_native	Roda nativamente
+d_proton_platinum	Platina
+d_proton_gold	Ouro
+d_proton_silver	Prata
+d_proton_bronze	Bronze
+d_proton_borked	Não funciona
+d_reports	%1$d relatos de jogadores
+d_kind_free	Jogo grátis
+d_kind_app	Programa
+d_kind_family	Da sua família
+d_protected	%1$d são protegidas pela Steam e não podem ser desbloqueadas
+d_ach_all	Todas
+d_ach_got	Obtidas
+d_ach_open	Pendentes
+d_ach_hidden	Conquista oculta
+d_ach_none	Não há conquistas aqui
+d_tap_reveal	Toque para revelar
+lv_title	Tela bloqueada e Dynamic Island
+lv_on	Mostrar uma Atividade ao Vivo enquanto o PC trabalha
+lv_button	Botão de parar
+lv_clock	Relógio do próximo jogo
+lv_hint	Ela começa quando você abre o app e fica por até oito horas. O relógio anda sozinho; os outros números acompanham quando o iOS deixa o app verificar, em geral algumas vezes por hora.
+lv_sentence	%1$s está em %2$d por cento, %3$d de %4$d jogos estão concluídos.
+lv_left	Faltam cerca de %1$s.
+lv_nothing	Nada está rodando agora.
+lv_old	Às %1$s
+ios_haptic_strength	Força da vibração
+w_title	Progresso
+w_text	Como está seu PC e quais jogos estão rodando.
+w_choice	O que mostrar
+w_covers	Mostrar capas
+w_open_once	Abra o app uma vez para preencher o widget.
+w_no_group	Os widgets da tela de início ficam vazios neste iPhone: esta cópia do app foi assinada sem pasta compartilhada. A Atividade ao Vivo, a Siri e a Central de Controle funcionam mesmo assim.
+w_group_ok	Os widgets estão prontos: segure um espaço livre da tela de início e procure este app.
+in_part	Área
+in_on	Ligado
+in_no_pc	Nenhum PC foi pareado ainda. Abra o app e pareie um.
+in_stop_all	Parar tudo
+in_stop_all_text	Para o tempo de jogo, as conquistas e os pacotes grátis no PC.
+in_switch_playtime	Ligar ou desligar o tempo de jogo
+in_switch_free	Ligar ou desligar os pacotes grátis
+in_start_text	Inicia o tempo de jogo, as conquistas ou os pacotes grátis no PC.
+in_start_sum	Iniciar %1$s
+in_stop_text	Para o tempo de jogo, as conquistas ou os pacotes grátis no PC.
+in_stop_sum	Parar %1$s
+in_status	Como está meu PC?
+in_status_text	Diz quanto está pronto, o que está rodando e quanto falta.
+in_slots	Definir o número de jogos ao mesmo tempo
+in_slots_text	Muda quantos jogos somam tempo ao mesmo tempo.
+in_number	Número
+in_game	Jogo
+in_open_game	Abrir jogo
+in_open_game_text	Abre a página de um jogo no app.
+in_start_playtime	Iniciar tempo de jogo
+in_stop_playtime	Parar tempo de jogo
+say_status	Como está %1$s
+say_status2	Status de %1$s
+say_start	Inicie o tempo de jogo com %1$s
+say_start2	Inicie %1$s
+say_stop	Pare o tempo de jogo com %1$s
+say_stop_all	Pare tudo com %1$s
+say_stop_all2	Pare %1$s
+say_game	Abra um jogo em %1$s
+lv_stop	Parar tudo
+in_start	Iniciar
+in_stop	Parar
+# v4.6.8
+ping_title	Ping para o PC
+ping_go	Ping!
+ping_hint	Toque, espere e veja quantos milissegundos o seu PC leva para responder.
+ping_wait	A caminho…
+ping_none	Sem resposta. O PC está desligado, dormindo ou se fingindo de morto.
+ping_avg	Média de %1$s
+ping_history	Últimas medições
+ping_best	A mais rápida
+ping_mean	Média
+ping_slowest	A mais lenta
+ping_what	O que é medido?
+ping_what_text	A viagem inteira: o celular liga para o PC, os dois combinam a criptografia, o programa do PC responde e a resposta volta. Cada toque neste app faz essa mesma viagem. O ping de um jogo é menor porque a linha dele já está aberta.
+ping_far_text	Agora está passando pela sua caixa de correio na Cloudflare. O PC mantém uma linha aberta com ela, então a carta é entregue na hora e não fica parada. O tempo vai no desvio, e uma VPN no celular ou no PC acrescenta outro.
+ping_options	Opções
+ping_count	Medições por toque
+ping_jokes	Comentários engraçados
+ping_j1	Mais rápido que um piscar de olhos. Você está sentado no PC?
+ping_j2	Bem rápido. O PC estava claramente entediado.
+ping_j3	Bom. Mais ou menos o tempo que uma pessoa leva para se assustar.
+ping_j4	Tudo bem. O sinal pegou a rota turística.
+ping_j5	Lento. Em algum lugar um pombo-correio está recuperando o fôlego.
+ping_j6	Ai. O pombo faleceu, estamos enviando os herdeiros.
+cl_title	Novidades
+cl_installed	neste celular
+cl_on_pc	no PC
+cl_offline	O GitHub está inacessível no momento. Você vê o que este celular já tem.
+cl_nothing	Nesta versão só os programas do PC mudaram.
+cl_others	Mostrar também os programas do PC
+cl_tests	Mostrar também as linhas de testes
+cl_search	Pesquisar nas alterações
+cl_new	nova
+cl_preview	prévia
+cl_loading	Carregando as alterações…
+cl_english	Uma parte não está disponível no seu idioma no momento e aparece em inglês.
+cl_empty	Nada encontrado.
+road_title	Controle remoto fora de casa (sem VPN)
+road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
+road_auto	Escolher sozinho (recomendado)
+road_home	Só diretamente (rede de casa ou VPN)
+road_only	Só pela caixa postal
+road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
+road_ready	Este celular conhece o caminho e pode sair de casa.
+road_direct	Conectado diretamente.
+road_relay	Conectado pela sua caixa postal.
+road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
+road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
+road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
+road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.

@@ -9,8 +9,23 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 
 ## 🛒 Envanter ve pazar (4.0.4)
 - **Envanter ve pazar** (koleksiyon kartlarının yanında): tüm Steam eşyaların; en ucuz teklif, Steam kesintilerinden sonra eline geçen tutar, mücevher değeri ve satmanın mı yoksa mücevhere çevirmenin mi daha çok getirdiği. Rozetlerde hangi kartların eksik olduğu ve fiyatları görünür. Kendi ilanların en ucuz teklifle karşılaştırılır.
+- **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez. tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`). (4.3.4)
 - **Yalnızca sen evet dersen satar:** sen izin verene kadar kapalıdır. Sonra fiyatlarıyla birlikte tam listeyi görüp onaylarsın, Steam de kendi telefon uygulamasında bir kez daha sorar. Her eşyadan bir tane ve tüm parlak kartlar kalır, pahalı eşyalar yalnızca tek tek sunulur, günlük sınır vardır ve yanıtı kaybolan bir satış asla tekrarlanmaz.
 - **Ayarlanabilir:** fiyat kuralı, en düşük fiyat, molalar, sınırlar ve daha fazlası (`config.json` içinde `market_*`, `cards_order`, `cards_warmup_*`). Örnek verilerle denendi, Steam'de gerçek bir satışla henüz denenmedi.
+
+### Kartlar ve pazar için daha fazlası (4.3.2)
+- **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
+- **Kendi ilanların için yeni fiyatlar:** program yeni fiyatları senin kuralına göre hesaplar, eskiyi ve yeniyi yan yana gösterir. Yalnızca onayladıkların değişir. Bir fiyatın ne kadar düşebileceğini, hangi yaştan ve hangi farktan itibaren değişeceğini sen belirlersin.
+- **Deste paketleri:** yeni bir sekme hangi oyunlar için paket yapabileceğini, kaç mücevhere mal olduklarını ve buna değip değmediğini gösterir. Önizleme ve onayından sonra paketleri orada yapıp açabilirsin. İkisi de geri alınamadığı için sen izin verene kadar kapalıdır.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+- **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
+### Envanterin artık kendi sayfası var (4.3.6)
+- **Hepsi tek listede:** ana penceredeki yeni *Envanter* sayfası bütün Steam envanterlerini bir arada gösterir: kartlar, arka planlar, ifadeler, kart paketleri ve oyunlarının eşyaları. Steam kesintilerinden sonraki değeriyle, liste olarak ya da oyuna göre toplanmış; oyun, tür, durum ve fiyat filtreleriyle.
+- **Hepsini elden çıkar:** *Gösterilen her şeyi sat* filtrenden geriye kalanları satışa koyar. Önce her eşyayı, adedi ve kesintilerden sonra eline geçeni görürsün; sen evet demeden hiçbir şey satılmaz. Hesaba göre Steam sonra her ilanın telefon uygulamasında onaylanmasını ister. Program bunu söyler ama senin yerine yapamaz.
+- **Sevdiklerin kalır:** *Koru / korumayı kaldır* bir eşyanın satılmasını, mücevhere çevrilmesini ya da açılmasını önler. *Bu oyunun eşyalarını asla satma* bir oyunu tümüyle dışarıda bırakır. Belirlediğin fiyatın (varsayılan 2) üstündekiler yalnızca tek tek satışa konur.
+- **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
 
 ## 💖 İstek listesi ve indirim alarmı (3.1.9)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
@@ -41,8 +56,9 @@ Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre he
 
 ### Kurallara göre kendiliğinden dolan koleksiyonlar (3.9.6)
 - **“Tüm demolar”, “başarımları %100 olan tüm oyunlar”, “%90 ve üzeri puanlı her şey”:** *🏷 Koleksiyonları düzenle* bölümünde her kural bir Steam koleksiyonunu dolu tutar – ya da tür, ana etiket, değerlendirme, içerik türü, çıkış yılı veya geliştirici başına bir tane.
-- **Şablonlar ve kural düzenleyici:** *Şablondan* altında 11 hazır kural ya da 23 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
+- **Şablonlar ve kural düzenleyici:** *Şablondan* altında 16 hazır kural ya da 28 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
 - **Önizleme ve yedek olmadan hiçbir şey yazılmaz:** önizleme giren (＋) ve çıkan (−) her oyunu gösterir, yalnızca değişen koleksiyonlar yazılır ve yedek önce aslıyla karşılaştırılır. Mağaza verileri eksik olduğu sürece yazma kilitlidir. Kendi koleksiyonlarına asla dokunulmaz.
+- **Koleksiyon kurallarında (4.3.3):** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var. ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
 
 ## 🧹 Steam artıkları
 Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt defteri anahtarlarını siler (varsayılan açık, `cleanup_steam_leftovers`). *Steam artıklarını temizle* ve *Steam'i yeniden başlat* düğmeleri.
@@ -73,10 +89,28 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Boyutu başlamadan önce bilirsiniz:** program birkaç gerçek resim yükler ve geri kalanın ne kadar yer ve zaman istediğini söyler. Aralık 2026'da tüm mağaza için ölçüldü: normal boyutta yaklaşık 12 GB, küçükte 3 GB, büyükte 25 GB, arka planda birkaç saat.
 - **Siz seçersiniz:** tüm mağaza, yalnızca kütüphaneniz veya yalnızca istek listeniz; oyunlar, DLC'ler, demolar ve daha fazlası; resim boyutu, klasör, GB sınırı, hız ve saat (`spic_*`). Siz oynarken ara verir.
 - **Durdurun ve sürdürün:** istediğiniz an duraklatın, yeniden başlatınca kaldığı yerden devam eder. İki program aynı dosyayı kullanır ve hiçbir resmi iki kez yüklemez. Silmeden önce her zaman sorulur.
-- **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`). Klasik Python penceresi resim göstermez, ama diğerleri için yükleyebilir.
+- **Resimler için daha fazla bellek:** 64 yerine 256 MB, en fazla 8 GB (`qt_pic_memory_mb`).
+
+## 🗃️ Yılın özeti (4.4.1)
+- **Bilgisayarının personel dosyası:** istatistik sayfasındaki *Yılın özeti* düğmesi beş sayfalık bir dosya açar: Puantaj, Vardiyalar, Görevler, Ödüller, Referans. Her sayfa resim olarak kaydedilebilir.
+- **Yalnızca kanıtlananlar:** kaydedilen çalışmaları ve Steam'deki başarım zamanlarını sayar, hiçbir şeyi tahmin etmez ve verilerin hangi günden başladığını söyler. İlk açılışta programın kendi günlüğünden daha eski çalışmaları okur. Birden fazla Steam hesabı varsa bunu yapmaz, çünkü günlük çalışmanın kime ait olduğunu söylemez.
+- **İki program da not tutar:** hangi oyunun ne zaman çalıştığı ve ücretsiz bir paketin ne zaman alındığı artık kalıcı olarak saklanır: veri klasöründe yıl başına küçük bir dosya (`play_history_2026.json`). Bilgisayarında kalır.
+- **Altı seçenek:** örneğin listedeki oyun sayısı, oyun adlarını gizlemek ya da espri yerine sade cümleler.
 
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
+
+**Mağaza aramasında (4.3.3):** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
+
+- **Mağaza aramasında Oyunlar yanında Paketler:** Steam'deki her bundle ve paket (yaklaşık 49.500), oyun sayısı, bunların kaçının senin için yeni olduğu ve yeni oyun başına fiyatıyla. *Oyun başına en ucuz* veya *1 € altındaki her şey* gibi hazır aramalar, filtreler ve sıralama da var. İlk yükleme yaklaşık on dakika sürer, sonra liste hemen gelir. (4.5.4)
+- **İşaretle ve topla:** iki listede de oyunları ve paketleri işaretle, örneğin 49 sentlik olanların hepsini; *Sepete koy* hepsini birlikte Steam sepetine koyar. Önce bugünkü fiyatlarla listeyi görürsün. Zaten sahip oldukların, sepette olanlar veya işaretli bir paketin içindekiler atlanır.
+- **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
+- **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
+
+- **Paket kataloğu:** önbellek seçeneklerinde Steam kataloğunun altında yeni bir blok var. *Tüm paket kataloğunu önbelleğe al* Steam'e var olan her paket numarasını sorar ve yanıtları `steam_cache.db` içinde saklar: mağazadaki her şeyin adı, fiyatı, içeriği ve indirimi, ayrıca Steam'in mağaza dışındaki paketler hakkında açıkladıkları. Bunların çoğu için Steam yalnızca var olduklarını söyler. (4.6.2)
+- **Kendi hızında:** onu diğer her şeyden ayrı başlatır, duraklatır ve yenilersin. İlk geçiş yaklaşık beş altı saat sürer; bir aradan veya yeniden başlatmadan sonra aynı yerden devam eder. Sen açana kadar kapalıdır ve ne kadar yükleneceğini sen seçersin.
+- **Kendiliğinden güncel kalır:** Steam'in değişiklik listesinde adı geçen paketler birkaç dakika içinde yeniden sorulur. Buna ek olarak önbellek tablosundaki kurala göre kısa geçişler ve her 30 günde bir tam geçiş vardır. Yenilemek hiçbir şeyi silmez.
+- **Paket araması dahil:** katalog açık olduğu sürece paket araması onun listesini kullanır ve artık kendi listesini yüklemez.
 
 ## 🔎 Her sütunda arama (3.0.2)
 Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).

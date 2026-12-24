@@ -255,7 +255,7 @@ class ServeTests(unittest.TestCase):
         keep = {k: v for k, v in os.environ.items() if not k.startswith(("XDG_", "Steam", "SIA_"))}
         self.env = {**keep, "HOME": str(self.home), "XDG_CONFIG_HOME": str(self.home / ".config"),
                     "PYTHONPATH": str(ROOT / "src"), "LANG": "C.UTF-8",
-                    "STEAM_IDLE_NO_PLAY_DETECT": "1"}
+                    "STEAM_IDLE_NO_PLAY_DETECT": "1", "STEAM_IDLE_NO_STREAM": "1"}
         self.proc = None
         self.addCleanup(self._kill)
         for key, value in (("steam_path", str(self.steam)), ("extra_appids", "220,400,620"), ("max_parallel", "2"),
@@ -362,81 +362,6 @@ class ServeTests(unittest.TestCase):
         self.assertEqual(self.status()["playtime"]["slots"], 7)
         self.assertEqual(self.cli("config", "get", "max_parallel")[1].strip(), "2")
         self.cli("quit")
-
-
-@unittest.skipUnless(sys.platform == "win32" or os.environ.get("DISPLAY"), "needs a display")
-class WindowTests(unittest.TestCase):
-    """The window answers the command line, and does not fight with a running server mode."""
-
-    def setUp(self):
-        import tkinter as tk
-        import tkinter.messagebox as mb
-        self.tmp = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.tmp, True)
-        self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
-        cfg.set_data_dir(self.tmp)
-        cfg.save_settings(cfg.Settings(debug_log_level="off", steam_path="__nonexistent__", check_updates=False))
-        self.asked = []
-        for name in ("showerror", "showwarning", "showinfo", "askokcancel"):
-            patcher = mock.patch.object(mb, name, lambda *a, **k: None)
-            patcher.start()
-            self.addCleanup(patcher.stop)
-        patcher = mock.patch.object(mb, "askyesno", lambda *a, **k: self.asked.append(a[1]) or True)
-        patcher.start()
-        self.addCleanup(patcher.stop)
-        self.root = tk.Tk()
-
-    def open(self):
-        from steam_idle.app import App, apply_theme
-        apply_theme(self.root)
-        app = App(self.root)
-        self.addCleanup(lambda: app.on_close(defer_destroy_ms=0))
-        return app
-
-    def until(self, test, seconds=20):
-        end = time.monotonic() + seconds
-        while time.monotonic() < end:
-            self.root.update()
-            if test():
-                return True
-            time.sleep(0.02)
-        return False
-
-    def call(self, *argv):
-        """The command line in another thread, while the window keeps running."""
-        import threading
-        res = {}
-
-        def work():
-            res["answer"] = control.ControlClient().call(*argv)
-        threading.Thread(target=work, daemon=True).start()
-        self.assertTrue(self.until(lambda: "answer" in res))
-        return res["answer"]
-
-    def test_window_answers_and_can_be_switched_off(self):
-        app = self.open()
-        self.assertTrue(self.until(lambda: getattr(app, "_control_server", None) is not None))
-        st = self.call("status")
-        self.assertEqual(st["app"]["kind"], "window")
-        self.assertIn("Library", cli.format_status(st))
-        self.assertFalse(self.call("quit")["ok"])
-        app.vars["cli_enabled"].set(False)
-        app.vars["server_wait_minutes"].set("oops")
-        app._cli_apply()
-        self.assertIsNone(app._control_server)
-        self.assertEqual(app.settings.server_wait_minutes, 10.0)
-        self.assertIsNone(control.find_running())
-
-    def test_window_ends_a_running_server_mode_after_asking(self):
-        ended = []
-        server = control.ControlServer(FakeBridge(), kind=control.KIND_SERVER, on_quit=lambda: ended.append(1))
-        server.start()
-        self.addCleanup(server.stop)
-        app = self.open()
-        self.assertTrue(self.until(lambda: ended), "quit was sent")
-        self.assertEqual(self.asked, [app.t("cli_server_ask")])
-        server.stop()
-        self.assertTrue(self.until(lambda: getattr(app, "_control_server", None) is not None), "the window takes over")
 
 
 if __name__ == "__main__":

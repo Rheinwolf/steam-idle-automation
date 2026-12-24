@@ -32,6 +32,7 @@ Zie het venster als het dashboard van een auto. De opdrachtregel is de afstandsb
 | `steam-idle list` | toont de spellen; ook `running`, `open`, `done`, `checked` |
 | `steam-idle log` | toont de laatste logregels |
 | `steam-idle remote on` | zet de telefoonbediening aan, toont adres, code en QR-code |
+| `steam-idle relay show` | telefoonbediening onderweg: ook `setup`, `test`, `on`, `off`, `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | toont instellingen of wijzigt er één |
 | `steam-idle check` | controleert Steam, aanmelding en gegevensmap |
 | `steam-idle quit` | beëindigt de servermodus en sluit zijn spellen netjes |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 De rest komt uit de instellingen; `steam-idle serve --help` toont de opties voor één keer. Sluit Steam of meldt het zich af, dan pauzeert de server en gaat hij daarna vanzelf verder. *Ctrl+C* of `steam-idle quit` stopt hem netjes.
+
+`steam-idle serve playtime --playlist "Name"` start een playlist op naam. `paid` neemt alleen betaalde games, `library` de hele bibliotheek. (4.5.1)
 
 Vanzelf starten op Linux: bewaar dit als `~/.config/systemd/user/steam-idle.service` en voer `systemctl --user enable --now steam-idle` uit.
 

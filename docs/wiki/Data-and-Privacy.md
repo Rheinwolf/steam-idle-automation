@@ -14,21 +14,30 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches of Steam store data; `free_cache.json` and `appdetails_cache.json` are saved readable, one entry per line (3.3.8) |
 | `steam_catalog.json` (3.6.2) | all caches, in their own folder (default `<data folder>\cache`, changeable in the settings); new in 3.6.2: `steam_catalog.json` = every app on Steam with its achievement count |
 | `steam_cache.db` (3.7.4) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
-| `cover_cache/` (4.1.1) | Game pictures (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | Game pictures (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Game list, Steam Family, Wishlist, Inventory, Market prices, Stock of the trading bot, Newest mod versions |
 | `store_pictures.db` (4.1.7) | Pictures of the whole Steam store, only if you switched them on |
 | `family.json` (4.1.2) | Steam family: members, shared games, last played |
-| `changelog_cache.json` (4.1.4) | Change log, loaded from GitHub |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | Change log, loaded from GitHub |
+| `steam_packages` / `steam_cache.db` (4.6.2) | Package catalog: every package of Steam: name, price, contents, also those outside the Store. Refresh asks for prices and changes and deletes nothing. |
 | `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json`, `window_flutter.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
 | `own_times.json` (4.0.7) | your own playthrough times |
+| `rank_hunter.json` (4.3.8) | measured total playtime and the last answer of Steam Ladder |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |
+| `free_live.json` (4.2.7) | live finds and free packages that are not out yet (Steam's list of changes) |
+| `phone_push.json` (4.3.1) | push messages still waiting, today's count and the time of the offline alarm |
+| `morning_report.json` (4.3.9) | Picture of your library for the good-morning report, and the last report |
+| `rgb_restore.json` (4.5.2) | The old PC lighting, so that it can come back; only there while the program controls it |
+| `steam_login_profile/phone_login.json` (4.4.6) | Steam sign-in with the phone: Keep this sign-in encrypted and renew it by itself |
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |
 | `accounts/` (4.0.2) | lists and settings of the accounts not in use, one folder per account, secrets encrypted; `steam_backup/` holds the backups of the Steam settings. The transfer package only contains the login data of the account in use |
+| `version_backups/`, `version_back_*.json` (4.6.3) | Downgrade: Copy settings and lists before a downgrade |
 | `screenshots/` (4.0.6) | backups of deleted screenshots (`shots_backup_dir` changes the folder). Names of Workshop items are asked from Steam without your account and cached |
 | `control_….json` (3.9.8) | how the command line finds the running program (port and one-time key, only readable by you, deleted when the program ends) |
 | `savegames/`, `collections_backup/` | backups |
@@ -47,9 +56,11 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 
 ## What goes where
 
-- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB and GitHub (update check).
+- The program talks **only** to Steam (store, community, Web API) and – if you use it – IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder and GitHub (update check).
+- If you choose push for updates (4.2.8), also to ntfy.sh: it sees your IP address and the program's version. It gets nothing else from the program.
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
+- Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
 
 ## Secrets
 

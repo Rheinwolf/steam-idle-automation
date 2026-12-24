@@ -41,6 +41,9 @@ class FakeFree:
 class FakeEngine(ee.ExtrasMixin):
     """Only what the mixin expects; jobs run when the test says so."""
 
+    by_hand = staticmethod(lambda _part: None)
+    _holds = staticmethod(lambda _part: False)       # "Stop everything" was not pressed
+
     def __init__(self, settings: cfg.Settings) -> None:
         self.settings, self.t, self.runners, self.free = settings, Translator("en"), {}, FakeFree()
         self.slot_pool = SteamSlotPool(32)

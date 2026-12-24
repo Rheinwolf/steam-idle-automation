@@ -40,6 +40,12 @@ class SharedCases(unittest.TestCase):
                                    ss.normalize_options(case["options"]), case["wanted"])
             self.assertEqual(got, case["pick"], case)
 
+    def test_swaps(self) -> None:
+        for case in SHARED["swaps"]:
+            got = ss.pick_swap([ss.Running(*g) for g in case["games"]], case["waiting"],
+                               ss.normalize_options(case["options"]))
+            self.assertEqual(got, tuple(case["swap"]) if case["swap"] else None, case["name"])
+
     def test_loans(self) -> None:
         for case in SHARED["loans"]:
             loan, opts = ss.Loan(), ss.normalize_options(case["options"])
@@ -101,7 +107,7 @@ def ach_game(appid: int, open_count: int = 5) -> Game:
     return Game(appid, f"ach{appid}", achievements_unlocked=0, achievements_total=open_count, has_stats=True)
 
 
-class TogetherTests(unittest.TestCase):
+class PlacesCase(unittest.TestCase):
     """Both runners on one pool, stepped by hand (no threads, no Steam)."""
 
     def setUp(self) -> None:
@@ -131,6 +137,8 @@ class TogetherTests(unittest.TestCase):
     def ids(runner) -> set:
         return {j.game.appid for j in runner.jobs}
 
+
+class TogetherTests(PlacesCase):
     def test_borrow_and_give_back(self) -> None:
         pt = self.runner(MODE_IDLE, [idle_game(i, 90 - i) for i in range(1, 7)])   # 6 has the most time left
         ach = self.runner(MODE_ACHIEVEMENTS, [])
@@ -282,6 +290,56 @@ class TogetherTests(unittest.TestCase):
         self.step(ach, pt)
         self.assertEqual([g.appid for g in pt.pending], [50, 4, 5, 6])
 
+    def full_house(self):
+        """After a restart: four games run with one place lent, the nearly finished one (9) waits."""
+        self.s.achievements_max_parallel, self.s.playtime_order = 1, "least_left"
+        pt = self.runner(MODE_IDLE, [idle_game(i, 90 - i) for i in range(1, 6)])
+        ach = self.runner(MODE_ACHIEVEMENTS, [ach_game(101)])
+        self.step(ach, pt)
+        self.assertEqual(self.ids(pt), {1, 2, 3})
+        return pt, ach
+
+    def test_nearly_done_game_takes_the_place_of_the_furthest(self) -> None:
+        """v4.6.9: Alien: Isolation waited 6 minutes before its target while a game with 12 hours left ran."""
+        for resume in ("first", "queue"):
+            with self.subTest(resume=resume):
+                self.setUp()
+                self.s.slot_share_resume = resume
+                pt, ach = self.full_house()
+                pt.enqueue_games([idle_game(9, 99.9)])
+                self.step(ach, pt)
+                self.assertEqual((self.ids(ach), self.ids(pt)), ({101}, {1, 2, 9}))
+                self.assertEqual(pt.pending[0].appid, 3)    # it goes on first
+                before = len(self.lines)
+                self.step(ach, pt, times=6)                 # and nothing moves any more
+                self.assertEqual((self.ids(pt), len(self.lines)), ({1, 2, 9}, before))
+                FakeJob.ends = {(True, 101)}
+                self.step(ach, pt)
+                self.assertEqual(self.ids(pt), {1, 2, 3, 9})
+
+    def test_no_swap_when_nothing_is_lent_or_the_order_is_another(self) -> None:
+        pt = self.runner(MODE_IDLE, [idle_game(i, 90 - i) for i in range(1, 6)])
+        self.step(pt)
+        pt.enqueue_games([idle_game(9, 99.9)])
+        self.step(pt)
+        self.assertEqual(self.ids(pt), {1, 2, 3, 4})        # every place is Playtime's own: 9 is simply next
+        for key, value in (("playtime_order", "name_asc"), ("slot_share_pick", "newest")):
+            with self.subTest(key=key):
+                self.setUp()
+                pt, ach = self.full_house()
+                setattr(self.s, key, value)
+                running = self.ids(pt)
+                pt.enqueue_games([idle_game(9, 99.9)])
+                self.step(ach, pt)
+                self.assertEqual(self.ids(pt), running)
+
+    def test_game_started_by_hand_keeps_its_place(self) -> None:
+        pt, ach = self.full_house()
+        pt._by_hand.add(3)
+        pt.enqueue_games([idle_game(9, 99.9)])
+        self.step(ach, pt)
+        self.assertEqual(self.ids(pt), {1, 3, 9})
+
     def test_real_threads(self) -> None:
         self.s.slot_share_total = 6
         pt = self.runner(MODE_IDLE, [idle_game(i, 10) for i in range(1, 9)])
@@ -328,35 +386,6 @@ class WindowTests(unittest.TestCase):
         self.assertLessEqual(set(ss.DEFAULTS), set(fields))
         self.assertTrue(fields["max_parallel"].when(Settings()))
         self.assertFalse(fields["max_parallel"].when(Settings(slot_share=True)))
-
-    def test_group_of_the_classic_window(self) -> None:
-        try:
-            import tkinter as tk
-            root = tk.Tk()
-        except Exception:
-            self.skipTest("no display")
-        from tkinter import ttk
-        from steam_idle.slot_share_ui import SlotShareMixin
-        try:
-            ui = type("Ui", (SlotShareMixin,), {})()
-            ui.t, ui.settings, ui.vars, ui._settings_groups = Translator("en"), Settings(), {}, {}
-            ui._build_share_group(ttk.Frame(root))
-            self.assertEqual(ui.vars["share_note"].get(), "")
-            ui.vars["slot_share"].set(True)
-            ui.vars["slot_share_total"].set("31")
-            ui.vars["slot_share_pick"].set(ui.t("share_pick_newest"))
-            ui.vars["slot_share_keep_minutes"].set("2,5")
-            ui.vars["slot_share_batch"].set("oops")
-            self.assertIn("31", ui.vars["share_note"].get())
-            ui._share_apply()
-            s = ui.settings
-            self.assertEqual((s.slot_share, s.slot_share_total, s.slot_share_pick, s.slot_share_keep_minutes,
-                              s.slot_share_batch), (True, 31, "newest", 2.5, 1))
-            ui.settings = Settings()
-            ui._share_reload()
-            self.assertFalse(ui.vars["slot_share"].get())
-        finally:
-            root.destroy()
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçe
 ## En hızlı %100, rehber arama ve zaman içinde başarımlar (4.0.8)
 
 - **Hangi oyun neredeyse bitti?** Genel bakıştaki ve istatistiklerdeki *En hızlı %100 …*, bitmemiş oyunlarını geriye ne kadar kaldığına göre sıralar; hesap, eksik başarımlarının dünya geneli açılma oranlarına dayanır. Çaba, oyunları karşılaştırmak için bir puandır, saat sayısı değildir.
-- **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar. Bu düğme klasik Python penceresinde de var; liste ve grafik yalnızca yeni pencerede ve Flutter'da bulunur.
+- **Her başarım için bir rehber:** *Rehber ara*, tam olarak bu başarımı Steam, Google, DuckDuckGo, Bing, YouTube veya kendi adresinde arar.
 - **Zaman içinde başarımlar:** istatistiklerdeki çubuk grafik, açtığın başarımları gün, hafta, ay veya yıl olarak gösterir; en iyi gün ve art arda günler de yer alır. API anahtarı varsa tarihler Steam'den, yoksa bu bilgisayardaki Steam istemcisinin dosyalarından gelir. Tüm seçenekler ayarlardadır (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Listeler
@@ -58,6 +58,8 @@ API anahtarıyla her oyun için *açılan / toplam* hemen görünür ve %100'dek
 **Steam profil denetimi yine tüm kataloğu kapsıyor (önce sayılar, 429 yavaşlatır)** (3.7.1): mağazada *Steam Başarımları* işareti olan oyunlar, tam sayıları henüz bilinmese de denetlenir; denetim sayılar gelir gelmez mağaza ayrıntılarını beklemeden tüm kataloğu alır.
 
 **Başarım potansiyeli** (3.6.3): Başarımlar sekmesi artık tüm free package'lar etkinleştirilip içlerindeki her başarım açılsa kaç başarımın olacağını da gösteriyor (*Potansiyel …*: başarımların, henüz sahip olmadığın free package'lar, onların başarımları, toplam, kalanlar ve en çok başarımı olan free package'lar). Zaten sahip olduğun uygulamalar bir kez sayılır.
+
+**Tablo: tüm Steam'de neler mümkün** (4.6.4): **Her şey tek bakışta:** Başarımlar sekmesindeki küçük tabloda üç satır var: *Kütüphane*, *Tüm ücretsiz paketlerle* ve *Steam'deki tüm oyunlar*. Her biri oyunları, başarımlarını, sende olanları ve *Steam'in saydığı* altında profilinde görünen kısmı gösterir. Her satır üstündekini içerir. **Uydurma sayı yok:** son satır için önbellekteki Steam kataloğu gerekir; o zamana kadar sıfır yerine bunu yazar. Denetlenmemiş oyun olduğu sürece *≥* "en az" demektir. Artık satılmayan oyunlar dışarıda kalır ve bir not bunun kaç başarım olduğunu söyler. **Ayarlanabilir:** *Tablo* düğmesi tabloyu katlar; sütunlar, artık satılmayan oyunlar ve demolar ayarlardan değiştirilir. Alçak bir pencerede liste önceliklidir, düğmeye tıklamak tabloyu yine de gösterir.
 
 ## İstatistik ve başarım düzenleyici (3.8.0)
 

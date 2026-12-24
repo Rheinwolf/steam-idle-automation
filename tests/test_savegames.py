@@ -1,13 +1,11 @@
 """Tests for the savegame manager (checklist item A)."""
 
 import json
-import os
 import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -156,84 +154,6 @@ class SavegameTests(unittest.TestCase):
         self.assertEqual(sg.normalize_keep("3"), 3)
         self.assertEqual(sg.normalize_keep("-1"), 0)
         self.assertEqual(sg.normalize_keep("x"), sg.DEFAULT_KEEP)
-
-
-class SavegameWindowTests(unittest.TestCase):
-    def test_window_lists_saves_and_backs_up(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import time
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                steam = make_steam(Path(tmp))
-                cfg.set_data_dir(Path(tmp) / "data")
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       steam_id=str(sg.STEAMID64_BASE + ACC)), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    with mock.patch("steam_idle.library.find_steam_folder", lambda *a, **k: steam), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.ludusavi.Manifest, "update", lambda *a, **k: None):
-                        # no 18 MB Ludusavi download in a test (it ran into the 5 s wait on Windows CI)
-                        app._open_savegames()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        trees, buttons = [], {}
-
-                        def walk(w):
-                            for c in w.winfo_children():
-                                if c.winfo_class() == "Treeview":
-                                    trees.append(c)
-                                if c.winfo_class() == "TButton":
-                                    buttons[str(c.cget("text"))] = c
-                                walk(c)
-                        walk(win)
-
-                        def pump(cond):
-                            end = time.monotonic() + 5
-                            while time.monotonic() < end and not cond():
-                                root.update()
-                                time.sleep(0.02)
-                            root.update()
-                        pump(lambda: trees[0].get_children())
-                        self.assertEqual(len(trees[0].get_children()), 1)
-                        buttons[app.t("save_backup_all")].invoke()
-                        pump(lambda: trees[1].get_children())
-                        self.assertEqual(len(trees[1].get_children()), 1)
-                        self.assertEqual(len(sg.list_backups(cfg.DATA_DIR / "savegames")), 1)
-                        win.destroy()
-                        # v3.9.0: right-click "Edit save…" in the game list selects the game and opens the editor
-                        opened = []
-                        with mock.patch.object(app, "_open_save_editor", lambda parent, save=None, **k: opened.append(save)):
-                            app._open_savegames(focus_appid=620, edit=True)
-                            pump(lambda: opened)
-                            self.assertEqual([s.appid for s in opened], [620])
-                            app._open_savegames(focus_appid=999999, edit=True)
-                            root.update()
-                            time.sleep(0.3)
-                            pump(lambda: False)
-                            self.assertEqual(len(opened), 1)
-                        for w in root.winfo_children():
-                            if isinstance(w, tk.Toplevel):
-                                w.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

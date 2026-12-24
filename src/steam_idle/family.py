@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import math
+import sqlite3
 import time
 import urllib.error
 import urllib.parse
@@ -28,7 +29,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import licence, safe_store
+from . import cache_store, community_login, licence
 from .debug_log import dlog_debug, dlog_warn
 from .library import KIND_APP, KIND_FAMILY, KIND_GAME, SYSTEM_APPIDS, SYSTEM_NAME, Game
 from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_login
@@ -36,7 +37,7 @@ from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_l
 SERVICE = "https://api.steampowered.com/IFamilyGroupsService/{method}/v1/"
 GROUP, LIBRARY, PLAYTIME = "GetFamilyGroupForUser", "GetSharedLibraryApps", "GetPlaytimeSummary"
 METHODS = {GROUP: "GET", LIBRARY: "GET", PLAYTIME: "POST"}   # PLAYTIME only reads, Steam just wants a POST
-FILE_NAME = "family.json"
+FILE_NAME = "family.json"           # v4.5.7: the document "family" in steam_cache.db; the file is taken over once
 VERSION = 1
 TIMEOUT = 30.0
 RETRY_SECONDS = 600.0                # after an error, automatic loads wait this long
@@ -347,7 +348,12 @@ def refresh(settings: Any, cache_dir: Path, steam_id: str, *, reader: Reader, fo
     if not opts["family_enabled"]:
         set_current(OFF, None)
         return OFF, None
-    raw = safe_store.read_json(path, None, expect=dict) or {}
+    try:
+        raw = cache_store.load(path, {})
+    except (OSError, ValueError, sqlite3.Error) as exc:     # as good as no cache
+        dlog_warn("lib", f"{FILE_NAME} not read: {exc.__class__.__name__}")
+        raw = {}
+    raw = raw if isinstance(raw, dict) else {}
     old = Share.from_json(raw)
     login = str(getattr(settings, "free_steam_login_secure", "") or "")
     me = steam_id or urllib.parse.unquote(login).split("||", 1)[0]
@@ -370,9 +376,8 @@ def refresh(settings: Any, cache_dir: Path, steam_id: str, *, reader: Reader, fo
             data = share.to_json() if share is not None else {
                 "version": VERSION, "steam_id": me, "fetched": round(stamp, 3), "state": NONE}
             try:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                safe_store.atomic_write_json(path, data, keep_backup=False)
-            except OSError as exc:
+                cache_store.save(path, data)
+            except (OSError, ValueError) as exc:
                 dlog_warn("lib", f"{FILE_NAME} not saved: {exc.__class__.__name__}")
         else:
             share = old
@@ -411,10 +416,25 @@ def apply_to_library(games: Iterable[Game], share: Optional[Share], opts: Mappin
 
 
 def library_hook(settings: Any, cache_dir: Path, reader: Reader,
-                 force: bool = False) -> Callable[[str, list[Game], set[int]], list[Game]]:
-    """The ``family`` argument of :func:`library.fetch_library`."""
+                 force: bool = False, later: Optional[Callable[[], None]] = None
+                 ) -> Callable[[str, list[Game], set[int]], list[Game]]:
+    """The ``family`` argument of :func:`library.fetch_library`.
+
+    With ``later`` the library does not wait until an invisible browser has renewed the sign-in: the
+    last known family is used and ``later()`` says that Steam should be asked again afterwards.
+    """
     def hook(steam_id: str, games: list[Game], licensed: set[int]) -> list[Game]:
-        _state_now, share = refresh(settings, cache_dir, steam_id, reader=reader, force=force)
+        if later is None or force:
+            _state_now, share = refresh(settings, cache_dir, steam_id, reader=reader, force=force)
+        else:
+            with community_login.without_browser() as skipped:
+                _state_now, share = refresh(settings, cache_dir, steam_id, reader=reader)
+                asked = not skipped()
+            if not asked and _state_now in (DENIED, ERROR):
+                _failed.clear()          # Steam was not really asked, so there is no pause either
+                if share is not None:
+                    set_current(MEMBER, share)
+                later()
         return apply_to_library(games, share, options_from(settings), licensed)
     return hook
 

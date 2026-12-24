@@ -30,7 +30,7 @@ For the Achievements mode: order and pauses follow a real playthrough instead of
 ## Quickest 100 %, guide search and achievements over time (4.0.8)
 
 - **Which game is nearly done?** *Quickest 100 % …* in the overview and in the statistics ranks your unfinished games by how much is still in the way, from the worldwide unlock rates of the achievements you still need. Effort is a number of points for comparing games, not a number of hours.
-- **A guide for every achievement:** *Search a guide* opens a search for exactly this achievement, on Steam, Google, DuckDuckGo, Bing, YouTube or an address of your own. The classic Python window has this button too; list and chart are only in the new window and in Flutter.
+- **A guide for every achievement:** *Search a guide* opens a search for exactly this achievement, on Steam, Google, DuckDuckGo, Bing, YouTube or an address of your own.
 - **Achievements over time:** a bar chart in the statistics shows your unlocks per day, week, month or year, with best day and days in a row. With an API key the times come from Steam, without one from the files of the Steam client on this PC. Every option is in the settings (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Lists
@@ -58,6 +58,8 @@ With an API key you see *unlocked / total* for every game at once, and games at 
 **Steam-profile check covers the whole catalog again (counts first, 429 slows down)** (3.7.1): games the store marks with *Steam Achievements* are checked even while their exact count is still unknown, and the check takes the whole catalog in as soon as the counts are in instead of waiting for the store details.
 
 **Achievement potential** (3.6.3): the Achievements tab now also shows how many achievements you could have with every free package redeemed and every achievement in it unlocked (*Potential …*: your achievements, the free packages you do not own yet, their achievements, the total, what is still open and the free packages with the most achievements). Apps you already own are counted once.
+
+**Table: what is possible on all of Steam** (4.6.4): **Everything at a glance:** a small table in the Achievements tab has three rows: *Library*, *With every free package* and *Every game on Steam*. Each shows the games, their achievements, what you already have, and under *Steam counts* the part that shows up on your profile. Each row contains the one above it. **No invented numbers:** the last row needs the cached Steam catalog; until then it says so instead of showing a zero. As long as games are unchecked, *≥* means "at least". Games that are no longer sold are left out, and a note says how many achievements that is. **Adjustable:** the button *Table* folds it away, and columns, games no longer sold and demos can be switched in the settings. In a low window the list comes first, a click on the button shows the table anyway.
 
 ## Stats & achievement editor (3.8.0)
 

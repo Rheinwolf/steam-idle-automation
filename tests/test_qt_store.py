@@ -81,6 +81,12 @@ class StorePageTest(unittest.TestCase):
         while time.monotonic() < end:
             self.app.processEvents()
 
+    def spin_until(self, ready, seconds=15.0):
+        """For answers of a thread: a busy computer needs longer than any fixed pause."""
+        end = time.monotonic() + seconds
+        while not ready() and time.monotonic() < end:
+            self.app.processEvents()
+
     def ids(self):
         return [h.appid for h in self.page.list.model.rows()]
 
@@ -105,6 +111,37 @@ class StorePageTest(unittest.TestCase):
                          (self.sp.GREEN, self.sp.AMBER, self.sp.GREY, ""))
         self.s.store_search_mark_owned = False
         self.assertEqual(self.page.cells.color(next(h for h in self.page.hits if h.owned)), "")
+
+    def test_playthrough_times_and_protondb(self):
+        from steam_idle import config as cfg, game_facts as gf, protondb as pdb
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(tmp.cleanup)
+        for name in ("CACHE_DIR", "DATA_DIR"):
+            mock.patch.object(cfg, name, Path(tmp.name)).start()
+        asked = []
+
+        def fetch(beat, proton, cache_dir, *_a, on_progress, **_kw):
+            asked.append((list(beat), list(proton)))
+            pdb.save_cache(cache_dir / pdb.CACHE_FILE_NAME, {a: pdb.Rating("gold", 5, time.time()) for a in proton})
+            on_progress(1, len(proton))
+            return gf.load(cache_dir, cache_dir, self.s), {}
+
+        mock.patch.object(gf, "fetch", fetch).start()
+        self.page.line.setText("proton:gold deck:verified")
+        self.page.run()
+        self.assertEqual(self.ids(), [])
+        self.assertIn(self.win.t("ss_facts_open", n="1"), self.page.state.text())
+        self.page.load_facts()
+        self.assertEqual(self.page.facts_btn.text(), self.win.t("xt_stop"))
+        self.spin_until(lambda: self.ids() and self.page.facts_btn.text() != self.win.t("xt_stop"))
+        self.assertEqual((asked, self.ids()), ([([], [10])], [10]))     # only the one that fits otherwise
+        self.assertEqual(self.page.cells.proton(self.page.hits[0]), "Gold")
+        self.assertEqual(self.page.facts_btn.text(), self.win.t("ss_facts_btn"))
+        self.page.load_facts()
+        self.assertEqual(len(asked), 1)                                 # nothing left to ask for
+        self.page.reset()
+        self.page.panel.change("proton", "platinum")
+        self.assertEqual(self.ids(), [])
 
     def test_typing_waits_and_reads_the_search_line(self):
         self.s.store_search_delay_ms = 30
@@ -187,7 +224,7 @@ class StorePageTest(unittest.TestCase):
         self.assertTrue(page.table.isColumnHidden(at["dev"]))
         page.list.search.boxes[at["price"]].setText("0")
         page.panel.change("store_search_columns", ["appid", "name", "dev"])
-        self.assertEqual([k for k in page.keys if not page.table.isColumnHidden(at[k])], ["appid", "name", "dev"])
+        self.assertEqual([k for k in page.keys if not page.table.isColumnHidden(at[k])], ["mark", "appid", "name", "dev"])
         self.assertEqual(page.list.search.boxes[at["price"]].text(), "")
         page.panel.cheap.setText("99999")
         page.panel.cheap.editingFinished.emit()
@@ -230,7 +267,7 @@ class StorePageTest(unittest.TestCase):
             self.page.activate(hit)
         self.assertEqual([c.args[0] for c in opened.call_args_list],
                          ["https://store.steampowered.com/app/20/", "https://steamdb.info/app/20/"])
-        self.assertEqual(len([a for a in self.page.row_menu(hit).actions() if a.text()]), 7)
+        self.assertEqual(len([a for a in self.page.row_menu(hit).actions() if a.text()]), 10)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "hits.csv"
             self.page.write_csv(path)

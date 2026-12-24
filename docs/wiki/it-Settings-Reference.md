@@ -18,9 +18,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `steam_library` | `steamclient` | `steamclient` = lo `steamclient64.dll` di Steam (consigliato); `game` = debug: lo `steam_api64.dll` di un gioco, altrimenti quello di Steam. Il vecchio `auto` diventa `steamclient` |
 | `check_updates` | sì | `update_mode` = `off`: Cercare comunque nuove versioni e solo avvisarmi |
 | `update_mode` | `load` | Aggiornamenti automatici: `off` = Disattivati, `load` = Solo scaricare e avvisarmi quando l'aggiornamento è pronto (consigliato), `auto` = Installare da solo, i giochi in corso continuano (4.2.0) |
-| `update_check_start` / `update_check_plan` | true / `every` | Cerca aggiornamenti all'avvio del programma / Mentre è in esecuzione, cerca aggiornamenti: `every` = A intervalli regolari (consigliato), `clock` = A un'ora fissa (4.2.0) |
+| `update_check_start` / `update_check_plan` | true / `every` | Cerca aggiornamenti all'avvio del programma / Mentre è in esecuzione, cerca aggiornamenti: `every` = A intervalli regolari (consigliato), `push` = Appena esce una versione (push) (4.2.0, 4.2.8) |
 | `update_check_every` / `update_check_unit` | 6 / `hours` | Cerca ogni (1–999) / Unità: `minutes` = minuti, `hours` = ore, `days` = giorni, `weeks` = settimane, `months` = mesi (30 giorni) (4.2.0) |
-| `update_check_day` / `update_check_hour` / `update_check_minute` | `any` / 3 / 0 | Giorno: `any` = Ogni giorno, `mon` = lunedì, `tue` = martedì, `wed` = mercoledì, `thu` = giovedì, `fri` = venerdì, `sat` = sabato, `sun` = domenica / Ora (0-23) / Minuto (0-59) (4.2.0) |
+| `update_push_rest_hours` / `update_push_spread_seconds` | 24 / 30 | Push: per sicurezza, cercare comunque ogni (ore) / Push: dopo il messaggio, attendere un tempo casuale fino a (secondi) (4.2.8) |
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Momento adatto: `unused` = Quando non uso questo programma da un po' (consigliato), `away` = Quando nessuno è al PC (né mouse né tastiera), `no_games` = Quando qui non è in corso nessun gioco, `start` = Solo subito dopo l'avvio del programma, `now` = Subito, appena scaricato / Attendere questo tempo senza utilizzo (minuti) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Installare solo in certe ore del giorno / Dalle (ora, 0-23) / Alle (ora, 0-23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Preavviso (secondi, 0 = nessuno) / “Più tardi” significa: di nuovo dopo (ore) / Dirmi dopo che cosa è stato installato (4.2.0) |
@@ -28,25 +28,51 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `update_unfinished` | `previous` | Quando l'ultima versione è ancora in preparazione: `previous` = Prendi l'ultima versione completa (consigliato), `wait` = Aspetta l'ultima versione, `early` = Prendila appena c'è il file per questo PC (4.1.4) |
 | `update_pending_minutes` | 15 | Mentre una versione è in preparazione, ricontrolla ogni (minuti) (4.1.4) |
 | `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Lingua del registro delle modifiche ("" = Come il programma) / Registro: mostra anche l'altro programma e l'app per telefono / Registro: mostra anche le righe sui nuovi test (4.1.4) |
+| `update_back_updates` | "stay" | Aggiornamenti automatici dopo un ritorno indietro: `stay` = Disattivati, ma avvisami delle nuove versioni / `quiet` = Disattivati, senza cercare nuove versioni / `keep` = Lasciarli come sono (può tornare subito alla versione nuova) (4.6.3) |
+| `update_back_backup` / `update_back_keep` | true / 5 | Copia impostazioni ed elenchi prima di tornare indietro / Quante di queste copie tenere, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Un Setup avviato da te può aggiornare il programma mentre è in uso: i giochi continuano e il programma si riavvia da solo. Disattivato: il Setup chiede e chiude prima il programma, come finora. In quel caso i giochi si fermano. / Attendere il Setup al massimo (minuti), 1–60 (4.1.6) |
 | `autostart` | no | avvia con il PC (una voce di accesso per edizione) |
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
 | `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |
 | `autostart_delay` | 60 | secondi di attesa dopo l'accesso prima di riprendere (0–900); attende anche Steam |
+| `start_order` | `staged` | `staged` = prima finestra e panoramica, il resto uno alla volta, `together` = tutto insieme (4.4.7) |
+| `start_wait_seconds` | `3` | `staged`: secondi di attesa dopo la panoramica (0–120) |
+| `start_pause_seconds` | `2` | `staged`: secondi tra due parti (0–60) |
+| `start_limit_seconds` | `90` | `staged`: continua senza la panoramica dopo questi secondi (10–600) |
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
+| `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
-| `ui_window` | `qt` | Python (4.0.1): quale finestra si apre, `qt` (nuova, consigliata) o `classic` |
+| `stop_all_buttons` | `both` | Pulsanti nella finestra (4.4.0): `both` = Entrambi (consigliato) / `stop` = Solo «Ferma tutto» / `quit` = Solo «Ferma tutto ed esci» / `none` = Nessuno (restano nel menu accanto all'orologio) |
+| `stop_all_hold` | `manual` | Avvii automatici dopo: `manual` = Fermi finché non avvio qualcosa (consigliato) / `minutes` = Fermi per un tempo fisso / `none` = Subito permessi (una pianificazione può riavviare) |
+| `stop_all_hold_minutes` | 60 | Minuti di pausa |
+| `stop_all_parts` | `playtime, achievements, free, cards, tools, events, pictures, scans` | Cosa ferma «Ferma tutto»: `playtime` = Tempo di gioco / `achievements` = Achievement / `free` = Free Packages / `cards` = Carte collezionabili / `tools` = Mercato, codici e pulizia licenze / `events` = Assistente eventi / `pictures` = Caricamento immagini del negozio / `scans` = Ricerche (catalogo, lista gratis, prezzi, desideri) |
+| `stop_all_ask` | `never` | Chiedi prima di fermare: `never` = Mai, basta un clic (consigliato) / `running` = Solo se c'è qualcosa in corso / `always` = Sempre |
+| `stop_quit_ask` | `never` | Chiedi prima di fermare e uscire: `never` = Mai, basta un clic (consigliato) / `running` = Solo se c'è qualcosa in corso / `always` = Sempre |
+| `stop_quit_wait_seconds` | 15 | Secondi concessi ai giochi per chiudersi bene |
+| `stop_quit_resume` | on | Il prossimo avvio automatico riprende ciò che era in corso |
+| `stop_quit_server` | on | Chiudi anche una modalità server in background |
+| `ui_window` | `qt` | Python (da 4.0.1 a 4.6.9): quale finestra si apriva. Senza effetto dalla 4.7.0, c’è solo la finestra Qt |
 | `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): design, colori personali e luce in movimento (posizione, stile, colori, velocità, larghezza …) |
+| `rgb_sync` (4.5.2) | no | Python: Sincronizza l'illuminazione del PC con l'app. Sperimentale: non ancora provato con veri dispositivi RGB. Che funzioni o no, faccelo sapere con una issue su GitHub. |
+| `rgb_source` | `auto` | Connessione: `auto` = Automatico: OpenRGB, altrimenti Windows, `openrgb` = Solo OpenRGB, `windows` = Solo l'illuminazione dinamica di Windows |
+| `rgb_host` / `rgb_port` | `127.0.0.1` / 6742 | Indirizzo del server OpenRGB / Porta del server OpenRGB |
+| `rgb_effect` | `app` | Effetto: `app` = Come nella finestra, `loop`, `comet`, `pulse`, `static` |
+| `rgb_colors` | `app` | Colori: `app` = Come nella finestra, `design`, `accent`, `rainbow` |
+| `rgb_spread` | `device` | Come si distribuisce la luce: `device` = Ogni dispositivo mostra un giro completo, `chain` = Una luce attraversa tutti i dispositivi, `same` = Tutte le lampade dello stesso colore |
+| `rgb_when` | `always` | Quando il PC si illumina: `always` = Sempre, `window` = Solo quando questa finestra è in primo piano, `games` = Solo mentre sono in corso dei giochi |
+| `rgb_brightness` | 100 | Luminosità (percento), 5–100 |
+| `rgb_seconds` / `rgb_fps` | 0 / 30 | Secondi per giro (0 = come nella finestra) / Immagini al secondo (30 consigliato) |
+| `rgb_reverse` / `rgb_restore` | no / sì | Gira al contrario / Ripristina poi l'illuminazione precedente |
+| `rgb_skip` | [] | Dispositivi che partecipano: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): scorrimento fluido, arresto su righe intere, righe per scatto della rotella, altezza delle righe, dimensione del testo |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
-| `welcome_show` | `first` | Schermata di benvenuto: Mostra la schermata di benvenuto: `first` = Solo la prima volta, `always` = A ogni avvio, `never` = Mai (Python, 4.2.7) |
-| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_words` | sì / sì / sì / sì | Schermata di benvenuto: Animazioni / Apertura con il logo / Introduzione in quattro pagine / Parole grandi sopra le immagini (Python, 4.2.7) |
-| `welcome_style` | `wall` | Schermata di benvenuto: Sfondo: `wall` = Parete in movimento dei tuoi giochi, `single` = Una grande immagine alla volta, `colors` = Solo colori (Python, 4.2.7) |
-| `welcome_pick` | `played` | Schermata di benvenuto: Quali giochi: `played` = Prima i più giocati, `random` = Misto casuale (Python, 4.2.7) |
-| `welcome_pictures` / `welcome_dim` | 40 / 25 | Schermata di benvenuto: Numero di immagini / Scurisci le immagini (%) (Python, 4.2.7) |
-| `welcome_speed` / `welcome_word_seconds` / `welcome_fps` | 100 / 2.4 / 60 | Schermata di benvenuto: Velocità delle animazioni (%) / Secondi per parola / Immagini al secondo, al massimo (Python, 4.2.7) |
-| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Schermata di benvenuto: Continua da solo dopo … secondi (0 = attendi il pulsante) / Non mostrare mai questi giochi (AppID) (Python, 4.2.7) |
+| `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 4.4.1) |
+| `review_ach_runs` | sì | Riepilogo dell’anno: Conta le sessioni che sbloccano solo achievement (Python, 4.4.1) |
+| `review_names` | sì | Riepilogo dell’anno: Mostra i nomi dei giochi (anche nelle immagini salvate) (Python, 4.4.1) |
+| `review_humor` | sì | Riepilogo dell’anno: Referenze con una strizzata d’occhio (Python, 4.4.1) |
+| `review_animate` | sì | Riepilogo dell’anno: Pagine e timbro animati (Python, 4.4.1) |
+| `review_remind` | sì | Riepilogo dell’anno: Ricordalo intorno a Capodanno (Python, 4.4.1) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `row_numbers` | sì | Python: Numera le righe degli elenchi di giochi (solo un riferimento durante lo scorrimento, non ordina nulla) (4.1.9) |
 | `test_appid` | 480 | gioco del pulsante di prova |
@@ -68,6 +94,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | sì / no / sì / sì / sì | Eventi di Steam – Scorri la lista delle scoperte quando i saldi danno qualcosa in cambio / Anche senza saldi (non dà nulla) / Prendi l'adesivo gratuito del giorno, se i saldi ne hanno uno / Messaggio su questo PC / Messaggio sul telefono |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Eventi di Steam – Ore tra due controlli [1–48] / Non prima di quest'ora del giorno (0–23) [0–23] / Numero massimo di liste al giorno [1–10] / Pausa per gioco in secondi [1–60] / Annuncia con questi giorni di anticipo (0 = solo all'inizio) [0–14] / Avvisa questi giorni prima della fine (0 = mai) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Eventi di Steam – Avvisami per: `sale` = Inizio di grandi saldi, `open` = Oggetti ancora da prendere oggi, `ending` = Fine dei saldi con oggetti mancanti, `awards` = Steam Awards, `nextfest` = Next Fest con demo gratuite, `fest` = Festival a tema |
+| `tripwire` / `tripwire_stall` / `tripwire_diff` | sì / sì / sì | Allarme – Controlla il tempo di gioco (consigliato) / Avvisa se Steam non aggiunge tempo di gioco / Avvisa se l'app e Steam mostrano ore diverse |
+| `tripwire_minutes` | 120 | Allarme – Minuti senza nuovo tempo prima dell'avviso (30–1440, consigliato 120) |
+| `tripwire_diff_hours` | 3 | Allarme – Differenza ammessa in ore (0,5–100, consigliato 3) |
+| `tripwire_check_minutes` | 10 | Allarme – Chiedi a Steam ogni … minuti (5–120, consigliato 10) |
+| `tripwire_confirm` | 3 | Allarme – Controlli di fila prima dell'avviso (1–20, consigliato 3) |
+| `tripwire_repeat_hours` | 24 | Allarme – Ricorda lo stesso problema dopo … ore (0 = mai, consigliato 24) |
+| `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sì / sì / sì / sì | Allarme – Impara quanto tarda di solito Steam e aspetta di più se serve (consigliato) / Avvisa anche quando torna tutto a posto / Messaggio su questo PC / Messaggio sul telefono |
+| `tripwire_action` | `notify` (`restart`) | Allarme – Se singoli giochi non ricevono tempo: `notify` = Avvisa soltanto (consigliato), `restart` = Avvisa e riavvia questi giochi una volta |
+| `tripwire_ignore` | vuoto | Allarme – Non controllare mai questi giochi (AppID separati da virgole) |
 
 ## Libreria
 | Chiave | Predefinito | Significato |
@@ -114,6 +149,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `slot_share_total` | 32 | Posti per entrambe le modalità insieme (1–32) |
 | `slot_share_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
 | `slot_share_same_game` | sì | Se il gioco in attesa è già in esecuzione, usa il proprio posto |
+| `playlist_active` | `""` | Cosa gira (4.5.1): `""` = Tutta la libreria / `@paid` = Solo giochi a pagamento / `id` = Playlist |
+| `playlists` | `[]` | Playlist: `name`, `games` (≤ 32), `goal` = `endless` (finché non lo fermi) / `total` (finché ogni gioco ha X h) / `each` (X h per gioco, poi stop) / `app` (obiettivo delle impostazioni), `hours`, `parallel` (Giochi insieme (0 = automatico)), `order` = `list` (come in questa lista) / `app` (come scelto sopra la libreria), `excluded` (Avvia anche i giochi della lista di esclusione) |
+| `playlist_paid` | `goal: app` | Solo giochi a pagamento: `goal`, `hours`, `parallel`, `unsold` (Anche giochi che Steam non vende più (prezzo ignoto)) |
 | `slot_share_resume` | `first` | I giochi in pausa riprendono: `first` = per primi, prima di tutti gli altri / `queue` = nell'ordine normale |
 | `slot_share_batch` | 1 | Fai posto quando attendono tanti giochi |
 | `slot_share_wait_minutes` | 60 | … o dopo tanti minuti di attesa (0 = mai) |
@@ -130,9 +168,38 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sì / 14 / 2,0 | protezione rimborso |
 | `licence_check` / `licence_retry_days` | sì / 7 | Escludi i giochi senza licenza / Chiedi di nuovo a Steam dopo (giorni) [1–365] (4.1.8) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
+| `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (4.4.2) |
+| `limit_watch_action` | `room` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
+| `limit_watch_pick` | `most_left` | Quale gioco fa posto: `most_left` = Il più lontano dall'obiettivo / `least_left` = Il più vicino all'obiettivo / `newest` = Avviato per ultimo / `longest_run` = In esecuzione da più tempo |
+| `limit_watch_total` | 32 | Pieno oltre questo numero di giochi (1–32) |
+| `limit_watch_seconds` | 5 | Controlla ogni (secondi) |
+| `limit_watch_after_seconds` | 0 | Solo quando il mio gioco è attivo da (secondi) |
+| `limit_watch_repeat_minutes` | 0 | Ricorda ogni (minuti, 0 = una volta per gioco) |
+| `limit_watch_desktop` | sì | Notifica su questo PC |
+| `limit_watch_phone` | sì | Messaggio nell'app del telefono |
+| `limit_watch_room_default` | sì | Il passaggio unico a `room` (4.6.0) è fatto |
 | `other_device_enabled` / `other_device_action` / `other_device_modes` | sì / `pause` (`notify`) / `playtime, achievements, cards` | Gioco su un altro dispositivo |
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Secondi tra due controlli / Minuti di attesa dopo la fine del gioco / Riprendi dopo questi minuti senza risposta (0 = continua ad aspettare) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sì / sì / no / vuoto | Chiedi ai miei dispositivi Steam collegati (accesso a Steam) / Chiedi al profilo Steam (chiave Web API) / Conta anche i giochi non Steam (solo elenco dispositivi) / Dispositivi che non contano |
+| `rank_card` | sì | Mostra il cacciatore di classifica nella pagina delle statistiche (4.3.8) |
+| `rank_goal_mode` | `list` | Traguardi: `list` = da un elenco / `step` = ogni tot ore |
+| `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Elenco dei traguardi. Separati da punto e virgola, va bene anche 50k. Con un nome diventa un rivale: Amico = 40k. I rivali contano in entrambi i modi. |
+| `rank_step_hours` | 2000 | Un traguardo ogni … ore |
+| `rank_step_rows` | 5 | Quanti mostrarne |
+| `rank_clock` | `seconds` | Conto alla rovescia: `seconds` = al secondo / `minutes` = al minuto / `days` = in giorni |
+| `rank_titles` | sì | Mostra il mio titolo |
+| `rank_pace` | `auto` | Ritmo: `auto` = automatico / `measured` = misurato dall'app / `two_weeks` = ultime due settimane secondo Steam / `plan` = caso migliore (tutti i posti giorno e notte) |
+| `rank_window_days` | 7 | Misura sugli ultimi … giorni |
+| `rank_min_hours` | 12 | Fidati della misura dopo … ore |
+| `rank_history_days` | 0 | Conserva la cronologia misurata per … giorni. 0 = per sempre. La cronologia è un numero all'ora, poi uno al giorno. |
+| `rank_count_free` | sì | Conta i giochi gratuiti |
+| `rank_count_apps` | sì | Conta i programmi |
+| `rank_count_family` | no | Conta i giochi presi in prestito dalla famiglia |
+| `rank_ladder` | no | Chiedi il mio posto a Steam Ladder. Invia il tuo ID Steam e la tua chiave a steamladder.com, nient'altro. Tutto il resto qui sopra funziona anche senza. (4.5.5) |
+| `ladder_key` | `""` | Chiave di Steam Ladder. Viene dal tuo account su steamladder.com. Viene salvata cifrata. |
+| `rank_ladder_area` | `country` | Mostra i rivali: `country` = del mio paese / `world` = di tutto il mondo |
+| `rank_ladder_hours` | 24 | Chiedi di nuovo dopo … ore. 0 = solo con il pulsante. Steam Ladder si aggiorna circa ogni 8 ore. |
+| `rank_ladder_rows` | 5 | Quanti rivali mostrare |
 
 ## Obiettivi
 | Chiave | Predefinito | Significato |
@@ -160,11 +227,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_chart_*` | 90, `day`, `auto` | Grafico: periodo in giorni (0 = tutto), barra per `day`/`week`/`month`/`year`, fonte, scala logaritmica, totale progressivo |
 | `ach_count_library` | attivo | contare tutti gli obiettivi della libreria |
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
+| `ach_table_on` | attivo | Mostra la tabella "libreria, pacchetti gratuiti, tutto Steam" nella scheda Obiettivi (4.6.4) |
+| `ach_table_games` | attivo | Colonna con il numero di giochi (4.6.4) |
+| `ach_table_have` | attivo | Colonna con quelli che hai già (4.6.4) |
+| `ach_table_gone` | disattivato | Conta anche i giochi non più in vendita (4.6.4) |
+| `ach_table_only_games` | disattivato | "Tutti i giochi su Steam": solo giochi veri, niente demo né software (4.6.4) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (3.6.2) |
 | `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (4.2.6) |
 | `move_compare` | `content` | come si confronta una copia spostata: `content` (contenuto) o `size` (dimensione) (4.2.6) |
 | `move_originals` | `delete` | originali dopo lo spostamento: `delete` (eliminare) o `keep` (conservare) (4.2.6) |
+| `connect_settings` | `old` | quali impostazioni contano quando si collega una vecchia cartella: `old` (quelle della cartella) o `new` (quelle di questo PC) (4.5.8) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages
@@ -184,6 +257,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / no / sì | numeri di lingua Steam; `any` o `all`, solo con doppiaggio completo, tenere i titoli senza dati |
 | `free_pause_when_playing` / `free_pause_resume_minutes` | sì / 0 | pausa del riscatto mentre giochi; minuti extra dopo la chiusura del gioco |
 | `free_watch_hours` / `free_watch_claim` | 0 / sì | sentinella |
+| `free_live` / `free_live_minutes` | sì / 5 | leggere l'elenco delle modifiche di Steam; minuti tra due letture (1–1440) |
+| `free_live_first` / `free_live_tell` | all / all | che cosa passa in testa / che cosa viene segnalato: `all`, `timed` (solo con data di fine), `off` |
+| `free_live_claim` | no | aggiungere subito le scoperte, anche se Free Packages non è in funzione |
+| `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | sì / 6 / 30 | ricordare i pacchetti non ancora usciti; ricontrollarli ogni … ore; dimenticare una scoperta dopo … giorni |
+| `free_live_catalog` | sì | scrivere i giochi modificati nel catalogo di Steam (richiede `catalog_cache`) |
 | `pipeline_loop` | sì | ciclo continuo: pacchetti successivi dopo l’attesa (gli altri passi della pipeline sono stati rimossi nella 3.4.8) |
 
 ## Strumenti
@@ -209,7 +287,41 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `market_backoff_minutes` | 5 | Attesa dopo “troppe richieste” (minuti) (4.0.4) |
 | `market_price_hours` | 12 | Usa un prezzo per (ore) (4.0.4) |
 | `market_currency` | 3 | Valuta finché il portafoglio è sconosciuto (4.0.4) |
-| `market_destroy_enabled` | off | Consenti gemme e medaglie (non annullabile) (4.0.4) |
+| `market_destroy_enabled` | off | Consenti gemme, medaglie e pacchetti (non annullabile) (4.0.4) |
+| `market_orders_with_prices` | off | «Ottieni prezzi» chiede anche l’ordine d’acquisto più alto (4.3.2) |
+| `market_order_min_percent` | 70 | Vendi a un ordine d’acquisto solo da questa quota dell’offerta più economica (%, 0 = sempre) (4.3.2) |
+| `market_order_levels` | 1 | Quanti livelli di prezzo degli ordini d’acquisto usare (4.3.2) |
+| `market_reprice_raise` | on | I nuovi prezzi possono anche salire (4.3.2) |
+| `market_reprice_max_drop` | 50 | Non abbassare mai un prezzo di più di (%) (4.3.2) |
+| `market_reprice_min_change` | 1 | Ignora variazioni di prezzo più piccole (centesimi) (4.3.2) |
+| `market_reprice_min_days` | 0 | Solo inserzioni vecchie almeno questi giorni (4.3.2) |
+| `market_booster_keep` | 0 | Pacchetti di ogni gioco che restano chiusi (4.3.2) |
+| `market_booster_gems_keep` | 0 | Gemme da conservare (4.3.2) |
+| `market_booster_untradable` | off | Usa anche gemme che danno un pacchetto non scambiabile (4.3.2) |
+| `market_booster_max` | 10 | Pacchetti creati in una volta al massimo (0 = senza limite) (4.3.2) |
+| `market_trade_bot` | on | Mostra le carte mancanti presso il bot di scambio (SteamCardExchange) (4.3.4) |
+| `market_trade_filter` | all | L'elenco delle medaglie mostra: `all` tutte le medaglie, `some` solo con carte presso il bot, `complete` solo se il bot ha tutte le carte mancanti (4.3.4) |
+| `market_trade_max_missing` | 0 | Con questo filtro: carte mancanti al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_max_credits` | 0 | Con questo filtro: crediti per carta al massimo (0 = qualsiasi) (4.3.4) |
+| `market_trade_auto` | off | Controlla il bot a ogni caricamento delle medaglie (4.3.4) |
+| `market_trade_details` | on | "Carte mancanti" legge anche la pagina del gioco presso il bot (4.3.4) |
+| `market_trade_hours` | 6 | Usa le scorte del bot per (ore) (4.3.4) |
+| `inventory_filter` | {} | Filtri (4.3.6) |
+| `inventory_protect` | [] | Proteggi / sblocca (4.3.6) |
+| `inventory_kinds` | card, foil, booster, background, emoticon, other | «Vendi tutto» comprende (4.3.6) |
+| `inventory_keep_copies` | 0 | Copie di ogni oggetto che restano (4.3.6) |
+| `inventory_keep_foil` | off | Non vendere mai le carte foil (4.3.6) |
+| `inventory_min_price` | 0.03 | Prezzo minimo pagato dall'acquirente (4.3.6) |
+| `inventory_review_above` | 2.0 | Sopra questo prezzo solo uno alla volta (0 = disattivato) (4.3.6) |
+| `inventory_daily_items` | 0 | Pezzi al giorno al massimo (0 = senza limite) (4.3.6) |
+| `inventory_daily_value` | 0.0 | Importo al giorno al massimo (0 = senza limite) (4.3.6) |
+| `inventory_fresh_hours` | 6 | Prima di una vendita, richiedi di nuovo i prezzi più vecchi di (ore) (4.3.6) |
+| `inventory_autoload` | on | Carica l'inventario all'apertura di questa pagina (4.3.6) |
+| `inventory_autoprice` | off | Chiedi i prezzi subito dopo il caricamento (4.3.6) |
+| `inventory_skip_games` | "" | Non caricare gli inventari di questi giochi (AppID) (4.3.6) |
+| `inventory_load_pause` | 3.0 | Pausa tra due inventari (secondi) (4.3.6) |
+| `inventory_double` | market | Doppio clic (4.3.6) |
+| `inventory_columns` | name, game, kind, count, net, total, state | Colonne (4.3.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -219,6 +331,30 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
 | `collections_auto_rules` | [] | regole automatiche personali per le raccolte (3.9.6) |
 | `collections_min_size` | 2 | raccolta più piccola delle regole integrate (3.9.6) |
+| `store_search_facts_limit` | 200 | giochi interrogati per clic su “Carica tempi e ProtonDB” nella ricerca del negozio (4.3.3) |
+| `proton_cache_days` | 30 | giorni prima di chiedere di nuovo a ProtonDB per un gioco (4.3.3) |
+| `proton_pause_ms` | 300 | pausa tra due domande a ProtonDB in millisecondi (4.3.3) |
+| `bundles_auto` | sì | Ricarica da solo quando l'elenco è troppo vecchio (4.5.4) |
+| `bundles_cache_hours` | 24 | Troppo vecchio dopo (ore) (4.5.4) |
+| `bundles_full_days` | 14 | Ripassa tutti i numeri dopo (giorni) (4.5.4) |
+| `bundles_pause_ms` | 500 | Pausa tra due domande (ms) (4.5.4) |
+| `bundles_limit` | 5000 | Righe mostrate al massimo (0 = tutte, consigliato 5000) (4.5.4) |
+| `bundles_double` | store | Doppio clic (4.5.4) |
+| `cart_max_items` | 50 | Al massimo per clic (4.5.4) |
+| `cart_batch` | 10 | Inviati insieme (4.5.4) |
+| `cart_pause_ms` | 1000 | Pausa tra due invii (ms) (4.5.4) |
+| `cart_confirm` | sì | Mostra prima l'elenco con i prezzi di oggi (4.5.4) |
+| `cart_warn_total` | 50 | Chiedi ancora oltre (€, 0 = mai) (4.5.4) |
+| `cart_unmark` | sì | Poi togli i segni (4.5.4) |
+| `cart_open` | browser | Dopo (4.5.4) |
+| `pkgs_on` | off | Metti in cache l'intero catalogo dei pacchetti (4.6.2) |
+| `pkgs_scope` | hidden | Quanto (4.6.2) |
+| `pkgs_stream` | sì | Aggiorna i pacchetti modificati dall'elenco delle modifiche di Steam (4.6.2) |
+| `pkgs_minutes` | 5 | Guarda l'elenco delle modifiche ogni (minuti) (4.6.2) |
+| `pkgs_full_days` | 30 | Ripercorri tutto dopo (giorni) (4.6.2) |
+| `pkgs_recent` | 100000 | Numeri più recenti nel giro breve (4.6.2) |
+| `pkgs_pause_ms` | 500 | Pausa tra due domande (ms) (4.6.2) |
+| `pkgs_single` | off | Mostra anche i pacchetti con un solo gioco nella ricerca dei pacchetti (4.6.2) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono
@@ -226,8 +362,41 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 |---|---|---|
 | `remote_enabled` | no | acceso/spento |
 | `remote_port` | 8765 | porta |
+| `remote_address` (4.6.6) | – | Indirizzo nel codice QR; vuoto = il primo (rete domestica) |
 | `remote_tls` | sì | cifratura |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
+| `remote_relay` (4.5.9) | off | Raggiungere questo PC fuori casa tramite la mia cassetta postale |
+| `remote_relay_url` | – | Indirizzo della cassetta postale |
+| `remote_relay_access` / `remote_relay_key` | – | Le due chiavi della cassetta postale, salvate cifrate |
+| `remote_relay_actions` | on | Comandare anche fuori casa (disattivato: solo guardare) |
+| `remote_relay_login` | on | Accesso a Steam anche fuori casa |
+| `remote_relay_log` | on | Mostrare il registro anche fuori casa |
+| `push_enabled` (4.3.1) | no | Invia messaggi al telefono |
+| `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `notice` = Eventi di Steam (saldi, adesivi, date), `offline` = Allarme: il PC non è più raggiungibile, `started` = È stato avviato qualcosa |
+| `push_topic` | – | Canale privato (tienilo segreto come una password) |
+| `push_server` / `push_token` | `https://ntfy.sh` / – | Server ntfy / Token di accesso (facoltativo) |
+| `push_offline_minutes` / `push_offline_running` | 30 / sì | Allarme offline dopo (minuti) / Allarme offline solo se qualcosa è in corso |
+| `push_names` / `push_pc_name` | sì / no | Indica i nomi dei giochi / Indica il nome di questo PC |
+| `push_collect_minutes` | 5 | Raggruppa i giochi finiti per (minuti, 0 = subito) |
+| `push_priority` | 3 | Importanza (1 = senza suono, 5 = urgente) |
+| `push_quiet` / `push_quiet_from` / `push_quiet_to` | no / 22 / 8 | Ore di silenzio: arrivano senza suono / Silenzio dalle (ora) / Silenzio fino alle (ora) |
+| `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
+| `push_day_max` | 100 | Numero massimo di messaggi al giorno |
+| `push_click` | sì | Toccando un messaggio si apre la nostra app |
+| `phone_login` (4.4.6) | sì | Accesso a Steam con il telefono: Consenti l'accesso con il telefono |
+| `phone_login_keep` | sì | Conserva questo accesso cifrato e rinnovalo da solo |
+| `phone_login_notify` | sì | Avvisa il telefono quando serve un accesso |
+| `phone_login_minutes` | 5 | Attesa della conferma (minuti) (1–30) |
+| `phone_login_name` | – | Nome che Steam mostra per questo PC (vuoto = automatico) |
+| `morning_enabled` (4.3.9) | sì | Rapporto del buongiorno: Invia il rapporto |
+| `morning_hour` / `morning_minute` | 8 / 0 | Ora (0–23) / Minuto (0–59) |
+| `morning_days` | [0,1,2,3,4,5,6] | In questi giorni |
+| `morning_late_hours` | 6 | PC spento: invialo ancora fino a queste ore dopo (0 = solo puntuale) |
+| `morning_parts` | `hours, games, free, ach, errors, now, total, joke` | Cosa contiene: `hours` = Ore giocate, `games` = Giochi con più ore, `free` = Nuovi giochi gratis, `ach` = Nuovi achievement, `errors` = Errori, `now` = Cosa è in esecuzione adesso, `total` = Tempo di gioco totale, `joke` = Una battuta finale |
+| `morning_top` | 3 | Numero massimo di nomi per riga |
+| `morning_skip_empty` | no | Non inviare nulla se non è successo nulla |
+| `morning_phone` / `morning_desktop` | sì / no | Messaggio sul telefono / Messaggio su questo PC |
+| `morning_push_names` | no | Invia anche i nomi dei giochi tramite il server push esterno (ntfy) |
 
 ## Assistenti IA (MCP)
 | Chiave | Predefinito | Significato |
@@ -259,6 +428,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | Chiave | Predefinito | Significato |
 |---|---|---|
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = solo memoria, ricostruita a ogni avvio (3.7.4) |
+| `catalog_memory` | `auto` | quanto del catalogo Steam sta nella RAM: `full` = tutto, `part` = solo la parte attiva, `auto` = in base alla RAM installata (4.4.5) |
+| `catalog_memory_auto_gb` | `24` | `auto`: tutto nella RAM a partire da questi GB (2–1024) |
+| `catalog_memory_entries` | `5000` | `part`: app i cui dati completi restano nella RAM (500–400000) |
 | `cache_refresh` | `{}` | regola di aggiornamento per cache: `auto`, `never` o ogni N `minutes`/`hours`/`days` quando completa; minimo 60 min (catalogo, controllo del profilo, Free Packages) o 15 min (3.7.4) |
 | `catalog_prices` | `false` | conservare il prezzo attuale e il minimo storico di ogni app a pagamento del catalogo, al massimo una volta al giorno (3.7.4) |
 | `profile_scan_scope` | `catalog` | quali giochi copre il controllo del profilo Steam: `library` = solo la tua libreria, `catalog` = la tua libreria, poi il resto del catalogo Steam (consigliato); le sue risposte restano valide almeno 7 giorni, qualunque cosa dica `cache_refresh` (3.8.9) |

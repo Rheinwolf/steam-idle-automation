@@ -10,6 +10,7 @@ struct PCSettingsView: View {
     @State private var slots: Double?
     @State private var askForget = false
     @State private var appSettings = false
+    @State private var pairing = false
 
     var body: some View {
         if let pc = model.current {
@@ -42,15 +43,39 @@ struct PCSettingsView: View {
                 } header: { Text(t("notifications")) }
                 .listRowBackground(rowBackground)
 
+                if model.ping?.canPush == true { PushSection().listRowBackground(rowBackground) }
+
                 Section(t("about")) {
                     LabeledContent(t("pc_program"), value: "\(pc.programLabel) v\(model.status?.version ?? pc.version)")
                     LabeledContent(t("pair_host"), value: "\(pc.host):\(pc.port)")
                     Label(pc.encrypted ? "\(t("enc_on")) · \(Pairing.prettyFingerprint(pc.fp, groups: 4))" : t("enc_off"),
                           systemImage: pc.encrypted ? "lock.fill" : "lock.open.trianglebadge.exclamationmark")
                         .foregroundStyle(pc.encrypted ? Sia.ok : Sia.warn)
-                    Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary)
+                    if let way = model.reach { Label(t("via_now", way.label), systemImage: way.icon) }
+                    VersionButton()
                 }
                 .listRowBackground(rowBackground)
+
+                if !model.prefs.overview { // the overview is switched off: its list lives here
+                    Section(t("pcs_title")) {
+                        ForEach(model.pcs) { other in
+                            Button { Haptics.tap(model.prefs); Task { await model.open(other.id) } } label: {
+                                HStack {
+                                    VStack(alignment: .leading) {
+                                        Text(other.name).foregroundStyle(Color.primary)
+                                        Text("\(other.host):\(other.port)").font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if other.id == pc.id { Image(systemName: "checkmark") }
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .disabled(other.id == pc.id)
+                        }
+                        Button { pairing = true } label: { Label(t("add_pc"), systemImage: "plus") }
+                    }
+                    .listRowBackground(rowBackground)
+                }
 
                 Section {
                     Button { appSettings = true } label: { Label(t("settings_title"), systemImage: "paintpalette") }
@@ -63,10 +88,56 @@ struct PCSettingsView: View {
                 Button(t("cancel"), role: .cancel) {}
             }
             .sheet(isPresented: $appSettings) { AppSettingsView() }
+            .sheet(isPresented: $pairing) { PairView() }
         }
     }
 
     private var rowBackground: some View { RowBackground() }
+}
+
+/// Messages that arrive even when this app is closed: the PC sends them through the free app "ntfy" (v4.3.1).
+struct PushSection: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    @State private var busy = false
+
+    var body: some View {
+        let p = model.push ?? PushInfo()
+        Section {
+            Toggle(t("push_enable"), isOn: Binding(get: { p.enabled }, set: { run($0 ? "push_on" : "push_off") }))
+                .disabled(busy || model.push == nil)
+                .task(id: model.openId) { await model.loadPush() }
+            if p.enabled {
+                Text([1, 2, 3].map { t("push_step\($0)") }.joined(separator: "\n")).font(.callout)
+                Button { openURL(PushInfo.appStore) } label: { Label(t("push_get"), systemImage: "arrow.down.app") }
+                if p.topic.isEmpty {
+                    Label(t("push_plain"), systemImage: "lock.open.trianglebadge.exclamationmark").foregroundStyle(Sia.warn)
+                } else {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(t("push_topic")).font(.caption).foregroundStyle(.secondary)
+                        Text(p.topic).font(.body.monospaced().bold()).textSelection(.enabled)
+                        if p.server != PushInfo.defaultServer { Text(p.server).font(.callout).textSelection(.enabled) }
+                    }
+                    Button {
+                        UIPasteboard.general.string = p.topic
+                        model.show(t("push_copied"))
+                    } label: { Label(t("push_copy"), systemImage: "doc.on.doc") }
+                }
+                Button { run("push_test") } label: { Label(t("push_test"), systemImage: "paperplane") }.disabled(busy)
+                if !p.state.isEmpty { Text(p.state).font(.callout).foregroundStyle(p.error.isEmpty ? Color.secondary : Sia.bad) }
+            }
+        } header: { Text(t("push_title")) } footer: { Text(t("push_hint")) }
+    }
+
+    private func run(_ action: String) {
+        busy = true
+        Task {
+            await model.pushAction(action)
+            busy = false
+            try? await Task.sleep(for: .seconds(3)) // by then the test went out
+            await model.loadPush()
+        }
+    }
 }
 
 /// Row background of the settings lists: glass-like on every look.
@@ -77,20 +148,32 @@ struct RowBackground: View {
     }
 }
 
-enum AppInfo {
-    static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
-}
-
 /// Settings of the app itself: start screen, shown PCs, design (basic + Advanced), behaviour, notifications.
 struct AppSettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var advanced = false
+    @State private var liveMore = false
 
     var body: some View {
         let r = AppPrefs.recommended
         NavigationStack {
             Form {
+                Section {
+                    Toggle(rec(t("ov_show"), r.overview), isOn: Binding(get: { model.prefs.overview }, set: { on in withAnimation { model.setOverview(on) } }))
+                    if model.prefs.overview {
+                        picker(t("start_title"), \.start, [("auto", t("start_auto")), ("overview", t("start_overview")), ("last", t("start_last"))]
+                               + model.pcs.map { ($0.id, t("start_pc", model.label($0))) }, r.start)
+                    } else {
+                        Picker(t("main_pc"), selection: Binding(get: { model.pcs.contains { $0.id == model.prefs.start } ? model.prefs.start : "last" },
+                                                                set: { v in var p = model.prefs; p.start = v; model.setPrefs(p) })) {
+                            ForEach(model.pcs) { Text(model.label($0)).tag($0.id) }
+                            Text(t("start_last")).tag("last")
+                        }
+                    }
+                } header: { Text(t("start_title")) } footer: { Text(t("ov_hint")) }
+                .listRowBackground(RowBackground())
+
                 Section {
                     DesignPreview()
                         .listRowInsets(EdgeInsets())
@@ -116,6 +199,7 @@ struct AppSettingsView: View {
 
                 Section {
                     DisclosureGroup(t("ios_advanced"), isExpanded: $advanced) {
+                        slider(t("ios_haptic_strength"), \.hapticStrength, 0.3...1, 0.1, r.hapticStrength, "%.1f")
                         toggle(t("ios_interactive"), \.interactiveGlass)
                         toggle(t("ios_morph"), \.morphing)
                         slider(t("ios_radius"), \.cornerRadius, 8...32, 1, r.cornerRadius, "%.0f pt")
@@ -136,6 +220,19 @@ struct AppSettingsView: View {
                 }
                 .listRowBackground(RowBackground())
 
+                Section {
+                    toggle(t("lv_on"), \.liveActivity)
+                    DisclosureGroup(t("ios_advanced"), isExpanded: $liveMore) {
+                        toggle(t("sec_playtime"), \.livePlaytime)
+                        toggle(t("sec_achievements"), \.liveAchievements)
+                        toggle(t("sec_free"), \.liveFree)
+                        toggle(t("lv_button"), \.liveButton)
+                        toggle(t("lv_clock"), \.liveClock)
+                    }
+                } header: { Text(t("lv_title")) } footer: { Text(t("lv_hint") + "\n\n" + t(SharedBox.available ? "w_group_ok" : "w_no_group")) }
+                .listRowBackground(RowBackground())
+                .onChange(of: model.prefs.liveActivity) { LiveKeeper.reset() }
+
                 Section(t("ios_notify_kinds")) {
                     toggle(t("n_game_finished", "…"), \.notifyGameFinished)
                     toggle(t("n_finished", "…"), \.notifyModuleFinished)
@@ -147,12 +244,18 @@ struct AppSettingsView: View {
                 .listRowBackground(RowBackground())
 
                 Section {
-                    picker(t("start_title"), \.start, [("auto", t("start_auto")), ("overview", t("start_overview")), ("last", t("start_last"))]
-                           + model.pcs.map { ($0.id, t("start_pc", $0.name)) }, r.start)
-                } header: { Text(t("start_title")) } footer: { Text(t("start_hint")) }
+                    picker(t("road_title"), \.road, [("auto", t("road_auto")), ("home", t("road_home")), ("only", t("road_only"))], "")
+                        .pickerStyle(.inline).labelsHidden()
+                    ForEach(model.pcs) { pc in
+                        VStack(alignment: .leading) {
+                            Text(pc.name)
+                            Text(t(pc.relay == nil ? "road_none" : "road_ready")).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                } header: { Text(t("road_title")) } footer: { Text(t("road_hint")) }
                 .listRowBackground(RowBackground())
 
-                if model.pcs.count > 1 {
+                if model.pcs.count > 1 && model.prefs.overview {
                     Section {
                         ForEach(model.pcs) { pc in
                             Toggle(isOn: Binding(get: { !model.prefs.hidden.contains(pc.id) }, set: { model.setHidden(pc.id, !$0) })) {
@@ -166,7 +269,9 @@ struct AppSettingsView: View {
                     .listRowBackground(RowBackground())
                 }
 
-                Section { Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary) }
+                Section {
+                    NavigationLink { AboutView { dismiss() } } label: { Label(t("about"), systemImage: "info.circle") }
+                } footer: { VersionButton() }
                     .listRowBackground(RowBackground())
             }
             .scrollContentBackground(.hidden)

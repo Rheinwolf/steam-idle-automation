@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, event_helper, family, folder_move, other_device, play_detect
-from .. import pictures, price_target, setup_live, slot_share, stats_editor, store_pictures, update_auto, update_watch, updater, welcome
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater, welcome
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -102,7 +102,8 @@ def choice(key: str, choices: tuple, label: str = "", hint: str = "", **kw) -> F
 
 # -- explaining lines --------------------------------------------------------------------
 def api_mode(t: Tr, s: Settings) -> str:
-    return t("api_mode_label") + " " + t("api_mode_hybrid" if len(s.api_key.strip()) == 32 else "api_mode_local")
+    size = len(s.api_key.strip())
+    return t("api_mode_label") + " " + t({0: "api_mode_local", 32: "api_mode_hybrid"}.get(size, "api_mode_invalid"))
 
 
 def playtime_mode(t: Tr, s: Settings) -> str:
@@ -155,6 +156,10 @@ def _pool_full(s: Settings) -> bool:
 
 def share_note(t: Tr, s: Settings) -> str:
     return slot_share.note(t, s)[0]
+
+
+def limit_note(t: Tr, s: Settings) -> str:
+    return t("lw_pause_note") if s.limit_watch and s.pause_when_playing else ""
 
 
 def share_warn(s: Settings) -> bool:
@@ -259,6 +264,18 @@ def _spic_hours(s: Settings) -> bool:
     return s.spic_when == "window"
 
 
+def _push_alarm(s: Settings) -> bool:
+    return s.push_enabled and "offline" in s.push_tell
+
+
+def _steps(s: Settings) -> bool:
+    return s.rank_goal_mode == "step"
+
+
+def _measured(s: Settings) -> bool:
+    return s.rank_pace in ("auto", "measured")
+
+
 def on(key: str) -> Callable[[Settings], bool]:
     return lambda s: bool(getattr(s, key))
 
@@ -276,6 +293,15 @@ def _extra(key: str, label: str, step: float = 1) -> Field:
     return number(key, low, high, step, label, digits=1 if isinstance(ax.DEFAULTS[key], float) else 0)
 
 
+def _limit(key: str, label: str, step: float = 1) -> Field:
+    return number(key, *limit_watch.LIMITS[key], step, label, needs=on("limit_watch"),
+                  digits=0 if isinstance(limit_watch.DEFAULTS[key], int) else 1)
+
+
+def _rank(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *rh.LIMITS[key], step, **kw)
+
+
 def _share(key: str, label: str, step: float = 1) -> Field:
     low, high = slot_share.LIMITS[key]
     return number(key, low, high, step, label, needs=on("slot_share"),
@@ -286,6 +312,8 @@ def _family(key: str, label: str, hint: str = "") -> Field:
     return number(key, *family.LIMITS[key], label=label, hint=hint, needs=on("family_enabled"))
 
 
+_RGB_EFFECTS = (("app", "rgb_like_window"), *_pairs("qt_glow_style_", rgb_sync.EFFECTS[1:]))
+_RGB_COLORS = (("app", "rgb_like_window"), *_pairs("qt_glow_colors_", rgb_sync.COLORS[1:]))
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _PT_ORDER = _pairs("pt_order_", cfg.PT_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
@@ -331,6 +359,25 @@ GROUPS: tuple[Group, ...] = (
             Part("account_backups", ("acc_open_backups",)),
         ), advanced=True),
     )),
+    Group("tripwire", "tw_title", "RINGER", (
+        Section(items=(
+            switch("tripwire", "tw_on"),
+            switch("tripwire_stall", "tw_stall", needs=on("tripwire")),
+            switch("tripwire_diff", "tw_diff", needs=on("tripwire")),
+            Part("tripwire", ("tw_check",)),
+        )),
+        Section(advanced=True, items=(
+            *(number(key, low, high, 0.5 if isinstance(default, float) else 1, key.replace("tripwire_", "tw_"),
+                     digits=1 if isinstance(default, float) else 0, needs=on("tripwire"))
+              for key, (default, low, high) in tripwire.LIMITS.items()),
+            choice("tripwire_action", _pairs("tw_action_", tripwire.ACTIONS), "tw_action", needs=on("tripwire_stall")),
+            Field("tripwire_ignore", IDS, "tw_ignore", clean=tripwire.parse_ids, needs=on("tripwire")),
+            switch("tripwire_learn", "tw_learn", needs=on("tripwire")),
+            switch("tripwire_recovered", "tw_recovered", needs=on("tripwire")),
+            switch("tripwire_desktop", "ev_desktop", needs=on("tripwire")),
+            switch("tripwire_phone", "ev_phone", needs=on("tripwire")),
+        )),
+    ), hint="tw_hint"),
     Group("events", "ev_title", "CALENDAR", (
         Section(items=(
             choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
@@ -353,6 +400,24 @@ GROUPS: tuple[Group, ...] = (
             switch("event_phone", "ev_phone"),
         ), advanced=True),
     )),
+    Group("morning", "mr_title", "MAIL", (
+        Section(items=(
+            switch("morning_enabled", "mr_enabled"),
+            *(number(key, *morning_report.LIMITS[key][1:], label=key.replace("morning_", "mr_"), needs=on("morning_enabled"))
+              for key in ("morning_hour", "morning_minute")),
+            Part("morning", ("mr_preview",)),
+        ), hint="mr_hint"),
+        Section(items=(
+            Field("morning_parts", MULTI, "mr_parts", choices=_pairs("mr_part_", morning_report.PARTS)),
+            number("morning_top", *morning_report.LIMITS["morning_top"][1:], label="mr_top"),
+            Field("morning_days", MULTI, "mr_days", choices=tuple((d, f"mr_day_{d}") for d in morning_report.DAYS)),
+            number("morning_late_hours", *morning_report.LIMITS["morning_late_hours"][1:], label="mr_late_hours"),
+            switch("morning_skip_empty", "mr_skip_empty"),
+            switch("morning_phone", "mr_phone"),
+            switch("morning_push_names", "mr_push_names", needs=on("morning_phone")),
+            switch("morning_desktop", "mr_desktop"),
+        ), advanced=True),
+    )),
     Group("run", "view_playtime", "PLAY", (
         Section(items=(
             number("max_parallel", 1, STEAM_PARALLEL_LIMIT, when=lambda s: not s.slot_share),
@@ -363,6 +428,9 @@ GROUPS: tuple[Group, ...] = (
             choice("playtime_order", _PT_ORDER, "achievements_order"),
             switch("watch_for_new_games"),
             switch("pause_when_playing"),
+            switch("limit_watch", "lw_on", hint="lw_on_hint"),
+            choice("limit_watch_action", _pairs("lw_action_", limit_watch.ACTIONS), "lw_action", needs=on("limit_watch")),
+            Note(limit_note),
         )),
         Section("share_title", (
             switch("slot_share", "share_on"),
@@ -380,7 +448,7 @@ GROUPS: tuple[Group, ...] = (
                   clean=lambda x: x.strip().upper(), when=_prices),
             Field("itad_key", SECRET, hint="hint_itad_key", clean=str.strip,
                   when=lambda s: _prices(s) and s.price_source == price_target.SOURCE_LOWEST),
-            Part("prices", ("price_import_csv", "price_reload")),
+            Part("prices", ("itad_get_key", "price_import_csv", "price_reload")),
         )),
         Section("group_beat", (
             choice("beat_kind", _pairs("beat_kind_", bt.KINDS), when=_beat_used),
@@ -411,6 +479,16 @@ GROUPS: tuple[Group, ...] = (
             _share("slot_share_slow_max", "share_slow_max"),
             _share("slot_share_slow_minutes", "share_slow_minutes", 5),
         ), title="share_title", advanced=True),
+        Section(items=(
+            choice("limit_watch_pick", _pairs("share_pick_", slot_share.PICKS), "share_pick",
+                   needs=lambda s: s.limit_watch and s.limit_watch_action == limit_watch.ACTION_ROOM),
+            _limit("limit_watch_total", "lw_total"),
+            _limit("limit_watch_after_seconds", "lw_after", 5),
+            _limit("limit_watch_repeat_minutes", "lw_repeat", 5),
+            _limit("limit_watch_seconds", "lw_seconds"),
+            switch("limit_watch_desktop", "lw_desktop", needs=on("limit_watch")),
+            switch("limit_watch_phone", "lw_phone", needs=on("limit_watch")),
+        ), title="lw_title", advanced=True),
         Section(items=(
             Field("excluded", IDS, hint="hint_excluded", clean=cfg.parse_excluded),
             Field("pause_ignore", IDS, hint="hint_pause_ignore", clean=play_detect.parse_ignore_list),
@@ -452,6 +530,13 @@ GROUPS: tuple[Group, ...] = (
             switch("ach_count_steam"),
             Part("ach_count", ("ach_count_explain_btn",)),
         ), "ach_count_hint"),
+        Section("ar_btn", (
+            switch("ach_table_on"),
+            switch("ach_table_games", when=on("ach_table_on")),
+            switch("ach_table_have", when=on("ach_table_on")),
+            switch("ach_table_gone", when=on("ach_table_on")),
+            switch("ach_table_only_games", when=on("ach_table_on")),
+        ), "ach_table_hint"),
         Section("pace_group", (
             _pace("ach_pace_first_delay_minutes", "pace_first_delay", 0, 1440, needs=_pace_on),
             _pace("ach_pace_even_share", "pace_even_share", 0, 100, 5, needs=_pace_on),
@@ -494,47 +579,62 @@ GROUPS: tuple[Group, ...] = (
             _extra("ach_scan_delay_ms", "xt_delay", 50),
         ), advanced=True),
     )),
+    Group("rank", "rk_title", "MARKET", (
+        Section(items=(
+            switch("rank_card"),
+            switch("rank_titles"),
+            choice("rank_goal_mode", _pairs("rank_goal_mode_", rh.GOAL_MODES)),
+            _rank("rank_step_hours", 500, needs=_steps),
+            _rank("rank_step_rows", needs=_steps),
+            Field("rank_goals", TEXT, hint="rk_goals_hint", clean=str.strip, check=rh.goals_ok),
+            choice("rank_clock", _pairs("rank_clock_", rh.CLOCKS)),
+            choice("rank_pace", _pairs("rank_pace_", rh.PACES)),
+        )),
+        Section("rk_section_ladder", (
+            switch("rank_ladder"),
+            Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
+            Part("rank_key", ("rk_key_btn",)),
+            choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
+        ), "rk_ladder_hint"),
+        Section(advanced=True, items=(
+            _rank("rank_window_days", needs=_measured),
+            _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
+            _rank("rank_history_days", 30, hint="rk_history_hint"),
+            switch("rank_count_free"),
+            switch("rank_count_apps"),
+            switch("rank_count_family"),
+            _rank("rank_ladder_hours", hint="rk_hours_hint", needs=on("rank_ladder")),
+            _rank("rank_ladder_rows", needs=on("rank_ladder")),
+        )),
+    )),
     Group("library", "group_library", "LIBRARY", (
         Section(items=(
             Field("extra_appids", IDS, hint="hint_extra_appids", clean=cfg.parse_excluded),
             Part("done_lists", ("reset",)),
         )),
-        Section("pic_title", (
-            switch("pic_library", hint="qt_pic_first"),
-            switch("pic_store_lists"),
-            switch("pic_sgdb"),
-            Field("sgdb_key", SECRET, hint="sgdb_key_hint", clean=str.strip, needs=on("pic_sgdb")),
-            Part("pictures", ("sgdb_get_key", "pic_retry_now", "pic_clear")),
-        ), "pic_hint"),
-        Section("pic_title", (
-            switch("pic_steam_lookup"),
-            choice("pic_sgdb_style", _pairs("pic_style_", pictures.STYLES), needs=_sgdb),
-            switch("pic_sgdb_humor", needs=_sgdb),
-            switch("pic_sgdb_nsfw", needs=_sgdb),
-            number("pic_retry_days", *pictures.RETRY_DAYS),
-            switch("qt_pic_preload"),
-            switch("qt_pic_prefetch"),
-            number("qt_pic_memory_mb", 16, 8192, 16),
-        ), advanced=True),
-        Section("spic_title", (
-            choice("spic_scope", _pairs("spic_scope_", store_pictures.SCOPES)),
-            choice("spic_size", _pairs("spic_size_", store_pictures.SIZES)),
-            number("spic_cap_gb", *store_pictures.LIMITS["spic_cap_gb"]),
-            Part("store_pictures", ("spic_start", "spic_pause", "spic_stop", "spic_delete", "spic_folder")),
-        ), "spic_hint"),
-        Section("spic_title", (
-            *(switch(k, needs=_whole_store) for k in (*store_pictures.KIND_KEYS, "spic_soon")),
-            number("spic_min_reviews", *store_pictures.LIMITS["spic_min_reviews"], needs=_whole_store),
-            choice("spic_when", _pairs("spic_when_", store_pictures.WHEN)),
-            number("spic_from_hour", 0, 23, when=_spic_hours),
-            number("spic_to_hour", 0, 23, when=_spic_hours),
-            switch("spic_pause_playing"),
-            *(number(k, *store_pictures.LIMITS[k]) for k in ("spic_min_free_gb", "spic_parallel", "spic_per_second",
-                                                             "spic_mbit", "spic_refresh_days")),
-        ), advanced=True),
         Section(items=(
             Field("steam_path", TEXT, hint="hint_steam_path", clean=str.strip),
             choice("steam_library", _pairs("steam_library_", ("steamclient", "game")), hint="hint_steam_library"),
+        ), advanced=True),
+    )),
+    Group("rgb", "rgb_title", "HIGHTLIGHT", (
+        Section(items=(
+            switch("rgb_sync"),
+            Part("rgb", ("rgb_search", "rgb_devices")),
+            choice("rgb_effect", _RGB_EFFECTS, needs=on("rgb_sync")),
+            choice("rgb_colors", _RGB_COLORS, needs=on("rgb_sync")),
+            choice("rgb_when", _pairs("rgb_when_", rgb_sync.WHEN), needs=on("rgb_sync")),
+            number("rgb_brightness", *rgb_sync.LIMITS["rgb_brightness"][1:], 5, needs=on("rgb_sync")),
+        ), hint="rgb_hint"),
+        Section(items=(
+            choice("rgb_source", _pairs("rgb_source_", rgb_sync.SOURCES), hint="rgb_source_hint"),
+            choice("rgb_spread", _pairs("rgb_spread_", rgb_sync.SPREADS)),
+            number("rgb_seconds", *rgb_sync.LIMITS["rgb_seconds"][1:]),
+            switch("rgb_reverse"),
+            number("rgb_fps", *rgb_sync.LIMITS["rgb_fps"][1:], 5),
+            switch("rgb_restore"),
+            Field("rgb_host", TEXT, needs=lambda s: s.rgb_source != "windows"),
+            number("rgb_port", *rgb_sync.LIMITS["rgb_port"][1:], needs=lambda s: s.rgb_source != "windows"),
         ), advanced=True),
     )),
     Group("welcome", "wel_group", "PLAY", (
@@ -564,6 +664,8 @@ GROUPS: tuple[Group, ...] = (
                    hint="close_action_hint"),
             switch("minimize_to_tray"),
             switch("remember_window"),
+            switch("tray_always", hint="tray_always_hint"),
+            Part("tray_icon", ("tray_taskbar_btn",)),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),
@@ -571,11 +673,43 @@ GROUPS: tuple[Group, ...] = (
             switch("autostart_minimized"),
             number("autostart_delay", 0, 900, 15, "qt_autostart_delay"),
         ), "autostart_hint"),
+        Section("sto_title", (
+            choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
+        )),
+        Section(items=tuple(
+            number(key, *start_order.LIMITS[key][:2], 1, "sto_" + key.split("_")[1],
+                   needs=lambda s: s.start_order == start_order.STAGED) for key in start_order.LIMITS), advanced=True),
+        Section("stopall_btn", (
+            choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
+            choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
+            number("stop_all_hold_minutes", *stop_all.LIMITS["stop_all_hold_minutes"], 5, "stopall_hold_time",
+                   when=lambda s: s.stop_all_hold == "minutes"),
+        ), "stopall_hint"),
+        Section("stopall_btn", (
+            choice("stop_all_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_ask_label"),
+            Field("stop_all_parts", MULTI, "stopall_parts", choices=_pairs("stopall_part_", stop_all.PARTS)),
+            choice("stop_quit_ask", _pairs("stopall_when_", stop_all.ASKS), "stopall_quit_ask_label"),
+            number("stop_quit_wait_seconds", *stop_all.LIMITS["stop_quit_wait_seconds"], 5, "stopall_wait"),
+            switch("stop_quit_resume", "stopall_quit_resume"),
+            switch("stop_quit_server", "stopall_quit_server"),
+        ), advanced=True),
         Section("cleanup_steam_leftovers", (
             switch("cleanup_steam_leftovers"),
             Part("steam_tools", ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open")),
         ), "steam_installed_hint", advanced=True),
         Section(items=(number("test_appid", 1, 2_000_000_000, hint="hint_test_appid"),), advanced=True),
+    )),
+    Group("review", "rv_button", "CALENDAR", (
+        Section(items=(
+            number("review_top", *idle_review.TOP_LIMITS, label="rv_set_top"),
+            switch("review_names", "rv_set_names"),
+            switch("review_humor", "rv_set_humor"),
+            switch("review_remind", "rv_set_remind"),
+        ), hint="rv_set_hint"),
+        Section(items=(
+            switch("review_ach_runs", "rv_set_ach"),
+            switch("review_animate", "rv_set_animate"),
+        ), advanced=True),
     )),
     Group("updates", "set_updates", "UPDATE", (
         Section(items=(
@@ -583,13 +717,11 @@ GROUPS: tuple[Group, ...] = (
             switch("check_updates", "check_updates_only", when=lambda s: s.update_mode == update_auto.OFF),
             Part("update_permission", ("upd_perm_title", "upd_perm_hint")),
             switch("update_check_start", needs=_fits("update_check_start")),
-            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), needs=_fits("update_check_plan")),
+            choice("update_check_plan", _pairs("update_check_plan_", update_watch.PLANS), hint="update_check_plan_hint",
+                   needs=_fits("update_check_plan")),
             number("update_check_every", *updater.LIMITS["update_check_every"], when=_fits("update_check_every")),
             choice("update_check_unit", _pairs("update_check_unit_", update_watch.UNITS), hint="update_check_unit_hint",
                    when=_fits("update_check_unit")),
-            choice("update_check_day", _pairs("update_check_day_", update_watch.DAYS), when=_fits("update_check_day")),
-            number("update_check_hour", *updater.LIMITS["update_check_hour"], when=_fits("update_check_hour")),
-            number("update_check_minute", *updater.LIMITS["update_check_minute"], step=5, when=_fits("update_check_minute")),
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
@@ -607,11 +739,17 @@ GROUPS: tuple[Group, ...] = (
             switch("update_tell_after", needs=_fits("update_tell_after")),
         ), advanced=True),
         Section(items=(
+            number("update_push_rest_hours", *updater.LIMITS["update_push_rest_hours"], when=_fits("update_push_rest_hours")),
+            number("update_push_spread_seconds", *updater.LIMITS["update_push_spread_seconds"], step=5,
+                   when=_fits("update_push_spread_seconds")),
             number("update_pending_minutes", *updater.LIMITS["update_pending_minutes"], step=5),
             number("setup_live_wait_minutes", *setup_live.WAIT_RANGE, needs=on("setup_live_update")),
             choice("update_log_language", _LOG_LANGUAGES),
             switch("update_log_others"),
             switch("update_log_tests"),
+            choice("update_back_updates", _pairs("update_back_updates_", updater.CHOICES["update_back_updates"])),
+            switch("update_back_backup"),
+            number("update_back_keep", *updater.LIMITS["update_back_keep"], needs=on("update_back_backup")),
         ), advanced=True),
     )),
     Group("schedule", "schedule_group", "CALENDAR", (
@@ -685,8 +823,12 @@ GROUPS: tuple[Group, ...] = (
     Group("remote", "remote_group", "PHONE", (
         Section(items=(
             switch("remote_enabled", "remote_enable"),
-            Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "remote_addresses")),
-        ), hint="remote_intro"),
+            Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
+        ), hint="rl_intro"),
+        Section("rl_part_road", items=(
+            switch("remote_relay", "rl_enable"),
+            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
+        ), hint="rl_hint"),
         Section(items=(
             number("remote_port", 1024, 65_535),
             switch("remote_tls", hint="remote_tls_hint"),
@@ -696,6 +838,51 @@ GROUPS: tuple[Group, ...] = (
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
             choice("remote_cert_unit", _pairs("remote_unit_", ("days", "weeks")), "remote_renew_interval",
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
+            switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
+            switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
+            switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
+                  check=lambda x: bool(remote_relay.clean_url(x))),
+            Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
+        ), advanced=True),
+    )),
+    Group("push", "pp_title", "MESSAGE", (
+        Section(items=(
+            switch("push_enabled", "pp_enable"),
+            Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),
+            Field("push_tell", MULTI, "pp_tell", choices=_pairs("pp_tell_", phone_push.TELL), needs=on("push_enabled")),
+        ), hint="pp_hint"),
+        Section(items=(
+            number("push_offline_minutes", *phone_push.LIMITS["push_offline_minutes"][1:], 10, "pp_offline_minutes",
+                   needs=_push_alarm),
+            switch("push_offline_running", "pp_offline_running", needs=_push_alarm),
+            number("push_collect_minutes", *phone_push.LIMITS["push_collect_minutes"][1:], 1, "pp_collect",
+                   needs=on("push_enabled")),
+            number("push_priority", *phone_push.LIMITS["push_priority"][1:], 1, "pp_priority", needs=on("push_enabled")),
+            switch("push_quiet", "pp_quiet", needs=on("push_enabled")),
+            *(number(key, 0, 23, 1, key.replace("push_", "pp_"), when=on("push_quiet"), needs=on("push_enabled"))
+              for key in ("push_quiet_from", "push_quiet_to")),
+            switch("push_alarm_loud", "pp_alarm_loud", when=on("push_quiet"), needs=_push_alarm),
+            switch("push_names", "pp_names", needs=on("push_enabled")),
+            switch("push_pc_name", "pp_pc_name", needs=on("push_enabled")),
+            number("push_day_max", *phone_push.LIMITS["push_day_max"][1:], 10, "pp_day_max", needs=on("push_enabled")),
+            switch("push_click", "pp_click", needs=on("push_enabled")),
+            Field("push_topic", TEXT, "pp_topic", clean=str.strip,
+                  check=lambda x: not x.strip() or phone_push.valid_topic(x)),
+            Field("push_server", TEXT, "pp_server", clean=phone_push.clean_server,
+                  check=lambda x: bool(phone_push.clean_server(x))),
+            Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
+        ), advanced=True),
+    )),
+    Group("phone_login", "pl_title", "VPN", (
+        Section(items=(
+            switch("phone_login", "pl_enable"),
+            switch("phone_login_keep", "pl_keep", needs=on("phone_login")),
+            switch("phone_login_notify", "pl_notify", needs=on("phone_login")),
+        ), hint="pl_hint"),
+        Section(items=(
+            number("phone_login_minutes", *phone_login.MINUTES[1:], 1, "pl_minutes", needs=on("phone_login")),
+            Field("phone_login_name", TEXT, "pl_name", clean=phone_login.clean_name, needs=on("phone_login")),
         ), advanced=True),
     )),
     Group("ai", "ai_group", "ROBOT", (
@@ -763,6 +950,7 @@ GROUPS: tuple[Group, ...] = (
                                         "storage_mode", "storage_appdata", "storage_local", "cache_dir")),),
                 hint="fold_hint"),
         Section(items=(
+            choice("connect_settings", _pairs("connect_settings_", folder_merge.PREFER)),
             choice("move_compare", _pairs("move_compare_", folder_move.COMPARE)),
             choice("move_originals", _pairs("move_originals_", folder_move.ORIGINALS)),
         ), advanced=True),
@@ -772,8 +960,29 @@ GROUPS: tuple[Group, ...] = (
         Section("cache_sec_catalog", (
             switch("catalog_cache"),
             Part("catalog", ("catalog_title", "catalog_update_btn", "catalog_rebuild_btn")),
+            choice("catalog_memory", _pairs("cmem_", catalog_part.MODES), "cmem_title", "cmem_hint"),
+            Note(catalog_part.now_text),
             switch("catalog_prices", hint="catalog_prices_hint"),
         )),
+        Section(items=(
+            number("catalog_memory_auto_gb", catalog_part.MIN_AUTO_GB, catalog_part.MAX_AUTO_GB, 2, "cmem_auto_gb",
+                   needs=lambda s: s.catalog_memory == catalog_part.AUTO),
+            number("catalog_memory_entries", catalog_part.MIN_ENTRIES, catalog_part.MAX_ENTRIES, 500, "cmem_entries",
+                   needs=lambda s: s.catalog_memory != catalog_part.FULL),
+        ), advanced=True),
+        Section("pk_title", (
+            switch("pkgs_on"),
+            Part("packages", ("pk_start", "pk_update", "pk_full", "pk_pause", "pk_delete")),
+            choice("pkgs_scope", _pairs("pkgs_scope_", steam_packages.SCOPES)),
+            switch("pkgs_stream"),
+        ), "pk_hint"),
+        Section("pk_title", (
+            number("pkgs_minutes", *steam_packages.LIMITS["pkgs_minutes"][1:], needs=on("pkgs_stream")),
+            number("pkgs_full_days", *steam_packages.LIMITS["pkgs_full_days"][1:]),
+            number("pkgs_recent", *steam_packages.LIMITS["pkgs_recent"][1:], 10_000),
+            number("pkgs_pause_ms", *steam_packages.LIMITS["pkgs_pause_ms"][1:], 50),
+            switch("pkgs_single"),
+        ), advanced=True),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
                    needs=on("ach_count_steam")),
@@ -781,6 +990,39 @@ GROUPS: tuple[Group, ...] = (
         )),
         Section("cache_sec_table", (Part("cache_table", ("cache_rule", "cache_delete_btn", "cache_export_btn")),),
                 "cache_intro"),
+        Section("pic_title", (
+            switch("pic_library", hint="qt_pic_first"),
+            switch("pic_store_lists"),
+            switch("pic_sgdb"),
+            Field("sgdb_key", SECRET, hint="sgdb_key_hint", clean=str.strip, needs=on("pic_sgdb")),
+            Part("pictures", ("sgdb_get_key", "pic_retry_now")),
+        ), "pic_hint"),
+        Section("pic_title", (
+            switch("pic_steam_lookup"),
+            choice("pic_sgdb_style", _pairs("pic_style_", pictures.STYLES), needs=_sgdb),
+            switch("pic_sgdb_humor", needs=_sgdb),
+            switch("pic_sgdb_nsfw", needs=_sgdb),
+            number("pic_retry_days", *pictures.RETRY_DAYS),
+            switch("qt_pic_preload"),
+            switch("qt_pic_prefetch"),
+            number("qt_pic_memory_mb", 16, 8192, 16),
+        ), advanced=True),
+        Section("spic_title", (
+            choice("spic_scope", _pairs("spic_scope_", store_pictures.SCOPES)),
+            choice("spic_size", _pairs("spic_size_", store_pictures.SIZES)),
+            number("spic_cap_gb", *store_pictures.LIMITS["spic_cap_gb"]),
+            Part("store_pictures", ("spic_start", "spic_pause", "spic_stop", "spic_delete", "spic_folder")),
+        ), "spic_hint"),
+        Section("spic_title", (
+            *(switch(k, needs=_whole_store) for k in (*store_pictures.KIND_KEYS, "spic_soon")),
+            number("spic_min_reviews", *store_pictures.LIMITS["spic_min_reviews"], needs=_whole_store),
+            choice("spic_when", _pairs("spic_when_", store_pictures.WHEN)),
+            number("spic_from_hour", 0, 23, when=_spic_hours),
+            number("spic_to_hour", 0, 23, when=_spic_hours),
+            switch("spic_pause_playing"),
+            *(number(k, *store_pictures.LIMITS[k]) for k in ("spic_min_free_gb", "spic_parallel", "spic_per_second",
+                                                             "spic_mbit", "spic_refresh_days")),
+        ), advanced=True),
         Section("cache_sec_stats", (Part("catalog_stats", ("ach_pot_title", "catalog_stats_refresh")),), advanced=True),
         Section(items=(
             number("profile_page_delay", cfg.PROFILE_PAGE_DELAY_MIN, cfg.PROFILE_PAGE_DELAY_MAX, 0.5,
@@ -796,10 +1038,10 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "free", "schedule", "other_device", "events")),
-    ("set_area_library", ("library", "folders", "cache", "editor")),
-    ("set_area_program", ("look", "welcome", "program", "updates", "security")),
-    ("set_area_access", ("remote", "ai", "cli")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
+    ("set_area_library", ("library", "folders", "review", "cache", "editor")),
+    ("set_area_program", ("look", "welcome", "rgb", "program", "updates", "security")),
+    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
 )
 
 

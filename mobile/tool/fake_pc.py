@@ -10,6 +10,7 @@ Then pair the app with http://<this computer's IP>:8765/?t=TESTTEST
 from __future__ import annotations
 
 import argparse
+import socket
 import sys
 import time
 from pathlib import Path
@@ -18,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from steam_idle.remote_server import RemoteServer  # noqa: E402
 
+VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text(encoding="utf-8").strip()
 GAMES = [
     (440, "Team Fortress 2"), (620, "Portal 2"), (570, "Dota 2"), (730, "Counter-Strike 2"),
     (292030, "The Witcher 3: Wild Hunt"), (1245620, "ELDEN RING"), (105600, "Terraria"),
@@ -29,10 +31,14 @@ GAMES = [
 class FakeBridge:
     def __init__(self) -> None:
         self.playtime = True
+        self.signed_in = False
         self.ach = False
         self.free = False
         self.slots = 4
         self.start = time.time()
+        self.push = False
+        self.login = "idle"
+        self.road = None
         self.log = ["[12:00:01] INFO Library loaded: 15 titles (Steam Web API)",
                     "[12:00:02] INFO Playtime started with 4 games",
                     "[12:05:10] WARN Steam answered slowly, retrying"]
@@ -53,16 +59,17 @@ class FakeBridge:
         done = sum(r["state"] == "done" for r in rows)
         active = [r for r in rows if r["state"] == "running"]
         return {
-            "api": 1, "app": "python", "version": "3.2.1", "host": "FAKE-PC", "time": int(time.time()),
+            "api": 1, "app": "python", "version": VERSION, "host": "FAKE-PC", "time": int(time.time()),
             "library": {"total": len(rows), "loading": False, "source": "Steam Web API"},
             "playtime": {"running": self.playtime, "standby": False, "slots": self.slots, "active": len(active),
                          "open": len(rows) - done, "done": done, "total": len(rows), "progress": done / len(rows),
-                         "eta": "2 d 3 h", "eta_sub": "Remaining"},
+                         "eta": "2 d 3 h", "eta_sub": ""},
             "achievements": {"running": self.ach, "standby": False, "slots": 4, "active": 0, "open_games": 5,
                              "unlocked": 340, "total": 510, "eta": "–", "eta_sub": ""},
             "free": {"running": self.free, "available": True, "waiting": 12, "claimed": 120, "skipped": 3,
-                     "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None},
-            "active": active,
+                     "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
+                     "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed")},
+            "active": active, "tripwire": self._tripwire(), "steam_events": self._events(),
         }
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -77,8 +84,89 @@ class FakeBridge:
             rows = [r for r in rows if query.lower() in r["name"].lower() or query == str(r["appid"])]
         return {"total": len(rows), "offset": offset, "items": rows[offset:offset + limit]}
 
+    # -- what the detail pages show (v4.4.8) ------------------------------------------------------
+    def remote_details(self) -> dict:
+        now = int(time.time())
+        top = sorted(self.rows(), key=lambda r: -r["hours"])
+        worth = [{"appid": r["appid"], "name": r["name"], "hours": r["hours"], "price": 29.99,
+                  "per_hour": round(29.99 / max(1.0, r["hours"]), 4)} for r in top]
+        steps = [(20000, 1580.0, 2.1), (50000, 31580.0, 41.1), (100000, 81580.0, 106.2), (250000, 231580.0, 301.5)]
+        return {
+            "stats": {"games": 1284, "by_kind": {"paid": 1131, "free": 118, "family": 35}, "played": 902, "unplayed": 382,
+                      "hours": 18420.4, "avg_hours": 14.35, "median_hours": 3.1, "recent_hours": 5210.5,
+                      "buckets": [{"key": k, "from": a, "to": b, "count": n} for k, a, b, n in (
+                          ("never", 0, 0, 382), ("lt1", 0, 1, 148), ("h1_5", 1, 5, 263), ("h5_20", 5, 20, 197),
+                          ("h20_100", 20, 100, 241), ("h100", 100, None, 53))],
+                      "top": [{"appid": r["appid"], "name": r["name"], "hours": round(r["hours"] * 41, 1)} for r in top[:10]],
+                      "achievements": {"games": 811, "unlocked": 21340, "total": 48912, "perfect": 146, "started": 498,
+                                       "percent": 47.6},
+                      "value": {"currency": "EUR", "source": "current", "priced": 1066, "regular": 18211.4, "current": 11384.2,
+                                "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
+                      "closest": worth[:5], "worst": worth[-5:]},
+            "rank": {"total_hours": 18420.4, "title": 3, "per_day": 768.0, "source": "measured", "reached": 1, "limit": None,
+                     "steps": [{"hours": h, "name": "", "place": 0, "missing": m, "days": d, "beyond": False}
+                               for h, m, d in steps]},
+            "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
+            "tripwire": self._tripwire(), "steam_events": self._events(),
+        }
+
+    def _tripwire(self) -> dict:
+        return {"state": "ok", "checked": int(time.time()) - 540, "games": self.slots, "problems": [], "learned_minutes": 4}
+
+    def _events(self) -> dict:
+        now = int(time.time())
+        return {"mode": "sale", "running": True, "items_total": 14, "items_earned": 6, "ends": now + 9 * 86400,
+                "checked": now - 3600, "error": "", "events": [
+                    {"kind": "sale", "name": "Winter Sale", "start": now - 5 * 86400, "end": now + 9 * 86400, "now": True},
+                    {"kind": "fest", "name": "Next Fest", "start": now + 60 * 86400, "end": now + 67 * 86400, "now": False}]}
+
+    def remote_game(self, appid: int) -> dict | None:
+        row = next((r for r in self.rows() if r["appid"] == appid), None)
+        if row is None:
+            return None
+        run = ({"elapsed": 5400, "remaining": round((row["target_hours"] - row["hours"]) * 3600), "unlocked_now": 0}
+               if row["state"] == "running" else None)
+        return {"appid": appid, "name": row["name"], "kind": "paid", "hours": row["hours"], "recent_hours": 11.4,
+                "playtime": {**row, "protected": 0, "detail": "", "counts": True, "run": run},
+                "achievements": {**row, "mode": "achievements", "state": "queued", "ach_unlocked": 7, "ach_total": 12,
+                                 "protected": 1, "detail": "", "counts": True, "run": None},
+                "price": {"currency": "EUR", "free": False, "regular": 29.99, "current": 8.99, "lowest": 5.99, "own": None,
+                          "chosen": 8.99, "per_hour": round(8.99 / max(1.0, row["hours"]), 4), "target_hours": 18.0},
+                "beat": {"main": 24.5, "extra": 51.0, "full": 103.0, "own": None, "chosen": 24.5},
+                "proton": {"tier": "platinum", "reports": 1893}}
+
+    def remote_achievements(self, appid: int) -> dict | None:
+        if all(a != appid for a, _ in GAMES):
+            return None
+        now = int(time.time())
+        rows = [("First steps", "Finish the first chapter.", 0, 81.3), ("Night shift", "Play for ten hours.", 1, 54.0),
+                ("Collector", "Find 50 items.", 3, 33.8), ("Against all odds", "Win with one health point left.", 9, 6.2),
+                ("Well read", "Open every book.", 14, 18.9), ("Good neighbour", "Help 20 villagers.", 22, 27.5),
+                ("Early bird", "Get up before six.", 31, 45.1), ("Marathon", "Walk 42 kilometres.", None, 12.4),
+                ("Untouched", "Beat a boss without being hit.", None, 3.1), ("The end?", "", None, 9.8),
+                ("Rich", "Own a million coins.", None, 7.7), ("Completionist", "Unlock everything else.", None, 1.4)]
+        return {"appid": appid, "error": "", "items": [
+            {"name": f"ACH_{i}", "display": n, "desc": d, "hidden": not d, "icon": "", "icon_locked": "",
+             "unlocked": days is not None, "time": now - days * 86400 if days is not None else 0, "percent": p}
+            for i, (n, d, days, p) in enumerate(rows)]}
+
     def remote_log(self, n: int) -> list[str]:
         return list(reversed(self.log))[:n]
+
+    def remote_push(self, encrypted: bool) -> dict:
+        return {"enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",
+                "subscribe": "ntfy://ntfy.sh/sia-fake-pc" if encrypted else "", "encrypted": encrypted,
+                "state": "ready" if self.push else "off", "error": ""}
+
+    def remote_relay(self, encrypted: bool) -> dict:
+        return self.road.answer(encrypted) if self.road else {"enabled": False, "encrypted": encrypted,
+                                                              "url": "", "access": "", "key": ""}
+
+    def remote_steam_login(self, encrypted: bool) -> dict:
+        busy = self.login == "code"
+        return {"enabled": True, "encrypted": encrypted, "login": "running" if busy else "needed", "state": self.login,
+                "url": "https://s.team/q/1/1234567890" if busy and encrypted else "",  # leads nowhere
+                "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "text": ""}
 
     def remote_action(self, action: str, body: dict) -> dict:
         self.log.append(f"[{time.strftime('%H:%M:%S')}] INFO remote: {action}")
@@ -90,21 +178,33 @@ class FakeBridge:
             self.ach = action.endswith("start")
         elif action in ("free_start", "free_stop"):
             self.free = action.endswith("start")
+        elif action in ("push_on", "push_off"):
+            self.push = action.endswith("on")
+        elif action in ("steam_login_start", "steam_login_cancel"):
+            if not body.get("encrypted"):
+                return {"ok": False, "error": "not encrypted"}
+            self.login = "code" if action.endswith("start") else "idle"
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
-        elif action not in ("library_reload", "game_toggle"):
+        elif action not in ("library_reload", "game_toggle", "push_test"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
 
 
 def main() -> None:
+    socket.gethostname = lambda: "GAMING-PC"  # pictures should not show the name of the build machine
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--token", default="TESTTEST")
     ap.add_argument("--tls", action="store_true", help="HTTPS with a fresh self-made certificate")
     ap.add_argument("--secret", default="test-pair-secret", help="pairing secret for certificate renewals")
+    ap.add_argument("--signed-in", action="store_true", help="the PC is signed in to Steam")
+    ap.add_argument("--relay", default="", help="address of a letter box (tests/fake_relay.py) for the way on the road")
+    ap.add_argument("--relay-access", default="", help="the PC's key to that letter box")
     a = ap.parse_args()
-    srv = RemoteServer(FakeBridge(), version="3.2.1")
+    bridge = FakeBridge()
+    bridge.signed_in = a.signed_in
+    srv = RemoteServer(bridge, version=VERSION)
     cert = None
     if a.tls:
         import tempfile
@@ -113,6 +213,14 @@ def main() -> None:
     srv.start(a.port, a.token, tls=cert, pair_secret=a.secret)
     print(f"fake PC on port {srv.port}, code {a.token}" + (f", fingerprint {cert.fingerprint}" if cert else ""),
           flush=True)
+    if a.relay:
+        from types import SimpleNamespace
+        from steam_idle.remote_relay import Relay
+        options = SimpleNamespace(remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
+                                  remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True,
+                                  remote_relay_log=False)
+        bridge.road = Relay(lambda: options, lambda: lambda key, **_: key, lambda: srv, print)
+        bridge.road.tick()
     try:
         while True:
             time.sleep(1)

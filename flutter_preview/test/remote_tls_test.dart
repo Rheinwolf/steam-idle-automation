@@ -10,6 +10,13 @@ import 'package:steam_idle_preview/core/cache_store.dart';
 
 class _Bridge implements RemoteBridge {
   @override
+  Map<String, dynamic> remotePush(bool encrypted) => {'enabled': true, 'topic': encrypted ? 'sia-a' : ''};
+
+  @override
+  Map<String, dynamic> remoteSteamLogin(bool encrypted) =>
+      {'state': 'code', 'url': encrypted ? 'https://s.team/q/1/2' : ''};
+
+  @override
   Map<String, dynamic> remoteStatus() => {'playtime': {'running': false}};
   @override
   Map<String, dynamic> remoteList(String list, String filter, String query, int offset, int limit) =>

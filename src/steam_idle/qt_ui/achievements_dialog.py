@@ -204,10 +204,19 @@ class AchievementsPage(GamePage):
         def work() -> av.WorkerResult:
             result = av.run_worker(d.appid, list_all=True, dll=d.dll, steam_path=d.s.steam_path)
             if result.rows and d.opts["achv_fetch_percent"]:
-                av.apply_percentages(result.rows, av.fetch_global_percentages(d.appid))
+                av.apply_percentages(result.rows, self.win.live.engine.extras.percentages(
+                    d.appid, d.s.ach_rates_days, av.fetch_global_percentages))
             return result
 
-        self.run(self.t("achv_loading", name=d.name), work, lambda result: self.arrived(result, "achv_none"))
+        self.run(self.t("achv_loading", name=d.name), work, self.counted)
+
+    def counted(self, result: Any) -> None:
+        """The list is here: its count is also the right one for the overview (v4.6.1)."""
+        self.arrived(result, "achv_none")
+        if not isinstance(result, Exception) and result.rows:
+            unlocked, total, _protected = av.summary(result.rows)
+            engine, appid = self.win.live.engine, self.dialog.appid
+            engine.post(lambda: engine.achievements_read(appid, unlocked, total))
 
     def change(self, unlock: bool) -> None:
         d, t = self.dialog, self.t

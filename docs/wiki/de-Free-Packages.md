@@ -10,6 +10,7 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 2. Ganz normal anmelden (mit Steam Guard). Das Fenster schließt sich von selbst.
 3. Die Cookies liegen in `config.json`, auf jedem System mit AES-256-GCM verschlüsselt (seit 3.7.9; vorher unter Windows in der Anmeldeinformationsverwaltung), nie im Klartext. *Angemeldet bleiben* erneuert sie alle 24 Stunden im Hintergrund.
 4. **Seit 3.7.0** übersteht die Anmeldung auch Updates und Neustarts: Startet das Programm ohne Cookies, liest es sie im Hintergrund aus dem Mini-Browser (der behält seine eigene Steam-Anmeldung). Das Login-Fenster schließen zählt als *abgebrochen*.
+5. **Rechtzeitig erneuert:** Bis zu drei Stunden, bevor die Steam-Anmeldung abläuft, holt das Programm im Hintergrund eine frische, ohne Free Packages zu unterbrechen. Dafür beim Anmelden einmal *Angemeldet bleiben* anhaken. Das kleine Browserfenster wird jetzt sauber geschlossen, damit die Anmeldung wirklich erhalten bleibt. **Nur Free Packages wartet:** Musst du dich doch neu anmelden, laufen Spielzeit und Achievements weiter. Nach der Anmeldung macht Free Packages beim selben Paket weiter. Keine Meldung hält mehr das ganze Programm an. (4.4.3)
 
 ## Suche und Filter
 
@@ -25,6 +26,14 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 - **Playtests sind eine eigene Art:** standardmäßig aus. Offenen Playtests tritt das Programm direkt bei, bei geschlossenen fragt es nur an, wenn du das erlaubst. Sie zählen nicht zu Steams Aktivierungslimit.
 - **Einlösen pausiert, während du spielst:** läuft ein Spiel, das das Programm nicht gestartet hat, wartet das Einlösen und geht weiter, sobald du es schließt, auf Wunsch erst nach ein paar Extraminuten. Standardmäßig an.
 - **Nach dem Update:** der Katalog fragt Steam einmalig nach den Sprachen aller Titel (etwa 25 Minuten im Hintergrund). Alle Optionen stehen in `config.json` (`free_*`).
+
+### Neue Gratis-Pakete live von Steam (4.2.7)
+
+- **Minuten statt nächster Suchlauf:** Steam führt eine öffentliche Liste mit allem, was sich im Store ändert. Das Programm liest sie jetzt alle fünf Minuten, und ein neues Gratis-Paket kommt in Free Packages ganz nach vorn, vor die Tausenden, die schon warten. Bisher tauchte es erst auf, wenn die ganze Liste neu durchsucht wurde.
+- **Ohne Anmeldung:** Die Liste wird anonym gelesen, ohne dein Konto, deinen Namen oder dein Passwort. Nur das Holen braucht wie bisher deinen Steam-Login.
+- **Gratis, aber noch nicht erschienen:** Solche Pakete merkt sich das Programm und fügt sie hinzu, sobald sie erschienen sind. Was bei geschlossenem Programm passiert ist, wird beim nächsten Start nachgeholt.
+- **Auch der Steam-Katalog bleibt frisch:** Dieselbe Liste nennt jedes Spiel, jeden DLC und jede Demo, die sich gerade geändert haben. Ist der Steam-Katalog eingeschaltet, schlägt das Programm sie im Store nach und schreibt die Antworten direkt in den Cache: Preis, Rabatt, Erscheinungsdatum, Bewertungen, neue Titel. Das normale Katalog-Update läuft weiter, für alles, was Steams Liste nicht mehr abdeckt.
+- **Du entscheidest:** Neun Optionen im neuen Kasten *Live von Steam* in Free Packages: wie oft, was nach vorn kommt, was gemeldet wird, ob Funde sofort geholt werden, auch wenn Free Packages gerade nicht läuft (standardmäßig aus), und wie lange alles gemerkt bleibt.
 
 ## Prüfungen vor dem Holen (3.0.5)
 

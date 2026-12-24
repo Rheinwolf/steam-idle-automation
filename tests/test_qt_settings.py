@@ -125,8 +125,9 @@ class SettingsPageTest(unittest.TestCase):
         self.assertGreater(min(left, right), 300)
         self.assertLess(abs(left - right), 20)
         page.open("run")
-        self.pump(0.1)
         shown = page.stack.currentWidget()
+        self.pump(3, lambda: shown.unmade is None)
+        self.pump(0.1)
         self.assertEqual(shown.verticalScrollBar().value(), 0)
         page.wheelEvent(QWheelEvent(QPointF(50, 400), QPointF(50, 400), QPoint(), QPoint(0, -120),
                                     Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier,
@@ -324,6 +325,41 @@ class SettingsPageTest(unittest.TestCase):
                 part.confirm()
                 self.assertEqual(tell.call_args.args[1], self.win.t("fold_busy"))
                 start.assert_not_called()
+
+    def test_connect_an_old_folder(self):
+        """v4.5.8: the old folder after a reinstall; the question says what is in it, then both sides are merged."""
+        import json
+        from steam_idle import config as cfg, folder_desk, folder_merge, folder_move as fm
+        from steam_idle.qt_ui import part_cache as pc, part_folders as pf
+        for lang in LANGS:
+            text = folder_desk.merge_question(Translator(lang), mock.Mock(taken=lambda: [fm.DATA]))
+            self.assertEqual(len(pc.three_answers(text)), 3, lang)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(os.path.realpath(tmp))
+            old, now = tmp / "old", tmp / "now"
+            for folder, games in ((old, [1, 2]), (now, [3])):
+                folder.mkdir()
+                (folder / "config.json").write_text(json.dumps({"language": "de", "hours_per_game": 5.0, "max_parallel": 9}))
+                (folder / "done.json").write_text(json.dumps(games))
+            self.page.open("folders")
+            part = self.page.pages["folders"].parts()["folders"]
+            with mock.patch.object(cfg, "DATA_DIR", now), mock.patch.object(cfg, "CONFIG_FILE", now / "config.json"), \
+                    mock.patch.object(part.desk, "start") as start:
+                with mock.patch.object(part, "pick_folder", return_value=str(tmp / "nothing")), mock.patch.object(pf, "tell") as tell:
+                    part.connect_folder()
+                    self.assertIn("config.json", tell.call_args.args[1])
+                with mock.patch.object(part, "pick_folder", return_value=str(old)), \
+                        mock.patch.object(pf, "ask", return_value=True) as question:
+                    part.connect_folder()
+                self.assertIn(folder_merge.BEFORE, question.call_args.args[1])
+                self.assertIn(self.win.t("fold_data"), question.call_args.args[1])
+                self.assertEqual({s.conflict for s in start.call_args.args[0].steps}, {fm.MERGE})
+                start.reset_mock()                              # the same by choosing it as the new place
+                part._do(part.desk.target, fm.DATA, str(old))
+                with mock.patch.object(part, "_three_ways", return_value=True), mock.patch.object(pf, "ask", return_value=True):
+                    part.confirm()
+                self.assertEqual(start.call_args.args[0].steps[0].conflict, fm.MERGE)
+            part.desk.discard()
 
     def test_catalog_block(self):
         from steam_idle import cache_store, config as cfg

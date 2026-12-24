@@ -70,16 +70,48 @@ class MarketDialogTest(unittest.TestCase):
         self.dialog.show_set()
         self.wait()
         self.assertEqual(len(self.dialog.cards.model.rows()), 3)
+        self.dialog.set_tab("boosters")
+        self.wait()
+        self.assertEqual(len(self.dialog.boosters.model.rows()), 3)
         self.dialog.set_tab("listings")
         self.wait()
         self.assertEqual(len(self.dialog.listings.model.rows()), 2)
         self.assertEqual({x[0] for x in self.client.sent}, {"price"})
 
+    def test_exchange_bot(self):
+        from steam_idle import trade_stock as ts
+        d = self.dialog
+        d.set_tab("badges")
+        self.wait()
+        d.buttons["mk_trade_load"].click()
+        self.wait()
+        self.assertEqual(self.desk.trader.asked, ["list"])
+        d.badges.select(lambda b: b.appid == 440)
+        d.show_set()
+        with mock.patch.object(self.md.webbrowser, "open") as opened:
+            d.buttons["mk_trade_open"].click()              # links work while something runs
+            d.buttons["mk_trade_matcher"].click()
+        self.assertEqual([c.args[0] for c in opened.call_args_list], [ts.game_url(440), ts.MATCHER_URL])
+        self.wait()
+        self.assertEqual(self.desk.trader.asked, ["list", 440])
+        last = len(d.badges.model.columns) - 1
+        self.assertFalse(d.badges.table.isColumnHidden(last))
+        self.s.market_trade_bot = False
+        d.refresh()
+        self.assertTrue(d.badges.table.isColumnHidden(last))
+        self.assertFalse(d.buttons["mk_trade_load"].isVisible())
+        self.s.market_trade_bot = True
+        d.refresh()
+        self.assertTrue(d.buttons["mk_trade_load"].isVisible())
+        d.controls["market_trade_filter"].setCurrentIndex(mk.TRADE_FILTERS.index("complete"))
+        d.refresh()
+        self.assertEqual([b.appid for b in d.badges.model.rows()], [440])
+
     def test_switched_off_leads_to_the_options(self):
         self.dialog.suggest()
         self.assertEqual([i.hash_name for i in self.dialog.chosen()], ["440-Red Spy"])
         self.dialog.sell()
-        self.assertEqual(self.dialog.stack.currentIndex(), 3)
+        self.assertEqual(self.dialog.stack.currentIndex(), self.md.TABS.index("options"))
         self.assertFalse(self.desk.busy)
 
     def test_sale_only_after_yes(self):
@@ -91,6 +123,25 @@ class MarketDialogTest(unittest.TestCase):
                 self.wait()
                 self.wait()
             self.assertEqual(sum(x[0] == "sell" for x in self.client.sent), sold)
+
+    def test_new_price_and_boosters_only_after_yes(self):
+        self.s.market_sell_enabled = self.s.market_destroy_enabled = True
+        self.s.market_min_price = 0.01
+        for load in (self.desk.load_listings, self.desk.load_boosters):
+            load()
+            self.wait()
+        self.desk.listings = [mk.replace(x, price=10, net=8) for x in self.desk.listings]
+        self.dialog.refresh()
+        self.dialog.listings.select(lambda x: x.listing_id == "11")
+        self.dialog.boosters.select(lambda b: b.appid == 620)
+        for answer, sent in ((0, []), (1, ["reprice", "create"])):
+            with mock.patch.object(self.md.PlanDialog, "exec", lambda _self, a=answer: a):
+                self.dialog.reprice()
+                self.wait()
+                self.wait()
+                self.dialog.create()
+                self.wait()
+            self.assertEqual([x[0] for x in self.client.sent if x[0] != "price"], sent)
 
     def test_options(self):
         c = self.dialog.controls

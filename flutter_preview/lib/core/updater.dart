@@ -229,8 +229,12 @@ class AppUpdater {
   /// knew the newest one and could offer nothing but the download page during that time.
   /// Same rules as `choose` in `src/steam_idle/updater.py`.
   static UpdateLook choose(List<UpdateInfo> releases, String current, bool Function(UpdateInfo) hasFile,
-      {String unfinished = 'previous', DateTime? now}) {
-    final newer = [for (final r in releases) if (isNewer(r.version, current)) r];
+      {String unfinished = 'previous', DateTime? now, bool Function(UpdateInfo)? ships}) {
+    var newer = [for (final r in releases) if (isNewer(r.version, current)) r];
+    // v4.7.0: this program ends with the last version that still has files for it. Everything from the first
+    // finished one without them on is a different program: neither offered nor "still being built".
+    final end = ships == null ? null : newer.where((r) => !r.unfinished && !ships(r)).lastOrNull;
+    if (end != null) newer = [for (final r in newer) if (isNewer(end.version, r.version)) r];
     var offer = newer.where((r) => hasFile(r) && (!r.unfinished || unfinished == 'early')).firstOrNull;
     final building = newer.isNotEmpty && !identical(newer.first, offer) && _justOut(newer.first, now ?? DateTime.now())
         ? newer.first
@@ -242,10 +246,14 @@ class AppUpdater {
   /// Asks GitHub and chooses (see [choose]).
   static Future<UpdateLook> look(String currentVersion, bool Function(UpdateInfo) hasFile,
           {String unfinished = 'previous', HttpClient? client}) async =>
-      choose(await fetchReleases(currentVersion: currentVersion, client: client), currentVersion, hasFile, unfinished: unfinished);
+      choose(await fetchReleases(currentVersion: currentVersion, client: client), currentVersion, hasFile, unfinished: unfinished, ships: ships);
+
+  /// Does this release bring the Flutter program at all? The names of Setup and the Portable ZIPs do not tell.
+  static bool ships(UpdateInfo info) => info.assets.keys.any((n) => n.contains('Flutter-Dart'));
 
   /// Is there something for this copy yet? [canSwap]: it can install the `…-Update.zip` itself.
   static bool hasFile(UpdateInfo info, {required bool canSwap, String? system}) {
+    if (!ships(info)) return false;
     final os = system ?? Platform.operatingSystem;
     if (os == 'windows' && canSwap) return info.assetFor('Update') != null;
     return info.assets.keys.any((n) => n.toLowerCase().contains('-$os-'));
@@ -353,12 +361,11 @@ class _DigestSink implements Sink<crypto.Digest> {
 const Map<String, Object> kUpdateDefaults = {
   'update_unfinished': 'previous', // take the newest finished one | wait | early: as soon as our file is there
   'update_check_start': true, // v4.2.0 (update_watch.dart): look right after the start
-  'update_check_plan': 'every', // every ... | clock = at a fixed time
+  'update_check_plan': 'every', // every ... | push = when told (update_push.dart)
   'update_check_every': 6,
   'update_check_unit': 'hours',
-  'update_check_day': 'any',
-  'update_check_hour': 3,
-  'update_check_minute': 0,
+  'update_push_rest_hours': 24, // v4.2.8, push: look this often anyway
+  'update_push_spread_seconds': 30, // push: wait a random time up to this after the message
   'update_pending_minutes': 15,
   'update_log_language': '', // '' = language of the program
   'update_log_others': false,
@@ -375,19 +382,23 @@ const Map<String, Object> kUpdateDefaults = {
   'update_min_age_hours': 0,
   'update_min_gap_hours': 0,
   'update_tell_after': true,
+  // v4.6.3 (version_back.dart): going back to an older version
+  'update_back_updates': 'stay', // afterwards: stay = off, but still told | quiet = off | keep = as they are
+  'update_back_backup': true, // copy settings and lists first
+  'update_back_keep': 5, // so many copies
 };
 final Map<String, List<String>> kUpdateChoices = {
   'update_unfinished': const ['previous', 'wait', 'early'],
   'update_mode': kUpdateModes,
   'update_check_plan': kUpdatePlans,
   'update_check_unit': kUpdateUnitMinutes.keys.toList(),
-  'update_check_day': kUpdateDays,
   'update_install_when': kUpdateWhen,
+  'update_back_updates': const ['stay', 'quiet', 'keep'],
 };
 const Map<String, (int, int)> kUpdateLimits = {
   'update_check_every': (1, 999),
-  'update_check_hour': (0, 23),
-  'update_check_minute': (0, 59),
+  'update_push_rest_hours': (1, 168),
+  'update_push_spread_seconds': (0, 600),
   'update_pending_minutes': (5, 240),
   'update_quiet_minutes': (1, 240),
   'update_hours_from': (0, 23),
@@ -396,6 +407,7 @@ const Map<String, (int, int)> kUpdateLimits = {
   'update_later_hours': (1, 168),
   'update_min_age_hours': (0, 336),
   'update_min_gap_hours': (0, 336),
+  'update_back_keep': (1, 50),
 };
 
 /// The answer of GitHub: what this copy can take now and what is still being built.

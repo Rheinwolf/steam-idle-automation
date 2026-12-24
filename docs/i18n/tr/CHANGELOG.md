@@ -9,6 +9,299 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.0] – 2026-12-24
+
+### Eklendi – Veda sürümleri
+- **Son sürümler için ayrı bir sayfa:** Son klasik pencere (v4.6.9) ve PC için son Flutter programı (v4.7.0) bir kez daha ayrı birer sürüm olarak yüklenir ve açıkça son sürüm diye işaretlenir. Hiçbir program bunları güncelleme olarak önermez.
+
+## [4.6.9] – 2026-12-24
+
+### Düzeltildi – Başarımlara doğru oyun yer açıyor
+- **Neredeyse biten oyun artık beklemiyor:** Oynama süresi başarımlara yer ödünç verdiği sürece artık her zaman hedefine en uzak oyun duraklar. Örneğin bir güncelleme için yeniden başlatıldıktan sonra, birkaç dakikası kalan bir oyun beklerken saatlerce süresi kalan bir oyun çalışmaya devam edebiliyordu. Şimdi ikisi yer değiştirir ve duraklatılan oyun, bir yer boşalır boşalmaz ilk olarak devam eder. Elle başlattığın oyunlar yerini korur.
+- **Herkes için varsayılan:** Yer açan oyun için varsayılan, yeni kurulumlarda da *Hedefine en uzak olan* seçeneğidir. Ayarlarda başka bir oyun ya da başka bir sıra seçtiysen öyle kalır ve hiçbir şey yer değiştirmez.
+
+## [4.6.8] – 2026-12-24
+
+### Eklendi – Telefon uygulaması: ping ve yenilikler
+- **Ping düğmesi:** Genel bakışta, kartların altında. Dokunun, bekleyin; telefondan PC'ye ve geri giden tüm yolun milisaniyesi, kullanılan yolla birlikte görünür. Karta dokununca son ölçümler, neyin ölçüldüğü ve seçenekler açılır.
+- **Uygulamada yenilikler:** Ayarlarda uygulama sürümüne dokunun: tüm sürümler, en yenisi üstte, kendi dilinizde, arama ve telefondaki ile PC'deki sürüm için işaretlerle. Bir kopya telefonda kalır, internet olmadan da okunabilir.
+
+## [4.6.7] – 2026-12-24
+
+### Eklendi – Telefon uygulaması: doğrudan ana PC'ye
+- **PC listesi kapatılabilir:** Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir. Seçenek, uygulama ayarlarının en üstünde, başlangıç ekranı bölümündedir; ana PC de orada seçilir.
+- **Bağlantı yolu görünür:** PC adının altında artık telefonun nasıl bağlandığı yazıyor: ev ağı, Tailscale veya Cloudflare.
+
+## [4.6.6] – 2026-12-24
+
+### Eklendi – Telefon kumandası tek kartta
+- **İki yerine tek kart:** evdeki Wi-Fi ile dışarıdaki Cloudflare artık bir arada ve açıklamalar daha basit. Posta kutusu kurulduktan sonra kurulum adımları kaybolur.
+- **Adres kalıcı:** program QR kodundaki adresi hatırlar. Başka bir adres ancak siz onaylayınca geçerli olur. Zaten eşleştirilmiş telefonlar etkilenmez.
+- **Şu anda hangi yol kullanılıyor?** Kart, telefonun Wi-Fi, Tailscale veya Cloudflare üzerinden bağlı olup olmadığını ya da en son ne zaman bağlandığını gösterir. Üç PC penceresinde de.
+- **Gerçek bir iPhone ile denendi:** Cloudflare yolu mobil veride çalışıyor, bilgisayar ve telefonun her biri kendi VPN'indeyken bile (Proton VPN). VPN her iki cihazda da açık kalabilir.
+
+## [4.6.5] – 2026-12-24
+
+### Eklendi – Telefon adreslerinin yanında Cloudflare
+- **Artık Cloudflare'i aramak yok:** telefon kumandasının adres listesi yalnızca ev ağını ve Tailscale'i sunuyor, nedenini söylemiyordu. Şimdi altındaki bir not bu seçimin yalnızca QR koduyla ilgili olduğunu açıklıyor. İkinci satır Cloudflare yolunun kurulu ve bağlı olup olmadığını ve nereden kurulacağını gösteriyor. Üç PC penceresinde de.
+- **Gerçek bir hesapla denendi:** Gerçek bir Cloudflare hesabıyla kurulum başarılı oldu ve kredi kartı istenmedi. Mobil veri kullanan bir telefon henüz denenmedi.
+
+## [4.6.4] – 2026-12-24
+
+### Yeni – Tablo: tüm Steam'de neler mümkün
+- **Her şey tek bakışta:** Başarımlar sekmesindeki küçük tabloda üç satır var: *Kütüphane*, *Tüm ücretsiz paketlerle* ve *Steam'deki tüm oyunlar*. Her biri oyunları, başarımlarını, sende olanları ve *Steam'in saydığı* altında profilinde görünen kısmı gösterir. Her satır üstündekini içerir.
+- **Uydurma sayı yok:** son satır için önbellekteki Steam kataloğu gerekir; o zamana kadar sıfır yerine bunu yazar. Denetlenmemiş oyun olduğu sürece *≥* "en az" demektir. Artık satılmayan oyunlar dışarıda kalır ve bir not bunun kaç başarım olduğunu söyler.
+- **Ayarlanabilir:** *Tablo* düğmesi tabloyu katlar; sütunlar, artık satılmayan oyunlar ve demolar ayarlardan değiştirilir. Alçak bir pencerede liste önceliklidir, düğmeye tıklamak tabloyu yine de gösterir.
+
+## [4.6.3] – 2026-12-24
+
+### Yeni – Önizleme işareti ve her sürüme dönüş
+- **Önizleme işareti:** değişiklik günlüğü penceresinde henüz bitmemiş bir sürümün numarasının ardında *(önizleme)* yazar. Dosyaları gelir gelmez işaret kendiliğinden kaybolur, pencere açıkken bile.
+- **Her sürüme dönüş:** eski bir sürüme, ardından örneğin *v3.7.0 sürümüne dön* düğmesine tıklayın. Bir uyarı, yeni önbellek ve ayar verilerinin onunla uyumsuz olabileceğini söyler. *Devam* ancak 10 saniye sonra tıklanabilir.
+- **Hiçbir şey kaybolmaz:** önce ayarlarınız ve listeleriniz kopyalanır, program hemen yeniden yükselmesin diye otomatik güncellemeler kapatılır. Bu sürüme veya daha yenisine döndüğünüzde, eski sürümün attığı ayarlar yeniden tamamlanır. Bunların hepsi güncelleme ayarlarındaki *Gelişmiş* bölümünden değiştirilebilir.
+- **Çok eski sürümler:** 3.6.7'ye kadar programın kendiliğinden geçebileceği bir dosya yoktur. Bu durumda indirme sayfası açılır.
+
+## [4.6.2] – 2026-12-24
+
+### Yeni – Her Steam paketi önbellekte
+- **Paket kataloğu:** önbellek seçeneklerinde Steam kataloğunun altında yeni bir blok var. *Tüm paket kataloğunu önbelleğe al* Steam'e var olan her paket numarasını sorar ve yanıtları `steam_cache.db` içinde saklar: mağazadaki her şeyin adı, fiyatı, içeriği ve indirimi, ayrıca Steam'in mağaza dışındaki paketler hakkında açıkladıkları. Bunların çoğu için Steam yalnızca var olduklarını söyler.
+- **Kendi hızında:** onu diğer her şeyden ayrı başlatır, duraklatır ve yenilersin. İlk geçiş yaklaşık beş altı saat sürer; bir aradan veya yeniden başlatmadan sonra aynı yerden devam eder. Sen açana kadar kapalıdır ve ne kadar yükleneceğini sen seçersin.
+- **Kendiliğinden güncel kalır:** Steam'in değişiklik listesinde adı geçen paketler birkaç dakika içinde yeniden sorulur. Buna ek olarak önbellek tablosundaki kurala göre kısa geçişler ve her 30 günde bir tam geçiş vardır. Yenilemek hiçbir şeyi silmez.
+- **Paket araması dahil:** katalog açık olduğu sürece paket araması onun listesini kullanır ve artık kendi listesini yüklemez.
+
+## [4.6.1] – 2026-12-24
+
+### Düzeltildi – Oyun süresi ve başarım sayıları doğru ve artık takılmıyor
+- **Başarımlar yalnızca bir kez sayılır (Python pencereleri):** Kütüphane bir çalışma sırasında yenilenince o ana kadar açılan her şey ikinci kez ekleniyordu. Gerçek bir çalışmada 628 başarım açılmıştı, 1093 gösteriliyordu. Pencereler artık çalışmanın başından sayıyor; bir güncellemeden, durdurmadan veya duraklatmadan sonra da. Kalan süre de artık yanlışlıkla kısalmıyor.
+- **Birbirine uyan sayılar:** Başarımlar altında çalışan bir oyunun saatleri artık oyun süresi listesinde de artar. Steam’in geç gelen yanıtı sayıları geri almaz. Elle kilitledikten veya açtıktan sonra liste doğru sayıyı hemen gösterir. En alttaki satır açık olan görünüme aittir.
+- **Klasik pencerede daha az takılma:** Pencere saniyede bir yeniden çizilirken arka plan artık kenara çekilir ve kimsenin görmediği bir liste çizilmez. 3.955 oyunlu ve arka planı yoğun bir test bilgisayarında ölçüldü: çizim başına 0,4–1,2 saniye yerine yaklaşık 0,05 saniye.
+
+## [4.6.0] – 2026-12-24
+
+### Düzeltildi – Kendin bir oyun başlatınca da 32 oyun kalır
+- **Yer kendiliğinden açılır:** 32 yerin tümü doluyken bir oyun başlatırsan hedefine en uzak bekleyen oyun artık kendiliğinden yer açar, genellikle birkaç saniye içinde. Senin oyunun ve bekleyen oyunlar birlikte yine 32 eder ve liste bunu gösterir. Oyununu kapatınca bekleyen oyun saatleriyle devam eder. “Ben oynarken duraklat” açıksa eskisi gibi bekleyen tüm oyunlar duraklar.
+- **Ayarın da taşınır:** şimdiye kadar program, sen değiştirmediysen yalnızca bildiriyordu. İlk açılışta her kurulum bir kez yer açmaya geçirilir. Yalnızca bildirimi istersen ayarlarda *Yalnızca bildir* seç; bu seçim sonra kalır.
+- **Güncellemeden sonra 33 yok:** güncelleme için yeniden başlatınca oyun süresi, hâlâ çalışan bir başarım oyununun yerini başka bir oyuna veriyordu ve bir süre 33 oyun çalışıyordu. Güncelleme boyunca çalışmaya devam eden oyunlar artık yerlerini korur.
+- **Yeni sürümler daha erken listede:** bir sürüm, birleştirildikten kısa süre sonra, programlarının hâlâ derlendiğini belirten bir notla sürüm sayfasında yer alır. Eskisi gibi, ancak dosyaları hazır olduğunda güncelleme olarak sunulur.
+
+## [4.5.9] – 2026-12-24
+
+### Eklendi – Dışarıdayken telefon kumandası, VPN olmadan
+- **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
+- **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
+- **Bilmekte yarar var:** sen kurana kadar kapalıdır ve herkes kendi hesabını kullanır. Tailscale hâlâ çalışır; artık adımları ve neyin eksik olduğunu söyleyen bir denetimi var. Posta kutusu şimdiye kadar bir bilgisayarda Cloudflare'in yazılımıyla denendi, henüz gerçek bir hesap ve mobil verideki bir telefonla denenmedi.
+
+## [4.5.8] – 2026-12-23
+
+### Eklendi – Eski veri klasörünü bir Steam kitaplığı gibi bağlama
+- **Yeni Windows, her şey yerinde:** ayarlarda Klasörler grubunda *Var olan klasörü bağla* düğmesine basın ve daha önce kullandığınız klasörü seçin, örneğin harici bir diskte. Program ayarları, listeleri, önbellekleri ve mağaza resimlerini tanır, ne bulduğunu gösterir ve o andan sonra bu klasörü kullanır. İçinde zaten veri olan bir klasöre taşınırken de çalışır. Klasik pencere dahil tüm pencerelerde.
+- **Üzerine yazılmaz, birleştirilir:** yeni kurulan programın o ana kadar topladıkları eski verilere eklenir. Listeler birleştirilir, oynama süresi asla iki kez sayılmaz, fiyatlarda ve önbellekteki diğer yanıtlarda yenisi, resimlerde büyüğü geçerlidir. Değişen her listenin eski hâli `_before_merge …` klasöründe kalır ve bir şey ters giderse her şey eskisi gibi olur. *Gelişmiş* bölümünde kimin ayarlarının geçerli olacağını seçersiniz.
+- **Bilmekte fayda var:** anahtarlar ve oturumlar eski Windows'un anahtarıyla şifrelenmiştir. Program hangilerini yeniden girmeniz gerektiğini söyler; o zamandan kalma bir taşıma paketi (`.siapack`) onları geri getirir. Klasör başka bir Steam hesabına aitse listeleri o hesap için saklanır ve sizinkilerle asla karışmaz.
+
+## [4.5.7] – 2026-12-23
+
+### İyileştirildi – Her şey için tek önbellek
+- **Tüm resimler için tek yer:** her pencere oyun resimlerini artık aynı dosyadan, `store_pictures.db` dosyasından alıyor ve hiçbir resim iki kez indirilmiyor. Eski `cover_cache` klasörü devralınıyor: her resim kopyalanıp karşılaştırılıyor, eski dosya ancak ondan sonra siliniyor. Hiçbir şey yeniden indirilmiyor.
+- **Hemen hazır:** oyun listesi, Steam Ailesi, istek listesi, envanter, pazar fiyatları, takas botunun stoku ve mod sürümleri `steam_cache.db` içinde tutuluyor. Açılıştan sonra Steam yanıt verene kadar son durumu yaşıyla birlikte görürsünüz. Oyunlar yalnızca güncel listeyle başlatılır ve satıştan önce Steam'e yeniden sorulur.
+- **Tüm önbellekler için tek tablo:** her biri kayıt sayısını, boyutunu ve yaşını gösterir; orada yenilenebilir veya silinebilir. *Yenile* hiçbir şeyi silmez. Oturumlar, çerezler ve anahtarlar asla önbelleğe girmez.
+- **Önceden resim indirmek sizin seçiminiz:** yalnızca kendi oyunlarınız ya da önce sizin oyunlarınız olmak üzere tüm mağaza. Tüm mağaza yaklaşık 12 GB'tır ve yalnızca siz açarsanız indirilir.
+
+## [4.5.6] – 2026-12-23
+
+### Düzeltildi – Klasör taşımada ilerleme ve doğru yerde açılan pencereler
+- **Çubuk ilerliyor:** klasörler taşınırken çubuk ve yüzde artık kopyalamayı, karşılaştırmayı ve eski dosyaların silinmesini izliyor. Önceden her şey yolunda olduğu hâlde son bölümde %0'da duruyorlardı. Eski yerde kalan boş klasörler de kayboluyor.
+- **Pencereler baktığınız yerde:** açılan her pencere artık ana monitörde değil, programın bulunduğu ya da yeniden başlatmadan önce bulunduğu yerde ortalanmış olarak çıkar. O monitör artık yoksa ana monitör kullanılır. Küçük iletileri Windows kendisi yerleştirir; aynı monitörde çıkarlar.
+- **Değişiklik günlüğü hep hazır:** program tüm günlüğü arka planda yükler ve `steam_cache.db` önbellek veritabanında tutar. İnternet olmadan da hemen açılır.
+
+## [4.5.5] – 2026-12-23
+
+### Eklendi – Steam Ladder'daki yerin
+- **Ülkedeki ve dünyadaki yerin (isteğe bağlı):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Klasik pencere dahil tüm pencerelerde. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
+
+## [4.5.4] – 2026-12-23
+
+### Yeni – Ucuz oyun paketleri bulma ve Steam sepetini doldurma
+- **Mağaza aramasında Oyunlar yanında Paketler:** Steam'deki her bundle ve paket (yaklaşık 49.500), oyun sayısı, bunların kaçının senin için yeni olduğu ve yeni oyun başına fiyatıyla. *Oyun başına en ucuz* veya *1 € altındaki her şey* gibi hazır aramalar, filtreler ve sıralama da var. İlk yükleme yaklaşık on dakika sürer, sonra liste hemen gelir.
+- **İşaretle ve topla:** iki listede de oyunları ve paketleri işaretle, örneğin 49 sentlik olanların hepsini; *Sepete koy* hepsini birlikte Steam sepetine koyar. Önce bugünkü fiyatlarla listeyi görürsün. Zaten sahip oldukların, sepette olanlar veya işaretli bir paketin içindekiler atlanır.
+- **Program asla ödeme yapmaz:** yalnızca sepeti doldurur. Satın almayı Steam'in sayfasında kendin tamamlarsın.
+- **Dürüst not:** paketlerin ve fiyatların yüklenmesi gerçek Steam ile denendi. Oturum açılmış bir hesabın sepetini doldurmak şimdiye kadar yalnızca taklit bir Steam ile denendi.
+
+## [4.5.1] – 2026-12-23
+
+### Yeni – Oynatma listeleri ve yalnızca ücretli oyunlar
+- **Oynatma listeleri:** en fazla 32 favori oyununu adını senin verdiğin bir listeye koy, tek düğmeye bas, sen durdurana kadar çalışsınlar. İstediğin kadar liste olabilir; bir oyuna sağ tıklayınca listeye eklenir.
+- **Yalnızca ücretli oyunlar:** oynama süresi o zaman yalnızca Steam'de veya senin girdiğin bir fiyatı olan oyunları alır. Ücretsiz oyunlar, fiyatı olmayan başlıklar ve aileden ödünç alınan oyunlar dışarıda kalır.
+- **Karar senin:** bir liste, sen durdurana kadar çalışmak yerine oyun başına belirli bir saate kadar da gidebilir. Sıra, aynı anda çalışan oyun sayısı ve hariç tutma listesi her liste için ayarlanır. Oyunlar çalışırken de geçiş yapabilirsin.
+
+## [4.5.0] – 2026-12-23
+
+### İyileştirildi – Yeni pencere akıcı çalışıyor
+- Python programının akıcı yeni penceresi: temalar, sayfalar ve listeler anında tepki verir, çalışan oyunlar yeşildir.
+
+## [4.4.9] – 2026-12-23
+
+### İyileştirildi – iPhone uygulaması: ad, demo ve AltStore
+- **iPhone'da yeni ad:** uygulamanın adı artık *Idle Remote*. Valve'ın resmî bir ürünü değildir. PC programı ve Android uygulaması adlarını korur, eşleştirilmiş PC'leriniz kalır.
+- **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
+- **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
+
+## [4.4.8] – 2026-12-23
+
+### İyileştirildi – Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması
+- **Her kart açılıyor:** Oynama süresi, başarımlar, Free Packages, kütüphane, toplam saat, tuzak teli ve Steam etkinliklerinin artık kendi sayfaları var. Her oyunun da: fiyat, bitirme süresi, ProtonDB ve başarımlar. Gizli olanlar siz dokunana kadar kapalı kalır. Android uygulamasında da aynı sayfalar var.
+- **iOS 27 için yeni görünüm:** Kapaklar hedefe kadar alttan renkle dolar, büyük sayılar neler olduğunu bir bakışta gösterir, kartlar ve düğmeler Liquid Glass'tır. iOS 17'den itibaren eski iPhone'lar buzlu cam alır.
+- **Uygulamanın dışında da:** Kilit ekranında ve Dynamic Island'da canlı etkinlik, araç takımları, Denetim Merkezi'nde düğmeler, Siri ve Kestirmeler, titreşim. Hepsi ayarlardan kapatılabilir veya değiştirilebilir.
+- **Dürüst olmak gerekirse:** Sideloadly ile kurulunca araç takımları muhtemelen sayılar yerine yalnızca bir ipucu gösterecek, çünkü imzasız dosyada Apple'ın ortak klasör izni yok. Ekler şimdiye kadar yalnızca Apple'ın simülatöründe çalıştı, gerçek bir iPhone'da değil.
+
+## [4.4.7] – 2026-12-23
+
+### İyileştirildi – Önce pencere, sonra gerisi
+- Python programı daha hızlı başlıyor: önce pencere, genel bakış ve çalışan oyunlar, gerisi sırayla.
+
+## [4.4.6] – 2026-12-23
+
+### Yeni – Telefonla Steam girişi
+- **Bilgisayara gitmek yerine tek dokunuş:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuş resmi Steam uygulamasını açar, orada onaylarsınız ve Free Packages kaldığı yerden devam eder.
+- **Parolanız Steam'de kalır:** Bu programdan asla geçmez. Bağlantı telefona yalnızca şifreli bağlantıyla gider, asla ntfy üzerinden veya günlüğe gitmez. Yalnızca az önce kendiniz dokunduysanız onaylayın.
+- **Kendini yeniler:** Bilgisayar onaylanan girişi AES-256 ile şifreli saklar ve tarayıcı olmadan yeniler. Bu kapatılabilir. Telefona bildirim, bekleme süresi ve Steam'in gösterdiği ad da ayarlanabilir.
+- **Dürüst olmak gerekirse:** Steam'den bağlantı alma gerçekten test edildi. Onaydan sonraki her şey şimdiye kadar yalnızca taklit bir Steam ile test edildi.
+
+## [4.4.5] – 2026-12-23
+
+### İyileştirildi – Daha az bellek
+- **Büyük önbellekler RAM'de yalnızca bir kez durur:** iki program da tüm Steam kataloğunun ve tüm fiyatların metin olarak ikinci bir kopyasını tutuyordu. Artık yok; kaydederken yalnızca değişen yazılır.
+
+## [4.4.4] – 2026-12-23
+
+### Eklendi – Sıralama avcısı klasik pencerede
+- **Klasik pencerenin istatistik sayfasında:** Toplam oynama süresi, tempo, saniyesine kadar geri sayım, unvan ve tüm hedefler artık orada da var; ayarlarda kendi grubu bulunuyor. Küçük pencerede sayfa her şeyi sıkıştırmak yerine kayıyor.
+
+### Düzeltildi
+- **Tek bir toplam süre:** Toplam oynama süresi kutusu, sıralama avcısıyla aynı oyunları ve saatleri sayar; ikisi her zaman aynı sayıyı gösterir.
+- **Durum satırında tek dil:** Steam'in neden başka ücretsiz paket kabul etmediği hep İngilizce yazıyordu. Artık satırın tamamı senin dilinde, 17 dilin hepsinde.
+
+## [4.4.3] – 2026-12-23
+
+### Düzeltildi – Steam girişi artık programı durdurmuyor
+- **Zamanında yenilenir:** Steam girişinin süresi dolmadan en fazla üç saat önce program, Free Packages'ı kesmeden arka planda yenisini alır. Bunun için giriş yaparken bir kez *Beni hatırla* seçeneğini işaretleyin. Küçük tarayıcı penceresi artık düzgün kapatılıyor, böylece giriş gerçekten korunuyor.
+- **Yalnızca Free Packages bekler:** yine de yeniden giriş yapmanız gerekirse oyun süresi ve başarımlar devam eder. Girişten sonra Free Packages aynı paketten sürer. Artık hiçbir mesaj programın tamamını durdurmuyor.
+
+## [4.4.2] – 2026-12-23
+
+### Yeni – 33. oyunu kendin başlatıyorsun
+- **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.
+- **Yer açma (isteğe bağlı):** istersen hedefine en uzak olan bekleyen oyun yer açar. Saatlerini korur ve sen oyununu kapatınca devam eder. Hangi oyunun çekileceği, kaç oyundan sonra, ne kadar çabuk ve ne sıklıkta bildirileceği ayarlanabilir.
+
+## [4.4.1] – 2026-12-23
+
+### Yeni – Her çalışma kaydedilir
+- **İki program da not tutar:** hangi oyunun ne zaman çalıştığı ve ücretsiz bir paketin ne zaman alındığı artık kalıcı olarak saklanır: veri klasöründe yıl başına küçük bir dosya (`play_history_2026.json`). Bilgisayarında kalır.
+
+## [4.4.0] – 2026-12-23
+
+### Yeni – Tek düğme her şeyi durdurur
+- **Her şeyi durdur:** çalışan her şeyi tek tıkla bitirir: oyunlar, başarımlar, Free Packages, koleksiyon kartları, aramalar ve indirmeler. Program açık kalır ve sen bir şey başlatana kadar otomatik başlatmalar bekler.
+- **Her şeyi durdur ve çık:** her şeyi düzgünce bitirir, kaydeder ve ardından arka plandakilerle birlikte programı gerçekten kapatır. X'in aksine asla yalnızca saatin yanına gizlenmez.
+- **Seçim senin:** neyin durdurulacağı, önce sorulup sorulmayacağı, otomatik başlatmaların ne kadar bekleyeceği ve oyunların kapanmak için ne kadar süresi olduğu. Her iki düğme de saatin yanındaki simgenin menüsünde bulunur.
+
+## [4.3.9] – 2026-12-23
+
+### Yeni – Günaydın raporu
+- **Her sabah telefonunda:** son rapordan beri kaç saat eklendiği ve hangi oyunlarda, yeni ücretsiz oyunlar, başarımlar, hatalar ve şu anda ne çalıştığı. Rapor telefon uygulamasına gelir; push mesajları açıksa ntfy üzerinden de gelir.
+- **Hiçbir şey iki kez sayılmaz:** program kütüphanenin bir görüntüsünü hatırlar ve ertesi sabah karşılaştırır. Aradaki durdurmalar, duraklatmalar ve güncellemeler hiçbir şeyi değiştirmez.
+- **Evinden çok az şey çıkar:** ntfy sunucusundan geçenler yalnızca sayı içerir. Oyun adları oraya yalnızca sen açarsan gider.
+- **Sen karar verirsin:** saat ve günler, içerik, kaç ad, PC kapalıysa ne kadar geç gelebileceği, hiçbir şey olmadıysa mesaj gelmemesi. Bir düğme raporu istediğin an gösterir.
+
+## [4.3.8] – 2026-12-23
+
+### Yeni – Sıralama avcısı
+- **Canlı geri sayımla toplam oynama süresi:** istatistik sayfası tüm kütüphanenin saatlerini çevrimdışı toplar ve sonraki hedefe kalan süreyi saniyesine kadar sayar: 10.000, 20.000, 50.000 … ya da istersen her 2.000 saatte bir. Geri sayım yalnızca oyunlar çalışırken ilerler.
+- **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
+
+## [4.3.7] – 2026-12-23
+
+### Yeni – Uygulama kendi oyun süresini izliyor
+- **Kendisi fark eder:** uygulama her 10 dakikada bir Steam'e kendi saatlerini sorar. Oyunlar çalıştığı hâlde iki saat boyunca süre eklenmezse, tek tek oyunlar süre almazsa veya Steam ile fark 3 saati aşarsa haber verir. Mesaj günlüğe, bilgisayara ve telefona gelir, ardından her şeyin düzeldiği bildirilir.
+- **Neredeyse hiç yanlış alarm yok:** Steam çoğu zaman geç bildirir. Bu yüzden yalnızca gerçek çalışma süresi sayılır, uyarı için art arda birkaç şüpheli kontrol gerekir, duraklama, uyuyan bilgisayar veya Steam'den gelmeyen yanıtlar beklemeyi baştan başlatır ve uygulama Steam'in olağan gecikmesini öğrenir.
+- **Seçim sizin:** tüm sınırlar ayarlarda “Tuzak teli” altındadır. İsterseniz uygulama sessiz kalan bir oyunu bir kez yeniden başlatır. Steam Web API anahtarı gerekir; aileden ödünç alınan oyunlar kontrol edilemez.
+
+## [4.3.6] – 2026-12-23
+
+### Yeni – Envanterin artık kendi sayfası var
+- **Hepsi tek listede:** ana penceredeki yeni *Envanter* sayfası bütün Steam envanterlerini bir arada gösterir: kartlar, arka planlar, ifadeler, kart paketleri ve oyunlarının eşyaları. Steam kesintilerinden sonraki değeriyle, liste olarak ya da oyuna göre toplanmış; oyun, tür, durum ve fiyat filtreleriyle.
+- **Hepsini elden çıkar:** *Gösterilen her şeyi sat* filtrenden geriye kalanları satışa koyar. Önce her eşyayı, adedi ve kesintilerden sonra eline geçeni görürsün; sen evet demeden hiçbir şey satılmaz. Hesaba göre Steam sonra her ilanın telefon uygulamasında onaylanmasını ister. Program bunu söyler ama senin yerine yapamaz.
+- **Sevdiklerin kalır:** *Koru / korumayı kaldır* bir eşyanın satılmasını, mücevhere çevrilmesini ya da açılmasını önler. *Bu oyunun eşyalarını asla satma* bir oyunu tümüyle dışarıda bırakır. Belirlediğin fiyatın (varsayılan 2) üstündekiler yalnızca tek tek satışa konur.
+- **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
+## [4.3.5] – 2026-12-23
+
+### Yeni – Steam Deck'te idle durumu
+- **Doğrudan Oyun Modunda:** Decky Loader için bir eklenti, hızlı erişim menüsünde (… düğmesi) bilgisayarın ne yaptığını gösterir: oynama süresi, başarımlar, ücretsiz paketler, kalan süre ve çalışan oyunlar. Bunları başlatıp durdurabilir ve bir şey bittiğinde haber verir.
+- **Telefon uygulaması gibi şifreli:** bilgisayarın sertifikası aynı şekilde denetlenir, aynı tek kullanımlık kodlar kullanılır. Parmak izini bir kez karşılaştırıp 8 karakterlik kodu yazarsın.
+- **İstediğin gibi:** neyin gösterileceği, hangi bildirimlerin geleceği, ne sıklıkla bakılacağı ve dil, önerilen değerlerle ayarlanabilir.
+- **Henüz gerçek bir Steam Deck'te denenmedi:** bilgisayar programının gerçek parçası ve taklit bir Steam ekranıyla test edildi. Deck'inde yanlış görünenleri lütfen bildir.
+
+## [4.3.4] – 2026-12-23
+
+### Eklendi – Takas botundaki eksik kartlar
+- **Takas botundaki eksik kartlar:** rozet listesi, SteamCardExchange botunun eksik kartlardan hangilerini stokta tuttuğunu gösterir. Bir seti açınca her eksik kartın stoğu ve kredi olarak fiyatı görünür. Yalnızca gösterilir ve bağlantı verilir, program asla takas teklifi göndermez.
+- **Siteyi yormaz:** tek bir istek tüm oyunlar için yeter ve 6 saat geçerlidir. Yalnızca sen isteyince, giriş ve hesap bilgisi olmadan yapılır. Filtre, sınırlar ve otomatik bakma ayarlanabilir (`market_trade_*`).
+
+## [4.3.3] – 2026-12-23
+
+### Yeni – Bitirme süresi, Steam Deck ve ProtonDB filtre olarak
+- **Mağaza aramasında:** iki yeni sütun: bitirme süresi ve *ProtonDB* (bir oyunun Linux'ta ve Steam Deck'te ne kadar iyi çalıştığı). İkisi de sıralanabilir, formda süzülebilir ve arama satırına yazılabilir, örneğin `deck:verified beat<=10` veya `proton:gold`. *Bitirme sürelerini ve ProtonDB'yi yükle* düğmesi geçerli aramadaki oyunları sorgular.
+- **Koleksiyon kurallarında:** bitirme süresi, bunun oynanan kısmı, son oynamadan bu yana geçen günler ve ProtonDB yeni koşullardır; böylece “Steam Deck onaylı ve 10 saatten kısa” tek bir kuraldır. Yeni şablonlar arasında *Ustalaşılan* (%100 başarım ve bitirme süresinden uzun oynanmış) ve *Yarım bırakılan* (başlanmış, bitmemiş ve aylardır dokunulmamış) var.
+- **Diğer sitelere saygı:** ProtonDB'ye her seferinde tek oyun sorulur ve yalnızca diğer tüm koşulları sağlayan oyunlar için. Yanıtlar saklanır. Bir not eksik olduğu sürece koleksiyon yazma kilitli kalır, böylece hiçbir oyun yanlışlıkla çıkmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da elle girdiğin sürelerden gelir.
+
+## [4.3.2] – 2026-12-23
+
+### Yeni – Kartlar ve pazar için daha fazlası
+- **En yüksek alım emri:** envanter, birinin bir eşyaya şu anda ne ödeyeceğini gösterir. *Alım emirlerine sat* hemen bu fiyattan satar, ama yalnızca en ucuz teklifin senin belirlediğin bir oranından itibaren (varsayılan %70).
+- **Kendi ilanların için yeni fiyatlar:** program yeni fiyatları senin kuralına göre hesaplar, eskiyi ve yeniyi yan yana gösterir. Yalnızca onayladıkların değişir. Bir fiyatın ne kadar düşebileceğini, hangi yaştan ve hangi farktan itibaren değişeceğini sen belirlersin.
+- **Deste paketleri:** yeni bir sekme hangi oyunlar için paket yapabileceğini, kaç mücevhere mal olduklarını ve buna değip değmediğini gösterir. Önizleme ve onayından sonra paketleri orada yapıp açabilirsin. İkisi de geri alınamadığı için sen izin verene kadar kapalıdır.
+- **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
+
+### Düzeltildi – Envanter, kartlar ve pazar girişini yeniden tanıyor
+- **Giriş yaptığın hâlde “giriş yapılmadı”:** Steam, topluluk sayfaları için ayrı bir giriş verir. Program bunu artık kendi giriş penceresiyle kendisi alıyor; önceden mağazanın girişini gönderiyordu, Steam ise onu orada reddediyor. Kart toplama ve etkinlik yardımcısındaki indirim eşyası sayımı da aynı nedenden etkileniyordu. Programın henüz kayıtlı bir giriş penceresi yoksa bir kez daha giriş yap.
+
+## [4.3.1] – 2026-12-23
+
+### Yeni – Telefona anlık bildirimler
+- **Telefon uygulaması kapalıyken bile ulaşır:** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır.
+- **Nasıl çalışır:** Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
+- **PC sustuğunda alarm:** PC donarsa ya da elektriği veya interneti kesilirse telefon 30 dakika sonra uyarır (ayarlanabilir). Alarm sunucuda hazır bekler, PC çalıştığı sürece onu hep ileri atar.
+- **Telefondan da:** telefon uygulamalarında bildirimleri açan, kanalı gösterip kopyalayan ve deneme gönderen yeni bir bölüm var.
+- **Karar sizin:** mesajlar ntfy sunucusundan geçtiği için varsayılan olarak kapalıdır. Nelerin bildirileceği, sessiz saatler, toplama, önem, günlük sınır, kendi sunucunuz ve daha fazlası ayarlanabilir, penceresiz sunucu modunda da.
+
+## [4.3.0] – 2026-12-23
+
+### Düzeltildi – Saatin yanındaki simge
+- **Saatin yanındaki simge:** artık program çalıştığı sürece orada. Şimdiye kadar yalnızca pencere gizliyken ya da X veya küçült düğmesi pencereyi oraya gizleyecek şekilde ayarlıyken görünüyordu. Ayarlardan kapatılabilir (`tray_always`).
+- **Kendiliğinden geri gelir:** oturum açtıktan sonra görev çubuğu henüz hazır değilse ya da yeniden başlarsa program simgeyi geri koyar. Windows onu ^ okunun arkasına gizlerse yeni bir düğme doğru Windows sayfasını açar, çünkü bunu yalnızca sen değiştirebilirsin.
+
+## [4.2.9] – 2026-12-23
+
+### Düzeltildi – Pencere eski hâliyle geri geliyor
+- **Simge durumundayken yapılan güncellemeden sonra:** bir güncelleme kurulurken pencere simge durumundaysa, ekranı kaplamak yerine küçük geri geliyordu. Program artık pencerenin simge durumuna küçültülmeden önceki hâlini hatırlıyor.
+
+## [4.2.8] – 2026-12-23
+
+### Yeni – Güncellemeler kendini bildirir (push)
+- **Sormak yerine haber almak:** *Ayarlar → Güncellemeler → Çalışırken* altında yeni seçenek: “Yeni sürüm çıkar çıkmaz (push)”. Program, ücretsiz ntfy.sh hizmetine bir hat açık tutar ve bir sürüm hazır olunca haber alır. Bakma, indirme ve denetleme yine GitHub'da yapılır; bir ileti kaybolursa diye günde bir kez kendisi de bakar. ntfy.sh IP adresinizi gördüğü için siz seçene kadar kapalıdır.
+- **5 dakikada bir, 5 dakikada bir demektir:** gün, saat ve dakikalı sabit zaman kaldırıldı. Onu seçtiyseniz artık yanındaki aralık geçerlidir.
+- **Yalnızca işe yarayanlar:** klasik pencere, seçiminizle etkisi olmayan güncelleme seçeneklerini gizler.
+
+## [4.2.7] – 2026-12-23
+
+### Yeni – Yeni ücretsiz paketler Steam'den canlı
+- **Bir sonraki arama yerine dakikalar:** Steam, mağazasında değişen her şeyin herkese açık bir listesini tutar. Program artık bu listeyi beş dakikada bir okur ve yeni bir ücretsiz paket, Free Packages'ta bekleyen binlercesinin önüne, sıranın başına geçer. Şimdiye kadar ancak bütün liste yeniden arandığında ortaya çıkıyordu.
+- **Giriş gerekmez:** liste anonim olarak, hesabın, adın veya şifren olmadan okunur. Steam girişi eskisi gibi yalnızca paketleri almak için gerekir.
+- **Ücretsiz ama henüz çıkmamış:** bu tür paketler hatırlanır ve çıkar çıkmaz eklenir. Program kapalıyken olanlar bir sonraki açılışta telafi edilir.
+- **Steam kataloğu da güncel kalır:** aynı liste az önce değişen her oyunu, DLC'yi ve demoyu bildirir. Steam kataloğu açıksa program bunlara mağazadan bakar ve yanıtları doğrudan önbelleğe yazar: fiyat, indirim, çıkış tarihi, incelemeler, yeni oyunlar. Normal katalog güncellemesi, Steam listesinin artık kapsamadıkları için çalışmaya devam eder.
+- **Karar senin:** Free Packages'taki yeni *Steam'den canlı* kutusunda dokuz seçenek: ne sıklıkta bakılacağı, neyin başa geçeceği, neyin bildirileceği, Free Packages çalışmıyorken bile bulguların hemen alınıp alınmayacağı (varsayılan olarak kapalı) ve her şeyin ne kadar süre hatırlanacağı.
+
 ## [4.2.6] – 2026-12-22
 
 ### Yeni – Tüm klasörler için tek yer

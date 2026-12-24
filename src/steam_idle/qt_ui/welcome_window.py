@@ -1,4 +1,4 @@
-"""The welcome screen (v4.4.4): a painted room to look into, and a bar with the choices below it.
+"""The welcome screen (v4.7.4): a painted room to look into, and a bar with the choices below it.
 
 A program of its own, started by :mod:`steam_idle.welcome`. It says ``go`` or ``stop`` on its
 standard output and closes when its standard input ends, i.e. when the main window is there.

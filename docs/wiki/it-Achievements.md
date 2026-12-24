@@ -30,7 +30,7 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 ## 100 % più rapidi, ricerca di guide e achievement nel tempo (4.0.8)
 
 - **Quale gioco è quasi finito?** *100 % più rapidi …* nella panoramica e nelle statistiche ordina i tuoi giochi incompleti in base a quanto manca, secondo le percentuali di sblocco mondiali degli achievement che ti mancano. Lo sforzo è un punteggio per confrontare i giochi, non un numero di ore.
-- **Una guida per ogni achievement:** *Cerca una guida* apre una ricerca proprio di questo achievement su Steam, Google, DuckDuckGo, Bing, YouTube o a un tuo indirizzo. Anche la finestra Python classica ha questo pulsante; elenco e grafico ci sono solo nella nuova finestra e in Flutter.
+- **Una guida per ogni achievement:** *Cerca una guida* apre una ricerca proprio di questo achievement su Steam, Google, DuckDuckGo, Bing, YouTube o a un tuo indirizzo.
 - **Achievement nel tempo:** un grafico a barre nelle statistiche mostra i tuoi sblocchi per giorno, settimana, mese o anno, con il giorno migliore e i giorni di fila. Con una chiave API le date arrivano da Steam, senza chiave dai file del client Steam su questo PC. Tutte le opzioni sono nelle impostazioni (`ach_fast_*`, `ach_guide_*`, `ach_chart_*`).
 
 ## Liste
@@ -58,6 +58,8 @@ Con una chiave API vedi *sbloccati / totali* per ogni gioco subito, e i giochi a
 **Il controllo del profilo Steam copre di nuovo tutto il catalogo (prima i numeri, 429 rallenta)** (3.7.1): i giochi con *Obiettivi di Steam* nello store vengono controllati anche se il numero esatto manca ancora, e il controllo include tutto il catalogo appena arrivano i numeri, senza aspettare i dettagli dello store.
 
 **Potenziale di obiettivi** (3.6.3): la scheda Obiettivi mostra anche quanti obiettivi avresti con ogni free package riscattato e ogni obiettivo sbloccato (*Potenziale …*: i tuoi obiettivi, i free package che non possiedi ancora, i loro obiettivi, il totale, quanto resta aperto e i free package con più obiettivi). Le app che possiedi già contano una volta sola.
+
+**Tabella: cosa è possibile su tutto Steam** (4.6.4): **Tutto a colpo d'occhio:** una piccola tabella nella scheda Obiettivi ha tre righe: *Libreria*, *Con tutti i pacchetti gratuiti* e *Tutti i giochi su Steam*. Ognuna mostra i giochi, i loro obiettivi, quelli che hai già e, sotto *Conta per Steam*, la parte che compare nel tuo profilo. Ogni riga contiene quella sopra. **Nessun numero inventato:** l'ultima riga richiede il catalogo di Steam in cache; fino ad allora lo dice invece di mostrare uno zero. Finché ci sono giochi non controllati, *≥* significa "almeno". I giochi non più in vendita restano fuori, e una nota dice quanti obiettivi sono. **Regolabile:** il pulsante *Tabella* la richiude; colonne, giochi non più in vendita e demo si cambiano nelle impostazioni. In una finestra bassa viene prima l'elenco, un clic sul pulsante mostra comunque la tabella.
 
 ## Editor di statistiche e obiettivi (3.8.0)
 

@@ -4,8 +4,11 @@ import 'dart:math' as math;
 
 import '../models.dart';
 import 'config_store.dart';
+import 'cache_dir.dart';
+import 'cache_store.dart';
 import 'debug_log.dart';
 import 'family.dart';
+import 'kept.dart';
 import 'licence.dart';
 import 'price_target.dart';
 import 'run_control.dart';
@@ -132,6 +135,7 @@ class SteamLibraryService {
         byId[aid] = PreviewGame(
           appid: aid,
           name: 'Extra App $aid',
+          isExtra: true,
           playtimeMinutes: 0,
           targetMinutes: PriceTarget.targetMinutesFor(aid, cfg),
           achUnlocked: 0,
@@ -151,19 +155,15 @@ class SteamLibraryService {
         isSystem: (appid, name) => _systemAppIds.contains(appid) || _systemNameRe.hasMatch(name),
         user: userState);
 
-    // Apply library type filters & persistent name filter from Settings
-    final needle = cfg.nameFilter.trim().toLowerCase();
-    final list = byId.values.where((g) {
-      if (g.isFree && !cfg.includeFree) return false;
-      if (g.isFamily && cfg.familyOptions['include_family'] != true) return false;
-      if (!g.isFree && !g.isFamily && !cfg.includeGames) return false;
-      if (needle.isNotEmpty && !g.name.toLowerCase().contains(needle)) return false;
-      return true;
-    }).toList()
-      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    // v4.5.7: everything, so that another filter needs no new answer of Steam
+    final owner = await steamIdOf(cfg);
+    final folder = CacheDir.of(cfg.dataDirPath);
+    await _keep(folder, owner, [for (final g in byId.values) _toKept(g)]);
 
+    final list = _shown(byId.values, cfg);
     Licence.configure(cfg.licenceOptions);
     Family.updateHeld(list, cfg.familyOptions); // before anything can start
+    cfg.playlists.settle(list, cfg, userState.doneAppIds, const {});
 
     DebugLogger.instance.debug(
       'lib',
@@ -176,6 +176,79 @@ class SteamLibraryService {
 
     return LibraryLoadResult(games: list, sourceLabel: src, usedWebApi: usedWebApi);
   }
+
+  /// The games the settings want to see, by name.
+  static List<PreviewGame> _shown(Iterable<PreviewGame> games, AppConfig cfg) {
+    final needle = cfg.nameFilter.trim().toLowerCase();
+    bool shown(PreviewGame g) {
+      if (g.isFree && !cfg.includeFree) return false;
+      if (g.isFamily && cfg.familyOptions['include_family'] != true) return false;
+      if (!g.isFree && !g.isFamily && !cfg.includeGames) return false;
+      if (needle.isNotEmpty && !g.name.toLowerCase().contains(needle)) return false;
+      return true;
+    }
+
+    // v4.5.1: a game of a playlist runs whatever the filters say
+    final listed = {for (final p in cfg.playlists.lists) ...p.games};
+    return games.where((g) => !(g.onlyPlaylist = !shown(g)) || listed.contains(g.appid)).toList()
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  }
+
+  // -- v4.5.7: the library of the last time ------------------------------------------------------
+  /// Whose library it is: the settings say so, or the account of the Steam client. "" = nobody knows.
+  static Future<String> steamIdOf(AppConfig cfg) async {
+    if (cfg.steamId.isNotEmpty) return cfg.steamId;
+    final dir = await _findSteamDir(cfg.steamPath);
+    return dir == null ? '' : await SteamVdfReader.detectSteamId64(dir) ?? '';
+  }
+
+  /// What the last start knew, for the lists until Steam has answered. Only to look at: nothing runs from it.
+  static Future<(List<PreviewGame>, double)> keptLibrary(LoadedUserState user) async {
+    final cfg = user.config;
+    final (games, fetched) = await _kept(CacheDir.of(cfg.dataDirPath), await steamIdOf(cfg));
+    return (_shown([for (final g in games) _fromKept(g, user)], cfg), fetched);
+  }
+
+  /// Achievement counts that came in after the library.
+  static Future<void> keepCounts(AppConfig cfg, Map<int, (int, int)> counts) async =>
+      _keepCounts(CacheDir.of(cfg.dataDirPath), await steamIdOf(cfg), counts);
+
+  // Functions of their own: what goes to another isolate must hold nothing but these values.
+  static Future<(List<KeptGame>, double)> _kept(String folder, String owner) =>
+      CacheStore.inBackground(() => Kept.loadLibrary(folder, owner));
+  static Future<bool> _keep(String folder, String owner, List<KeptGame> games) =>
+      CacheStore.inBackground(() => Kept.saveLibrary(folder, owner, games));
+  static Future<bool> _keepCounts(String folder, String owner, Map<int, (int, int)> counts) =>
+      CacheStore.inBackground(() => Kept.saveCounts(folder, owner, counts));
+
+  static KeptGame _toKept(PreviewGame g) => KeptGame(g.appid, g.name,
+      minutes: g.playtimeMinutes.round(),
+      recent: g.recentMinutes.round(),
+      kind: g.isFamily ? 'family' : (g.isFree ? 'free' : (g.isExtra ? 'extra' : 'game')),
+      stats: g.achTotal != 0,
+      unlocked: g.achUnlocked,
+      total: g.achTotal < 0 ? null : g.achTotal,
+      protected: g.achProtected);
+
+  static PreviewGame _fromKept(KeptGame g, LoadedUserState user) => PreviewGame(
+        appid: g.appid,
+        name: g.name,
+        playtimeMinutes: g.minutes.toDouble(),
+        recentMinutes: g.recent.toDouble(),
+        targetMinutes: PriceTarget.targetMinutesFor(g.appid, user.config),
+        achUnlocked: g.unlocked,
+        achTotal: g.stats ? g.total ?? -1 : 0,
+        achProtected: g.protected,
+        achCheckedProtected: user.achDoneAppIds.contains(g.appid),
+        isFree: g.kind == 'free',
+        isFamily: g.kind == 'family',
+        isExtra: g.kind == 'extra',
+        state: user.config.excluded.contains(g.appid)
+            ? GameRunState.excluded
+            : (RunControl.isPlaytimeDone(user.doneAppIds, g.appid, g.minutes.toDouble(), user.config)
+                ? GameRunState.done
+                : GameRunState.queued),
+      );
 
   static Future<List<PreviewGame>> _fetchWebApiGames(
     AppConfig cfg,
@@ -226,6 +299,7 @@ class SteamLibraryService {
           appid: appid,
           name: name.isEmpty ? 'App $appid' : name,
           playtimeMinutes: playtime,
+          recentMinutes: item['playtime_2weeks'] is num ? (item['playtime_2weeks'] as num).toDouble() : 0,
           targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
           achUnlocked: 0,
           achTotal: hasStats ? -1 : 0,
@@ -294,6 +368,7 @@ class SteamLibraryService {
           out.add(PreviewGame(
             appid: appid,
             name: name,
+            isExtra: true,
             playtimeMinutes: 0,
             targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
             achUnlocked: 0,

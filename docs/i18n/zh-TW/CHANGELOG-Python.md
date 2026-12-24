@@ -4,14 +4,284 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
-## [4.2.7] – 2026-12-22
+## [4.7.0] – 2026-12-24
 
-### 新增 – 帶動畫介紹的歡迎畫面
-- **美好的第一分鐘:** 開啟時先出現標誌，然後你自己遊戲庫的封面緩緩移動。在左側選擇語言、視窗、外觀和 Steam 帳戶，一切立即以新顏色顯示。
-- **四頁介紹:** 四個小動畫場景展示程式的功能：掛遊戲時間、解鎖成就、領取免費遊戲、安心躺平。點一下即可略過。
-- **只出現一次，絕不礙事:** 只在你第一次自己啟動程式時開啟，自動啟動時和更新之後都不會開啟。*設定 → 歡迎畫面* 可以再次觀看，並有 14 個選項。
-- **對電腦很輕鬆:** 圖片只來自你電腦上 Steam 自己的資料夾，不下載任何東西。繪製不使用顯示卡，因此遊戲覆蓋層不會被喚醒。
-- **Tests:** +25 (`tests/test_welcome.py`, `tests/test_qt_welcome.py`)
+### 變更 – 只有一個視窗
+- **經典視窗已移除：** 它以 Tkinter 繪製，會卡頓。先前使用它的人更新後不必做任何事就會得到新視窗（Qt）；設定和正在執行的遊戲都會保留。可以透過更新視窗中的舊版本或告別版本返回。
+- **新視窗現在也有：** 取得免費 IsThereAnyDeal 金鑰的按鈕、頂端的「32/32 已滿」、API 金鑰長度不對時的提示、儲存失敗時的訊息，以及記錄中更多的項目。
+- **啟動後偶爾當機：** 現在只在繪製視窗的執行緒中清理記憶體，絕不在繪製過程中清理。這是最可能的原因。
+- **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
+
+## [4.6.9] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
+## [4.6.8] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+## [4.6.7] – 2026-12-24
+
+### 修正 – 組合包搜尋
+- **舊組合包會消失：** 組合包目錄首次完整後，搜尋可能仍會顯示過時的組合包。現在它們會立即消失。
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
+## [4.6.6] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+## [4.6.5] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+## [4.6.4] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +11 (`tests/test_ach_reach.py`)
+
+## [4.6.3] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
+## [4.6.2] – 2026-12-24
+
+### 修正
+- **新視窗中的設定：** 收合的 *進階* 區塊下方的選項會隨之消失，例如快取表。現在它們重新可見。
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
+## [4.6.1] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
+
+## [4.6.0] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +7 (`tests/test_limit_watch.py`)
+
+## [4.5.9] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
+
+## [4.5.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
+
+## [4.5.7] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
+
+## [4.5.6] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
+
+## [4.5.5] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.5.4] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
+
+## [4.5.3] – 2026-12-23
+
+### 新增 – 篩選遊戲時間清單
+- **遊戲時間清單上方的選項卡：** *全部*、*未完成*、*已完成* 和 *已跳過*，各自顯示遊戲數量，與成就和 Free Packages 一樣。經典視窗和新視窗都有。
+- **始終即時：** 達到目標的遊戲會自動從 *未完成* 移到 *已完成*。所選順序保持不變，遊戲時間和成就各自記住自己的選項卡。
+- **Tests:** +3 (`tests/test_playtime_tabs.py`)
+
+## [4.5.2] – 2026-12-23
+
+### 新增 – 電腦燈光與視窗同色
+- **鍵盤、滑鼠、風扇和記憶體一起參與：** 它們以相同節奏顯示與視窗環繞燈光相同的流動顏色。慢速彗星會在燈珠之間平滑滑過，而不是跳動。
+- **兩種方式，無需安裝：** 如果你已在使用 OpenRGB，就透過它（在其中開啟「SDK Server」），否則透過 Windows 動態照明，後者只在視窗位於最前面時有效。
+- **原來的燈光會恢復：** 關閉選項時、結束程式時，以及當機後的下次啟動時。顏色絕不會寫入裝置的記憶體。
+- **預設關閉，選項豐富：** 效果、顏色、方向、速度、亮度、一道光穿過所有裝置或每個裝置完整一圈、僅當有遊戲執行時，以及每個裝置一個核取方塊。兩種視窗都有。
+- 實驗性功能：尚未用真實的 RGB 裝置測試。無論是否能用，請透過 GitHub Issue 告訴我們。
+- **Tests:** +24 (`tests/test_rgb_sync.py`, `tests/test_qt_rgb.py`)
+
+## [4.5.1] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
+
+## [4.5.0] – 2026-12-23
+
+### 改進 – 新視窗運作流暢
+- **主題和頁面：** 更換主題不再讓視窗卡住。可見部分立即變化，其餘隨後跟上。頁面和選單開啟時沒有緩慢的動畫，較大的設定群組會逐步顯示。
+- **流動光效：** 慢速彗星現在等速滑動，不再一頓一頓。
+- **清單：** 所有執行中的遊戲都顯示為綠色。點一下空白處會取消選取；清單變短或變長時，選取項目仍停留在原本的遊戲上。按 Enter 開啟選取的遊戲，遊戲選單會提示缺少授權，複製 AppID 後會有確認訊息。
+- **Tests:** +15 (`tests/test_qt_quick.py`)
+
+## [4.4.9] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +17 (`tests/test_apple_connect.py`)
+
+## [4.4.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +7 (`tests/test_remote_details.py`)
+
+## [4.4.7] – 2026-12-23
+
+### 改進 – 先顯示視窗，其餘隨後
+- **啟動後視窗不再卡住：** 以前每次啟動都會建立看不見的設定頁面，在讀取遊戲庫期間一直卡住視窗。現在只在開啟該頁面時才建立。在讀取遊戲庫需 8 秒的測試中，最長卡頓從 8 秒降到半秒（Linux）。
+- **依序進行：** 先處理執行中的遊戲和總覽，Steam 登入、Steam 目錄和個人檔案檢查隨後逐一進行。遊戲庫也不再為更新登入的隱形瀏覽器等待最多 20 秒。在一般設定中可以選擇 *全部同時載入* 並調整間隔。
+- **已修正 – 更新前一刻的啟動會遺失：** 如果按下開始後，遊戲庫仍在讀取時程式因更新而重新啟動，新版本並不知道這件事。現在由新版本啟動遊戲。更新後遊戲庫也只讀取一次，而不是兩次。
+- **修正 – 關閉的視窗現在真正結束:** 在一台電腦上，經典視窗的程式關閉後仍隱形殘留，數小時佔著 2 GB 保留記憶體。現在它和新視窗一樣，儲存後立即結束。
+- **Tests:** +19 (`tests/test_start_order.py`, `tests/test_qt_start_order.py`, `tests/test_window_choice.py`)
+
+## [4.4.6] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
+
+## [4.4.5] – 2026-12-23
+
+### 改進 – 記憶體降到四分之一
+- **記憶體大幅減少：** 使用整個 Steam 目錄（317,000 個應用程式）時，視窗原本佔用 1,393 MB，現在是 331 MB（在 Linux 上測量）。
+- **由你決定：** 「快取與 Steam 目錄」下有*自動*、*全部放在記憶體中*和*僅使用中的部分*（同一測試中為 210 MB）。*自動*在記憶體達到 24 GB 時保留全部；這個界限和保留的應用程式數都可以設定。選擇*僅使用中的部分*時，帶篩選的商店搜尋需要幾秒。
+- **遊戲處理程序更輕：** 每個遊戲的小處理程序不再載入設定。同時執行 32 個遊戲時很可觀。
+- **Tests:** +18 (`tests/test_catalog_memory.py`, `tests/test_qt_stop_all.py`)
+
+### 修正
+- **新視窗與伺服器模式：** 對執行中的伺服器模式選擇「是」來結束時，以前只顯示已結束，實際並未結束。現在會真正結束。
+
+## [4.4.4] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
+
+## [4.4.3] – 2026-12-23
+
+### 修正 – Qt
+- **新視窗（Qt）卡住的次數大幅減少：** 視窗繪製時，背景工作會讓路。
+- **Tests:** +30 (`tests/test_login_pause.py`, `tests/test_give_way.py`, `tests/test_free_engine.py`)
+
+## [4.4.2] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +11 (`tests/test_limit_watch.py`)
+
+## [4.4.1] – 2026-12-23
+
+### 新增 – 年度回顧
+- **你電腦的人事檔案:** 統計頁面上的 *年度回顧* 按鈕會開啟一份五頁的檔案：打卡單、班次、任務、表揚、推薦信。每一頁都可以儲存為圖片。
+- **只呈現有憑有據的內容:** 只統計已記錄的執行和 Steam 的成就解鎖時間，不做任何估算，並註明資料從哪一天開始。首次啟動時，會從程式自己的記錄檔讀取更早的執行。如果有多個 Steam 帳戶則略過，因為記錄檔沒有寫明執行屬於誰。
+- **六個選項:** 例如清單中的遊戲數量、隱藏遊戲名稱，或以平實的句子取代幽默。
+- **Tests:** +37 (`tests/test_play_history.py`, `tests/test_qt_review.py`, `tests/test_review_open.py`, `tests/test_qt_review_window.py`)
+
+## [4.4.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
+
+## [4.3.9] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
+
+## [4.3.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
+## [4.3.7] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +17 (`tests/test_tripwire.py`)
+
+## [4.3.6] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
+
+## [4.3.5] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
+
+## [4.3.4] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
+
+## [4.3.3] – 2026-12-23
+
+### 修正 – 快取清單
+- 在快取清單中點擊標籤名稱或工作坊名稱時，會重新顯示該快取的用途，而不是一片空白。
+- **Tests:** +24 (`tests/test_game_facts.py`, `tests/test_collection_rules.py`, `tests/test_qt_store.py`, `tests/test_qt_tools.py`)
+
+## [4.3.2] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
+
+## [4.3.1] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
+
+## [4.3.0] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
+
+## [4.2.9] – 2026-12-23
+
+### 修正 – 視窗留在原來的螢幕上
+- **最小化時更新之後：** 小視窗之後可能會在主螢幕上開啟。現在會先放回原位，再最小化。
+- **移動或隱藏：** 用 Win + Shift + 方向鍵移到另一個螢幕的最大化視窗，下次會在那裡開啟；隱藏到時鐘旁邊的視窗也會保留最後的位置。
+- **Tests:** +5 (`tests/test_restart_responsive.py`)
+
+## [4.2.8] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +9 (`tests/test_update_auto.py`)
+
+## [4.2.7] – 2026-12-23
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [4.2.6] – 2026-12-22
 

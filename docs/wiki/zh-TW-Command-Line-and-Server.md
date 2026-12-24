@@ -32,6 +32,7 @@
 | `steam-idle list` | 列出遊戲；也可用 `running`、`open`、`done`、`checked` |
 | `steam-idle log` | 顯示最新的記錄 |
 | `steam-idle remote on` | 開啟手機遙控，顯示位址、代碼和 QR Code |
+| `steam-idle relay show` | 外出時的手機遙控：還有 `setup`、`test`、`on`、`off`、`remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 列出設定或變更一項 |
 | `steam-idle check` | 檢查 Steam、登入和資料資料夾 |
 | `steam-idle quit` | 結束伺服器模式並乾淨地關閉其遊戲 |
@@ -58,6 +59,8 @@ steam-idle serve playtime
 ```
 
 其餘內容都來自設定；`steam-idle serve --help` 列出僅對單次執行有效的選項。如果 Steam 關閉或登出，伺服器會暫停，之後自動繼續。*Ctrl+C* 或 `steam-idle quit` 可乾淨地結束。
+
+`steam-idle serve playtime --playlist "Name"` 依名稱啟動播放清單。`paid` 只使用付費遊戲，`library` 使用整個收藏庫。 (4.5.1)
 
 在 Linux 上自動啟動：將以下內容儲存為 `~/.config/systemd/user/steam-idle.service`，然後執行 `systemctl --user enable --now steam-idle`。
 

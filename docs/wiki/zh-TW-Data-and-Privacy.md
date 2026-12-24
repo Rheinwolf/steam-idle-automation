@@ -14,21 +14,30 @@
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店資料快取;`free_cache.json` 和 `appdetails_cache.json` 以易讀格式儲存,每行一筆(3.3.8) |
 | `steam_catalog.json` (3.6.2) | 所有快取，放在獨立資料夾（預設 `<資料資料夾>\cache`，可在設定中變更）；3.6.2 新增：`steam_catalog.json` = Steam 上每個應用程式及其成就數量 |
 | `steam_cache.db` (3.7.4) | 快取資料夾中的一個 SQLite 檔案包含所有快取（目錄、個人檔案檢查、Free Packages 搜尋、商店詳細資料、價格、標籤、授權類型）；上面的 JSON 快取會被接手一次，然後刪除。*設定 → 快取管理*：重新整理、刪除、匯出為 JSON、僅記憶體 |
-| `cover_cache/` (4.1.1) | 遊戲圖片 (Steam, SteamGridDB) |
+| `store_pictures.db` (4.5.7) | 遊戲圖片 (Steam, SteamGridDB) |
+| `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 遊戲清單, Steam 家庭, 願望清單, 物品庫, 市集價格, 交換機器人的庫存, 模組最新版本 |
 | `store_pictures.db` (4.1.7) | 整個 Steam 商店的圖片，僅在你開啟後 |
 | `family.json` (4.1.2) | Steam 家庭：成員、分享的遊戲、最近遊玩時間 |
-| `changelog_cache.json` (4.1.4) | 更新日誌, 從 GitHub 載入 |
+| `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日誌, 從 GitHub 載入 |
+| `steam_packages` / `steam_cache.db` (4.6.2) | 套件目錄: Steam 的每一個套件：名稱、價格、內容，也包括商店之外的。更新只詢問價格和變更，不刪除任何內容。 |
 | `own_games.json` (4.1.5) | 最近幾分鐘你自己的遊戲，避免下一個程式誤認為是其他裝置 |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
 | `own_prices.json` | 你自己的價格（每小時價格目標） |
 | `own_times.json` (4.0.7) | 你自己填寫的破關時間 |
+| `rank_hunter.json` (4.3.8) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆 |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
+| `free_live.json` (4.2.7) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
+| `phone_push.json` (4.3.1) | 待傳送的推播訊息、今日計數和離線警報的時間 |
+| `morning_report.json` (4.3.9) | 用於早安報告的遊戲庫快照，以及上一份報告 |
+| `rgb_restore.json` (4.5.2) | 原來的電腦燈光，以便恢復；僅在程式控制燈光期間存在 |
+| `steam_login_profile/phone_login.json` (4.4.6) | 用手機登入 Steam： 加密保存此登入並自動續期 |
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |
 | `steam_idle.log`（+ 分段） | 日誌檔案 |
 | `accounts/` (4.0.2) | 目前未使用的帳戶的清單和設定，每個帳戶一個資料夾，機密資訊已加密；`steam_backup/` 中是 Steam 設定的備份。轉移套件只包含目前使用帳戶的登入資料 |
+| `version_backups/`, `version_back_*.json` (4.6.3) | 降級: 降級前複製設定和清單 |
 | `screenshots/` (4.0.6) | 已刪除螢幕擷圖的備份（`shots_backup_dir` 可變更資料夾）。工作坊物品的名稱在不使用你帳戶的情況下向 Steam 查詢並快取 |
 | `control_….json` (3.9.8) | 命令列如何找到正在執行的程式（連接埠和一次性金鑰，只有你能讀取，程式結束時刪除） |
 | `savegames/`、`collections_backup/` | 備份 |
@@ -47,9 +56,11 @@
 
 ## 資料流向
 
-- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB 和 GitHub（檢查更新）。
+- 程式**只**與 Steam（商店、社群、Web API）通訊，以及——如果你使用的話——IsThereAnyDeal/SteamGridDB/SteamCardExchange/IGDB/ProtonDB/Steam Ladder 和 GitHub（檢查更新）。
+- 如果你為更新選擇推播（4.2.8），還會與 ntfy.sh 通訊：它會看到你的 IP 位址和程式版本。程式不會向它傳送其他任何內容。
 - 沒有遙測，沒有我們這邊的賬戶，沒有云端。
 - 手機遙控：手機 ↔ 電腦直連，加密。
+- 外出時的手機遙控（4.5.9，僅在你設定後）：封好的訊息經過你自己的 Cloudflare 帳戶。Cloudflare 看得到網際網路位址、時間和大小，但看不到內容。
 
 ## 機密資訊
 

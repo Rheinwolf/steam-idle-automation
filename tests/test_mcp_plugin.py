@@ -1,6 +1,5 @@
 """v3.9.9: the 2026-07-28 MCP protocol, finer rights, the Claude plugin/extension and its assistant window."""
 
-import gc
 import io
 import json
 import os
@@ -21,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "packaging"))
 
 import gen_mcp_files  # noqa: E402
-from steam_idle import ai_connect, ai_server, config as cfg, i18n, key_vault, mcp_core, mcp_setup  # noqa: E402
+from steam_idle import ai_server, config as cfg, i18n, key_vault, mcp_core, mcp_setup
 
 PLUGIN = ROOT / "integrations" / "claude-plugin"
 MODERN = {mcp_core.META_VERSION: "2026-07-28", mcp_core.META_CLIENT: {"name": "Claude", "version": "2"}}
@@ -184,17 +183,6 @@ class ServerTest(WithServer):
         self.assertEqual(ai_server.self_test(self.server.port, "wrong"), (False, "HTTP 401"))
         self.assertEqual(self.server.last_seen, 0)
 
-    def test_assistant_lamps(self):
-        t = lambda key, **kw: key + (str(kw) if kw else "")  # noqa: E731
-        lamps = lambda test, opened: [x[0] for x in ai_connect.steps(t, test, self.server, opened, str)]  # noqa: E731
-        self.assertEqual(lamps(None, False), [ai_connect.GREY] * 3)
-        self.assertEqual(lamps((False, "x"), False)[0], ai_connect.RED)
-        self.assertEqual(lamps((True, "12"), True), [ai_connect.GREEN, ai_connect.YELLOW, ai_connect.GREY])
-        self.server.last_seen = time.time()
-        self.assertEqual(lamps((True, "12"), False)[2], ai_connect.YELLOW)
-        self.server.bridge_seen = time.time()
-        self.assertEqual(lamps((True, "12"), False), [ai_connect.GREEN] * 3)
-
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class NodeBridgeTest(WithServer):
@@ -329,77 +317,6 @@ class SetupTest(WithServer):
         self.assertIn(mcp_setup.SERVER_KEY, other.read_text(encoding="utf-8"))
         self.assertTrue(f.with_name(f.name + ".bak").is_file())
         self.assertEqual(mcp_setup.remove_direct_entry([f]), [])
-
-
-class WindowTest(WithServer):
-    def test_assistant_shows_a_visible_answer(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from unittest import mock
-        from steam_idle.app import PANEL, App, apply_theme
-        from steam_idle.debug_log import get_logger
-        orig = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg.set_data_dir(Path(tmp))
-            cfg.save_settings(cfg.Settings(debug_log_level="off", steam_path="__nonexistent__", language="en",
-                                           ai_enabled=False), cfg.CONFIG_FILE)
-            root = tk.Tk()
-            root.withdraw()
-            apply_theme(root)
-            app = App(root)
-            try:
-                app.settings.ai_enabled = True
-                app.settings.ai_port = self.server.port
-                app.settings.ai_key = self.key
-                app._ai_server = self.server
-                app._ai_adv_toggle()
-                app._ai_tool_vars["get_log"].set(False)
-                app.vars["ai_max_page"].set("5000")
-                app._ai_apply_advanced()
-                self.assertEqual(app.settings.ai_blocked_tools, ["get_log"])
-                self.assertEqual(app.vars["ai_max_page"].get(), "1000")
-                with mock.patch("tkinter.messagebox.showerror"), mock.patch.object(app, "_open_path") as opened, \
-                        mock.patch.object(mcp_setup, "claude_desktop_config_files", return_value=[]):
-                    win = ai_connect.open_window(app, PANEL)
-                    buttons, texts, dots = [], [], []
-
-                    def walk(w):
-                        for c in w.winfo_children():
-                            if c.winfo_class() == "TButton":
-                                buttons.append(c)
-                            elif c.winfo_class() == "TLabel":
-                                texts.append(c)
-                            elif c.winfo_class() == "Label":
-                                dots.append(c)
-                            walk(c)
-                    walk(win)
-                    next(b for b in buttons if app.t("ai_wiz_open") in b.cget("text")).invoke()
-                    self.assertEqual(opened.call_args[0][0].name, mcp_setup.EXTENSION_NAME)
-                    self.assertTrue(mcp_setup.connection_file().is_file())
-                    self.server.bridge_seen, self.server.last_client = time.time(), "Claude 2"
-                    end = time.time() + 15
-                    while time.time() < end:
-                        root.update()
-                        shown = " ".join(str(root.getvar(str(x.cget("textvariable")))) for x in texts
-                                         if str(x.cget("textvariable")))
-                        if [d.cget("fg") for d in dots] == [ai_connect.GREEN] * 3:
-                            break
-                        time.sleep(0.05)
-                    self.assertIn("Connected: Claude 2", shown)
-                    self.assertEqual([d.cget("fg") for d in dots], [ai_connect.GREEN] * 3)
-            finally:
-                app._ai_server = None
-                app._profile_scan_stop = True
-                app._catalog_stop = True
-                app._dlog.remove_listener(app._on_dlog_entry)
-                root.destroy()
-                del app  # free its Tk variables here, in the main thread
-                gc.collect()
-                cfg.set_data_dir(orig)
-                dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

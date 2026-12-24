@@ -30,6 +30,7 @@ enum Background {
     static func checkAll() async {
         let store = Store.shared
         let prefs = store.loadPrefs()
+        _ = try? await Remote.status() // also refreshes the Live Activity and the widgets
         for pc in store.loadPCs() where pc.notify {
             let api = API(pc: pc) { fp in store.update(pc.id) { $0.fp = fp } }
             do {
@@ -39,11 +40,14 @@ enum Background {
                     store.update(pc.id) { $0.lastSeq = ev.seq }
                 } else {
                     for e in ev.events where e.seq > pc.lastSeq {
-                        if let body = text(e, prefs: prefs) { await notify(title: pc.name, body: body, id: "\(pc.id)-\(e.seq)") }
+                        if let body = text(e, prefs: prefs) { await notify(title: pc.name, body: body, id: "\(pc.id)-\(e.seq)", route: route(e)) }
                     }
                     store.update(pc.id) { $0.lastSeq = max($0.lastSeq, ev.seq) }
                 }
                 await offline(pc.id, reachable: true)
+            } catch ApiError.road(let code) {
+                // the others say something about the letter box, not about the PC
+                if ["offline", "silent", "net"].contains(code) { await offline(pc.id, reachable: false) }
             } catch ApiError.offline {
                 await offline(pc.id, reachable: false)
             } catch {
@@ -91,9 +95,21 @@ enum Background {
         return nil
     }
 
-    static func notify(title: String, body: String, id: String) async {
+    /// The page a notification opens.
+    static func route(_ e: RemoteEvent) -> String {
+        if e.kind == "game_finished", e.appid > 0 { return "steamidle://game/\(e.appid)" }
+        switch e.kind.split(separator: "_").first {
+        case "achievements": return "steamidle://achievements"
+        case "free": return "steamidle://free"
+        case "playtime": return "steamidle://playtime"
+        default: return ""
+        }
+    }
+
+    static func notify(title: String, body: String, id: String, route: String = "") async {
         let c = UNMutableNotificationContent()
         c.title = title; c.body = body; c.sound = .default
+        if !route.isEmpty { c.userInfo = ["route": route] }
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: c, trigger: nil))
     }
 }
