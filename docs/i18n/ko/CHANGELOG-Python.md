@@ -1,8 +1,13 @@
-# 변경 내역 – Steam Idle Automation (Python/Tkinter)
+# 변경 내역 – Steam Idle Automation (데스크톱 앱)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · 한국어
 
 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
+
+## [4.7.9] – 2026-12-24
+
+- **더 분명한 설정:** “자동으로 전부 다시 불러오기”가 이제 “자동 업데이트”로 바뀌었습니다(Steam 장터와 번들). Steam 장터에서는 아무것도 삭제되지 않습니다. 장터 카드에는 지금 어떤 게임을 읽는지도 표시됩니다. Steam 자체부터 시작합니다.
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

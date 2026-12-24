@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "Echt achievements gaan ontgrendelen? Ontgrendelde achievements kunnen door dit programma niet meer vergrendeld worden.",
     "tray_hint_bubble": "Draait nog hier naast de klok. Klik voor een overzicht, rechtsklik voor \"Afsluiten\".",
     "tray_hidden_log": "Venster verborgen – het programma draait door in het systeemvak (pictogram naast de klok).",
-    "check_updates": "Bij het starten zoeken naar een nieuwere versie van deze app (alleen de Python/Tkinter-editie)",
+    "check_updates": "Bij het starten zoeken naar een nieuwere versie van deze app",
     "refund_guard": "Terugbetalingsbescherming: games die nog terugbetaald kunnen worden niet idlen",
     "refund_guard_days": "dagen in de bibliotheek",
     "refund_guard_hours": "uren gespeeld",

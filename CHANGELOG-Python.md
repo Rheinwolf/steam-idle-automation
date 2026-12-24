@@ -1,8 +1,13 @@
-# Changelog – Steam Idle Automation (Python/Tkinter)
+# Changelog – Steam Idle Automation (Desktop app)
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Python.md) · [Français](docs/i18n/fr/CHANGELOG-Python.md) · [Español](docs/i18n/es/CHANGELOG-Python.md) · [Italiano](docs/i18n/it/CHANGELOG-Python.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Python.md) · [Polski](docs/i18n/pl/CHANGELOG-Python.md) · [Русский](docs/i18n/ru/CHANGELOG-Python.md) · [Українська](docs/i18n/uk/CHANGELOG-Python.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Python.md) · [日本語](docs/i18n/ja/CHANGELOG-Python.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Python.md) · [한국어](docs/i18n/ko/CHANGELOG-Python.md) · [العربية](docs/i18n/ar/CHANGELOG-Python.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Python.md)
 
 A version that is missing here contains no changes to this program.
+
+## [4.7.9] – 2026-12-24
+
+- **Clearer settings:** “Load everything again by itself” is now called “Update automatically”, for the Steam market and for the bundles. Updating deletes nothing there. “Items of 1 games” is history as well. The market card also says which game it is reading: it starts with Steam itself.
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

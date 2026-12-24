@@ -27,7 +27,7 @@
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 나온 지 이만큼 지난 버전만 설치(시간) / 두 자동 업데이트 사이의 최소 간격(시간) (4.2.0) |
 | `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
 | `update_pending_minutes` | 15 | 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 변경 기록 언어 ("" = 프로그램과 동일) / 변경 기록: 다른 프로그램과 휴대폰 앱도 표시 / 변경 기록: 새 테스트에 관한 줄도 표시 (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 변경 기록 언어 ("" = 프로그램과 동일) / 변경 기록: 휴대폰 앱도 표시 / 변경 기록: 새 테스트에 관한 줄도 표시 (4.1.4) |
 | `update_back_updates` | "stay" | 되돌린 뒤의 자동 업데이트: `stay` = 끄기, 새 버전은 계속 알림 / `quiet` = 끄기, 새 버전도 찾지 않음 / `keep` = 그대로 두기(바로 다시 최신 버전이 될 수 있음) (4.6.3) |
 | `update_back_backup` / `update_back_keep` | true / 5 | 되돌리기 전에 설정과 목록 복사 / 보관할 사본 수, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 직접 실행한 설치 프로그램이 실행 중인 프로그램을 업데이트하도록 허용: 게임은 계속 실행되고 프로그램은 스스로 다시 시작됩니다. 끔: 설치 프로그램이 이전처럼 먼저 묻고 프로그램을 닫습니다. 이때 게임도 멈춥니다. / 설치 프로그램을 기다리는 최대 시간(분), 1–60 (4.1.6) |
@@ -347,7 +347,7 @@
 | `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
 | `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
 | `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
-| `bundles_auto` | 켜짐 | 목록이 오래되면 자동으로 다시 불러오기 (4.5.4) |
+| `bundles_auto` | 켜짐 | 목록이 오래되면 자동으로 업데이트 (4.5.4) |
 | `bundles_cache_hours` | 24 | 오래됨 기준(시간) (4.5.4) |
 | `bundles_full_days` | 14 | 모든 번호를 다시 훑는 간격(일) (4.5.4) |
 | `bundles_pause_ms` | 500 | 질문 사이 간격(ms) (4.5.4) |
@@ -370,8 +370,8 @@
 | `pkgs_single` | off | 패키지 검색에 게임이 하나뿐인 패키지도 표시 (4.6.2) |
 | `mkt_on` | off | Steam 장터 전체를 캐시에 보관 (4.7.6) |
 | `mkt_scope` | all | 불러올 것 (4.7.6) |
-| `mkt_auto` | on | 자동으로 전부 다시 불러오기 (4.7.6) |
-| `mkt_days` | 30 | 다시 불러오는 간격(일) (4.7.6) |
+| `mkt_auto` | on | 자동 업데이트 (4.7.6) |
+| `mkt_days` | 30 | 업데이트 간격(일) (4.7.6) |
 | `mkt_pause` | 5 | 질문 사이 간격(초) (4.7.6) |
 | `mkt_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (4.7.6) |
 | `mkt_only` | "" | 이 게임만 (AppID) (4.7.6) |

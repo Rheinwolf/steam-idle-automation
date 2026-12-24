@@ -158,8 +158,8 @@ final class AppModel {
             status = s; conn = .online; roadError = ""; fails = 0
             Task { await LiveKeeper.news(pc, s, prefs: prefs) }
             if ping == nil { Task { await loadPing() } }
-            if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app) {
-                savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app }
+            if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os) {
+                savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app; $0.os = s.os }
             }
         } catch let e as ApiError {
             switch e {

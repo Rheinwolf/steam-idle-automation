@@ -183,6 +183,9 @@ class Status:
     full: float = 0.0
     error: str = ""
     until: float = 0.0          # when it goes on after a rest or an error
+    app: int = 0                # the game it is at, number ``nth`` of ``wanted``
+    nth: int = 0
+    wanted: int = 0
 
 
 class MarketCatalog:
@@ -454,12 +457,12 @@ class MarketCatalog:
             self._write(parts, {"pos": 0 if done else pos, "app": 0 if done else app, "things": things, "t": round(now, 1)}, gen)
             self._speed = [*self._speed[-29:], min(60.0, now - last)]
             last = now
-            self._progress(name, 0 if done else pos, began, opts)
+            self._progress(app, 0 if done else pos, began, opts)
             self._pause(opts["mkt_pause"])
             if done:
                 return True
 
-    def _progress(self, name: str, pos: int, began: float, opts: dict[str, Any]) -> None:
+    def _progress(self, app: int, pos: int, began: float, opts: dict[str, Any]) -> None:
         apps = self._wanted(opts)
         known = [self._games[a][1] for a in apps if self._games[a][1]]
         guess = 0 if len(known) == len(apps) else max(100, (GUESS_THINGS - sum(known)) // max(1, GUESS_GAMES - len(known)))
@@ -467,7 +470,9 @@ class MarketCatalog:
         done = pos + sum(self._games[a][1] for a in apps if self._games[a][2] >= began)
         pages = (total - done) / PAGE + sum(1 for a in apps if self._games[a][2] < began) / 2      # half a page is lost per game
         pace = sum(self._speed[1:] or self._speed) / max(1, len(self._speed[1:] or self._speed)) or opts["mkt_pause"]
-        self._show(state=RUNNING, error="", game=name, done=done, total=total, seconds=max(0.0, pages * pace))
+        read = sum(1 for a in apps if self._games[a][2] >= began)
+        self._show(state=RUNNING, error="", game=self._games[app][0], done=done, total=total, seconds=max(0.0, pages * pace),
+                   app=app, nth=min(read + (self._games[app][2] < began), len(apps)), wanted=len(apps))
 
     # -- the own currency ------------------------------------------------------------------------------
     def _rate_old(self, opts: dict[str, Any]) -> bool:

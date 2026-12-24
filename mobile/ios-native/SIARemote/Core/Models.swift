@@ -38,6 +38,8 @@ struct PC: Codable, Equatable, Identifiable {
     var token: String
     var name: String
     var app: String = ""
+    /// "Windows 11", "Ubuntu 24.04", … (sent by the PC since v4.7.9).
+    var os: String = ""
     var version: String = ""
     var notify: Bool = true
     var lastSeq: Int = -1
@@ -57,7 +59,7 @@ struct PC: Codable, Equatable, Identifiable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, host, port, token, name, app, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay
+        case id, host, port, token, name, app, os, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay
     }
 
     init(from decoder: Decoder) throws {
@@ -68,6 +70,7 @@ struct PC: Codable, Equatable, Identifiable {
         token = (try? c.decode(String.self, forKey: .token)) ?? ""
         name = (try? c.decode(String.self, forKey: .name)) ?? host
         app = (try? c.decode(String.self, forKey: .app)) ?? ""
+        os = (try? c.decode(String.self, forKey: .os)) ?? ""
         version = (try? c.decode(String.self, forKey: .version)) ?? ""
         notify = (try? c.decode(Bool.self, forKey: .notify)) ?? true
         lastSeq = (try? c.decode(Int.self, forKey: .lastSeq)) ?? -1
@@ -83,7 +86,7 @@ struct PC: Codable, Equatable, Identifiable {
     var encrypted: Bool { !fp.isEmpty }
     var baseURL: String { "\(encrypted ? "https" : "http")://\(host.contains(":") ? "[\(host)]" : host):\(port)" }
     var programLabel: String {
-        switch app { case "python": return "Python/Tkinter"; case "flutter": return "Flutter/Dart"; default: return app }
+        app.isEmpty && os.isEmpty ? "" : t("app_desktop") + (os.isEmpty ? "" : " (\(os))")
     }
 }
 
@@ -193,7 +196,7 @@ struct Game: Identifiable, Equatable {
 }
 
 struct Status {
-    var app = "", version = "", host = ""
+    var app = "", os = "", version = "", host = ""
     var time = 0
     var library = Library()
     var playtime = Playtime()
@@ -205,7 +208,7 @@ struct Status {
 
     init() {}
     init(_ j: JSON) {
-        app = J.s(j["app"]); version = J.s(j["version"]); host = J.s(j["host"]); time = J.i(j["time"])
+        app = J.s(j["app"]); os = J.s(j["os"]); version = J.s(j["version"]); host = J.s(j["host"]); time = J.i(j["time"])
         let lib = J.m(j["library"]), pt = J.m(j["playtime"]), ach = J.m(j["achievements"]), fr = J.m(j["free"])
         library = Library(total: J.i(lib["total"]), loading: J.b(lib["loading"]), source: J.s(lib["source"]))
         playtime = Playtime(running: J.b(pt["running"]), standby: J.b(pt["standby"]), slots: J.i(pt["slots"]), active: J.i(pt["active"]),

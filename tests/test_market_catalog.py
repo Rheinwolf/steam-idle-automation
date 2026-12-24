@@ -117,6 +117,15 @@ class WalkTest(unittest.TestCase):
         self.assertEqual(set(self.waits), {5})
         self.assertEqual((c.rate(3), c.rate(1), c.rate(5)), (0.9, 1.0, None))
 
+    def test_says_which_game_it_is_at(self):
+        c, seen = self.catalog(), []
+        c._changed = lambda: c.status.state == mc.RUNNING and c.status.app and seen.append((c.status.app, c.status.nth, c.status.wanted))
+        self.walk(c)
+        self.assertEqual(seen[0][:2], (mk.STEAM_APP, 1))        # Steam itself comes first
+        self.assertEqual([n for _app, n, _all in seen], sorted(n for _app, n, _all in seen))
+        self.assertEqual(seen[-1][1], seen[-1][2])
+        self.assertIn("Steam (Karten", em.state_text(Translator("de"), mc.Status(mc.RUNNING, True, "Steam", 5, 10, app=753, nth=1, wanted=3)))
+
     def test_search(self):
         self.walk(self.catalog())
         self.assertEqual(self.names("glove"), ["Glove Case"])

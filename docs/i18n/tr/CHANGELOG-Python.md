@@ -1,8 +1,13 @@
-# Değişiklik günlüğü – Steam Idle Automation (Python/Tkinter)
+# Değişiklik günlüğü – Steam Idle Automation (Masaüstü uygulaması)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Türkçe
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
+
+## [4.7.9] – 2026-12-24
+
+- **Daha anlaşılır ayarlar:** “Her şeyi kendiliğinden yeniden yükle” artık “Otomatik güncelle” adını taşıyor; hem Steam pazarında hem de paketlerde. Steam pazarında hiçbir şey silinmez. Pazar kartı ayrıca hangi oyunu okuduğunu söyler: Steam'in kendisiyle başlar.
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

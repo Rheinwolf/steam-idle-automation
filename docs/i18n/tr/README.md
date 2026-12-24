@@ -415,6 +415,7 @@ steam-idle serve playtime
 | 4.7.6 | Envanter kalıcı olarak saklanıyor: içerik, fiyatlar, fiyat geçmişi ve istersen tüm Steam pazarı | ✅ |
 | 4.7.7 | Değişiklik günlüğü açılırken pencere artık donmuyor | ✅ |
 | 4.7.8 | Envanterdeki her eşyanın geçmişi: kaç tane vardı, ne kadardı ve ne zaman | ✅ |
+| 4.7.9 | Artık yalnızca iki ad var: masaüstü uygulaması ve telefon uygulaması | ✅ |
 
 ## Topluluk
 

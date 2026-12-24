@@ -4,6 +4,12 @@
 
 휴대폰 앱은 PC 프로그램과 같은 버전 번호를 쓰며 릴리스마다 새로 빌드됩니다. 여기에 없는 버전은 앱에 변경 사항이 없습니다.
 
+## [4.7.9] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +2 (`mobile/test/remote_app_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.7.5] – 2026-12-24
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

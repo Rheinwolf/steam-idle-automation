@@ -67,7 +67,7 @@ class FakeBridge:
         done = sum(r["state"] == "done" for r in rows)
         active = [r for r in rows if r["state"] == "running"]
         return {
-            "api": 1, "app": "python", "version": VERSION, "host": "FAKE-PC", "time": int(time.time()),
+            "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": VERSION, "host": "FAKE-PC", "time": int(time.time()),
             "library": {"total": len(rows), "loading": False, "source": "Steam Web API"},
             "playtime": {"running": self.playtime, "standby": False, "slots": self.slots, "active": len(active),
                          "open": len(rows) - done, "done": done, "total": len(rows), "progress": done / len(rows),

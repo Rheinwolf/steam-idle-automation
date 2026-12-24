@@ -17,7 +17,17 @@ enum ChangeLog {
     static let kinds = ["shared", "python", "flutter", "mobile"]
     private static let files = ["shared": "CHANGELOG.md", "python": "CHANGELOG-Python.md",
                                 "flutter": "CHANGELOG-Flutter.md", "mobile": "CHANGELOG-Mobile.md"]
-    static let names = ["python": "🐍 Python", "flutter": "🎯 Flutter", "mobile": "📱 Android + iPhone"]
+
+    /// Who a part concerns, "" = says nothing. Same rules as `title` in `src/steam_idle/changelog.py`.
+    static func title(_ kind: String, _ version: String) -> String {
+        let desktop = t("app_desktop"), phone = t("app_phone")
+        switch kind {
+        case "python": return "🖥️ \(desktop)"
+        case "flutter": return "🎯 \(desktop) (Flutter)"
+        case "mobile": return "📱 \(phone)"
+        default: return isNewer(version, "4.7.0") ? "✨ \(desktop) + \(phone)" : ""
+        }
+    }
 
     static func path(_ kind: String, _ language: String) -> String {
         let file = files[kind] ?? "CHANGELOG.md"

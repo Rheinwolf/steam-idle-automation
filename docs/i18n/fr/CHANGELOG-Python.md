@@ -1,8 +1,13 @@
-# Journal des modifications – Steam Idle Automation (Python/Tkinter)
+# Journal des modifications – Steam Idle Automation (Application de bureau)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Français
 
 Une version absente ici ne contient aucune modification de ce programme.
+
+## [4.7.9] – 2026-12-24
+
+- **Réglages plus clairs :** « Tout recharger automatiquement » s’appelle maintenant « Mettre à jour automatiquement », pour le marché Steam et pour les packs. Sur le marché Steam, rien n’est supprimé. La carte du marché indique aussi quel jeu elle lit : elle commence par Steam lui-même.
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

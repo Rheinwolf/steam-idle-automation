@@ -27,7 +27,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Nur Versionen installieren, die mindestens so lange draußen sind (Stunden) / Zwischen zwei automatischen Updates mindestens so lange warten (Stunden) (4.2.0) |
 | `update_unfinished` | `previous` | Wenn die neueste Version noch gebaut wird: `previous` = Neueste fertige Version nehmen (empfohlen), `wait` = Auf die neueste Version warten, `early` = Nehmen, sobald die Datei für diesen PC da ist (4.1.4) |
 | `update_pending_minutes` | 15 | Während eine Version gebaut wird, nachsehen alle (Minuten) (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Sprache des Änderungsprotokolls ("" = Wie das Programm) / Änderungsprotokoll: auch das andere Programm und die Handy-App zeigen / Änderungsprotokoll: auch die Zeilen über neue Tests zeigen (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Sprache des Änderungsprotokolls ("" = Wie das Programm) / Änderungsprotokoll: auch die Handy-App zeigen / Änderungsprotokoll: auch die Zeilen über neue Tests zeigen (4.1.4) |
 | `update_back_updates` | "stay" | Automatische Updates nach einem Downgrade: `stay` = Aus, aber über neue Versionen Bescheid sagen / `quiet` = Aus, und auch nicht nach neuen Versionen suchen / `keep` = So lassen, wie sie sind (holt eventuell sofort wieder die neueste Version) (4.6.3) |
 | `update_back_backup` / `update_back_keep` | true / 5 | Vor einem Downgrade Einstellungen und Listen kopieren / So viele dieser Kopien behalten, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Ein selbst gestartetes Setup darf das Programm im laufenden Betrieb aktualisieren: Spiele laufen weiter, das Programm startet von selbst neu. Aus: Das Setup fragt und beendet das Programm zuerst, wie bisher. Die Spiele stoppen dann. / Höchstens so lange auf das Setup warten (Minuten), 1–60 (4.1.6) |
@@ -347,7 +347,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `store_search_facts_limit` | 200 | Spiele, die ein Klick auf „Durchspielzeiten und ProtonDB laden“ in der Store-Suche abfragt (4.3.3) |
 | `proton_cache_days` | 30 | Tage, bis ProtonDB erneut nach einem Spiel gefragt wird (4.3.3) |
 | `proton_pause_ms` | 300 | Pause zwischen zwei Fragen an ProtonDB in Millisekunden (4.3.3) |
-| `bundles_auto` | an | Von selbst neu laden, wenn die Liste zu alt ist (4.5.4) |
+| `bundles_auto` | an | Automatisch aktualisieren, wenn die Liste zu alt ist (4.5.4) |
 | `bundles_cache_hours` | 24 | Zu alt nach (Stunden) (4.5.4) |
 | `bundles_full_days` | 14 | Alle Nummern neu durchgehen nach (Tagen) (4.5.4) |
 | `bundles_pause_ms` | 500 | Pause zwischen zwei Fragen (ms) (4.5.4) |
@@ -370,8 +370,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pkgs_single` | off | Auch Pakete mit nur einem Spiel in der Paketsuche zeigen (4.6.2) |
 | `mkt_on` | off | Den ganzen Steam-Markt im Cache halten (4.7.6) |
 | `mkt_scope` | all | Was geladen wird (4.7.6) |
-| `mkt_auto` | on | Von selbst alles neu laden (4.7.6) |
-| `mkt_days` | 30 | Neu laden nach (Tagen) (4.7.6) |
+| `mkt_auto` | on | Automatisch aktualisieren (4.7.6) |
+| `mkt_days` | 30 | Aktualisieren alle (Tage) (4.7.6) |
 | `mkt_pause` | 5 | Pause zwischen zwei Fragen (Sekunden) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.7.6) |
 | `mkt_only` | "" | Nur diese Spiele (AppIDs) (4.7.6) |

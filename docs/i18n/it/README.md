@@ -415,6 +415,7 @@ steam-idle serve playtime
 | 4.7.6 | Inventario conservato per sempre: contenuto, prezzi, andamento e, se vuoi, tutto il mercato di Steam | ✅ |
 | 4.7.7 | La finestra non si blocca più quando apri il registro delle modifiche | ✅ |
 | 4.7.8 | Cronologia di ogni oggetto dell’inventario: quanti ne avevi, quanto costava e quando | ✅ |
+| 4.7.9 | Restano solo due nomi: app desktop e app per telefono | ✅ |
 
 ## Comunità
 

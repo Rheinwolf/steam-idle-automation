@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle import cache_store, changelog as cl, update_tools, updater  # noqa: E402
 from steam_idle.config import load_settings  # noqa: E402
+from steam_idle.i18n import Translator  # noqa: E402
 
 SHARED = json.loads((ROOT / "tests/fixtures/shared/changelog.json").read_text(encoding="utf-8"))
 
@@ -70,10 +71,10 @@ class LogTests(unittest.TestCase):
     def test_search_and_text(self):
         entries = cl.build(SHARED["files"], "4.1.2")
         self.assertEqual([e.version for e in entries if cl.matches(e, "EIGENES config")], ["4.1.0"])
-        text = cl.markdown(entries[:3], "nothing here")
+        text = cl.markdown(entries[:3], "nothing here", Translator("de"))
         self.assertIn("## v4.1.2 · 2026-12-23", text)
         self.assertIn("nothing here", text)
-        self.assertIn("### 🐍 Python", text)
+        self.assertIn("### 🖥️ Desktop-App", text)
 
     def test_the_real_change_logs_read_the_same_in_every_language(self):
         def read(lang):

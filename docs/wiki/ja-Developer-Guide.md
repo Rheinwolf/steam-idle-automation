@@ -4,7 +4,7 @@
 
 | パス | 内容 |
 |---|---|
-| `src/steam_idle/` | Python/Tkinter プログラム（`app.py` GUI、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 1 ゲーム、`library.py`、`freepackages.py`、ツール …） |
+| `src/steam_idle/` | Python/Qt プログラム（`app.py` GUI、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 1 ゲーム、`library.py`、`freepackages.py`、ツール …） |
 | `mobile/` | スマホアプリ（Flutter、Android + iOS） |
 | `tests/` | Python テスト（`unittest`）、C で書いた偽の Steam ライブラリ |
 | `packaging/` | PyInstaller/Inno Setup スクリプト、ビルド補助 |

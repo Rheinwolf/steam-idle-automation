@@ -1,8 +1,13 @@
-# 変更履歴 – Steam Idle Automation (Python/Tkinter)
+# 変更履歴 – Steam Idle Automation (デスクトップアプリ)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · 日本語
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
+
+## [4.7.9] – 2026-12-24
+
+- **わかりやすい設定：** 「自動で全部を読み込み直す」は「自動で更新」になりました（Steam マーケットとバンドル）。Steam マーケットでは何も削除されません。マーケットのカードには、今どのゲームを読み込んでいるかも表示されます。最初は Steam 自体です。
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 

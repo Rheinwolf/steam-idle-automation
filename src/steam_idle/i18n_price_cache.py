@@ -10,7 +10,7 @@ inv_view_worth inv_view_market inv_col_trend inv_col_age inv_keep inv_keep_hint 
 inv_history_fresh inv_opt_old_prices inv_opt_worth inv_opt_history_auto inv_opt_history_hours inv_opt_history_days
 mc_title mc_hint mc_search mc_order_dear mc_order_cheap mc_order_offers mc_order_name mc_col_change mc_col_offers mc_found
 mc_start mc_go_on mc_update mc_delete mc_delete_ask mc_st_off mc_st_idle mc_st_paused mc_st_begin mc_running mc_st_error
-mc_st_resting mc_counts mkt_on mkt_scope mkt_scope_all mkt_scope_steam mkt_scope_games mkt_auto mkt_days mkt_pause
+mc_st_resting mc_counts mc_counts_one mc_now mc_steam mkt_on mkt_scope mkt_scope_all mkt_scope_steam mkt_scope_games mkt_auto mkt_days mkt_pause
 mkt_rest_minutes mkt_only mkt_ids_hint mkt_skip mkt_points mkt_results mkt_convert
 cache_name_price_history cache_desc_price_history cache_name_market_catalog cache_desc_market_catalog
 """.split())
@@ -45,7 +45,7 @@ Load the price history together with the prices (one more question per item)
 Ask for a price history again after (hours)
 Days of history to keep per item (0 = everything)
 The whole Steam market
-Puts every item of the Steam market into the cache database: name, game, price, offers. About 460,000 items, roughly 7 hours, 500 MB of download and 110 MB of disk space for the first run. It asks slowly and without your login, waits while your inventory is loading, and can be paused at any time.
+Puts every item of the Steam market into the cache database: name, game, price, offers. About 460,000 items, roughly 7 hours, 500 MB of download and 110 MB of disk space for the first run. It asks slowly and without your login, waits while your inventory is loading, and can be paused at any time. Updating keeps everything that is there and adds the new prices.
 Search the whole market
 Most expensive first
 Cheapest first
@@ -56,24 +56,27 @@ Offers
 {n} hits, {shown} shown
 Load the whole market
 Go on loading
-Load again now
+Update now
 Delete the market
 Delete the whole market with all noted prices from the cache? Loading it again takes hours.
 Switched off.
 Ready.
 Paused. The place is remembered.
 Asking Steam which games have a market …
-{game}: {done} of about {total} items ({percent} %), about {left} left
+{done} of about {total} items ({percent} %), about {left} left
 Steam does not answer properly ({error}). Next try at {when}.
 Steam asks for a break. It goes on at {when}.
 {things} items of {games} games
+{things} items of 1 game
+Right now: {game}, game {n} of {all}
+Steam (cards, backgrounds and emoticons of all games)
 Keep the whole Steam market in the cache
 What to load:
 everything
 only Steam's own: cards, backgrounds, emoticons
 only items of games
-Load everything again by itself
-Load again after (days):
+Update automatically
+Update every (days):
 Pause between two questions (seconds):
 Break after "too many requests" (minutes, doubles each time):
 Only these games (AppIDs):
@@ -116,7 +119,7 @@ Preisverlauf zusammen mit den Preisen laden (eine Frage mehr je Gegenstand)
 Preisverlauf neu fragen nach (Stunden)
 Tage Verlauf je Gegenstand behalten (0 = alles)
 Der ganze Steam-Markt
-Legt jeden Gegenstand des Steam-Markts in die Cache-Datenbank: Name, Spiel, Preis, Angebote. Rund 460.000 Gegenstände, beim ersten Mal etwa 7 Stunden, 500 MB Download und 110 MB Speicherplatz. Gefragt wird langsam und ohne deine Anmeldung; solange dein Inventar lädt, wartet es. Du kannst jederzeit anhalten.
+Legt jeden Gegenstand des Steam-Markts in die Cache-Datenbank: Name, Spiel, Preis, Angebote. Rund 460.000 Gegenstände, beim ersten Mal etwa 7 Stunden, 500 MB Download und 110 MB Speicherplatz. Gefragt wird langsam und ohne deine Anmeldung; solange dein Inventar lädt, wartet es. Du kannst jederzeit anhalten. Beim Aktualisieren bleibt alles Vorhandene erhalten, neue Preise kommen dazu.
 Den ganzen Markt durchsuchen
 Teuerste zuerst
 Günstigste zuerst
@@ -127,24 +130,27 @@ Angebote
 {n} Treffer, {shown} gezeigt
 Ganzen Markt laden
 Weiter laden
-Jetzt neu laden
+Jetzt aktualisieren
 Markt löschen
 Den ganzen Markt mit allen notierten Preisen aus dem Cache löschen? Neu laden dauert Stunden.
 Ausgeschaltet.
 Bereit.
 Angehalten. Die Stelle ist gemerkt.
 Frage Steam, welche Spiele einen Markt haben …
-{game}: {done} von rund {total} Gegenständen ({percent} %), noch etwa {left}
+{done} von rund {total} Gegenständen ({percent} %), noch etwa {left}
 Steam antwortet nicht richtig ({error}). Nächster Versuch um {when}.
 Steam möchte eine Pause. Weiter geht es um {when}.
 {things} Gegenstände aus {games} Spielen
+{things} Gegenstände aus 1 Spiel
+Gerade: {game}, Spiel {n} von {all}
+Steam (Karten, Hintergründe und Emoticons aller Spiele)
 Den ganzen Steam-Markt im Cache halten
 Was geladen wird:
 alles
 nur Steams eigene: Karten, Hintergründe, Emoticons
 nur Gegenstände von Spielen
-Von selbst alles neu laden
-Neu laden nach (Tagen):
+Automatisch aktualisieren
+Aktualisieren alle (Tage):
 Pause zwischen zwei Fragen (Sekunden):
 Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal):
 Nur diese Spiele (AppIDs):
@@ -187,7 +193,7 @@ Charger l'historique avec les prix (une question de plus par objet)
 Redemander un historique après (heures)
 Jours d'historique à garder par objet (0 = tout)
 Tout le marché Steam
-Met chaque objet du marché Steam dans la base du cache : nom, jeu, prix, offres. Environ 460 000 objets, à peu près 7 heures, 500 Mo à télécharger et 110 Mo sur le disque la première fois. Les questions sont lentes et sans ta connexion ; elles attendent pendant que ton inventaire se charge. Tu peux mettre en pause à tout moment.
+Met chaque objet du marché Steam dans la base du cache : nom, jeu, prix, offres. Environ 460 000 objets, à peu près 7 heures, 500 Mo à télécharger et 110 Mo sur le disque la première fois. Les questions sont lentes et sans ta connexion ; elles attendent pendant que ton inventaire se charge. Tu peux mettre en pause à tout moment. La mise à jour garde tout ce qui est déjà là et ajoute les nouveaux prix.
 Chercher dans tout le marché
 Les plus chers d'abord
 Les moins chers d'abord
@@ -198,24 +204,27 @@ Offres
 {n} résultats, {shown} affichés
 Charger tout le marché
 Continuer le chargement
-Recharger maintenant
+Mettre à jour maintenant
 Supprimer le marché
 Supprimer du cache tout le marché avec tous les prix notés ? Le recharger prend des heures.
 Désactivé.
 Prêt.
 En pause. L'endroit est mémorisé.
 Demande à Steam quels jeux ont un marché …
-{game} : {done} sur environ {total} objets ({percent} %), encore {left} environ
+{done} sur environ {total} objets ({percent} %), encore {left} environ
 Steam ne répond pas correctement ({error}). Prochain essai à {when}.
 Steam demande une pause. Reprise à {when}.
 {things} objets de {games} jeux
+{things} objets de 1 jeu
+En ce moment : {game}, jeu {n} sur {all}
+Steam (cartes, fonds et émoticônes de tous les jeux)
 Garder tout le marché Steam dans le cache
 À charger :
 tout
 seulement ceux de Steam : cartes, fonds, émoticônes
 seulement les objets de jeux
-Tout recharger automatiquement
-Recharger après (jours) :
+Mettre à jour automatiquement
+Mettre à jour tous les (jours) :
 Pause entre deux questions (secondes) :
 Pause après « trop de requêtes » (minutes, doublée à chaque fois) :
 Seulement ces jeux (AppID) :
@@ -258,7 +267,7 @@ Cargar el historial junto con los precios (una pregunta más por artículo)
 Volver a pedir un historial después de (horas)
 Días de historial por artículo (0 = todo)
 Todo el mercado de Steam
-Guarda cada artículo del mercado de Steam en la base de la caché: nombre, juego, precio, ofertas. Unos 460.000 artículos, la primera vez unas 7 horas, 500 MB de descarga y 110 MB en el disco. Pregunta despacio y sin tu sesión, y espera mientras se carga tu inventario. Puedes pausarlo en cualquier momento.
+Guarda cada artículo del mercado de Steam en la base de la caché: nombre, juego, precio, ofertas. Unos 460.000 artículos, la primera vez unas 7 horas, 500 MB de descarga y 110 MB en el disco. Pregunta despacio y sin tu sesión, y espera mientras se carga tu inventario. Puedes pausarlo en cualquier momento. Al actualizar se conserva todo lo que ya hay y se añaden los precios nuevos.
 Buscar en todo el mercado
 Los más caros primero
 Los más baratos primero
@@ -269,24 +278,27 @@ Ofertas
 {n} resultados, {shown} mostrados
 Cargar todo el mercado
 Seguir cargando
-Cargar de nuevo ahora
+Actualizar ahora
 Eliminar el mercado
 ¿Eliminar de la caché todo el mercado con todos los precios anotados? Cargarlo de nuevo tarda horas.
 Desactivado.
 Listo.
 En pausa. Se recuerda el punto.
 Preguntando a Steam qué juegos tienen mercado …
-{game}: {done} de unos {total} artículos ({percent} %), quedan unos {left}
+{done} de unos {total} artículos ({percent} %), quedan unos {left}
 Steam no responde bien ({error}). Próximo intento a las {when}.
 Steam pide un descanso. Sigue a las {when}.
 {things} artículos de {games} juegos
+{things} artículos de 1 juego
+Ahora: {game}, juego {n} de {all}
+Steam (cromos, fondos y emoticonos de todos los juegos)
 Guardar todo el mercado de Steam en la caché
 Qué cargar:
 todo
 solo lo de Steam: cromos, fondos, emoticonos
 solo artículos de juegos
-Volver a cargarlo todo automáticamente
-Cargar de nuevo después de (días):
+Actualizar automáticamente
+Actualizar cada (días):
 Pausa entre dos preguntas (segundos):
 Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez):
 Solo estos juegos (AppID):
@@ -329,7 +341,7 @@ Carica lo storico insieme ai prezzi (una domanda in più per oggetto)
 Chiedi di nuovo uno storico dopo (ore)
 Giorni di storico da tenere per oggetto (0 = tutto)
 Tutto il mercato di Steam
-Mette ogni oggetto del mercato di Steam nel database della cache: nome, gioco, prezzo, offerte. Circa 460.000 oggetti, la prima volta circa 7 ore, 500 MB da scaricare e 110 MB sul disco. Chiede lentamente e senza il tuo accesso e aspetta mentre si carica il tuo inventario. Puoi metterlo in pausa in qualsiasi momento.
+Mette ogni oggetto del mercato di Steam nel database della cache: nome, gioco, prezzo, offerte. Circa 460.000 oggetti, la prima volta circa 7 ore, 500 MB da scaricare e 110 MB sul disco. Chiede lentamente e senza il tuo accesso e aspetta mentre si carica il tuo inventario. Puoi metterlo in pausa in qualsiasi momento. L'aggiornamento conserva tutto ciò che c'è già e aggiunge i nuovi prezzi.
 Cerca in tutto il mercato
 Prima i più cari
 Prima i più economici
@@ -340,24 +352,27 @@ Offerte
 {n} risultati, {shown} mostrati
 Carica tutto il mercato
 Continua a caricare
-Ricarica adesso
+Aggiorna adesso
 Elimina il mercato
 Eliminare dalla cache tutto il mercato con tutti i prezzi annotati? Ricaricarlo richiede ore.
 Disattivato.
 Pronto.
 In pausa. Il punto è memorizzato.
 Chiedo a Steam quali giochi hanno un mercato …
-{game}: {done} di circa {total} oggetti ({percent} %), ancora circa {left}
+{done} di circa {total} oggetti ({percent} %), ancora circa {left}
 Steam non risponde correttamente ({error}). Prossimo tentativo alle {when}.
 Steam chiede una pausa. Si riprende alle {when}.
 {things} oggetti di {games} giochi
+{things} oggetti di 1 gioco
+In questo momento: {game}, gioco {n} di {all}
+Steam (carte, sfondi ed emoticon di tutti i giochi)
 Tieni tutto il mercato di Steam nella cache
 Che cosa caricare:
 tutto
 solo quelli di Steam: carte, sfondi, emoticon
 solo oggetti dei giochi
-Ricarica tutto da solo
-Ricarica dopo (giorni):
+Aggiorna automaticamente
+Aggiorna ogni (giorni):
 Pausa tra due domande (secondi):
 Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta):
 Solo questi giochi (AppID):
@@ -400,7 +415,7 @@ Carregar o histórico junto com os preços (uma pergunta a mais por item)
 Perguntar de novo por um histórico após (horas)
 Dias de histórico a guardar por item (0 = tudo)
 O mercado inteiro da Steam
-Coloca cada item do mercado da Steam no banco de dados do cache: nome, jogo, preço, ofertas. Cerca de 460.000 itens, na primeira vez umas 7 horas, 500 MB de download e 110 MB no disco. Pergunta devagar e sem o seu login, e espera enquanto o seu inventário carrega. Pode ser pausado a qualquer momento.
+Coloca cada item do mercado da Steam no banco de dados do cache: nome, jogo, preço, ofertas. Cerca de 460.000 itens, na primeira vez umas 7 horas, 500 MB de download e 110 MB no disco. Pergunta devagar e sem o seu login, e espera enquanto o seu inventário carrega. Pode ser pausado a qualquer momento. A atualização mantém tudo o que já existe e acrescenta os novos preços.
 Pesquisar no mercado inteiro
 Mais caros primeiro
 Mais baratos primeiro
@@ -411,24 +426,27 @@ Ofertas
 {n} resultados, {shown} mostrados
 Carregar o mercado inteiro
 Continuar carregando
-Carregar de novo agora
+Atualizar agora
 Excluir o mercado
 Excluir do cache o mercado inteiro com todos os preços anotados? Carregar de novo leva horas.
 Desligado.
 Pronto.
 Pausado. O ponto fica guardado.
 Perguntando à Steam quais jogos têm mercado …
-{game}: {done} de cerca de {total} itens ({percent} %), faltam cerca de {left}
+{done} de cerca de {total} itens ({percent} %), faltam cerca de {left}
 A Steam não responde direito ({error}). Próxima tentativa às {when}.
 A Steam pede uma pausa. Continua às {when}.
 {things} itens de {games} jogos
+{things} itens de 1 jogo
+Agora: {game}, jogo {n} de {all}
+Steam (cartas, fundos e emoticons de todos os jogos)
 Manter o mercado inteiro da Steam no cache
 O que carregar:
 tudo
 só os da Steam: cartas, fundos, emoticons
 só itens de jogos
-Carregar tudo de novo sozinho
-Carregar de novo após (dias):
+Atualizar automaticamente
+Atualizar a cada (dias):
 Pausa entre duas perguntas (segundos):
 Pausa após “solicitações demais” (minutos, dobra a cada vez):
 Só estes jogos (AppIDs):
@@ -471,7 +489,7 @@ Het prijsverloop samen met de prijzen laden (één vraag meer per voorwerp)
 Een prijsverloop opnieuw vragen na (uren)
 Dagen verloop per voorwerp bewaren (0 = alles)
 De hele Steam-markt
-Zet elk voorwerp van de Steam-markt in de cachedatabase: naam, spel, prijs, aanbiedingen. Ongeveer 460.000 voorwerpen, de eerste keer zo'n 7 uur, 500 MB downloaden en 110 MB schijfruimte. Er wordt langzaam en zonder je aanmelding gevraagd, en gewacht zolang je inventaris laadt. Je kunt altijd pauzeren.
+Zet elk voorwerp van de Steam-markt in de cachedatabase: naam, spel, prijs, aanbiedingen. Ongeveer 460.000 voorwerpen, de eerste keer zo'n 7 uur, 500 MB downloaden en 110 MB schijfruimte. Er wordt langzaam en zonder je aanmelding gevraagd, en gewacht zolang je inventaris laadt. Je kunt altijd pauzeren. Bij het bijwerken blijft alles bewaard en komen de nieuwe prijzen erbij.
 De hele markt doorzoeken
 Duurste eerst
 Goedkoopste eerst
@@ -482,24 +500,27 @@ Aanbiedingen
 {n} treffers, {shown} getoond
 Hele markt laden
 Verder laden
-Nu opnieuw laden
+Nu bijwerken
 Markt verwijderen
 De hele markt met alle genoteerde prijzen uit de cache verwijderen? Opnieuw laden duurt uren.
 Uitgeschakeld.
 Klaar.
 Gepauzeerd. De plek is onthouden.
 Steam wordt gevraagd welke spellen een markt hebben …
-{game}: {done} van ongeveer {total} voorwerpen ({percent} %), nog ongeveer {left}
+{done} van ongeveer {total} voorwerpen ({percent} %), nog ongeveer {left}
 Steam antwoordt niet goed ({error}). Volgende poging om {when}.
 Steam wil een pauze. Het gaat verder om {when}.
 {things} voorwerpen uit {games} spellen
+{things} voorwerpen uit 1 spel
+Nu bezig: {game}, spel {n} van {all}
+Steam (kaarten, achtergronden en emoticons van alle spellen)
 De hele Steam-markt in de cache houden
 Wat laden:
 alles
 alleen die van Steam: kaarten, achtergronden, emoticons
 alleen voorwerpen van spellen
-Alles vanzelf opnieuw laden
-Opnieuw laden na (dagen):
+Automatisch bijwerken
+Bijwerken om de (dagen):
 Pauze tussen twee vragen (seconden):
 Pauze na "te veel verzoeken" (minuten, verdubbelt telkens):
 Alleen deze spellen (AppID's):
@@ -542,7 +563,7 @@ Wczytuj historię razem z cenami (jedno pytanie więcej na przedmiot)
 Pytaj ponownie o historię po (godzinach)
 Dni historii na przedmiot (0 = wszystko)
 Cały rynek Steam
-Zapisuje każdy przedmiot z rynku Steam w bazie pamięci podręcznej: nazwę, grę, cenę, oferty. Około 460 000 przedmiotów, za pierwszym razem mniej więcej 7 godzin, 500 MB pobierania i 110 MB na dysku. Pyta powoli i bez twojego logowania, a gdy wczytuje się twój ekwipunek, czeka. Możesz wstrzymać w każdej chwili.
+Zapisuje każdy przedmiot z rynku Steam w bazie pamięci podręcznej: nazwę, grę, cenę, oferty. Około 460 000 przedmiotów, za pierwszym razem mniej więcej 7 godzin, 500 MB pobierania i 110 MB na dysku. Pyta powoli i bez twojego logowania, a gdy wczytuje się twój ekwipunek, czeka. Możesz wstrzymać w każdej chwili. Aktualizacja zachowuje wszystko, co już jest, i dodaje nowe ceny.
 Przeszukaj cały rynek
 Najpierw najdroższe
 Najpierw najtańsze
@@ -553,24 +574,27 @@ Oferty
 Trafienia: {n}, pokazano {shown}
 Wczytaj cały rynek
 Wczytuj dalej
-Wczytaj teraz ponownie
+Aktualizuj teraz
 Usuń rynek
 Usunąć z pamięci podręcznej cały rynek ze wszystkimi zapisanymi cenami? Ponowne wczytanie trwa godziny.
 Wyłączone.
 Gotowe.
 Wstrzymane. Miejsce jest zapamiętane.
 Pytam Steam, które gry mają rynek …
-{game}: {done} z około {total} przedmiotów ({percent} %), zostało około {left}
+{done} z około {total} przedmiotów ({percent} %), zostało około {left}
 Steam nie odpowiada poprawnie ({error}). Następna próba o {when}.
 Steam prosi o przerwę. Dalej o {when}.
 {things} przedmiotów z {games} gier
+{things} przedmiotów z 1 gry
+Teraz: {game}, gra {n} z {all}
+Steam (karty, tła i emotikony ze wszystkich gier)
 Przechowuj cały rynek Steam w pamięci podręcznej
 Co wczytać:
 wszystko
 tylko od Steam: karty, tła, emotikony
 tylko przedmioty z gier
-Samo wczytuj wszystko ponownie
-Wczytaj ponownie po (dniach):
+Aktualizuj automatycznie
+Aktualizuj co (dni):
 Przerwa między pytaniami (sekundy):
 Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna):
 Tylko te gry (AppID):
@@ -613,7 +637,7 @@ każdy przedmiot z rynku Steam z ceną i ofertami. Odświeżenie przechodzi ryne
 Спрашивать историю снова через (часов)
 Дней истории на предмет (0 = всё)
 Вся торговая площадка Steam
-Складывает каждый предмет площадки Steam в базу кэша: название, игру, цену, предложения. Около 460 000 предметов, в первый раз примерно 7 часов, 500 МБ загрузки и 110 МБ на диске. Спрашивает медленно и без вашего входа, а пока загружается ваш инвентарь, ждёт. Можно приостановить в любой момент.
+Складывает каждый предмет площадки Steam в базу кэша: название, игру, цену, предложения. Около 460 000 предметов, в первый раз примерно 7 часов, 500 МБ загрузки и 110 МБ на диске. Спрашивает медленно и без вашего входа, а пока загружается ваш инвентарь, ждёт. Можно приостановить в любой момент. При обновлении всё имеющееся сохраняется, добавляются новые цены.
 Искать по всей площадке
 Сначала дорогие
 Сначала дешёвые
@@ -624,24 +648,27 @@ każdy przedmiot z rynku Steam z ceną i ofertami. Odświeżenie przechodzi ryne
 Найдено {n}, показано {shown}
 Загрузить всю площадку
 Продолжить загрузку
-Загрузить заново сейчас
+Обновить сейчас
 Удалить площадку
 Удалить из кэша всю площадку со всеми записанными ценами? Повторная загрузка займёт часы.
 Выключено.
 Готово.
 Приостановлено. Место запомнено.
 Спрашиваю Steam, у каких игр есть площадка …
-{game}: {done} из примерно {total} предметов ({percent} %), осталось около {left}
+{done} из примерно {total} предметов ({percent} %), осталось около {left}
 Steam отвечает неправильно ({error}). Следующая попытка в {when}.
 Steam просит паузу. Продолжение в {when}.
 {things} предметов из {games} игр
+{things} предметов из 1 игры
+Сейчас: {game}, игра {n} из {all}
+Steam (карточки, фоны и смайлики всех игр)
 Хранить всю площадку Steam в кэше
 Что загружать:
 всё
 только от Steam: карточки, фоны, смайлики
 только предметы игр
-Загружать всё заново автоматически
-Загружать заново через (дней):
+Обновлять автоматически
+Обновлять каждые (дней):
 Пауза между вопросами (секунды):
 Пауза после «слишком много запросов» (минуты, каждый раз удваивается):
 Только эти игры (AppID):
@@ -684,7 +711,7 @@ Steam просит паузу. Продолжение в {when}.
 Запитувати історію знову через (годин)
 Днів історії на предмет (0 = усе)
 Увесь ринок Steam
-Складає кожен предмет ринку Steam у базу кешу: назву, гру, ціну, пропозиції. Близько 460 000 предметів, уперше приблизно 7 годин, 500 МБ завантаження і 110 МБ на диску. Запитує повільно й без вашого входу, а поки завантажується ваш інвентар, чекає. Можна призупинити будь-коли.
+Складає кожен предмет ринку Steam у базу кешу: назву, гру, ціну, пропозиції. Близько 460 000 предметів, уперше приблизно 7 годин, 500 МБ завантаження і 110 МБ на диску. Запитує повільно й без вашого входу, а поки завантажується ваш інвентар, чекає. Можна призупинити будь-коли. Під час оновлення все наявне зберігається, додаються нові ціни.
 Шукати на всьому ринку
 Спершу найдорожчі
 Спершу найдешевші
@@ -695,24 +722,27 @@ Steam просит паузу. Продолжение в {when}.
 Знайдено {n}, показано {shown}
 Завантажити весь ринок
 Завантажувати далі
-Завантажити знову зараз
+Оновити зараз
 Видалити ринок
 Видалити з кешу весь ринок з усіма записаними цінами? Повторне завантаження триває години.
 Вимкнено.
 Готово.
 Призупинено. Місце запам'ятовано.
 Запитую Steam, які ігри мають ринок …
-{game}: {done} з приблизно {total} предметів ({percent} %), лишилося близько {left}
+{done} з приблизно {total} предметів ({percent} %), лишилося близько {left}
 Steam відповідає неправильно ({error}). Наступна спроба о {when}.
 Steam просить паузу. Далі о {when}.
 {things} предметів із {games} ігор
+{things} предметів із 1 гри
+Зараз: {game}, гра {n} із {all}
+Steam (картки, тла й смайлики всіх ігор)
 Тримати весь ринок Steam у кеші
 Що завантажувати:
 усе
 лише від Steam: картки, тла, смайлики
 лише предмети ігор
-Завантажувати все знову автоматично
-Завантажувати знову через (днів):
+Оновлювати автоматично
+Оновлювати кожні (днів):
 Пауза між запитаннями (секунди):
 Пауза після «забагато запитів» (хвилини, щоразу подвоюється):
 Лише ці ігри (AppID):
@@ -755,7 +785,7 @@ Geçmişi fiyatlarla birlikte yükle (eşya başına bir soru daha)
 Fiyat geçmişini şu kadar saat sonra yeniden sor
 Eşya başına saklanacak geçmiş günü (0 = tümü)
 Tüm Steam pazarı
-Steam pazarındaki her eşyayı önbellek veritabanına koyar: ad, oyun, fiyat, teklifler. Yaklaşık 460.000 eşya, ilk seferde aşağı yukarı 7 saat, 500 MB indirme ve 110 MB disk alanı. Yavaşça ve senin girişin olmadan sorar, envanterin yüklenirken bekler. İstediğin an duraklatabilirsin.
+Steam pazarındaki her eşyayı önbellek veritabanına koyar: ad, oyun, fiyat, teklifler. Yaklaşık 460.000 eşya, ilk seferde aşağı yukarı 7 saat, 500 MB indirme ve 110 MB disk alanı. Yavaşça ve senin girişin olmadan sorar, envanterin yüklenirken bekler. İstediğin an duraklatabilirsin. Güncellemede var olan her şey korunur, yeni fiyatlar eklenir.
 Tüm pazarda ara
 Önce en pahalılar
 Önce en ucuzlar
@@ -766,24 +796,27 @@ Teklifler
 {n} sonuç, {shown} gösteriliyor
 Tüm pazarı yükle
 Yüklemeye devam et
-Şimdi yeniden yükle
+Şimdi güncelle
 Pazarı sil
 Tüm pazar, yazılmış bütün fiyatlarla birlikte önbellekten silinsin mi? Yeniden yüklemek saatler sürer.
 Kapalı.
 Hazır.
 Duraklatıldı. Yer hatırlanıyor.
 Hangi oyunların pazarı olduğu Steam'e soruluyor …
-{game}: yaklaşık {total} eşyadan {done} (%{percent}), yaklaşık {left} kaldı
+Yaklaşık {total} eşyadan {done} (%{percent}), yaklaşık {left} kaldı
 Steam düzgün yanıt vermiyor ({error}). Sonraki deneme: {when}.
 Steam ara istiyor. {when} saatinde devam eder.
 {games} oyundan {things} eşya
+1 oyundan {things} eşya
+Şu an: {game}, oyun {n} / {all}
+Steam (tüm oyunların kartları, arka planları ve ifadeleri)
 Tüm Steam pazarını önbellekte tut
 Ne yüklensin:
 her şey
 yalnızca Steam'in kendisininkiler: kartlar, arka planlar, ifadeler
 yalnızca oyun eşyaları
-Her şeyi kendiliğinden yeniden yükle
-Şu kadar gün sonra yeniden yükle:
+Otomatik güncelle
+Güncelleme aralığı (gün):
 İki soru arasındaki ara (saniye):
 "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır):
 Yalnızca bu oyunlar (AppID):
@@ -826,7 +859,7 @@ Steam に問い合わせ中 …
 推移をもう一度聞くまでの時間（時間）
 アイテムごとに残す推移の日数（0 = すべて）
 Steam マーケット全体
-Steam マーケットのすべてのアイテムをキャッシュのデータベースに入れます: 名前、ゲーム、価格、出品数。約 460,000 個、初回はおよそ 7 時間、ダウンロード 500 MB、ディスク容量 110 MB です。ログインなしでゆっくり問い合わせ、インベントリの読み込み中は待ちます。いつでも一時停止できます。
+Steam マーケットのすべてのアイテムをキャッシュのデータベースに入れます: 名前、ゲーム、価格、出品数。約 460,000 個、初回はおよそ 7 時間、ダウンロード 500 MB、ディスク容量 110 MB です。ログインなしでゆっくり問い合わせ、インベントリの読み込み中は待ちます。いつでも一時停止できます。更新しても今あるデータはすべて残り、新しい価格が追加されます。
 マーケット全体を検索
 高い順
 安い順
@@ -837,24 +870,27 @@ Steam マーケットのすべてのアイテムをキャッシュのデータ�
 {n} 件ヒット、{shown} 件を表示
 マーケット全体を読み込む
 続きを読み込む
-今すぐ読み込み直す
+今すぐ更新
 マーケットを削除
 記録した価格も含めてマーケット全体をキャッシュから削除しますか？ 読み込み直すには何時間もかかります。
 オフです。
 準備完了。
 一時停止中。場所は覚えています。
 どのゲームにマーケットがあるか Steam に問い合わせ中 …
-{game}: 約 {total} 個中 {done} 個 ({percent} %)、残り約 {left}
+約 {total} 個中 {done} 個 ({percent} %)、残り約 {left}
 Steam の応答が正しくありません ({error})。次の試行: {when}。
 Steam が休憩を求めています。{when} に再開します。
 {games} 本のゲームの {things} 個のアイテム
+1 本のゲームの {things} 個のアイテム
+現在: {game}、{all} 本中 {n} 本目
+Steam（全ゲームのカード、背景、絵文字）
 Steam マーケット全体をキャッシュに保つ
 読み込むもの:
 すべて
 Steam のものだけ: カード、背景、絵文字
 ゲームのアイテムだけ
-自動で全部を読み込み直す
-読み込み直すまでの日数:
+自動で更新
+更新間隔（日）:
 質問と質問の間隔（秒）:
 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍）:
 このゲームだけ (AppID):
@@ -897,7 +933,7 @@ Steam マーケットのすべてのアイテムと価格、出品数。更新�
 多少小时后重新询问走势
 每件物品保留的走势天数（0 = 全部）
 整个 Steam 市场
-把 Steam 市场的每件物品放进缓存数据库：名称、游戏、价格、出售数量。约 460,000 件，第一次大约需要 7 小时、500 MB 下载流量和 110 MB 磁盘空间。询问得很慢，而且不使用您的登录；您的库存加载时它会等待。随时可以暂停。
+把 Steam 市场的每件物品放进缓存数据库：名称、游戏、价格、出售数量。约 460,000 件，第一次大约需要 7 小时、500 MB 下载流量和 110 MB 磁盘空间。询问得很慢，而且不使用您的登录；您的库存加载时它会等待。随时可以暂停。更新时会保留已有的全部内容，并加入新的价格。
 搜索整个市场
 最贵的在前
 最便宜的在前
@@ -908,24 +944,27 @@ Steam マーケットのすべてのアイテムと価格、出品数。更新�
 找到 {n} 件，显示 {shown} 件
 加载整个市场
 继续加载
-立即重新加载
+立即更新
 删除市场
 要从缓存中删除整个市场和所有记录的价格吗？重新加载需要几个小时。
 已关闭。
 就绪。
 已暂停。位置已记住。
 正在询问 Steam 哪些游戏有市场 …
-{game}：约 {total} 件中的 {done} 件（{percent} %），还剩约 {left}
+约 {total} 件中的 {done} 件（{percent} %），还剩约 {left}
 Steam 没有正常回答（{error}）。下次尝试：{when}。
 Steam 要求休息一下。{when} 继续。
 {games} 款游戏的 {things} 件物品
+1 款游戏的 {things} 件物品
+正在读取：{game}，第 {n} 款，共 {all} 款
+Steam（所有游戏的卡牌、背景和表情）
 在缓存中保存整个 Steam 市场
 加载什么：
 全部
 仅 Steam 自己的：卡牌、背景、表情
 仅游戏物品
-自动重新加载全部
-多少天后重新加载：
+自动更新
+更新间隔（天）：
 两次询问之间的间隔（秒）：
 “请求过多”后的休息（分钟，每次加倍）：
 仅这些游戏（AppID）：
@@ -968,7 +1007,7 @@ Steam 市场的每件物品，带价格和出售数量。刷新会重新走一�
 多少小時後重新詢問走勢
 每件物品保留的走勢天數（0 = 全部）
 整個 Steam 市集
-把 Steam 市集的每件物品放進快取資料庫：名稱、遊戲、價格、上架數量。約 460,000 件，第一次大約需要 7 小時、500 MB 下載流量和 110 MB 磁碟空間。詢問得很慢，而且不使用您的登入；您的物品庫載入時它會等待。隨時可以暫停。
+把 Steam 市集的每件物品放進快取資料庫：名稱、遊戲、價格、上架數量。約 460,000 件，第一次大約需要 7 小時、500 MB 下載流量和 110 MB 磁碟空間。詢問得很慢，而且不使用您的登入；您的物品庫載入時它會等待。隨時可以暫停。更新時會保留已有的全部內容，並加入新的價格。
 搜尋整個市集
 最貴的在前
 最便宜的在前
@@ -979,24 +1018,27 @@ Steam 市场的每件物品，带价格和出售数量。刷新会重新走一�
 找到 {n} 件，顯示 {shown} 件
 載入整個市集
 繼續載入
-立即重新載入
+立即更新
 刪除市集
 要從快取中刪除整個市集和所有記錄的價格嗎？重新載入需要幾個小時。
 已關閉。
 就緒。
 已暫停。位置已記住。
 正在詢問 Steam 哪些遊戲有市集 …
-{game}：約 {total} 件中的 {done} 件（{percent} %），還剩約 {left}
+約 {total} 件中的 {done} 件（{percent} %），還剩約 {left}
 Steam 沒有正常回答（{error}）。下次嘗試：{when}。
 Steam 要求休息一下。{when} 繼續。
 {games} 款遊戲的 {things} 件物品
+1 款遊戲的 {things} 件物品
+正在讀取：{game}，第 {n} 款，共 {all} 款
+Steam（所有遊戲的卡片、背景和表情符號）
 在快取中保存整個 Steam 市集
 載入什麼：
 全部
 僅 Steam 自己的：卡片、背景、表情符號
 僅遊戲物品
-自動重新載入全部
-多少天後重新載入：
+自動更新
+更新間隔（天）：
 兩次詢問之間的間隔（秒）：
 「請求過多」後的休息（分鐘，每次加倍）：
 僅這些遊戲（AppID）：
@@ -1039,7 +1081,7 @@ Steam에 묻는 중 …
 추이를 다시 묻는 간격(시간)
 아이템마다 보관할 추이 일수 (0 = 전체)
 Steam 장터 전체
-Steam 장터의 모든 아이템을 캐시 데이터베이스에 넣습니다: 이름, 게임, 가격, 판매 등록 수. 약 460,000개, 처음에는 대략 7시간, 다운로드 500MB, 디스크 공간 110MB가 필요합니다. 로그인 없이 천천히 묻고, 보관함을 불러오는 동안에는 기다립니다. 언제든지 일시 중지할 수 있습니다.
+Steam 장터의 모든 아이템을 캐시 데이터베이스에 넣습니다: 이름, 게임, 가격, 판매 등록 수. 약 460,000개, 처음에는 대략 7시간, 다운로드 500MB, 디스크 공간 110MB가 필요합니다. 로그인 없이 천천히 묻고, 보관함을 불러오는 동안에는 기다립니다. 언제든지 일시 중지할 수 있습니다. 업데이트해도 기존 내용은 모두 유지되고 새 가격이 추가됩니다.
 장터 전체 검색
 비싼 순
 싼 순
@@ -1050,24 +1092,27 @@ Steam 장터의 모든 아이템을 캐시 데이터베이스에 넣습니다: �
 {n}개 찾음, {shown}개 표시
 장터 전체 불러오기
 이어서 불러오기
-지금 다시 불러오기
+지금 업데이트
 장터 삭제
 기록한 가격을 포함해 장터 전체를 캐시에서 삭제할까요? 다시 불러오려면 몇 시간이 걸립니다.
 꺼져 있습니다.
 준비됨.
 일시 중지됨. 위치를 기억합니다.
 어떤 게임에 장터가 있는지 Steam에 묻는 중 …
-{game}: 약 {total}개 중 {done}개 ({percent} %), 약 {left} 남음
+약 {total}개 중 {done}개 ({percent} %), 약 {left} 남음
 Steam이 제대로 응답하지 않습니다({error}). 다음 시도: {when}.
 Steam이 휴식을 요청합니다. {when}에 계속합니다.
 게임 {games}개의 아이템 {things}개
+게임 1개의 아이템 {things}개
+현재: {game}, 게임 {all}개 중 {n}번째
+Steam(모든 게임의 카드, 배경, 이모티콘)
 Steam 장터 전체를 캐시에 보관
 불러올 것:
 전부
 Steam 자체 아이템만: 카드, 배경, 이모티콘
 게임 아이템만
-자동으로 전부 다시 불러오기
-다시 불러오는 간격(일):
+자동 업데이트
+업데이트 간격(일):
 질문 사이 간격(초):
 "요청이 너무 많음" 이후 휴식(분, 매번 두 배):
 이 게임만 (AppID):
@@ -1110,7 +1155,7 @@ Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터�
 السؤال عن السجل مجددًا بعد (ساعات)
 أيام السجل المحفوظة لكل عنصر (0 = الكل)
 سوق Steam كله
-يضع كل عنصر في سوق Steam في قاعدة بيانات الذاكرة المؤقتة: الاسم واللعبة والسعر والعروض. نحو 460,000 عنصر، وفي المرة الأولى نحو 7 ساعات و500 ميغابايت من التنزيل و110 ميغابايت على القرص. يسأل ببطء ودون تسجيل دخولك، وينتظر أثناء تحميل مخزونك. يمكنك إيقافه مؤقتًا في أي وقت.
+يضع كل عنصر في سوق Steam في قاعدة بيانات الذاكرة المؤقتة: الاسم واللعبة والسعر والعروض. نحو 460,000 عنصر، وفي المرة الأولى نحو 7 ساعات و500 ميغابايت من التنزيل و110 ميغابايت على القرص. يسأل ببطء ودون تسجيل دخولك، وينتظر أثناء تحميل مخزونك. يمكنك إيقافه مؤقتًا في أي وقت. عند التحديث يبقى كل ما هو موجود وتضاف الأسعار الجديدة.
 البحث في السوق كله
 الأغلى أولًا
 الأرخص أولًا
@@ -1121,24 +1166,27 @@ Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터�
 {n} نتيجة، يُعرض {shown}
 تحميل السوق كله
 متابعة التحميل
-إعادة التحميل الآن
+التحديث الآن
 حذف السوق
 هل تريد حذف السوق كله مع جميع الأسعار المدوّنة من الذاكرة المؤقتة؟ إعادة تحميله تستغرق ساعات.
 متوقف.
 جاهز.
 متوقف مؤقتًا. الموضع محفوظ.
 جارٍ سؤال Steam عن الألعاب التي لها سوق …
-{game}: {done} من نحو {total} عنصر ({percent} %)، بقي نحو {left}
+{done} من نحو {total} عنصر ({percent} %)، بقي نحو {left}
 لا يجيب Steam كما ينبغي ({error}). المحاولة التالية في {when}.
 يطلب Steam استراحة. يستمر في {when}.
 {things} عنصر من {games} لعبة
+{things} عنصر من لعبة واحدة
+الآن: {game}، اللعبة {n} من {all}
+Steam (بطاقات وخلفيات ورموز كل الألعاب)
 إبقاء سوق Steam كله في الذاكرة المؤقتة
 ما يُحمَّل:
 كل شيء
 عناصر Steam نفسها فقط: البطاقات والخلفيات والرموز
 عناصر الألعاب فقط
-إعادة تحميل كل شيء تلقائيًا
-إعادة التحميل بعد (أيام):
+التحديث تلقائيًا
+التحديث كل (أيام):
 الفاصل بين سؤالين (ثوانٍ):
 الاستراحة بعد «طلبات كثيرة جدًا» (دقائق، تتضاعف كل مرة):
 هذه الألعاب فقط (AppID):
@@ -1181,7 +1229,7 @@ Steam से पूछा जा रहा है …
 इतिहास फिर पूछें इतने घंटे बाद
 हर वस्तु के इतिहास के इतने दिन रखें (0 = सब कुछ)
 पूरा Steam बाज़ार
-Steam बाज़ार की हर वस्तु को कैश डेटाबेस में रखता है: नाम, गेम, कीमत, प्रस्ताव। लगभग 460,000 वस्तुएँ, पहली बार करीब 7 घंटे, 500 MB डाउनलोड और 110 MB डिस्क जगह। धीरे-धीरे और आपके लॉगिन के बिना पूछता है, और आपकी इन्वेंटरी लोड होते समय रुकता है। कभी भी रोका जा सकता है।
+Steam बाज़ार की हर वस्तु को कैश डेटाबेस में रखता है: नाम, गेम, कीमत, प्रस्ताव। लगभग 460,000 वस्तुएँ, पहली बार करीब 7 घंटे, 500 MB डाउनलोड और 110 MB डिस्क जगह। धीरे-धीरे और आपके लॉगिन के बिना पूछता है, और आपकी इन्वेंटरी लोड होते समय रुकता है। कभी भी रोका जा सकता है। अपडेट करने पर मौजूद सब कुछ बना रहता है और नई कीमतें जुड़ जाती हैं।
 पूरे बाज़ार में खोजें
 सबसे महँगे पहले
 सबसे सस्ते पहले
@@ -1192,24 +1240,27 @@ Steam बाज़ार की हर वस्तु को कैश डे�
 {n} नतीजे, {shown} दिखाए गए
 पूरा बाज़ार लोड करें
 लोड करना जारी रखें
-अभी फिर से लोड करें
+अभी अपडेट करें
 बाज़ार हटाएँ
 दर्ज की गई सभी कीमतों सहित पूरा बाज़ार कैश से हटाएँ? फिर से लोड करने में घंटों लगते हैं।
 बंद है।
 तैयार।
 रुका हुआ। जगह याद है।
 Steam से पूछा जा रहा है कि किन गेम का बाज़ार है …
-{game}: लगभग {total} में से {done} वस्तुएँ ({percent} %), लगभग {left} बाकी
+लगभग {total} में से {done} वस्तुएँ ({percent} %), लगभग {left} बाकी
 Steam ठीक से जवाब नहीं दे रहा ({error})। अगली कोशिश {when} बजे।
 Steam थोड़ा विराम चाहता है। {when} बजे फिर शुरू होगा।
 {games} गेम की {things} वस्तुएँ
+1 गेम की {things} वस्तुएँ
+अभी: {game}, गेम {n} / {all}
+Steam (सभी गेम के कार्ड, बैकग्राउंड और इमोटिकॉन)
 पूरा Steam बाज़ार कैश में रखें
 क्या लोड करें:
 सब कुछ
 केवल Steam की अपनी: कार्ड, बैकग्राउंड, इमोटिकॉन
 केवल गेम की वस्तुएँ
-सब कुछ अपने आप फिर से लोड करें
-फिर से लोड करें इतने दिन बाद:
+अपने आप अपडेट करें
+अपडेट का अंतराल (दिन):
 दो सवालों के बीच विराम (सेकंड):
 "बहुत ज़्यादा अनुरोध" के बाद विराम (मिनट, हर बार दोगुना):
 केवल ये गेम (AppID):

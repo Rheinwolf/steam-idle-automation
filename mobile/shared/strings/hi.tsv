@@ -89,6 +89,8 @@ game_toggle	यह गेम शुरू या बंद करें
 about	जानकारी
 app_version	ऐप वर्शन %1$s · रिमोट API v1
 pc_program	पीसी प्रोग्राम
+app_desktop	डेस्कटॉप ऐप
+app_phone	फ़ोन ऐप
 n_channel	पीसी गतिविधि
 n_started	%1$s शुरू हुआ
 n_finished	%1$s पूरा हुआ – अब कुछ बाकी नहीं
@@ -362,8 +364,8 @@ cl_title	नया क्या है
 cl_installed	इस फ़ोन पर
 cl_on_pc	PC पर
 cl_offline	अभी GitHub तक पहुँच नहीं है। आप वही देख रहे हैं जो इस फ़ोन पर पहले से है।
-cl_nothing	इस संस्करण में केवल PC प्रोग्राम बदले।
-cl_others	PC प्रोग्राम भी दिखाएँ
+cl_nothing	इस संस्करण में केवल डेस्कटॉप ऐप बदला।
+cl_others	डेस्कटॉप ऐप भी दिखाएँ
 cl_tests	टेस्ट की पंक्तियाँ भी दिखाएँ
 cl_search	बदलावों में खोजें
 cl_new	नया

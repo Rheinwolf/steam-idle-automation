@@ -44,8 +44,8 @@ class ReleaseNotesTest(unittest.TestCase):
         self.assertNotIn("Single files", text)
         self.assertNotIn("older", text)
         self.assertNotIn("shared change log", text)
-        self.assertIn("## 🐍 Python/Tkinter\n\n- **Tests:** +3\n", text)  # new tests are a change of their own
-        self.assertIn(f"## 📱 Phone app (Android + iPhone)\n\n{release_notes.NOTHING_NEW}\n", text)
+        self.assertIn("## 🖥️ Desktop app <!-- python -->\n\n- **Tests:** +3\n", text)  # new tests are a change of their own
+        self.assertIn(f"## 📱 Phone app\n\n{release_notes.NOTHING_NEW}\n", text)
         self.assertNotIn("**Own:**", text)  # the log of the Flutter program (until v4.7.0) is not read any more
         self.assertIn("releases/tag/last-flutter-pc-app", text)
         self.assertNotIn("{repo}", text)

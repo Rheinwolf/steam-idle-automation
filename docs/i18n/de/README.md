@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 4.7.6 | Inventar dauerhaft gemerkt: Inhalt, Preise, Preisverlauf und auf Wunsch der ganze Steam-Markt | ✅ |
 | 4.7.7 | Das Fenster friert beim Öffnen des Changelogs nicht mehr ein | ✅ |
 | 4.7.8 | Verlauf je Gegenstand im Inventar: wie viele du hattest, was er gekostet hat und wann | ✅ |
+| 4.7.9 | Es gibt nur noch zwei Namen: Desktop-App und Handy-App | ✅ |
 
 ## Community
 

@@ -9,6 +9,7 @@ import 'package:steam_idle_remote/app_state.dart';
 import 'package:steam_idle_remote/background.dart';
 import 'package:steam_idle_remote/l10n/l10n.dart';
 import 'package:steam_idle_remote/l10n/strings.g.dart';
+import 'package:steam_idle_remote/shared/changelog.dart';
 import 'package:steam_idle_remote/version.dart';
 
 void main() {
@@ -84,6 +85,23 @@ void main() {
       const pc = Pc(id: 'id1', host: '192.168.1.2', port: 8765, token: 'K7QM3XRP', name: 'PC', app: 'python', lastSeq: 7);
       expect(Pc.fromJson(pc.toJson()), pc);
       expect(const Pc(id: 'x', host: 'fe80::1', port: 8765, token: 'T').baseUrl, 'http://[fe80::1]:8765');
+    });
+    test('beside the version: desktop app and the system of the PC', () {
+      L10n.init(const Locale('de'));
+      const old = Pc(id: 'x', host: 'h', port: 1, token: 'T', app: 'python');
+      expect(old.programLabel, 'Desktop-App');
+      final s = Status.fromJson(const {'app': 'Desktop app (Windows 11)', 'os': 'Windows 11'});
+      final pc = old.copyWith(app: s.app, os: s.os);
+      expect(pc.programLabel, 'Desktop-App (Windows 11)');
+      expect(Pc.fromJson(pc.toJson()).programLabel, 'Desktop-App (Windows 11)');
+      expect(const Pc(id: 'x', host: 'h', port: 1, token: 'T').programLabel, '');
+    });
+    test('titles of the change log', () {
+      L10n.init(const Locale('de'));
+      String title(String kind, String version) => ChangeLogs.title(kind, version, (k) => t(k));
+      expect(title('shared', '4.7.9'), '✨ Desktop-App + Handy-App');
+      expect(title('shared', '4.7.0'), '');
+      expect([title('python', '4.7.9'), title('mobile', '4.7.9')], ['🖥️ Desktop-App', '📱 Handy-App']);
     });
   });
 

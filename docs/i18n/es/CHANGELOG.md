@@ -2,12 +2,18 @@
 
 > 🌍 [English](../../../CHANGELOG.md) · Español
 
-Los cambios que afectan a ambos programas se listan aquí **una sola vez**, primero los más recientes. Los dos registros de los programas solo listan lo que cambió en ese programa.
+Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil aparece aquí **una sola vez**, primero lo más reciente. Lo que cambió solo en una de ellas está en su propio registro:
 
-Hasta la v4.7.0 había dos programas para PC. Cada uno tiene su propio registro de cambios; el de Flutter termina ahí:
+- 🖥️ [Aplicación de escritorio](CHANGELOG-Python.md)
+- 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [4.7.9] – 2026-12-24
+
+### Cambiado – Aplicación de escritorio y aplicación móvil, nada más
+- **Junto a la versión:** la aplicación móvil, la página web para el móvil y la ventana de actualización dicen «Aplicación de escritorio» en lugar del anticuado «Python/Tkinter». Las aplicaciones móviles antiguas también lo muestran en cuanto el PC tiene esta versión (en inglés).
+- **El sistema operativo del PC:** aparece detrás del nombre, por ejemplo «Aplicación de escritorio (Windows 11) v4.7.9». El PC lo envía, pero solo a los móviles vinculados con él.
+- **La misma división en todas partes:** la página de la versión y el registro de cambios solo conocen la aplicación de escritorio y la aplicación móvil. Lo que afecta a ambas aparece una sola vez, con los dos nombres.
 
 ## [4.7.5] – 2026-12-24
 

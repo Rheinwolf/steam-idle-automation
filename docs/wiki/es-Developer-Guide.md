@@ -4,7 +4,7 @@
 
 | Ruta | Contenido |
 |---|---|
-| `src/steam_idle/` | programa Python/Tkinter (`app.py` interfaz, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = un juego, `library.py`, `freepackages.py`, herramientas …) |
+| `src/steam_idle/` | programa Python/Qt (`app.py` interfaz, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = un juego, `library.py`, `freepackages.py`, herramientas …) |
 | `mobile/` | app móvil (Flutter, Android + iOS) |
 | `tests/` | tests de Python (`unittest`), bibliotecas Steam falsas en C |
 | `packaging/` | scripts de PyInstaller/Inno Setup, ayudas de compilación |

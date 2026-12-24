@@ -27,7 +27,7 @@
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 仅安装已发布至少这么久的版本（小时） / 两次自动更新之间至少间隔（小时） (4.2.0) |
 | `update_unfinished` | `previous` | 最新版本仍在生成时: `previous` = 使用最新的完整版本（推荐）, `wait` = 等待最新版本, `early` = 本机所需文件一就绪就使用 (4.1.4) |
 | `update_pending_minutes` | 15 | 版本生成期间的复查间隔（分钟） (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日志的语言 ("" = 与程序相同) / 更新日志：同时显示另一个程序和手机应用 / 更新日志：同时显示新测试的条目 (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | 更新日志的语言 ("" = 与程序相同) / 更新日志：同时显示手机应用 / 更新日志：同时显示新测试的条目 (4.1.4) |
 | `update_back_updates` | "stay" | 降级后的自动更新: `stay` = 关闭，但仍通知新版本 / `quiet` = 关闭，也不查找新版本 / `keep` = 保持不变（可能马上又升级回去） (4.6.3) |
 | `update_back_backup` / `update_back_keep` | true / 5 | 降级前复制设置和列表 / 保留多少份副本, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | 允许你自己启动的安装程序在程序运行时更新：游戏继续运行，程序自动重启. 关闭：安装程序会像以前一样先询问并关闭程序，游戏也会随之停止。 / 最长等待安装程序的时间（分钟）, 1–60 (4.1.6) |
@@ -347,7 +347,7 @@
 | `store_search_facts_limit` | 200 | 在商店搜索中点击一次“加载通关时间和 ProtonDB”查询的游戏数 (4.3.3) |
 | `proton_cache_days` | 30 | 再次向 ProtonDB 查询同一游戏前的天数 (4.3.3) |
 | `proton_pause_ms` | 300 | 两次查询 ProtonDB 之间的停顿（毫秒） (4.3.3) |
-| `bundles_auto` | 开 | 列表过旧时自动重新加载 (4.5.4) |
+| `bundles_auto` | 开 | 列表过旧时自动更新 (4.5.4) |
 | `bundles_cache_hours` | 24 | 多少小时后算过旧 (4.5.4) |
 | `bundles_full_days` | 14 | 多少天后重新遍历全部编号 (4.5.4) |
 | `bundles_pause_ms` | 500 | 两次询问的间隔（毫秒） (4.5.4) |
@@ -370,8 +370,8 @@
 | `pkgs_single` | off | 在礼包搜索中也显示只含一款游戏的礼包 (4.6.2) |
 | `mkt_on` | off | 在缓存中保存整个 Steam 市场 (4.7.6) |
 | `mkt_scope` | all | 加载什么 (4.7.6) |
-| `mkt_auto` | on | 自动重新加载全部 (4.7.6) |
-| `mkt_days` | 30 | 多少天后重新加载 (4.7.6) |
+| `mkt_auto` | on | 自动更新 (4.7.6) |
+| `mkt_days` | 30 | 更新间隔（天） (4.7.6) |
 | `mkt_pause` | 5 | 两次询问之间的间隔（秒） (4.7.6) |
 | `mkt_rest_minutes` | 5 | “请求过多”后的休息（分钟，每次加倍） (4.7.6) |
 | `mkt_only` | "" | 仅这些游戏（AppID） (4.7.6) |

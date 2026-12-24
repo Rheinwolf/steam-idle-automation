@@ -2,12 +2,18 @@
 
 > 🌍 [English](../../../CHANGELOG.md) · Türkçe
 
-Her iki programı ilgilendiren değişiklikler burada **bir kez**, en yenisi önce listelenir. Aşağıdaki iki program günlüğü yalnızca o programda değişenleri listeler.
+Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyler burada **bir kez**, en yenisi önce olacak şekilde yer alır. Yalnızca birinde değişenler kendi günlüğündedir:
 
-v4.7.0'a kadar PC için iki program vardı. Her birinin kendi değişiklik günlüğü vardır; Flutter günlüğü orada biter:
+- 🖥️ [Masaüstü uygulaması](CHANGELOG-Python.md)
+- 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
+- 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
-- 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
-- 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+## [4.7.9] – 2026-12-24
+
+### Değişti – Masaüstü uygulaması ve telefon uygulaması, başka bir şey yok
+- **Sürümün yanında:** Telefon uygulaması, telefon için web sayfası ve güncelleme penceresi, eskimiş “Python/Tkinter” yerine “Masaüstü uygulaması” yazar. Eski telefon uygulamaları da bilgisayar bu sürüme geçince bunu gösterir (İngilizce).
+- **Bilgisayarın işletim sistemi:** Adın arkasında yazar, örneğin “Masaüstü uygulaması (Windows 11) v4.7.9”. Bilgisayar bunu gönderir, ama yalnızca kendisiyle eşleştirilmiş telefonlara.
+- **Her yerde aynı ayrım:** Sürüm sayfası ve değişiklik günlüğü yalnızca masaüstü uygulamasını ve telefon uygulamasını tanır. İkisini de ilgilendiren şeyler orada bir kez, iki adın altında yer alır.
 
 ## [4.7.5] – 2026-12-24
 

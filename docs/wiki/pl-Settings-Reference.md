@@ -27,7 +27,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Instaluj tylko wersje wydane co najmniej tyle temu (godziny) / Co najmniej tyle czasu między dwiema automatycznymi aktualizacjami (godziny) (4.2.0) |
 | `update_unfinished` | `previous` | Gdy najnowsza wersja jest jeszcze budowana: `previous` = Weź najnowszą gotową wersję (zalecane), `wait` = Czekaj na najnowszą wersję, `early` = Weź, gdy tylko będzie plik dla tego komputera (4.1.4) |
 | `update_pending_minutes` | 15 | Gdy wersja jest budowana, sprawdzaj co (minuty) (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Język listy zmian ("" = Jak program) / Lista zmian: pokazuj też drugi program i aplikację na telefon / Lista zmian: pokazuj też wiersze o nowych testach (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Język listy zmian ("" = Jak program) / Lista zmian: pokazuj też aplikację na telefon / Lista zmian: pokazuj też wiersze o nowych testach (4.1.4) |
 | `update_back_updates` | "stay" | Automatyczne aktualizacje po powrocie do starszej wersji: `stay` = Wyłączone, ale informuj o nowych wersjach / `quiet` = Wyłączone, bez szukania nowych wersji / `keep` = Zostaw bez zmian (może od razu wrócić do najnowszej) (4.6.3) |
 | `update_back_backup` / `update_back_keep` | true / 5 | Kopiuj ustawienia i listy przed powrotem do starszej wersji / Ile tych kopii zachować, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | Setup uruchomiony samodzielnie może zaktualizować działający program: gry działają dalej, program sam uruchomi się ponownie. Wyłączone: Setup pyta i najpierw zamyka program, jak dotąd. Gry wtedy się zatrzymują. / Najdłuższe czekanie na Setup (minuty), 1–60 (4.1.6) |
@@ -347,7 +347,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `store_search_facts_limit` | 200 | gry sprawdzane jednym kliknięciem „Wczytaj czasy ukończenia i ProtonDB” w wyszukiwarce sklepu (4.3.3) |
 | `proton_cache_days` | 30 | dni do ponownego zapytania ProtonDB o grę (4.3.3) |
 | `proton_pause_ms` | 300 | przerwa między dwoma pytaniami do ProtonDB w milisekundach (4.3.3) |
-| `bundles_auto` | wł. | Wczytuj ponownie samo, gdy lista jest za stara (4.5.4) |
+| `bundles_auto` | wł. | Aktualizuj automatycznie, gdy lista jest za stara (4.5.4) |
 | `bundles_cache_hours` | 24 | Za stara po (godzinach) (4.5.4) |
 | `bundles_full_days` | 14 | Przejdź wszystkie numery od nowa po (dniach) (4.5.4) |
 | `bundles_pause_ms` | 500 | Przerwa między pytaniami (ms) (4.5.4) |
@@ -370,8 +370,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pkgs_single` | off | Pokazuj w wyszukiwarce pakietów także pakiety z jedną grą (4.6.2) |
 | `mkt_on` | off | Przechowuj cały rynek Steam w pamięci podręcznej (4.7.6) |
 | `mkt_scope` | all | Co wczytać (4.7.6) |
-| `mkt_auto` | on | Samo wczytuj wszystko ponownie (4.7.6) |
-| `mkt_days` | 30 | Wczytaj ponownie po (dniach) (4.7.6) |
+| `mkt_auto` | on | Aktualizuj automatycznie (4.7.6) |
+| `mkt_days` | 30 | Aktualizuj co (dni) (4.7.6) |
 | `mkt_pause` | 5 | Przerwa między pytaniami (sekundy) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna) (4.7.6) |
 | `mkt_only` | "" | Tylko te gry (AppID) (4.7.6) |

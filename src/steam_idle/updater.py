@@ -3,10 +3,10 @@
 Until v4.7.0 a second program for the PC (Flutter/Dart) was in the same GitHub release. This one only
 looks at its own files (``Python-Tkinter`` in the name) and its own section of the release notes.
 
-Release notes have one ``## `` heading per program, ``## 🐍 Python/Tkinter`` is ours; :func:`edition_notes`
-returns that part. What concerns everybody stands once under ``## ✨ What's new in both programs`` (older
-versions look for these words, so the heading stays);
-:func:`release_notes` puts that section in front (v3.9.3).
+Release notes have one ``## `` heading per program, ``## 🖥️ Desktop app <!-- python -->`` is ours; :func:`edition_notes`
+returns that part. What concerns everybody stands once under ``## ✨ Desktop app + phone app <!-- in both programs -->``.
+The comments carry the words that this and every older version looks for (up to v4.7.8 they were the visible heading);
+:func:`release_notes` puts the shared section in front (v3.9.3) and drops the comments.
 """
 
 from __future__ import annotations
@@ -31,10 +31,9 @@ REPO = "Rheinwolf/steam-idle-automation"
 RELEASES_API_URL = f"https://api.github.com/repos/{REPO}/releases?per_page=20"
 RELEASES_URL = f"https://github.com/{REPO}/releases/latest"
 
-EDITION = "Python/Tkinter"
 EDITION_TAG = "Python-Tkinter"  # part of every file name of this edition
-NOTES_MARKER = "python"         # word that identifies this edition's notes heading
-SHARED_MARKER = "in both programs"  # heading of the changes both programs share (since v3.6.4)
+NOTES_MARKER = "python"         # word in the heading of our section of the notes
+SHARED_MARKER = "in both programs"  # in the heading of the changes everybody gets (since v3.6.4)
 
 # Bounded numbers: a file or answer with an endless run of digits must neither take long nor break int().
 _VERSION_RE = re.compile(r"(?<!\d)(\d{1,9})\.(\d{1,9})(?:\.(\d{1,9}))?")
@@ -58,7 +57,7 @@ OPTIONS = {
     "update_push_spread_seconds": 30,   # push: up to this long after the message, so not everybody comes at once
     "update_pending_minutes": 15,       # ... and this often while a new version is being built
     "update_log_language": "",          # change log: "" = language of the program
-    "update_log_others": False,         # change log: also the other program and the phone app
+    "update_log_others": False,         # change log: also the phone app (and the second PC program, up to v4.7.0)
     "update_log_tests": False,          # change log: also the lines about new tests
     # v4.2.0 (update_auto): off | load and tell | install by itself, and when that is welcome
     "update_mode": "load",
@@ -257,6 +256,7 @@ def release_notes(body: str, marker: str = NOTES_MARKER) -> str:
     """
     shared_head, shared = _section(body, SHARED_MARKER)
     own_head, own = _section(body, marker)
+    shared_head, own_head = (head.partition("<!--")[0].rstrip() for head in (shared_head, own_head))
     own = "\n".join(l for l in own.splitlines() if not l.startswith("**Single files**")).strip()
     if not shared:
         return own if own_head else edition_notes(body, marker)

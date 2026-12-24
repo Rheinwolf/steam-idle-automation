@@ -27,7 +27,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Only install versions that have been out for at least (hours) / Leave at least this much time between two automatic updates (hours) (4.2.0) |
 | `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
 | `update_pending_minutes` | 15 | While a version is being built, look again every (minutes) (4.1.4) |
-| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the other program and the phone app / Change log: also show the lines about new tests (4.1.4) |
+| `update_log_language` / `update_log_others` / `update_log_tests` | "" / false / false | Language of the change log ("" = Same as the program) / Change log: also show the phone app / Change log: also show the lines about new tests (4.1.4) |
 | `update_back_updates` | "stay" | Automatic updates after a downgrade: `stay` = Off, but still tell me about new versions / `quiet` = Off, and do not look for new versions / `keep` = Leave as they are (may pull the program up again at once) (4.6.3) |
 | `update_back_backup` / `update_back_keep` | true / 5 | Copy settings and lists before a downgrade / Keep this many of these copies, 1–50 (4.6.3) |
 | `setup_live_update` / `setup_live_wait_minutes` | true / 10 | A Setup you start yourself may update the program while it runs: games keep going, the program restarts by itself. Off: the Setup asks and closes the program first, as before. The games stop then. / Wait this long for the Setup at most (minutes), 1–60 (4.1.6) |
@@ -347,7 +347,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
 | `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
 | `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
-| `bundles_auto` | on | Load again by itself when the list is too old (4.5.4) |
+| `bundles_auto` | on | Update automatically when the list is too old (4.5.4) |
 | `bundles_cache_hours` | 24 | Too old after (hours) (4.5.4) |
 | `bundles_full_days` | 14 | Look through all numbers again after (days) (4.5.4) |
 | `bundles_pause_ms` | 500 | Pause between questions (ms) (4.5.4) |
@@ -370,8 +370,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
 | `mkt_on` | off | Keep the whole Steam market in the cache (4.7.6) |
 | `mkt_scope` | all | What to load (4.7.6) |
-| `mkt_auto` | on | Load everything again by itself (4.7.6) |
-| `mkt_days` | 30 | Load again after (days) (4.7.6) |
+| `mkt_auto` | on | Update automatically (4.7.6) |
+| `mkt_days` | 30 | Update every (days) (4.7.6) |
 | `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.6) |
 | `mkt_only` | "" | Only these games (AppIDs) (4.7.6) |

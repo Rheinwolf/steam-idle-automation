@@ -4,7 +4,7 @@
 
 | المسار | المحتوى |
 |---|---|
-| `src/steam_idle/` | برنامج Python/Tkinter ‏(`app.py` الواجهة، `scheduler.py`، `worker.py` + `steamworks.py` / `steamclient.py` = لعبة واحدة، `library.py`، `freepackages.py`، أدوات …) |
+| `src/steam_idle/` | برنامج Python/Qt ‏(`app.py` الواجهة، `scheduler.py`، `worker.py` + `steamworks.py` / `steamclient.py` = لعبة واحدة، `library.py`، `freepackages.py`، أدوات …) |
 | `mobile/` | تطبيق الهاتف (Flutter، Android + iOS) |
 | `tests/` | اختبارات Python ‏(`unittest`)، مكتبات Steam وهمية بلغة C |
 | `packaging/` | سكربتات PyInstaller/Inno Setup، أدوات مساعدة للبناء |

@@ -89,6 +89,8 @@ game_toggle	Start or stop this game
 about	About
 app_version	App version %1$s · remote API v1
 pc_program	PC program
+app_desktop	Desktop app
+app_phone	Phone app
 n_channel	PC activity
 n_started	%1$s started
 n_finished	%1$s finished – nothing left to do
@@ -362,8 +364,8 @@ cl_title	What's new
 cl_installed	on this phone
 cl_on_pc	on the PC
 cl_offline	GitHub cannot be reached right now. You see what this phone already has.
-cl_nothing	Only the PC programs changed in this version.
-cl_others	Also show the PC programs
+cl_nothing	Only the desktop app changed in this version.
+cl_others	Also show the desktop app
 cl_tests	Also show the test lines
 cl_search	Search the change log
 cl_new	new

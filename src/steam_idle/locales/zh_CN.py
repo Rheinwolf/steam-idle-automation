@@ -699,7 +699,7 @@ TEXTS = {
     "tray_confirm_achievements": "真的要开始解锁成就吗？已解锁的成就本程序无法重新锁定。",
     "tray_hint_bubble": "仍在这里、时钟旁运行。点击 – 概览，右键 – “退出”。",
     "tray_hidden_log": "窗口已隐藏 – 程序在通知区域继续运行（时钟旁的图标）。",
-    "check_updates": "启动时检查本程序的新版本（仅 Python/Tkinter 版本）",
+    "check_updates": "启动时检查本程序的新版本",
     "refund_guard": "退款保护：不挂仍可退款的游戏",
     "refund_guard_days": "天在库中",
     "refund_guard_hours": "小时已玩",

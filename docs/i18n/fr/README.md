@@ -415,6 +415,7 @@ steam-idle serve playtime
 | 4.7.6 | Inventaire conservé durablement : contenu, prix, historique des prix et, si tu veux, tout le marché Steam | ✅ |
 | 4.7.7 | La fenêtre ne se fige plus à l’ouverture du journal des modifications | ✅ |
 | 4.7.8 | Historique de chaque objet de l’inventaire : combien vous en aviez, à quel prix et quand | ✅ |
+| 4.7.9 | Il ne reste que deux noms : application de bureau et application mobile | ✅ |
 
 ## Communauté
 

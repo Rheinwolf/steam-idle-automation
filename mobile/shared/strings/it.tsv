@@ -89,6 +89,8 @@ game_toggle	Avvia o ferma questo gioco
 about	Info
 app_version	Versione app %1$s · API telecomando v1
 pc_program	Programma PC
+app_desktop	App desktop
+app_phone	App per telefono
 n_channel	Attività del PC
 n_started	%1$s avviato
 n_finished	%1$s finito – non resta nulla da fare
@@ -362,8 +364,8 @@ cl_title	Novità
 cl_installed	su questo telefono
 cl_on_pc	sul PC
 cl_offline	GitHub non è raggiungibile in questo momento. Vedi ciò che questo telefono ha già.
-cl_nothing	In questa versione sono cambiati solo i programmi per PC.
-cl_others	Mostra anche i programmi per PC
+cl_nothing	In questa versione è cambiata solo l’app desktop.
+cl_others	Mostra anche l’app desktop
 cl_tests	Mostra anche le righe dei test
 cl_search	Cerca nelle modifiche
 cl_new	nuova

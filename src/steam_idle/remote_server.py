@@ -25,9 +25,10 @@ from pathlib import Path
 from typing import Any, Callable, Collection, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import ping_history, remote_details, remote_tls
+from . import os_name, ping_history, remote_details, remote_tls
 
 API_VERSION = 1
+APP_NAME = "Desktop app"
 # What a client (the web page today, a native app later) may rely on. Bump
 # API_VERSION only for breaking changes; new features go into CAPABILITIES.
 CAPABILITIES = (
@@ -172,6 +173,13 @@ def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule:
     if mode in other:
         return "other_device"
     return "schedule" if mode in schedule else ""
+
+
+def app_label() -> str:
+    """The name for the status answer. Phone apps up to v4.7.8 show it as it is (they only turn "python"
+    into "Python/Tkinter"), newer ones make their own from ``os``. The ping keeps "python": programs look for it."""
+    system = os_name.os_name()
+    return f"{APP_NAME} ({system})" if system else APP_NAME
 
 
 def ping_info(app_kind: str, version: str, tls: bool = False) -> dict:
@@ -626,7 +634,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             bridge = server.bridge
             if method == "GET" and endpoint == "status":
                 s = dict(bridge.remote_status())
-                s.update({"api": API_VERSION, "app": server.app_kind, "version": server.version,
+                s.update({"api": API_VERSION, "app": app_label(), "os": os_name.os_name(), "version": server.version,
                           "host": socket.gethostname(), "time": int(time.time())})
                 self._json(200, s)
             elif method == "GET" and endpoint == "games":

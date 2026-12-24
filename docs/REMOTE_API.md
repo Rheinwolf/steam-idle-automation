@@ -68,7 +68,7 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 
 ```json
 {
-  "api": 1, "app": "python", "version": "3.0.0", "host": "GAMING-PC", "time": 1766000000,
+  "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": "4.7.9", "host": "GAMING-PC", "time": 1766000000,
   "library": {"total": 1532, "loading": false, "source": "Steam Web API"},
   "playtime": {"running": true, "standby": false, "paused": "", "slots": 32, "active": 32, "open": 410,
                "done": 1100, "total": 1510, "progress": 0.73, "eta": "3 d 4 h", "eta_sub": "…"},
@@ -82,6 +82,9 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
               "ach_unlocked": 0, "ach_total": -1, "ach_tab": "open"}]
 }
 ```
+
+`app` is a name to show, `os` the operating system of the PC (both since 4.7.9; before, `app` was `python` as in the
+ping and `os` was missing). To recognise the program use the ping, it does not tell the system because it needs no code.
 
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
 

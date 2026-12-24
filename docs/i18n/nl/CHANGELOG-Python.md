@@ -1,8 +1,13 @@
-# Wijzigingslog – Steam Idle Automation (Python/Tkinter)
+# Wijzigingslog – Steam Idle Automation (Desktop-app)
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Nederlands
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+
+## [4.7.9] – 2026-12-24
+
+- **Duidelijkere instellingen:** ‘Alles vanzelf opnieuw laden’ heet nu ‘Automatisch bijwerken’, bij de Steam-markt en bij de bundels. Bij de Steam-markt wordt niets verwijderd. De marktkaart zegt ook welk spel wordt gelezen: het begint met Steam zelf.
+- **Tests:** +10 (`tests/test_app_names.py`), +1 (`tests/test_market_catalog.py`)
 
 ## [4.7.8] – 2026-12-24
 
