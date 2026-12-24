@@ -882,7 +882,7 @@ class _PreviewShellState extends State<PreviewShell>
   Timer? _remoteCertTimer;
   String _remoteError = '';
   List<RemoteAddress> _remoteAddrs = const [];
-  int _remoteQrIndex = 0;
+  String _remoteAddress = ''; // for the QR code; '' = the first one
 
   bool _playtimeRunning = false;
   /// v4.1.0: games of the version before the update that still run and are taken over as soon
@@ -1094,6 +1094,7 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() {
         _remoteEnabled = st.config.remoteEnabled;
         _remotePort = st.config.remotePort;
+        _remoteAddress = st.config.remoteAddress;
         _remoteToken = st.config.remoteToken;
         _remoteTls = st.config.remoteTls;
         _remoteCertRenew = st.config.remoteCertRenew;
@@ -1128,7 +1129,6 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() {
         _remoteError = '';
         _remoteAddrs = addrs;
-        if (_remoteQrIndex >= addrs.length) _remoteQrIndex = 0;
       });
       _addLog(tr('Fernbedienung aktiv auf Port {0} ({1})', [_remotePort, addrs.map((a) => a.ip).join(', ')]), tag: 'remote');
     } catch (e) {
@@ -1585,7 +1585,8 @@ class _PreviewShellState extends State<PreviewShell>
   Widget _remoteSettingsCard(AppPalette p) {
     final running = _remote?.running == true;
     final addrs = _remoteAddrs;
-    final qrAddr = addrs.isEmpty ? null : addrs[_remoteQrIndex.clamp(0, addrs.length - 1)];
+    final used = RemoteServer.usedAddress(addrs, _remoteAddress);
+    final qrAddr = used < 0 ? null : addrs[used];
     String kindLabel(RemoteAddressKind k) => switch (k) {
           RemoteAddressKind.home => tr('Heimnetz (WLAN)'),
           RemoteAddressKind.tailscale => tr('Tailscale (unterwegs)'),
@@ -1593,7 +1594,7 @@ class _PreviewShellState extends State<PreviewShell>
         };
     return _settingsCard(p, tr('📱 Handy-Fernbedienung (iPhone & Android)'), [
       Text(
-        tr('Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der Handy-App über dein eigenes kostenloses Cloudflare-Konto (ohne VPN) oder mit der kostenlosen App Tailscale auf PC und Handy.'),
+        rlT('rl_intro'),
         style: TextStyle(color: p.muted, fontSize: 12),
       ),
       const SizedBox(height: 8),
@@ -1682,7 +1683,11 @@ class _PreviewShellState extends State<PreviewShell>
         Text(_remoteError, style: TextStyle(color: p.danger, fontSize: 12)),
       ],
       if (_remoteEnabled && running) ...[
+        const SizedBox(height: 10),
+        RelayWayLine(palette: p, relay: _phoneRelay),
         const SizedBox(height: 12),
+        Text(rlT('rl_part_home'), style: TextStyle(color: p.text, fontSize: 14, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 8),
         Wrap(
           spacing: 18,
           runSpacing: 12,
@@ -1696,9 +1701,7 @@ class _PreviewShellState extends State<PreviewShell>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tr('1. iPhone-Kamera auf den QR-Code richten und den Link antippen.'), style: TextStyle(color: p.text, fontSize: 12.5)),
-                  Text(tr('2. In Safari: Teilen › „Zum Home-Bildschirm“.'), style: TextStyle(color: p.text, fontSize: 12.5)),
-                  Text(tr('3. Beim ersten Mal fragt Windows nach der Firewall: „Zugriff zulassen“ (private Netzwerke).'), style: TextStyle(color: p.text, fontSize: 12.5)),
+                  Text(rlT('rl_home_steps'), style: TextStyle(color: p.text, fontSize: 12.5, height: 1.4)),
                   const SizedBox(height: 10),
                   Row(children: [
                     Text(tr('Code: '), style: TextStyle(color: p.muted, fontSize: 12.5)),
@@ -1718,28 +1721,21 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                   ]),
                   const SizedBox(height: 8),
-                  Text(tr('Adressen (für den QR-Code antippen):'), style: TextStyle(color: p.muted, fontSize: 12)),
-                  for (var i = 0; i < addrs.length; i++)
-                    InkWell(
-                      onTap: () => setState(() => _remoteQrIndex = i),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(i == _remoteQrIndex ? Icons.qr_code_2_rounded : Icons.circle_outlined,
-                              size: 15, color: i == _remoteQrIndex ? p.accent : p.muted),
-                          const SizedBox(width: 6),
-                          SelectableText('${_remote?.encrypted == true ? 'https' : 'http'}://${addrs[i].ip}:$_remotePort',
-                              style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
-                          const SizedBox(width: 8),
-                          Text(kindLabel(addrs[i].kind), style: TextStyle(color: p.muted, fontSize: 11.5)),
-                        ]),
-                      ),
-                    ),
                   if (addrs.isEmpty)
                     Text(tr('Keine Netzwerkadresse gefunden – ist der PC mit dem WLAN/LAN verbunden?'),
-                        style: TextStyle(color: p.warning, fontSize: 12)),
-                  const SizedBox(height: 6),
-                  RelayPickNote(palette: p, relay: _phoneRelay),
+                        style: TextStyle(color: p.warning, fontSize: 12))
+                  else
+                    PhoneAddressPicker(
+                      palette: p,
+                      addresses: addrs,
+                      used: used,
+                      label: (a) => '${_remote?.encrypted == true ? 'https' : 'http'}://${a.ip}:$_remotePort   ${kindLabel(a.kind)}',
+                      confirm: (message) => _confirm(title: tr('📱 Handy-Fernbedienung (iPhone & Android)'), message: message),
+                      onChosen: (ip) {
+                        setState(() => _remoteAddress = ip);
+                        unawaited(ConfigStore.savePatch({'remote_address': ip}));
+                      },
+                    ),
                   if (_remote?.tls != null) ...[
                     const SizedBox(height: 8),
                     SelectableText('🔒 ${tr('Fingerabdruck')}: ${RemoteTls.pretty(_remote!.tls!.fingerprint)}',
@@ -1755,6 +1751,13 @@ class _PreviewShellState extends State<PreviewShell>
           ],
         ),
       ],
+      const Divider(height: 28),
+      PhoneRelayCard(
+        palette: p,
+        relay: _phoneRelay,
+        confirm: (message) => _confirm(title: rlT('rl_title'), message: message),
+        openUrl: _openWebUrl,
+      ),
     ]);
   }
 
@@ -18993,15 +18996,6 @@ class _PreviewShellState extends State<PreviewShell>
           ]),
           // Card 24 (v4.4.6): Steam sign-in with the phone
           _settingsCard(p, '🔑 ${plT('pl_title')}', [PhoneLoginCard(palette: p, login: _phoneLogin)]),
-          // Card 25 (v4.5.9): the phone remote on the road
-          _settingsCard(p, '🌍 ${rlT('rl_title')}', [
-            PhoneRelayCard(
-              palette: p,
-              relay: _phoneRelay,
-              confirm: (message) => _confirm(title: rlT('rl_title'), message: message),
-              openUrl: _openWebUrl,
-            ),
-          ]),
           ]),
         ],
       ),

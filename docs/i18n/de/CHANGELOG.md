@@ -15,6 +15,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Die Übersicht lässt sich abschalten:** Ausgeschaltet öffnet die App immer direkt deinen Haupt-PC, und der Pfeil oben links verschwindet. Deine anderen PCs und „PC hinzufügen“ stehen dann im Reiter „Einstellungen“. Der Schalter steht ganz oben in den App-Einstellungen unter *Startbildschirm*, dort wählst du auch den Haupt-PC.
 - **Der Weg wird angezeigt:** Unter dem Namen des PCs steht jetzt, worüber das Handy verbunden ist: Heimnetz, Tailscale oder Cloudflare.
 
+## [4.6.6] – 2026-12-24
+
+### Neu – Die Handy-Fernbedienung in einer Karte
+- **Eine Karte statt zwei:** WLAN zu Hause und Cloudflare unterwegs stehen jetzt zusammen, mit einfacheren Erklärungen. Ist das Postfach eingerichtet, verschwinden die Schritte zum Einrichten.
+- **Die Adresse bleibt:** Das Programm merkt sich die Adresse im QR-Code. Eine andere gilt erst, wenn du sie bestätigst. Bereits gekoppelte Handys sind davon nicht betroffen.
+- **Worüber läuft es gerade?** Die Karte zeigt, ob dein Handy gerade über WLAN, Tailscale oder Cloudflare verbunden ist oder wann es zuletzt da war. In allen drei PC-Fenstern.
+- **Mit echtem iPhone getestet:** Der Weg über Cloudflare klappt im Mobilfunknetz, sogar wenn PC und Handy jeweils in ihrem eigenen VPN stecken (Proton VPN). Ein VPN darf also auf beiden Geräten anbleiben.
+
 ## [4.6.5] – 2026-12-24
 
 ### Neu – Cloudflare bei den Handy-Adressen

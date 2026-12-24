@@ -15,6 +15,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
 - **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
 
+## [4.6.6] – 2026-12-24
+
+### Dodano – Zdalne sterowanie w jednej karcie
+- **Jedna karta zamiast dwóch:** Wi-Fi w domu i Cloudflare poza domem są teraz razem, z prostszymi objaśnieniami. Gdy skrzynka jest skonfigurowana, kroki konfiguracji znikają.
+- **Adres zostaje:** program pamięta adres w kodzie QR. Inny zaczyna działać dopiero po potwierdzeniu. Nie dotyczy to już sparowanych telefonów.
+- **Którędy działa teraz?** Karta pokazuje, czy telefon jest połączony przez Wi-Fi, Tailscale czy Cloudflare, albo kiedy był ostatnio. We wszystkich trzech oknach na PC.
+- **Sprawdzone na prawdziwym iPhonie:** droga przez Cloudflare działa w sieci komórkowej, nawet gdy komputer i telefon są każde w swoim VPN (Proton VPN). VPN może pozostać włączony na obu urządzeniach.
+
 ## [4.6.5] – 2026-12-24
 
 ### Dodano – Cloudflare przy adresach telefonu

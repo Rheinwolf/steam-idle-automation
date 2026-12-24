@@ -415,12 +415,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group",
-         "folders_group", "cache_group", "store_pictures_group", "remote_group", "relay_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "remote_group", "relay_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
+         "folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group", "group_library", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "share_group", "family_group", "editor_group", "folders_group", "cache_group", "store_pictures_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "accounts_group", "security_group", "group_run", "stop_group", "other_device_group", "schedule_group", "events_group", "tripwire_group", "morning_group", "rgb_group", "rank_group"],
         ["group_library", "group_extras", "pace_group", "share_group", "family_group", "editor_group"],
-        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "relay_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+        ["folders_group", "cache_group", "store_pictures_group", "remote_group", "push_group", "phone_login_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -1690,7 +1690,6 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         self._build_other_device_group(inner)
         self._build_accounts_group(inner)
         self._build_events_group(inner)
-        self._build_relay_group(inner)
         self._build_push_group(inner)
         self._build_phone_login_group(inner)
         self._build_tripwire_group(inner)
@@ -3200,7 +3199,7 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         grp = ttk.Labelframe(inner, text=t("remote_group"), padding=(10, 6))
         self._settings_groups["remote_group"] = grp
         grp.columnconfigure(1, weight=1)
-        ttk.Label(grp, text=t("remote_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+        ttk.Label(grp, text=t("rl_intro"), style="Muted.TLabel", wraplength=820, justify="left"
                   ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 4))
         top = ttk.Frame(grp)
         top.grid(row=1, column=0, columnspan=3, sticky="w")
@@ -3215,6 +3214,11 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         port_box.bind("<Return>", lambda _e: self._remote_apply_port())
         self.remote_state_var = tk.StringVar(value="")
         ttk.Label(top, textvariable=self.remote_state_var, style="Hint.TLabel").pack(side="left", padx=(14, 0))
+
+        self._remote_now = tk.StringVar(value=self.phone_relay.way_line())
+        self._remote_now_label = ttk.Label(grp, textvariable=self._remote_now, font=("Segoe UI", 11, "bold"),
+                                           foreground=ACCENT, wraplength=820, justify="left")
+        self._remote_now_label.grid(row=2, column=0, columnspan=3, sticky="w", pady=(6, 2))
 
         tls_row = ttk.Frame(grp)
         tls_row.grid(row=3, column=0, columnspan=3, sticky="w", pady=(4, 0))
@@ -3247,11 +3251,12 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         body.grid(row=4, column=0, columnspan=3, sticky="w", pady=(6, 2))
         self.remote_body = body
         self.remote_qr = tk.Canvas(body, width=184, height=184, bg="white", highlightthickness=0, bd=0)
-        self.remote_qr.grid(row=0, column=0, rowspan=10, sticky="nw", padx=(0, 16))
-        for i, key in enumerate(("remote_step1", "remote_step2", "remote_step3")):
-            ttk.Label(body, text=t(key), wraplength=560, justify="left").grid(row=i, column=1, sticky="w")
+        self.remote_qr.grid(row=1, column=0, rowspan=7, sticky="nw", padx=(0, 16))
+        ttk.Label(body, text=t("rl_part_home"), font=("Segoe UI", 10, "bold")
+                  ).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 6))
+        ttk.Label(body, text=t("rl_home_steps"), wraplength=560, justify="left").grid(row=1, column=1, sticky="w")
         code_row = ttk.Frame(body)
-        code_row.grid(row=3, column=1, sticky="w", pady=(8, 4))
+        code_row.grid(row=2, column=1, sticky="w", pady=(8, 4))
         ttk.Label(code_row, text=t("remote_code") + ":").pack(side="left")
         self.remote_code_var = tk.StringVar(value="")
         ttk.Label(code_row, textvariable=self.remote_code_var, font=("Segoe UI", 16, "bold"),
@@ -3259,23 +3264,20 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         ttk.Button(code_row, text=t("remote_new_code"), command=self._remote_new_token).pack(side="left")
         ttk.Button(code_row, text="🔑 " + t("remote_otp_password"), command=self._remote_secret_dialog
                    ).pack(side="left", padx=(8, 0))
-        ttk.Label(body, text=t("remote_addresses"), style="Muted.TLabel").grid(row=4, column=1, sticky="w")
+        ttk.Label(body, text=t("rl_addr_title"), style="Muted.TLabel").grid(row=3, column=1, sticky="w")
         self.remote_addr_frame = ttk.Frame(body)
-        self.remote_addr_frame.grid(row=5, column=1, sticky="w")
-        self._relay_pick = tk.StringVar(value=self.phone_relay.pick_line())
+        self.remote_addr_frame.grid(row=4, column=1, sticky="w")
         ttk.Label(body, text=t("rl_pick_hint"), style="Hint.TLabel", wraplength=560, justify="left"
-                  ).grid(row=6, column=1, sticky="w", pady=(4, 0))
-        ttk.Label(body, textvariable=self._relay_pick, wraplength=560, justify="left"
-                  ).grid(row=7, column=1, sticky="w", pady=(2, 0))
+                  ).grid(row=5, column=1, sticky="w", pady=(4, 0))
         self.remote_fp_var = tk.StringVar(value="")
-        ttk.Label(body, textvariable=self.remote_fp_var, style="Muted.TLabel").grid(row=8, column=1, sticky="w",
+        ttk.Label(body, textvariable=self.remote_fp_var, style="Muted.TLabel").grid(row=6, column=1, sticky="w",
                                                                                     pady=(6, 0))
         self.remote_tls_hint = ttk.Label(body, text=t("remote_tls_hint"), style="Hint.TLabel", wraplength=560,
                                          justify="left")
-        self.remote_tls_hint.grid(row=9, column=1, sticky="w")
+        self.remote_tls_hint.grid(row=7, column=1, sticky="w")
         self._remote_addrs: list[tuple[str, str]] = []
-        self._remote_qr_index = 0
-        self.vars["remote_qr_index"] = tk.IntVar(value=0)
+        self._remote_pick = tk.IntVar(value=-1)
+        self._build_relay_group(grp).grid(row=5, column=0, columnspan=3, sticky="we", pady=(10, 0))
         self._remote_refresh_ui()
 
     def _remote_refresh_ui(self) -> None:
@@ -3293,8 +3295,10 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
             self.remote_state_var.set("")
         if not (s.remote_enabled and running):
             self.remote_body.grid_remove()
+            self._remote_now_label.grid_remove()
             return
         self.remote_body.grid()
+        self._remote_now_label.grid()
         self.remote_code_var.set(remote_server.pretty_token(s.remote_token))
         for w in self._remote_interval_widgets:
             w.configure(state=("normal" if s.remote_cert_renew == "interval" else "disabled")
@@ -3313,18 +3317,30 @@ class App(ReachMixin, UpdateOptionsMixin, AutoUpdateMixin, VersionBackMixin, Acc
         kinds = {"home": t("remote_kind_home"), "tailscale": t("remote_kind_tailscale"), "other": t("remote_kind_other")}
         if not self._remote_addrs:
             ttk.Label(self.remote_addr_frame, text=t("remote_no_address"), style="Hint.TLabel").pack(anchor="w")
+        self._remote_pick.set(remote_server.used_address(self._remote_addrs, s.remote_address))
         for i, (ip, kind) in enumerate(self._remote_addrs):
             ttk.Radiobutton(self.remote_addr_frame, text=f"{scheme}://{ip}:{s.remote_port}   ({kinds[kind]})",
-                            value=i, variable=self.vars["remote_qr_index"],
-                            command=self._remote_draw_qr).pack(anchor="w")
+                            value=i, variable=self._remote_pick, command=self._remote_choose).pack(anchor="w")
         self._remote_draw_qr()
+
+    def _remote_choose(self) -> None:
+        """The address in the QR code stays until another one is confirmed."""
+        used = remote_server.used_address(self._remote_addrs, self.settings.remote_address)
+        new = self._remote_pick.get()
+        if new == used:
+            return
+        old_ip, new_ip = self._remote_addrs[used][0], self._remote_addrs[new][0]
+        if messagebox.askyesno(self.t("remote_group"), self.t("rl_addr_ask", old=old_ip, new=new_ip)):
+            self.settings.remote_address = new_ip
+            self._save_settings(self.settings)
+        self._remote_refresh_ui()
 
     def _remote_draw_qr(self) -> None:
         canvas = self.remote_qr
         canvas.delete("all")
         if not self._remote_addrs:
             return
-        idx = min(max(0, int(self.vars["remote_qr_index"].get())), len(self._remote_addrs) - 1)
+        idx = remote_server.used_address(self._remote_addrs, self.settings.remote_address)
         ip = self._remote_addrs[idx][0]
         server = getattr(self, "_remote_server", None)
         tls = server.tls if server is not None and server.encrypted else None

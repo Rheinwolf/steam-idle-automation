@@ -15,6 +15,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **PC listesi kapatılabilir:** Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir. Seçenek, uygulama ayarlarının en üstünde, başlangıç ekranı bölümündedir; ana PC de orada seçilir.
 - **Bağlantı yolu görünür:** PC adının altında artık telefonun nasıl bağlandığı yazıyor: ev ağı, Tailscale veya Cloudflare.
 
+## [4.6.6] – 2026-12-24
+
+### Eklendi – Telefon kumandası tek kartta
+- **İki yerine tek kart:** evdeki Wi-Fi ile dışarıdaki Cloudflare artık bir arada ve açıklamalar daha basit. Posta kutusu kurulduktan sonra kurulum adımları kaybolur.
+- **Adres kalıcı:** program QR kodundaki adresi hatırlar. Başka bir adres ancak siz onaylayınca geçerli olur. Zaten eşleştirilmiş telefonlar etkilenmez.
+- **Şu anda hangi yol kullanılıyor?** Kart, telefonun Wi-Fi, Tailscale veya Cloudflare üzerinden bağlı olup olmadığını ya da en son ne zaman bağlandığını gösterir. Üç PC penceresinde de.
+- **Gerçek bir iPhone ile denendi:** Cloudflare yolu mobil veride çalışıyor, bilgisayar ve telefonun her biri kendi VPN'indeyken bile (Proton VPN). VPN her iki cihazda da açık kalabilir.
+
 ## [4.6.5] – 2026-12-24
 
 ### Eklendi – Telefon adreslerinin yanında Cloudflare

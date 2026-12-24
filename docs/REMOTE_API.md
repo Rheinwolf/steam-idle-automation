@@ -6,7 +6,7 @@ Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same
 
 ## Turning it on
 
-Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
+Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_address` (4.6.6, the address in the QR code, empty = the first one), `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
 
 ## Pairing (QR code / link)
 

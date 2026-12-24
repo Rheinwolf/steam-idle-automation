@@ -362,6 +362,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 |---|---|---|
 | `remote_enabled` | no | acceso/spento |
 | `remote_port` | 8765 | porta |
+| `remote_address` (4.6.6) | – | Indirizzo nel codice QR; vuoto = il primo (rete domestica) |
 | `remote_tls` | sì | cifratura |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
 | `remote_relay` (4.5.9) | off | Raggiungere questo PC fuori casa tramite la mia cassetta postale |

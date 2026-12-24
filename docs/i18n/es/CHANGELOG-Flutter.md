@@ -8,6 +8,10 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
+## [4.6.6] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [4.6.5] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

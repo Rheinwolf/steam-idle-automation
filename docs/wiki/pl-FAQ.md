@@ -51,7 +51,7 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 | Sprawdzanie profilu Steam wciąż zaczyna od mojej biblioteki | Naprawione w 3.8.9: odpowiedzi są aktualne co najmniej 7 dni. *Motywy i ustawienia → Pamięć podręczna i katalog Steam* ③ pokazuje oba etapy. |
 | Za wysoka liczba osiągnięć podczas przebiegu (Python, do 4.6.0) | Naprawiono w 4.6.1. Błędna była tylko wyświetlana liczba, nic dodatkowego nie odblokowano. |
 | Pamięć „Szczegóły aplikacji” ma tylko kilkadziesiąt wpisów | Normalne: zapełnia się tylko w razie potrzeby przy odbieraniu darmowych pakietów, dla aplikacji, na które katalog Steam nie zna odpowiedzi. |
-| Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: *Pilot w telefonie poza domem (bez VPN)* / Tailscale. |
+| Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: *Poza domem: przez Cloudflare (bez VPN)* / Tailscale. |
 | Przeglądarka ostrzega o certyfikacie | Normalne (certyfikat własny). Kontynuuj raz. |
 | Defender / SmartScreen / antywirus ostrzega („Trojan”, „Wacatac”) | Fałszywy alarm: program nie ma podpisu cyfrowego i jest spakowany PyInstallerem. Pobieraj tylko z oficjalnej strony Releases i porównaj podany tam SHA-256. Potem *Zezwól* w Zabezpieczeniach Windows i zgłoś plik na [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: „aplikacja jest uszkodzona” | `xattr -cr /Applications/SteamIdleAutomation.app` |

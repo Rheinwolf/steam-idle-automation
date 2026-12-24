@@ -8,6 +8,10 @@ Both programs share one version number and come in the same release. A version t
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
+## [4.6.6] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.6.5] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).
