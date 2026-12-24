@@ -347,7 +347,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `store_search_facts_limit` | 200 | juegos consultados por clic en «Cargar tiempos y ProtonDB» en la búsqueda de la tienda (4.3.3) |
 | `proton_cache_days` | 30 | días hasta volver a preguntar a ProtonDB por un juego (4.3.3) |
 | `proton_pause_ms` | 300 | pausa entre dos preguntas a ProtonDB en milisegundos (4.3.3) |
-| `bundles_auto` | sí | Cargar de nuevo por sí solo cuando la lista sea antigua (4.5.4) |
+| `bundles_auto` | sí | Actualizar automáticamente cuando la lista sea antigua (4.5.4) |
 | `bundles_cache_hours` | 24 | Antigua tras (horas) (4.5.4) |
 | `bundles_full_days` | 14 | Recorrer todos los números de nuevo tras (días) (4.5.4) |
 | `bundles_pause_ms` | 500 | Pausa entre dos preguntas (ms) (4.5.4) |
@@ -370,8 +370,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `pkgs_single` | off | Mostrar también los paquetes de un solo juego en la búsqueda de paquetes (4.6.2) |
 | `mkt_on` | off | Guardar todo el mercado de Steam en la caché (4.7.6) |
 | `mkt_scope` | all | Qué cargar (4.7.6) |
-| `mkt_auto` | on | Volver a cargarlo todo automáticamente (4.7.6) |
-| `mkt_days` | 30 | Cargar de nuevo después de (días) (4.7.6) |
+| `mkt_auto` | on | Actualizar automáticamente (4.7.6) |
+| `mkt_days` | 30 | Actualizar cada (días) (4.7.6) |
 | `mkt_pause` | 5 | Pausa entre dos preguntas (segundos) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (4.7.6) |
 | `mkt_only` | "" | Solo estos juegos (AppID) (4.7.6) |

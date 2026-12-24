@@ -11,7 +11,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "packaging"), str(ROOT / "tests")]
 
 import release_notes  # noqa: E402
 from test_remote_server import FakeBridge, call, free_port  # noqa: E402
-from steam_idle import changelog, os_name, remote_server, updater  # noqa: E402
+from steam_idle import changelog, engine_market, market_catalog, os_name, remote_server, updater  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, Translator  # noqa: E402
 
 OUTDATED = "Python/Tkinter"
@@ -75,6 +75,16 @@ class NameTests(unittest.TestCase):
             strings = dict(line.split("\t")[:2] for line in (ROOT / f"mobile/shared/strings/{lang}.tsv").read_text(
                 encoding="utf-8").splitlines() if "\t" in line)
             self.assertEqual((strings["app_desktop"], strings["app_phone"]), (t("app_desktop"), t("app_phone")), lang)
+
+    def test_the_market_card_says_update_and_counts_one_game(self):
+        for lang in LANGUAGE_NAMES:
+            t = Translator(lang)
+            one = engine_market.stock_text(t, market_catalog.Status(things=3200, games=1))
+            self.assertNotEqual(one, engine_market.stock_text(t, market_catalog.Status(things=3200, games=2)), lang)
+            self.assertIn("200", one, lang)
+        t = Translator("de")
+        self.assertEqual((t("mkt_auto"), t("mkt_days")), ("Automatisch aktualisieren", "Aktualisieren alle (Tage):"))
+        self.assertIn("aus 1 Spiel\n", engine_market.stock_text(t, market_catalog.Status(things=3200, games=1)))
 
     def test_titles_of_the_change_log(self):
         t = Translator("de")

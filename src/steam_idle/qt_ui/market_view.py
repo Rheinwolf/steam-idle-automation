@@ -185,7 +185,7 @@ class MarketView(QWidget):
         self.run_btn.setText(mnemonic_safe(plain(t(key))))
         self.pause_btn.setVisible(em.busy(st))
         stock = em.stock_text(t, st).split("\n")[0]
-        self.state.setText(" · ".join(x for x in (em.state_text(t, st), stock) if x) if st.things or em.busy(st)
+        self.state.setText(" · ".join(x for x in (*em.state_text(t, st).split("\n"), stock) if x) if st.things or em.busy(st)
                            else t("mc_hint"))
         if self._asked == 0:
             self.search()

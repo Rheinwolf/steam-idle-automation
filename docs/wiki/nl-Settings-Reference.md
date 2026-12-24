@@ -347,7 +347,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `store_search_facts_limit` | 200 | spellen die één klik op “Uitspeeltijden en ProtonDB laden” in de winkelzoekfunctie opvraagt (4.3.3) |
 | `proton_cache_days` | 30 | dagen voordat ProtonDB opnieuw naar een spel wordt gevraagd (4.3.3) |
 | `proton_pause_ms` | 300 | pauze tussen twee vragen aan ProtonDB in milliseconden (4.3.3) |
-| `bundles_auto` | aan | Vanzelf opnieuw laden als de lijst te oud is (4.5.4) |
+| `bundles_auto` | aan | Automatisch bijwerken als de lijst te oud is (4.5.4) |
 | `bundles_cache_hours` | 24 | Te oud na (uren) (4.5.4) |
 | `bundles_full_days` | 14 | Alle nummers opnieuw doorlopen na (dagen) (4.5.4) |
 | `bundles_pause_ms` | 500 | Pauze tussen twee vragen (ms) (4.5.4) |
@@ -370,8 +370,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pkgs_single` | off | Ook pakketten met maar één game tonen bij het zoeken naar pakketten (4.6.2) |
 | `mkt_on` | off | De hele Steam-markt in de cache houden (4.7.6) |
 | `mkt_scope` | all | Wat laden (4.7.6) |
-| `mkt_auto` | on | Alles vanzelf opnieuw laden (4.7.6) |
-| `mkt_days` | 30 | Opnieuw laden na (dagen) (4.7.6) |
+| `mkt_auto` | on | Automatisch bijwerken (4.7.6) |
+| `mkt_days` | 30 | Bijwerken om de (dagen) (4.7.6) |
 | `mkt_pause` | 5 | Pauze tussen twee vragen (seconden) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.7.6) |
 | `mkt_only` | "" | Alleen deze spellen (AppID's) (4.7.6) |

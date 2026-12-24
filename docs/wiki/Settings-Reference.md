@@ -347,7 +347,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `store_search_facts_limit` | 200 | games asked for per click on “Load playthrough times and ProtonDB” in the store search (4.3.3) |
 | `proton_cache_days` | 30 | days until ProtonDB is asked again for a game (4.3.3) |
 | `proton_pause_ms` | 300 | pause between two questions to ProtonDB in milliseconds (4.3.3) |
-| `bundles_auto` | on | Load again by itself when the list is too old (4.5.4) |
+| `bundles_auto` | on | Update automatically when the list is too old (4.5.4) |
 | `bundles_cache_hours` | 24 | Too old after (hours) (4.5.4) |
 | `bundles_full_days` | 14 | Look through all numbers again after (days) (4.5.4) |
 | `bundles_pause_ms` | 500 | Pause between questions (ms) (4.5.4) |
@@ -370,8 +370,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
 | `mkt_on` | off | Keep the whole Steam market in the cache (4.7.6) |
 | `mkt_scope` | all | What to load (4.7.6) |
-| `mkt_auto` | on | Load everything again by itself (4.7.6) |
-| `mkt_days` | 30 | Load again after (days) (4.7.6) |
+| `mkt_auto` | on | Update automatically (4.7.6) |
+| `mkt_days` | 30 | Update every (days) (4.7.6) |
 | `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.6) |
 | `mkt_only` | "" | Only these games (AppIDs) (4.7.6) |

@@ -6,9 +6,8 @@ Una versione assente qui non contiene modifiche a questo programma.
 
 ## [4.7.9] – 2026-12-24
 
-Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-
-- **Tests:** +9 (`tests/test_app_names.py`)
+- **Impostazioni più chiare:** “Ricarica tutto da solo” ora si chiama “Aggiorna automaticamente”, per il mercato di Steam e per i pacchetti. Nel mercato di Steam non viene cancellato nulla. La scheda del mercato dice anche quale gioco sta leggendo: comincia da Steam stesso.
+- **Tests:** +10 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

@@ -347,7 +347,7 @@
 | `store_search_facts_limit` | 200 | 상점 검색에서 “클리어 시간과 ProtonDB 불러오기” 클릭 한 번에 조회하는 게임 수 (4.3.3) |
 | `proton_cache_days` | 30 | ProtonDB에 같은 게임을 다시 물어볼 때까지의 일수 (4.3.3) |
 | `proton_pause_ms` | 300 | ProtonDB에 보내는 두 질문 사이의 간격(밀리초) (4.3.3) |
-| `bundles_auto` | 켜짐 | 목록이 오래되면 자동으로 다시 불러오기 (4.5.4) |
+| `bundles_auto` | 켜짐 | 목록이 오래되면 자동으로 업데이트 (4.5.4) |
 | `bundles_cache_hours` | 24 | 오래됨 기준(시간) (4.5.4) |
 | `bundles_full_days` | 14 | 모든 번호를 다시 훑는 간격(일) (4.5.4) |
 | `bundles_pause_ms` | 500 | 질문 사이 간격(ms) (4.5.4) |
@@ -370,8 +370,8 @@
 | `pkgs_single` | off | 패키지 검색에 게임이 하나뿐인 패키지도 표시 (4.6.2) |
 | `mkt_on` | off | Steam 장터 전체를 캐시에 보관 (4.7.6) |
 | `mkt_scope` | all | 불러올 것 (4.7.6) |
-| `mkt_auto` | on | 자동으로 전부 다시 불러오기 (4.7.6) |
-| `mkt_days` | 30 | 다시 불러오는 간격(일) (4.7.6) |
+| `mkt_auto` | on | 자동 업데이트 (4.7.6) |
+| `mkt_days` | 30 | 업데이트 간격(일) (4.7.6) |
 | `mkt_pause` | 5 | 질문 사이 간격(초) (4.7.6) |
 | `mkt_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (4.7.6) |
 | `mkt_only` | "" | 이 게임만 (AppID) (4.7.6) |

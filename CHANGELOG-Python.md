@@ -6,9 +6,8 @@ A version that is missing here contains no changes to this program.
 
 ## [4.7.9] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
-
-- **Tests:** +9 (`tests/test_app_names.py`)
+- **Clearer settings:** “Load everything again by itself” is now called “Update automatically”, for the Steam market and for the bundles. Updating deletes nothing there. “Items of 1 games” is history as well. The market card also says which game it is reading: it starts with Steam itself.
+- **Tests:** +10 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

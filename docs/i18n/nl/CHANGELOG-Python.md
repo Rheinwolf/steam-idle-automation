@@ -6,9 +6,8 @@ Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
 ## [4.7.9] – 2026-12-24
 
-Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-
-- **Tests:** +9 (`tests/test_app_names.py`)
+- **Duidelijkere instellingen:** ‘Alles vanzelf opnieuw laden’ heet nu ‘Automatisch bijwerken’, bij de Steam-markt en bij de bundels. Bij de Steam-markt wordt niets verwijderd. De marktkaart zegt ook welk spel wordt gelezen: het begint met Steam zelf.
+- **Tests:** +10 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

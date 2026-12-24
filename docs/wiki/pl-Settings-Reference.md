@@ -347,7 +347,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `store_search_facts_limit` | 200 | gry sprawdzane jednym kliknięciem „Wczytaj czasy ukończenia i ProtonDB” w wyszukiwarce sklepu (4.3.3) |
 | `proton_cache_days` | 30 | dni do ponownego zapytania ProtonDB o grę (4.3.3) |
 | `proton_pause_ms` | 300 | przerwa między dwoma pytaniami do ProtonDB w milisekundach (4.3.3) |
-| `bundles_auto` | wł. | Wczytuj ponownie samo, gdy lista jest za stara (4.5.4) |
+| `bundles_auto` | wł. | Aktualizuj automatycznie, gdy lista jest za stara (4.5.4) |
 | `bundles_cache_hours` | 24 | Za stara po (godzinach) (4.5.4) |
 | `bundles_full_days` | 14 | Przejdź wszystkie numery od nowa po (dniach) (4.5.4) |
 | `bundles_pause_ms` | 500 | Przerwa między pytaniami (ms) (4.5.4) |
@@ -370,8 +370,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pkgs_single` | off | Pokazuj w wyszukiwarce pakietów także pakiety z jedną grą (4.6.2) |
 | `mkt_on` | off | Przechowuj cały rynek Steam w pamięci podręcznej (4.7.6) |
 | `mkt_scope` | all | Co wczytać (4.7.6) |
-| `mkt_auto` | on | Samo wczytuj wszystko ponownie (4.7.6) |
-| `mkt_days` | 30 | Wczytaj ponownie po (dniach) (4.7.6) |
+| `mkt_auto` | on | Aktualizuj automatycznie (4.7.6) |
+| `mkt_days` | 30 | Aktualizuj co (dni) (4.7.6) |
 | `mkt_pause` | 5 | Przerwa między pytaniami (sekundy) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna) (4.7.6) |
 | `mkt_only` | "" | Tylko te gry (AppID) (4.7.6) |

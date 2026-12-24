@@ -347,7 +347,7 @@
 | `store_search_facts_limit` | 200 | 在商店搜索中点击一次“加载通关时间和 ProtonDB”查询的游戏数 (4.3.3) |
 | `proton_cache_days` | 30 | 再次向 ProtonDB 查询同一游戏前的天数 (4.3.3) |
 | `proton_pause_ms` | 300 | 两次查询 ProtonDB 之间的停顿（毫秒） (4.3.3) |
-| `bundles_auto` | 开 | 列表过旧时自动重新加载 (4.5.4) |
+| `bundles_auto` | 开 | 列表过旧时自动更新 (4.5.4) |
 | `bundles_cache_hours` | 24 | 多少小时后算过旧 (4.5.4) |
 | `bundles_full_days` | 14 | 多少天后重新遍历全部编号 (4.5.4) |
 | `bundles_pause_ms` | 500 | 两次询问的间隔（毫秒） (4.5.4) |
@@ -370,8 +370,8 @@
 | `pkgs_single` | off | 在礼包搜索中也显示只含一款游戏的礼包 (4.6.2) |
 | `mkt_on` | off | 在缓存中保存整个 Steam 市场 (4.7.6) |
 | `mkt_scope` | all | 加载什么 (4.7.6) |
-| `mkt_auto` | on | 自动重新加载全部 (4.7.6) |
-| `mkt_days` | 30 | 多少天后重新加载 (4.7.6) |
+| `mkt_auto` | on | 自动更新 (4.7.6) |
+| `mkt_days` | 30 | 更新间隔（天） (4.7.6) |
 | `mkt_pause` | 5 | 两次询问之间的间隔（秒） (4.7.6) |
 | `mkt_rest_minutes` | 5 | “请求过多”后的休息（分钟，每次加倍） (4.7.6) |
 | `mkt_only` | "" | 仅这些游戏（AppID） (4.7.6) |

@@ -6,9 +6,8 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
 ## [4.7.9] – 2026-12-24
 
-Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-
-- **Tests:** +9 (`tests/test_app_names.py`)
+- **Klarere Einstellungen:** „Von selbst alles neu laden“ heißt jetzt „Automatisch aktualisieren“, beim Steam-Markt und bei den Spielepaketen. Beim Steam-Markt wird dabei nichts gelöscht. Auch „aus 1 Spielen“ ist Geschichte. Die Markt-Karte sagt außerdem, welches Spiel sie gerade liest: Sie beginnt mit Steam selbst.
+- **Tests:** +10 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 

@@ -6,9 +6,8 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
 ## [4.7.9] – 2026-12-24
 
-Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-
-- **Tests:** +9 (`tests/test_app_names.py`)
+- **Daha anlaşılır ayarlar:** “Her şeyi kendiliğinden yeniden yükle” artık “Otomatik güncelle” adını taşıyor; hem Steam pazarında hem de paketlerde. Steam pazarında hiçbir şey silinmez. Pazar kartı ayrıca hangi oyunu okuduğunu söyler: Steam'in kendisiyle başlar.
+- **Tests:** +10 (`tests/test_app_names.py`)
 
 ## [4.7.8] – 2026-12-24
 
