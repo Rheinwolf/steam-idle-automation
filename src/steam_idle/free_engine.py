@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, claim_reason, config as cfg, free_filter as ff, free_live, free_watch, play_detect, safe_store
+from . import cache_store, catalog, claim_reason, config as cfg, dlc_sets, free_filter as ff, free_live, free_watch, play_detect, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
@@ -347,6 +347,7 @@ class FreeEngine(ClaimMixin):
         if ud is not None:
             apps |= ud.owned_apps
             subs |= ud.owned_subs
+            dlc_sets.set_owned(ud.owned_apps)
         return apps, subs
 
     def owned(self) -> tuple[set[int], set[int], ClaimedHistory]:

@@ -428,6 +428,7 @@ steam-idle serve playtime
 | 2.4.2 | Das Fenster friert beim Laden des Inventars nicht mehr ein; der Steam-Markt sagt, worauf er wartet | ✅ |
 | 2.4.3 | Alle Cache-Einstellungen der ganzen App stehen sortiert an einer Stelle in den Einstellungen | ✅ |
 | 2.4.4 | Auf Wunsch der Preisverlauf aller Gegenstände auf dem Steam-Markt, und getrennte Abstände zum Aktualisieren für eigene Gegenstände und ganzen Markt | ✅ |
+| 2.4.5 | Achievements eines fehlenden DLCs halten den Lauf nicht mehr auf, und das Programm zeigt, in welchem DLC der Rest steckt und was es kostet | ✅ |
 
 ## Community
 

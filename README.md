@@ -434,6 +434,7 @@ steam-idle serve playtime
 | 2.4.2 | The window no longer freezes while the inventory loads; the Steam market says what it is waiting for | ✅ |
 | 2.4.3 | All cache settings of the whole app stand sorted in one place in the settings | ✅ |
 | 2.4.4 | Price history of every item on the Steam market if you like, and separate update intervals for your own items and the whole market | ✅ |
+| 2.4.5 | Achievements of a missing DLC no longer block the run, and the program shows which DLC holds the rest and what it costs | ✅ |
 
 ## For developers
 

@@ -167,6 +167,13 @@
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB へのアクセス、ライブラリの列、IGDB に再度問い合わせるまでの日数 (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `licence_check` / `licence_retry_days` | オン / 7 | ライセンスのないゲームを除外する / Steam に再び問い合わせるまで（日） [1–365] (1.7.5) |
+| `dlc_check` | オン | アカウントにない DLC の実績を飛ばす (2.4.5) |
+| `dlc_archived` | オン | アーカイブ済みの実績も飛ばす (2.4.5) |
+| `dlc_button` | オン | 一覧の上に「足りない DLC」を表示 (2.4.5) |
+| `dlc_prices` | オン | 足りない DLC の価格を調べる (2.4.5) |
+| `dlc_retry_days` | 7 | 再確認するまでの日数 (2.4.5) |
+| `dlc_click_minutes` | 10 | Steam で DLC を開いてから再確認するまで（分） (2.4.5) |
+| `dlc_price_hours` | 24 | 足りない DLC の価格を保持（時間） (2.4.5) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (1.9.9) |
 | `limit_watch_action` | `room` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |

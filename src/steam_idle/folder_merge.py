@@ -217,6 +217,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "keys_redeemed.json": lambda a, b, _n: _by_time(_rows(a, b), "time"),
     "market_log.json": lambda a, b, n: {**deep(a, b, n), "sales": _by_time(_rows(a.get("sales"), b.get("sales")), "time")},
     "licence.json": _licence,
+    "dlc_sets.json": _licence,
     "rank_hunter.json": _ranks,
     "tripwire.json": _tripwire,
 }

@@ -167,6 +167,13 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | Zugang zu IGDB, Spalte in der Bibliothek, Tage bis zur nächsten IGDB-Anfrage (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
 | `licence_check` / `licence_retry_days` | an / 7 | Spiele ohne Lizenz auslassen / Bei Steam erneut nachfragen nach (Tage) [1–365] (1.7.5) |
+| `dlc_check` | an | Achievements von DLCs auslassen, die nicht auf dem Konto sind (2.4.5) |
+| `dlc_archived` | an | Auch archivierte Achievements auslassen (2.4.5) |
+| `dlc_button` | an | „Fehlende DLCs“ über der Liste zeigen (2.4.5) |
+| `dlc_prices` | an | Nachsehen, was die fehlenden DLCs kosten (2.4.5) |
+| `dlc_retry_days` | 7 | Solche Spiele erneut prüfen nach (Tagen) (2.4.5) |
+| `dlc_click_minutes` | 10 | Erneut prüfen, nachdem ein DLC in Steam geöffnet wurde (Minuten) (2.4.5) |
+| `dlc_price_hours` | 24 | Preise fehlender DLCs behalten (Stunden) (2.4.5) |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
 | `limit_watch` | an | Melden, wenn ich selbst ein Spiel starte und alle Steam-Plätze belegt sind (1.9.9) |
 | `limit_watch_action` | `room` | Was dann passiert: `tell` = Nur melden / `room` = Melden, und ein Idle-Spiel macht Platz |

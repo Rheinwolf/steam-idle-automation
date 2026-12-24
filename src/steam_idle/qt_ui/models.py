@@ -14,7 +14,7 @@ from typing import Callable, Optional
 
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
 
-from .. import beat_times, column_filter, family
+from .. import beat_times, column_filter, dlc_sets, family
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ORDER, ROW_RUNNING, Row, achievement_tab_of
 from .rows import STATE_COLORS, progress_text, state_text
@@ -174,9 +174,12 @@ class LibraryModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_NAME:
             author = self.pictures.author(r.appid) if self.pictures is not None else ""
             return "\n".join(filter(None, (r.name, f"AppID {r.appid}", family.tip(self._t, r.appid),
+                                           dlc_sets.tip(self._t, r.appid, r.name) if self.achievements else "",
                                            self._t("pic_by", name=author) if author else "")))
         if role == Qt.ItemDataRole.ToolTipRole and c in (COL_KIND, COL_OWNER):
             return family.tip(self._t, r.appid) or None
+        if role == Qt.ItemDataRole.ToolTipRole and c in (COL_STATE, COL_PROGRESS) and self.achievements:
+            return dlc_sets.tip(self._t, r.appid, r.name) or None
         if role == Qt.ItemDataRole.ToolTipRole and c == COL_BEAT:
             return beat_times.tip(self._t, r.appid) or None
         return None

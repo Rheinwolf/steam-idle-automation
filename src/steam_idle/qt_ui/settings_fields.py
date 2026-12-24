@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -533,6 +533,14 @@ GROUPS: tuple[Group, ...] = (
             Note(pacing),
             choice("achievements_order", _ACH_ORDER, hint="hint_ach_order"),
         )),
+        Section("dlcs_title", (
+            switch("dlc_check", hint="dlc_check_hint"),
+            switch("dlc_archived", needs=on("dlc_check")),
+            switch("dlc_button", needs=on("dlc_check")),
+            switch("dlc_prices", needs=on("dlc_check")),
+            number("dlc_retry_days", *dlc_sets.LIMITS["dlc_retry_days"], needs=on("dlc_check")),
+            number("dlc_click_minutes", *dlc_sets.LIMITS["dlc_click_minutes"], needs=on("dlc_check")),
+        )),
         Section("pace_group", (
             choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
             Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
@@ -1006,6 +1014,7 @@ GROUPS: tuple[Group, ...] = (
             number("proton_cache_days", 1, 365, label="ss_opt_proton_days"),
             number("beat_cache_days", *bt.LIMITS["beat_cache_days"], needs=_beat_used),
             _extra("ach_rates_days", "xt_rates_days"),
+            number("dlc_price_hours", *dlc_sets.LIMITS["dlc_price_hours"], needs=lambda s: s.dlc_check and s.dlc_prices),
         )),
         Section("cache_sec_facts", (number("proton_pause_ms", 100, 5000, 100, "ss_opt_proton_pause"),), advanced=True),
         Section("mk_tab_items", (

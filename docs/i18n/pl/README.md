@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 2.4.2 | Okno nie zacina się już podczas wczytywania ekwipunku; rynek Steam mówi, na co czeka | ✅ |
 | 2.4.3 | Wszystkie ustawienia pamięci podręcznej aplikacji są uporządkowane w jednym miejscu | ✅ |
 | 2.4.4 | Na życzenie historia cen każdego przedmiotu na rynku Steam oraz osobne odstępy aktualizacji dla twoich przedmiotów i całego rynku | ✅ |
+| 2.4.5 | Osiągnięcia z brakującego DLC nie wstrzymują już sesji, a program pokazuje, w którym DLC jest reszta i ile kosztuje | ✅ |
 
 ## Społeczność
 

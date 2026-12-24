@@ -167,6 +167,13 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | accès à IGDB, colonne de la bibliothèque, jours avant de réinterroger IGDB (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | activé / 14 / 2,0 | protection remboursement |
 | `licence_check` / `licence_retry_days` | activé / 7 | Laisser de côté les jeux sans licence / Redemander à Steam après (jours) [1–365] (1.7.5) |
+| `dlc_check` | activé | Ignorer les succès des DLC absents du compte (2.4.5) |
+| `dlc_archived` | activé | Ignorer aussi les succès archivés (2.4.5) |
+| `dlc_button` | activé | Afficher « DLC manquants » au-dessus de la liste (2.4.5) |
+| `dlc_prices` | activé | Chercher le prix des DLC manquants (2.4.5) |
+| `dlc_retry_days` | 7 | Revérifier ces jeux après (jours) (2.4.5) |
+| `dlc_click_minutes` | 10 | Revérifier après l'ouverture d'un DLC dans Steam (minutes) (2.4.5) |
+| `dlc_price_hours` | 24 | Conserver les prix des DLC manquants (heures) (2.4.5) |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
 | `limit_watch` | activé | M'avertir quand je lance moi-même un jeu et que toutes les places Steam sont prises (1.9.9) |
 | `limit_watch_action` | `room` | Ce qui se passe alors: `tell` = Seulement m'avertir / `room` = M'avertir, et un jeu en idle laisse sa place |

@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 2.4.2 | La fenêtre ne se fige plus pendant le chargement de l’inventaire ; le marché Steam dit ce qu’il attend | ✅ |
 | 2.4.3 | Tous les réglages de cache de l’application sont triés au même endroit dans les paramètres | ✅ |
 | 2.4.4 | Au choix, l’historique des prix de tous les objets du marché Steam, et des intervalles de mise à jour séparés pour tes objets et tout le marché | ✅ |
+| 2.4.5 | Les succès d’un DLC manquant ne bloquent plus la session, et le programme montre quel DLC contient le reste et son prix | ✅ |
 
 ## Communauté
 

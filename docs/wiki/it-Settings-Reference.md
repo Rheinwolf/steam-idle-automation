@@ -167,6 +167,13 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | accesso a IGDB, colonna della libreria, giorni prima di chiedere di nuovo a IGDB (1.6.4) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sì / 14 / 2,0 | protezione rimborso |
 | `licence_check` / `licence_retry_days` | sì / 7 | Escludi i giochi senza licenza / Chiedi di nuovo a Steam dopo (giorni) [1–365] (1.7.5) |
+| `dlc_check` | sì | Saltare gli obiettivi dei DLC che non sono sull'account (2.4.5) |
+| `dlc_archived` | sì | Saltare anche gli obiettivi archiviati (2.4.5) |
+| `dlc_button` | sì | Mostrare "DLC mancanti" sopra la lista (2.4.5) |
+| `dlc_prices` | sì | Cercare il prezzo dei DLC mancanti (2.4.5) |
+| `dlc_retry_days` | 7 | Ricontrollare questi giochi dopo (giorni) (2.4.5) |
+| `dlc_click_minutes` | 10 | Ricontrollare dopo aver aperto un DLC in Steam (minuti) (2.4.5) |
+| `dlc_price_hours` | 24 | Conservare i prezzi dei DLC mancanti (ore) (2.4.5) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
 | `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (1.9.9) |
 | `limit_watch_action` | `room` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
