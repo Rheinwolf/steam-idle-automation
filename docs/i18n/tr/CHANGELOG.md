@@ -20,6 +20,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 ### Eklendi – Veda sürümleri
 - **Son sürümler için ayrı bir sayfa:** Son klasik pencere (v4.6.9) ve PC için son Flutter programı (v4.7.0) bir kez daha ayrı birer sürüm olarak yüklenir ve açıkça son sürüm diye işaretlenir. Hiçbir program bunları güncelleme olarak önermez.
 
+## [4.6.9] – 2026-12-24
+
+### Düzeltildi – Başarımlara doğru oyun yer açıyor
+- **Neredeyse biten oyun artık beklemiyor:** Oynama süresi başarımlara yer ödünç verdiği sürece artık her zaman hedefine en uzak oyun duraklar. Örneğin bir güncelleme için yeniden başlatıldıktan sonra, birkaç dakikası kalan bir oyun beklerken saatlerce süresi kalan bir oyun çalışmaya devam edebiliyordu. Şimdi ikisi yer değiştirir ve duraklatılan oyun, bir yer boşalır boşalmaz ilk olarak devam eder. Elle başlattığın oyunlar yerini korur.
+- **Herkes için varsayılan:** Yer açan oyun için varsayılan, yeni kurulumlarda da *Hedefine en uzak olan* seçeneğidir. Ayarlarda başka bir oyun ya da başka bir sıra seçtiysen öyle kalır ve hiçbir şey yer değiştirmez.
+
 ## [4.6.8] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: ping ve yenilikler

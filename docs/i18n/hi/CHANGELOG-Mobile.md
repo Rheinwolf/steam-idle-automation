@@ -10,6 +10,10 @@
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.6.9] – 2026-12-24
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
 ## [4.6.8] – 2026-12-24
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

@@ -6,6 +6,9 @@ import 'dart:math' as math;
 /// `tests/fixtures/shared/slot_share.json`. Plain logic without timers or Steam.
 const int kSteamLimit = 32;
 
+/// A waiting game has to be this much closer to its target to take a place.
+const double kSwapMarginSeconds = 600;
+
 const Map<String, Object> kShareDefaults = {
   'slot_share': false,
   'slot_share_total': 32,
@@ -109,6 +112,23 @@ class SlotShare {
       return order.firstWhere((c) => c != 0, orElse: () => a.appid.compareTo(b.appid));
     });
     return [...own, ...rest.take(math.max(0, count - own.length)).map((g) => g.appid)];
+  }
+
+  /// v4.6.9: (AppID that makes room, AppID that starts instead), or null when the places are right.
+  /// While Playtime lends places, the game furthest from its target waits, not one that is nearly
+  /// done. [waiting] = (AppID, seconds left); 0 seconds = endless.
+  static (int, int)? pickSwap(List<ShareRunning> games, Iterable<(int, double)> waiting, Map<String, Object> o) {
+    if (o['slot_share_pick'] != 'most_left') return null;
+    (int, double)? near;
+    for (final w in waiting) {
+      if (w.$2 <= 0) continue;
+      if (near == null || w.$2 < near.$2 || (w.$2 == near.$2 && w.$1 < near.$1)) near = w;
+    }
+    final far = pickToPause(games, 1, o);
+    if (near == null || far.isEmpty) return null;
+    final game = games.firstWhere((g) => g.appid == far.first);
+    if (!game.endless && game.left - near.$2 <= kSwapMarginSeconds) return null;
+    return (game.appid, near.$1);
   }
 
   static bool isSlow(double seconds, Map<String, Object> o) => seconds >= _num(o, 'slot_share_slow_minutes') * 60;

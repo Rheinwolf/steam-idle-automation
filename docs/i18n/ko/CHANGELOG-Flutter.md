@@ -10,6 +10,12 @@
 - **PC용 Flutter 프로그램은 이 버전으로 끝납니다:** 계속 작동하지만, 이 프로그램이 들어 있지 않은 버전은 더 이상 제안하지 않습니다. 휴대폰 앱은 계속됩니다.
 - **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.6.9] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
+
 ## [4.6.8] – 2026-12-24
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

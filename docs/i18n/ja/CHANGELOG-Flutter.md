@@ -10,6 +10,12 @@
 - **PC 用 Flutter プログラムはこのバージョンで終了します：** 引き続き動作しますが、Flutter を含まないバージョンは提示しなくなります。スマートフォンアプリは続きます。
 - **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.6.9] – 2026-12-24
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
+
 ## [4.6.8] – 2026-12-24
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

@@ -10,6 +10,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.6.9] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.6.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

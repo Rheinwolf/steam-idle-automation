@@ -839,6 +839,8 @@ class Scheduler:
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
         self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v4.1.2)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v4.0.9)
+        self._swapped: dict[int, int] = {}  # v4.6.9: stopped game -> the one closer to its target that starts instead
+        self._swapped_in: set[int] = set()  # each game gets a place this way once per run
         self._was_shared = False          # Playtime runs (or ran a moment ago) with shared places
         self._loan = slot_share.Loan()
         self._lock = threading.Lock()
@@ -1104,9 +1106,14 @@ class Scheduler:
             active = [j for j in self.jobs if j.game.appid not in self._requeue]
             count = len(active) - self._playtime_places(share)
             wanted = self.slot_pool.wanted
+            swap = None
             if count <= 0 and not wanted:
-                return
-            picked = set(slot_share.pick_to_pause(
+                swap = self._share_swap(active, share) if count == 0 else None
+                if swap is None:
+                    return
+                self._swapped[swap[0]] = swap[1]
+                self._swapped_in.add(swap[1])
+            picked = {swap[0]} if swap is not None else set(slot_share.pick_to_pause(
                 [slot_share.Running(j.game.appid, j.remaining(), j.elapsed(), j.seconds <= 0) for j in active],
                 count, share, wanted))
             jobs = [j for j in active if j.game.appid in picked]
@@ -1117,6 +1124,23 @@ class Scheduler:
             text = Translator(self.settings.language)("share_log_paused", name=job.game.name)
             dlog_info("sched", f"[{job.game.appid}] {job.game.name}: paused to make room for Achievements")
             self.log(text)
+
+    def _share_swap(self, active: list[Job], share: dict) -> Optional[tuple[int, int]]:
+        """v4.6.9: while a place is lent, the game furthest from its target waits, not one that is nearly
+        done. Returns (game that stops, game that starts), one pair at a time (caller holds the lock)."""
+        if (self.slot_pool.borrowed <= 0 or len(active) != len(self.jobs) or self.fixed_seconds is not None
+                or normalize_playtime_order(self.settings.playtime_order) != PT_ORDER_LEAST_LEFT
+                or playlists.ranks(self.settings) is not None):
+            return None
+        full = family.is_full(self.slot_pool.active_appids(), self.settings)
+        # the queue is in order, so the closest ones are at its front (behind games that were paused)
+        waiting = [(g.appid, self.seconds_for(g)) for g in self.pending[:2 * slot_share.STEAM_LIMIT]
+                   if g.appid not in self._swapped_in and self.slot_pool.owner_of(g.appid) is None
+                   and not licence.held(g.appid) and not (full and family.is_borrowed(g.appid))
+                   and not at_target(g, self.settings) and not lacks_price(g, self.settings)]
+        return slot_share.pick_swap(
+            [slot_share.Running(j.game.appid, j.remaining(), j.elapsed(), j.seconds <= 0) for j in active
+             if j.game.appid not in self._by_hand], waiting, share)
 
     def set_schedule_cap(self, cap: int) -> None:
         """v3.8.1: an idle schedule may lower the number of games at the same time (0 = no cap).
@@ -1531,12 +1555,16 @@ class Scheduler:
                         self._lent.discard(job.game.appid)
                         if slot_share.options_from(self.settings)["slot_share_resume"] == slot_share.RESUME_QUEUE:
                             self._sort_playtime_pending()
+                    near = self._swapped.pop(job.game.appid, None)
+                    if near is not None:    # its place is for this one
+                        self.pending.sort(key=lambda g: g.appid != near)
                     dlog_debug("sched", f"requeued paused appid={game.appid} ran={job.elapsed():.0f}s")
                     if self.on_cleanup is not None:
                         self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
                     continue
                 self._requeue.discard(job.game.appid)
                 self._lent.discard(job.game.appid)
+                self._swapped.pop(job.game.appid, None)
                 self.history.append((job.game.name, job.final_status or "error", detail))
                 if (job.final_status or "error") == "error":
                     problems.note(problems.GAME, job.game.name)

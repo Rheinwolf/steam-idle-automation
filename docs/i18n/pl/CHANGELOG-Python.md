@@ -18,13 +18,21 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Rzadka awaria zaraz po starcie:** pamięć jest teraz sprzątana tylko w wątku, który rysuje okno, nigdy w trakcie rysowania. To była najbardziej prawdopodobna przyczyna.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+### Naprawiono – Wyszukiwanie pakietów
+- **Stare pakiety znikają:** Gdy katalog pakietów był po raz pierwszy kompletny, wyszukiwarka mogła dalej pokazywać nieaktualne pakiety. Teraz znikają od razu.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

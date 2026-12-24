@@ -20,6 +20,12 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 ### Adicionado – Versões de despedida
 - **Uma página própria para as últimas versões:** A última janela clássica (v4.6.9) e o último programa Flutter para PC (v4.7.0) são publicados mais uma vez separadamente, claramente marcados como última versão. Nenhum programa os oferece como atualização.
 
+## [4.6.9] – 2026-12-24
+
+### Corrigido – O jogo certo cede a vaga para as conquistas
+- **Um jogo quase pronto não espera mais:** enquanto o tempo de jogo empresta vagas para as conquistas, agora quem pausa é sempre o jogo mais distante da meta. Depois de um reinício, por exemplo por uma atualização, um jogo com poucos minutos restantes podia ficar esperando enquanto outro com muitas horas pela frente continuava rodando. Agora os dois trocam de lugar, e o jogo pausado continua primeiro assim que houver uma vaga. Jogos iniciados à mão mantêm a vaga.
+- **O padrão para todos:** *O mais distante da meta* é o padrão para o jogo que cede a vaga, também em instalações novas. Se você escolheu outro jogo ou outra ordem nas configurações, isso fica como está e nada é trocado.
+
 ## [4.6.8] – 2026-12-24
 
 ### Adicionado – App do celular: ping e novidades

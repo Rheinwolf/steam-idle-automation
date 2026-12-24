@@ -107,7 +107,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
-          python -m pip install -r requirements-qt.txt qrcodegen==1.8.0
+          python -m pip install -r requirements-qt.txt qrcodegen==1.8.0 "cryptography>=44"
 
       - name: Qt tests
         env:

@@ -10,6 +10,12 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Le programme Flutter pour PC s’arrête avec cette version :** il continue de fonctionner, mais ne propose plus de versions qui ne le contiennent pas. Les applications mobiles continuent.
 - **Tests:** +1 (`flutter_preview/test/changelog_test.dart`)
 
+## [4.6.9] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
+
 ## [4.6.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

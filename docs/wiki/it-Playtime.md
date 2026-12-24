@@ -44,6 +44,11 @@ Il tempo di gioco occupa tutti i posti. Se ci sono giochi con nuovi achievement 
 - Se il gioco in attesa è già in esecuzione, usa il proprio posto.
 - Tutti i 32 posti sono occupati: un gioco avviato da te non conta tempo. Abbassa il numero o attiva la pausa mentre giochi.
 
+### Il gioco giusto fa posto agli obiettivi (4.6.9)
+
+- **Un gioco quasi finito non aspetta più:** finché il tempo di gioco presta posti agli obiettivi, ora va sempre in pausa il gioco più lontano dal suo traguardo. Dopo un riavvio, per esempio per un aggiornamento, un gioco a cui mancavano pochi minuti poteva aspettare mentre uno con molte ore davanti continuava. Ora i due si scambiano il posto, e il gioco in pausa riprende per primo appena si libera un posto. I giochi avviati a mano tengono il loro posto.
+- **Il valore predefinito per tutti:** *Il più lontano dall'obiettivo* è il valore predefinito per il gioco che fa posto, anche nelle nuove installazioni. Se nelle impostazioni hai scelto un altro gioco o un altro ordine, resta così e non viene scambiato nulla.
+
 ## Playlist e solo giochi a pagamento (4.5.1)
 
 Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano finché non li fermi. Steam non conta più di 32 giochi insieme.
