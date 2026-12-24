@@ -17,6 +17,7 @@ import 'beat_times.dart';
 import 'phone_login.dart' show phoneLoginOptions;
 import 'phone_push.dart' show pushOptions;
 import 'remote_relay.dart' show relayOptions;
+import 'remote_server.dart' show RemoteServer;
 import 'price_target.dart';
 import 'protondb.dart';
 import 'safe_store.dart';
@@ -75,6 +76,7 @@ class AppConfig {
     // Phone remote
     this.remoteEnabled = false,
     this.remotePort = 8765,
+    this.remoteAddress = '',
     this.remoteToken = '',
     this.remoteTls = true,
     this.remoteCertRenew = 'start',
@@ -304,6 +306,9 @@ class AppConfig {
   /// Phone remote (`remote_enabled`, `remote_port`, `remote_token`, shared with the Python app).
   final bool remoteEnabled;
   final int remotePort;
+
+  /// `remote_address`: the address in the QR code, '' = the first one (home network).
+  final String remoteAddress;
   final String remoteToken;
 
   /// Encryption of the phone remote (`remote_tls`, `remote_cert_renew` never/start/interval,
@@ -899,6 +904,7 @@ class ConfigStore {
             rememberWindow: raw['remember_window'] != false,
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
+            remoteAddress: RemoteServer.plainIp(raw['remote_address']),
             remoteToken: (raw['remote_token'] ?? '').toString().trim(),
             remoteTls: raw['remote_tls'] != false,
             remoteCertRenew: const ['never', 'start', 'interval'].contains(raw['remote_cert_renew'])

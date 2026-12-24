@@ -339,6 +339,7 @@ steam-idle serve playtime
 | 2.2.0 | Registro delle modifiche: le versioni non finite sono segnate e ogni versione precedente si può recuperare | ✅ |
 | 2.2.1 | Tabella nella scheda Obiettivi: libreria, pacchetti gratuiti e tutti i giochi su Steam, con ciò che conta il profilo Steam | ✅ |
 | 2.2.2 | Telecomando: l'elenco degli indirizzi spiega Cloudflare e dice se è configurato | ✅ |
+| 2.2.3 | Telecomando: una scheda per casa e fuori casa, indirizzo fisso e via in uso | ✅ |
 
 ## Comunità
 

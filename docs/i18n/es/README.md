@@ -339,6 +339,7 @@ steam-idle serve playtime
 | 2.2.0 | Registro de cambios: las versiones sin terminar están marcadas y se puede recuperar cualquier versión anterior | ✅ |
 | 2.2.1 | Tabla en la pestaña Logros: biblioteca, paquetes gratis y todos los juegos de Steam, con lo que cuenta el perfil de Steam | ✅ |
 | 2.2.2 | Control desde el móvil: la lista de direcciones explica Cloudflare y si está configurado | ✅ |
+| 2.2.3 | Control desde el móvil: una tarjeta para casa y fuera, dirección fija y camino en uso | ✅ |
 
 ## Comunidad
 

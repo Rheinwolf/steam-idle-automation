@@ -362,6 +362,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 |---|---|---|
 | `remote_enabled` | aus | an/aus |
 | `remote_port` | 8765 | Port |
+| `remote_address` (2.2.3) | – | Adresse im QR-Code; leer = die erste (Heimnetz) |
 | `remote_tls` | an | Verschlüsselung |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | Zertifikat erneuern |
 | `remote_relay` (2.1.6) | off | Diesen PC unterwegs über mein Postfach erreichen |

@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | オフ | オン/オフ |
 | `remote_port` | 8765 | ポート |
+| `remote_address` (2.2.3) | – | QR コードのアドレス。空 = 最初のもの（ホームネットワーク） |
 | `remote_tls` | オン | 暗号化 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 証明書の更新 |
 | `remote_relay` (2.1.6) | off | 外出先から自分の郵便受け経由でこの PC に接続する |

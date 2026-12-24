@@ -362,6 +362,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 |---|---|---|
 | `remote_enabled` | uit | aan/uit |
 | `remote_port` | 8765 | poort |
+| `remote_address` (2.2.3) | – | Adres in de QR-code; leeg = het eerste (thuisnetwerk) |
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
 | `remote_relay` (2.1.6) | off | Deze pc onderweg via mijn postbus bereiken |

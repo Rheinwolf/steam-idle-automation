@@ -33,6 +33,9 @@ const Map<String, dynamic> kRelayForget = {
 };
 const String _api = '/api/v1/';
 
+/// A phone that asked this lately is connected.
+const Duration kRelayInUse = Duration(seconds: 90);
+
 String rlT(String key, [Map<String, Object?> args = const {}]) {
   var s = tr(kRelayDe[key] ?? key);
   args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
@@ -156,7 +159,7 @@ class RelayPostman {
     }
     final held = relayRefused(o, method as String, path, body);
     if (held.isNotEmpty) return (403, {'ok': false, 'error': rlT('rl_held_$held')});
-    last = _clock();
+    if (path != '${_api}ping') last = _clock(); // ping: the test button, not a phone
     try {
       return await _ask(home, method, path, body);
     } catch (_) {
@@ -269,15 +272,28 @@ class RemoteRelay extends ChangeNotifier {
     final s = state, last = postman.last;
     if (s == 'error') return rlT('rl_err_$_error', {'error': _detail});
     if (s != 'on' || last == null) return rlT('rl_state_$s');
-    final time = '${'${last.hour}'.padLeft(2, '0')}:${'${last.minute}'.padLeft(2, '0')}';
-    return '${rlT('rl_state_on')} · ${rlT('rl_state_phone', {'time': time})}';
+    return '${rlT('rl_state_on')} · ${rlT('rl_state_phone', {'time': _clockOf(last)})}';
   }
 
-  /// For the list of addresses: the way through Cloudflare is not in it, so its state stands below.
-  String pickLine() {
-    final text = rlT('rl_pick_state', {'state': line()});
-    return state != 'setup' ? text : '$text ${rlT('rl_pick_where', {'title': rlT('rl_title')})}';
+  /// Whether the steps of the setup are of use: not done yet, or the box is gone or belongs to others.
+  bool get needsSetup => state == 'setup' || state == 'error' && const {'gone', 'key', 'replaced'}.contains(_error);
+
+  /// Which way phones use at this moment: Wi-Fi, Tailscale or Cloudflare.
+  String wayLine() {
+    final last = postman.last, now = DateTime.now();
+    final seen = <(String, DateTime)>[
+      for (final e in (server()?.seen ?? const {}).entries)
+        (e.key == RemoteAddressKind.tailscale ? 'Tailscale' : rlT('rl_way_${e.key.name}'), e.value),
+      if (last != null) ('Cloudflare', last),
+    ]..sort((a, b) => b.$2.compareTo(a.$2));
+    if (seen.isEmpty) return rlT('rl_now_never');
+    final using = [for (final (name, at) in seen) if (now.difference(at) < kRelayInUse) name];
+    if (using.isNotEmpty) return rlT('rl_now', {'ways': using.join(' + ')});
+    final (name, at) = seen.first;
+    return rlT('rl_now_last', {'way': name, 'time': _clockOf(at)});
   }
+
+  static String _clockOf(DateTime at) => '${'${at.hour}'.padLeft(2, '0')}:${'${at.minute}'.padLeft(2, '0')}';
 
   Future<void> _work(int run) async {
     final (url, access) = _where;

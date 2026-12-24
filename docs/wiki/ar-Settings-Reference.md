@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | معطّل | تفعيل/تعطيل |
 | `remote_port` | 8765 | المنفذ |
+| `remote_address` (2.2.3) | – | العنوان في رمز QR؛ فارغ = الأول (الشبكة المنزلية) |
 | `remote_tls` | مفعّل | التشفير |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | ‏`start` / 30 / `days` | تجديد الشهادة |
 | `remote_relay` (2.1.6) | off | الاتصال بهذا الحاسوب خارج المنزل عبر صندوق بريدي |

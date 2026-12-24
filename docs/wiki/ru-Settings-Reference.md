@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | выкл | вкл/выкл |
 | `remote_port` | 8765 | порт |
+| `remote_address` (2.2.3) | – | Адрес в QR-коде; пусто = первый (домашняя сеть) |
 | `remote_tls` | вкл | шифрование |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | обновление сертификата |
 | `remote_relay` (2.1.6) | off | Доступ к этому ПК вне дома через мой ящик |

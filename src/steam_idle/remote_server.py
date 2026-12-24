@@ -127,6 +127,18 @@ def local_addresses() -> list[tuple[str, str]]:
     return out
 
 
+def used_address(addresses: list[tuple[str, str]], wanted: str) -> int:
+    """Index of the address for the QR code: the chosen one; while it is gone, one of the same kind,
+    else the first. -1 = there is none."""
+    kinds = [kind for _ip, kind in addresses]
+    for i, (ip, _kind) in enumerate(addresses):
+        if ip == wanted:
+            return i
+    if wanted and address_kind(wanted) in kinds:
+        return kinds.index(address_kind(wanted))
+    return 0 if addresses else -1
+
+
 def remote_url(ip: str, port: int, token: str = "", fingerprint: str = "", secret: str = "") -> str:
     """Link for the QR code. With a certificate fingerprint it is ``https`` and carries
     the fingerprint (``fp``, base64url) and the pairing secret (``s``) for pinning."""
@@ -346,6 +358,7 @@ class RemoteServer:
         self.pair_secret = ""
         self._ssl: Optional[ssl.SSLContext] = None
         self.discovery = DiscoveryResponder(self)
+        self.seen: dict[str, float] = {}        # kind of address -> when a phone with the right code asked last
 
     @property
     def running(self) -> bool:
@@ -417,6 +430,11 @@ class RemoteServer:
             httpd.shutdown()
             httpd.server_close()
         self._thread = None
+
+    def note_phone(self, ip: str) -> None:
+        """Letters from the road come from this PC itself; the letter box counts those."""
+        if not ip.startswith("127."):
+            self.seen[address_kind(ip)] = time.time()
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> int:
@@ -563,6 +581,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # Server time: a phone whose clock is off can correct its one-time codes.
                 self._json(401, {"error": "wrong code", "time": int(time.time()), "otp": bool(server.pair_secret)})
                 return
+            server.note_phone(self.client_address[0])
             bridge = server.bridge
             if method == "GET" and endpoint == "status":
                 s = dict(bridge.remote_status())

@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QW
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon as FIF, LineEdit, MessageBoxBase,
                                 PasswordLineEdit, PushButton, RadioButton, SubtitleLabel, SwitchButton,
-                                TitleLabel)
+                                TitleLabel, StrongBodyLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
                 rank_hunter, remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
@@ -454,6 +454,10 @@ class Remote(Part):
     def build(self) -> None:
         t = self.t
         self.state = self.note()
+        self.way = BodyLabel("", self)
+        self.lay.addWidget(self.way)
+        self.home = StrongBodyLabel(t("rl_part_home"), self)
+        self.lay.addWidget(self.home)
         self.body = QWidget(self)
         lay = QHBoxLayout(self.body)
         lay.setContentsMargins(0, 4, 0, 0)
@@ -465,10 +469,8 @@ class Remote(Part):
         side = QVBoxLayout()
         side.setSpacing(6)
         lay.addLayout(side, 1)
-        for key in ("remote_step1", "remote_step2", "remote_step3"):
-            label = CaptionLabel(t(key), self.body)
-            label.setWordWrap(True)
-            side.addWidget(label)
+        steps = BodyLabel(t("rl_home_steps"), self.body)
+        side.addWidget(steps)
         code = QHBoxLayout()
         code.addWidget(BodyLabel(plain(t("remote_code")) + ":", self.body))
         self.code = TitleLabel("", self.body)
@@ -481,15 +483,15 @@ class Remote(Part):
         buttons.addWidget(self.button("remote_otp_password", self._password, FIF.FINGERPRINT))
         buttons.addStretch(1)
         side.addLayout(buttons)
-        side.addWidget(CaptionLabel(plain(t("remote_addresses")), self.body))
+        side.addWidget(CaptionLabel(plain(t("rl_addr_title")), self.body))
         self.places = QVBoxLayout()
         side.addLayout(self.places)
-        self.road = BodyLabel("", self.body)
-        for label in (CaptionLabel(t("rl_pick_hint"), self.body), self.road):
+        hint = CaptionLabel(t("rl_pick_hint"), self.body)
+        side.addWidget(hint)
+        for label in (self.way, steps, hint):
             label.setWordWrap(True)
-            side.addWidget(label)
         self.group = QButtonGroup(self)
-        self.group.idToggled.connect(lambda _i, on: self._draw() if on else None)
+        self.group.idClicked.connect(self._choose)
         self.finger = CaptionLabel("", self.body)
         self.finger.setWordWrap(True)
         side.addWidget(self.finger)
@@ -505,10 +507,11 @@ class Remote(Part):
 
     def tick(self) -> None:
         s, server = self.s, self.server
-        self.body.setVisible(bool(s.remote_enabled and server is not None))
+        for w in (self.way, self.home, self.body):
+            w.setVisible(bool(s.remote_enabled and server is not None))
         self.say(self.state, "" if not s.remote_enabled else self.t("remote_active" if server else "remote_off"))
-        self.say(self.road, self.win.live.engine.phone_relay.pick_line())
-        now = (server, server.encrypted, s.remote_port, s.remote_token, s.remote_pair_secret,
+        self.say(self.way, self.win.live.engine.phone_relay.way_line())
+        now = (server, server.encrypted, s.remote_port, s.remote_token, s.remote_pair_secret, s.remote_address,
                server.tls.fingerprint if server.encrypted and server.tls else "") if server else ()
         if now != self._seen:
             self._seen = now
@@ -531,7 +534,7 @@ class Remote(Part):
             b = RadioButton(f"{scheme}://{ip}:{self.s.remote_port}   ({self.t('remote_kind_' + kind)})", self.body)
             self.group.addButton(b, i)
             self.places.addWidget(b)
-            b.setChecked(i == 0)
+            b.setChecked(i == self.used())
         if not self.addresses:
             self.places.addWidget(CaptionLabel(self.t("remote_no_address"), self.body))
         tls = self._tls()
@@ -542,9 +545,25 @@ class Remote(Part):
         server = self.server
         return server.tls if server is not None and server.encrypted else None
 
+    def used(self) -> int:
+        return remote_server.used_address(self.addresses, self.s.remote_address)
+
+    def _choose(self, new: int) -> None:
+        """The address in the QR code stays until another one is confirmed."""
+        used = self.used()
+        if new == used or not 0 <= new < len(self.addresses):
+            return
+        ip = self.addresses[new][0]
+        if ask(self.win, self.t("rl_addr_ask", old=self.addresses[used][0], new=ip)):
+            self.win.set_option("remote_address", ip)
+        button = self.group.button(self.used())
+        if button is not None:
+            button.setChecked(True)
+        self._draw()
+
     def link(self) -> str:
-        i = self.group.checkedId()
-        if not 0 <= i < len(self.addresses):
+        i = self.used()
+        if i < 0:
             return ""
         tls = self._tls()
         return remote_server.remote_url(self.addresses[i][0], self.s.remote_port, self.s.remote_token,

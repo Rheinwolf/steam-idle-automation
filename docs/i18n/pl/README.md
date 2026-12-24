@@ -339,6 +339,7 @@ steam-idle serve playtime
 | 2.2.0 | Dziennik zmian: nieukończone wersje są oznaczone, a do każdej starszej można wrócić | ✅ |
 | 2.2.1 | Tabela na karcie Osiągnięcia: biblioteka, darmowe pakiety i wszystkie gry na Steam, wraz z tym, co liczy profil Steam | ✅ |
 | 2.2.2 | Zdalne sterowanie: lista adresów wyjaśnia Cloudflare i pokazuje, czy jest skonfigurowany | ✅ |
+| 2.2.3 | Zdalne sterowanie: jedna karta na dom i poza domem, stały adres i używana droga | ✅ |
 
 ## Społeczność
 

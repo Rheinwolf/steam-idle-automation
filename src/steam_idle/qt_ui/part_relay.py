@@ -23,14 +23,16 @@ class RelayPart(Part):
         steps = BodyLabel(self.t("rl_steps"), self)
         steps.setWordWrap(True)
         self.lay.addWidget(steps)
-        self.row(self.button("rl_signup", lambda: webbrowser.open(relay_setup.SIGN_UP), FIF.PEOPLE),
-                 self.button("rl_token_page", lambda: webbrowser.open(relay_setup.token_url()), FIF.GLOBE))
+        links = [self.button("rl_signup", lambda: webbrowser.open(relay_setup.SIGN_UP), FIF.PEOPLE),
+                 self.button("rl_token_page", lambda: webbrowser.open(relay_setup.token_url()), FIF.GLOBE)]
+        self.row(*links)
         self.token = PasswordLineEdit(self)             # never stored
         self.token.setPlaceholderText(self.t("rl_token"))
         self.token.setMinimumWidth(260)
         self.token.returnPressed.connect(self._set_up)
         self.go = self.button("rl_set_up", self._set_up, FIF.CLOUD, primary=True)
         self.row(self.token, self.go)
+        self.steps = [steps, *links, self.token, self.go]       # out of the way once it is set up
         self.test_button = self.button("rl_test", self._test, FIF.SEND)
         self.forget_button = self.button("rl_remove", self._forget, FIF.DELETE)
         self.row(self.test_button, self.forget_button)
@@ -65,6 +67,8 @@ class RelayPart(Part):
         ready, busy = relay["state"] != "setup", self.setup.running
         self.say(self.state, self.relay.line())
         self.say(self.said, relay_setup.said(self.t, relay, self.setup))
+        for w in self.steps:
+            w.setVisible(busy or self.relay.needs_setup())
         self.go.setEnabled(not busy)
         self.test_button.setEnabled(ready and not busy and not relay["testing"])
         self.forget_button.setEnabled(ready and not busy)

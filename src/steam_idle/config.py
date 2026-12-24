@@ -705,6 +705,7 @@ class Settings:
     refund_guard_hours: float = 2.0       # … and played less than Y hours
     remote_enabled: bool = False          # phone remote: serve the remote page + API on remote_port
     remote_port: int = 8765
+    remote_address: str = ""              # address in the QR code, "" = the first one (home network)
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
     remote_tls: bool = True               # HTTPS with the PC's own certificate (pinned by the phone)
     remote_cert_renew: str = "start"      # "never" | "start" (every program start) | "interval"
@@ -1293,6 +1294,13 @@ class Settings:
 ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
 
 
+def _ip4(value: object) -> str:
+    """An IPv4 address in its plain form, else ""."""
+    parts = str(value or "").strip().split(".")
+    good = len(parts) == 4 and all(p.isascii() and p.isdigit() and str(int(p)) == p and int(p) < 256 for p in parts)
+    return ".".join(parts) if good else ""
+
+
 def parse_excluded(text: str) -> list[int]:
     """Read AppIDs from free text: numbers separated by commas, spaces or lines."""
     ids = []
@@ -1602,6 +1610,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except (TypeError, ValueError):
         settings.remote_port = 8765
     settings.remote_token = str(settings.remote_token or "").strip()
+    settings.remote_address = _ip4(settings.remote_address)
     settings.remote_tls = settings.remote_tls is not False
     if settings.remote_cert_renew not in ("never", "start", "interval"):
         settings.remote_cert_renew = "start"

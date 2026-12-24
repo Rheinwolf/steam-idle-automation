@@ -73,8 +73,7 @@ class ClassicTest(Base):
         s = app.settings
         self.assertEqual(app._relay_state.get(), app.t("rl_state_setup"))
         self.assertTrue(app._relay_test.instate(["disabled"]))
-        self.assertIn(app.t("rl_state_setup"), app._relay_pick.get())
-        self.assertIn(app.t("rl_title"), app._relay_pick.get())
+        self.assertEqual(app._remote_now.get(), app.t("rl_now_never"))
         app._relay_setup._work = self.set_up
         app._relay_token.set(TOKEN)
         app._relay_set_up()
@@ -82,11 +81,12 @@ class ClassicTest(Base):
         wait(lambda: s.remote_relay and s.remote_relay_url == self.box.url)
         self.assertTrue(app.vars["remote_relay"].get())
         self.assertEqual(self.tokens, [TOKEN])
+        app._relay_show()
+        self.assertEqual(app._relay_steps.winfo_manager(), "")
         for secret in (TOKEN, self.got["remote_relay_access"], self.got["remote_relay_key"]):
             self.assertNotIn(secret, self.stored())
         app._relay_tick(0)
         self.assertEqual(app._relay_state.get(), app.t("rl_state_home"))
-        self.assertEqual(app._relay_pick.get(), app.t("rl_pick_state", state=app.t("rl_state_home")))
         app._remote_server = self.server(app)
         wait(lambda: app.phone_relay.state()["state"] == "on")
         app.vars["remote_relay_url"].set("no address")
@@ -96,12 +96,30 @@ class ClassicTest(Base):
         self.assertIn(app.t("rl_test_ok", ms=0).split(":")[0], app._relay_said.get())
         self.assertEqual(s.remote_relay_url, self.box.url)
         self.assertEqual(app.remote_relay(True)["url"], self.box.url)
+        self.assertEqual(app._remote_now.get(), app.t("rl_now_never"))      # the test button is no phone
+        app._remote_server.note_phone("127.0.0.1")
+        app._remote_server.note_phone("192.168.0.7")
+        app._relay_show()
+        self.assertEqual(app._remote_now.get(), app.t("rl_now", ways=app.t("rl_way_home")))
+        # one card: the address stays until another one is confirmed
+        s.remote_enabled = True
+        app._remote_addrs = [("192.168.0.5", "home"), ("100.70.1.2", "tailscale")]
+        app._remote_refresh_ui()
+        for yes, want in ((False, 0), (True, 1)):
+            app._remote_pick.set(1)
+            with mock.patch("steam_idle.app.messagebox.askyesno", return_value=yes) as asked:
+                app._remote_choose()
+            self.assertIn("100.70.1.2", asked.call_args[0][1])
+            self.assertEqual(app._remote_pick.get(), want)
+        self.assertEqual(cfg.load_settings().remote_address, "100.70.1.2")
+        self.assertNotIn("relay_group", app._settings_groups)
         app._relay_ts._run = lambda: None
         app._relay_ts_check()
         with mock.patch("steam_idle.relay_ui.messagebox.askyesno", return_value=True):
             app._relay_remove()
         self.assertEqual((s.remote_relay, s.remote_relay_url, s.remote_relay_key), (False, "", ""))
         self.assertEqual(app._relay_state.get(), app.t("rl_state_setup"))
+        self.assertEqual(app._relay_steps.winfo_manager(), "grid")
 
 
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and QFluentWidgets")
@@ -130,11 +148,11 @@ class QtTest(Base):
         win.switchTo(win.settings_page)
         qapp.processEvents()
         engine = win.live.engine
-        win.settings_page.open("relay")
-        page = win.settings_page.pages["relay"]
+        win.settings_page.open("remote")
+        page = win.settings_page.pages["remote"]
         part = page.parts()["relay"]
         self.assertFalse(part.test_button.isEnabled())
-        self.assertIn(win.t("rl_state_setup"), engine.phone_relay.pick_line())
+        self.assertEqual(engine.phone_relay.way_line(), win.t("rl_now_never"))
         engine.relay_setup._work = self.set_up
         engine.post = lambda fn: fn()       # the engine's thread is not running here
         part.token.setText(TOKEN)
@@ -146,6 +164,7 @@ class QtTest(Base):
         part.tick()
         self.assertTrue(page.rows()["remote_relay"].control.isChecked())
         self.assertEqual(part.said.text(), win.t("rl_done"))
+        self.assertTrue(all(w.isHidden() for w in part.steps))
         self.assertEqual(part.state.text(), win.t("rl_state_home"))
         engine._remote = self.server(engine)
         engine.phone_relay.tick()
@@ -157,11 +176,48 @@ class QtTest(Base):
             time.sleep(0.01)
         part.tick()
         self.assertIn("Works", part.said.text())
+        s.remote_enabled = True
+        phone = page.parts()["remote"]
+        phone.tick()
+        phone._found([("192.168.0.5", "home"), ("100.70.1.2", "tailscale")])
+        for yes, want in ((False, 0), (True, 1)):
+            with mock.patch("steam_idle.qt_ui.settings_parts.ask", return_value=yes) as asked:
+                phone.group.button(1).click()
+            self.assertIn("100.70.1.2", asked.call_args[0][1])
+            self.assertEqual(phone.group.checkedId(), want)
+            self.assertIn(phone.addresses[want][0], phone.link())
+        self.assertEqual(s.remote_address, "100.70.1.2")
+        engine._remote.note_phone("100.70.1.9")
+        phone.tick()
+        self.assertEqual(phone.way.text(), win.t("rl_now", ways="Tailscale"))
         engine.tailscale_check._run = lambda: None
         page.parts()["tailscale"].go.click()
         with mock.patch.object(part_relay, "ask", return_value=True):
             part.forget_button.click()
         self.assertEqual((s.remote_relay, s.remote_relay_url, s.remote_relay_key), (False, "", ""))
+
+
+class WayTest(unittest.TestCase):
+    def test_which_way_is_in_use(self):
+        from types import SimpleNamespace
+        from steam_idle.i18n import Translator
+        t, server = Translator("en"), SimpleNamespace(seen={}, running=False, encrypted=False)
+        relay = rr.Relay(lambda: cfg.Settings(), lambda: t, lambda: server, lambda *_a, **_k: None)
+        self.assertEqual(relay.way_line(), t("rl_now_never"))
+        now = time.time()
+        server.seen["home"] = now - 1
+        relay.postman.last = now - 5
+        self.assertEqual(relay.way_line(), t("rl_now", ways=t("rl_way_home") + " + Cloudflare"))
+        server.seen["home"], relay.postman.last = now - 9000, now - 4000
+        self.assertEqual(relay.way_line(), t("rl_now_last", way="Cloudflare", time=time.strftime("%H:%M", time.localtime(now - 4000))))
+
+    def test_address_for_the_qr_code(self):
+        found = [("192.168.0.5", "home"), ("10.0.0.3", "home"), ("100.70.1.2", "tailscale")]
+        for wanted, index in (("", 0), ("10.0.0.3", 1), ("100.70.1.2", 2), ("100.99.9.9", 2), ("8.8.8.8", 0)):
+            self.assertEqual(remote_server.used_address(found, wanted), index, wanted)
+        self.assertEqual(remote_server.used_address([], "10.0.0.3"), -1)
+        self.assertEqual([cfg._ip4(x) for x in (" 10.0.0.3 ", None, "1.2.3", "1.2.3.256", "01.2.3.4", 7)],
+                         ["10.0.0.3", "", "", "", "", ""])
 
 
 class CommandLineTest(Base):
