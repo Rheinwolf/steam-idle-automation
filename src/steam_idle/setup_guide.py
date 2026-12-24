@@ -141,8 +141,10 @@ def look_at(chosen: Any, need: int = 0) -> Place:
 
 
 def free_bytes(folder: Any) -> int:
-    """Free room on the drive of ``folder``, which need not exist yet. 0 = unknown."""
-    path = Path(folder)
+    """Free room on the drive of ``folder``, which need not exist yet. 0 = unknown or no place for caches."""
+    path = cfg.check_cache_dir(str(folder))
+    if path is None:
+        return 0
     for step in (path, *path.parents):
         try:
             return shutil.disk_usage(step).free

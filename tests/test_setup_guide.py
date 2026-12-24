@@ -118,6 +118,15 @@ class AnswersTest(unittest.TestCase):
         self.assertGreater(sg.free_bytes(Path(self.tmp.name) / "not" / "there"), 0)
 
 
+class FreeRoomTest(unittest.TestCase):
+    def test_a_folder_that_does_not_exist_yet(self):
+        self.assertGreater(sg.free_bytes(Path(tempfile.gettempdir()) / "not" / "there"), 0)
+
+    def test_no_place_for_caches(self):
+        for folder in ("", "relative/path", "a\0b"):
+            self.assertEqual(sg.free_bytes(folder), 0, repr(folder))
+
+
 class OnTheWayTest(unittest.TestCase):
     """The assistant beside the running program hands over JSON; only what belongs to it is taken."""
 
