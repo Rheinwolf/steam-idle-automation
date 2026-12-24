@@ -362,3 +362,39 @@ road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet
 road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
 road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
 road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.
+# v4.6.8
+ping_title	Ping al PC
+ping_go	Ping!
+ping_hint	Premi, aspetta e vedi quanti millisecondi impiega il tuo PC a rispondere.
+ping_wait	In viaggio…
+ping_none	Nessuna risposta. Il PC è spento, dorme o fa il morto.
+ping_avg	Media di %1$s
+ping_history	Ultime misurazioni
+ping_best	La più veloce
+ping_mean	Media
+ping_slowest	La più lenta
+ping_what	Che cosa si misura?
+ping_what_text	Tutto il viaggio: il telefono chiama il PC, i due si accordano sulla crittografia, il programma sul PC risponde e la risposta torna indietro. Ogni tocco in questa app fa lo stesso viaggio. Il ping di un gioco è più basso perché la sua linea è già aperta.
+ping_far_text	In questo momento passa dalla tua casella su Cloudflare. Il PC tiene una linea aperta, quindi la lettera viene consegnata subito e non resta ferma. Il tempo se ne va nella deviazione, e una VPN sul telefono o sul PC ne aggiunge un'altra.
+ping_options	Opzioni
+ping_count	Misurazioni per tocco
+ping_jokes	Commenti spiritosi
+ping_j1	Più veloce di un battito di ciglia. Sei seduto sul PC?
+ping_j2	Molto rapido. Il PC evidentemente si annoiava.
+ping_j3	Bene. Più o meno il tempo che serve a una persona per spaventarsi.
+ping_j4	Va bene. Il segnale ha preso la strada panoramica.
+ping_j5	Lento. Da qualche parte un piccione viaggiatore riprende fiato.
+ping_j6	Ahi. Il piccione è deceduto, mandiamo gli eredi.
+cl_title	Novità
+cl_installed	su questo telefono
+cl_on_pc	sul PC
+cl_offline	GitHub non è raggiungibile in questo momento. Vedi ciò che questo telefono ha già.
+cl_nothing	In questa versione sono cambiati solo i programmi per PC.
+cl_others	Mostra anche i programmi per PC
+cl_tests	Mostra anche le righe dei test
+cl_search	Cerca nelle modifiche
+cl_new	nuova
+cl_preview	anteprima
+cl_loading	Caricamento delle modifiche…
+cl_english	Una parte al momento non è disponibile nella tua lingua ed è mostrata in inglese.
+cl_empty	Nessun risultato.

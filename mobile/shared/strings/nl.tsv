@@ -362,3 +362,39 @@ road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen 
 road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
 road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
 road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.
+# v4.6.8
+ping_title	Ping naar de pc
+ping_go	Ping!
+ping_hint	Druk, wacht en zie hoeveel milliseconden je pc nodig heeft om te antwoorden.
+ping_wait	Onderweg …
+ping_none	Geen antwoord. De pc staat uit, slaapt of houdt zich dood.
+ping_avg	Gemiddelde van %1$s
+ping_history	Laatste metingen
+ping_best	Snelste
+ping_mean	Gemiddeld
+ping_slowest	Langzaamste
+ping_what	Wat wordt er gemeten?
+ping_what_text	De hele reis: de telefoon belt de pc, beide spreken de versleuteling af, het pc-programma antwoordt en het antwoord komt terug. Elke tik in deze app maakt diezelfde reis. De ping in een spel is kleiner, omdat de lijn daar al open is.
+ping_far_text	Nu loopt het via je postvak bij Cloudflare. De pc houdt daar een lijn mee open, dus de brief wordt meteen doorgegeven en blijft niet liggen. De tijd gaat op aan de omweg, en een VPN op de telefoon of pc voegt er nog een toe.
+ping_options	Opties
+ping_count	Metingen per druk
+ping_jokes	Grappige opmerkingen
+ping_j1	Sneller dan een knipoog. Zit je bovenop de pc?
+ping_j2	Heel vlot. De pc verveelde zich duidelijk.
+ping_j3	Goed. Ongeveer zo lang als een mens nodig heeft om te schrikken.
+ping_j4	Prima. Het signaal nam de toeristische route.
+ping_j5	Traag. Ergens staat een postduif op adem te komen.
+ping_j6	Au. De postduif is overleden, we sturen de erfgenamen.
+cl_title	Wat is er nieuw
+cl_installed	op deze telefoon
+cl_on_pc	op de pc
+cl_offline	GitHub is nu niet bereikbaar. Je ziet wat deze telefoon al heeft.
+cl_nothing	In deze versie veranderden alleen de pc-programma's.
+cl_others	Ook de pc-programma's tonen
+cl_tests	Ook de testregels tonen
+cl_search	Zoeken in de wijzigingen
+cl_new	nieuw
+cl_preview	voorvertoning
+cl_loading	Wijzigingen worden geladen…
+cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
+cl_empty	Niets gevonden.

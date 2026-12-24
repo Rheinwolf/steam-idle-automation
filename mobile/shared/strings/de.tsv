@@ -362,3 +362,39 @@ road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein
 road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
 road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
 road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.
+# v4.6.8
+ping_title	Ping zum PC
+ping_go	Ping!
+ping_hint	Drücken, warten, und schon siehst du, wie viele Millisekunden dein PC für die Antwort braucht.
+ping_wait	Unterwegs …
+ping_none	Keine Antwort. Der PC ist aus, schläft oder stellt sich tot.
+ping_avg	Durchschnitt aus %1$s
+ping_history	Letzte Messungen
+ping_best	Schnellste
+ping_mean	Durchschnitt
+ping_slowest	Langsamste
+ping_what	Was wird gemessen?
+ping_what_text	Der ganze Weg: Das Handy ruft beim PC an, beide einigen sich auf die Verschlüsselung, das PC-Programm antwortet, und die Antwort kommt zurück. Genau diesen Weg nimmt jeder Tipp in dieser App. Ein Ping in einem Spiel ist kleiner, weil dort die Leitung schon steht.
+ping_far_text	Gerade läuft es über dein Postfach bei Cloudflare. Der PC hält dorthin ständig eine Leitung offen, der Brief wird also sofort durchgereicht und liegt nicht herum. Die Zeit geht für den Umweg drauf, und ein VPN auf Handy oder PC hängt noch einen dran.
+ping_options	Optionen
+ping_count	Messungen pro Druck
+ping_jokes	Lustige Kommentare
+ping_j1	Schneller als ein Wimpernschlag. Sitzt du auf dem PC?
+ping_j2	Sehr flott. Der PC hatte offensichtlich Langeweile.
+ping_j3	Gut. Ungefähr so lange braucht ein Mensch zum Erschrecken.
+ping_j4	Geht klar. Das Signal hat die Panoramastraße genommen.
+ping_j5	Zäh. Irgendwo verschnauft gerade eine Brieftaube.
+ping_j6	Autsch. Die Brieftaube ist verstorben, wir schicken die Erben.
+cl_title	Was ist neu
+cl_installed	auf diesem Handy
+cl_on_pc	auf dem PC
+cl_offline	GitHub ist gerade nicht erreichbar. Du siehst, was dieses Handy schon hat.
+cl_nothing	In dieser Version hat sich nur an den PC-Programmen etwas geändert.
+cl_others	Auch die PC-Programme zeigen
+cl_tests	Auch die Test-Zeilen zeigen
+cl_search	Änderungen durchsuchen
+cl_new	neu
+cl_preview	Vorschau
+cl_loading	Änderungsprotokoll wird geladen…
+cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
+cl_empty	Nichts gefunden.

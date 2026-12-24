@@ -362,3 +362,39 @@ road_offline	信箱有回应，但电脑没有。它已关机或没有网络。
 road_key	电脑有了新的配对码。请在家中打开一次应用，或重新配对电脑。
 road_limit	您信箱的每日免费额度已用完，UTC 午夜重新开始。
 road_gone	信箱已不存在或已重新设置。在家中打开一次应用，它就会认识新的信箱。
+# v4.6.8
+ping_title	到电脑的 Ping
+ping_go	Ping!
+ping_hint	按一下，等一等，就能看到电脑回应用了多少毫秒。
+ping_wait	正在路上…
+ping_none	没有回应。电脑关机了、睡着了，或者在装死。
+ping_avg	%1$s 次的平均值
+ping_history	最近的测量
+ping_best	最快
+ping_mean	平均
+ping_slowest	最慢
+ping_what	测量的是什么？
+ping_what_text	测量的是整个来回：手机呼叫电脑，双方商定加密，电脑程序回应，回应再传回来。本应用里的每次点按都走同样的路。游戏里的 Ping 更小，因为那里的线路早已接通。
+ping_far_text	现在走的是你在 Cloudflare 的信箱。电脑一直与它保持连线，所以信会立刻转交，不会搁着。时间花在绕路上，手机或电脑上的 VPN 还会再绕一圈。
+ping_options	选项
+ping_count	每次按下的测量次数
+ping_jokes	搞笑评语
+ping_j1	比眨眼还快。你是坐在电脑上吗？
+ping_j2	非常快。电脑显然闲得发慌。
+ping_j3	不错。差不多是人被吓一跳所需的时间。
+ping_j4	还行。信号走了观光路线。
+ping_j5	有点慢。某处有只信鸽正在喘气。
+ping_j6	哎哟。信鸽已经去世，我们派继承人来。
+cl_title	更新内容
+cl_installed	在这部手机上
+cl_on_pc	在电脑上
+cl_offline	目前无法连接 GitHub。显示的是这部手机上已有的内容。
+cl_nothing	此版本只更改了电脑程序。
+cl_others	同时显示电脑程序
+cl_tests	同时显示测试条目
+cl_search	搜索更新日志
+cl_new	新
+cl_preview	预览
+cl_loading	正在加载更新日志…
+cl_english	部分内容暂时没有你所用语言的版本，因此以英文显示。
+cl_empty	未找到任何内容。

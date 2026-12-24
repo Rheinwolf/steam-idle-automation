@@ -52,7 +52,7 @@ struct PCSettingsView: View {
                           systemImage: pc.encrypted ? "lock.fill" : "lock.open.trianglebadge.exclamationmark")
                         .foregroundStyle(pc.encrypted ? Sia.ok : Sia.warn)
                     if let way = model.reach { Label(t("via_now", way.label), systemImage: way.icon) }
-                    Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary)
+                    VersionButton()
                 }
                 .listRowBackground(rowBackground)
 
@@ -271,7 +271,7 @@ struct AppSettingsView: View {
 
                 Section {
                     NavigationLink { AboutView { dismiss() } } label: { Label(t("about"), systemImage: "info.circle") }
-                } footer: { Text(t("app_version", AppInfo.version)) }
+                } footer: { VersionButton() }
                     .listRowBackground(RowBackground())
             }
             .scrollContentBackground(.hidden)

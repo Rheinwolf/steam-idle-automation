@@ -362,3 +362,39 @@ road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma 
 road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
 road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
 road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.
+# v4.6.8
+ping_title	Ping do komputera
+ping_go	Ping!
+ping_hint	Naciśnij, poczekaj i zobacz, ile milisekund twój komputer potrzebuje na odpowiedź.
+ping_wait	W drodze…
+ping_none	Brak odpowiedzi. Komputer jest wyłączony, śpi albo udaje martwego.
+ping_avg	Średnia z %1$s
+ping_history	Ostatnie pomiary
+ping_best	Najszybszy
+ping_mean	Średnia
+ping_slowest	Najwolniejszy
+ping_what	Co jest mierzone?
+ping_what_text	Cała podróż: telefon dzwoni do komputera, oba uzgadniają szyfrowanie, program na komputerze odpowiada, a odpowiedź wraca. Każde dotknięcie w tej aplikacji odbywa tę samą drogę. Ping w grze jest mniejszy, bo tam połączenie jest już otwarte.
+ping_far_text	Teraz idzie to przez twoją skrzynkę w Cloudflare. Komputer trzyma do niej otwarte połączenie, więc list jest przekazywany od razu i nie leży. Czas zabiera objazd, a VPN na telefonie lub komputerze dokłada kolejny.
+ping_options	Opcje
+ping_count	Pomiary na naciśnięcie
+ping_jokes	Zabawne komentarze
+ping_j1	Szybciej niż mrugnięcie. Siedzisz na komputerze?
+ping_j2	Bardzo szybko. Komputer najwyraźniej się nudził.
+ping_j3	Dobrze. Mniej więcej tyle człowiek potrzebuje, żeby się przestraszyć.
+ping_j4	W porządku. Sygnał wybrał trasę widokową.
+ping_j5	Wolno. Gdzieś gołąb pocztowy łapie oddech.
+ping_j6	Au. Gołąb nie żyje, wysyłamy spadkobierców.
+cl_title	Co nowego
+cl_installed	na tym telefonie
+cl_on_pc	na komputerze
+cl_offline	GitHub jest teraz nieosiągalny. Widzisz to, co ten telefon już ma.
+cl_nothing	W tej wersji zmieniły się tylko programy na komputer.
+cl_others	Pokaż też programy na komputer
+cl_tests	Pokaż też wiersze o testach
+cl_search	Szukaj w zmianach
+cl_new	nowa
+cl_preview	podgląd
+cl_loading	Wczytywanie zmian…
+cl_english	Część nie jest teraz dostępna w twoim języku i jest pokazana po angielsku.
+cl_empty	Nic nie znaleziono.

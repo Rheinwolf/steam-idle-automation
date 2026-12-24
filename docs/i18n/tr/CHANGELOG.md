@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.8] – 2026-12-24
+
+### Eklendi – Telefon uygulaması: ping ve yenilikler
+- **Ping düğmesi:** Genel bakışta, kartların altında. Dokunun, bekleyin; telefondan PC'ye ve geri giden tüm yolun milisaniyesi, kullanılan yolla birlikte görünür. Karta dokununca son ölçümler, neyin ölçüldüğü ve seçenekler açılır.
+- **Uygulamada yenilikler:** Ayarlarda uygulama sürümüne dokunun: tüm sürümler, en yenisi üstte, kendi dilinizde, arama ve telefondaki ile PC'deki sürüm için işaretlerle. Bir kopya telefonda kalır, internet olmadan da okunabilir.
+
 ## [4.6.7] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: doğrudan ana PC'ye

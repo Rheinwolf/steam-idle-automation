@@ -59,6 +59,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Die Übersicht lässt sich abschalten:** Ausgeschaltet öffnet die App immer direkt deinen Haupt-PC, und der Pfeil oben links verschwindet. Deine anderen PCs und „PC hinzufügen“ stehen dann im Reiter „Einstellungen“. Der Schalter steht ganz oben in den App-Einstellungen unter *Startbildschirm*, dort wählst du auch den Haupt-PC.
 - **Der Weg wird angezeigt:** Unter dem Namen des PCs steht jetzt, worüber das Handy verbunden ist: Heimnetz, Tailscale oder Cloudflare.
 
+## Handy-App: Ping und Änderungsliste (4.6.8)
+
+- **Ping-Knopf:** In der Übersicht, unter den Karten. Drücken, warten, und schon stehen die Millisekunden für den ganzen Weg vom Handy zum PC und zurück da, samt dem Weg, den es genommen hat. Ein Tipp auf die Karte zeigt die letzten Messungen, was gemessen wird und die Optionen.
+- **Änderungsliste in der App:** In den Einstellungen auf die App-Version tippen: alle Versionen, die neueste zuerst, in deiner Sprache, mit Suche und Markierung für die Version auf dem Handy und auf dem PC. Eine Kopie bleibt auf dem Handy, du kannst sie also auch ohne Internet lesen.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

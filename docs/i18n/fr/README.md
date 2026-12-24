@@ -340,6 +340,7 @@ steam-idle serve playtime
 | 4.6.4 | Tableau dans l'onglet Succès : bibliothèque, paquets gratuits et tous les jeux sur Steam, avec ce que compte le profil Steam | ✅ |
 | 4.6.5 | Télécommande : la liste d'adresses indique le rôle de Cloudflare et s'il est configuré | ✅ |
 | 4.6.7 | Application mobile : s'ouvre directement sur le PC principal, liste des PC désactivable, chemin de connexion affiché | ✅ |
+| 4.6.8 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 
 ## Communauté
 

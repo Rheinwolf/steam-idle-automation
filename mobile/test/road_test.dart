@@ -81,13 +81,23 @@ void main() {
     await expectLater(far.action('achievements_start'), throwsA(isA<ServerError>()));
     await expectLater(far.log(), throwsA(isA<ServerError>().having((e) => e.code, 'code', 403))); // held back on the PC
     expect(await far.road(), got);
+
+    // v4.6.8: the ping says how long it took and which way it went
+    final (farMs, farWay) = await far.timedPing();
+    expect((farMs > 0, farWay), (true, true));
+    Api.forgetWays();
+    expect((await far.timedPing()).$2, isTrue); // the way was not known: looked for first
+    Api.forgetWays();
+    expect((await near.timedPing()).$2, isFalse);
   }, skip: skip);
 
   test('only directly, only through the box, and a box that does not know us', () async {
     final pc = await home(), got = (await Api.forPc(pc).road())!;
     Api.roadMode = 'home';
     await expectLater(Api.forPc(away(pc, got)).status(), throwsA(allOf(isA<OfflineError>(), isNot(isA<RoadError>()))));
+    await expectLater(Api.forPc(away(pc, got)).timedPing(), throwsA(isA<OfflineError>()));
     Api.roadMode = 'only';
+    expect((await Api.forPc(pc.copyWith(relay: () => got)).timedPing()).$2, isTrue);
     expect((await Api.forPc(away(pc, got)).status()).host, isNotEmpty);
     Api.roadMode = 'auto';
     for (final (other, code) in [
@@ -97,6 +107,8 @@ void main() {
     ]) {
       Api.forgetWays();
       await expectLater(Api.forPc(away(pc, other)).status(), throwsA(isA<RoadError>().having((e) => e.code, 'code', code)));
+      Api.forgetWays();
+      await expectLater(Api.forPc(away(pc, other)).timedPing(), throwsA(isA<RoadError>().having((e) => e.code, 'code', code)));
       Api.forgetWays();
       expect((await Api.forPc(pc.copyWith(relay: () => other)).status()).host, isNotEmpty); // at home it does not matter
     }

@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import 'api/api.dart';
 import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
+import 'api/ping_log.dart';
 import 'api/reach.dart';
 import 'background.dart';
 
@@ -76,6 +78,39 @@ class AppState extends ChangeNotifier {
   int _fails = 0;
   int _listToken = 0;
   Timer? _debounce;
+
+  // ---- ping (v4.6.8) ----
+  PingLog pings = PingLog();
+
+  /// Runs while a round trip is on its way.
+  Stopwatch? pinging;
+
+  /// Sends one round trip after the other and notes how long each took.
+  Future<void> measure() async {
+    final pc = current;
+    if (pinging != null || pc == null) return;
+    final log = pings..begin(), api = _api(pc);
+    unawaited(HapticFeedback.lightImpact());
+    for (var n = 0; n < prefs.pingCount; n++) {
+      if (n > 0) await Future<void>.delayed(const Duration(milliseconds: 200));
+      pinging = Stopwatch()..start();
+      notifyListeners();
+      PingShot shot;
+      try {
+        final (ms, far) = await api.timedPing();
+        shot = PingShot(ms, Reach.of(pc.host, far: far));
+      } on RoadError catch (e) {
+        shot = PingShot(null, Reach.cloudflare, e.code);
+      } on ApiError {
+        shot = const PingShot(null);
+      }
+      log.add(shot); // of the PC it was started for, also when another one is open by now
+      if (shot.ms == null || !identical(log, pings)) break;
+    }
+    pinging = null;
+    unawaited(HapticFeedback.mediumImpact());
+    notifyListeners();
+  }
 
   /// Short messages for a snackbar; the remote page listens and shows them.
   final messages = StreamController<String>.broadcast();
@@ -147,6 +182,7 @@ class AppState extends ChangeNotifier {
     }
     status = null;
     ping = null;
+    pings = PingLog();
     push = null;
     details = null;
     log = [];

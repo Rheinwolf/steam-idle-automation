@@ -5,21 +5,30 @@
 /// `overview` (always the list of PCs), `last` (the PC used last) or the id of one PC.
 /// [overview] (v4.6.7): off = no list of PCs and no arrow to it, the app always shows a PC ([start], else the last one).
 /// [road] (v4.5.9): how the PCs are reached – `auto`, `home` (only directly) or `only` (only through the mailbox).
+/// [pingCount], [pingJokes], [logOthers], [logTests] (v4.6.8): measurements per press (1, 3, 5 or 10), funny remarks,
+/// and whether the change log also shows the PC programs and the lines about tests.
 /// [hidden]: PCs left out of the overview (still paired, still notifying).
 class AppPrefs {
-  const AppPrefs({this.start = 'auto', this.hidden = const {}, this.lastOpen = '', this.road = 'auto', this.overview = true});
+  const AppPrefs({this.start = 'auto', this.hidden = const {}, this.lastOpen = '', this.road = 'auto', this.overview = true,
+      this.pingCount = 1, this.pingJokes = true, this.logOthers = false, this.logTests = false});
 
   final String start;
   final Set<String> hidden;
   final String lastOpen;
   final String road;
   final bool overview;
+  final int pingCount;
+  final bool pingJokes, logOthers, logTests;
 
-  AppPrefs copyWith({String? start, Set<String>? hidden, String? lastOpen, String? road, bool? overview}) => AppPrefs(
+  AppPrefs copyWith({String? start, Set<String>? hidden, String? lastOpen, String? road, bool? overview,
+          int? pingCount, bool? pingJokes, bool? logOthers, bool? logTests}) => AppPrefs(
       start: start ?? this.start, hidden: hidden ?? this.hidden, lastOpen: lastOpen ?? this.lastOpen,
-      road: road ?? this.road, overview: overview ?? this.overview);
+      road: road ?? this.road, overview: overview ?? this.overview,
+      pingCount: pingCount ?? this.pingCount, pingJokes: pingJokes ?? this.pingJokes,
+      logOthers: logOthers ?? this.logOthers, logTests: logTests ?? this.logTests);
 
-  Map<String, dynamic> toJson() => {'start': start, 'overview': overview, 'hidden': (hidden.toList()..sort()), 'lastOpen': lastOpen, 'road': road};
+  Map<String, dynamic> toJson() => {'start': start, 'overview': overview, 'hidden': (hidden.toList()..sort()), 'lastOpen': lastOpen, 'road': road,
+        'pingCount': pingCount, 'pingJokes': pingJokes, 'logOthers': logOthers, 'logTests': logTests};
 
   factory AppPrefs.fromJson(Map<String, dynamic> j) => AppPrefs(
         start: j['start'] is String && (j['start'] as String).isNotEmpty ? j['start'] as String : 'auto',
@@ -27,6 +36,10 @@ class AppPrefs {
         lastOpen: j['lastOpen'] is String ? j['lastOpen'] as String : '',
         road: const {'home', 'only'}.contains(j['road']) ? j['road'] as String : 'auto',
         overview: j['overview'] != false,
+        pingCount: const {3, 5, 10}.contains(j['pingCount']) ? j['pingCount'] as int : 1,
+        pingJokes: j['pingJokes'] != false,
+        logOthers: j['logOthers'] == true,
+        logTests: j['logTests'] == true,
       );
 
   /// Switches the overview. Without it there has to be a main PC: the one chosen before, else the [open] one.

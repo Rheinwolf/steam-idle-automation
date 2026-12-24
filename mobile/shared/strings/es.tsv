@@ -362,3 +362,39 @@ road_offline	El buzón responde, pero el PC no. Está apagado o no tiene interne
 road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
 road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
 road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo.
+# v4.6.8
+ping_title	Ping al PC
+ping_go	¡Ping!
+ping_hint	Pulsa, espera y verás cuántos milisegundos tarda tu PC en responder.
+ping_wait	En camino…
+ping_none	Sin respuesta. El PC está apagado, dormido o haciéndose el muerto.
+ping_avg	Media de %1$s
+ping_history	Últimas mediciones
+ping_best	La más rápida
+ping_mean	Media
+ping_slowest	La más lenta
+ping_what	¿Qué se mide?
+ping_what_text	Todo el viaje: el móvil llama al PC, ambos acuerdan el cifrado, el programa del PC responde y la respuesta vuelve. Cada toque en esta app hace ese mismo viaje. El ping de un juego es menor porque su línea ya está abierta.
+ping_far_text	Ahora mismo pasa por tu buzón en Cloudflare. El PC mantiene una línea abierta con él, así que la carta se entrega al instante y no se queda esperando. El tiempo se va en el rodeo, y una VPN en el móvil o el PC añade otro.
+ping_options	Opciones
+ping_count	Mediciones por pulsación
+ping_jokes	Comentarios graciosos
+ping_j1	Más rápido que un parpadeo. ¿Estás sentado encima del PC?
+ping_j2	Muy rápido. Está claro que el PC se aburría.
+ping_j3	Bien. Más o menos lo que tarda una persona en asustarse.
+ping_j4	Pasable. La señal tomó la ruta panorámica.
+ping_j5	Lento. En algún lugar una paloma mensajera recupera el aliento.
+ping_j6	Ay. La paloma ha fallecido, enviamos a los herederos.
+cl_title	Novedades
+cl_installed	en este móvil
+cl_on_pc	en el PC
+cl_offline	No se puede acceder a GitHub ahora mismo. Ves lo que este móvil ya tiene.
+cl_nothing	En esta versión solo cambiaron los programas de PC.
+cl_others	Mostrar también los programas de PC
+cl_tests	Mostrar también las líneas de pruebas
+cl_search	Buscar en los cambios
+cl_new	nueva
+cl_preview	vista previa
+cl_loading	Cargando los cambios…
+cl_english	Una parte no está disponible en tu idioma ahora mismo y se muestra en inglés.
+cl_empty	No se encontró nada.
