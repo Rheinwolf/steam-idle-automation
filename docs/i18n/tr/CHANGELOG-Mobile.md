@@ -4,6 +4,12 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [2.2.6] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [2.2.4] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

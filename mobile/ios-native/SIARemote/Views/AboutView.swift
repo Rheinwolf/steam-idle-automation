@@ -14,7 +14,7 @@ struct AboutView: View {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(t("ios_app_name")).font(.title3.bold())
-                    Text(t("app_version", AppInfo.version)).font(.caption).foregroundStyle(.secondary)
+                    VersionButton().font(.caption)
                     Text(t("ios_not_valve")).font(.footnote).foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 4)

@@ -399,6 +399,7 @@ steam-idle serve playtime
 | 2.2.3 | Telecomando: una scheda per casa e fuori casa, indirizzo fisso e via in uso | ✅ |
 | 2.2.4 | App per telefono: si apre subito sul PC principale, elenco dei PC disattivabile, percorso della connessione visibile | ✅ |
 | 2.2.5 | Nuovo README: Badge, icona e immagini | ✅ |
+| 2.2.6 | App per telefono: pulsante Ping con i millisecondi di andata e ritorno al PC, novità toccando la versione dell'app | ✅ |
 
 ## Comunità
 

@@ -4,6 +4,10 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.2.6] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [2.2.4] – 2026-12-24
 
 ### Corregido – Búsqueda de packs

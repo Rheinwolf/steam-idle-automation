@@ -95,6 +95,7 @@ struct HomeView: View {
             if let e = st.events, e.mode != "off" {
                 Strip(route: .events, icon: "calendar", color: d.accent, title: t("d_events"), text: eventText(e))
             }
+            PingCard()
         }
     }
 }

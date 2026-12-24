@@ -399,6 +399,7 @@ steam-idle serve playtime
 | 2.2.3 | Afstandsbediening: één kaart voor thuis en onderweg, een vast adres en de weg die in gebruik is | ✅ |
 | 2.2.4 | Telefoon-app: opent meteen met de hoofd-pc, overzicht uitschakelbaar, verbindingsweg zichtbaar | ✅ |
 | 2.2.5 | Nieuwe README: Badges, app-pictogram en afbeeldingen | ✅ |
+| 2.2.6 | Telefoon-app: pingknop met de milliseconden naar de pc en terug, wijzigingen via een tik op de app-versie | ✅ |
 
 ## Community
 
