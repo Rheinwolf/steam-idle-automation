@@ -12,6 +12,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Zeldzame crash direct na de start:** het geheugen wordt nu alleen nog opgeruimd in de thread die het venster tekent, nooit midden in het tekenen. Dat was de waarschijnlijkste oorzaak.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

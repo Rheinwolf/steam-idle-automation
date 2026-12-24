@@ -12,6 +12,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Rzadka awaria zaraz po starcie:** pamięć jest teraz sprzątana tylko w wątku, który rysuje okno, nigdy w trakcie rysowania. To była najbardziej prawdopodobna przyczyna.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

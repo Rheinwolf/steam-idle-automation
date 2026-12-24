@@ -12,6 +12,12 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Falha rara logo após iniciar:** a memória agora só é limpa na thread que desenha a janela, nunca no meio do desenho. Essa era a causa mais provável.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

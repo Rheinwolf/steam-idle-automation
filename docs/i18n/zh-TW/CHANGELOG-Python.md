@@ -12,6 +12,12 @@
 - **啟動後偶爾當機：** 現在只在繪製視窗的執行緒中清理記憶體，絕不在繪製過程中清理。這是最可能的原因。
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

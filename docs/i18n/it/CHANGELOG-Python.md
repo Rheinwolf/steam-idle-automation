@@ -12,6 +12,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Raro arresto subito dopo l’avvio:** la memoria viene ora ripulita solo nel thread che disegna la finestra, mai a metà del disegno. Era la causa più probabile.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

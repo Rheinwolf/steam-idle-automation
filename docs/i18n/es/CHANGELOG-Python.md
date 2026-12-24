@@ -12,6 +12,12 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Fallo raro justo tras el inicio:** la memoria solo se limpia ya en el hilo que dibuja la ventana, nunca en mitad del dibujo. Era la causa más probable.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

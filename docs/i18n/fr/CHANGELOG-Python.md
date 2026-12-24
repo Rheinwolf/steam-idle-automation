@@ -12,6 +12,12 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Plantage rare juste après le démarrage :** la mémoire n’est plus nettoyée que dans le fil qui dessine la fenêtre, jamais au milieu du dessin. C’était la cause la plus probable.
 - **Tests:** +5 (`tests/test_farewell.py`), +5 (`tests/test_qt_sweep.py`)
 
+## [4.6.9] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_slot_share.py`)
+
 ## [4.6.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
