@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | 価格と一緒に推移も読み込む（アイテムごとに質問が 1 つ増えます） (2.3.8) |
 | `inventory_history_hours` | 168 | 推移をもう一度聞くまでの時間（時間） (2.3.8) |
 | `inventory_history_days` | 0 | アイテムごとに残す推移の日数（0 = すべて） (2.3.8) |
+| `inventory_log_keep` | off | 保存する期間 (2.4.0) |
+| `inventory_log_own_days` | 60 | 自分で決める日数（それより古い記録は削除されます） (2.4.0) |
+| `inventory_log_counts` | on | 個数が変わったら記録する (2.4.0) |
+| `inventory_log_prices` | on | 価格が変わったら記録する (2.4.0) |
+| `inventory_log_step` | change | 価格をどれだけ細かく追うか (2.4.0) |
+| `inventory_log_auto_hours` | 24 | インベントリを自動で読み込む間隔（時間、0 = 「読み込む」を押したときだけ） (2.4.0) |
+| `inventory_log_auto_prices` | off | そのとき価格も問い合わせる（アイテムごとに 1 回） (2.4.0) |
+| `inventory_log_items` | {} | このアイテムの保存 (2.4.0) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |

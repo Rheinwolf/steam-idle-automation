@@ -67,9 +67,11 @@ class RulesTest(unittest.TestCase):
             self.assertEqual({k: got[k] for k in case["out"]}, case["out"])
         s = Settings()
         self.assertEqual({k: getattr(s, k) for k in inv.DEFAULTS}, inv.DEFAULTS)
-        shown = {k for k, _kind in inv.SELL_OPTIONS + inv.MORE_OPTIONS + inv.VIEW_OPTIONS + inv.KEEP_OPTIONS}
+        shown = {k for k, _kind in inv.SELL_OPTIONS + inv.MORE_OPTIONS + inv.VIEW_OPTIONS + inv.KEEP_OPTIONS
+                 + inv.LOG_OPTIONS}
         self.assertEqual({k for k in inv.DEFAULTS} - shown,
-                         {"inventory_filter", "inventory_protect", "inventory_columns", "inventory_chart_days"})
+                         {"inventory_filter", "inventory_protect", "inventory_columns", "inventory_chart_days",
+                          "inventory_log_items"})
         for key in shown:
             self.assertIn(inv.option_key(key), TEXTS["en"])
 

@@ -22,6 +22,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Change log, loaded from GitHub |
 | `steam_packages` / `steam_cache.db` (2.1.9) | Package catalog: every package of Steam: name, price, contents, also those outside the Store. Refresh asks for prices and changes and deletes nothing. |
 | `price_history` / `steam_cache.db` (2.3.8) | Price histories: what items used to cost and what your inventory was worth. Refresh marks them as old, the next look asks Steam again; nothing is lost. |
+| `inventory_log` / `steam_cache.db` (2.4.0) | History of the inventory: How many of each item you had and when, with prices. It only exists here, so "Refresh" changes nothing and deleting it is final. |
 | `market_catalog` / `steam_cache.db` (2.3.8) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
 | `own_games.json` (1.7.2) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |

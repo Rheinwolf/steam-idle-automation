@@ -429,6 +429,7 @@ steam-idle serve playtime
 | 2.3.7 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
 | 2.3.8 | Inventory kept for good: contents, prices, price history, and the whole Steam market if you like | ✅ |
 | 2.3.9 | The window no longer freezes when you open the change log | ✅ |
+| 2.4.0 | History of every inventory item: how many you had, what it cost, and when | ✅ |
 
 ## For developers
 

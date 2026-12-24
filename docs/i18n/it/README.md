@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 2.3.7 | Notifiche direttamente dall'app del telefono, senza ntfy: subito su Android, preparate per l'iPhone | ✅ |
 | 2.3.8 | Inventario conservato per sempre: contenuto, prezzi, andamento e, se vuoi, tutto il mercato di Steam | ✅ |
 | 2.3.9 | La finestra non si blocca più quando apri il registro delle modifiche | ✅ |
+| 2.4.0 | Cronologia di ogni oggetto dell’inventario: quanti ne avevi, quanto costava e quando | ✅ |
 
 ## Comunità
 

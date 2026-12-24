@@ -26,7 +26,7 @@ DOC = "price_history"
 CACHE_FILE = DOC + ".json"
 ITEMS, SHORT, WORTH = "items", "short", "worth"
 DAY = 86400
-SPANS = (30, 90, 365, 0)            # days a chart shows, 0 = everything
+SPANS = (3, 7, 14, 30, 90, 180, 365, 0)            # days a chart shows, 0 = everything
 
 Days = tuple[tuple[int, int, int], ...]     # day since 1970, price in hundredths, pieces sold
 

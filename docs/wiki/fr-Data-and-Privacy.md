@@ -22,6 +22,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Journal des modifications, chargé depuis GitHub |
 | `steam_packages` / `steam_cache.db` (2.1.9) | Catalogue des packages: tous les packages de Steam : nom, prix, contenu, même hors du magasin. Actualiser demande les prix et les changements et ne supprime rien. |
 | `price_history` / `steam_cache.db` (2.3.8) | Historiques de prix: ce que les objets coûtaient et ce que valait ton inventaire. Actualiser les marque comme anciens, Steam est redemandé à la prochaine consultation ; rien n'est perdu. |
+| `inventory_log` / `steam_cache.db` (2.4.0) | Historique de l'inventaire: Combien vous aviez de chaque objet et quand, avec les prix. Il n'existe qu'ici : « Actualiser » ne change rien et la suppression est définitive. |
 | `market_catalog` / `steam_cache.db` (2.3.8) | Marché Steam: chaque objet du marché Steam avec prix et offres. Actualiser parcourt à nouveau le marché et ne supprime rien. |
 | `own_games.json` (1.7.2) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |

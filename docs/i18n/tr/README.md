@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 2.3.7 | Bildirimler doğrudan telefon uygulamasından, ntfy olmadan: Android'de anında, iPhone için hazırlandı | ✅ |
 | 2.3.8 | Envanter kalıcı olarak saklanıyor: içerik, fiyatlar, fiyat geçmişi ve istersen tüm Steam pazarı | ✅ |
 | 2.3.9 | Değişiklik günlüğü açılırken pencere artık donmuyor | ✅ |
+| 2.4.0 | Envanterdeki her eşyanın geçmişi: kaç tane vardı, ne kadardı ve ne zaman | ✅ |
 
 ## Topluluk
 

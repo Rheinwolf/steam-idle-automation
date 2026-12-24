@@ -22,6 +22,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Registro delle modifiche, caricato da GitHub |
 | `steam_packages` / `steam_cache.db` (2.1.9) | Catalogo dei pacchetti: tutti i pacchetti di Steam: nome, prezzo, contenuto, anche fuori dal negozio. Aggiorna chiede prezzi e modifiche e non elimina nulla. |
 | `price_history` / `steam_cache.db` (2.3.8) | Storici dei prezzi: quanto costavano gli oggetti e quanto valeva il tuo inventario. Aggiorna li segna come vecchi e alla prossima occhiata si chiede di nuovo a Steam; non si perde nulla. |
+| `inventory_log` / `steam_cache.db` (2.4.0) | Cronologia dell'inventario: Quanti ne avevi di ogni oggetto e quando, con i prezzi. Esiste solo qui: «Aggiorna» non cambia nulla e l'eliminazione è definitiva. |
 | `market_catalog` / `steam_cache.db` (2.3.8) | Mercato di Steam: ogni oggetto del mercato di Steam con prezzo e offerte. Aggiorna ripercorre il mercato e non elimina nulla. |
 | `own_games.json` (1.7.2) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
