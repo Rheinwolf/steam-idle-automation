@@ -31,9 +31,12 @@ class InventoryLogPart(Part):
     """The history itself is shown on the Inventory page; these buttons go there."""
 
     def build(self) -> None:
-        self.row(self.button("il_open", lambda: self._go("log"), FIF.HISTORY, primary=True),
-                 self.button("il_read_now", self._read, FIF.SYNC),
-                 self.button("il_load_prices", self._prices, FIF.MARKET))
+        row = flow_row()  # three texts side by side are too wide for a narrow window
+        for button in (self.button("il_open", lambda: self._go("log"), FIF.HISTORY, primary=True),
+                       self.button("il_read_now", self._read, FIF.SYNC),
+                       self.button("il_load_prices", self._prices, FIF.MARKET)):
+            row.addWidget(button)
+        self.lay.addLayout(row)
         self.state = self.note()
         self.sync()
 
