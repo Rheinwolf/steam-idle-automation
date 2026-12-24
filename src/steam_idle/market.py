@@ -19,8 +19,7 @@ Steam asks for every listing in its own mobile app. That stays with Steam: this 
 confirms listings nor knows anything about authenticators. Everything stays on this computer.
 
 Amounts are whole numbers in hundredths of the wallet currency (Steam does the same, also for
-currencies without cents). ``flutter_preview/lib/core/market.dart`` follows the same rules; both are
-checked with ``tests/fixtures/shared/market.json``.
+currencies without cents). It is checked with ``tests/fixtures/shared/market.json``.
 """
 
 from __future__ import annotations

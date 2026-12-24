@@ -17,6 +17,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Das Fenster verschwindet nicht mehr wortlos:** Während das Programm auf die neue Version wechselt, steht an seiner Stelle eine kleine Karte und sagt, dass deine Spiele weiterlaufen.
 - **Danach Bescheid:** Nach jedem Update, auch einem selbst gestarteten, sagt eine Benachrichtigung, welche Version jetzt läuft, mit einem Knopf zu den Neuerungen.
 
+## [4.7.1] – 2026-12-24
+
+### Geändert – Ein Programm für den PC
+- **Das Flutter-Programm für den PC ist eingestellt:** Seine letzte Version ist v4.7.0 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
+- **Einfachere Setups:** Die Setups für Windows, Linux und Mac enthalten ein Programm und fragen nicht mehr, welches du willst. Ein installiertes Flutter-Programm bleibt unangetastet; du kannst es wie jedes andere Programm deinstallieren.
+
 ## [4.7.0] – 2026-12-24
 
 ### Neu – Abschieds-Releases

@@ -7,8 +7,8 @@
 
 On top a table: the platform on the left, on the right one box for the Setup and
 one for the Portable, each with links and a short description (v3.9.9; GitHub
-needs HTML for the tall platform cell). Below it the changes both programs share,
-then a section per program and for the phone app. New tests count as
+needs HTML for the tall platform cell). Below it the changes everybody gets,
+then a section for the PC program and one for the phone app. New tests count as
 changes of that program; one without any just says "No individual changes".
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
@@ -26,39 +26,37 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INTRO = ("Two separate programs in one release: **Python**, the main program with the Qt window, and **Flutter**, whose "
-         "program for the PC ends with v4.7.0. Every Setup and every Portable ZIP holds both: use one, or both side by side.")
-# heading of the section, change log; the built-in updaters look for these headings
+INTRO = ("One program for the PC with the Qt window, and the phone apps for Android and iPhone. The second PC program "
+         "(Flutter) ended with v4.7.0; its last version stays online as a "
+         "[release of its own](https://github.com/{repo}/releases/tag/last-flutter-pc-app).")
+# heading of the section, change log; installed updaters look for exactly these headings
 SHARED = ("## ✨ What's new in both programs", "CHANGELOG.md")
 OWN = (("## 🐍 Python/Tkinter", "CHANGELOG-Python.md"),
-       ("## 🎯 Flutter/Dart", "CHANGELOG-Flutter.md"),
        ("## 📱 Phone app (Android + iPhone)", "CHANGELOG-Mobile.md"))
 NOTHING_NEW = "No individual changes."
-_UNZIP = "both programs in one ZIP: unzip it anywhere and start the one you want, nothing is installed"
+_UNZIP = "unzip it anywhere and start the program in it, nothing is installed"
 # platform, [(box, [(label, file)], description)]; packaging/pack_portables.sh makes the Portable ZIPs
 DOWNLOADS = (
     ("🪟&nbsp;<b>Windows</b><br>(x64&nbsp;+&nbsp;ARM64)", [
         ("📦 Setup", [("Windows Setup (.exe)", "Windows-Setup.exe")],
-         "one animated Setup for both programs: choose Python, Flutter or both; it picks x64 or ARM64 by itself and "
-         "shows what is new and what gets updated (from which version to which)"),
+         "animated Setup; it picks x64 or ARM64 by itself and shows what gets updated (from which version to which)"),
         ("🎒 Portable", [("x64 (.zip)", "Windows-x64-Portable.zip"), ("ARM64 (.zip)", "Windows-arm64-Portable.zip")],
          _UNZIP)]),
     ("🐧&nbsp;<b>Linux</b><br>(x86_64&nbsp;+&nbsp;ARM64)", [
         ("📦 Setup", [("Linux Setup (.run)", "Linux-Setup.run")],
-         "one animated Setup for both programs: choose Python, Flutter or both; it picks x86_64 or ARM64 by itself "
-         "and shows what gets updated; start it with <code>sh file.run</code> (or make it executable and "
+         "animated Setup; it picks x86_64 or ARM64 by itself and shows what gets updated; start it with <code>sh file.run</code> (or make it executable and "
          "double-click), without a desktop it asks in the terminal"),
         ("🎒 Portable", [("x86_64 (.zip)", "Linux-x86_64-Portable.zip"), ("ARM64 (.zip)", "Linux-arm64-Portable.zip")],
          _UNZIP)]),
     ("🍏&nbsp;<b>macOS</b><br>(Apple&nbsp;Silicon)", [
         ("📦 Setup", [("macOS Setup (.dmg)", "macOS-Setup.dmg")],
-         "both programs in one disk image: drag the one(s) you want into <i>Applications</i>"),
+         "disk image: drag the program into <i>Applications</i>"),
         ("🎒 Portable", [("macOS Portable (.zip)", "macOS-Portable.zip")], _UNZIP)]),
     ("📱&nbsp;<b>Android</b><br>(phone&nbsp;app)", [
-        ("📱 App", [("Android app (.apk)", "Android.apk")], "remote control for the PC programs")]),
+        ("📱 App", [("Android app (.apk)", "Android.apk")], "remote control for the PC program")]),
     ("📲&nbsp;<b>iPhone</b><br>(phone&nbsp;app)", [
         ("📲 App", [("iPhone app (.ipa)", "iOS-unsigned.ipa")],
-         "remote control for the PC programs: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
+         "remote control for the PC program: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
          "install it with Sideloadly")]),
     ("🎮&nbsp;<b>Steam&nbsp;Deck</b>", [
         ("🧩 Plugin", [("Steam Deck plugin (.zip)", "Steam-Deck.zip")],
@@ -66,7 +64,7 @@ DOWNLOADS = (
          "under <i>Developer → Install plugin from ZIP file</i>")]),
     ("🤖&nbsp;<b>Claude</b>", [
         ("🧩 Extension", [("Claude extension (.mcpb)", "Claude-Extension.mcpb")],
-         "connects the Claude app with the programs: open the file, click <i>Install</i>, then press "
+         "connects the Claude app with the program: open the file, click <i>Install</i>, then press "
          "<i>Connect Claude</i> under <i>Settings → AI assistants</i>")]),
 )
 # built after the release by mac-files.yml
@@ -74,14 +72,14 @@ LATER = ("macOS-Setup.dmg", "macOS-Portable.zip", "iOS-unsigned.ipa")
 LATER_BOX = "<kbd>⏳ {label} (later)</kbd><!-- {name} -->"
 _LATER_RE = re.compile(r"<kbd>⏳ ([^<]*) \(later\)</kbd><!-- (\S+) -->")
 
-BUILDING = ("<!-- building -->\n> [!NOTE]\n> ⏳ **The programs are still being built.** The downloads appear here one after the "
+BUILDING = ("<!-- building -->\n> [!NOTE]\n> ⏳ **The files are still being built.** The downloads appear here one after the "
             "other; until then their links lead nowhere. When this note is gone, the version is finished and the "
-            "programs offer it as an update by themselves.\n<!-- /building -->\n\n")
+            "program offers it as an update by itself.\n<!-- /building -->\n\n")
 _BUILDING_RE = re.compile(r"<!-- building -->.*?<!-- /building -->\s*", re.S)
 
 
 def finished(body: str) -> str:
-    """The same text without the note that the programs are still being built."""
+    """The same text without the note that the files are still being built."""
     return _BUILDING_RE.sub("", body.replace("\r\n", "\n"))
 
 
@@ -133,7 +131,7 @@ def build(version: str, repo: str, root: Path = ROOT) -> str:
         text = re.sub(r"^### ", "#### ", text, flags=re.M)
         return text.replace("](CHANGELOG.md)", f"](https://github.com/{repo}/blob/main/CHANGELOG.md)")
 
-    parts = [INTRO, "## ⬇️ Downloads", downloads(version, repo)]
+    parts = [INTRO.format(repo=repo), "## ⬇️ Downloads", downloads(version, repo)]
     shared = read(SHARED[1])
     if shared:
         parts += [SHARED[0], shared]

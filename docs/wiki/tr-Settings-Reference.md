@@ -1,19 +1,15 @@
 # Ayarlar başvurusu
 
-Tüm ayarlar veri klasöründeki `config.json` içinde saklanır ve iki program tarafından paylaşılır. `code` içindeki ad dosyadaki anahtardır.
+Tüm ayarlar veri klasöründeki `config.json` içinde saklanır. `code` içindeki ad dosyadaki anahtardır.
 
-Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösterir: Python/Tkinter yaklaşık 2100 px pencere genişliğinden itibaren (1300 px'ten itibaren iki), Flutter/Dart yaklaşık 1900 px sayfa genişliğinden itibaren (1150 px'ten itibaren iki). Daha dar pencereler tek sütunda kalır.
+Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösterir: Python yaklaşık 2100 px pencere genişliğinden itibaren (1300 px'ten itibaren iki). Daha dar pencereler tek sütunda kalır.
 
 ## Genel
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
 | `api_key` | boş | Steam Web API anahtarı (isteğe bağlı, 32 karakter) |
 | `steam_id` | otomatik | 17 haneli SteamID64'ünüz |
-| `language` | otomatik | program dili: boş = sistem dili (değilse İngilizce) ya da şunlardan biri: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter da 3.8.6 sürümünden beri 17 dilin hepsini bilir ve hemen değişir; yeniden başlatmadan sonra geçerli (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): henüz çevrilmemiş metinler `en` (önerilen) ya da `de` (Almanca özgün metin) olarak görünür |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = Arapça sağdan sola (önerilen), `ltr` = her zaman soldan sağa, `rtl` = her zaman sağdan sola |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = dile göre (önerilen), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): Steam mağaza verileri (türler, adlar) uygulama dilinde (`auto`, önerilen) ya da her zaman `english`; Hintçe her zaman İngilizce alır |
+| `language` | otomatik | program dili: boş = sistem dili (değilse İngilizce) ya da şunlardan biri: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; yeniden başlatmadan sonra geçerli (3.8.3) |
 | `steam_path` | otomatik | Steam klasörü |
 | `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
 | `check_updates` | açık | `update_mode` = `off`: Yine de yeni sürümleri ara ve yalnızca haber ver |

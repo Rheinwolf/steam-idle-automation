@@ -1,10 +1,9 @@
 // The real Windows side of the Setup window.
 //
 // The Setup shell (packaging/installer_windows.iss) unpacks this window plus
-// the two program Setups for this PC's architecture into one temp folder and
-// starts the window with `--payload <folder>`. The window then runs the
-// program Setups silently, one after the other, exactly like the old combo
-// Setup did – each program keeps its own folder, uninstaller and update check.
+// the program's own Setup for this PC's architecture into one temp folder and
+// starts the window with `--payload <folder>`. The window then runs that Setup
+// silently and shows what it does.
 
 import 'dart:async';
 import 'dart:convert';
@@ -15,17 +14,11 @@ import 'backend.dart';
 
 const _uninstallRoot = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
 
-// Must match packaging/installer.iss and packaging/installer_flutter.iss
+// Must match packaging/installer.iss
 // (tests/test_windows_setup.py checks this).
 const pythonAppId = '{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}';
-const flutterAppId = '{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}';
-
-String setupFileOf(AppKind kind) => kind == AppKind.python ? 'python-setup.exe' : 'flutter-setup.exe';
-
-String appIdOf(AppKind kind) => kind == AppKind.python ? pythonAppId : flutterAppId;
-
-String shortcutNameOf(AppKind kind) =>
-    kind == AppKind.python ? 'Steam Idle Automation (Python-Tkinter).lnk' : 'Steam Idle Automation (Flutter-Dart).lnk';
+const setupFile = 'python-setup.exe';
+const shortcutName = 'Steam Idle Automation (Python-Tkinter).lnk';
 
 /// `reg query` output → value of [name] (REG_SZ), or null.
 String? parseRegValue(String output, String name) {
@@ -100,7 +93,7 @@ String? peArch(String exePath) {
 }
 
 /// v4.1.6: does this window offer to be updated while its games run on? It then
-/// holds the named mutex of `setup_live.py` / `setup_live.dart`.
+/// holds the named mutex of `setup_live.py`.
 bool showsLiveSign(int pid) {
   if (!Platform.isWindows) return false;
   try {
@@ -128,12 +121,11 @@ bool showsLiveSign(int pid) {
 }
 
 class WindowsBackend extends SetupBackend {
-  WindowsBackend(this.info, {this.pyFiles = 0, this.flFiles = 0});
+  WindowsBackend(this.info, {this.pyFiles = 0});
 
   @override
   final SetupInfo info;
   final int pyFiles;
-  final int flFiles;
 
   Future<String> _reg(String key, String value, List<String> extra) async {
     try {
@@ -145,8 +137,8 @@ class WindowsBackend extends SetupBackend {
   }
 
   /// (location, version, admin) of an installed program, or null.
-  Future<(String, String, bool)?> _findInstall(AppKind kind) async {
-    final sub = '$_uninstallRoot${appIdOf(kind)}_is1';
+  Future<(String, String, bool)?> _findInstall() async {
+    final sub = '$_uninstallRoot${pythonAppId}_is1';
     final tries = <(String, List<String>, bool)>[
       ('HKCU\\$sub', const [], false),
       ('HKLM\\$sub', const ['/reg:64'], true),
@@ -201,42 +193,38 @@ class WindowsBackend extends SetupBackend {
     }
   }
 
-  bool _shortcutOnDesktop(AppKind kind) {
+  bool _shortcutOnDesktop() {
     final env = Platform.environment;
     final dirs = [
       if (env['USERPROFILE'] != null) '${env['USERPROFILE']}\\Desktop',
       if (env['OneDrive'] != null) '${env['OneDrive']}\\Desktop',
       if (env['PUBLIC'] != null) '${env['PUBLIC']}\\Desktop',
     ];
-    return dirs.any((d) => File('$d\\${shortcutNameOf(kind)}').existsSync());
+    return dirs.any((d) => File('$d\\$shortcutName').existsSync());
   }
 
   @override
   Future<List<AppState>> detect() async {
     final running = await _runningExes();
-    final out = <AppState>[];
-    for (final kind in AppKind.values) {
-      final setup = File('${info.payload}\\${setupFileOf(kind)}');
-      final found = await _findInstall(kind);
-      final exeName = kind == AppKind.python ? 'SteamIdleAutomation.exe' : 'steam_idle_preview.exe';
-      final pids = running[exeName.toLowerCase()] ?? const <int>[];
-      out.add(
-        AppState(
-          kind: kind,
-          installedVersion: found?.$2,
-          location: found?.$1,
-          adminInstall: found?.$3 ?? false,
-          installedArch: found == null ? null : peArch('${found.$1}\\$exeName'),
-          live: pids.where(showsLiveSign).length == 1,
-          running: pids.isNotEmpty && !(kind == AppKind.python && await _onlyBridgesRun(exeName)),
-          desktopShortcut: _shortcutOnDesktop(kind),
-          setupBytes: setup.existsSync() ? setup.lengthSync() : 0,
-          expectedFiles: kind == AppKind.python ? pyFiles : flFiles,
-          available: setup.existsSync(),
-        ),
-      );
-    }
-    return out;
+    final setup = File('${info.payload}\\$setupFile');
+    final found = await _findInstall();
+    const exeName = 'SteamIdleAutomation.exe';
+    final pids = running[exeName.toLowerCase()] ?? const <int>[];
+    return [
+      AppState(
+        kind: AppKind.python,
+        installedVersion: found?.$2,
+        location: found?.$1,
+        adminInstall: found?.$3 ?? false,
+        installedArch: found == null ? null : peArch('${found.$1}\\$exeName'),
+        live: pids.where(showsLiveSign).length == 1,
+        running: pids.isNotEmpty && !await _onlyBridgesRun(exeName),
+        desktopShortcut: _shortcutOnDesktop(),
+        setupBytes: setup.existsSync() ? setup.lengthSync() : 0,
+        expectedFiles: pyFiles,
+        available: setup.existsSync(),
+      ),
+    ];
   }
 
   String logPathOf(AppKind kind) => _logPath(kind);
@@ -292,7 +280,7 @@ class WindowsBackend extends SetupBackend {
           if (f.existsSync()) f.deleteSync();
         } catch (_) {}
       }
-      jobs.add(('${info.payload}\\${setupFileOf(a.kind)}', subParams(a, desktopIcon: desktopIcons[a.kind] ?? false), code.path));
+      jobs.add(('${info.payload}\\$setupFile', subParams(a, desktopIcon: desktopIcons[a.kind] ?? false), code.path));
       _elevated.add(a.kind);
     }
     final script = File('${Directory.systemTemp.path}\\SteamIdleAutomation-Setup-elevated.ps1');
@@ -325,7 +313,7 @@ class WindowsBackend extends SetupBackend {
         } catch (_) {}
       }
       ctl.add(InstallEvent(Phase.prepare, logPath: log.path));
-      final exe = '${info.payload}\\${setupFileOf(app.kind)}';
+      final exe = '${info.payload}\\$setupFile';
       final params = subParams(app, desktopIcon: desktopIcon);
       late Future<int> done;
       if (_elevated.contains(app.kind)) {
@@ -463,7 +451,7 @@ class WindowsBackend extends SetupBackend {
 
   @override
   Future<void> launch(AppState app) async {
-    final found = await _findInstall(app.kind);
+    final found = await _findInstall();
     if (found == null) return;
     final exe = '${found.$1}\\${app.exeName}';
     if (!File(exe).existsSync()) return;

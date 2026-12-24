@@ -24,7 +24,7 @@
 
 > ℹ️ 这是翻译版本，以英文版本为准。
 
-一个带图形界面、面向**你自己的** Steam 游戏库的一体化工具箱：累计游戏时长、按你选择的节奏解锁成就（可选，默认关闭）、领取免费 Steam 包，并提供更多 Steam 辅助功能——无需真正启动游戏，无需终端，也无需手动编辑配置文件。它包含两个独立程序——Python/Tkinter（Windows、macOS Apple Silicon 和 Linux）与 Flutter/Dart（Windows、macOS Apple Silicon 和 Linux）——以及可选的手机遥控（Android/iOS）。
+一个带图形界面、面向**你自己的** Steam 游戏库的一体化工具箱：累计游戏时长、按你选择的节奏解锁成就（可选，默认关闭）、领取免费 Steam 包，并提供更多 Steam 辅助功能——无需真正启动游戏，无需终端，也无需手动编辑配置文件。它是适用于 Windows、macOS（Apple Silicon）和 Linux 的一个程序，另有可选的手机遥控（Android/iOS）。
 
 > ✅ **最新版本 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
 
@@ -65,22 +65,27 @@
 <sub>点击图片可查看大图。图片中的游戏和数字均为虚构。 图片展示的是 Python 版程序。</sub>
 <!-- tour:end -->
 
-## 两个独立程序
+## 电脑上只有一个程序
 
-Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装、使用和更新，也可以并排安装：
+Steam Idle Automation 是适用于 Windows、macOS 和 Linux 的 **一个程序**，各处窗口相同。
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| 名称 | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`、`…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| 更新日志 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| 更新日志 | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 每个系统一个安装程序：** Windows `…-Windows-Setup.exe`（带动画，自动选择 x64 或 ARM64）、Linux `…-Linux-Setup.run`（带动画，自动选择 x86_64 或 ARM64，用 `sh <文件>` 启动）和 macOS `…-macOS-Setup.dmg`——每个都包含两个程序。你选择需要的程序，Windows 和 Linux 的安装程序会为每个程序显示是全新安装还是更新。每个程序仍保留各自的名称、文件夹、快捷方式、卸载程序和更新检查。上表中的所有单独文件（安装程序、便携版、软件包）都在发布页面的 `…-All-Files.zip` 中。
+文件名中仍保留“Python-Tkinter”，以便旧版本能找到更新。Tkinter 本身自 4.7.0 起已移除。
+
+**🧩 每个系统一个安装程序：** Windows `…-Windows-Setup.exe`（带动画，自动选择 x64 或 ARM64）、Linux `…-Linux-Setup.run`（带动画，自动选择 x86_64 或 ARM64，用 `sh <文件>` 启动）和 macOS `…-macOS-Setup.dmg`。上表中的所有单独文件（安装程序、便携版、软件包）都在发布页面的 `…-All-Files.zip` 中。
 
 **🎒 Linux 和 Mac 便携版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一个文件——设为可执行(`chmod +x`,或 *属性 → 允许执行*)后双击即可,无需安装。在 Mac 上解压 `…-Python-Tkinter-macos-arm64-Portable.zip` 并启动 `SteamIdleAutomation.app`(首次:右键 → **打开**,因为它没有 Apple 签名)。
 
-每个发布都以共同的版本号包含两个程序。每个程序自行检查更新，只显示自己的变化，只下载自己的 Setup。设置和进度（`文档/Steam Idle Automation`）是共享的。 自 3.6.8 起，每个程序无需 Setup 即可在几秒内自我更新：它在后台下载自己的 `…-Update.zip`，**⟳ Update now** 在游戏继续运行时完成替换。
+程序会自行检查更新。从 3.6.8 起无需安装程序，几秒即可更新：在后台下载 `…-Update.zip`，点击 **⟳ Update now** 即可替换，正在运行的游戏不会中断。
+
+**电脑版 Flutter 程序已停止：** 它的最后版本是 v4.7.0，仍可在[单独的页面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)获取。已安装的副本可以继续使用，但不再收到更新。设置和进度是共用的：安装此版本中的程序即可继续。手机应用会保留，并随每个版本提供。
 
 ## 功能
 
@@ -121,7 +126,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 
 ## 📱 手机遥控（3.0.0 新增）
 
-用手机浏览器控制两个程序——无需应用商店、无需账号、不经过云端。
+用手机浏览器控制程序——无需应用商店、无需账号、不经过云端。
 
 1. **在电脑上：** *设置 → 手机遥控 → 开启*。会显示一个二维码和 8 位配对码。
 2. **在手机上（同一 Wi-Fi）：** 用相机扫描二维码。首次启动时 Windows 会询问防火墙——点击 *允许访问*。
@@ -401,6 +406,7 @@ steam-idle serve playtime
 | 4.6.8 | 手机应用：Ping 按钮显示到电脑往返的毫秒数，点按应用版本查看更新内容 | ✅ |
 | 4.6.9 | 共享位置：离目标最远的游戏暂停，快完成的游戏在重启后不再等待 | ✅ |
 | 4.7.0 | 电脑程序只保留一个窗口，即 Qt 窗口；经典窗口和电脑版 Flutter 程序各发布一个告别版本 | ✅ |
+| 4.7.1 | 电脑上只有一个程序：不再包含 Flutter 程序，手机应用保留 | ✅ |
 | 4.7.3 | 更新一目了然：标题栏按钮、带倒计时的 Windows 通知，以及窗口消失期间的卡片 | ✅ |
 
 ## 社区

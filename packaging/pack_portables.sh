@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One Portable ZIP per platform with both programs (v3.9.4, Tobias' wish):
+# One Portable ZIP per platform (v3.9.4, Tobias' wish):
 #   SteamIdleAutomation-v<version>-<platform>-Portable.zip
 # Takes the finished Portables from the release and uploads the ZIPs to it.
 # Usage: pack_portables.sh <version> windows|linux|macos
@@ -27,16 +27,13 @@ case "$system" in
       d="$work/Windows-$a/$p-Windows-$a-Portable"; mkdir -p "$d"
       t=""; [ "$a" = arm64 ] && t="-windows-arm64"
       get "$p-Python-Tkinter$t-Portable.exe" "$d"
-      get "$p-Flutter-Dart$t-Portable.exe" "$d"
       pack "Windows-$a"
     done ;;
   linux)
     for a in x86_64 arm64; do
-      d="$work/Linux-$a/$p-Linux-$a-Portable"; mkdir -p "$d/Flutter-Dart"
+      d="$work/Linux-$a/$p-Linux-$a-Portable"; mkdir -p "$d"
       get "$p-Python-Tkinter-linux-$a-Portable.AppImage" "$d"
       chmod +x "$d"/*.AppImage
-      get "$p-Flutter-Dart-linux-$a.tar.gz" "$work"
-      tar -xzf "$work/$p-Flutter-Dart-linux-$a.tar.gz" -C "$d/Flutter-Dart"
       pack "Linux-$a"
     done ;;
   macos)
@@ -48,11 +45,9 @@ case "$system" in
       exit 0
     fi
     d="$work/macOS/$p-macOS-Portable"
-    for e in Python-Tkinter Flutter-Dart; do
-      get "$p-$e-macos-arm64-Portable.zip" "$work"
-      mkdir -p "$d/$e"
-      unzip -q "$work/$p-$e-macos-arm64-Portable.zip" -d "$d/$e"
-    done
+    get "$p-Python-Tkinter-macos-arm64-Portable.zip" "$work"
+    mkdir -p "$d"
+    unzip -q "$work/$p-Python-Tkinter-macos-arm64-Portable.zip" -d "$d"
     pack macOS ;;
   *) echo "::error::unknown system: $system"; exit 1 ;;
 esac

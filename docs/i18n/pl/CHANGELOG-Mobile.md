@@ -8,6 +8,12 @@ Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana o
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
+## [4.7.1] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/shared_test.dart`)
+
 ## [4.6.9] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

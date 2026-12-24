@@ -10,7 +10,7 @@ Two sources tell it:
   when no other package covers the game. Free promotions carry an end date as well but are kept for good, so only
   packages marked ``freeweekend`` are looked at.
 * **refused** – the worker was turned away although Steam answers and is online (``worker.py``, second opinion).
-  Remembered in ``licence.json`` per account, shared with the Flutter app (``core/licence.dart``).
+  Remembered in ``licence.json`` per account.
 
 Nothing is unlocked or bypassed: these games are left alone, and they come back by themselves once a licence shows
 up or the waiting time is over. Starting one by hand always works and asks Steam again.

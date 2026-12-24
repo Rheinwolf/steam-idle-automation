@@ -10,6 +10,10 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
+## [4.7.1] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [4.7.0] – 2026-12-24
 
 ### Değiştirildi – Artık tek pencere

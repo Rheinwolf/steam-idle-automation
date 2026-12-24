@@ -1,19 +1,15 @@
 # Spis ustawień
 
-Wszystkie ustawienia są zapisane w `config.json` w folderze danych i wspólne dla obu programów. Nazwa w `code` to klucz w pliku.
+Wszystkie ustawienia są zapisane w `config.json` w folderze danych. Nazwa w `code` to klucz w pliku.
 
-Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumnach: Python/Tkinter od ok. 2100 px szerokości okna (dwie od 1300 px), Flutter/Dart od ok. 1900 px szerokości strony (dwie od 1150 px). Węższe okna zachowują jedną kolumnę.
+Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumnach: Python od ok. 2100 px szerokości okna (dwie od 1300 px). Węższe okna zachowują jedną kolumnę.
 
 ## Ogólne
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
 | `api_key` | puste | klucz Steam Web API (opcjonalny, 32 znaki) |
 | `steam_id` | auto | twój 17-cyfrowy SteamID64 |
-| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; od 3.8.6 Flutter też zna wszystkie 17 i przełącza od razu; działa po ponownym uruchomieniu (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): jeszcze nieprzetłumaczone teksty pojawiają się po `en` (zalecane) lub `de` (niemiecki oryginał) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = arabski od prawej do lewej (zalecane), `ltr` = zawsze od lewej do prawej, `rtl` = zawsze od prawej do lewej |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = jak język (zalecane), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): dane sklepu Steam (gatunki, nazwy) w języku aplikacji (`auto`, zalecane) lub zawsze `english`; hindi zawsze dostaje angielski |
+| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; działa po ponownym uruchomieniu (3.8.3) |
 | `steam_path` | auto | folder Steam |
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | `update_mode` = `off`: Mimo to szukaj nowych wersji i tylko powiadamiaj |

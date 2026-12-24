@@ -6,11 +6,10 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 
 | Systeem | Bestand | Wat het is |
 |---|---|---|
-| Windows – beide programma's | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | één geanimeerde installer voor beide programma's en beide architecturen (x64/ARM64), vink aan wat je wilt |
-| Linux – beide programma's | `…-Linux-Setup.run` | één Setup voor beide programma's: `sh <bestand>`, kies Python, Flutter of beide; toont nieuwe installatie of update; geanimeerd, kiest zelf x86_64 of ARM64 |
-| macOS – beide programma's | `…-macOS-Setup.dmg` | beide apps in één schijfkopie: sleep de gewenste naar *Apps* |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / één bestand, zonder installatie |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / één bestand, zonder installatie |
+| Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | één geanimeerde installer voor x64 en ARM64 |
+| Linux | `…-Linux-Setup.run` | `sh <bestand>`; toont nieuwe installatie of update; geanimeerd, kiest zelf x86_64 of ARM64 |
+| macOS | `…-macOS-Setup.dmg` | schijfkopie: sleep de app naar *Apps* |
+| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / één bestand, zonder installatie |
 | Windows ARM64 (bijv. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | native ARM64-venster; het Steam-deel draait in de x64-emulatie van Windows |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | naar *Programma's* slepen / uitpakken en starten |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | pakket / archief met `install.sh` / één bestand |
@@ -27,7 +26,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 - **Windows-Setup:** dubbelklik, bevestig de Windows-vraag (UAC), klik *Volgende* tot *Voltooien*. Een nieuwere Setup werkt het programma later gewoon bij: hij slaat de licentie- en mappagina over en toont alleen *Bureaubladsnelkoppeling behouden* (aangevinkt als de snelkoppeling nu op het bureaublad staat – uitvinken verwijdert hem). Draait het programma, dan vraagt de Setup eerst en sluit het (netjes, na 6 seconden geforceerd).
 - **Windows-Setup (geanimeerd):** `…-Windows-Setup.exe` toont per programma of het nieuw wordt geïnstalleerd of bijgewerkt, sluit eerst een draaiend programma en kopieert met een live bestandslijst. Kan de animatie niet starten (of met `/VERYSILENT`), dan draait de klassieke wizard. Alle andere bestanden uit de tabel – losse Setups, Portables, macOS, Linux – zitten in `…-All-Files.zip` op de releasepagina.
 - **Overzichtelijkere releasepagina (3.9.4):** elk platform heeft één rij met een vak voor Setup en een voor Portable. Nieuw is één `…-Portable.zip` per platform met beide programma's. Bestanden voor Mac en iPhone volgen na de release.
-- **Linux-Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. Sinds 4.0.3 één bestand voor x86_64 en ARM64 met hetzelfde geanimeerde venster als onder Windows. Zonder bureaublad, of als het venster niet kan openen, vraagt een eenvoudig menu (`--classic` gebruikt dat altijd). Toont per programma nieuwe installatie of update, vraagt welk(e) je wilt (venster of tekstmenu), sluit eerst een draaiend programma en installeert in je thuismap (geen `sudo`). Zonder vragen: `--yes --all` (of `--python` / `--flutter`).
+- **Linux-Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-Setup.run`. Sinds 4.0.3 één bestand voor x86_64 en ARM64 met hetzelfde geanimeerde venster als onder Windows. Zonder bureaublad, of als het venster niet kan openen, vraagt een eenvoudig menu (`--classic` gebruikt dat altijd). Hij toont of het een nieuwe installatie of een update is, sluit eerst een draaiend programma en installeert in je thuismap (geen `sudo`). Zonder vragen: `--yes`.
 - **Windows-portable:** dubbelklik op de `.exe`. SmartScreen kan waarschuwen („onbekende uitgever”) – *Meer informatie → Toch uitvoeren*.
 - **macOS:** open de `.dmg`, sleep de app naar *Programma's*. Eerste start: rechtsklik → **Open** (de app is niet door Apple ondertekend). Of in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
@@ -42,11 +41,13 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 
 ## Updates
 
-Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `check_updates`). Het toont eerst de gezamenlijke wijzigingen van beide programma's, daarna de eigen, en downloadt alleen zijn eigen bestanden.
+Het programma zoekt bij het starten naar een nieuwere release (uit te zetten: `check_updates`) en toont vóór het bijwerken wat er nieuw is.
 
-**Sinds 3.6.8 – update in seconden, zonder installer:** een gevonden update wordt op de achtergrond gedownload (`…-Update.zip`, instelling `update_mode`). Daarna verschijnt **⟳ Update now**; één klik vervangt de programmabestanden en start de app in een paar seconden opnieuw. Lopende Speeltijd- en Prestatie-games blijven lopen en worden door de nieuwe versie overgenomen. Een portable kopie verhuist bij de eerste update naar een map `Steam Idle Automation (Python)` / `(Flutter)` ernaast.
+**Sinds 3.6.8 – update in seconden, zonder installer:** een gevonden update wordt op de achtergrond gedownload (`…-Update.zip`, instelling `update_mode`). Daarna verschijnt **⟳ Update now**; één klik vervangt de programmabestanden en start de app in een paar seconden opnieuw. Lopende Speeltijd- en Prestatie-games blijven lopen en worden door de nieuwe versie overgenomen. Een portable kopie verhuist bij de eerste update naar een map `Steam Idle Automation (Python)` ernaast.
 
 **Sinds 3.9.3 – ook bij installatie voor alle gebruikers (Program Files):** Windows vraagt één keer of het programma wijzigingen mag aanbrengen; na *Ja* verloopt de update net zo, zonder Setup en met doorlopende spellen. Een kopie met de gegevens direct naast het programma en een kopie vanuit de broncode gebruiken nog steeds de Setup of de downloadpagina.
+
+**4.7.1 – Eén programma voor de pc:** **Het Flutter-programma voor de pc is gestopt:** de laatste versie is v4.7.0 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release. **Eenvoudigere Setups:** de Setups voor Windows, Linux en Mac bevatten één programma en vragen niet meer welk je wilt. Een geïnstalleerd Flutter-programma blijft ongemoeid; je kunt het verwijderen zoals elk ander programma.
 
 **4.7.0 – Nog maar één venster:** **Het klassieke venster is weg:** het werd met Tkinter getekend en haperde. Wie het gebruikte, krijgt na de update vanzelf het nieuwe venster (Qt); instellingen en lopende spellen blijven. Terug kan met de oudere versies in het updatevenster of met de afscheidsrelease. Het laatste klassieke venster (v4.6.9) en het laatste Flutter-programma voor de pc (v4.7.0) worden nog één keer als aparte release geplaatst, duidelijk gemarkeerd als laatste versie. Geen enkel programma biedt ze als update aan. ([v4.6.9](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-classic-window) · [Flutter](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app))
 

@@ -12,8 +12,6 @@ Three small pieces, like a hotel wake-up call with a note on the door:
 * **Morning routine** – started with ``--autostart`` the app waits until Steam runs
   (plus a short grace time for the sign-in) and then starts the remembered modes.
 
-The Flutter edition does the same in ``flutter_preview/lib/core/autostart.dart``
-with its own entry name, so both editions can autostart side by side.
 """
 
 from __future__ import annotations
@@ -180,7 +178,7 @@ def _write_modes(modes: list[str]) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         data = {"modes": [m for m in MODES if m in modes]}
-        # Same readable sorted layout as every other file (v3.6.0), shared with the Flutter app.
+        # Same readable sorted layout as every other file (v3.6.0).
         safe_store.atomic_write_json(path, data, keep_backup=False)
     except OSError:
         pass  # resume after restart just does not happen; logged by safe_store

@@ -55,7 +55,6 @@ class _Job:
 
 
 class SharedCases(unittest.TestCase):
-    """The same file is checked by flutter_preview/test/playlists_test.dart."""
 
     def tearDown(self) -> None:
         pl.set_paid(None)

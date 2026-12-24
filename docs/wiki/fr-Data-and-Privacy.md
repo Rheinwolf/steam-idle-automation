@@ -2,7 +2,7 @@
 
 ## Où sont mes données ?
 
-Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux programmes et toutes les versions. *Réglages → Dossier de données* permet de passer à : à côté du programme (portable), le dossier de données d'application du système, ou tout dossier de votre choix. Les fichiers existants sont copiés, rien n'est supprimé.
+Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes les versions. *Réglages → Dossier de données* permet de passer à : à côté du programme (portable), le dossier de données d'application du système, ou tout dossier de votre choix. Les fichiers existants sont copiés, rien n'est supprimé.
 
 ## Fichiers
 
@@ -22,7 +22,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `steam_packages` / `steam_cache.db` (4.6.2) | Catalogue des packages: tous les packages de Steam : nom, prix, contenu, même hors du magasin. Actualiser demande les prix et les changements et ne supprime rien. |
 | `own_games.json` (4.1.5) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
-| `window_python.json`, `window_flutter.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
+| `window_python.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
 | `first_seen.json` | première apparition d'un jeu (protection remboursement) |
 | `own_prices.json` | vos propres prix (cible prix par heure) |
 | `own_times.json` (4.0.7) | vos propres temps de jeu pour finir un jeu |
@@ -51,7 +51,6 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 
 - Chaque fichier est d'abord écrit dans un fichier temporaire au nom unique, vérifié, puis seulement remplacé. Un plantage, une coupure de courant ou un disque plein laissent la version précédente intacte.
 - Avant chaque enregistrement, la dernière bonne version est conservée sous `<fichier>.bak` (une copie par fichier). Si un fichier est endommagé au démarrage, le programme le restaure automatiquement depuis `.bak`, garde l'abîmé sous `<fichier>.corrupt` et vous prévient.
-- Les deux programmes peuvent tourner en même temps : un enregistrement n'écrit que les réglages réellement modifiés et conserve les modifications de l'autre programme (pour le même réglage, le dernier enregistrement l'emporte). Les listes de jeux terminés sont fusionnées, rien ne se perd.
 - Si l'enregistrement échoue (disque plein, pas de droits d'écriture), un message clair s'affiche – ce n'est jamais présenté comme enregistré.
 
 ## Ce qui va où

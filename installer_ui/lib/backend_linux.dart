@@ -1,10 +1,10 @@
 // The real Linux side of the Setup window (v4.0.3).
 //
-// `…-Linux-Setup.run` unpacks this window next to setup.sh and the two program
-// packages for this PC's processor. All real work stays in setup.sh
+// `…-Linux-Setup.run` unpacks this window next to setup.sh and the program
+// package for this PC's processor. All real work stays in setup.sh
 // (packaging/linux_setup.py), so the window and the text menu do the same:
-//   setup.sh --status                      one line per program (see parseStatusLine)
-//   setup.sh --engine python --desktop     installs one program, prints "@phase …"
+//   setup.sh --status                      one line for the program (see parseStatusLine)
+//   setup.sh --engine python --desktop     installs it, prints "@phase …"
 //                                          lines and every copied file
 
 import 'dart:async';
@@ -164,7 +164,7 @@ class LinuxBackend extends SetupBackend {
   Future<void> launch(AppState app) async {
     final dir = app.location ?? app.target;
     if (dir == null) return;
-    final exe = '$dir/${app.kind == AppKind.python ? 'SteamIdleAutomation' : 'steam_idle_preview'}';
+    final exe = '$dir/SteamIdleAutomation';
     if (!File(exe).existsSync()) return;
     // not from the Setup's own folder: that one is deleted when the window closes
     await Process.start(exe, const [], workingDirectory: Platform.environment['HOME'], mode: ProcessStartMode.detached);

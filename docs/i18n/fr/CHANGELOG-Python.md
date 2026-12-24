@@ -10,6 +10,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
+## [4.7.1] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Modifié – Une seule fenêtre

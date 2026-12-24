@@ -1,4 +1,4 @@
-"""The rules of the Inventory page (v4.3.6), shared with the Flutter app, and its desk. Steam is never asked."""
+"""The rules of the Inventory page (v4.3.6), and its desk. Steam is never asked."""
 import json
 import tempfile
 import time

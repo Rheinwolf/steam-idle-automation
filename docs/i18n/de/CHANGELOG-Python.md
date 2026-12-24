@@ -10,6 +10,10 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
+## [4.7.1] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Geändert – Nur noch ein Fenster

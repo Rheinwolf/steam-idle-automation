@@ -8,6 +8,12 @@
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
+## [4.7.1] – 2026-12-24
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +7 (`mobile/test/shared_test.dart`)
+
 ## [4.6.9] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

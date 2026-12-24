@@ -195,19 +195,14 @@ class SharedNamesTest(unittest.TestCase):
     """Program and Setups are built apart; a name changed on one side only would silently end the talk."""
     def test_same_names_everywhere(self):
         isi = (ROOT / "packaging" / "close_running.isi").read_text(encoding="utf-8")
-        dart = (ROOT / "flutter_preview" / "lib" / "core" / "setup_live.dart").read_text(encoding="utf-8")
         linux = (ROOT / "packaging" / "linux_setup.py").read_text(encoding="utf-8")
         window = (ROOT / "installer_ui" / "lib" / "backend_io.dart").read_text(encoding="utf-8")
-        for text in (isi, dart):
-            self.assertIn(setup_live.REQUEST_NAME, text)
-        for text in (dart, linux):
-            self.assertIn(setup_live.LIVE_DIR_SUFFIX, text)
+        self.assertIn(setup_live.REQUEST_NAME, isi)
+        self.assertIn(setup_live.LIVE_DIR_SUFFIX, linux)
         for text in (isi, window):
             self.assertIn("Global\\SiaLive-", text)
-        self.assertIn("Global\\\\Sia", dart)
         for sign in ("Live-", "Heard-", "Ready-"):
             self.assertIn(f"Global\\Sia{sign}", isi)
-            self.assertIn(sign, dart)
             self.assertIn(sign, linux)
 
 

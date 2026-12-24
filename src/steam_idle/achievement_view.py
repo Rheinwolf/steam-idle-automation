@@ -1,9 +1,8 @@
 """Achievement view for one game: list every achievement, unlock or lock single ones.
 
-The worker does the Steam part (``--list-achievements`` / ``--unlock`` / ``--lock``)
-and prints machine-readable lines; this module builds its command, reads those
-lines and adds how many players worldwide own each achievement (Steam Web API,
-no key needed). Same rules as ``flutter_preview/lib/core/achievement_view.dart``.
+The worker does the Steam part (``--list-achievements`` / ``--unlock`` / ``--lock``) and prints
+machine-readable lines; this module builds its command, reads those lines and adds how many players
+worldwide own each achievement (Steam Web API, no key needed).
 """
 
 from __future__ import annotations

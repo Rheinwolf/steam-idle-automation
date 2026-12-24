@@ -215,8 +215,7 @@ class DeskTest(unittest.TestCase):
 
 
 class SharedNightTest(unittest.TestCase):
-    def test_same_words_as_the_flutter_app(self):
-        """The Flutter test reads the same file, so both programs tell the same night in the same words."""
+    def test_a_written_night_word_for_word(self):
         path = Path(__file__).parent / "fixtures" / "shared" / "morning_report.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         box = tempfile.TemporaryDirectory()

@@ -6,8 +6,7 @@ the next morning it only prints the difference. So nothing is counted twice, no 
 games were stopped, paused or handed over to a new version in between.
 
 No window, no network and no translation in :class:`Diary`; the texts are made by :func:`lines` from
-the saved numbers. The Flutter edition (``flutter_preview/lib/core/morning_report.dart``) has the same
-rules, the same ``morning_*`` options and the same file, so the reader may switch programs.
+the saved numbers.
 """
 from __future__ import annotations
 

@@ -123,4 +123,4 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 
 Program gerçekte ne kadar hızlı çalıştığını ve PC'nizin genellikle ne zaman açık olduğunu öğrenir. Bitiş zamanı gerçek bir tarihtir. Nasıl hesaplandığını görmek için imleci ETA kartının üzerine getirin.
 
-**Toplam kalan süre (tüm modlar)** (3.5.0): Genel Bakış'ın üstündeki şerit (Flutter: *Toplam* kutucuğu) Free Packages, Başarımlar ve Oynama süresini birleştirir. Yan yana çalıştıkları için toplam, en yavaş modun – *darboğazın* – bittiği andır, toplam değil. Alınan oyunlar önce açılır, sonra idle edilir; Başarımlar ve Oynama süresi Steam'in 32 yerini paylaşır. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir.
+**Toplam kalan süre (tüm modlar)** (3.5.0): Genel Bakış'ın üstündeki şerit Free Packages, Başarımlar ve Oynama süresini birleştirir. Yan yana çalıştıkları için toplam, en yavaş modun – *darboğazın* – bittiği andır, toplam değil. Alınan oyunlar önce açılır, sonra idle edilir; Başarımlar ve Oynama süresi Steam'in 32 yerini paylaşır. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir.

@@ -2,7 +2,7 @@
 
 A game's wide picture (460 x 215) is looked for in this order:
 
-1. the picture database (``store_pictures.db``, see :mod:`store_pictures`, shared with the Flutter app),
+1. the picture database (``store_pictures.db``, see :mod:`store_pictures`),
 2. Steam's fixed address (``…/apps/<appid>/header.jpg``). Newer games do not have it any more,
 3. Steam's store details (``GetItems`` with ``include_assets``), which name the real address.
    No key needed, up to 100 games per question,
@@ -14,8 +14,7 @@ pause, only for rows on the screen, and its pictures stay in the database: they 
 sent to the phone. The author's name is kept and shown.
 
 What was found where is noted in the same database (table ``notes``); "nobody has one" is asked again
-after ``pic_retry_days``. Losing a note only means asking again. The same rules are in
-``flutter_preview/lib/core/picture_finder.dart``.
+after ``pic_retry_days``. Losing a note only means asking again.
 
 Up to v4.5.6 the lists kept their pictures as single files in ``cover_cache/`` and the notes in
 ``pictures.json`` there. :func:`store_pictures.take_over` brings them into the database, and until
@@ -44,7 +43,7 @@ NOTES_FILE = "pictures.json"
 KEY_PAGE = "https://www.steamgriddb.com/profile/preferences/api"
 
 STYLES = ("any", "alternate", "blurred", "white_logo", "material", "no_logo")
-# setting -> default; the same keys and values in the Flutter app
+# setting -> default
 DEFAULTS: dict[str, Any] = {
     "pic_library": True,             # pictures in the library list of the new window
     "pic_store_lists": True,         # ... and in the Store search and Free Packages (v4.1.7)

@@ -2,7 +2,7 @@
 
 ## ¿Dónde están mis datos?
 
-Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos programas y todas las versiones. *Ajustes → Carpeta de datos* permite cambiar a: junto al programa (portable), la carpeta de datos de apps del sistema o cualquier carpeta. Los archivos existentes se copian, no se borra nada.
+Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas las versiones. *Ajustes → Carpeta de datos* permite cambiar a: junto al programa (portable), la carpeta de datos de apps del sistema o cualquier carpeta. Los archivos existentes se copian, no se borra nada.
 
 ## Archivos
 
@@ -22,7 +22,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `steam_packages` / `steam_cache.db` (4.6.2) | Catálogo de paquetes: todos los paquetes de Steam: nombre, precio y contenido, también fuera de la tienda. Actualizar pregunta precios y cambios y no elimina nada. |
 | `own_games.json` (4.1.5) | tus propios juegos de los últimos minutos, para que el siguiente programa no los tome por otro dispositivo |
 | `eta_stats.json` | lo que ha aprendido la estimación de tiempo |
-| `window_python.json`, `window_flutter.json` | dónde estaba la ventana la última vez (monitor, posición, tamaño, maximizada/pantalla completa) |
+| `window_python.json` | dónde estaba la ventana la última vez (monitor, posición, tamaño, maximizada/pantalla completa) |
 | `first_seen.json` | cuándo apareció un juego por primera vez (protección de reembolso) |
 | `own_prices.json` | tus precios propios (objetivo precio por hora) |
 | `own_times.json` (4.0.7) | tus propios tiempos para terminar un juego |
@@ -51,7 +51,6 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 
 - Cada archivo se escribe primero en un archivo temporal con nombre único, se comprueba y solo entonces se reemplaza. Un cierre inesperado, un corte de luz o un disco lleno dejan intacta la versión anterior.
 - Antes de cada guardado se conserva la última versión buena como `<archivo>.bak` (una copia por archivo). Si un archivo está dañado al iniciar, el programa lo restaura automáticamente desde `.bak`, guarda el dañado como `<archivo>.corrupt` y te avisa.
-- Ambos programas pueden ejecutarse a la vez: al guardar solo se escriben los ajustes que realmente cambiaste y se conservan los cambios del otro programa (para el mismo ajuste gana el guardado posterior). Las listas de juegos terminados se combinan, no se pierde nada.
 - Si el guardado falla (disco lleno, sin permisos de escritura), verás un mensaje claro: nunca se muestra como guardado.
 
 ## Qué va adónde

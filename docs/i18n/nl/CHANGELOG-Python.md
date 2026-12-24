@@ -10,6 +10,10 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
+## [4.7.1] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Gewijzigd – Nog maar één venster

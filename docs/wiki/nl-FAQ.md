@@ -20,8 +20,8 @@ Steam staat 32 tegelijk per account toe. 30 laat ruimte voor jou.
 **Moet de pc aan blijven?**
 Ja, speeltijd telt alleen zolang het programma draait. Stop en ga verder wanneer je wilt – de voortgang wordt bewaard.
 
-**Python of Flutter?**
-Dezelfde functies. Flutter ziet er moderner uit (alleen Windows); Python draait ook op macOS en Linux. Instellingen worden gedeeld, dus je kunt wisselen.
+**Het Flutter-programma voor de pc is gestopt**
+De laatste versie is v4.7.0 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
 
 **Waar is het programma gebleven toen ik het sloot?**
 Met *X-knop van het venster: naast de klok doorlopen* blijft het idlen en zit het als klein pictogram in het meldingsgebied rechtsonder op de taakbalk (misschien achter het ^-pijltje). Klik erop voor het overzicht; via het menu open je het venster weer of kies je *Afsluiten*. Te wijzigen onder *Instellingen → Extra's*.
@@ -33,7 +33,7 @@ Fouten: open een [issue](https://github.com/Rheinwolf/steam-idle-automation/issu
 Ja: *Instellingen → AI-assistenten (MCP)*, zie [AI-assistenten](nl-AI-Assistants).
 
 **Welke talen spreekt het programma?**
-Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Portugees (Brazilië), Nederlands, Pools, Russisch, Oekraïens, Turks, Japans, Chinees (vereenvoudigd en traditioneel), Koreaans, Arabisch en Hindi (3.8.3). Met *Instellingen → Taal: Auto / System* volgt het de weergavetaal van Windows en gebruikt het Engels als die taal ontbreekt. Een wijziging geldt na een herstart. Sinds 3.8.6 spreekt ook het Flutter-programma dezelfde 17 talen; daar geldt een wissel meteen, en *Geavanceerd* stelt de reservetaal voor nog niet vertaalde teksten, de tekstrichting, de getalnotatie en de taal van Steam Store-gegevens in.
+Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Portugees (Brazilië), Nederlands, Pools, Russisch, Oekraïens, Turks, Japans, Chinees (vereenvoudigd en traditioneel), Koreaans, Arabisch en Hindi (3.8.3). Met *Instellingen → Taal: Auto / System* volgt het de weergavetaal van Windows en gebruikt het Engels als die taal ontbreekt. Een wijziging geldt na een herstart.
 
 ## Problemen
 

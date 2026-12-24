@@ -6,7 +6,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 
 Pomyśl o MCP jak o uniwersalnym gniazdku: program jest gniazdkiem, każda aplikacja AI przynosi tę samą wtyczkę.
 
-> W obu programach: Python od 3.5.3, Flutter od 3.9.9.
+> Od 3.5.3.
 
 ## Włączanie (2 kliknięcia)
 

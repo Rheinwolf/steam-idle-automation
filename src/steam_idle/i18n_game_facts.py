@@ -1,7 +1,6 @@
 """Texts of playthrough time, ProtonDB and the new collection rules (v4.3.3), all 17 languages.
 
 One row per text, languages in the order of ``LANGS``; merged into :data:`i18n.TEXTS`.
-``packaging/game_facts_l10n.py`` writes them into the Flutter app.
 """
 from __future__ import annotations
 

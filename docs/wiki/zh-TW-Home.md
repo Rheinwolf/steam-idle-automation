@@ -25,15 +25,11 @@ Steam Idle Automation 會遍歷**你自己的** Steam 收藏庫：累積遊戲�
 | 解決問題 | [常見問題與故障排除](zh-TW-FAQ) |
 | 構建或修改程式碼 | [開發者指南](zh-TW-Developer-Guide) |
 
-## 兩個程式，一個版本
+## 電腦上只有一個程式
 
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| 系統 | Windows、macOS（Apple Silicon）、Linux（x86_64、arm64） | Windows |
-| 外觀 | 經典、輕量 | 現代、3 套主題 |
-| 功能 | 相同——兩個程式保持同一水平 | 相同 |
+Steam Idle Automation 是適用於 Windows、macOS 與 Linux 的 **一個程式**，各處視窗相同。
 
-每個版本都以共同的版本號同時包含兩個程式，它們共享設定和進度（`文件/Steam Idle Automation`）。每個版本還包含 Android 和 iPhone 應用。
+**電腦版 Flutter 程式已停止：** 它的最後版本是 v4.7.0，仍可在[單獨的頁面](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)取得。已安裝的副本可以繼續使用，但不再收到更新。設定與進度是共用的：安裝此版本中的程式即可繼續。手機應用程式會保留，並隨每個版本提供。
 
 ## 重要
 

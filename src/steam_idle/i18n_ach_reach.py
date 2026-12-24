@@ -1,6 +1,5 @@
 """Texts of the table "what is possible" in the Achievements tab (v4.6.4) in all 17 languages, merged into
-:data:`i18n.TEXTS`. One text per line, in the order of :data:`KEYS`. The Flutter app gets them from
-``packaging/ach_reach_l10n.py``.
+:data:`i18n.TEXTS`. One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations
 
