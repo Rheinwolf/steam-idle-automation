@@ -167,6 +167,13 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | acesso ao IGDB, coluna da biblioteca, dias até consultar o IGDB de novo (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
 | `licence_check` / `licence_retry_days` | sim / 7 | Pular jogos sem licença / Perguntar ao Steam de novo após (dias) [1–365] (4.1.8) |
+| `dlc_check` | sim | Pular conquistas de DLCs que não estão na conta (4.8.3) |
+| `dlc_archived` | sim | Pular também conquistas arquivadas (4.8.3) |
+| `dlc_button` | sim | Mostrar "DLCs em falta" acima da lista (4.8.3) |
+| `dlc_prices` | sim | Consultar o preço das DLCs em falta (4.8.3) |
+| `dlc_retry_days` | 7 | Verificar esses jogos de novo após (dias) (4.8.3) |
+| `dlc_click_minutes` | 10 | Verificar de novo após abrir uma DLC na Steam (minutos) (4.8.3) |
+| `dlc_price_hours` | 24 | Guardar preços das DLCs em falta (horas) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
 | `limit_watch` | sim | Avisar quando eu mesmo iniciar um jogo e todas as vagas do Steam estiverem ocupadas (4.4.2) |
 | `limit_watch_action` | `room` | O que acontece então: `tell` = Apenas avisar / `room` = Avisar, e um jogo em idle cede a vaga |

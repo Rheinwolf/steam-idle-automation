@@ -39,6 +39,10 @@ Abas **Todas / Abertas / Concluídas / Verificadas / Puladas**. *Verificadas* s�
 
 - **Tentar protegidas de novo:** as abas de Conquistas têm um botão novo *🔁 Tentar protegidas de novo (n)*, como *Tentar ignorados de novo* em Free Packages. Ele manda cada título de *Verificados* de volta para *Abertos*, e a próxima rodada de Conquistas o verifica de novo com a lista atual da Steam. Conquistas que a Steam marca como protegidas (só servidor) continuam impossíveis de desbloquear por qualquer ferramenta – tentar de novo ajuda quando um jogo foi atualizado ou algo falhou antes. (3.3.7) Desde a 3.3.9 o botão *🔁 Tentar de novo ▾* só aparece na aba *Verificados*, afastado e sem número; o menu oferece todos os títulos protegidos, e um único título é tentado de novo com clique direito.
 - **Sem licença:** Depois de um fim de semana gratuito, um reembolso ou um empréstimo, o jogo continua na lista, mas o Steam não o inicia mais. Esses jogos contam como verificados em vez de falhar em toda execução e voltam sozinhos assim que forem seus. (4.1.8)
+- **A sessão continua:** a Steam não desbloqueia conquistas de uma DLC que não está na sua conta, e mesmo assim o programa batia em cada porta. Agora ele pergunta antes à Steam, pula essas conquistas, marca o jogo assim que o resto está pronto e passa a vaga ao próximo. Conquistas arquivadas pelo desenvolvedor também são puladas. (4.8.3)
+- **“DLCs em falta”:** um botão acima da lista de conquistas mostra cada DLC com o jogo, o número de conquistas e o preço. Uma grátis abre na Steam com um clique; o programa nunca compra nem adiciona nada sozinho. (4.8.3)
+- **Volta sozinho:** assim que a DLC está na conta, 10 minutos depois de abri-la na Steam ou após 7 dias, o jogo fica aberto de novo. Tudo pode ser ajustado ou desligado. (4.8.3)
+- **Sem pausa após uma recusa:** se a Steam recusa uma conquista, o programa não espera mais antes da próxima. (4.8.3)
 - **Números de linha:** o número bem à esquerda mostra o lugar na lista como ela aparece agora. Serve só de orientação ao rolar e não ordena nada; a ordem vem do menu. Pode ser desligado nas configurações. (4.1.9)
 
 ## Conquistas protegidas

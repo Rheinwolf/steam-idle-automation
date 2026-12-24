@@ -4,6 +4,15 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.8.3] – 2026-12-24
+
+### Naprawiono – Zacięcie na 244 z 1001: reszta należy do DLC
+- **Sesja idzie dalej:** Steam nie odblokowuje osiągnięć z DLC, którego nie ma na koncie, a program i tak pukał do każdych drzwi. Teraz najpierw pyta Steam, pomija je, odhacza grę, gdy cała reszta jest gotowa, i oddaje miejsce następnej. Pomijane są też osiągnięcia zarchiwizowane przez twórcę.
+- **„Brakujące DLC”:** przycisk nad listą osiągnięć pokazuje każde takie DLC z grą, liczbą osiągnięć i ceną. Darmowe otwiera się w Steam jednym kliknięciem; program sam nigdy niczego nie kupuje ani nie dodaje.
+- **Wraca sama:** gdy DLC jest już na koncie, 10 minut po otwarciu go w Steam albo po 7 dniach gra znów jest otwarta. Wszystko można ustawić lub wyłączyć.
+- **Bez przerwy po odmowie:** gdy Steam odrzuci osiągnięcie, program nie czeka już przed następnym.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Dodano – Historia cen całego rynku

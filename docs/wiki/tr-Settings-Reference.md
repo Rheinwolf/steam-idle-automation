@@ -167,6 +167,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB erişimi, kütüphane sütunu, IGDB'ye yeniden sorulana kadar geçen gün (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
 | `licence_check` / `licence_retry_days` | açık / 7 | Lisansı olmayan oyunları atla / Steam'e yeniden sorma süresi (gün) [1–365] (4.1.8) |
+| `dlc_check` | açık | Hesapta olmayan DLC'lerin başarımlarını atla (4.8.3) |
+| `dlc_archived` | açık | Arşivlenmiş başarımları da atla (4.8.3) |
+| `dlc_button` | açık | Listenin üstünde "Eksik DLC'ler" göster (4.8.3) |
+| `dlc_prices` | açık | Eksik DLC'lerin fiyatına bak (4.8.3) |
+| `dlc_retry_days` | 7 | Bu oyunları yeniden kontrol et (gün sonra) (4.8.3) |
+| `dlc_click_minutes` | 10 | Steam'de DLC açıldıktan sonra yeniden kontrol et (dakika) (4.8.3) |
+| `dlc_price_hours` | 24 | Eksik DLC fiyatlarını sakla (saat) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
 | `limit_watch` | açık | Kendim bir oyun başlattığımda tüm Steam yerleri doluysa bildir (4.4.2) |
 | `limit_watch_action` | `room` | O zaman ne olur: `tell` = Yalnızca bildir / `room` = Bildir ve bekleyen bir oyun yer açsın |

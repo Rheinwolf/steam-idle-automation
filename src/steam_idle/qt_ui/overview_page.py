@@ -18,13 +18,13 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
                                 TitleLabel, ToggleButton)
 
-from .. import beat_times, config as cfg, family, game_cheats, licence, playlists, slot_share
+from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, playlists, slot_share
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import gpu_guard, playlists_dialog, scrolling
+from . import dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -217,6 +217,10 @@ class OverviewPage(QWidget):
         self.retry_btn = PushButton(FIF.UPDATE, t("ach_retry_menu_all", n=0), self)
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
         bar.addWidget(self.retry_btn)
+        self.dlc_btn = PushButton(FIF.APPLICATION, t("dlcs_btn", n=0), self)
+        self.dlc_btn.clicked.connect(lambda: dlc_dialog.open_missing(win))
+        self.dlc_btn.hide()
+        bar.addWidget(self.dlc_btn)
         bar.addStretch(1)
         self.ach_table_btn = ToggleButton(FIF.CERTIFICATE, t("ar_btn"), self)
         self.ach_table_btn.setToolTip(t("ach_table_on"))
@@ -488,6 +492,9 @@ class OverviewPage(QWidget):
         if achievements:
             self.retry_btn.setText(t("ach_retry_menu_all", n=number(counts[ACH_TAB_CHECKED])))
             self.retry_btn.setVisible(self.model.tab == ACH_TAB_CHECKED and counts[ACH_TAB_CHECKED] > 0)
+        missing = sum(1 for r in self.model.all_rows() if r.blocked) if achievements and self.win.settings.dlc_button else 0
+        self.dlc_btn.setText(t("dlcs_btn", n=number(missing)))
+        self.dlc_btn.setVisible(missing > 0)
         self.count_label.setText(t("qt_rows_shown", shown=number(self.model.rowCount()),
                                    total=number(len(self.model.all_rows()))))
         total = snap.total if snap else None
@@ -702,7 +709,9 @@ class OverviewPage(QWidget):
             if row.state in ("done", "checked"):
                 add(FIF.SYNC, "lib_ctx_requeue_ach", lambda: live.requeue([row.appid], row.name))
             if row.state == "checked":
-                add(FIF.UPDATE, "lic_retry" if row.detail else "lib_ctx_retry_protected", lambda: live.requeue([row.appid], protected=True))
+                add(FIF.UPDATE, "dlcs_again" if row.detail == dlc_sets.MISSING else "lic_retry" if row.detail else "lib_ctx_retry_protected", lambda: live.requeue([row.appid], protected=True))
+            if row.blocked:
+                add(FIF.INFO, "dlcs_ctx", lambda: dlc_dialog.open_missing(self.win, row.appid))
         else:
             add(FIF.PLAY, "lib_ctx_start_playtime", lambda: live.start_single(PLAYTIME, row.appid))
             if row.appid < FIRST_DEMO_APPID:

@@ -167,6 +167,13 @@
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 访问、库中的列、多少天后重新询问 IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 开 / 14 / 2.0 | 退款保护 |
 | `licence_check` / `licence_retry_days` | 开 / 7 | 跳过没有许可证的游戏 / 多少天后再次询问 Steam [1–365] (4.1.8) |
+| `dlc_check` | 开 | 跳过账户中没有的 DLC 的成就 (4.8.3) |
+| `dlc_archived` | 开 | 也跳过已归档的成就 (4.8.3) |
+| `dlc_button` | 开 | 在列表上方显示“缺少的 DLC” (4.8.3) |
+| `dlc_prices` | 开 | 查询缺少的 DLC 的价格 (4.8.3) |
+| `dlc_retry_days` | 7 | 多少天后重新检查此类游戏 (4.8.3) |
+| `dlc_click_minutes` | 10 | 在 Steam 中打开 DLC 后多久重新检查（分钟） (4.8.3) |
+| `dlc_price_hours` | 24 | 缺少的 DLC 价格保留（小时） (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
 | `limit_watch` | 开 | 当我自己启动游戏而 Steam 位置已满时通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此时的处理: `tell` = 仅通知 / `room` = 通知，并由一个挂机游戏让出位置 |

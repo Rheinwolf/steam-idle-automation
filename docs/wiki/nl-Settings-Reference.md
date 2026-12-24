@@ -167,6 +167,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | toegang tot IGDB, kolom in de bibliotheek, dagen tot IGDB opnieuw wordt gevraagd (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | aan / 14 / 2,0 | terugbetalingsbescherming |
 | `licence_check` / `licence_retry_days` | aan / 7 | Spellen zonder licentie overslaan / Steam opnieuw vragen na (dagen) [1–365] (4.1.8) |
+| `dlc_check` | aan | Achievements overslaan van DLC's die niet op het account staan (4.8.3) |
+| `dlc_archived` | aan | Ook gearchiveerde achievements overslaan (4.8.3) |
+| `dlc_button` | aan | "Ontbrekende DLC's" boven de lijst tonen (4.8.3) |
+| `dlc_prices` | aan | Opzoeken wat de ontbrekende DLC's kosten (4.8.3) |
+| `dlc_retry_days` | 7 | Zulke spellen opnieuw controleren na (dagen) (4.8.3) |
+| `dlc_click_minutes` | 10 | Opnieuw controleren nadat een DLC in Steam is geopend (minuten) (4.8.3) |
+| `dlc_price_hours` | 24 | Prijzen van ontbrekende DLC's bewaren (uren) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
 | `limit_watch` | aan | Melden als ik zelf een spel start en alle Steam-plekken bezet zijn (4.4.2) |
 | `limit_watch_action` | `room` | Wat er dan gebeurt: `tell` = Alleen melden / `room` = Melden, en een idle-spel maakt plaats |

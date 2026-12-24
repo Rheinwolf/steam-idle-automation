@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 4.8.0 | La finestra non si blocca più mentre l’inventario si carica; il mercato di Steam dice che cosa aspetta | ✅ |
 | 4.8.1 | Tutte le impostazioni della cache dell’app sono ordinate in un unico posto nelle impostazioni | ✅ |
 | 4.8.2 | Se vuoi, l’andamento dei prezzi di ogni oggetto del mercato di Steam, e intervalli di aggiornamento separati per i tuoi oggetti e per tutto il mercato | ✅ |
+| 4.8.3 | Gli obiettivi di un DLC mancante non bloccano più la sessione, e il programma mostra quale DLC contiene il resto e quanto costa | ✅ |
 
 ## Comunità
 

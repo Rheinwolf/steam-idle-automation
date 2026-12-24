@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.3] – 2026-12-24
+
+### Opgelost – Vast op 244 van 1001: de rest hoort bij een DLC
+- **De run gaat verder:** Steam ontgrendelt geen achievements van een DLC die niet op je account staat, en toch klopte het programma op elke deur. Nu vraagt het Steam eerst, laat ze weg, vinkt het spel af zodra de rest klaar is en geeft de plek aan het volgende. Door de ontwikkelaar gearchiveerde achievements worden ook overgeslagen.
+- **‘Ontbrekende DLC's’:** een knop boven de achievementlijst toont elke DLC met het spel, het aantal achievements en de prijs. Een gratis DLC opent met één klik in Steam; het programma koopt of haalt nooit iets vanzelf.
+- **Komt vanzelf terug:** zodra de DLC op het account staat, 10 minuten nadat je hem in Steam hebt geopend of na 7 dagen, is het spel weer open. Alles is instelbaar en uit te zetten.
+- **Geen pauze na een weigering:** weigert Steam een achievement, dan wacht het programma niet meer voor het volgende.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Toegevoegd – Het prijsverloop van de hele markt

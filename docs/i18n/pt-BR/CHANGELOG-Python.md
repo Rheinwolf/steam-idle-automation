@@ -4,6 +4,15 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.8.3] – 2026-12-24
+
+### Corrigido – Parado em 244 de 1001: o resto pertence a uma DLC
+- **A sessão continua:** a Steam não desbloqueia conquistas de uma DLC que não está na sua conta, e mesmo assim o programa batia em cada porta. Agora ele pergunta antes à Steam, pula essas conquistas, marca o jogo assim que o resto está pronto e passa a vaga ao próximo. Conquistas arquivadas pelo desenvolvedor também são puladas.
+- **“DLCs em falta”:** um botão acima da lista de conquistas mostra cada DLC com o jogo, o número de conquistas e o preço. Uma grátis abre na Steam com um clique; o programa nunca compra nem adiciona nada sozinho.
+- **Volta sozinho:** assim que a DLC está na conta, 10 minutos depois de abri-la na Steam ou após 7 dias, o jogo fica aberto de novo. Tudo pode ser ajustado ou desligado.
+- **Sem pausa após uma recusa:** se a Steam recusa uma conquista, o programa não espera mais antes da próxima.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Adicionado – O histórico de preços de todo o mercado

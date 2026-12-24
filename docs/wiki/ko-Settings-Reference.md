@@ -167,6 +167,13 @@
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | IGDB 접근, 라이브러리 열, IGDB에 다시 물어보기까지의 일수 (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `licence_check` / `licence_retry_days` | 켜짐 / 7 | 라이선스가 없는 게임 제외 / Steam에 다시 물을 때까지 (일) [1–365] (4.1.8) |
+| `dlc_check` | 켜짐 | 계정에 없는 DLC의 도전 과제 건너뛰기 (4.8.3) |
+| `dlc_archived` | 켜짐 | 보관된 도전 과제도 건너뛰기 (4.8.3) |
+| `dlc_button` | 켜짐 | 목록 위에 "없는 DLC" 표시 (4.8.3) |
+| `dlc_prices` | 켜짐 | 없는 DLC의 가격 조회 (4.8.3) |
+| `dlc_retry_days` | 7 | 이런 게임을 다시 확인할 때까지(일) (4.8.3) |
+| `dlc_click_minutes` | 10 | Steam에서 DLC를 연 뒤 다시 확인할 때까지(분) (4.8.3) |
+| `dlc_price_hours` | 24 | 없는 DLC 가격 보관(시간) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
 | `limit_watch` | 켜짐 | 내가 직접 게임을 시작했는데 Steam 자리가 모두 찼으면 알림 (4.4.2) |
 | `limit_watch_action` | `room` | 그때의 동작: `tell` = 알리기만 함 / `room` = 알리고, 방치 중인 게임이 자리를 내줌 |

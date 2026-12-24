@@ -167,6 +167,13 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `igdb_client_id` / `igdb_client_secret` / `beat_column` / `beat_cache_days` | – / – / `true` / 30 | dostęp do IGDB, kolumna w bibliotece, dni do ponownego zapytania IGDB (4.0.7) |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `licence_check` / `licence_retry_days` | wł. / 7 | Pomijaj gry bez licencji / Zapytaj Steam ponownie po (dniach) [1–365] (4.1.8) |
+| `dlc_check` | wł. | Pomijaj osiągnięcia z DLC, których nie ma na koncie (4.8.3) |
+| `dlc_archived` | wł. | Pomijaj też zarchiwizowane osiągnięcia (4.8.3) |
+| `dlc_button` | wł. | Pokazuj „Brakujące DLC” nad listą (4.8.3) |
+| `dlc_prices` | wł. | Sprawdzaj ceny brakujących DLC (4.8.3) |
+| `dlc_retry_days` | 7 | Sprawdzaj takie gry ponownie po (dniach) (4.8.3) |
+| `dlc_click_minutes` | 10 | Sprawdź ponownie po otwarciu DLC w Steam (minuty) (4.8.3) |
+| `dlc_price_hours` | 24 | Przechowuj ceny brakujących DLC (godziny) (4.8.3) |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `limit_watch` | wł. | Powiadom, gdy sam uruchamiam grę, a wszystkie miejsca Steam są zajęte (4.4.2) |
 | `limit_watch_action` | `room` | Co się wtedy dzieje: `tell` = Tylko powiadom / `room` = Powiadom, a gra w idle zwolni miejsce |

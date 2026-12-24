@@ -4,6 +4,15 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.8.3] – 2026-12-24
+
+### Corrigé – Bloqué à 244 sur 1001 : le reste appartient à un DLC
+- **La session continue :** Steam ne débloque pas les succès d’un DLC absent de ton compte, et le programme frappait pourtant à chaque porte. Il demande maintenant d’abord à Steam, les laisse de côté, coche le jeu dès que tout le reste est débloqué et donne sa place au suivant. Les succès archivés par le développeur sont aussi ignorés.
+- **« DLC manquants » :** un bouton au-dessus de la liste des succès montre chaque DLC concerné avec son jeu, le nombre de succès et le prix. Un DLC gratuit s’ouvre dans Steam d’un clic ; le programme n’achète et n’ajoute jamais rien tout seul.
+- **Revient tout seul :** dès que le DLC est sur le compte, 10 minutes après l’avoir ouvert dans Steam ou après 7 jours, le jeu est de nouveau ouvert. Tout se règle ou se désactive.
+- **Pas de pause après un refus :** si Steam refuse un succès, le programme n’attend plus avant le suivant.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Ajouté – L’historique des prix de tout le marché

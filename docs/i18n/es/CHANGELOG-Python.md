@@ -4,6 +4,15 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.8.3] – 2026-12-24
+
+### Corregido – Atascado en 244 de 1001: el resto pertenece a un DLC
+- **La sesión sigue:** Steam no desbloquea los logros de un DLC que no está en tu cuenta, y aun así el programa llamaba a cada puerta. Ahora pregunta antes a Steam, los omite, marca el juego en cuanto lo demás está listo y cede su sitio al siguiente. También se omiten los logros archivados por el desarrollador.
+- **«DLC que faltan»:** un botón sobre la lista de logros muestra cada DLC con su juego, el número de logros y el precio. Uno gratis se abre en Steam con un clic; el programa nunca compra ni añade nada por su cuenta.
+- **Vuelve solo:** en cuanto el DLC está en la cuenta, 10 minutos después de abrirlo en Steam o tras 7 días, el juego vuelve a estar abierto. Todo se puede ajustar o apagar.
+- **Sin pausa tras un rechazo:** si Steam rechaza un logro, el programa ya no espera antes del siguiente.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Añadido – El historial de precios de todo el mercado

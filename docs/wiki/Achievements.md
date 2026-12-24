@@ -39,6 +39,10 @@ Tabs **All / Open / Finished / Checked / Skipped**. *Checked* are games where no
 
 - **Retry protected:** the Achievements tabs have a new button *🔁 Retry protected (n)*, like *Retry skipped* in Free Packages. It sends every title from *Checked* back to *Open*, and the next Achievements run checks it again against Steam's current list. Achievements that Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry helps when a game was updated or something failed before. (3.3.7) Since 3.3.9 the button *🔁 Retry ▾* only appears on the *Checked* tab, set apart and without a number; its menu offers all protected titles, and a single title is retried with a right-click.
 - **No licence:** After a free weekend, a refund or a loan the game stays in the list, but Steam no longer starts it. Such games count as checked instead of failing in every run, and come back by themselves once you own them. (4.1.8)
+- **The run moves on:** Steam does not unlock achievements of a DLC that is not on your account, and the program knocked at each of them anyway. Now it asks Steam first, leaves them out, checks the game off once everything else is done and gives its place to the next one. Achievements the developer has archived are left out as well. (4.8.3)
+- **“Missing DLCs”:** A button above the achievements list shows every such DLC with its game, the number of achievements and the price. A free one opens in Steam with one click; the program never buys or adds anything by itself. (4.8.3)
+- **Comes back by itself:** Once the DLC is on the account, 10 minutes after you opened it in Steam, or after 7 days, the game is open again. All of this can be adjusted or switched off. (4.8.3)
+- **No pause after a refusal:** If Steam turns down an achievement, the program no longer waits before the next one. (4.8.3)
 - **Row numbers:** the number on the far left shows the place in the list as it is shown right now. It is only a guide while scrolling and sorts nothing; the order comes from the menu. Can be switched off in the settings. (4.1.9)
 
 ## Protected achievements

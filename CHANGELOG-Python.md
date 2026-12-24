@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.8.3] – 2026-12-24
+
+### Fixed – Stuck at 244 of 1001: the rest belongs to a DLC
+- **The run moves on:** Steam does not unlock achievements of a DLC that is not on your account, and the program knocked at each of them anyway. Now it asks Steam first, leaves them out, checks the game off once everything else is done and gives its place to the next one. Achievements the developer has archived are left out as well.
+- **“Missing DLCs”:** A button above the achievements list shows every such DLC with its game, the number of achievements and the price. A free one opens in Steam with one click; the program never buys or adds anything by itself.
+- **Comes back by itself:** Once the DLC is on the account, 10 minutes after you opened it in Steam, or after 7 days, the game is open again. All of this can be adjusted or switched off.
+- **No pause after a refusal:** If Steam turns down an achievement, the program no longer waits before the next one.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Added – The price history of the whole market

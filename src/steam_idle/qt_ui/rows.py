@@ -4,6 +4,7 @@ from __future__ import annotations
 import random
 from typing import Callable
 
+from .. import dlc_sets
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, Game
 from ..progress import (ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                         ROW_RUNNING, ROW_WAITING, Row)
@@ -24,6 +25,8 @@ def state_text(row: Row, t: Callable[..., str]) -> str:
         return t(JOB_TEXTS.get(row.detail, "state_running"))
     if row.state == ROW_FILTERED and row.detail:
         return t("fam_hold_" + row.detail)      # a borrowed game says why it stays out
+    if row.state == ROW_CHECKED and row.detail == dlc_sets.MISSING:
+        return dlc_sets.state_text(t, row.appid)
     if row.state == ROW_CHECKED and row.detail:
         return t("lic_checked")                 # v4.1.8: not protected, there is no licence
     return t(ROW_TEXTS[row.state])
@@ -39,6 +42,8 @@ def progress_text(row: Row, *, achievements: bool, loading: bool = False, endles
         text = f"{row.unlocked} / {row.total_achievements}"
         if row.protected and row.unlocked < row.total_achievements:
             text += f"  (🔒 {row.protected})"
+        if row.blocked:
+            text += f"  (🧩 {row.blocked})"         # v4.8.3: these need a DLC that is not on the account
         return text
     if endless and row.state == ROW_RUNNING:
         return endless

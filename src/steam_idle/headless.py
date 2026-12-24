@@ -26,13 +26,13 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
-from .i18n import Translator
+from .i18n import Translator, steam_language
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
                       fetch_achievement_progress, fetch_library, find_steam_folder, with_achievement_count)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
@@ -129,6 +129,8 @@ class Engine(RankMixin):
         self._family_reader = family.Reader(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
         self._family_force = False
+        self._next_dlc = self._next_offers = 0.0        # v4.8.3: games that wait for a DLC, and what it costs
+        self._offers_asking = False
         self._family_waits = self._family_asking = False    # v4.4.7: needs the sign-in renewed first
         self._other_next_check = 0.0
         self._other_busy = False
@@ -333,6 +335,10 @@ class Engine(RankMixin):
             self._start_wanted()
         if self._family_waits and not self.loading:
             self._family_catch_up()
+        if now >= self._next_dlc:
+            self._next_dlc = now + 10.0
+            self._dlc_back()
+            self.dlc_offers()
         minutes = self.settings.auto_refresh_minutes
         if self.runners and minutes > 0 and now >= self._next_refresh and not self.loading and not self._steam_down:
             self._next_refresh = now + minutes * 60
@@ -716,6 +722,47 @@ class Engine(RankMixin):
         """Ask Steam for the family again, however fresh the saved answer is."""
         self._family_force = True
         self._load_library(lambda _games: self._retarget(), silent=False)
+
+    def _dlc_back(self) -> None:
+        """v4.8.3: games that waited for a DLC long enough, or got it meanwhile, join the run again."""
+        if not self.games or self.loading:
+            return
+        due = set(dlc_sets.take_due())
+        names = sorted((g.name for g in self.games if g.appid in due), key=str.lower)
+        if names:
+            self.log(self.t("dlcs_log_back", names=", ".join(names[:5]) + (" …" if len(names) > 5 else "")))
+            self._feed(self.games)
+
+    def dlc_offers(self, force: bool = False, then: Optional[Callable[[int], None]] = None) -> bool:
+        """Ask the store what the missing DLCs cost. ``then`` learns how many answers came."""
+        now = time.monotonic()
+        if self._offers_asking or (now < self._next_offers and not force):
+            return False
+        wanted = dlc_sets.prices_due(force=force)
+        if not wanted:
+            return False
+        self._offers_asking, self._next_offers = True, now + 600.0      # after a failure not again at once
+        country, language = self.settings.price_country, steam_language(self.t.language)
+
+        def work() -> None:
+            try:
+                found = dlc_sets.fetch_offers(wanted, country, language)
+            except Exception as exc:  # noqa: BLE001 - a price is never worth a crash
+                dlog_warn("lib", f"DLC prices: {exc.__class__.__name__}")
+                found = {}
+            dlc_sets.set_offers(found)
+
+            def done() -> None:
+                self._offers_asking = False
+                if len(found) == len(wanted):
+                    self._next_offers = 0.0
+                if then is not None:
+                    then(len(found))
+
+            self.post(done)
+
+        threading.Thread(target=work, daemon=True).start()
+        return True
 
     def _family_catch_up(self) -> None:
         """The library did not wait for the invisible browser that renews the sign-in: do that now."""

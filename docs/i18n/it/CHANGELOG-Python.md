@@ -4,6 +4,15 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.8.3] – 2026-12-24
+
+### Corretto – Fermo a 244 su 1001: il resto appartiene a un DLC
+- **La sessione prosegue:** Steam non sblocca gli obiettivi di un DLC che non è sul tuo account, eppure il programma bussava a ogni porta. Ora chiede prima a Steam, li salta, spunta il gioco appena tutto il resto è fatto e cede il posto al prossimo. Saltati anche gli obiettivi archiviati dallo sviluppatore.
+- **«DLC mancanti»:** un pulsante sopra l’elenco degli obiettivi mostra ogni DLC con il gioco, il numero di obiettivi e il prezzo. Uno gratuito si apre in Steam con un clic; il programma non compra né aggiunge mai nulla da solo.
+- **Torna da solo:** appena il DLC è sull’account, 10 minuti dopo averlo aperto in Steam o dopo 7 giorni, il gioco è di nuovo aperto. Tutto si può regolare o disattivare.
+- **Nessuna pausa dopo un rifiuto:** se Steam rifiuta un obiettivo, il programma non aspetta più prima del successivo.
+- **Tests:** +27 (`tests/test_dlc_sets.py`)
+
 ## [4.8.2] – 2026-12-24
 
 ### Aggiunto – L’andamento dei prezzi di tutto il mercato

@@ -55,6 +55,9 @@ bool SteamAPI_ISteamUserStats_SetAchievement(void *self, const char *n) {
     for (int i = 0; i < 3; i++) if (!strcmp(n, names[i])) { achieved[i] = true; return true; } return false; }
 bool SteamAPI_ISteamUserStats_StoreStats(void *self) { stored++; return true; }
 #ifdef MODERN
+void *SteamAPI_SteamApps_v008(void) { return &client_obj; }
+bool SteamAPI_ISteamApps_BIsSubscribedApp(void *self, uint32_t appid) { return self == &client_obj && appid == 480; }
+bool SteamAPI_ISteamApps_BIsDlcInstalled(void *self, uint32_t appid) { return self == &client_obj && appid == 481; }
 static int32_t stat_kills = 7; static float stat_feet = 1.5f; static int resets = 0;
 int fake_stat_kills(void) { return stat_kills; }
 float fake_stat_feet(void) { return stat_feet; }
