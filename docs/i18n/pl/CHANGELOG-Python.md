@@ -10,7 +10,9 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+### Naprawiono – Wyszukiwanie pakietów
+- **Stare pakiety znikają:** Gdy katalog pakietów był po raz pierwszy kompletny, wyszukiwarka mogła dalej pokazywać nieaktualne pakiety. Teraz znikają od razu.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 

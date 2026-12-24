@@ -10,7 +10,9 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Sin cambios propios – ver el [registro común](CHANGELOG.md).
+### Corregido – Búsqueda de packs
+- **Los packs antiguos desaparecen:** Cuando el catálogo de packs se completaba por primera vez, la búsqueda podía seguir mostrando packs obsoletos. Ahora desaparecen enseguida.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 
