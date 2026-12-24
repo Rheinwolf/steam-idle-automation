@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.5] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### Düzeltildi – Günlük kullanımın kaydında bulundu

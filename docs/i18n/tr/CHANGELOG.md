@@ -9,6 +9,14 @@ v4.7.0'a kadar PC için iki program vardı. Her birinin kendi değişiklik günl
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.5] – 2026-12-24
+
+### Eklendi – Bildirimler – doğrudan telefon uygulamasından
+- **Android: anında, ikinci uygulama olmadan:** Telefon uygulaması PC ile kendi hattını açık tutar; evde doğrudan, dışarıda kendi posta kutunuz üzerinden. Android bunun için gizleyebileceğiniz küçük sessiz bir bildirim gösterir. Neyin bildirileceğini siz seçersiniz.
+- **iPhone: hazırlandı, henüz bitmedi:** Gerçek anlık bildirim için ücretli bir Apple geliştirici hesabı ve kendi Cloudflare posta kutunuzda bir anahtar gerekir. O zamana kadar uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden bir bildirim geç gelebilir.
+- **Test düğmesi:** PC'de ve telefon uygulamasında. ntfy uygulaması başka bir yol olarak kalır, ama artık gerekli değildir.
+- **Posta kutusunu kullanıyorsanız:** PC'de bir kez daha kurun; bildirimler dışarıda da anında gelir. Telefonlar eşleşmiş kalır.
+
 ## [4.7.3] – 2026-12-24
 
 ### Eklendi – Güncellemeler göz önünde

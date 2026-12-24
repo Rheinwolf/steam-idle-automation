@@ -4,6 +4,12 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [4.7.5] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.7.3] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

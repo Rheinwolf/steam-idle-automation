@@ -61,6 +61,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
 - Pilot poza domem (4.5.9, tylko jeśli go skonfigurujesz): zapieczętowane wiadomości idą przez twoje własne konto Cloudflare. Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
+- Powiadomienia – prosto z aplikacji w telefonie (4.7.5): Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 
 ## Sekrety
 

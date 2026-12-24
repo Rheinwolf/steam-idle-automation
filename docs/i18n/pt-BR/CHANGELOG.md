@@ -9,6 +9,14 @@ Até a v4.7.0 havia dois programas para PC. Cada um tem seu próprio registro; o
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.5] – 2026-12-24
+
+### Adicionado – Notificações – direto do app do celular
+- **Android: na hora e sem outro app:** O app do celular mantém sua própria linha com o PC, em casa diretamente e na rua pela sua própria caixa postal. O Android mostra para isso um pequeno aviso silencioso, que você pode ocultar. Você escolhe o que é avisado.
+- **iPhone: preparado, ainda não pronto:** O push de verdade precisa de uma conta paga de desenvolvedor da Apple e de uma chave na sua própria caixa postal do Cloudflare. Até lá, o iOS decide quando o app pode verificar, então um aviso pode atrasar.
+- **Botão de teste:** No PC e no app do celular. O app ntfy continua como outro caminho, mas não é mais necessário.
+- **Se você usa a caixa postal:** Configure-a mais uma vez no PC, e os avisos chegam na hora também na rua. Os celulares continuam pareados.
+
 ## [4.7.3] – 2026-12-24
 
 ### Adicionado – Atualizações bem visíveis

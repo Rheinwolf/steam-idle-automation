@@ -88,6 +88,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Ausprobieren ohne PC:** *Demo ausprobieren* auf dem Startbildschirm oder unter *Über* öffnet alle Seiten mit einem ausgedachten PC und erfundenen Spielen. Ein Banner sagt das dazu, nichts geht an Steam, und eine Sekunde zählt als eine Minute.
 - **TestFlight und AltStore PAL sind vorbereitet, aber noch nicht offen.** Dafür braucht es ein bezahltes Apple-Konto und Apples Prüfung jeder Version. Bis dahin wie bisher mit Sideloadly installieren. AltStore PAL gibt es nur in der EU, in Japan und Brasilien.
 
+## Benachrichtigungen – direkt aus der Handy-App (4.7.5)
+
+- **Android: sofort und ohne zweite App:** Die Handy-App hält ihre eigene Leitung zum PC, zu Hause direkt und unterwegs über dein eigenes Postfach. Android zeigt dafür eine kleine stumme Meldung, die du ausblenden kannst. Du wählst, was gemeldet wird.
+- **iPhone: vorbereitet, noch nicht fertig:** Echter Push braucht ein bezahltes Apple-Entwicklerkonto und einen Schlüssel in deinem eigenen Cloudflare-Postfach. Bis dahin entscheidet iOS, wann die App nachsehen darf, eine Meldung kann also später kommen.
+- **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
+- **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
+
 ## Push aufs Handy (4.3.1)
 
 Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.

@@ -146,6 +146,7 @@ Steam Idle Automation 是適用於 Windows、macOS 與 Linux 的 **一個程式*
 - **Android：** 從發佈頁下載 `SteamIdleAutomation-vX.Y.Z-Android.apk`，開啟並允許一次 *安裝不明應用程式*。更新會直接覆蓋舊版本安裝。
 - **iPhone：** 下載 `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`，用 [Sideloadly](https://sideloadly.io/) 和你自己的 Apple ID（免費）安裝。Apple 允許此類 App 執行 7 天；只要 Sideloadly 在電腦上執行，就會自動續期。
 - **配對：** 在電腦上開啟 *設定 → 手機遙控*，在 App 中點 *新增電腦 → 掃描 QR 碼*。
+- **通知 – 直接來自手機應用程式 (4.7.5):** 手機應用程式與電腦保持自己的連線，在家直接連線，外出時透過您自己的信箱。為此 Android 會顯示一則小的靜音通知，可以隱藏。您可以選擇要通知的內容。 真正的推播需要付費的 Apple 開發者帳號，以及放在您自己的 Cloudflare 信箱中的金鑰。在此之前由 iOS 決定應用程式何時可以查看，因此訊息可能會晚到。
 - **推播訊息到手機 (4.3.1):** 遊戲達到目標、全部完成、有工作停止、新增免費套件。現在出門在外也能收到訊息，手機應用程式無須執行。 Apple 不允許用 Sideloadly 安裝的應用程式接收推播，因此由免費應用程式 *ntfy*（iPhone 和 Android）接收訊息。開啟後，在 ntfy 中輸入一次私人頻道，再傳送測試即可。
 
 ## 🤖 AI 助理（MCP） （3.5.3 新增）
@@ -410,6 +411,7 @@ steam-idle serve playtime
 | 4.7.2 | Ping 歷史：每次測量都雙向儲存在電腦上，並顯示在手機應用程式中 | ✅ |
 | 4.7.3 | 更新一目了然：標題列按鈕、附倒數的 Windows 通知，以及視窗消失期間的卡片 | ✅ |
 | 4.7.4 | 日常使用中發現的問題：被占用的檔案、被 Steam 拒絕的遊戲以及市集登入 | ✅ |
+| 4.7.5 | 通知直接來自手機應用程式，不需 ntfy：Android 立即送達，iPhone 已準備好 | ✅ |
 
 ## 社群
 

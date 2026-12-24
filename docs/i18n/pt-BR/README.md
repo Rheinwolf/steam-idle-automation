@@ -146,6 +146,7 @@ Um app de verdade em vez da página do navegador – as mesmas funções, mais l
 - **Android:** baixe `SteamIdleAutomation-vX.Y.Z-Android.apk` do release, abra e permita *Instalar apps desconhecidos* uma vez. Atualizações instalam por cima da versão antiga.
 - **iPhone:** baixe `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e instale com o [Sideloadly](https://sideloadly.io/) e seu próprio Apple ID (grátis). A Apple deixa esses apps rodarem por 7 dias; o Sideloadly os renova automaticamente enquanto estiver rodando no PC.
 - **Parear:** no PC ative *Configurações → Controle pelo celular*, no app toque em *Adicionar PC → Ler código QR*.
+- **Notificações – direto do app do celular (4.7.5):** O app do celular mantém sua própria linha com o PC, em casa diretamente e na rua pela sua própria caixa postal. O Android mostra para isso um pequeno aviso silencioso, que você pode ocultar. Você escolhe o que é avisado. O push de verdade precisa de uma conta paga de desenvolvedor da Apple e de uma chave na sua própria caixa postal do Cloudflare. Até lá, o iOS decide quando o app pode verificar, então um aviso pode atrasar.
 - **Mensagens push no celular (4.3.1):** um jogo atingiu a meta, tudo terminou, algo parou, novos pacotes grátis foram adicionados. A mensagem agora chega também fora de casa, sem o app estar aberto. a Apple não permite push em apps instalados com o Sideloadly, por isso o app gratuito *ntfy* (iPhone e Android) recebe as mensagens. Ative, digite o canal privado uma vez no ntfy e envie um teste.
 
 ## 🤖 Assistentes de IA (MCP) (novo na 3.5.3)
@@ -410,6 +411,7 @@ steam-idle serve playtime
 | 4.7.2 | Histórico de pings: cada medição fica guardada no PC, nas duas direções, e aparece no app do celular | ✅ |
 | 4.7.3 | Atualizações bem visíveis: botões na barra de título, notificação do Windows com contagem regressiva e um cartão enquanto a janela some | ✅ |
 | 4.7.4 | Falhas do dia a dia: arquivos em uso, jogos que a Steam recusa e o login do mercado | ✅ |
+| 4.7.5 | Notificações direto do app do celular, sem ntfy: na hora no Android, preparadas para o iPhone | ✅ |
 
 ## Comunidade
 

@@ -146,6 +146,7 @@ Una vera app al posto della pagina web – le stesse funzioni, più scanner QR, 
 - **Android:** scarica `SteamIdleAutomation-vX.Y.Z-Android.apk` dalla release, aprilo e consenti una volta *Installa app sconosciute*. Gli aggiornamenti si installano sopra la versione precedente.
 - **iPhone:** scarica `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e installalo con [Sideloadly](https://sideloadly.io/) e il tuo Apple ID (gratis). Apple fa funzionare queste app per 7 giorni; Sideloadly le rinnova automaticamente finché è in esecuzione sul PC.
 - **Associare:** sul PC attiva *Impostazioni → Telecomando del telefono*, nell'app tocca *Aggiungi PC → Scansiona codice QR*.
+- **Notifiche – direttamente dall'app del telefono (4.7.5):** L'app del telefono tiene una propria linea con il PC, a casa direttamente e fuori casa tramite la tua casella. Android mostra per questo un piccolo messaggio silenzioso che puoi nascondere. Scegli tu che cosa viene segnalato. Il vero push richiede un account sviluppatore Apple a pagamento e una chiave nella tua casella Cloudflare. Fino ad allora è iOS a decidere quando l'app può controllare, quindi un messaggio può arrivare tardi.
 - **Messaggi push sul telefono (4.3.1):** un gioco ha raggiunto l'obiettivo, tutto è finito, qualcosa si è fermato, sono stati aggiunti nuovi pacchetti gratuiti. Il messaggio ora ti raggiunge anche fuori casa, senza che l'app sia in funzione. Apple non consente il push alle app installate con Sideloadly, perciò i messaggi li riceve l'app gratuita *ntfy* (iPhone e Android). Attiva, inserisci una volta il canale privato in ntfy, invia una prova.
 
 ## 🤖 Assistenti IA (MCP) (novità in 3.5.3)
@@ -410,6 +411,7 @@ steam-idle serve playtime
 | 4.7.2 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
 | 4.7.3 | Aggiornamenti ben visibili: pulsanti nella barra del titolo, notifica di Windows con conto alla rovescia e una scheda mentre la finestra è via | ✅ |
 | 4.7.4 | Difetti dell’uso quotidiano: file in uso, giochi rifiutati da Steam e accesso al mercato | ✅ |
+| 4.7.5 | Notifiche direttamente dall'app del telefono, senza ntfy: subito su Android, preparate per l'iPhone | ✅ |
 
 ## Comunità
 

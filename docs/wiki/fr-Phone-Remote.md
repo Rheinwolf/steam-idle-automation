@@ -88,6 +88,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Essayer sans PC :** la démo, sur l'écran de départ ou dans *À propos*, ouvre toutes les pages avec un PC et des jeux inventés. Une bannière le signale, rien ne part vers Steam, et une seconde compte pour une minute.
 - **TestFlight et AltStore PAL sont préparés, mais pas encore ouverts.** Il faut un compte Apple payant et le contrôle de chaque version par Apple. D'ici là, installez avec Sideloadly comme avant. AltStore PAL n'existe que dans l'UE, au Japon et au Brésil.
 
+## Notifications – directement depuis l'application du téléphone (4.7.5)
+
+- **Android : tout de suite, sans deuxième application :** L'application garde sa propre ligne vers le PC, directement à la maison et par votre propre boîte aux lettres en déplacement. Android affiche pour cela un petit message muet que vous pouvez masquer. Vous choisissez ce qui est signalé.
+- **iPhone : préparé, pas encore terminé :** Le vrai push demande un compte développeur Apple payant et une clé dans votre propre boîte aux lettres Cloudflare. D'ici là, iOS décide quand l'application peut regarder ; un message peut donc arriver en retard.
+- **Bouton de test :** Sur le PC et dans l'application mobile. L'application ntfy reste un autre moyen, mais n'est plus nécessaire.
+- **Si vous utilisez la boîte aux lettres :** Configurez-la une fois de plus sur le PC, et les messages arrivent tout de suite en déplacement aussi. Les téléphones restent associés.
+
 ## Push vers le téléphone (4.3.1)
 
 Arrive même quand l'application du téléphone est fermée ou que vous êtes en déplacement. L'application gratuite ntfy affiche les messages. Ils passent par son serveur, qui peut les lire et voit l'adresse Internet de ce PC.

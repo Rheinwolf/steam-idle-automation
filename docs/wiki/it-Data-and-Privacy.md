@@ -61,6 +61,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 - Telecomando fuori casa (4.5.9, solo se lo configuri): i messaggi sigillati passano dal tuo account Cloudflare. Cloudflare vede indirizzi internet, ora e dimensione, ma non il contenuto.
+- Notifiche – direttamente dall'app del telefono (4.7.5): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 
 ## Segreti
 

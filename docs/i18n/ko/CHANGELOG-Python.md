@@ -4,6 +4,12 @@
 
 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [4.7.5] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
 ## [4.7.4] – 2026-12-24
 
 ### 수정 – 일상 사용 로그에서 발견

@@ -61,6 +61,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 - Sin telemetría, sin cuenta con nosotros, sin nube.
 - Mando móvil: móvil ↔ PC directamente, cifrado.
 - Control remoto fuera de casa (4.5.9, solo si lo configuras): los mensajes sellados pasan por tu propia cuenta de Cloudflare. Cloudflare ve direcciones de internet, hora y tamaño, pero no el contenido.
+- Notificaciones – directamente desde la app del móvil (4.7.5): Los avisos son opcionales. La app pregunta ella misma a tu PC por novedades. Solo si pones una clave push de Apple en tu propio buzón de Cloudflare, ese buzón guarda la dirección push de este iPhone y Apple entrega un aviso breve y general, sin nombres de juegos. La app aparte ntfy es otra vía, con sus propias normas.
 
 ## Secretos
 

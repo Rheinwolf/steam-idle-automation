@@ -122,7 +122,19 @@ extension RelayWay {
         throw ApiError.road("key")
     }
 
-    private func post(_ target: URL, _ letter: Data) async throws -> Data {
+    /// Can this box ring at an iPhone? (v4.7.5; an older one does not say)
+    func canPush() async -> Bool {
+        guard let target = URL(string: url + "/health"), let raw = try? await post(target, nil) else { return false }
+        return J.b(((try? JSONSerialization.jsonObject(with: raw)) as? JSON)?["push"])
+    }
+
+    func registerDevice(_ device: JSON) async {
+        guard let target = URL(string: url + "/device"), let body = try? JSONSerialization.data(withJSONObject: device) else { return }
+        _ = try? await post(target, body)
+    }
+
+    /// Without a letter it only asks.
+    private func post(_ target: URL, _ letter: Data?) async throws -> Data {
         let cfg = URLSessionConfiguration.ephemeral
         cfg.timeoutIntervalForRequest = 25
         cfg.timeoutIntervalForResource = 30
@@ -130,7 +142,7 @@ extension RelayWay {
         let session = URLSession(configuration: cfg, delegate: NoRedirect(), delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }
         var req = URLRequest(url: target, timeoutInterval: 25)
-        req.httpMethod = "POST"
+        req.httpMethod = letter == nil ? "GET" : "POST"
         req.httpBody = letter
         req.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
         req.setValue("Bearer " + access, forHTTPHeaderField: "Authorization")

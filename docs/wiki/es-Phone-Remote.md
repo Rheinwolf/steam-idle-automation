@@ -88,6 +88,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Probar sin PC:** la demo, en la pantalla de inicio o en *Acerca de*, abre todas las páginas con un PC y juegos inventados. Un aviso lo indica, nada va a Steam, y un segundo cuenta como un minuto.
 - **TestFlight y AltStore PAL están preparados, pero aún no abiertos.** Hacen falta una cuenta de Apple de pago y la revisión de cada versión por Apple. Hasta entonces, instala con Sideloadly como antes. AltStore PAL solo existe en la UE, Japón y Brasil.
 
+## Notificaciones – directamente desde la app del móvil (4.7.5)
+
+- **Android: al momento y sin otra app:** La app del móvil mantiene su propia línea con el PC, en casa directamente y fuera a través de tu propio buzón. Android muestra para ello un pequeño aviso silencioso que puedes ocultar. Tú eliges qué se avisa.
+- **iPhone: preparado, aún no terminado:** El push de verdad necesita una cuenta de desarrollador de Apple de pago y una clave en tu propio buzón de Cloudflare. Hasta entonces iOS decide cuándo puede mirar la app, así que un aviso puede llegar tarde.
+- **Botón de prueba:** En el PC y en la app del móvil. La app ntfy queda como otra vía, pero ya no hace falta.
+- **Si usas el buzón:** Configúralo una vez más en el PC y los avisos llegarán al momento también fuera de casa. Los móviles siguen vinculados.
+
 ## Push al móvil (4.3.1)
 
 Llega aunque la app del móvil esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de este PC.

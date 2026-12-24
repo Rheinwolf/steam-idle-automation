@@ -88,6 +88,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
 - **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
 
+## Powiadomienia – prosto z aplikacji w telefonie (4.7.5)
+
+- **Android: od razu i bez drugiej aplikacji:** Aplikacja w telefonie utrzymuje własną linię z komputerem, w domu bezpośrednio, a poza domem przez twoją własną skrzynkę. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć. Sam wybierasz, co jest zgłaszane.
+- **iPhone: przygotowany, jeszcze nie gotowy:** Prawdziwy push wymaga płatnego konta deweloperskiego Apple i klucza we własnej skrzynce Cloudflare. Do tego czasu to iOS decyduje, kiedy aplikacja może sprawdzić, więc wiadomość może się spóźnić.
+- **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
+- **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
+
 ## Push na telefon (4.3.1)
 
 Dociera nawet wtedy, gdy aplikacja w telefonie jest zamknięta albo jesteś poza domem. Wiadomości pokazuje darmowa aplikacja ntfy. Przechodzą przez jej serwer, który może je czytać i widzi adres internetowy tego komputera.

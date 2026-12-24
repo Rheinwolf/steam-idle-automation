@@ -1231,6 +1231,10 @@ class Engine(RankMixin):
         pushed = self.phone_push.action(action)
         if pushed is not None:
             return pushed
+        if action == "notify_test":         # v4.7.5: arrives in the phone app itself
+            if self._remote is not None:
+                self._remote.feed.emit("notice", title=t("pp_title"), text=t("pp_test_text"))
+            return {"ok": True, "message": t("pp_own_sent")}
         if action in ("playtime_start", "achievements_start"):
             mode = PLAYTIME if action == "playtime_start" else ACHIEVEMENTS
             if mode == ACHIEVEMENTS and body.get("confirm") is not True:

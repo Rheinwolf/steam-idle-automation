@@ -6,9 +6,11 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'api/api.dart';
+import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pc_store.dart';
 import 'l10n/l10n.dart';
+import 'live.dart';
 
 const _task = 'sia_events';
 
@@ -20,7 +22,10 @@ void backgroundDispatcher() {
   Workmanager().executeTask((task, _) async {
     WidgetsFlutterBinding.ensureInitialized();
     L10n.init();
+    // The open line (v4.7.5) already tells everything; if it is gone, look now and try to bring it back.
+    if (await Live.running) return true;
     await Background.checkAll();
+    await Live.sync();
     return true;
   });
 }
@@ -67,38 +72,65 @@ class Background {
 
   static Future<void> checkAll() async {
     final store = PcStore();
-    Api.roadMode = (await store.loadPrefs()).road;
+    final prefs = await store.loadPrefs();
+    Api.roadMode = prefs.road;
     for (final pc in (await store.load()).where((p) => p.notify)) {
       try {
-        final ev = await Api.forPc(pc,
-                onPinChanged: (fp) => unawaited(store.update(pc.id, (p) => p.copyWith(fp: fp))),
-                onHostChanged: (host) => unawaited(store.update(pc.id, (p) => p.copyWith(host: host))))
-            .events(pc.lastSeq);
-        // First contact, or the PC program was restarted (lower seq): remember, don't report old news.
-        if (pc.lastSeq < 0 || ev.seq < pc.lastSeq) {
-          await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq));
-        } else {
-          for (final e in ev.events.where((e) => e.seq > pc.lastSeq)) {
-            await _show(pc, e);
-          }
-          await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq > p.lastSeq ? ev.seq : p.lastSeq));
-        }
-        await _offline(store, pc, reachable: true);
-      } on RoadError catch (e) {
-        if (e.pcOffline) await _offline(store, pc, reachable: false);
-      } on OfflineError {
-        await _offline(store, pc, reachable: false);
+        await check(store, pc, prefs);
       } on ApiError {
-        // wrong code, locked, … – the PC answered, so it is not offline; the app shows the reason.
+        // [check] has seen to the offline alarm
       }
+    }
+  }
+
+  /// Fetches the news of one PC, shows them and keeps the offline alarm up to date. The error goes on to the caller.
+  /// [wanted] is asked before anything is shown: a line that was closed meanwhile keeps quiet.
+  static Future<EventPage> check(PcStore store, Pc pc, AppPrefs prefs,
+      {Api? api, int wait = 0, bool Function()? wanted, Future<void> Function(Pc pc, RemoteEvent e, String body)? show}) async {
+    try {
+      final ev = await (api ?? client(store, pc)).events(pc.lastSeq, wait: wait);
+      if (wanted != null && !wanted()) return ev;
+      // First contact, or the PC program was restarted (lower seq): remember, don't report old news.
+      if (pc.lastSeq >= 0 && ev.seq >= pc.lastSeq) {
+        for (final e in ev.events.where((e) => e.seq > pc.lastSeq)) {
+          final body = text(e, prefs);
+          if (body != null) await (show ?? _show)(pc, e, body);
+        }
+      }
+      await _offline(store, pc.copyWith(lastSeq: ev.seq), reachable: true);
+      return ev;
+    } on RoadError catch (e) {
+      if (e.pcOffline) await _offline(store, pc, reachable: false);
+      rethrow;
+    } on OfflineError {
+      await _offline(store, pc, reachable: false);
+      rethrow;
+    }
+    // wrong code, locked, …: the PC answered, so it is not offline; the app shows the reason.
+  }
+
+  static Api client(PcStore store, Pc pc) => Api.forPc(pc,
+      onPinChanged: (fp) => unawaited(store.update(pc.id, (p) => p.copyWith(fp: fp))),
+      onHostChanged: (host) => unawaited(store.update(pc.id, (p) => p.copyWith(host: host))));
+
+  /// Is the phone in any network at all? Without one, nothing can be said about the PC.
+  static Future<bool> online() async {
+    try {
+      return (await NetworkInterface.list()).isNotEmpty;
+    } on Object {
+      return true;
     }
   }
 
   static Future<void> _offline(PcStore store, Pc pc, {required bool reachable}) async {
     final now = DateTime.now().millisecondsSinceEpoch;
-    final fresh = (await store.load()).where((p) => p.id == pc.id).firstOrNull ?? pc;
-    final (next, note) = offlineStep(fresh, reachable: reachable, nowMs: now);
-    if (next != fresh) await store.update(pc.id, (_) => next);
+    if (!reachable && !await online()) {
+      // flight mode: the clock of the alarm stands still
+      if (pc.lastOkMs > 0 && !pc.offlineAlerted) await store.saveWatch(pc.copyWith(lastOkMs: now));
+      return;
+    }
+    final (next, note) = offlineStep(pc, reachable: reachable, nowMs: now);
+    if (next != pc || reachable) await store.saveWatch(next);
     if (note != null) await _notify(pc, note, offline: note != t('n_back'));
   }
 
@@ -130,23 +162,22 @@ class Background {
     );
   }
 
-  /// The text for one event, or null when it is not worth a notification.
-  static String? text(RemoteEvent e) {
+  /// The text for one event, or null when it is not worth a notification (by the user's choice).
+  static String? text(RemoteEvent e, [AppPrefs prefs = const AppPrefs()]) {
     String module(String m) => switch (m) { 'achievements' => t('sec_achievements'), 'free' => t('sec_free'), _ => t('sec_playtime') };
     final k = e.kind;
     final m = k.split('_').first;
     if (k == 'notice') return e.text.isEmpty ? null : e.text; // worded by the PC program
-    if (k == 'game_finished') return t('n_game_finished', [e.name.isNotEmpty ? e.name : '${e.appid}']);
-    if (k == 'free_claimed') return t('n_free_claimed', [e.count]);
-    if (k.endsWith('_finished')) return t('n_finished', [module(m)]);
-    if (k.endsWith('_stopped')) return t('n_stopped', [module(m)]);
-    if (k.endsWith('_standby')) return t('n_standby', [module(m)]);
-    return null; // *_started: the user usually started it themselves
+    if (k == 'game_finished') return !prefs.notifyGameFinished ? null : t('n_game_finished', [e.name.isNotEmpty ? e.name : '${e.appid}']);
+    if (k == 'free_claimed') return !prefs.notifyFreeClaimed ? null : t('n_free_claimed', [e.count]);
+    if (k.endsWith('_finished')) return !prefs.notifyModuleFinished ? null : t('n_finished', [module(m)]);
+    if (k.endsWith('_stopped')) return !prefs.notifyStopped ? null : t('n_stopped', [module(m)]);
+    if (k.endsWith('_standby')) return !prefs.notifyStandby ? null : t('n_standby', [module(m)]);
+    if (k.endsWith('_started')) return prefs.notifyStarted ? t('n_started', [module(m)]) : null;
+    return null;
   }
 
-  static Future<void> _show(Pc pc, RemoteEvent e) async {
-    final body = text(e);
-    if (body == null) return;
+  static Future<void> _show(Pc pc, RemoteEvent e, String body) async {
     await _init();
     await _notes.show(
       id: (pc.id.hashCode * 31 + e.seq) & 0x7fffffff,

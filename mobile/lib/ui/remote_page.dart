@@ -6,11 +6,13 @@ import '../api/models.dart';
 import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
+import '../live.dart';
 import '../shared/column_filter.dart';
 import 'change_log_page.dart';
 import 'detail_page.dart';
 import 'pair_page.dart';
 import 'ping_page.dart';
+import 'notify_section.dart';
 import 'push_section.dart';
 import 'settings_page.dart';
 import 'steam_login_section.dart';
@@ -58,6 +60,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState st) {
     if (st == AppLifecycleState.resumed) {
+      unawaited(Live.sync());
       s.refresh();
       if (tab == _Tab.lists) s.reloadList();
       _startPolling();
@@ -458,36 +461,7 @@ class _SettingsState extends State<_Settings> {
         ]),
         const SizedBox(height: 12),
       ],
-      Section(title: t('notifications'), tag: '', children: [
-        Row(children: [
-          Expanded(child: Note(t('notifications_text'))),
-          Switch(value: pc.notify, onChanged: (v) => s.setNotify(pc.id, v)),
-        ]),
-        if (pc.notify) ...[
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: Note(t('offline_alarm_text'))),
-            Switch(
-              key: const ValueKey('offline_alarm'),
-              value: pc.offlineAlarm,
-              onChanged: (v) => s.setOfflineAlarm(pc.id, on: v),
-            ),
-          ]),
-          if (pc.offlineAlarm)
-            Row(children: [
-              Expanded(child: Note(t('offline_after'))),
-              DropdownButton<int>(
-                key: const ValueKey('offline_minutes'),
-                value: const [15, 30, 60, 120, 240].contains(pc.offlineMinutes) ? pc.offlineMinutes : 30,
-                items: [
-                  for (final m in const [15, 30, 60, 120, 240])
-                    DropdownMenuItem(value: m, child: Text(t('minutes_n', [m]))),
-                ],
-                onChanged: (m) => m == null ? null : s.setOfflineAlarm(pc.id, minutes: m),
-              ),
-            ]),
-        ],
-      ]),
+      NotifySection(key: ValueKey('notify_${pc.id}'), s: s, pc: pc),
       const SizedBox(height: 12),
       if (s.ping?.canPush ?? false) ...[
         PushSection(key: ValueKey('push_${pc.id}'), s: s),

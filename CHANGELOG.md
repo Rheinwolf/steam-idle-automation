@@ -9,6 +9,14 @@ Up to v4.7.0 there were two programs for the PC. Each one has its own change log
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.5] – 2026-12-24
+
+### Added – Notifications – straight from the phone app
+- **Android: at once, without a second app:** The phone app keeps its own line to the PC, at home directly and on the road through your own mailbox. Android shows a small silent message for it, which you can hide. You choose what is reported.
+- **iPhone: prepared, not finished:** Real push needs a paid Apple developer account and a key in your own Cloudflare mailbox. Until then iOS decides when the app may look, so a message can be late.
+- **Test button:** On the PC and in the phone app. The app ntfy stays as another way, but is no longer needed.
+- **If you use the mailbox:** Set it up once more on the PC, then messages arrive at once on the road too. The phones stay paired.
+
 ## [4.7.3] – 2026-12-24
 
 ### Added – Updates in plain sight

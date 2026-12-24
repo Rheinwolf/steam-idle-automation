@@ -178,20 +178,6 @@ ios_reset_design	デザインを推奨値に戻す
 ios_notify_kinds	通知する内容
 ios_preview	プレビュー
 ios_done	完了
-push_title	スマホへのプッシュ通知
-push_hint	スマホアプリを閉じていても外出中でも届きます。無料アプリ ntfy がメッセージを表示します。メッセージは ntfy のサーバーを通るため、サーバーは内容を読むことができ、この PC のインターネットアドレスも分かります。
-push_enable	スマホにメッセージを送る
-push_topic	専用チャンネル（パスワードと同じく秘密に）
-push_copy	チャンネルをコピー
-push_test	テストを送る
-push_step1	1. 無料アプリ ntfy を入手します。
-push_step2	2. チャンネルをコピーし、ntfy で + をタップして貼り付けます。
-push_step3	3. テストを送ります。
-push_get	ntfy を入手
-push_open	ntfy でチャンネルを開く
-push_copied	チャンネルをコピーしました
-push_plain	チャンネルは秘密のため、暗号化された接続でのみ表示します。PC で暗号化をオンにするか、PC 上で確認してください。
-push_twice	二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。
 ios_app_name	Idle Remote – Steam用
 ios_not_valve	Valveの公式製品ではありません。SteamはValve Corporationの商標です。
 ios_what_title	このアプリの機能
@@ -400,6 +386,34 @@ ping_kept	PCに保存済み: %1$s
 ping_list	個々の測定
 ping_empty	この期間の測定はまだありません。
 ping_off	PCは現在記録していません。PCの設定でオフになっています。
+push_title	別の方法：ntfy アプリ
+push_hint	スマホアプリを閉じていても外出中でも届きます。無料アプリ ntfy がメッセージを表示します。メッセージは ntfy のサーバーを通るため、サーバーは内容を読むことができ、この PC のインターネットアドレスも分かります。
+push_enable	スマホにメッセージを送る
+push_topic	専用チャンネル（パスワードと同じく秘密に）
+push_copy	チャンネルをコピー
+push_test	テストを送る
+push_step1	1. 無料アプリ ntfy を入手します。
+push_step2	2. チャンネルをコピーし、ntfy で + をタップして貼り付けます。
+push_step3	3. テストを送ります。
+push_get	ntfy を入手
+push_open	ntfy でチャンネルを開く
+push_copied	チャンネルをコピーしました
+push_plain	チャンネルは秘密のため、暗号化された接続でのみ表示します。PC で暗号化をオンにするか、PC 上で確認してください。
+push_twice	二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。
+push_own_text	何かが完了または停止したときに知らせます。
+push_own_ios	何かが完了または停止したときに知らせます。いつ確認できるかは iOS が決めるため、遅れることがあります。すぐに届くのは、アプリが Apple のプッシュ通知を利用できる場合だけです。
+push_own_on	ntfy はオフです。このアプリが再び自分で知らせます。
+push_double	ntfy もオンなので、同じ知らせが二重に届きます。
+push_live	すぐに知らせる
+push_live_hint	アプリは PC との回線を開いたままにします。そのため Android に小さな無音の通知が表示されますが、このアプリのシステム設定で非表示にできます。オフの場合は約 15 分ごとに確認するだけです。
+push_live_road	外出中も、あなたの郵便受け経由で
+push_live_every	外出中に回線がない場合の確認間隔
+push_live_awake	プロセッサを起こしておく（最も確実、電池消費は増えます）
+push_battery	Android は電池節約のため、特に夜間に回線を切ることがあります。すぐに届くよう、このアプリを例外として許可してください。
+push_battery_allow	例外を許可
+push_line	PC との回線
+push_line_on	%1$s を待ち受け中
+push_line_wait	応答なし：%1$s
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

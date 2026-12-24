@@ -218,6 +218,19 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
     }
 
+    // v4.7.5: what the letter box and Apple get to see for a push
+    func testPushWordsFollowTheSwitches() {
+        L10n.setUp(preferred: ["en"])
+        var p = AppPrefs()
+        XCTAssertEqual(ApplePush.words(p)["playtime_stopped"], "Playtime stopped with work left")
+        XCTAssertEqual(ApplePush.words(p)["game_finished"], "PC activity") // the name of the game stays at home
+        XCTAssertNil(ApplePush.words(p)["free_started"])
+        p.notifyStopped = false; p.notifyStarted = true
+        XCTAssertNil(ApplePush.words(p)["playtime_stopped"])
+        XCTAssertNotNil(ApplePush.words(p)["free_started"])
+        XCTAssertTrue(ApplePush.words(p).keys.allSatisfy { $0.range(of: "^[a-z_]{1,40}$", options: .regularExpression) != nil })
+    }
+
     // v4.4.9: the demo answers every request of the app, without a network
     func testDemoAnswersEveryPage() async throws {
         let api = API(pc: Demo.pc())

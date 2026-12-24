@@ -110,6 +110,9 @@ class Ping {
   /// v4.3.1: the PC can send push messages through ntfy (an old PC cannot).
   bool get canPush => capabilities.contains('push');
 
+  /// v4.7.5: the PC tells this app at once, and sends a test the same way.
+  bool get canNotifyTest => capabilities.contains('action:notify_test');
+
   /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
   /// The PC can be reached on the road (v4.5.9).
   bool get canRelay => capabilities.contains('relay');
@@ -287,11 +290,14 @@ class RemoteEvent {
 }
 
 class EventPage {
-  const EventPage(this.seq, this.events);
+  const EventPage(this.seq, this.events, [this.wait = 0]);
   final int seq;
+
+  /// Seconds the PC was ready to wait for news; 0 = it answered at once (an older PC program always does).
+  final int wait;
   final List<RemoteEvent> events;
   factory EventPage.fromJson(Map<String, dynamic> j) =>
-      EventPage(_i(j['seq']), _ml(j['events']).map(RemoteEvent.fromJson).toList());
+      EventPage(_i(j['seq']), _ml(j['events']).map(RemoteEvent.fromJson).toList(), _i(j['wait']));
 }
 
 /// The lists of `GET /api/v1/games` and their filter values.

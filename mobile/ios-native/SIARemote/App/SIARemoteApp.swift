@@ -1,8 +1,10 @@
 import SwiftUI
+import UIKit
 import UserNotifications
 
 @main
 struct SIARemoteApp: App {
+    @UIApplicationDelegateAdaptor private var phone: PhoneDelegate
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var phase
 
@@ -26,6 +28,19 @@ struct SIARemoteApp: App {
         .onChange(of: phase) { _, p in
             if p == .background && model.pcs.contains(where: { $0.notify }) { Background.schedule() }
         }
+    }
+}
+
+/// What only the old kind of app object hears: Apple's push (v4.7.5).
+final class PhoneDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Task { await ApplePush.got(deviceToken) }
+    }
+
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                     fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        let pc = userInfo["pc"] as? String
+        Task { await Background.checkAll(pushed: pc); completionHandler(.newData) }
     }
 }
 
