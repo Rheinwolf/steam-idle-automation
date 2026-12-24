@@ -5,24 +5,17 @@ import 'package:steam_idle_preview/core/column_filter.dart' show cellMatches;
 
 import '../api/models.dart';
 import '../api/pairing.dart';
-import '../api/reach.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
-import '../version.dart';
+import 'change_log_page.dart';
 import 'detail_page.dart';
 import 'pair_page.dart';
+import 'ping_page.dart';
 import 'push_section.dart';
 import 'settings_page.dart';
 import 'steam_login_section.dart';
 import 'theme.dart';
 import 'widgets.dart';
-
-String reachText(Reach r) => switch (r) {
-      Reach.home => t('via_home'),
-      Reach.tailscale => 'Tailscale',
-      Reach.cloudflare => 'Cloudflare',
-      Reach.direct => t('via_direct'),
-    };
 
 enum _Tab { home, lists, log, settings }
 
@@ -278,6 +271,8 @@ class _Overview extends StatelessWidget {
           const SizedBox(height: 12),
           Section(title: t('d_events'), tag: '', onTap: () => openDetail(context, s, Detail.events), children: [Note(eventsText(st.events!))]),
         ],
+        const SizedBox(height: 12),
+        PingCard(s),
         const SizedBox(height: 16),
         Text('${t('active_title')} (${st.active.length})', key: ValueKey(locale), style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -499,10 +494,10 @@ class _SettingsState extends State<_Settings> {
         const SizedBox(height: 12),
       ],
       Section(title: t('about'), tag: '', children: [
-        Note(t('app_version', [kAppVersion])),
         Note('${t('pc_program')}: ${pc.programLabel} v${st?.version ?? pc.version} · ${pc.host}:${pc.port}'),
         if (s.reach != null) Note(t('via_now', [reachText(s.reach!)])),
         Note(pc.encrypted ? '🔒 ${t('enc_on')} · ${Pairing.prettyFingerprint(pc.fp, 4)}' : '⚠ ${t('enc_off')}'),
+        VersionTile(s),
       ]),
       if (!s.prefs.overview) ...[
         // the overview is switched off: its list lives here

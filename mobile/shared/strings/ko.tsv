@@ -349,6 +349,42 @@ say_game	%1$s에서 게임 열기
 lv_stop	모두 중지
 in_start	시작
 in_stop	중지
+# v4.6.8
+ping_title	PC까지 핑
+ping_go	핑!
+ping_hint	누르고 기다리면 PC가 응답하는 데 몇 밀리초가 걸리는지 보입니다.
+ping_wait	가는 중…
+ping_none	응답이 없습니다. PC가 꺼졌거나, 자고 있거나, 죽은 척하고 있습니다.
+ping_avg	%1$s회 평균
+ping_history	최근 측정
+ping_best	가장 빠름
+ping_mean	평균
+ping_slowest	가장 느림
+ping_what	무엇을 측정하나요?
+ping_what_text	왕복 전체입니다. 휴대폰이 PC를 부르고, 둘이 암호화를 정하고, PC 프로그램이 대답하고, 그 대답이 돌아옵니다. 이 앱의 모든 탭이 같은 길을 갑니다. 게임의 핑이 더 작은 이유는 회선이 이미 열려 있기 때문입니다.
+ping_far_text	지금은 Cloudflare의 우편함을 거칩니다. PC가 그곳과 회선을 계속 열어 두므로 편지는 바로 전달되고 쌓여 있지 않습니다. 시간은 돌아가는 길에 쓰이고, 휴대폰이나 PC의 VPN은 길을 한 번 더 돌게 합니다.
+ping_options	옵션
+ping_count	한 번 누를 때 측정 횟수
+ping_jokes	재미있는 한마디
+ping_j1	눈 깜짝할 새보다 빠르네요. PC 위에 앉아 계세요?
+ping_j2	아주 빠릅니다. PC가 심심했나 봐요.
+ping_j3	좋습니다. 사람이 깜짝 놀라는 데 걸리는 시간쯤 됩니다.
+ping_j4	괜찮습니다. 신호가 경치 좋은 길로 돌아왔네요.
+ping_j5	느립니다. 어딘가에서 전서구가 숨을 고르고 있네요.
+ping_j6	아이고. 비둘기가 세상을 떠나 상속인을 보냅니다.
+cl_title	새로운 기능
+cl_installed	이 휴대폰
+cl_on_pc	PC
+cl_offline	지금은 GitHub에 연결할 수 없습니다. 이 휴대폰에 이미 있는 내용을 보여 줍니다.
+cl_nothing	이 버전에서는 PC 프로그램만 바뀌었습니다.
+cl_others	PC 프로그램도 표시
+cl_tests	테스트 줄도 표시
+cl_search	변경 기록 검색
+cl_new	새 버전
+cl_preview	미리 보기
+cl_loading	변경 기록 불러오는 중…
+cl_english	일부는 현재 사용 중인 언어로 제공되지 않아 영어로 표시됩니다.
+cl_empty	찾은 항목이 없습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

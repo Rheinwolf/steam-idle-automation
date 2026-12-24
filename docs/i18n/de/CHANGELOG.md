@@ -9,6 +9,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.8] – 2026-12-24
+
+### Neu – Handy-App: Ping und Änderungsliste
+- **Ping-Knopf:** In der Übersicht, unter den Karten. Drücken, warten, und schon stehen die Millisekunden für den ganzen Weg vom Handy zum PC und zurück da, samt dem Weg, den es genommen hat. Ein Tipp auf die Karte zeigt die letzten Messungen, was gemessen wird und die Optionen.
+- **Änderungsliste in der App:** In den Einstellungen auf die App-Version tippen: alle Versionen, die neueste zuerst, in deiner Sprache, mit Suche und Markierung für die Version auf dem Handy und auf dem PC. Eine Kopie bleibt auf dem Handy, du kannst sie also auch ohne Internet lesen.
+
 ## [4.6.7] – 2026-12-24
 
 ### Neu – Handy-App: direkt zum Haupt-PC

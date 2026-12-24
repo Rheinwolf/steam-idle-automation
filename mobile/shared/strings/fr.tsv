@@ -349,6 +349,42 @@ say_game	Ouvre un jeu dans %1$s
 lv_stop	Tout arrêter
 in_start	Démarrer
 in_stop	Arrêter
+# v4.6.8
+ping_title	Ping vers le PC
+ping_go	Ping !
+ping_hint	Appuie, attends, et tu vois combien de millisecondes il faut à ton PC pour répondre.
+ping_wait	En route…
+ping_none	Pas de réponse. Le PC est éteint, dort ou fait le mort.
+ping_avg	Moyenne de %1$s
+ping_history	Dernières mesures
+ping_best	La plus rapide
+ping_mean	Moyenne
+ping_slowest	La plus lente
+ping_what	Qu'est-ce qui est mesuré ?
+ping_what_text	Tout le trajet : le téléphone appelle le PC, les deux se mettent d'accord sur le chiffrement, le programme du PC répond et la réponse revient. Chaque appui dans cette app fait ce même trajet. Le ping d'un jeu est plus petit, car sa ligne est déjà ouverte.
+ping_far_text	En ce moment, ça passe par ta boîte aux lettres chez Cloudflare. Le PC y garde une ligne ouverte, la lettre est donc transmise aussitôt et n'attend pas. Le temps part dans le détour, et un VPN sur le téléphone ou le PC en ajoute un autre.
+ping_options	Options
+ping_count	Mesures par appui
+ping_jokes	Commentaires drôles
+ping_j1	Plus rapide qu'un clin d'œil. Tu es assis sur le PC ?
+ping_j2	Très rapide. Le PC s'ennuyait, visiblement.
+ping_j3	Bien. À peu près le temps qu'il faut à un humain pour sursauter.
+ping_j4	Ça va. Le signal a pris la route panoramique.
+ping_j5	Lent. Quelque part, un pigeon voyageur reprend son souffle.
+ping_j6	Aïe. Le pigeon est décédé, nous envoyons ses héritiers.
+cl_title	Nouveautés
+cl_installed	sur ce téléphone
+cl_on_pc	sur le PC
+cl_offline	GitHub est injoignable pour le moment. Tu vois ce que ce téléphone a déjà.
+cl_nothing	Dans cette version, seuls les programmes PC ont changé.
+cl_others	Afficher aussi les programmes PC
+cl_tests	Afficher aussi les lignes de tests
+cl_search	Rechercher dans les modifications
+cl_new	nouvelle
+cl_preview	aperçu
+cl_loading	Chargement des modifications…
+cl_english	Une partie n'est pas disponible dans votre langue pour le moment et s'affiche en anglais.
+cl_empty	Aucun résultat.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

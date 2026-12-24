@@ -37,6 +37,11 @@ final class AppModel {
     private var listToken = 0
     private var queryTask: Task<Void, Never>?
 
+    // ping (v4.6.8)
+    var pings = PingLog()
+    /// Since when a round trip is on its way, nil = none.
+    var pingSince: Date?
+
     /// Short message for a toast at the bottom (nil = none).
     var toast: String?
     private var toastTask: Task<Void, Never>?
@@ -101,7 +106,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -166,6 +171,33 @@ final class AppModel {
     /// A game that reached its goal while you are looking gets its own little drum roll.
     private func feel(_ new: Status) {
         if let old = status, new.playtime.done > old.playtime.done, new.playtime.total >= old.playtime.total { Haptics.goal(prefs) }
+    }
+
+    // MARK: - ping (v4.6.8)
+
+    /// Sends one round trip after the other and notes how long each took.
+    func measure() async {
+        guard pingSince == nil, let pc = current else { return }
+        defer { pingSince = nil }
+        Haptics.tap(prefs)
+        pings.begin()
+        let client = api(pc)
+        for n in 0..<prefs.pingCount {
+            if n > 0 { try? await Task.sleep(for: .milliseconds(200)) }
+            let start = Date()
+            pingSince = start
+            var shot = PingShot(ms: nil, reach: nil)
+            do {
+                let got = try await client.timedPing()
+                shot = PingShot(ms: got.ms, reach: pc.id == Demo.id ? nil : Reach.of(pc.host, far: got.far))
+            } catch ApiError.road(let code) {
+                shot = PingShot(ms: nil, reach: .cloudflare, problem: code)
+            } catch {}
+            guard openId == pc.id else { return }
+            pings.add(shot)
+            if shot.ms == nil { return Haptics.error(prefs) }
+        }
+        Haptics.success(prefs)
     }
 
     // MARK: - details (v4.4.8)

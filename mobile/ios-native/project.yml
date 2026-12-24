@@ -9,8 +9,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "4.6.7"
-    CURRENT_PROJECT_VERSION: "4.6.7"
+    MARKETING_VERSION: "4.6.8"
+    CURRENT_PROJECT_VERSION: "4.6.8"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ""
     CODE_SIGNING_ALLOWED: "NO"
@@ -83,6 +83,8 @@ targets:
       - path: ../../tests/fixtures/shared/otp_vectors.json
         buildPhase: resources
       - path: ../../tests/fixtures/shared/relay_vectors.json
+        buildPhase: resources
+      - path: ../../tests/fixtures/shared/changelog.json
         buildPhase: resources
     dependencies:
       - target: SIARemote

@@ -16,6 +16,8 @@ struct RoutePage: View {
         case .rank: DetailScroll(title: t("d_hours")) { RankPage() }
         case .tripwire: DetailScroll(title: t("d_tripwire")) { TripwirePage() }
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
+        case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
+        case .changelog: ChangeLogView()
         }
     }
 }

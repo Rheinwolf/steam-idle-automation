@@ -96,6 +96,9 @@ enum Rehearsal {
         if let route = env["SIA_ROUTE"].flatMap(URL.init(string:)) {
             try? await Task.sleep(for: .seconds(1.5))
             model.follow(route)
+            if route.host() == "ping" { // three presses, so the picture has something to show
+                for _ in 0..<3 { try? await Task.sleep(for: .seconds(1)); await model.measure() }
+            }
         }
     }
 }

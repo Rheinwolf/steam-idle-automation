@@ -349,6 +349,42 @@ say_game	Abra um jogo em %1$s
 lv_stop	Parar tudo
 in_start	Iniciar
 in_stop	Parar
+# v4.6.8
+ping_title	Ping para o PC
+ping_go	Ping!
+ping_hint	Toque, espere e veja quantos milissegundos o seu PC leva para responder.
+ping_wait	A caminho…
+ping_none	Sem resposta. O PC está desligado, dormindo ou se fingindo de morto.
+ping_avg	Média de %1$s
+ping_history	Últimas medições
+ping_best	A mais rápida
+ping_mean	Média
+ping_slowest	A mais lenta
+ping_what	O que é medido?
+ping_what_text	A viagem inteira: o celular liga para o PC, os dois combinam a criptografia, o programa do PC responde e a resposta volta. Cada toque neste app faz essa mesma viagem. O ping de um jogo é menor porque a linha dele já está aberta.
+ping_far_text	Agora está passando pela sua caixa de correio na Cloudflare. O PC mantém uma linha aberta com ela, então a carta é entregue na hora e não fica parada. O tempo vai no desvio, e uma VPN no celular ou no PC acrescenta outro.
+ping_options	Opções
+ping_count	Medições por toque
+ping_jokes	Comentários engraçados
+ping_j1	Mais rápido que um piscar de olhos. Você está sentado no PC?
+ping_j2	Bem rápido. O PC estava claramente entediado.
+ping_j3	Bom. Mais ou menos o tempo que uma pessoa leva para se assustar.
+ping_j4	Tudo bem. O sinal pegou a rota turística.
+ping_j5	Lento. Em algum lugar um pombo-correio está recuperando o fôlego.
+ping_j6	Ai. O pombo faleceu, estamos enviando os herdeiros.
+cl_title	Novidades
+cl_installed	neste celular
+cl_on_pc	no PC
+cl_offline	O GitHub está inacessível no momento. Você vê o que este celular já tem.
+cl_nothing	Nesta versão só os programas do PC mudaram.
+cl_others	Mostrar também os programas do PC
+cl_tests	Mostrar também as linhas de testes
+cl_search	Pesquisar nas alterações
+cl_new	nova
+cl_preview	prévia
+cl_loading	Carregando as alterações…
+cl_english	Uma parte não está disponível no seu idioma no momento e aparece em inglês.
+cl_empty	Nada encontrado.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

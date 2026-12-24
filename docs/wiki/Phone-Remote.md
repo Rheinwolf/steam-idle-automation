@@ -59,6 +59,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **The overview can be switched off:** Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab. You find it at the top of the app settings, under *Start screen*, and the main PC is chosen there too.
 - **The way is shown:** Under the name of the PC you now see how the phone is connected: home network, Tailscale or Cloudflare.
 
+## Phone app: ping and change log (4.6.8)
+
+- **Ping button:** On the overview, below the cards. Press it, wait, and the milliseconds for the whole trip from the phone to the PC and back appear, together with the way it took. A tap on the card shows the last measurements, what is measured and the options.
+- **Change log in the app:** Tap the app version in the settings: every version, newest first, in your language, with search and marks for the version on the phone and on the PC. A copy stays on the phone, so it can also be read without internet.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.

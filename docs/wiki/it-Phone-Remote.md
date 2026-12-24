@@ -59,6 +59,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **L'elenco dei PC si può disattivare:** Se disattivato, l'app si apre sempre sul tuo PC principale e la freccia in alto a sinistra sparisce. Gli altri PC e l'aggiunta di un PC si trovano allora nella scheda delle impostazioni. L'opzione è in cima alle impostazioni dell'app, nella schermata iniziale, dove si sceglie anche il PC principale.
 - **Il percorso è visibile:** Sotto il nome del PC ora vedi come è connesso il telefono: rete domestica, Tailscale o Cloudflare.
 
+## App per telefono: ping e novità (4.6.8)
+
+- **Pulsante Ping:** Nella panoramica, sotto le schede. Premi, aspetta e compaiono i millisecondi dell'intero viaggio dal telefono al PC e ritorno, insieme al percorso seguito. Un tocco sulla scheda mostra le ultime misurazioni, che cosa si misura e le opzioni.
+- **Novità nell'app:** Tocca la versione dell'app nelle impostazioni: tutte le versioni, la più recente per prima, nella tua lingua, con ricerca e segni per la versione sul telefono e sul PC. Una copia resta sul telefono, quindi si legge anche senza internet.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.

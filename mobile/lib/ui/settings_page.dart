@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../l10n/l10n.dart';
+import 'change_log_page.dart';
 import 'theme.dart';
 
 /// Settings of the app itself (v3.6.5): which screen it opens with, and which PCs the overview lists.
@@ -94,6 +95,8 @@ class SettingsPage extends StatelessWidget {
                     },
                   ),
               ],
+              const SizedBox(height: 16),
+              VersionTile(state),
             ],
           ),
         );

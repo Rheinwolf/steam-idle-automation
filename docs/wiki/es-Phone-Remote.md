@@ -59,6 +59,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **La lista de PC se puede desactivar:** Si se desactiva, la app se abre siempre con tu PC principal y desaparece la flecha de arriba a la izquierda. Tus otros PC y la opción de añadir un PC están entonces en la pestaña de ajustes. La opción está arriba del todo en los ajustes de la app, en la pantalla de inicio; allí también se elige el PC principal.
 - **Se muestra el camino:** Bajo el nombre del PC ves ahora cómo está conectado el móvil: red doméstica, Tailscale o Cloudflare.
 
+## App del móvil: ping y novedades (4.6.8)
+
+- **Botón Ping:** En el resumen, debajo de las tarjetas. Pulsa, espera y aparecen los milisegundos de todo el viaje del móvil al PC y de vuelta, junto con el camino seguido. Un toque en la tarjeta muestra las últimas mediciones, qué se mide y las opciones.
+- **Novedades en la app:** Toca la versión de la app en los ajustes: todas las versiones, la más nueva primero, en tu idioma, con búsqueda y marcas para la versión del móvil y la del PC. Queda una copia en el móvil, así que también se lee sin internet.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.

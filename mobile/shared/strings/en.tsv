@@ -349,6 +349,42 @@ say_stop	Stop playtime with %1$s
 say_stop_all	Stop everything with %1$s
 say_stop_all2	Stop %1$s
 say_game	Open a game in %1$s
+# v4.6.8
+ping_title	Ping to the PC
+ping_go	Ping!
+ping_hint	Press it, wait, and see how many milliseconds your PC needs to answer.
+ping_wait	On its way …
+ping_none	No answer. The PC is off, asleep or playing dead.
+ping_avg	Average of %1$s
+ping_history	Last measurements
+ping_best	Fastest
+ping_mean	Average
+ping_slowest	Slowest
+ping_what	What is measured?
+ping_what_text	The whole trip: the phone calls the PC, both agree on the encryption, the PC program answers, and the answer comes back. Every tap in this app takes that same trip. A ping in a game is smaller because its line is already open.
+ping_far_text	Right now it goes through your mailbox at Cloudflare. The PC keeps a line open to it, so the letter is passed on at once and does not lie around. The time is spent on the detour, and a VPN on the phone or the PC adds another one.
+ping_options	Options
+ping_count	Measurements per press
+ping_jokes	Funny remarks
+ping_j1	Faster than a blink. Are you sitting on the PC?
+ping_j2	Very quick. The PC was obviously bored.
+ping_j3	Good. About as long as a human needs to be startled.
+ping_j4	All right. The signal took the scenic route.
+ping_j5	Slow. Somewhere a carrier pigeon is catching its breath.
+ping_j6	Ouch. The pigeon has died, we are sending the heirs.
+cl_title	What's new
+cl_installed	on this phone
+cl_on_pc	on the PC
+cl_offline	GitHub cannot be reached right now. You see what this phone already has.
+cl_nothing	Only the PC programs changed in this version.
+cl_others	Also show the PC programs
+cl_tests	Also show the test lines
+cl_search	Search the change log
+cl_new	new
+cl_preview	Preview
+cl_loading	Loading the change log…
+cl_english	Part of it is not available in your language right now and is shown in English.
+cl_empty	Nothing found.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

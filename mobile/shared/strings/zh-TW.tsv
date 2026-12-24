@@ -349,6 +349,42 @@ say_game	在%1$s中打開遊戲
 lv_stop	全部停止
 in_start	開始
 in_stop	停止
+# v4.6.8
+ping_title	到電腦的 Ping
+ping_go	Ping!
+ping_hint	按一下，等一等，就能看到電腦回應用了多少毫秒。
+ping_wait	正在路上…
+ping_none	沒有回應。電腦關機了、睡著了，或者在裝死。
+ping_avg	%1$s 次的平均值
+ping_history	最近的測量
+ping_best	最快
+ping_mean	平均
+ping_slowest	最慢
+ping_what	測量的是什麼？
+ping_what_text	測量的是整個來回：手機呼叫電腦，雙方商定加密，電腦程式回應，回應再傳回來。本應用程式裡的每次點按都走同樣的路。遊戲裡的 Ping 更小，因為那裡的線路早已接通。
+ping_far_text	現在走的是你在 Cloudflare 的信箱。電腦一直與它保持連線，所以信會立刻轉交，不會擱著。時間花在繞路上，手機或電腦上的 VPN 還會再繞一圈。
+ping_options	選項
+ping_count	每次按下的測量次數
+ping_jokes	搞笑評語
+ping_j1	比眨眼還快。你是坐在電腦上嗎？
+ping_j2	非常快。電腦顯然閒得發慌。
+ping_j3	不錯。差不多是人被嚇一跳所需的時間。
+ping_j4	還行。訊號走了觀光路線。
+ping_j5	有點慢。某處有隻信鴿正在喘氣。
+ping_j6	哎喲。信鴿已經去世，我們派繼承人來。
+cl_title	更新內容
+cl_installed	在這支手機上
+cl_on_pc	在電腦上
+cl_offline	目前無法連線 GitHub。顯示的是這支手機上已有的內容。
+cl_nothing	此版本只更改了電腦程式。
+cl_others	同時顯示電腦程式
+cl_tests	同時顯示測試條目
+cl_search	搜尋更新日誌
+cl_new	新
+cl_preview	預覽
+cl_loading	正在載入更新日誌…
+cl_english	部分內容暫時沒有你所用語言的版本，因此以英文顯示。
+cl_empty	找不到任何內容。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

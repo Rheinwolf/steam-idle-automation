@@ -147,6 +147,38 @@ final class API: @unchecked Sendable {
     /// The letter box of the PC, nil = none (v4.5.9).
     func road() async throws -> RelayWay? { RelayWay(try await call("GET", "relay")) }
 
+    /// One round trip phone → PC → phone with a stopwatch (v4.6.8), over the way every call takes right now.
+    /// Finding out which way that is does not count; connecting, encrypting and the PC's answer do.
+    func timedPing() async throws -> (ms: Double, far: Bool) {
+        func stop(_ work: () async throws -> JSON) async throws -> Double {
+            let start = ContinuousClock.now
+            _ = try await work()
+            return (ContinuousClock.now - start) / .milliseconds(1)
+        }
+        let roads = Roads.shared, mode = roads.mode
+        let box = secret.isEmpty || mode == "home" ? nil : relay
+        let known = roads.way(secret)
+        var direct = box == nil || (mode != "only" && known?.far != true)
+        if direct, box != nil, known?.fresh != true { direct = await knock() }
+        if direct {
+            do {
+                return (try await stop { try await callPinned("GET", "ping", body: nil, auth: false) }, false)
+            } catch let e as ApiError {
+                guard box != nil else { throw e }
+                switch e { case .offline, .cert: roads.set(secret, far: nil); default: throw e }
+            }
+        }
+        guard let box else { throw ApiError.offline("") }
+        do {
+            let ms = try await stop { try await far(box, "GET", "ping", nil) }
+            if mode != "only", roads.way(secret) == nil { roads.set(secret, far: true) }
+            return (ms, true)
+        } catch ApiError.road(let code) {
+            if mode != "only" { roads.set(secret, far: nil) } // look again next time
+            throw ApiError.road(code)
+        }
+    }
+
     // MARK: - plumbing
 
     /// Directly, or through the letter box when the PC does not answer (docs/REMOTE_API.md, "On the road").

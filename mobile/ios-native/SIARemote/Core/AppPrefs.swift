@@ -48,6 +48,13 @@ struct AppPrefs: Codable, Equatable {
     var logFontSize = 11.5
     var confirmStop = false
 
+    // ---- ping and change log (v4.6.8) ----
+    /// Round trips per press: 1 · 3 · 5 · 10
+    var pingCount = 1
+    var pingJokes = true
+    var logOthers = false
+    var logTests = false
+
     // ---- lock screen and Dynamic Island (v4.4.8) ----
     var liveActivity = true
     var livePlaytime = true
@@ -89,6 +96,8 @@ struct AppPrefs: Codable, Equatable {
         logLines = min(1000, max(20, v(.logLines, d.logLines))); logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
         confirmStop = v(.confirmStop, d.confirmStop)
         hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
+        pingCount = v(.pingCount, d.pingCount); if ![1, 3, 5, 10].contains(pingCount) { pingCount = 1 }
+        pingJokes = v(.pingJokes, d.pingJokes); logOthers = v(.logOthers, d.logOthers); logTests = v(.logTests, d.logTests)
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
@@ -99,9 +108,10 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road)
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
+        (pingCount, pingJokes, logOthers, logTests) = log
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.

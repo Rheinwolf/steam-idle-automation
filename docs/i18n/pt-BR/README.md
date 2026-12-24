@@ -398,6 +398,7 @@ steam-idle serve playtime
 | 4.6.5 | Controle pelo celular: a lista de endereços explica a Cloudflare e mostra se está configurada | ✅ |
 | 4.6.6 | Controle pelo celular: um cartão para casa e fora, endereço fixo e caminho em uso | ✅ |
 | 4.6.7 | App do celular: abre direto no PC principal, lista de PCs desativável, caminho da conexão visível | ✅ |
+| 4.6.8 | App do celular: botão Ping com os milissegundos de ida e volta ao PC, novidades ao tocar na versão do app | ✅ |
 
 ## Comunidade
 
