@@ -9,6 +9,12 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.5] – 2026-12-24
+
+### 추가 – 휴대폰 주소 옆에 Cloudflare 표시
+- **더 이상 Cloudflare를 찾지 않아도 됩니다:** 휴대폰 리모컨의 주소 목록에는 홈 네트워크와 Tailscale만 있었고 이유는 적혀 있지 않았습니다. 이제 아래 안내가 이 선택이 QR 코드에만 해당한다고 설명합니다. 두 번째 줄은 Cloudflare를 통한 길이 설정되고 연결되었는지, 어디에서 설정하는지 보여 줍니다. PC의 세 창 모두에 있습니다.
+- **실제 계정으로 확인:** 실제 Cloudflare 계정으로 설정에 성공했으며 신용카드는 요구되지 않았습니다. 모바일 데이터를 쓰는 휴대폰은 아직 시험하지 않았습니다.
+
 ## [4.6.4] – 2026-12-24
 
 ### 새 기능 – 표: Steam 전체에서 가능한 것

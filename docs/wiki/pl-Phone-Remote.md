@@ -133,7 +133,8 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 
 - **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
 - **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
-- **Warto wiedzieć:** funkcja jest wyłączona, dopóki jej nie skonfigurujesz, i każdy używa własnego konta. Tailscale nadal działa, teraz z instrukcją i sprawdzeniem, które mówi, czego brakuje. Dotąd skrzynkę sprawdzono z oprogramowaniem Cloudflare na komputerze, jeszcze nie z prawdziwym kontem i telefonem w sieci komórkowej.
+- **Warto wiedzieć:** funkcja jest wyłączona, dopóki jej nie skonfigurujesz, i każdy używa własnego konta. Tailscale nadal działa, teraz z instrukcją i sprawdzeniem, które mówi, czego brakuje. Konfiguracja z prawdziwym kontem Cloudflare się powiodła i nie wymagano karty kredytowej. Telefon w sieci komórkowej nie był jeszcze testowany.
+- Ten wybór decyduje tylko o tym, który adres znajdzie się w kodzie QR. W domu wybierz sieć domową. Drogi przez Cloudflare nie trzeba tu wybierać: telefon pozna ją w domu i sam użyje jej w drodze. (4.6.5)
 
 ### Druga droga: Tailscale (VPN)
 

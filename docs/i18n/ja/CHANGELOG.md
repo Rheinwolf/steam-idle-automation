@@ -9,6 +9,12 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.5] – 2026-12-24
+
+### 追加 – スマホ用アドレスの横に Cloudflare の状態
+- **Cloudflare を探す必要はもうありません：** スマホリモコンのアドレス一覧にはホームネットワークと Tailscale しかなく、理由も書かれていませんでした。今は下の説明で、この選択が QR コードだけに関係することがわかります。2 行目には、Cloudflare 経由の道が設定済みで接続中か、どこで設定するかが表示されます。PC の 3 つのウィンドウすべてで使えます。
+- **実際のアカウントで確認：** 実際の Cloudflare アカウントでの設定は成功し、クレジットカードは求められませんでした。モバイル回線のスマホではまだ試していません。
+
 ## [4.6.4] – 2026-12-24
 
 ### 新機能 – 表：Steam 全体で何が可能か

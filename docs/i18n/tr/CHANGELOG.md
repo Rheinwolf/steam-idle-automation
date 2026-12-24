@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.5] – 2026-12-24
+
+### Eklendi – Telefon adreslerinin yanında Cloudflare
+- **Artık Cloudflare'i aramak yok:** telefon kumandasının adres listesi yalnızca ev ağını ve Tailscale'i sunuyor, nedenini söylemiyordu. Şimdi altındaki bir not bu seçimin yalnızca QR koduyla ilgili olduğunu açıklıyor. İkinci satır Cloudflare yolunun kurulu ve bağlı olup olmadığını ve nereden kurulacağını gösteriyor. Üç PC penceresinde de.
+- **Gerçek bir hesapla denendi:** Gerçek bir Cloudflare hesabıyla kurulum başarılı oldu ve kredi kartı istenmedi. Mobil veri kullanan bir telefon henüz denenmedi.
+
 ## [4.6.4] – 2026-12-24
 
 ### Yeni – Tablo: tüm Steam'de neler mümkün

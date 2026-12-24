@@ -133,7 +133,8 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
 - **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
-- **Bilmekte yarar var:** sen kurana kadar kapalıdır ve herkes kendi hesabını kullanır. Tailscale hâlâ çalışır; artık adımları ve neyin eksik olduğunu söyleyen bir denetimi var. Posta kutusu şimdiye kadar bir bilgisayarda Cloudflare'in yazılımıyla denendi, henüz gerçek bir hesap ve mobil verideki bir telefonla denenmedi.
+- **Bilmekte yarar var:** sen kurana kadar kapalıdır ve herkes kendi hesabını kullanır. Tailscale hâlâ çalışır; artık adımları ve neyin eksik olduğunu söyleyen bir denetimi var. Gerçek bir Cloudflare hesabıyla kurulum başarılı oldu ve kredi kartı istenmedi. Mobil veri kullanan bir telefon henüz denenmedi.
+- Bu seçim yalnızca QR kodunda hangi adresin olacağını belirler. Evde ev ağını seçin. Cloudflare yolu için burada seçim gerekmez: telefon onu evde öğrenir ve dışarıda kendiliğinden kullanır. (4.6.5)
 
 ### Diğer yol: Tailscale (VPN)
 

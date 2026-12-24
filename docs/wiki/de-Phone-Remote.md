@@ -133,7 +133,8 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 
 - **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
 - **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
-- **Gut zu wissen:** Es ist aus, bis du es einrichtest, und jeder benutzt sein eigenes Konto. Tailscale geht weiterhin, jetzt mit Anleitung und einer Prüfung, die sagt, was fehlt. Bisher wurde das Postfach mit Cloudflares Software auf einem Rechner getestet, noch nicht mit einem echten Konto und einem Handy im Mobilfunknetz.
+- **Gut zu wissen:** Es ist aus, bis du es einrichtest, und jeder benutzt sein eigenes Konto. Tailscale geht weiterhin, jetzt mit Anleitung und einer Prüfung, die sagt, was fehlt. Das Einrichten mit einem echten Cloudflare-Konto hat geklappt, eine Kreditkarte wurde nicht verlangt. Ein Handy im Mobilfunknetz ist noch nicht getestet.
+- Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst. (4.6.5)
 
 ### Der andere Weg: Tailscale (VPN)
 

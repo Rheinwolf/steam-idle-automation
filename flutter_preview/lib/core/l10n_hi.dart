@@ -3469,4 +3469,7 @@ const Map<String, String> hiTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'वे गेम भी गिनें जो अब बिकते नहीं',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Steam के सभी गेम": केवल असली गेम, डेमो या सॉफ़्टवेयर नहीं',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'हर पंक्ति में ऊपर वाली शामिल है। "Steam जो गिनता है" उन गेम को छोड़ देता है जिन्हें Steam अभी समझ रहा है। आख़िरी पंक्ति के लिए Steam कैटलॉग चाहिए।',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'यह चुनाव केवल तय करता है कि QR कोड में कौन-सा पता होगा। घर पर घरेलू नेटवर्क चुनें। Cloudflare वाला रास्ता यहाँ चुनना नहीं पड़ता: फ़ोन उसे घर पर सीख लेता है और बाहर अपने-आप इस्तेमाल करता है।',
+  'Unterwegs über Cloudflare: {state}': 'घर से बाहर Cloudflare से: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'इसे सेटिंग्स में “{title}” के तहत सेट अप करें।',
 };

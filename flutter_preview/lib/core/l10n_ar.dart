@@ -3469,4 +3469,7 @@ const Map<String, String> arTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'احتساب الألعاب التي لم تعد تُباع أيضًا',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '«كل الألعاب على Steam»: ألعاب حقيقية فقط، بلا نسخ تجريبية أو برامج',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'كل صف يتضمن الصف الذي فوقه. «ما يحتسبه Steam» يستثني الألعاب التي ما زال Steam يتعرف عليها. يحتاج الصف الأخير إلى كتالوج Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'يحدد هذا الاختيار فقط العنوان الموجود في رمز QR. في المنزل اختر الشبكة المنزلية. الطريق عبر Cloudflare لا يحتاج إلى اختيار هنا: يتعلمه الهاتف في المنزل ويستخدمه خارجه من تلقاء نفسه.',
+  'Unterwegs über Cloudflare: {state}': 'خارج المنزل عبر Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'يمكنك إعداده في الإعدادات ضمن «{title}».',
 };

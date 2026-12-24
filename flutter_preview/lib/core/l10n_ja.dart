@@ -3469,4 +3469,7 @@ const Map<String, String> jaTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': '販売が終了したゲームも数える',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '「Steam の全ゲーム」：本物のゲームだけ（体験版とソフトウェアを除く）',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': '各行には上の行が含まれます。「Steam が数える分」では、Steam がまだ学習中のゲームを除きます。最後の行には Steam カタログが必要です。',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'ここで選ぶのは QR コードに入るアドレスだけです。自宅ではホームネットワークを選んでください。Cloudflare 経由の道はここで選ぶ必要がありません。スマホが自宅で覚え、外出先で自動的に使います。',
+  'Unterwegs über Cloudflare: {state}': '外出先（Cloudflare 経由）：{state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': '設定の「{title}」で設定できます。',
 };

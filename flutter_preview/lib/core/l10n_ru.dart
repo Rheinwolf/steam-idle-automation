@@ -3469,4 +3469,7 @@ const Map<String, String> ruTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Считать и игры, которых больше нет в продаже',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '«Все игры в Steam»: только настоящие игры, без демоверсий и программ',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Каждая строка включает предыдущую. «Засчитывает Steam» пропускает игры, которые Steam ещё изучает. Для последней строки нужен каталог Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Этот выбор определяет только адрес в QR-коде. Дома выберите домашнюю сеть. Путь через Cloudflare здесь выбирать не нужно: телефон узнаёт его дома и сам использует вне дома.',
+  'Unterwegs über Cloudflare: {state}': 'Вне дома через Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Настроить можно в настройках, в разделе «{title}».',
 };

@@ -144,7 +144,7 @@ class RelayMixin:
         ready, busy = relay["state"] != "setup", self._relay_setup.running
         said = relay_setup.said(self.t, relay, self._relay_setup)
         for var, text in ((self._relay_state, self.phone_relay.line()), (self._relay_said, said),
-                          (self._relay_ts_said, self._relay_ts.text)):
+                          (self._relay_ts_said, self._relay_ts.text), (self._relay_pick, self.phone_relay.pick_line())):
             if var.get() != text:
                 var.set(text)
         for button, on in ((self._relay_go, not busy), (self._relay_test, ready and not relay["testing"] and not busy),

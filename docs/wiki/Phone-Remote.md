@@ -133,7 +133,8 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 
 - **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
 - **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
-- **Good to know:** it is off until you set it up, and everybody uses their own account. Tailscale still works, now with steps and a check that says what is missing. So far the mailbox has been tested with Cloudflare's software on a computer, not yet with a real account and a phone on mobile data.
+- **Good to know:** it is off until you set it up, and everybody uses their own account. Tailscale still works, now with steps and a check that says what is missing. Setting it up with a real Cloudflare account has worked, and no credit card was asked for. A phone on mobile data has not been tested yet.
+- This choice only decides which address goes into the QR code. At home, pick the home network. The way through Cloudflare needs no choice here: the phone learns it at home and uses it on the road by itself. (4.6.5)
 
 ### The other way: Tailscale (VPN)
 

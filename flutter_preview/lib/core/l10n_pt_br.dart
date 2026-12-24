@@ -3469,4 +3469,7 @@ const Map<String, String> ptBrTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Contar também jogos que não são mais vendidos',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Todos os jogos da Steam": só jogos de verdade, sem demos nem software',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Cada linha contém a de cima. "Conta para a Steam" deixa de fora os jogos que a Steam ainda está conhecendo. A última linha precisa do catálogo da Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Esta escolha só decide qual endereço vai no QR code. Em casa, escolha a rede de casa. O caminho pela Cloudflare não precisa de escolha aqui: o celular o aprende em casa e o usa sozinho quando você está fora.',
+  'Unterwegs über Cloudflare: {state}': 'Fora de casa pela Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Configure nas configurações, em “{title}”.',
 };

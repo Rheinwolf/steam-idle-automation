@@ -9,6 +9,12 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.5] – 2026-12-24
+
+### 新增 – 手機位址旁顯示 Cloudflare
+- **不用再找 Cloudflare：** 手機遙控的位址清單只提供家庭網路和 Tailscale，卻沒有說明原因。現在下方的提示說明，此選擇只與 QR 碼有關。第二行顯示經由 Cloudflare 的路徑是否已設定並連線，以及在哪裡設定。三個電腦視窗均已支援。
+- **已用真實帳戶測試：** 使用真實 Cloudflare 帳戶設定成功，沒有要求提供信用卡。使用行動數據的手機尚未測試。
+
 ## [4.6.4] – 2026-12-24
 
 ### 新增 – 表格：整個 Steam 上能有多少

@@ -133,7 +133,8 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 
 - **Il tuo PC raggiungibile ovunque:** telefono e PC si incontrano in una piccola cassetta postale nel tuo account Cloudflare gratuito. Si configura una volta con pochi clic nelle impostazioni, gruppo del telecomando. Le app imparano la strada da sole alla prossima apertura in casa, senza nuovo codice QR. In casa continuano a parlare direttamente con il PC.
 - **Nessuno legge:** ogni messaggio viene sigillato con AES-256 prima di lasciare il PC o il telefono. Cloudflare trasporta solo buste chiuse. Nel router non si apre nessuna porta e decidi tu se fuori casa il telefono può comandare, accedere a Steam e vedere il registro, oppure solo guardare.
-- **Buono a sapersi:** è spento finché non lo configuri e ognuno usa il proprio account. Tailscale funziona ancora, ora con i passaggi e un controllo che dice cosa manca. Finora la cassetta è stata provata con il software di Cloudflare su un computer, non ancora con un account vero e un telefono in rete mobile.
+- **Buono a sapersi:** è spento finché non lo configuri e ognuno usa il proprio account. Tailscale funziona ancora, ora con i passaggi e un controllo che dice cosa manca. La configurazione con un vero account Cloudflare ha funzionato e non è stata chiesta una carta di credito. Un telefono su rete mobile non è ancora stato provato.
+- Questa scelta decide solo quale indirizzo finisce nel codice QR. A casa scegli la rete domestica. La via attraverso Cloudflare non si sceglie qui: il telefono la impara a casa e la usa da solo quando sei fuori. (4.6.5)
 
 ### L'altra strada: Tailscale (VPN)
 

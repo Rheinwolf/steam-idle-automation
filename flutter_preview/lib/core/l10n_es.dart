@@ -3469,4 +3469,7 @@ const Map<String, String> esTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Contar también los juegos que ya no se venden',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '«Todos los juegos de Steam»: solo juegos de verdad, sin demos ni software',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Cada fila contiene la de arriba. «Cuenta para Steam» deja fuera los juegos que Steam aún está conociendo. La última fila necesita el catálogo de Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Esta elección solo decide qué dirección lleva el código QR. En casa, elige la red doméstica. El camino por Cloudflare no se elige aquí: el móvil lo aprende en casa y lo usa solo cuando estás fuera.',
+  'Unterwegs über Cloudflare: {state}': 'Fuera de casa por Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Se configura en los ajustes, en «{title}».',
 };

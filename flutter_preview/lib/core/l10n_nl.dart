@@ -3469,4 +3469,7 @@ const Map<String, String> nlTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Ook spellen meetellen die niet meer te koop zijn',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Alle spellen op Steam": alleen echte spellen, geen demo\'s of software',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Elke rij bevat de rij erboven. "Telt voor Steam" laat spellen weg die Steam nog leert kennen. De laatste rij heeft de Steam-catalogus nodig.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Deze keuze bepaalt alleen welk adres in de QR-code staat. Kies thuis het thuisnetwerk. De weg via Cloudflare hoef je hier niet te kiezen: de telefoon leert die thuis en gebruikt hem onderweg vanzelf.',
+  'Unterwegs über Cloudflare: {state}': 'Onderweg via Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Instellen doe je bij de instellingen onder ‘{title}’.',
 };

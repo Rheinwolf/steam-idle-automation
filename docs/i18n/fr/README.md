@@ -338,6 +338,7 @@ steam-idle serve playtime
 | 4.6.2 | Catalogue des packs : chaque pack de Steam dans la base de cache, tenu à jour par la liste des changements de Steam | ✅ |
 | 4.6.3 | Journal des modifications : les versions inachevées sont signalées, et chaque ancienne version peut être reprise | ✅ |
 | 4.6.4 | Tableau dans l'onglet Succès : bibliothèque, paquets gratuits et tous les jeux sur Steam, avec ce que compte le profil Steam | ✅ |
+| 4.6.5 | Télécommande : la liste d'adresses indique le rôle de Cloudflare et s'il est configuré | ✅ |
 
 ## Communauté
 

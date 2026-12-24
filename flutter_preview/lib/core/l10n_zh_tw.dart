@@ -3469,4 +3469,7 @@ const Map<String, String> zhTwTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': '也計算已停售的遊戲',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '「Steam 上的所有遊戲」：只算真正的遊戲，不含試玩版和軟體',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': '每一列都包含上一列。「Steam 計入」不含 Steam 仍在了解的遊戲。最後一列需要 Steam 目錄。',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': '這裡的選擇只決定 QR 碼中包含哪個位址。在家請選擇家庭網路。經由 Cloudflare 的路徑無需在此選擇：手機會在家中學會它，外出時自動使用。',
+  'Unterwegs über Cloudflare: {state}': '外出時經由 Cloudflare：{state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': '可在設定的「{title}」中進行設定。',
 };

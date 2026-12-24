@@ -3469,4 +3469,7 @@ const Map<String, String> koTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': '더 이상 판매하지 않는 게임도 세기',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '"Steam의 모든 게임": 실제 게임만, 데모와 소프트웨어 제외',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': '각 줄은 윗줄을 포함합니다. "Steam이 세는 수"에서는 Steam이 아직 알아가는 중인 게임을 뺍니다. 마지막 줄에는 Steam 카탈로그가 필요합니다.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': '이 선택은 QR 코드에 어떤 주소를 넣을지만 정합니다. 집에서는 홈 네트워크를 고르세요. Cloudflare를 통한 길은 여기서 고를 필요가 없습니다. 휴대폰이 집에서 익혀 두고 밖에서 알아서 사용합니다.',
+  'Unterwegs über Cloudflare: {state}': '밖에서 Cloudflare로: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': '설정의 ‘{title}’에서 설정할 수 있습니다.',
 };

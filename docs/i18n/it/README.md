@@ -338,6 +338,7 @@ steam-idle serve playtime
 | 4.6.2 | Catalogo dei pacchetti: ogni pacchetto di Steam nel database della cache, aggiornato dall'elenco delle modifiche di Steam | ✅ |
 | 4.6.3 | Registro delle modifiche: le versioni non finite sono segnate e ogni versione precedente si può recuperare | ✅ |
 | 4.6.4 | Tabella nella scheda Obiettivi: libreria, pacchetti gratuiti e tutti i giochi su Steam, con ciò che conta il profilo Steam | ✅ |
+| 4.6.5 | Telecomando: l'elenco degli indirizzi spiega Cloudflare e dice se è configurato | ✅ |
 
 ## Comunità
 

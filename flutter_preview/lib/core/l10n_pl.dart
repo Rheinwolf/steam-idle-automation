@@ -3469,4 +3469,7 @@ const Map<String, String> plTexts = {
   'Auch Spiele zählen, die es nicht mehr zu kaufen gibt': 'Licz także gry, których nie można już kupić',
   '„Alle Spiele auf Steam“: nur echte Spiele, keine Demos und keine Software': '„Wszystkie gry na Steam”: tylko prawdziwe gry, bez dem i programów',
   'Jede Zeile enthält die darüber. „Zählt für Steam“ lässt Spiele weg, die Steam noch kennenlernt. Die letzte Zeile braucht den Steam-Katalog.': 'Każdy wiersz zawiera ten nad nim. „Liczy się dla Steam” pomija gry, które Steam dopiero poznaje. Ostatni wiersz wymaga katalogu Steam.',
+  'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.': 'Ten wybór decyduje tylko o tym, który adres znajdzie się w kodzie QR. W domu wybierz sieć domową. Drogi przez Cloudflare nie trzeba tu wybierać: telefon pozna ją w domu i sam użyje jej w drodze.',
+  'Unterwegs über Cloudflare: {state}': 'W drodze przez Cloudflare: {state}',
+  'Einrichten kannst du es in den Einstellungen unter „{title}“.': 'Skonfigurujesz to w ustawieniach, w „{title}”.',
 };
