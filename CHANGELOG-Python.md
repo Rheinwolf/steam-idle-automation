@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.7.3] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
 ## [4.7.0] – 2026-12-24
 
 ### Changed – One window only

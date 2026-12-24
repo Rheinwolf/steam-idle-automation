@@ -413,6 +413,7 @@ steam-idle serve playtime
 | 4.6.8 | Phone app: ping button with the milliseconds to the PC and back, change log by tapping the app version | ✅ |
 | 4.6.9 | Shared places: the game furthest from its target pauses, a nearly finished one no longer waits after a restart | ✅ |
 | 4.7.0 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
+| 4.7.3 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
 
 ## For developers
 

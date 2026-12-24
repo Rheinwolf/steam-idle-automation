@@ -401,6 +401,7 @@ steam-idle serve playtime
 | 4.6.8 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 | 4.6.9 | Places partagées : le jeu le plus éloigné de son objectif se met en pause, un jeu presque terminé n'attend plus après un redémarrage | ✅ |
 | 4.7.0 | Une seule fenêtre pour le programme PC, celle en Qt ; la fenêtre classique et le programme Flutter pour PC reçoivent une version d’adieu | ✅ |
+| 4.7.3 | Mises à jour bien visibles : boutons dans la barre de titre, notification Windows avec compte à rebours et carte pendant l'absence de la fenêtre | ✅ |
 
 ## Communauté
 

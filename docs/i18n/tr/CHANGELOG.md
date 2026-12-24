@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.3] – 2026-12-24
+
+### Eklendi – Güncellemeler göz önünde
+- **Başlık çubuğunda iki düğme:** İlki güncelleme arar ve bir tane bulununca “v… sürümüne geç” olur; indirmeyi ve geri sayımı da gösterir. Yanındaki “Değişiklikler” nelerin değiştiğini gösterir. İkisi de her sayfada durur ve kapatılabilir.
+- **Gerçek bir Windows bildirimi:** Otomatik güncellemeden önce Windows'un kendisi haber verir; geri sayan bir çubuk ve “Şimdi” ile “Sonra” düğmeleri vardır. Windows bildirimleri göstermezse uyarı eskisi gibi pencerede görünür, artık altta kesilmez.
+- **Pencere artık sessizce kaybolmuyor:** Program yeni sürüme geçerken yerinde küçük bir kart durur ve oyunlarının çalışmaya devam ettiğini söyler.
+- **Sonrasında bilgi:** Kendi başlattığın dahil her güncellemeden sonra bir bildirim hangi sürümün çalıştığını söyler ve yenilikler için bir düğme sunar.
+
 ## [4.7.0] – 2026-12-24
 
 ### Eklendi – Veda sürümleri

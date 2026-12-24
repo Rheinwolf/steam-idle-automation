@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.3] – 2026-12-24
+
+### Dodano – Aktualizacje dobrze widoczne
+- **Dwa przyciski na pasku tytułu:** pierwszy szuka aktualizacji i zmienia się w „Aktualizuj do v…”, gdy tylko jakaś jest; pokazuje też pobieranie i odliczanie. Obok „Lista zmian” pokazuje, co się zmieniło. Oba są na każdej stronie i można je wyłączyć.
+- **Prawdziwe powiadomienie Windows:** przed automatyczną aktualizacją odzywa się sam Windows, z odliczającym paskiem i przyciskami „Teraz” i „Później”. Jeśli Windows zatrzyma powiadomienia, komunikat pojawia się w oknie jak dotąd, ale już nie jest ucięty u dołu.
+- **Okno nie znika już bez słowa:** gdy program przechodzi na nową wersję, w jego miejscu stoi mała karta z informacją, że gry działają dalej.
+- **Informacja po wszystkim:** po każdej aktualizacji, także uruchomionej ręcznie, powiadomienie mówi, która wersja teraz działa, z przyciskiem do nowości.
+
 ## [4.7.0] – 2026-12-24
 
 ### Dodano – Pożegnalne wydania
