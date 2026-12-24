@@ -16,6 +16,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Sem números inventados:** a última linha precisa do catálogo da Steam em cache; até lá, ela diz isso em vez de mostrar zero. Enquanto houver jogos não verificados, *≥* significa "pelo menos". Jogos que não são mais vendidos ficam de fora, e uma nota diz quantas conquistas são.
 - **Ajustável:** o botão *Tabela* a recolhe; colunas, jogos fora de venda e demos podem ser trocados nas configurações. Em uma janela baixa a lista vem primeiro; um clique no botão mostra a tabela mesmo assim.
 
+## [4.6.3] – 2026-12-24
+
+### Novo – Marca de prévia e volta a qualquer versão
+- **Marca de prévia:** na janela do registro de mudanças, uma versão que ainda não está pronta traz *(prévia)* depois do número. A marca some sozinha assim que os arquivos chegam, mesmo com a janela aberta.
+- **Volta a qualquer versão:** clique em uma versão antiga e depois, por exemplo, em *Voltar para a v3.7.0*. Um aviso diz que dados novos do cache e das configurações podem ser incompatíveis com ela. *Continuar* só pode ser clicado depois de 10 segundos.
+- **Nada se perde:** suas configurações e listas são copiadas antes, e as atualizações automáticas são desligadas para o programa não subir de novo na hora. Ao voltar para esta versão ou uma mais nova, as configurações que a antiga descartou são recuperadas. Tudo isso pode ser mudado em *Avançado*, nas configurações de atualização.
+- **Versões muito antigas:** até a 3.6.7 não há arquivo para o qual o programa possa mudar sozinho. Nesse caso, a página de download é aberta.
+
 ## [4.6.2] – 2026-12-24
 
 ### Novo – Todos os pacotes da Steam no cache

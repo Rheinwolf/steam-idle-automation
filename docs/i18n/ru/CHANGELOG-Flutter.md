@@ -10,6 +10,12 @@
 
 - **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
 
+## [4.6.3] – 2026-12-24
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Tests:** +10 (`flutter_preview/test/version_back_test.dart`)
+
 ## [4.6.2] – 2026-12-24
 
 ### Исправлено

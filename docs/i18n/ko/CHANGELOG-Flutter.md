@@ -10,6 +10,12 @@
 
 - **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
 
+## [4.6.3] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +10 (`flutter_preview/test/version_back_test.dart`)
+
 ## [4.6.2] – 2026-12-24
 
 ### 수정

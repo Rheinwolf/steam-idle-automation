@@ -10,6 +10,12 @@
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
+## [4.6.3] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
+
 ## [4.6.2] – 2026-12-24
 
 ### 수정
