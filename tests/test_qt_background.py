@@ -223,7 +223,7 @@ class UpdateToolsTest(unittest.TestCase):
             self.assertFalse(update_tools.sweep_old_portables())
         self.assertFalse(old.exists())
         self.assertTrue(other.exists())
-        self.assertFalse(update_tools._leftover_file().exists())
+        self.assertFalse(os.path.exists(safe_store.inside(self.dir, update_tools._leftover_file().name)))
 
 
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and QFluentWidgets")
