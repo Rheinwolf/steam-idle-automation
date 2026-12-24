@@ -67,6 +67,12 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rgb_skip` | [] | Urządzenia, które biorą udział: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): płynne przewijanie, zatrzymanie na całych wierszach, wiersze na ząbek kółka, wysokość wiersza, rozmiar tekstu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): powiększenie list i całego okna w procentach, menu z nazwami |
+| `welcome_show` | `first` | Ekran powitalny: Pokazuj ekran powitalny: `first` = Tylko za pierwszym razem, `always` = Przy każdym uruchomieniu, `never` = Nigdy (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | wł. / wł. / wł. / wł. | Ekran powitalny: Animacje / Czołówka z logo / Wprowadzenie w czterech scenach / Rozglądanie się po pokoju myszą (Python, 4.7.9) |
+| `welcome_pick` | `played` | Ekran powitalny: Które gry: `played` = Najpierw najczęściej grane, `random` = Losowa mieszanka (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Ekran powitalny: Liczba obrazków (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Ekran powitalny: Szybkość animacji (%) / Klatki na sekundę, najwyżej (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Ekran powitalny: Dalej samoczynnie po … sekundach (0 = czekaj na przycisk) / Nigdy nie pokazuj tych gier (AppID) (Python, 4.7.9) |
 | `review_top` | 8 | Podsumowanie roku: Gry na liście zadań (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | wł. | Podsumowanie roku: Licz sesje, które tylko odblokowują osiągnięcia (Python, 4.4.1) |
 | `review_names` | wł. | Podsumowanie roku: Pokazuj nazwy gier (także na zapisanych obrazach) (Python, 4.4.1) |

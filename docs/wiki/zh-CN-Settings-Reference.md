@@ -67,6 +67,12 @@
 | `rgb_skip` | [] | 参与的设备: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流畅滚动、停在整行、每格滚轮行数、行高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：列表和整个窗口的缩放百分比、带名称的菜单 |
+| `welcome_show` | `first` | 欢迎界面: 显示欢迎界面: `first` = 仅第一次, `always` = 每次启动, `never` = 从不 (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | 开 / 开 / 开 / 开 | 欢迎界面: 动画 / 带标志的开场 / 四幕介绍 / 用鼠标环顾房间 (Python, 4.7.9) |
+| `welcome_pick` | `played` | 欢迎界面: 哪些游戏: `played` = 玩得最多的优先, `random` = 随机混合 (Python, 4.7.9) |
+| `welcome_pictures` | 15 | 欢迎界面: 图片数量 (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | 欢迎界面: 动画速度（%） / 每秒帧数上限 (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 欢迎界面: … 秒后自动继续（0 = 等待按钮） / 从不显示这些游戏（AppID） (Python, 4.7.9) |
 | `review_top` | 8 | 年度回顾: 任务列表中的游戏数 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 开 | 年度回顾: 计入仅解锁成就的运行 (Python, 4.4.1) |
 | `review_names` | 开 | 年度回顾: 显示游戏名称（保存的图片中也显示） (Python, 4.4.1) |

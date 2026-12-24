@@ -9,6 +9,8 @@
 
 Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpiamente y el siguiente inicio continúa donde lo dejaste.
 
+> 👋 En el primer inicio se abre una pantalla de bienvenida en 3D. Su asistente pregunta por cuenta, móvil, IA, imágenes guardadas e inicio automático, explica ventajas y desventajas y lo configura todo. Puedes saltarlo y abrirlo de nuevo en *Ajustes → Pantalla de bienvenida*.
+
 ## Las pestañas
 
 | Pestaña | Qué hay |

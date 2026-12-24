@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 4.7.5 | Powiadomienia prosto z aplikacji w telefonie, bez ntfy: od razu na Androidzie, przygotowane dla iPhone'a | ✅ |
 | 4.7.6 | Ekwipunek zapamiętany na stałe: zawartość, ceny, historia cen i na życzenie cały rynek Steam | ✅ |
 | 4.7.7 | Okno nie zawiesza się już przy otwieraniu listy zmian | ✅ |
+| 4.7.9 | Ekran powitalny w 3D i asystent, który objaśnia i ustawia telefon, AI, zapisane obrazki i autostart | ✅ |
 
 ## Społeczność
 

@@ -8,7 +8,7 @@ import contextlib
 import io
 import webbrowser
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from PySide6.QtCore import QRect, QSize, Qt, QUrl
 from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
@@ -21,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
                 rank_hunter, remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
-                update_auto, update_permission, __version__)
+                update_auto, update_permission, __version__, welcome)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
@@ -734,6 +734,26 @@ class Security(Part):
         self.page.sync()
 
 
+class Welcome(Part):
+    def build(self) -> None:
+        self.assistant = self.button("sg_again", self._again, FIF.SETTING)
+        self.row(self.assistant, self.button("wel_replay", welcome.replay, FIF.PLAY))
+
+    def _again(self) -> None:
+        """The assistant beside this window; what it says is saved here."""
+        self.win.flush()                # it reads the file
+        self.assistant.setEnabled(False)
+
+        def done(chosen: Any) -> None:
+            self.assistant.setEnabled(True)
+            if isinstance(chosen, Exception):
+                self.done(str(chosen), error=True)
+            elif chosen:
+                self.win.setup_rest.take(chosen)
+
+        in_background(self, welcome.again, done)
+
+
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "beat_times": BeatTimes, "pictures": GamePictures, "rank_key": RankKey,
@@ -744,4 +764,5 @@ PARTS: dict[str, type[Part]] = {
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
     "push": PhonePushPart, "push_own": OwnPushPart, "relay": RelayPart, "tailscale": TailscalePart,
+    "welcome": Welcome,
 }

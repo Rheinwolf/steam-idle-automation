@@ -4,6 +4,15 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.7.9] – 2026-12-24
+
+### Dodano – Ekran powitalny w 3D z asystentem konfiguracji
+- **Pokój, po którym można się rozejrzeć:** pierwsze uruchomienie zabiera Cię do małego pokoju gracza nocą. Kamera leci od monitora do telefonu, robota, skrzyni ze skarbem i kota; porusz myszą, a się rozejrzysz. Program na tamtejszym monitorze naprawdę się rusza.
+- **Asystent, który pyta i od razu ustawia:** krok po kroku: język, wygląd i konto Steam, telefon (w domu lub w drodze), asystenci AI, które obrazki zapisywać i w jakim folderze, autostart. Każda odpowiedź pokazuje zalety i wady, a „później” niczego nie zmienia.
+- **Reszta nie przepada:** to, co wymaga głównego okna, na przykład parowanie telefonu, czeka tam jako krótkie powiadomienia, jedno po drugim. *Ustawienia → Ekran powitalny* → *Otwórz asystenta konfiguracji* pyta o wszystko jeszcze raz przy działającym programie.
+- **Lekki dla komputera, ostrożny z tajemnicami:** pokój obliczono z góry i jest odtwarzany bez karty graficznej. Nic nie jest pobierane, a asystent nigdy nie pyta o hasło Steam.
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Naprawiono – Okno czekało na pamięć podręczną

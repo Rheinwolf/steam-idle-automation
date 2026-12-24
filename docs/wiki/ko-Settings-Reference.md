@@ -67,6 +67,12 @@
 | `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `welcome_show` | `first` | 환영 화면: 환영 화면 표시: `first` = 처음 한 번만, `always` = 시작할 때마다, `never` = 표시 안 함 (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 환영 화면: 애니메이션 / 로고 오프닝 / 네 장면 소개 / 마우스로 방 둘러보기 (Python, 4.7.9) |
+| `welcome_pick` | `played` | 환영 화면: 표시할 게임: `played` = 많이 플레이한 순, `random` = 무작위 (Python, 4.7.9) |
+| `welcome_pictures` | 15 | 환영 화면: 그림 수 (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | 환영 화면: 애니메이션 속도 (%) / 초당 프레임 수, 최대 (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 환영 화면: … 초 후 자동으로 계속 (0 = 버튼을 기다림) / 표시하지 않을 게임 (AppID) (Python, 4.7.9) |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 4.4.1) |
 | `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 4.4.1) |

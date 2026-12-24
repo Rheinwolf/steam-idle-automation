@@ -9,6 +9,8 @@
 
 Vous pouvez fermer la fenêtre à tout moment. Les jeux en cours s'arrêtent proprement, et le prochain lancement reprend là où vous vous étiez arrêté.
 
+> 👋 Au premier démarrage, un écran d'accueil en 3D s'ouvre. Son assistant demande le compte, le téléphone, l'IA, les images à conserver et le démarrage automatique, explique les avantages et les inconvénients et configure tout. Vous pouvez le passer et le rouvrir sous *Paramètres → Écran d'accueil*.
+
 ## Les onglets
 
 | Onglet | Contenu |

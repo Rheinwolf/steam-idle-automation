@@ -67,6 +67,12 @@
 | `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `welcome_show` | `first` | ウェルカム画面: ウェルカム画面を表示: `first` = 初回のみ, `always` = 起動のたびに, `never` = 表示しない (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | オン / オン / オン / オン | ウェルカム画面: アニメーション / ロゴのオープニング / 4つのシーンの紹介 / マウスで部屋を見回す (Python, 4.7.9) |
+| `welcome_pick` | `played` | ウェルカム画面: 表示するゲーム: `played` = よく遊んだ順, `random` = ランダム (Python, 4.7.9) |
+| `welcome_pictures` | 15 | ウェルカム画面: 画像の数 (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | ウェルカム画面: アニメーションの速さ（%） / 1秒あたりのコマ数（上限） (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | ウェルカム画面: …秒後に自動で進む（0＝ボタンを待つ） / 表示しないゲーム（AppID） (Python, 4.7.9) |
 | `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 4.4.1) |
 | `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 4.4.1) |

@@ -4,6 +4,15 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.7.9] – 2026-12-24
+
+### Ajouté – Écran d'accueil en 3D avec un assistant de configuration
+- **Une chambre à explorer du regard:** le premier démarrage vous emmène dans une petite chambre de joueur, la nuit. La caméra vole de l'écran au téléphone, au robot, au coffre au trésor et au chat ; bougez la souris et vous regardez autour de vous. Le programme sur l'écran de la chambre bouge vraiment.
+- **Un assistant qui demande et configure:** étape par étape : langue, design et compte Steam, téléphone (à la maison ou en déplacement), assistants IA, images à conserver et dans quel dossier, démarrage automatique. Chaque réponse montre ses avantages et ses inconvénients, et « plus tard » ne change rien.
+- **Le reste n'est pas oublié:** ce qui a besoin de la fenêtre principale, comme l'association du téléphone, y attend sous forme de courtes notes, l'une après l'autre. *Paramètres → Écran d'accueil* → *Ouvrir l'assistant de configuration* repose toutes les questions pendant que le programme tourne.
+- **Léger pour l'ordinateur, prudent avec vos secrets:** la chambre a été calculée à l'avance et s'affiche sans la carte graphique. Rien n'est téléchargé et l'assistant ne demande jamais votre mot de passe Steam.
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Corrigé – La fenêtre attendait le cache

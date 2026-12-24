@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater, welcome
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -242,6 +242,14 @@ def _friend(s: Settings) -> bool:
 
 def _manual(s: Settings) -> bool:
     return not _pace_on(s)
+
+
+def _welcome_moves(s: Settings) -> bool:
+    return s.welcome_animation
+
+
+def _welcome_pictures(s: Settings) -> bool:
+    return s.welcome_pictures > 0
 
 
 def _sgdb(s: Settings) -> bool:
@@ -627,6 +635,24 @@ GROUPS: tuple[Group, ...] = (
             switch("rgb_restore"),
             Field("rgb_host", TEXT, needs=lambda s: s.rgb_source != "windows"),
             number("rgb_port", *rgb_sync.LIMITS["rgb_port"][1:], needs=lambda s: s.rgb_source != "windows"),
+        ), advanced=True),
+    )),
+    Group("welcome", "wel_group", "PLAY", (
+        Section(items=(
+            choice("welcome_show", _pairs("welcome_show_", welcome.SHOWS)),
+            switch("welcome_animation"),
+            choice("welcome_pick", _pairs("welcome_pick_", welcome.PICKS), needs=_welcome_pictures),
+            Part("welcome", ("sg_again", "wel_replay")),
+        ), hint="wel_group_hint"),
+        Section(items=(
+            switch("welcome_intro", needs=_welcome_moves),
+            switch("welcome_tour"),
+            switch("welcome_camera", needs=_welcome_moves),
+            number("welcome_pictures", *welcome.LIMITS["welcome_pictures"]),
+            number("welcome_speed", *welcome.LIMITS["welcome_speed"], 25, needs=_welcome_moves),
+            number("welcome_fps", *welcome.LIMITS["welcome_fps"], 5, needs=_welcome_moves),
+            number("welcome_auto_seconds", *welcome.LIMITS["welcome_auto_seconds"]),
+            Field("welcome_skip_games", IDS, clean=cfg.parse_excluded, needs=_welcome_pictures),
         ), advanced=True),
     )),
     Group("program", "set_general", "APPLICATION", (
@@ -1038,7 +1064,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
-    ("set_area_program", ("look", "rgb", "program", "updates", "security")),
+    ("set_area_program", ("look", "welcome", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
 )
 

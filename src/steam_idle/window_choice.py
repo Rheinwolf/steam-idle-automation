@@ -69,6 +69,9 @@ def end_process(code: int) -> None:
 
 def open_window() -> int:
     """Open the window and end the program when it is closed. Comes back only if it cannot open (1)."""
+    from . import welcome
+    if not welcome.show_first(sys.argv[1:]):
+        return 0                        # closed there: no program wanted
     why = problem()
     if why:
         say_problem(why)

@@ -67,6 +67,12 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rgb_skip` | [] | Geräte, die mitmachen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
+| `welcome_show` | `first` | Willkommensbildschirm: Willkommensbildschirm zeigen: `first` = Nur beim ersten Mal, `always` = Bei jedem Start, `never` = Nie (Python, 4.7.9) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | an / an / an / an | Willkommensbildschirm: Animationen / Vorspann mit dem Logo / Einführung mit vier Szenen / Mit der Maus im Zimmer umsehen (Python, 4.7.9) |
+| `welcome_pick` | `played` | Willkommensbildschirm: Welche Spiele: `played` = Meistgespielte zuerst, `random` = Bunt gemischt (Python, 4.7.9) |
+| `welcome_pictures` | 15 | Willkommensbildschirm: Anzahl der Bilder (Python, 4.7.9) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Willkommensbildschirm: Tempo der Animationen (%) / Bilder pro Sekunde, höchstens (Python, 4.7.9) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Willkommensbildschirm: Von selbst weiter nach … Sekunden (0 = nie) / Diese Spiele nie zeigen (AppIDs) (Python, 4.7.9) |
 | `review_top` | 8 | Jahresrückblick: Spiele auf der Einsatzliste (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | an | Jahresrückblick: Läufe mitzählen, die nur Achievements freischalten (Python, 4.4.1) |
 | `review_names` | an | Jahresrückblick: Spielnamen zeigen (auch in gespeicherten Bildern) (Python, 4.4.1) |

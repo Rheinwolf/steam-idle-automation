@@ -20,12 +20,12 @@ def software_only() -> None:
 def main(argv: list[str] | None = None) -> int:
     software_only()
 
-    from PySide6.QtCore import Qt
+    from PySide6.QtCore import Qt, QTimer
     from PySide6.QtGui import QColor, QIcon
     from PySide6.QtWidgets import QApplication
 
     from .. import cache_manager, cache_store, catalog_part, config as cfg, folder_move, purchase_result, \
-        update_tools, version_back
+        update_tools, version_back, welcome
     from ..config import load_settings
     from ..debug_log import dlog_warn
     from ..i18n import Translator
@@ -84,18 +84,19 @@ def main(argv: list[str] | None = None) -> int:
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
     win.start(sys.argv[1:])
+    QTimer.singleShot(0, welcome.window_ready)
     if card is not None:
-        from PySide6.QtCore import QTimer
         QTimer.singleShot(400, lambda: update_card.put_away(card))      # the window is painted by then
     if SMOKE_TEST in sys.argv:
-        from PySide6.QtCore import QTimer
-        from . import gpu_guard
+        from . import gpu_guard, welcome_film
 
         def report() -> None:
             gpu = gpu_guard.gpu_render_modules()
             print("QT-SMOKE gpu=" + (",".join(gpu) or "none") + " system="
                   + (",".join(gpu_guard.system_graphics_modules()) or "none"), flush=True)
-            app.exit(1 if gpu else 0)
+            room = welcome_film.pack_problem()
+            print("QT-SMOKE room=" + (room or "ok"), flush=True)
+            app.exit(1 if gpu or room else 0)
 
         QTimer.singleShot(4000, report)
     code = app.exec()

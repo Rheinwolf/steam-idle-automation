@@ -147,6 +147,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
     # QR code of the phone remote; its licence text has to travel with it
     cmd += ["--hidden-import", "qrcodegen", "--add-data", f"{QR_LICENSE}{os.pathsep}licenses/qrcodegen"]
+    # The 3D room of the welcome screen, rendered in advance (steam_idle.qt_ui.welcome_film)
+    cmd += ["--add-data", f"{ROOT / 'assets' / 'welcome' / 'room.zip'}{os.pathsep}assets/welcome"]
     # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)

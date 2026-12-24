@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.7.9] – 2026-12-24
+
+### Toegevoegd – Welkomstscherm in 3D met een installatieassistent
+- **Een kamer om in rond te kijken:** de eerste start brengt je naar een kleine gamekamer bij nacht. De camera vliegt van de monitor naar de telefoon, de robot, de schatkist en de kat; beweeg de muis en je kijkt rond. Het programma op de monitor daar beweegt echt.
+- **Een assistent die vraagt en meteen instelt:** stap voor stap: taal, ontwerp en Steam-account, telefoon (thuis of onderweg), AI-assistenten, welke afbeeldingen worden bewaard en in welke map, automatisch starten. Elk antwoord toont voor- en nadelen, en ‘later’ verandert niets.
+- **De rest wordt niet vergeten:** wat het hoofdvenster nodig heeft, zoals het koppelen van de telefoon, wacht daar als korte melding, de een na de ander. *Instellingen → Welkomstscherm* → *Installatieassistent openen* vraagt alles opnieuw terwijl het programma draait.
+- **Licht voor de computer, zorgvuldig met geheimen:** de kamer is vooraf berekend en wordt zonder videokaart getoond. Er wordt niets gedownload en de assistent vraagt nooit om je Steam-wachtwoord.
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Opgelost – Het venster wachtte op de cache

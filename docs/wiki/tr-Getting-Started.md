@@ -9,6 +9,8 @@
 
 Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce durur ve bir sonraki başlatma kaldığı yerden devam eder.
 
+> 👋 İlk başlatmada 3D bir karşılama ekranı açılır. Yardımcısı hesabı, telefonu, yapay zekâyı, saklanacak resimleri ve otomatik başlatmayı sorar, artıları ve eksileri açıklar ve her şeyi ayarlar. Geçebilir ve *Ayarlar → Karşılama ekranı* altında yeniden açabilirsin.
+
 ## Sekmeler
 
 | Sekme | Neler var |

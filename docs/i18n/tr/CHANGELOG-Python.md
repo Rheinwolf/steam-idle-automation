@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.9] – 2026-12-24
+
+### Eklendi – Kurulum yardımcısı olan 3D karşılama ekranı
+- **Etrafına bakabileceğin bir oda:** ilk başlatma seni gece vakti küçük bir oyuncu odasına götürür. Kamera monitörden telefona, robota, hazine sandığına ve kediye uçar; fareyi oynat, etrafına bakarsın. Oradaki monitördeki program gerçekten hareket eder.
+- **Soran ve hemen ayarlayan bir yardımcı:** adım adım: dil, tasarım ve Steam hesabı, telefon (evde ya da yolda), yapay zekâ asistanları, hangi resimlerin hangi klasörde saklanacağı, otomatik başlatma. Her yanıt artılarını ve eksilerini gösterir, “sonra” ise hiçbir şeyi değiştirmez.
+- **Geri kalanı unutulmaz:** telefonu eşleştirmek gibi ana pencereyi gerektiren işler orada birbiri ardına kısa notlar olarak bekler. *Ayarlar → Karşılama ekranı* → *Kurulum asistanını aç* program çalışırken her şeyi yeniden sorar.
+- **Bilgisayarı yormaz, sırlarına dikkat eder:** oda önceden hesaplandı ve ekran kartı olmadan gösterilir. Hiçbir şey indirilmez ve yardımcı Steam parolanı asla sormaz.
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Düzeltildi – Pencere önbelleği bekliyordu

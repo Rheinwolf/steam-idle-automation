@@ -418,6 +418,7 @@ steam-idle serve playtime
 | 4.7.5 | Benachrichtigungen direkt aus der Handy-App, ohne ntfy: auf Android sofort, fürs iPhone vorbereitet | ✅ |
 | 4.7.6 | Inventar dauerhaft gemerkt: Inhalt, Preise, Preisverlauf und auf Wunsch der ganze Steam-Markt | ✅ |
 | 4.7.7 | Das Fenster friert beim Öffnen des Changelogs nicht mehr ein | ✅ |
+| 4.7.9 | Ein Willkommensbildschirm in 3D und ein Einrichtungsassistent, der Handy, KI, gespeicherte Bilder und Autostart erklärt und einrichtet | ✅ |
 
 ## Community
 

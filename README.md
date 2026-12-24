@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.7.5 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
 | 4.7.6 | Inventory kept for good: contents, prices, price history, and the whole Steam market if you like | ✅ |
 | 4.7.7 | The window no longer freezes when you open the change log | ✅ |
+| 4.7.9 | A welcome screen in 3D and a setup assistant that explains phone, AI, stored pictures and automatic start and sets them up | ✅ |
 
 ## For developers
 

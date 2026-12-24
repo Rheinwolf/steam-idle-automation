@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.7.9] – 2026-12-24
+
+### Neu – Willkommensbildschirm in 3D mit Einrichtungsassistent
+- **Ein Zimmer zum Umsehen:** Der erste Start führt in ein kleines Zockerzimmer bei Nacht. Die Kamera fliegt vom Monitor zum Handy, zum Roboter, zur Schatztruhe und zur Katze, und mit der Maus siehst du dich um. Das Programm auf dem Monitor dort bewegt sich wirklich.
+- **Ein Assistent, der fragt und gleich einrichtet:** Schritt für Schritt: Sprache, Design und Steam-Konto, Handy (zu Hause oder unterwegs), KI-Assistenten, welche Bilder gespeichert werden und in welchem Ordner, Autostart. Jede Antwort zeigt ihre Vor- und Nachteile, und „Später“ ändert nichts.
+- **Der Rest geht nicht verloren:** Was das Hauptfenster braucht, zum Beispiel das Koppeln des Handys, wartet dort als kurzer Hinweis, einer nach dem anderen. *Einstellungen → Willkommensbildschirm* → *Einrichtungsassistent öffnen* fragt bei laufendem Programm alles noch einmal.
+- **Schont den Computer und deine Geheimnisse:** Das Zimmer ist vorab berechnet und läuft ohne Grafikkarte. Nichts wird heruntergeladen, und der Assistent fragt nie nach deinem Steam-Passwort.
+- **Tests:** +57 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Behoben – Das Fenster wartete auf den Cache

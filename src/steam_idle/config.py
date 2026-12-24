@@ -1260,6 +1260,22 @@ class Settings:
     qt_update_note: str = "system"          # notice of an update: system (Windows, with buttons) | window | both
     qt_update_card: bool = True             # small card while the window is away for the update
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
+    # v4.7.9 welcome screen (welcome.DEFAULTS explains every key)
+    welcome_show: str = "first"
+    welcome_seen: int = 0
+    welcome_animation: bool = True
+    welcome_intro: bool = True
+    welcome_tour: bool = True
+    welcome_camera: bool = True
+    welcome_pick: str = "played"
+    welcome_pictures: int = 15
+    welcome_speed: int = 100
+    welcome_fps: int = 60
+    welcome_auto_seconds: int = 0
+    welcome_skip_games: list[int] = field(default_factory=list)
+    # v4.7.9 setup assistant (setup_guide): what the main window still has to show, written by the program
+    setup_todo: list[str] = field(default_factory=list)
+    setup_folder: str = ""                 # the folder picked for the caches while they still lie elsewhere
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
     qt_store_panel: bool = True             # Store search: the filter panel is open
@@ -1319,7 +1335,7 @@ class Settings:
 
 
 # AppID lists in config.json whose order means nothing; saved sorted (v3.6.0).
-ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
+ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore", "welcome_skip_games")
 
 
 def _ip4(value: object) -> str:
@@ -1513,6 +1529,11 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
+    from . import setup_guide, welcome
+    for key, value in welcome.options_from(settings).items():
+        setattr(settings, key, value)
+    settings.setup_todo = setup_guide.clean_todo(settings.setup_todo)
+    settings.setup_folder = str(settings.setup_folder or "") if setup_guide.MOVE_CACHE in settings.setup_todo else ""
     from . import event_helper, phone_push, remote_relay
     for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings)).items():
         setattr(settings, key, value)

@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 4.7.5 | Notifiche direttamente dall'app del telefono, senza ntfy: subito su Android, preparate per l'iPhone | ✅ |
 | 4.7.6 | Inventario conservato per sempre: contenuto, prezzi, andamento e, se vuoi, tutto il mercato di Steam | ✅ |
 | 4.7.7 | La finestra non si blocca più quando apri il registro delle modifiche | ✅ |
+| 4.7.9 | Una schermata di benvenuto in 3D e un assistente che spiega e configura telefono, IA, immagini conservate e avvio automatico | ✅ |
 
 ## Comunità
 

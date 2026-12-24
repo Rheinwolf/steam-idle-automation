@@ -9,6 +9,8 @@
 
 Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende start gaat verder waar je gebleven was.
 
+> 👋 Bij de eerste start opent een welkomstscherm in 3D. De assistent vraagt naar account, telefoon, AI, bewaarde afbeeldingen en automatisch starten, legt voor- en nadelen uit en stelt alles in. Je kunt hem overslaan en later openen onder *Instellingen → Welkomstscherm*.
+
 ## De tabbladen
 
 | Tabblad | Wat er staat |
