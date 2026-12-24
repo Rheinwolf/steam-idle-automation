@@ -4,6 +4,50 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.7.7] – 2026-12-24
+
+### Ajouté – Écran d'accueil en 3D avec un assistant de configuration
+- **Une chambre à explorer du regard:** le premier démarrage vous emmène dans une petite chambre de joueur, la nuit. La caméra vole de l'écran au téléphone, au robot, au coffre au trésor et au chat ; bougez la souris et vous regardez autour de vous. Le programme sur l'écran de la chambre bouge vraiment.
+- **Un assistant qui demande et configure:** étape par étape : langue, design et compte Steam, téléphone (à la maison ou en déplacement), assistants IA, images à conserver et dans quel dossier, démarrage automatique. Chaque réponse montre ses avantages et ses inconvénients, et « plus tard » ne change rien.
+- **Le reste n'est pas oublié:** ce qui a besoin de la fenêtre principale, comme l'association du téléphone, y attend sous forme de courtes notes, l'une après l'autre. *Paramètres → Écran d'accueil* → *Ouvrir l'assistant de configuration* repose toutes les questions pendant que le programme tourne.
+- **Léger pour l'ordinateur, prudent avec vos secrets:** la chambre a été calculée à l'avance et s'affiche sans la carte graphique. Rien n'est téléchargé et l'assistant ne demande jamais votre mot de passe Steam.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Ajouté – L’inventaire se souvient de tout
+- **Contenu et prix restent :** la page Inventaire s’ouvre aussitôt avec le dernier état connu, même hors ligne ou sans connexion au compte. Les anciens prix deviennent gris au lieu de disparaître. Rien n’est jamais vendu d’après un ancien prix ; Steam est d’abord interrogé à nouveau.
+- **« Historique des prix » :** un clic droit sur un objet montre son graphique avec les quantités vendues ; s’y ajoutent une colonne de tendance sur 30 jours et l’export en CSV. « Valeur dans le temps » montre ce que ton inventaire valait jour après jour.
+- **« Tout le marché » (désactivé par défaut) :** met environ 460 000 objets avec prix et offres dans le cache et permet d’y chercher. Les questions sont lentes et sans ta connexion, la position est retenue et la pause est possible. Toutes les limites se règlent.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Corrigé – Trouvé dans le journal du quotidien
+- **Un fichier en cours d’utilisation ne passe plus pour endommagé :** quand un antivirus ou un programme de synchronisation bloquait un instant un fichier de réglages, le programme prenait l’ancienne copie de sauvegarde. Il attend maintenant un peu et relit le fichier.
+- **Jeux refusés par Steam :** sans licence sur votre compte, ils échouaient à chaque exécution. Si Steam en refuse un deux fois alors qu’il est en ligne, ce jeu est laissé de côté un certain temps, puis redemandé plus tard.
+- **Inventaire et marché :** si la communauté Steam ne reconnaît pas votre connexion, la page Inventaire affiche maintenant le bouton qui y mène. Le programme n’attend plus non plus jusqu’à 20 secondes encore et encore.
+- **Assistant d’événements :** après le dernier jeu de la liste, il laisse à Steam un moment pour ajouter l’objet des soldes avant de s’arrêter pour la journée.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

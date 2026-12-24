@@ -10,7 +10,7 @@ import 'package:pointycastle/export.dart';
 /// v4.5.9: sealed letters of the phone remote on the road and the phone's side of the way.
 /// Same format as `remote_relay.py` (`tests/fixtures/shared/relay_vectors.json`); the Android app
 /// uses this file too. No Flutter in here.
-const int kRelayVersion = 1; // VERSION in relay_worker.js
+const int kRelayVersion = 2; // VERSION in relay_worker.js
 const int kRelayWindow = 120; // seconds a letter is good for
 const int kRelayMaxAnswer = 900000;
 const String _info = 'sia-relay-v1|';

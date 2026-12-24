@@ -63,7 +63,7 @@ class StopMixin:
             "events": int(bool(self.steam_events.running)),
             "pictures": int(worker is not None and worker.is_alive()),
             "scans": sum(map(bool, (self.free.scanning, self._cat_running, self._prof_running, self._prices_running,
-                                    self._wish_busy, self.packages.running))),
+                                    self._wish_busy, self.packages.running, self.market.running))),
         }
 
     # -- rest for automatic starts ----------------------------------------------------------------------
@@ -150,6 +150,7 @@ class StopMixin:
         self._cat_stop = self._prof_stop = self._prices_stop = True
         self._prof_again = False
         self.packages.halt()
+        self.market.halt()
 
     # -- stopping and quitting -----------------------------------------------------------------------------
     def begin_quit(self, opts: dict[str, Any]) -> None:

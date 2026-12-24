@@ -27,6 +27,11 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **Reglas propias:** precio mínimo, copias que se quedan, tipos, límites diarios, pausas, columnas y doble clic se ajustan en la misma página. La ventana del mercado conserva sus propias reglas, más prudentes. La lista se puede guardar como archivo CSV.
 - **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
 
+### El inventario lo recuerda todo (4.7.6)
+- **El contenido y los precios se quedan:** la página Inventario se abre al instante con lo último que sabía, incluso sin internet o sin sesión. Los precios viejos se ven en gris en vez de desaparecer. Nunca se vende según un precio viejo; antes se vuelve a preguntar a Steam.
+- **«Historial de precios»:** el clic derecho en un artículo muestra su gráfico con las unidades vendidas; además hay una columna con la tendencia de 30 días y exportación a CSV. «Valor en el tiempo» muestra cuánto valía tu inventario día a día.
+- **«Todo el mercado» (desactivado por defecto):** guarda unos 460.000 artículos con precio y ofertas en la caché y permite buscarlos. Pregunta despacio y sin tu sesión, recuerda por dónde iba y se puede pausar. Todos los límites se pueden ajustar.
+
 ## 💖 Lista de deseados y alarma de ofertas (3.1.9)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

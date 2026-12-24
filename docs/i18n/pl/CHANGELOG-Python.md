@@ -4,6 +4,50 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.7.7] – 2026-12-24
+
+### Dodano – Ekran powitalny w 3D z asystentem konfiguracji
+- **Pokój, po którym można się rozejrzeć:** pierwsze uruchomienie zabiera Cię do małego pokoju gracza nocą. Kamera leci od monitora do telefonu, robota, skrzyni ze skarbem i kota; porusz myszą, a się rozejrzysz. Program na tamtejszym monitorze naprawdę się rusza.
+- **Asystent, który pyta i od razu ustawia:** krok po kroku: język, wygląd i konto Steam, telefon (w domu lub w drodze), asystenci AI, które obrazki zapisywać i w jakim folderze, autostart. Każda odpowiedź pokazuje zalety i wady, a „później” niczego nie zmienia.
+- **Reszta nie przepada:** to, co wymaga głównego okna, na przykład parowanie telefonu, czeka tam jako krótkie powiadomienia, jedno po drugim. *Ustawienia → Ekran powitalny* → *Otwórz asystenta konfiguracji* pyta o wszystko jeszcze raz przy działającym programie.
+- **Lekki dla komputera, ostrożny z tajemnicami:** pokój obliczono z góry i jest odtwarzany bez karty graficznej. Nic nie jest pobierane, a asystent nigdy nie pyta o hasło Steam.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Dodano – Ekwipunek pamięta wszystko
+- **Zawartość i ceny zostają:** strona Ekwipunek otwiera się od razu z ostatnim znanym stanem, także bez internetu i bez logowania. Stare ceny szarzeją, zamiast znikać. Nic nie jest sprzedawane według starej ceny; najpierw program pyta Steam ponownie.
+- **„Historia cen”:** kliknięcie prawym przyciskiem na przedmiot pokazuje wykres z liczbą sprzedanych sztuk; jest też kolumna z trendem 30 dni i eksport do CSV. „Wartość w czasie” pokazuje, ile twój ekwipunek był wart dzień po dniu.
+- **„Cały rynek” (domyślnie wyłączone):** zapisuje około 460 000 przedmiotów z ceną i ofertami w pamięci podręcznej i pozwala je przeszukiwać. Pyta powoli i bez twojego logowania, pamięta miejsce i można to wstrzymać. Wszystkie limity da się ustawić.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Naprawiono – Znalezione w dzienniku codziennego użycia
+- **Plik w użyciu nie jest już uznawany za uszkodzony:** gdy program antywirusowy lub synchronizujący na chwilę blokował plik ustawień, program brał starszą kopię zapasową. Teraz chwilę czeka i czyta plik jeszcze raz.
+- **Gry odrzucane przez Steam:** bez licencji na Twoim koncie kończyły się błędem przy każdym uruchomieniu. Jeśli Steam odrzuci grę dwa razy, choć jest online, zostaje ona teraz na pewien czas pominięta i sprawdzona ponownie później.
+- **Ekwipunek i rynek:** jeśli Społeczność Steam nie rozpoznaje Twojego logowania, strona ekwipunku pokazuje teraz przycisk, który do niego prowadzi. Program nie czeka też już w kółko do 20 sekund.
+- **Pomocnik wydarzeń:** po ostatniej grze z listy daje Steam chwilę na dodanie przedmiotu z wyprzedaży, zanim zakończy na dany dzień.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

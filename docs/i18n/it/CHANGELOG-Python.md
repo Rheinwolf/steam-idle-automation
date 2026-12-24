@@ -4,6 +4,50 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.7.7] – 2026-12-24
+
+### Aggiunto – Schermata di benvenuto in 3D con un assistente di configurazione
+- **Una stanza in cui guardarsi intorno:** il primo avvio ti porta in una piccola stanza da gamer, di notte. La telecamera vola dal monitor al telefono, al robot, allo scrigno e al gatto; muovi il mouse e ti guardi intorno. Il programma sul monitor della stanza si muove davvero.
+- **Un assistente che chiede e configura:** passo dopo passo: lingua, design e account Steam, telefono (a casa o fuori), assistenti IA, quali immagini conservare e in quale cartella, avvio automatico. Ogni risposta mostra vantaggi e svantaggi, e «più tardi» non cambia nulla.
+- **Il resto non va perso:** ciò che richiede la finestra principale, come l'abbinamento del telefono, aspetta lì come brevi avvisi, uno dopo l'altro. *Impostazioni → Schermata di benvenuto* → *Apri l'assistente di configurazione* richiede tutto di nuovo a programma avviato.
+- **Leggera per il computer, attenta ai tuoi segreti:** la stanza è stata calcolata in anticipo e viene mostrata senza scheda grafica. Non viene scaricato nulla e l'assistente non chiede mai la password di Steam.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Aggiunto – L’inventario ricorda tutto
+- **Contenuto e prezzi restano:** la pagina Inventario si apre subito con l’ultimo stato noto, anche senza internet o senza accesso. I prezzi vecchi diventano grigi invece di sparire. Non si vende mai in base a un prezzo vecchio; prima si chiede di nuovo a Steam.
+- **«Storico prezzi»:** il clic destro su un oggetto mostra il suo grafico con i pezzi venduti; in più ci sono una colonna con la tendenza a 30 giorni e l’esportazione in CSV. «Valore nel tempo» mostra quanto valeva il tuo inventario giorno per giorno.
+- **«Tutto il mercato» (disattivato di base):** mette circa 460.000 oggetti con prezzo e offerte nella cache e li rende ricercabili. Chiede lentamente e senza il tuo accesso, ricorda il punto e si può mettere in pausa. Tutti i limiti sono regolabili.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Corretto – Trovato nel registro dell’uso quotidiano
+- **Un file in uso non conta più come danneggiato:** quando un antivirus o un programma di sincronizzazione teneva occupato per un attimo un file di impostazioni, il programma usava la copia di sicurezza più vecchia. Ora aspetta un momento e rilegge il file.
+- **Giochi rifiutati da Steam:** senza licenza sul tuo account fallivano con un errore a ogni esecuzione. Se Steam ne rifiuta uno due volte pur essendo online, ora viene lasciato fuori per un po’ e richiesto più tardi.
+- **Inventario e mercato:** se la Comunità di Steam non riconosce il tuo accesso, la pagina dell’inventario mostra ora il pulsante che ti porta lì. Inoltre il programma non aspetta più di continuo fino a 20 secondi.
+- **Assistente eventi:** dopo l’ultimo gioco della lista lascia a Steam un momento per aggiungere l’oggetto dei saldi prima di fermarsi per quel giorno.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

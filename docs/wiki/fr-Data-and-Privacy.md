@@ -16,10 +16,13 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `steam_cache.db` (3.7.4) | tous les caches dans un fichier SQLite du dossier de cache (catalogue, vérification du profil, recherche Free Packages, détails boutique, prix, tags, types de licence) ; les caches JSON ci-dessus sont repris une fois puis supprimés. *Paramètres → Gestion des caches* : actualiser, supprimer, exporter en JSON, mémoire uniquement |
 | `store_pictures.db` (4.5.7) | Images des jeux (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Liste des jeux, Famille Steam, Liste de souhaits, Inventaire, Prix du marché, Stock du bot d'échange, Dernières versions des mods |
+| `ping_history` / `steam_cache.db` (4.7.2) | Historique des pings. Le temps que le téléphone et le PC ont mis à se répondre. L'app mobile l'affiche. Il n'existe qu'ici : « Actualiser » ne change rien et le supprimer est définitif. |
 | `store_pictures.db` (4.1.7) | Images de toute la boutique Steam, seulement si vous les avez activées |
 | `family.json` (4.1.2) | Famille Steam : membres, jeux partagés, dernières parties |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Journal des modifications, chargé depuis GitHub |
 | `steam_packages` / `steam_cache.db` (4.6.2) | Catalogue des packages: tous les packages de Steam : nom, prix, contenu, même hors du magasin. Actualiser demande les prix et les changements et ne supprime rien. |
+| `price_history` / `steam_cache.db` (4.7.6) | Historiques de prix: ce que les objets coûtaient et ce que valait ton inventaire. Actualiser les marque comme anciens, Steam est redemandé à la prochaine consultation ; rien n'est perdu. |
+| `market_catalog` / `steam_cache.db` (4.7.6) | Marché Steam: chaque objet du marché Steam avec prix et offres. Actualiser parcourt à nouveau le marché et ne supprime rien. |
 | `own_games.json` (4.1.5) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
@@ -60,6 +63,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Pas de télémétrie, pas de compte chez nous, pas de cloud.
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 - Télécommande en déplacement (4.5.9, seulement si vous la configurez) : des messages scellés passent par votre propre compte Cloudflare. Cloudflare voit les adresses internet, l'heure et la taille, mais pas le contenu.
+- Notifications – directement depuis l'application du téléphone (4.7.5): Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 
 ## Secrets
 

@@ -1,4 +1,4 @@
-"""What the setup assistant leaves to the main window (v4.7.4): one point after the other, as a small message.
+"""What the setup assistant leaves to the main window (v4.7.7): one point after the other, as a small message.
 
 The assistant (:mod:`welcome_window`) runs before this window or beside it, so everything that needs the running
 program waits in the setting ``setup_todo``: the QR code for the phone, moving pictures, connecting an AI.

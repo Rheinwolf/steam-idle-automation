@@ -1,4 +1,4 @@
-"""The cards of the welcome screen (v4.7.4): one question of the setup assistant on each of them.
+"""The cards of the welcome screen (v4.7.7): one question of the setup assistant on each of them.
 
 Only controls and texts; what an answer changes is in :mod:`steam_idle.setup_guide`, the way from card to card in
 :mod:`welcome_window`. Everything is a normal Qt control, reachable with the keyboard and for screen readers.

@@ -4,6 +4,22 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [4.7.5] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.7.3] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+## [4.7.2] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.7.1] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

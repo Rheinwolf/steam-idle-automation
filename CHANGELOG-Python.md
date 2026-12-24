@@ -4,6 +4,50 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.7.7] – 2026-12-24
+
+### Added – Welcome screen in 3D with a setup assistant
+- **A room you can look around in:** the first start takes you into a small gaming room at night. The camera flies from the monitor to the phone, the robot, the treasure chest and the cat; move the mouse and you look around. The program on the monitor there really moves.
+- **A setup assistant that asks and sets up:** step by step: language, design and Steam account, phone (at home or on the road), AI assistants, pictures to store and in which folder, automatic start. Every answer shows its pros and cons, and “later” changes nothing.
+- **The rest is not forgotten:** what needs the main window, such as pairing the phone, waits there as one short note after the other. *Settings → Welcome screen* → *Open the setup assistant* asks everything again while the program is running.
+- **Easy on the computer, careful with secrets:** the room was rendered in advance and is played without the graphics card. Nothing is downloaded, and the assistant never asks for your Steam password.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Added – The inventory remembers everything
+- **Contents and prices stay:** The Inventory page opens at once with what it knew last, even offline or without a sign-in. Old prices turn grey instead of disappearing. Nothing is ever sold by an old price; Steam is asked again first.
+- **“Price history”:** Right-click an item for its chart with pieces sold, a 30-day trend column, and export as CSV. “Worth over time” shows what your inventory was worth day by day.
+- **“Whole market” (off by default):** Puts about 460,000 items with price and offers into the cache and makes them searchable. It asks slowly and without your login, remembers its place, and can be paused. All limits are options.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Fixed – Found in the log of everyday use
+- **A file in use no longer counts as damaged:** When a virus scanner or a sync program held a settings file for a moment, the program fell back to the older backup copy. Now it waits briefly and reads the file again.
+- **Games Steam refuses:** Without a licence on your account they failed as an error in every run. If Steam refuses one twice although it is online, it is now left out for a while and asked again later.
+- **Inventory and market:** If the Steam Community does not know your sign-in, the inventory page now shows the button that takes you to it. The program also no longer waits up to 20 seconds again and again.
+- **Event helper:** After the last game of the queue it gives Steam a moment to add the sale item before it stops for the day.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

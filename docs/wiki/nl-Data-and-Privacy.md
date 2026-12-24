@@ -16,10 +16,13 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `steam_cache.db` (3.7.4) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
 | `store_pictures.db` (4.5.7) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Spellenlijst, Steam-gezin, Verlanglijst, Inventaris, Marktprijzen, Voorraad van de ruilbot, Nieuwste modversies |
+| `ping_history` / `steam_cache.db` (4.7.2) | Pinggeschiedenis. Hoelang telefoon en pc nodig hadden om elkaar te antwoorden. De telefoon-app toont het. Het bestaat alleen hier: 'Vernieuwen' verandert niets en verwijderen is definitief. |
 | `store_pictures.db` (4.1.7) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
 | `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Wijzigingen, geladen van GitHub |
 | `steam_packages` / `steam_cache.db` (4.6.2) | Pakkettencatalogus: elk pakket van Steam: naam, prijs, inhoud, ook buiten de winkel. Verversen vraagt prijzen en wijzigingen op en verwijdert niets. |
+| `price_history` / `steam_cache.db` (4.7.6) | Prijsverlopen: wat voorwerpen vroeger kostten en wat je inventaris waard was. Vernieuwen markeert ze als oud, bij de volgende blik wordt Steam opnieuw gevraagd; er gaat niets verloren. |
+| `market_catalog` / `steam_cache.db` (4.7.6) | Steam-markt: elk voorwerp van de Steam-markt met prijs en aanbiedingen. Vernieuwen loopt de markt opnieuw door en verwijdert niets. |
 | `own_games.json` (4.1.5) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
@@ -60,6 +63,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Geen telemetrie, geen account bij ons, geen cloud.
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
 - Telefoonbediening onderweg (4.5.9, alleen als je het instelt): verzegelde berichten gaan via je eigen Cloudflare-account. Cloudflare ziet internetadressen, tijd en grootte, maar niet de inhoud.
+- Meldingen – rechtstreeks uit de telefoonapp (4.7.5): Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
 
 ## Geheimen
 

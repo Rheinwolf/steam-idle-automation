@@ -9,6 +9,8 @@
 
 Você pode fechar a janela a qualquer momento. Os jogos em andamento param de forma limpa, e a próxima vez continua de onde parou.
 
+> 👋 No primeiro início abre uma tela de boas-vindas em 3D. O assistente pergunta sobre conta, celular, IA, imagens guardadas e inicialização automática, explica vantagens e desvantagens e configura tudo. Você pode pular e abrir de novo em *Configurações → Tela de boas-vindas*.
+
 ## As abas
 
 | Aba | O que tem |

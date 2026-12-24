@@ -9,6 +9,8 @@
 
 Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto, a następny start zacznie tam, gdzie skończyłeś.
 
+> 👋 Przy pierwszym uruchomieniu otwiera się ekran powitalny w 3D. Jego asystent pyta o konto, telefon, AI, zapisywane obrazki i autostart, objaśnia zalety i wady i wszystko ustawia. Możesz go pominąć i otworzyć ponownie w *Ustawienia → Ekran powitalny*.
+
 ## Zakładki
 
 | Zakładka | Co tam jest |

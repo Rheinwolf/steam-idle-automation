@@ -1,4 +1,4 @@
-"""The setup assistant (v4.7.4): its questions, what every answer changes, and what is left to do afterwards.
+"""The setup assistant (v4.7.7): its questions, what every answer changes, and what is left to do afterwards.
 
 The welcome screen (:mod:`qt_ui.welcome_window`) asks one question per step. In here is what the answers mean,
 without any window, so all of it can be tested:

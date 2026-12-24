@@ -9,6 +9,8 @@
 
 You can close the window at any time. Running games stop cleanly, and the next start continues where you left off.
 
+> 👋 At the first start a welcome screen in 3D opens. Its assistant asks for account, phone, AI, stored pictures and automatic start, explains the pros and cons and sets everything up. You can skip it and open it again under *Settings → Welcome screen*.
+
 ## The tabs
 
 | Tab | What's there |

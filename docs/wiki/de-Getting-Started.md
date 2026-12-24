@@ -9,6 +9,8 @@
 
 Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beendet, und der nächste Start macht dort weiter, wo du aufgehört hast.
 
+> 👋 Beim ersten Start öffnet sich ein Willkommensbildschirm in 3D. Sein Assistent fragt nach Konto, Handy, KI, gespeicherten Bildern und Autostart, erklärt die Vor- und Nachteile und richtet alles ein. Du kannst ihn überspringen und unter *Einstellungen → Willkommensbildschirm* wieder öffnen.
+
 ## Die Reiter
 
 | Reiter | Was dort ist |

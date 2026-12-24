@@ -120,11 +120,12 @@ def script_name(url: str) -> str:
     return found[1] if found else "steam-idle-relay-" + _word(5)
 
 
-def set_up(token: str, old_url: str = "", *, step: Callable[[int], None] = lambda _n: None,
+def set_up(token: str, old_url: str = "", keep: tuple[str, str] = ("", ""), *, step: Callable[[int], None] = lambda _n: None,
            base: str = CLOUDFLARE, opener: Callable[..., Any] = urllib.request.urlopen,
            ready: Optional[Callable[[str, str], bool]] = None, sleep: Callable[[float], None] = time.sleep,
            stop: Callable[[], bool] = lambda: False) -> dict[str, str]:
     """Puts the box into the account; returns the settings to store. Raises :class:`SetupError`.
+    ``keep`` = PC key and letter key of a box that only gets its new program.
     ``step`` is called with 1 (account), 2 (box), 3 (waiting until it answers)."""
     token = clean_token(token)
     if not token:
@@ -157,7 +158,7 @@ def set_up(token: str, old_url: str = "", *, step: Callable[[int], None] = lambd
     if not re.fullmatch(r"[-a-z0-9]+", sub):
         raise SetupError("http", "workers.dev")
     step(2)
-    access, key = rr.new_key(), rr.new_key()
+    access, key = keep if script and all(keep) else (rr.new_key(), rr.new_key())
     metadata: dict[str, Any] = {
         "main_module": "worker.js", "compatibility_date": COMPATIBILITY, "observability": {"enabled": False},
         "bindings": [{"type": "durable_object_namespace", "name": "BOX", "class_name": CLASS},
@@ -165,6 +166,8 @@ def set_up(token: str, old_url: str = "", *, step: Callable[[int], None] = lambd
                      {"type": "secret_text", "name": "ACCESS", "text": rr.phone_access(access)}]}
     if not (script and script.get("migration_tag") == MIGRATION):
         metadata["migrations"] = {"new_tag": MIGRATION, "new_sqlite_classes": [CLASS]}
+    if script:              # what the owner added by hand (Apple's push key, docs/APPLE.md) stays
+        metadata["keep_bindings"] = ["secret_text"]
     body, kind = _multipart(metadata, worker_source())
     cf.call("PUT", f"{account}/scripts/{name}", body, kind)
     cf.call("POST", f"{account}/scripts/{name}/subdomain", {"enabled": True, "previews_enabled": False})
@@ -181,11 +184,20 @@ def set_up(token: str, old_url: str = "", *, step: Callable[[int], None] = lambd
     raise SetupError("slow")
 
 
-def answers(url: str, access: str) -> bool:
+def keys_of_old_box(settings: Any) -> tuple[str, str]:
+    """For the command line: the keys of a box that works, but with an older program; else ("", "")."""
+    o = rr.options_from(settings)
+    if not rr.is_set_up(o) or answers(o["remote_relay_url"], o["remote_relay_access"]) \
+            or not answers(o["remote_relay_url"], o["remote_relay_access"], 1):
+        return "", ""
+    return o["remote_relay_access"], o["remote_relay_key"]
+
+
+def answers(url: str, access: str, version: int = rr.RELAY_VERSION) -> bool:
     """The box is there and has the version this program needs."""
     try:
         got = json.loads(rr.request(url, access, "/health", timeout=10))
-        return got.get("relay") == 1 and int(got.get("version") or 0) >= rr.RELAY_VERSION
+        return got.get("relay") == 1 and int(got.get("version") or 0) >= version
     except (rr.RelayError, ValueError, AttributeError, TypeError):
         return False
 
@@ -198,19 +210,19 @@ class Setup:
         self._tr, self._done, self._work = tr, done, work
         self.running, self.failed, self.text = False, False, ""
 
-    def start(self, token: str, old_url: str) -> None:
+    def start(self, token: str, old_url: str, keep: tuple[str, str] = ("", "")) -> None:
         if self.running:
             return
         self.running, self.failed, self.text = True, False, self._tr()("rl_step_1")
-        threading.Thread(target=self._run, args=(token, old_url), name="phone-relay-setup", daemon=True).start()
+        threading.Thread(target=self._run, args=(token, old_url, keep), name="phone-relay-setup", daemon=True).start()
 
     def _step(self, number: int) -> None:
         self.text = self._tr()(f"rl_step_{number}")
 
-    def _run(self, token: str, old_url: str) -> None:
+    def _run(self, token: str, old_url: str, keep: tuple[str, str]) -> None:
         t = self._tr()
         try:
-            self._done(self._work(token, old_url, step=self._step))
+            self._done(self._work(token, old_url, keep, step=self._step))
             self.text = t("rl_done")
         except SetupError as exc:
             self.failed, self.text = True, t("rl_setup_" + exc.code, error=exc.detail)

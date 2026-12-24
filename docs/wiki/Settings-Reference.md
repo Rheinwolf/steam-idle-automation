@@ -20,6 +20,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Good moment: `unused` = When I have not used this program for a while (recommended), `away` = When nobody is at the PC (no mouse, no keyboard), `no_games` = When no game is running here, `start` = Only right after the program was started, `now` = At once, as soon as it is loaded / Wait for this long without use (minutes) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Only install at certain hours of the day / From (hour, 0 to 23) / Until (hour, 0 to 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Announce it this long before (seconds, 0 = not at all) / “Later” means: ask again after (hours) / Tell me afterwards what was installed (4.2.0) |
+| `qt_update_note` | `system` | Show update notices: `system` = As a Windows notification, `window` = In the program window, `both` = Both. If Windows keeps the notification to itself (switched off, focus session), it appears in the window. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Update button in the title bar / Changelog button in the title bar (4.7.3) |
+| `qt_title_click` | `now` | A click on “Update to v…”: `now` = Updates right away, `window` = Shows first what is new (4.7.3) |
+| `qt_update_card` | true | Small card while the window is away for an update. Says that an update is running. Not shown if the window was hidden or minimised. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Only install versions that have been out for at least (hours) / Leave at least this much time between two automatic updates (hours) (4.2.0) |
 | `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
 | `update_pending_minutes` | 15 | While a version is being built, look again every (minutes) (4.1.4) |
@@ -63,6 +67,12 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rgb_skip` | [] | Devices that take part: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): smooth scrolling, stop on whole rows, rows per wheel notch, row height, text size |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom of the lists and of the whole window in percent, menu with its names |
+| `welcome_show` | `first` | Welcome screen: Show the welcome screen: `first` = Only the first time, `always` = At every start, `never` = Never (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | on / on / on / on | Welcome screen: Animations / Opening with the logo / Introduction with four scenes / Look around the room with the mouse (Python, 4.7.7) |
+| `welcome_pick` | `played` | Welcome screen: Which games: `played` = Most played first, `random` = Random mix (Python, 4.7.7) |
+| `welcome_pictures` | 15 | Welcome screen: Number of pictures (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Welcome screen: Speed of the animations (%) / Pictures per second, at most (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Welcome screen: Continue by itself after … seconds (0 = wait for the button) / Never show these games (AppIDs) (Python, 4.7.7) |
 | `review_top` | 8 | Year in review: Games on the duty list (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | on | Year in review: Count runs that only unlock achievements (Python, 4.4.1) |
 | `review_names` | on | Year in review: Show names of games (also in saved pictures) (Python, 4.4.1) |
@@ -318,6 +328,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (4.3.6) |
 | `inventory_double` | market | Double-click (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Columns (4.3.6) |
+| `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (4.7.6) |
+| `inventory_worth` | on | Write down once a day what the inventory is worth (4.7.6) |
+| `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (4.7.6) |
+| `inventory_history_hours` | 168 | Ask for a price history again after (hours) (4.7.6) |
+| `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pkgs_recent` | 100000 | Newest package numbers in the short run (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pause between questions (ms) (4.6.2) |
 | `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
+| `mkt_on` | off | Keep the whole Steam market in the cache (4.7.6) |
+| `mkt_scope` | all | What to load (4.7.6) |
+| `mkt_auto` | on | Load everything again by itself (4.7.6) |
+| `mkt_days` | 30 | Load again after (days) (4.7.6) |
+| `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.6) |
+| `mkt_only` | "" | Only these games (AppIDs) (4.7.6) |
+| `mkt_skip` | "" | Leave out these games (AppIDs) (4.7.6) |
+| `mkt_points` | 60 | Earlier prices to keep per item (4.7.6) |
+| `mkt_results` | 1000 | Most hits a search shows (4.7.6) |
+| `mkt_convert` | on | Convert prices into my currency (4.7.6) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
@@ -367,6 +393,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_relay_actions` | on | Control on the road too (off: only look) |
 | `remote_relay_login` | on | Steam sign-in on the road too |
 | `remote_relay_log` | on | Show the log on the road too |
+| `ping_keep` (4.7.2) | on | Keep a history of the pings |
+| `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
 | `push_topic` | – | Private channel (keep it secret like a password) |

@@ -23,11 +23,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional, Union
 
-from . import market as mk, market_desk as md
+from . import config as cfg, market as mk, market_desk as md, price_history as ph
+from .debug_log import dlog_warn
 
 STATES = ("all", "sellable", "locked", "protected")
 DOUBLE_ACTIONS = ("market", "protect", "sell")
-COLUMNS = ("name", "game", "kind", "count", "price", "order", "net", "total", "gems", "state")
+COLUMNS = ("name", "game", "kind", "count", "price", "order", "net", "total", "trend", "age", "gems", "state")
 SHOWN = ("name", "game", "kind", "count", "net", "total", "state")      # what fits beside the panel
 
 DEFAULTS: dict[str, Any] = {
@@ -48,13 +49,21 @@ DEFAULTS: dict[str, Any] = {
     "inventory_load_pause": 3.0,        # seconds between two inventories
     "inventory_double": "market",       # double-click: market | protect | sell
     "inventory_columns": list(SHOWN),
+    # v4.7.6: what is kept
+    "inventory_old_prices": True,       # go on showing prices older than market_price_hours, in grey
+    "inventory_worth": True,            # write down once a day what everything is worth
+    "inventory_history_auto": False,    # ask for the price history with the prices: twice the questions
+    "inventory_history_hours": 168,     # younger histories are not asked for again
+    "inventory_history_days": 0,        # days kept per item, 0 = everything Steam knows
+    "inventory_chart_days": 365,        # last chosen span of the charts, 0 = everything
 }
 # which rule of the market takes its value from here
 RULES = {"market_keep_copies": "inventory_keep_copies", "market_keep_foil": "inventory_keep_foil",
          "market_min_price": "inventory_min_price", "market_review_above": "inventory_review_above",
          "market_daily_items": "inventory_daily_items", "market_daily_value": "inventory_daily_value"}
 RANGES = {**{own: mk._RANGES[rule] for rule, own in RULES.items() if rule in mk._RANGES},
-          "inventory_fresh_hours": (1, 72), "inventory_load_pause": (1.0, 60.0)}
+          "inventory_fresh_hours": (1, 72), "inventory_load_pause": (1.0, 60.0),
+          "inventory_history_hours": (1, 8760), "inventory_history_days": (0, 9999), "inventory_chart_days": (0, 9999)}
 # options of the panel: key and kind of control. market_… are shared with the market window.
 SELL_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("inventory_min_price", "money"),
                 ("inventory_review_above", "money"), ("inventory_keep_copies", "int"), ("inventory_keep_foil", "check"),
@@ -65,6 +74,8 @@ MORE_OPTIONS = (("market_undercut", "int"), ("market_adjust_percent", "int"), ("
                 ("market_backoff_minutes", "int"), ("market_destroy_enabled", "check"))
 VIEW_OPTIONS = (("inventory_autoload", "check"), ("inventory_autoprice", "check"), ("inventory_double", "choice"),
                 ("inventory_skip_games", "text"), ("inventory_load_pause", "seconds"))
+KEEP_OPTIONS = (("inventory_old_prices", "check"), ("inventory_worth", "check"), ("inventory_history_auto", "check"),
+                ("inventory_history_hours", "int"), ("inventory_history_days", "int"))
 
 
 def options_from(source: Any) -> dict[str, Any]:
@@ -257,6 +268,7 @@ class InventoryDesk(md.MarketDesk):
     ON_SHELF: dict[str, str] = {}
 
     def __init__(self, *args: Any, **kw: Any) -> None:
+        self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.6: what things used to cost
         super().__init__(*args, **kw)
         self.sources: list[Source] = []
         self.failed: list[str] = []         # games whose inventory Steam did not hand out
@@ -279,6 +291,79 @@ class InventoryDesk(md.MarketDesk):
     @property
     def fresh_hours(self) -> float:
         return super().fresh_hours if self.careful else self.own["inventory_fresh_hours"]
+
+    @property
+    def view_hours(self) -> float:
+        """The market window has its own rule; here an old price is better than none (v4.7.6)."""
+        return super().view_hours if self.careful or not self.own["inventory_old_prices"] else math.inf
+
+    @property
+    def currency(self) -> int:
+        kept = 0 if self.wallet.known else self.past.accounts.get(str(self.client.steamid), 0)
+        return kept or super().currency
+
+    @property
+    def closed(self) -> bool:
+        """Without a login: only what was kept can be looked at."""
+        return isinstance(self.client, ClosedClient)
+
+    def price_time(self, item: mk.Item) -> float:
+        """When Steam named the price that is shown, 0 = never."""
+        price = self.price_of(item) if item.marketable else None
+        return price.time if price is not None else 0.0
+
+    def is_old(self, item: mk.Item) -> bool:
+        """The price is shown, but Steam would be asked again for it."""
+        price = self.price_of(item)
+        return price is not None and not 0 <= time.time() - price.time < self.options["market_price_hours"] * 3600
+
+    def trend(self, item: mk.Item) -> Optional[ph.Short]:
+        return self.past.look(item.market_key, self.currency) if item.marketable else None
+
+    def run(self, name: str, work: Callable[[], Optional[str]]) -> bool:
+        def noted() -> Optional[str]:
+            text = work()
+            if name in ("load", "prices", "history"):
+                self._note()
+            return text
+        return super().run(name, noted)
+
+    def _note(self) -> None:
+        """For looking without a line, and for the chart of the whole inventory."""
+        try:
+            if self.wallet.known:
+                self.past.note_account(self.client.steamid, self.currency)
+            sums = totals(self.items, self.net_of)
+            if self.own["inventory_worth"] and sums.value and not self.careful:
+                self.past.note_worth(self.client.steamid, self.currency, sums.value, sums.pieces, sums.unpriced, time.time())
+        except OSError as exc:              # a full disk must not hide what Steam said
+            dlog_warn("market", f"worth not kept: {exc}")
+
+    def load_history(self, items: Iterable[mk.Item]) -> bool:
+        """What these things used to cost. Every answer is written down at once."""
+        names = [i.market_key for i in items if i.marketable]
+
+        def work() -> str:
+            self._ask_history(names)
+            return self.t("inv_history_done", n=self.done) if self.total else self.t("inv_history_fresh")
+        return self.run("history", work)
+
+    def _ask_history(self, names: Iterable[str]) -> None:
+        self._need_wallet()
+        own, currency = self.own, self.currency
+        wanted = [n for n in dict.fromkeys(names) if not self.past.young(n, currency, own["inventory_history_hours"])]
+        self.done, self.total = 0, len(wanted)
+        for number, name in enumerate(wanted):
+            if number:
+                self.pause(self.options["market_price_pause"])
+            self.past.put(name, currency, self._patient(lambda n=name: ph.fetch(self.client, n)),
+                          own["inventory_history_days"])
+            self.done = number + 1
+            self._say(self.t("inv_historying", n=self.done, total=self.total))
+
+    def _with_prices(self, names: Iterable[str]) -> None:
+        if self.own["inventory_history_auto"] and not self.careful:
+            self._ask_history(names)
 
     def release(self) -> None:
         """Nobody shows it any more, e.g. after a change of the account."""
@@ -304,9 +389,22 @@ class InventoryDesk(md.MarketDesk):
             self._say(self.t("mk_loading"))
             self._read_items()
             if self.own["inventory_autoprice"]:
-                self._ask_prices([i.market_key for i in self.items if i.marketable])
+                names = [i.market_key for i in self.items if i.marketable]
+                self._ask_prices(names)
+                self._with_prices(names)
             return self.summary()
         return self.run("load", work)
+
+    def load_prices(self, items: Iterable[mk.Item]) -> bool:
+        names = [i.market_key for i in items if i.marketable]
+
+        def work() -> str:
+            self._ask_prices(names)
+            if self.options["market_orders_with_prices"]:
+                self._ask_orders(names)
+            self._with_prices(names)
+            return self.summary()
+        return self.run("prices", work)
 
     def _read_items(self) -> None:
         own = self.own
@@ -339,7 +437,7 @@ class InventoryDesk(md.MarketDesk):
 
     def progress(self) -> str:
         """How long the running work still takes, "" when nobody knows."""
-        pause = {"prices": "market_price_pause", "orders": "market_price_pause", "prepare": "market_price_pause",
+        pause = {"prices": "market_price_pause", "orders": "market_price_pause", "prepare": "market_price_pause", "history": "market_price_pause",
                  "sell": "market_sell_pause", "reprice": "market_sell_pause"}.get(self.busy)
         left = minutes(self.total - self.done + 1, self.options[pause]) if pause and self.total > self.done else 0
         return self.t("inv_left", minutes=left) if left else ""
@@ -371,11 +469,30 @@ class InventoryClient(mk.MarketClient):
         return parse_sources(page)
 
 
+class ClosedClient(InventoryClient):
+    """Stands in while there is no login (v4.7.6): the kept inventory can be looked at, nothing is asked."""
+
+    def __init__(self, steamid: int) -> None:
+        super().__init__(None, steamid, self._refuse)
+
+    @staticmethod
+    def _refuse(*_args: Any, **_kw: Any) -> Any:
+        raise mk.MarketError("login")
+
+
 def open_desk(settings: Callable[[], Any], t: Callable[..., str], *, changed: Callable[[], None],
               allowed: Callable[[], bool]) -> Optional[InventoryDesk]:
-    """The desk for the account of the web login, ``None`` without one."""
-    return md.open_desk(settings, t, changed=changed, allowed=allowed, kind=InventoryDesk,  # type: ignore[return-value]
-                        client=InventoryClient)
+    """The desk for the account of the web login. Without one what was kept of the account in the settings
+    can still be looked at; ``None`` when there is nothing."""
+    desk = md.open_desk(settings, t, changed=changed, allowed=allowed, kind=InventoryDesk, client=InventoryClient)
+    steam_id = str(getattr(settings(), "steam_id", "") or "").strip()
+    if desk is None and steam_id.isdigit():
+        desk = InventoryDesk(settings, ClosedClient(int(steam_id)), t, prices=cfg.CACHE_DIR / mk.PRICES_FILE,
+                             log=cfg.DATA_DIR / mk.LOG_FILE, changed=changed, allowed=allowed)
+        desk.signed_out = True
+        if not desk.items:
+            return None
+    return desk  # type: ignore[return-value]
 
 
 def desk_for(old: Optional[InventoryDesk], settings: Callable[[], Any], t: Callable[..., str], *,
@@ -387,7 +504,7 @@ def desk_for(old: Optional[InventoryDesk], settings: Callable[[], Any], t: Calla
         return old
     new = open_desk(settings, t, changed=changed, allowed=allowed)
     if old is not None and new is not None and old.client.steamid == new.client.steamid:
-        old.client, old.login = new.client, login
+        old.client, old.login, old.signed_out = new.client, login, new.closed
         return old
     if old is not None:
         old.release()

@@ -178,20 +178,6 @@ ios_reset_design	Reset design to recommended
 ios_notify_kinds	What to notify about
 ios_preview	Preview
 ios_done	Done
-push_title	Push to the phone
-push_hint	Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
-push_enable	Send messages to the phone
-push_topic	Private channel (keep it secret like a password)
-push_copy	Copy channel
-push_test	Send a test
-push_step1	1. Get the free app ntfy.
-push_step2	2. Copy the channel, tap + in ntfy and paste it.
-push_step3	3. Send a test.
-push_get	Get ntfy
-push_open	Open channel in ntfy
-push_copied	Channel copied
-push_plain	The channel is secret and only shown over the encrypted connection. Turn on encryption on the PC or read the channel there.
-push_twice	This app's own notifications for this PC were turned off so that nothing arrives twice.
 d_store	Store page
 d_old_pc	Your PC still runs version %1$s. Update it to see all details here.
 d_done_of	%1$d of %2$d finished
@@ -385,6 +371,49 @@ cl_preview	Preview
 cl_loading	Loading the change log…
 cl_english	Part of it is not available in your language right now and is shown in English.
 cl_empty	Nothing found.
+# v4.7.2
+ping_up	Phone to PC
+ping_down	PC to phone
+ping_dir	Direction
+ping_dir_both	Both
+ping_period	Period
+ping_day	24 hours
+ping_week	7 days
+ping_everything	Everything
+ping_both	Also measure from the PC to the phone
+ping_both_text	Both numbers are round trips. The first one is timed by the phone. The second one is timed by the PC: it throws the phone a ball and waits until it comes back. The time for one way alone would need two clocks that agree to the millisecond, and they never do.
+ping_kept	Stored on the PC: %1$s
+ping_list	Single measurements
+ping_empty	Nothing measured in this period yet.
+ping_off	The PC writes nothing down at the moment. This is switched off in its settings.
+push_title	Another way: the app ntfy
+push_hint	Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
+push_enable	Send messages to the phone
+push_topic	Private channel (keep it secret like a password)
+push_copy	Copy channel
+push_test	Send a test
+push_step1	1. Get the free app ntfy.
+push_step2	2. Copy the channel, tap + in ntfy and paste it.
+push_step3	3. Send a test.
+push_get	Get ntfy
+push_open	Open channel in ntfy
+push_copied	Channel copied
+push_plain	The channel is secret and only shown over the encrypted connection. Turn on encryption on the PC or read the channel there.
+push_twice	This app's own notifications for this PC were turned off so that nothing arrives twice.
+push_own_text	Reports when something finishes or stops.
+push_own_ios	Reports when something finishes or stops. iOS decides when this app may look, so the message can be late. At once only works when the app has Apple's push access.
+push_own_on	ntfy is off. This app reports by itself again.
+push_double	ntfy is switched on too, so the same news arrives twice.
+push_live	Report at once
+push_live_hint	The app keeps a line to the PC open. Android shows a small silent message for it, which you can hide in the system settings of this app. Without this the app only looks about every 15 minutes.
+push_live_road	On the road too, through your mailbox
+push_live_every	On the road without an open line, look every
+push_live_awake	Keep the processor awake (surest, needs more battery)
+push_battery	Android may cut the line to save battery, above all at night. Allow this app an exception so that messages arrive at once.
+push_battery_allow	Allow exception
+push_line	Open line to the PC
+push_line_on	Listening to %1$s
+push_line_wait	Not reachable: %1$s
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

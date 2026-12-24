@@ -1,4 +1,4 @@
-"""Welcome screen before the main window (v4.7.4): when it opens, its options, its pictures.
+"""Welcome screen before the main window (v4.7.7): when it opens, its options, its pictures.
 
 It is a small program of its own (``--welcome``, drawn by :mod:`qt_ui.welcome_window`), and what is chosen
 there (language, window, design, account) is

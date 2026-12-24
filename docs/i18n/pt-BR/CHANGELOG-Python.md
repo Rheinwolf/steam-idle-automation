@@ -4,6 +4,50 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.7.7] – 2026-12-24
+
+### Adicionado – Tela de boas-vindas em 3D com um assistente de configuração
+- **Um quarto para olhar em volta:** o primeiro início leva você a um pequeno quarto gamer à noite. A câmera voa do monitor para o celular, o robô, o baú do tesouro e o gato; mova o mouse e você olha em volta. O programa no monitor do quarto se mexe de verdade.
+- **Um assistente que pergunta e configura:** passo a passo: idioma, design e conta Steam, celular (em casa ou fora), assistentes de IA, quais imagens guardar e em qual pasta, inicialização automática. Cada resposta mostra vantagens e desvantagens, e “mais tarde” não muda nada.
+- **O resto não é esquecido:** o que precisa da janela principal, como parear o celular, espera lá como avisos curtos, um após o outro. *Configurações → Tela de boas-vindas* → *Abrir o assistente de configuração* pergunta tudo de novo com o programa aberto.
+- **Leve para o computador, cuidadosa com seus segredos:** o quarto foi calculado antes e é exibido sem a placa de vídeo. Nada é baixado, e o assistente nunca pede sua senha do Steam.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Adicionado – O inventário lembra de tudo
+- **Conteúdo e preços ficam:** a página Inventário abre na hora com o último estado conhecido, mesmo sem internet ou sem login. Preços antigos ficam cinza em vez de sumir. Nada é vendido com base em um preço antigo; antes a Steam é consultada de novo.
+- **“Histórico de preços”:** o clique direito em um item mostra o gráfico com as unidades vendidas; há também uma coluna com a tendência de 30 dias e a exportação em CSV. “Valor ao longo do tempo” mostra quanto seu inventário valia dia após dia.
+- **“Mercado inteiro” (desligado por padrão):** coloca cerca de 460.000 itens com preço e ofertas no cache e permite pesquisar neles. Pergunta devagar e sem o seu login, lembra onde parou e pode ser pausado. Todos os limites são ajustáveis.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Corrigido – Encontrado no registro do dia a dia
+- **Um arquivo em uso não conta mais como danificado:** quando um antivírus ou programa de sincronização segurava por um instante um arquivo de configurações, o programa usava a cópia de segurança mais antiga. Agora ele espera um pouco e lê o arquivo de novo.
+- **Jogos que a Steam recusa:** sem licença na sua conta, eles falhavam com erro em toda execução. Se a Steam recusar um jogo duas vezes mesmo estando online, ele agora fica de fora por um tempo e é consultado de novo mais tarde.
+- **Inventário e mercado:** se a Comunidade Steam não reconhecer seu login, a página do inventário agora mostra o botão que leva até ele. O programa também não espera mais até 20 segundos repetidas vezes.
+- **Ajudante de eventos:** depois do último jogo da lista, ele dá à Steam um momento para creditar o item da promoção antes de parar por aquele dia.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

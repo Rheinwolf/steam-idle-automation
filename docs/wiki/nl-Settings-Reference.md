@@ -20,6 +20,10 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Goed moment: `unused` = Als ik dit programma een tijdje niet gebruik (aanbevolen), `away` = Als er niemand achter de pc zit (geen muis, geen toetsenbord), `no_games` = Als hier geen game draait, `start` = Alleen direct na het starten van het programma, `now` = Meteen, zodra de update is gedownload / Zo lang zonder gebruik wachten (minuten) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Alleen op bepaalde uren van de dag installeren / Van (uur, 0 tot 23) / Tot (uur, 0 tot 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Zo lang van tevoren melden (seconden, 0 = niet) / “Later” betekent: opnieuw na (uren) / Achteraf melden wat er is geïnstalleerd (4.2.0) |
+| `qt_update_note` | `system` | Updatemeldingen tonen: `system` = Als Windows-melding, `window` = In het programmavenster, `both` = Allebei. Houdt Windows de melding voor zich (uitgeschakeld, focussessie), dan verschijnt ze in het venster. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Updateknop in de titelbalk / Changelogknop in de titelbalk (4.7.3) |
+| `qt_title_click` | `now` | Klik op ‘Update naar v…’: `now` = Werkt meteen bij, `window` = Toont eerst wat er nieuw is (4.7.3) |
+| `qt_update_card` | true | Kleine kaart zolang het venster weg is voor een update. Zegt dat er een update loopt. Komt niet als het venster verborgen of geminimaliseerd was. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Alleen versies installeren die minstens zo lang uit zijn (uren) / Minstens zo veel tijd tussen twee automatische updates (uren) (4.2.0) |
 | `update_unfinished` | `previous` | Als de nieuwste versie nog wordt gebouwd: `previous` = Nieuwste voltooide versie nemen (aanbevolen), `wait` = Op de nieuwste versie wachten, `early` = Nemen zodra het bestand voor deze pc er is (4.1.4) |
 | `update_pending_minutes` | 15 | Terwijl een versie wordt gebouwd, opnieuw kijken elke (minuten) (4.1.4) |
@@ -63,6 +67,12 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rgb_skip` | [] | Apparaten die meedoen: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): vloeiend scrollen, stoppen op hele rijen, rijen per wielstap, rijhoogte, tekstgrootte |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom van de lijsten en van het hele venster in procent, menu met namen |
+| `welcome_show` | `first` | Welkomstscherm: Welkomstscherm tonen: `first` = Alleen de eerste keer, `always` = Bij elke start, `never` = Nooit (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | aan / aan / aan / aan | Welkomstscherm: Animaties / Opening met het logo / Introductie met vier scènes / Met de muis rondkijken in de kamer (Python, 4.7.7) |
+| `welcome_pick` | `played` | Welkomstscherm: Welke games: `played` = Meest gespeeld eerst, `random` = Willekeurig gemengd (Python, 4.7.7) |
+| `welcome_pictures` | 15 | Welkomstscherm: Aantal afbeeldingen (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Welkomstscherm: Snelheid van de animaties (%) / Beelden per seconde, maximaal (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Welkomstscherm: Vanzelf verder na … seconden (0 = wachten op de knop) / Deze games nooit tonen (AppID's) (Python, 4.7.7) |
 | `review_top` | 8 | Jaaroverzicht: Spellen op de takenlijst (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | aan | Jaaroverzicht: Sessies meetellen die alleen achievements ontgrendelen (Python, 4.4.1) |
 | `review_names` | aan | Jaaroverzicht: Namen van spellen tonen (ook in opgeslagen afbeeldingen) (Python, 4.4.1) |
@@ -318,6 +328,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `inventory_load_pause` | 3.0 | Pauze tussen twee inventarissen (seconden) (4.3.6) |
 | `inventory_double` | market | Dubbelklik (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Kolommen (4.3.6) |
+| `inventory_old_prices` | on | Oude prijzen (grijs) blijven tonen tot er nieuwe zijn (4.7.6) |
+| `inventory_worth` | on | Eén keer per dag noteren wat de inventaris waard is (4.7.6) |
+| `inventory_history_auto` | off | Het prijsverloop samen met de prijzen laden (één vraag meer per voorwerp) (4.7.6) |
+| `inventory_history_hours` | 168 | Een prijsverloop opnieuw vragen na (uren) (4.7.6) |
+| `inventory_history_days` | 0 | Dagen verloop per voorwerp bewaren (0 = alles) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `pkgs_recent` | 100000 | Nieuwste pakketnummers in de korte ronde (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pauze tussen twee vragen (ms) (4.6.2) |
 | `pkgs_single` | off | Ook pakketten met maar één game tonen bij het zoeken naar pakketten (4.6.2) |
+| `mkt_on` | off | De hele Steam-markt in de cache houden (4.7.6) |
+| `mkt_scope` | all | Wat laden (4.7.6) |
+| `mkt_auto` | on | Alles vanzelf opnieuw laden (4.7.6) |
+| `mkt_days` | 30 | Opnieuw laden na (dagen) (4.7.6) |
+| `mkt_pause` | 5 | Pauze tussen twee vragen (seconden) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.7.6) |
+| `mkt_only` | "" | Alleen deze spellen (AppID's) (4.7.6) |
+| `mkt_skip` | "" | Deze spellen overslaan (AppID's) (4.7.6) |
+| `mkt_points` | 60 | Eerdere prijzen per voorwerp bewaren (4.7.6) |
+| `mkt_results` | 1000 | Hoogstens zoveel treffers tonen (4.7.6) |
+| `mkt_convert` | on | Prijzen omrekenen naar mijn valuta (4.7.6) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening
@@ -367,6 +393,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
 | `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
 | `remote_relay_log` | on | Logboek ook onderweg tonen |
+| `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
+| `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
 | `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |

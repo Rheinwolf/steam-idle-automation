@@ -9,6 +9,8 @@
 
 Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo pulito e il prossimo avvio riprende da dove eri rimasto.
 
+> 👋 Al primo avvio si apre una schermata di benvenuto in 3D. Il suo assistente chiede account, telefono, IA, immagini da conservare e avvio automatico, spiega vantaggi e svantaggi e configura tutto. Puoi saltarlo e riaprirlo in *Impostazioni → Schermata di benvenuto*.
+
 ## Le schede
 
 | Scheda | Cosa contiene |

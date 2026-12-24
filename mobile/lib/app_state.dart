@@ -9,9 +9,11 @@ import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
+import 'api/ping_history.dart';
 import 'api/ping_log.dart';
 import 'api/reach.dart';
 import 'background.dart';
+import 'live.dart';
 
 /// True when the search box uses the PC's column-filter rules instead of a plain word.
 bool isAdvancedQuery(String q) => RegExp(r'[!<>=|]|\.\.').hasMatch(q);
@@ -58,6 +60,7 @@ class AppState extends ChangeNotifier {
     prefs = p;
     Api.roadMode = p.road;
     await _store.savePrefs(p);
+    unawaited(Live.sync(_store));
     notifyListeners();
   }
 
@@ -90,15 +93,18 @@ class AppState extends ChangeNotifier {
     final pc = current;
     if (pinging != null || pc == null) return;
     final log = pings..begin(), api = _api(pc);
+    Reach? way;
     unawaited(HapticFeedback.lightImpact());
     for (var n = 0; n < prefs.pingCount; n++) {
       if (n > 0) await Future<void>.delayed(const Duration(milliseconds: 200));
       pinging = Stopwatch()..start();
       notifyListeners();
       PingShot shot;
+      final at = DateTime.now().millisecondsSinceEpoch;
       try {
         final (ms, far) = await api.timedPing();
-        shot = PingShot(ms, Reach.of(pc.host, far: far));
+        shot = PingShot(ms, way = Reach.of(pc.host, far: far));
+        if (identical(log, pings)) _unsent.add({'t': at, 'ms': ms});
       } on RoadError catch (e) {
         shot = PingShot(null, Reach.cloudflare, e.code);
       } on ApiError {
@@ -107,9 +113,54 @@ class AppState extends ChangeNotifier {
       log.add(shot); // of the PC it was started for, also when another one is open by now
       if (shot.ms == null || !identical(log, pings)) break;
     }
+    if (log.result != null && identical(log, pings) && (ping?.canPings ?? false)) await _share(pc, api, log, way);
     pinging = null;
     unawaited(HapticFeedback.mediumImpact());
     notifyListeners();
+    if (identical(log, pings)) await loadPings();
+  }
+
+  // ---- the history on the PC (v4.7.2) ----
+  PingHistory? pingHistory;
+
+  /// Measurements the PC does not know yet, at most what fits into one call.
+  final List<Map<String, Object>> _unsent = [];
+
+  /// Brings the measurements to the PC and lets it measure the other direction: every mark goes straight back.
+  Future<void> _share(Pc pc, Api api, PingLog log, Reach? way) async {
+    if (prefs.pingId.isEmpty) {
+      final dice = Random.secure();
+      await setPrefs(prefs.copyWith(pingId: String.fromCharCodes([for (var i = 0; i < 8; i++) 97 + dice.nextInt(26)])));
+    }
+    if (_unsent.length > 20) _unsent.removeRange(0, _unsent.length - 20);
+    final me = {'phone': prefs.pingId, 'name': defaultTargetPlatform == TargetPlatform.iOS ? 'iPhone' : 'Android', 'way': way?.name ?? ''};
+    final rounds = prefs.pingBoth ? prefs.pingCount : 0, times = <double>[];
+    try {
+      var got = await api.sendPings({...me, 'shots': List.of(_unsent), 'next': rounds > 0});
+      if (!identical(log, pings)) return;
+      _unsent.clear();
+      for (var n = 1; n <= rounds && got['mark'] is String && identical(log, pings); n++) {
+        pinging = Stopwatch()..start();
+        got = await api.sendPings({...me, 'mark': got['mark'] as Object, 'next': n < rounds});
+        if (got['ms'] case final num ms) times.add(ms.toDouble());
+      }
+    } on ApiError {
+      // the phone's own number is there; what the PC missed goes along next time
+    }
+    if (times.isNotEmpty) log.down = times.reduce((a, b) => a + b) / times.length;
+  }
+
+  Future<void> loadPings() async {
+    final pc = current, period = prefs.pingPeriod;
+    if (pc == null || !(ping?.canPings ?? false)) return;
+    try {
+      final got = await _api(pc).pings(since: PingHistory.since(period, DateTime.now()));
+      if (openId != pc.id || prefs.pingPeriod != period) return;
+      pingHistory = got;
+      notifyListeners();
+    } on ApiError {
+      // the last history stays
+    }
   }
 
   /// Short messages for a snackbar; the remote page listens and shows them.
@@ -141,7 +192,7 @@ class AppState extends ChangeNotifier {
     loaded = true;
     openId = startPc;
     notifyListeners();
-    if (pcs.any((p) => p.notify)) unawaited(Background.schedule());
+    if (pcs.any((p) => p.notify)) unawaited(_watch());
     if (openId != null) unawaited(open(openId!));
   }
 
@@ -183,6 +234,8 @@ class AppState extends ChangeNotifier {
     status = null;
     ping = null;
     pings = PingLog();
+    pingHistory = null;
+    _unsent.clear();
     push = null;
     details = null;
     log = [];
@@ -325,6 +378,9 @@ class AppState extends ChangeNotifier {
     if (name == 'push_on' && pc != null && pc.id == id && pc.notify && push?.enabled == true) {
       await setNotify(pc.id, false); // the same news would arrive twice
       messages.add('push_twice');
+    } else if (name == 'push_off' && pc != null && pc.id == id && !pc.notify && push?.enabled == false) {
+      await setNotify(pc.id, true); // never leave the phone without any news by accident
+      messages.add('push_own_on');
     }
   }
 
@@ -464,7 +520,7 @@ class AppState extends ChangeNotifier {
         secret: secret,
       );
       await _saveAll([...pcs.where((x) => x.id != pc.id), pc]);
-      unawaited(Background.schedule());
+      if (pc.notify) unawaited(_watch());
       pairBusy = false;
       await open(pc.id);
       return true;
@@ -494,15 +550,33 @@ class AppState extends ChangeNotifier {
 
   Future<void> setNotify(String id, bool on) async {
     await _saveAll([for (final p in pcs) p.id == id ? p.copyWith(notify: on) : p]);
-    if (on) {
-      await Background.requestPermission();
-      await Background.schedule();
-    }
+    on ? await _watch() : await Live.sync(_store);
     notifyListeners();
+  }
+
+  /// Everything the notifications of this app need: Android's and Apple's permission, the check now and then, the line.
+  Future<void> _watch() async {
+    try {
+      await Background.requestPermission();
+    } on Object {
+      // no such thing here (tests)
+    }
+    await Background.schedule();
+    await Live.sync(_store);
+  }
+
+  /// The PC sends a test the way all news go; without the open line this app fetches it itself.
+  Future<void> testNotify() async {
+    final alone = !await Live.running;
+    if (alone) await Background.checkAll(); // so that the test is not taken for old news
+    await action('notify_test');
+    if (alone) await Background.checkAll();
   }
 
   Future<void> forget(String id) async {
     await _saveAll(pcs.where((p) => p.id != id).toList());
+    unawaited(_store.forgetWatch(id).catchError((Object _) {}));
+    unawaited(Live.sync(_store));
     if (prefs.hidden.contains(id) || prefs.start == id) {
       await setPrefs(prefs.copyWith(start: prefs.start == id ? 'auto' : null, hidden: {...prefs.hidden}..remove(id)));
     }

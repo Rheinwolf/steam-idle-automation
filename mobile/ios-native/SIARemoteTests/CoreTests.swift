@@ -218,6 +218,19 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
     }
 
+    // v4.7.5: what the letter box and Apple get to see for a push
+    func testPushWordsFollowTheSwitches() {
+        L10n.setUp(preferred: ["en"])
+        var p = AppPrefs()
+        XCTAssertEqual(ApplePush.words(p)["playtime_stopped"], "Playtime stopped with work left")
+        XCTAssertEqual(ApplePush.words(p)["game_finished"], "PC activity") // the name of the game stays at home
+        XCTAssertNil(ApplePush.words(p)["free_started"])
+        p.notifyStopped = false; p.notifyStarted = true
+        XCTAssertNil(ApplePush.words(p)["playtime_stopped"])
+        XCTAssertNotNil(ApplePush.words(p)["free_started"])
+        XCTAssertTrue(ApplePush.words(p).keys.allSatisfy { $0.range(of: "^[a-z_]{1,40}$", options: .regularExpression) != nil })
+    }
+
     // v4.4.9: the demo answers every request of the app, without a network
     func testDemoAnswersEveryPage() async throws {
         let api = API(pc: Demo.pc())
@@ -351,6 +364,40 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(back.pingCount, 5); XCTAssertFalse(back.pingJokes); XCTAssertTrue(back.logOthers); XCTAssertTrue(back.logTests)
         let old = try JSONDecoder().decode(AppPrefs.self, from: Data("{\"pingCount\": 999}".utf8))
         XCTAssertEqual(old.pingCount, 1); XCTAssertTrue(old.pingJokes); XCTAssertFalse(old.logOthers)
+    }
+
+    // MARK: - v4.7.2: the history on the PC (Android: mobile/test/ping_history_test.dart)
+
+    func testReadsWhatThePCWroteDown() {
+        let rows: [Any] = [["t": 1_800_000_000_000, "dir": "up", "ms": 10, "way": "cloudflare", "name": "iPhone"],
+                           ["t": 1_800_000_000_001, "dir": "down", "ms": 21.5, "way": "pigeon"], ["t": "x", "ms": 5], NSNull()]
+        let h = PingHistory(["keep": false, "total": 3, "up": ["count": 2, "best": 10, "mean": 15.5, "slowest": 21], "down": ["count": 0], "pings": rows])
+        XCTAssertFalse(h.keep); XCTAssertEqual(h.total, 3); XCTAssertEqual(h.up.mean, 15.5); XCTAssertNil(h.down.best)
+        XCTAssertEqual(h.entries.map(\.ms), [10, 21.5]); XCTAssertEqual(h.entries.map(\.down), [false, true])
+        XCTAssertEqual(h.entries.map(\.reach), [.cloudflare, nil]); XCTAssertEqual(h.of(down: true).count, 1)
+        XCTAssertTrue(PingHistory([:]).keep); XCTAssertTrue(PingHistory([:]).entries.isEmpty)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertEqual(["day", "week", "all"].map { PingHistory.since($0, now: now) }, [1_799_913_600_000, 1_799_395_200_000, 0])
+    }
+
+    func testOptionsOfTheHistory() throws {
+        var p = AppPrefs(); p.pingBoth = false; p.pingDir = "down"; p.pingPeriod = "all"; p.pingId = "abcd1234"
+        var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
+        back.resetDesign()
+        XCTAssertFalse(back.pingBoth); XCTAssertEqual([back.pingDir, back.pingPeriod, back.pingId], ["down", "all", "abcd1234"])
+        let old = try JSONDecoder().decode(AppPrefs.self, from: Data("{\"pingDir\": \"left\", \"pingPeriod\": 5, \"pingId\": \"../x\"}".utf8))
+        XCTAssertTrue(old.pingBoth); XCTAssertEqual([old.pingDir, old.pingPeriod, old.pingId], ["both", "week", ""])
+    }
+
+    func testTheDemoMeasuresInBothDirections() async throws {
+        let api = API(pc: Demo.pc()), ping = try await api.ping(), before = try await api.pings()
+        XCTAssertTrue(ping.canPings); XCTAssertGreaterThan(before.up.count, 10); XCTAssertGreaterThan(before.down.count, 10)
+        let first = try await api.sendPings(["phone": "abcd1234", "shots": [["t": Int(Date().timeIntervalSince1970 * 1000), "ms": 12.5] as JSON], "next": true])
+        let mark = try XCTUnwrap(first["mark"] as? String)
+        let back = try await api.sendPings(["phone": "abcd1234", "mark": mark])
+        XCTAssertGreaterThan(J.d(back["ms"]), 0); XCTAssertNil(back["mark"])
+        let after = try await api.pings()
+        XCTAssertEqual(after.total, before.total + 2); XCTAssertEqual(after.down.count, before.down.count + 1)
     }
 
     func testChangeLogReadsLikeThePCPrograms() throws {

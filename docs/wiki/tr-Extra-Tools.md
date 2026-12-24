@@ -27,6 +27,11 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
 - **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
 
+### Envanter her şeyi hatırlıyor (4.7.6)
+- **İçerik ve fiyatlar kalıyor:** Envanter sayfası internet veya oturum olmadan bile son bilinen durumla hemen açılıyor. Eski fiyatlar kaybolmak yerine griye dönüyor. Eski bir fiyata göre asla satış yapılmıyor; önce Steam'e yeniden soruluyor.
+- **“Fiyat geçmişi”:** Bir eşyaya sağ tıklamak, satılan adetlerle birlikte grafiğini gösteriyor; ayrıca 30 günlük eğilim sütunu ve CSV olarak dışa aktarma var. “Değerin seyri” envanterinin günden güne ne kadar ettiğini gösteriyor.
+- **“Tüm pazar” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyayı fiyat ve teklifleriyle önbelleğe koyuyor ve aranabilir yapıyor. Yavaşça ve senin girişin olmadan soruyor, kaldığı yeri hatırlıyor ve duraklatılabiliyor. Tüm sınırlar ayarlanabilir.
+
 ## 💖 İstek listesi ve indirim alarmı (3.1.9)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 

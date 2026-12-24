@@ -39,6 +39,10 @@ final class AppModel {
 
     // ping (v4.6.8)
     var pings = PingLog()
+    /// What the PC wrote down (v4.7.2), nil = not loaded.
+    var pingHistory: PingHistory?
+    /// Measurements the PC does not know yet, at most what fits into one call.
+    @ObservationIgnored private var unsentPings: [JSON] = []
     /// Since when a round trip is on its way, nil = none.
     var pingSince: Date?
 
@@ -66,7 +70,7 @@ final class AppModel {
         pcs = store.loadPCs()
         prefs = store.loadPrefs()
         loaded = true
-        if pcs.contains(where: { $0.notify }) { Background.schedule() }
+        if pcs.contains(where: { $0.notify }) { watch() }
         openStart()
     }
 
@@ -92,7 +96,10 @@ final class AppModel {
         prefs = p
         Roads.shared.mode = p.road
         store.savePrefs(p)
+        pushSoon?.cancel()
+        pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync() } }
     }
+    @ObservationIgnored private var pushSoon: Task<Void, Never>?
 
     private func api(_ pc: PC) -> API {
         API(pc: pc) { [weak self] fp in
@@ -106,7 +113,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        pings = PingLog(); status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -190,6 +197,7 @@ final class AppModel {
             do {
                 let got = try await client.timedPing()
                 shot = PingShot(ms: got.ms, reach: pc.id == Demo.id ? nil : Reach.of(pc.host, far: got.far))
+                if openId == pc.id { unsentPings.append(["t": Int(start.timeIntervalSince1970 * 1000), "ms": got.ms]) }
             } catch ApiError.road(let code) {
                 shot = PingShot(ms: nil, reach: .cloudflare, problem: code)
             } catch {}
@@ -197,7 +205,41 @@ final class AppModel {
             pings.add(shot)
             if shot.ms == nil { return Haptics.error(prefs) }
         }
+        if ping?.canPings == true { await sharePings(pc, client) }
+        guard openId == pc.id else { return }
         Haptics.success(prefs)
+        Task { await loadPings() } // the button is free meanwhile
+    }
+
+    /// Brings the measurements to the PC and lets it measure the other direction (v4.7.2): every mark goes straight back.
+    private func sharePings(_ pc: PC, _ client: API) async {
+        if prefs.pingId.isEmpty {
+            var p = prefs; p.pingId = String((0..<8).map { _ in "abcdefghijklmnopqrstuvwxyz".randomElement()! }); setPrefs(p)
+        }
+        unsentPings = unsentPings.suffix(20)
+        let me: JSON = ["phone": prefs.pingId, "name": UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone",
+                        "way": pings.shots.last?.reach?.rawValue ?? ""]
+        let rounds = prefs.pingBoth ? prefs.pingCount : 0
+        var times: [Double] = []
+        do {
+            var got = try await client.sendPings(me.merging(["shots": unsentPings, "next": rounds > 0]) { $1 })
+            guard openId == pc.id else { return }
+            unsentPings = []
+            for n in 0..<rounds {
+                guard let mark = got["mark"] as? String, openId == pc.id else { break }
+                pingSince = Date()
+                got = try await client.sendPings(me.merging(["mark": mark, "next": n + 1 < rounds]) { $1 })
+                if let ms = J.dn(got["ms"]) { times.append(ms) }
+            }
+        } catch {} // the phone's own number is there; what the PC missed goes along next time
+        if openId == pc.id { pings.down = PingLog.average(times) }
+    }
+
+    func loadPings() async {
+        let period = prefs.pingPeriod
+        guard let pc = current, ping?.canPings == true,
+              let got = try? await api(pc).pings(since: PingHistory.since(period)), openId == pc.id, prefs.pingPeriod == period else { return }
+        pingHistory = got
     }
 
     // MARK: - details (v4.4.8)
@@ -255,6 +297,9 @@ final class AppModel {
         if name == "push_on", let pc = current, pc.id == id, pc.notify, push?.enabled == true {
             await setNotify(pc.id, false) // the same news would arrive twice
             show(t("push_twice"))
+        } else if name == "push_off", let pc = current, pc.id == id, !pc.notify, push?.enabled == false {
+            await setNotify(pc.id, true) // never leave the phone without any news by accident
+            show(t("push_own_on"))
         }
     }
 
@@ -348,7 +393,7 @@ final class AppModel {
             pc.name = !s.host.isEmpty ? s.host : (!p.name.isEmpty ? p.name : target.host)
             pc.app = p.app; pc.version = p.version; pc.lastSeq = -1; pc.fp = target.fp; pc.secret = secret
             saveAll(pcs.filter { $0.id != pc.id } + [pc])
-            Background.schedule()
+            if pc.notify { watch() }
             Haptics.success(prefs)
             await open(pc.id)
             return true
@@ -371,6 +416,21 @@ final class AppModel {
     func setNotify(_ id: String, _ on: Bool) async {
         savePC(id) { $0.notify = on }
         if on { await Background.requestPermission(); Background.schedule() }
+        await ApplePush.sync()
+    }
+
+    /// Everything the notifications of this app need: the permission, the visits of iOS, Apple's push.
+    private func watch() {
+        Background.schedule()
+        ApplePush.register()
+        Task { await Background.requestPermission() }
+    }
+
+    /// The PC sends a test the way all news go; this app fetches it itself, because without push nobody rings here.
+    func testNotify() async {
+        await Background.checkAll() // so that the test is not taken for old news
+        await action("notify_test")
+        await Background.checkAll()
     }
 
     func setOfflineAlarm(_ id: String, on: Bool? = nil, minutes: Int? = nil) {
@@ -381,6 +441,7 @@ final class AppModel {
     }
 
     func forget(_ id: String) {
+        if let pc = pcs.first(where: { $0.id == id }) { Task { await ApplePush.tell(pc, [:]) } }
         saveAll(pcs.filter { $0.id != id })
         var p = prefs
         p.hidden.removeAll { $0 == id }

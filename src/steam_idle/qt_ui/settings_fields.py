@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater, welcome
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater, welcome
 from .. import unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -723,7 +723,14 @@ GROUPS: tuple[Group, ...] = (
             choice("update_unfinished", _pairs("update_unfinished_", updater.UNFINISHED)),
             switch("setup_live_update", hint="setup_live_hint"),
             Part("update_check", ("check_updates_now_btn", "upd_log_btn")),
+            choice("qt_update_note", _pairs("qt_update_note_", ("system", "window", "both")), hint="qt_update_note_hint"),
         )),
+        Section(items=(
+            switch("qt_title_update"),
+            choice("qt_title_click", _pairs("qt_title_click_", ("now", "window")), needs=on("qt_title_update")),
+            switch("qt_title_log"),
+            switch("qt_update_card", hint="qt_update_card_hint"),
+        ), advanced=True),
         Section("update_mode_auto", (
             choice("update_install_when", _pairs("update_install_when_", update_auto.WHEN), needs=_fits("update_install_when")),
             _auto_number("update_quiet_minutes"),
@@ -839,13 +846,16 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            switch("ping_keep", hint="ping_keep_hint"),
+            number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
             Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
                   check=lambda x: bool(remote_relay.clean_url(x))),
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
         ), advanced=True),
     )),
     Group("push", "pp_title", "MESSAGE", (
-        Section(items=(
+        Section("pp_own_title", items=(Part("push_own", ("pp_test",)),), hint="pp_own_hint"),
+        Section("pp_other_title", items=(
             switch("push_enabled", "pp_enable"),
             Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),
             Field("push_tell", MULTI, "pp_tell", choices=_pairs("pp_tell_", phone_push.TELL), needs=on("push_enabled")),
@@ -980,6 +990,22 @@ GROUPS: tuple[Group, ...] = (
             number("pkgs_recent", *steam_packages.LIMITS["pkgs_recent"][1:], 10_000),
             number("pkgs_pause_ms", *steam_packages.LIMITS["pkgs_pause_ms"][1:], 50),
             switch("pkgs_single"),
+        ), advanced=True),
+        Section("mc_title", (
+            switch("mkt_on"),
+            Part("market", ("mc_start", "mc_update", "mc_go_on", "pk_pause", "mc_delete")),
+            choice("mkt_scope", _pairs("mkt_scope_", market_catalog.SCOPES)),
+            switch("mkt_auto"),
+            number("mkt_days", *market_catalog.LIMITS["mkt_days"][1:], needs=on("mkt_auto")),
+        ), "mc_hint"),
+        Section("mc_title", (
+            number("mkt_pause", *market_catalog.LIMITS["mkt_pause"][1:]),
+            number("mkt_rest_minutes", *market_catalog.LIMITS["mkt_rest_minutes"][1:]),
+            Field("mkt_only", TEXT, hint="mkt_ids_hint", clean=str.strip),
+            Field("mkt_skip", TEXT, clean=str.strip),
+            number("mkt_points", *market_catalog.LIMITS["mkt_points"][1:], 10),
+            number("mkt_results", *market_catalog.LIMITS["mkt_results"][1:], 100),
+            switch("mkt_convert"),
         ), advanced=True),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",

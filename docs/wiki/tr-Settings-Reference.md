@@ -20,6 +20,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Uygun an: `unused` = Bu programı bir süre kullanmadığımda (önerilir), `away` = Bilgisayar başında kimse yokken (fare ve klavye boşta), `no_games` = Burada hiçbir oyun çalışmıyorken, `start` = Yalnızca program başladıktan hemen sonra, `now` = İndirilir indirilmez / Kullanılmadan bu kadar bekle (dakika) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Yalnızca günün belirli saatlerinde kur / Başlangıç (saat, 0-23) / Bitiş (saat, 0-23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Bu kadar önce haber ver (saniye, 0 = hiç) / “Sonra” şu demek: şu kadar sonra yeniden (saat) / Sonrasında neyin kurulduğunu söyle (4.2.0) |
+| `qt_update_note` | `system` | Güncelleme bildirimlerini göster: `system` = Windows bildirimi olarak, `window` = Program penceresinde, `both` = İkisi de. Windows bildirimi göstermezse (kapalı, odak oturumu), pencerede görünür. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Başlık çubuğunda güncelleme düğmesi / Başlık çubuğunda değişiklikler düğmesi (4.7.3) |
+| `qt_title_click` | `now` | “v… sürümüne geç” tıklanınca: `now` = Hemen günceller, `window` = Önce yenilikleri gösterir (4.7.3) |
+| `qt_update_card` | true | Pencere güncelleme için kaybolduğunda küçük kart. Güncellemenin sürdüğünü söyler. Pencere gizli veya simge durumundaysa gösterilmez. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Yalnızca en az bu kadar süredir yayında olan sürümleri kur (saat) / İki otomatik güncelleme arasında en az bu kadar süre bırak (saat) (4.2.0) |
 | `update_unfinished` | `previous` | En yeni sürüm hâlâ hazırlanıyorsa: `previous` = Tamamlanmış en yeni sürümü al (önerilen), `wait` = En yeni sürümü bekle, `early` = Bu bilgisayarın dosyası gelir gelmez al (4.1.4) |
 | `update_pending_minutes` | 15 | Sürüm hazırlanırken yeniden bakma aralığı (dakika) (4.1.4) |
@@ -63,6 +67,12 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rgb_skip` | [] | Katılan cihazlar: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): akıcı kaydırma, tam satırlarda durma, tekerlek adımı başına satır, satır yüksekliği, yazı boyutu |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
+| `welcome_show` | `first` | Karşılama ekranı: Karşılama ekranını göster: `first` = Yalnızca ilk seferde, `always` = Her başlatmada, `never` = Asla (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | açık / açık / açık / açık | Karşılama ekranı: Animasyonlar / Logolu açılış / Dört sahnelik tanıtım / Odaya fareyle göz gezdir (Python, 4.7.7) |
+| `welcome_pick` | `played` | Karşılama ekranı: Hangi oyunlar: `played` = Önce en çok oynananlar, `random` = Rastgele karışık (Python, 4.7.7) |
+| `welcome_pictures` | 15 | Karşılama ekranı: Resim sayısı (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Karşılama ekranı: Animasyon hızı (%) / Saniyedeki kare sayısı, en fazla (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Karşılama ekranı: … saniye sonra kendiliğinden devam et (0 = düğmeyi bekle) / Bu oyunları asla gösterme (AppID) (Python, 4.7.7) |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | açık | Yılın özeti: Yalnızca başarım açan çalışmaları say (Python, 4.4.1) |
 | `review_names` | açık | Yılın özeti: Oyun adlarını göster (kaydedilen resimlerde de) (Python, 4.4.1) |
@@ -318,6 +328,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `inventory_load_pause` | 3.0 | İki envanter arasındaki bekleme (saniye) (4.3.6) |
 | `inventory_double` | market | Çift tıklama (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Sütunlar (4.3.6) |
+| `inventory_old_prices` | on | Yenisi gelene kadar eski fiyatları (gri) göster (4.7.6) |
+| `inventory_worth` | on | Envanterin değerini günde bir kez yaz (4.7.6) |
+| `inventory_history_auto` | off | Geçmişi fiyatlarla birlikte yükle (eşya başına bir soru daha) (4.7.6) |
+| `inventory_history_hours` | 168 | Fiyat geçmişini şu kadar saat sonra yeniden sor (4.7.6) |
+| `inventory_history_days` | 0 | Eşya başına saklanacak geçmiş günü (0 = tümü) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `pkgs_recent` | 100000 | Kısa turdaki en yeni paket numaraları (4.6.2) |
 | `pkgs_pause_ms` | 500 | İki soru arasındaki ara (ms) (4.6.2) |
 | `pkgs_single` | off | Paket aramasında tek oyunlu paketleri de göster (4.6.2) |
+| `mkt_on` | off | Tüm Steam pazarını önbellekte tut (4.7.6) |
+| `mkt_scope` | all | Ne yüklensin (4.7.6) |
+| `mkt_auto` | on | Her şeyi kendiliğinden yeniden yükle (4.7.6) |
+| `mkt_days` | 30 | Şu kadar gün sonra yeniden yükle (4.7.6) |
+| `mkt_pause` | 5 | İki soru arasındaki ara (saniye) (4.7.6) |
+| `mkt_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (4.7.6) |
+| `mkt_only` | "" | Yalnızca bu oyunlar (AppID) (4.7.6) |
+| `mkt_skip` | "" | Bu oyunları atla (AppID) (4.7.6) |
+| `mkt_points` | 60 | Eşya başına saklanacak önceki fiyat (4.7.6) |
+| `mkt_results` | 1000 | En fazla gösterilecek sonuç (4.7.6) |
+| `mkt_convert` | on | Fiyatları para birimime çevir (4.7.6) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası
@@ -367,6 +393,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |
 | `remote_relay_login` | on | Dışarıdayken de Steam girişi |
 | `remote_relay_log` | on | Günlüğü dışarıdayken de göster |
+| `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
+| `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
 | `push_topic` | – | Özel kanal (parola gibi gizli tutun) |

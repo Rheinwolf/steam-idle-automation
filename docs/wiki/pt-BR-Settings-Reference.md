@@ -20,6 +20,10 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Bom momento: `unused` = Quando eu não usar este programa por um tempo (recomendado), `away` = Quando ninguém estiver no PC (sem mouse nem teclado), `no_games` = Quando nenhum jogo estiver rodando aqui, `start` = Só logo após iniciar o programa, `now` = Na hora, assim que for baixada / Esperar este tempo sem uso (minutos) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Instalar só em certos horários do dia / Das (hora, 0 a 23) / Até (hora, 0 a 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Avisar com esta antecedência (segundos, 0 = não avisar) / “Mais tarde” significa: de novo após (horas) / Me dizer depois o que foi instalado (4.2.0) |
+| `qt_update_note` | `system` | Mostrar avisos de atualização: `system` = Como notificação do Windows, `window` = Na janela do programa, `both` = Ambos. Se o Windows segurar a notificação (desativada, sessão de foco), ela aparece na janela. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Botão de atualização na barra de título / Botão de novidades na barra de título (4.7.3) |
+| `qt_title_click` | `now` | Clique em “Atualizar para v…”: `now` = Atualiza na hora, `window` = Mostra primeiro as novidades (4.7.3) |
+| `qt_update_card` | true | Pequeno cartão enquanto a janela some para uma atualização. Avisa que uma atualização está em andamento. Não aparece se a janela estava oculta ou minimizada. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Instalar só versões lançadas há pelo menos (horas) / Deixar pelo menos este tempo entre duas atualizações automáticas (horas) (4.2.0) |
 | `update_unfinished` | `previous` | Quando a versão mais recente ainda está sendo gerada: `previous` = Usar a versão pronta mais recente (recomendado), `wait` = Esperar pela versão mais recente, `early` = Usar assim que o arquivo para este PC estiver pronto (4.1.4) |
 | `update_pending_minutes` | 15 | Enquanto uma versão é gerada, verificar a cada (minutos) (4.1.4) |
@@ -63,6 +67,12 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rgb_skip` | [] | Dispositivos que participam: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): rolagem suave, parada em linhas inteiras, linhas por passo da roda, altura da linha, tamanho do texto |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): zoom das listas e da janela inteira em por cento, menu com os nomes |
+| `welcome_show` | `first` | Tela de boas-vindas: Mostrar a tela de boas-vindas: `first` = Só na primeira vez, `always` = A cada início, `never` = Nunca (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | sim / sim / sim / sim | Tela de boas-vindas: Animações / Abertura com o logotipo / Introdução com quatro cenas / Olhar pelo quarto com o mouse (Python, 4.7.7) |
+| `welcome_pick` | `played` | Tela de boas-vindas: Quais jogos: `played` = Mais jogados primeiro, `random` = Mistura aleatória (Python, 4.7.7) |
+| `welcome_pictures` | 15 | Tela de boas-vindas: Número de imagens (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | Tela de boas-vindas: Velocidade das animações (%) / Imagens por segundo, no máximo (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | Tela de boas-vindas: Continuar sozinho após … segundos (0 = esperar o botão) / Nunca mostrar estes jogos (AppIDs) (Python, 4.7.7) |
 | `review_top` | 8 | Retrospectiva do ano: Jogos na lista de tarefas (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | sim | Retrospectiva do ano: Contar sessões que só desbloqueiam conquistas (Python, 4.4.1) |
 | `review_names` | sim | Retrospectiva do ano: Mostrar os nomes dos jogos (também nas imagens salvas) (Python, 4.4.1) |
@@ -318,6 +328,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `inventory_load_pause` | 3.0 | Pausa entre dois inventários (segundos) (4.3.6) |
 | `inventory_double` | market | Clique duplo (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Colunas (4.3.6) |
+| `inventory_old_prices` | on | Continuar mostrando preços antigos (em cinza) até haver novos (4.7.6) |
+| `inventory_worth` | on | Anotar uma vez por dia quanto vale o inventário (4.7.6) |
+| `inventory_history_auto` | off | Carregar o histórico junto com os preços (uma pergunta a mais por item) (4.7.6) |
+| `inventory_history_hours` | 168 | Perguntar de novo por um histórico após (horas) (4.7.6) |
+| `inventory_history_days` | 0 | Dias de histórico a guardar por item (0 = tudo) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarme de ofertas |
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `pkgs_recent` | 100000 | Números mais novos na passada curta (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pausa entre duas perguntas (ms) (4.6.2) |
 | `pkgs_single` | off | Mostrar também pacotes com um só jogo na busca de pacotes (4.6.2) |
+| `mkt_on` | off | Manter o mercado inteiro da Steam no cache (4.7.6) |
+| `mkt_scope` | all | O que carregar (4.7.6) |
+| `mkt_auto` | on | Carregar tudo de novo sozinho (4.7.6) |
+| `mkt_days` | 30 | Carregar de novo após (dias) (4.7.6) |
+| `mkt_pause` | 5 | Pausa entre duas perguntas (segundos) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (4.7.6) |
+| `mkt_only` | "" | Só estes jogos (AppIDs) (4.7.6) |
+| `mkt_skip` | "" | Deixar de fora estes jogos (AppIDs) (4.7.6) |
+| `mkt_points` | 60 | Preços anteriores a guardar por item (4.7.6) |
+| `mkt_results` | 1000 | Máximo de resultados mostrados (4.7.6) |
+| `mkt_convert` | on | Converter os preços para a minha moeda (4.7.6) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular
@@ -367,6 +393,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_relay_actions` | on | Controlar também fora de casa (desligado: só olhar) |
 | `remote_relay_login` | on | Login na Steam também fora de casa |
 | `remote_relay_log` | on | Mostrar o registro também fora de casa |
+| `ping_keep` (4.7.2) | on | Guardar um histórico dos pings |
+| `ping_keep_days` | 365 | Guardar os pings (dias). 0 = para sempre. São guardadas no máximo as 4.000 medições mais recentes. |
 | `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `notice` = Eventos da Steam (promoções, figurinhas, datas), `offline` = Alarme: o PC não está mais acessível, `started` = Algo foi iniciado |
 | `push_topic` | – | Canal privado (mantenha em segredo como uma senha) |

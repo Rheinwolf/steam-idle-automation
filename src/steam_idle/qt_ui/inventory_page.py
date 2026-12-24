@@ -18,20 +18,24 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, PrimaryPushButton,
                                 PushButton, RoundMenu, SegmentedWidget, TitleLabel, ToggleButton, ToolButton)
 
-from .. import inventory as inv, market as mk, market_desk as md
+from .. import inventory as inv, market as mk, market_desk as md, price_history as ph
+from ..cache_manager import age_text
 from ..engine_catalog import num
 from .common import (DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, in_background, mnemonic_safe, plain,
                      show_path, tell)
 from .market_dialog import MarketDialog, PlanDialog
+from .market_view import MarketView
+from .price_chart import PriceDialog, WorthView
 from .side_panel import CheckLine, Fold, RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, StatCard, ZoomBar
-from .tool_dialogs import AMBER, GREY, show
+from .tool_dialogs import AMBER, GREEN, GREY, RED, show
 
-VIEWS = ("items", "games", "sold")
+VIEWS = ("items", "games", "sold", "worth", "market")
+BUTTON_VIEWS = ("items", "games", "sold")       # where the buttons below the list mean something
 FILTER_KEYS = tuple(inv.Filter.__dataclass_fields__)
 COLUMN_TEXTS = {"name": "mk_col_name", "game": "mk_col_game", "kind": "mk_col_kind", "count": "mk_col_count",
                 "price": "mk_col_price", "order": "mk_col_order", "net": "mk_col_net",
-                "total": "inv_col_total", "gems": "mk_col_gems",
+                "total": "inv_col_total", "trend": "inv_col_trend", "age": "inv_col_age", "gems": "mk_col_gems",
                 "state": "mk_col_state"}
 
 
@@ -73,7 +77,11 @@ class InventoryPanel(SidePanel):
         fold = self._fold("view", name_of(t, "qt_settings_title"))
         for key, kind in inv.VIEW_OPTIONS:
             self._option(fold, key, kind)
-        self._label(fold, name_of(t, "inv_opt_columns"))
+        fold = self._fold("keep", name_of(t, "inv_keep"))
+        self._label(fold, t("inv_keep_hint"))
+        for key, kind in inv.KEEP_OPTIONS:
+            self._option(fold, key, kind)
+        fold = self._fold("columns", name_of(t, "inv_opt_columns"))
         self._tick_row(fold, "inventory_columns", [c for c in inv.COLUMNS if c != "name"],
                        lambda c: name_of(t, COLUMN_TEXTS[c]))
         self.lay.addStretch(1)
@@ -270,17 +278,20 @@ class InventoryPage(QWidget):
 
         self.stack = QStackedWidget(self)
         self.items, self.games, self.sold = self._items_list(), self._games_list(), self._sold_list()
-        for made in (self.items, self.games, self.sold):
+        self.worth, self.market = WorthView(self), MarketView(self)
+        for made in (self.items, self.games, self.sold, self.worth, self.market):
             self.stack.addWidget(made)
         self.table = self.items.table
         root.addWidget(self.stack, 1)
 
         self.status = self._caption("")
         root.addWidget(self.status)
+        self.buttons = QWidget(self)
         row = flow_row()
         self.work: list[PushButton] = []
         for icon, key, fn, kind in ((FIF.SYNC, "mk_load", self.load, PushButton),
                                     (FIF.MARKET, "mk_prices", self.load_prices, PushButton),
+                                    (FIF.HISTORY, "inv_history", self.load_history, PushButton),
                                     (FIF.SHOPPING_CART, "inv_sell_all", self.sell_all, PrimaryPushButton),
                                     (FIF.SHOPPING_CART, "inv_sell_some", self.sell_some, PushButton),
                                     (FIF.SPEED_HIGH, "mk_sell_order", self.sell_order, PushButton),
@@ -292,7 +303,8 @@ class InventoryPage(QWidget):
                 self.work.append(btn)
         self.stop_btn = self._button(FIF.CANCEL, "mk_stop", lambda: self.desk.stop() if self.desk else None)
         row.addWidget(self.stop_btn)
-        root.addLayout(row)
+        self.buttons.setLayout(row)
+        root.addWidget(self.buttons)
 
         outer.addLayout(root, 1)
         self.panel = InventoryPanel(self, win)
@@ -344,6 +356,16 @@ class InventoryPage(QWidget):
         def cents(value: Callable[[mk.Item], Optional[int]], width: int) -> dict[str, Any]:
             return {"width": width, "right": True, "key": lambda i: -1 if (v := value(i)) is None else v}
 
+        def old(item: mk.Item) -> str:
+            return GREY if self.desk is not None and self.desk.is_old(item) else ""
+
+        def trend(item: mk.Item) -> Optional[int]:
+            short = self.desk.trend(item) if self.desk is not None else None
+            return short.month if short is not None else None
+
+        def since(item: mk.Item) -> float:
+            return self.desk.price_time(item) if self.desk is not None else 0.0
+
         def total(item: mk.Item) -> Optional[int]:
             net = self._net(item)
             return None if net is None else net * item.count
@@ -360,10 +382,15 @@ class InventoryPage(QWidget):
                 "kind": dict(text=lambda i: t("mk_kind_" + i.kind) if i.kind != mk.OTHER or not i.type else i.type,
                              width=110),
                 "count": dict(text=lambda i: str(i.count), width=66, key=lambda i: i.count, right=True),
-                "price": dict(text=lambda i: self.money(self._offer(i)), **cents(self._offer, 120)),
+                "price": dict(text=lambda i: self.money(self._offer(i)), color=old, **cents(self._offer, 120)),
                 "order": dict(text=lambda i: self.money(self._order(i)), **cents(self._order, 120)),
-                "net": dict(text=lambda i: self.money(self._net(i)), **cents(self._net, 112)),
-                "total": dict(text=lambda i: self.money(total(i)), **cents(total, 100)),
+                "net": dict(text=lambda i: self.money(self._net(i)), color=old, **cents(self._net, 112)),
+                "total": dict(text=lambda i: self.money(total(i)), color=old, **cents(total, 100)),
+                "trend": dict(text=lambda i: ph.percent(trend(i)), width=90, right=True,
+                              key=lambda i: -1000 if (v := trend(i)) is None else v,
+                              color=lambda i: "" if not (v := trend(i)) else GREEN if v > 0 else RED),
+                "age": dict(text=lambda i: age_text(since(i)) or "–", width=90, right=True, key=lambda i: -since(i),
+                            color=lambda _i: GREY),
                 "gems": dict(text=lambda i: "–" if gems(i) is None else str(gems(i)), **cents(gems, 80)),
                 "state": dict(text=state, width=120,
                               color=lambda i: {"protected": AMBER, "locked": GREY}.get(self._state(i), ""))}
@@ -405,10 +432,12 @@ class InventoryPage(QWidget):
     def apply_look(self) -> None:
         for made in (self.items, self.games, self.sold):
             made.apply_look(self.win.settings)
+        self.market.apply_look(self.win.settings)
         self.panel.apply_look()
 
     def delegates(self) -> tuple:
         return (self.items.table.scrollDelagate, self.games.table.scrollDelagate, self.sold.table.scrollDelagate,
+                self.market.list.table.scrollDelagate,
                 self.panel.scrollDelagate)
 
     def resizeEvent(self, e) -> None:  # noqa: N802
@@ -423,16 +452,18 @@ class InventoryPage(QWidget):
 
     def _fit_top(self) -> None:
         """Without room for all words the buttons at the top only show their icon, the text moves to the tooltip."""
-        row = [btn for btn, _small in self.top_pairs] + [self.filter_btn] + (
+        whole = self.view == "market"           # it has its own filter, this one is about the inventory
+        self.filter_btn.setHidden(whole)
+        self.panel.setVisible(self.filter_btn.isChecked() and not whole)
+        row = [btn for btn, _small in self.top_pairs] + ([] if whole else [self.filter_btn]) + (
             [] if self.title.isHidden() else [self.title])
-        room = self.width() - 56 - (self.panel.width() + 12 if self.filter_btn.isChecked() else 0)
+        room = self.width() - 56 - (self.panel.width() + 12 if self.filter_btn.isChecked() and not whole else 0)
         tight = sum(w.sizeHint().width() + 8 for w in row) > room
         for btn, small in self.top_pairs:
             btn.setHidden(tight)
             small.setHidden(not tight)
 
     def _panel_toggled(self, on: bool) -> None:
-        self.panel.setVisible(on)
         self._fit_top()
         self.win.set_option("qt_inventory_panel", bool(on))
 
@@ -449,6 +480,7 @@ class InventoryPage(QWidget):
         self.view = name
         self.tabs.setCurrentItem(name)
         self.stack.setCurrentIndex(VIEWS.index(name))
+        self._fit_top()
         self.refresh()
 
     def show_game(self, name: str) -> None:
@@ -485,7 +517,7 @@ class InventoryPage(QWidget):
         desk = self.open_desk()
         self.panel.sync()
         self.refresh()
-        if desk is not None and not desk.loaded and not desk.busy and not desk.problem \
+        if desk is not None and not desk.closed and not desk.loaded and not desk.busy and not desk.problem \
                 and self.win.settings.inventory_autoload:
             desk.load()
 
@@ -498,8 +530,9 @@ class InventoryPage(QWidget):
 
     def _need_desk(self) -> Optional[inv.InventoryDesk]:
         desk = self.open_desk()
-        if desk is None:
+        if desk is None or desk.closed:         # what was kept can only be looked at
             tell(self.win, self.t("free_need_cookies"), error=True)
+            return None
         return desk
 
     # -- showing -----------------------------------------------------------------------------------
@@ -513,10 +546,17 @@ class InventoryPage(QWidget):
             self.items.set_rows(shown)
         elif self.view == "games":
             self.games.set_rows(inv.by_game(shown, self._net))
+        elif self.view == "worth":
+            self.worth.refresh()
+        elif self.view == "market":
+            self.market.refresh()
         else:
             # two equal cards can be listed in the same second: the place keeps the lines apart
             rows = desk.history() if desk is not None else []
             self.sold.set_rows([{**e, "place": len(rows) - n} for n, e in enumerate(rows)])
+        if desk is not None and desk.wallet.known:
+            self.win.live.engine.wallet_currency = desk.currency
+        self.buttons.setVisible(self.view in BUTTON_VIEWS)
         sums = inv.totals(shown, self._net)
         self.card_shown.set(num(t, sums.pieces))
         self.card_sell.set(num(t, sums.sellable))
@@ -528,9 +568,9 @@ class InventoryPage(QWidget):
         self.status.setVisible(bool(self.status.text()))
         problem = desk is not None and desk.problem
         self.status.setTextColor(*(("#c42b1c", "#ff99a4") if problem else ("#606060", "#a5a5a5")))
-        self.login_row.setVisible(desk is None)
+        self.login_row.setVisible(desk is None or desk.signed_out)
         for btn in self.work:
-            btn.setEnabled(desk is not None and not desk.busy)
+            btn.setEnabled(desk is not None and not desk.busy and not desk.closed)
         self.stop_btn.setEnabled(desk is not None and bool(desk.busy))
         for btn in self.top_pairs[-1]:
             btn.setEnabled(bool(everything))
@@ -570,6 +610,19 @@ class InventoryPage(QWidget):
     def load_prices(self) -> None:
         if (desk := self._need_desk()) is not None:
             desk.load_prices(self.chosen() or self.visible_items() or desk.items)
+
+    def load_history(self) -> None:
+        """What the chosen or shown things used to cost; one question for each."""
+        if (desk := self._need_desk()) is None:
+            return
+        rows = self.chosen() or self.visible_items() or desk.items
+        if not desk.past.short and "trend" not in self.win.settings.inventory_columns:
+            self.panel.change("inventory_columns", [*self.win.settings.inventory_columns, "trend"])  # where it is shown
+        desk.load_history(rows)
+
+    def show_history(self, key: str, name: str) -> None:
+        self.prices = PriceDialog(self.win, key, name, self.desk)
+        show(self.prices)
 
     def sell_all(self) -> None:
         if self.view == "sold":
@@ -665,7 +718,7 @@ class InventoryPage(QWidget):
         if action == "protect":
             self.toggle_protection([item])
         elif action == "sell":
-            if self.desk is not None and not self.desk.busy:
+            if self.desk is not None and not self.desk.busy and not self.desk.closed:
                 self._prepare(self.desk, [item])
         else:
             self._browse([item.market_key])
@@ -675,7 +728,7 @@ class InventoryPage(QWidget):
         rows = self.items.selected()
         rows = rows if any(i.key == item.key for i in rows) else [item]
         menu = RoundMenu(parent=self)
-        idle = self.desk is not None and not self.desk.busy
+        idle = self.desk is not None and not self.desk.busy and not self.desk.closed
 
         def add(icon, key: str, fn: Callable[[], Any], on: bool = True) -> None:
             action = Action(icon, mnemonic_safe(plain(self.t(key))), menu)
@@ -683,6 +736,7 @@ class InventoryPage(QWidget):
             action.setEnabled(on)
             menu.addAction(action)
 
+        add(FIF.HISTORY, "ph_title", lambda: self.show_history(item.market_key, item.name), item.marketable)
         add(FIF.GLOBE, "mk_open_market", lambda: self._browse(i.market_key for i in rows))
         add(FIF.SHOPPING_CART, "mk_sell", lambda: self._prepare(self.desk, rows), idle)
         add(FIF.MARKET, "mk_prices", lambda: self.desk.load_prices(rows), idle)

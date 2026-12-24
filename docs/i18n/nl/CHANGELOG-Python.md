@@ -4,6 +4,50 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.7.7] – 2026-12-24
+
+### Toegevoegd – Welkomstscherm in 3D met een installatieassistent
+- **Een kamer om in rond te kijken:** de eerste start brengt je naar een kleine gamekamer bij nacht. De camera vliegt van de monitor naar de telefoon, de robot, de schatkist en de kat; beweeg de muis en je kijkt rond. Het programma op de monitor daar beweegt echt.
+- **Een assistent die vraagt en meteen instelt:** stap voor stap: taal, ontwerp en Steam-account, telefoon (thuis of onderweg), AI-assistenten, welke afbeeldingen worden bewaard en in welke map, automatisch starten. Elk antwoord toont voor- en nadelen, en ‘later’ verandert niets.
+- **De rest wordt niet vergeten:** wat het hoofdvenster nodig heeft, zoals het koppelen van de telefoon, wacht daar als korte melding, de een na de ander. *Instellingen → Welkomstscherm* → *Installatieassistent openen* vraagt alles opnieuw terwijl het programma draait.
+- **Licht voor de computer, zorgvuldig met geheimen:** de kamer is vooraf berekend en wordt zonder videokaart getoond. Er wordt niets gedownload en de assistent vraagt nooit om je Steam-wachtwoord.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Toegevoegd – De inventaris onthoudt alles
+- **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
+- **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.
+- **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Opgelost – Gevonden in het logboek van dagelijks gebruik
+- **Een bestand in gebruik telt niet meer als beschadigd:** hield een virusscanner of synchronisatieprogramma een instellingenbestand even vast, dan nam het programma de oudere reservekopie. Nu wacht het kort en leest het bestand opnieuw.
+- **Spellen die Steam weigert:** zonder licentie op je account mislukten ze bij elke run met een fout. Weigert Steam een spel twee keer terwijl het online is, dan blijft het nu een tijdje buiten beschouwing en wordt het later opnieuw gevraagd.
+- **Inventaris en markt:** herkent de Steam-community je aanmelding niet, dan toont de inventarispagina nu de knop die je erheen brengt. Het programma wacht ook niet meer steeds opnieuw tot 20 seconden.
+- **Evenementenhulp:** na het laatste spel van de lijst geeft hij Steam even de tijd om het sale-item toe te voegen voordat hij voor die dag stopt.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 적당한 때: `unused` = 이 프로그램을 한동안 쓰지 않을 때(권장), `away` = PC 앞에 아무도 없을 때(마우스·키보드 사용 없음), `no_games` = 여기서 실행 중인 게임이 없을 때, `start` = 프로그램을 시작한 직후에만, `now` = 내려받는 즉시 / 사용하지 않은 채 기다릴 시간(분) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 하루 중 정해진 시간에만 설치 / 시작(시, 0~23) / 끝(시, 0~23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 미리 알리는 시간(초, 0 = 알리지 않음) / ‘나중에’를 누르면 다시 시도할 때까지(시간) / 설치 후 무엇이 설치되었는지 알림 (4.2.0) |
+| `qt_update_note` | `system` | 업데이트 알림 표시 위치: `system` = Windows 알림, `window` = 프로그램 창 안, `both` = 둘 다. Windows가 알림을 표시하지 않으면(꺼짐, 집중 세션) 창에 표시됩니다. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | 제목 표시줄의 업데이트 버튼 / 제목 표시줄의 변경 내역 버튼 (4.7.3) |
+| `qt_title_click` | `now` | ‘v… 업데이트’를 클릭하면: `now` = 바로 업데이트, `window` = 먼저 새로운 점 표시 (4.7.3) |
+| `qt_update_card` | true | 업데이트로 창이 사라진 동안 작은 카드 표시. 업데이트 중임을 알려 줍니다. 창이 숨겨졌거나 최소화된 경우에는 표시되지 않습니다. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 나온 지 이만큼 지난 버전만 설치(시간) / 두 자동 업데이트 사이의 최소 간격(시간) (4.2.0) |
 | `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
 | `update_pending_minutes` | 15 | 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |
@@ -63,6 +67,12 @@
 | `rgb_skip` | [] | 참여하는 기기: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): 부드러운 스크롤, 줄 단위 정지, 휠 한 칸당 줄 수, 줄 높이, 글자 크기 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2): 목록과 창 전체의 확대/축소(%), 이름이 있는 메뉴 |
+| `welcome_show` | `first` | 환영 화면: 환영 화면 표시: `first` = 처음 한 번만, `always` = 시작할 때마다, `never` = 표시 안 함 (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 환영 화면: 애니메이션 / 로고 오프닝 / 네 장면 소개 / 마우스로 방 둘러보기 (Python, 4.7.7) |
+| `welcome_pick` | `played` | 환영 화면: 표시할 게임: `played` = 많이 플레이한 순, `random` = 무작위 (Python, 4.7.7) |
+| `welcome_pictures` | 15 | 환영 화면: 그림 수 (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | 환영 화면: 애니메이션 속도 (%) / 초당 프레임 수, 최대 (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 환영 화면: … 초 후 자동으로 계속 (0 = 버튼을 기다림) / 표시하지 않을 게임 (AppID) (Python, 4.7.7) |
 | `review_top` | 8 | 연간 결산: 업무 목록의 게임 수 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 켜짐 | 연간 결산: 도전 과제만 달성하는 실행도 포함 (Python, 4.4.1) |
 | `review_names` | 켜짐 | 연간 결산: 게임 이름 표시 (저장한 그림에도) (Python, 4.4.1) |
@@ -318,6 +328,11 @@
 | `inventory_load_pause` | 3.0 | 보관함 사이 대기 시간 (초) (4.3.6) |
 | `inventory_double` | market | 두 번 클릭 (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 열 (4.3.6) |
+| `inventory_old_prices` | on | 새 가격이 올 때까지 이전 가격을 (회색으로) 계속 표시 (4.7.6) |
+| `inventory_worth` | on | 하루에 한 번 보관함의 가치를 적어 두기 (4.7.6) |
+| `inventory_history_auto` | off | 가격과 함께 추이도 불러오기 (아이템마다 질문 하나 추가) (4.7.6) |
+| `inventory_history_hours` | 168 | 추이를 다시 묻는 간격(시간) (4.7.6) |
+| `inventory_history_days` | 0 | 아이템마다 보관할 추이 일수 (0 = 전체) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@
 | `pkgs_recent` | 100000 | 짧은 순회에서 확인할 최신 패키지 번호 수 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 질문 사이 간격(ms) (4.6.2) |
 | `pkgs_single` | off | 패키지 검색에 게임이 하나뿐인 패키지도 표시 (4.6.2) |
+| `mkt_on` | off | Steam 장터 전체를 캐시에 보관 (4.7.6) |
+| `mkt_scope` | all | 불러올 것 (4.7.6) |
+| `mkt_auto` | on | 자동으로 전부 다시 불러오기 (4.7.6) |
+| `mkt_days` | 30 | 다시 불러오는 간격(일) (4.7.6) |
+| `mkt_pause` | 5 | 질문 사이 간격(초) (4.7.6) |
+| `mkt_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (4.7.6) |
+| `mkt_only` | "" | 이 게임만 (AppID) (4.7.6) |
+| `mkt_skip` | "" | 이 게임 제외 (AppID) (4.7.6) |
+| `mkt_points` | 60 | 아이템마다 보관할 이전 가격 수 (4.7.6) |
+| `mkt_results` | 1000 | 검색에 표시할 최대 결과 수 (4.7.6) |
+| `mkt_convert` | on | 가격을 내 통화로 환산 (4.7.6) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨
@@ -367,6 +393,8 @@
 | `remote_relay_actions` | on | 밖에서도 조작(끔: 보기만) |
 | `remote_relay_login` | on | 밖에서도 Steam 로그인 |
 | `remote_relay_log` | on | 밖에서도 로그 표시 |
+| `ping_keep` (4.7.2) | on | 핑 기록 저장 |
+| `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
 | `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |

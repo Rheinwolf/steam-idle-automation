@@ -16,10 +16,13 @@
 | `steam_cache.db` (3.7.4) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
 | `store_pictures.db` (4.5.7) | 게임 이미지 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | 게임 목록, Steam 가족, 찜 목록, 보관함, 장터 가격, 교환 봇 재고, 최신 모드 버전 |
+| `ping_history` / `steam_cache.db` (4.7.2) | 핑 기록. 휴대폰과 PC가 서로 응답하는 데 걸린 시간입니다. 휴대폰 앱에 표시됩니다. 여기에만 있으므로 '새로 고침'은 아무것도 바꾸지 않으며 삭제하면 되돌릴 수 없습니다. |
 | `store_pictures.db` (4.1.7) | Steam 상점 전체의 이미지, 켠 경우에만 |
 | `family.json` (4.1.2) | Steam 가족: 구성원, 공유 게임, 마지막 플레이 |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 변경 기록, GitHub에서 불러옴 |
 | `steam_packages` / `steam_cache.db` (4.6.2) | 패키지 카탈로그: Steam의 모든 패키지: 이름, 가격, 내용, 상점 밖의 것도 포함. 새로 고침은 가격과 변경 사항만 물어보고 아무것도 삭제하지 않습니다. |
+| `price_history` / `steam_cache.db` (4.7.6) | 가격 추이: 아이템의 예전 가격과 보관함의 가치. 새로 고침은 오래된 것으로 표시만 하고 다음에 볼 때 Steam에 다시 묻습니다. 사라지는 것은 없습니다. |
+| `market_catalog` / `steam_cache.db` (4.7.6) | Steam 장터: Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터를 다시 훑으며 아무것도 삭제하지 않습니다. |
 | `own_games.json` (4.1.5) | 최근 몇 분간의 내 게임(다음 프로그램이 다른 기기로 여기지 않도록) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
@@ -60,6 +63,7 @@
 - 텔레메트리 없음, 저희 쪽 계정 없음, 클라우드 없음.
 - 휴대폰 리모컨: 휴대폰 ↔ PC 직접, 암호화.
 - 밖에서 쓰는 휴대폰 리모컨(4.5.9, 설정한 경우에만): 봉인된 메시지가 자신의 Cloudflare 계정을 거칩니다. Cloudflare는 인터넷 주소, 시간, 크기를 보지만 내용은 볼 수 없습니다.
+- 알림 – 휴대폰 앱에서 바로 (4.7.5): 알림은 선택 사항입니다. 앱이 직접 PC에 새 소식을 묻습니다. Apple 푸시 키를 본인의 Cloudflare 우편함에 넣은 경우에만 그 우편함이 이 iPhone의 푸시 주소를 저장하고, Apple이 게임 이름이 없는 짧은 일반 메시지를 전달합니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
 
 ## 비밀 정보
 

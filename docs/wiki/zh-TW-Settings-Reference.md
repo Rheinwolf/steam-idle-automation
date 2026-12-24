@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合適的時機: `unused` = 我有一段時間沒使用本程式時（建議）, `away` = 電腦前沒有人時（無滑鼠和鍵盤操作）, `no_games` = 此處沒有遊戲執行時, `start` = 僅在程式啟動後不久, `now` = 下載完成後立即 / 閒置多久後安裝（分鐘） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 僅在一天中的特定時段安裝 / 從（時，0–23） / 到（時，0–23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / 「稍後」表示：多久後再試（小時） / 安裝後告訴我裝了什麼 (4.2.0) |
+| `qt_update_note` | `system` | 更新提示顯示於: `system` = Windows 通知, `window` = 程式視窗內, `both` = 兩者都顯示. 如果 Windows 不顯示通知（已關閉、專注時段），則會顯示在視窗中。 (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | 標題列中的更新按鈕 / 標題列中的更新日誌按鈕 (4.7.3) |
+| `qt_title_click` | `now` | 點擊「更新到 v…」時: `now` = 立即更新, `window` = 先顯示新內容 (4.7.3) |
+| `qt_update_card` | true | 視窗因更新消失時顯示小卡片. 告訴你正在更新。如果視窗已隱藏或最小化，則不顯示。 (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 僅安裝已發布至少這麼久的版本（小時） / 兩次自動更新之間至少間隔（小時） (4.2.0) |
 | `update_unfinished` | `previous` | 最新版本仍在產生時: `previous` = 使用最新的完整版本（建議）, `wait` = 等待最新版本, `early` = 本機所需檔案一就緒就使用 (4.1.4) |
 | `update_pending_minutes` | 15 | 版本產生期間的複查間隔（分鐘） (4.1.4) |
@@ -63,6 +67,12 @@
 | `rgb_skip` | [] | 參與的裝置: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：流暢捲動、停在整列、每格滾輪列數、列高、文字大小 |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：清單和整個視窗的縮放百分比、帶名稱的選單 |
+| `welcome_show` | `first` | 歡迎畫面: 顯示歡迎畫面: `first` = 僅第一次, `always` = 每次啟動, `never` = 永不 (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | 開 / 開 / 開 / 開 | 歡迎畫面: 動畫 / 帶標誌的開場 / 四幕介紹 / 用滑鼠環顧房間 (Python, 4.7.7) |
+| `welcome_pick` | `played` | 歡迎畫面: 哪些遊戲: `played` = 玩得最多的優先, `random` = 隨機混合 (Python, 4.7.7) |
+| `welcome_pictures` | 15 | 歡迎畫面: 圖片數量 (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | 歡迎畫面: 動畫速度（%） / 每秒影格數上限 (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | 歡迎畫面: … 秒後自動繼續（0 = 等待按鈕） / 永不顯示這些遊戲（AppID） (Python, 4.7.7) |
 | `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | 開 | 年度回顧: 計入僅解鎖成就的執行 (Python, 4.4.1) |
 | `review_names` | 開 | 年度回顧: 顯示遊戲名稱（儲存的圖片中也顯示） (Python, 4.4.1) |
@@ -318,6 +328,11 @@
 | `inventory_load_pause` | 3.0 | 兩個物品庫之間的間隔（秒） (4.3.6) |
 | `inventory_double` | market | 按兩下 (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 欄位 (4.3.6) |
+| `inventory_old_prices` | on | 在有新價格之前繼續顯示舊價格（灰色） (4.7.6) |
+| `inventory_worth` | on | 每天記錄一次物品庫的價值 (4.7.6) |
+| `inventory_history_auto` | off | 與價格一起載入走勢（每件物品多問一次） (4.7.6) |
+| `inventory_history_hours` | 168 | 多少小時後重新詢問走勢 (4.7.6) |
+| `inventory_history_days` | 0 | 每件物品保留的走勢天數（0 = 全部） (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@
 | `pkgs_recent` | 100000 | 短輪次中最新的套件編號數量 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (4.6.2) |
 | `pkgs_single` | off | 在套件搜尋中也顯示只含一款遊戲的套件 (4.6.2) |
+| `mkt_on` | off | 在快取中保存整個 Steam 市集 (4.7.6) |
+| `mkt_scope` | all | 載入什麼 (4.7.6) |
+| `mkt_auto` | on | 自動重新載入全部 (4.7.6) |
+| `mkt_days` | 30 | 多少天後重新載入 (4.7.6) |
+| `mkt_pause` | 5 | 兩次詢問之間的間隔（秒） (4.7.6) |
+| `mkt_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.7.6) |
+| `mkt_only` | "" | 僅這些遊戲（AppID） (4.7.6) |
+| `mkt_skip` | "" | 略過這些遊戲（AppID） (4.7.6) |
+| `mkt_points` | 60 | 每件物品保留的先前價格數 (4.7.6) |
+| `mkt_results` | 1000 | 搜尋最多顯示的結果數 (4.7.6) |
+| `mkt_convert` | on | 把價格換算成我的貨幣 (4.7.6) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -367,6 +393,8 @@
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
 | `remote_relay_login` | on | 外出時也可登入 Steam |
 | `remote_relay_log` | on | 外出時也顯示記錄 |
+| `ping_keep` (4.7.2) | on | 儲存 Ping 歷史 |
+| `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
 | `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
 | `push_topic` | – | 私人頻道（像密碼一樣保密） |

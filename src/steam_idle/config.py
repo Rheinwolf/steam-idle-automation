@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -919,6 +919,12 @@ class Settings:
     inventory_double: str = "market"
     inventory_columns: list[str] = field(default_factory=lambda: [
         "name", "game", "kind", "count", "net", "total", "state"])
+    inventory_old_prices: bool = True      # v4.7.6: what is kept (inventory.py)
+    inventory_worth: bool = True
+    inventory_history_auto: bool = False
+    inventory_history_hours: int = 168
+    inventory_history_days: int = 0        # 0 = everything Steam knows
+    inventory_chart_days: int = 365
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -987,6 +993,9 @@ class Settings:
     remote_relay_actions: bool = True      # off: on the road the phone may only look
     remote_relay_login: bool = True        # Steam sign-in on the road too
     remote_relay_log: bool = True          # show the log on the road too
+    # v4.7.2 history of the pings between phone and PC (see ping_history.py)
+    ping_keep: bool = True                 # write every measurement of a phone into steam_cache.db
+    ping_keep_days: int = 365              # 0 = for good
     # v4.4.6 Steam sign-in approved in the Steam app of the phone (see phone_login.py)
     phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
     phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
@@ -1118,6 +1127,20 @@ class Settings:
     pkgs_recent: int = 100_000             # newest numbers the short walk looks at again
     pkgs_pause_ms: int = 500               # pause between two questions
     pkgs_single: bool = False              # pack search: also packages with only one game
+    # v4.7.6: everything on the Steam market in the cache (market_catalog.LIMITS and SWITCHES have the same values)
+    mkt_on: bool = False
+    mkt_paused: bool = False
+    mkt_scope: str = "all"                 # all | steam (cards, backgrounds …) | games
+    mkt_only: str = ""                     # AppIDs, "" = every game
+    mkt_skip: str = ""
+    mkt_auto: bool = True                  # through everything again after mkt_days
+    mkt_days: int = 30
+    mkt_pause: int = 5                     # seconds between two questions
+    mkt_rest_minutes: int = 5              # after "too many requests"; doubles every time
+    mkt_points: int = 60                   # earlier prices kept per thing
+    mkt_convert: bool = True               # show the prices in the own currency
+    mkt_results: int = 1000                # lines a search shows
+    mkt_order: str = "dear"                # dear | cheap | offers | name
     cart_max_items: int = 50               # into the cart with one click at most
     cart_batch: int = 10                   # sent to Steam together
     cart_pause_ms: int = 1000              # pause between two of these
@@ -1230,8 +1253,14 @@ class Settings:
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_list_zoom: int = 115                 # v4.2.2: size of the lists in percent, rows, text and pictures (70–250)
     qt_ui_zoom: int = 100                   # v4.2.2: size of the whole window in percent, after a restart (80–200)
+    # v4.7.3: updates in plain sight
+    qt_title_update: bool = True            # box "Check for updates" / "Update to vX" in the title bar
+    qt_title_click: str = "now"             # a click on "Update to vX": now | window = change log and question first
+    qt_title_log: bool = True               # box "Change log" next to it
+    qt_update_note: str = "system"          # notice of an update: system (Windows, with buttons) | window | both
+    qt_update_card: bool = True             # small card while the window is away for the update
     qt_nav_open: bool = True                # v4.2.2: menu on the left with its names, not only the icons
-    # v4.7.4 welcome screen (welcome.DEFAULTS explains every key)
+    # v4.7.7 welcome screen (welcome.DEFAULTS explains every key)
     welcome_show: str = "first"
     welcome_seen: int = 0
     welcome_animation: bool = True
@@ -1244,7 +1273,7 @@ class Settings:
     welcome_fps: int = 60
     welcome_auto_seconds: int = 0
     welcome_skip_games: list[int] = field(default_factory=list)
-    # v4.7.4 setup assistant (setup_guide): what the main window still has to show, written by the program
+    # v4.7.7 setup assistant (setup_guide): what the main window still has to show, written by the program
     setup_todo: list[str] = field(default_factory=list)
     setup_folder: str = ""                 # the folder picked for the caches while they still lie elsewhere
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
@@ -1472,8 +1501,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
-        from . import bundles as _bd, cart as _cart, steam_packages as _sp
-        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings)}.items():
+        from . import bundles as _bd, cart as _cart, market_catalog as _mc, steam_packages as _sp
+        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings),
+                           **_mc.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass
@@ -1506,6 +1536,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.setup_folder = str(settings.setup_folder or "") if setup_guide.MOVE_CACHE in settings.setup_todo else ""
     from . import event_helper, phone_push, remote_relay
     for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings)).items():
+        setattr(settings, key, value)
+    from . import ping_history
+    for key, value in ping_history.options_from(settings).items():
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)

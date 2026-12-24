@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | インストールのタイミング: `unused` = このプログラムをしばらく使っていないとき（推奨）, `away` = PC の前に誰もいないとき（マウスもキーボードも操作なし）, `no_games` = ここでゲームが動いていないとき, `start` = プログラムの起動直後だけ, `now` = ダウンロードが終わったらすぐ / 使われていない状態を待つ時間（分） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 決まった時間帯だけインストールする / 開始（時、0〜23） / 終了（時、0〜23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 事前に知らせる時間（秒、0 = 知らせない） / 「後で」を押したら再開するまで（時間） / インストール後に内容を知らせる (4.2.0) |
+| `qt_update_note` | `system` | 更新のお知らせの表示先: `system` = Windows の通知, `window` = プログラムのウィンドウ内, `both` = 両方. Windows が通知を表示しない場合（オフ、フォーカス セッション）は、ウィンドウ内に表示します。 (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | タイトルバーに更新ボタン / タイトルバーに変更履歴ボタン (4.7.3) |
+| `qt_title_click` | `now` | 「v… に更新」をクリックしたとき: `now` = すぐに更新, `window` = 先に変更内容を表示 (4.7.3) |
+| `qt_update_card` | true | 更新でウィンドウが消えている間、小さなカードを表示. 更新中であることを知らせます。ウィンドウが非表示または最小化されていた場合は出ません。 (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 公開からこの時間が過ぎたバージョンだけインストール（時間） / 自動アップデートの間隔を最低これだけ空ける（時間） (4.2.0) |
 | `update_unfinished` | `previous` | 最新バージョンがまだ作成中のとき: `previous` = 完成済みの最新バージョンを使う（推奨）, `wait` = 最新バージョンを待つ, `early` = このPC用のファイルができ次第使う (4.1.4) |
 | `update_pending_minutes` | 15 | 作成中のバージョンを再確認する間隔（分） (4.1.4) |
@@ -63,6 +67,12 @@
 | `rgb_skip` | [] | 参加する機器: ✗ |
 | `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1)：なめらかなスクロール、行単位で停止、ホイール 1 段あたりの行数、行の高さ、文字サイズ |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (4.2.2)：一覧とウィンドウ全体のズーム（%）、名前つきメニュー |
+| `welcome_show` | `first` | ウェルカム画面: ウェルカム画面を表示: `first` = 初回のみ, `always` = 起動のたびに, `never` = 表示しない (Python, 4.7.7) |
+| `welcome_animation` / `welcome_intro` / `welcome_tour` / `welcome_camera` | オン / オン / オン / オン | ウェルカム画面: アニメーション / ロゴのオープニング / 4つのシーンの紹介 / マウスで部屋を見回す (Python, 4.7.7) |
+| `welcome_pick` | `played` | ウェルカム画面: 表示するゲーム: `played` = よく遊んだ順, `random` = ランダム (Python, 4.7.7) |
+| `welcome_pictures` | 15 | ウェルカム画面: 画像の数 (Python, 4.7.7) |
+| `welcome_speed` / `welcome_fps` | 100 / 60 | ウェルカム画面: アニメーションの速さ（%） / 1秒あたりのコマ数（上限） (Python, 4.7.7) |
+| `welcome_auto_seconds` / `welcome_skip_games` | 0 / [] | ウェルカム画面: …秒後に自動で進む（0＝ボタンを待つ） / 表示しないゲーム（AppID） (Python, 4.7.7) |
 | `review_top` | 8 | 年間まとめ: 担当リストのゲーム数 (3–12) (Python, 4.4.1) |
 | `review_ach_runs` | オン | 年間まとめ: 実績解除だけの稼働も数える (Python, 4.4.1) |
 | `review_names` | オン | 年間まとめ: ゲーム名を表示（保存する画像にも） (Python, 4.4.1) |
@@ -318,6 +328,11 @@
 | `inventory_load_pause` | 3.0 | インベントリ間の待ち時間（秒） (4.3.6) |
 | `inventory_double` | market | ダブルクリック (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
+| `inventory_old_prices` | on | 新しい価格が来るまで古い価格を（灰色で）表示する (4.7.6) |
+| `inventory_worth` | on | インベントリの価値を 1 日 1 回書き留める (4.7.6) |
+| `inventory_history_auto` | off | 価格と一緒に推移も読み込む（アイテムごとに質問が 1 つ増えます） (4.7.6) |
+| `inventory_history_hours` | 168 | 推移をもう一度聞くまでの時間（時間） (4.7.6) |
+| `inventory_history_days` | 0 | アイテムごとに残す推移の日数（0 = すべて） (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -351,6 +366,17 @@
 | `pkgs_recent` | 100000 | 短い一巡で調べる最新のパッケージ番号の数 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 問い合わせの間隔（ms） (4.6.2) |
 | `pkgs_single` | off | ゲームが 1 本だけのパッケージもパック検索に表示する (4.6.2) |
+| `mkt_on` | off | Steam マーケット全体をキャッシュに保つ (4.7.6) |
+| `mkt_scope` | all | 読み込むもの (4.7.6) |
+| `mkt_auto` | on | 自動で全部を読み込み直す (4.7.6) |
+| `mkt_days` | 30 | 読み込み直すまでの日数 (4.7.6) |
+| `mkt_pause` | 5 | 質問と質問の間隔（秒） (4.7.6) |
+| `mkt_rest_minutes` | 5 | 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍） (4.7.6) |
+| `mkt_only` | "" | このゲームだけ (AppID) (4.7.6) |
+| `mkt_skip` | "" | このゲームを除く (AppID) (4.7.6) |
+| `mkt_points` | 60 | アイテムごとに残す以前の価格の数 (4.7.6) |
+| `mkt_results` | 1000 | 検索で表示する最大件数 (4.7.6) |
+| `mkt_convert` | on | 価格を自分の通貨に換算する (4.7.6) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン
@@ -367,6 +393,8 @@
 | `remote_relay_actions` | on | 外出先でも操作する（オフ：閲覧のみ） |
 | `remote_relay_login` | on | 外出先でも Steam ログイン |
 | `remote_relay_log` | on | 外出先でもログを表示 |
+| `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
+| `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
 | `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |

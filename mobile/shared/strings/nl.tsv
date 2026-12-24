@@ -178,20 +178,6 @@ ios_reset_design	Uiterlijk terugzetten naar aanbevolen
 ios_notify_kinds	Waarover melden
 ios_preview	Voorbeeld
 ios_done	Gereed
-push_title	Push naar de telefoon
-push_hint	Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
-push_enable	Berichten naar de telefoon sturen
-push_topic	Privékanaal (houd het geheim, net als een wachtwoord)
-push_copy	Kanaal kopiëren
-push_test	Test sturen
-push_step1	1. Haal de gratis app ntfy op.
-push_step2	2. Kopieer het kanaal, tik in ntfy op + en plak het.
-push_step3	3. Stuur een test.
-push_get	ntfy ophalen
-push_open	Kanaal openen in ntfy
-push_copied	Kanaal gekopieerd
-push_plain	Het kanaal is geheim en wordt alleen via de versleutelde verbinding getoond. Zet versleuteling aan op de pc of lees het daar af.
-push_twice	De eigen meldingen van deze app voor deze pc zijn uitgezet, zodat niets dubbel aankomt.
 ios_app_name	Idle Remote – voor Steam
 ios_not_valve	Geen officieel product van Valve. Steam is een merk van Valve Corporation.
 ios_what_title	Wat deze app doet
@@ -385,6 +371,49 @@ cl_preview	voorvertoning
 cl_loading	Wijzigingen worden geladen…
 cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
 cl_empty	Niets gevonden.
+# v4.7.2
+ping_up	Telefoon naar pc
+ping_down	Pc naar telefoon
+ping_dir	Richting
+ping_dir_both	Beide
+ping_period	Periode
+ping_day	24 uur
+ping_week	7 dagen
+ping_everything	Alles
+ping_both	Ook van de pc naar de telefoon meten
+ping_both_text	Beide getallen zijn heen- en terugreizen. De eerste wordt door de telefoon geklokt. De tweede door de pc: die gooit de telefoon een bal toe en wacht tot hij terugkomt. Voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen, en dat doen ze nooit.
+ping_kept	Opgeslagen op de pc: %1$s
+ping_list	Losse metingen
+ping_empty	In deze periode is nog niets gemeten.
+ping_off	De pc schrijft nu niets op. Dat staat uit in zijn instellingen.
+push_title	Een andere weg: de app ntfy
+push_hint	Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
+push_enable	Berichten naar de telefoon sturen
+push_topic	Privékanaal (houd het geheim, net als een wachtwoord)
+push_copy	Kanaal kopiëren
+push_test	Test sturen
+push_step1	1. Haal de gratis app ntfy op.
+push_step2	2. Kopieer het kanaal, tik in ntfy op + en plak het.
+push_step3	3. Stuur een test.
+push_get	ntfy ophalen
+push_open	Kanaal openen in ntfy
+push_copied	Kanaal gekopieerd
+push_plain	Het kanaal is geheim en wordt alleen via de versleutelde verbinding getoond. Zet versleuteling aan op de pc of lees het daar af.
+push_twice	De eigen meldingen van deze app voor deze pc zijn uitgezet, zodat niets dubbel aankomt.
+push_own_text	Meldt wanneer iets klaar is of stopt.
+push_own_ios	Meldt wanneer iets klaar is of stopt. iOS bepaalt wanneer deze app mag kijken, dus het bericht kan later komen. Meteen werkt pas met Apples pushtoegang.
+push_own_on	ntfy is uit. Deze app meldt het weer zelf.
+push_double	ntfy staat ook aan, dus alles komt dubbel aan.
+push_live	Meteen melden
+push_live_hint	De app houdt een lijn naar de pc open. Android toont daarvoor een kleine stille melding, die je in de systeeminstellingen van deze app kunt verbergen. Zonder dit kijkt de app maar ongeveer elke 15 minuten.
+push_live_road	Ook onderweg, via je postbus
+push_live_every	Onderweg zonder open lijn kijken om de
+push_live_awake	Processor wakker houden (zekerst, kost meer batterij)
+push_battery	Android kan de lijn verbreken om batterij te sparen, vooral 's nachts. Sta een uitzondering toe voor deze app, zodat berichten meteen aankomen.
+push_battery_allow	Uitzondering toestaan
+push_line	Open lijn naar de pc
+push_line_on	Luistert naar %1$s
+push_line_wait	Niet bereikbaar: %1$s
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

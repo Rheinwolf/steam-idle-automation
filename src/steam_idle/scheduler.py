@@ -607,6 +607,8 @@ START_ACHIEVEMENT_LINE = re.compile(r"Achievements at start: (\d+)/(\d+)")
 class Job:
     """One running worker process."""
 
+    turned_away = False             # v4.7.4: Steam did not let this game connect
+
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
                  achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False,
@@ -687,6 +689,7 @@ class Job:
                 self.state = parts[0]
             if parts and parts[0] in ("finished", "stopped", "error", licence.NO_LICENCE):
                 self.final_status = parts[0]
+                self.turned_away = parts[0] == "error" and "ConnectToGlobalUser" in line
         on_line(self, line)
 
     def handoff_record(self, mode: str) -> "handoff.HandoffJob":
@@ -832,6 +835,7 @@ class Scheduler:
         self.completed: dict[int, float] = {}
         self.completed_unlocked: dict[int, int] = {}
         self.known_totals: dict[int, int] = {}
+        self.turned_away: dict[int, Game] = {}      # failed because Steam refused the connection (headless.py asks why)
         self.finished = 0
         self._stop = threading.Event()
         self._wake = threading.Event()
@@ -1568,6 +1572,8 @@ class Scheduler:
                 self.history.append((job.game.name, job.final_status or "error", detail))
                 if (job.final_status or "error") == "error":
                     problems.note(problems.GAME, job.game.name)
+                    if job.turned_away and self.fixed_seconds is None:
+                        self.turned_away[job.game.appid] = job.game
                 if job.final_status == "finished":
                     self.finished += 1
                     if self.on_job_done is not None:

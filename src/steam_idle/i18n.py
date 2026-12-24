@@ -3288,6 +3288,12 @@ from .i18n_kept import TEXTS as _KEPT_TEXTS  # noqa: E402
 for _lang, _texts in _KEPT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.7.2: history of the pings between phone and PC, also in their own file (all 17 languages)
+from .i18n_pings import TEXTS as _PINGS_TEXTS  # noqa: E402
+
+for _lang, _texts in _PINGS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.6.4: table "what is possible" in the Achievements tab, also in their own file (all 17 languages)
 from .i18n_ach_reach import TEXTS as _ACH_REACH_TEXTS  # noqa: E402
 
@@ -3551,6 +3557,12 @@ from .i18n_packages import TEXTS as _PACKAGES_TEXTS  # noqa: E402
 for _lang, _texts in _PACKAGES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.7.6: price history and the catalog of the market, also in their own file (all 17 languages)
+from .i18n_price_cache import TEXTS as _PRICE_CACHE_TEXTS  # noqa: E402
+
+for _lang, _texts in _PRICE_CACHE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 
@@ -3605,14 +3617,20 @@ from .i18n_playlists import TEXTS as _PLAYLIST_TEXTS  # noqa: E402
 for _lang, _texts in _PLAYLIST_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.7.4: the welcome screen, also in its own file (all 17 languages)
+# v4.7.7: the welcome screen, also in its own file (all 17 languages)
 from .i18n_welcome import TEXTS as _WELCOME_TEXTS  # noqa: E402
 
 for _lang, _texts in _WELCOME_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.7.4: the setup assistant, in its own file too
+# v4.7.7: the setup assistant, in its own file too
 from .i18n_setup_guide import TEXTS as _SETUP_TEXTS  # noqa: E402
 
 for _lang, _texts in _SETUP_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.7.3: updates in plain sight, also in their own file (all 17 languages)
+from .i18n_update_seen import TEXTS as _UPDATE_SEEN_TEXTS  # noqa: E402
+
+for _lang, _texts in _UPDATE_SEEN_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)

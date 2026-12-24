@@ -4,6 +4,50 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.7.7] – 2026-12-24
+
+### Neu – Willkommensbildschirm in 3D mit Einrichtungsassistent
+- **Ein Zimmer zum Umsehen:** Der erste Start führt in ein kleines Zockerzimmer bei Nacht. Die Kamera fliegt vom Monitor zum Handy, zum Roboter, zur Schatztruhe und zur Katze, und mit der Maus siehst du dich um. Das Programm auf dem Monitor dort bewegt sich wirklich.
+- **Ein Assistent, der fragt und gleich einrichtet:** Schritt für Schritt: Sprache, Design und Steam-Konto, Handy (zu Hause oder unterwegs), KI-Assistenten, welche Bilder gespeichert werden und in welchem Ordner, Autostart. Jede Antwort zeigt ihre Vor- und Nachteile, und „Später“ ändert nichts.
+- **Der Rest geht nicht verloren:** Was das Hauptfenster braucht, zum Beispiel das Koppeln des Handys, wartet dort als kurzer Hinweis, einer nach dem anderen. *Einstellungen → Willkommensbildschirm* → *Einrichtungsassistent öffnen* fragt bei laufendem Programm alles noch einmal.
+- **Schont den Computer und deine Geheimnisse:** Das Zimmer ist vorab berechnet und läuft ohne Grafikkarte. Nichts wird heruntergeladen, und der Assistent fragt nie nach deinem Steam-Passwort.
+- **Tests:** +55 (`tests/test_welcome.py`, `tests/test_setup_guide.py`, `tests/test_qt_welcome.py`, `tests/test_qt_setup_rest.py`)
+
+## [4.7.6] – 2026-12-24
+
+### Neu – Das Inventar merkt sich alles
+- **Inhalt und Preise bleiben:** Die Inventar-Seite öffnet sofort mit dem letzten Stand, auch ohne Internet oder Anmeldung. Alte Preise werden grau statt zu verschwinden. Verkauft wird nie nach einem alten Preis; vorher wird Steam neu gefragt.
+- **„Preisverlauf“:** Rechtsklick auf einen Gegenstand zeigt sein Diagramm mit verkauften Stückzahlen, dazu gibt es eine Spalte für den 30-Tage-Trend und den Export als CSV. „Wertverlauf“ zeigt, was dein Inventar Tag für Tag wert war.
+- **„Ganzer Markt“ (standardmäßig aus):** Legt rund 460.000 Gegenstände mit Preis und Angeboten in den Cache und macht sie durchsuchbar. Gefragt wird langsam und ohne deine Anmeldung, die Stelle wird gemerkt, anhalten geht jederzeit. Alle Grenzen sind einstellbar.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
+## [4.7.5] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
+
+## [4.7.4] – 2026-12-24
+
+### Behoben – Im Log aus dem Alltag gefunden
+- **Eine Datei in Benutzung gilt nicht mehr als beschädigt:** Hielt ein Virenscanner oder ein Sync-Programm eine Einstellungsdatei kurz fest, nahm das Programm die ältere Sicherungskopie. Jetzt wartet es kurz und liest die Datei noch einmal.
+- **Spiele, die Steam ablehnt:** Ohne Lizenz auf deinem Konto scheiterten sie in jedem Lauf als Fehler. Lehnt Steam ein Spiel zweimal ab, obwohl es online ist, bleibt es jetzt eine Zeit lang außen vor und wird später wieder gefragt.
+- **Inventar und Markt:** Kennt die Steam Community deine Anmeldung nicht, zeigt die Inventar-Seite jetzt den Knopf, der dich dorthin bringt. Außerdem wartet das Programm nicht mehr immer wieder bis zu 20 Sekunden.
+- **Event-Helfer:** Nach dem letzten Spiel der Liste gibt er Steam einen Moment, um den Sale-Gegenstand gutzuschreiben, bevor er für den Tag aufhört.
+- **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
+
+## [4.7.3] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
+## [4.7.2] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

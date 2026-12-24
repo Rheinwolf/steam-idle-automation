@@ -1,4 +1,4 @@
-"""Welcome screen (v4.7.4), the part without Qt: when it opens, its options, its pictures, the handover."""
+"""Welcome screen (v4.7.7), the part without Qt: when it opens, its options, its pictures, the handover."""
 import os
 import random
 import sys

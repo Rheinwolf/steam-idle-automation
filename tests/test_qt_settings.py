@@ -319,7 +319,7 @@ class SettingsPageTest(unittest.TestCase):
             self.assertTrue(plan.restart)
             with mock.patch.object(self.win.updates, "restart") as restart:
                 part._done(folder_desk.RESTART)
-                restart.assert_called_once_with(window_choice.restart_command())
+                restart.assert_called_once_with(window_choice.restart_command(), card=False)
             with mock.patch.object(self.win.live, "tied_up", return_value=True), \
                     mock.patch.object(pf, "tell") as tell, mock.patch.object(part.desk, "start") as start:
                 part.confirm()
