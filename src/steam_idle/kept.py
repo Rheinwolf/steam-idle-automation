@@ -226,3 +226,12 @@ class Shelf:
         for name, rows in lists.items():
             parts[name] = {"fetched": stamp, "rows": [_plain(r) for r in rows]}
         return _write(INVENTORY, {"steam_id": self.steam_id, "lists": parts}, self.folder)
+
+
+def own_things(folder: Optional[Path] = None) -> list[str]:
+    """v4.8.2: the market names (:func:`market.market_key`) of what the inventory read last can be sold."""
+    from . import market
+    parts = _read(INVENTORY, folder).get("lists")
+    part = parts.get("items") if isinstance(parts, dict) else None
+    items = _all(market.Item, part.get("rows")) if isinstance(part, dict) else []
+    return sorted({i.market_key for i in items if i.marketable and i.hash_name})

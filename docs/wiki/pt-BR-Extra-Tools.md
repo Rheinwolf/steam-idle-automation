@@ -27,6 +27,11 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 - **Regras próprias:** preço mínimo, cópias que ficam, tipos, limites diários, pausas, colunas e clique duplo são ajustados na própria página. A janela do mercado mantém as regras dela, mais cautelosas. A lista pode ser salva como arquivo CSV.
 - **Testado só com dados de exemplo:** nada disso foi experimentado ainda em uma conta Steam real. Comece com um item barato.
 
+### O histórico de preços de todo o mercado (4.8.2)
+- **“Histórico de preços de todo o mercado” (desligado por padrão):** carrega quanto cada um dos cerca de 460.000 itens custou desde que existe: primeiro os seus, devagar e sem o seu login. Leva de seis a sete semanas de execução e cerca de meio gigabyte; o programa calcula os dois antes de começar. Continua depois de cada reinício, pode ser pausado e espera enquanto o seu inventário ou a lista do mercado carrega. Alcance, ordem, período, ritmo e tamanho são ajustáveis.
+- **“Com que frequência atualizar”:** os seus itens (todos os dias) e todo o mercado (a cada 7 dias, antes 30) agora têm um intervalo cada, de diário a anual ou só manualmente. Antes de carregar todo o mercado todos os dias, o programa avisa com números: cerca de 14 GB de download por mês.
+- **Carregado uma vez, continuado de graça:** depois disso, cada atualização da lista do mercado acrescenta o novo preço. A visão do mercado tem uma coluna de 30 dias, e um gráfico abre sem perguntar de novo à Steam.
+
 ### O inventário lembra de tudo (4.7.6)
 - **Conteúdo e preços ficam:** a página Inventário abre na hora com o último estado conhecido, mesmo sem internet ou sem login. Preços antigos ficam cinza em vez de sumir. Nada é vendido com base em um preço antigo; antes a Steam é consultada de novo.
 - **“Histórico de preços”:** o clique direito em um item mostra o gráfico com as unidades vendidas; há também uma coluna com a tendência de 30 dias e a exportação em CSV. “Valor ao longo do tempo” mostra quanto seu inventário valia dia após dia.

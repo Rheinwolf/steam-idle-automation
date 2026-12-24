@@ -325,6 +325,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `inventory_old_prices` | on | Oude prijzen (grijs) blijven tonen tot er nieuwe zijn (4.7.6) |
 | `inventory_worth` | on | Eén keer per dag noteren wat de inventaris waard is (4.7.6) |
 | `inventory_history_auto` | off | Het prijsverloop samen met de prijzen laden (één vraag meer per voorwerp) (4.7.6) |
+| `inventory_update_days` | 1 | Mijn voorwerpen (inhoud en prijzen) (4.8.2) |
 | `inventory_history_hours` | 168 | Een prijsverloop opnieuw vragen na (uren) (4.7.6) |
 | `inventory_history_days` | 0 | Dagen verloop per voorwerp bewaren (0 = alles) (4.7.6) |
 | `inventory_log_keep` | off | Hoe lang bewaren (4.7.8) |
@@ -371,7 +372,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `mkt_on` | off | De hele Steam-markt in de cache houden (4.7.6) |
 | `mkt_scope` | all | Wat laden (4.7.6) |
 | `mkt_auto` | on | Automatisch bijwerken (4.7.6) |
-| `mkt_days` | 30 | Bijwerken om de (dagen) (4.7.6) |
+| `mkt_days` | 7 | Bijwerken om de (dagen) (4.7.6) |
 | `mkt_pause` | 5 | Pauze tussen twee vragen (seconden) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.7.6) |
 | `mkt_only` | "" | Alleen deze spellen (AppID's) (4.7.6) |
@@ -379,6 +380,21 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `mkt_points` | 60 | Eerdere prijzen per voorwerp bewaren (4.7.6) |
 | `mkt_results` | 1000 | Hoogstens zoveel treffers tonen (4.7.6) |
 | `mkt_convert` | on | Prijzen omrekenen naar mijn valuta (4.7.6) |
+| `mh_on` | off | Prijsverloop van alle voorwerpen laden (4.8.2) |
+| `mh_scope` | all | Wat laden (4.8.2) |
+| `mh_own_first` | on | Mijn eigen voorwerpen vóór al het andere (4.8.2) |
+| `mh_order` | offers | Wat eerst komt (4.8.2) |
+| `mh_days` | 0 | Steam opnieuw om een verloop vragen (4.8.2) |
+| `mh_keep_days` | 0 | Hoeveel verloop bewaren (4.8.2) |
+| `mh_min_offers` | 0 | Alleen voorwerpen met minstens zoveel aanbiedingen (4.8.2) |
+| `mh_min_price` | 0.0 | Alleen voorwerpen vanaf deze prijs (US-dollar) (4.8.2) |
+| `mh_only` | "" | Alleen deze spellen (AppID's) (4.8.2) |
+| `mh_skip` | "" | Deze spellen overslaan (AppID's) (4.8.2) |
+| `mh_pause` | 8 | Pauze tussen twee vragen (seconden) (4.8.2) |
+| `mh_adapt` | on | Na ‘te veel verzoeken’ vanzelf langzamer vragen (4.8.2) |
+| `mh_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.8.2) |
+| `mh_cap_gb` | 10 | Dit bestand mag hoogstens zo groot worden (GB) (4.8.2) |
+| `mh_min_free_gb` | 5 | Altijd vrij laten op de schijf (GB) (4.8.2) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

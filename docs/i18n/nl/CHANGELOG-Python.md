@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.2] – 2026-12-24
+
+### Toegevoegd – Het prijsverloop van de hele markt
+- **‘Prijsverloop van de hele markt’ (standaard uit):** laadt wat elk van de ongeveer 460.000 voorwerpen heeft gekost sinds het bestaat: eerst die van jou, langzaam en zonder je aanmelding. Dat kost ruwweg zes tot zeven weken looptijd en een halve gigabyte; het programma rekent beide uit voordat het begint. Het gaat na elke herstart verder, kan worden gepauzeerd en wacht zolang je inventaris of de marktlijst laadt. Bereik, volgorde, periode, tempo en grootte zijn instelbaar.
+- **‘Hoe vaak bijwerken’:** je eigen voorwerpen (elke dag) en de hele markt (elke 7 dagen, eerst 30) hebben nu elk een eigen interval, van dagelijks tot jaarlijks of alleen met de hand. Voordat de hele markt elke dag wordt geladen, waarschuwt het programma met cijfers: ongeveer 14 GB download per maand.
+- **Eén keer geladen, gratis aangevuld:** daarna voegt elke update van de marktlijst de nieuwe prijs toe. De marktweergave heeft een kolom van 30 dagen, en een grafiek opent zonder Steam opnieuw te vragen.
+- **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.1] – 2026-12-24
 
 ### Gewijzigd – Alle cache-instellingen op één plek

@@ -325,6 +325,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `inventory_old_prices` | on | Alte Preise (grau) weiter zeigen, bis es neue gibt (4.7.6) |
 | `inventory_worth` | on | Einmal am Tag aufschreiben, was das Inventar wert ist (4.7.6) |
 | `inventory_history_auto` | off | Preisverlauf zusammen mit den Preisen laden (eine Frage mehr je Gegenstand) (4.7.6) |
+| `inventory_update_days` | 1 | Meine Gegenstände (Inhalt und Preise) (4.8.2) |
 | `inventory_history_hours` | 168 | Preisverlauf neu fragen nach (Stunden) (4.7.6) |
 | `inventory_history_days` | 0 | Tage Verlauf je Gegenstand behalten (0 = alles) (4.7.6) |
 | `inventory_log_keep` | off | Wie lange aufheben (4.7.8) |
@@ -371,7 +372,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `mkt_on` | off | Den ganzen Steam-Markt im Cache halten (4.7.6) |
 | `mkt_scope` | all | Was geladen wird (4.7.6) |
 | `mkt_auto` | on | Automatisch aktualisieren (4.7.6) |
-| `mkt_days` | 30 | Aktualisieren alle (Tage) (4.7.6) |
+| `mkt_days` | 7 | Aktualisieren alle (Tage) (4.7.6) |
 | `mkt_pause` | 5 | Pause zwischen zwei Fragen (Sekunden) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.7.6) |
 | `mkt_only` | "" | Nur diese Spiele (AppIDs) (4.7.6) |
@@ -379,6 +380,21 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `mkt_points` | 60 | Frühere Preise je Gegenstand behalten (4.7.6) |
 | `mkt_results` | 1000 | Höchstens so viele Treffer zeigen (4.7.6) |
 | `mkt_convert` | on | Preise in meine Währung umrechnen (4.7.6) |
+| `mh_on` | off | Preisverlauf aller Gegenstände laden (4.8.2) |
+| `mh_scope` | all | Was geladen wird (4.8.2) |
+| `mh_own_first` | on | Meine eigenen Gegenstände vor allem anderen (4.8.2) |
+| `mh_order` | offers | Was zuerst kommt (4.8.2) |
+| `mh_days` | 0 | Steam erneut nach einem Verlauf fragen (4.8.2) |
+| `mh_keep_days` | 0 | Wie viel Verlauf behalten (4.8.2) |
+| `mh_min_offers` | 0 | Nur Gegenstände mit mindestens so vielen Angeboten (4.8.2) |
+| `mh_min_price` | 0.0 | Nur Gegenstände ab diesem Preis (US-Dollar) (4.8.2) |
+| `mh_only` | "" | Nur diese Spiele (AppIDs) (4.8.2) |
+| `mh_skip` | "" | Diese Spiele auslassen (AppIDs) (4.8.2) |
+| `mh_pause` | 8 | Pause zwischen zwei Fragen (Sekunden) (4.8.2) |
+| `mh_adapt` | on | Nach „zu viele Anfragen“ von selbst langsamer fragen (4.8.2) |
+| `mh_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.8.2) |
+| `mh_cap_gb` | 10 | Diese Datei darf höchstens so groß werden (GB) (4.8.2) |
+| `mh_min_free_gb` | 5 | So viel bleibt auf dem Laufwerk immer frei (GB) (4.8.2) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

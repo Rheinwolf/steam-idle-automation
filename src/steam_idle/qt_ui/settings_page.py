@@ -22,6 +22,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 SwitchButton, TitleLabel, TransparentPushButton, TransparentToolButton, qconfig)
 
 from ..i18n import Translator
+from ..engine_market_history import market_daily_ask
 from . import settings_fields as sf, settings_parts
 from .common import DecimalBox, IntBox, apply_scrolling, ask, mnemonic_safe, plain, tell
 from .part_base import Part
@@ -568,6 +569,13 @@ class SettingsPage(QWidget):
         win, s, t = self.win, self.win.settings, self.t
         old = getattr(s, key)
         if key == "ai_control" and value and not ask(win, t("ai_control_confirm")):
+            self.sync()
+            return
+        if key == "mkt_days" and value == 1 and old != 1 and not ask(win, market_daily_ask(t)):
+            self.sync()
+            return
+        if key == "mh_on" and value and not old:        # says what it takes and asks before anything starts
+            self.group_page("cache").parts()["market_history"].start()
             self.sync()
             return
         if key in sf.TARGET_KEYS and win.live.playtime_running():

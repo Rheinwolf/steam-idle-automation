@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.2] – 2026-12-24
+
+### Eklendi – Tüm pazarın fiyat geçmişi
+- **“Tüm pazarın fiyat geçmişi” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyanın her birinin var olduğundan beri ne kadar tuttuğunu yüklüyor: önce seninkiler, yavaşça ve senin girişin olmadan. Bu kabaca altı ila yedi haftalık çalışma süresi ve yarım gigabayt demek; program ikisini de başlamadan önce hesaplıyor. Her yeniden başlatmadan sonra devam ediyor, duraklatılabiliyor ve envanterin ya da pazar listesi yüklenirken bekliyor. Kapsam, sıra, süre, hız ve boyut ayarlanabiliyor.
+- **“Ne sıklıkla güncellensin”:** Kendi eşyaların (her gün) ve tüm pazar (7 günde bir, önceden 30) artık ayrı aralıklara sahip; her günden yılda bire ya da yalnızca elle. Tüm pazar her gün yüklenmeden önce program sayılarla uyarıyor: ayda yaklaşık 14 GB indirme.
+- **Bir kez yüklenir, bedava sürer:** Sonrasında pazar listesinin her güncellemesi yeni fiyatı ekliyor. Pazar görünümünde 30 günlük bir sütun var ve grafik Steam'e yeniden sormadan açılıyor.
+- **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.1] – 2026-12-24
 
 ### Değişti – Tüm önbellek ayarları tek yerde

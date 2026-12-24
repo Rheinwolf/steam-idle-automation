@@ -27,6 +27,11 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
 - **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
 
+### Het prijsverloop van de hele markt (4.8.2)
+- **‘Prijsverloop van de hele markt’ (standaard uit):** laadt wat elk van de ongeveer 460.000 voorwerpen heeft gekost sinds het bestaat: eerst die van jou, langzaam en zonder je aanmelding. Dat kost ruwweg zes tot zeven weken looptijd en een halve gigabyte; het programma rekent beide uit voordat het begint. Het gaat na elke herstart verder, kan worden gepauzeerd en wacht zolang je inventaris of de marktlijst laadt. Bereik, volgorde, periode, tempo en grootte zijn instelbaar.
+- **‘Hoe vaak bijwerken’:** je eigen voorwerpen (elke dag) en de hele markt (elke 7 dagen, eerst 30) hebben nu elk een eigen interval, van dagelijks tot jaarlijks of alleen met de hand. Voordat de hele markt elke dag wordt geladen, waarschuwt het programma met cijfers: ongeveer 14 GB download per maand.
+- **Eén keer geladen, gratis aangevuld:** daarna voegt elke update van de marktlijst de nieuwe prijs toe. De marktweergave heeft een kolom van 30 dagen, en een grafiek opent zonder Steam opnieuw te vragen.
+
 ### De inventaris onthoudt alles (4.7.6)
 - **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
 - **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.

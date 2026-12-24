@@ -27,6 +27,11 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **Kendi kuralları:** en düşük fiyat, kalacak kopyalar, türler, günlük sınırlar, aralar, sütunlar ve çift tıklama doğrudan sayfada ayarlanır. Pazar penceresi kendi, daha temkinli kurallarını korur. Liste CSV dosyası olarak kaydedilebilir.
 - **Yalnızca örnek verilerle denendi:** bunların hiçbiri henüz gerçek bir Steam hesabında denenmedi. Ucuz bir eşyayla başla.
 
+### Tüm pazarın fiyat geçmişi (4.8.2)
+- **“Tüm pazarın fiyat geçmişi” (varsayılan olarak kapalı):** Yaklaşık 460.000 eşyanın her birinin var olduğundan beri ne kadar tuttuğunu yüklüyor: önce seninkiler, yavaşça ve senin girişin olmadan. Bu kabaca altı ila yedi haftalık çalışma süresi ve yarım gigabayt demek; program ikisini de başlamadan önce hesaplıyor. Her yeniden başlatmadan sonra devam ediyor, duraklatılabiliyor ve envanterin ya da pazar listesi yüklenirken bekliyor. Kapsam, sıra, süre, hız ve boyut ayarlanabiliyor.
+- **“Ne sıklıkla güncellensin”:** Kendi eşyaların (her gün) ve tüm pazar (7 günde bir, önceden 30) artık ayrı aralıklara sahip; her günden yılda bire ya da yalnızca elle. Tüm pazar her gün yüklenmeden önce program sayılarla uyarıyor: ayda yaklaşık 14 GB indirme.
+- **Bir kez yüklenir, bedava sürer:** Sonrasında pazar listesinin her güncellemesi yeni fiyatı ekliyor. Pazar görünümünde 30 günlük bir sütun var ve grafik Steam'e yeniden sormadan açılıyor.
+
 ### Envanter her şeyi hatırlıyor (4.7.6)
 - **İçerik ve fiyatlar kalıyor:** Envanter sayfası internet veya oturum olmadan bile son bilinen durumla hemen açılıyor. Eski fiyatlar kaybolmak yerine griye dönüyor. Eski bir fiyata göre asla satış yapılmıyor; önce Steam'e yeniden soruluyor.
 - **“Fiyat geçmişi”:** Bir eşyaya sağ tıklamak, satılan adetlerle birlikte grafiğini gösteriyor; ayrıca 30 günlük eğilim sütunu ve CSV olarak dışa aktarma var. “Değerin seyri” envanterinin günden güne ne kadar ettiğini gösteriyor.

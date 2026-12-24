@@ -35,6 +35,7 @@ class MarketView(QWidget):
         self.page, self.win, self.t = page, page.win, page.t
         t = self.t
         self.apps, self.names = [0], {}
+        self.months: dict[tuple[int, str], int] = {}
         self._asked, self._at = 0, 0.0
         self._done: tuple = ()
         lay = QVBoxLayout(self)
@@ -111,6 +112,9 @@ class MarketView(QWidget):
             Column(plain(t("mc_col_change")), lambda x: ph.percent(change_of(x)), 90, right=True,
                    key=lambda x: -1000 if (c := change_of(x)) is None else c,
                    color=lambda x: "" if not (c := change_of(x)) else GREEN if c > 0 else RED),
+            Column(plain(t("inv_col_trend")), lambda x: ph.percent(self.month(x)), 90, right=True,
+                   key=lambda x: -1000 if (c := self.month(x)) is None else c,
+                   color=lambda x: "" if not (c := self.month(x)) else GREEN if c > 0 else RED),
             Column(plain(t("mc_col_offers")), lambda x: num(t, x.offers), 100, key=lambda x: x.offers, right=True),
             Column(plain(t("inv_col_time")), lambda x: time.strftime("%Y-%m-%d", time.gmtime(x.day * ph.DAY)), 110,
                    color=lambda _x: GREY)),
@@ -119,6 +123,10 @@ class MarketView(QWidget):
         table.activated.connect(self.history)
         table.menu.connect(lambda thing, pos: self.row_menu(thing).exec(pos))
         return table
+
+    def month(self, thing: mc.Thing) -> Optional[int]:
+        """v4.8.2: from the kept price histories, where there is one."""
+        return self.months.get((thing.app, thing.hash_name))
 
     def history(self, thing: mc.Thing) -> None:
         self.page.show_history(thing.market_key, thing.name)
@@ -156,12 +164,17 @@ class MarketView(QWidget):
             if isinstance(answer, Exception):
                 self.found.setText(str(answer))
                 return
-            (things, total), games = answer
+            (things, total), games, self.months = answer
             self.show_games(games)
             self.list.set_rows(things)
             self.found.setText(self.t("mc_found", n=num(self.t, total), shown=num(self.t, len(things))) if total or words
                                else "")
-        in_background(self, lambda: (mc.search(path, words, app, order, limit), mc.games_of(path)), done)
+        archive = self.win.live.engine.market_history.archive
+
+        def look() -> tuple:
+            found = mc.search(path, words, app, order, limit)
+            return found, mc.games_of(path), archive.months((x.app, x.hash_name) for x in found[0])
+        in_background(self, look, done)
 
     def show_games(self, games: dict[int, tuple[str, int, float]]) -> None:
         self.names = {app: name for app, (name, _n, _at) in games.items()}

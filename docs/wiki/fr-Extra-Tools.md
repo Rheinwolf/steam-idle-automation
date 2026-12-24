@@ -27,6 +27,11 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **Ses propres règles :** prix minimal, exemplaires à garder, types, limites par jour, pauses, colonnes et double-clic se règlent directement sur la page. La fenêtre du marché garde ses propres règles, plus prudentes. La liste peut être enregistrée en fichier CSV.
 - **Testé uniquement avec des données d'exemple :** rien de cela n'a encore été essayé sur un vrai compte Steam. Commencez par un objet bon marché.
 
+### L’historique des prix de tout le marché (4.8.2)
+- **« Historique des prix de tout le marché » (désactivé par défaut) :** charge ce que chacun des quelque 460 000 objets a coûté depuis qu’il existe : les tiens d’abord, lentement et sans ta connexion. Cela demande environ six à sept semaines de fonctionnement et un demi-gigaoctet ; le programme calcule les deux avant de démarrer. Il reprend après chaque redémarrage, peut être suspendu et attend pendant que ton inventaire ou la liste du marché se charge. Étendue, ordre, durée, rythme et taille se règlent.
+- **« Fréquence des mises à jour » :** tes objets (chaque jour) et tout le marché (tous les 7 jours, 30 auparavant) ont chacun leur intervalle, de chaque jour à chaque année ou seulement à la main. Avant de charger tout le marché chaque jour, le programme avertit avec des chiffres : environ 14 Go par mois.
+- **Chargé une fois, prolongé sans frais :** ensuite, chaque mise à jour de la liste du marché ajoute le nouveau prix. La vue du marché a une colonne sur 30 jours, et un graphique s’ouvre sans redemander à Steam.
+
 ### L’inventaire se souvient de tout (4.7.6)
 - **Contenu et prix restent :** la page Inventaire s’ouvre aussitôt avec le dernier état connu, même hors ligne ou sans connexion au compte. Les anciens prix deviennent gris au lieu de disparaître. Rien n’est jamais vendu d’après un ancien prix ; Steam est d’abord interrogé à nouveau.
 - **« Historique des prix » :** un clic droit sur un objet montre son graphique avec les quantités vendues ; s’y ajoutent une colonne de tendance sur 30 jours et l’export en CSV. « Valeur dans le temps » montre ce que ton inventaire valait jour après jour.

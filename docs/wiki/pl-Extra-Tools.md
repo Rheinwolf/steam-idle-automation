@@ -27,6 +27,11 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
 - **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
 
+### Historia cen całego rynku (4.8.2)
+- **„Historia cen całego rynku” (domyślnie wyłączone):** wczytuje, ile kosztował każdy z około 460 000 przedmiotów, odkąd istnieje: najpierw twoje, powoli i bez twojego logowania. Trwa to mniej więcej sześć do siedmiu tygodni działania i zajmuje około pół gigabajta; program oblicza jedno i drugie przed startem. Idzie dalej po każdym ponownym uruchomieniu, można to wstrzymać i czeka, gdy wczytuje się ekwipunek albo lista rynku. Zakres, kolejność, okres, tempo i rozmiar da się ustawić.
+- **„Jak często aktualizować”:** twoje przedmioty (codziennie) i cały rynek (co 7 dni, wcześniej 30) mają teraz osobne odstępy, od codziennie do raz w roku albo tylko ręcznie. Zanim cały rynek będzie wczytywany codziennie, program ostrzega liczbami: około 14 GB pobierania miesięcznie.
+- **Wczytane raz, uzupełniane za darmo:** potem każda aktualizacja listy rynku dopisuje nową cenę. Widok rynku ma kolumnę 30 dni, a wykres otwiera się bez ponownego pytania Steam.
+
 ### Ekwipunek pamięta wszystko (4.7.6)
 - **Zawartość i ceny zostają:** strona Ekwipunek otwiera się od razu z ostatnim znanym stanem, także bez internetu i bez logowania. Stare ceny szarzeją, zamiast znikać. Nic nie jest sprzedawane według starej ceny; najpierw program pyta Steam ponownie.
 - **„Historia cen”:** kliknięcie prawym przyciskiem na przedmiot pokazuje wykres z liczbą sprzedanych sztuk; jest też kolumna z trendem 30 dni i eksport do CSV. „Wartość w czasie” pokazuje, ile twój ekwipunek był wart dzień po dniu.

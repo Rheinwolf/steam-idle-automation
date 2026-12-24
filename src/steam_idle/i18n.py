@@ -3575,6 +3575,12 @@ from .i18n_cache_settings import TEXTS as _CACHE_SETTINGS_TEXTS  # noqa: E402
 for _lang, _texts in _CACHE_SETTINGS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.8.2: the price history of the whole market and how often things are updated (all 17 languages)
+from .i18n_market_history import TEXTS as _MARKET_HISTORY_TEXTS  # noqa: E402
+
+for _lang, _texts in _MARKET_HISTORY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.4: missing cards at the exchange bot, also in their own file (all 17 languages)
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 

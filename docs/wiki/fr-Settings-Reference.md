@@ -325,6 +325,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `inventory_old_prices` | on | Continuer à montrer les anciens prix (en gris) jusqu'aux nouveaux (4.7.6) |
 | `inventory_worth` | on | Noter une fois par jour la valeur de l'inventaire (4.7.6) |
 | `inventory_history_auto` | off | Charger l'historique avec les prix (une question de plus par objet) (4.7.6) |
+| `inventory_update_days` | 1 | Mes objets (contenu et prix) (4.8.2) |
 | `inventory_history_hours` | 168 | Redemander un historique après (heures) (4.7.6) |
 | `inventory_history_days` | 0 | Jours d'historique à garder par objet (0 = tout) (4.7.6) |
 | `inventory_log_keep` | off | Durée de conservation (4.7.8) |
@@ -371,7 +372,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `mkt_on` | off | Garder tout le marché Steam dans le cache (4.7.6) |
 | `mkt_scope` | all | À charger (4.7.6) |
 | `mkt_auto` | on | Mettre à jour automatiquement (4.7.6) |
-| `mkt_days` | 30 | Mettre à jour tous les (jours) (4.7.6) |
+| `mkt_days` | 7 | Mettre à jour tous les (jours) (4.7.6) |
 | `mkt_pause` | 5 | Pause entre deux questions (secondes) (4.7.6) |
 | `mkt_rest_minutes` | 5 | Pause après « trop de requêtes » (minutes, doublée à chaque fois) (4.7.6) |
 | `mkt_only` | "" | Seulement ces jeux (AppID) (4.7.6) |
@@ -379,6 +380,21 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `mkt_points` | 60 | Anciens prix à garder par objet (4.7.6) |
 | `mkt_results` | 1000 | Nombre maximal de résultats affichés (4.7.6) |
 | `mkt_convert` | on | Convertir les prix dans ma monnaie (4.7.6) |
+| `mh_on` | off | Charger l’historique des prix de tous les objets (4.8.2) |
+| `mh_scope` | all | À charger (4.8.2) |
+| `mh_own_first` | on | Mes propres objets avant tout le reste (4.8.2) |
+| `mh_order` | offers | Ce qui passe en premier (4.8.2) |
+| `mh_days` | 0 | Redemander un historique à Steam (4.8.2) |
+| `mh_keep_days` | 0 | Durée d’historique à garder (4.8.2) |
+| `mh_min_offers` | 0 | Seulement les objets avec au moins autant d’offres (4.8.2) |
+| `mh_min_price` | 0.0 | Seulement les objets à partir de ce prix (dollars US) (4.8.2) |
+| `mh_only` | "" | Seulement ces jeux (AppID) (4.8.2) |
+| `mh_skip` | "" | Ignorer ces jeux (AppID) (4.8.2) |
+| `mh_pause` | 8 | Pause entre deux questions (secondes) (4.8.2) |
+| `mh_adapt` | on | Ralentir de soi-même après « trop de requêtes » (4.8.2) |
+| `mh_rest_minutes` | 5 | Pause après « trop de requêtes » (minutes, doublée à chaque fois) (4.8.2) |
+| `mh_cap_gb` | 10 | Taille maximale de ce fichier (Go) (4.8.2) |
+| `mh_min_free_gb` | 5 | Toujours laisser libre sur le disque (Go) (4.8.2) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

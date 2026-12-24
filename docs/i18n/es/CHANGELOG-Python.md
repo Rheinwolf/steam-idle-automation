@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.8.2] – 2026-12-24
+
+### Añadido – El historial de precios de todo el mercado
+- **«Historial de precios de todo el mercado» (desactivado por defecto):** carga lo que ha costado cada uno de los cerca de 460.000 artículos desde que existe: los tuyos primero, despacio y sin tu sesión. Tarda entre seis y siete semanas de funcionamiento y ocupa medio gigabyte; el programa calcula ambas cosas antes de empezar. Sigue tras cada reinicio, se puede pausar y espera mientras se carga tu inventario o la lista del mercado. Alcance, orden, periodo, ritmo y tamaño se pueden ajustar.
+- **«Con qué frecuencia actualizar»:** tus artículos (cada día) y todo el mercado (cada 7 días, antes 30) tienen ahora su propio intervalo, de cada día a cada año o solo a mano. Antes de cargar todo el mercado cada día, el programa avisa con cifras: unos 14 GB de descarga al mes.
+- **Cargado una vez, continuado gratis:** después, cada actualización de la lista del mercado añade el precio nuevo. La vista del mercado tiene una columna de 30 días y un gráfico se abre sin volver a preguntar a Steam.
+- **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.1] – 2026-12-24
 
 ### Cambiado – Todos los ajustes de caché en un solo lugar

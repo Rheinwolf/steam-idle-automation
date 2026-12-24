@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QToolTip, QVBoxLayout, Q
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import CaptionLabel, ComboBox, getFont, isDarkTheme, themeColor
 
-from .. import config as cfg, inventory as inv, market as mk, price_history as ph
+from .. import config as cfg, inventory as inv, market as mk, market_history as mh, price_history as ph
 from ..cache_manager import age_text
 from ..engine_catalog import num
 from .common import guard_wheel, in_background, plain, show_path, tell
@@ -190,6 +190,16 @@ class PriceDialog(ToolDialog):
         self.button("mk_open_market", lambda: webbrowser.open(mk.market_url(self.key)))
         self.show_history(self.book.get(key, self.currency) or ph.History())
         if not self.book.young(key, self.currency, self.s.inventory_history_hours):
+            in_background(self.win, lambda: mh.look(cfg.CACHE_DIR, key), self._looked)
+
+    def _looked(self, found: Any) -> None:
+        """v4.8.2: the history of the whole market may know it. Young enough saves Steam a question."""
+        if self.closed:
+            return
+        known = isinstance(found, ph.History) and bool(found.days)
+        if known and not self.history.days:
+            self.show_history(found)
+        if not (known and self.history is found and time.time() - found.time < self.s.inventory_history_hours * 3600):
             self.ask_steam()
 
     def money(self, cents: int) -> str:

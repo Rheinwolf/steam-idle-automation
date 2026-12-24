@@ -46,7 +46,7 @@ PREFER = (OLD, NEW)                      # setting connect_settings: whose setti
 BEFORE = "_before_merge"                 # the old versions of the files that changed
 
 CONFIG = "config.json"
-CACHE_DB, PICTURES_DB = "steam_cache.db", "store_pictures.db"
+CACHE_DB, PICTURES_DB, HISTORY_DB = "steam_cache.db", "store_pictures.db", "market_history.db"
 LOGIN = "steam_login_profile"
 TLS = ("remote_tls_cert.pem", "remote_tls_key.pem", "remote_tls.json")
 # what the program noted about itself on this PC; the same notes from another Windows mean nothing
@@ -464,6 +464,38 @@ def merge_pictures(dst: Path, src: Path, tick: Callable[[], None] = lambda: None
         con.close()
 
 
+def merge_histories(dst: Path, src: Path, tick: Callable[[], None] = lambda: None, batch: int = 500) -> None:
+    """The price history of the whole market (v4.8.2): the one Steam was asked for last counts."""
+    con = _attach(dst, src)
+    try:
+        need = {"things", "days"}
+        if not need <= _tables(con, "new"):
+            return
+        if not need <= _tables(con, "main"):
+            raise sqlite3.DatabaseError("not a database of price histories")
+        better = con.execute(
+            "SELECT n.id, n.app, n.name FROM new.things n LEFT JOIN main.things m ON m.app=n.app AND m.name=n.name "
+            "WHERE n.at>0 AND (m.id IS NULL OR n.at>m.at) AND (n.size>0 OR COALESCE(m.size,0)=0)").fetchall()
+        for start in range(0, len(better), batch):
+            tick()
+            con.execute("BEGIN IMMEDIATE")
+            try:
+                for number, app, name in better[start:start + batch]:
+                    con.execute("INSERT INTO main.things(app, name, price, offers, at, size, month, year) SELECT app, name, price, "
+                                "offers, at, size, month, year FROM new.things WHERE id=? ON CONFLICT(app, name) DO UPDATE SET "
+                                "at=excluded.at, size=excluded.size, month=excluded.month, year=excluded.year", (number,))
+                    con.execute("REPLACE INTO main.days(id, body) SELECT m.id, d.body FROM new.days d, main.things m "
+                                "WHERE d.id=? AND m.app=? AND m.name=?", (number, app, name))
+                con.execute("COMMIT")
+            except BaseException:
+                con.execute("ROLLBACK")
+                raise
+        con.execute("DELETE FROM main.meta WHERE key='sign'")       # the list is made again
+        con.execute("PRAGMA main.wal_checkpoint(TRUNCATE)")
+    finally:
+        con.close()
+
+
 # -- finding the old folder ----------------------------------------------------------------------------
 def is_ours(folder: Path) -> bool:
     """A ``config.json`` alone says little; ours has several settings we know."""
@@ -826,6 +858,8 @@ class Merger:
             cache_store.close_all()
             if dst.name == CACHE_DB:
                 merge_cache(dst, src, account, self.m._watch)
+            elif dst.name == HISTORY_DB:
+                merge_histories(dst, src, self.m._watch)
             else:
                 merge_pictures(dst, src, self.m._watch)
             return True

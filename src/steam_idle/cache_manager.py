@@ -32,7 +32,9 @@ CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cach
 PACKAGES = "steam_packages"      # v4.6.2: every package; asks with a question of its own before it is deleted
 MARKET = "market_catalog"        # v4.7.6: everything on the Steam market, asks for itself as well
 PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
-TABLE: tuple[str, ...] = CACHES + (PICTURES,)
+HISTORY = "market_history"       # v4.8.2: the price history of the whole market, a database of its own as well
+OWN_FILES: tuple[str, ...] = (HISTORY, PICTURES)
+TABLE: tuple[str, ...] = CACHES + OWN_FILES
 
 ACTION_CATALOG = "catalog"       # run a catalog update
 ACTION_PROFILE = "profile"       # restart the profile check softly
@@ -44,6 +46,7 @@ ACTION_WISHLIST = "wishlist"     # v4.5.7: look at the wishlist and its prices a
 ACTION_PICTURES = "pictures"     # v4.5.7: look for the pictures Steam did not have
 ACTION_PACKAGES = "packages"     # v4.6.2: a short walk through every package of Steam
 ACTION_MARKET = "market"         # v4.7.6: a new walk through the Steam market
+ACTION_HISTORY = "history"       # v4.8.2: go on loading the price histories of the market
 ACTION_NONE = "none"             # v4.7.2: written here only, nobody to ask again
 ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROFILE, "free_cache": ACTION_FREE,
           "appdetails_cache": ACTION_EMPTY, "prices_cache": ACTION_EMPTY, "beat_times": ACTION_EMPTY, "protondb_cache": ACTION_EMPTY, "store_tags_cache": ACTION_EMPTY,
@@ -53,7 +56,7 @@ ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROF
           "inventory_cache": ACTION_EMPTY, "market_prices": ACTION_EMPTY, "trade_stock": ACTION_EMPTY,
           "mod_releases": ACTION_EMPTY, "ping_history": ACTION_NONE, "price_history": ACTION_EMPTY,
           "inventory_log": ACTION_NONE,
-          MARKET: ACTION_MARKET, PICTURES: ACTION_PICTURES}
+          MARKET: ACTION_MARKET, HISTORY: ACTION_HISTORY, PICTURES: ACTION_PICTURES}
 
 UNIT_AUTO = "auto"
 UNIT_NEVER = "never"

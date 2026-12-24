@@ -24,6 +24,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `price_history` / `steam_cache.db` (4.7.6) | Price histories: what items used to cost and what your inventory was worth. Refresh marks them as old, the next look asks Steam again; nothing is lost. |
 | `inventory_log` / `steam_cache.db` (4.7.8) | History of the inventory: How many of each item you had and when, with prices. It only exists here, so "Refresh" changes nothing and deleting it is final. |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
+| `market_history.db` (4.8.2) | Price histories of the market: What every item on the Steam market used to cost, in a file of its own (market_history.db). Refreshing goes on loading what is missing. |
 | `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
