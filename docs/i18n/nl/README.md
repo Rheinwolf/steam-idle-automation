@@ -421,6 +421,7 @@ steam-idle serve playtime
 | 2.3.9 | Het venster loopt niet meer vast bij het openen van de wijzigingenlijst | ✅ |
 | 2.4.0 | Verloop per item in de inventaris: hoeveel je had, wat het kostte en wanneer | ✅ |
 | 2.4.1 | Er zijn nog maar twee namen: desktop-app en telefoon-app | ✅ |
+| 2.4.2 | Het venster loopt niet meer vast tijdens het laden van de inventaris; de Steam-markt zegt waarop hij wacht | ✅ |
 
 ## Community
 

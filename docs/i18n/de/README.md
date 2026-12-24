@@ -425,6 +425,7 @@ steam-idle serve playtime
 | 2.3.9 | Das Fenster friert beim Öffnen des Changelogs nicht mehr ein | ✅ |
 | 2.4.0 | Verlauf je Gegenstand im Inventar: wie viele du hattest, was er gekostet hat und wann | ✅ |
 | 2.4.1 | Es gibt nur noch zwei Namen: Desktop-App und Handy-App | ✅ |
+| 2.4.2 | Das Fenster friert beim Laden des Inventars nicht mehr ein; der Steam-Markt sagt, worauf er wartet | ✅ |
 
 ## Community
 

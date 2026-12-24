@@ -421,6 +421,7 @@ steam-idle serve playtime
 | 2.3.9 | Değişiklik günlüğü açılırken pencere artık donmuyor | ✅ |
 | 2.4.0 | Envanterdeki her eşyanın geçmişi: kaç tane vardı, ne kadardı ve ne zaman | ✅ |
 | 2.4.1 | Artık yalnızca iki ad var: masaüstü uygulaması ve telefon uygulaması | ✅ |
+| 2.4.2 | Envanter yüklenirken pencere artık donmuyor; Steam pazarı neyi beklediğini söylüyor | ✅ |
 
 ## Topluluk
 

@@ -9,7 +9,7 @@ ph_title ph_span ph_span_all ph_sold ph_refresh ph_numbers ph_none ph_loading ph
 inv_view_worth inv_view_market inv_col_trend inv_col_age inv_keep inv_keep_hint inv_history inv_historying inv_history_done
 inv_history_fresh inv_opt_old_prices inv_opt_worth inv_opt_history_auto inv_opt_history_hours inv_opt_history_days
 mc_title mc_hint mc_search mc_order_dear mc_order_cheap mc_order_offers mc_order_name mc_col_change mc_col_offers mc_found
-mc_start mc_go_on mc_update mc_delete mc_delete_ask mc_st_off mc_st_idle mc_st_paused mc_st_begin mc_running mc_st_error
+mc_start mc_go_on mc_update mc_delete mc_delete_ask mc_st_off mc_st_idle mc_st_paused mc_st_begin mc_st_waits mc_running mc_st_error
 mc_st_resting mc_counts mc_counts_one mc_now mc_steam mkt_on mkt_scope mkt_scope_all mkt_scope_steam mkt_scope_games mkt_auto mkt_days mkt_pause
 mkt_rest_minutes mkt_only mkt_ids_hint mkt_skip mkt_points mkt_results mkt_convert
 cache_name_price_history cache_desc_price_history cache_name_market_catalog cache_desc_market_catalog
@@ -63,6 +63,7 @@ Switched off.
 Ready.
 Paused. The place is remembered.
 Asking Steam which games have a market …
+Waiting until your inventory has finished loading, then it goes on by itself. Nothing is lost.
 {done} of about {total} items ({percent} %), about {left} left
 Steam does not answer properly ({error}). Next try at {when}.
 Steam asks for a break. It goes on at {when}.
@@ -137,6 +138,7 @@ Ausgeschaltet.
 Bereit.
 Angehalten. Die Stelle ist gemerkt.
 Frage Steam, welche Spiele einen Markt haben …
+Wartet, bis dein Inventar fertig geladen ist, und macht dann von selbst weiter. Es geht nichts verloren.
 {done} von rund {total} Gegenständen ({percent} %), noch etwa {left}
 Steam antwortet nicht richtig ({error}). Nächster Versuch um {when}.
 Steam möchte eine Pause. Weiter geht es um {when}.
@@ -211,6 +213,7 @@ Désactivé.
 Prêt.
 En pause. L'endroit est mémorisé.
 Demande à Steam quels jeux ont un marché …
+Attend que votre inventaire soit chargé, puis reprend tout seul. Rien n’est perdu.
 {done} sur environ {total} objets ({percent} %), encore {left} environ
 Steam ne répond pas correctement ({error}). Prochain essai à {when}.
 Steam demande une pause. Reprise à {when}.
@@ -285,6 +288,7 @@ Desactivado.
 Listo.
 En pausa. Se recuerda el punto.
 Preguntando a Steam qué juegos tienen mercado …
+Espera a que termine de cargarse tu inventario y luego sigue solo. No se pierde nada.
 {done} de unos {total} artículos ({percent} %), quedan unos {left}
 Steam no responde bien ({error}). Próximo intento a las {when}.
 Steam pide un descanso. Sigue a las {when}.
@@ -359,6 +363,7 @@ Disattivato.
 Pronto.
 In pausa. Il punto è memorizzato.
 Chiedo a Steam quali giochi hanno un mercato …
+Attende che il tuo inventario sia caricato, poi riprende da solo. Non va perso nulla.
 {done} di circa {total} oggetti ({percent} %), ancora circa {left}
 Steam non risponde correttamente ({error}). Prossimo tentativo alle {when}.
 Steam chiede una pausa. Si riprende alle {when}.
@@ -433,6 +438,7 @@ Desligado.
 Pronto.
 Pausado. O ponto fica guardado.
 Perguntando à Steam quais jogos têm mercado …
+Aguarda seu inventário terminar de carregar e depois continua sozinho. Nada se perde.
 {done} de cerca de {total} itens ({percent} %), faltam cerca de {left}
 A Steam não responde direito ({error}). Próxima tentativa às {when}.
 A Steam pede uma pausa. Continua às {when}.
@@ -507,6 +513,7 @@ Uitgeschakeld.
 Klaar.
 Gepauzeerd. De plek is onthouden.
 Steam wordt gevraagd welke spellen een markt hebben …
+Wacht tot je inventaris is geladen en gaat daarna vanzelf verder. Er gaat niets verloren.
 {done} van ongeveer {total} voorwerpen ({percent} %), nog ongeveer {left}
 Steam antwoordt niet goed ({error}). Volgende poging om {when}.
 Steam wil een pauze. Het gaat verder om {when}.
@@ -581,6 +588,7 @@ Wyłączone.
 Gotowe.
 Wstrzymane. Miejsce jest zapamiętane.
 Pytam Steam, które gry mają rynek …
+Czeka, aż wczyta się twój ekwipunek, a potem sam rusza dalej. Nic nie przepada.
 {done} z około {total} przedmiotów ({percent} %), zostało około {left}
 Steam nie odpowiada poprawnie ({error}). Następna próba o {when}.
 Steam prosi o przerwę. Dalej o {when}.
@@ -655,6 +663,7 @@ każdy przedmiot z rynku Steam z ceną i ofertami. Odświeżenie przechodzi ryne
 Готово.
 Приостановлено. Место запомнено.
 Спрашиваю Steam, у каких игр есть площадка …
+Ждёт, пока загрузится ваш инвентарь, затем продолжит сам. Ничего не теряется.
 {done} из примерно {total} предметов ({percent} %), осталось около {left}
 Steam отвечает неправильно ({error}). Следующая попытка в {when}.
 Steam просит паузу. Продолжение в {when}.
@@ -729,6 +738,7 @@ Steam (карточки, фоны и смайлики всех игр)
 Готово.
 Призупинено. Місце запам'ятовано.
 Запитую Steam, які ігри мають ринок …
+Чекає, доки завантажиться ваш інвентар, потім продовжить сам. Нічого не втрачається.
 {done} з приблизно {total} предметів ({percent} %), лишилося близько {left}
 Steam відповідає неправильно ({error}). Наступна спроба о {when}.
 Steam просить паузу. Далі о {when}.
@@ -803,6 +813,7 @@ Kapalı.
 Hazır.
 Duraklatıldı. Yer hatırlanıyor.
 Hangi oyunların pazarı olduğu Steam'e soruluyor …
+Envanterinin yüklenmesini bekliyor, sonra kendiliğinden devam eder. Hiçbir şey kaybolmaz.
 Yaklaşık {total} eşyadan {done} (%{percent}), yaklaşık {left} kaldı
 Steam düzgün yanıt vermiyor ({error}). Sonraki deneme: {when}.
 Steam ara istiyor. {when} saatinde devam eder.
@@ -877,6 +888,7 @@ Steam マーケットのすべてのアイテムをキャッシュのデータ�
 準備完了。
 一時停止中。場所は覚えています。
 どのゲームにマーケットがあるか Steam に問い合わせ中 …
+インベントリの読み込みが終わるのを待っています。その後、自動で続けます。何も失われません。
 約 {total} 個中 {done} 個 ({percent} %)、残り約 {left}
 Steam の応答が正しくありません ({error})。次の試行: {when}。
 Steam が休憩を求めています。{when} に再開します。
@@ -951,6 +963,7 @@ Steam マーケットのすべてのアイテムと価格、出品数。更新�
 就绪。
 已暂停。位置已记住。
 正在询问 Steam 哪些游戏有市场 …
+正在等待您的库存加载完成，之后会自动继续。不会丢失任何内容。
 约 {total} 件中的 {done} 件（{percent} %），还剩约 {left}
 Steam 没有正常回答（{error}）。下次尝试：{when}。
 Steam 要求休息一下。{when} 继续。
@@ -1025,6 +1038,7 @@ Steam 市场的每件物品，带价格和出售数量。刷新会重新走一�
 就緒。
 已暫停。位置已記住。
 正在詢問 Steam 哪些遊戲有市集 …
+正在等待您的物品庫載入完成，之後會自動繼續。不會遺失任何內容。
 約 {total} 件中的 {done} 件（{percent} %），還剩約 {left}
 Steam 沒有正常回答（{error}）。下次嘗試：{when}。
 Steam 要求休息一下。{when} 繼續。
@@ -1099,6 +1113,7 @@ Steam 장터의 모든 아이템을 캐시 데이터베이스에 넣습니다: �
 준비됨.
 일시 중지됨. 위치를 기억합니다.
 어떤 게임에 장터가 있는지 Steam에 묻는 중 …
+보관함을 다 불러올 때까지 기다린 뒤 자동으로 계속합니다. 사라지는 것은 없습니다.
 약 {total}개 중 {done}개 ({percent} %), 약 {left} 남음
 Steam이 제대로 응답하지 않습니다({error}). 다음 시도: {when}.
 Steam이 휴식을 요청합니다. {when}에 계속합니다.
@@ -1173,6 +1188,7 @@ Steam 장터의 모든 아이템과 가격, 등록 수. 새로 고침은 장터�
 جاهز.
 متوقف مؤقتًا. الموضع محفوظ.
 جارٍ سؤال Steam عن الألعاب التي لها سوق …
+ينتظر حتى يكتمل تحميل مخزونك ثم يتابع من تلقاء نفسه. لا يضيع شيء.
 {done} من نحو {total} عنصر ({percent} %)، بقي نحو {left}
 لا يجيب Steam كما ينبغي ({error}). المحاولة التالية في {when}.
 يطلب Steam استراحة. يستمر في {when}.
@@ -1247,6 +1263,7 @@ Steam बाज़ार की हर वस्तु को कैश डे�
 तैयार।
 रुका हुआ। जगह याद है।
 Steam से पूछा जा रहा है कि किन गेम का बाज़ार है …
+आपकी इन्वेंटरी लोड होने तक इंतज़ार करता है, फिर अपने आप आगे बढ़ता है। कुछ भी नहीं खोता।
 लगभग {total} में से {done} वस्तुएँ ({percent} %), लगभग {left} बाकी
 Steam ठीक से जवाब नहीं दे रहा ({error})। अगली कोशिश {when} बजे।
 Steam थोड़ा विराम चाहता है। {when} बजे फिर शुरू होगा।
