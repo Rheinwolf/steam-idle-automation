@@ -115,8 +115,9 @@ class ClassicTest(windows.ClassicWindow):
         with mock.patch.object(app._store_packs, "winfo_viewable", return_value=True):    # the window is hidden in tests
             self.walk()
             app._bd_follow()
-            self.until(lambda: "bundle:5" in self.keys())
-        self.assertEqual(set(self.keys()), {"bundle:5", "bundle:232", "sub:7", "sub:469"})
+            found = {"bundle:5", "bundle:232", "sub:7", "sub:469"}
+            self.until(lambda: set(self.keys()) == found)       # the old rows go a moment later on a slow computer
+        self.assertEqual(set(self.keys()), found)
         self.assertIn(app.t("bd_kept"), app._bd_status.get())
         self.assertEqual(str(app._bd_load_btn.cget("text")), app.t("pk_update"))
 

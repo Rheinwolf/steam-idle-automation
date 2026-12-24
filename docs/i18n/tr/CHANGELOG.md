@@ -9,6 +9,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.9] – 2026-12-24
+
+### Eklendi – README: rozetler
+- **README'nin başında rozetler:** Derleme, testler, son güncelleme, indirmeler, lisans, diller, platformlar ve wiki bir bakışta; ayrıca tarih ve indirme sayısıyla kararlı sürüm ve en yeni derleme. Her zaman güncel değerleri gösterir ve ilgili sayfaya götürürler, 17 dilin tümünde.
+
 ## [4.6.8] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: ping ve yenilikler
