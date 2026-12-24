@@ -227,6 +227,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_chart_*` | 90, `day`, `auto` | Grafik: gün olarak dönem (0 = tümü), `day`/`week`/`month`/`year` başına çubuk, kaynak, logaritmik ölçek, birikimli toplam |
 | `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
+| `ach_table_on` | açık | Başarımlar sekmesinde "kütüphane, ücretsiz paketler, tüm Steam" tablosunu göster (4.6.4) |
+| `ach_table_games` | açık | Oyun sayısı sütunu (4.6.4) |
+| `ach_table_have` | açık | Sende olanlar sütunu (4.6.4) |
+| `ach_table_gone` | kapalı | Artık satılmayan oyunları da say (4.6.4) |
+| `ach_table_only_games` | kapalı | "Steam'deki tüm oyunlar": yalnızca gerçek oyunlar, demo ve yazılım yok (4.6.4) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |
 | `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (3.6.2) |
 | `log_dir` | boş | günlük dosyaları için ayrı klasör; boş = veri klasörü (4.2.6) |

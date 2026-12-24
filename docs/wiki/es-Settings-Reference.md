@@ -227,6 +227,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_chart_*` | 90, `day`, `auto` | Gráfico: periodo en días (0 = todo), barra por `day`/`week`/`month`/`year`, origen, escala logarítmica, total acumulado |
 | `ach_count_library` | activado | contar todos los logros de la biblioteca |
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
+| `ach_table_on` | activado | Mostrar la tabla «biblioteca, paquetes gratis, todo Steam» en la pestaña Logros (4.6.4) |
+| `ach_table_games` | activado | Columna con el número de juegos (4.6.4) |
+| `ach_table_have` | activado | Columna con lo que ya tienes (4.6.4) |
+| `ach_table_gone` | desactivado | Contar también los juegos que ya no se venden (4.6.4) |
+| `ach_table_only_games` | desactivado | «Todos los juegos de Steam»: solo juegos de verdad, sin demos ni software (4.6.4) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
 | `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (3.6.2) |
 | `log_dir` | vacío | carpeta propia para los registros; vacío = carpeta de datos (4.2.6) |

@@ -227,6 +227,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_chart_*` | 90, `day`, `auto` | Wykres: okres w dniach (0 = wszystko), słupek na `day`/`week`/`month`/`year`, źródło, skala logarytmiczna, suma narastająca |
 | `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
 | `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
+| `ach_table_on` | wł. | Pokaż tabelę „biblioteka, darmowe pakiety, cały Steam” na karcie Osiągnięcia (4.6.4) |
+| `ach_table_games` | wł. | Kolumna z liczbą gier (4.6.4) |
+| `ach_table_have` | wł. | Kolumna z tym, co już masz (4.6.4) |
+| `ach_table_gone` | wył. | Licz także gry, których nie można już kupić (4.6.4) |
+| `ach_table_only_games` | wył. | „Wszystkie gry na Steam”: tylko prawdziwe gry, bez dem i programów (4.6.4) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (3.6.2) |
 | `cache_dir` | puste | własny folder na wszystkie cache; puste = `<folder danych>\cache` (3.6.2) |
 | `log_dir` | puste | własny folder na dzienniki; puste = folder danych (4.2.6) |

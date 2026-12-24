@@ -609,6 +609,11 @@ class Settings:
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
+    ach_table_on: bool = True                # v4.6.4: table library / free packages / all of Steam in the Achievements tab
+    ach_table_games: bool = True             # … with the number of games
+    ach_table_have: bool = True              # … with what is unlocked already
+    ach_table_gone: bool = False             # … count games that are no longer sold as well
+    ach_table_only_games: bool = False       # … last row without demos and software
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     log_dir: str = ""                        # v4.2.6: own folder for steam_idle.log ("" = data folder)
     connect_settings: str = "old"            # v4.5.8: connecting an old folder: whose settings count: old (the folder) | new (this PC)
@@ -1522,6 +1527,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
+    from . import ach_reach
+    for key, value in ach_reach.options_from(settings).items():
+        setattr(settings, key, value)
     settings.catalog_cache = bool(settings.catalog_cache)
     settings.cache_dir = str(settings.cache_dir or "").strip()
     settings.log_dir = str(settings.log_dir or "").strip()

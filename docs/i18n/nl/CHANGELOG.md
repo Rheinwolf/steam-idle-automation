@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.4] – 2026-12-24
+
+### Nieuw – Tabel: wat er op heel Steam mogelijk is
+- **Alles in één oogopslag:** een kleine tabel op het tabblad Prestaties heeft drie rijen: *Bibliotheek*, *Met alle gratis pakketten* en *Alle spellen op Steam*. Elke rij toont de spellen, hun prestaties, wat je al hebt en onder *Telt voor Steam* het deel dat op je profiel verschijnt. Elke rij bevat de rij erboven.
+- **Geen verzonnen getallen:** de laatste rij heeft de Steam-catalogus in de cache nodig; tot dan staat dat er in plaats van een nul. Zolang er spellen niet gecontroleerd zijn, betekent *≥* "minstens". Spellen die niet meer te koop zijn tellen niet mee, en een opmerking zegt om hoeveel prestaties het gaat.
+- **Instelbaar:** de knop *Tabel* klapt de tabel in; kolommen, niet meer verkochte spellen en demo's zijn in de instellingen om te schakelen. In een laag venster gaat de lijst voor, een klik op de knop toont de tabel toch.
+
 ## [4.6.3] – 2026-12-24
 
 ### Nieuw – Voorvertoningsmerk en terug naar elke versie

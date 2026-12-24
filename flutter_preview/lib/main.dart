@@ -134,6 +134,7 @@ import 'core/picture_finder.dart';
 import 'core/family.dart';
 import 'core/desktop_note.dart';
 import 'core/limit_watch.dart';
+import 'core/ach_reach.dart';
 import 'core/folder_move.dart';
 import 'core/rank_hunter.dart';
 import 'core/slot_share.dart';
@@ -147,6 +148,7 @@ import 'phone_push_card.dart';
 import 'phone_relay_card.dart';
 import 'picture_sources_card.dart';
 import 'limit_watch_card.dart';
+import 'ach_reach_card.dart';
 import 'rank_hunter_view.dart';
 import 'slot_share_card.dart';
 import 'playlists_dialog.dart';
@@ -159,7 +161,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.6.3';
+const String kAppVersion = '4.6.4';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -428,6 +430,7 @@ class _PreviewShellState extends State<PreviewShell>
   // v4.0.9: shared places (slot_share.dart)
   Map<String, Object> _shareOpts = Map.of(kShareDefaults);
   Map<String, Object> _limitOpts = Map.of(kLimitDefaults);
+  Map<String, Object> _reachOpts = Map.of(kReachDefaults);
   // v4.4.0: "Stop everything" (stop_all.dart)
   Map<String, Object> _stopOpts = Map.of(kStopDefaults);
   final StopHold _stopHold = StopHold();
@@ -9615,6 +9618,7 @@ class _PreviewShellState extends State<PreviewShell>
           _extraOpts = Map.of(userState.config.extrasOptions);
           _shareOpts = Map.of(userState.config.shareOptions);
           _limitOpts = Map.of(userState.config.limitOptions);
+          _reachOpts = Map.of(userState.config.reachOptions);
           _stopOpts = Map.of(userState.config.stopOptions);
           _familyOpts = Map.of(userState.config.familyOptions);
           _pictureOpts = Map.of(userState.config.pictureOptions);
@@ -12955,6 +12959,10 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ),
           const SizedBox(height: 10),
+          if (_reachOpts['ach_table_on'] == true && MediaQuery.sizeOf(context).height >= 640) ...[
+            ReachCard(achReachNow(), p, key: const ValueKey('ach_table')),
+            const SizedBox(height: 10),
+          ],
           // Status tabs (All / Open / Done / Checked / Skipped) like
           // the Free Packages tabs; they replace the old "Liste anzeigen" window.
           Wrap(
@@ -12966,6 +12974,14 @@ class _PreviewShellState extends State<PreviewShell>
               _achTabPill(p, 'done', tr('Fertig ({0})', [tabCounts['done']])),
               _achTabPill(p, 'checked', tr('Geprüft ({0})', [tabCounts['checked']])),
               _achTabPill(p, 'skipped', tr('Übersprungen ({0})', [tabCounts['skipped']])),
+              if (MediaQuery.sizeOf(context).height >= 640)
+                Tooltip(
+                  message: reachT('ach_table_on'),
+                  child: _miniToggleChip(p, reachT('ar_btn'), _reachOpts['ach_table_on'] == true, (v) {
+                    setState(() => _reachOpts = {..._reachOpts, 'ach_table_on': v});
+                    _saveUiPref({'ach_table_on': v});
+                  }),
+                ),
               // Like "Übersprungene erneut versuchen" in Free Packages: only on the
               // checked tab, set apart from the pills and without a count (the
               // count is in its menu). Single titles: right-click › "Wieder in die
@@ -14369,6 +14385,42 @@ class _PreviewShellState extends State<PreviewShell>
     return achievementPotential(owned, free);
   }
 
+  Beyond? _reachRest;
+  Object? _reachKey;
+  DateTime _reachAt = DateTime(0);
+
+  /// v4.6.4: library, with every free package, all of Steam. The walk through the catalog is remembered for a minute.
+  ReachTable achReachNow() {
+    final cat = _catalogCache && (_catalog?.apps.isNotEmpty ?? false) ? _catalog : null;
+    final gone = _reachOpts['ach_table_gone'] == true, onlyGames = _reachOpts['ach_table_only_games'] == true;
+    final key = (_games.length, _freePackages.length, cat, gone, onlyGames, _profileStatuses.isEmpty);
+    if (_reachRest == null || key != _reachKey || DateTime.now().difference(_reachAt).inSeconds >= 60) {
+      _reachRest = reachBeyond(
+        {for (final g in _games) if (!g.isFamily) g.appid},
+        [
+          for (final f in _freePackages) (f.appid, f.achievements),
+          if (cat != null) for (final (appid, _, _) in catalogFreeOfEveryKind(cat)) (appid, cat.apps[appid]?.achievements ?? -1),
+        ],
+        cat?.apps ?? const {},
+        _profileStatuses,
+        gone: gone,
+        onlyGames: onlyGames,
+        complete: cat?.complete ?? true,
+      );
+      _reachKey = key;
+      _reachAt = DateTime.now();
+    }
+    return reachTable(
+      _reachOpts,
+      reachOwn([for (final g in _games) if (!g.isFamily) (g.appid, g.achUnlocked, g.achTotal)], _profileStatuses),
+      _reachRest!,
+      !_catalogCache ? 'off' : (cat == null ? 'wait' : 'ready'),
+      _fmtNum,
+      steam: _achCountSteam,
+      wholeSteamChecked: _profileScanScope == 'catalog',
+    );
+  }
+
   /// v3.6.3: rows of the achievement potential dialog (also used by tests).
   List<(String, String)> achPotentialRows(AchievementPotential pot) {
     final dec = L10n.decimalSeparator;
@@ -15544,6 +15596,7 @@ class _PreviewShellState extends State<PreviewShell>
       ...AchExtras.normalize(_extraOpts),
       ...SlotShare.normalize(_shareOpts),
       ...normalizeLimitWatch(_limitOpts),
+      ..._reachOpts,
       kLimitRoomKey: true,
       ..._tripwire.options,
       ...normalizeRank(_rankOpts),
@@ -18493,6 +18546,13 @@ class _PreviewShellState extends State<PreviewShell>
                     unawaited(_startProfileScan());
                   }
                 }),
+                for (final key in kReachDefaults.keys)
+                  if (key == 'ach_table_on' || _reachOpts['ach_table_on'] == true)
+                    Tooltip(
+                      message: reachT('ach_table_hint'),
+                      child: _miniToggleChip(p, reachT(key), _reachOpts[key] == true,
+                          (v) => setState(() => _reachOpts = {..._reachOpts, key: v})),
+                    ),
                 TextButton(
                   onPressed: _explainAchCounts,
                   child: Text(tr('Warum zwei Zahlen?'), style: TextStyle(color: p.accent, fontSize: 12)),

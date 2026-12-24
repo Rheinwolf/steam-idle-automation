@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (ach_extras, bundles, cache_manager as cm, cache_store, catalog, catalog_part, config as cfg, ludusavi, price_target,
+from . import (ach_extras, ach_reach, bundles, cache_manager as cm, cache_store, catalog, catalog_part, config as cfg, ludusavi, price_target,
                profile_features as pf, store_search as ss)
 from .debug_log import dlog_debug, dlog_error, dlog_info, dlog_warn
 from .freepackages import AchievementPotential, achievement_potential
@@ -71,6 +71,7 @@ class CatalogMixin:
         self._prices_running = self._prices_stop = False
         self._ludusavi: Optional[ludusavi.Manifest] = None
         self._ludusavi_busy = False
+        self._reach = ach_reach.Desk()
         self._rules = dict(self.settings.cache_refresh)
         self._cache_next = 0.0
         self._potential: Optional[tuple[float, AchievementPotential]] = None
@@ -680,12 +681,14 @@ class CatalogMixin:
             elif counts.unchecked:
                 text += " " + t("overall_ach_steam_approx")
             parts.append(text)
-        now = time.monotonic()
-        if self._potential is None or now - self._potential[0] >= POTENTIAL_SECONDS:
-            self._potential = (now, self.achievement_potential(rows))
-        pot = self._potential[1]
-        if pot.free_achievements:
-            parts.append(t("overall_ach_potential", total=self._num(pot.total), free=self._num(pot.free_achievements)))
+        if not s.ach_table_on:       # the table says it as well
+            now = time.monotonic()
+            if self._potential is None or now - self._potential[0] >= POTENTIAL_SECONDS:
+                self._potential = (now, self.achievement_potential(rows))
+            pot = self._potential[1]
+            if pot.free_achievements:
+                parts.append(t("overall_ach_potential", total=self._num(pot.total),
+                               free=self._num(pot.free_achievements)))
         parts.append(t("overall_ach_all", all=self._num(len(rows))))
         return "  ·  ".join(parts)
 
@@ -696,6 +699,10 @@ class CatalogMixin:
         for r in rows:
             if getattr(r, "kind", "") != KIND_FAMILY:
                 owned[r.appid] = (r.unlocked or 0, r.total_achievements)
+        return achievement_potential(owned, self._free_apps())
+
+    def _free_apps(self) -> list[tuple[int, str, Optional[int]]]:
+        """Everything that is free right now, with its achievements (``None`` = not known yet)."""
         found: list[tuple[int, str, Optional[int]]] = self.free.known_apps()
         cat = self.catalog
         if cat is not None and cat.apps:
@@ -703,7 +710,28 @@ class CatalogMixin:
                 e = cat.core[appid]
                 found.append((appid, name, e.achievements if e.achievements is not None
                               else (0 if e.store_ach is False else None)))
-        return achievement_potential(owned, found)
+        return found
+
+    def achievement_table(self, view: Any) -> Optional[ach_reach.Table]:
+        """v4.6.4: library, with every free package, all of Steam. The last two come from a thread of their own."""
+        s, cat = self.settings, self.catalog
+        if not s.ach_table_on:
+            return None
+        if self.profile_cache is None:
+            self._open_profile()
+        o, state, statuses = ach_reach.options_from(s), ach_reach.catalog_state(s, cat), self.profile_statuses
+        own = own_appids(self.games or ()) | {r.appid for r in view.rows if r.kind != KIND_FAMILY}
+        apps = cat if state == ach_reach.CATALOG_READY else None
+
+        def work() -> ach_reach.Beyond:
+            return ach_reach.beyond(own, ((a, n) for a, _name, n in self._free_apps()), apps.core if apps else {},
+                                    statuses, gone=o["ach_table_gone"], only_games=o["ach_table_only_games"],
+                                    complete=apps is None or apps.complete)
+
+        rest = self._reach.get((frozenset(own), id(cat), state, bool(statuses), o["ach_table_gone"], o["ach_table_only_games"]), work)
+        mine = ach_reach.own(((r.appid, r.unlocked or 0, r.total_achievements) for r in view.rows
+                              if r.kind != KIND_FAMILY), statuses)
+        return ach_reach.table(self.t, s, mine, rest, state, self._num, decimal_comma(self.t.language))
 
     def _percent(self, part: float, whole: float) -> str:
         text = f"{part * 100 / whole:.1f}" if whole else "0.0"

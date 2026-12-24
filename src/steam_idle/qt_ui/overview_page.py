@@ -16,7 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, InfoBar,
                                 InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel, TableView,
-                                TitleLabel)
+                                TitleLabel, ToggleButton)
 
 from .. import beat_times, config as cfg, family, game_cheats, licence, playlists, slot_share
 from ..cache_manager import age_text
@@ -25,6 +25,7 @@ from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
 from . import gpu_guard, playlists_dialog, scrolling
+from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
 from .extras_view import open_quickest
@@ -85,6 +86,8 @@ GPU_EVERY_S = 60.0      # how often the program looks whether something started 
 class OverviewPage(QWidget):
     """One page for playtime and achievements: the menu has an entry for each, :meth:`set_mode` switches."""
     REFRESH_MS = 1000
+    TIGHT = 740         # below this height the notes of that table move into its tooltip
+    LIST_LEFT = 110     # what the list keeps before the table of achievements comes up by itself
     LOW = 640           # below this height the numbers above the list get smaller
     mode_changed = Signal(str)
 
@@ -95,6 +98,7 @@ class OverviewPage(QWidget):
         t, s = win.t, win.settings
         self.mode = PLAYTIME
         self.last: Optional[Snapshot] = None
+        self._table_asked = False        # the table of achievements was opened by hand
         self._waiting: Optional[Snapshot] = None   # arrived while the list was scrolling
         self._views: dict[str, Snapshot] = {}      # the last numbers of each view, shown at once after a switch
         self._places: dict[str, int] = {}          # the row at the top of the list of each view
@@ -175,6 +179,8 @@ class OverviewPage(QWidget):
         below.addWidget(self.overall_text, 1)
         below.addWidget(self.total_text)
         root.addLayout(below)
+        self.ach_table = AchTable(self)
+        root.addWidget(self.ach_table)
 
         # what belongs to the run
         flt = flow_row(12)
@@ -212,6 +218,10 @@ class OverviewPage(QWidget):
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
         bar.addWidget(self.retry_btn)
         bar.addStretch(1)
+        self.ach_table_btn = ToggleButton(FIF.CERTIFICATE, t("ar_btn"), self)
+        self.ach_table_btn.setToolTip(t("ach_table_on"))
+        self.ach_table_btn.clicked.connect(self._fold_ach_table)
+        bar.addWidget(self.ach_table_btn)
         root.addLayout(bar)
 
         # the table
@@ -307,6 +317,28 @@ class OverviewPage(QWidget):
                 card.set_low(low)
             self.title.setHidden(low)       # the menu says it as well
             self._show_search_row()
+        QTimer.singleShot(0, self, self._show_ach_table)       # the list knows its new height only then
+
+    def _fold_ach_table(self) -> None:
+        self._table_asked = self.ach_table_btn.isChecked()
+        self.win.set_option("ach_table_on", self._table_asked)
+        self._show_ach_table()
+        self.refresh()
+
+    def _show_ach_table(self) -> None:
+        """Library, free packages, all of Steam. In a low window the list needs the place, unless somebody asks."""
+        achievements, card = self.mode == ACHIEVEMENTS, self.ach_table
+        table = self.last.ach_table if self.last is not None and achievements and self.win.settings.ach_table_on else None
+        if table is not None:
+            card.set_tight(self.height() < self.TIGHT)
+            card.fill(table)
+            if not self._table_asked:
+                left = self.table.height() - (0 if card.isVisible() else card.sizeHint().height() + 10)
+                if self.isVisible() and left < self.LIST_LEFT:
+                    table = None
+        card.show_table(table)
+        self.ach_table_btn.setVisible(achievements)
+        self.ach_table_btn.setChecked(table is not None)
 
     def _show_search_row(self) -> None:
         """A low window needs the place for the list; a search that is in use stays visible."""
@@ -445,6 +477,7 @@ class OverviewPage(QWidget):
             if snap.loading:
                 text += "  ·  " + t("library_loading")
             self.overall_text.setText(text)
+        self._show_ach_table()
         counts = count_achievement_tabs(self.model.all_rows())
         for tab, n in counts.items():
             self.tabs.setItemText(tab, t("ach_tab_" + tab, n=number(n)))
@@ -531,7 +564,7 @@ class OverviewPage(QWidget):
             self.table.updateGeometries()       # the scroll bar learns the new length now, not later
             bar.setValue(self._places.get(mode, 0) * height)
         elif last is not None:      # never the list of the other view: it looked as if the switch did nothing
-            self._show(replace(last, mode=mode, view=LibraryView([], 0.0, 0, 0), loading=True, ach_line=""))
+            self._show(replace(last, mode=mode, view=LibraryView([], 0.0, 0, 0), loading=True, ach_line="", ach_table=None))
         else:
             self._update_numbers()
         self.refresh()

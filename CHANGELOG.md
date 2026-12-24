@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.4] – 2026-12-24
+
+### Added – Table: what is possible on all of Steam
+- **Everything at a glance:** a small table in the Achievements tab has three rows: *Library*, *With every free package* and *Every game on Steam*. Each shows the games, their achievements, what you already have, and under *Steam counts* the part that shows up on your profile. Each row contains the one above it.
+- **No invented numbers:** the last row needs the cached Steam catalog; until then it says so instead of showing a zero. As long as games are unchecked, *≥* means "at least". Games that are no longer sold are left out, and a note says how many achievements that is.
+- **Adjustable:** the button *Table* folds it away, and columns, games no longer sold and demos can be switched in the settings. In a low window the list comes first, a click on the button shows the table anyway.
+
 ## [4.6.3] – 2026-12-24
 
 ### Added – Preview mark and the way back to any version

@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.4] – 2026-12-24
+
+### Yeni – Tablo: tüm Steam'de neler mümkün
+- **Her şey tek bakışta:** Başarımlar sekmesindeki küçük tabloda üç satır var: *Kütüphane*, *Tüm ücretsiz paketlerle* ve *Steam'deki tüm oyunlar*. Her biri oyunları, başarımlarını, sende olanları ve *Steam'in saydığı* altında profilinde görünen kısmı gösterir. Her satır üstündekini içerir.
+- **Uydurma sayı yok:** son satır için önbellekteki Steam kataloğu gerekir; o zamana kadar sıfır yerine bunu yazar. Denetlenmemiş oyun olduğu sürece *≥* "en az" demektir. Artık satılmayan oyunlar dışarıda kalır ve bir not bunun kaç başarım olduğunu söyler.
+- **Ayarlanabilir:** *Tablo* düğmesi tabloyu katlar; sütunlar, artık satılmayan oyunlar ve demolar ayarlardan değiştirilir. Alçak bir pencerede liste önceliklidir, düğmeye tıklamak tabloyu yine de gösterir.
+
 ## [4.6.3] – 2026-12-24
 
 ### Yeni – Önizleme işareti ve her sürüme dönüş

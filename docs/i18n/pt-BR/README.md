@@ -337,6 +337,7 @@ steam-idle serve playtime
 | 4.6.1 | As conquistas são contadas uma única vez durante uma execução; tempo de jogo e linha de status seguem a visão aberta; a janela clássica se redesenha sem travar | ✅ |
 | 4.6.2 | Catálogo de pacotes: cada pacote da Steam no banco de dados do cache, mantido em dia pela lista de mudanças da Steam | ✅ |
 | 4.6.3 | Registro de mudanças: versões inacabadas são marcadas e qualquer versão antiga pode ser recuperada | ✅ |
+| 4.6.4 | Tabela na aba Conquistas: biblioteca, pacotes grátis e todos os jogos da Steam, com o que o perfil da Steam conta | ✅ |
 
 ## Comunidade
 

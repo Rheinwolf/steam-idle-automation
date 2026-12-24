@@ -337,6 +337,7 @@ steam-idle serve playtime
 | 4.6.1 | Los logros se cuentan una sola vez durante una sesión; tiempo de juego y línea de estado siguen la vista abierta; la ventana clásica se redibuja sin tirones | ✅ |
 | 4.6.2 | Catálogo de paquetes: cada paquete de Steam en la base de datos de la caché, al día gracias a la lista de cambios de Steam | ✅ |
 | 4.6.3 | Registro de cambios: las versiones sin terminar están marcadas y se puede recuperar cualquier versión anterior | ✅ |
+| 4.6.4 | Tabla en la pestaña Logros: biblioteca, paquetes gratis y todos los juegos de Steam, con lo que cuenta el perfil de Steam | ✅ |
 
 ## Comunidad
 
