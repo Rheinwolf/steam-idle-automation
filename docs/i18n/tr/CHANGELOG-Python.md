@@ -4,7 +4,7 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [4.8.0] – 2026-12-24
+## [4.7.8] – 2026-12-24
 
 ### Eklendi – Envanter için bir seyir defteri
 - **Her eşyanın bir geçmişi var (varsayılan olarak kapalı):** Açıldığında envanterin her okunuşu neyin yeni, giden, artan, azalan, pahalanan ya da ucuzlayan olduğunu tarih ve saatle yazar. Steam bir oyunun envanterini vermezse o envanter gitmiş sayılmaz. Öncesi sonradan tamamlanamaz.
@@ -12,6 +12,14 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Ne kadar süreceğini sen seçersin:** 3, 7, 14 veya 30 gün, 3 veya 6 ay, 1 yıl, tümü ya da kendi gün sayın; tüm eşyalar için veya tek bir eşya için. Daha kısa bir sürede eski kayıtlar silinmeden önce sorulur. Hiçbir gün eksik kalmasın diye envanter 24 saatte bir kendiliğinden okunabilir.
 - **Grafikler** fiyat ve değer için artık 3, 7 ve 14 gün ile 6 ayı da sunuyor.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Düzeltildi – Pencere önbelleği bekliyordu
+- **Beklemesiz değişiklik günlüğü:** Zaten önbellekteydi, ama açılırken pencere programın başka bir bölümünün büyük bir listeyi kaydetmesini bekliyordu. Başlangıçtan hemen sonra bu saniyeler sürebiliyordu. Artık pencereden ayrı okunuyor.
+- **Okuma artık kaydetmeyi beklemiyor:** Bu, fiyatlar, paketler ve kitaplık gibi önbellekteki tüm listeler için geçerli.
+- **Günlük nerede takıldığını söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük o sırada ne yaptığını not eder.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

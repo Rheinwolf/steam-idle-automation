@@ -46,6 +46,7 @@ from ..rgb_sync import RgbSync
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
 from .rows import demo_games
+from .stall_log import StallLog
 from .sweep import Sweeper
 
 __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
@@ -736,6 +737,7 @@ class Live(QObject):
         self.engine = QtEngine(settings, self._event)
         self._thread: Optional[threading.Thread] = None
         self._sweeper = Sweeper(self)
+        self._stalls = StallLog()
         self._give_way: list = []       # the links to Qt's loop, see start()
         self._asked: set[str] = set()       # views whose numbers are on the way
 
@@ -764,10 +766,12 @@ class Live(QObject):
             loop = QAbstractEventDispatcher.instance()
             self._give_way = [loop.awake.connect(give_way.window_works), loop.aboutToBlock.connect(give_way.window_rests)]
             self._sweeper.start()
+            self._stalls.start()
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
     def stop(self, wait: float = 0.0) -> None:
+        self._stalls.stop()
         for link in self._give_way:         # nothing of Python may hang on Qt's loop when the process ends
             QObject.disconnect(link)
         self._give_way = []

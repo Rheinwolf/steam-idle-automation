@@ -13,7 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import CaptionLabel, ListWidget, PushButton, SearchLineEdit, TextBrowser, themeColor
 
 from .. import changelog, config as cfg, updater, version_back
-from .common import in_background, mnemonic_safe, plain
+from .common import Reply, in_background, mnemonic_safe, plain
 
 LIST_WIDTH = 250
 LOOK_MS = 3 * 60 * 1000         # how often an open window looks whether a version is finished
@@ -74,14 +74,22 @@ class ChangelogView(QWidget):
         self._look()
 
     def _load(self) -> None:
-        settings, language, upto = self.win.settings, self.t.language, self.upto
-        try:
-            kept = changelog.stored(settings, upto, language, cfg.CACHE_DIR, self.releases)
-        except Exception:  # noqa: BLE001 - then it is loaded
-            kept = None
-        if kept is not None:        # v4.5.6: at once; what is new comes a moment later
-            self.loaded(kept)
-        in_background(self, lambda: changelog.read(settings, upto, language, cfg.CACHE_DIR, self.releases), self.loaded)
+        """What the cache holds comes first, what is new a moment later. v4.7.7: neither is read in the
+        window's own thread: it had to wait there whenever a big list was being saved."""
+        settings, language, upto, releases = self.win.settings, self.t.language, self.upto, self.releases
+
+        first = Reply(self, self.loaded)
+
+        def work() -> changelog.Log:
+            try:
+                kept = changelog.stored(settings, upto, language, cfg.CACHE_DIR, releases)
+            except Exception:  # noqa: BLE001 - then it is loaded
+                kept = None
+            if kept is not None:
+                first.result.emit(kept)
+            return changelog.read(settings, upto, language, cfg.CACHE_DIR, releases)
+
+        in_background(self, work, self.loaded)
 
     # -- v4.6.3: finished yet? -------------------------------------------------------------
     def _look(self) -> None:

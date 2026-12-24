@@ -1,4 +1,4 @@
-"""What lay in the inventory and when (v4.8.0): a logbook for every single thing, kept in ``steam_cache.db``.
+"""What lay in the inventory and when (v4.7.8): a logbook for every single thing, kept in ``steam_cache.db``.
 
 :mod:`price_history` knows what the whole world paid; this knows what *you* had. After every reading of the
 inventory a line is added for each thing whose number of pieces or price has changed, so a thing that lies

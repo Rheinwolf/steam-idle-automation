@@ -381,7 +381,7 @@ def _merge_doc(con: sqlite3.Connection, doc: str, account: str) -> None:
     else:
         ours_leads = newer
     how = "REPLACE" if newer else "INSERT OR IGNORE"
-    if doc == inventory_log.DOC:                # v4.8.0: the lines of both logbooks, not only the newer one
+    if doc == inventory_log.DOC:                # v4.7.8: the lines of both logbooks, not only the newer one
         _merge_log(con, doc, theirs, ours)
         return
     for key in marks:                           # one side is still small enough for a single row

@@ -4,7 +4,7 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.8.0] – 2026-12-24
+## [4.7.8] – 2026-12-24
 
 ### Aggiunto – Un diario di bordo per l’inventario
 - **Ogni oggetto ha una cronologia (disattivata di base):** una volta attivata, ogni lettura dell’inventario annota con data e ora che cosa è nuovo, sparito, di più, di meno, più caro o più economico. Se Steam non consegna l’inventario di un gioco, non conta come sparito. Il periodo precedente non si può recuperare.
@@ -12,6 +12,14 @@ Una versione assente qui non contiene modifiche a questo programma.
 - **Scegli tu per quanto:** 3, 7, 14 o 30 giorni, 3 o 6 mesi, 1 anno, tutto oppure un numero di giorni a scelta; per tutti gli oggetti o per uno solo. Con un periodo più corto si chiede prima di eliminare le voci più vecchie. L’inventario si può leggere da solo ogni 24 ore, così non manca nessun giorno.
 - **I grafici** di prezzi e valore offrono ora anche 3, 7 e 14 giorni e 6 mesi.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Corretto – La finestra aspettava la cache
+- **Registro delle modifiche senza pause:** era già nella cache, ma per aprirlo bisognava aspettare che un’altra parte del programma finisse di salvare un grande elenco, anche per secondi subito dopo l’avvio. Ora viene letto a parte rispetto alla finestra.
+- **La lettura non aspetta più il salvataggio:** vale per tutti gli elenchi nella cache, come prezzi, pacchetti e libreria.
+- **Il registro dice dove si è bloccato:** se la finestra non risponde per più di 1,5 secondi, il registro annota che cosa stava facendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

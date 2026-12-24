@@ -4,7 +4,7 @@
 
 A version that is missing here contains no changes to this program.
 
-## [4.8.0] – 2026-12-24
+## [4.7.8] – 2026-12-24
 
 ### Added – A logbook for the inventory
 - **Every item has a history (off by default):** Once switched on, each reading of the inventory notes with date and time what is new, gone, more, fewer, dearer or cheaper. A game whose inventory Steam does not hand out does not count as gone. The time before it is switched on cannot be made up for.
@@ -12,6 +12,14 @@ A version that is missing here contains no changes to this program.
 - **You choose how long:** 3, 7, 14 or 30 days, 3 or 6 months, 1 year, everything, or your own number of days; for all items or for a single one. A shorter time asks before older entries are deleted. The inventory can be read by itself every 24 hours, so no day is missed.
 - **Charts** of prices and worth now also offer 3, 7 and 14 days and 6 months.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Fixed – The window waited for the cache
+- **Change log without a pause:** It was in the cache all along, but opening it had to wait until another part of the program had finished saving a big list, which could take seconds shortly after a start. It is now read beside the window.
+- **Reading no longer queues behind saving:** This holds for every list in the cache, such as prices, packages and the library.
+- **The log says where it got stuck:** If the window does not answer for more than 1.5 seconds, the log notes what it was doing.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

@@ -1,4 +1,4 @@
-"""What lay in the inventory and when (v4.8.0): the view of all things and the page of a single one.
+"""What lay in the inventory and when (v4.7.8): the view of all things and the page of a single one.
 
 The lines come from :mod:`steam_idle.inventory_log`, always read on a thread.
 """

@@ -413,7 +413,8 @@ steam-idle serve playtime
 | 4.7.4 | Difetti dell’uso quotidiano: file in uso, giochi rifiutati da Steam e accesso al mercato | ✅ |
 | 4.7.5 | Notifiche direttamente dall'app del telefono, senza ntfy: subito su Android, preparate per l'iPhone | ✅ |
 | 4.7.6 | Inventario conservato per sempre: contenuto, prezzi, andamento e, se vuoi, tutto il mercato di Steam | ✅ |
-| 4.8.0 | Cronologia di ogni oggetto dell’inventario: quanti ne avevi, quanto costava e quando | ✅ |
+| 4.7.7 | La finestra non si blocca più quando apri il registro delle modifiche | ✅ |
+| 4.7.8 | Cronologia di ogni oggetto dell’inventario: quanti ne avevi, quanto costava e quando | ✅ |
 
 ## Comunità
 

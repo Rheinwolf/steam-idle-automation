@@ -413,7 +413,8 @@ steam-idle serve playtime
 | 4.7.4 | Usterki z codziennego użycia: pliki w użyciu, gry odrzucane przez Steam i logowanie do rynku | ✅ |
 | 4.7.5 | Powiadomienia prosto z aplikacji w telefonie, bez ntfy: od razu na Androidzie, przygotowane dla iPhone'a | ✅ |
 | 4.7.6 | Ekwipunek zapamiętany na stałe: zawartość, ceny, historia cen i na życzenie cały rynek Steam | ✅ |
-| 4.8.0 | Historia każdego przedmiotu w ekwipunku: ile sztuk, za ile i kiedy | ✅ |
+| 4.7.7 | Okno nie zawiesza się już przy otwieraniu listy zmian | ✅ |
+| 4.7.8 | Historia każdego przedmiotu w ekwipunku: ile sztuk, za ile i kiedy | ✅ |
 
 ## Społeczność
 

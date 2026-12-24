@@ -423,7 +423,8 @@ steam-idle serve playtime
 | 4.7.4 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 | 4.7.5 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
 | 4.7.6 | Inventory kept for good: contents, prices, price history, and the whole Steam market if you like | ✅ |
-| 4.8.0 | History of every inventory item: how many you had, what it cost, and when | ✅ |
+| 4.7.7 | The window no longer freezes when you open the change log | ✅ |
+| 4.7.8 | History of every inventory item: how many you had, what it cost, and when | ✅ |
 
 ## For developers
 

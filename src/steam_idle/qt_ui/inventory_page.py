@@ -499,7 +499,7 @@ class InventoryPage(QWidget):
             self.note_log()
         self.refresh()
 
-    # -- the logbook (v4.8.0) ------------------------------------------------------------------------
+    # -- the logbook (v4.7.8) ------------------------------------------------------------------------
     def note_log(self) -> None:
         """The rules have changed: write the state of now down, from the list or with a new reading."""
         desk = self.desk

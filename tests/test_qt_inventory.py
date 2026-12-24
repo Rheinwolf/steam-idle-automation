@@ -120,7 +120,7 @@ class InventoryPageTest(unittest.TestCase):
         self.assertTrue(self.page.desk.is_old(self.page.desk.items[0]))
         self.assertIn("EUR", self.page.card_value.value.text())
 
-    # -- v4.8.0: the logbook ---------------------------------------------------------------------------
+    # -- v4.7.8: the logbook ---------------------------------------------------------------------------
     def test_the_logbook_is_switched_on_and_shows_what_changed(self):
         page = self.page
         page.set_view("log")

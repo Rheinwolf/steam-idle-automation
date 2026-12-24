@@ -4,7 +4,7 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [4.8.0] – 2026-12-24
+## [4.7.8] – 2026-12-24
 
 ### Dodano – Dziennik ekwipunku
 - **Każdy przedmiot ma historię (domyślnie wyłączona):** po włączeniu każde wczytanie ekwipunku zapisuje z datą i godziną, co jest nowe, co zniknęło, czego jest więcej lub mniej oraz co podrożało lub staniało. Jeśli Steam nie wyda ekwipunku jakiejś gry, nie liczy się on jako zniknięty. Wcześniejszego czasu nie da się odtworzyć.
@@ -12,6 +12,14 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 - **Sam wybierasz, jak długo:** 3, 7, 14 lub 30 dni, 3 lub 6 miesięcy, 1 rok, wszystko albo własna liczba dni; dla wszystkich przedmiotów albo dla jednego. Przy krótszym czasie program pyta, zanim usunie starsze wpisy. Ekwipunek może być czytany samoczynnie co 24 godziny, żeby nie brakowało żadnego dnia.
 - **Wykresy** cen i wartości mają teraz także 3, 7 i 14 dni oraz 6 miesięcy.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Naprawiono – Okno czekało na pamięć podręczną
+- **Lista zmian bez przestoju:** była już w pamięci podręcznej, ale przy otwieraniu okno musiało czekać, aż inna część programu skończy zapisywać dużą listę. Krótko po starcie mogło to trwać kilka sekund. Teraz jest odczytywana obok okna.
+- **Odczyt nie czeka już na zapis:** dotyczy to wszystkich list w pamięci podręcznej, na przykład cen, pakietów i biblioteki.
+- **Dziennik mówi, gdzie się zacięło:** jeśli okno nie odpowiada dłużej niż 1,5 sekundy, dziennik zapisuje, co właśnie robiło.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

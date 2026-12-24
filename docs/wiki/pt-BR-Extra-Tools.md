@@ -32,7 +32,7 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 - **“Histórico de preços”:** o clique direito em um item mostra o gráfico com as unidades vendidas; há também uma coluna com a tendência de 30 dias e a exportação em CSV. “Valor ao longo do tempo” mostra quanto seu inventário valia dia após dia.
 - **“Mercado inteiro” (desligado por padrão):** coloca cerca de 460.000 itens com preço e ofertas no cache e permite pesquisar neles. Pergunta devagar e sem o seu login, lembra onde parou e pode ser pausado. Todos os limites são ajustáveis.
 
-### Um diário de bordo para o inventário (4.8.0)
+### Um diário de bordo para o inventário (4.7.8)
 - **Cada item tem um histórico (desligado por padrão):** depois de ligado, cada leitura do inventário anota com data e hora o que é novo, sumiu, aumentou, diminuiu, ficou mais caro ou mais barato. Se a Steam não entrega o inventário de um jogo, ele não conta como sumido. O período anterior não pode ser recuperado.
 - **“Histórico”:** uma nova visão lista todas as mudanças; “O que havia em um dia” mostra o que você tinha em qualquer dia e quanto valia na época. Clique com o botão direito em um item e “Quantidade e preço ao longo do tempo” mostra o gráfico, a lista e a exportação em CSV.
 - **Você escolhe por quanto tempo:** 3, 7, 14 ou 30 dias, 3 ou 6 meses, 1 ano, tudo ou um número próprio de dias; para todos os itens ou para um só. Um tempo menor pergunta antes de apagar entradas antigas. O inventário pode ser lido sozinho a cada 24 horas, para não faltar nenhum dia.

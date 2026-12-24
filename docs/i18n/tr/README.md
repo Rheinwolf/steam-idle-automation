@@ -413,7 +413,8 @@ steam-idle serve playtime
 | 4.7.4 | Günlük kullanımdan hatalar: kullanımdaki dosyalar, Steam’in reddettiği oyunlar ve pazar oturumu | ✅ |
 | 4.7.5 | Bildirimler doğrudan telefon uygulamasından, ntfy olmadan: Android'de anında, iPhone için hazırlandı | ✅ |
 | 4.7.6 | Envanter kalıcı olarak saklanıyor: içerik, fiyatlar, fiyat geçmişi ve istersen tüm Steam pazarı | ✅ |
-| 4.8.0 | Envanterdeki her eşyanın geçmişi: kaç tane vardı, ne kadardı ve ne zaman | ✅ |
+| 4.7.7 | Değişiklik günlüğü açılırken pencere artık donmuyor | ✅ |
+| 4.7.8 | Envanterdeki her eşyanın geçmişi: kaç tane vardı, ne kadardı ve ne zaman | ✅ |
 
 ## Topluluk
 

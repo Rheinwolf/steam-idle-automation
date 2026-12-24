@@ -4,7 +4,7 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.8.0] – 2026-12-24
+## [4.7.8] – 2026-12-24
 
 ### Toegevoegd – Een logboek voor de inventaris
 - **Elk item heeft een verloop (standaard uit):** eenmaal aan noteert elke lezing van de inventaris met datum en tijd wat nieuw, weg, meer, minder, duurder of goedkoper is. Geeft Steam de inventaris van een spel niet af, dan telt die niet als weg. De tijd daarvoor is niet in te halen.
@@ -12,6 +12,14 @@ Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 - **Jij kiest hoe lang:** 3, 7, 14 of 30 dagen, 3 of 6 maanden, 1 jaar, alles of een eigen aantal dagen; voor alle items of voor één item. Bij een kortere tijd wordt gevraagd voordat oudere regels verdwijnen. De inventaris kan elke 24 uur vanzelf worden gelezen, zodat geen dag ontbreekt.
 - **Grafieken** van prijzen en waarde bieden nu ook 3, 7 en 14 dagen en 6 maanden.
 - **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+## [4.7.7] – 2026-12-24
+
+### Opgelost – Het venster wachtte op de cache
+- **Wijzigingenlijst zonder pauze:** hij stond al in de cache, maar bij het openen moest het venster wachten tot een ander deel van het programma een grote lijst had opgeslagen. Kort na de start kon dat seconden duren. Nu wordt hij naast het venster gelezen.
+- **Lezen wacht niet meer op opslaan:** dat geldt voor alle lijsten in de cache, zoals prijzen, pakketten en bibliotheek.
+- **Het logboek zegt waar het haperde:** reageert het venster langer dan 1,5 seconde niet, dan noteert het logboek wat het aan het doen was.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
 
 ## [4.7.6] – 2026-12-24
 

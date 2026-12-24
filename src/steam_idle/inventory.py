@@ -56,7 +56,7 @@ DEFAULTS: dict[str, Any] = {
     "inventory_history_hours": 168,     # younger histories are not asked for again
     "inventory_history_days": 0,        # days kept per item, 0 = everything Steam knows
     "inventory_chart_days": 365,        # last chosen span of the charts, 0 = everything
-    # v4.8.0: the logbook, what was there when (inventory_log.py)
+    # v4.7.8: the logbook, what was there when (inventory_log.py)
     "inventory_log_keep": il.OFF,       # off | 3 | 7 | 14 | 30 | 90 | 180 | 365 | all | own
     "inventory_log_own_days": 60,       # with "own"
     "inventory_log_items": {},          # Item.market_key -> off | 3 | … | all, for things that differ from that
@@ -290,7 +290,7 @@ class InventoryDesk(md.MarketDesk):
 
     def __init__(self, *args: Any, **kw: Any) -> None:
         self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.6: what things used to cost
-        self.logbook = il.Log(Path(kw["prices"]).parent)    # v4.8.0: what was there when
+        self.logbook = il.Log(Path(kw["prices"]).parent)    # v4.7.8: what was there when
         self.read_at = 0.0                  # when the list came from Steam, 0 = it is the kept one
         self.missing: set[int] = set()      # games whose inventory that list does not show
         super().__init__(*args, **kw)
@@ -366,7 +366,7 @@ class InventoryDesk(md.MarketDesk):
             dlog_warn("market", f"worth not kept: {exc}")
 
     def note_log(self, counted: bool = True) -> int:
-        """Write down what is different (v4.8.0), from a thread. ``counted``: the list was just read; the
+        """Write down what is different (v4.7.8), from a thread. ``counted``: the list was just read; the
         kept one of last time would only repeat an old state. Returns how many things changed."""
         rules = il.rules_from(self.own)
         if not rules.on or counted and not self.read_at:

@@ -1,4 +1,4 @@
-"""The logbook of the inventory (v4.8.0): what was there when. Steam is never asked."""
+"""The logbook of the inventory (v4.7.8): what was there when. Steam is never asked."""
 import json
 import tempfile
 import time

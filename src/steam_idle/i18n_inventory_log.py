@@ -1,4 +1,4 @@
-"""Texts of the inventory's logbook (v4.8.0), all 17 languages.
+"""Texts of the inventory's logbook (v4.7.8), all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
 """

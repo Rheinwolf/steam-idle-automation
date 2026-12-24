@@ -925,7 +925,7 @@ class Settings:
     inventory_history_hours: int = 168
     inventory_history_days: int = 0        # 0 = everything Steam knows
     inventory_chart_days: int = 365
-    # v4.8.0: the logbook of every single item (inventory_log.py), off until it is wanted
+    # v4.7.8: the logbook of every single item (inventory_log.py), off until it is wanted
     inventory_log_keep: str = "off"
     inventory_log_own_days: int = 60
     inventory_log_items: dict = field(default_factory=dict)
