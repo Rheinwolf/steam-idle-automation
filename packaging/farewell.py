@@ -170,4 +170,4 @@ def main(program: str, version: str) -> None:
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] not in PROGRAMS:
         raise SystemExit("usage: farewell.py classic|flutter <version>")
-    main(sys.argv[1], sys.argv[2].lstrip("v"))
+    main(sys.argv[1], ".".join(str(int(x)) for x in sys.argv[2].lstrip("v").split(".")))   # numbers only

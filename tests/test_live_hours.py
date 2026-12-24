@@ -262,14 +262,14 @@ class AchievementsCountedOnceTests(unittest.TestCase):
         self.assertEqual(apply_achievement_progress([game], late)[0].achievements_unlocked, self.REFRESHED)
 
     def test_locked_again_by_hand_shows_the_lower_number(self):
-        from test_realtime_handoff import _make_harness
-        app = _make_harness([self._game(self.DONE)], view_mode="achievements")
-        app.session_unlocked = {self.APP: self.DONE}
-        app.ach_scheduler = self._sched()
-        app.ach_scheduler.completed_unlocked[self.APP] = self.DONE
-        app._achievements_read(self.APP, 3, self.TOTAL)
-        self.assertEqual((app.games[0].achievements_unlocked, app.session_unlocked), (3, {}))
-        self.assertEqual(app.ach_snapshot.completed_unlocked, {})
+        engine = Engine.__new__(Engine)
+        engine.games, engine._session_unlocked = [self._game(self.DONE)], {self.APP: self.DONE}
+        sched = self._sched()
+        sched.completed_unlocked[self.APP] = self.DONE
+        engine.runners = {PLAYTIME: self._sched(), ACHIEVEMENTS: sched}
+        engine.achievements_read(self.APP, 3, self.TOTAL)
+        self.assertEqual((engine.games[0].achievements_unlocked, engine._session_unlocked), (3, {}))
+        self.assertEqual(sched.snapshot().completed_unlocked, {})
 
     def test_time_left_does_not_shrink_with_a_refresh(self):
         s = settings()

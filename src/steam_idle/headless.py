@@ -236,7 +236,7 @@ class Engine(RankMixin):
         catalog_part.configure(self.settings)
         log = get_logger()
         self._sync_secrets()
-        log.install_exception_hooks(None)
+        log.install_exception_hooks()
         log.configure(path=cfg.LOG_FILE, level=self.settings.debug_log_level, start_session=True,
                       app_version=f"{__version__} (server mode)", storage_mode=cfg.load_storage_choice()[0])
         log.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
