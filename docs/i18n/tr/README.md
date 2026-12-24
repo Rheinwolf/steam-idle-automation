@@ -336,7 +336,6 @@ steam-idle serve playtime
 | 4.6.0 | Bir oyun başlattığında bekleyen oyunlar kendiliğinden yer açar ve 32 kalır; güncellemeden sonra 33 oyun yok | ✅ |
 | 4.6.1 | Başarımlar bir çalışma sırasında yalnızca bir kez sayılır; oyun süresi ve durum satırı açık görünüme uyar; klasik pencere takılmadan çizilir | ✅ |
 | 4.6.2 | Paket kataloğu: Steam'deki her paket önbellek veritabanında, Steam'in değişiklik listesiyle güncel tutulur | ✅ |
-| 4.6.3 | Değişiklik günlüğü: bitmemiş sürümler işaretlenir ve her eski sürüm geri getirilebilir | ✅ |
 | 4.6.4 | Başarımlar sekmesinde tablo: kütüphane, ücretsiz paketler ve Steam'deki tüm oyunlar, Steam profilinin saydığıyla birlikte | ✅ |
 
 ## Topluluk

@@ -16,14 +16,6 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Uydurma sayı yok:** son satır için önbellekteki Steam kataloğu gerekir; o zamana kadar sıfır yerine bunu yazar. Denetlenmemiş oyun olduğu sürece *≥* "en az" demektir. Artık satılmayan oyunlar dışarıda kalır ve bir not bunun kaç başarım olduğunu söyler.
 - **Ayarlanabilir:** *Tablo* düğmesi tabloyu katlar; sütunlar, artık satılmayan oyunlar ve demolar ayarlardan değiştirilir. Alçak bir pencerede liste önceliklidir, düğmeye tıklamak tabloyu yine de gösterir.
 
-## [4.6.3] – 2026-12-24
-
-### Yeni – Önizleme işareti ve her sürüme dönüş
-- **Önizleme işareti:** değişiklik günlüğü penceresinde henüz bitmemiş bir sürümün numarasının ardında *(önizleme)* yazar. Dosyaları gelir gelmez işaret kendiliğinden kaybolur, pencere açıkken bile.
-- **Her sürüme dönüş:** eski bir sürüme, ardından örneğin *v3.7.0 sürümüne dön* düğmesine tıklayın. Bir uyarı, yeni önbellek ve ayar verilerinin onunla uyumsuz olabileceğini söyler. *Devam* ancak 10 saniye sonra tıklanabilir.
-- **Hiçbir şey kaybolmaz:** önce ayarlarınız ve listeleriniz kopyalanır, program hemen yeniden yükselmesin diye otomatik güncellemeler kapatılır. Bu sürüme veya daha yenisine döndüğünüzde, eski sürümün attığı ayarlar yeniden tamamlanır. Bunların hepsi güncelleme ayarlarındaki *Gelişmiş* bölümünden değiştirilebilir.
-- **Çok eski sürümler:** 3.6.7'ye kadar programın kendiliğinden geçebileceği bir dosya yoktur. Bu durumda indirme sayfası açılır.
-
 ## [4.6.2] – 2026-12-24
 
 ### Yeni – Her Steam paketi önbellekte

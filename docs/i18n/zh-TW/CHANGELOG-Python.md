@@ -10,12 +10,6 @@
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
-## [4.6.3] – 2026-12-24
-
-沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
-
-- **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
-
 ## [4.6.2] – 2026-12-24
 
 ### 修正

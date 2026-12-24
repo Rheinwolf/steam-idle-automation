@@ -16,14 +16,6 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Żadnych wymyślonych liczb:** ostatni wiersz potrzebuje katalogu Steam w pamięci podręcznej; do tego czasu mówi o tym zamiast pokazywać zero. Dopóki są niesprawdzone gry, *≥* oznacza „co najmniej”. Gry, których nie można już kupić, są pominięte, a uwaga podaje, ile to osiągnięć.
 - **Do dostosowania:** przycisk *Tabela* ją zwija; kolumny, gry wycofane ze sprzedaży i dema przełączysz w ustawieniach. W niskim oknie pierwszeństwo ma lista, kliknięcie przycisku i tak pokaże tabelę.
 
-## [4.6.3] – 2026-12-24
-
-### Nowość – Oznaczenie podglądu i powrót do dowolnej wersji
-- **Oznaczenie podglądu:** w oknie dziennika zmian wersja, która nie jest jeszcze gotowa, ma za numerem *(podgląd)*. Oznaczenie znika samo, gdy tylko pojawią się jej pliki, także przy otwartym oknie.
-- **Powrót do dowolnej wersji:** kliknij starszą wersję, a potem na przykład *Wróć do v3.7.0*. Ostrzeżenie mówi, że nowsze dane pamięci podręcznej i ustawień mogą być z nią niezgodne. *Dalej* można kliknąć dopiero po 10 sekundach.
-- **Nic nie ginie:** najpierw kopiowane są ustawienia i listy, a automatyczne aktualizacje zostają wyłączone, żeby program od razu nie wrócił do góry. Gdy wrócisz do tej wersji lub nowszej, ustawienia pominięte przez starą zostaną uzupełnione. Wszystko to można zmienić w części *Zaawansowane* w ustawieniach aktualizacji.
-- **Bardzo stare wersje:** do 3.6.7 włącznie nie ma pliku, na który program mógłby przejść sam. Otwiera się wtedy strona pobierania.
-
 ## [4.6.2] – 2026-12-24
 
 ### Nowość – Każdy pakiet Steam w pamięci podręcznej

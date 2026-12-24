@@ -10,12 +10,6 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
 
-## [4.6.3] – 2026-12-24
-
-Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-
-- **Tests:** +10 (`flutter_preview/test/version_back_test.dart`)
-
 ## [4.6.2] – 2026-12-24
 
 ### Düzeltildi
