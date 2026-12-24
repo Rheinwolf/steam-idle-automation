@@ -116,6 +116,12 @@ start_auto	Otomatik – yalnızca bir PC gösteriliyorsa doğrudan o PC
 start_overview	Her zaman PC listesi
 start_last	En son kullanılan PC
 start_pc	%1$s doğrudan açılsın
+ov_show	PC listesini göster
+ov_hint	Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir.
+main_pc	Ana PC
+via_home	Ev ağı
+via_direct	Doğrudan
+via_now	Bağlantı: %1$s
 shown_title	Listedeki PC'ler
 shown_hint	Gizlenen PC'ler eşleşmiş kalır ve bildirim göndermeye devam eder.
 hidden_show	%1$d gizli PC'yi göster

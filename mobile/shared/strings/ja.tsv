@@ -116,6 +116,12 @@ start_auto	自動 – 表示中のPCが1台だけならそのPCを直接
 start_overview	常にPC一覧
 start_last	最後に使ったPC
 start_pc	%1$s を直接開く
+ov_show	PC の一覧を表示
+ov_hint	オフにすると、アプリは常にメイン PC の画面で開き、左上の矢印は消えます。ほかの PC と PC の追加は設定タブにあります。
+main_pc	メイン PC
+via_home	ホームネットワーク
+via_direct	直接
+via_now	接続経路: %1$s
 shown_title	一覧に表示するPC
 shown_hint	非表示にしたPCもペアリングは保たれ、通知も届きます。
 hidden_show	非表示のPCを表示（%1$d台）

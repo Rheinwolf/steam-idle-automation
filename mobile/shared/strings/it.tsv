@@ -116,6 +116,12 @@ start_auto	Automatico – direttamente il PC se ne è mostrato solo uno
 start_overview	Sempre l'elenco dei PC
 start_last	L'ultimo PC usato
 start_pc	Apri %1$s direttamente
+ov_show	Mostra l'elenco dei PC
+ov_hint	Se disattivato, l'app si apre sempre sul tuo PC principale e la freccia in alto a sinistra sparisce. Gli altri PC e l'aggiunta di un PC si trovano allora nella scheda delle impostazioni.
+main_pc	PC principale
+via_home	Rete domestica
+via_direct	Diretto
+via_now	Connesso tramite: %1$s
 shown_title	PC nell'elenco
 shown_hint	I PC nascosti restano associati e continuano a inviare notifiche.
 hidden_show	Mostra %1$d PC nascosti

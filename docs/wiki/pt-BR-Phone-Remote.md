@@ -54,6 +54,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 Ícone de engrenagem no app: **Tela inicial** – automática (direto ao PC quando só um é mostrado), sempre a visão geral, o último PC aberto ou um PC fixo. **PCs mostrados** – oculte PCs que você não usa; eles continuam pareados.
 
+## App do celular: direto ao PC principal (4.6.7)
+
+- **A lista de PCs pode ser desativada:** Desativada, o app sempre abre no seu PC principal e a seta no canto superior esquerdo some. Seus outros PCs e a opção de adicionar um PC ficam então na aba de configurações. A opção fica no topo das configurações do app, na tela inicial, onde também se escolhe o PC principal.
+- **O caminho é mostrado:** Abaixo do nome do PC você vê agora como o celular está conectado: rede doméstica, Tailscale ou Cloudflare.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

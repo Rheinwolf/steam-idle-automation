@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.6.7] – 2026-12-24
+
+### Düzeltildi – Paket arama
+- **Eski paketler kayboluyor:** Paket kataloğu ilk kez tamamlandığında arama güncel olmayan paketleri göstermeye devam edebiliyordu. Artık hemen kayboluyorlar.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
 ## [4.6.6] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

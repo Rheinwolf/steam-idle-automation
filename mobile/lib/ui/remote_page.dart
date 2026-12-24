@@ -3,18 +3,26 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:steam_idle_preview/core/column_filter.dart' show cellMatches;
 
-import '../api/api.dart';
 import '../api/models.dart';
 import '../api/pairing.dart';
+import '../api/reach.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import '../version.dart';
 import 'detail_page.dart';
+import 'pair_page.dart';
 import 'push_section.dart';
 import 'settings_page.dart';
 import 'steam_login_section.dart';
 import 'theme.dart';
 import 'widgets.dart';
+
+String reachText(Reach r) => switch (r) {
+      Reach.home => t('via_home'),
+      Reach.tailscale => 'Tailscale',
+      Reach.cloudflare => 'Cloudflare',
+      Reach.direct => t('via_direct'),
+    };
 
 enum _Tab { home, lists, log, settings }
 
@@ -89,21 +97,24 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
         final st = s.status;
         final dot = switch (s.conn) { Conn.online => Sia.ok, Conn.connecting => Sia.muted, _ => Sia.bad };
         return PopScope(
-          canPop: false,
+          canPop: !s.prefs.overview && s.openId == s.startPc,
           onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) s.close();
+            if (!didPop) s.back();
           },
           child: Scaffold(
             appBar: AppBar(
-              leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: s.close),
-              titleSpacing: 0,
+              automaticallyImplyLeading: false,
+              leading: s.prefs.overview ? IconButton(icon: const Icon(Icons.arrow_back), onPressed: s.close) : null,
+              titleSpacing: s.prefs.overview ? 0 : 16,
               title: Row(children: [
                 Container(width: 10, height: 10, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(pc.name, style: const TextStyle(fontSize: 17)),
-                    Text(st != null ? '${pc.programLabel} v${st.version}' : '${pc.host}:${pc.port}',
+                    Text((st != null ? '${pc.programLabel} v${st.version}' : '${pc.host}:${pc.port}') + (s.reach == null ? '' : ' · ${reachText(s.reach!)}'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 12, color: Sia.muted)),
                   ]),
                 ),
@@ -490,9 +501,30 @@ class _SettingsState extends State<_Settings> {
       Section(title: t('about'), tag: '', children: [
         Note(t('app_version', [kAppVersion])),
         Note('${t('pc_program')}: ${pc.programLabel} v${st?.version ?? pc.version} · ${pc.host}:${pc.port}'),
-        if (Api.wayOf(pc) != null) Note(t(Api.wayOf(pc)! ? 'road_relay' : 'road_direct')),
+        if (s.reach != null) Note(t('via_now', [reachText(s.reach!)])),
         Note(pc.encrypted ? '🔒 ${t('enc_on')} · ${Pairing.prettyFingerprint(pc.fp, 4)}' : '⚠ ${t('enc_off')}'),
       ]),
+      if (!s.prefs.overview) ...[
+        // the overview is switched off: its list lives here
+        const SizedBox(height: 12),
+        Section(title: t('pcs_title'), tag: '', children: [
+          for (final p in s.pcs)
+            ListTile(
+              key: ValueKey('pc_${p.id}'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.computer, color: Sia.accent),
+              title: Text(p.name),
+              subtitle: Text('${p.host}:${p.port}', style: const TextStyle(color: Sia.muted)),
+              trailing: p.id == pc.id ? const Icon(Icons.check, color: Sia.ok) : null,
+              onTap: p.id == pc.id ? null : () => s.open(p.id),
+            ),
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PairPage(state: s))),
+            icon: const Icon(Icons.add),
+            label: Text(t('add_pc')),
+          ),
+        ]),
+      ],
       const SizedBox(height: 16),
       OutlinedButton(
         style: OutlinedButton.styleFrom(foregroundColor: Sia.bad),

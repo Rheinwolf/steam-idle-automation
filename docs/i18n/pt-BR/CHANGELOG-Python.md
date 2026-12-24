@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.6.7] – 2026-12-24
+
+### Corrigido – Busca de pacotes
+- **Pacotes antigos somem:** Quando o catálogo de pacotes ficava completo pela primeira vez, a busca podia continuar mostrando pacotes desatualizados. Agora eles somem na hora.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
+
 ## [4.6.6] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

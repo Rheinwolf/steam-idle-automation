@@ -340,6 +340,7 @@ steam-idle serve playtime
 | 4.6.4 | Tabel op het tabblad Prestaties: bibliotheek, gratis pakketten en alle spellen op Steam, met wat het Steam-profiel telt | ✅ |
 | 4.6.5 | Afstandsbediening: de adreslijst legt Cloudflare uit en toont of het is ingesteld | ✅ |
 | 4.6.6 | Afstandsbediening: één kaart voor thuis en onderweg, een vast adres en de weg die in gebruik is | ✅ |
+| 4.6.7 | Telefoon-app: opent meteen met de hoofd-pc, overzicht uitschakelbaar, verbindingsweg zichtbaar | ✅ |
 
 ## Community
 

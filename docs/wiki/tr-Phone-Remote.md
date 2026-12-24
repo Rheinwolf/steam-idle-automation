@@ -54,6 +54,11 @@ PC programını telefonunuzdan kontrol edin – bulut yok, hesap yok. Telefon do
 
 Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca biri gösteriliyorsa doğrudan o bilgisayara), her zaman genel bakış, son açılan bilgisayar veya sabit bir bilgisayar. **Gösterilen bilgisayarlar** – kullanmadığınız bilgisayarları gizleyin; eşleşmeleri kalır.
 
+## Telefon uygulaması: doğrudan ana PC'ye (4.6.7)
+
+- **PC listesi kapatılabilir:** Kapatıldığında uygulama her zaman ana PC'nle açılır ve sol üstteki ok kaybolur. Diğer PC'lerin ve PC ekleme seçeneği o zaman ayarlar sekmesindedir. Seçenek, uygulama ayarlarının en üstünde, başlangıç ekranı bölümündedir; ana PC de orada seçilir.
+- **Bağlantı yolu görünür:** PC adının altında artık telefonun nasıl bağlandığı yazıyor: ev ağı, Tailscale veya Cloudflare.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.

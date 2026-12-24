@@ -54,6 +54,11 @@ Panoramica con avanzamento e tempo rimanente; avvia/ferma Ore di gioco, Obiettiv
 
 Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC se ne è mostrato uno solo), sempre la panoramica, l'ultimo PC aperto o un PC fisso. **PC mostrati** – nascondi i PC che non usi; restano abbinati.
 
+## App per telefono: subito al PC principale (4.6.7)
+
+- **L'elenco dei PC si può disattivare:** Se disattivato, l'app si apre sempre sul tuo PC principale e la freccia in alto a sinistra sparisce. Gli altri PC e l'aggiunta di un PC si trovano allora nella scheda delle impostazioni. L'opzione è in cima alle impostazioni dell'app, nella schermata iniziale, dove si sceglie anche il PC principale.
+- **Il percorso è visibile:** Sotto il nome del PC ora vedi come è connesso il telefono: rete domestica, Tailscale o Cloudflare.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.
