@@ -61,24 +61,29 @@ class Toasts:
                 dlog_warn("toast", f"no notifications of Windows: {exc}")
         return self._notifier
 
-    def heard(self) -> bool:
-        """Will a notification pop up? Not if it was switched off or a focus session keeps things quiet."""
+    def state(self) -> tuple[str, str]:
+        """What Windows says: may this program notify, and does a focus session keep things quiet?"""
         notifier = self._open()
         if notifier is None:
-            return False
+            return "none", ""
+        setting = mode = "unknown"
         try:
-            from winrt.windows.ui.notifications import (NotificationSetting, ToastNotificationManager,
-                                                        ToastNotificationMode)
-            if notifier.setting != NotificationSetting.ENABLED:
-                return False
-            try:
-                return ToastNotificationManager.get_default().notification_mode == ToastNotificationMode.UNRESTRICTED
-            except Exception:  # noqa: BLE001 - only Windows 11 tells
-                return True
-        except Exception as exc:  # noqa: BLE001
             # a name Windows has never shown anything for has no setting yet: showing something creates it
+            setting = notifier.setting.name
+        except Exception as exc:  # noqa: BLE001
             dlog_info("toast", f"setting unknown: {exc}")
-            return True
+        try:
+            from winrt.windows.ui.notifications import ToastNotificationManager
+            mode = ToastNotificationManager.get_default().notification_mode.name
+        except Exception as exc:  # noqa: BLE001 - only Windows 11 tells
+            dlog_info("toast", f"mode unknown: {exc}")
+        return setting, mode
+
+    def heard(self) -> bool:
+        """Will a notification pop up? Not if it was switched off or a focus session keeps things quiet."""
+        setting, mode = self.state()
+        dlog_info("toast", f"notifications of Windows: {setting} {mode}")
+        return setting in ("ENABLED", "unknown") and mode in ("UNRESTRICTED", "unknown")
 
     def show(self, tag: str, title: str, text: str, buttons: Iterable[tuple[str, str]] = (),
              status: Optional[str] = None, values: Optional[dict[str, str]] = None) -> bool:

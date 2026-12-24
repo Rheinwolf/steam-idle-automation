@@ -262,6 +262,11 @@ class SeenTest(unittest.TestCase):
         for bad in (None, "", "1,2", "a,b,update,0", "1,2,3,4,5"):
             self.assertIsNone(update_card.unpack(bad))
 
+    @staticmethod
+    def history(app_id):
+        from winrt.windows.ui.notifications import ToastNotificationManager
+        return list(ToastNotificationManager.history.get_history(app_id))
+
     @unittest.skipUnless(sys.platform == "win32", "Windows only")
     def test_windows_really_takes_the_notification(self):
         answers = mock.Mock()
@@ -270,7 +275,10 @@ class SeenTest(unittest.TestCase):
                                     win_toast.bar_values(0.2, "20 s")))
         self.spin(1)
         toasts.update("count", win_toast.bar_values(0.5, "10 s"))
-        print("notifications heard:", toasts.heard())
+        state = toasts.state()
+        print("notifications of Windows:", *state, "shown:", [t.tag for t in self.history(win_toast.APP_ID)])
+        self.assertNotEqual(state[0], "unknown")
+        self.assertEqual(toasts.heard(), state[0] == "ENABLED" and state[1] in ("UNRESTRICTED", "unknown"))
         self.spin(1)
         toasts.hide("count")
         self.assertNotIn("count", toasts)
