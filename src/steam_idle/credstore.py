@@ -2,13 +2,13 @@
 
 The Free Packages feature needs two Steam cookies (``sessionid`` and
 ``steamLoginSecure``). Before v3.0.7 "Save cookies" wrote them in plain text
-into ``config.json``. On Windows both apps now keep them in the Credential
+into ``config.json``. On Windows the app now keeps them in the Credential
 Manager (*Anmeldeinformationsverwaltung* › Windows credentials), encrypted with
 the user's Windows login, and leave empty strings in the file. Other systems
 keep the old behaviour.
 
-Both apps use the same entry (``TARGET``) and the same JSON blob, so a login
-made in one app works in the other. Same rules as ``credential_store.dart``.
+Both apps use the same entry (``TARGET``) and the same JSON blob, so a login made in one app works
+in the other.
 """
 from __future__ import annotations
 

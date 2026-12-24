@@ -17,8 +17,7 @@ longest wait is over: in every case the program starts again and picks its games
 
 Windows: signs are named mutexes, which vanish with their process by themselves; the request lies in
 the program folder, so only somebody who may change the program can ask. Linux: everything is a file
-in ``<program folder>.sia-live`` (the Linux Setup deletes the program folder on the way).
-The Flutter edition (``flutter_preview/lib/core/setup_live.dart``) and the Setups
+in ``<program folder>.sia-live`` (the Linux Setup deletes the program folder on the way). The Setups
 (``packaging/close_running.isi``, ``packaging/linux_setup.py``) use the same names.
 """
 from __future__ import annotations

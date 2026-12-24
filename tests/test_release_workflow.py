@@ -31,7 +31,7 @@ class ReleaseNotesTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.write("CHANGELOG.md", "### Added – X\n- **New:** thing")
+        self.write("CHANGELOG.md", "### Added – X\n- **New:** thing, see [log](CHANGELOG.md)")
         self.write("CHANGELOG-Python.md", "No individual changes – see the [shared change log](CHANGELOG.md).\n- **Tests:** +3")
         self.write("CHANGELOG-Flutter.md", "### Fixed – Y\n- **Own:** see [log](CHANGELOG.md)\n- **Tests:** +1")
         (self.root / "CHANGELOG-Mobile.md").write_text("# C\n\n## [1.0.0]\n\nold\n", encoding="utf-8")
@@ -45,9 +45,10 @@ class ReleaseNotesTest(unittest.TestCase):
         self.assertNotIn("older", text)
         self.assertNotIn("shared change log", text)
         self.assertIn("## 🐍 Python/Tkinter\n\n- **Tests:** +3\n", text)  # new tests are a change of their own
-        self.assertIn("- **Tests:** +1\n", text)
         self.assertIn(f"## 📱 Phone app (Android + iPhone)\n\n{release_notes.NOTHING_NEW}\n", text)
-        self.assertIn("## 🎯 Flutter/Dart\n\n#### Fixed – Y", text)
+        self.assertNotIn("**Own:**", text)  # the log of the Flutter program (until v4.7.0) is not read any more
+        self.assertIn("releases/tag/last-flutter-pc-app", text)
+        self.assertNotIn("{repo}", text)
         self.assertIn("](https://github.com/o/r/blob/main/CHANGELOG.md)", text)
 
     def test_without_shared_changes_the_section_is_left_out(self):
@@ -70,7 +71,7 @@ class ReleaseNotesTest(unittest.TestCase):
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertIn("**New:** thing", updater.release_notes(text))
         self.assertNotIn("Downloads", updater.release_notes(text))
-        self.assertIn("**Own:**", updater.release_notes(text, "flutter"))
+        self.assertIn("**Tests:** +3", updater.release_notes(text))
 
     def test_every_link_is_a_file_that_stays_on_the_page(self):
         text = release_notes.build("1.2.3", "o/r", self.root)
@@ -204,9 +205,6 @@ esac
         self.assertIn("run: python3 packaging/gen_mcp_files.py --mcpb\n", self.text)
         self.assertEqual(self.text.count("SteamIdleAutomation-*-Claude-Extension.mcpb"), 1)
         self.assertIn("-Claude-Extension.mcpb\">", release_notes.downloads("1.2.3", "o/r"))
-        flutter_builds = self.text.split("\n  build-windows:\n")[1]
-        self.assertEqual(flutter_builds.count("sqlite_latest.py --fetch ||"),
-                         flutter_builds.count("gen_mcp_files.py ||"))
 
     def test_steam_deck_plugin_in_every_release(self):
         """v4.3.5: built with the standard library only, attached with its own link."""
@@ -215,8 +213,7 @@ esac
         self.assertIn("-Steam-Deck.zip\">", release_notes.downloads("1.2.3", "o/r"))
 
     def test_update_zips_for_the_built_in_updater(self):
-        for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip",
-                     "-Flutter-Dart-windows-x64-Update.zip", "-Flutter-Dart-windows-arm64-Update.zip"):
+        for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip"):
             self.assertEqual(self.text.count(name), 2, name)  # built once, uploaded once
 
     def test_manual_deployment_workflow(self):

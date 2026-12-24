@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-import 'package:steam_idle_preview/core/remote_server.dart' show RemoteToken;
+import '../shared/pc_protocol.dart' as shared;
+
 
 /// What the phone needs to reach a PC: address, port and pairing code, and for
 /// an encrypted PC the certificate fingerprint and the pairing secret.
@@ -35,7 +36,7 @@ class Pairing {
   static const _alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
   /// Upper case, letters and digits only – exactly the PC's rule (shared code from the desktop app).
-  static String normalizeCode(String raw) => RemoteToken.normalize(raw);
+  static String normalizeCode(String raw) => shared.normalizeCode(raw);
 
   static bool isPlausibleCode(String code) => code.length == 8 && code.split('').every(_alphabet.contains);
 

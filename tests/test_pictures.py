@@ -229,12 +229,8 @@ class PicturesTest(unittest.TestCase):
         self.assertIn("sgdb_key", secret_box.SECRET_KEYS)
         self.assertIn("sgdb_key", _SENSITIVE_SETTINGS)
 
-    def test_the_flutter_app_has_the_same_texts_and_notes(self):
-        from steam_idle.i18n_pictures import TEXTS
-        dart = (Path(__file__).resolve().parents[1] / "flutter_preview/lib/core/picture_texts.dart").read_text(encoding="utf-8")
-        for key in ("pic_hint", "pic_sgdb", "sgdb_key_hint", "pic_err_key", *("pic_style_" + s for s in gp.STYLES)):
-            self.assertIn(f"'{key}': '{TEXTS['de'][key]}'", dart)
-        finder = self.finder(FakeNet(), KEY)         # flutter_preview/test/picture_finder_test.dart: the same text
+    def test_the_note_about_a_picture_from_steamgriddb(self):
+        finder = self.finder(FakeNet(), KEY)
         self.look(finder, 20)
         self.assertEqual(self.store.note(20), {"src": "none", "t": 1_000_000, "at": "sg:any:00"})
 

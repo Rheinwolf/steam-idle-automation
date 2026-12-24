@@ -13,7 +13,7 @@ on:
         description: "Version without the v, e.g. 3.5.6"
         required: true
       note:
-        description: "Optional note for the description, e.g. 'Flutter downloads missing'"
+        description: "Optional note for the description, e.g. 'Mac downloads missing'"
         required: false
         default: ""
 

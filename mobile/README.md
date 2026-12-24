@@ -1,6 +1,6 @@
 # Steam Idle Remote – phone app (Android + iPhone)
 
-One Flutter code base for both phones. It talks to the PC programs through the remote API v1 ([docs/REMOTE_API.md](../docs/REMOTE_API.md)), the same API the built-in web page uses.
+One Flutter code base for both phones. It talks to the PC program through the remote API v1 ([docs/REMOTE_API.md](../docs/REMOTE_API.md)), the same API the built-in web page uses.
 
 ## Install
 
@@ -18,7 +18,7 @@ One Flutter code base for both phones. It talks to the PC programs through the r
 | `lib/l10n/` | texts; `strings.g.dart` is generated from `shared/strings/<lang>.tsv` |
 | `tool/fake_pc.py` | the real Python remote server with made-up games, for development and tests |
 
-Shared with the desktop app (`../flutter_preview`, path dependency): `RemoteToken.normalize`, `kRemoteApiVersion`, `column_filter.dart`.
+`lib/shared/` holds what has to match the PC program: pairing code, API version, certificate check, letters of the mailbox, column filter. Tests: `test/shared_test.dart`.
 
 ## Develop
 

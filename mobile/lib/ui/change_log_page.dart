@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart' show compute;
 import 'package:material_ui/material_ui.dart';
-import 'package:steam_idle_preview/core/changelog.dart' show ChangeLogs, LogEntry;
-import 'package:steam_idle_preview/core/updater.dart' show AppUpdater;
 
 import '../api/change_log.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
+import '../shared/changelog.dart';
 import '../version.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -135,7 +134,7 @@ class _ChangeLogPageState extends State<ChangeLogPage> {
     final marks = [
       if (e.version == kAppVersion) (t('cl_installed'), Sia.ok),
       if (e.version == widget.s.status?.version) (t('cl_on_pc'), Sia.accent),
-      if (AppUpdater.isNewer(e.version, kAppVersion)) (t('cl_new'), Sia.warn),
+      if (Versions.isNewer(e.version, kAppVersion)) (t('cl_new'), Sia.warn),
       if (_unfinished.contains(e.version)) ('(${t('cl_preview')})', Sia.muted),
     ];
     final first = open ? null : e.parts.map((p) => ChangeLogs.lines(p.$2)).where((l) => l.isNotEmpty).firstOrNull?.first;

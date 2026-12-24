@@ -12,11 +12,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Shared code from the Flutter desktop app (pairing-code rules, API version, search rules).
-  steam_idle_preview:
-    path: ../flutter_preview
   material_ui: ^1.1.0
   crypto: ^3.0.6
+  pointycastle: ^4.0.0
   flutter_secure_storage: ^11.2.0
   mobile_scanner: ^7.0.1
   workmanager: ^0.10.10

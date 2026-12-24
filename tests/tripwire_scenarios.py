@@ -1,4 +1,4 @@
-"""Plays one scenario of ``fixtures/shared/tripwire.json``. The Flutter test does exactly the same.
+"""Plays one scenario of ``fixtures/shared/tripwire.json``.
 
 Steps: ``run`` = games + minutes (ticks of 60 s, one answer every ``every`` minutes, default 10),
 ``answer`` = one answer now, ``lost`` = Steam did not answer, ``sleep`` = one tick of that many seconds.

@@ -2,7 +2,7 @@
 //
 // Started by the Setup shell (packaging/installer_windows.iss) with
 //   --payload <folder> --version 3.6.7 --arch x64|arm64 [--lang de|en]
-//   [--py-files N] [--fl-files N] [--selftest]
+//   [--py-files N] [--selftest]
 // On Linux packaging/linux_setup.py's setup.sh starts it (v4.0.3) with
 //   --payload <folder> --version 4.0.3 --arch x64|arm64 --ready <file> [--autopilot]
 // `--demo` shows a pretend PC (also what the web preview does).

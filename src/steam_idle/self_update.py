@@ -16,14 +16,12 @@ Three kinds of copies:
 
 * **folder** – an installed copy (Setup) or a copy that already is a plain
   program folder: the files are swapped in place.
-* **onefile** – a single Portable ``.exe`` (Python) or the Flutter one-file
-  launcher: the update is unpacked into a program folder next to it
-  (``Steam Idle Automation (Python)``); from then on that folder is the copy
-  and later updates swap it in place. Fun fact: a folder copy starts faster,
-  because a one-file ``.exe`` unpacks itself into a temp folder at every start.
-  An all-users installation (Program Files) is locked for normal programs:
-  since v3.9.3 the program starts itself once more with admin rights (one
-  Windows question), and that helper swaps the files (``--apply-update``).
+* **onefile** – a single Portable ``.exe``: the update is unpacked into a program folder next to it
+  (``Steam Idle Automation (Python)``); from then on that folder is the copy and later updates swap
+  it in place. Fun fact: a folder copy starts faster, because a one-file ``.exe`` unpacks itself
+  into a temp folder at every start. An all-users installation (Program Files) is locked for normal
+  programs: since v3.9.3 the program starts itself once more with admin rights (one Windows
+  question), and that helper swaps the files (``--apply-update``).
 * **source** – running from the source code (``start.bat``): no swap, the
   release page opens instead.
 """

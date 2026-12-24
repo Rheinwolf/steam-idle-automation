@@ -189,7 +189,6 @@ class SchedulerTest(BeatCase):
 
 
 class SharedRulesTest(BeatCase):
-    """The same file is checked by flutter_preview/test/beat_times_test.dart."""
 
     def test_same_rules_in_both_apps(self):
         data = json.loads((Path(__file__).parent / "fixtures" / "shared" / "beat_times.json").read_text("utf-8"))
