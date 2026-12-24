@@ -28,7 +28,7 @@ CACHES: tuple[str, ...] = ("steam_catalog", "profile_features_cache", "free_cach
                            "prices_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "ludusavi_manifest",
                            "steam_packages", "store_bundles", "steam_tags", "workshop_details", "ach_extras_cache", "changelog_cache",
                            "library_cache", "family", "wishlist_cache", "inventory_cache", "market_prices",
-                           "trade_stock", "mod_releases", "ping_history", "price_history", "market_catalog")
+                           "trade_stock", "mod_releases", "ping_history", "price_history", "inventory_log", "market_catalog")
 PACKAGES = "steam_packages"      # v4.6.2: every package; asks with a question of its own before it is deleted
 MARKET = "market_catalog"        # v4.7.6: everything on the Steam market, asks for itself as well
 PICTURES = "store_pictures"      # v4.5.7: a database of its own, shown and managed in the same table
@@ -52,6 +52,7 @@ ACTION = {"steam_catalog": ACTION_CATALOG, "profile_features_cache": ACTION_PROF
           "changelog_cache": ACTION_EMPTY, "library_cache": ACTION_LIBRARY, "family": ACTION_EMPTY, "wishlist_cache": ACTION_WISHLIST,
           "inventory_cache": ACTION_EMPTY, "market_prices": ACTION_EMPTY, "trade_stock": ACTION_EMPTY,
           "mod_releases": ACTION_EMPTY, "ping_history": ACTION_NONE, "price_history": ACTION_EMPTY,
+          "inventory_log": ACTION_NONE,
           MARKET: ACTION_MARKET, PICTURES: ACTION_PICTURES}
 
 UNIT_AUTO = "auto"
@@ -70,7 +71,7 @@ PROFILE_MIN_AGE_SECONDS = FLOOR_MINUTES["profile_features_cache"] * 60
 # v3.8.9: caches that only fill when something needs them (no background scan of their own)
 ON_DEMAND: frozenset = frozenset({"appdetails_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "workshop_details",
                                   "ach_extras_cache", "store_bundles", "family", "inventory_cache", "market_prices",
-                                  "trade_stock", "mod_releases", "changelog_cache", "ping_history", "price_history"})
+                                  "trade_stock", "mod_releases", "changelog_cache", "ping_history", "price_history", "inventory_log"})
 DEFAULT_FLOOR_MINUTES = 15
 TICK_SECONDS = 60                # how often the apps look whether a cache is due
 

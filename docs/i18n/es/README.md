@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 4.7.5 | Avisos directamente desde la app del móvil, sin ntfy: al momento en Android, preparados para el iPhone | ✅ |
 | 4.7.6 | Inventario guardado de forma permanente: contenido, precios, historial y, si quieres, todo el mercado de Steam | ✅ |
 | 4.7.7 | La ventana ya no se congela al abrir el registro de cambios | ✅ |
+| 4.7.8 | Historial de cada objeto del inventario: cuántos tenías, cuánto costaba y cuándo | ✅ |
 
 ## Comunidad
 

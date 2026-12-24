@@ -327,6 +327,14 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `inventory_history_auto` | off | Het prijsverloop samen met de prijzen laden (één vraag meer per voorwerp) (4.7.6) |
 | `inventory_history_hours` | 168 | Een prijsverloop opnieuw vragen na (uren) (4.7.6) |
 | `inventory_history_days` | 0 | Dagen verloop per voorwerp bewaren (0 = alles) (4.7.6) |
+| `inventory_log_keep` | off | Hoe lang bewaren (4.7.8) |
+| `inventory_log_own_days` | 60 | Eigen aantal dagen (oudere regels worden verwijderd) (4.7.8) |
+| `inventory_log_counts` | on | Noteren wanneer het aantal verandert (4.7.8) |
+| `inventory_log_prices` | on | Noteren wanneer de prijs verandert (4.7.8) |
+| `inventory_log_step` | change | Hoe nauwkeurig prijzen worden gevolgd (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Inventaris vanzelf elke … uur lezen (0 = alleen als je op Laden drukt) (4.7.8) |
+| `inventory_log_auto_prices` | off | Dan ook de prijzen opvragen (één vraag per item) (4.7.8) |
+| `inventory_log_items` | {} | Dit item bewaren (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

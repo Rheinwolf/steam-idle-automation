@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | कीमतों के साथ इतिहास भी लोड करें (हर वस्तु पर एक सवाल और) (4.7.6) |
 | `inventory_history_hours` | 168 | इतिहास फिर पूछें इतने घंटे बाद (4.7.6) |
 | `inventory_history_days` | 0 | हर वस्तु के इतिहास के इतने दिन रखें (0 = सब कुछ) (4.7.6) |
+| `inventory_log_keep` | off | कितने समय तक रखें (4.7.8) |
+| `inventory_log_own_days` | 60 | अपने दिनों की संख्या (पुरानी प्रविष्टियाँ हटा दी जाती हैं) (4.7.8) |
+| `inventory_log_counts` | on | संख्या बदलने पर लिखें (4.7.8) |
+| `inventory_log_prices` | on | कीमत बदलने पर लिखें (4.7.8) |
+| `inventory_log_step` | change | कीमतों पर कितनी बारीकी से नज़र रखें (4.7.8) |
+| `inventory_log_auto_hours` | 24 | इन्वेंटरी को अपने आप हर … घंटे में पढ़ें (0 = केवल “लोड करें” दबाने पर) (4.7.8) |
+| `inventory_log_auto_prices` | off | तब कीमतें भी पूछें (हर वस्तु के लिए एक सवाल) (4.7.8) |
+| `inventory_log_items` | {} | इस वस्तु को रखें (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

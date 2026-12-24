@@ -327,6 +327,14 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `inventory_history_auto` | off | Geçmişi fiyatlarla birlikte yükle (eşya başına bir soru daha) (4.7.6) |
 | `inventory_history_hours` | 168 | Fiyat geçmişini şu kadar saat sonra yeniden sor (4.7.6) |
 | `inventory_history_days` | 0 | Eşya başına saklanacak geçmiş günü (0 = tümü) (4.7.6) |
+| `inventory_log_keep` | off | Ne kadar saklansın (4.7.8) |
+| `inventory_log_own_days` | 60 | Kendi gün sayın (daha eski kayıtlar silinir) (4.7.8) |
+| `inventory_log_counts` | on | Adet değişince yaz (4.7.8) |
+| `inventory_log_prices` | on | Fiyat değişince yaz (4.7.8) |
+| `inventory_log_step` | change | Fiyatlar ne kadar yakından izlensin (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Envanteri kendiliğinden … saatte bir oku (0 = yalnızca Yükle’ye basınca) (4.7.8) |
+| `inventory_log_auto_prices` | off | O zaman fiyatları da sor (eşya başına bir soru) (4.7.8) |
+| `inventory_log_items` | {} | Bu eşyayı sakla (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

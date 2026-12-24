@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | Загружать историю вместе с ценами (на один вопрос больше на предмет) (4.7.6) |
 | `inventory_history_hours` | 168 | Спрашивать историю снова через (часов) (4.7.6) |
 | `inventory_history_days` | 0 | Дней истории на предмет (0 = всё) (4.7.6) |
+| `inventory_log_keep` | off | Как долго хранить (4.7.8) |
+| `inventory_log_own_days` | 60 | Своё число дней (более старые записи удаляются) (4.7.8) |
+| `inventory_log_counts` | on | Записывать, когда меняется количество (4.7.8) |
+| `inventory_log_prices` | on | Записывать, когда меняется цена (4.7.8) |
+| `inventory_log_step` | change | Насколько подробно следить за ценами (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Читать инвентарь самостоятельно каждые … ч (0 = только по кнопке «Загрузить») (4.7.8) |
+| `inventory_log_auto_prices` | off | Тогда спрашивать и цены (один запрос на предмет) (4.7.8) |
+| `inventory_log_items` | {} | Хранить этот предмет (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

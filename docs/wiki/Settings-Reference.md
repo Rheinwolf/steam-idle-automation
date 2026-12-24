@@ -327,6 +327,14 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (4.7.6) |
 | `inventory_history_hours` | 168 | Ask for a price history again after (hours) (4.7.6) |
 | `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (4.7.6) |
+| `inventory_log_keep` | off | How long to keep it (4.7.8) |
+| `inventory_log_own_days` | 60 | Own number of days (older entries are deleted) (4.7.8) |
+| `inventory_log_counts` | on | Write down when the number of pieces changes (4.7.8) |
+| `inventory_log_prices` | on | Write down when the price changes (4.7.8) |
+| `inventory_log_step` | change | How closely to follow prices (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Read the inventory by itself every … hours (0 = only when you press Load) (4.7.8) |
+| `inventory_log_auto_prices` | off | Ask for the prices as well then (one question per item) (4.7.8) |
+| `inventory_log_items` | {} | Keep this item (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

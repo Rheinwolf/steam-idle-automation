@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 4.7.5 | Meldingen rechtstreeks uit de telefoonapp, zonder ntfy: meteen op Android, voorbereid voor de iPhone | ✅ |
 | 4.7.6 | Inventaris blijvend bewaard: inhoud, prijzen, prijsverloop en als je wilt de hele Steam-markt | ✅ |
 | 4.7.7 | Het venster loopt niet meer vast bij het openen van de wijzigingenlijst | ✅ |
+| 4.7.8 | Verloop per item in de inventaris: hoeveel je had, wat het kostte en wanneer | ✅ |
 
 ## Community
 

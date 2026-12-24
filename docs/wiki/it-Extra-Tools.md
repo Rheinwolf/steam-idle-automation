@@ -32,6 +32,12 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **«Storico prezzi»:** il clic destro su un oggetto mostra il suo grafico con i pezzi venduti; in più ci sono una colonna con la tendenza a 30 giorni e l’esportazione in CSV. «Valore nel tempo» mostra quanto valeva il tuo inventario giorno per giorno.
 - **«Tutto il mercato» (disattivato di base):** mette circa 460.000 oggetti con prezzo e offerte nella cache e li rende ricercabili. Chiede lentamente e senza il tuo accesso, ricorda il punto e si può mettere in pausa. Tutti i limiti sono regolabili.
 
+### Un diario di bordo per l’inventario (4.7.8)
+- **Ogni oggetto ha una cronologia (disattivata di base):** una volta attivata, ogni lettura dell’inventario annota con data e ora che cosa è nuovo, sparito, di più, di meno, più caro o più economico. Se Steam non consegna l’inventario di un gioco, non conta come sparito. Il periodo precedente non si può recuperare.
+- **«Cronologia»:** una nuova vista elenca tutti i cambiamenti; «Che cosa c'era un certo giorno» mostra che cosa avevi in un giorno qualsiasi e quanto valeva allora. Clic destro su un oggetto e «Quantità e prezzo nel tempo» mostra il grafico, l’elenco e l’esportazione in CSV.
+- **Scegli tu per quanto:** 3, 7, 14 o 30 giorni, 3 o 6 mesi, 1 anno, tutto oppure un numero di giorni a scelta; per tutti gli oggetti o per uno solo. Con un periodo più corto si chiede prima di eliminare le voci più vecchie. L’inventario si può leggere da solo ogni 24 ore, così non manca nessun giorno.
+- **I grafici** di prezzi e valore offrono ora anche 3, 7 e 14 giorni e 6 mesi.
+
 ## 💖 Lista desideri e allarme offerte (3.1.9)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

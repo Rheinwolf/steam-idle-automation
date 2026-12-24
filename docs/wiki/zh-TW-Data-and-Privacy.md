@@ -22,6 +22,7 @@
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日誌, 從 GitHub 載入 |
 | `steam_packages` / `steam_cache.db` (4.6.2) | 套件目錄: Steam 的每一個套件：名稱、價格、內容，也包括商店之外的。更新只詢問價格和變更，不刪除任何內容。 |
 | `price_history` / `steam_cache.db` (4.7.6) | 價格走勢: 物品以前的價格以及您的物品庫曾值多少。重新整理會把它們標為舊的，下次查看時重新詢問 Steam；不會遺失任何東西。 |
+| `inventory_log` / `steam_cache.db` (4.7.8) | 物品庫歷史: 每件物品在什麼時候有多少，以及價格。它只存在於這裡：「重新整理」不會改變任何內容，刪除後無法復原。 |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam 市集: Steam 市集的每件物品，帶價格和上架數量。重新整理會重新走一遍市集，不刪除任何東西。 |
 | `own_games.json` (4.1.5) | 最近幾分鐘你自己的遊戲，避免下一個程式誤認為是其他裝置 |
 | `eta_stats.json` | 時間估算學到的內容 |

@@ -5,10 +5,10 @@ been working on one thing for too long, and notes the lines of the program it is
 """
 from __future__ import annotations
 
-import sys
+import faulthandler
+import re
+import tempfile
 import threading
-import traceback
-from pathlib import Path
 
 from .. import give_way
 from ..debug_log import dlog_warn
@@ -16,13 +16,29 @@ from ..debug_log import dlog_warn
 LOOK_S = 0.5
 LONG_S = 1.5            # from here on a person notices
 DEEP = 6                # innermost lines that are written down
+_THREAD = re.compile(r"hread 0x([0-9a-fA-F]+)")
+_LINE = re.compile(r'  File "(.*)", line (\d+|\?\?\?) in (.*)$')
 
 
 def where(thread: int, deep: int = DEEP) -> str:
-    """The innermost lines of a thread, outermost first: ``updates.py:225 show_log > …``."""
-    frame = sys._current_frames().get(thread)
-    lines = traceback.extract_stack(frame)[-deep:] if frame is not None else []
-    return " > ".join(f"{Path(f.filename).name}:{f.lineno} {f.name}" for f in lines)
+    """The innermost lines of a thread, outermost first: ``updates.py:225 show_log > …``.
+
+    Not with ``sys._current_frames()``: whoever holds a frame keeps its variables alive as well. A painter of the
+    window then outlived its ``paintEvent`` and was taken apart in this thread, and Qt crashed (v4.7.8).
+    ``faulthandler`` only writes the lines down and holds on to nothing.
+    """
+    with tempfile.TemporaryFile() as file:
+        faulthandler.dump_traceback(file=file, all_threads=True)
+        file.seek(0)
+        text = file.read().decode("ascii", "replace")
+    lines, mine = [], False
+    for line in text.splitlines():
+        head = _THREAD.search(line)
+        if head:
+            mine = int(head[1], 16) == thread
+        elif mine and (found := _LINE.match(line)):
+            lines.append(f"{re.split(r'[\\/]', found[1])[-1]}:{found[2]} {found[3]}")
+    return " > ".join(reversed(lines[:deep]))
 
 
 class StallLog:

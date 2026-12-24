@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | 가격과 함께 추이도 불러오기 (아이템마다 질문 하나 추가) (4.7.6) |
 | `inventory_history_hours` | 168 | 추이를 다시 묻는 간격(시간) (4.7.6) |
 | `inventory_history_days` | 0 | 아이템마다 보관할 추이 일수 (0 = 전체) (4.7.6) |
+| `inventory_log_keep` | off | 보관 기간 (4.7.8) |
+| `inventory_log_own_days` | 60 | 직접 정한 일수(더 오래된 기록은 삭제됨) (4.7.8) |
+| `inventory_log_counts` | on | 개수가 바뀌면 기록 (4.7.8) |
+| `inventory_log_prices` | on | 가격이 바뀌면 기록 (4.7.8) |
+| `inventory_log_step` | change | 가격을 얼마나 자세히 따라갈지 (4.7.8) |
+| `inventory_log_auto_hours` | 24 | 보관함을 자동으로 읽는 간격(시간, 0 = 불러오기를 누를 때만) (4.7.8) |
+| `inventory_log_auto_prices` | off | 그때 가격도 물어보기(아이템당 질문 1번) (4.7.8) |
+| `inventory_log_items` | {} | 이 아이템 보관 (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

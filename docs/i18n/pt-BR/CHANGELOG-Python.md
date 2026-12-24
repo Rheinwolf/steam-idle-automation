@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.7.8] – 2026-12-24
+
+### Adicionado – Um diário de bordo para o inventário
+- **Cada item tem um histórico (desligado por padrão):** depois de ligado, cada leitura do inventário anota com data e hora o que é novo, sumiu, aumentou, diminuiu, ficou mais caro ou mais barato. Se a Steam não entrega o inventário de um jogo, ele não conta como sumido. O período anterior não pode ser recuperado.
+- **“Histórico”:** uma nova visão lista todas as mudanças; “O que havia em um dia” mostra o que você tinha em qualquer dia e quanto valia na época. Clique com o botão direito em um item e “Quantidade e preço ao longo do tempo” mostra o gráfico, a lista e a exportação em CSV.
+- **Você escolhe por quanto tempo:** 3, 7, 14 ou 30 dias, 3 ou 6 meses, 1 ano, tudo ou um número próprio de dias; para todos os itens ou para um só. Um tempo menor pergunta antes de apagar entradas antigas. O inventário pode ser lido sozinho a cada 24 horas, para não faltar nenhum dia.
+- **Os gráficos** de preços e valor agora também oferecem 3, 7 e 14 dias e 6 meses.
+
+### Corrigido – Uma falha rara
+- **Procurar um travamento podia causar uma falha:** Desde a v4.7.7, o registro anota onde a janela travou. Essa verificação podia manter viva por tempo demais uma parte da janela desenhada pela metade, e o programa podia fechar. Agora ela apenas lê.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Corrigido – A janela esperava pelo cache

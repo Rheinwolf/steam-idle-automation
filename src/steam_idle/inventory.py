@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional, Union
 
-from . import config as cfg, market as mk, market_desk as md, price_history as ph
+from . import config as cfg, inventory_log as il, market as mk, market_desk as md, price_history as ph
 from .debug_log import dlog_warn
 
 STATES = ("all", "sellable", "locked", "protected")
@@ -56,6 +56,15 @@ DEFAULTS: dict[str, Any] = {
     "inventory_history_hours": 168,     # younger histories are not asked for again
     "inventory_history_days": 0,        # days kept per item, 0 = everything Steam knows
     "inventory_chart_days": 365,        # last chosen span of the charts, 0 = everything
+    # v4.7.8: the logbook, what was there when (inventory_log.py)
+    "inventory_log_keep": il.OFF,       # off | 3 | 7 | 14 | 30 | 90 | 180 | 365 | all | own
+    "inventory_log_own_days": 60,       # with "own"
+    "inventory_log_items": {},          # Item.market_key -> off | 3 | … | all, for things that differ from that
+    "inventory_log_counts": True,       # a line when the number of pieces changes; new and gone always count
+    "inventory_log_prices": True,       # and when the price does
+    "inventory_log_step": il.STEPS[0],  # prices: every change, or at most one line per hour or day
+    "inventory_log_auto_hours": 24,     # read the inventory in the background, 0 = only by hand
+    "inventory_log_auto_prices": False,     # and ask for the prices then: one question per item
 }
 # which rule of the market takes its value from here
 RULES = {"market_keep_copies": "inventory_keep_copies", "market_keep_foil": "inventory_keep_foil",
@@ -63,7 +72,8 @@ RULES = {"market_keep_copies": "inventory_keep_copies", "market_keep_foil": "inv
          "market_daily_items": "inventory_daily_items", "market_daily_value": "inventory_daily_value"}
 RANGES = {**{own: mk._RANGES[rule] for rule, own in RULES.items() if rule in mk._RANGES},
           "inventory_fresh_hours": (1, 72), "inventory_load_pause": (1.0, 60.0),
-          "inventory_history_hours": (1, 8760), "inventory_history_days": (0, 9999), "inventory_chart_days": (0, 9999)}
+          "inventory_history_hours": (1, 8760), "inventory_history_days": (0, 9999), "inventory_chart_days": (0, 9999),
+          "inventory_log_own_days": (1, 9999), "inventory_log_auto_hours": (0, 720)}
 # options of the panel: key and kind of control. market_… are shared with the market window.
 SELL_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("inventory_min_price", "money"),
                 ("inventory_review_above", "money"), ("inventory_keep_copies", "int"), ("inventory_keep_foil", "check"),
@@ -76,6 +86,9 @@ VIEW_OPTIONS = (("inventory_autoload", "check"), ("inventory_autoprice", "check"
                 ("inventory_skip_games", "text"), ("inventory_load_pause", "seconds"))
 KEEP_OPTIONS = (("inventory_old_prices", "check"), ("inventory_worth", "check"), ("inventory_history_auto", "check"),
                 ("inventory_history_hours", "int"), ("inventory_history_days", "int"))
+LOG_OPTIONS = (("inventory_log_keep", "choice"), ("inventory_log_own_days", "int"), ("inventory_log_counts", "check"),
+               ("inventory_log_prices", "check"), ("inventory_log_step", "choice"), ("inventory_log_auto_hours", "int"),
+               ("inventory_log_auto_prices", "check"))
 
 
 def options_from(source: Any) -> dict[str, Any]:
@@ -96,6 +109,14 @@ def options_from(source: Any) -> dict[str, Any]:
     out["inventory_skip_games"] = ", ".join(str(n) for n in sorted(mk.app_ids(out["inventory_skip_games"])))
     if out["inventory_double"] not in DOUBLE_ACTIONS:
         out["inventory_double"] = DEFAULTS["inventory_double"]
+    if (keep := str(out["inventory_log_keep"])) not in il.KEEPS:
+        keep = il.OFF
+    out["inventory_log_keep"] = keep
+    single = out["inventory_log_items"] if isinstance(out["inventory_log_items"], Mapping) else {}
+    out["inventory_log_items"] = {str(k): str(v) for k, v in sorted(single.items(), key=lambda x: str(x[0]))
+                                  if k and v and str(v) in il.ITEM_KEEPS}
+    if out["inventory_log_step"] not in il.STEPS:
+        out["inventory_log_step"] = DEFAULTS["inventory_log_step"]
     guard = out["inventory_protect"]
     out["inventory_protect"] = sorted({str(k) for k in guard if isinstance(k, str) and k}) \
         if isinstance(guard, (list, tuple, set)) else []
@@ -269,6 +290,9 @@ class InventoryDesk(md.MarketDesk):
 
     def __init__(self, *args: Any, **kw: Any) -> None:
         self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.6: what things used to cost
+        self.logbook = il.Log(Path(kw["prices"]).parent)    # v4.7.8: what was there when
+        self.read_at = 0.0                  # when the list came from Steam, 0 = it is the kept one
+        self.missing: set[int] = set()      # games whose inventory that list does not show
         super().__init__(*args, **kw)
         self.sources: list[Source] = []
         self.failed: list[str] = []         # games whose inventory Steam did not hand out
@@ -325,6 +349,8 @@ class InventoryDesk(md.MarketDesk):
             text = work()
             if name in ("load", "prices", "history"):
                 self._note()
+                if name != "load":          # that one has done it already
+                    self.note_log(False)
             return text
         return super().run(name, noted)
 
@@ -338,6 +364,21 @@ class InventoryDesk(md.MarketDesk):
                 self.past.note_worth(self.client.steamid, self.currency, sums.value, sums.pieces, sums.unpriced, time.time())
         except OSError as exc:              # a full disk must not hide what Steam said
             dlog_warn("market", f"worth not kept: {exc}")
+
+    def note_log(self, counted: bool = True) -> int:
+        """Write down what is different (v4.7.8), from a thread. ``counted``: the list was just read; the
+        kept one of last time would only repeat an old state. Returns how many things changed."""
+        rules = il.rules_from(self.own)
+        if not rules.on or counted and not self.read_at:
+            return 0
+        things: dict[str, il.Thing] = {}
+        for i in list(self.items):
+            price = self.price_of(i) if i.marketable and not self.is_old(i) else None
+            old = things.get(i.market_key)
+            things[i.market_key] = il.Thing(i.name, i.game, i.game_appid, i.count + (old.count if old else 0),
+                                            price.lowest if price is not None else old.price if old else None)
+        return il.safe_note(self.logbook, self.client.steamid, things, self.currency, rules,
+                            self.read_at if counted else time.time(), missing=self.missing, counted=counted)
 
     def load_history(self, items: Iterable[mk.Item]) -> bool:
         """What these things used to cost. Every answer is written down at once."""
@@ -384,14 +425,16 @@ class InventoryDesk(md.MarketDesk):
     def for_sale(self, items: Iterable[mk.Item]) -> list[mk.Item]:
         return for_sale(items, self.sell_options, self.protected)
 
-    def load(self) -> bool:
+    def load(self, prices: bool = False) -> bool:
         def work() -> str:
             self._say(self.t("mk_loading"))
             self._read_items()
-            if self.own["inventory_autoprice"]:
+            self.note_log()                 # at once: the prices may still fail
+            if prices or self.own["inventory_autoprice"]:
                 names = [i.market_key for i in self.items if i.marketable]
                 self._ask_prices(names)
                 self._with_prices(names)
+                self.note_log(False)
             return self.summary()
         return self.run("load", work)
 
@@ -412,6 +455,7 @@ class InventoryDesk(md.MarketDesk):
         skip = mk.app_ids(own["inventory_skip_games"])
         sources = [s for s in self._patient(self.client.sources) if s.app not in skip]
         self.sources, self.failed, found = sources, [], []
+        missing = set(skip)
         self.total = len(sources)
         for number, source in enumerate(sources):
             if number:
@@ -425,10 +469,11 @@ class InventoryDesk(md.MarketDesk):
                 if exc.code in ("login", "limit", "offline") or len(sources) == 1:
                     raise
                 self.failed.append(source.name)
+                missing.add(source.app)
             self.done = number + 1
         # only now: a stopped or broken run leaves the old list as it was
         self.items = sorted(found, key=lambda i: (i.game.lower(), i.name.lower(), i.key))
-        self.loaded = True
+        self.loaded, self.read_at, self.missing = True, time.time(), missing
         self._keep("items")
 
     def summary(self) -> str:

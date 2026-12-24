@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | تحميل السجل مع الأسعار (سؤال إضافي لكل عنصر) (4.7.6) |
 | `inventory_history_hours` | 168 | السؤال عن السجل مجددًا بعد (ساعات) (4.7.6) |
 | `inventory_history_days` | 0 | أيام السجل المحفوظة لكل عنصر (0 = الكل) (4.7.6) |
+| `inventory_log_keep` | off | مدة الحفظ (4.7.8) |
+| `inventory_log_own_days` | 60 | عدد أيام من اختيارك (تُحذف القيود الأقدم) (4.7.8) |
+| `inventory_log_counts` | on | التدوين عند تغيّر العدد (4.7.8) |
+| `inventory_log_prices` | on | التدوين عند تغيّر السعر (4.7.8) |
+| `inventory_log_step` | change | مدى دقة متابعة الأسعار (4.7.8) |
+| `inventory_log_auto_hours` | 24 | قراءة المخزون تلقائيًا كل … ساعة (0 = فقط عند الضغط على «تحميل») (4.7.8) |
+| `inventory_log_auto_prices` | off | السؤال عن الأسعار أيضًا حينها (سؤال واحد لكل عنصر) (4.7.8) |
+| `inventory_log_items` | {} | حفظ هذا العنصر (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

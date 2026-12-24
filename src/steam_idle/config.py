@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -925,6 +925,15 @@ class Settings:
     inventory_history_hours: int = 168
     inventory_history_days: int = 0        # 0 = everything Steam knows
     inventory_chart_days: int = 365
+    # v4.7.8: the logbook of every single item (inventory_log.py), off until it is wanted
+    inventory_log_keep: str = "off"
+    inventory_log_own_days: int = 60
+    inventory_log_items: dict = field(default_factory=dict)
+    inventory_log_counts: bool = True
+    inventory_log_prices: bool = True
+    inventory_log_step: str = "change"
+    inventory_log_auto_hours: int = 24
+    inventory_log_auto_prices: bool = False
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)

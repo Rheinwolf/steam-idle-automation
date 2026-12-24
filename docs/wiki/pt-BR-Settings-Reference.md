@@ -327,6 +327,14 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `inventory_history_auto` | off | Carregar o histórico junto com os preços (uma pergunta a mais por item) (4.7.6) |
 | `inventory_history_hours` | 168 | Perguntar de novo por um histórico após (horas) (4.7.6) |
 | `inventory_history_days` | 0 | Dias de histórico a guardar por item (0 = tudo) (4.7.6) |
+| `inventory_log_keep` | off | Por quanto tempo guardar (4.7.8) |
+| `inventory_log_own_days` | 60 | Número próprio de dias (entradas mais antigas são apagadas) (4.7.8) |
+| `inventory_log_counts` | on | Anotar quando a quantidade mudar (4.7.8) |
+| `inventory_log_prices` | on | Anotar quando o preço mudar (4.7.8) |
+| `inventory_log_step` | change | Com que detalhe acompanhar os preços (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Ler o inventário sozinho a cada … horas (0 = só ao clicar em Carregar) (4.7.8) |
+| `inventory_log_auto_prices` | off | Perguntar também os preços nessa hora (uma pergunta por item) (4.7.8) |
+| `inventory_log_items` | {} | Guardar este item (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarme de ofertas |
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

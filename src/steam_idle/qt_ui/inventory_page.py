@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import time
 import webbrowser
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional, Union
@@ -18,11 +19,12 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, PrimaryPushButton,
                                 PushButton, RoundMenu, SegmentedWidget, TitleLabel, ToggleButton, ToolButton)
 
-from .. import inventory as inv, market as mk, market_desk as md, price_history as ph
+from .. import inventory as inv, inventory_log as il, market as mk, market_desk as md, price_history as ph
 from ..cache_manager import age_text
 from ..engine_catalog import num
 from .common import (DecimalBox, IntBox, add_tabs, ask, flow_row, guard_wheel, in_background, mnemonic_safe, plain,
                      show_path, tell)
+from .inventory_log_view import LogDialog, LogView, keep_name
 from .market_dialog import MarketDialog, PlanDialog
 from .market_view import MarketView
 from .price_chart import PriceDialog, WorthView
@@ -30,7 +32,7 @@ from .side_panel import CheckLine, Fold, RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, StatCard, ZoomBar
 from .tool_dialogs import AMBER, GREEN, GREY, RED, show
 
-VIEWS = ("items", "games", "sold", "worth", "market")
+VIEWS = ("items", "games", "sold", "log", "worth", "market")
 BUTTON_VIEWS = ("items", "games", "sold")       # where the buttons below the list mean something
 FILTER_KEYS = tuple(inv.Filter.__dataclass_fields__)
 COLUMN_TEXTS = {"name": "mk_col_name", "game": "mk_col_game", "kind": "mk_col_kind", "count": "mk_col_count",
@@ -47,7 +49,7 @@ class InventoryPanel(SidePanel):
 
     def __init__(self, page: "InventoryPage", win) -> None:
         super().__init__(page, win)
-        t = self.t
+        self.page, t = page, self.t
         self.moneys: dict[str, DecimalBox] = {}
         self.ticks: dict[str, dict[str, CheckBox]] = {}
 
@@ -81,6 +83,10 @@ class InventoryPanel(SidePanel):
         self._label(fold, t("inv_keep_hint"))
         for key, kind in inv.KEEP_OPTIONS:
             self._option(fold, key, kind)
+        fold = self._fold("log", name_of(t, "inv_log"))
+        self._label(fold, t("inv_log_hint"))
+        for key, kind in inv.LOG_OPTIONS:
+            self._option(fold, key, kind)
         fold = self._fold("columns", name_of(t, "inv_opt_columns"))
         self._tick_row(fold, "inventory_columns", [c for c in inv.COLUMNS if c != "name"],
                        lambda c: name_of(t, COLUMN_TEXTS[c]))
@@ -102,10 +108,17 @@ class InventoryPanel(SidePanel):
             self.win.set_option("inventory_filter",
                                 inv.Filter.from_dict({**self.s.inventory_filter, key: value}).to_dict())
             self.filtered.emit()
+        elif key in ("inventory_log_keep", "inventory_log_own_days"):
+            # a shorter time drops what is older: ask first
+            new = {k: getattr(self.s, k) for k in ("inventory_log_keep", "inventory_log_own_days")} | {key: value}
+            self.page.unless_lost(il.days_of(*new.values()), "", lambda: self.put(key, value), self.sync)
         else:
-            self.win.set_option(key, inv.clean(key, value))
-            self.sync()
-            self.ruled.emit(key)
+            self.put(key, value)
+
+    def put(self, key: str, value: Any) -> None:
+        self.win.set_option(key, inv.clean(key, value))
+        self.sync()
+        self.ruled.emit(key)
 
     def reset(self) -> None:
         self.win.set_option("inventory_filter", {})
@@ -175,8 +188,10 @@ class InventoryPanel(SidePanel):
             self._syncs.append(lambda: line.show_value(bool(self.value(key))))
         elif kind == "choice":
             self._label(fold, text)
-            names = {v: "mk_strategy_" + v for v in mk.STRATEGIES} if key == "market_strategy" else \
-                {v: "inv_double_" + v for v in inv.DOUBLE_ACTIONS}
+            names = {"market_strategy": {v: "mk_strategy_" + v for v in mk.STRATEGIES},
+                     "inventory_double": {v: "inv_double_" + v for v in inv.DOUBLE_ACTIONS},
+                     "inventory_log_keep": {v: keep_name(self.t, v) for v in il.KEEPS},
+                     "inventory_log_step": {v: "il_step_" + v for v in il.STEPS}}[key]
             self._choice(fold, key, names)
         elif kind == "kinds":
             self._label(fold, text)
@@ -202,6 +217,7 @@ class InventoryPanel(SidePanel):
 
 
 class InventoryPage(QWidget):
+    LOG_EVERY = 5 * 60_000      # how often it looks whether the logbook wants a new reading
     LOW = 640           # below this height the numbers above the list get smaller
     moved = Signal()    # from the worker thread
 
@@ -268,18 +284,17 @@ class InventoryPage(QWidget):
             row.addWidget(card, 1)
         root.addLayout(row)
 
-        row = QHBoxLayout()
+        row = flow_row()                    # six tabs and the zoom do not always fit side by side
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((name, plain(t("inv_view_" + name))) for name in VIEWS), self.set_view)
         row.addWidget(self.tabs)
-        row.addStretch(1)
         row.addWidget(ZoomBar(win, self))
         root.addLayout(row)
 
         self.stack = QStackedWidget(self)
         self.items, self.games, self.sold = self._items_list(), self._games_list(), self._sold_list()
-        self.worth, self.market = WorthView(self), MarketView(self)
-        for made in (self.items, self.games, self.sold, self.worth, self.market):
+        self.log, self.worth, self.market = LogView(self), WorthView(self), MarketView(self)
+        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market):
             self.stack.addWidget(made)
         self.table = self.items.table
         root.addWidget(self.stack, 1)
@@ -317,6 +332,10 @@ class InventoryPage(QWidget):
         self._soon = QTimer(self, singleShot=True, interval=80)
         self._soon.timeout.connect(self.refresh)
         self.moved.connect(self._refresh_soon)
+        self._log_after = 0.0               # after a failed reading in the background it waits an hour
+        self._log_timer = QTimer(self, interval=self.LOG_EVERY)
+        self._log_timer.timeout.connect(self.read_for_log)
+        self._log_timer.start()
         self.tabs.setCurrentItem("items")
         self._columns()
         self.apply_look()
@@ -432,12 +451,14 @@ class InventoryPage(QWidget):
     def apply_look(self) -> None:
         for made in (self.items, self.games, self.sold):
             made.apply_look(self.win.settings)
+        self.log.apply_look(self.win.settings)
         self.market.apply_look(self.win.settings)
         self.panel.apply_look()
 
     def delegates(self) -> tuple:
         return (self.items.table.scrollDelagate, self.games.table.scrollDelagate, self.sold.table.scrollDelagate,
-                self.market.list.table.scrollDelagate,
+                self.market.list.table.scrollDelagate, self.log.changes.table.scrollDelagate,
+                self.log.state.table.scrollDelagate,
                 self.panel.scrollDelagate)
 
     def resizeEvent(self, e) -> None:  # noqa: N802
@@ -474,7 +495,69 @@ class InventoryPage(QWidget):
     def _ruled(self, key: str) -> None:
         if key == "inventory_columns":
             self._columns()
+        elif key.startswith("inventory_log_") and "_auto_" not in key:
+            self.note_log()
         self.refresh()
+
+    # -- the logbook (v4.7.8) ------------------------------------------------------------------------
+    def note_log(self) -> None:
+        """The rules have changed: write the state of now down, from the list or with a new reading."""
+        desk = self.desk
+        if desk is None or desk.busy or not il.rules_from(desk.own).on:
+            return
+        if desk.read_at:
+            in_background(self, desk.note_log, lambda _got: self.log.refresh() if self.view == "log" else None)
+        elif not desk.closed:
+            desk.load()
+
+    def unless_lost(self, days: Optional[int], key: str, yes: Callable[[], Any], no: Callable[[], Any]) -> None:
+        """``yes`` at once, or after a question if lines older than ``days`` would go (of ``key``, "" = of all)."""
+        desk = self.desk
+        if not days or desk is None:
+            yes()
+            return
+        me = desk.client.steamid
+
+        def oldest() -> int:
+            if key:
+                return il.lost((e for e in [desk.logbook.entry(me, key)] if e is not None), days, time.time())
+            single = self.win.settings.inventory_log_items      # these have a time of their own
+            return il.lost((e for e in desk.logbook.entries(me) if e.key not in single), days, time.time())
+
+        def known(got: Any) -> None:
+            (yes if not isinstance(got, int) or not got or ask(self.win, self.t("il_shorter_ask", n=days, date=self.log.words.date(got)),
+                                    plain(self.t("inv_log"))) else no)()
+        in_background(self, oldest, known)
+
+    def keep_item(self, key: str, choice: str, undo: Callable[[], Any]) -> None:
+        """This one thing is kept longer, shorter or not at all."""
+        s = self.win.settings
+        rest = {k: v for k, v in s.inventory_log_items.items() if k != key}
+        days = il.days_of(choice or s.inventory_log_keep, s.inventory_log_own_days)
+        self.unless_lost(days, key, lambda: self.panel.put("inventory_log_items",
+                                                           {**rest, key: choice} if choice else rest), undo)
+
+    def show_log(self, key: str, name: str) -> None:
+        if self.desk is not None:
+            self.one = LogDialog(self, key, name)
+            show(self.one)
+
+    def read_for_log(self) -> None:
+        """Nobody has to open this page for the logbook: it reads the inventory by itself when it is time."""
+        own, engine = inv.options_from(self.win.settings), self.win.live.engine
+        hours = own["inventory_log_auto_hours"]
+        if not hours or not il.rules_from(own).on or time.monotonic() < self._log_after \
+                or engine.hold.blocks("tools") or engine.account_busy:
+            return
+        desk = self.open_desk()
+        if desk is None or desk.closed or desk.busy:
+            return
+
+        def known(last: Any) -> None:
+            if isinstance(last, float) and time.time() - last >= hours * 3600 and desk is self.desk and not desk.busy:
+                self._log_after = time.monotonic() + 3600
+                desk.load(prices=own["inventory_log_auto_prices"])
+        in_background(self, lambda: desk.logbook.last_read(desk.client.steamid), known)
 
     def set_view(self, name: str) -> None:
         self.view = name
@@ -499,6 +582,7 @@ class InventoryPage(QWidget):
         if self.desk is not None:
             self.desk.release()
         self.desk = None
+        self.log.forget()
         self.refresh()
         if self.isVisible():
             self.showEvent(None)
@@ -546,6 +630,8 @@ class InventoryPage(QWidget):
             self.items.set_rows(shown)
         elif self.view == "games":
             self.games.set_rows(inv.by_game(shown, self._net))
+        elif self.view == "log":
+            self.log.refresh()
         elif self.view == "worth":
             self.worth.refresh()
         elif self.view == "market":
@@ -736,6 +822,7 @@ class InventoryPage(QWidget):
             action.setEnabled(on)
             menu.addAction(action)
 
+        add(FIF.CALENDAR, "il_title", lambda: self.show_log(item.market_key, item.name), bool(item.market_key))
         add(FIF.HISTORY, "ph_title", lambda: self.show_history(item.market_key, item.name), item.marketable)
         add(FIF.GLOBE, "mk_open_market", lambda: self._browse(i.market_key for i in rows))
         add(FIF.SHOPPING_CART, "mk_sell", lambda: self._prepare(self.desk, rows), idle)

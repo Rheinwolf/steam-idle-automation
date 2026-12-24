@@ -32,6 +32,12 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 - **„Preisverlauf“:** Rechtsklick auf einen Gegenstand zeigt sein Diagramm mit verkauften Stückzahlen, dazu gibt es eine Spalte für den 30-Tage-Trend und den Export als CSV. „Wertverlauf“ zeigt, was dein Inventar Tag für Tag wert war.
 - **„Ganzer Markt“ (standardmäßig aus):** Legt rund 460.000 Gegenstände mit Preis und Angeboten in den Cache und macht sie durchsuchbar. Gefragt wird langsam und ohne deine Anmeldung, die Stelle wird gemerkt, anhalten geht jederzeit. Alle Grenzen sind einstellbar.
 
+### Ein Logbuch fürs Inventar (4.7.8)
+- **Jeder Gegenstand hat einen Verlauf (standardmäßig aus):** Ist er an, notiert jedes Lesen des Inventars mit Datum und Uhrzeit, was neu, weg, mehr, weniger, teurer oder billiger ist. Gibt Steam das Inventar eines Spiels gerade nicht heraus, gilt es nicht als weg. Die Zeit vor dem Einschalten lässt sich nicht nachholen.
+- **„Verlauf“:** Die neue Ansicht listet alle Änderungen auf; „Was an einem Tag da war“ zeigt, was du an einem beliebigen Tag hattest und was es damals wert war. Rechtsklick auf einen Gegenstand und „Anzahl und Preis im Verlauf“ zeigt sein Diagramm, die Liste und den Export als CSV.
+- **Du bestimmst, wie lange:** 3, 7, 14 oder 30 Tage, 3 oder 6 Monate, 1 Jahr, alles oder eine eigene Anzahl Tage; für alle Gegenstände oder für einen einzelnen. Bei einer kürzeren Zeit wird gefragt, bevor ältere Einträge gelöscht werden. Das Inventar kann alle 24 Stunden von selbst gelesen werden, damit kein Tag fehlt.
+- **Diagramme** für Preise und Wert bieten jetzt auch 3, 7 und 14 Tage und 6 Monate.
+
 ## 💖 Wunschliste und Schnäppchen-Alarm (3.1.9)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 

@@ -327,6 +327,14 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `inventory_history_auto` | off | Carica lo storico insieme ai prezzi (una domanda in più per oggetto) (4.7.6) |
 | `inventory_history_hours` | 168 | Chiedi di nuovo uno storico dopo (ore) (4.7.6) |
 | `inventory_history_days` | 0 | Giorni di storico da tenere per oggetto (0 = tutto) (4.7.6) |
+| `inventory_log_keep` | off | Per quanto conservarla (4.7.8) |
+| `inventory_log_own_days` | 60 | Numero di giorni a scelta (le voci più vecchie vengono eliminate) (4.7.8) |
+| `inventory_log_counts` | on | Annota quando cambia la quantità (4.7.8) |
+| `inventory_log_prices` | on | Annota quando cambia il prezzo (4.7.8) |
+| `inventory_log_step` | change | Con quanta precisione seguire i prezzi (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Leggi l'inventario da solo ogni … ore (0 = solo premendo Carica) (4.7.8) |
+| `inventory_log_auto_prices` | off | Chiedi allora anche i prezzi (una domanda per oggetto) (4.7.8) |
+| `inventory_log_items` | {} | Conserva questo oggetto (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

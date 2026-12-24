@@ -35,7 +35,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping, Optional
 
-from . import account_switch, cache_store, config as cfg, limit_watch, play_history, safe_store, secret_box
+from . import account_switch, cache_store, config as cfg, inventory_log, limit_watch, play_history, safe_store, secret_box
 from .debug_log import dlog_info, dlog_warn
 
 if TYPE_CHECKING:
@@ -331,6 +331,27 @@ def newer_database(folder: Path) -> bool:
 _MARK = '{"__map__":true}'
 
 
+def _merge_log(con: sqlite3.Connection, doc: str, theirs: dict[str, str], ours: dict[str, str]) -> None:
+    items, reads = inventory_log.ITEMS, inventory_log.READS
+
+    def entries(side: str, head: dict[str, str]) -> dict[str, Any]:
+        if head.get(items, _MARK) != _MARK:
+            return _dict(json.loads(head[items]))
+        return {k: json.loads(v) for k, v in con.execute(
+            f"SELECT key, value FROM {side}.docs WHERE doc=? AND part=?", (doc, items))}  # nosec B608
+
+    kept, new = entries("main", theirs), entries("new", ours)
+    rows = [(doc, items, k, cache_store._dumps(inventory_log.merge_rows(kept.get(k), v))) for k, v in new.items()]
+    rows += [(doc, items, k, cache_store._dumps(v)) for k, v in kept.items() if k not in new]
+    one, two = (_dict(json.loads(side.get(reads, "{}"))) for side in (theirs, ours))
+    last = {**one, **{k: v for k, v in two.items()
+                      if k not in one or _dict(v).get("time", 0) >= _dict(one[k]).get("time", 0)}}
+    rows += [(doc, "", items, _MARK), (doc, "", reads, cache_store._dumps(last))]
+    con.executemany("REPLACE INTO main.docs(doc, part, key, value) VALUES(?,?,?,?)", rows)
+    con.execute("UPDATE main.doc_info SET updated_at=MAX(updated_at, (SELECT updated_at FROM new.doc_info WHERE doc=?)) "
+                "WHERE doc=?", (doc, doc))
+
+
 def _merge_doc(con: sqlite3.Connection, doc: str, account: str) -> None:
     ours_at = con.execute("SELECT updated_at FROM new.doc_info WHERE doc=?", (doc,)).fetchone()[0]
     row = con.execute("SELECT updated_at FROM main.doc_info WHERE doc=?", (doc,)).fetchone()
@@ -360,6 +381,9 @@ def _merge_doc(con: sqlite3.Connection, doc: str, account: str) -> None:
     else:
         ours_leads = newer
     how = "REPLACE" if newer else "INSERT OR IGNORE"
+    if doc == inventory_log.DOC:                # v4.7.8: the lines of both logbooks, not only the newer one
+        _merge_log(con, doc, theirs, ours)
+        return
     for key in marks:                           # one side is still small enough for a single row
         for side, table, verb in ((theirs, "main", "REPLACE"), (ours, "new", how)):
             if side.get(key, _MARK) != _MARK:

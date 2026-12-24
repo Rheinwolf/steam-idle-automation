@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | 與價格一起載入走勢（每件物品多問一次） (4.7.6) |
 | `inventory_history_hours` | 168 | 多少小時後重新詢問走勢 (4.7.6) |
 | `inventory_history_days` | 0 | 每件物品保留的走勢天數（0 = 全部） (4.7.6) |
+| `inventory_log_keep` | off | 保存多久 (4.7.8) |
+| `inventory_log_own_days` | 60 | 自訂天數（更早的記錄會被刪除） (4.7.8) |
+| `inventory_log_counts` | on | 數量變化時記錄 (4.7.8) |
+| `inventory_log_prices` | on | 價格變化時記錄 (4.7.8) |
+| `inventory_log_step` | change | 價格追蹤的細緻程度 (4.7.8) |
+| `inventory_log_auto_hours` | 24 | 每隔多少小時自動讀取物品庫（0 = 僅在按「載入」時） (4.7.8) |
+| `inventory_log_auto_prices` | off | 同時也詢問價格（每件物品詢問一次） (4.7.8) |
+| `inventory_log_items` | {} | 保存此物品 (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

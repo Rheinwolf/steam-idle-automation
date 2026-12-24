@@ -327,6 +327,14 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `inventory_history_auto` | off | Preisverlauf zusammen mit den Preisen laden (eine Frage mehr je Gegenstand) (4.7.6) |
 | `inventory_history_hours` | 168 | Preisverlauf neu fragen nach (Stunden) (4.7.6) |
 | `inventory_history_days` | 0 | Tage Verlauf je Gegenstand behalten (0 = alles) (4.7.6) |
+| `inventory_log_keep` | off | Wie lange aufheben (4.7.8) |
+| `inventory_log_own_days` | 60 | Eigene Anzahl Tage (ältere Einträge werden gelöscht) (4.7.8) |
+| `inventory_log_counts` | on | Aufschreiben, wenn sich die Stückzahl ändert (4.7.8) |
+| `inventory_log_prices` | on | Aufschreiben, wenn sich der Preis ändert (4.7.8) |
+| `inventory_log_step` | change | Wie genau Preise verfolgt werden (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Inventar von selbst alle … Stunden lesen (0 = nur, wenn du auf Laden drückst) (4.7.8) |
+| `inventory_log_auto_prices` | off | Dann auch die Preise abfragen (eine Frage je Gegenstand) (4.7.8) |
+| `inventory_log_items` | {} | Diesen Gegenstand aufheben (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

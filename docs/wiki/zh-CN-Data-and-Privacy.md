@@ -22,6 +22,7 @@
 | `changelog_cache` / `steam_cache.db` (4.5.6) | 更新日志, 从 GitHub 加载 |
 | `steam_packages` / `steam_cache.db` (4.6.2) | 礼包目录: Steam 的每一个礼包：名称、价格、内容，也包括商店之外的。刷新只询问价格和变更，不删除任何内容。 |
 | `price_history` / `steam_cache.db` (4.7.6) | 价格走势: 物品以前的价格以及您的库存曾值多少。刷新会把它们标为旧的，下次查看时重新询问 Steam；不会丢失任何东西。 |
+| `inventory_log` / `steam_cache.db` (4.7.8) | 库存历史: 每件物品在什么时候有多少，以及价格。它只存在于这里：“刷新”不会改变任何内容，删除后无法恢复。 |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam 市场: Steam 市场的每件物品，带价格和出售数量。刷新会重新走一遍市场，不删除任何东西。 |
 | `own_games.json` (4.1.5) | 最近几分钟你自己的游戏，避免下一个程序误认为是其他设备 |
 | `eta_stats.json` | 时间估算学到的内容 |

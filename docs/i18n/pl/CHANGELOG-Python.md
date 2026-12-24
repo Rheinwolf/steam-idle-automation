@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.7.8] – 2026-12-24
+
+### Dodano – Dziennik ekwipunku
+- **Każdy przedmiot ma historię (domyślnie wyłączona):** po włączeniu każde wczytanie ekwipunku zapisuje z datą i godziną, co jest nowe, co zniknęło, czego jest więcej lub mniej oraz co podrożało lub staniało. Jeśli Steam nie wyda ekwipunku jakiejś gry, nie liczy się on jako zniknięty. Wcześniejszego czasu nie da się odtworzyć.
+- **„Historia”:** nowy widok pokazuje wszystkie zmiany; „Co było danego dnia” pokazuje, co było dowolnego dnia i ile było wtedy warte. Kliknięcie przedmiotu prawym przyciskiem i „Liczba i cena w czasie” pokazuje wykres, listę i eksport do CSV.
+- **Sam wybierasz, jak długo:** 3, 7, 14 lub 30 dni, 3 lub 6 miesięcy, 1 rok, wszystko albo własna liczba dni; dla wszystkich przedmiotów albo dla jednego. Przy krótszym czasie program pyta, zanim usunie starsze wpisy. Ekwipunek może być czytany samoczynnie co 24 godziny, żeby nie brakowało żadnego dnia.
+- **Wykresy** cen i wartości mają teraz także 3, 7 i 14 dni oraz 6 miesięcy.
+
+### Naprawiono – Rzadka awaria
+- **Szukanie zawieszenia mogło samo wywołać awarię:** Od v4.7.7 dziennik zapisuje, gdzie okno się zawiesiło. Przy sprawdzaniu do połowy narysowana część okna mogła istnieć zbyt długo, a program mógł ulec awarii. Teraz tylko odczytuje.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
+
 ## [4.7.7] – 2026-12-24
 
 ### Naprawiono – Okno czekało na pamięć podręczną

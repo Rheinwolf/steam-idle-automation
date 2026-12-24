@@ -327,6 +327,14 @@
 | `inventory_history_auto` | off | Завантажувати історію разом із цінами (на одне запитання більше на предмет) (4.7.6) |
 | `inventory_history_hours` | 168 | Запитувати історію знову через (годин) (4.7.6) |
 | `inventory_history_days` | 0 | Днів історії на предмет (0 = усе) (4.7.6) |
+| `inventory_log_keep` | off | Як довго зберігати (4.7.8) |
+| `inventory_log_own_days` | 60 | Власна кількість днів (старіші записи видаляються) (4.7.8) |
+| `inventory_log_counts` | on | Записувати, коли змінюється кількість (4.7.8) |
+| `inventory_log_prices` | on | Записувати, коли змінюється ціна (4.7.8) |
+| `inventory_log_step` | change | Наскільки докладно стежити за цінами (4.7.8) |
+| `inventory_log_auto_hours` | 24 | Читати інвентар самостійно кожні … год (0 = лише кнопкою «Завантажити») (4.7.8) |
+| `inventory_log_auto_prices` | off | Тоді питати й ціни (один запит на предмет) (4.7.8) |
+| `inventory_log_items` | {} | Зберігати цей предмет (4.7.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |

@@ -32,6 +32,12 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **«Historial de precios»:** el clic derecho en un artículo muestra su gráfico con las unidades vendidas; además hay una columna con la tendencia de 30 días y exportación a CSV. «Valor en el tiempo» muestra cuánto valía tu inventario día a día.
 - **«Todo el mercado» (desactivado por defecto):** guarda unos 460.000 artículos con precio y ofertas en la caché y permite buscarlos. Pregunta despacio y sin tu sesión, recuerda por dónde iba y se puede pausar. Todos los límites se pueden ajustar.
 
+### Un cuaderno de bitácora para el inventario (4.7.8)
+- **Cada objeto tiene un historial (desactivado por defecto):** una vez activado, cada lectura del inventario anota con fecha y hora qué es nuevo, qué ya no está, qué hay de más o de menos y qué es más caro o más barato. Si Steam no entrega el inventario de un juego, no cuenta como desaparecido. Lo anterior no se puede recuperar.
+- **«Historial»:** una vista nueva enumera todos los cambios; «Qué había un día» muestra qué tenías cualquier día y cuánto valía entonces. Clic derecho en un objeto y «Cantidad y precio en el tiempo» muestra su gráfico, la lista y la exportación a CSV.
+- **Tú eliges cuánto tiempo:** 3, 7, 14 o 30 días, 3 o 6 meses, 1 año, todo o un número de días propio; para todos los objetos o para uno solo. Con un tiempo más corto se pregunta antes de borrar entradas antiguas. El inventario se puede leer solo cada 24 horas para que no falte ningún día.
+- **Los gráficos** de precios y valor ofrecen ahora también 3, 7 y 14 días y 6 meses.
+
 ## 💖 Lista de deseados y alarma de ofertas (3.1.9)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

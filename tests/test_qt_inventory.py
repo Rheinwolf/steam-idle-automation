@@ -5,6 +5,7 @@ import sys
 import tempfile
 import time
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -88,6 +89,12 @@ class InventoryPageTest(unittest.TestCase):
             self.page.desk.join()
         self.spin(0.3)
 
+    def until(self, ready):
+        """Answers from a thread take longer on a busy machine."""
+        end = time.monotonic() + 15
+        while not ready() and time.monotonic() < end:
+            self.spin(0.05)
+
     def price(self, cents=50):
         for i in self.page.desk.items:
             if i.marketable:
@@ -112,6 +119,106 @@ class InventoryPageTest(unittest.TestCase):
         self.page.refresh()
         self.assertTrue(self.page.desk.is_old(self.page.desk.items[0]))
         self.assertIn("EUR", self.page.card_value.value.text())
+
+    # -- v4.7.8: the logbook ---------------------------------------------------------------------------
+    def test_the_logbook_is_switched_on_and_shows_what_changed(self):
+        page = self.page
+        page.set_view("log")
+        self.wait()
+        self.assertTrue(page.log.start.isVisible())
+        self.assertFalse(page.log.stack.isVisible())
+        page.log.start.click()                      # writes the list of now, without asking Steam again
+        asked = len(self.client.sent)
+        self.wait()
+        self.until(lambda: self.s.inventory_log_keep == "all")
+        self.assertEqual(self.s.inventory_log_keep, "all")
+        self.assertEqual(len(self.client.sent), asked)
+        page.refresh()
+        self.wait()
+        self.assertFalse(page.log.start.isVisible())
+        lines = len({i.market_key for i in page.desk.items})
+        self.until(lambda: len(page.log.changes.model.rows()) == lines)
+        self.assertEqual(len(page.log.changes.model.rows()), lines)
+        with mock.patch.object(self.client, "inventory", lambda *_a, **_k: []):
+            page.desk.load()
+            self.wait()
+        page.refresh()
+        self.wait()
+        self.until(lambda: len(page.log.changes.model.rows()) > lines)
+        self.assertEqual(sum(e.what == "gone" for e in page.log.changes.model.rows()), lines)
+        page.log.kinds.setCurrentIndex(2)           # only prices
+        self.assertEqual(page.log.changes.model.rows(), [])
+        page.log.mode.setCurrentIndex(1)            # today everything is gone, yesterday nothing was known
+        self.assertEqual(page.log.state.model.rows(), [])
+        self.assertTrue(page.log.day.isVisible())
+        self.assertFalse(page.log.span.isVisible())
+
+    def test_one_thing(self):
+        self.price()
+        self.s.inventory_log_keep = "all"
+        self.page.desk.note_log()
+        item = next(i for i in self.page.desk.items if i.marketable)
+        self.page.show_log(item.market_key, item.name)
+        self.wait()
+        page = self.page.one
+        self.until(lambda: page.table.model.rows())
+        self.assertIn("EUR", page.numbers.text())
+        self.assertEqual(len(page.table.model.rows()), 1)
+        page.keep.setCurrentIndex(inv.il.ITEM_KEEPS.index("7"))
+        self.wait()
+        self.until(lambda: self.s.inventory_log_items)
+        self.assertEqual(self.s.inventory_log_items, {item.market_key: "7"})
+        page.keep.setCurrentIndex(0)
+        self.wait()
+        self.until(lambda: not self.s.inventory_log_items)
+        self.assertEqual(self.s.inventory_log_items, {})
+        page.pick(3)
+        self.assertEqual(self.s.inventory_chart_days, 3)
+        page.reject()
+
+    def test_a_shorter_time_asks_before_lines_are_lost(self):
+        page, il = self.page, inv.il
+        self.s.inventory_log_keep = "all"
+        things = {i.market_key: il.Thing(i.name, i.game, i.game_appid, i.count) for i in page.desk.items}
+        for days in (100, 90):
+            page.desk.logbook.note(page.desk.client.steamid, things, 3, il.Rules(0), time.time() - days * il.DAY)
+            things = {k: replace(v, count=v.count + 1) for k, v in things.items()}
+        self.answer = False
+        page.panel.choices["inventory_log_keep"].setCurrentIndex(il.KEEPS.index("30"))
+        self.wait()
+        self.assertEqual(self.s.inventory_log_keep, "all")
+        self.until(lambda: page.panel.choices["inventory_log_keep"].currentIndex() == il.KEEPS.index("all"))
+        self.assertEqual(page.panel.choices["inventory_log_keep"].currentIndex(), il.KEEPS.index("all"))
+        self.answer = True
+        page.panel.change("inventory_log_keep", "30")
+        self.wait()
+        self.until(lambda: self.s.inventory_log_keep == "30")
+        self.assertEqual(self.s.inventory_log_keep, "30")
+
+    def test_the_inventory_is_read_by_itself(self):
+        page, engine = self.page, self.win.live.engine
+        with mock.patch.object(page.desk, "load") as load:
+            page.read_for_log()                     # switched off
+            self.wait()
+            load.assert_not_called()
+            self.s.inventory_log_keep = "all"
+            engine.hold.parts = frozenset({"tools"})        # "Stop everything" holds
+            page.read_for_log()
+            self.wait()
+            load.assert_not_called()
+            engine.hold.parts = frozenset()
+            page.read_for_log()
+            self.wait()
+            self.until(lambda: load.called)
+            load.assert_called_once_with(prices=False)
+            page.read_for_log()                     # the next try only after an hour
+            self.wait()
+            load.assert_called_once()
+            page._log_after = 0.0
+            page.desk.note_log()                    # just read
+            page.read_for_log()
+            self.wait()
+            load.assert_called_once()
 
     def test_history_worth_and_market_views(self):
         self.price()
