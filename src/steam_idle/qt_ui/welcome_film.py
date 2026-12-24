@@ -106,6 +106,21 @@ class Pack:
         return [name for way in zip(stops, stops[1:]) for name in self.flights[way]]
 
 
+def pack_problem() -> str:
+    """Is the room in this program and can its pictures be read? ``""`` = yes. For the check of the packed program."""
+    file = find_pack()
+    if file is None:
+        return "missing"
+    try:
+        pack = Pack(file)
+        try:
+            return "" if pack.picture(pack.looks["room"][0]).size() == pack.size else "unreadable"
+        finally:
+            pack.close()
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile) as exc:
+        return f"broken ({exc})"
+
+
 def read_cover(file: Path | bytes, size: QSize) -> Optional[QImage]:
     """The picture, already small and cut to ``size``; JPEG files are read small, which is much faster."""
     if isinstance(file, bytes):

@@ -294,6 +294,13 @@ class FilmTest(unittest.TestCase):
             self.assertEqual(len(corners), 8)
             self.assertEqual(self.pack.mask(name).size(), self.pack.size, name)
 
+    def test_the_packed_program_is_checked_for_it(self):
+        self.assertEqual(self.wf.pack_problem(), "")
+        with mock.patch.object(self.wf, "find_pack", lambda: None):
+            self.assertEqual(self.wf.pack_problem(), "missing")
+        with mock.patch.object(self.wf, "find_pack", lambda: Path(__file__)):
+            self.assertIn("broken", self.wf.pack_problem())
+
     def test_every_stop_can_be_reached_from_every_other(self):
         for a in self.pack.looks:
             for b in self.pack.looks:

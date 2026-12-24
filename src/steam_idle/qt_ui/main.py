@@ -77,13 +77,15 @@ def main(argv: list[str] | None = None) -> int:
     win.start(sys.argv[1:])
     QTimer.singleShot(0, welcome.window_ready)
     if SMOKE_TEST in sys.argv:
-        from . import gpu_guard
+        from . import gpu_guard, welcome_film
 
         def report() -> None:
             gpu = gpu_guard.gpu_render_modules()
             print("QT-SMOKE gpu=" + (",".join(gpu) or "none") + " system="
                   + (",".join(gpu_guard.system_graphics_modules()) or "none"), flush=True)
-            app.exit(1 if gpu else 0)
+            room = welcome_film.pack_problem()
+            print("QT-SMOKE room=" + (room or "ok"), flush=True)
+            app.exit(1 if gpu or room else 0)
 
         QTimer.singleShot(4000, report)
     code = app.exec()
