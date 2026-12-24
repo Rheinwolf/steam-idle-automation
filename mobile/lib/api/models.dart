@@ -38,6 +38,8 @@ class Pc {
     this.relay,
   }) : name = name ?? host;
 
+  /// "Windows 11", "Ubuntu 24.04" and so on, sent by the PC since v4.7.9; '' = not known.
+  final String os;
   final String id, host, token, name, app, version;
 
   /// Pinned SHA-256 fingerprint of the PC's certificate (hex); empty = plain HTTP.
