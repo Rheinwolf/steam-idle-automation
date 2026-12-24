@@ -7,17 +7,17 @@ the environment (an older version simply ignores it) and an empty file as the si
 """
 from __future__ import annotations
 
+import contextlib
 import os
 import time
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Callable, Optional
 
 from PySide6.QtCore import QEventLoop, QPoint, QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QGuiApplication, QPainter
 from PySide6.QtWidgets import QApplication, QWidget
 
-from .. import __version__, config as cfg, updater
+from .. import __version__, config as cfg, safe_store, updater
 from ..debug_log import dlog_info
 
 MARK = "SIA_UPDATE_CARD"
@@ -49,8 +49,17 @@ def unpack(raw: Optional[str]) -> Optional[Note]:
         return None
 
 
-def sign_file() -> Path:
-    return cfg.DATA_DIR / SIGN
+def is_up() -> bool:
+    """Has the new program laid its card?"""
+    try:
+        return os.path.exists(safe_store.inside(cfg.DATA_DIR, SIGN))
+    except OSError:
+        return False
+
+
+def _forget() -> None:
+    with contextlib.suppress(OSError):      # not there, or the folder cannot be written to
+        os.unlink(safe_store.inside(cfg.DATA_DIR, SIGN))
 
 
 class UpdateCard(QWidget):
@@ -142,11 +151,11 @@ class OldCard:
         try:
             self.card.go_on(2)
             if knows:
-                sign_file().unlink(missing_ok=True)
+                _forget()
                 os.environ[MARK] = self.card.note.pack()
             start()
             end = time.monotonic() + WAIT
-            while knows and time.monotonic() < end and not sign_file().exists():
+            while knows and time.monotonic() < end and not is_up():
                 QApplication.processEvents(QEventLoop.ProcessEventsFlag.ExcludeUserInputEvents, 50)
                 time.sleep(0.03)
         finally:
@@ -164,7 +173,8 @@ def left_behind(env=None) -> Optional[Note]:
 def say_up() -> None:
     """The old program may go now."""
     try:
-        sign_file().touch()
+        with open(safe_store.inside(cfg.DATA_DIR, SIGN), "w", encoding="utf-8"):
+            pass
     except OSError as exc:
         dlog_info("update", f"the old program was not told that the card is up: {exc}")
 
@@ -178,4 +188,4 @@ def take_over(note: Note, t, dark: bool, accent: str) -> UpdateCard:
 def put_away(card: UpdateCard) -> None:
     """The window stands; the old program has read the sign and is gone."""
     card.close()
-    sign_file().unlink(missing_ok=True)
+    _forget()

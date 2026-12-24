@@ -245,7 +245,7 @@ class SeenTest(unittest.TestCase):
         self.assertFalse(card.isVisible())
         self.assertNotIn(update_card.MARK, os.environ)
         update_card.put_away(made[0])
-        self.assertFalse(update_card.sign_file().exists())
+        self.assertFalse(update_card.is_up())
 
     def test_no_waiting_for_a_version_without_a_card(self):
         old, seen = self.old_card("front", "4.7.2"), []
