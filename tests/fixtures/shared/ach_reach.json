@@ -1,0 +1,2526 @@
+{
+ "about": "Table \"what is possible\" of the Achievements tab. rows: [appid, unlocked, achievements], free: [appid, achievements], texts are German.",
+ "cases": [
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {},
+   "catalog": "ready",
+   "complete": true,
+   "name": "one game of the store is not checked yet",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "11",
+     "1.622",
+     "42 (2,6 %)",
+     "≥ 1.122",
+     "42"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (90 % sind fertig).",
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full",
+    "202": "full"
+   },
+   "settings": {},
+   "catalog": "ready",
+   "complete": true,
+   "name": "everything checked",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "11",
+     "1.622",
+     "42 (2,6 %)",
+     "1.202",
+     "42 (3,5 %)"
+    ]
+   ],
+   "notes": [
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {
+    "ach_table_gone": true
+   },
+   "catalog": "ready",
+   "complete": true,
+   "name": "games that are no longer sold count as well",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "14",
+     "2.207",
+     "42 (1,9 %)",
+     "≥ 1.122",
+     "42"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 4 Spiele sind noch nicht geprüft (71 % sind fertig).",
+    "Mit dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {
+    "ach_table_only_games": true
+   },
+   "catalog": "ready",
+   "complete": true,
+   "name": "only real games",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "10",
+     "1.562",
+     "42 (2,7 %)",
+     "≥ 1.122",
+     "42"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (90 % sind fertig).",
+    "Nicht dabei: 70 Achievements in 1 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {
+    "profile_scan_scope": "library"
+   },
+   "catalog": "ready",
+   "complete": true,
+   "name": "only the library is checked",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "11",
+     "1.622",
+     "42 (2,6 %)",
+     "≥ 1.122",
+     "42"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (90 % sind fertig).",
+    "Rest von Steam: wird nicht geprüft – „nur meine Bibliothek“ ist gewählt.",
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {
+    "ach_table_games": false,
+    "ach_table_have": false
+   },
+   "catalog": "ready",
+   "complete": true,
+   "name": "few columns",
+   "table": [
+    [
+     "",
+     "Achievements",
+     "Zählt für Steam"
+    ],
+    [
+     "Bibliothek",
+     "67",
+     "47"
+    ],
+    [
+     "Mit allen Free Packages",
+     "157",
+     "97"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "1.622",
+     "≥ 1.122"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (90 % sind fertig).",
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {
+    "ach_count_steam": false
+   },
+   "catalog": "ready",
+   "complete": true,
+   "name": "without the Steam count",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "11",
+     "1.622",
+     "42 (2,6 %)"
+    ]
+   ],
+   "notes": [
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {},
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {},
+   "catalog": "off",
+   "complete": true,
+   "name": "no catalog",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "Braucht den Steam-Katalog (Einstellungen, „Cache“)",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {},
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {},
+   "catalog": "wait",
+   "complete": true,
+   "name": "catalog still loading",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "Der Steam-Katalog wird noch geladen",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "300": {
+     "ach": null,
+     "kind": null,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "301": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": true,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {},
+   "catalog": "ready",
+   "complete": true,
+   "name": "catalog half full",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "11",
+     "≥ 1.622",
+     "42",
+     "≥ 1.122",
+     "42"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (90 % sind fertig).",
+    "Der Steam-Katalog wird noch gefüllt, die letzte Zeile wächst also noch.",
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [
+    [
+     1,
+     5,
+     10
+    ],
+    [
+     2,
+     0,
+     20
+    ],
+    [
+     3,
+     7,
+     7
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     null
+    ],
+    [
+     6,
+     99,
+     30
+    ]
+   ],
+   "free": [
+    [
+     1,
+     10
+    ],
+    [
+     100,
+     50
+    ],
+    [
+     100,
+     null
+    ],
+    [
+     101,
+     40
+    ],
+    [
+     102,
+     null
+    ],
+    [
+     103,
+     0
+    ]
+   ],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {},
+   "catalog": "ready",
+   "complete": false,
+   "name": "app list not read to the end",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "4",
+     "67",
+     "42 (62,7 %)",
+     "47",
+     "42 (89,4 %)"
+    ],
+    [
+     "Mit allen Free Packages",
+     "6",
+     "157",
+     "42 (26,8 %)",
+     "97",
+     "42 (43,3 %)"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "11",
+     "≥ 1.622",
+     "42",
+     "≥ 1.122",
+     "42"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (90 % sind fertig).",
+    "Der Steam-Katalog wird noch gefüllt, die letzte Zeile wächst also noch.",
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  },
+  {
+   "rows": [],
+   "free": [],
+   "apps": {
+    "1": {
+     "ach": 10,
+     "kind": 0,
+     "price": 999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "100": {
+     "ach": 50,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "200": {
+     "ach": 1000,
+     "kind": 0,
+     "price": 1999,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "201": {
+     "ach": 300,
+     "kind": 0,
+     "price": 499,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "202": {
+     "ach": 80,
+     "kind": 0,
+     "price": 99,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "203": {
+     "ach": 60,
+     "kind": 1,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "204": {
+     "ach": 500,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "205": {
+     "ach": 70,
+     "kind": 0,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "206": {
+     "ach": 90,
+     "kind": 0,
+     "price": -1,
+     "free": true,
+     "package": 0,
+     "store_ach": null,
+     "soon": true
+    },
+    "207": {
+     "ach": 0,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    },
+    "208": {
+     "ach": null,
+     "kind": 0,
+     "price": 5,
+     "free": false,
+     "package": 0,
+     "store_ach": false,
+     "soon": false
+    },
+    "209": {
+     "ach": 25,
+     "kind": 0,
+     "price": 0,
+     "free": false,
+     "package": 9,
+     "store_ach": null,
+     "soon": false
+    },
+    "210": {
+     "ach": 15,
+     "kind": -1,
+     "price": -1,
+     "free": false,
+     "package": 0,
+     "store_ach": null,
+     "soon": false
+    }
+   },
+   "statuses": {
+    "1": "full",
+    "2": "limited",
+    "3": "unknown",
+    "6": "full",
+    "100": "full",
+    "101": "limited",
+    "200": "full",
+    "201": "limited",
+    "203": "limited",
+    "204": "unknown",
+    "209": "full"
+   },
+   "settings": {},
+   "catalog": "ready",
+   "complete": true,
+   "name": "empty library",
+   "table": [
+    [
+     "",
+     "Spiele",
+     "Achievements",
+     "Davon hast du",
+     "Zählt für Steam",
+     "Davon hast du"
+    ],
+    [
+     "Bibliothek",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Mit allen Free Packages",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "Alle Spiele auf Steam",
+     "7",
+     "1.525",
+     "0 (0,0 %)",
+     "≥ 1.085",
+     "0"
+    ]
+   ],
+   "notes": [
+    "≥ heißt „mindestens“: 1 Spiele sind noch nicht geprüft (85 % sind fertig).",
+    "Nicht dabei: 585 Achievements in 3 Spielen, die es nicht mehr zu kaufen gibt."
+   ]
+  }
+ ]
+}

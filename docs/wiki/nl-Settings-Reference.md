@@ -227,6 +227,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_chart_*` | 90, `day`, `auto` | Grafiek: periode in dagen (0 = alles), staaf per `day`/`week`/`month`/`year`, bron, logaritmische schaal, lopend totaal |
 | `ach_count_library` | aan | elke prestatie van de bibliotheek tellen |
 | `ach_count_steam` | aan | tellen zoals het Steam-profiel (1.0.9) |
+| `ach_table_on` | aan | Tabel "bibliotheek, gratis pakketten, heel Steam" tonen op het tabblad Prestaties (2.2.1) |
+| `ach_table_games` | aan | Kolom met het aantal spellen (2.2.1) |
+| `ach_table_have` | aan | Kolom met wat je al hebt (2.2.1) |
+| `ach_table_gone` | uit | Ook spellen meetellen die niet meer te koop zijn (2.2.1) |
+| `ach_table_only_games` | uit | "Alle spellen op Steam": alleen echte spellen, geen demo's of software (2.2.1) |
 | `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (1.1.9) |
 | `cache_dir` | leeg | eigen map voor alle caches; leeg = `<gegevensmap>\cache` (1.1.9) |
 | `log_dir` | leeg | eigen map voor de logbestanden; leeg = gegevensmap (1.8.3) |

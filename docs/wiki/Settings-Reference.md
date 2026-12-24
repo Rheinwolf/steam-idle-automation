@@ -227,6 +227,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_chart_*` | 90, `day`, `auto` | Chart: period in days (0 = everything), bar per `day`/`week`/`month`/`year`, source, logarithmic scale, running total |
 | `ach_count_library` | on | count every achievement of the library |
 | `ach_count_steam` | on | count like the Steam profile (1.0.9) |
+| `ach_table_on` | on | Show the table "library, free packages, all of Steam" in the Achievements tab (2.2.1) |
+| `ach_table_games` | on | Column with the number of games (2.2.1) |
+| `ach_table_have` | on | Column with what you already have (2.2.1) |
+| `ach_table_gone` | off | Also count games that are no longer sold (2.2.1) |
+| `ach_table_only_games` | off | "Every game on Steam": only real games, no demos or software (2.2.1) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (1.1.9) |
 | `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (1.1.9) |
 | `log_dir` | empty | own folder for the log files; empty = data folder (1.8.3) |

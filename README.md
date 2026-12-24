@@ -349,6 +349,7 @@ steam-idle serve playtime
 | 2.1.8 | Achievements are counted once during a run; playtime and status line follow the open view; the classic window redraws without lag | ✅ |
 | 2.1.9 | Package catalog: every package on Steam in the cache database, kept fresh by Steam's list of changes | ✅ |
 | 2.2.0 | Change log window: unfinished versions are marked, and every older version can be brought back | ✅ |
+| 2.2.1 | Table in the Achievements tab: library, free packages and every game on Steam, each with what the Steam profile counts | ✅ |
 
 ## For developers
 

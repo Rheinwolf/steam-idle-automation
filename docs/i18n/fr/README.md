@@ -337,6 +337,7 @@ steam-idle serve playtime
 | 2.1.8 | Les succès sont comptés une seule fois pendant une session ; temps de jeu et ligne d’état suivent la vue ouverte ; la fenêtre classique se redessine sans saccades | ✅ |
 | 2.1.9 | Catalogue des packs : chaque pack de Steam dans la base de cache, tenu à jour par la liste des changements de Steam | ✅ |
 | 2.2.0 | Journal des modifications : les versions inachevées sont signalées, et chaque ancienne version peut être reprise | ✅ |
+| 2.2.1 | Tableau dans l'onglet Succès : bibliothèque, paquets gratuits et tous les jeux sur Steam, avec ce que compte le profil Steam | ✅ |
 
 ## Communauté
 

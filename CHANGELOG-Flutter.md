@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.2.1] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
+
 ## [2.2.0] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

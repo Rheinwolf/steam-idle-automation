@@ -227,6 +227,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_chart_*` | 90, `day`, `auto` | Grafico: periodo in giorni (0 = tutto), barra per `day`/`week`/`month`/`year`, fonte, scala logaritmica, totale progressivo |
 | `ach_count_library` | attivo | contare tutti gli obiettivi della libreria |
 | `ach_count_steam` | attivo | contare come il profilo Steam (1.0.9) |
+| `ach_table_on` | attivo | Mostra la tabella "libreria, pacchetti gratuiti, tutto Steam" nella scheda Obiettivi (2.2.1) |
+| `ach_table_games` | attivo | Colonna con il numero di giochi (2.2.1) |
+| `ach_table_have` | attivo | Colonna con quelli che hai già (2.2.1) |
+| `ach_table_gone` | disattivato | Conta anche i giochi non più in vendita (2.2.1) |
+| `ach_table_only_games` | disattivato | "Tutti i giochi su Steam": solo giochi veri, niente demo né software (2.2.1) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (1.1.9) |
 | `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (1.1.9) |
 | `log_dir` | vuoto | cartella propria per i registri; vuoto = cartella dei dati (1.8.3) |
