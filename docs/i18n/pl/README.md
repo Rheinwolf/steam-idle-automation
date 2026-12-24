@@ -417,6 +417,7 @@ steam-idle serve playtime
 | 2.3.5 | Aktualizacje dobrze widoczne: przyciski na pasku tytułu, powiadomienie Windows z odliczaniem i karta, gdy okna nie ma | ✅ |
 | 2.3.6 | Usterki z codziennego użycia: pliki w użyciu, gry odrzucane przez Steam i logowanie do rynku | ✅ |
 | 2.3.7 | Powiadomienia prosto z aplikacji w telefonie, bez ntfy: od razu na Androidzie, przygotowane dla iPhone'a | ✅ |
+| 2.3.8 | Ekwipunek zapamiętany na stałe: zawartość, ceny, historia cen i na życzenie cały rynek Steam | ✅ |
 
 ## Społeczność
 

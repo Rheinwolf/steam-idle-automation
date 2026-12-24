@@ -322,6 +322,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `inventory_load_pause` | 3.0 | Pausa entre dos inventarios (segundos) (1.9.3) |
 | `inventory_double` | market | Doble clic (1.9.3) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Columnas (1.9.3) |
+| `inventory_old_prices` | on | Seguir mostrando precios antiguos (en gris) hasta que haya nuevos (2.3.8) |
+| `inventory_worth` | on | Anotar una vez al día cuánto vale el inventario (2.3.8) |
+| `inventory_history_auto` | off | Cargar el historial junto con los precios (una pregunta más por artículo) (2.3.8) |
+| `inventory_history_hours` | 168 | Volver a pedir un historial después de (horas) (2.3.8) |
+| `inventory_history_days` | 0 | Días de historial por artículo (0 = todo) (2.3.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarma de ofertas |
 | `savegame_dir` / `savegame_keep` | carpeta de datos / 10 | partidas guardadas |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
@@ -355,6 +360,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `pkgs_recent` | 100000 | Números más recientes en la pasada corta (2.1.9) |
 | `pkgs_pause_ms` | 500 | Pausa entre dos preguntas (ms) (2.1.9) |
 | `pkgs_single` | off | Mostrar también los paquetes de un solo juego en la búsqueda de paquetes (2.1.9) |
+| `mkt_on` | off | Guardar todo el mercado de Steam en la caché (2.3.8) |
+| `mkt_scope` | all | Qué cargar (2.3.8) |
+| `mkt_auto` | on | Volver a cargarlo todo automáticamente (2.3.8) |
+| `mkt_days` | 30 | Cargar de nuevo después de (días) (2.3.8) |
+| `mkt_pause` | 5 | Pausa entre dos preguntas (segundos) (2.3.8) |
+| `mkt_rest_minutes` | 5 | Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (2.3.8) |
+| `mkt_only` | "" | Solo estos juegos (AppID) (2.3.8) |
+| `mkt_skip` | "" | Omitir estos juegos (AppID) (2.3.8) |
+| `mkt_points` | 60 | Precios anteriores que guardar por artículo (2.3.8) |
+| `mkt_results` | 1000 | Máximo de resultados mostrados (2.3.8) |
+| `mkt_convert` | on | Convertir los precios a mi moneda (2.3.8) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil

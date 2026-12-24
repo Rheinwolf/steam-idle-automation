@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 2.3.5 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
 | 2.3.6 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 | 2.3.7 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
+| 2.3.8 | Inventory kept for good: contents, prices, price history, and the whole Steam market if you like | ✅ |
 
 ## For developers
 

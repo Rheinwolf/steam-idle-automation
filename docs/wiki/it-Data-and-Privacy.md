@@ -21,6 +21,8 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `family.json` (1.6.9) | Famiglia di Steam: membri, giochi condivisi, ultime partite |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Registro delle modifiche, caricato da GitHub |
 | `steam_packages` / `steam_cache.db` (2.1.9) | Catalogo dei pacchetti: tutti i pacchetti di Steam: nome, prezzo, contenuto, anche fuori dal negozio. Aggiorna chiede prezzi e modifiche e non elimina nulla. |
+| `price_history` / `steam_cache.db` (2.3.8) | Storici dei prezzi: quanto costavano gli oggetti e quanto valeva il tuo inventario. Aggiorna li segna come vecchi e alla prossima occhiata si chiede di nuovo a Steam; non si perde nulla. |
+| `market_catalog` / `steam_cache.db` (2.3.8) | Mercato di Steam: ogni oggetto del mercato di Steam con prezzo e offerte. Aggiorna ripercorre il mercato e non elimina nulla. |
 | `own_games.json` (1.7.2) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `window_python.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |

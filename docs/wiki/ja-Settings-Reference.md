@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | インベントリ間の待ち時間（秒） (1.9.3) |
 | `inventory_double` | market | ダブルクリック (1.9.3) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 列 (1.9.3) |
+| `inventory_old_prices` | on | 新しい価格が来るまで古い価格を（灰色で）表示する (2.3.8) |
+| `inventory_worth` | on | インベントリの価値を 1 日 1 回書き留める (2.3.8) |
+| `inventory_history_auto` | off | 価格と一緒に推移も読み込む（アイテムごとに質問が 1 つ増えます） (2.3.8) |
+| `inventory_history_hours` | 168 | 推移をもう一度聞くまでの時間（時間） (2.3.8) |
+| `inventory_history_days` | 0 | アイテムごとに残す推移の日数（0 = すべて） (2.3.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | 短い一巡で調べる最新のパッケージ番号の数 (2.1.9) |
 | `pkgs_pause_ms` | 500 | 問い合わせの間隔（ms） (2.1.9) |
 | `pkgs_single` | off | ゲームが 1 本だけのパッケージもパック検索に表示する (2.1.9) |
+| `mkt_on` | off | Steam マーケット全体をキャッシュに保つ (2.3.8) |
+| `mkt_scope` | all | 読み込むもの (2.3.8) |
+| `mkt_auto` | on | 自動で全部を読み込み直す (2.3.8) |
+| `mkt_days` | 30 | 読み込み直すまでの日数 (2.3.8) |
+| `mkt_pause` | 5 | 質問と質問の間隔（秒） (2.3.8) |
+| `mkt_rest_minutes` | 5 | 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍） (2.3.8) |
+| `mkt_only` | "" | このゲームだけ (AppID) (2.3.8) |
+| `mkt_skip` | "" | このゲームを除く (AppID) (2.3.8) |
+| `mkt_points` | 60 | アイテムごとに残す以前の価格の数 (2.3.8) |
+| `mkt_results` | 1000 | 検索で表示する最大件数 (2.3.8) |
+| `mkt_convert` | on | 価格を自分の通貨に換算する (2.3.8) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン

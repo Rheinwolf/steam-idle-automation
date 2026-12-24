@@ -421,6 +421,7 @@ steam-idle serve playtime
 | 2.3.5 | Updates gut sichtbar: Knöpfe in der Titelleiste, Windows-Benachrichtigung mit Countdown und eine Karte, solange das Fenster weg ist | ✅ |
 | 2.3.6 | Fehler aus dem Alltag: Dateien in Benutzung, von Steam abgelehnte Spiele und die Anmeldung am Markt | ✅ |
 | 2.3.7 | Benachrichtigungen direkt aus der Handy-App, ohne ntfy: auf Android sofort, fürs iPhone vorbereitet | ✅ |
+| 2.3.8 | Inventar dauerhaft gemerkt: Inhalt, Preise, Preisverlauf und auf Wunsch der ganze Steam-Markt | ✅ |
 
 ## Community
 

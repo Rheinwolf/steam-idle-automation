@@ -21,6 +21,8 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `family.json` (1.6.9) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Wijzigingen, geladen van GitHub |
 | `steam_packages` / `steam_cache.db` (2.1.9) | Pakkettencatalogus: elk pakket van Steam: naam, prijs, inhoud, ook buiten de winkel. Verversen vraagt prijzen en wijzigingen op en verwijdert niets. |
+| `price_history` / `steam_cache.db` (2.3.8) | Prijsverlopen: wat voorwerpen vroeger kostten en wat je inventaris waard was. Vernieuwen markeert ze als oud, bij de volgende blik wordt Steam opnieuw gevraagd; er gaat niets verloren. |
+| `market_catalog` / `steam_cache.db` (2.3.8) | Steam-markt: elk voorwerp van de Steam-markt met prijs en aanbiedingen. Vernieuwen loopt de markt opnieuw door en verwijdert niets. |
 | `own_games.json` (1.7.2) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |

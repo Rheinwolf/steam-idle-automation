@@ -417,6 +417,7 @@ steam-idle serve playtime
 | 2.3.5 | Updates goed zichtbaar: knoppen in de titelbalk, Windows-melding met aftelbalk en een kaart zolang het venster weg is | ✅ |
 | 2.3.6 | Fouten uit het dagelijks gebruik: bestanden in gebruik, spellen die Steam weigert en de aanmelding bij de markt | ✅ |
 | 2.3.7 | Meldingen rechtstreeks uit de telefoonapp, zonder ntfy: meteen op Android, voorbereid voor de iPhone | ✅ |
+| 2.3.8 | Inventaris blijvend bewaard: inhoud, prijzen, prijsverloop en als je wilt de hele Steam-markt | ✅ |
 
 ## Community
 

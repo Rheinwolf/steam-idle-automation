@@ -21,6 +21,8 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `family.json` (1.6.9) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Değişiklik günlüğü, GitHub'dan yüklenir |
 | `steam_packages` / `steam_cache.db` (2.1.9) | Paket kataloğu: Steam'in her paketi: ad, fiyat, içerik, mağaza dışındakiler de. Yenileme fiyatları ve değişiklikleri sorar, hiçbir şeyi silmez. |
+| `price_history` / `steam_cache.db` (2.3.8) | Fiyat geçmişleri: eşyaların eskiden kaç para olduğu ve envanterinin değeri. Yenile onları eski olarak işaretler, bir sonraki bakışta Steam'e yeniden sorulur; hiçbir şey kaybolmaz. |
+| `market_catalog` / `steam_cache.db` (2.3.8) | Steam pazarı: Steam pazarının her eşyası, fiyatı ve teklifleriyle. Yenile pazarı baştan dolaşır ve hiçbir şey silmez. |
 | `own_games.json` (1.7.2) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `window_python.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |

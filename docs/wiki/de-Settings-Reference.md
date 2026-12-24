@@ -322,6 +322,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `inventory_load_pause` | 3.0 | Pause zwischen zwei Inventaren (Sekunden) (1.9.3) |
 | `inventory_double` | market | Doppelklick (1.9.3) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Spalten (1.9.3) |
+| `inventory_old_prices` | on | Alte Preise (grau) weiter zeigen, bis es neue gibt (2.3.8) |
+| `inventory_worth` | on | Einmal am Tag aufschreiben, was das Inventar wert ist (2.3.8) |
+| `inventory_history_auto` | off | Preisverlauf zusammen mit den Preisen laden (eine Frage mehr je Gegenstand) (2.3.8) |
+| `inventory_history_hours` | 168 | Preisverlauf neu fragen nach (Stunden) (2.3.8) |
+| `inventory_history_days` | 0 | Tage Verlauf je Gegenstand behalten (0 = alles) (2.3.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
@@ -355,6 +360,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `pkgs_recent` | 100000 | Neueste Paketnummern im kurzen Durchlauf (2.1.9) |
 | `pkgs_pause_ms` | 500 | Pause zwischen zwei Fragen (ms) (2.1.9) |
 | `pkgs_single` | off | Auch Pakete mit nur einem Spiel in der Paketsuche zeigen (2.1.9) |
+| `mkt_on` | off | Den ganzen Steam-Markt im Cache halten (2.3.8) |
+| `mkt_scope` | all | Was geladen wird (2.3.8) |
+| `mkt_auto` | on | Von selbst alles neu laden (2.3.8) |
+| `mkt_days` | 30 | Neu laden nach (Tagen) (2.3.8) |
+| `mkt_pause` | 5 | Pause zwischen zwei Fragen (Sekunden) (2.3.8) |
+| `mkt_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (2.3.8) |
+| `mkt_only` | "" | Nur diese Spiele (AppIDs) (2.3.8) |
+| `mkt_skip` | "" | Diese Spiele auslassen (AppIDs) (2.3.8) |
+| `mkt_points` | 60 | Frühere Preise je Gegenstand behalten (2.3.8) |
+| `mkt_results` | 1000 | Höchstens so viele Treffer zeigen (2.3.8) |
+| `mkt_convert` | on | Preise in meine Währung umrechnen (2.3.8) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

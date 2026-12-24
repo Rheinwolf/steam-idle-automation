@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | दो इन्वेंटरी के बीच विराम (सेकंड) (1.9.3) |
 | `inventory_double` | market | डबल-क्लिक (1.9.3) |
 | `inventory_columns` | name, game, kind, count, net, total, state | कॉलम (1.9.3) |
+| `inventory_old_prices` | on | नई कीमतें आने तक पुरानी कीमतें (धूसर) दिखाते रहें (2.3.8) |
+| `inventory_worth` | on | दिन में एक बार लिखें कि इन्वेंटरी कितने की है (2.3.8) |
+| `inventory_history_auto` | off | कीमतों के साथ इतिहास भी लोड करें (हर वस्तु पर एक सवाल और) (2.3.8) |
+| `inventory_history_hours` | 168 | इतिहास फिर पूछें इतने घंटे बाद (2.3.8) |
+| `inventory_history_days` | 0 | हर वस्तु के इतिहास के इतने दिन रखें (0 = सब कुछ) (2.3.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | छोटे दौर में सबसे नए पैकेज नंबर (2.1.9) |
 | `pkgs_pause_ms` | 500 | दो सवालों के बीच विराम (ms) (2.1.9) |
 | `pkgs_single` | off | पैक खोज में एक ही गेम वाले पैकेज भी दिखाएँ (2.1.9) |
+| `mkt_on` | off | पूरा Steam बाज़ार कैश में रखें (2.3.8) |
+| `mkt_scope` | all | क्या लोड करें (2.3.8) |
+| `mkt_auto` | on | सब कुछ अपने आप फिर से लोड करें (2.3.8) |
+| `mkt_days` | 30 | फिर से लोड करें इतने दिन बाद (2.3.8) |
+| `mkt_pause` | 5 | दो सवालों के बीच विराम (सेकंड) (2.3.8) |
+| `mkt_rest_minutes` | 5 | "बहुत ज़्यादा अनुरोध" के बाद विराम (मिनट, हर बार दोगुना) (2.3.8) |
+| `mkt_only` | "" | केवल ये गेम (AppID) (2.3.8) |
+| `mkt_skip` | "" | ये गेम छोड़ें (AppID) (2.3.8) |
+| `mkt_points` | 60 | हर वस्तु की इतनी पुरानी कीमतें रखें (2.3.8) |
+| `mkt_results` | 1000 | खोज में अधिकतम नतीजे (2.3.8) |
+| `mkt_convert` | on | कीमतें मेरी मुद्रा में बदलें (2.3.8) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट

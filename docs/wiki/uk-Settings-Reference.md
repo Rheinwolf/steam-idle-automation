@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | Пауза між двома інвентарями (секунди) (1.9.3) |
 | `inventory_double` | market | Подвійне клацання (1.9.3) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Стовпці (1.9.3) |
+| `inventory_old_prices` | on | Показувати старі ціни (сірим), доки немає нових (2.3.8) |
+| `inventory_worth` | on | Раз на день записувати, скільки коштує інвентар (2.3.8) |
+| `inventory_history_auto` | off | Завантажувати історію разом із цінами (на одне запитання більше на предмет) (2.3.8) |
+| `inventory_history_hours` | 168 | Запитувати історію знову через (годин) (2.3.8) |
+| `inventory_history_days` | 0 | Днів історії на предмет (0 = усе) (2.3.8) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | Найновіші номери в короткому проході (2.1.9) |
 | `pkgs_pause_ms` | 500 | Пауза між запитами (мс) (2.1.9) |
 | `pkgs_single` | off | Показувати в пошуку наборів і пакети з однією грою (2.1.9) |
+| `mkt_on` | off | Тримати весь ринок Steam у кеші (2.3.8) |
+| `mkt_scope` | all | Що завантажувати (2.3.8) |
+| `mkt_auto` | on | Завантажувати все знову автоматично (2.3.8) |
+| `mkt_days` | 30 | Завантажувати знову через (днів) (2.3.8) |
+| `mkt_pause` | 5 | Пауза між запитаннями (секунди) (2.3.8) |
+| `mkt_rest_minutes` | 5 | Пауза після «забагато запитів» (хвилини, щоразу подвоюється) (2.3.8) |
+| `mkt_only` | "" | Лише ці ігри (AppID) (2.3.8) |
+| `mkt_skip` | "" | Пропустити ці ігри (AppID) (2.3.8) |
+| `mkt_points` | 60 | Зберігати попередніх цін на предмет (2.3.8) |
+| `mkt_results` | 1000 | Показувати щонайбільше результатів (2.3.8) |
+| `mkt_convert` | on | Перераховувати ціни в мою валюту (2.3.8) |
 | `cleanup_steam_leftovers` | увімк. | залишки Steam |
 
 ## Пульт з телефона
