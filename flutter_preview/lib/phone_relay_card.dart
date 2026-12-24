@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'core/remote_relay.dart';
 import 'core/relay_setup.dart';
+import 'core/remote_server.dart';
 import 'theme.dart';
 
-/// v4.5.9, settings card 25: the letter box in the user's own Cloudflare account, a test, what the phone
+/// v4.5.9, the road part of the phone remote's settings card: the letter box in the user's own Cloudflare account, a test, what the phone
 /// may do on the road, and a check of the other way (Tailscale).
 class PhoneRelayCard extends StatefulWidget {
   const PhoneRelayCard({
@@ -62,6 +65,8 @@ class _PhoneRelayCardState extends State<PhoneRelayCard> {
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(rlT('rl_part_road'), style: text.copyWith(fontSize: 14, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 4),
       Text(rlT('rl_hint'), style: small),
       option('remote_relay', 'rl_enable', ready),
       Text(relay.line(),
@@ -69,26 +74,29 @@ class _PhoneRelayCardState extends State<PhoneRelayCard> {
           style: TextStyle(color: state == 'error' ? p.danger : p.text, fontSize: 12.5, fontWeight: FontWeight.w600)),
       if (ready) SelectableText('${rlT('rl_url')}: ${relay.text('remote_relay_url')}', style: small),
       const SizedBox(height: 8),
-      Text(rlT('rl_steps'), style: text.copyWith(height: 1.4)),
-      const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 6, children: [
-        button('relay_signup', 'rl_signup', () => widget.openUrl(kCloudflareSignUp)),
-        button('relay_token_page', 'rl_token_page', () => widget.openUrl(cloudflareTokenUrl())),
-      ]),
-      const SizedBox(height: 8),
-      TextField(
-        key: const ValueKey('relay_token'),
-        controller: _token,
-        obscureText: true,
-        enableSuggestions: false,
-        autocorrect: false,
-        style: text,
-        decoration: InputDecoration(isDense: true, labelText: rlT('rl_token')),
-        onSubmitted: busy ? null : (_) => _setUp(),
-      ),
-      const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 6, children: [
+      if (busy || relay.needsSetup) ...[
+        Text(rlT('rl_steps'), style: text.copyWith(height: 1.4)),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 6, children: [
+          button('relay_signup', 'rl_signup', () => widget.openUrl(kCloudflareSignUp)),
+          button('relay_token_page', 'rl_token_page', () => widget.openUrl(cloudflareTokenUrl())),
+        ]),
+        const SizedBox(height: 8),
+        TextField(
+          key: const ValueKey('relay_token'),
+          controller: _token,
+          obscureText: true,
+          enableSuggestions: false,
+          autocorrect: false,
+          style: text,
+          decoration: InputDecoration(isDense: true, labelText: rlT('rl_token')),
+          onSubmitted: busy ? null : (_) => _setUp(),
+        ),
+        const SizedBox(height: 8),
         button('relay_set_up', 'rl_set_up', busy ? null : _setUp, main: true),
+        const SizedBox(height: 8),
+      ],
+      Wrap(spacing: 8, runSpacing: 6, children: [
         button('relay_test', 'rl_test', ready && !busy && !relay.testing ? relay.test : null),
         button('relay_remove', 'rl_remove', ready && !busy
             ? () async {
@@ -120,21 +128,89 @@ class _PhoneRelayCardState extends State<PhoneRelayCard> {
   }
 }
 
-/// Below the addresses for the QR code: why Cloudflare is not among them, and whether that way is set up.
-class RelayPickNote extends StatelessWidget {
-  const RelayPickNote({super.key, required this.palette, required this.relay});
+/// Which way phones use right now, looked up again every two seconds.
+class RelayWayLine extends StatefulWidget {
+  const RelayWayLine({super.key, required this.palette, required this.relay});
 
   final AppPalette palette;
   final RemoteRelay relay;
 
   @override
+  State<RelayWayLine> createState() => _RelayWayLineState();
+}
+
+class _RelayWayLineState extends State<RelayWayLine> {
+  late final Timer _look = Timer.periodic(const Duration(seconds: 2), (_) {
+    if (mounted) setState(() {});
+  });
+
+  @override
+  void initState() {
+    super.initState();
+    _look;
+  }
+
+  @override
+  void dispose() {
+    _look.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Text(widget.relay.wayLine(),
+      key: const ValueKey('relay_way'),
+      style: TextStyle(color: widget.palette.accent, fontSize: 14, fontWeight: FontWeight.w800));
+}
+
+/// The addresses for the QR code. The one in use stays until another one is confirmed.
+class PhoneAddressPicker extends StatelessWidget {
+  const PhoneAddressPicker({
+    super.key,
+    required this.palette,
+    required this.addresses,
+    required this.used,
+    required this.label,
+    required this.confirm,
+    required this.onChosen,
+  });
+
+  final AppPalette palette;
+  final List<RemoteAddress> addresses;
+  final int used;
+  final String Function(RemoteAddress address) label;
+  final Future<bool> Function(String message) confirm;
+  final void Function(String ip) onChosen;
+
+  Future<void> _choose(int i) async {
+    if (i == used) return;
+    final old = addresses[used].ip, ip = addresses[i].ip;
+    if (await confirm(rlT('rl_addr_ask', {'old': old, 'new': ip}))) onChosen(ip);
+  }
+
+  @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(rlT('rl_addr_title'), style: TextStyle(color: palette.muted, fontSize: 12)),
+        for (var i = 0; i < addresses.length; i++)
+          InkWell(
+            key: ValueKey('phone_address_$i'),
+            onTap: () => unawaited(_choose(i)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(i == used ? Icons.check_circle_rounded : Icons.circle_outlined,
+                    size: 15, color: i == used ? palette.accent : palette.muted),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(label(addresses[i]),
+                      style: TextStyle(
+                          color: i == used ? palette.text : palette.muted,
+                          fontSize: 12.5,
+                          fontWeight: i == used ? FontWeight.w700 : FontWeight.w400)),
+                ),
+              ]),
+            ),
+          ),
+        const SizedBox(height: 4),
         Text(rlT('rl_pick_hint'), style: TextStyle(color: palette.muted, fontSize: 11.5)),
-        const SizedBox(height: 3),
-        ListenableBuilder(
-          listenable: relay,
-          builder: (_, __) => Text(relay.pickLine(),
-              key: const ValueKey('relay_pick'), style: TextStyle(color: palette.text, fontSize: 12.5)),
-        ),
       ]);
 }

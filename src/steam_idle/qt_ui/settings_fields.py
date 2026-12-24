@@ -794,8 +794,12 @@ GROUPS: tuple[Group, ...] = (
     Group("remote", "remote_group", "PHONE", (
         Section(items=(
             switch("remote_enabled", "remote_enable"),
-            Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "remote_addresses")),
-        ), hint="remote_intro"),
+            Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
+        ), hint="rl_intro"),
+        Section("rl_part_road", items=(
+            switch("remote_relay", "rl_enable"),
+            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
+        ), hint="rl_hint"),
         Section(items=(
             number("remote_port", 1024, 65_535),
             switch("remote_tls", hint="remote_tls_hint"),
@@ -805,14 +809,6 @@ GROUPS: tuple[Group, ...] = (
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
             choice("remote_cert_unit", _pairs("remote_unit_", ("days", "weeks")), "remote_renew_interval",
                    when=lambda s: s.remote_cert_renew == "interval", needs=on("remote_tls")),
-        ), advanced=True),
-    )),
-    Group("relay", "rl_title", "CLOUD", (
-        Section(items=(
-            switch("remote_relay", "rl_enable"),
-            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
-        ), hint="rl_hint"),
-        Section(items=(
             switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
@@ -1016,7 +1012,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "relay", "push", "phone_login", "ai", "cli")),
+    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
 )
 
 
