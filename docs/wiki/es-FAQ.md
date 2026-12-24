@@ -49,6 +49,7 @@ El programa Python habla 17: inglés, alemán, francés, español, italiano, por
 | La ventana de inicio de sesión se cierra al instante | Actualización de Edge/Chrome; reintenta o usa otro navegador. |
 | La ventana se congela en *Buscar actualización* (Python, 3.6.8–3.8.6) | Corregido en 3.8.7. Instala 3.8.7 una vez con el Setup de Windows de la página de versiones (no desde la ventana de actualización). |
 | La comprobación del perfil de Steam vuelve a empezar por mi biblioteca una y otra vez | Corregido en 3.8.9: las respuestas siguen válidas al menos 7 días. *Temas y ajustes → Caché y catálogo de Steam* ③ muestra ambas etapas. |
+| Número de logros demasiado alto durante una sesión (Python, hasta 4.6.0) | Corregido en 4.6.1. Solo se mostraba mal, no se desbloqueó nada de más. |
 | La caché «Detalles de apps» solo tiene unas docenas de entradas | Normal: solo se llena cuando hace falta al canjear paquetes gratuitos, para apps que el catálogo de Steam no puede responder. |
 | El móvil no conecta | ¿Misma Wi-Fi? ¿Cortafuegos permitido? ¿Mando activado? ¿Dirección correcta (no 127.0.0.1)? Fuera de casa: *Control remoto fuera de casa (sin VPN)* / Tailscale. |
 | El navegador avisa del certificado | Normal (certificado autofirmado). Continúa una vez. |

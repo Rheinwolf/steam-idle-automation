@@ -49,6 +49,7 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 | A janela de login fecha na hora | Atualização do Edge/Chrome; tente de novo ou use outro navegador. |
 | A janela trava em *Procurar atualização* (Python, 3.6.8–3.8.6) | Corrigido na 3.8.7. Instale a 3.8.7 uma vez com o Setup do Windows da página de versões (não pela janela de atualização). |
 | A verificação do perfil da Steam recomeça na minha biblioteca sem parar | Corrigido na 3.8.9: as respostas valem por pelo menos 7 dias. *Temas e configurações → Cache e catálogo da Steam* ③ mostra as duas etapas. |
+| Número de conquistas alto demais durante uma execução (Python, até 4.6.0) | Corrigido na 4.6.1. Só a exibição estava errada, nada a mais foi desbloqueado. |
 | O cache "Detalhes de apps" tem só algumas dezenas de entradas | Normal: só se enche quando necessário ao resgatar pacotes gratuitos, para apps que o catálogo da Steam não consegue responder. |
 | O celular não conecta | Mesmo Wi-Fi? Firewall liberado? Controle ligado? Endereço certo (não 127.0.0.1)? Fora de casa: *Controle remoto fora de casa (sem VPN)* / Tailscale. |
 | O navegador avisa sobre o certificado | Normal (certificado autoassinado). Continue uma vez. |

@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Opgelost – Speeltijd- en prestatiecijfers kloppen en haperen niet meer
+- **Prestaties tellen maar één keer (Python-vensters):** werd de bibliotheek tijdens een run ververst, dan werd alles wat al ontgrendeld was nog eens opgeteld. In een echte run waren er 628 ontgrendeld en werden er 1093 getoond. De vensters tellen nu vanaf het begin van de run, ook na een update, een stop of een pauze. Ook de resterende tijd krimpt niet meer ten onrechte.
+- **Cijfers die bij elkaar passen:** een spel dat onder Prestaties draait, krijgt zijn uren nu ook in de speeltijdlijst. Een laat antwoord van Steam neemt geen cijfers meer terug. Na handmatig vergrendelen of ontgrendelen toont de lijst meteen het juiste aantal. De regel onderaan hoort bij de weergave die open is.
+- **Minder haperen in het klassieke venster:** de achtergrond gaat opzij terwijl het venster één keer per seconde opnieuw tekent, en een lijst die niemand ziet wordt niet getekend. Gemeten op een testcomputer met 3.955 spellen en een drukke achtergrond: ongeveer 0,05 in plaats van 0,4 tot 1,2 seconde per keer.
+
 ## [4.6.0] – 2026-12-24
 
 ### Opgelost – Het blijven 32 spellen als je er zelf een start

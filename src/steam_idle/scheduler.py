@@ -186,9 +186,10 @@ def start_minutes(rec: "handoff.HandoffJob", settings: Settings) -> int:
 
 
 def note_hours(into: dict[int, float], reached: Mapping[int, float]) -> None:
-    """Remember the hours ended runs reached; the highest number per game counts."""
+    """Remember the hours ended runs reached; the highest number per game counts.
+    The same for achievement counts (v4.6.1)."""
     for appid, hours in reached.items():
-        into[appid] = max(into.get(appid, 0.0), hours)
+        into[appid] = max(into.get(appid, 0), hours)
 
 
 def reaches_target(game: Game, settings: Settings) -> bool:
@@ -545,6 +546,9 @@ class JobView:
     # start + elapsed instead of "library + elapsed": the library is refreshed while
     # the game runs and Steam's number already contains part of this run.
     start_hours: float = -1.0
+    # Achievements the game had when this run started (-1 = unknown), for the same reason:
+    # shown is start + unlocked_now, never "library + unlocked_now" (v4.6.1).
+    start_unlocked: int = -1
 
     @property
     def fraction(self) -> float:
@@ -563,7 +567,7 @@ class Snapshot:
     # appid -> hours the game had when its run ended (start + run time). Never "add this on top":
     # the library may be newer than the start of the run and contain part of it (v4.2.5).
     completed: dict[int, float] = field(default_factory=dict)
-    completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> newly unlocked in ended jobs
+    completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> count reached by ended jobs
     known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
     endless: bool = False
     waiting_for_games: bool = False
@@ -597,6 +601,7 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
 ACHIEVEMENT_LINE = re.compile(
     r"Achievements: (\d+) newly unlocked, (\d+) in total(?:, (\d+) remaining)?(?:, (\d+) protected)?")
 SINGLE_ACHIEVEMENT_LINE = re.compile(r"Achievement (\d+)/(\d+):")
+START_ACHIEVEMENT_LINE = re.compile(r"Achievements at start: (\d+)/(\d+)")
 
 
 class Job:
@@ -621,6 +626,7 @@ class Job:
         self.achievements_remaining: Optional[int] = None
         self.achievements_protected: Optional[int] = None
         self.unlocked_now = 0
+        self.start_unlocked = game.achievements_unlocked  # until the worker has asked Steam itself
         self.achievements_total: Optional[int] = game.achievements_total
         env = environment_for(game.appid)
         if not getattr(sys, "frozen", False):
@@ -661,6 +667,9 @@ class Job:
         single = SINGLE_ACHIEVEMENT_LINE.search(line)
         if single:
             self.unlocked_now = max(self.unlocked_now, int(single.group(1)))
+        began = START_ACHIEVEMENT_LINE.search(line)
+        if began:
+            self.start_unlocked, self.achievements_total = int(began.group(1)), int(began.group(2))
         found = ACHIEVEMENT_LINE.search(line)
         if found:
             self.achievements = (int(found.group(1)), int(found.group(2)))
@@ -688,7 +697,7 @@ class Job:
             created=handoff.pid_created(pid), stop_file=str(self.stop_file), seconds=float(self.seconds),
             started_wall=time.time() - max(0.0, time.monotonic() - self.started), state=self.state,
             unlocked_now=self.unlocked_now, achievements_total=self.achievements_total,
-            playtime_minutes=self.game.playtime_minutes, achievements_unlocked=self.game.achievements_unlocked,
+            playtime_minutes=self.game.playtime_minutes, achievements_unlocked=self.start_unlocked,
         )
 
     def running(self) -> bool:
@@ -755,6 +764,7 @@ class AdoptedJob(Job):
         self.achievements_remaining = None
         self.achievements_protected = None
         self.unlocked_now = record.unlocked_now
+        self.start_unlocked = game.achievements_unlocked
         self.achievements_total = record.achievements_total if record.achievements_total is not None \
             else game.achievements_total
         self.adopted = True
@@ -938,6 +948,12 @@ class Scheduler:
                     # The library read just now already contains the run so far. The run time is
                     # counted from its start, so the playtime has to be the one from back then.
                     game = replace(game, playtime_minutes=start_minutes(rec, self.settings))
+                # The same for achievements (v4.6.1). Never more than Steam has now: v4.6.0 and
+                # older could hand over a number that was counted twice.
+                start = rec.achievements_unlocked
+                if game.achievements_total is not None:
+                    start = min(start, game.achievements_unlocked)
+                game = replace(game, achievements_unlocked=start)
                 if not handoff.same_process(rec.pid, rec.created):
                     lines, _ = handoff.read_out_lines(rec.stop_file)
                     if handoff.final_status_in(lines) == "finished":
@@ -1402,7 +1418,7 @@ class Scheduler:
         return count
 
     def flush_completed_deltas(self) -> tuple[dict[int, float], dict[int, int]]:
-        """Atomically read and clear what ended runs reached (hours) and unlocked, for a fresh library merge."""
+        """Atomically read and clear what ended runs reached (hours, achievements), for a fresh library merge."""
         with self._lock:
             comp = dict(self.completed)
             comp_u = dict(self.completed_unlocked)
@@ -1410,11 +1426,17 @@ class Scheduler:
             self.completed_unlocked.clear()
             return comp, comp_u
 
-    def seconds_for(self, game: Game) -> float:
+    def forget_unlocked(self, appid: int) -> None:
+        """The count of this game was just read from Steam, so what a run reached is out of date."""
+        with self._lock:
+            self.completed_unlocked.pop(appid, None)
+
+    def seconds_for(self, game: Game, pace: Optional[dict] = None) -> float:
         if self.fixed_seconds is not None:
             return self.fixed_seconds
         if self.mode == MODE_ACHIEVEMENTS:
-            pace = unlock_pacing.options_from(self.settings)
+            if pace is None:
+                pace = unlock_pacing.options_from(self.settings)
             if unlock_pacing.is_active(pace):
                 total = game.achievements_total or 0
                 open_count = max(0, total - game.achievements_unlocked) if total else 12
@@ -1432,7 +1454,8 @@ class Scheduler:
     def snapshot(self) -> Snapshot:
         with self._lock:
             running = [JobView(j.game.appid, j.game.name, j.state, j.elapsed(), j.remaining(), j.seconds,
-                               j.unlocked_now, j.achievements_total, j.game.playtime_hours)
+                               j.unlocked_now, j.achievements_total, j.game.playtime_hours,
+                               getattr(j, "start_unlocked", -1))
                        for j in self.jobs]
             pending = list(self.pending)
             history = list(self.history)
@@ -1442,8 +1465,9 @@ class Scheduler:
             known_totals = dict(self.known_totals)
             waiting = bool(self.watch_mode and not self.jobs and not self.pending and not self._stop.is_set())
         endless = (self.fixed_seconds is None and self.mode != MODE_ACHIEVEMENTS and is_endless_mode(self.settings))
+        pace = unlock_pacing.options_from(self.settings) if self.mode == MODE_ACHIEVEMENTS else None  # once, not per game
         remaining = 0.0 if endless else estimate_remaining([j.remaining for j in running],
-                                                           [self.seconds_for(g) for g in pending], self.parallel_limit)
+                                                           [self.seconds_for(g, pace) for g in pending], self.parallel_limit)
         return Snapshot(running, pending, history, finished, self.total, remaining,
                         completed, completed_unlocked, known_totals, endless=endless,
                         waiting_for_games=waiting)
@@ -1476,11 +1500,12 @@ class Scheduler:
                 job.finish()
                 if self.slot_pool is not None:
                     self.slot_pool.release(job.game.appid)
-                if self.mode != MODE_ACHIEVEMENTS and job.state != "starting":
+                if job.state != "starting":     # Steam counts the time in both modes
                     note_hours(self.completed, {job.game.appid: job.game.playtime_hours + job.elapsed() / 3600})
                 detail = ""
-                if job.unlocked_now > 0:
-                    self.completed_unlocked[job.game.appid] = self.completed_unlocked.get(job.game.appid, 0) + job.unlocked_now
+                reached = max(0, getattr(job, "start_unlocked", job.game.achievements_unlocked)) + job.unlocked_now
+                if job.unlocked_now > 0 or job.achievements is not None:
+                    note_hours(self.completed_unlocked, {job.game.appid: reached})
                 if job.achievements_total is not None:
                     self.known_totals[job.game.appid] = job.achievements_total
                 if job.achievements is not None:
@@ -1488,7 +1513,7 @@ class Scheduler:
                     detail = f"{job.achievements[0]}/{job.achievements[1]}"
                 if job.game.appid in self._requeue and job.final_status != "finished" and not self._stop.is_set():
                     self._requeue.discard(job.game.appid)
-                    game = job.game
+                    game = replace(job.game, achievements_unlocked=max(job.game.achievements_unlocked, reached))
                     if self.mode == MODE_IDLE and job.state != "starting":
                         game = replace(game, playtime_minutes=game.playtime_minutes + int(job.elapsed() // 60))
                     if (self.mode == MODE_IDLE and self.fixed_seconds is None

@@ -334,6 +334,7 @@ steam-idle serve playtime
 | 4.5.8 | Oude gegevensmap verbinden na een nieuwe Windows: herkend en samengevoegd, niets wordt overschreven | ✅ |
 | 4.5.9 | Telefoonbediening onderweg zonder VPN: via een postbus in je eigen gratis Cloudflare-account; Tailscale blijft als optie met stap-voor-staphulp | ✅ |
 | 4.6.0 | Idle-spellen maken vanzelf plaats als je een spel start, het blijven er 32; geen 33 spellen na een update | ✅ |
+| 4.6.1 | Prestaties worden tijdens een run één keer geteld; speeltijd en statusregel volgen de open weergave; het klassieke venster tekent zonder haperen | ✅ |
 
 ## Community
 

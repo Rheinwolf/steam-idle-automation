@@ -154,7 +154,7 @@ import 'unlock_pacing_card.dart';
 import 'update_auto_widgets.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '4.6.0';
+const String kAppVersion = '4.6.1';
 
 Future<void> main(List<String> args) async {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -2323,7 +2323,7 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() {
       for (final item in _games) {
         if (item.appid == aid) {
-          item.achUnlocked = u;
+          item.achUnlocked = item.achReached = u;
           if (t > 0) item.achTotal = t;
         }
       }
@@ -2342,7 +2342,7 @@ class _PreviewShellState extends State<PreviewShell>
       for (final item in _games) {
         if (item.appid == aid) {
           name = item.name;
-          item.achUnlocked = u;
+          item.achUnlocked = item.achReached = u;
           if (t > 0) item.achTotal = t;
           final capped = _userConfig.achievementsMax > 0 && newly >= _userConfig.achievementsMax;
           if (u < t && UnlockPacing.mayLeaveLocked(_userConfig.paceOptions)) {
@@ -8986,6 +8986,17 @@ class _PreviewShellState extends State<PreviewShell>
             AchievementView.applyPercentages(
                 res.rows, await _extras.ratesOf(g.appid, _extraOpts['ach_rates_days']! as num));
           }
+          if (res.rows.isNotEmpty && mounted) {
+            // v4.6.1: the exact number from Steam's client, also when it is lower (locked again)
+            final (got, total, _) = AchievementView.summary(res.rows);
+            setState(() {
+              for (final item in _games.where((x) => x.appid == g.appid)) {
+                item.achReached = 0;
+                item.achUnlocked = got;
+                item.achTotal = total;
+              }
+            });
+          }
           if (!ctx.mounted) return;
           setD(() {
             busy = false;
@@ -9559,7 +9570,7 @@ class _PreviewShellState extends State<PreviewShell>
                     for (final g in _games) {
                       final p = batch[g.appid];
                       if (p != null) {
-                        g.achUnlocked = p.$1;
+                        g.achUnlocked = RunControl.achKnown(g, p.$1);
                         g.achTotal = p.$2;
                       }
                     }

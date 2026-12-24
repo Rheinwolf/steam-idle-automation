@@ -334,6 +334,7 @@ steam-idle serve playtime
 | 4.5.8 | Conectar uma pasta de dados antiga depois de um Windows novo: reconhecida e mesclada, nada é sobrescrito | ✅ |
 | 4.5.9 | Controle pelo celular fora de casa sem VPN: por uma caixa postal na sua própria conta gratuita da Cloudflare; o Tailscale continua como opção com ajuda passo a passo | ✅ |
 | 4.6.0 | Jogos em idle cedem a vaga sozinhos quando você inicia um jogo, e continuam 32; sem 33 jogos depois de uma atualização | ✅ |
+| 4.6.1 | As conquistas são contadas uma única vez durante uma execução; tempo de jogo e linha de status seguem a visão aberta; a janela clássica se redesenha sem travar | ✅ |
 
 ## Comunidade
 

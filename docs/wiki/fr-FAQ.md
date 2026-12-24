@@ -49,6 +49,7 @@ Le programme Python en parle 17 : anglais, allemand, français, espagnol, italie
 | La fenêtre de connexion se ferme aussitôt | Mise à jour d'Edge/Chrome ; réessayez ou changez de navigateur. |
 | La fenêtre se fige sur *Rechercher une mise à jour* (Python, 3.6.8–3.8.6) | Corrigé en 3.8.7. Installez 3.8.7 une fois avec le Setup Windows de la page des versions (pas via la fenêtre de mise à jour). |
 | La vérification du profil Steam recommence sans cesse à ma bibliothèque | Corrigé en 3.8.9 : les réponses restent fraîches au moins 7 jours. *Thèmes & Paramètres → Cache & catalogue Steam* ③ montre les deux étapes. |
+| Nombre de succès trop élevé pendant une session (Python, jusqu’à 4.6.0) | Corrigé dans la 4.6.1. Seul l’affichage était faux, rien de plus n’a été débloqué. |
 | Le cache « Détails des apps » n'a que quelques dizaines d'entrées | Normal : il ne se remplit qu'au besoin lors de la récupération de packages gratuits, pour les apps auxquelles le catalogue Steam ne peut pas répondre. |
 | Le téléphone ne se connecte pas | Même Wi-Fi ? Pare-feu autorisé ? Télécommande activée ? Bonne adresse (pas 127.0.0.1) ? En déplacement : *Télécommande en déplacement (sans VPN)* / Tailscale. |
 | Le navigateur avertit du certificat | Normal (certificat auto-signé). Continuez une fois. |

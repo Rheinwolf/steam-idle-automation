@@ -9,6 +9,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.1] – 2026-12-24
+
+### Corrigé – Les chiffres de temps de jeu et de succès sont justes et ne saccadent plus
+- **Les succès sont comptés une seule fois (fenêtres Python) :** quand la bibliothèque était actualisée pendant une session, tout ce qui était déjà débloqué était ajouté une deuxième fois. Dans une vraie session, 628 étaient débloqués et 1093 affichés. Les fenêtres comptent maintenant depuis le début de la session, aussi après une mise à jour, un arrêt ou une pause. Le temps restant ne diminue plus par erreur non plus.
+- **Des chiffres cohérents :** un jeu lancé dans Succès gagne maintenant ses heures aussi dans la liste du temps de jeu. Une réponse tardive de Steam ne fait plus reculer les chiffres. Après un verrouillage ou un déblocage à la main, la liste affiche aussitôt le bon nombre. La ligne du bas correspond à la vue ouverte.
+- **Moins de saccades dans la fenêtre classique :** l’arrière-plan cède la place pendant que la fenêtre se redessine une fois par seconde, et une liste que personne ne voit n’est pas dessinée. Mesuré sur une machine de test avec 3 955 jeux et un arrière-plan chargé : environ 0,05 au lieu de 0,4 à 1,2 seconde par affichage.
+
 ## [4.6.0] – 2026-12-24
 
 ### Corrigé – On reste à 32 jeux quand tu en lances un toi-même
