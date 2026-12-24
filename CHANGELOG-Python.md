@@ -16,7 +16,10 @@ A version that is missing here contains no changes to this program.
 - **“History”:** A new view lists all changes; “What was there on a day” shows what you owned on any day and what it was worth then. Right-click an item and choose “Number and price over time” for its chart, list and CSV export.
 - **You choose how long:** 3, 7, 14 or 30 days, 3 or 6 months, 1 year, everything, or your own number of days; for all items or for a single one. A shorter time asks before older entries are deleted. The inventory can be read by itself every 24 hours, so no day is missed.
 - **Charts** of prices and worth now also offer 3, 7 and 14 days and 6 months.
-- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+### Fixed – A rare crash
+- **Looking for a hang could cause a crash:** Since v4.7.7 the log notes where the window got stuck. Looking there could keep a half-drawn part of the window alive for too long, and the program could crash. Now it only reads along.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
 ## [4.7.7] – 2026-12-24
 

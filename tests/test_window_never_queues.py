@@ -124,6 +124,40 @@ class WindowTest(unittest.TestCase):
 
 
 class BusyTest(unittest.TestCase):
+    def test_looking_keeps_nothing_alive(self):
+        """v4.7.8: a painter that outlived its paintEvent crashed Qt on Windows."""
+        from steam_idle.qt_ui import stall_log
+        me, late, stop = threading.get_ident(), [], threading.Event()
+
+        class Painter:
+            def __init__(self, died):
+                self.died = died
+
+            def __del__(self):
+                self.died.append(threading.get_ident())
+
+        def paint(died):
+            painter = Painter(died)
+            return sum(range(300)) + len(painter.died)
+
+        def look():
+            while not stop.is_set():
+                stall_log.where(me)
+
+        other = threading.Thread(target=look)
+        other.start()
+        try:
+            end = time.monotonic() + 2.0
+            while time.monotonic() < end:
+                died = []
+                paint(died)
+                if died != [me]:
+                    late.append(died)
+        finally:
+            stop.set()
+            other.join()
+        self.assertEqual(late, [])
+
     def test_how_long_the_window_is_at_it(self):
         self.addCleanup(give_way.window_rests)
         give_way.window_rests()
