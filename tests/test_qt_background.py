@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device,  # noqa: E402
+from steam_idle import (__version__, autostart, changelog, config as cfg, engine_lifecycle, handoff, other_device, safe_store,  # noqa: E402
                         update_auto, update_tools, updater, window_memory)
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.i18n import Translator  # noqa: E402
@@ -640,10 +640,10 @@ class WindowTest(unittest.TestCase):
             u.finish()
         self.assertEqual(launched[0][:2], ["old.exe", "--after-update"])
         self.assertEqual(told[0][0], "1.0.0")
-        saved = json.loads(cfg.CONFIG_FILE.read_text(encoding="utf-8"))
+        saved = safe_store.read_json(cfg.CONFIG_FILE)
         self.assertEqual((saved["update_mode"], saved["update_auto_download"], saved["check_updates"]), ("off", False, True))
         self.assertTrue(version_back.come_back(cfg.DATA_DIR))
-        self.assertEqual(json.loads(cfg.CONFIG_FILE.read_text(encoding="utf-8"))["update_mode"], "auto")
+        self.assertEqual(safe_store.read_json(cfg.CONFIG_FILE)["update_mode"], "auto")
 
     def test_an_old_version_without_a_file_opens_its_page(self):
         from steam_idle import version_back
