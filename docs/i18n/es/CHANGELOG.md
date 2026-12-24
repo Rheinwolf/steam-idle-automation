@@ -17,6 +17,14 @@ Hasta la v4.7.0 había dos programas para PC. Cada uno tiene su propio registro 
 - **Botón de prueba:** En el PC y en la app del móvil. La app ntfy queda como otra vía, pero ya no hace falta.
 - **Si usas el buzón:** Configúralo una vez más en el PC y los avisos llegarán al momento también fuera de casa. Los móviles siguen vinculados.
 
+## [4.7.3] – 2026-12-24
+
+### Añadido – Actualizaciones bien visibles
+- **Dos botones en la barra de título:** el primero busca una actualización y se convierte en «Actualizar a v…» en cuanto hay una; también muestra la descarga y la cuenta atrás. Al lado, «Novedades» muestra qué ha cambiado. Ambos están en todas las páginas y se pueden desactivar.
+- **Una notificación de Windows de verdad:** antes de una actualización automática avisa el propio Windows, con una barra que cuenta atrás y los botones «Ahora» y «Más tarde». Si Windows se guarda las notificaciones, el aviso aparece en la ventana como antes, ya sin cortarse por abajo.
+- **La ventana ya no desaparece sin más:** mientras el programa pasa a la nueva versión, una pequeña tarjeta ocupa su lugar y dice que tus juegos siguen en marcha.
+- **Aviso después:** tras cada actualización, también si la inicias tú, una notificación dice qué versión funciona ahora, con un botón a las novedades.
+
 ## [4.7.2] – 2026-12-24
 
 ### Añadido – App del móvil: historial de pings

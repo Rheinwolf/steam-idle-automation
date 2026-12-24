@@ -17,6 +17,14 @@ Tot en met v4.7.0 waren er twee programma's voor de pc. Elk heeft een eigen wijz
 - **Testknop:** Op de pc en in de telefoonapp. De app ntfy blijft als andere weg, maar is niet meer nodig.
 - **Als je de postbus gebruikt:** Stel hem op de pc nog één keer in, dan komen meldingen ook onderweg meteen aan. De telefoons blijven gekoppeld.
 
+## [4.7.3] – 2026-12-24
+
+### Toegevoegd – Updates goed zichtbaar
+- **Twee knoppen in de titelbalk:** de eerste zoekt een update en wordt ‘Update naar v…’ zodra er een is; hij toont ook het laden en het aftellen. Daarnaast toont ‘Changelog’ wat er veranderd is. Beide staan op elke pagina en kunnen uit.
+- **Een echte Windows-melding:** vóór een automatische update meldt Windows zich zelf, met een balk die aftelt en de knoppen ‘Nu’ en ‘Later’. Houdt Windows meldingen voor zich, dan verschijnt de melding zoals voorheen in het venster, onderaan niet meer afgesneden.
+- **Het venster verdwijnt niet meer zonder uitleg:** terwijl het programma naar de nieuwe versie gaat, staat er een kleine kaart op zijn plek die zegt dat je games blijven draaien.
+- **Achteraf bericht:** na elke update, ook een die je zelf startte, zegt een melding welke versie nu draait, met een knop naar wat er nieuw is.
+
 ## [4.7.2] – 2026-12-24
 
 ### Toegevoegd – Telefoon-app: pinggeschiedenis

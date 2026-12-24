@@ -19,6 +19,12 @@
 - **イベントヘルパー：** リストの最後のゲームの後、その日の作業を終える前に、Steam がセールのアイテムを付与するまで少し待ちます。
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.3] – 2026-12-24
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
 ## [4.7.2] – 2026-12-24
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

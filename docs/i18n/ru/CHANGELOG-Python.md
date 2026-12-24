@@ -19,6 +19,12 @@
 - **Помощник по событиям:** после последней игры в списке он даёт Steam немного времени на начисление предмета распродажи, прежде чем закончить на этот день.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.3] – 2026-12-24
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
 ## [4.7.2] – 2026-12-24
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).

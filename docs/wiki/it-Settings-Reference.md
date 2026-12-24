@@ -20,6 +20,10 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Momento adatto: `unused` = Quando non uso questo programma da un po' (consigliato), `away` = Quando nessuno è al PC (né mouse né tastiera), `no_games` = Quando qui non è in corso nessun gioco, `start` = Solo subito dopo l'avvio del programma, `now` = Subito, appena scaricato / Attendere questo tempo senza utilizzo (minuti) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Installare solo in certe ore del giorno / Dalle (ora, 0-23) / Alle (ora, 0-23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Preavviso (secondi, 0 = nessuno) / “Più tardi” significa: di nuovo dopo (ore) / Dirmi dopo che cosa è stato installato (4.2.0) |
+| `qt_update_note` | `system` | Mostra gli avvisi di aggiornamento: `system` = Come notifica di Windows, `window` = Nella finestra del programma, `both` = Entrambi. Se Windows trattiene la notifica (disattivata, sessione di concentrazione), compare nella finestra. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Pulsante di aggiornamento nella barra del titolo / Pulsante delle novità nella barra del titolo (4.7.3) |
+| `qt_title_click` | `now` | Clic su “Aggiorna a v…”: `now` = Aggiorna subito, `window` = Mostra prima le novità (4.7.3) |
+| `qt_update_card` | true | Piccola scheda mentre la finestra è via per un aggiornamento. Dice che è in corso un aggiornamento. Non compare se la finestra era nascosta o ridotta a icona. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Installare solo versioni uscite da almeno (ore) / Lasciare almeno questo tempo tra due aggiornamenti automatici (ore) (4.2.0) |
 | `update_unfinished` | `previous` | Quando l'ultima versione è ancora in preparazione: `previous` = Prendi l'ultima versione completa (consigliato), `wait` = Aspetta l'ultima versione, `early` = Prendila appena c'è il file per questo PC (4.1.4) |
 | `update_pending_minutes` | 15 | Mentre una versione è in preparazione, ricontrolla ogni (minuti) (4.1.4) |

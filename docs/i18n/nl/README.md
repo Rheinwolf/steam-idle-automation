@@ -62,7 +62,7 @@ Tien kant-en-klare ontwerpen of je eigen kleuren. Eén klik is genoeg, het venst
 </tr>
 </table>
 
-<sub>Klik op een afbeelding om die groot te zien. De games en getallen op de afbeeldingen zijn verzonnen. De afbeeldingen tonen het Python-programma.</sub>
+<sub>Klik op een afbeelding om die groot te zien. De games en getallen op de afbeeldingen zijn verzonnen.</sub>
 <!-- tour:end -->
 
 ## Eén programma voor de pc
@@ -141,7 +141,7 @@ Je krijgt het overzicht met voortgang en resterende tijd, starten/stoppen voor �
 
 ### 📱 Telefoon-app voor Android en iPhone (nieuw in 3.0.8)
 
-Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Eén Flutter-codebasis voor beide telefoons (`mobile/`); elke release levert hem met hetzelfde versienummer als de pc-programma's.
+Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Eén Flutter-codebasis voor beide telefoons (`mobile/`); elke release levert hem met hetzelfde versienummer als het pc-programma.
 
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` uit de release, open hem en sta één keer *Onbekende apps installeren* toe. Updates installeren over de oude versie heen.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.
@@ -409,6 +409,7 @@ steam-idle serve playtime
 | 4.7.0 | Eén venster voor het pc-programma, dat met Qt; het klassieke venster en het Flutter-programma voor de pc krijgen een afscheidsrelease | ✅ |
 | 4.7.1 | Eén programma voor de pc: het Flutter-programma zit er niet meer bij, de telefoon-apps blijven | ✅ |
 | 4.7.2 | Pinggeschiedenis: elke meting wordt op de pc bewaard, in beide richtingen, en in de telefoon-app getoond | ✅ |
+| 4.7.3 | Updates goed zichtbaar: knoppen in de titelbalk, Windows-melding met aftelbalk en een kaart zolang het venster weg is | ✅ |
 | 4.7.4 | Fouten uit het dagelijks gebruik: bestanden in gebruik, spellen die Steam weigert en de aanmelding bij de markt | ✅ |
 | 4.7.5 | Meldingen rechtstreeks uit de telefoonapp, zonder ntfy: meteen op Android, voorbereid voor de iPhone | ✅ |
 

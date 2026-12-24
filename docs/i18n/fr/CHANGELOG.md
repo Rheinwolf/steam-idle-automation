@@ -17,6 +17,14 @@ Jusqu'à la v4.7.0, il y avait deux programmes pour PC. Chacun a son propre jour
 - **Bouton de test :** Sur le PC et dans l'application mobile. L'application ntfy reste un autre moyen, mais n'est plus nécessaire.
 - **Si vous utilisez la boîte aux lettres :** Configurez-la une fois de plus sur le PC, et les messages arrivent tout de suite en déplacement aussi. Les téléphones restent associés.
 
+## [4.7.3] – 2026-12-24
+
+### Ajouté – Des mises à jour bien visibles
+- **Deux boutons dans la barre de titre :** le premier cherche une mise à jour et devient « Passer à la v… » dès qu'il y en a une ; il montre aussi le téléchargement et le compte à rebours. À côté, « Nouveautés » montre ce qui a changé. Les deux sont présents sur chaque page et peuvent être désactivés.
+- **Une vraie notification Windows :** avant une mise à jour automatique, Windows vous prévient, avec une barre qui décompte et les boutons « Maintenant » et « Plus tard ». Si Windows garde les notifications pour lui, l'avis apparaît dans la fenêtre comme avant, sans être coupé en bas.
+- **La fenêtre ne disparaît plus sans un mot :** pendant le passage à la nouvelle version, une petite carte prend sa place et indique que vos jeux continuent de tourner.
+- **Informé ensuite :** après chaque mise à jour, même lancée par vous, une notification dit quelle version tourne, avec un bouton vers les nouveautés.
+
 ## [4.7.2] – 2026-12-24
 
 ### Ajouté – Application mobile : historique des pings

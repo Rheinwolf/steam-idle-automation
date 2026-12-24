@@ -103,6 +103,13 @@ def save_baton(jobs: Iterable[handoff.HandoffJob], modes: Iterable[str], extra: 
         dlog_warn("update", f"hand-over file not written: {exc}")
 
 
+def icon_file() -> str:
+    """The picture of the program as a .png, for the notifications of Windows."""
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
+    path = base / "assets" / "icon.png"
+    return str(path) if path.is_file() else ""
+
+
 def options(settings: object) -> dict:
     return updater.options_from(settings)
 

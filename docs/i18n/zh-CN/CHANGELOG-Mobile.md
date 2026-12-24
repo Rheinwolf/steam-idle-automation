@@ -10,6 +10,10 @@
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.7.3] – 2026-12-24
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
 ## [4.7.2] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

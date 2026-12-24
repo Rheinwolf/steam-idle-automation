@@ -183,8 +183,9 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final store = _Store(), s = AppState(store: store);
       addTearDown(s.dispose);
-      Future<void> settle() async {
-        for (var i = 0; i < 15; i++) {
+      // The list is read in an isolate, which takes its time on a busy machine: wait for the result, not for the clock.
+      Future<void> settle([Finder? result]) async {
+        for (var i = 0; i < 15 || (i < 400 && result != null && result.evaluate().isEmpty); i++) {
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
           await tester.pump(const Duration(milliseconds: 100));
         }
@@ -193,7 +194,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: VersionTile(s))));
       await tester.tap(find.text(t('app_version', [kAppVersion])));
       await tester.pump();
-      await settle();
+      await settle(find.text('v99.0.0'));
       expect(find.text('v99.0.0'), findsOneWidget);
       expect(find.text(t('cl_new')), findsOneWidget);
       expect(find.text('(${t('cl_preview')})'), findsOneWidget);
@@ -218,7 +219,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('cl_options')));
       await settle();
       await tester.tap(find.byType(CheckedPopupMenuItem<String>).first);
-      await settle();
+      await settle(find.text('v1.0.0'));
       expect(store.prefs.logOthers, isTrue);
       await tester.tap(find.text('v1.0.0'));
       await tester.pump();

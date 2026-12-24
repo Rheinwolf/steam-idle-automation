@@ -19,6 +19,12 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Ayudante de eventos:** tras el último juego de la lista da a Steam un momento para añadir el objeto de las rebajas antes de parar por ese día.
 - **Tests:** +3 (`tests/test_safe_store.py`), +2 (`tests/test_event_helper.py`), +2 (`tests/test_together.py`), +1 (`tests/test_community_login.py`), +1 (`tests/test_licence.py`), +1 (`tests/test_qt_inventory.py`)
 
+## [4.7.3] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +16 (`tests/test_qt_update_seen.py`)
+
 ## [4.7.2] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

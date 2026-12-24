@@ -10,6 +10,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.7.3] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.7.2] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

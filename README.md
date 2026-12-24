@@ -60,7 +60,7 @@ Ten ready-made designs or your own colours. A click is enough, the window change
 </tr>
 </table>
 
-<sub>Click a picture to see it large. The games and numbers in the pictures are made up. The pictures show the Python program.</sub>
+<sub>Click a picture to see it large. The games and numbers in the pictures are made up.</sub>
 <!-- tour:end -->
 
 ## One program for the PC
@@ -419,6 +419,7 @@ steam-idle serve playtime
 | 4.7.0 | One window for the PC program, the Qt one; the classic window and the Flutter program for the PC get a goodbye release | ✅ |
 | 4.7.1 | One program for the PC: the Flutter program is no longer included, the phone apps stay | ✅ |
 | 4.7.2 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
+| 4.7.3 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
 | 4.7.4 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 | 4.7.5 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
 

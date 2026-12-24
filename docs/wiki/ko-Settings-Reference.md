@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 적당한 때: `unused` = 이 프로그램을 한동안 쓰지 않을 때(권장), `away` = PC 앞에 아무도 없을 때(마우스·키보드 사용 없음), `no_games` = 여기서 실행 중인 게임이 없을 때, `start` = 프로그램을 시작한 직후에만, `now` = 내려받는 즉시 / 사용하지 않은 채 기다릴 시간(분) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 하루 중 정해진 시간에만 설치 / 시작(시, 0~23) / 끝(시, 0~23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 미리 알리는 시간(초, 0 = 알리지 않음) / ‘나중에’를 누르면 다시 시도할 때까지(시간) / 설치 후 무엇이 설치되었는지 알림 (4.2.0) |
+| `qt_update_note` | `system` | 업데이트 알림 표시 위치: `system` = Windows 알림, `window` = 프로그램 창 안, `both` = 둘 다. Windows가 알림을 표시하지 않으면(꺼짐, 집중 세션) 창에 표시됩니다. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | 제목 표시줄의 업데이트 버튼 / 제목 표시줄의 변경 내역 버튼 (4.7.3) |
+| `qt_title_click` | `now` | ‘v… 업데이트’를 클릭하면: `now` = 바로 업데이트, `window` = 먼저 새로운 점 표시 (4.7.3) |
+| `qt_update_card` | true | 업데이트로 창이 사라진 동안 작은 카드 표시. 업데이트 중임을 알려 줍니다. 창이 숨겨졌거나 최소화된 경우에는 표시되지 않습니다. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 나온 지 이만큼 지난 버전만 설치(시간) / 두 자동 업데이트 사이의 최소 간격(시간) (4.2.0) |
 | `update_unfinished` | `previous` | 최신 버전을 아직 만드는 중일 때: `previous` = 완성된 최신 버전 사용(권장), `wait` = 최신 버전 기다리기, `early` = 이 PC용 파일이 준비되는 즉시 사용 (4.1.4) |
 | `update_pending_minutes` | 15 | 버전을 만드는 동안 다시 확인하는 간격(분) (4.1.4) |

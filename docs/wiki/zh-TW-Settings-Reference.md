@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合適的時機: `unused` = 我有一段時間沒使用本程式時（建議）, `away` = 電腦前沒有人時（無滑鼠和鍵盤操作）, `no_games` = 此處沒有遊戲執行時, `start` = 僅在程式啟動後不久, `now` = 下載完成後立即 / 閒置多久後安裝（分鐘） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 僅在一天中的特定時段安裝 / 從（時，0–23） / 到（時，0–23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / 「稍後」表示：多久後再試（小時） / 安裝後告訴我裝了什麼 (4.2.0) |
+| `qt_update_note` | `system` | 更新提示顯示於: `system` = Windows 通知, `window` = 程式視窗內, `both` = 兩者都顯示. 如果 Windows 不顯示通知（已關閉、專注時段），則會顯示在視窗中。 (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | 標題列中的更新按鈕 / 標題列中的更新日誌按鈕 (4.7.3) |
+| `qt_title_click` | `now` | 點擊「更新到 v…」時: `now` = 立即更新, `window` = 先顯示新內容 (4.7.3) |
+| `qt_update_card` | true | 視窗因更新消失時顯示小卡片. 告訴你正在更新。如果視窗已隱藏或最小化，則不顯示。 (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 僅安裝已發布至少這麼久的版本（小時） / 兩次自動更新之間至少間隔（小時） (4.2.0) |
 | `update_unfinished` | `previous` | 最新版本仍在產生時: `previous` = 使用最新的完整版本（建議）, `wait` = 等待最新版本, `early` = 本機所需檔案一就緒就使用 (4.1.4) |
 | `update_pending_minutes` | 15 | 版本產生期間的複查間隔（分鐘） (4.1.4) |
