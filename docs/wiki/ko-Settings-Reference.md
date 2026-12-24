@@ -269,6 +269,15 @@
 | `free_live_claim` | 꺼짐 | Free Packages가 실행 중이 아니어도 바로 추가 |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 켜짐 / 6 / 30 | 아직 출시되지 않은 패키지 기억; …시간마다 다시 확인; …일 뒤 잊기 |
 | `free_live_catalog` | 켜짐 | 변경된 게임을 Steam 카탈로그에 기록(`catalog_cache` 필요) |
+| `free_dlc` | 켜짐 | 모든 게임의 무료 DLC 찾기 (4.8.4) |
+| `free_dlc_own` | 켜짐 | 이미 가진 게임도 (4.8.4) |
+| `free_dlc_first` | new | 대기열 맨 앞: `new` = 방금 추가한 게임의 DLC, `all` = 모든 무료 DLC, `off` = 없음, 목록 순서 유지 (4.8.4) |
+| `free_dlc_claim` | new | "시작" 없이 추가: `new` = 해당 게임이 추가된 직후, `all` = 모두, `off` = 안 함, Free Packages 실행 중에만 (4.8.4) |
+| `free_dlc_always` | 켜짐 | 위에서 DLC를 꺼도 (4.8.4) |
+| `free_dlc_steam` | 꺼짐 | Steam만 추가할 수 있는 DLC를 Steam에서 열기 (4.8.4) |
+| `free_dlc_tell` | 켜짐 | 찾으면 알리기 (4.8.4) |
+| `free_dlc_days` | 14 | 게임 다시 확인(일 후) (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | 요청 사이 간격(ms) (4.8.4) |
 | `pipeline_loop` | 켜짐 | 연속 루프: 쿨다운 후 다음 패키지 (나머지 파이프라인 단계는 3.4.8에서 제거) |
 
 ## 도구

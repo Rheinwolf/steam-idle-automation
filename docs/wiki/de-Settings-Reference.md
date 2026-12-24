@@ -269,6 +269,15 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `free_live_claim` | aus | Funde sofort hinzufügen, auch wenn Free Packages gerade nicht läuft |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | an / 6 / 30 | noch nicht erschienene Pakete merken; alle … Stunden erneut ansehen; Fund nach … Tagen vergessen |
 | `free_live_catalog` | an | geänderte Spiele in den Steam-Katalog schreiben (braucht `catalog_cache`) |
+| `free_dlc` | an | Bei jedem Spiel nach Gratis-DLCs schauen (4.8.4) |
+| `free_dlc_own` | an | Auch Spiele, die du schon hast (4.8.4) |
+| `free_dlc_first` | new | Ganz nach vorn in der Liste: `new` = DLCs gerade geholter Spiele, `all` = Alle Gratis-DLCs, `off` = Keine, Reihenfolge der Liste behalten (4.8.4) |
+| `free_dlc_claim` | new | Ohne „Start“ hinzufügen: `new` = Direkt nachdem ihr Spiel dazukam, `all` = Alle, `off` = Nie, nur wenn Free Packages läuft (4.8.4) |
+| `free_dlc_always` | an | Auch wenn DLCs oben abgewählt sind (4.8.4) |
+| `free_dlc_steam` | aus | DLCs in Steam öffnen, die nur Steam selbst hinzufügen kann (4.8.4) |
+| `free_dlc_tell` | an | Melden, wenn welche gefunden wurden (4.8.4) |
+| `free_dlc_days` | 14 | Ein Spiel erneut prüfen nach (Tagen) (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | Pause zwischen zwei Anfragen (ms) (4.8.4) |
 | `pipeline_loop` | an | Dauerlauf-Schleife: nach dem Cooldown die nächsten Pakete (die übrigen Pipeline-Schritte wurden in 3.4.8 entfernt) |
 
 ## Werkzeuge

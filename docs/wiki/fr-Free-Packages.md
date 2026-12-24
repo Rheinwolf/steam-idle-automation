@@ -35,6 +35,13 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 - **Le catalogue Steam reste frais lui aussi :** la même liste nomme chaque jeu, DLC et démo qui vient de changer. Si le catalogue Steam est activé, le programme les consulte dans le magasin et écrit les réponses directement dans le cache : prix, remise, date de sortie, évaluations, nouveaux titres. La mise à jour habituelle du catalogue continue pour ce que la liste de Steam ne couvre plus.
 - **À vous de choisir :** neuf options dans le nouveau cadre *En direct de Steam* de Free Packages : à quelle fréquence, ce qui passe en tête, ce qui est signalé, si les trouvailles sont récupérées aussitôt même quand Free Packages est arrêté (désactivé par défaut), et combien de temps tout est retenu.
 
+### Chaque jeu amène ses DLC gratuits (4.8.4)
+
+- **Le jeu d’abord, ses DLC juste derrière :** à chaque jeu ajouté, le programme demande à Steam lesquels de ses DLC sont gratuits et les place ensuite dans la file. Le jeu de base est donc déjà là, et « nécessite le jeu de base » ne leur arrive plus.
+- **Les jeux que vous avez déjà :** ils sont parcourus en arrière-plan, puis de nouveau après 14 jours. Les trouvailles figurent dans la liste avec leur nombre de succès. Tout ce qui est payant est écarté.
+- **Gratuit, mais seulement via Steam :** certains DLC gratuits n’ont pas de paquet sur le web, seul Steam peut les ajouter. Ils restent parmi les ignorés, un clic droit les ouvre dans Steam, et le programme peut le faire seul sur demande.
+- **À vous de choisir :** neuf options dans le nouveau bloc *DLC gratuits de vos jeux* : quels jeux, ce qui passe devant, ce qui est ajouté sans démarrer, les messages et la fréquence des vérifications.
+
 ## Vérifications avant récupération (3.0.5)
 
 Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votre liste de souhaits et d'ignorés, et saute les paquets que Steam refuserait de toute façon (DLC sans jeu de base, pas de page magasin). Économise du temps et des activations.

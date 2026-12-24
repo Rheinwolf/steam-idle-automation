@@ -269,6 +269,15 @@
 | `free_live_claim` | オフ | Free Packages が動いていなくても見つけたらすぐ追加する |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | オン / 6 / 30 | 未発売のパッケージを覚えておく；… 時間ごとに再確認；… 日後に忘れる |
 | `free_live_catalog` | オン | 変更されたゲームを Steam カタログに書き込む（`catalog_cache` が必要） |
+| `free_dlc` | オン | すべてのゲームで無料 DLC を探す (4.8.4) |
+| `free_dlc_own` | オン | すでに持っているゲームも (4.8.4) |
+| `free_dlc_first` | new | 列の先頭に置くもの: `new` = 追加したばかりのゲームの DLC, `all` = すべての無料 DLC, `off` = なし（一覧の順のまま） (4.8.4) |
+| `free_dlc_claim` | new | 「開始」なしで追加: `new` = ゲームが追加された直後, `all` = すべて, `off` = しない（Free Packages の実行中のみ） (4.8.4) |
+| `free_dlc_always` | オン | 上で DLC を外していても (4.8.4) |
+| `free_dlc_steam` | オフ | Steam 自身でしか追加できない DLC を Steam で開く (4.8.4) |
+| `free_dlc_tell` | オン | 見つかったら知らせる (4.8.4) |
+| `free_dlc_days` | 14 | ゲームを再確認するまで（日） (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | 問い合わせの間隔（ミリ秒） (4.8.4) |
 | `pipeline_loop` | オン | 連続ループ:クールダウン後に次のパッケージ(ほかのパイプライン手順は 3.4.8 で削除) |
 
 ## ツール

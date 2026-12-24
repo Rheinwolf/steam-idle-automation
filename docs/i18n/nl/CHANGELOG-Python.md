@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.4] – 2026-12-24
+
+### Nieuw – Elke game brengt zijn gratis DLC's mee
+- **Eerst de game, meteen daarna de DLC's:** telkens als er een game bij komt, vraagt het programma aan Steam welke DLC's gratis zijn en zet die als volgende klaar. De basisgame is er dan al, en ‘heeft de basisgame nodig’ gebeurt bij hen niet meer.
+- **Games die je al hebt:** die worden op de achtergrond doorlopen, en na 14 dagen opnieuw. Wat wordt gevonden, staat in de lijst met het aantal achievements. Wat geld kost, valt af.
+- **Gratis, maar alleen via Steam:** sommige gratis DLC's hebben geen pakket op het web, alleen Steam zelf kan ze toevoegen. Ze blijven bij de overgeslagen items staan, een rechtsklik opent ze in Steam, en op verzoek doet het programma dat zelf.
+- **Jij kiest:** negen opties in het nieuwe vak *Gratis DLC's van je games*: welke games, wat vooraan komt, wat zonder start wordt toegevoegd, meldingen en hoe vaak opnieuw wordt gekeken.
+- **Tests:** +26 (`tests/test_free_dlc.py`)
+
 ## [4.8.3] – 2026-12-24
 
 ### Opgelost – Vast op 244 van 1001: de rest hoort bij een DLC

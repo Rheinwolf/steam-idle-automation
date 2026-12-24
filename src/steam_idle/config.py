@@ -784,6 +784,16 @@ class Settings:
     free_live_recheck_hours: int = 6       # look at those again every N hours
     free_live_keep_days: int = 30          # drop a find nobody added after N days
     free_live_catalog: bool = True         # write changed games into the Steam catalog (needs catalog_cache)
+    # v4.8.4: free DLCs of the games in the account (free_dlc.DEFAULTS explains all of them)
+    free_dlc: bool = True
+    free_dlc_own: bool = True
+    free_dlc_first: str = "new"
+    free_dlc_claim: str = "new"
+    free_dlc_always: bool = True
+    free_dlc_steam: bool = False
+    free_dlc_tell: bool = True
+    free_dlc_days: int = 14
+    free_dlc_pause_ms: int = 1000
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
@@ -1598,10 +1608,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import dlc_sets, family, licence, playlists, rank_hunter, stop_all
+    from . import dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *limit_watch.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

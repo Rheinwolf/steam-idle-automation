@@ -35,6 +35,13 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 - **Auch der Steam-Katalog bleibt frisch:** Dieselbe Liste nennt jedes Spiel, jeden DLC und jede Demo, die sich gerade geändert haben. Ist der Steam-Katalog eingeschaltet, schlägt das Programm sie im Store nach und schreibt die Antworten direkt in den Cache: Preis, Rabatt, Erscheinungsdatum, Bewertungen, neue Titel. Das normale Katalog-Update läuft weiter, für alles, was Steams Liste nicht mehr abdeckt.
 - **Du entscheidest:** Neun Optionen im neuen Kasten *Live von Steam* in Free Packages: wie oft, was nach vorn kommt, was gemeldet wird, ob Funde sofort geholt werden, auch wenn Free Packages gerade nicht läuft (standardmäßig aus), und wie lange alles gemerkt bleibt.
 
+### Jedes Spiel bringt seine Gratis-DLCs mit (4.8.4)
+
+- **Erst das Spiel, direkt dahinter die DLCs:** Kommt ein Spiel dazu, fragt das Programm Steam, welche seiner DLCs gratis sind, und stellt sie als Nächste an. Das Basisspiel ist dann schon da, und „braucht das Basisspiel“ passiert bei ihnen nicht mehr.
+- **Spiele, die du schon hast:** Sie werden im Hintergrund durchgesehen und nach 14 Tagen erneut. Funde stehen mit ihrer Zahl an Achievements in der Liste. Was Geld kostet, fliegt raus.
+- **Gratis, aber nur über Steam:** Manche Gratis-DLCs haben im Web kein Paket, die kann nur Steam selbst hinzufügen. Sie stehen unter *Übersprungen*, ein Rechtsklick öffnet sie in Steam, und auf Wunsch macht das Programm das von selbst.
+- **Du entscheidest:** Neun Optionen im neuen Kasten *Gratis-DLCs deiner Spiele*: welche Spiele, was nach vorn kommt, was ohne *Start* geholt wird, Meldungen und wie oft erneut geschaut wird.
+
 ## Prüfungen vor dem Holen (3.0.5)
 
 Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierliste steht, und überspringt Pakete, die Steam ohnehin ablehnen würde (DLC ohne Hauptspiel, keine Store-Seite). Spart Zeit und Aktivierungen.

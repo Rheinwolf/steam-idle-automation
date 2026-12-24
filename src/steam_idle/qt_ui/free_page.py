@@ -15,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PrimaryPushButton, ProgressBar, PushButton, RoundMenu, SegmentedWidget, TitleLabel,
                                 ToggleButton)
 
-from .. import claim_reason
+from .. import claim_reason, dlc_sets
 from ..free_engine import WAITING, Entry, FreeStatus, FreeView
 from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
                             CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, RETRY_ALL_CATEGORIES, SKIP_CAT_BASE_GAME,
@@ -379,8 +379,10 @@ class FreePage(QWidget):
             return base_appid_from_reason(entry.reason)
         return item.appid if entry.category == SKIP_CAT_NO_FREE_SUB else None
 
-    def add_in_client(self, appid: int) -> None:
-        QDesktopServices.openUrl(QUrl(f"steam://install/{appid}"))
+    def add_in_client(self, appid: int, dlc: bool = False) -> None:
+        QDesktopServices.openUrl(QUrl(dlc_sets.RUN_LINK.format(appid) if dlc else f"steam://install/{appid}"))
+        if dlc:
+            dlc_sets.opened(appid)
         self.free.tell(self.t("free_client_add_started", appid=appid))
 
     def _copy(self, item: FreeItem) -> None:
@@ -393,7 +395,7 @@ class FreePage(QWidget):
         client = self.client_app(item)
         if client:
             self._action(menu, FIF.DOWNLOAD, t("free_ctx_add_in_client" if client == item.appid
-                                               else "free_ctx_add_base_client"), lambda: self.add_in_client(client))
+                                               else "free_ctx_add_base_client"), lambda: self.add_in_client(client, item.dlc_of is not None))
         menu.addSeparator()
         if self.free.skip_entry(item.key) is not None:
             self._action(menu, FIF.RETURN, t("free_ctx_unskip"), lambda: self.free.unskip(item.key))

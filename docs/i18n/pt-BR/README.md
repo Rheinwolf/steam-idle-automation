@@ -420,6 +420,7 @@ steam-idle serve playtime
 | 4.8.1 | Todas as configurações de cache do aplicativo estão organizadas em um só lugar nas configurações | ✅ |
 | 4.8.2 | Se quiser, o histórico de preços de todos os itens do mercado da Steam, e intervalos de atualização separados para os seus itens e todo o mercado | ✅ |
 | 4.8.3 | As conquistas de uma DLC em falta não travam mais a sessão, e o programa mostra qual DLC tem o resto e quanto custa | ✅ |
+| 4.8.4 | O Free Packages procura as DLCs grátis de cada jogo e as adiciona logo depois dele | ✅ |
 
 ## Comunidade
 

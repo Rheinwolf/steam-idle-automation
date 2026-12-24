@@ -35,6 +35,13 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 - **The Steam catalog stays fresh too:** the same list names every game, DLC and demo that has just changed. With the Steam catalog switched on, the program looks them up in the Store and writes the answers straight into the cache: price, discount, release date, reviews, new titles. The regular catalog update stays on for what Steam's list no longer covers.
 - **You decide:** nine options in the new box *Live from Steam* in Free Packages: how often, what goes to the front, what is reported, whether finds are claimed at once even while Free Packages is not running (off by default), and how long everything is remembered.
 
+### Every game brings its free DLCs along (4.8.4)
+
+- **Game first, DLCs right behind it:** Each time a game is added, the program asks Steam which of its DLCs are free and puts them next in line. So the base game is already there, and “needs the base game” no longer happens to them.
+- **Games you already have:** They are gone through in the background, and again after 14 days. What is found stands in the list with its number of achievements. Anything that costs money is dropped.
+- **Free, but only via Steam:** Some free DLCs have no package on the web, so only Steam itself can add them. The list keeps them under *Skipped*, a right-click opens them in Steam, and on request the program does that by itself.
+- **Your choice:** Nine options in the new box *Free DLCs of your games*: which games, what goes to the front, what is added without *Start*, messages, and how often to look again.
+
 ## Checks before claiming (3.0.5)
 
 The program asks Steam what you already own, what's on your wishlist and ignore list, and skips packages that Steam would refuse anyway (DLC without base game, no store page). Saves time and activations.

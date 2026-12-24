@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QGridLayout, QLabel, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import FluentIcon as FIF, LineEdit, PushButton
 
-from .. import config as cfg, free_filter as ff, free_live, free_watch
+from .. import config as cfg, free_dlc, free_filter as ff, free_live, free_watch
 from ..freepackages import SORT_MOST_ACHIEVEMENTS, STORE_SORTS, normalize_store_sort, preset_filter
 from .common import mnemonic_safe, plain
 from .side_panel import PickDialog, SidePanel, name_of
@@ -24,6 +24,8 @@ LIVE_FIRST = {free_live.FIRST_ALL: "fl_first_all", free_live.FIRST_TIMED: "fl_fi
               free_live.FIRST_OFF: "fl_first_off"}
 LIVE_TELL = {free_live.FIRST_ALL: "fl_tell_all", free_live.FIRST_TIMED: "fl_tell_timed",
              free_live.FIRST_OFF: "fl_tell_off"}
+DLC_FIRST = {free_dlc.NEW: "fd_first_new", free_dlc.ALL: "fd_first_all", free_dlc.OFF: "fd_first_off"}
+DLC_CLAIM = {free_dlc.NEW: "fd_claim_new", free_dlc.ALL: "fd_claim_all", free_dlc.OFF: "fd_claim_off"}
 MODE_TEXTS = {ff.MODE_ANY: "ff_mode_any", ff.MODE_ALL: "ff_mode_all"}
 
 
@@ -113,6 +115,19 @@ class FilterPanel(SidePanel):
         self.live_btn = self._button(fold, "fl_now", lambda: self._by_hand(self.free.live.look_now), FIF.SEARCH)
         self._to_cache(fold, "fl_title")
 
+        fold = self._fold("dlc", name_of(t, "fd_title"))
+        fold.setToolTip(t("fd_hint"))
+        self._check(fold, "free_dlc", "fd_enable")
+        self._check(fold, "free_dlc_own", "fd_own")
+        self._choice(fold, "free_dlc_first", DLC_FIRST, "fd_first")
+        self._choice(fold, "free_dlc_claim", DLC_CLAIM, "fd_claim")
+        self._check(fold, "free_dlc_always", "fd_always")
+        self._check(fold, "free_dlc_steam", "fd_steam")
+        self._check(fold, "free_dlc_tell", "fd_tell")
+        self.dlc_btn = self._button(fold, "fd_now", lambda: self._by_hand(lambda: self.free.dlc.look_now(again=True)),
+                                    FIF.SEARCH)
+        self._to_cache(fold, "fd_title")
+
         fold = self._fold("watch", name_of(t, "free_watch"))
         self._number(fold, "free_watch_hours", "free_watch_hours_off", free_watch.WATCH_HOURS_MAX)
         self._check(fold, "free_watch_claim", "free_watch_claim")
@@ -141,6 +156,10 @@ class FilterPanel(SidePanel):
         self.checks["free_playtest_request"].setEnabled(s.free_include_playtests)
         self.numbers["free_pause_resume_minutes"].setEnabled(s.free_pause_when_playing)
         self.numbers["free_live_recheck_hours"].setEnabled(s.free_live_unreleased)
+        for key in ("free_dlc_own", "free_dlc_always", "free_dlc_steam", "free_dlc_tell"):
+            self.checks[key].setEnabled(s.free_dlc)
+        for key in ("free_dlc_first", "free_dlc_claim"):
+            self.choices[key].setEnabled(s.free_dlc)
         self._status(self.free.status)
 
     def refine_summary(self, names: dict[str, list[str]]) -> str:
@@ -160,6 +179,8 @@ class FilterPanel(SidePanel):
         self.folds["watch"].say(self.free.watch_text())
         self.live_btn.setEnabled(not self.free.live.busy)
         self.folds["live"].say(self.free.live_text())
+        self.dlc_btn.setEnabled(self.s.free_dlc and not self.free.dlc.busy)
+        self.folds["dlc"].say(self.free.dlc_text())
         if status.refining:
             self.folds["refine"].say(status.refining)
 

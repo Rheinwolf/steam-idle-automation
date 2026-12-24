@@ -35,6 +35,13 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 - **O catálogo da Steam também fica em dia:** a mesma lista cita cada jogo, DLC e demo que acabou de mudar. Com o catálogo da Steam ligado, o programa os consulta na loja e grava as respostas direto no cache: preço, desconto, data de lançamento, análises, novos títulos. A atualização normal do catálogo continua para o que a lista da Steam não cobre mais.
 - **Você decide:** nove opções no novo quadro *Ao vivo da Steam* do Free Packages: com que frequência, o que vai para o começo, o que é avisado, se os achados são resgatados na hora mesmo com o Free Packages parado (desligado por padrão) e por quanto tempo tudo é lembrado.
 
+### Cada jogo traz suas DLCs grátis (4.8.4)
+
+- **Primeiro o jogo, logo atrás as DLCs:** sempre que um jogo é adicionado, o programa pergunta à Steam quais das suas DLCs são grátis e as coloca em seguida. O jogo base já está lá, e “precisa do jogo base” não acontece mais com elas.
+- **Jogos que você já tem:** são verificados em segundo plano, e de novo após 14 dias. O que for encontrado fica na lista com o número de conquistas. O que custa dinheiro é descartado.
+- **Grátis, mas só pela Steam:** algumas DLCs grátis não têm pacote na web, então só a própria Steam pode adicioná-las. Elas ficam entre as ignoradas, um clique direito as abre na Steam e, se você quiser, o programa faz isso sozinho.
+- **Você decide:** nove opções no novo quadro *DLCs grátis dos seus jogos*: quais jogos, o que vai para a frente, o que é adicionado sem iniciar, avisos e de quanto em quanto tempo verificar de novo.
+
 ## Verificações antes de resgatar (3.0.5)
 
 O programa pergunta à Steam o que você já tem, o que está na lista de desejos e de ignorados, e pula pacotes que a Steam recusaria de qualquer jeito (DLC sem jogo base, sem página na loja). Economiza tempo e ativações.

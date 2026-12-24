@@ -61,7 +61,7 @@ class FieldListTest(unittest.TestCase):
         wanted = {"beat_cache_days", "proton_cache_days", "proton_pause_ms", "ach_rates_days", "family_refresh_hours",
                   "rank_ladder_hours", "rank_history_days", "ping_keep", "ping_keep_days", "bundles_auto",
                   "bundles_cache_hours", "bundles_full_days", "bundles_pause_ms", "free_live_catalog",
-                  "free_live_keep_days", "market_price_hours", "market_trade_hours", "qt_row_cache",
+                  "free_live_keep_days", "free_dlc_days", "free_dlc_pause_ms", "market_price_hours", "market_trade_hours", "qt_row_cache",
                   *(k for k, _kind in inventory.KEEP_OPTIONS + inventory.LOG_OPTIONS)}
         self.assertEqual(wanted - here, set())
         named = {k for k in vars(Settings()) if "_cache" in k or "cache_" in k}

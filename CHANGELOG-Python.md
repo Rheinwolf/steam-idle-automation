@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.8.4] – 2026-12-24
+
+### New – Every game brings its free DLCs along
+- **Game first, DLCs right behind it:** Each time a game is added, the program asks Steam which of its DLCs are free and puts them next in line. So the base game is already there, and “needs the base game” no longer happens to them.
+- **Games you already have:** They are gone through in the background, and again after 14 days. What is found stands in the list with its number of achievements. Anything that costs money is dropped.
+- **Free, but only via Steam:** Some free DLCs have no package on the web, so only Steam itself can add them. The list keeps them under *Skipped*, a right-click opens them in Steam, and on request the program does that by itself.
+- **Your choice:** Nine options in the new box *Free DLCs of your games*: which games, what goes to the front, what is added without *Start*, messages, and how often to look again.
+- **Tests:** +26 (`tests/test_free_dlc.py`)
+
 ## [4.8.3] – 2026-12-24
 
 ### Fixed – Stuck at 244 of 1001: the rest belongs to a DLC

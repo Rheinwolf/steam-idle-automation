@@ -269,6 +269,15 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_live_claim` | off | add finds at once, even while Free Packages is not running |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | on / 6 / 30 | remember packages that are not out yet; look at them again every … hours; forget a find after … days |
 | `free_live_catalog` | on | write changed games into the Steam catalog (needs `catalog_cache`) |
+| `free_dlc` | on | Look for free DLCs of every game (4.8.4) |
+| `free_dlc_own` | on | Also games you already have (4.8.4) |
+| `free_dlc_first` | new | In front of the queue: `new` = DLCs of just added games, `all` = All free DLCs, `off` = None, keep the order of the list (4.8.4) |
+| `free_dlc_claim` | new | Add without "Start": `new` = Right after their game was added, `all` = All of them, `off` = Never, only while Free Packages runs (4.8.4) |
+| `free_dlc_always` | on | Even when DLCs are switched off above (4.8.4) |
+| `free_dlc_steam` | off | Open DLCs in Steam that only Steam itself can add (4.8.4) |
+| `free_dlc_tell` | on | Tell me when some were found (4.8.4) |
+| `free_dlc_days` | 14 | Look at a game again after (days) (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | Pause between two questions (ms) (4.8.4) |
 | `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
 
 ## Tools
