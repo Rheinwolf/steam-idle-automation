@@ -8,6 +8,7 @@ venv/
 # Build output (PyInstaller)
 build/
 dist/
+/history/
 *.spec
 
 # Valve's Steamworks library – never commit, copy it from a game folder
