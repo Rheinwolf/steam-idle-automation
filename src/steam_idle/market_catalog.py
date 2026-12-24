@@ -186,6 +186,7 @@ class Status:
     app: int = 0                # the game it is at, number ``nth`` of ``wanted``
     nth: int = 0
     wanted: int = 0
+    waits: bool = False         # the person's own inventory is being read, this goes on afterwards
 
 
 class MarketCatalog:
@@ -355,7 +356,7 @@ class MarketCatalog:
             return
         opts = self.options()
         self._show(state=OFF if not opts["mkt_on"] else PAUSED if opts["mkt_paused"] else WAITING if error else IDLE,
-                   error=error, until=self._retry_at if error else 0.0, seconds=0.0, game="")
+                   error=error, until=self._retry_at if error else 0.0, seconds=0.0, game="", waits=False)
 
     def _write(self, parts: dict[str, dict], head: dict[str, Any], gen: int) -> None:
         with self._lock:                                # never after the cache was emptied
@@ -369,7 +370,13 @@ class MarketCatalog:
         failures = 0
         while not self._stop.is_set():
             while self._busy() and not self._stop.is_set():     # the person's own inventory goes first
+                if not self.status.waits:
+                    dlog_info("market", "catalog: waits for the inventory")
+                    self._show(state=RUNNING, waits=True, error="", until=0.0)
                 self._pause(2.0)
+            if self.status.waits or self.status.state == RESTING:       # v4.8.0: say that it goes on
+                dlog_info("market", "catalog: goes on")
+                self._show(state=RUNNING, waits=False, error="", until=0.0)
             give_way.breathe()
             try:
                 return work()
@@ -397,16 +404,10 @@ class MarketCatalog:
             began = round(self._clock(), 1)
             self._write({GAMES: {}}, {"began": began, "app": 0, "pos": 0}, gen)
         self._speed = []
-        self._show(state=RUNNING, error="", done=0, total=GUESS_THINGS, seconds=0.0, game="")
-        page = self._ask(lambda: self.client._send(LIST_PAGE, {"appid": 730, "l": "english"})[0])
-        if page is None:
+        self._show(state=RUNNING, error="", done=0, total=GUESS_THINGS, seconds=0.0, game="", waits=False)
+        # v4.8.0: a walk that goes on knows its games already and continues where it was
+        if not (self._stamp("app") or any(at >= began for _name, _n, at in self._games.values())) and not self._list(gen):
             return
-        named = parse_games(page)
-        if not named and not self._games:
-            raise mk.MarketError("unknown", "no list of games")
-        named.setdefault(mk.STEAM_APP, "Steam")
-        self._games = {**self._games, **{a: (name, *self._games.get(a, ("", 0, 0.0))[1:]) for a, name in named.items()}}
-        self._write({GAMES: {str(a): list(row) for a, row in self._games.items()}}, {}, gen)
         while not self._stop.is_set() and gen == self._gen:
             opts = self.options()               # again for every game: another choice counts at once
             left = [a for a in self._wanted(opts) if self._games[a][2] < began]
@@ -423,12 +424,26 @@ class MarketCatalog:
         self._write({}, {"began": 0, "app": 0, "pos": 0, "full": now, "t": now}, gen)
         dlog_info("market", f"catalog: {self._head.get('things')} things of {len(self._games)} games")
 
+    def _list(self, gen: int) -> bool:
+        """Which games have a market. False when it was stopped."""
+        page = self._ask(lambda: self.client._send(LIST_PAGE, {"appid": 730, "l": "english"})[0])
+        if page is None:
+            return False
+        named = parse_games(page)
+        if not named and not self._games:
+            raise mk.MarketError("unknown", "no list of games")
+        named.setdefault(mk.STEAM_APP, "Steam")
+        self._games = {**self._games, **{a: (name, *self._games.get(a, ("", 0, 0.0))[1:]) for a, name in named.items()}}
+        self._write({GAMES: {str(a): list(row) for a, row in self._games.items()}}, {}, gen)
+        return True
+
     def _game(self, app: int, began: float, gen: int) -> bool:
         """Every page of one game. False when it was stopped."""
         name, part = self._games[app][0], part_of(app)
         pos = mk.to_number(self._head.get("pos"), 0) if self._head.get("app") == app else 0
         path, last, empty = self._path or self._path_of(), self._clock(), 0
         self._write({part: {}}, {"app": app, "pos": pos}, gen)
+        self._progress(app, pos, began, self.options())         # the name of the game, before its first answer
         while True:
             opts = self.options()
             data = self._ask(lambda: self.client._ask("/market/actions", "Search", {

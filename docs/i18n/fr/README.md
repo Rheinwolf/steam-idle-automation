@@ -416,6 +416,7 @@ steam-idle serve playtime
 | 4.7.7 | La fenêtre ne se fige plus à l’ouverture du journal des modifications | ✅ |
 | 4.7.8 | Historique de chaque objet de l’inventaire : combien vous en aviez, à quel prix et quand | ✅ |
 | 4.7.9 | Il ne reste que deux noms : application de bureau et application mobile | ✅ |
+| 4.8.0 | La fenêtre ne se fige plus pendant le chargement de l’inventaire ; le marché Steam dit ce qu’il attend | ✅ |
 
 ## Communauté
 

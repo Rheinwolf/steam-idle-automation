@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.8.0] – 2026-12-24
+
+### Naprawiono – Zacięcia podczas wczytywania ekwipunku
+- **Koniec z przestojami:** przy dużym ekwipunku okno potrafiło raz po raz stawać na kilka sekund, gdy wczytywały się ceny lub ich historia. W naszym pomiarze z 1137 wierszami lista wypełnia się teraz około 14 razy szybciej, a gdy otwarta jest inna strona, nic nie jest liczone.
+- **Rynek Steam mówi, dlaczego czeka:** robi przerwę, gdy ekwipunek odpytuje Steam, ale pokazywał tylko pytanie o gry z rynkiem. Teraz widać, że czeka i że nic nie przepada.
+- **Od razu dalej po ponownym uruchomieniu:** rusza natychmiast od zapisanego miejsca, bez ponownego pobierania listy gier.
+- **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.9] – 2026-12-24
 
 - **Jaśniejsze ustawienia:** „Samo wczytuj wszystko ponownie” nazywa się teraz „Aktualizuj automatycznie”, przy rynku Steam i przy pakietach. Na rynku Steam nic nie jest usuwane. Karta rynku mówi też, którą grę właśnie czyta: zaczyna od samego Steam.

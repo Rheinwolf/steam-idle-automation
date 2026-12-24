@@ -70,6 +70,7 @@ class MarketDesk:
                  allowed: Callable[[], bool] = lambda: True, sleep: Optional[Callable[[float], None]] = None,
                  stock: Optional[Path] = None, trader: Optional[ts.TradeClient] = None) -> None:
         self._options, self.client, self.t, self.changed, self.allowed = options, client, t, changed, allowed
+        self._market_rules = mk.Cleaned(mk.options_from, mk.DEFAULTS)
         self.book, self.log = mk.PriceBook(prices), mk.SalesLog(log)
         self.stock, self.trader = ts.StockBook(stock or prices.with_name(ts.STOCK_FILE)), trader or ts.TradeClient()
         self.items: list[mk.Item] = []
@@ -132,7 +133,7 @@ class MarketDesk:
     # -- helpers ---------------------------------------------------------------------------------
     @property
     def options(self) -> dict[str, Any]:
-        return mk.options_from(self._options())
+        return self._market_rules(self._options())
 
     @property
     def sell_options(self) -> dict[str, Any]:

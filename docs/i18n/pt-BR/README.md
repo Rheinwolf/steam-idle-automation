@@ -416,6 +416,7 @@ steam-idle serve playtime
 | 4.7.7 | A janela não trava mais ao abrir o registro de alterações | ✅ |
 | 4.7.8 | Histórico de cada item do inventário: quantos você tinha, quanto custava e quando | ✅ |
 | 4.7.9 | Restam só dois nomes: app para computador e app de celular | ✅ |
+| 4.8.0 | A janela não trava mais enquanto o inventário carrega; o mercado Steam diz o que está esperando | ✅ |
 
 ## Comunidade
 

@@ -26,6 +26,7 @@ The schema is pinned by ``tests/test_cache_store.py``.
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import re
@@ -687,13 +688,20 @@ def _wipe(path: Path) -> None:
     folder, doc = _split(path)
     key = (_folder_key(folder), doc)
     _wiped[key] = _wiped.get(key, 0) + 1
+    _doc_key.cache_clear()          # a folder that is new has its real name only now
 
 
 def generation(path: Path) -> int:
     """v4.5.7: changes when the cache was refreshed or deleted by hand. An object that keeps the document in
     memory reads it again then, instead of writing its old state back."""
-    folder, doc = _split(path)
-    return _wiped.get((_folder_key(folder), doc), 0)
+    return _wiped.get(_doc_key(os.fspath(path)), 0) if _wiped else 0
+
+
+@functools.lru_cache(maxsize=256)
+def _doc_key(path: str) -> tuple[str, str]:
+    """v4.8.0: lists ask for the generation once per line, and looking up the real folder means asking the disk."""
+    folder, doc = _split(Path(path))
+    return _folder_key(folder), doc
 
 
 def delete(path: Path) -> bool:

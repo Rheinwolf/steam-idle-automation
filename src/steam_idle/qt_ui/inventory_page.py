@@ -592,7 +592,8 @@ class InventoryPage(QWidget):
             self.moved.emit()
 
     def _refresh_soon(self) -> None:
-        if not self._soon.isActive():
+        # v4.8.0: nobody sees the lists while another page is open; showEvent and the end of the work bring them up to date
+        if not self._soon.isActive() and (self.isVisible() or self.desk is None or not self.desk.busy):
             self._soon.start()
 
     def showEvent(self, e) -> None:  # noqa: N802

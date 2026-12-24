@@ -22,6 +22,8 @@ def _clock(stamp: float) -> str:
 
 def state_text(t: Any, st: mc.Status) -> str:
     """What the catalog is doing; while it runs the game it is at comes first, on a line of its own."""
+    if st.waits:
+        return t("mc_st_waits")
     if st.state == mc.RUNNING:
         if not st.game:
             return t("mc_st_begin")

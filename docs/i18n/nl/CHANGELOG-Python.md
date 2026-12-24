@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.0] – 2026-12-24
+
+### Opgelost – Vastlopers tijdens het laden van de inventaris
+- **Geen stilstand meer:** bij een grote inventaris kon het venster telkens secondenlang stilstaan terwijl prijzen of prijsverlopen werden geladen. In onze meting met 1.137 regels vult de lijst zich nu ongeveer 14 keer zo snel, en zolang een andere pagina open is, wordt er niets berekend.
+- **De Steam-markt zegt waarom hij wacht:** hij pauzeert zolang je inventaris vragen stelt aan Steam, maar toonde alleen dat hij vroeg welke games een markt hebben. Nu staat er dat hij wacht en dat er niets verloren gaat.
+- **Meteen verder na een herstart:** hij gaat direct verder op de bewaarde plek, zonder de gamelijst opnieuw op te vragen.
+- **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.9] – 2026-12-24
 
 - **Duidelijkere instellingen:** ‘Alles vanzelf opnieuw laden’ heet nu ‘Automatisch bijwerken’, bij de Steam-markt en bij de bundels. Bij de Steam-markt wordt niets verwijderd. De marktkaart zegt ook welk spel wordt gelezen: het begint met Steam zelf.

@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.8.0] – 2026-12-24
+
+### Corrigido – Travamentos ao carregar o inventário
+- **Sem mais paradas:** com um inventário grande, a janela podia parar por segundos, várias vezes, enquanto preços ou históricos eram carregados. Na nossa medição com 1.137 linhas, a lista agora é preenchida cerca de 14 vezes mais rápido, e nada é calculado enquanto outra página está aberta.
+- **O mercado Steam diz por que espera:** ele faz uma pausa enquanto seu inventário consulta a Steam, mas só mostrava que perguntava quais jogos têm mercado. Agora diz que está esperando e que nada se perde.
+- **Continua logo após reiniciar:** ele segue na hora do ponto salvo, sem pedir a lista de jogos de novo.
+- **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.9] – 2026-12-24
 
 - **Configurações mais claras:** “Carregar tudo de novo sozinho” agora se chama “Atualizar automaticamente”, no mercado da Steam e nos pacotes. No mercado da Steam nada é apagado. O cartão do mercado também diz qual jogo está lendo: começa pela própria Steam.

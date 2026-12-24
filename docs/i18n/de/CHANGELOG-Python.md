@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.0] – 2026-12-24
+
+### Behoben – Hänger beim Laden des Inventars
+- **Kein Stillstand mehr:** Bei einem großen Inventar konnte das Fenster immer wieder sekundenlang stehen, während Preise oder Preisverläufe geladen wurden. Die Liste füllt sich in unserer Messung mit 1.137 Zeilen jetzt etwa 14-mal so schnell, und solange eine andere Seite offen ist, wird gar nichts gerechnet.
+- **Der Steam-Markt sagt, warum er wartet:** Er pausiert, solange dein Inventar bei Steam nachfragt, zeigte aber nur „Frage Steam, welche Spiele einen Markt haben“. Jetzt steht dort, dass er wartet und nichts verloren geht.
+- **Nach einem Neustart direkt weiter:** Er macht sofort an der gemerkten Stelle weiter, ohne die Spieleliste noch einmal abzufragen.
+- **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.9] – 2026-12-24
 
 - **Klarere Einstellungen:** „Von selbst alles neu laden“ heißt jetzt „Automatisch aktualisieren“, beim Steam-Markt und bei den Spielepaketen. Beim Steam-Markt wird dabei nichts gelöscht. Auch „aus 1 Spielen“ ist Geschichte. Die Markt-Karte sagt außerdem, welches Spiel sie gerade liest: Sie beginnt mit Steam selbst.
