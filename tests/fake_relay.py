@@ -1,4 +1,4 @@
-"""A stand-in for relay_worker.js on 127.0.0.1, for the tests of both programs and the phone apps.
+"""A stand-in for relay_worker.js on 127.0.0.1, for the tests of the PC program and the phone apps.
 
 ``python tests/fake_relay.py --port 18790 --access <key of the PC>`` runs it alone.
 """

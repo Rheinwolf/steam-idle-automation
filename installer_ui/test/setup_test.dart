@@ -38,9 +38,8 @@ void main() {
       expect(compareVersions('3.10.0', '3.9.9'), 1);
     });
 
-    test('the AppIds are the ones of the program Setups', () {
+    test('the AppId is the one of the program\'s Setup', () {
       expect(pythonAppId, '{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}');
-      expect(flutterAppId, '{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}');
     });
 
     test('the bridge of an AI app is not a running program (v3.9.3)', () {
@@ -54,7 +53,7 @@ void main() {
       final user = b.subParams(AppState(kind: AppKind.python), desktopIcon: true);
       expect(user, containsAll(['/VERYSILENT', '/CURRENTUSER', '/MERGETASKS=desktopicon']));
       final admin = b.subParams(
-        AppState(kind: AppKind.flutter, installedVersion: '1', adminInstall: true),
+        AppState(kind: AppKind.python, installedVersion: '1', adminInstall: true),
         desktopIcon: false,
       );
       expect(admin, containsAll(['/ALLUSERS', '/MERGETASKS=!desktopicon']));
@@ -89,7 +88,7 @@ void main() {
     test('desktop shortcut: kept, removed, created or none', () {
       final s = S(true);
       final there = AppState(kind: AppKind.python, installedVersion: '1.0.0', desktopShortcut: true);
-      final missing = AppState(kind: AppKind.flutter, installedVersion: '1.0.0');
+      final missing = AppState(kind: AppKind.python, installedVersion: '1.0.0');
       expect(desktopHint(there, true, s).$1, 'vorhanden – bleibt erhalten');
       expect(desktopHint(there, false, s).$1, 'vorhanden – wird entfernt');
       expect(desktopHint(missing, true, s).$1, 'wird angelegt');
@@ -100,11 +99,11 @@ void main() {
       final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
       final script = b.elevatedScript([
         ('C:\\t\\python-setup.exe', ['/VERYSILENT', '/LOG=C:\\t\\p.log'], 'C:\\t\\p.code'),
-        ("C:\\t\\it's\\flutter-setup.exe", ['/VERYSILENT'], 'C:\\t\\f.code'),
+        ("C:\\t\\it's\\python-setup.exe", ['/VERYSILENT'], 'C:\\t\\f.code'),
       ]);
       expect('Start-Process'.allMatches(script).length, 2);
       expect(script, contains('/LOG="C:\\t\\p.log"'));
-      expect(script, contains("'C:\\t\\it''s\\flutter-setup.exe'"));
+      expect(script, contains("'C:\\t\\it''s\\python-setup.exe'"));
       expect(script, isNot(contains('RunAs')));  // the helper itself is already elevated
     });
   });
@@ -121,8 +120,8 @@ void main() {
     expect(find.text('Ready when you are.'), findsOneWidget);
     await tester.tap(find.text('Let\'s go'));
     await tester.pump(const Duration(seconds: 2));
-    expect(find.text('Which programs?'), findsOneWidget);
-    expect(find.textContaining('Desktop shortcut'), findsNWidgets(2));
+    expect(find.text('Your program'), findsOneWidget);
+    expect(find.text('Shortcut on the desktop'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -136,8 +135,8 @@ void main() {
     expect(find.text('Bereit, wenn du es bist.'), findsOneWidget);
     await tester.tap(find.text('Los geht\'s'));
     await tester.pump(const Duration(seconds: 2));
-    expect(find.text('Welche Programme?'), findsOneWidget);
-    expect(find.text('Update 3.6.5 → 3.6.6'), findsNWidgets(2));
+    expect(find.text('Dein Programm'), findsOneWidget);
+    expect(find.text('Update 3.6.5 → 3.6.6'), findsOneWidget);
     await tester.tap(find.text('Weiter'));
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Das ist der Plan'), findsOneWidget);
@@ -155,8 +154,23 @@ void main() {
     }
     expect(find.text('Alles erledigt!'), findsOneWidget);
     expect(find.text('Läuft wieder'), findsOneWidget);
-    expect(find.text('Starten'), findsOneWidget);
+    expect(find.text('Starten'), findsNothing);
+    expect(find.text('Viel Spaß beim Idlen. Das Programm läuft schon wieder.'), findsOneWidget);
     // let the endless animations stop with the widget tree
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('without handing over, the last page offers to start the program', (tester) async {
+    tester.view.physicalSize = const Size(1040, 680);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final backend = DemoBackend(speed: 50)..keepGames = false;
+    await tester.pumpWidget(SetupApp(backend: backend, startPage: 4));
+    for (var i = 0; i < 60; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text('Alles erledigt!'), findsOneWidget);
+    expect(find.text('Starten'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

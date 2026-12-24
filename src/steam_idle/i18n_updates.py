@@ -1,7 +1,6 @@
 """Texts of the update window and its change log (v4.1.4) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``. ``flutter_preview/lib/core/update_texts.dart``
-and the l10n tables of the Flutter app use the same wording (German text = key).
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 

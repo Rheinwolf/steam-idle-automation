@@ -1,7 +1,6 @@
 """Texts of "Inventory & market" (v4.0.4, v4.3.2) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-``KEYS`` names the lines of every language block, in the same order. The Flutter app uses the same
-wording: ``packaging/gen_market_texts.py`` writes its tables from here.
+``KEYS`` names the lines of every language block, in the same order.
 """
 from __future__ import annotations
 

@@ -20,16 +20,15 @@ class PreviewSetupWorkflowTest(unittest.TestCase):
         self.assertNotIn("workflow_dispatch", self.text)
         self.assertIn("packaging\\installer_combo.iss", self.text)
         self.assertIn("packaging/build.py --installer --smoke-test", self.text)
-        self.assertIn("packaging\\installer_flutter.iss", self.text)
+        self.assertNotIn("flutter build windows --release --dart-define", self.text)
         self.assertIn("/SIASELFTEST=", self.text)
         self.assertRegex(self.text, r"name: preview-windows-setup\n\s+path: dist/\*-Windows-Setup\.exe")
         # a newer push replaces the older preview build
         self.assertIn("cancel-in-progress: true", self.text)
 
-    def test_combo_script_leaves_out_missing_arm64_programs(self):
+    def test_combo_script_leaves_out_a_missing_arm64_program(self):
         iss = (ROOT / "packaging" / "installer_combo.iss").read_text(encoding="utf-8")
         self.assertRegex(iss, r'#if FileExists\([^\n]*PySetupArm64\)')
-        self.assertRegex(iss, r'#if FileExists\([^\n]*FlSetupArm64\)')
         # only read access: a preview build never touches releases
         self.assertTrue(re.search(r"(?m)^permissions:\n  contents: read", self.text))
 

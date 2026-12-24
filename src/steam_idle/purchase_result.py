@@ -1,9 +1,8 @@
 """Steam's purchase result codes (EPurchaseResultDetail) for free-license claims.
 
-Generated from SteamKit's ``enums.steamd`` (all 84 values, 0-83) by the maintainers. Each code
-has a group that decides how the app reacts, plus a short message in English and German so the
-"Note" column shows what Steam meant, in the app's language. The same table lives in the
-Flutter app (``lib/core/purchase_result.dart``); keep both in sync.
+Generated from SteamKit's ``enums.steamd`` (all 84 values, 0-83) by the maintainers. Each code has a
+group that decides how the app reacts, plus a short message in English and German so the "Note"
+column shows what Steam meant, in the app's language.
 """
 from __future__ import annotations
 

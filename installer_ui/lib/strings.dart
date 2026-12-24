@@ -14,8 +14,8 @@ class S {
   String get setupWord => _('Setup', 'Einrichtung');
   String get welcomeHeadline => _('Ready when you are.', 'Bereit, wenn du es bist.');
   String get welcomeText => _(
-    'This Setup installs or updates Steam Idle Automation. You choose which program you want: the main one (Python), the Flutter one, or both side by side.',
-    'Dieses Setup installiert oder aktualisiert Steam Idle Automation. Du wählst, welches Programm du willst: das Hauptprogramm (Python), das mit Flutter oder beide nebeneinander.',
+    'This Setup installs or updates Steam Idle Automation. Your settings, lists and progress are kept.',
+    'Dieses Setup installiert oder aktualisiert Steam Idle Automation. Deine Einstellungen, Listen und dein Fortschritt bleiben erhalten.',
   );
   String get detected => _('Detected automatically', 'Automatisch erkannt');
   String get system => _('System', 'System');
@@ -32,22 +32,15 @@ class S {
   String get updateNow => _('Update now', 'Jetzt aktualisieren');
   String get scanning => _('Looking at your PC …', 'Ich schaue mir deinen PC an …');
 
-  String get chooseHeadline => _('Which programs?', 'Welche Programme?');
+  String get chooseHeadline => _('Your program', 'Dein Programm');
   String get chooseText => _(
-    'Click a card to select or deselect it. Each program gets its own folder, shortcut, uninstaller and update check.',
-    'Klicke eine Karte an, um sie an- oder abzuwählen. Jedes Programm bekommt eigenen Ordner, eigene Verknüpfung, eigenen Deinstaller und eigene Update-Prüfung.',
+    'This is what the Setup found on your PC. Below you choose whether you want a shortcut on the desktop.',
+    'Das hat das Setup auf deinem PC gefunden. Unten wählst du, ob du eine Verknüpfung auf dem Desktop möchtest.',
   );
-  String get pythonName => 'Python / Tkinter';
-  String get flutterName => 'Flutter / Dart';
-  String get pythonTag => _('The main program', 'Das Hauptprogramm');
-  String get flutterTag => _('Last version for the PC', 'Letzte Version für den PC');
-  String get pythonBlurb => _(
-    'Smooth window (Qt) with light and dark designs. All new features arrive here.',
-    'Flüssiges Fenster (Qt) mit hellen und dunklen Designs. Alle Neuerungen landen hier.',
-  );
-  String get flutterBlurb => _(
-    'The new program: modern design, themes, smooth animations.',
-    'Das neue Programm: modernes Design, Themes, flüssige Animationen.',
+  String get programTag => _('The PC program', 'Das PC-Programm');
+  String get programBlurb => _(
+    'Smooth window (Qt) with light and dark designs. It idles your games, unlocks achievements and takes free packages.',
+    'Flüssiges Fenster (Qt) mit hellen und dunklen Designs. Es idlet deine Spiele, schaltet Achievements frei und holt Gratis-Pakete.',
   );
   String get stateNew => _('New installation', 'Neu installieren');
   String stateUpdate(String from, String to) => _('Update $from → $to', 'Update $from → $to');
@@ -58,16 +51,13 @@ class S {
   String get keepGames => _('Games keep running', 'Spiele laufen weiter');
   String get keepGamesOn => _('only the window restarts', 'nur das Fenster startet neu');
   String get keepGamesOff => _('they are stopped for the update', 'sie werden fürs Update gestoppt');
-  String get notSelected => _('Will not be touched', 'Bleibt unverändert');
   String get desktopIcon => _('Shortcut on the desktop', 'Verknüpfung auf dem Desktop');
-  String desktopIconFor(String app) => _('Desktop shortcut $app', 'Desktop-Verknüpfung $app');
   String get desktopShort => _('Desktop', 'Desktop');
   String get desktopKept => _('there – stays', 'vorhanden – bleibt erhalten');
   String get desktopRemoved => _('there – will be removed', 'vorhanden – wird entfernt');
   String get desktopCreated => _('will be created', 'wird angelegt');
   String get desktopNone => _('none', 'keine');
   String get language => _('Language', 'Sprache');
-  String get nothingSelected => _('Select at least one program.', 'Wähle mindestens ein Programm.');
 
   String get summaryHeadline => _('Here is the plan', 'Das ist der Plan');
   String get summaryText => _(
@@ -109,7 +99,9 @@ class S {
 
   String get doneHeadline => _('All set!', 'Alles erledigt!');
   String get doneText =>
-      _('Have fun idling. Start a program right away:', 'Viel Spaß beim Idlen. Starte ein Programm direkt:');
+      _('Have fun idling. Start the program right away:', 'Viel Spaß beim Idlen. Starte das Programm direkt:');
+  String get doneRunning =>
+      _('Have fun idling. The program is running again.', 'Viel Spaß beim Idlen. Das Programm läuft schon wieder.');
   String get failedHeadline => _('Not everything worked', 'Nicht alles hat geklappt');
   String failedText(String log) => _(
     'The details are in the log file:\n$log\n\nYou can simply start the Setup again.',
@@ -124,7 +116,7 @@ class S {
   String get yes => _('Yes', 'Ja');
   String get no => _('No', 'Nein');
   String get stepWelcome => _('Welcome', 'Willkommen');
-  String get stepChoose => _('Programs', 'Programme');
+  String get stepChoose => _('Program', 'Programm');
   String get stepSummary => _('Check', 'Prüfen');
   String get stepInstall => _('Install', 'Installieren');
   String get stepDone => _('Done', 'Fertig');

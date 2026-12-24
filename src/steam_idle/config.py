@@ -481,7 +481,7 @@ _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "p
                          "deck", "beat", "proton", "tags", "owned")
 
 
-# AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
+# AI interface: key, lowest, highest, recommended value
 AI_LIMITS = (("ai_max_page", 10, 1000, 200), ("ai_lock_tries", 3, 100, 10), ("ai_lock_seconds", 10, 3600, 60))
 
 
@@ -751,7 +751,7 @@ class Settings:
     free_pause_when_playing: bool = True      # hold claiming back while you play a game yourself
     free_pause_resume_minutes: int = 0        # minutes to wait after the game was closed
     free_search_term: str = ""
-    free_sort_by: str = "achievements_desc"   # list order, same values as the Flutter app
+    free_sort_by: str = "achievements_desc"   # list order
     free_store_sort_by: str = ""              # Store scan order: "" | "Released_DESC" | "Reviews_DESC"
     free_skip_owned: bool = True
     free_owned_from_steam: bool = True     # ask Steam (/dynamicstore/userdata) what the account owns
@@ -1185,7 +1185,7 @@ class Settings:
     free_sessionid: str = ""
     free_steam_login_secure: str = ""
     # Since 3.4.8 Free Packages only claims; the old pipeline steps stay as fields for config
-    # compatibility with older versions and the Flutter app, but are always claim=on, rest=off.
+    # compatibility with older versions, but are always claim=on, rest=off.
     pipeline_claim: bool = True
     pipeline_reload: bool = False
     pipeline_achievements: bool = False
@@ -1646,7 +1646,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     # What this process now believes is in the file: the base of the three-way merge on save,
-    # so settings changed meanwhile by the Flutter app (or another window) are not overwritten.
+    # so settings changed meanwhile by another window are not overwritten.
     # ``old_room`` is what the file really says, so the next save writes the new default.
     safe_store.remember(target, secret_box.seal_dict({**asdict(settings), **old_room}))
     if secret_box.has_plain(data):
@@ -1671,8 +1671,8 @@ _STORE_SORTS = ("", "Released_DESC", "Reviews_DESC")
 
 
 def _migrate_free_sort(settings: Settings, data: dict) -> None:
-    """Before v2.7.0 ``free_sort_by`` held the Store scan order. It is now the list
-    order (shared with the Flutter app); the scan order moved to ``free_store_sort_by``."""
+    """Before v2.7.0 ``free_sort_by`` held the Store scan order. It is now the list order; the scan
+    order moved to ``free_store_sort_by``."""
     old = str(settings.free_sort_by or "")
     if "free_store_sort_by" not in data and old in ("", "Released_DESC", "Reviews_DESC"):
         settings.free_store_sort_by = old
@@ -1686,10 +1686,10 @@ def _migrate_free_sort(settings: Settings, data: dict) -> None:
 def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
     """Save the settings without losing changes made elsewhere in the meantime.
 
-    Under a lock shared with the Flutter app, the file is re-read and merged three-way:
-    keys this app knows but did not change keep the value now on disk, keys only the other app
-    knows are kept, keys changed here win. Raises :class:`safe_store.StoreError` when the file
-    could not be written (the previous file stays intact).
+    Under a lock, the file is re-read and merged three-way: keys this window knows but did not
+    change keep the value now on disk, unknown keys are kept, keys changed here win. Raises
+    :class:`safe_store.StoreError` when the file could not be written (the previous file stays
+    intact).
     """
     target = CONFIG_FILE if path is None else Path(path)
     ours = asdict(settings)

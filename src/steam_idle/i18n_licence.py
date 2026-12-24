@@ -1,7 +1,6 @@
 """Texts for games without a licence (v4.1.8) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``; the l10n tables of the Flutter app use the same wording
-(German text = key).
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 

@@ -6,8 +6,6 @@ person presses the button and keeps it for hours. No login, cookie or account nu
 
 The list only counts *different* cards per game ("5 of 8"), so for a badge it gives a certain and a
 possible number. The page of a single game names the cards; it is read when a set is opened.
-``flutter_preview/lib/core/trade_stock.dart`` follows the same rules, both are checked with
-``tests/fixtures/shared/trade_stock.json``.
 """
 
 from __future__ import annotations

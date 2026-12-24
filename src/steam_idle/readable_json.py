@@ -1,9 +1,8 @@
 """JSON that a person can read in Notepad: one entry per line instead of one endless line.
 
-Containers that only hold plain values (``[appid, subid, "name"]``, ``{"ok": true, …}``)
-stay on one line, everything else is indented. So a cache with 66,000 Store items becomes
-66,000 short lines – still fast to write and to load, and still normal JSON for both apps.
-The Flutter app writes the same layout (``lib/core/readable_json.dart``).
+Containers that only hold plain values (``[appid, subid, "name"]``, ``{"ok": true, …}``) stay on one
+line, everything else is indented. So a cache with 66,000 Store items becomes 66,000 short lines –
+still fast to write and to load, and still normal JSON.
 
 v3.6.0: every object is written with its keys in reading order, A to Z and 0 to infinity
 (numbers by value, so ``"9"`` comes before ``"10"`` and ``"app:372000"`` before
@@ -24,7 +23,7 @@ _RUNS = re.compile(r"(\d+)")
 def natural_key(key: Any) -> tuple:
     """Sort key "A to Z, 0 to infinity": digit runs by value, text case-insensitive.
 
-    Digit runs sort before text runs. Same rule as ``naturalCompare`` in the Flutter app.
+    Digit runs sort before text runs.
     """
     text = str(key)
     parts: list[tuple] = []

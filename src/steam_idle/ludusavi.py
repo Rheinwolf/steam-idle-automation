@@ -19,7 +19,6 @@ Paths in the manifest use placeholders (``<base>``, ``<winAppData>``, ``<home>``
 filled in for this computer, then evaluated as globs. A backup stores every found path in a
 *portable* form (``<winAppData>/Game/save1.dat``) so it can be restored on another PC.
 
-The same rules are in ``flutter_preview/lib/core/ludusavi.dart``.
 """
 from __future__ import annotations
 

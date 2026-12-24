@@ -6,9 +6,8 @@ GitHub rings there as soon as every Windows file is attached (``.github/workflow
 
 The bell is public, so anybody could ring it. That is harmless: a ring carries nothing but a number
 and only makes the program look at GitHub, as it always does, where the files come from and are
-checked. :class:`update_watch.Watch` decides what a ring is worth and keeps looking now and then,
-in case the line is down or a ring got lost. The Flutter edition
-(``flutter_preview/lib/core/update_push.dart``) works the same way.
+checked. :class:`update_watch.Watch` decides what a ring is worth and keeps looking now and then, in
+case the line is down or a ring got lost.
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """The master key of the ``sia1:`` secrets and the system vault that guards it, v3.7.9.
 
-Envelope principle: every secret of both apps (Steam Web API key, phone pairing,
+Envelope principle: every secret (Steam Web API key, phone pairing,
 AI key, IsThereAnyDeal key, the remembered Steam login cookies) is encrypted
 with AES-256-GCM under ONE random 256-bit master key. Only that master key is
 handed to the vault of the operating system:
@@ -17,9 +17,8 @@ it), described by ``master_key.json``:
 
     {"format": "sia-master-key", "version": 1, "vault": "dpapi", "kid": "…", "key": "dpapi1:…"}
 
-``key`` exists only for ``dpapi`` (the DPAPI-sealed key) and ``file`` (base64);
-``kid`` is a short fingerprint so a wrong key is never used. Same file, names and
-rules as ``master_key.dart``: a value sealed by one app opens in the other.
+``key`` exists only for ``dpapi`` (the DPAPI-sealed key) and ``file`` (base64); ``kid`` is a short
+fingerprint so a wrong key is never used.
 
 A new key is only made while no ``master_key.json`` exists. When the file is
 there but the vault does not hand out the key (keychain locked, other account),

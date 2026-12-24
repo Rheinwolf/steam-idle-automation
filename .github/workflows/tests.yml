@@ -121,7 +121,9 @@ jobs:
   mobile-test:
     # Phone app (mobile/): analyzer, unit tests, and tests against the REAL Python
     # remote server (mobile/tool/fake_pc.py), then a debug APK as a build check.
-    name: phone app (Flutter, Android build)
+    # The branch rules of main ask for a check with exactly this name (it was the Flutter
+    # PC program's until v4.7.1), so it must not be renamed here alone.
+    name: flutter test (linux-x86_64)
     runs-on: ubuntu-latest
     steps:
       - name: Check out (SHA-256 repository)
