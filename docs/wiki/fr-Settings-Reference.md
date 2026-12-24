@@ -362,6 +362,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 |---|---|---|
 | `remote_enabled` | désactivé | marche/arrêt |
 | `remote_port` | 8765 | port |
+| `remote_address` (4.6.6) | – | Adresse dans le QR code ; vide = la première (réseau domestique) |
 | `remote_tls` | activé | chiffrement |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renouvellement du certificat |
 | `remote_relay` (4.5.9) | off | Accéder à ce PC en déplacement par ma boîte aux lettres |

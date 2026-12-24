@@ -9,6 +9,14 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.6] – 2026-12-24
+
+### 추가 – 휴대폰 리모컨을 카드 하나로
+- **카드 두 개를 하나로:** 집에서 쓰는 Wi-Fi와 밖에서 쓰는 Cloudflare를 한곳에 모으고 설명도 쉽게 바꿨습니다. 우편함을 설정하면 설정 단계는 사라집니다.
+- **주소는 그대로:** 프로그램이 QR 코드의 주소를 기억합니다. 다른 주소는 확인한 뒤에만 사용됩니다. 이미 페어링된 휴대폰에는 영향이 없습니다.
+- **지금 어떤 길로 연결되나요?** 카드에 휴대폰이 Wi-Fi, Tailscale, Cloudflare 중 무엇으로 연결되어 있는지 또는 마지막 연결 시각이 표시됩니다. PC의 세 창 모두에 있습니다.
+- **실제 iPhone으로 확인:** Cloudflare를 통한 길은 모바일 데이터에서 작동하며, PC와 휴대폰이 각각 자기 VPN(Proton VPN)을 쓰고 있어도 됩니다. VPN은 두 기기 모두 켜 두어도 됩니다.
+
 ## [4.6.5] – 2026-12-24
 
 ### 추가 – 휴대폰 주소 옆에 Cloudflare 표시

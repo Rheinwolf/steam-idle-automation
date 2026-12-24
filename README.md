@@ -351,6 +351,7 @@ steam-idle serve playtime
 | 4.6.3 | Change log window: unfinished versions are marked, and every older version can be brought back | ✅ |
 | 4.6.4 | Table in the Achievements tab: library, free packages and every game on Steam, each with what the Steam profile counts | ✅ |
 | 4.6.5 | Phone remote: the address list says how Cloudflare fits in and whether it is set up | ✅ |
+| 4.6.6 | Phone remote: one card for home and the road, a fixed address, and which way is in use | ✅ |
 
 ## For developers
 

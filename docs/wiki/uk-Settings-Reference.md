@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | вимк. | увімк./вимк. |
 | `remote_port` | 8765 | порт |
+| `remote_address` (4.6.6) | – | Адреса в QR-коді; порожньо = перша (домашня мережа) |
 | `remote_tls` | увімк. | шифрування |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | оновлення сертифіката |
 | `remote_relay` (4.5.9) | off | Доступ до цього ПК поза домом через мою скриньку |

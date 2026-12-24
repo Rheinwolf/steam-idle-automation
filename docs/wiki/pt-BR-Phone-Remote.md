@@ -133,8 +133,11 @@ Acesse este PC de qualquer lugar. O celular e o PC se encontram em uma caixa pos
 
 - **Seu PC ao alcance de qualquer lugar:** o celular e o PC se encontram em uma pequena caixa postal na sua própria conta gratuita da Cloudflare. Configure uma vez com poucos cliques nas configurações, grupo do controle pelo celular. Os apps aprendem o caminho sozinhos na próxima vez que você os abrir em casa, sem novo QR code. Em casa eles continuam falando direto com o PC.
 - **Ninguém lê:** cada mensagem é lacrada com AES-256 antes de sair do PC ou do celular. A Cloudflare só transporta envelopes fechados. Nenhuma porta é aberta no roteador, e você decide se fora de casa o celular pode controlar, entrar na Steam e ver o registro, ou só olhar.
-- **Bom saber:** fica desligado até você configurar, e cada pessoa usa a própria conta. O Tailscale continua funcionando, agora com passos e uma verificação que diz o que falta. A configuração com uma conta real da Cloudflare funcionou e nenhum cartão de crédito foi pedido. Um celular na rede móvel ainda não foi testado.
-- Esta escolha só decide qual endereço vai no QR code. Em casa, escolha a rede de casa. O caminho pela Cloudflare não precisa de escolha aqui: o celular o aprende em casa e o usa sozinho quando você está fora. (4.6.5)
+- **Testado em um iPhone real:** o caminho pela Cloudflare funciona na rede móvel, mesmo com o PC e o celular cada um na sua própria VPN (Proton VPN). A VPN pode ficar ligada nos dois aparelhos.
+- **Um cartão em vez de dois:** o Wi-Fi em casa e a Cloudflare fora de casa agora ficam juntos, com explicações mais simples. Depois que a caixa postal está configurada, os passos de configuração somem.
+- **O endereço fica:** o programa lembra o endereço do QR code. Outro só vale depois que você confirma. Os celulares já pareados não são afetados.
+- **Por onde está passando?** O cartão mostra se o celular está conectado pelo Wi-Fi, Tailscale ou Cloudflare agora, ou quando esteve pela última vez. Nas três janelas do PC.
+- Normalmente você deixa assim. Outro endereço só é necessário para o Tailscale ou uma segunda rede, e o programa pergunta antes de trocar. A Cloudflare não está na lista porque o celular encontra esse caminho sozinho. (4.6.6)
 
 ### O outro caminho: Tailscale (VPN)
 

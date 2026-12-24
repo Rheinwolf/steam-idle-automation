@@ -51,7 +51,7 @@ El programa Python habla 17: inglés, alemán, francés, español, italiano, por
 | La comprobación del perfil de Steam vuelve a empezar por mi biblioteca una y otra vez | Corregido en 3.8.9: las respuestas siguen válidas al menos 7 días. *Temas y ajustes → Caché y catálogo de Steam* ③ muestra ambas etapas. |
 | Número de logros demasiado alto durante una sesión (Python, hasta 4.6.0) | Corregido en 4.6.1. Solo se mostraba mal, no se desbloqueó nada de más. |
 | La caché «Detalles de apps» solo tiene unas docenas de entradas | Normal: solo se llena cuando hace falta al canjear paquetes gratuitos, para apps que el catálogo de Steam no puede responder. |
-| El móvil no conecta | ¿Misma Wi-Fi? ¿Cortafuegos permitido? ¿Mando activado? ¿Dirección correcta (no 127.0.0.1)? Fuera de casa: *Control remoto fuera de casa (sin VPN)* / Tailscale. |
+| El móvil no conecta | ¿Misma Wi-Fi? ¿Cortafuegos permitido? ¿Mando activado? ¿Dirección correcta (no 127.0.0.1)? Fuera de casa: *Fuera de casa: por Cloudflare (sin VPN)* / Tailscale. |
 | El navegador avisa del certificado | Normal (certificado autofirmado). Continúa una vez. |
 | Defender / SmartScreen / el antivirus avisa («Trojan», «Wacatac») | Falsa alarma: el programa no está firmado y está empaquetado con PyInstaller. Descárgalo solo de la página oficial de Releases y compara el SHA-256 que muestra. Luego *Permitir* en Seguridad de Windows y notifícalo en [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: «la app está dañada» | `xattr -cr /Applications/SteamIdleAutomation.app` |

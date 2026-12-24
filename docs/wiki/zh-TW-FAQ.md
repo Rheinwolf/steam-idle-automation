@@ -51,7 +51,7 @@ Python 程式支援 17 種：英語、德語、法語、西班牙語、義大利
 | Steam 個人檔案檢查一次又一次從我的收藏庫重新開始 | 已在 3.8.9 修正: 答案至少 7 天內保持新鮮。*主題與設定 → 快取和 Steam 目錄* ③ 顯示兩個階段。 |
 | 執行期間成就數量過高（Python，4.6.0 及更早） | 已在 4.6.1 修正。只是顯示的數字有誤，沒有多解鎖任何成就。 |
 | 「應用程式詳細資料」快取只有幾十個項目 | 正常: 它只在領取免費套件時視需要填入，針對 Steam 目錄無法回答的應用程式。 |
-| 手機連不上 | 同一 Wi-Fi？防火牆已允許？遙控已開啟？地址正確（不是 127.0.0.1）？在外面：*外出時的手機遙控（無需 VPN）* / Tailscale。 |
+| 手機連不上 | 同一 Wi-Fi？防火牆已允許？遙控已開啟？地址正確（不是 127.0.0.1）？在外面：*外出時：經由 Cloudflare（無需 VPN）* / Tailscale。 |
 | 瀏覽器警告證書 | 正常（自簽名證書）。繼續一次即可。 |
 | Defender / SmartScreen / 防毒軟體警告（「Trojan」「Wacatac」） | 誤報：程式沒有程式碼簽章，並以 PyInstaller 打包。只從官方 Releases 頁面下載，並核對頁面顯示的 SHA-256。然後在 Windows 安全性中按 *允許*，並到 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) 回報（*Incorrectly detected*）。 |
 | macOS：「應用已損壞」 | `xattr -cr /Applications/SteamIdleAutomation.app` |

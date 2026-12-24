@@ -133,8 +133,11 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 
 - **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
 - **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
-- **Warto wiedzieć:** funkcja jest wyłączona, dopóki jej nie skonfigurujesz, i każdy używa własnego konta. Tailscale nadal działa, teraz z instrukcją i sprawdzeniem, które mówi, czego brakuje. Konfiguracja z prawdziwym kontem Cloudflare się powiodła i nie wymagano karty kredytowej. Telefon w sieci komórkowej nie był jeszcze testowany.
-- Ten wybór decyduje tylko o tym, który adres znajdzie się w kodzie QR. W domu wybierz sieć domową. Drogi przez Cloudflare nie trzeba tu wybierać: telefon pozna ją w domu i sam użyje jej w drodze. (4.6.5)
+- **Sprawdzone na prawdziwym iPhonie:** droga przez Cloudflare działa w sieci komórkowej, nawet gdy komputer i telefon są każde w swoim VPN (Proton VPN). VPN może pozostać włączony na obu urządzeniach.
+- **Jedna karta zamiast dwóch:** Wi-Fi w domu i Cloudflare poza domem są teraz razem, z prostszymi objaśnieniami. Gdy skrzynka jest skonfigurowana, kroki konfiguracji znikają.
+- **Adres zostaje:** program pamięta adres w kodzie QR. Inny zaczyna działać dopiero po potwierdzeniu. Nie dotyczy to już sparowanych telefonów.
+- **Którędy działa teraz?** Karta pokazuje, czy telefon jest połączony przez Wi-Fi, Tailscale czy Cloudflare, albo kiedy był ostatnio. We wszystkich trzech oknach na PC.
+- Zwykle zostawiasz to bez zmian. Inny adres jest potrzebny tylko do Tailscale albo drugiej sieci, a program pyta przed zmianą. Cloudflare nie ma na liście, bo telefon sam znajduje tę drogę. (4.6.6)
 
 ### Druga droga: Tailscale (VPN)
 

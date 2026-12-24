@@ -133,8 +133,11 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 
 - **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
 - **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
-- **Goed om te weten:** het staat uit tot je het instelt, en iedereen gebruikt een eigen account. Tailscale werkt nog steeds, nu met stappen en een controle die zegt wat er ontbreekt. Het instellen met een echt Cloudflare-account is gelukt en er werd geen creditcard gevraagd. Een telefoon op mobiele data is nog niet getest.
-- Deze keuze bepaalt alleen welk adres in de QR-code staat. Kies thuis het thuisnetwerk. De weg via Cloudflare hoef je hier niet te kiezen: de telefoon leert die thuis en gebruikt hem onderweg vanzelf. (4.6.5)
+- **Getest op een echte iPhone:** de weg via Cloudflare werkt op mobiele data, zelfs als pc en telefoon elk in hun eigen VPN zitten (Proton VPN). Een VPN mag op beide apparaten aan blijven.
+- **Eén kaart in plaats van twee:** wifi thuis en Cloudflare onderweg staan nu bij elkaar, met eenvoudigere uitleg. Is de postbus ingesteld, dan verdwijnen de instelstappen.
+- **Het adres blijft:** het programma onthoudt het adres in de QR-code. Een ander geldt pas als je het bevestigt. Telefoons die al gekoppeld zijn, merken hier niets van.
+- **Welke weg gebruikt hij nu?** De kaart toont of je telefoon nu via wifi, Tailscale of Cloudflare verbonden is, of wanneer dat voor het laatst was. In alle drie de pc-vensters.
+- Normaal laat je dit zo. Een ander adres heb je alleen nodig voor Tailscale of een tweede netwerk, en het programma vraagt het voordat het wisselt. Cloudflare staat niet in de lijst, omdat de telefoon die weg vanzelf vindt. (4.6.6)
 
 ### De andere weg: Tailscale (VPN)
 

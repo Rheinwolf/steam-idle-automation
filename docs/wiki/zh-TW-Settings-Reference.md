@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | 關 | 開/關 |
 | `remote_port` | 8765 | 埠 |
+| `remote_address` (4.6.6) | – | QR 碼中的位址；空 = 第一個（家庭網路） |
 | `remote_tls` | 開 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
 | `remote_relay` (4.5.9) | off | 外出時透過我的信箱連線到這台電腦 |
