@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.2] – 2026-12-24
+
+### Neu – Der Preisverlauf des ganzen Markts
+- **„Preisverlauf des ganzen Markts“ (standardmäßig aus):** Lädt, was jeder der rund 460.000 Gegenstände gekostet hat, seit es ihn gibt: deine eigenen zuerst, langsam und ohne deine Anmeldung. Das braucht ungefähr sechs bis sieben Wochen Laufzeit und etwa ein halbes Gigabyte; beides rechnet das Programm vor dem Start aus. Es geht nach jedem Neustart weiter, lässt sich anhalten und wartet, solange dein Inventar oder die Marktliste lädt. Umfang, Reihenfolge, Zeitraum, Tempo und Größe sind einstellbar.
+- **„Wie oft aktualisieren“:** Deine eigenen Gegenstände (täglich) und der ganze Markt (alle 7 Tage, vorher 30) haben jetzt je einen eigenen Abstand, von täglich bis jährlich oder nur von Hand. Bevor der ganze Markt jeden Tag geladen wird, warnt das Programm mit Zahlen: etwa 14 GB Download im Monat.
+- **Einmal geladen, kostenlos fortgeschrieben:** Danach hängt jede Aktualisierung der Marktliste den neuen Preis an. Die Marktansicht hat eine 30-Tage-Spalte, und ein Diagramm öffnet sich, ohne Steam noch einmal zu fragen.
+- **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.1] – 2026-12-24
 
 ### Geändert – Alle Cache-Einstellungen an einer Stelle

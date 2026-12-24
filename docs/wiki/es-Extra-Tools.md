@@ -27,6 +27,11 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **Reglas propias:** precio mínimo, copias que se quedan, tipos, límites diarios, pausas, columnas y doble clic se ajustan en la misma página. La ventana del mercado conserva sus propias reglas, más prudentes. La lista se puede guardar como archivo CSV.
 - **Probado solo con datos de ejemplo:** nada de esto se ha probado aún en una cuenta real de Steam. Empieza con un objeto barato.
 
+### El historial de precios de todo el mercado (4.8.2)
+- **«Historial de precios de todo el mercado» (desactivado por defecto):** carga lo que ha costado cada uno de los cerca de 460.000 artículos desde que existe: los tuyos primero, despacio y sin tu sesión. Tarda entre seis y siete semanas de funcionamiento y ocupa medio gigabyte; el programa calcula ambas cosas antes de empezar. Sigue tras cada reinicio, se puede pausar y espera mientras se carga tu inventario o la lista del mercado. Alcance, orden, periodo, ritmo y tamaño se pueden ajustar.
+- **«Con qué frecuencia actualizar»:** tus artículos (cada día) y todo el mercado (cada 7 días, antes 30) tienen ahora su propio intervalo, de cada día a cada año o solo a mano. Antes de cargar todo el mercado cada día, el programa avisa con cifras: unos 14 GB de descarga al mes.
+- **Cargado una vez, continuado gratis:** después, cada actualización de la lista del mercado añade el precio nuevo. La vista del mercado tiene una columna de 30 días y un gráfico se abre sin volver a preguntar a Steam.
+
 ### El inventario lo recuerda todo (4.7.6)
 - **El contenido y los precios se quedan:** la página Inventario se abre al instante con lo último que sabía, incluso sin internet o sin sesión. Los precios viejos se ven en gris en vez de desaparecer. Nunca se vende según un precio viejo; antes se vuelve a preguntar a Steam.
 - **«Historial de precios»:** el clic derecho en un artículo muestra su gráfico con las unidades vendidas; además hay una columna con la tendencia de 30 días y exportación a CSV. «Valor en el tiempo» muestra cuánto valía tu inventario día a día.

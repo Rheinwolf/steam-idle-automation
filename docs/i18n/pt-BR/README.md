@@ -418,6 +418,7 @@ steam-idle serve playtime
 | 4.7.9 | Restam só dois nomes: app para computador e app de celular | ✅ |
 | 4.8.0 | A janela não trava mais enquanto o inventário carrega; o mercado Steam diz o que está esperando | ✅ |
 | 4.8.1 | Todas as configurações de cache do aplicativo estão organizadas em um só lugar nas configurações | ✅ |
+| 4.8.2 | Se quiser, o histórico de preços de todos os itens do mercado da Steam, e intervalos de atualização separados para os seus itens e todo o mercado | ✅ |
 
 ## Comunidade
 

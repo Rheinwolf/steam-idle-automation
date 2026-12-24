@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -922,6 +922,7 @@ class Settings:
     inventory_old_prices: bool = True      # v4.7.6: what is kept (inventory.py)
     inventory_worth: bool = True
     inventory_history_auto: bool = False
+    inventory_update_days: int = 1         # v4.8.2: contents and prices by itself, 0 = only by hand
     inventory_history_hours: int = 168
     inventory_history_days: int = 0        # 0 = everything Steam knows
     inventory_chart_days: int = 365
@@ -1143,13 +1144,31 @@ class Settings:
     mkt_only: str = ""                     # AppIDs, "" = every game
     mkt_skip: str = ""
     mkt_auto: bool = True                  # through everything again after mkt_days
-    mkt_days: int = 30
+    mkt_days: int = 7                      # v4.8.2: was 30
+    mkt_week_default: bool = True          # the 7 days have replaced the old 30 already
     mkt_pause: int = 5                     # seconds between two questions
     mkt_rest_minutes: int = 5              # after "too many requests"; doubles every time
     mkt_points: int = 60                   # earlier prices kept per thing
     mkt_convert: bool = True               # show the prices in the own currency
     mkt_results: int = 1000                # lines a search shows
     mkt_order: str = "dear"                # dear | cheap | offers | name
+    # v4.8.2: the price history of everything on the market (market_history.LIMITS, SWITCHES and CHOICES)
+    mh_on: bool = False
+    mh_paused: bool = False
+    mh_scope: str = "all"                  # all | steam (cards, backgrounds …) | games | own
+    mh_order: str = "offers"               # what comes first: offers | dear | cheap | name
+    mh_own_first: bool = True
+    mh_days: int = 0                       # ask again after … days, 0 = once; the market list brings new prices
+    mh_keep_days: int = 0                  # days of history that are kept, 0 = everything Steam knows
+    mh_min_offers: int = 0
+    mh_min_price: float = 0.0              # US dollars
+    mh_only: str = ""                      # AppIDs, "" = every game
+    mh_skip: str = ""
+    mh_pause: int = 8                      # seconds between two questions
+    mh_adapt: bool = True                  # slower after "too many requests"
+    mh_rest_minutes: int = 5
+    mh_cap_gb: int = 10                    # stops when the file is that big
+    mh_min_free_gb: int = 5                # or when the drive has less room than that
     cart_max_items: int = 50               # into the cart with one click at most
     cart_batch: int = 10                   # sent to Steam together
     cart_pause_ms: int = 1000              # pause between two of these
@@ -1398,6 +1417,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if limit_watch.room_by_default(data):
         settings.limit_watch_action, settings.limit_watch_room_default = limit_watch.ACTION_ROOM, True
         old_room = {"limit_watch_action": data.get("limit_watch_action"), limit_watch.ROOM_KEY: False}
+    if "mkt_week_default" not in data and data.get("mkt_days") == 30:       # v4.7.6 wrote its default down
+        settings.mkt_days = 7
     from .update_auto import mode_from
     settings.update_mode = mode_from(data)      # before v4.2.0: two switches
     if "update_check_every" not in data and "update_check_hours" in data:   # v4.1.4 to v4.1.9: hours only
@@ -1494,9 +1515,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
-        from . import bundles as _bd, cart as _cart, market_catalog as _mc, steam_packages as _sp
+        from . import bundles as _bd, cart as _cart, market_catalog as _mc, market_history as _mh, steam_packages as _sp
         for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings),
-                           **_mc.options_from(settings)}.items():
+                           **_mc.options_from(settings), **_mh.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

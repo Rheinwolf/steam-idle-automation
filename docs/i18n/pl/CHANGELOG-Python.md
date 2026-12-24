@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.8.2] – 2026-12-24
+
+### Dodano – Historia cen całego rynku
+- **„Historia cen całego rynku” (domyślnie wyłączone):** wczytuje, ile kosztował każdy z około 460 000 przedmiotów, odkąd istnieje: najpierw twoje, powoli i bez twojego logowania. Trwa to mniej więcej sześć do siedmiu tygodni działania i zajmuje około pół gigabajta; program oblicza jedno i drugie przed startem. Idzie dalej po każdym ponownym uruchomieniu, można to wstrzymać i czeka, gdy wczytuje się ekwipunek albo lista rynku. Zakres, kolejność, okres, tempo i rozmiar da się ustawić.
+- **„Jak często aktualizować”:** twoje przedmioty (codziennie) i cały rynek (co 7 dni, wcześniej 30) mają teraz osobne odstępy, od codziennie do raz w roku albo tylko ręcznie. Zanim cały rynek będzie wczytywany codziennie, program ostrzega liczbami: około 14 GB pobierania miesięcznie.
+- **Wczytane raz, uzupełniane za darmo:** potem każda aktualizacja listy rynku dopisuje nową cenę. Widok rynku ma kolumnę 30 dni, a wykres otwiera się bez ponownego pytania Steam.
+- **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.1] – 2026-12-24
 
 ### Zmieniono – Wszystkie ustawienia pamięci podręcznej w jednym miejscu

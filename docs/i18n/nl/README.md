@@ -418,6 +418,7 @@ steam-idle serve playtime
 | 4.7.9 | Er zijn nog maar twee namen: desktop-app en telefoon-app | ✅ |
 | 4.8.0 | Het venster loopt niet meer vast tijdens het laden van de inventaris; de Steam-markt zegt waarop hij wacht | ✅ |
 | 4.8.1 | Alle cache-instellingen van de hele app staan gesorteerd op één plek in de instellingen | ✅ |
+| 4.8.2 | Als je wilt het prijsverloop van elk voorwerp op de Steam-markt, en aparte intervallen voor je eigen voorwerpen en de hele markt | ✅ |
 
 ## Community
 

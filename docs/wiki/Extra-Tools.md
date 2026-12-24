@@ -27,6 +27,11 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **Rules of its own:** lowest price, copies that stay, kinds, daily limits, pauses, columns and double-click are set right on the page. The market window keeps its own, more careful rules. The list can be saved as a CSV file.
 - **Tested with sample data only:** nothing of this has been tried on a real Steam account yet. Start with one cheap item.
 
+### The price history of the whole market (4.8.2)
+- **“Price history of the whole market” (off by default):** Loads what each of about 460,000 items has cost since it exists: your own items first, slowly and without your login. That takes roughly six to seven weeks of running time and about half a gigabyte; the program works both out before it starts. It goes on after every restart, can be paused, and waits while your inventory or the market list is loading. Scope, order, time span, pace and size are options.
+- **“How often to update”:** Your own items (daily) and the whole market (every 7 days, was 30) now have an interval each, from daily to yearly or only by hand. Before the whole market is loaded every day, the program warns you with numbers: about 14 GB of download a month.
+- **Loaded once, continued for free:** After that, every update of the market list adds the new price. The market view has a 30-day column, and a chart opens without asking Steam again.
+
 ### The inventory remembers everything (4.7.6)
 - **Contents and prices stay:** The Inventory page opens at once with what it knew last, even offline or without a sign-in. Old prices turn grey instead of disappearing. Nothing is ever sold by an old price; Steam is asked again first.
 - **“Price history”:** Right-click an item for its chart with pieces sold, a 30-day trend column, and export as CSV. “Worth over time” shows what your inventory was worth day by day.

@@ -418,6 +418,7 @@ steam-idle serve playtime
 | 4.7.9 | Zostały tylko dwie nazwy: aplikacja na komputer i aplikacja na telefon | ✅ |
 | 4.8.0 | Okno nie zacina się już podczas wczytywania ekwipunku; rynek Steam mówi, na co czeka | ✅ |
 | 4.8.1 | Wszystkie ustawienia pamięci podręcznej aplikacji są uporządkowane w jednym miejscu | ✅ |
+| 4.8.2 | Na życzenie historia cen każdego przedmiotu na rynku Steam oraz osobne odstępy aktualizacji dla twoich przedmiotów i całego rynku | ✅ |
 
 ## Społeczność
 

@@ -24,6 +24,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `price_history` / `steam_cache.db` (4.7.6) | Historiales de precios: lo que costaban los artículos y lo que valía tu inventario. Actualizar los marca como antiguos y la próxima vez se pregunta de nuevo a Steam; no se pierde nada. |
 | `inventory_log` / `steam_cache.db` (4.7.8) | Historial del inventario: Cuántos tenías de cada objeto y cuándo, con precios. Solo existe aquí: «Actualizar» no cambia nada y borrarlo es definitivo. |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Mercado de Steam: cada artículo del mercado de Steam con precio y ofertas. Actualizar recorre el mercado de nuevo y no borra nada. |
+| `market_history.db` (4.8.2) | Historiales de precios del mercado: Lo que costaba antes cada artículo del mercado de Steam, en un archivo propio (market_history.db). Actualizar sigue cargando lo que falta. |
 | `own_games.json` (4.1.5) | tus propios juegos de los últimos minutos, para que el siguiente programa no los tome por otro dispositivo |
 | `eta_stats.json` | lo que ha aprendido la estimación de tiempo |
 | `window_python.json` | dónde estaba la ventana la última vez (monitor, posición, tamaño, maximizada/pantalla completa) |

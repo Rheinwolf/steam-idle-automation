@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional, Union
 
-from . import config as cfg, inventory_log as il, market as mk, market_desk as md, price_history as ph
+from . import cache_store, config as cfg, inventory_log as il, market as mk, market_desk as md, price_history as ph
 from .debug_log import dlog_warn
 
 STATES = ("all", "sellable", "locked", "protected")
@@ -31,6 +31,7 @@ DOUBLE_ACTIONS = ("market", "protect", "sell")
 COLUMNS = ("name", "game", "kind", "count", "price", "order", "net", "total", "trend", "age", "gems", "state")
 SHOWN = ("name", "game", "kind", "count", "net", "total", "state")      # what fits beside the panel
 
+UPDATE_EVERY = (0, 1, 3, 7, 14, 30, 60, 90)
 DEFAULTS: dict[str, Any] = {
     "inventory_filter": {},             # game, kind, state, low, high, twice – see Filter
     "inventory_protect": [],            # items (Item.market_key) that are never sold or destroyed
@@ -64,6 +65,7 @@ DEFAULTS: dict[str, Any] = {
     "inventory_log_prices": True,       # and when the price does
     "inventory_log_step": il.STEPS[0],  # prices: every change, or at most one line per hour or day
     "inventory_log_auto_hours": 24,     # read the inventory in the background, 0 = only by hand
+    "inventory_update_days": 1,         # v4.8.2: contents and prices again by itself, 0 = only by hand
     "inventory_log_auto_prices": False,     # and ask for the prices then: one question per item
 }
 # which rule of the market takes its value from here
@@ -73,7 +75,7 @@ RULES = {"market_keep_copies": "inventory_keep_copies", "market_keep_foil": "inv
 RANGES = {**{own: mk._RANGES[rule] for rule, own in RULES.items() if rule in mk._RANGES},
           "inventory_fresh_hours": (1, 72), "inventory_load_pause": (1.0, 60.0),
           "inventory_history_hours": (1, 8760), "inventory_history_days": (0, 9999), "inventory_chart_days": (0, 9999),
-          "inventory_log_own_days": (1, 9999), "inventory_log_auto_hours": (0, 720)}
+          "inventory_log_own_days": (1, 9999), "inventory_log_auto_hours": (0, 720), "inventory_update_days": (0, 90)}
 # options of the panel: key and kind of control. market_… are shared with the market window.
 SELL_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("inventory_min_price", "money"),
                 ("inventory_review_above", "money"), ("inventory_keep_copies", "int"), ("inventory_keep_foil", "check"),
@@ -109,6 +111,7 @@ def options_from(source: Any) -> dict[str, Any]:
     wanted = set(re.findall(r"[a-z]+", str(out["inventory_kinds"] or "")))
     out["inventory_kinds"] = ",".join(k for k in mk.KINDS if k in wanted)
     out["inventory_skip_games"] = ", ".join(str(n) for n in sorted(mk.app_ids(out["inventory_skip_games"])))
+    out["inventory_update_days"] = min(UPDATE_EVERY, key=lambda n: abs(n - out["inventory_update_days"]))
     if out["inventory_double"] not in DOUBLE_ACTIONS:
         out["inventory_double"] = DEFAULTS["inventory_double"]
     if (keep := str(out["inventory_log_keep"])) not in il.KEEPS:
@@ -438,8 +441,29 @@ class InventoryDesk(md.MarketDesk):
                 self._ask_prices(names)
                 self._with_prices(names)
                 self.note_log(False)
+                self._updated()
             return self.summary()
         return self.run("load", work)
+
+    # -- by itself (v4.8.2) ------------------------------------------------------------------------
+    @property
+    def _update_mark(self) -> str:
+        return f"inventory_updated:{self.client.steamid}"
+
+    def _updated(self) -> None:
+        try:
+            cache_store.set_meta(self.past.path.parent, self._update_mark, str(int(time.time())))
+        except OSError as exc:
+            dlog_warn("market", f"update not noted: {exc}")
+
+    def update_due(self) -> bool:
+        """Is it time for contents and prices again? Never before somebody has loaded this inventory once.
+        Reads a file: not on the window's thread."""
+        days = self.own["inventory_update_days"]
+        if not days or not self.items:              # the kept list counts, however old it is
+            return False
+        last = mk.to_number(cache_store.get_meta(self.past.path.parent, self._update_mark), 0.0)
+        return not 0 <= time.time() - last < days * 86400
 
     def load_prices(self, items: Iterable[mk.Item]) -> bool:
         names = [i.market_key for i in items if i.marketable]

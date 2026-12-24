@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.8.2] – 2026-12-24
+
+### Aggiunto – L’andamento dei prezzi di tutto il mercato
+- **«Andamento dei prezzi di tutto il mercato» (disattivato di base):** carica quanto è costato ognuno dei circa 460.000 oggetti da quando esiste: prima i tuoi, lentamente e senza il tuo accesso. Servono circa sei-sette settimane di funzionamento e mezzo gigabyte; il programma calcola entrambi prima di iniziare. Riprende dopo ogni riavvio, si può mettere in pausa e aspetta mentre si carica il tuo inventario o l’elenco del mercato. Ambito, ordine, periodo, ritmo e dimensione sono regolabili.
+- **«Ogni quanto aggiornare»:** i tuoi oggetti (ogni giorno) e tutto il mercato (ogni 7 giorni, prima 30) hanno ora ciascuno il proprio intervallo, da ogni giorno a ogni anno o solo a mano. Prima di caricare tutto il mercato ogni giorno, il programma avvisa con i numeri: circa 14 GB di download al mese.
+- **Caricato una volta, continuato gratis:** poi ogni aggiornamento dell’elenco del mercato aggiunge il nuovo prezzo. La vista del mercato ha una colonna a 30 giorni e un grafico si apre senza chiedere di nuovo a Steam.
+- **Tests:** +26 (`tests/test_market_history.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.8.1] – 2026-12-24
 
 ### Modificato – Tutte le impostazioni della cache in un unico posto

@@ -170,7 +170,7 @@ class WalkTest(unittest.TestCase):
         c = self.catalog()
         self.walk(c)
         count = len(self.steam.asked)
-        for days, on, new in ((29, True, False), (2, False, False), (1, True, True)):
+        for days, on, new in ((6, True, False), (2, False, False), (1, True, True)):
             self.now += days * mc.DAY
             self.s.mkt_auto, self.s.mkt_convert = on, False
             c.tick()

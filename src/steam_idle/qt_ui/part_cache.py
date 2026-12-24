@@ -173,11 +173,11 @@ class CacheTable(Part):
             return
         self._reading = True
         folder, busy = cfg.CACHE_DIR, self.win.live.engine.cache_busy()
-        pictures = self.win.live.engine.store_pictures
+        others = {cm.PICTURES: self.win.live.engine.store_pictures, cm.HISTORY: self.win.live.engine.market_history}
 
         def info() -> dict:
-            row = pictures.overview()
-            return {**cache_store.info(folder), **({cm.PICTURES: row} if row else {})}
+            rows = {doc: owner.overview() for doc, owner in others.items()}
+            return {**cache_store.info(folder), **{doc: row for doc, row in rows.items() if row}}
 
         in_background(self, lambda: (info(), cache_store.file_size(folder),
                                      cache_store.legacy_json_files(folder, [d + ".json" for d in cm.CACHES]), busy),
@@ -278,6 +278,9 @@ class CacheTable(Part):
             return
         if self.doc == cm.MARKET:
             self.page.group_page("cache").parts()["market"].delete()
+            return
+        if self.doc == cm.HISTORY:
+            self.page.group_page("cache").parts()["market_history"].delete()
             return
         doc, name = self.doc, plain(self.t("cache_name_" + self.doc))
         if ask(self.win, self.t("cache_delete_confirm", name=name)):

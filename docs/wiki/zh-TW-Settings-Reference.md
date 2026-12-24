@@ -325,6 +325,7 @@
 | `inventory_old_prices` | on | 在有新價格之前繼續顯示舊價格（灰色） (4.7.6) |
 | `inventory_worth` | on | 每天記錄一次物品庫的價值 (4.7.6) |
 | `inventory_history_auto` | off | 與價格一起載入走勢（每件物品多問一次） (4.7.6) |
+| `inventory_update_days` | 1 | 我的物品（內容和價格） (4.8.2) |
 | `inventory_history_hours` | 168 | 多少小時後重新詢問走勢 (4.7.6) |
 | `inventory_history_days` | 0 | 每件物品保留的走勢天數（0 = 全部） (4.7.6) |
 | `inventory_log_keep` | off | 保存多久 (4.7.8) |
@@ -371,7 +372,7 @@
 | `mkt_on` | off | 在快取中保存整個 Steam 市集 (4.7.6) |
 | `mkt_scope` | all | 載入什麼 (4.7.6) |
 | `mkt_auto` | on | 自動更新 (4.7.6) |
-| `mkt_days` | 30 | 更新間隔（天） (4.7.6) |
+| `mkt_days` | 7 | 更新間隔（天） (4.7.6) |
 | `mkt_pause` | 5 | 兩次詢問之間的間隔（秒） (4.7.6) |
 | `mkt_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.7.6) |
 | `mkt_only` | "" | 僅這些遊戲（AppID） (4.7.6) |
@@ -379,6 +380,21 @@
 | `mkt_points` | 60 | 每件物品保留的先前價格數 (4.7.6) |
 | `mkt_results` | 1000 | 搜尋最多顯示的結果數 (4.7.6) |
 | `mkt_convert` | on | 把價格換算成我的貨幣 (4.7.6) |
+| `mh_on` | off | 載入所有物品的價格歷史 (4.8.2) |
+| `mh_scope` | all | 載入什麼 (4.8.2) |
+| `mh_own_first` | on | 我自己的物品優先於其他一切 (4.8.2) |
+| `mh_order` | offers | 優先順序 (4.8.2) |
+| `mh_days` | 0 | 再次向 Steam 查詢歷史 (4.8.2) |
+| `mh_keep_days` | 0 | 保留多少歷史 (4.8.2) |
+| `mh_min_offers` | 0 | 僅限至少有這麼多報價的物品 (4.8.2) |
+| `mh_min_price` | 0.0 | 僅限不低於此價格的物品（美元） (4.8.2) |
+| `mh_only` | "" | 僅這些遊戲（AppID） (4.8.2) |
+| `mh_skip` | "" | 略過這些遊戲（AppID） (4.8.2) |
+| `mh_pause` | 8 | 兩次詢問之間的間隔（秒） (4.8.2) |
+| `mh_adapt` | on | 出現「請求過多」後自動放慢 (4.8.2) |
+| `mh_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.8.2) |
+| `mh_cap_gb` | 10 | 此檔案的最大大小（GB） (4.8.2) |
+| `mh_min_free_gb` | 5 | 磁碟一律保留的可用空間（GB） (4.8.2) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控

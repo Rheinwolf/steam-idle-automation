@@ -232,6 +232,7 @@ class InventoryPageTest(unittest.TestCase):
     def test_the_inventory_is_read_by_itself(self):
         page, engine = self.page, self.win.live.engine
         with mock.patch.object(page.desk, "load") as load:
+            self.s.inventory_update_days = 0
             page.read_for_log()                     # switched off
             self.wait()
             load.assert_not_called()
@@ -253,6 +254,26 @@ class InventoryPageTest(unittest.TestCase):
             page.read_for_log()
             self.wait()
             load.assert_called_once()
+
+    def test_contents_and_prices_are_updated_by_themselves(self):
+        page = self.page
+        self.assertEqual(self.s.inventory_update_days, 1)
+        self.assertTrue(page.desk.update_due())         # loaded, but the prices were never asked for
+        with mock.patch.object(page.desk, "load") as load:
+            page.read_for_log()
+            self.wait()
+            self.until(lambda: load.called)
+            load.assert_called_once_with(prices=True)
+        page.desk.load(prices=True)
+        self.wait()
+        self.assertFalse(page.desk.update_due())
+        now = time.time()
+        for days, later, due in ((1, 0.9, False), (1, 1.1, True), (7, 1.1, False), (7, 7.1, True), (0, 99, False)):
+            self.s.inventory_update_days = days
+            with mock.patch.object(inv.time, "time", lambda: now + later * 86400):  # noqa: B023
+                self.assertEqual(page.desk.update_due(), due, (days, later))
+        self.s.inventory_update_days, page.desk.items = 1, []       # never without somebody having opened it
+        self.assertFalse(page.desk.update_due())
 
     def test_history_worth_and_market_views(self):
         self.price()
