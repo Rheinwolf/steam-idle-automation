@@ -178,40 +178,13 @@ jobs:
             "dist/SteamIdleAutomation-v$VERSION-Python-Tkinter-macos-arm64-Portable.zip" \
             --clobber
 
-      # v3.6.9: the Flutter edition for macOS and ONE Setup .dmg with both programs.
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
+      - name: The macOS Setup (.dmg with the program and a link to Applications)
+        run: python3 packaging/macos_setup.py --version "$VERSION" --python-app dist/SteamIdleAutomation.app
 
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Claude extension with this version (v3.9.9, bundled in the app)
-        shell: bash
-        run: "[ ! -f packaging/gen_mcp_files.py ] || python3 packaging/gen_mcp_files.py"
-      - name: Build the Flutter app (macOS ARM64), its Portable ZIP and the macOS Setup
-        run: |
-          v="$VERSION"
-          (cd flutter_preview && flutter pub get && flutter build macos --release --build-name "$v" \
-            && cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/steam_worker)
-          app=flutter_preview/build/macos/Build/Products/Release/SteamIdleAutomation-Flutter.app
-          python3 packaging/macos_setup.py flutter-app --version "$v" --app "$app" --worker flutter_preview/build/steam_worker
-          python3 packaging/macos_setup.py setup --version "$v" --python-app dist/SteamIdleAutomation.app --flutter-app "$app"
-          # smoke test: the app keeps running (perl alarm = exit 142 after 20 s)
-          rc=0; perl -e 'alarm shift; exec @ARGV' 20 "$app/Contents/MacOS/SteamIdleAutomation-Flutter" || rc=$?
-          [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
-
-      - name: Upload the Flutter macOS Portable and the macOS Setup to release
+      - name: Upload the macOS Setup to release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          v="$VERSION"
-          gh release upload "v$v" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-macos-arm64-Portable.zip" \
-            "dist/SteamIdleAutomation-v$v-macOS-Setup.dmg" \
-            --clobber
+        run: gh release upload "v$VERSION" "dist/SteamIdleAutomation-v$VERSION-macOS-Setup.dmg" --clobber
 
   iphone-files:
     name: iPhone file
@@ -324,7 +297,7 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
-      - name: One Portable ZIP with both Mac programs
+      - name: One Portable ZIP for the Mac
         if: ${{ needs.mac-files.result == 'success' }}
         run: bash packaging/pack_portables.sh "$VERSION" macos
 

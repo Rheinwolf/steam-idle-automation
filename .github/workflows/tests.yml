@@ -99,46 +99,7 @@ jobs:
       - name: Start, ask, stop
         run: packaging/server/smoke.sh steam-idle-server
 
-  flutter-test:
-    name: flutter test (${{ matrix.label }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: ubuntu-latest, label: linux-x86_64 }
-          # v3.7.5: Windows cannot delete an open steam_cache.db – the release found it, now PRs do
-          - { os: windows-latest, label: windows-x64 }
-    steps:
-      # SHA-256 repository: actions/checkout is not supported, use plain git.
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Analyze & run Flutter/Dart tests
-        working-directory: flutter_preview
-        shell: bash
-        run: |
-          flutter pub get
-          flutter analyze --no-fatal-infos
-          flutter test
-
-  # v3.7.6 (Tobias): both apps always ship the newest SQLite. Red here = sqlite.org has a
+  # v3.7.6 (Tobias): the app always ships the newest SQLite. Red here = sqlite.org has a
   # newer release – run `python packaging/sqlite_latest.py --update` and commit third_party/sqlite.
   sqlite-newest:
     name: SQLite is the newest release
@@ -216,61 +177,6 @@ jobs:
             sleep $((try * 60))
           done
 
-  credential-store-windows:
-    name: Credential Manager self test (windows-x64, Dart)
-    runs-on: windows-latest
-    steps:
-      # SHA-256 repository: actions/checkout is not supported, use plain git.
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Dart (stable)
-        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1.9.0
-        with:
-          sdk: stable
-
-      - name: Write, read and delete a real Credential Manager entry
-        shell: bash
-        run: |
-          # Plain script outside the Flutter package (the store uses only dart:ffi).
-          W="$RUNNER_TEMP/credtest"
-          mkdir -p "$W/tool" "$W/lib/core"
-          cp flutter_preview/tool/credstore_selftest.dart "$W/tool/"
-          cp flutter_preview/lib/core/credential_store.dart "$W/lib/core/"
-          cd "$W"
-          dart run tool/credstore_selftest.dart
-
-      - name: Set up Python (sia1 secrets need cryptography >= 44)
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Secrets as sia1 (AES-256-GCM, master key under DPAPI) + transfer package, Python <-> Dart (v3.7.9)
-        shell: bash
-        run: |
-          python -m pip install "cryptography>=44" qrcodegen==1.8.0
-          # The Python app seals, the Dart app opens and seals, the Python app opens.
-          W="$RUNNER_TEMP/secrettest"
-          mkdir -p "$W/tool" "$W/lib/core"
-          cp flutter_preview/tool/secret_box_selftest.dart "$W/tool/"
-          cp flutter_preview/lib/core/secret_box.dart flutter_preview/lib/core/master_key.dart \
-             flutter_preview/lib/core/transfer_pack.dart "$W/lib/core/"
-          printf 'name: sia_crypto_selftest\npublish_to: none\nenvironment:\n  sdk: ^3.6.0\ndependencies:\n  pointycastle: ^4.0.0\n  crypto: ^3.0.6\n' > "$W/pubspec.yaml"
-          (cd "$W" && dart pub get)
-          # SIA_KEY_DIR only counts inside the system temp folder (never the real key).
-          export SIA_KEY_DIR="$(python -c "import os, tempfile; d = os.path.join(tempfile.gettempdir(), 'siakey'); os.makedirs(d, exist_ok=True); print(d)")"
-          S="$PWD/packaging/secret_box_selftest.py"
-          (cd "$W" && python "$S" write)
-          (cd "$W" && dart run tool/secret_box_selftest.dart shared.json)
-          (cd "$W" && python "$S" check)
-
   combo-setup:
     name: Setups dry run – single + Windows Setup, install + update (windows-x64)
     runs-on: windows-latest
@@ -286,7 +192,7 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
-      - name: Build both Setups (dummy program files) and the combo Setup
+      - name: Build the program's Setup (dummy files) and the Windows Setup
         shell: pwsh
         run: |
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
@@ -298,11 +204,10 @@ jobs:
           if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
           # Stand-ins for the built programs: the real Setup scripts are compiled
           # and run, only the program files inside are dummies.
-          New-Item -ItemType Directory -Force dist\SteamIdleAutomation, flutter_preview\build\windows\x64\runner\Release | Out-Null
+          New-Item -ItemType Directory -Force dist\SteamIdleAutomation | Out-Null
           Set-Content dist\SteamIdleAutomation\SteamIdleAutomation.exe "dummy"
           Set-Content dist\installed.flag "1"
-          Set-Content flutter_preview\build\windows\x64\runner\Release\steam_idle_preview.exe "dummy"
-          foreach ($iss in "installer.iss", "installer_flutter.iss", "installer_combo.iss") {
+          foreach ($iss in "installer.iss", "installer_combo.iss") {
             & $iscc /Q "/DAppVersion=0.0.1" "packaging\$iss"
             if ($LASTEXITCODE) { throw "$iss failed to compile" }
           }
@@ -313,35 +218,20 @@ jobs:
         run: |
           foreach ($round in 1..2) {
             $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru `
-              -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/CURRENTUSER','/TYPE=both','/MERGETASKS=desktopicon',"/LOG=$env:RUNNER_TEMP\combo-$round.log"
+              -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/CURRENTUSER','/MERGETASKS=desktopicon',"/LOG=$env:RUNNER_TEMP\combo-$round.log"
             Get-Content "$env:RUNNER_TEMP\combo-$round.log" -Tail 25
             if ($p.ExitCode) { throw "combo Setup exit code $($p.ExitCode)" }
           }
           $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
-          $checks = @(
-            @{ Id = "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"; Exe = "SteamIdleAutomation.exe" },
-            @{ Id = "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}_is1"; Exe = "steam_idle_preview.exe" }
-          )
-          $dirs = @()
-          foreach ($c in $checks) {
-            $loc = (Get-ItemProperty "$root\$($c.Id)").InstallLocation
-            Write-Host "$($c.Id) -> $loc"
-            if (-not (Test-Path (Join-Path $loc $c.Exe))) { throw "$($c.Exe) not installed" }
-            $dirs += $loc
-          }
-          if ($dirs[0] -eq $dirs[1]) { throw "both programs ended up in the same folder" }
-          if (Test-Path "$root\{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}_is1") { throw "combo Setup registered an uninstaller" }
-          Write-Host "OK: two separate programs, two folders, two uninstall entries."
-          # Each single Setup is the updater too: run over the existing install.
-          foreach ($exe in "Python-Tkinter", "Flutter-Dart") {
-            $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-$exe-Setup.exe" -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
-            if ($p.ExitCode) { throw "$exe Setup (update) exit code $($p.ExitCode)" }
-          }
-          foreach ($c in $checks) {
-            $loc = (Get-ItemProperty "$root\$($c.Id)").InstallLocation
-            if (-not (Test-Path (Join-Path $loc $c.Exe))) { throw "$($c.Exe) missing after update" }
-          }
-          Write-Host "OK: single Setups update in place."
+          $loc = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
+          if (-not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the program is not installed" }
+          if (Test-Path "$root\{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}_is1") { throw "the Windows Setup registered an uninstaller" }
+          # The program's own Setup is the updater too: run it over the existing install.
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
+          if ($p.ExitCode) { throw "Setup (update) exit code $($p.ExitCode)" }
+          $again = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
+          if ($again -ne $loc -or -not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the update did not stay in its folder" }
+          Write-Host "OK: installed once, updated in place."
 
       - name: Update closes the running program and keeps/removes the desktop shortcut
         shell: pwsh
@@ -349,20 +239,19 @@ jobs:
           $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
           $desk = [Environment]::GetFolderPath("Desktop")
           $pyLnk = Join-Path $desk "Steam Idle Automation (Python-Tkinter).lnk"
-          $flLnk = Join-Path $desk "Steam Idle Automation (Flutter-Dart).lnk"
-          if (-not (Test-Path $pyLnk) -or -not (Test-Path $flLnk)) { throw "combo Setup did not create both desktop shortcuts" }
-          # 1) A "running program" in the Flutter folder: a copy of ping.exe
+          if (-not (Test-Path $pyLnk)) { throw "the Windows Setup did not create the desktop shortcut" }
+          # 1) A "running program" in its folder: a copy of ping.exe
           #    under the program's name, busy for ten minutes.
-          $fl = (Get-ItemProperty "$root\{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}_is1").InstallLocation
-          $exe = Join-Path $fl "steam_idle_preview.exe"
+          $dir = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
+          $exe = Join-Path $dir "SteamIdleAutomation.exe"
           Copy-Item "$env:WINDIR\System32\PING.EXE" $exe -Force
           $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
           Start-Sleep 2
           if ($running.HasExited) { throw "stand-in program did not start" }
-          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Flutter-Dart-Setup.exe" -Wait -PassThru `
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
             -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES',"/LOG=$env:RUNNER_TEMP\close.log"
           Select-String -Path "$env:RUNNER_TEMP\close.log" -Pattern "Running-program check|taskkill" | ForEach-Object { $_.Line }
-          if ($p.ExitCode) { throw "Flutter Setup (update while running) exit code $($p.ExitCode)" }
+          if ($p.ExitCode) { throw "Setup (update while running) exit code $($p.ExitCode)" }
           $running.Refresh()
           if (-not $running.HasExited) { throw "the running program was not closed" }
           Write-Host "OK: running program closed before the update."
@@ -370,21 +259,20 @@ jobs:
           Copy-Item "$env:WINDIR\System32\PING.EXE" $exe -Force
           $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
           Start-Sleep 2
-          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Flutter-Dart-Setup.exe" -Wait -PassThru `
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
             -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/SIAUPDATE',"/LOG=$env:RUNNER_TEMP\siaupdate.log"
-          if ($p.ExitCode) { throw "Flutter Setup (/SIAUPDATE) exit code $($p.ExitCode)" }
+          if ($p.ExitCode) { throw "Setup (/SIAUPDATE) exit code $($p.ExitCode)" }
           if (-not (Select-String -Path "$env:RUNNER_TEMP\siaupdate.log" -Pattern "started by the program itself")) { throw "/SIAUPDATE was not recognised" }
           $running.Refresh()
           if (-not $running.HasExited) { throw "the running program was not closed (/SIAUPDATE)" }
           Write-Host "OK: Setup started from the update window waits instead of asking."
           # 2) A silent update without task options keeps the shortcut ...
-          if (-not (Test-Path $flLnk)) { throw "Flutter desktop shortcut lost during update" }
+          if (-not (Test-Path $pyLnk)) { throw "desktop shortcut lost during update" }
           # ... and unticking the desktop task removes it.
           $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
             -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/MERGETASKS="!desktopicon"'
           if ($p.ExitCode) { throw "Python Setup (remove shortcut) exit code $($p.ExitCode)" }
           if (Test-Path $pyLnk) { throw "Python desktop shortcut was not removed" }
-          if (-not (Test-Path $flLnk)) { throw "Flutter desktop shortcut must stay" }
           Write-Host "OK: desktop shortcut kept when ticked, removed when unticked."
 
       - name: Set up Flutter (stable) for the animated Setup window
@@ -407,7 +295,7 @@ jobs:
           Pop-Location
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
           if (-not $iscc) { $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
-          & $iscc /Q "/DAppVersion=0.0.1" "/DPyFilesX64=2" "/DFlFilesX64=1" packaging\installer_combo.iss
+          & $iscc /Q "/DAppVersion=0.0.1" "/DPyFilesX64=2" packaging\installer_combo.iss
           if ($LASTEXITCODE) { throw "Windows Setup with the Setup window failed to compile" }
           $out = "$env:RUNNER_TEMP\selftest.json"
           $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru `
@@ -430,7 +318,7 @@ jobs:
           if ($i.exitCode -ne 0) { throw "Python update from the Setup window failed (exit $($i.exitCode))" }
           if ($i.eventsWithFile -lt 1 -or $i.files -lt 1) { throw "the live file list saw no copied files" }
           if (-not ($i.phases -contains "copy")) { throw "the copy phase was never shown" }
-          Write-Host "OK: Setup window unpacked, started, found both installed programs, updated Python with $($i.files) files shown live."
+          Write-Host "OK: Setup window unpacked, started, found the installed program, updated it with $($i.files) files shown live."
 
   portable-builds:
     name: Portable build (${{ matrix.label }})
@@ -469,10 +357,10 @@ jobs:
       - name: Build + smoke-test the portable files
         run: .venv/bin/python packaging/build.py --portable --smoke-test
 
-  flutter-desktop:
-    # v3.6.9: the Flutter edition also for Linux, plus the combo Setup there (one
-    # self-extracting .run with the animated window, v4.0.3; here with this processor only). macOS (one .dmg with both apps): mac-files.yml.
-    name: Flutter desktop + Setup (${{ matrix.label }})
+  linux-setup:
+    # The Linux Setup: one self-extracting .run with the animated window (v4.0.3), here with
+    # this processor only. macOS (.dmg): mac-files.yml.
+    name: Linux Setup (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -516,20 +404,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev xvfb
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Build the Flutter app and its Steam helper
-        shell: bash
-        working-directory: flutter_preview
-        run: |
-          flutter --version
-          flutter pub get
-          flutter build linux --release --build-name 0.0.1
-          (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/linux/${{ matrix.bundle }}/release/bundle/steam_worker)
-          file build/linux/${{ matrix.bundle }}/release/bundle/steam_idle_preview build/linux/${{ matrix.bundle }}/release/bundle/steam_worker
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
 
       - name: Animated Setup window for Linux (v4.0.3) – test and build
         shell: bash
@@ -539,7 +414,7 @@ jobs:
           flutter test test/linux_test.dart
           flutter build linux --release
 
-      - name: Linux – Flutter package, Setup .run, install as text and in its window, start the app
+      - name: Linux – Setup .run, install as text and in its window
         if: runner.os == 'Linux'
         shell: bash
         run: |
@@ -557,10 +432,8 @@ jobs:
           build.host_arch = lambda: ("${{ matrix.arch }}", "x")
           print(build.build_linux_tarball("0.0.1", Path("fake/SteamIdleAutomation")))
           PY
-          python3 packaging/linux_setup.py flutter-tar --version 0.0.1 --arch $a --bundle flutter_preview/build/linux/${{ matrix.bundle }}/release/bundle
           python3 packaging/linux_setup.py setup --version 0.0.1 --part $a \
             dist/SteamIdleAutomation-v0.0.1-Python-Tkinter-linux-$a.tar.gz \
-            dist/SteamIdleAutomation-v0.0.1-Flutter-Dart-linux-$a.tar.gz \
             installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
           # In a clean Ubuntu, like the release job and a user's computer: without the build folder
@@ -633,49 +506,3 @@ jobs:
           print(gui, machine(gui), helper, machine(helper))
           sys.exit(0 if machine(gui) == "0xaa64" and machine(helper) == "0x8664" else 1)
 
-  windows-arm64-flutter:
-    name: Windows ARM64 build (Flutter)
-    runs-on: windows-11-arm
-    steps:
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_REF"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Flutter (stable, x64 SDK first)
-        id: flutter
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          architecture: x64
-
-      - name: Switch Flutter to the native ARM64 Dart SDK + engine
-        shell: pwsh
-        run: |
-          $root = $env:FLUTTER_ROOT  # set by flutter-action (the folder that holds bin\flutter.bat)
-          if (-not $root) { $root = Split-Path (Split-Path (Get-Command flutter).Source) }
-          $root = (Resolve-Path $root).Path
-          Remove-Item -Force "$root\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
-          # the Flutter tool itself was compiled for the x64 Dart VM: let it rebuild for ARM64
-          Remove-Item -Force "$root\bin\cache\flutter_tools.snapshot", "$root\bin\cache\flutter_tools.stamp" -ErrorAction SilentlyContinue
-          & "$root\bin\internal\update_dart_sdk.ps1"
-          $dartVer = & "$root\bin\dart.bat" --version 2>&1 | Out-String
-          Write-Host $dartVer
-          if ($dartVer -notmatch "windows_arm64") { throw "Expected an ARM64 Dart SDK, got: $dartVer" }
-          & "$root\bin\flutter.bat" precache --windows
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Build Flutter Windows ARM64
-        shell: pwsh
-        run: |
-          Set-Location flutter_preview
-          flutter build windows --release
-          Get-ChildItem build\windows\arm64\runner\Release
-          if (-not (Test-Path build\windows\arm64\runner\Release\steam_idle_preview.exe)) { throw "ARM64 build missing" }

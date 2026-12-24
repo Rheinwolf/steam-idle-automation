@@ -1,4 +1,4 @@
-"""Linux and macOS combo Setups (v3.6.9): packaging/linux_setup.py builds a
+"""Linux and macOS Setups (v3.6.9): packaging/linux_setup.py builds a
 self-extracting ``…-Linux-Setup.run`` (v4.0.3: one file for both processors), packaging/macos_setup.py a
 ``…-macOS-Setup.dmg``. The .run is built and run here for real (into a
 temporary HOME); the .dmg needs macOS and is checked by the workflows."""
@@ -67,16 +67,6 @@ def _fake_python_tar(tmp: Path, version: str, marker: str = "") -> Path:
     return out
 
 
-def _fake_flutter_bundle(tmp: Path) -> Path:
-    bundle = tmp / "bundle"
-    (bundle / "lib").mkdir(parents=True)
-    (bundle / "data").mkdir()
-    for exe in (linux_setup.FLUTTER_BIN, "steam_worker"):
-        (bundle / exe).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-        (bundle / exe).chmod(0o755)
-    return bundle
-
-
 @unittest.skipUnless(sys.platform.startswith("linux") and shutil.which("bash"), "needs Linux + bash")
 class LinuxRunSetupTest(unittest.TestCase):
     def setUp(self):
@@ -84,15 +74,13 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         out = self.tmp / "out"
         py = _fake_python_tar(self.tmp, "9.9.9")
-        fl = linux_setup.build_flutter_tar("9.9.9", ARCH, _fake_flutter_bundle(self.tmp), out)
-        self.assertEqual(fl.name, f"SteamIdleAutomation-v9.9.9-Flutter-Dart-linux-{ARCH}.tar.gz")
         # v4.0.3: one file for both processors; the other one gets a marker to tell them apart
         other = self.tmp / "other"
         other.mkdir()
         py2 = _fake_python_tar(other, "9.9.9", marker="other processor")
         self.ui = _fake_ui(self.tmp)
         self.run_file = linux_setup.build_setup(
-            "9.9.9", {ARCH: (py, fl, self.ui), OTHER: (py2, fl, self.ui)}, out)
+            "9.9.9", {ARCH: (py, self.ui), OTHER: (py2, self.ui)}, out)
         self.home = self.tmp / "home"
         self.home.mkdir()
 
@@ -112,18 +100,26 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertIn(b"__SIA_PAYLOAD_BELOW__", head)
         self.assertTrue(os.access(self.run_file, os.X_OK))
 
-    def test_menu_install_then_update(self):
-        first = self._run(stdin="2\n")
-        self.assertIn("Flutter-Dart: new install (9.9.9)", first)
-        flutter_dir = self.home / ".local/share/steam-idle-automation-flutter"
-        self.assertTrue((flutter_dir / "steam_worker").is_file())
-        self.assertFalse((self.home / ".local/share/steam-idle-automation").exists())
-        self.assertEqual((flutter_dir / ".sia-version").read_text().strip(), "9.9.9")
-        (flutter_dir / ".sia-version").write_text("9.9.8\n")
-        second = self._run("--yes", "--all")
-        self.assertIn("Flutter-Dart: update 9.9.8 → 9.9.9", second)
-        self.assertIn("Python-Tkinter: new install (9.9.9)", second)
-        self.assertTrue((self.home / ".local/share/applications/steam-idle-automation-flutter.desktop").is_file())
+    def test_question_install_then_update(self):
+        app = self.home / ".local/share/steam-idle-automation"
+        self.assertIn("Cancelled.", self._run(stdin="n\n", rc=1))
+        self.assertIn("Cancelled.", self._run(rc=1))  # nobody there to answer
+        self.assertFalse(app.exists())
+        self.assertIn("new install (9.9.9)", self._run(stdin="\n"))
+        self.assertEqual((app / ".sia-version").read_text().strip(), "9.9.9")
+        (app / ".sia-version").write_text("9.9.8\n")
+        self.assertIn("update 9.9.8 → 9.9.9", self._run("--yes"))
+        self.assertTrue((self.home / ".local/share/applications/steam-idle-automation.desktop").is_file())
+
+    def test_options_of_the_time_with_two_programs(self):
+        """v4.7.1: scripts with --all or --python keep working, --flutter says what happened to it."""
+        flutter = self.home / ".local/share/steam-idle-automation-flutter"
+        flutter.mkdir(parents=True)
+        (flutter / "steam_idle_preview").write_text("installed earlier")
+        self._run("--yes", "--all")
+        self._run("--python")
+        self.assertIn("ended with v4.7.0", self._run("--yes", "--flutter", rc=2))
+        self.assertEqual([f.name for f in flutter.iterdir()], ["steam_idle_preview"])  # left alone
 
     def _fake_path(self, **tools) -> str:
         """The normal PATH with some tools replaced by small scripts."""
@@ -147,11 +143,11 @@ class LinuxRunSetupTest(unittest.TestCase):
     def test_window_opens_and_installs_through_setup_sh(self):
         out = self._run(DISPLAY=":99")
         self.assertIn("opening the Setup window", out)
-        self.assertNotIn("Your choice", out)
+        self.assertNotIn("Install it now", out)
         args = (self.home / "ui-args").read_text()
         self.assertIn("--version 9.9.9 --arch " + ("arm64" if ARCH == "arm64" else "x64"), args)
         status = (self.home / "status").read_text().splitlines()
-        self.assertEqual([line.split("|")[0] for line in status], ["python", "flutter"])
+        self.assertEqual([line.split("|")[0] for line in status], ["python"])
         self.assertTrue(all(len(line.split("|")) == 8 for line in status), status)
         self.assertEqual(status[0].split("|")[1], "")
         phases = [line for line in (self.home / "engine").read_text().splitlines() if line.startswith("@phase")]
@@ -165,11 +161,11 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertFalse(shortcut.exists())
 
     def test_cancel_and_broken_window(self):
-        path = self._fake_path(zenity='case "$1" in --list) echo Python-Tkinter ;; esac')
+        path = self._fake_path(zenity="exit 0")
         self.assertIn("Cancelled.", self._run(rc=1, DISPLAY=":99", PATH=path, FAKE_UI="cancel"))
         self.assertFalse((self.home / ".local/share/steam-idle-automation").exists())
         out = self._run(DISPLAY=":99", PATH=path, FAKE_UI="crash")
-        self.assertIn("simple menu instead", out)
+        self.assertIn("goes on without it", out)
         self.assertTrue((self.home / ".local/share/steam-idle-automation/SteamIdleAutomation").is_file())
 
     def test_running_copy_is_closed_but_not_the_ai_bridge(self):
@@ -237,16 +233,15 @@ exit
 
 
 class MacSetupNamesTest(unittest.TestCase):
-    def test_app_names_match_xcode_project(self):
-        cfg = (ROOT / "flutter_preview/macos/Runner/Configs/AppInfo.xcconfig").read_text(encoding="utf-8")
-        self.assertIn("PRODUCT_NAME = " + macos_setup.FLUTTER_APP.removesuffix(".app"), cfg)
-        self.assertIn("PRODUCT_BUNDLE_IDENTIFIER = io.github.rheinwolf.steamidle.flutter", cfg)
+    def test_the_readme_in_the_dmg_names_the_app(self):
+        text = macos_setup.README.format(version="9.9.9", python_app=macos_setup.PYTHON_APP)
+        self.assertIn("Drag SteamIdleAutomation.app into", text)
 
     def test_release_ships_desktop_setups(self):
         wf = ((ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
               + (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v3.9.4: Macs come later
               + (ROOT / "packaging/release_notes.py").read_text(encoding="utf-8"))  # v3.9.4: the links
-        for needle in ("macos_setup.py setup", "linux_setup.py setup", "macOS-Setup.dmg",
+        for needle in ("macos_setup.py --version", "linux_setup.py setup", "macOS-Setup.dmg",
                        "Linux-Setup.run", "installer_ui"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, wf)
