@@ -9,6 +9,11 @@ v2.2.8'a kadar PC için iki program vardı. Her birinin kendi değişiklik günl
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### Değiştirildi – README’de yeni resimler
+- **PC için tek program:** README, v2.3.2 resimlerini gösterir ve PC için tek programı anlatır.
+
 ## [2.3.3] – 2026-12-24
 
 ### Eklendi – Telefon uygulaması: ping geçmişi

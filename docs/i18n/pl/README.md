@@ -62,7 +62,7 @@ Dziesięć gotowych wyglądów albo własne kolory. Wystarczy jedno kliknięcie,
 </tr>
 </table>
 
-<sub>Kliknij obraz, aby go powiększyć. Gry i liczby na obrazach są zmyślone. Obrazy przedstawiają program w wersji Python.</sub>
+<sub>Kliknij obraz, aby go powiększyć. Gry i liczby na obrazach są zmyślone.</sub>
 <!-- tour:end -->
 
 ## Jeden program na PC
@@ -141,7 +141,7 @@ Dostajesz przegląd z postępem i pozostałym czasem, start/stop dla ⏱ Czasu g
 
 ### 📱 Aplikacja na telefon z Androidem i iPhone (nowość w 0.6.5)
 
-Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego skaner QR, kilka komputerów i powiadomienia w tle. Jeden kod Flutter dla obu telefonów (`mobile/`); każde wydanie zawiera ją z tym samym numerem wersji co programy na PC.
+Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego skaner QR, kilka komputerów i powiadomienia w tle. Jeden kod Flutter dla obu telefonów (`mobile/`); każde wydanie zawiera ją z tym samym numerem wersji co program na PC.
 
 - **Android:** pobierz `SteamIdleAutomation-vX.Y.Z-Android.apk` z wydania, otwórz i raz zezwól na *Instalowanie nieznanych aplikacji*. Aktualizacje instalują się na starą wersję.
 - **iPhone:** pobierz `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` i zainstaluj przez [Sideloadly](https://sideloadly.io/) z własnym Apple ID (za darmo). Apple pozwala takim aplikacjom działać 7 dni; Sideloadly odnawia je automatycznie, dopóki działa na PC.
@@ -412,6 +412,7 @@ steam-idle serve playtime
 | 2.3.1 | Jeden program na PC, część 3: Usunięto resztę | ✅ |
 | 2.3.2 | Jeden program na PC: program Flutter nie jest już dołączony, aplikacje na telefon zostają | ✅ |
 | 2.3.3 | Historia pingów: każdy pomiar jest zapisywany na komputerze, w obu kierunkach, i pokazywany w aplikacji na telefonie | ✅ |
+| 2.3.4 | Nowe obrazy w README: Jeden program na PC | ✅ |
 
 ## Społeczność
 

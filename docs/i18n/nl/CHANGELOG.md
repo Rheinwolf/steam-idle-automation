@@ -9,6 +9,11 @@ Tot en met v2.2.8 waren er twee programma's voor de pc. Elk heeft een eigen wijz
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### Gewijzigd – Nieuwe afbeeldingen in de README
+- **Eén programma voor de pc:** De README toont de afbeeldingen van v2.3.2 en beschrijft het ene programma voor de pc.
+
 ## [2.3.3] – 2026-12-24
 
 ### Toegevoegd – Telefoon-app: pinggeschiedenis

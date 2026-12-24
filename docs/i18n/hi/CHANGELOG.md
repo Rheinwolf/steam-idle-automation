@@ -9,6 +9,11 @@ v2.2.8 तक PC के लिए दो प्रोग्राम थे। �
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### बदला – README में नए चित्र
+- **PC के लिए एक प्रोग्राम:** README v2.3.2 के चित्र दिखाता है और PC के एक प्रोग्राम का वर्णन करता है।
+
 ## [2.3.3] – 2026-12-24
 
 ### बेहतर – फ़ोन ऐप: पिंग का इतिहास

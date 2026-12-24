@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### 变更 – README 中的新图片
+- **电脑上只有一个程序：** README 显示 v2.3.2 的图片，并介绍电脑上唯一的程序。
+
 ## [2.3.3] – 2026-12-24
 
 ### 新增 – 手机应用：Ping 历史

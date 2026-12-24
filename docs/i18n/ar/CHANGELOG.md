@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### تغيير – صور جديدة في README
+- **برنامج واحد للحاسوب:** يعرض README صور v2.3.2 ويصف البرنامج الوحيد للحاسوب.
+
 ## [2.3.3] – 2026-12-24
 
 ### إضافة – تطبيق الهاتف: سجل البينغ

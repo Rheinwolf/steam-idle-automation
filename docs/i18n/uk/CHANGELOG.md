@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### Змінено – Нові зображення в README
+- **Одна програма для ПК:** README показує зображення з v2.3.2 і описує єдину програму для ПК.
+
 ## [2.3.3] – 2026-12-24
 
 ### Додано – Застосунок для телефона: історія пінгів

@@ -9,6 +9,11 @@ Até a v2.2.8 havia dois programas para PC. Cada um tem seu próprio registro; o
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.4] – 2026-12-24
+
+### Alterado – Novas imagens no README
+- **Um só programa para o PC:** O README mostra as imagens da v2.3.2 e descreve o único programa para o PC.
+
 ## [2.3.3] – 2026-12-24
 
 ### Adicionado – App do celular: histórico de pings
