@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.7.7] – 2026-12-24
+
+### Corretto – La finestra aspettava la cache
+- **Registro delle modifiche senza pause:** era già nella cache, ma per aprirlo bisognava aspettare che un’altra parte del programma finisse di salvare un grande elenco, anche per secondi subito dopo l’avvio. Ora viene letto a parte rispetto alla finestra.
+- **La lettura non aspetta più il salvataggio:** vale per tutti gli elenchi nella cache, come prezzi, pacchetti e libreria.
+- **Il registro dice dove si è bloccato:** se la finestra non risponde per più di 1,5 secondi, il registro annota che cosa stava facendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Aggiunto – L’inventario ricorda tutto

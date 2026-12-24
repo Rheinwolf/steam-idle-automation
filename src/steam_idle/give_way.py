@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import sys
 import threading
+import time
 
 WORKING_S = 0.0001      # the window gets its turn at once
 RESTING_S = 0.005 if sys.platform == "win32" else WORKING_S      # elsewhere short intervals really are short
@@ -23,13 +24,15 @@ _free.set()
 _working = False
 _impatient = False      # somebody waited too long; until the window rests again nobody waits any more
 _window = 0
+_since = 0.0            # when the window began what it is doing now
 gave_up = 0             # how often somebody waited too long (for measurements)
 
 
 def window_works() -> None:
     """Called in the window's thread when it wakes up."""
-    global _working, _impatient, _window
+    global _working, _impatient, _window, _since
     if not _working:
+        _since = time.monotonic()
         sys.setswitchinterval(WORKING_S)
         _window = threading.get_ident()
         _impatient = False
@@ -43,6 +46,11 @@ def window_rests() -> None:
         _working = False
         _free.set()
         sys.setswitchinterval(RESTING_S)
+
+
+def busy() -> tuple[float, int, float]:
+    """(when the window began, its thread, for how many seconds it has been at it); 0 seconds: it rests."""
+    return _since, _window, time.monotonic() - _since if _working else 0.0
 
 
 def breathe() -> None:

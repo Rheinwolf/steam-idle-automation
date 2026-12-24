@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.7.7] – 2026-12-24
+
+### Opgelost – Het venster wachtte op de cache
+- **Wijzigingenlijst zonder pauze:** hij stond al in de cache, maar bij het openen moest het venster wachten tot een ander deel van het programma een grote lijst had opgeslagen. Kort na de start kon dat seconden duren. Nu wordt hij naast het venster gelezen.
+- **Lezen wacht niet meer op opslaan:** dat geldt voor alle lijsten in de cache, zoals prijzen, pakketten en bibliotheek.
+- **Het logboek zegt waar het haperde:** reageert het venster langer dan 1,5 seconde niet, dan noteert het logboek wat het aan het doen was.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Toegevoegd – De inventaris onthoudt alles

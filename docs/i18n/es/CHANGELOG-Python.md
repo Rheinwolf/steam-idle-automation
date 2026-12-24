@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.7.7] – 2026-12-24
+
+### Corregido – La ventana esperaba a la caché
+- **Registro de cambios sin pausa:** ya estaba en la caché, pero al abrirlo había que esperar a que otra parte del programa terminara de guardar una lista grande, lo que podía tardar segundos poco después del inicio. Ahora se lee al margen de la ventana.
+- **Leer ya no espera a guardar:** vale para todas las listas de la caché, como precios, paquetes y biblioteca.
+- **El registro dice dónde se atascó:** si la ventana no responde durante más de 1,5 segundos, el registro anota qué estaba haciendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Añadido – El inventario lo recuerda todo

@@ -413,6 +413,7 @@ steam-idle serve playtime
 | 4.7.4 | Défauts du quotidien : fichiers en cours d’utilisation, jeux refusés par Steam et connexion au marché | ✅ |
 | 4.7.5 | Notifications directement depuis l'application mobile, sans ntfy : immédiates sur Android, préparées pour l'iPhone | ✅ |
 | 4.7.6 | Inventaire conservé durablement : contenu, prix, historique des prix et, si tu veux, tout le marché Steam | ✅ |
+| 4.7.7 | La fenêtre ne se fige plus à l’ouverture du journal des modifications | ✅ |
 
 ## Communauté
 

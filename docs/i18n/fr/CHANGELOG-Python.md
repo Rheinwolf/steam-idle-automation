@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.7.7] – 2026-12-24
+
+### Corrigé – La fenêtre attendait le cache
+- **Journal des modifications sans pause :** il était déjà dans le cache, mais son ouverture devait attendre qu’une autre partie du programme ait fini d’enregistrer une grande liste, parfois plusieurs secondes juste après le démarrage. Il est maintenant lu à côté de la fenêtre.
+- **La lecture n’attend plus l’enregistrement :** cela vaut pour toutes les listes du cache, comme les prix, les packs et la bibliothèque.
+- **Le journal indique où cela bloquait :** si la fenêtre ne répond pas pendant plus de 1,5 seconde, le journal note ce qu’elle faisait.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Ajouté – L’inventaire se souvient de tout

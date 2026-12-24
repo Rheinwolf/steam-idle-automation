@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.7.7] – 2026-12-24
+
+### Corrigido – A janela esperava pelo cache
+- **Registro de alterações sem pausa:** ele já estava no cache, mas ao abri-lo era preciso esperar outra parte do programa terminar de salvar uma lista grande, o que podia levar segundos logo após o início. Agora ele é lido à parte da janela.
+- **Ler não espera mais por salvar:** isso vale para todas as listas do cache, como preços, pacotes e biblioteca.
+- **O log diz onde travou:** se a janela não responder por mais de 1,5 segundo, o log anota o que ela estava fazendo.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Adicionado – O inventário lembra de tudo

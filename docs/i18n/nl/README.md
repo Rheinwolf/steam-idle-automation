@@ -413,6 +413,7 @@ steam-idle serve playtime
 | 4.7.4 | Fouten uit het dagelijks gebruik: bestanden in gebruik, spellen die Steam weigert en de aanmelding bij de markt | ✅ |
 | 4.7.5 | Meldingen rechtstreeks uit de telefoonapp, zonder ntfy: meteen op Android, voorbereid voor de iPhone | ✅ |
 | 4.7.6 | Inventaris blijvend bewaard: inhoud, prijzen, prijsverloop en als je wilt de hele Steam-markt | ✅ |
+| 4.7.7 | Het venster loopt niet meer vast bij het openen van de wijzigingenlijst | ✅ |
 
 ## Community
 
