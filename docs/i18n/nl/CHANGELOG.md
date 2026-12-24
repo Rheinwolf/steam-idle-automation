@@ -9,6 +9,14 @@ Tot en met v2.2.8 waren er twee programma's voor de pc. Elk heeft een eigen wijz
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.3.7] – 2026-12-24
+
+### Toegevoegd – Meldingen – rechtstreeks uit de telefoonapp
+- **Android: meteen, zonder tweede app:** De telefoonapp houdt een eigen lijn met de pc open, thuis rechtstreeks en onderweg via je eigen postbus. Android toont daarvoor een kleine stille melding, die je kunt verbergen. Jij kiest wat er gemeld wordt.
+- **iPhone: voorbereid, nog niet klaar:** Echte push vraagt een betaald Apple-ontwikkelaarsaccount en een sleutel in je eigen Cloudflare-postbus. Tot die tijd bepaalt iOS wanneer de app mag kijken, dus een melding kan later komen.
+- **Testknop:** Op de pc en in de telefoonapp. De app ntfy blijft als andere weg, maar is niet meer nodig.
+- **Als je de postbus gebruikt:** Stel hem op de pc nog één keer in, dan komen meldingen ook onderweg meteen aan. De telefoons blijven gekoppeld.
+
 ## [2.3.5] – 2026-12-24
 
 ### Toegevoegd – Updates goed zichtbaar

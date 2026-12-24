@@ -150,6 +150,7 @@ Eine echte App statt der Browserseite – dieselben Funktionen, dazu QR-Scanner,
 - **Android:** `SteamIdleAutomation-vX.Y.Z-Android.apk` aus dem Release laden, öffnen, einmal *Unbekannte Apps installieren* erlauben. Updates installieren sich über die alte Version.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` laden und mit [Sideloadly](https://sideloadly.io/) und deiner eigenen Apple-ID (kostenlos) installieren. Apple lässt solche Apps 7 Tage laufen; Sideloadly erneuert sie automatisch, solange es am PC läuft.
 - **Koppeln:** am PC *Einstellungen → Handy-Fernbedienung* einschalten, in der App *PC hinzufügen → QR-Code scannen* tippen.
+- **Benachrichtigungen – direkt aus der Handy-App (2.3.7):** Die Handy-App hält ihre eigene Leitung zum PC, zu Hause direkt und unterwegs über dein eigenes Postfach. Android zeigt dafür eine kleine stumme Meldung, die du ausblenden kannst. Du wählst, was gemeldet wird. Echter Push braucht ein bezahltes Apple-Entwicklerkonto und einen Schlüssel in deinem eigenen Cloudflare-Postfach. Bis dahin entscheidet iOS, wann die App nachsehen darf, eine Meldung kann also später kommen.
 - **Push-Meldungen aufs Handy (1.8.8):** Ein Spiel hat sein Ziel erreicht, alles ist fertig, etwas wurde gestoppt, neue Gratis-Pakete sind da. Die Meldung erreicht dich jetzt auch unterwegs, ohne dass die Handy-App läuft. Apple erlaubt für Apps, die mit Sideloadly installiert wurden, keinen Push. Deshalb empfängt die kostenlose App *ntfy* (iPhone und Android) die Meldungen. Einschalten, den privaten Kanal einmal in ntfy eintragen, Test schicken.
 
 ## 🤖 KI-Assistenten (MCP) (neu in 1.1.0)
@@ -419,6 +420,7 @@ steam-idle serve playtime
 | 2.3.4 | Neue Bilder in der README: Ein Programm für den PC | ✅ |
 | 2.3.5 | Updates gut sichtbar: Knöpfe in der Titelleiste, Windows-Benachrichtigung mit Countdown und eine Karte, solange das Fenster weg ist | ✅ |
 | 2.3.6 | Fehler aus dem Alltag: Dateien in Benutzung, von Steam abgelehnte Spiele und die Anmeldung am Markt | ✅ |
+| 2.3.7 | Benachrichtigungen direkt aus der Handy-App, ohne ntfy: auf Android sofort, fürs iPhone vorbereitet | ✅ |
 
 ## Community
 

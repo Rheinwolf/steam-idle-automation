@@ -828,7 +828,8 @@ GROUPS: tuple[Group, ...] = (
         ), advanced=True),
     )),
     Group("push", "pp_title", "MESSAGE", (
-        Section(items=(
+        Section("pp_own_title", items=(Part("push_own", ("pp_test",)),), hint="pp_own_hint"),
+        Section("pp_other_title", items=(
             switch("push_enabled", "pp_enable"),
             Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),
             Field("push_tell", MULTI, "pp_tell", choices=_pairs("pp_tell_", phone_push.TELL), needs=on("push_enabled")),

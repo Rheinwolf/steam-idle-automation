@@ -146,6 +146,7 @@ Une vraie app au lieu de la page web – les mêmes fonctions, plus un scanner Q
 - **Android :** télécharge `SteamIdleAutomation-vX.Y.Z-Android.apk` depuis la version, ouvre-le et autorise une fois *Installer des applis inconnues*. Les mises à jour s'installent par-dessus l'ancienne version.
 - **iPhone :** télécharge `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` et installe-le avec [Sideloadly](https://sideloadly.io/) et ton propre identifiant Apple (gratuit). Apple laisse tourner ces apps 7 jours ; Sideloadly les renouvelle automatiquement tant qu'il tourne sur le PC.
 - **Appairer :** sur le PC active *Paramètres → Télécommande mobile*, dans l'app touche *Ajouter un PC → Scanner le code QR*.
+- **Notifications – directement depuis l'application du téléphone (2.3.7):** L'application garde sa propre ligne vers le PC, directement à la maison et par votre propre boîte aux lettres en déplacement. Android affiche pour cela un petit message muet que vous pouvez masquer. Vous choisissez ce qui est signalé. Le vrai push demande un compte développeur Apple payant et une clé dans votre propre boîte aux lettres Cloudflare. D'ici là, iOS décide quand l'application peut regarder ; un message peut donc arriver en retard.
 - **Messages push vers le téléphone (1.8.8):** un jeu a atteint son objectif, tout est terminé, quelque chose s'est arrêté, de nouveaux paquets gratuits ont été ajoutés. Le message vous parvient désormais aussi en déplacement, sans que l'application du téléphone tourne. Apple n'autorise pas le push pour les applications installées avec Sideloadly, c'est donc l'application gratuite *ntfy* (iPhone et Android) qui reçoit les messages. Activez, saisissez une fois le canal privé dans ntfy, envoyez un test.
 
 ## 🤖 Assistants IA (MCP) (nouveau dans 1.1.0)
@@ -415,6 +416,7 @@ steam-idle serve playtime
 | 2.3.4 | Nouvelles images dans le README : Un seul programme pour le PC | ✅ |
 | 2.3.5 | Mises à jour bien visibles : boutons dans la barre de titre, notification Windows avec compte à rebours et carte pendant l'absence de la fenêtre | ✅ |
 | 2.3.6 | Défauts du quotidien : fichiers en cours d’utilisation, jeux refusés par Steam et connexion au marché | ✅ |
+| 2.3.7 | Notifications directement depuis l'application mobile, sans ntfy : immédiates sur Android, préparées pour l'iPhone | ✅ |
 
 ## Communauté
 

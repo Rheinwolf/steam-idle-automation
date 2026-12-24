@@ -156,6 +156,7 @@ A real app instead of the browser page – same features, plus a QR scanner, sev
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` from the release, open it, allow *Install unknown apps* once. Updates install over the old version.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` and install it with [Sideloadly](https://sideloadly.io/) and your own Apple ID (free). Apple lets such apps run for 7 days; Sideloadly renews them automatically while it runs on the PC.
 - **Pair:** on the PC turn on *Settings → Phone remote*, in the app tap *Add PC → Scan QR code*.
+- **Notifications – straight from the phone app (2.3.7):** The phone app keeps its own line to the PC, at home directly and on the road through your own mailbox. Android shows a small silent message for it, which you can hide. You choose what is reported. Real push needs a paid Apple developer account and a key in your own Cloudflare mailbox. Until then iOS decides when the app may look, so a message can be late.
 - **Push messages to the phone (1.8.8):** a game reached its goal, everything is finished, something stopped, new free packages were added. The message now reaches you on the road too, without the phone app running. Apple allows no push for apps installed with Sideloadly, so the free app *ntfy* (iPhone and Android) receives the messages. Switch it on, enter the private channel in ntfy once, send a test.
 
 ## 🤖 AI assistants (MCP) (new in 1.1.0)
@@ -425,6 +426,7 @@ steam-idle serve playtime
 | 2.3.4 | New pictures in the README: One program for the PC | ✅ |
 | 2.3.5 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
 | 2.3.6 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
+| 2.3.7 | Notifications straight from the phone app, without ntfy: at once on Android, prepared for the iPhone | ✅ |
 
 ## For developers
 

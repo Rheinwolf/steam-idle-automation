@@ -6,6 +6,7 @@ Source is ``src/steam_idle/i18n_push.py``. The lines that start with push_ are r
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def phone() -> None:
         # one line of the file per text, so the three steps become three texts
         rows = {f"{name[:-1]}{i}" if "\n" in text else name: part for name, text in texts.items()
                 for i, part in enumerate(text.split("\n"), 1)}
-        new = [f"{name}\t" + text.replace("%", "%%") for name, text in rows.items()]
+        new = [f"{name}\t" + re.sub(r"%(?!\d\$)", "%%", text) for name, text in rows.items()]
         path.write_text("\n".join([*keep, *new]) + "\n", encoding="utf-8", newline="\n")
 
 

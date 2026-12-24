@@ -302,7 +302,7 @@ def cmd_relay(args) -> int:
         else:
             token = sys.stdin.readline()
         try:
-            got = relay_setup.set_up(token, s.remote_relay_url, step=lambda n: out(t(f"rl_step_{n}")))
+            got = relay_setup.set_up(token, s.remote_relay_url, relay_setup.keys_of_old_box(s), step=lambda n: out(t(f"rl_step_{n}")))
         except relay_setup.SetupError as exc:
             err(t("rl_setup_" + exc.code, error=exc.detail))
             return EXIT_FAILED

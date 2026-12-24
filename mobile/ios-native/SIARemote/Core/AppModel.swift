@@ -70,7 +70,7 @@ final class AppModel {
         pcs = store.loadPCs()
         prefs = store.loadPrefs()
         loaded = true
-        if pcs.contains(where: { $0.notify }) { Background.schedule() }
+        if pcs.contains(where: { $0.notify }) { watch() }
         openStart()
     }
 
@@ -96,7 +96,10 @@ final class AppModel {
         prefs = p
         Roads.shared.mode = p.road
         store.savePrefs(p)
+        pushSoon?.cancel()
+        pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync() } }
     }
+    @ObservationIgnored private var pushSoon: Task<Void, Never>?
 
     private func api(_ pc: PC) -> API {
         API(pc: pc) { [weak self] fp in
@@ -294,6 +297,9 @@ final class AppModel {
         if name == "push_on", let pc = current, pc.id == id, pc.notify, push?.enabled == true {
             await setNotify(pc.id, false) // the same news would arrive twice
             show(t("push_twice"))
+        } else if name == "push_off", let pc = current, pc.id == id, !pc.notify, push?.enabled == false {
+            await setNotify(pc.id, true) // never leave the phone without any news by accident
+            show(t("push_own_on"))
         }
     }
 
@@ -387,7 +393,7 @@ final class AppModel {
             pc.name = !s.host.isEmpty ? s.host : (!p.name.isEmpty ? p.name : target.host)
             pc.app = p.app; pc.version = p.version; pc.lastSeq = -1; pc.fp = target.fp; pc.secret = secret
             saveAll(pcs.filter { $0.id != pc.id } + [pc])
-            Background.schedule()
+            if pc.notify { watch() }
             Haptics.success(prefs)
             await open(pc.id)
             return true
@@ -410,6 +416,21 @@ final class AppModel {
     func setNotify(_ id: String, _ on: Bool) async {
         savePC(id) { $0.notify = on }
         if on { await Background.requestPermission(); Background.schedule() }
+        await ApplePush.sync()
+    }
+
+    /// Everything the notifications of this app need: the permission, the visits of iOS, Apple's push.
+    private func watch() {
+        Background.schedule()
+        ApplePush.register()
+        Task { await Background.requestPermission() }
+    }
+
+    /// The PC sends a test the way all news go; this app fetches it itself, because without push nobody rings here.
+    func testNotify() async {
+        await Background.checkAll() // so that the test is not taken for old news
+        await action("notify_test")
+        await Background.checkAll()
     }
 
     func setOfflineAlarm(_ id: String, on: Bool? = nil, minutes: Int? = nil) {
@@ -420,6 +441,7 @@ final class AppModel {
     }
 
     func forget(_ id: String) {
+        if let pc = pcs.first(where: { $0.id == id }) { Task { await ApplePush.tell(pc, [:]) } }
         saveAll(pcs.filter { $0.id != id })
         var p = prefs
         p.hidden.removeAll { $0 == id }

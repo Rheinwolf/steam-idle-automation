@@ -11,6 +11,7 @@ struct PCSettingsView: View {
     @State private var askForget = false
     @State private var appSettings = false
     @State private var pairing = false
+    @State private var testing = false
 
     var body: some View {
         if let pc = model.current {
@@ -30,8 +31,13 @@ struct PCSettingsView: View {
                     .listRowBackground(rowBackground)
                 }
                 Section {
-                    Toggle(t("notifications_text"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
+                    Toggle(t("push_own_ios"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
                     if pc.notify {
+                        if model.push?.enabled == true { Text(t("push_double")).font(.callout).foregroundStyle(Sia.warn) }
+                        if model.ping?.canNotifyTest == true {
+                            Button { testing = true; Task { await model.testNotify(); testing = false } } label: { Label(t("push_test"), systemImage: "bell.badge") }
+                                .disabled(testing)
+                        }
                         Toggle(t("offline_alarm_text"), isOn: Binding(get: { pc.offlineAlarm }, set: { model.setOfflineAlarm(pc.id, on: $0) }))
                         if pc.offlineAlarm {
                             Picker(t("offline_after"), selection: Binding(get: { [15, 30, 60, 120, 240].contains(pc.offlineMinutes) ? pc.offlineMinutes : 30 },

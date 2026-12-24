@@ -9,9 +9,11 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import config as cfg, phone_push as pp
+from steam_idle.remote_server import EventFeed
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 HAVE_SCREEN = os.name == "nt" or sys.platform == "darwin" or bool(os.environ.get("DISPLAY"))
@@ -67,6 +69,17 @@ class QtTest(Base):
             part.new_button.click()
         self.assertTrue(pp.valid_topic(s.push_topic) and s.push_topic != "sia-abcd")
         self.assertEqual(part.topic.text(), s.push_topic)
+        own = page.parts()["push_own"]
+        own.tick()
+        self.assertFalse(own.test_button.isEnabled())       # the phone remote is off
+        s.remote_enabled, feed = True, EventFeed()
+        engine._remote = SimpleNamespace(feed=feed)
+        own.tick()
+        own.test_button.click()
+        engine._remote = None
+        self.assertEqual([(e["kind"], bool(e["text"])) for e in feed.events], [("notice", True)])
+        self.assertTrue(own.state.text())
+        s.remote_enabled = False
         engine.phone_push.test()
         end = time.monotonic() + 5
         while not engine.phone_push.state()["last"] and time.monotonic() < end:

@@ -178,20 +178,6 @@ ios_reset_design	将外观重置为推荐值
 ios_notify_kinds	通知内容
 ios_preview	预览
 ios_done	完成
-push_title	手机推送
-push_hint	即使手机应用已关闭或你不在家也能收到。消息由免费应用 ntfy 显示，并经过它的服务器；该服务器能读取内容，也能看到这台电脑的互联网地址。
-push_enable	向手机发送消息
-push_topic	私人频道（像密码一样保密）
-push_copy	复制频道
-push_test	发送测试
-push_step1	1. 获取免费应用 ntfy。
-push_step2	2. 复制频道，在 ntfy 中点按 + 并粘贴。
-push_step3	3. 发送测试。
-push_get	获取 ntfy
-push_open	在 ntfy 中打开频道
-push_copied	频道已复制
-push_plain	频道是保密的，仅通过加密连接显示。请在电脑上开启加密，或在电脑上查看。
-push_twice	为避免重复，本应用针对这台电脑的通知已关闭。
 ios_app_name	Idle Remote – 适用于 Steam
 ios_not_valve	非 Valve 官方产品。Steam 是 Valve Corporation 的商标。
 ios_what_title	此应用的功能
@@ -400,6 +386,34 @@ ping_kept	已保存在电脑上：%1$s
 ping_list	逐次测量
 ping_empty	这段时间还没有测量。
 ping_off	电脑目前不做记录。这在电脑的设置中已关闭。
+push_title	另一种方式：应用 ntfy
+push_hint	即使手机应用已关闭或你不在家也能收到。消息由免费应用 ntfy 显示，并经过它的服务器；该服务器能读取内容，也能看到这台电脑的互联网地址。
+push_enable	向手机发送消息
+push_topic	私人频道（像密码一样保密）
+push_copy	复制频道
+push_test	发送测试
+push_step1	1. 获取免费应用 ntfy。
+push_step2	2. 复制频道，在 ntfy 中点按 + 并粘贴。
+push_step3	3. 发送测试。
+push_get	获取 ntfy
+push_open	在 ntfy 中打开频道
+push_copied	频道已复制
+push_plain	频道是保密的，仅通过加密连接显示。请在电脑上开启加密，或在电脑上查看。
+push_twice	为避免重复，本应用针对这台电脑的通知已关闭。
+push_own_text	有内容完成或停止时通知。
+push_own_ios	有内容完成或停止时通知。由 iOS 决定本应用何时可以查看，因此消息可能延迟。只有应用获得 Apple 推送权限后才能立即送达。
+push_own_on	ntfy 已关闭。本应用重新自行通知。
+push_double	ntfy 也已开启，因此消息会重复收到。
+push_live	立即通知
+push_live_hint	应用会与电脑保持一条连接。Android 会为此显示一条小的静音通知，你可以在本应用的系统设置中隐藏它。不开启时，应用大约每 15 分钟才查看一次。
+push_live_road	外出时也通过你的信箱
+push_live_every	外出且无连接时，查看间隔
+push_live_awake	保持处理器唤醒（最可靠，更耗电）
+push_battery	Android 可能为省电而切断连接，尤其在夜间。请允许本应用例外，以便消息立即送达。
+push_battery_allow	允许例外
+push_line	与电脑的连接
+push_line_on	正在接收 %1$s
+push_line_wait	无法连接：%1$s
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

@@ -9,7 +9,7 @@
 - Camera: only to scan the QR code of your PC. Pictures are not stored. Local network: only to reach your PC.
 - Game pictures come from Steam's picture server, which sees your IP address and which picture was asked for. You can switch pictures off in the design settings.
 - Widgets and the Live Activity keep the last status and small game pictures only on this iPhone, until you delete the app.
-- Push messages are optional and go through the separate app ntfy, with its own rules.
+- Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
 - The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along.
 - The demo uses invented data and sends nothing.
 
@@ -22,7 +22,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Kamera: nur zum Scannen des QR-Codes deines PCs. Bilder werden nicht gespeichert. Lokales Netzwerk: nur, um deinen PC zu erreichen.
 - Spielbilder kommen vom Bilder-Server von Steam. Er sieht deine IP-Adresse und welches Bild angefragt wurde. Du kannst Bilder in den Design-Einstellungen abschalten.
 - Widgets und Live-Aktivität speichern den letzten Stand und kleine Spielbilder nur auf diesem iPhone, bis du die App löschst.
-- Push-Nachrichten sind freiwillig und laufen über die eigene App ntfy mit deren Regeln.
+- Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
 - Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt.
 - Die Demo benutzt erfundene Daten und sendet nichts.
 
@@ -35,7 +35,7 @@ Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Appareil photo : seulement pour scanner le code QR de votre PC, sans enregistrer d'image. Réseau local : seulement pour joindre votre PC.
 - Les images des jeux viennent du serveur d'images de Steam, qui voit votre adresse IP et l'image demandée. Vous pouvez les désactiver dans les réglages d'apparence.
 - Les widgets et l'activité en direct gardent le dernier état et de petites images de jeux uniquement sur cet iPhone, jusqu'à la suppression de l'app.
-- Les notifications push sont facultatives et passent par l'app séparée ntfy, avec ses propres règles.
+- Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 - La liste des nouveautés est chargée depuis GitHub quand tu l'ouvres. GitHub voit alors ton adresse IP ; rien sur toi ou ton PC n'est envoyé.
 - La démo utilise des données inventées et n'envoie rien.
 
@@ -48,7 +48,7 @@ Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Cámara: solo para escanear el código QR de tu PC, sin guardar imágenes. Red local: solo para llegar a tu PC.
 - Las imágenes de los juegos vienen del servidor de imágenes de Steam, que ve tu dirección IP y la imagen pedida. Puedes desactivarlas en los ajustes de diseño.
 - Los widgets y la actividad en vivo guardan el último estado y pequeñas imágenes de juegos solo en este iPhone, hasta que borres la app.
-- Los avisos push son opcionales y pasan por la app aparte ntfy, con sus propias normas.
+- Los avisos son opcionales. La app pregunta ella misma a tu PC por novedades. Solo si pones una clave push de Apple en tu propio buzón de Cloudflare, ese buzón guarda la dirección push de este iPhone y Apple entrega un aviso breve y general, sin nombres de juegos. La app aparte ntfy es otra vía, con sus propias normas.
 - La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC.
 - La demo usa datos inventados y no envía nada.
 
@@ -61,7 +61,7 @@ Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Fotocamera: solo per leggere il codice QR del PC, senza salvare immagini. Rete locale: solo per raggiungere il PC.
 - Le immagini dei giochi arrivano dal server di immagini di Steam, che vede il tuo indirizzo IP e l'immagine richiesta. Puoi disattivarle nelle impostazioni dell'aspetto.
 - I widget e l'attività in tempo reale conservano l'ultimo stato e piccole immagini dei giochi solo su questo iPhone, finché non elimini l'app.
-- Le notifiche push sono facoltative e passano dall'app separata ntfy, con le sue regole.
+- Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 - L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC.
 - La demo usa dati inventati e non invia nulla.
 
@@ -74,7 +74,7 @@ Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Câmera: só para ler o código QR do seu PC, sem guardar imagens. Rede local: só para alcançar o seu PC.
 - As imagens dos jogos vêm do servidor de imagens da Steam, que vê seu endereço IP e a imagem pedida. Você pode desativá-las nos ajustes de aparência.
 - Os widgets e a atividade ao vivo guardam o último estado e pequenas imagens de jogos só neste iPhone, até você apagar o app.
-- As notificações push são opcionais e passam pelo app separado ntfy, com regras próprias.
+- As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
 - A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado.
 - A demonstração usa dados inventados e não envia nada.
 
@@ -87,7 +87,7 @@ Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Camera: alleen om de QR-code van je pc te scannen, zonder beelden te bewaren. Lokaal netwerk: alleen om je pc te bereiken.
 - Spelafbeeldingen komen van de afbeeldingsserver van Steam, die je IP-adres en de gevraagde afbeelding ziet. Je kunt ze uitzetten in de uiterlijkinstellingen.
 - Widgets en de live-activiteit bewaren de laatste stand en kleine spelafbeeldingen alleen op deze iPhone, tot je de app verwijdert.
-- Pushberichten zijn optioneel en lopen via de aparte app ntfy, met eigen regels.
+- Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
 - De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd.
 - De demo gebruikt verzonnen gegevens en verstuurt niets.
 
@@ -100,7 +100,7 @@ Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Aparat: tylko do zeskanowania kodu QR komputera, bez zapisywania zdjęć. Sieć lokalna: tylko do połączenia z komputerem.
 - Obrazy gier pochodzą z serwera obrazów Steam, który widzi twój adres IP i żądany obraz. Możesz je wyłączyć w ustawieniach wyglądu.
 - Widżety i aktywność na żywo przechowują ostatni stan i małe obrazki gier tylko na tym iPhonie, do usunięcia aplikacji.
-- Powiadomienia push są dobrowolne i idą przez osobną aplikację ntfy, z jej zasadami.
+- Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 - Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane.
 - Demo używa zmyślonych danych i niczego nie wysyła.
 
@@ -113,7 +113,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Камера: только для сканирования QR-кода ПК, снимки не сохраняются. Локальная сеть: только для связи с ПК.
 - Картинки игр приходят с сервера изображений Steam, который видит ваш IP-адрес и запрошенную картинку. Их можно отключить в настройках оформления.
 - Виджеты и Live Activity хранят последнее состояние и маленькие картинки игр только на этом iPhone, пока вы не удалите приложение.
-- Push-сообщения необязательны и идут через отдельное приложение ntfy по его правилам.
+- Уведомления необязательны. Приложение само спрашивает новости у вашего ПК. Только если вы поместите push-ключ Apple в свой собственный ящик Cloudflare, этот ящик хранит push-адрес этого iPhone, а Apple доставляет короткое общее сообщение без названий игр. Отдельное приложение ntfy: другой способ, по его правилам.
 - Список изменений загружается с GitHub, когда ты его открываешь. GitHub при этом видит твой IP-адрес; о тебе или твоём ПК ничего не передаётся.
 - Демо использует вымышленные данные и ничего не отправляет.
 
@@ -126,7 +126,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Камера: лише для сканування QR-коду ПК, знімки не зберігаються. Локальна мережа: лише для зв'язку з ПК.
 - Зображення ігор надходять із сервера зображень Steam, який бачить вашу IP-адресу та запитане зображення. Їх можна вимкнути в налаштуваннях оформлення.
 - Віджети та Live Activity зберігають останній стан і маленькі зображення ігор лише на цьому iPhone, доки ви не видалите застосунок.
-- Push-повідомлення необов'язкові й ідуть через окремий застосунок ntfy за його правилами.
+- Сповіщення необов'язкові. Застосунок сам питає новини у вашого ПК. Лише якщо ви покладете push-ключ Apple у власну скриньку Cloudflare, ця скринька зберігає push-адресу цього iPhone, а Apple доставляє коротке загальне повідомлення без назв ігор. Окремий застосунок ntfy: інший спосіб, за його правилами.
 - Список змін завантажується з GitHub, коли ти його відкриваєш. GitHub при цьому бачить твою IP-адресу; про тебе чи твій ПК нічого не надсилається.
 - Демо використовує вигадані дані й нічого не надсилає.
 
@@ -139,7 +139,7 @@ Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - Kamera: yalnızca bilgisayarınızın QR kodunu taramak için; görüntü saklanmaz. Yerel ağ: yalnızca bilgisayarınıza ulaşmak için.
 - Oyun görselleri Steam'in görsel sunucusundan gelir; sunucu IP adresinizi ve istenen görseli görür. Görselleri tasarım ayarlarından kapatabilirsiniz.
 - Araç takımları ve Canlı Etkinlik, son durumu ve küçük oyun resimlerini uygulamayı silene kadar yalnızca bu iPhone'da saklar.
-- Anlık bildirimler isteğe bağlıdır ve kendi kuralları olan ayrı ntfy uygulamasından geçer.
+- Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Değişiklik listesi açtığında GitHub'dan yüklenir. GitHub bu sırada IP adresini görür; sen ya da PC'n hakkında hiçbir şey gönderilmez.
 - Demo uydurma veriler kullanır ve hiçbir şey göndermez.
 
@@ -152,7 +152,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - カメラ：PCのQRコードを読み取るためだけに使い、画像は保存しません。ローカルネットワーク：PCに接続するためだけに使います。
 - ゲーム画像はSteamの画像サーバーから取得され、サーバーにはIPアドレスと要求された画像が伝わります。画像はデザイン設定でオフにできます。
 - ウィジェットとライブアクティビティは、最後の状態と小さなゲーム画像をこのiPhoneにのみ保存し、アプリを削除すると消えます。
-- プッシュ通知は任意で、別アプリntfyを通り、その規約に従います。
+- 通知は任意です。アプリが自分でPCに新着を確認します。Appleのプッシュ鍵をご自分のCloudflare郵便受けに入れた場合に限り、その郵便受けがこのiPhoneのプッシュ用アドレスを保存し、Appleがゲーム名を含まない短い一般的なメッセージを届けます。別アプリntfyは別の方法で、その規約に従います。
 - 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。
 - デモは架空のデータを使い、何も送信しません。
 
@@ -165,7 +165,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 相机：仅用于扫描电脑的二维码，不保存图像。本地网络：仅用于连接您的电脑。
 - 游戏图片来自 Steam 的图片服务器，它会看到您的 IP 地址和所请求的图片。可在外观设置中关闭图片。
 - 小组件和实时活动仅在此 iPhone 上保存最近状态和小幅游戏图片，删除应用后即消失。
-- 推送消息为可选项，通过独立应用 ntfy 发送，适用其规则。
+- 通知为可选项。应用会自行向您的电脑询问新消息。只有当您把 Apple 推送密钥放入自己的 Cloudflare 信箱时，该信箱才会保存此 iPhone 的推送地址，并由 Apple 送达一条不含游戏名称的简短通用消息。独立应用 ntfy 是另一种方式，适用其规则。
 - 打开更新内容时会从 GitHub 加载。GitHub 此时会看到你的 IP 地址；不会发送任何关于你或你电脑的信息。
 - 演示使用虚构数据，不发送任何内容。
 
@@ -178,7 +178,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 相機：僅用於掃描電腦的 QR 碼，不儲存影像。區域網路：僅用於連接您的電腦。
 - 遊戲圖片來自 Steam 的圖片伺服器，它會看到您的 IP 位址和所要求的圖片。可在外觀設定中關閉圖片。
 - 小工具和即時動態只在這部 iPhone 上儲存最近狀態和小型遊戲圖片，刪除 App 後即消失。
-- 推播訊息為選用功能，透過獨立的 ntfy App 傳送，適用其規則。
+- 通知為選用功能。App 會自行向您的電腦詢問新消息。只有當您把 Apple 推播金鑰放入自己的 Cloudflare 信箱時，該信箱才會儲存此 iPhone 的推播位址，並由 Apple 送達一則不含遊戲名稱的簡短通用訊息。獨立的 ntfy App 是另一種方式，適用其規則。
 - 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到你的 IP 位址；不會傳送任何關於你或你電腦的資訊。
 - 示範使用虛構資料，不傳送任何內容。
 
@@ -191,7 +191,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - 카메라: PC의 QR 코드를 스캔할 때만 사용하며 이미지를 저장하지 않습니다. 로컬 네트워크: PC에 연결할 때만 사용합니다.
 - 게임 이미지는 Steam 이미지 서버에서 가져오며, 서버는 IP 주소와 요청한 이미지를 볼 수 있습니다. 디자인 설정에서 끌 수 있습니다.
 - 위젯과 실시간 현황은 마지막 상태와 작은 게임 그림을 이 iPhone에만 저장하며, 앱을 삭제하면 사라집니다.
-- 푸시 메시지는 선택 사항이며 별도 앱 ntfy를 통해 그 규칙에 따라 전송됩니다.
+- 알림은 선택 사항입니다. 앱이 직접 PC에 새 소식을 묻습니다. Apple 푸시 키를 본인의 Cloudflare 우편함에 넣은 경우에만 그 우편함이 이 iPhone의 푸시 주소를 저장하고, Apple이 게임 이름이 없는 짧은 일반 메시지를 전달합니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
 - 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다.
 - 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
 
@@ -204,7 +204,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - الكاميرا: لمسح رمز QR الخاص بحاسوبك فقط، دون حفظ صور. الشبكة المحلية: للوصول إلى حاسوبك فقط.
 - تأتي صور الألعاب من خادم صور Steam الذي يرى عنوان IP الخاص بك والصورة المطلوبة. يمكنك إيقافها من إعدادات التصميم.
 - تحفظ الأدوات والنشاط المباشر آخر حالة وصور ألعاب صغيرة على هذا الـ iPhone فقط، حتى تحذف التطبيق.
-- الإشعارات الفورية اختيارية وتمر عبر تطبيق ntfy المنفصل وفق قواعده.
+- الإشعارات اختيارية. يسأل التطبيق جهاز الكمبيوتر بنفسه عن الجديد. فقط إذا وضعت مفتاح إشعارات من Apple في صندوق بريد Cloudflare الخاص بك، يحفظ هذا الصندوق عنوان الإشعارات لهذا الـ iPhone وتسلّم Apple رسالة عامة قصيرة لا تحتوي على أسماء ألعاب. تطبيق ntfy المنفصل طريقة أخرى وفق قواعده.
 - تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن جهازك.
 - يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
 
@@ -217,7 +217,7 @@ Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
 - कैमरा: केवल आपके PC का QR कोड स्कैन करने के लिए, तस्वीरें सहेजी नहीं जातीं। स्थानीय नेटवर्क: केवल आपके PC तक पहुँचने के लिए।
 - गेम की तस्वीरें Steam के इमेज सर्वर से आती हैं, जो आपका IP पता और माँगी गई तस्वीर देखता है। इन्हें डिज़ाइन सेटिंग्स में बंद किया जा सकता है।
 - विजेट और लाइव ऐक्टिविटी आख़िरी स्थिति और छोटे गेम चित्र केवल इसी iPhone पर रखते हैं, जब तक आप ऐप नहीं हटाते।
-- पुश संदेश वैकल्पिक हैं और अलग ऐप ntfy से, उसके नियमों के अनुसार जाते हैं।
+- सूचनाएँ वैकल्पिक हैं। ऐप खुद आपके PC से नई खबरें पूछता है। केवल यदि आप अपने Cloudflare मेलबॉक्स में Apple की पुश कुंजी रखते हैं, तो वह मेलबॉक्स इस iPhone का पुश पता रखता है और Apple एक छोटा सामान्य संदेश पहुँचाता है, जिसमें गेम के नाम नहीं होते। अलग ऐप ntfy दूसरा तरीका है, उसके अपने नियमों के साथ।
 - बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता।
 - डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
 
