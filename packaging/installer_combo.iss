@@ -334,7 +334,7 @@ begin
   else
     Result := Result + ' /MERGETASKS="!desktopicon"';
   if SiaHasParam('/SIACLOSE') then Result := Result + ' /SIACLOSE';
-  Result := Result + ' /LOG="' + ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-' + App + '.log"';
+  Result := Result + ' /LOG="' + ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-python.log"';
 end;
 
 procedure RunSub();
