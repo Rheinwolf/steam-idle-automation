@@ -134,17 +134,24 @@ class WelcomeWindowTest(unittest.TestCase):
         self.assertEqual(self.said, [welcome.GO])
 
     def test_the_folder_for_the_pictures(self):
-        home = self.file.parent
+        home = Path(os.path.realpath(self.file.parent))      # Windows may name it "RUNNER~1", the card shows the full name
         win = self.window()
         win.go_to(4)
         good = home / "big drive"
         good.mkdir()
         win.card.choose_folder(str(good))
         self.assertTrue(win.card.pick.isChecked())
-        self.assertIn(str(good), win.card.place_text.text())
+        self.assertIn(str(good), win.card.place_text.text().replace("\u200b", ""))
         win.card.choose_folder(str(home / "nowhere"))
         self.assertEqual(win.card.place_problem.text(), win.t("sg_bad"))
         self.assertTrue(win.card.folder.startswith(str(good)), "the good one stays")
+        deep = good / ("a_very_long_folder_name_without_a_break" * 3) / "one more"
+        deep.mkdir(parents=True)
+        win.card.choose_folder(str(deep))
+        self.app.processEvents()
+        area = win.card.stack.currentWidget()
+        self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(), "a long path breaks")
+        win.card.choose_folder(str(good))
         self.pick(win, "pictures", "off")
         self.assertTrue(win.card.where_box.isHidden())
         self.pick(win, "pictures", "mine")

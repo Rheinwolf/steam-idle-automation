@@ -5,6 +5,7 @@ Only controls and texts; what an answer changes is in :mod:`steam_idle.setup_gui
 """
 from __future__ import annotations
 
+import re
 import webbrowser
 from pathlib import Path
 from typing import Callable
@@ -133,6 +134,11 @@ def round_picture(file: Path, size: int, ratio: float) -> QPixmap:
     p.drawPixmap(QRect(0, 0, size, size), img)
     p.end()
     return pix
+
+
+def breakable(folder: str) -> str:
+    """A path may break after every folder, and a very long name inside; one long word would widen the whole card."""
+    return re.sub(r"([\\/]|[^\\/\u200b]{24})", "\\1\u200b", folder)
 
 
 class Answer(QPushButton):
@@ -462,7 +468,7 @@ class Card(QFrame):
         self.pick.setChecked(bool(self.folder))
         folder = self.folder or str(cfg.default_cache_dir())
         free, need = sg.free_bytes(folder), self.win.need(answer)
-        parts = [folder]
+        parts = [breakable(folder)]
         if free:
             parts.append(t("sg_free", size=self._size(free)))
         if self.folder != self.win.settings.cache_dir and sg.caches_exist():
