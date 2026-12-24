@@ -355,6 +355,30 @@ class RemoteServer {
     return out;
   }
 
+  /// An IPv4 address in its plain form, else ''.
+  static String plainIp(Object? value) {
+    final ip = '${value ?? ''}'.trim(), parts = ip.split('.');
+    final good = parts.length == 4 && parts.every((p) => RegExp(r'^\d{1,3}$').hasMatch(p) && '${int.parse(p)}' == p && int.parse(p) < 256);
+    return good ? ip : '';
+  }
+
+  /// Index of the address for the QR code: the chosen one; while it is gone, one of the same kind,
+  /// else the first. -1 = there is none.
+  static int usedAddress(List<RemoteAddress> addresses, String wanted) {
+    final same = addresses.indexWhere((a) => a.ip == wanted);
+    if (same >= 0) return same;
+    final kind = wanted.isEmpty ? -1 : addresses.indexWhere((a) => a.kind == kindOf(wanted));
+    return kind >= 0 ? kind : (addresses.isEmpty ? -1 : 0);
+  }
+
+  /// Kind of address -> when a phone with the right code asked last.
+  final Map<RemoteAddressKind, DateTime> seen = {};
+
+  /// Letters from the road come from this PC itself; the letter box counts those.
+  void notePhone(String ip) {
+    if (!ip.startsWith('127.')) seen[kindOf(ip)] = DateTime.now();
+  }
+
   static RemoteAddressKind kindOf(String ip) {
     final p = ip.split('.').map((s) => int.tryParse(s) ?? -1).toList();
     if (p.length != 4) return RemoteAddressKind.other;
@@ -467,6 +491,7 @@ class RemoteServer {
       return;
     }
     _failures.remove(ip);
+    notePhone(ip);
 
     final q = req.uri.queryParameters;
     if (req.method == 'GET' && endpoint == 'status') {

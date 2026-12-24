@@ -51,7 +51,7 @@ Le programme Python en parle 17 : anglais, allemand, français, espagnol, italie
 | La vérification du profil Steam recommence sans cesse à ma bibliothèque | Corrigé en 3.8.9 : les réponses restent fraîches au moins 7 jours. *Thèmes & Paramètres → Cache & catalogue Steam* ③ montre les deux étapes. |
 | Nombre de succès trop élevé pendant une session (Python, jusqu’à 4.6.0) | Corrigé dans la 4.6.1. Seul l’affichage était faux, rien de plus n’a été débloqué. |
 | Le cache « Détails des apps » n'a que quelques dizaines d'entrées | Normal : il ne se remplit qu'au besoin lors de la récupération de packages gratuits, pour les apps auxquelles le catalogue Steam ne peut pas répondre. |
-| Le téléphone ne se connecte pas | Même Wi-Fi ? Pare-feu autorisé ? Télécommande activée ? Bonne adresse (pas 127.0.0.1) ? En déplacement : *Télécommande en déplacement (sans VPN)* / Tailscale. |
+| Le téléphone ne se connecte pas | Même Wi-Fi ? Pare-feu autorisé ? Télécommande activée ? Bonne adresse (pas 127.0.0.1) ? En déplacement : *En déplacement : par Cloudflare (sans VPN)* / Tailscale. |
 | Le navigateur avertit du certificat | Normal (certificat auto-signé). Continuez une fois. |
 | Defender / SmartScreen / l'antivirus avertit (« Trojan », « Wacatac ») | Fausse alerte : le programme n'est pas signé et est empaqueté avec PyInstaller. Téléchargez uniquement depuis la page Releases officielle et comparez le SHA-256 affiché. Puis *Autoriser* dans Sécurité Windows et signalez-le sur [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS : « l'app est endommagée » | `xattr -cr /Applications/SteamIdleAutomation.app` |

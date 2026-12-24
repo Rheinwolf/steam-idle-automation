@@ -350,7 +350,7 @@ void main() {
       home: Scaffold(
         body: SingleChildScrollView(
           child: Column(children: [
-            RelayPickNote(palette: AppPalette.of(AppStylePreset.steamNeon), relay: relay),
+            RelayWayLine(palette: AppPalette.of(AppStylePreset.steamNeon), relay: relay),
             PhoneRelayCard(
                 palette: AppPalette.of(AppStylePreset.steamNeon), relay: relay, confirm: (_) async => true, openUrl: opened.add),
           ]),
@@ -358,8 +358,7 @@ void main() {
       ),
     ));
     Finder at(String key) => find.byKey(ValueKey(key));
-    String pick() => tester.widget<Text>(at('relay_pick')).data!;
-    expect(pick(), allOf(contains(rlT('rl_state_setup')), contains(rlT('rl_title'))));
+    expect(tester.widget<Text>(at('relay_way')).data, rlT('rl_now_never'));
     expect(tester.widget<Checkbox>(at('remote_relay')).onChanged, isNull);
     await tester.tap(at('relay_token_page'));
     expect(opened.single, startsWith('https://dash.cloudflare.com/profile/api-tokens?'));
@@ -371,11 +370,17 @@ void main() {
     await tester.tap(at('relay_set_up'));
     await tester.pump();
     expect(given, 'good');
-    expect(tester.widget<TextField>(at('relay_token')).controller!.text, isEmpty);
+    await tester.pump();
+    expect(at('relay_token'), findsNothing); // set up: the steps are out of the way
     expect(saved['remote_relay'], isTrue);
     expect(saved.values, isNot(contains('good')));
     expect(find.text(rlT('rl_state_home')), findsOneWidget);
-    expect(pick(), allOf(contains(rlT('rl_state_home')), isNot(contains(rlT('rl_title')))));
+    relay.postman.last = DateTime.now();
+    await tester.pump(const Duration(seconds: 3));
+    expect(tester.widget<Text>(at('relay_way')).data, rlT('rl_now', {'ways': 'Cloudflare'}));
+    relay.postman.last = DateTime.now().subtract(const Duration(hours: 1));
+    expect(relay.wayLine(), contains('Cloudflare'));
+    expect(relay.wayLine(), isNot(rlT('rl_now', {'ways': 'Cloudflare'})));
     await tester.tap(at('remote_relay_actions'));
     expect(saved['remote_relay_actions'], isFalse);
     await tester.tap(at('relay_remove'));
@@ -391,6 +396,46 @@ void main() {
     for (final key in kRelayDe.keys) {
       expect(rlT(key), isNot(kRelayDe[key]), reason: key);
     }
+  });
+
+  testWidgets('the address in the QR code stays until another one is confirmed', (tester) async {
+    const found = [
+      RemoteAddress('192.168.0.5', 'lan', RemoteAddressKind.home),
+      RemoteAddress('100.70.1.2', 'ts', RemoteAddressKind.tailscale),
+    ];
+    expect(RemoteServer.usedAddress(found, ''), 0);
+    expect(RemoteServer.usedAddress(found, '100.70.1.2'), 1);
+    expect(RemoteServer.usedAddress(found, '100.99.9.9'), 1);
+    expect(RemoteServer.usedAddress(found, '8.8.8.8'), 0);
+    expect(RemoteServer.usedAddress(const [], '8.8.8.8'), -1);
+    expect([for (final x in [' 10.0.0.3 ', null, '1.2.3', '1.2.3.256', '01.2.3.4']) RemoteServer.plainIp(x)],
+        ['10.0.0.3', '', '', '', '']);
+    var yes = false;
+    final asked = <String>[], chosen = <String>[];
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: PhoneAddressPicker(
+          palette: AppPalette.of(AppStylePreset.steamNeon),
+          addresses: found,
+          used: 0,
+          label: (a) => a.ip,
+          confirm: (message) async {
+            asked.add(message);
+            return yes;
+          },
+          onChosen: chosen.add,
+        ),
+      ),
+    ));
+    await tester.tap(find.byKey(const ValueKey('phone_address_0')));
+    await tester.tap(find.byKey(const ValueKey('phone_address_1')));
+    await tester.pump();
+    expect(asked.single, allOf(contains('192.168.0.5'), contains('100.70.1.2')));
+    expect(chosen, isEmpty);
+    yes = true;
+    await tester.tap(find.byKey(const ValueKey('phone_address_1')));
+    await tester.pump();
+    expect(chosen, ['100.70.1.2']);
   });
 }
 

@@ -12,6 +12,10 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
+## [4.6.6] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [4.6.5] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

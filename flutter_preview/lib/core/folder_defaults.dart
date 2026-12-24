@@ -468,6 +468,7 @@ const Map<String, Object?> kSettingsDefaults = {
   'refund_guard_days': 14,
   'refund_guard_hours': 2.0,
   'remember_window': true,
+  'remote_address': '',
   'remote_cert_every': 30,
   'remote_cert_renew': 'start',
   'remote_cert_unit': 'days',

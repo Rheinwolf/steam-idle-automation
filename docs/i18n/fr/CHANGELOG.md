@@ -21,6 +21,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **La liste des PC peut être désactivée :** Si désactivé, l'application s'ouvre toujours sur votre PC principal et la flèche en haut à gauche disparaît. Vos autres PC et l'ajout d'un PC se trouvent alors dans l'onglet des réglages. L'option se trouve tout en haut des réglages de l'application, à l'écran de démarrage, où l'on choisit aussi le PC principal.
 - **Le chemin est affiché :** Sous le nom du PC, vous voyez maintenant comment le téléphone est connecté : réseau domestique, Tailscale ou Cloudflare.
 
+## [4.6.6] – 2026-12-24
+
+### Ajouté – La télécommande dans une seule carte
+- **Une carte au lieu de deux :** le Wi-Fi à la maison et Cloudflare en déplacement sont maintenant réunis, avec des explications plus simples. Une fois la boîte aux lettres configurée, les étapes de configuration disparaissent.
+- **L'adresse reste :** l'adresse du QR code est mémorisée. Une autre n'est utilisée qu'après votre confirmation. Les téléphones déjà associés ne sont pas concernés.
+- **Par où passe la connexion ?** La carte indique si le téléphone est connecté par Wi-Fi, Tailscale ou Cloudflare, ou quand il l'était pour la dernière fois. Dans les trois fenêtres du PC.
+- **Testé sur un vrai iPhone :** le chemin par Cloudflare fonctionne sur réseau mobile, même si le PC et le téléphone sont chacun dans leur propre VPN (Proton VPN). Un VPN peut rester actif sur les deux appareils.
+
 ## [4.6.5] – 2026-12-24
 
 ### Ajouté – Cloudflare à côté des adresses du téléphone

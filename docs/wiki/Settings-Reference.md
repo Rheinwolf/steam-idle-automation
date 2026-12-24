@@ -362,6 +362,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 |---|---|---|
 | `remote_enabled` | off | on/off |
 | `remote_port` | 8765 | port |
+| `remote_address` (4.6.6) | – | Address in the QR code; empty = the first one (home network) |
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
 | `remote_relay` (4.5.9) | off | Reach this PC on the road through my mailbox |

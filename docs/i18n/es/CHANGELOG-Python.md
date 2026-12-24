@@ -12,6 +12,10 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
+## [4.6.6] – 2026-12-24
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [4.6.5] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

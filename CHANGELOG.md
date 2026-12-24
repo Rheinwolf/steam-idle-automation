@@ -21,6 +21,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **The overview can be switched off:** Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab. You find it at the top of the app settings, under *Start screen*, and the main PC is chosen there too.
 - **The way is shown:** Under the name of the PC you now see how the phone is connected: home network, Tailscale or Cloudflare.
 
+## [4.6.6] – 2026-12-24
+
+### Added – The phone remote in one card
+- **One card instead of two:** Wi-Fi at home and Cloudflare on the road now stand together, with simpler explanations. Once the mailbox is set up, its setup steps disappear.
+- **The address stays:** the address in the QR code is remembered. Another one is only used after you confirm it. Phones that are already paired are not affected.
+- **Which way is it using?** The card shows whether your phone is connected over Wi-Fi, Tailscale or Cloudflare right now, or when it was last there. In all three PC windows.
+- **Tested on a real iPhone:** the way through Cloudflare works on mobile data, even with PC and phone each in their own VPN (Proton VPN). A VPN may stay on, on both devices.
+
 ## [4.6.5] – 2026-12-24
 
 ### Added – Cloudflare next to the phone addresses

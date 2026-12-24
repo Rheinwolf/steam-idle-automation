@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | 꺼짐 | 켜기/끄기 |
 | `remote_port` | 8765 | 포트 |
+| `remote_address` (4.6.6) | – | QR 코드의 주소. 비어 있음 = 첫 번째(홈 네트워크) |
 | `remote_tls` | 켜짐 | 암호화 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 인증서 갱신 |
 | `remote_relay` (4.5.9) | off | 밖에서 내 우편함을 통해 이 PC에 연결 |

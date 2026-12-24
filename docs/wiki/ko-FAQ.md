@@ -51,7 +51,7 @@ Python 프로그램은 17개 언어를 지원합니다: 영어, 독일어, 프�
 | Steam 프로필 확인이 계속 내 라이브러리부터 다시 시작함 | 3.8.9에서 수정: 답은 최소 7일 동안 유효합니다. *테마 및 설정 → 캐시 및 Steam 카탈로그* ③ 에 두 단계가 모두 표시됩니다. |
 | 실행 중 도전 과제 수가 너무 많음(Python, 4.6.0까지) | 4.6.1에서 수정되었습니다. 표시된 수만 틀렸으며 추가로 달성된 것은 없습니다. |
 | '앱 세부 정보' 캐시에 항목이 수십 개뿐임 | 정상입니다: 무료 패키지를 받을 때 필요할 때만, Steam 카탈로그가 답할 수 없는 앱에 대해 채워집니다. |
-| 휴대폰이 연결되지 않음 | 같은 Wi-Fi? 방화벽 허용? 리모컨 켜짐? 올바른 주소(127.0.0.1 아님)? 외출 중: *밖에서 쓰는 휴대폰 리모컨(VPN 없이)* / Tailscale. |
+| 휴대폰이 연결되지 않음 | 같은 Wi-Fi? 방화벽 허용? 리모컨 켜짐? 올바른 주소(127.0.0.1 아님)? 외출 중: *밖에서: Cloudflare로(VPN 없이)* / Tailscale. |
 | 브라우저가 인증서 경고 | 정상입니다(자체 서명 인증서). 한 번 계속하세요. |
 | Defender / SmartScreen / 백신이 경고함("Trojan", "Wacatac") | 오탐입니다. 프로그램은 코드 서명이 없고 PyInstaller로 패키징되어 있습니다. 공식 Releases 페이지에서만 받고 표시된 SHA-256과 비교하세요. 그런 다음 Windows 보안에서 *허용*하고 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission)에 신고하세요(*Incorrectly detected*). |
 | macOS: "앱이 손상됨" | `xattr -cr /Applications/SteamIdleAutomation.app` |

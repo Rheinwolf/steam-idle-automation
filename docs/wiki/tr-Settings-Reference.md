@@ -362,6 +362,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 |---|---|---|
 | `remote_enabled` | kapalı | aç/kapat |
 | `remote_port` | 8765 | port |
+| `remote_address` (4.6.6) | – | QR kodundaki adres; boş = ilki (ev ağı) |
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
 | `remote_relay` (4.5.9) | off | Dışarıdayken bu bilgisayara posta kutumdan ulaş |

@@ -12,6 +12,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
+## [4.6.6] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.6.5] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
