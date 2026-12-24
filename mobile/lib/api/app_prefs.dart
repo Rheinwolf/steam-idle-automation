@@ -7,10 +7,13 @@
 /// [road] (v4.5.9): how the PCs are reached – `auto`, `home` (only directly) or `only` (only through the mailbox).
 /// [pingCount], [pingJokes], [logOthers], [logTests] (v4.6.8): measurements per press (1, 3, 5 or 10), funny remarks,
 /// and whether the change log also shows the PC programs and the lines about tests.
+/// [pingBoth], [pingDir], [pingPeriod] (v4.7.2): also let the PC measure, and what the history shows (`both`, `up`, `down`;
+/// `day`, `week`, `all`). [pingId] is a random name of this phone in the PC's history, '' until the first ping.
 /// [hidden]: PCs left out of the overview (still paired, still notifying).
 class AppPrefs {
   const AppPrefs({this.start = 'auto', this.hidden = const {}, this.lastOpen = '', this.road = 'auto', this.overview = true,
-      this.pingCount = 1, this.pingJokes = true, this.logOthers = false, this.logTests = false});
+      this.pingCount = 1, this.pingJokes = true, this.logOthers = false, this.logTests = false,
+      this.pingBoth = true, this.pingDir = 'both', this.pingPeriod = 'week', this.pingId = ''});
 
   final String start;
   final Set<String> hidden;
@@ -18,17 +21,21 @@ class AppPrefs {
   final String road;
   final bool overview;
   final int pingCount;
-  final bool pingJokes, logOthers, logTests;
+  final bool pingJokes, logOthers, logTests, pingBoth;
+  final String pingDir, pingPeriod, pingId;
 
   AppPrefs copyWith({String? start, Set<String>? hidden, String? lastOpen, String? road, bool? overview,
-          int? pingCount, bool? pingJokes, bool? logOthers, bool? logTests}) => AppPrefs(
+          int? pingCount, bool? pingJokes, bool? logOthers, bool? logTests,
+          bool? pingBoth, String? pingDir, String? pingPeriod, String? pingId}) => AppPrefs(
       start: start ?? this.start, hidden: hidden ?? this.hidden, lastOpen: lastOpen ?? this.lastOpen,
       road: road ?? this.road, overview: overview ?? this.overview,
       pingCount: pingCount ?? this.pingCount, pingJokes: pingJokes ?? this.pingJokes,
-      logOthers: logOthers ?? this.logOthers, logTests: logTests ?? this.logTests);
+      logOthers: logOthers ?? this.logOthers, logTests: logTests ?? this.logTests,
+      pingBoth: pingBoth ?? this.pingBoth, pingDir: pingDir ?? this.pingDir, pingPeriod: pingPeriod ?? this.pingPeriod, pingId: pingId ?? this.pingId);
 
   Map<String, dynamic> toJson() => {'start': start, 'overview': overview, 'hidden': (hidden.toList()..sort()), 'lastOpen': lastOpen, 'road': road,
-        'pingCount': pingCount, 'pingJokes': pingJokes, 'logOthers': logOthers, 'logTests': logTests};
+        'pingCount': pingCount, 'pingJokes': pingJokes, 'logOthers': logOthers, 'logTests': logTests,
+        'pingBoth': pingBoth, 'pingDir': pingDir, 'pingPeriod': pingPeriod, 'pingId': pingId};
 
   factory AppPrefs.fromJson(Map<String, dynamic> j) => AppPrefs(
         start: j['start'] is String && (j['start'] as String).isNotEmpty ? j['start'] as String : 'auto',
@@ -40,6 +47,10 @@ class AppPrefs {
         pingJokes: j['pingJokes'] != false,
         logOthers: j['logOthers'] == true,
         logTests: j['logTests'] == true,
+        pingBoth: j['pingBoth'] != false,
+        pingDir: const {'up', 'down'}.contains(j['pingDir']) ? j['pingDir'] as String : 'both',
+        pingPeriod: const {'day', 'all'}.contains(j['pingPeriod']) ? j['pingPeriod'] as String : 'week',
+        pingId: j['pingId'] is String && RegExp(r'^[a-z0-9]{4,16}$').hasMatch(j['pingId'] as String) ? j['pingId'] as String : '',
       );
 
   /// Switches the overview. Without it there has to be a main PC: the one chosen before, else the [open] one.

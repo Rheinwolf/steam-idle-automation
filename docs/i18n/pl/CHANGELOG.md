@@ -9,6 +9,20 @@ Do wersji v4.7.0 były dwa programy na PC. Każdy ma własny dziennik zmian; ten
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.3] – 2026-12-24
+
+### Dodano – Aktualizacje dobrze widoczne
+- **Dwa przyciski na pasku tytułu:** pierwszy szuka aktualizacji i zmienia się w „Aktualizuj do v…”, gdy tylko jakaś jest; pokazuje też pobieranie i odliczanie. Obok „Lista zmian” pokazuje, co się zmieniło. Oba są na każdej stronie i można je wyłączyć.
+- **Prawdziwe powiadomienie Windows:** przed automatyczną aktualizacją odzywa się sam Windows, z odliczającym paskiem i przyciskami „Teraz” i „Później”. Jeśli Windows zatrzyma powiadomienia, komunikat pojawia się w oknie jak dotąd, ale już nie jest ucięty u dołu.
+- **Okno nie znika już bez słowa:** gdy program przechodzi na nową wersję, w jego miejscu stoi mała karta z informacją, że gry działają dalej.
+- **Informacja po wszystkim:** po każdej aktualizacji, także uruchomionej ręcznie, powiadomienie mówi, która wersja teraz działa, z przyciskiem do nowości.
+
+## [4.7.2] – 2026-12-24
+
+### Dodano – Aplikacja na telefon: historia pingów
+- **Każdy ping jest zapisywany:** Komputer zapisuje każdy pomiar w swojej bazie pamięci podręcznej, a telefon wczytuje stamtąd historię: z doby, tygodnia lub całą. Nowy telefon albo ponownie zainstalowana aplikacja od razu pokazuje stare pomiary. Na komputerze można to wyłączyć lub ustawić, jak długo pingi zostają.
+- **Dwa kierunki:** Z telefonu do komputera mierzy telefon, z komputera do telefonu mierzy komputer. Oba to droga tam i z powrotem, bo pomiar w jedną stronę wymagałby dwóch zegarów zgodnych co do milisekundy.
+
 ## [4.7.1] – 2026-12-24
 
 ### Zmieniono – Jeden program na PC

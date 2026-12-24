@@ -50,7 +50,7 @@ final class Demo: @unchecked Sendable {
         switch url?.path ?? "" {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
-                    "capabilities": ["details", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                    "capabilities": ["details", "pings", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle"]]
         case "status": return status()
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
@@ -59,9 +59,42 @@ final class Demo: @unchecked Sendable {
         case "game": return try game(J.i(q("appid")))
         case "achievements": return try achievements(J.i(q("appid")))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
+        case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
         case "action" where method == "POST": return try act(J.s(body?["action"]), body ?? [:])
         default: throw ApiError.server(code: 404, text: "not found")
         }
+    }
+
+    /// Invented pings of the last days, and those of this visit.
+    private lazy var pings: [JSON] = (0..<24).flatMap { n -> [JSON] in
+        let t = Int(Date().timeIntervalSince1970 * 1000) - (24 - n) * 5 * 3_600_000, far = n % 5 == 3
+        let ms = far ? 210.0 + Double(n * 37 % 90) : 24.0 + Double(n * 13 % 31)
+        return [["t": t, "dir": "up", "ms": ms, "way": far ? "cloudflare" : "home", "name": "iPhone"],
+                ["t": t + 400, "dir": "down", "ms": ms + Double(n * 7 % 17) - 5, "way": far ? "cloudflare" : "home", "name": "iPhone"]]
+    }
+    private var marked: Date?
+
+    private func timed(_ body: JSON) -> JSON {
+        let now = Date(), stamp = Int(now.timeIntervalSince1970 * 1000)
+        var out: JSON = ["ok": true]
+        for shot in J.ml(body["shots"]) { pings.append(["t": J.i(shot["t"]), "dir": "up", "ms": J.d(shot["ms"]), "way": "", "name": J.s(body["name"])]) }
+        if J.s(body["mark"]) == "demo", let start = marked {
+            let ms = max(0.1, now.timeIntervalSince(start) * 1000)
+            pings.append(["t": stamp, "dir": "down", "ms": ms, "way": "", "name": J.s(body["name"])]); out["ms"] = ms
+        }
+        marked = nil
+        if J.b(body["next"]) { marked = Date(); out["mark"] = "demo" }
+        return out
+    }
+
+    private func history(_ since: Int) -> JSON {
+        let rows = pings.filter { J.i($0["t"]) >= since }
+        func sum(_ dir: String) -> JSON {
+            let v = rows.filter { J.s($0["dir"]) == dir }.map { J.d($0["ms"]) }
+            guard let best = v.min(), let slowest = v.max() else { return ["count": 0] }
+            return ["count": v.count, "best": best, "mean": v.reduce(0, +) / Double(v.count), "slowest": slowest]
+        }
+        return ["ok": true, "keep": true, "total": rows.count, "up": sum("up"), "down": sum("down"), "pings": rows]
     }
 
     /// The demo clock: one real second counts as one minute, so that something moves on the screen.

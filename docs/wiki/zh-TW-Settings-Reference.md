@@ -20,6 +20,10 @@
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | 合適的時機: `unused` = 我有一段時間沒使用本程式時（建議）, `away` = 電腦前沒有人時（無滑鼠和鍵盤操作）, `no_games` = 此處沒有遊戲執行時, `start` = 僅在程式啟動後不久, `now` = 下載完成後立即 / 閒置多久後安裝（分鐘） (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | 僅在一天中的特定時段安裝 / 從（時，0–23） / 到（時，0–23） (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | 提前多久通知（秒，0 = 不通知） / 「稍後」表示：多久後再試（小時） / 安裝後告訴我裝了什麼 (4.2.0) |
+| `qt_update_note` | `system` | 更新提示顯示於: `system` = Windows 通知, `window` = 程式視窗內, `both` = 兩者都顯示. 如果 Windows 不顯示通知（已關閉、專注時段），則會顯示在視窗中。 (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | 標題列中的更新按鈕 / 標題列中的更新日誌按鈕 (4.7.3) |
+| `qt_title_click` | `now` | 點擊「更新到 v…」時: `now` = 立即更新, `window` = 先顯示新內容 (4.7.3) |
+| `qt_update_card` | true | 視窗因更新消失時顯示小卡片. 告訴你正在更新。如果視窗已隱藏或最小化，則不顯示。 (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | 僅安裝已發布至少這麼久的版本（小時） / 兩次自動更新之間至少間隔（小時） (4.2.0) |
 | `update_unfinished` | `previous` | 最新版本仍在產生時: `previous` = 使用最新的完整版本（建議）, `wait` = 等待最新版本, `early` = 本機所需檔案一就緒就使用 (4.1.4) |
 | `update_pending_minutes` | 15 | 版本產生期間的複查間隔（分鐘） (4.1.4) |
@@ -367,6 +371,8 @@
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
 | `remote_relay_login` | on | 外出時也可登入 Steam |
 | `remote_relay_log` | on | 外出時也顯示記錄 |
+| `ping_keep` (4.7.2) | on | 儲存 Ping 歷史 |
+| `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
 | `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
 | `push_topic` | – | 私人頻道（像密碼一樣保密） |

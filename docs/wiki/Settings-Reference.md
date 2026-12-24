@@ -20,6 +20,10 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Good moment: `unused` = When I have not used this program for a while (recommended), `away` = When nobody is at the PC (no mouse, no keyboard), `no_games` = When no game is running here, `start` = Only right after the program was started, `now` = At once, as soon as it is loaded / Wait for this long without use (minutes) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Only install at certain hours of the day / From (hour, 0 to 23) / Until (hour, 0 to 23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Announce it this long before (seconds, 0 = not at all) / “Later” means: ask again after (hours) / Tell me afterwards what was installed (4.2.0) |
+| `qt_update_note` | `system` | Show update notices: `system` = As a Windows notification, `window` = In the program window, `both` = Both. If Windows keeps the notification to itself (switched off, focus session), it appears in the window. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Update button in the title bar / Changelog button in the title bar (4.7.3) |
+| `qt_title_click` | `now` | A click on “Update to v…”: `now` = Updates right away, `window` = Shows first what is new (4.7.3) |
+| `qt_update_card` | true | Small card while the window is away for an update. Says that an update is running. Not shown if the window was hidden or minimised. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Only install versions that have been out for at least (hours) / Leave at least this much time between two automatic updates (hours) (4.2.0) |
 | `update_unfinished` | `previous` | When the newest version is still being built: `previous` = Take the newest finished version (recommended), `wait` = Wait for the newest version, `early` = Take it as soon as the file for this PC is there (4.1.4) |
 | `update_pending_minutes` | 15 | While a version is being built, look again every (minutes) (4.1.4) |
@@ -367,6 +371,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_relay_actions` | on | Control on the road too (off: only look) |
 | `remote_relay_login` | on | Steam sign-in on the road too |
 | `remote_relay_log` | on | Show the log on the road too |
+| `ping_keep` (4.7.2) | on | Keep a history of the pings |
+| `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `notice` = Steam events (sales, stickers, dates), `offline` = Alarm: the PC is no longer reachable, `started` = Something was started |
 | `push_topic` | – | Private channel (keep it secret like a password) |

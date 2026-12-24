@@ -64,6 +64,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Bouton Ping :** Dans la vue d'ensemble, sous les cartes. Appuyez, attendez, et les millisecondes du trajet complet entre le téléphone et le PC, aller et retour, s'affichent avec le chemin emprunté. Un appui sur la carte montre les dernières mesures, ce qui est mesuré et les options.
 - **Nouveautés dans l'application :** Touchez la version de l'application dans les réglages : toutes les versions, la plus récente d'abord, dans votre langue, avec recherche et repères pour la version du téléphone et celle du PC. Une copie reste sur le téléphone, lisible aussi sans Internet.
 
+## Application mobile : historique des pings (4.7.2)
+
+- **Chaque ping est conservé :** Le PC note chaque mesure dans sa base de cache et le téléphone charge l'historique de là, pour un jour, une semaine ou tout. Un nouveau téléphone ou une app réinstallée montre aussitôt les anciennes mesures. Sur le PC, vous pouvez le désactiver ou choisir la durée de conservation.
+- **Deux sens :** Du téléphone vers le PC, c'est le téléphone qui chronomètre ; du PC vers le téléphone, c'est le PC. Les deux sont des allers-retours, car un aller simple demanderait deux horloges d'accord à la milliseconde près.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.

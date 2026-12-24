@@ -385,6 +385,21 @@ cl_preview	prévia
 cl_loading	Carregando as alterações…
 cl_english	Uma parte não está disponível no seu idioma no momento e aparece em inglês.
 cl_empty	Nada encontrado.
+# v4.7.2
+ping_up	Celular para PC
+ping_down	PC para celular
+ping_dir	Direção
+ping_dir_both	Ambas
+ping_period	Período
+ping_day	24 horas
+ping_week	7 dias
+ping_everything	Tudo
+ping_both	Medir também do PC para o celular
+ping_both_text	Os dois números são viagens de ida e volta. O primeiro é cronometrado pelo celular. O segundo, pelo PC: ele joga uma bola para o celular e espera ela voltar. Para medir só a ida, dois relógios teriam de concordar no milissegundo, e isso nunca acontece.
+ping_kept	Salvas no PC: %1$s
+ping_list	Medições uma a uma
+ping_empty	Nada medido neste período ainda.
+ping_off	O PC não está anotando nada no momento. Está desativado nas configurações dele.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

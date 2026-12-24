@@ -4,6 +4,16 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [4.7.3] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+## [4.7.2] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.7.1] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

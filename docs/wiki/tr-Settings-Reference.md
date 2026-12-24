@@ -20,6 +20,10 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `update_install_when` / `update_quiet_minutes` | `unused` / 5 | Uygun an: `unused` = Bu programı bir süre kullanmadığımda (önerilir), `away` = Bilgisayar başında kimse yokken (fare ve klavye boşta), `no_games` = Burada hiçbir oyun çalışmıyorken, `start` = Yalnızca program başladıktan hemen sonra, `now` = İndirilir indirilmez / Kullanılmadan bu kadar bekle (dakika) (4.2.0) |
 | `update_hours_on` / `update_hours_from` / `update_hours_to` | false / 2 / 7 | Yalnızca günün belirli saatlerinde kur / Başlangıç (saat, 0-23) / Bitiş (saat, 0-23) (4.2.0) |
 | `update_countdown_seconds` / `update_later_hours` / `update_tell_after` | 30 / 4 / true | Bu kadar önce haber ver (saniye, 0 = hiç) / “Sonra” şu demek: şu kadar sonra yeniden (saat) / Sonrasında neyin kurulduğunu söyle (4.2.0) |
+| `qt_update_note` | `system` | Güncelleme bildirimlerini göster: `system` = Windows bildirimi olarak, `window` = Program penceresinde, `both` = İkisi de. Windows bildirimi göstermezse (kapalı, odak oturumu), pencerede görünür. (4.7.3) |
+| `qt_title_update` / `qt_title_log` | true / true | Başlık çubuğunda güncelleme düğmesi / Başlık çubuğunda değişiklikler düğmesi (4.7.3) |
+| `qt_title_click` | `now` | “v… sürümüne geç” tıklanınca: `now` = Hemen günceller, `window` = Önce yenilikleri gösterir (4.7.3) |
+| `qt_update_card` | true | Pencere güncelleme için kaybolduğunda küçük kart. Güncellemenin sürdüğünü söyler. Pencere gizli veya simge durumundaysa gösterilmez. (4.7.3) |
 | `update_min_age_hours` / `update_min_gap_hours` | 0 / 0 | Yalnızca en az bu kadar süredir yayında olan sürümleri kur (saat) / İki otomatik güncelleme arasında en az bu kadar süre bırak (saat) (4.2.0) |
 | `update_unfinished` | `previous` | En yeni sürüm hâlâ hazırlanıyorsa: `previous` = Tamamlanmış en yeni sürümü al (önerilen), `wait` = En yeni sürümü bekle, `early` = Bu bilgisayarın dosyası gelir gelmez al (4.1.4) |
 | `update_pending_minutes` | 15 | Sürüm hazırlanırken yeniden bakma aralığı (dakika) (4.1.4) |
@@ -367,6 +371,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |
 | `remote_relay_login` | on | Dışarıdayken de Steam girişi |
 | `remote_relay_log` | on | Günlüğü dışarıdayken de göster |
+| `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
+| `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
 | `push_topic` | – | Özel kanal (parola gibi gizli tutun) |

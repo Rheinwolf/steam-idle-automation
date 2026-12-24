@@ -9,6 +9,20 @@ Hasta la v4.7.0 había dos programas para PC. Cada uno tiene su propio registro 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.3] – 2026-12-24
+
+### Añadido – Actualizaciones bien visibles
+- **Dos botones en la barra de título:** el primero busca una actualización y se convierte en «Actualizar a v…» en cuanto hay una; también muestra la descarga y la cuenta atrás. Al lado, «Novedades» muestra qué ha cambiado. Ambos están en todas las páginas y se pueden desactivar.
+- **Una notificación de Windows de verdad:** antes de una actualización automática avisa el propio Windows, con una barra que cuenta atrás y los botones «Ahora» y «Más tarde». Si Windows se guarda las notificaciones, el aviso aparece en la ventana como antes, ya sin cortarse por abajo.
+- **La ventana ya no desaparece sin más:** mientras el programa pasa a la nueva versión, una pequeña tarjeta ocupa su lugar y dice que tus juegos siguen en marcha.
+- **Aviso después:** tras cada actualización, también si la inicias tú, una notificación dice qué versión funciona ahora, con un botón a las novedades.
+
+## [4.7.2] – 2026-12-24
+
+### Añadido – App del móvil: historial de pings
+- **Se guarda cada ping:** El PC anota cada medición en su base de datos de caché y el móvil carga el historial desde allí, de un día, una semana o todo. Un móvil nuevo o una app reinstalada muestra enseguida las mediciones antiguas. En el PC puedes desactivarlo o elegir cuánto tiempo se guardan.
+- **Dos direcciones:** Del móvil al PC cronometra el móvil; del PC al móvil, el PC. Ambas son viajes de ida y vuelta, porque para medir solo la ida harían falta dos relojes iguales al milisegundo.
+
 ## [4.7.1] – 2026-12-24
 
 ### Cambiado – Un solo programa para el PC
