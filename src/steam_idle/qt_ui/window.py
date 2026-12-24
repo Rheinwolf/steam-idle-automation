@@ -37,6 +37,7 @@ from .overview_page import OverviewPage
 from .restyle import Restyler
 from .saves_page import SavesPage
 from .settings_page import SettingsPage
+from .setup_rest import SetupRest
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
 from .stop_buttons import StopButtons, end_server
@@ -378,6 +379,7 @@ class MainWindow(FluentWindow):
         self.live.event_note.connect(self._event_note)
         self.live.desktop_note.connect(self.background.system_note)
         self.updates = Updates(self)
+        self.setup_rest = SetupRest(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account
         self.store_facts: dict = {}  # facts of the store the collection rules asked for, kept until the program ends
@@ -569,6 +571,8 @@ class MainWindow(FluentWindow):
             self.background.start_quietly()
         else:
             self.background.come_back(str(baton.extra.get("window") or "front") if baton is not None else "front")
+            if self.settings.setup_todo:
+                QTimer.singleShot(1500, self.setup_rest.show)
 
     def _login_renewed(self, sessionid: str, secure: str) -> None:
         self.set_option("free_sessionid", sessionid)

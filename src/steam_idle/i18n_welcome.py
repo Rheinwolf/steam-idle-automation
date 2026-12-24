@@ -8,15 +8,13 @@ KEYS = """wel_subtitle wel_skip wel_title wel_text
 wel_language wel_design
 wel_account wel_account_pick wel_account_none wel_account_set
 wel_key wel_key_text wel_key_get wel_id_bad wel_key_bad
-wel_next wel_back wel_start wel_start_now wel_tour wel_skip_tour wel_close wel_opening
+wel_next wel_back wel_start wel_start_now wel_close wel_opening
 wel_room_run wel_room_unlock wel_room_grab wel_room_relax
 wel_text_run wel_text_unlock wel_text_grab wel_text_relax
 wel_unlocked wel_free wel_check_start wel_check_play wel_check_update wel_check_phone
 wel_group wel_group_hint wel_replay
 welcome_show welcome_show_first welcome_show_always welcome_show_never
-welcome_animation welcome_intro welcome_tour
-welcome_time welcome_time_story welcome_time_clock welcome_time_day welcome_time_night
-welcome_cat welcome_cat_ginger welcome_cat_grey welcome_cat_black welcome_cat_none welcome_camera
+welcome_animation welcome_intro welcome_tour welcome_camera
 welcome_pick welcome_pick_played welcome_pick_random
 welcome_pictures welcome_speed welcome_fps welcome_auto_seconds
 welcome_skip_games""".split()
@@ -26,7 +24,7 @@ _BLOCKS = {
 Your library works. You don't.
 Click or press a key to skip
 Welcome
-Three small choices, then your games get to work. You can change everything later in the settings.
+A few questions, then your games get to work. You can change everything later in the settings.
 Language
 Design
 Your Steam account
@@ -42,8 +40,6 @@ Next
 Back
 Let's go
 Start now
-Watch the introduction
-Skip the introduction
 Close
 Opening the window …
 The night shift begins
@@ -69,18 +65,8 @@ At every start
 Never
 Animations
 Opening with the logo
-Introduction with four pages
-Time of day in the room
-Moves from afternoon to night
-Like the real clock
-Always day
-Always night
-The cat
-Ginger
-Grey
-Black
-No cat (it will remember this)
-Camera moves through the room
+Introduction with four scenes
+Look around the room with the mouse
 Which games
 Most played first
 Random mix
@@ -94,7 +80,7 @@ Never show these games (AppIDs)
 Deine Bibliothek arbeitet. Du nicht.
 Klick oder Taste zum Überspringen
 Willkommen
-Drei kleine Entscheidungen, dann gehen deine Spiele arbeiten. Alles lässt sich später in den Einstellungen ändern.
+Ein paar Fragen, dann gehen deine Spiele arbeiten. Alles lässt sich später in den Einstellungen ändern.
 Sprache
 Design
 Dein Steam-Konto
@@ -110,8 +96,6 @@ Weiter
 Zurück
 Los geht's
 Gleich starten
-Einführung ansehen
-Einführung überspringen
 Schließen
 Das Fenster wird geöffnet …
 Die Nachtschicht beginnt
@@ -137,18 +121,8 @@ Bei jedem Start
 Nie
 Animationen
 Vorspann mit dem Logo
-Einführung mit vier Seiten
-Tageszeit im Zimmer
-Wandert vom Nachmittag zur Nacht
-Wie die echte Uhr
-Immer Tag
-Immer Nacht
-Die Katze
-Rot getigert
-Grau
-Schwarz
-Keine Katze (sie merkt sich das)
-Kamerafahrten durchs Zimmer
+Einführung mit vier Szenen
+Mit der Maus im Zimmer umsehen
 Welche Spiele
 Meistgespielte zuerst
 Bunt gemischt
@@ -162,7 +136,7 @@ Diese Spiele nie zeigen (AppIDs)
 Votre bibliothèque travaille. Pas vous.
 Cliquez ou appuyez sur une touche pour passer
 Bienvenue
-Trois petits choix, puis vos jeux se mettent au travail. Tout peut être modifié plus tard dans les paramètres.
+Quelques questions, puis vos jeux se mettent au travail. Tout peut être modifié plus tard dans les paramètres.
 Langue
 Design
 Votre compte Steam
@@ -178,8 +152,6 @@ Suivant
 Retour
 C'est parti
 Démarrer maintenant
-Voir l'introduction
-Passer l'introduction
 Fermer
 Ouverture de la fenêtre …
 L'équipe de nuit commence
@@ -205,18 +177,8 @@ Seulement la première fois
 Jamais
 Animations
 Ouverture avec le logo
-Introduction en quatre pages
-Heure dans la chambre
-Passe de l'après-midi à la nuit
-Comme la vraie horloge
-Toujours le jour
-Toujours la nuit
-Le chat
-Roux
-Gris
-Noir
-Pas de chat (il s'en souviendra)
-La caméra se déplace dans la chambre
+Introduction en quatre scènes
+Regarder dans la chambre avec la souris
 Quels jeux
 Les plus joués d'abord
 Mélange aléatoire
@@ -230,7 +192,7 @@ Ne jamais montrer ces jeux (AppID)
 Tu biblioteca trabaja. Tú no.
 Haz clic o pulsa una tecla para saltar
 Te damos la bienvenida
-Tres pequeñas decisiones y tus juegos se ponen a trabajar. Todo se puede cambiar después en los ajustes.
+Unas pocas preguntas y tus juegos se ponen a trabajar. Todo se puede cambiar después en los ajustes.
 Idioma
 Diseño
 Tu cuenta de Steam
@@ -246,8 +208,6 @@ Siguiente
 Atrás
 Vamos allá
 Empezar ya
-Ver la introducción
-Saltar la introducción
 Cerrar
 Abriendo la ventana …
 Empieza el turno de noche
@@ -273,18 +233,8 @@ En cada inicio
 Nunca
 Animaciones
 Apertura con el logotipo
-Introducción de cuatro páginas
-Hora del día en la habitación
-Pasa de la tarde a la noche
-Como el reloj real
-Siempre de día
-Siempre de noche
-El gato
-Naranja
-Gris
-Negro
-Sin gato (se acordará)
-La cámara recorre la habitación
+Introducción de cuatro escenas
+Mirar por la habitación con el ratón
 Qué juegos
 Primero los más jugados
 Mezcla al azar
@@ -298,7 +248,7 @@ No mostrar nunca estos juegos (AppID)
 La tua libreria lavora. Tu no.
 Fai clic o premi un tasto per saltare
 Ti diamo il benvenuto
-Tre piccole scelte, poi i tuoi giochi si mettono al lavoro. Tutto si può cambiare in seguito nelle impostazioni.
+Qualche domanda, poi i tuoi giochi si mettono al lavoro. Tutto si può cambiare in seguito nelle impostazioni.
 Lingua
 Design
 Il tuo account Steam
@@ -314,8 +264,6 @@ Avanti
 Indietro
 Si parte
 Avvia subito
-Guarda l'introduzione
-Salta l'introduzione
 Chiudi
 Apertura della finestra …
 Comincia il turno di notte
@@ -341,18 +289,8 @@ A ogni avvio
 Mai
 Animazioni
 Apertura con il logo
-Introduzione in quattro pagine
-Ora del giorno nella stanza
-Passa dal pomeriggio alla notte
-Come l'orologio reale
-Sempre giorno
-Sempre notte
-Il gatto
-Rosso
-Grigio
-Nero
-Nessun gatto (se ne ricorderà)
-La telecamera si muove nella stanza
+Introduzione in quattro scene
+Guardarsi intorno nella stanza con il mouse
 Quali giochi
 Prima i più giocati
 Misto casuale
@@ -366,7 +304,7 @@ Non mostrare mai questi giochi (AppID)
 Sua biblioteca trabalha. Você não.
 Clique ou aperte uma tecla para pular
 Boas-vindas
-Três pequenas escolhas e seus jogos começam a trabalhar. Tudo pode ser mudado depois nas configurações.
+Algumas perguntas e seus jogos começam a trabalhar. Tudo pode ser mudado depois nas configurações.
 Idioma
 Design
 Sua conta Steam
@@ -382,8 +320,6 @@ Avançar
 Voltar
 Vamos lá
 Começar já
-Ver a introdução
-Pular a introdução
 Fechar
 Abrindo a janela …
 Começa o turno da noite
@@ -409,18 +345,8 @@ A cada início
 Nunca
 Animações
 Abertura com o logotipo
-Introdução com quatro páginas
-Hora do dia no quarto
-Vai da tarde até a noite
-Como o relógio real
-Sempre dia
-Sempre noite
-O gato
-Laranja
-Cinza
-Preto
-Sem gato (ele vai se lembrar)
-A câmera passeia pelo quarto
+Introdução com quatro cenas
+Olhar pelo quarto com o mouse
 Quais jogos
 Mais jogados primeiro
 Mistura aleatória
@@ -434,7 +360,7 @@ Nunca mostrar estes jogos (AppIDs)
 Je bibliotheek werkt. Jij niet.
 Klik of druk op een toets om over te slaan
 Welkom
-Drie kleine keuzes, dan gaan je games aan het werk. Alles is later te wijzigen in de instellingen.
+Een paar vragen, dan gaan je games aan het werk. Alles is later te wijzigen in de instellingen.
 Taal
 Ontwerp
 Je Steam-account
@@ -450,8 +376,6 @@ Volgende
 Terug
 Aan de slag
 Nu starten
-Introductie bekijken
-Introductie overslaan
 Sluiten
 Het venster wordt geopend …
 De nachtdienst begint
@@ -477,18 +401,8 @@ Bij elke start
 Nooit
 Animaties
 Opening met het logo
-Introductie met vier pagina's
-Tijd van de dag in de kamer
-Gaat van middag naar nacht
-Zoals de echte klok
-Altijd dag
-Altijd nacht
-De kat
-Rood
-Grijs
-Zwart
-Geen kat (ze onthoudt dit)
-Camera beweegt door de kamer
+Introductie met vier scènes
+Met de muis rondkijken in de kamer
 Welke games
 Meest gespeeld eerst
 Willekeurig gemengd
@@ -502,7 +416,7 @@ Deze games nooit tonen (AppID's)
 Twoja biblioteka pracuje. Ty nie.
 Kliknij lub naciśnij klawisz, aby pominąć
 Witaj
-Trzy małe wybory i Twoje gry biorą się do pracy. Wszystko możesz później zmienić w ustawieniach.
+Kilka pytań i Twoje gry biorą się do pracy. Wszystko możesz później zmienić w ustawieniach.
 Język
 Wygląd
 Twoje konto Steam
@@ -518,8 +432,6 @@ Dalej
 Wstecz
 Zaczynamy
 Uruchom teraz
-Obejrzyj wprowadzenie
-Pomiń wprowadzenie
 Zamknij
 Otwieranie okna …
 Zaczyna się nocna zmiana
@@ -545,18 +457,8 @@ Przy każdym uruchomieniu
 Nigdy
 Animacje
 Czołówka z logo
-Wprowadzenie na czterech stronach
-Pora dnia w pokoju
-Przechodzi od popołudnia do nocy
-Jak prawdziwy zegar
-Zawsze dzień
-Zawsze noc
-Kot
-Rudy
-Szary
-Czarny
-Bez kota (zapamięta to)
-Kamera porusza się po pokoju
+Wprowadzenie w czterech scenach
+Rozglądanie się po pokoju myszą
 Które gry
 Najpierw najczęściej grane
 Losowa mieszanka
@@ -570,7 +472,7 @@ Nigdy nie pokazuj tych gier (AppID)
 Ваша библиотека работает. Вы нет.
 Щёлкните или нажмите клавишу, чтобы пропустить
 Добро пожаловать
-Три небольших выбора, и ваши игры приступят к работе. Всё можно изменить позже в настройках.
+Несколько вопросов, и ваши игры приступят к работе. Всё можно изменить позже в настройках.
 Язык
 Оформление
 Ваш аккаунт Steam
@@ -586,8 +488,6 @@ SteamID64 состоит из 17 цифр и начинается с 7656.
 Назад
 Поехали
 Запустить сразу
-Посмотреть введение
-Пропустить введение
 Закрыть
 Окно открывается …
 Начинается ночная смена
@@ -613,18 +513,8 @@ SteamID64 состоит из 17 цифр и начинается с 7656.
 Никогда
 Анимация
 Заставка с логотипом
-Введение из четырёх страниц
-Время суток в комнате
-Меняется от дня к ночи
-Как на настоящих часах
-Всегда день
-Всегда ночь
-Кошка
-Рыжая
-Серая
-Чёрная
-Без кошки (она это запомнит)
-Камера движется по комнате
+Введение из четырёх сцен
+Осматривать комнату мышью
 Какие игры
 Сначала самые популярные у вас
 Случайный порядок
@@ -638,7 +528,7 @@ SteamID64 состоит из 17 цифр и начинается с 7656.
 Ваша бібліотека працює. Ви ні.
 Клацніть або натисніть клавішу, щоб пропустити
 Ласкаво просимо
-Три невеликі вибори, і ваші ігри беруться до роботи. Усе можна змінити пізніше в налаштуваннях.
+Кілька запитань, і ваші ігри беруться до роботи. Усе можна змінити пізніше в налаштуваннях.
 Мова
 Оформлення
 Ваш акаунт Steam
@@ -654,8 +544,6 @@ SteamID64 має 17 цифр і починається з 7656.
 Назад
 Поїхали
 Запустити зараз
-Переглянути вступ
-Пропустити вступ
 Закрити
 Вікно відкривається …
 Починається нічна зміна
@@ -681,18 +569,8 @@ SteamID64 має 17 цифр і починається з 7656.
 Ніколи
 Анімація
 Заставка з логотипом
-Вступ із чотирьох сторінок
-Час доби в кімнаті
-Змінюється від дня до ночі
-Як на справжньому годиннику
-Завжди день
-Завжди ніч
-Кішка
-Руда
-Сіра
-Чорна
-Без кішки (вона це запам'ятає)
-Камера рухається кімнатою
+Вступ із чотирьох сцен
+Оглядати кімнату мишею
 Які ігри
 Спершу ті, у які грали найбільше
 Випадковий порядок
@@ -706,7 +584,7 @@ SteamID64 має 17 цифр і починається з 7656.
 Kütüphanen çalışıyor. Sen değil.
 Geçmek için tıkla ya da bir tuşa bas
 Hoş geldin
-Üç küçük seçim, sonra oyunların işe koyulur. Her şeyi daha sonra ayarlardan değiştirebilirsin.
+Birkaç soru, sonra oyunların işe koyulur. Her şeyi daha sonra ayarlardan değiştirebilirsin.
 Dil
 Tasarım
 Steam hesabın
@@ -722,8 +600,6 @@ Bir anahtar tam 32 karakterdir.
 Geri
 Başlayalım
 Hemen başlat
-Tanıtımı izle
-Tanıtımı geç
 Kapat
 Pencere açılıyor …
 Gece vardiyası başlıyor
@@ -749,18 +625,8 @@ Her başlatmada
 Asla
 Animasyonlar
 Logolu açılış
-Dört sayfalık tanıtım
-Odadaki günün saati
-Öğleden sonradan geceye geçer
-Gerçek saat gibi
-Hep gündüz
-Hep gece
-Kedi
-Sarman
-Gri
-Siyah
-Kedi yok (bunu unutmayacak)
-Kamera odada gezinir
+Dört sahnelik tanıtım
+Odaya fareyle göz gezdir
 Hangi oyunlar
 Önce en çok oynananlar
 Rastgele karışık
@@ -774,7 +640,7 @@ Bu oyunları asla gösterme (AppID)
 働くのはライブラリ。あなたではありません。
 クリックまたはキーでスキップ
 ようこそ
-小さな選択が三つ。あとはゲームたちが働きます。すべて後から設定で変更できます。
+いくつか質問に答えるだけ。あとはゲームたちが働きます。すべて後から設定で変更できます。
 言語
 デザイン
 Steamアカウント
@@ -790,8 +656,6 @@ SteamID64は17桁で、7656から始まります。
 戻る
 はじめる
 すぐに開始
-紹介を見る
-紹介をスキップ
 閉じる
 ウィンドウを開いています …
 夜勤の始まり
@@ -817,18 +681,8 @@ PCと同時に起動
 表示しない
 アニメーション
 ロゴのオープニング
-4ページの紹介
-部屋の時間帯
-午後から夜へ移り変わる
-実際の時計に合わせる
-いつも昼
-いつも夜
-猫
-茶トラ
-グレー
-黒
-猫なし（根に持ちます）
-カメラが部屋の中を動く
+4つのシーンの紹介
+マウスで部屋を見回す
 表示するゲーム
 よく遊んだ順
 ランダム
@@ -842,7 +696,7 @@ PCと同時に起動
 你的游戏库在干活，你不用。
 点击或按任意键跳过
 欢迎
-做三个小选择，你的游戏就开工了。以后都可以在设置中更改。
+回答几个问题，你的游戏就开工了。以后都可以在设置中更改。
 语言
 外观
 你的 Steam 账户
@@ -858,8 +712,6 @@ SteamID64 有 17 位数字，以 7656 开头。
 返回
 开始吧
 立即启动
-观看介绍
-跳过介绍
 关闭
 正在打开窗口 …
 夜班开始
@@ -885,18 +737,8 @@ SteamID64 有 17 位数字，以 7656 开头。
 从不
 动画
 带标志的开场
-四页介绍
-房间里的时间
-从下午渐变到夜晚
-与真实时钟一致
-始终白天
-始终夜晚
-猫
-橘色
-灰色
-黑色
-没有猫（它会记仇）
-镜头在房间里移动
+四幕介绍
+用鼠标环顾房间
 哪些游戏
 玩得最多的优先
 随机混合
@@ -910,7 +752,7 @@ SteamID64 有 17 位数字，以 7656 开头。
 你的遊戲庫在工作，你不用。
 點擊或按任意鍵略過
 歡迎
-做三個小選擇，你的遊戲就開工了。之後都可以在設定中變更。
+回答幾個問題，你的遊戲就開工了。之後都可以在設定中變更。
 語言
 外觀
 你的 Steam 帳戶
@@ -926,8 +768,6 @@ SteamID64 有 17 位數字，以 7656 開頭。
 返回
 開始吧
 立即啟動
-觀看介紹
-略過介紹
 關閉
 正在開啟視窗 …
 夜班開始
@@ -953,18 +793,8 @@ SteamID64 有 17 位數字，以 7656 開頭。
 永不
 動畫
 帶標誌的開場
-四頁介紹
-房間裡的時間
-從下午漸變到夜晚
-與真實時鐘一致
-永遠白天
-永遠夜晚
-貓
-橘色
-灰色
-黑色
-沒有貓（牠會記仇）
-鏡頭在房間裡移動
+四幕介紹
+用滑鼠環顧房間
 哪些遊戲
 玩得最多的優先
 隨機混合
@@ -978,7 +808,7 @@ SteamID64 有 17 位數字，以 7656 開頭。
 일은 라이브러리가 합니다. 당신은 쉬세요.
 클릭하거나 아무 키나 눌러 건너뛰기
 환영합니다
-작은 선택 세 가지면 게임들이 일을 시작합니다. 모든 것은 나중에 설정에서 바꿀 수 있습니다.
+몇 가지 질문에 답하면 게임들이 일을 시작합니다. 모든 것은 나중에 설정에서 바꿀 수 있습니다.
 언어
 디자인
 Steam 계정
@@ -994,8 +824,6 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 뒤로
 시작하기
 바로 시작
-소개 보기
-소개 건너뛰기
 닫기
 창을 여는 중 …
 야간 근무 시작
@@ -1021,18 +849,8 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 표시 안 함
 애니메이션
 로고 오프닝
-네 페이지 소개
-방 안의 시간대
-오후에서 밤으로 바뀜
-실제 시계처럼
-항상 낮
-항상 밤
-고양이
-치즈색
-회색
-검은색
-고양이 없음 (기억해 둘 거예요)
-카메라가 방 안을 움직임
+네 장면 소개
+마우스로 방 둘러보기
 표시할 게임
 많이 플레이한 순
 무작위
@@ -1046,7 +864,7 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 مكتبتك تعمل. أنت لا.
 انقر أو اضغط أي مفتاح للتخطي
 أهلًا بك
-ثلاثة اختيارات صغيرة ثم تبدأ ألعابك العمل. يمكنك تغيير كل شيء لاحقًا في الإعدادات.
+بضعة أسئلة ثم تبدأ ألعابك العمل. يمكنك تغيير كل شيء لاحقًا في الإعدادات.
 اللغة
 التصميم
 حسابك على Steam
@@ -1062,8 +880,6 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 رجوع
 هيا نبدأ
 ابدأ الآن
-شاهد المقدمة
-تخطَّ المقدمة
 إغلاق
 يجري فتح النافذة …
 تبدأ المناوبة الليلية
@@ -1089,18 +905,8 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 أبدًا
 الحركات
 افتتاحية مع الشعار
-مقدمة من أربع صفحات
-وقت اليوم في الغرفة
-ينتقل من العصر إلى الليل
-مثل الساعة الحقيقية
-نهار دائمًا
-ليل دائمًا
-القطة
-برتقالية
-رمادية
-سوداء
-بلا قطة (ستتذكر ذلك)
-الكاميرا تتحرك في الغرفة
+مقدمة من أربعة مشاهد
+النظر في أرجاء الغرفة بالفأرة
 أي الألعاب
 الأكثر لعبًا أولًا
 مزيج عشوائي
@@ -1114,7 +920,7 @@ SteamID64는 17자리이며 7656으로 시작합니다.
 आपकी लाइब्रेरी काम करती है। आप नहीं।
 छोड़ने के लिए क्लिक करें या कोई कुंजी दबाएँ
 स्वागत है
-तीन छोटे चुनाव, फिर आपके गेम काम पर लग जाते हैं। सब कुछ बाद में सेटिंग्स में बदला जा सकता है।
+कुछ सवाल, फिर आपके गेम काम पर लग जाते हैं। सब कुछ बाद में सेटिंग्स में बदला जा सकता है।
 भाषा
 डिज़ाइन
 आपका Steam खाता
@@ -1130,8 +936,6 @@ SteamID64 में 17 अंक होते हैं और यह 7656 स�
 पीछे
 चलिए शुरू करें
 अभी शुरू करें
-परिचय देखें
-परिचय छोड़ें
 बंद करें
 विंडो खुल रही है …
 रात की पाली शुरू
@@ -1157,18 +961,8 @@ SteamID64 में 17 अंक होते हैं और यह 7656 स�
 कभी नहीं
 एनिमेशन
 लोगो के साथ शुरुआत
-चार पन्नों का परिचय
-कमरे में दिन का समय
-दोपहर से रात तक बदलता है
-असली घड़ी की तरह
-हमेशा दिन
-हमेशा रात
-बिल्ली
-नारंगी
-स्लेटी
-काली
-बिल्ली नहीं (वह याद रखेगी)
-कैमरा कमरे में घूमता है
+चार दृश्यों का परिचय
+माउस से कमरे में चारों ओर देखें
 कौन से गेम
 सबसे ज़्यादा खेले गए पहले
 मिला-जुला

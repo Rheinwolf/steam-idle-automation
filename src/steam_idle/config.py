@@ -1238,8 +1238,6 @@ class Settings:
     welcome_intro: bool = True
     welcome_tour: bool = True
     welcome_camera: bool = True
-    welcome_time: str = "story"
-    welcome_cat: str = "ginger"
     welcome_pick: str = "played"
     welcome_pictures: int = 15
     welcome_speed: int = 100

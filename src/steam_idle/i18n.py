@@ -3610,3 +3610,9 @@ from .i18n_welcome import TEXTS as _WELCOME_TEXTS  # noqa: E402
 
 for _lang, _texts in _WELCOME_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.7.4: the setup assistant, in its own file too
+from .i18n_setup_guide import TEXTS as _SETUP_TEXTS  # noqa: E402
+
+for _lang, _texts in _SETUP_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

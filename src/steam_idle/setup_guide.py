@@ -105,6 +105,12 @@ def clean_todo(value: Any) -> list[str]:
     return [name for name in TODO if name in given]
 
 
+# every setting the assistant may write
+KEYS = {"language", "qt_design", "qt_accent", "remote_enabled", "remote_relay", "remote_tls", "ai_enabled", "ai_control",
+        "cache_storage", "qt_pic_prefetch", "spic_on", "autostart", "close_action", "cache_dir", "setup_todo",
+        "setup_folder"}
+
+
 # -- where to ------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Place:
@@ -167,3 +173,21 @@ def result(settings: Any, answers: Mapping[str, str], folder: Optional[str] = No
     out["setup_folder"] = folder if MOVE_CACHE in todo else ""
     return out
 
+
+
+def trusted(chosen: Any) -> dict[str, Any]:
+    """What the assistant said on its way to the running program: only its own settings, only the right types."""
+    out: dict[str, Any] = {}
+    if not isinstance(chosen, Mapping):
+        return out
+    fresh = cfg.Settings()
+    for key in KEYS & set(chosen):
+        value = chosen[key]
+        if type(value) is not type(getattr(fresh, key)):
+            continue
+        if key == "setup_todo":
+            value = clean_todo(value)
+        elif key in ("setup_folder", "cache_dir") and value and cfg.check_cache_dir(value) is None:
+            continue
+        out[key] = value
+    return out

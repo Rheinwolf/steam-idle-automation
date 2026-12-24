@@ -8,7 +8,7 @@ import contextlib
 import io
 import webbrowser
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from PySide6.QtCore import QRect, QSize, Qt, QUrl
 from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
@@ -735,7 +735,22 @@ class Security(Part):
 
 class Welcome(Part):
     def build(self) -> None:
-        self.row(self.button("wel_replay", welcome.replay, FIF.PLAY))
+        self.assistant = self.button("sg_again", self._again, FIF.SETTING)
+        self.row(self.assistant, self.button("wel_replay", welcome.replay, FIF.PLAY))
+
+    def _again(self) -> None:
+        """The assistant beside this window; what it says is saved here."""
+        self.win.flush()                # it reads the file
+        self.assistant.setEnabled(False)
+
+        def done(chosen: Any) -> None:
+            self.assistant.setEnabled(True)
+            if isinstance(chosen, Exception):
+                self.done(str(chosen), error=True)
+            elif chosen:
+                self.win.setup_rest.take(chosen)
+
+        in_background(self, welcome.again, done)
 
 
 PARTS: dict[str, type[Part]] = {

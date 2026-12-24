@@ -118,5 +118,23 @@ class AnswersTest(unittest.TestCase):
         self.assertGreater(sg.free_bytes(Path(self.tmp.name) / "not" / "there"), 0)
 
 
+class OnTheWayTest(unittest.TestCase):
+    """The assistant beside the running program hands over JSON; only what belongs to it is taken."""
+
+    def test_everything_it_writes_may_pass(self):
+        for question, answers in sg.QUESTIONS.items():
+            for answer in answers:
+                for start in answers:
+                    s = cfg.Settings()
+                    for key, value in sg.changes(question, start, s).items():
+                        setattr(s, key, value)
+                    self.assertLessEqual(set(sg.result(s, {question: answer}, "")), sg.KEYS)
+
+    def test_strange_things_stay_outside(self):
+        self.assertEqual(sg.trusted({"api_key": "x", "ai_enabled": "yes", "ai_control": True, "setup_todo": ["ai", "rm"],
+                                     "cache_dir": "relative/path"}), {"ai_control": True, "setup_todo": ["ai"]})
+        self.assertEqual(sg.trusted(["ai_enabled"]), {})
+
+
 if __name__ == "__main__":
     unittest.main()

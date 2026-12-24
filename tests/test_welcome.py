@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import autostart, config as cfg, welcome, window_choice
+from steam_idle import autostart, config as cfg, store_pictures, welcome, window_choice
 from steam_idle.i18n_welcome import KEYS, TEXTS
 
 BIG = b"x" * 4096
@@ -21,13 +21,13 @@ class OptionsTest(unittest.TestCase):
     def test_nonsense_becomes_something_that_works(self):
         got = welcome.options_from({"welcome_show": "sometimes", "welcome_speed": 9999, "welcome_fps": "abc",
                                     "welcome_tour": "yes", "welcome_skip_games": ["10", "x", 20],
-                                    "welcome_auto_seconds": float("inf"), "welcome_cat": "dog"})
+                                    "welcome_auto_seconds": float("inf"), "welcome_pick": "dog"})
         self.assertEqual(got["welcome_show"], "first")
         self.assertEqual(got["welcome_speed"], 300)
         self.assertEqual(got["welcome_fps"], 60)
         self.assertIs(got["welcome_tour"], True)
         self.assertEqual(got["welcome_skip_games"], [10, 20])
-        self.assertEqual((got["welcome_auto_seconds"], got["welcome_cat"]), (0, "ginger"))
+        self.assertEqual((got["welcome_auto_seconds"], got["welcome_pick"]), (0, "played"))
 
     def test_every_language_has_every_text(self):
         self.assertEqual(len(TEXTS), 17)
@@ -76,7 +76,7 @@ class HandoverTest(unittest.TestCase):
         self.addCleanup(setattr, welcome, "_open", None)
 
     def run_with(self, code):
-        with mock.patch.object(welcome, "command", lambda replay=False: [sys.executable, "-c", code]):
+        with mock.patch.object(welcome, "command", lambda *_more: [sys.executable, "-c", code]):
             return welcome.show_first([])
 
     def test_go_waits_for_the_window(self):
@@ -94,7 +94,7 @@ class HandoverTest(unittest.TestCase):
     def test_a_crash_opens_the_program(self):
         self.assertTrue(self.run_with("raise SystemExit(3)"))
         self.assertIsNone(welcome._open)
-        with mock.patch.object(welcome, "command", lambda replay=False: ["/does/not/exist"]):
+        with mock.patch.object(welcome, "command", lambda *_more: ["/does/not/exist"]):
             self.assertTrue(welcome.show_first([]))
         with mock.patch.object(window_choice, "problem", lambda: "no PySide6"):
             self.assertTrue(self.run_with("print('stop')"))
@@ -103,6 +103,15 @@ class HandoverTest(unittest.TestCase):
         with mock.patch("steam_idle.folder_move.pending", lambda: True):
             self.assertTrue(self.run_with("print('stop')"))
         self.assertFalse(self.config.exists())
+
+    def test_the_assistant_beside_the_program_says_what_was_chosen(self):
+        def ask(code):
+            with mock.patch.object(welcome, "command", lambda *_more: [sys.executable, "-c", code]):
+                return welcome.again()
+        said = 'import json; print("noise"); print(json.dumps({"ai_enabled": True}))'
+        self.assertEqual(ask(said), {"ai_enabled": True})
+        for code in ("print('stop')", "print('{broken')", "raise SystemExit(3)"):
+            self.assertEqual(ask(code), {}, code)
 
     def test_open_window_ends_when_the_screen_was_closed(self):
         with mock.patch.object(welcome, "show_first", lambda _argv: False), \
@@ -161,6 +170,15 @@ class PicturesTest(unittest.TestCase):
             (folder / f"{appid}.jpg").write_bytes(BIG)
         kind, files = welcome.choose_pictures(cfg.Settings(), welcome.DEFAULTS)
         self.assertEqual((kind, len(files)), ("wide", 8))
+
+    def test_pictures_of_the_lists_help_out_too(self):
+        archive = store_pictures.Archive(self.own / store_pictures.FILE_NAME)
+        for appid in range(1, 9):
+            archive.keep(appid, BIG)
+        archive.close()
+        self.played = {a: a for a in range(1, 7)}
+        kind, files = welcome.choose_pictures(cfg.Settings(), welcome.DEFAULTS)
+        self.assertEqual((kind, files), ("wide", [BIG] * 6), "only games somebody has played")
 
 
 if __name__ == "__main__":

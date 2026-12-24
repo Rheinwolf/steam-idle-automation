@@ -13,36 +13,34 @@ No Qt in here, so all of it can be tested anywhere.
 """
 from __future__ import annotations
 
+import json
 import os
 import random
 import subprocess
 import sys
 import threading
+from itertools import islice
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 
-from . import account_switch, autostart, config as cfg, pictures, safe_store
+from . import account_switch, autostart, config as cfg, pictures, safe_store, store_pictures
 from .debug_log import dlog_info, dlog_warn
 from .library import find_steam_folder, read_local_playtimes
 
-FLAG, REPLAY = "--welcome", "--replay"
+FLAG, REPLAY, AGAIN = "--welcome", "--replay", "--again"
 ENV_OFF = "SIA_NO_WELCOME"              # for tests and scripts that start the program
 GO, STOP = "go", "stop"                 # what the welcome screen says to the program that opened it
 EDITION = 1                             # raise it when "only once" should show the screen once more
 
 SHOWS = ("first", "always", "never")
-TIMES = ("story", "clock", "day", "night")
-CATS = ("ginger", "grey", "black", "none")
 PICKS = ("played", "random")
 DEFAULTS: dict[str, Any] = {
     "welcome_show": "first",
     "welcome_seen": 0,                  # EDITION that was finished, written by the screen itself
     "welcome_animation": True,
-    "welcome_intro": True,              # the opening before the choices
-    "welcome_tour": True,               # the four animated pages
-    "welcome_camera": True,             # it looks at another corner of the room on every page
-    "welcome_time": "story",            # story = from afternoon to night while you go through the pages
-    "welcome_cat": "ginger",
+    "welcome_intro": True,              # the monitor starts and the camera backs out of it
+    "welcome_tour": True,               # the introduction: four scenes in the room
+    "welcome_camera": True,             # the mouse looks around in the room
     "welcome_pick": "played",
     "welcome_pictures": 15,
     "welcome_speed": 100,
@@ -53,7 +51,7 @@ DEFAULTS: dict[str, Any] = {
 LIMITS = {"welcome_pictures": (0, 60), "welcome_speed": (25, 300),
           "welcome_fps": (15, 120), "welcome_auto_seconds": (0, 300),
           "welcome_seen": (0, 1_000_000)}
-CHOICES = {"welcome_show": SHOWS, "welcome_time": TIMES, "welcome_cat": CATS, "welcome_pick": PICKS}
+CHOICES = {"welcome_show": SHOWS, "welcome_pick": PICKS}
 
 
 def options_from(source: Any) -> dict[str, Any]:
@@ -101,9 +99,9 @@ def _old_data_waits() -> bool:
         _has(folder, "config.json") for folder in (cfg.app_dir(), cfg.appdata_dir()))
 
 
-def command(replay: bool = False) -> list[str]:
+def command(*more: str) -> list[str]:
     start = [sys.executable] if cfg.is_frozen() else [sys.executable, "-m", "steam_idle.entry"]
-    return start + [FLAG] + ([REPLAY] if replay else [])
+    return start + [FLAG, *more]
 
 
 def _environment() -> dict[str, str]:
@@ -165,10 +163,27 @@ def window_ready() -> None:
 
 
 def replay() -> None:
-    """Show opening and tour again; it changes no settings."""
-    process = subprocess.Popen(command(replay=True), env=_environment(), stdin=subprocess.DEVNULL,
+    """Show the introduction again; it changes no settings."""
+    process = subprocess.Popen(command(REPLAY), env=_environment(), stdin=subprocess.DEVNULL,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     threading.Thread(target=process.wait, daemon=True).start()
+
+
+def again() -> dict[str, Any]:
+    """The setup assistant beside the running program: waits for it and gives back what was chosen.
+
+    ``{}`` = it was closed or changed nothing. Saving is left to the running program, the only one that may.
+    """
+    done = subprocess.run(command(AGAIN), env=_environment(), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL, check=False)
+    for raw in done.stdout.decode("utf-8", "replace").splitlines():
+        if raw.startswith("{"):
+            try:
+                chosen = json.loads(raw)
+            except ValueError:
+                continue
+            return chosen if isinstance(chosen, dict) else {}
+    return {}
 
 
 # -- pictures ----------------------------------------------------------------------------
@@ -216,8 +231,21 @@ def steam_pictures(steam: Optional[Path], names: tuple[str, ...]) -> dict[int, P
     return out
 
 
+def stored_pictures(settings: Any, appids: Iterable[int]) -> dict[int, bytes]:
+    """Wide pictures of the lists (``store_pictures.db`` since v4.5.7), at most 60 of them."""
+    archive = store_pictures.Archive(store_pictures.folder_for(store_pictures.options_from(settings))
+                                     / store_pictures.FILE_NAME)
+    if not archive.path.is_file():
+        return {}
+    try:
+        found = ((a, archive.read(a)) for a in appids)
+        return dict(islice(((a, body) for a, body in found if body and len(body) >= MIN_BYTES), 60))
+    finally:
+        archive.close()
+
+
 def own_pictures(cache_dir: Path) -> dict[int, Path]:
-    """Wide pictures this program has loaded before (``cover_cache``)."""
+    """Wide pictures this program has loaded before v4.5.7 (``cover_cache``)."""
     out: dict[int, Path] = {}
     try:
         folder = safe_store.inside(cache_dir, pictures.FOLDER)
@@ -232,8 +260,8 @@ def own_pictures(cache_dir: Path) -> dict[int, Path]:
     return out
 
 
-def choose_pictures(settings, opts: Mapping[str, Any], rng: Optional[random.Random] = None) -> tuple[str, list[Path]]:
-    """``("tall" | "wide", files)`` from the user's own library, nothing is loaded from the net."""
+def choose_pictures(settings, opts: Mapping[str, Any], rng: Optional[random.Random] = None) -> tuple[str, list[Path | bytes]]:
+    """``("tall" | "wide", files or their contents)`` from the user's own library, nothing is loaded from the net."""
     if not opts["welcome_pictures"]:
         return "tall", []
     steam = find_steam_folder(settings.steam_path)
@@ -242,7 +270,9 @@ def choose_pictures(settings, opts: Mapping[str, Any], rng: Optional[random.Rand
     played = read_local_playtimes(steam, steam_id)
     cached = own_pictures(cfg.CACHE_DIR)
     wide = {**{a: f for a, f in cached.items() if not played or a in played}, **steam_pictures(steam, WIDE)}
-    sets = [("tall", steam_pictures(steam, TALL)), ("wide", wide), ("wide", cached)]
+    sets: list[tuple[str, Mapping[int, Any]]] = [("tall", steam_pictures(steam, TALL)), ("wide", wide), ("wide", cached)]
+    if max(len(files) for _kind, files in sets) < 6:
+        sets.append(("wide", stored_pictures(settings, sorted(played, key=lambda a: -played[a])[:400])))
     skip = set(opts["welcome_skip_games"])
     sets = [(kind, {a: f for a, f in files.items() if a not in skip}) for kind, files in sets]
     kind, files = next(((k, f) for k, f in sets if len(f) >= 6), max(sets, key=lambda s: len(s[1])))
