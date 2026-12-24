@@ -1,4 +1,24 @@
-# Steam Idle Automation
+# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+
+<!-- badges:start -->
+[![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
+[![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
+
+[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+
+[![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+<!-- badges:end -->
 
 > 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · **Українська** · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
 
@@ -7,6 +27,43 @@
 Набір інструментів «усе в одному» з графічним інтерфейсом для вашої **власної** бібліотеки Steam: накопичує ігровий час, відкриває досягнення у вибраному темпі (за бажанням, типово вимкнено), забирає безкоштовні пакети Steam і пропонує багато інших помічників для Steam – без справжнього запуску ігор, без термінала й без ручного редагування файлів налаштувань. Постачається як дві незалежні програми – Python/Tkinter (Windows, macOS Apple Silicon і Linux) та Flutter/Dart (Windows, macOS Apple Silicon і Linux) – плюс необов'язковий пульт на телефоні (Android/iOS).
 
 > ✅ **Актуальний реліз ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 та Linux ARM64.** Готові пакунки для всіх 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальна/API-бібліотека, час гри, досягнення (7 порядків), Free Packages із мінібраузером і спільна тека `Documents/Steam Idle Automation`.
+
+<!-- tour:start -->
+## 📸 Погляд усередину
+
+<a href="../../../docs/screenshots/uk/playtime.webp"><img src="../../../docs/screenshots/uk/playtime.webp" alt="Ігровий час" width="100%"></a>
+
+**Ігровий час:** До 30 ігор працюють одночасно. Зелені рядки зараз запущені, смуга показує, скільки лишилося до мети, а плитки вгорі підказують, коли все буде готово.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/achievements.webp"><img src="../../../docs/screenshots/uk/achievements.webp" alt="Досягнення" width="100%"></a><br>
+<b>Досягнення</b><br>
+Дивіться, скількох досягнень бракує в кожній грі. Розблокування типово вимкнене; темп і порядок обираєте ви.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/free-packages.webp"><img src="../../../docs/screenshots/uk/free-packages.webp" alt="Безкоштовні пакети" width="100%"></a><br>
+<b>Безкоштовні пакети</b><br>
+Знаходить безкоштовні пакети Steam і отримує їх у фоні, у межах ліміту Steam. Фільтри праворуч вирішують, що саме ви отримаєте.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/statistics.webp"><img src="../../../docs/screenshots/uk/statistics.webp" alt="Статистика" width="100%"></a><br>
+<b>Статистика</b><br>
+Загальний ігровий час зі зворотним відліком до наступного рубежу, ваш ранг і приблизна дата, коли ви його досягнете.
+</td>
+<td width="50%" valign="top">
+<a href="../../../docs/screenshots/uk/designs.webp"><img src="../../../docs/screenshots/uk/designs.webp" alt="Оформлення" width="100%"></a><br>
+<b>Оформлення</b><br>
+Десять готових варіантів або ваші власні кольори. Досить одного клацання, і вікно одразу змінюється.
+</td>
+</tr>
+</table>
+
+<sub>Натисніть на зображення, щоб збільшити його. Ігри та числа на зображеннях вигадані. На них показано програму на Python.</sub>
+<!-- tour:end -->
 
 ## Дві самостійні програми
 
