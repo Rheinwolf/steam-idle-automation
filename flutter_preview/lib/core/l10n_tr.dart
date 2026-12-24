@@ -3476,4 +3476,9 @@ const Map<String, String> trTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (evde)',
   'ein anderes Netz': 'başka bir ağ',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Normalde bunu olduğu gibi bırakırsınız. Başka bir adres yalnızca Tailscale veya ikinci bir ağ için gerekir ve program değiştirmeden önce sorar. Cloudflare listede yoktur, çünkü telefon o yolu kendiliğinden bulur.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Posta kutunuz hâlâ eski sürüm. İletilerin dışarıdayken de hemen ulaşması için bir kez daha belirteç yapıştırıp "Kur" düğmesine basın. Telefonlar eşleşmiş kalır.',
+  'Direkt aus der Handy-App': 'Doğrudan telefon uygulamasından',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'Telefon uygulaması ikinci bir uygulama olmadan kendisi haber verir: orada "Bildirimler"i açmanız yeter. Android\'de ileti hemen gelir. iPhone\'da uygulamanın ne zaman bakabileceğine iOS karar verir; bu yüzden uygulama Apple\'ın anlık bildirim erişimini alana kadar gecikebilir.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Gönderildi. Dinleyen her telefonda görünür.',
+  'Ein anderer Weg: die App ntfy': 'Başka bir yol: ntfy uygulaması',
 };

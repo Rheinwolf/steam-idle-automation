@@ -102,8 +102,8 @@ class SetupTest(unittest.TestCase):
         self.addCleanup(self.cf.server_close)
         self.addCleanup(self.cf.shutdown)
 
-    def set_up(self, token=TOKEN, old="", ready=lambda _u, _a: True, **kw):
-        return rs.set_up(token, old, base=self.cf.base, ready=ready, sleep=lambda _s: None, **kw)
+    def set_up(self, token=TOKEN, old="", keep=("", ""), ready=lambda _u, _a: True, **kw):
+        return rs.set_up(token, old, keep, base=self.cf.base, ready=ready, sleep=lambda _s: None, **kw)
 
     def failed(self, *args, **kw) -> str:
         with self.assertRaises(rs.SetupError) as caught:
@@ -134,6 +134,9 @@ class SetupTest(unittest.TestCase):
         self.assertNotEqual(second["remote_relay_access"], first["remote_relay_access"])
         self.assertNotIn("migrations", self.cf.uploads[1][0])
         self.assertEqual(len(self.cf.scripts), 1)
+        keys = second["remote_relay_access"], second["remote_relay_key"]        # only a new program: phones stay
+        self.assertEqual(self.set_up(old=first["remote_relay_url"], keep=keys), second)
+        self.assertNotEqual(self.set_up(keep=keys)["remote_relay_key"], keys[1])  # another box, other keys
 
     def test_what_can_go_wrong(self):
         self.assertEqual(self.failed("short"), "token")

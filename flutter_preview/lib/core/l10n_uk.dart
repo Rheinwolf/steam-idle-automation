@@ -3476,4 +3476,9 @@ const Map<String, String> ukTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (удома)',
   'ein anderes Netz': 'інша мережа',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Зазвичай тут нічого не змінюють. Інша адреса потрібна лише для Tailscale або другої мережі, і перед зміною програма запитає. Cloudflare немає у списку, бо телефон знаходить цей шлях сам.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Ваша скринька ще старої версії. Щоб повідомлення одразу надходили й поза домом, вставте токен ще раз і натисніть «Налаштувати». Телефони залишаться сполученими.',
+  'Direkt aus der Handy-App': 'Просто із застосунку на телефоні',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'Застосунок на телефоні повідомляє сам, другий застосунок не потрібен: просто увімкніть у ньому «Сповіщення». На Android повідомлення надходить одразу. На iPhone iOS вирішує, коли застосунок може перевірити, тож можлива затримка, доки він не має доступу до push від Apple.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Надіслано. З\'явиться на кожному телефоні, який слухає.',
+  'Ein anderer Weg: die App ntfy': 'Інший спосіб: застосунок ntfy',
 };

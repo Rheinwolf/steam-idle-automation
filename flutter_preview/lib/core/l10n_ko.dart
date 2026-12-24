@@ -3476,4 +3476,9 @@ const Map<String, String> koTexts = {
   'WLAN (zu Hause)': 'Wi-Fi(집)',
   'ein anderes Netz': '다른 네트워크',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': '보통은 그대로 두면 됩니다. 다른 주소는 Tailscale이나 두 번째 네트워크에만 필요하며, 바꾸기 전에 프로그램이 묻습니다. Cloudflare가 목록에 없는 이유는 휴대폰이 그 길을 알아서 찾기 때문입니다.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': '우편함이 아직 이전 버전입니다. 밖에서도 알림이 바로 오도록 토큰을 한 번 더 붙여넣고 "설정하기"를 누르세요. 휴대폰 연결은 그대로 유지됩니다.',
+  'Direkt aus der Handy-App': '휴대폰 앱에서 바로',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': '휴대폰 앱이 직접 알려 주므로 다른 앱이 필요 없습니다. 앱에서 "알림"만 켜세요. Android에서는 바로 도착합니다. iPhone에서는 앱이 언제 확인할 수 있는지 iOS가 정하므로, 앱이 Apple 푸시 권한을 얻기 전까지는 늦을 수 있습니다.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': '보냈습니다. 듣고 있는 모든 휴대폰에 표시됩니다.',
+  'Ein anderer Weg: die App ntfy': '다른 방법: ntfy 앱',
 };

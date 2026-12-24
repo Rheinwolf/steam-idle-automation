@@ -178,7 +178,12 @@ class Api {
   /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
   Future<LoginInfo> steamLogin() async => LoginInfo.fromJson(await _call('GET', 'steam_login'));
 
-  Future<EventPage> events(int since) async => EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}'));
+  /// News since [since]. With [wait] (seconds, v4.7.7) the PC answers as soon as there is some; only the direct way waits.
+  Future<EventPage> events(int since, {int wait = 0}) async =>
+      EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}', wait: wait));
+
+  /// `true` = the next call takes the way through the letter box.
+  bool get far => relay != null && secret.isNotEmpty && roadMode != 'home' && (roadMode == 'only' || _ways[secret]?.$1 == true);
 
   /// Runs a command. Returns the PC's (translated) message; a refusal throws [ServerError].
   Future<String> action(String action, [Map<String, Object> extra = const {}]) async {
@@ -189,9 +194,9 @@ class Api {
   /// The letter box of the PC, `null` = none (v4.5.9).
   Future<RelayWay?> road() async => RelayWay.from(await _call('GET', 'relay'));
 
-  Future<Map<String, dynamic>> _call(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+  Future<Map<String, dynamic>> _call(String method, String path, {Map<String, Object>? body, bool auth = true, int wait = 0}) async {
     final way = relay;
-    if (way == null || secret.isEmpty || roadMode == 'home') return _near(method, path, body: body, auth: auth);
+    if (way == null || secret.isEmpty || roadMode == 'home') return _near(method, path, body: body, auth: auth, wait: wait);
     final known = _ways[secret];
     if (roadMode == 'only' || known?.$1 == true) {
       if (roadMode != 'only' && known!.$2.isBefore(DateTime.now())) unawaited(_lookNear());
@@ -216,7 +221,7 @@ class Api {
       }
     }
     try {
-      return await _near(method, path, body: body, auth: auth);
+      return await _near(method, path, body: body, auth: auth, wait: wait);
     } on ApiError catch (e) {
       if (e is! OfflineError && e is! CertError) rethrow;
       _ways.remove(secret);
@@ -297,18 +302,18 @@ class Api {
     return json;
   }
 
-  Future<Map<String, dynamic>> _near(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+  Future<Map<String, dynamic>> _near(String method, String path, {Map<String, Object>? body, bool auth = true, int wait = 0}) async {
     try {
-      return await _callAuth(method, path, body: body, auth: auth);
+      return await _callAuth(method, path, body: body, auth: auth, wait: wait);
     } on OfflineError {
       if (!await _findMovedPc()) rethrow;
-      return await _callAuth(method, path, body: body, auth: auth);
+      return await _callAuth(method, path, body: body, auth: auth, wait: wait);
     }
   }
 
-  Future<Map<String, dynamic>> _callAuth(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+  Future<Map<String, dynamic>> _callAuth(String method, String path, {Map<String, Object>? body, bool auth = true, int wait = 0}) async {
     try {
-      return await _callPinned(method, path, body: body, auth: auth);
+      return await _callPinned(method, path, body: body, auth: auth, wait: wait);
     } on AuthError catch (e) {
       if (!auth || !_useOtp) rethrow;
       final t = e.serverTime;
@@ -319,18 +324,18 @@ class Api {
         if ((offset - (_clockOffset[baseUrl] ?? 0)).abs() < 20) rethrow; // clock fine: really refused
         _clockOffset[baseUrl] = offset;
       }
-      return await _callPinned(method, path, body: body, auth: auth);
+      return await _callPinned(method, path, body: body, auth: auth, wait: wait);
     }
   }
 
-  Future<Map<String, dynamic>> _callPinned(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+  Future<Map<String, dynamic>> _callPinned(String method, String path, {Map<String, Object>? body, bool auth = true, int wait = 0}) async {
     try {
-      return (await _once(method, path, body: body, auth: auth)).$1;
+      return (await _once(method, path, body: body, auth: auth, wait: wait)).$1;
     } on CertError catch (e) {
       if (secret.isEmpty || !baseUrl.startsWith('https')) rethrow;
       fp = await _renewPin(e.seen);
       onPinChanged?.call(fp);
-      return (await _once(method, path, body: body, auth: auth)).$1;
+      return (await _once(method, path, body: body, auth: auth, wait: wait)).$1;
     }
   }
 
@@ -399,7 +404,7 @@ class Api {
   }
 
   Future<(Map<String, dynamic>, String)> _once(String method, String path,
-      {Map<String, Object>? body, bool auth = true, bool trustAny = false}) async {
+      {Map<String, Object>? body, bool auth = true, bool trustAny = false, int wait = 0}) async {
     var seen = '';
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
     client.badCertificateCallback = (cert, host, port) {
@@ -408,7 +413,7 @@ class Api {
       return trustAny || (fp.isNotEmpty && seen == fp.toLowerCase());
     };
     try {
-      final req = await client.openUrl(method, Uri.parse('$baseUrl/api/v1/$path'));
+      final req = await client.openUrl(method, Uri.parse('$baseUrl/api/v1/$path${wait > 0 ? '&wait=$wait' : ''}'));
       req.headers.set(HttpHeaders.acceptHeader, 'application/json');
       if (auth) req.headers.set(HttpHeaders.authorizationHeader, authHeader());
       if (body != null) {
@@ -418,7 +423,7 @@ class Api {
         req.contentLength = bytes.length;
         req.add(bytes);
       }
-      final res = await req.close().timeout(const Duration(seconds: 12));
+      final res = await req.close().timeout(Duration(seconds: wait + 12));
       final text = await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 12));
       Map<String, dynamic> json;
       try {

@@ -178,20 +178,6 @@ ios_reset_design	디자인을 권장값으로 초기화
 ios_notify_kinds	알림 받을 항목
 ios_preview	미리보기
 ios_done	완료
-push_title	휴대폰 푸시 알림
-push_hint	휴대폰 앱이 닫혀 있거나 밖에 있어도 도착합니다. 무료 앱 ntfy가 메시지를 표시합니다. 메시지는 ntfy 서버를 거치며, 서버는 내용을 읽을 수 있고 이 PC의 인터넷 주소를 볼 수 있습니다.
-push_enable	휴대폰으로 메시지 보내기
-push_topic	개인 채널(비밀번호처럼 비밀로 유지)
-push_copy	채널 복사
-push_test	테스트 보내기
-push_step1	1. 무료 앱 ntfy를 받습니다.
-push_step2	2. 채널을 복사하고 ntfy에서 +를 눌러 붙여 넣습니다.
-push_step3	3. 테스트를 보냅니다.
-push_get	ntfy 받기
-push_open	ntfy에서 채널 열기
-push_copied	채널을 복사했습니다
-push_plain	채널은 비밀이라 암호화된 연결에서만 표시됩니다. PC에서 암호화를 켜거나 PC에서 확인하세요.
-push_twice	중복되지 않도록 이 PC에 대한 이 앱의 자체 알림을 껐습니다.
 ios_app_name	Idle Remote – Steam용
 ios_not_valve	Valve의 공식 제품이 아닙니다. Steam은 Valve Corporation의 상표입니다.
 ios_what_title	이 앱이 하는 일
@@ -385,6 +371,48 @@ cl_preview	미리 보기
 cl_loading	변경 기록 불러오는 중…
 cl_english	일부는 현재 사용 중인 언어로 제공되지 않아 영어로 표시됩니다.
 cl_empty	찾은 항목이 없습니다.
+own_text	무언가 끝나거나 멈추면 알려 줍니다.
+own_ios	무언가 끝나거나 멈추면 알려 줍니다. 앱이 언제 확인할 수 있는지 iOS가 정하므로 늦을 수 있습니다. 즉시 알림은 앱에 Apple 푸시 권한이 있어야 됩니다.
+own_on	ntfy가 꺼졌습니다. 이 앱이 다시 직접 알려 줍니다.
+double	ntfy도 켜져 있어 같은 소식이 두 번 옵니다.
+live	바로 알리기
+live_hint	앱이 PC와의 연결을 열어 둡니다. 그래서 Android에 작은 무음 알림이 표시되며, 이 앱의 시스템 설정에서 숨길 수 있습니다. 끄면 약 15분마다만 확인합니다.
+live_road	밖에서도, 내 우편함을 통해
+live_every	밖에서 연결이 없을 때 확인 간격
+live_awake	프로세서를 깨워 두기(가장 확실, 배터리 더 사용)
+battery	Android가 배터리를 아끼려고 특히 밤에 연결을 끊을 수 있습니다. 알림이 바로 오도록 이 앱을 예외로 허용하세요.
+battery_allow	예외 허용
+line	PC와의 연결
+line_on	%1$s 듣는 중
+line_wait	연결 안 됨: %1$s
+push_title	다른 방법: ntfy 앱
+push_hint	휴대폰 앱이 닫혀 있거나 밖에 있어도 도착합니다. 무료 앱 ntfy가 메시지를 표시합니다. 메시지는 ntfy 서버를 거치며, 서버는 내용을 읽을 수 있고 이 PC의 인터넷 주소를 볼 수 있습니다.
+push_enable	휴대폰으로 메시지 보내기
+push_topic	개인 채널(비밀번호처럼 비밀로 유지)
+push_copy	채널 복사
+push_test	테스트 보내기
+push_step1	1. 무료 앱 ntfy를 받습니다.
+push_step2	2. 채널을 복사하고 ntfy에서 +를 눌러 붙여 넣습니다.
+push_step3	3. 테스트를 보냅니다.
+push_get	ntfy 받기
+push_open	ntfy에서 채널 열기
+push_copied	채널을 복사했습니다
+push_plain	채널은 비밀이라 암호화된 연결에서만 표시됩니다. PC에서 암호화를 켜거나 PC에서 확인하세요.
+push_twice	중복되지 않도록 이 PC에 대한 이 앱의 자체 알림을 껐습니다.
+own_text	무언가 끝나거나 멈추면 알려 줍니다.
+own_ios	무언가 끝나거나 멈추면 알려 줍니다. 앱이 언제 확인할 수 있는지 iOS가 정하므로 늦을 수 있습니다. 즉시 알림은 앱에 Apple 푸시 권한이 있어야 됩니다.
+own_on	ntfy가 꺼졌습니다. 이 앱이 다시 직접 알려 줍니다.
+double	ntfy도 켜져 있어 같은 소식이 두 번 옵니다.
+live	바로 알리기
+live_hint	앱이 PC와의 연결을 열어 둡니다. 그래서 Android에 작은 무음 알림이 표시되며, 이 앱의 시스템 설정에서 숨길 수 있습니다. 끄면 약 15분마다만 확인합니다.
+live_road	밖에서도, 내 우편함을 통해
+live_every	밖에서 연결이 없을 때 확인 간격
+live_awake	프로세서를 깨워 두기(가장 확실, 배터리 더 사용)
+battery	Android가 배터리를 아끼려고 특히 밤에 연결을 끊을 수 있습니다. 알림이 바로 오도록 이 앱을 예외로 허용하세요.
+battery_allow	예외 허용
+line	PC와의 연결
+line_on	%1$s 듣는 중
+line_wait	연결 안 됨: %1$s
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

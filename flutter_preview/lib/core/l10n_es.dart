@@ -3476,4 +3476,9 @@ const Map<String, String> esTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (en casa)',
   'ein anderes Netz': 'otra red',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Normalmente se deja así. Otra dirección solo hace falta para Tailscale o una segunda red, y el programa pregunta antes de cambiar. Cloudflare no está en la lista porque el móvil encuentra ese camino solo.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Tu buzón es todavía la versión anterior. Para que los avisos lleguen al instante fuera de casa, pega otra vez un token y pulsa «Configurar». Los móviles siguen vinculados.',
+  'Direkt aus der Handy-App': 'Directamente desde la app del móvil',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'La app del móvil avisa por sí misma, sin una segunda app: activa allí «Notificaciones». En Android el mensaje llega al instante. En el iPhone, iOS decide cuándo puede mirar la app, así que puede tardar hasta que tenga el acceso push de Apple.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Enviado. Aparece en cada móvil que esté escuchando.',
+  'Ein anderer Weg: die App ntfy': 'Otra vía: la app ntfy',
 };

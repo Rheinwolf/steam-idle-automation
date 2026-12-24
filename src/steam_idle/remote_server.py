@@ -41,8 +41,12 @@ CAPABILITIES = (
     "game", "achievements", "details",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
+    "events_wait", "action:notify_test",
 )
 EVENT_POLL_SECONDS = 5.0
+EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.7)
+EVENT_WAITERS = 16                      # requests that wait at the same time; one more is answered at once
+EVENT_WAIT_STEP = 30.0
 DEFAULT_PORT = 8765
 DISCOVER_MAGIC = b"SIA-DISCOVER/1"
 DISCOVER_MIN_BYTES = 64     # a request must be at least as big as the answer (no amplification)
@@ -278,7 +282,8 @@ class EventFeed:
         self.events: list[dict] = []
         self.seq = 0
         self._last: Optional[dict] = None
-        self._lock = threading.Lock()
+        self._lock = threading.Condition()
+        self._round, self._waiting = 0, 0
 
     def emit(self, kind: str, **data: Any) -> dict:
         with self._lock:
@@ -287,7 +292,34 @@ class EventFeed:
             self.events.append(ev)
             if len(self.events) > self.maxlen:
                 del self.events[: len(self.events) - self.maxlen]
+            self._lock.notify_all()
             return ev
+
+    def wait(self, seq: int, seconds: float, still_here: Callable[[], None] = lambda: None) -> bool:
+        """Until there is something else than ``seq``, at most ``seconds``. False = did not wait, too many do already.
+        ``still_here`` is called every now and then meanwhile."""
+        end = time.monotonic() + seconds
+        with self._lock:
+            if self._waiting >= EVENT_WAITERS:
+                return False
+            self._waiting += 1
+            begun = self._round
+            try:
+                while self.seq == seq and self._round == begun:
+                    left = end - time.monotonic()
+                    if left <= 0:
+                        break
+                    self._lock.wait(min(left, EVENT_WAIT_STEP))
+                    still_here()
+            finally:
+                self._waiting -= 1
+        return True
+
+    def release(self) -> None:
+        """Everybody who waits gets an answer now."""
+        with self._lock:
+            self._round += 1
+            self._lock.notify_all()
 
     def since(self, seq: int) -> dict:
         with self._lock:
@@ -424,6 +456,7 @@ class RemoteServer:
 
     def stop(self) -> None:
         self._watch_stop.set()
+        self.feed.release()
         self.discovery.stop()
         httpd, self._httpd = self._httpd, None
         if httpd is not None:
@@ -617,7 +650,11 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # v4.4.6: whoever has this address could offer their own login to the PC, so encrypted only.
                 self._json(200, bridge.remote_steam_login(server.encrypted))
             elif method == "GET" and endpoint == "events":
-                self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
+                # v4.7.7: with "wait" the answer comes as soon as there is news, so the phone hears it at once.
+                since, wait = max(0, _int(q("since"), 0)), min(EVENT_WAIT_MAX, max(0, _int(q("wait"), 0)))
+                ip = self.client_address[0]
+                waited = bool(wait) and server.feed.wait(since, wait, lambda: server.note_phone(ip))
+                self._json(200, {**server.feed.since(since), "wait": wait if waited else 0})
             elif method == "GET" and endpoint == "log":
                 n = min(1000, max(1, _int(q("n"), 100)))
                 self._json(200, {"lines": bridge.remote_log(n)})

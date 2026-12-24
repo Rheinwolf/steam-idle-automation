@@ -178,20 +178,6 @@ ios_reset_design	Design auf Empfehlung zurücksetzen
 ios_notify_kinds	Worüber benachrichtigen
 ios_preview	Vorschau
 ios_done	Fertig
-push_title	Push aufs Handy
-push_hint	Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
-push_enable	Meldungen aufs Handy schicken
-push_topic	Privater Kanal (geheim halten wie ein Passwort)
-push_copy	Kanal kopieren
-push_test	Test schicken
-push_step1	1. Die kostenlose App ntfy holen.
-push_step2	2. Den Kanal kopieren, in ntfy auf + tippen und einfügen.
-push_step3	3. Einen Test schicken.
-push_get	ntfy holen
-push_open	Kanal in ntfy öffnen
-push_copied	Kanal kopiert
-push_plain	Der Kanal ist geheim und wird nur über die verschlüsselte Verbindung angezeigt. Schalte am PC die Verschlüsselung ein oder lies ihn dort ab.
-push_twice	Die eigenen Benachrichtigungen dieser App für diesen PC sind jetzt aus, damit nichts doppelt kommt.
 d_store	Store-Seite
 d_old_pc	Dein PC läuft noch mit Version %1$s. Nach einem Update siehst du hier alle Details.
 d_done_of	%1$d von %2$d fertig
@@ -385,6 +371,48 @@ cl_preview	Vorschau
 cl_loading	Änderungsprotokoll wird geladen…
 cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
 cl_empty	Nichts gefunden.
+own_text	Meldet, wenn etwas fertig wird oder stoppt.
+own_ios	Meldet, wenn etwas fertig wird oder stoppt. iOS entscheidet, wann diese App nachsehen darf, darum kann die Meldung später kommen. Sofort geht es erst, wenn die App Apples Push-Zugang hat.
+own_on	ntfy ist aus. Diese App meldet sich wieder selbst.
+double	ntfy ist auch noch an, darum kommt alles doppelt.
+live	Sofort melden
+live_hint	Die App hält eine Leitung zum PC offen. Android zeigt dafür eine kleine stumme Meldung, die du in den Systemeinstellungen dieser App ausblenden kannst. Ohne das sieht die App nur etwa alle 15 Minuten nach.
+live_road	Auch unterwegs, über dein Postfach
+live_every	Unterwegs ohne offene Leitung nachsehen alle
+live_awake	Prozessor wach halten (am sichersten, braucht mehr Akku)
+battery	Android kappt die Leitung vielleicht, um Akku zu sparen, vor allem nachts. Erlaube dieser App eine Ausnahme, damit Meldungen sofort kommen.
+battery_allow	Ausnahme erlauben
+line	Offene Leitung zum PC
+line_on	Hört zu: %1$s
+line_wait	Nicht erreichbar: %1$s
+push_title	Ein anderer Weg: die App ntfy
+push_hint	Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
+push_enable	Meldungen aufs Handy schicken
+push_topic	Privater Kanal (geheim halten wie ein Passwort)
+push_copy	Kanal kopieren
+push_test	Test schicken
+push_step1	1. Die kostenlose App ntfy holen.
+push_step2	2. Den Kanal kopieren, in ntfy auf + tippen und einfügen.
+push_step3	3. Einen Test schicken.
+push_get	ntfy holen
+push_open	Kanal in ntfy öffnen
+push_copied	Kanal kopiert
+push_plain	Der Kanal ist geheim und wird nur über die verschlüsselte Verbindung angezeigt. Schalte am PC die Verschlüsselung ein oder lies ihn dort ab.
+push_twice	Die eigenen Benachrichtigungen dieser App für diesen PC sind jetzt aus, damit nichts doppelt kommt.
+own_text	Meldet, wenn etwas fertig wird oder stoppt.
+own_ios	Meldet, wenn etwas fertig wird oder stoppt. iOS entscheidet, wann diese App nachsehen darf, darum kann die Meldung später kommen. Sofort geht es erst, wenn die App Apples Push-Zugang hat.
+own_on	ntfy ist aus. Diese App meldet sich wieder selbst.
+double	ntfy ist auch noch an, darum kommt alles doppelt.
+live	Sofort melden
+live_hint	Die App hält eine Leitung zum PC offen. Android zeigt dafür eine kleine stumme Meldung, die du in den Systemeinstellungen dieser App ausblenden kannst. Ohne das sieht die App nur etwa alle 15 Minuten nach.
+live_road	Auch unterwegs, über dein Postfach
+live_every	Unterwegs ohne offene Leitung nachsehen alle
+live_awake	Prozessor wach halten (am sichersten, braucht mehr Akku)
+battery	Android kappt die Leitung vielleicht, um Akku zu sparen, vor allem nachts. Erlaube dieser App eine Ausnahme, damit Meldungen sofort kommen.
+battery_allow	Ausnahme erlauben
+line	Offene Leitung zum PC
+line_on	Hört zu: %1$s
+line_wait	Nicht erreichbar: %1$s
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -9,6 +9,8 @@ const String kRelayWorker = r'''
 // encrypt with a key that never comes here. Nothing is stored and nothing is written to a log.
 //
 //   GET  /pc      WebSocket of the PC        message = id (16 bytes) + letter
+//                                       text "ring" = there is news (v4.7.7), the box says "v2" at the start
+//   GET  /phone   WebSocket of a phone      only says "ring", "pc:1" and "pc:0" (the PC's line is there or gone)
 //   POST /call    letter of a phone          PC's answer = id (16 bytes) + 1 byte (0 = letter, 1 = wrong key) + letter
 //   GET  /health  {"relay": 1, "version": n, "pc": true|false}
 //
@@ -16,11 +18,12 @@ const String kRelayWorker = r'''
 // its own (ACCESS_PC), so a phone that was locked out cannot take the PC's place.
 import { DurableObject } from "cloudflare:workers";
 
-const VERSION = 1;
+const VERSION = 2;
 const MAX_CALL = 16 * 1024;          // letters of a phone are small
 const MAX_ANSWER = 1000 * 1024;
 const WAIT_MS = 20000;
 const MAX_OPEN = 32;                 // calls that wait for the PC at the same time
+const MAX_PHONES = 16;                // phones that listen; one more and the oldest has to go
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
 const say = (status, error) => Response.json({ error }, { status, headers: HEADERS });
@@ -36,7 +39,7 @@ async function allowed(request, keys) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    const known = { "/pc": "GET", "/call": "POST", "/health": "GET" }[pathname];
+    const known = { "/pc": "GET", "/phone": "GET", "/call": "POST", "/health": "GET" }[pathname];
     if (known !== request.method || !(await allowed(request, pathname === "/pc" ? [env.ACCESS_PC] : [env.ACCESS_PC, env.ACCESS]))) {
       return new Response(null, { status: 404, headers: HEADERS });
     }
@@ -54,21 +57,46 @@ export class RelayBox extends DurableObject {
   }
 
   line() {
-    return this.ctx.getWebSockets().find((ws) => ws.readyState === WebSocket.OPEN);
+    return this.ctx.getWebSockets("pc").find((ws) => ws.readyState === WebSocket.OPEN);
+  }
+
+  tell(word) {
+    for (const ws of this.ctx.getWebSockets("phone")) {
+      try {
+        ws.send(word);
+      } catch {}                       // it is just leaving
+    }
   }
 
   async fetch(request) {
     const { pathname } = new URL(request.url);
     if (pathname === "/pc") return this.connect(request);
+    if (pathname === "/phone") return this.listen(request);
     if (pathname === "/call") return this.call(request);
     return Response.json({ relay: 1, version: VERSION, pc: Boolean(this.line()) }, { headers: HEADERS });
   }
 
   connect(request) {
     if ((request.headers.get("Upgrade") || "").toLowerCase() !== "websocket") return say(426, "websocket");
-    for (const old of this.ctx.getWebSockets()) old.close(4001, "replaced");
+    for (const old of this.ctx.getWebSockets("pc")) old.close(4001, "replaced");
     const [client, server] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(server);
+    this.ctx.acceptWebSocket(server, ["pc"]);
+    server.send("v" + VERSION);
+    this.tell("pc:1");
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  // A phone that listens costs nothing while nothing happens: the object sleeps, the line stays.
+  listen(request) {
+    if ((request.headers.get("Upgrade") || "").toLowerCase() !== "websocket") return say(426, "websocket");
+    const open = this.ctx.getWebSockets("phone").filter((ws) => ws.readyState === WebSocket.OPEN);
+    const since = (ws) => ws.deserializeAttachment() || 0;
+    open.sort((a, b) => since(a) - since(b));
+    for (const old of open.slice(0, Math.max(0, open.length + 1 - MAX_PHONES))) old.close(4002, "too many");
+    const [client, server] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(server, ["phone"]);
+    server.serializeAttachment(Date.now());
+    server.send(this.line() ? "pc:1" : "pc:0");
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -102,7 +130,9 @@ export class RelayBox extends DurableObject {
     }
   }
 
-  webSocketMessage(_line, message) {
+  webSocketMessage(line, message) {
+    if (!this.ctx.getTags(line).includes("pc")) return;       // a phone has nothing to say here
+    if (message === "ring") return this.tell("ring");
     if (typeof message === "string" || message.byteLength < 17 || message.byteLength > MAX_ANSWER) return;
     const got = new Uint8Array(message);
     this.waiting.get(got.slice(0, 16).join())?.done(got);
@@ -110,6 +140,7 @@ export class RelayBox extends DurableObject {
 
   webSocketClose(line) {
     for (const call of this.waiting.values()) if (call.line === line) call.done(null);
+    if (this.ctx.getTags(line).includes("pc") && !this.line()) this.tell("pc:0");
   }
 
   webSocketError(line) {

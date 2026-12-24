@@ -3476,4 +3476,9 @@ const Map<String, String> arTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (في المنزل)',
   'ein anderes Netz': 'شبكة أخرى',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'عادةً تترك هذا كما هو. لا تحتاج إلى عنوان آخر إلا مع Tailscale أو شبكة ثانية، ويسألك البرنامج قبل التغيير. لا يظهر Cloudflare في القائمة لأن الهاتف يجد ذلك الطريق من تلقاء نفسه.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'صندوق بريدك ما زال بالإصدار الأقدم. لتصل الرسائل فورًا خارج المنزل أيضًا، الصق رمزًا مرة أخرى واضغط "إعداد". تبقى الهواتف مقترنة.',
+  'Direkt aus der Handy-App': 'مباشرة من تطبيق الهاتف',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'يُبلغك تطبيق الهاتف بنفسه دون تطبيق ثانٍ: فعّل "الإشعارات" فيه فقط. على Android تصل الرسالة فورًا. على iPhone يقرر iOS متى يُسمح للتطبيق بالتحقق، لذلك قد تتأخر إلى أن يحصل التطبيق على صلاحية الإشعارات الفورية من Apple.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'أُرسل. يظهر على كل هاتف يستمع الآن.',
+  'Ein anderer Weg: die App ntfy': 'طريقة أخرى: تطبيق ntfy',
 };

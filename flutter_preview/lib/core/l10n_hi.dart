@@ -3476,4 +3476,9 @@ const Map<String, String> hiTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (घर पर)',
   'ein anderes Netz': 'दूसरा नेटवर्क',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'आम तौर पर इसे ऐसे ही रहने दें। दूसरा पता केवल Tailscale या दूसरे नेटवर्क के लिए चाहिए, और बदलने से पहले प्रोग्राम पूछता है। Cloudflare सूची में नहीं है, क्योंकि फ़ोन वह रास्ता अपने-आप ढूँढ लेता है।',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'आपकी डाक पेटी अभी पुराने संस्करण की है। बाहर भी संदेश तुरंत पहुँचें, इसके लिए एक बार फिर टोकन चिपकाएँ और "सेट अप करें" पर क्लिक करें। फ़ोन जुड़े रहेंगे।',
+  'Direkt aus der Handy-App': 'सीधे फ़ोन ऐप से',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'फ़ोन ऐप खुद बताता है, दूसरे ऐप की ज़रूरत नहीं: बस उसमें "सूचनाएँ" चालू करें। Android पर संदेश तुरंत आता है। iPhone पर iOS तय करता है कि ऐप कब देख सकता है, इसलिए जब तक ऐप को Apple की पुश अनुमति नहीं मिलती, देर हो सकती है।',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'भेज दिया। यह सुन रहे हर फ़ोन पर दिखेगा।',
+  'Ein anderer Weg: die App ntfy': 'दूसरा तरीका: ntfy ऐप',
 };

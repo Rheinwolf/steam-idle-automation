@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import socket
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -186,6 +187,12 @@ class FakeBridge:
             self.login = "code" if action.endswith("start") else "idle"
         elif action == "set_playtime_slots":
             self.slots = max(1, min(32, int(body.get("value", 4))))
+        elif action == "notify_test":
+            srv = self.server
+            if body.get("value"):  # tests: the news comes a little later, while the phone is waiting
+                threading.Timer(float(body["value"]), lambda: srv.feed.emit("notice", text="Test")).start()
+            else:
+                srv.feed.emit("notice", text="Test")
         elif action not in ("library_reload", "game_toggle", "push_test"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
@@ -204,7 +211,7 @@ def main() -> None:
     a = ap.parse_args()
     bridge = FakeBridge()
     bridge.signed_in = a.signed_in
-    srv = RemoteServer(bridge, version=VERSION)
+    srv = bridge.server = RemoteServer(bridge, version=VERSION)
     cert = None
     if a.tls:
         import tempfile
@@ -224,6 +231,8 @@ def main() -> None:
     try:
         while True:
             time.sleep(1)
+            if bridge.road:
+                bridge.road.tick()
     except KeyboardInterrupt:
         srv.stop()
 

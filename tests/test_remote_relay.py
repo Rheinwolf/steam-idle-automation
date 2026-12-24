@@ -10,10 +10,12 @@ import os
 import socket
 import sys
 import tempfile
+import threading
 import time
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src")]
@@ -106,6 +108,13 @@ class LetterTest(unittest.TestCase):
         self.assertEqual(send(letter=letter)[0], 408)
 
 
+class Ear(rr.WebSocketLine):
+    def __init__(self, url, access):
+        way = rr.urlsplit(url)
+        super().__init__(way.hostname, way.port or 443, 10.0, path="/phone", tls=way.scheme == "https",
+                         headers=f"Authorization: Bearer {access}\r\n")
+
+
 class LineTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -161,6 +170,55 @@ class LineTest(unittest.TestCase):
             seen = b"".join(self.box.letters)
             for word in (b"idle_start", b"status", b"action", SECRET.encode()):
                 self.assertNotIn(word, seen)
+
+    def listen(self):
+        """What a phone hears at the box, from the first word on."""
+        way, words = self.relay.answer(True), []
+        line = Ear(way["url"], way["access"])
+        self.addCleanup(line.close)
+
+        def work():
+            try:
+                while True:
+                    words.append(line._frame(0)[1].decode())
+            except Exception:  # noqa: BLE001 - closed
+                pass
+        threading.Thread(target=work, daemon=True).start()
+        return words
+
+    def test_the_bell(self):
+        words = self.listen()
+        self.assertTrue(until(lambda: words == ["pc:0"]), words)
+        self.on()
+        self.assertTrue(until(lambda: words == ["pc:0", "pc:1"]), words)
+        self.server.feed.emit("notice", title="secret title", text="secret text")
+        self.server.feed.emit("notice", title="another", text="one")
+        self.relay.tick()
+        self.assertTrue(until(lambda: words[2:] == ["ring"]), words)     # one ring, and nothing about the content
+        self.relay.tick()
+        self.assertGreater(self.relay.check(), 0)                       # the phone's line is not taken for the PC's
+        self.assertEqual(len(self.call("GET", "/api/v1/events?since=0")[1]["events"]), 2)
+        self.relay.close()
+        self.assertTrue(until(lambda: words[2:] == ["ring", "pc:0"]), words)
+
+    @unittest.skipIf(REAL, "only with the stand-in")
+    def test_an_old_box(self):
+        self.box.version = 1
+        with mock.patch.object(rr, "OLD_BOX_SECONDS", 0.0):
+            self.on()
+            self.assertTrue(until(lambda: self.relay.state()["old_box"]))
+            self.assertIn("rl_box_old", self.relay.line())
+            self.assertTrue(self.relay.needs_setup())
+            self.assertEqual(self.relay.keys_to_keep(), (self.s.remote_relay_access, self.s.remote_relay_key))
+            self.server.feed.emit("notice", title="", text="x")
+            self.relay.tick()                                           # the old box ignores the bell
+            self.assertGreater(self.relay.check(), 0)
+            self.relay.close()
+            self.box.version = 2
+            self.on()
+            self.assertTrue(until(lambda: not self.relay.state()["old_box"]))
+        self.assertEqual(self.relay.keys_to_keep(), ("", ""))
+        self.assertFalse(self.relay.needs_setup())
 
     def test_wrong_keys(self):
         self.on()

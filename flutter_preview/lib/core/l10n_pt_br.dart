@@ -3476,4 +3476,9 @@ const Map<String, String> ptBrTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (em casa)',
   'ein anderes Netz': 'outra rede',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Normalmente você deixa assim. Outro endereço só é necessário para o Tailscale ou uma segunda rede, e o programa pergunta antes de trocar. A Cloudflare não está na lista porque o celular encontra esse caminho sozinho.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Sua caixa postal ainda é a versão antiga. Para os avisos chegarem na hora também fora de casa, cole um token mais uma vez e clique em "Configurar". Os celulares continuam pareados.',
+  'Direkt aus der Handy-App': 'Direto do app do celular',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'O app do celular avisa sozinho, sem um segundo app: basta ativar "Notificações" nele. No Android a mensagem chega na hora. No iPhone, o iOS decide quando o app pode verificar, então pode demorar até o app ter o acesso push da Apple.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Enviado. Aparece em cada celular que está ouvindo.',
+  'Ein anderer Weg: die App ntfy': 'Outro caminho: o app ntfy',
 };

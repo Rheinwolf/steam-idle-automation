@@ -3476,4 +3476,9 @@ const Map<String, String> ruTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (дома)',
   'ein anderes Netz': 'другая сеть',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Обычно здесь ничего менять не нужно. Другой адрес нужен только для Tailscale или второй сети, и перед сменой программа спросит. Cloudflare нет в списке, потому что телефон находит этот путь сам.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Ваш ящик ещё старой версии. Чтобы сообщения сразу приходили и вне дома, вставьте токен ещё раз и нажмите «Настроить». Телефоны останутся сопряжёнными.',
+  'Direkt aus der Handy-App': 'Прямо из приложения на телефоне',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'Приложение на телефоне сообщает само, второе приложение не нужно: просто включите в нём «Уведомления». На Android сообщение приходит сразу. На iPhone iOS решает, когда приложение может проверить, поэтому возможна задержка, пока у приложения нет доступа к push от Apple.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Отправлено. Появится на каждом телефоне, который слушает.',
+  'Ein anderer Weg: die App ntfy': 'Другой способ: приложение ntfy',
 };

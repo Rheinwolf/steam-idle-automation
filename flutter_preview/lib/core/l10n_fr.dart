@@ -3476,4 +3476,9 @@ const Map<String, String> frTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (à la maison)',
   'ein anderes Netz': 'un autre réseau',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Normalement, laissez ceci tel quel. Une autre adresse ne sert que pour Tailscale ou un deuxième réseau, et le programme demande avant de changer. Cloudflare n\'est pas dans la liste, car le téléphone trouve ce chemin de lui-même.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Votre boîte aux lettres est encore l\'ancienne version. Pour que les messages arrivent aussitôt en déplacement, collez encore une fois un jeton et cliquez sur « Configurer ». Les téléphones restent associés.',
+  'Direkt aus der Handy-App': 'Directement depuis l\'application du téléphone',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'L\'application du téléphone prévient elle-même, sans deuxième application : activez-y simplement « Notifications ». Sur Android, le message arrive aussitôt. Sur l\'iPhone, iOS décide quand l\'application peut vérifier ; cela peut donc tarder tant qu\'elle n\'a pas l\'accès push d\'Apple.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Envoyé. Le message apparaît sur chaque téléphone à l\'écoute.',
+  'Ein anderer Weg: die App ntfy': 'Un autre moyen : l\'application ntfy',
 };

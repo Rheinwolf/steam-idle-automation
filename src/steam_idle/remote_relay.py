@@ -43,7 +43,7 @@ from . import __version__, remote_tls
 from .steam_login import encode_ws_frame
 from .steam_stream import StreamError, WebSocketLine
 
-RELAY_VERSION = 1                       # VERSION in relay_worker.js
+RELAY_VERSION = 2                       # VERSION in relay_worker.js
 WINDOW = 120                            # seconds a letter is good for
 MAX_ANSWER = 900_000
 PING_SECONDS = 30.0
@@ -52,6 +52,7 @@ RETRY_FIRST, RETRY_LAST = 2.0, 60.0
 REPLACED_PAUSE = 120.0                  # another program holds the line: do not fight over it
 AT_ONCE = 8
 API = "/api/v1/"
+OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v4.5.9 to v4.7.6
 IN_USE = 90                             # seconds: a phone that asked this lately is connected
 USER_AGENT = f"SteamIdleAutomation/{__version__}"
 
@@ -342,11 +343,17 @@ class RelayLine(WebSocketLine):
             raise RelayError("net", type(exc).__name__) from exc
         self._wake_in, self._wake_out = socket.socketpair()
         self._wake_in.setblocking(False)
-        self._out: collections.deque[bytes] = collections.deque()
+        self._out: collections.deque[tuple[bytes, int]] = collections.deque()
+        self.version = 1                # the box says it when it is newer than that
         self._closed = threading.Event()
 
     def post(self, frame: bytes) -> None:
-        self._out.append(frame)
+        self._out.append((frame, 0x2))
+        self.wake()
+
+    def ring(self) -> None:
+        """There is news: the box passes this bell, and nothing else, to the phones that listen (v4.7.7)."""
+        self._out.append((b"ring", 0x1))
         self.wake()
 
     def wake(self) -> None:
@@ -366,7 +373,8 @@ class RelayLine(WebSocketLine):
         try:
             while not stop.is_set():
                 while self._out:
-                    self._sock.sendall(encode_ws_frame(self._out.popleft(), opcode=0x2))
+                    frame, kind = self._out.popleft()
+                    self._sock.sendall(encode_ws_frame(frame, opcode=kind))
                 now = time.monotonic()
                 if now >= ping_at:
                     self._sock.sendall(encode_ws_frame(b"ping"))
@@ -385,6 +393,9 @@ class RelayLine(WebSocketLine):
                     raise RelayError("replaced" if data[:2] == (4001).to_bytes(2, "big") else "net", "closed")
                 if code == 0x9:
                     self._sock.sendall(encode_ws_frame(data, opcode=0xA))
+                elif code == 0x1:
+                    if re.fullmatch(rb"v[1-9][0-9]{0,3}", data):
+                        self.version = int(data[1:])
                 elif code in (0x0, 0x2):
                     parts += data
                     if first & 0x80:
@@ -423,6 +434,7 @@ class Relay:
         self._busy = threading.BoundedSemaphore(AT_ONCE)
         self._testing = False
         self._tested = ""                   # what the last test said
+        self._rung: tuple[Any, int] = (None, 0)     # news up to here is known at the box
 
     # -- from the program
     def tick(self, _now: float = 0.0) -> None:
@@ -438,8 +450,23 @@ class Relay:
                 self._stop = threading.Event()
                 self._thread = threading.Thread(target=self._work, args=(*wanted, self._stop), name="phone-relay", daemon=True)
                 self._thread.start()
+        self._ring()
         while self._notes:
             self._log(self._notes.popleft())
+
+    def _ring(self) -> None:
+        """Once a second at most, however much happened."""
+        feed = getattr(self._server(), "feed", None)
+        if feed is None:
+            return
+        now, before = (feed, feed.seq), self._rung
+        with self._lock:
+            line = self._open
+        if line is None or now == before:
+            return                      # without a line the phones ask by themselves once it is back
+        self._rung = now
+        if before[0] is feed or feed.seq:
+            line.ring()
 
     def _end(self) -> None:
         self._stop.set()
@@ -469,7 +496,8 @@ class Relay:
             code = "setup" if not is_set_up(o) else "off" if not o["remote_relay"] else "home" if home is None \
                 else "on" if self._since else "error" if self._error else "connecting"
             return {"state": code, "error": self._error if code == "error" else "", "detail": self._detail,
-                    "since": int(self._since), "phone": int(self.postman.last), "testing": self._testing,
+                    "since": int(self._since), "old_box": code == "on" and self._open is not None
+                    and self._open.version < RELAY_VERSION and time.time() - self._since > OLD_BOX_SECONDS, "phone": int(self.postman.last), "testing": self._testing,
                     "tested": self._tested}
 
     def line(self) -> str:
@@ -480,7 +508,7 @@ class Relay:
         text = t("rl_state_" + s["state"])
         if s["state"] == "on" and s["phone"]:
             text += " · " + t("rl_state_phone", time=time.strftime("%H:%M", time.localtime(s["phone"])))
-        return text
+        return text + ("\n" + t("rl_box_old") if s["old_box"] else "")
 
     def way_line(self) -> str:
         """Which way phones use at this moment: Wi-Fi, Tailscale or Cloudflare."""
@@ -500,9 +528,14 @@ class Relay:
         return t("rl_now_last", way=name(ways[0]), time=time.strftime("%H:%M", time.localtime(seen[ways[0]])))
 
     def needs_setup(self) -> bool:
-        """Whether the steps of the setup are of use: not done yet, or the box is gone or belongs to others."""
+        """Whether the steps of the setup are of use: not done yet, an old box, or it is gone or belongs to others."""
         s = self.state()
-        return s["state"] == "setup" or s["error"] in ("gone", "key", "replaced")
+        return s["state"] == "setup" or s["old_box"] or s["error"] in ("gone", "key", "replaced")
+
+    def keys_to_keep(self) -> tuple[str, str]:
+        """An old box is renewed with the keys it has, so the phones need not come home first."""
+        o = options_from(self._settings())
+        return (o["remote_relay_access"], o["remote_relay_key"]) if self.state()["old_box"] else ("", "")
 
     def test(self) -> None:
         """Sends a letter the way a phone on the road does and waits for the answer; result in ``state``."""

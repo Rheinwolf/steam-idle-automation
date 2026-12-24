@@ -3476,4 +3476,9 @@ const Map<String, String> zhTwTexts = {
   'WLAN (zu Hause)': 'Wi-Fi（在家）',
   'ein anderes Netz': '其他網路',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': '通常保持不變即可。只有使用 Tailscale 或第二個網路時才需要其他位址，變更前程式會詢問。清單中沒有 Cloudflare，因為手機會自動找到這條路徑。',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': '你的信箱仍是舊版本。為了外出時也能立即收到訊息，請再貼上一次權杖並按「進行設定」。手機會保持配對。',
+  'Direkt aus der Handy-App': '直接來自手機應用程式',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': '手機應用程式會自己通知你，不需要第二個應用程式：只要在其中開啟「通知」。在 Android 上訊息立即送達。在 iPhone 上由 iOS 決定應用程式何時可以查看，因此在取得 Apple 推播權限之前可能會延遲。',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': '已傳送。會顯示在每支正在接收的手機上。',
+  'Ein anderer Weg: die App ntfy': '另一種方式：應用程式 ntfy',
 };

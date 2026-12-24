@@ -44,7 +44,7 @@ class RelayPart(Part):
     def _set_up(self) -> None:
         token = self.token.text()
         self.token.clear()
-        self.setup.start(token, self.s.remote_relay_url)
+        self.setup.start(token, self.s.remote_relay_url, self.relay.keys_to_keep())
         self._show()
 
     def _test(self) -> None:

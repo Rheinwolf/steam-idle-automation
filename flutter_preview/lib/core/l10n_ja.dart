@@ -3476,4 +3476,9 @@ const Map<String, String> jaTexts = {
   'WLAN (zu Hause)': 'Wi-Fi（自宅）',
   'ein anderes Netz': '別のネットワーク',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': '通常はこのままで大丈夫です。別のアドレスが必要なのは Tailscale や 2 つ目のネットワークを使うときだけで、変更前に確認します。Cloudflare が一覧にないのは、スマホがその経路を自動的に見つけるためです。',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': '郵便受けはまだ古いバージョンです。外出中もすぐに届くように、もう一度トークンを貼り付けて「設定する」を押してください。スマホのペアリングはそのままです。',
+  'Direkt aus der Handy-App': 'スマホアプリから直接',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'スマホアプリが自分で知らせるので、別のアプリは不要です。アプリで「通知」をオンにするだけです。Android ではすぐに届きます。iPhone ではアプリがいつ確認できるかを iOS が決めるため、Apple のプッシュ通知を利用できるようになるまでは遅れることがあります。',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': '送信しました。待ち受け中のすべてのスマホに表示されます。',
+  'Ein anderer Weg: die App ntfy': '別の方法：ntfy アプリ',
 };

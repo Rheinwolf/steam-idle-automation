@@ -3496,4 +3496,9 @@ const Map<String, String> enTexts = {
   'WLAN (zu Hause)': 'Wi-Fi (at home)',
   'ein anderes Netz': 'another network',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'You normally leave this as it is. Another address is only needed for Tailscale or a second network, and the program asks before it changes. Cloudflare is not in this list because the phone finds that way by itself.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Your mailbox is still the older version. So that messages reach the phone at once on the road, please paste a token once more and click "Set up". The phones stay paired.',
+  'Direkt aus der Handy-App': 'Straight from the phone app',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'The phone app reports by itself, no second app needed: just switch on "Notifications" there. On Android the message arrives at once. On the iPhone, iOS decides when the app may look, so it can be late until the app has Apple\'s push access.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Sent. It appears on every phone that is listening.',
+  'Ein anderer Weg: die App ntfy': 'Another way: the app ntfy',
 };

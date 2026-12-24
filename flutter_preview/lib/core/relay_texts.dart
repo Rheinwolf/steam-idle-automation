@@ -31,6 +31,7 @@ const Map<String, String> kRelayDe = {
   'rl_state_connecting': 'Verbinde mit deinem Postfach …',
   'rl_state_on': 'Mit deinem Postfach verbunden.',
   'rl_state_phone': 'Letzter Kontakt vom Handy: {time}',
+  'rl_box_old': 'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.',
   'rl_err_net': 'Das Postfach ist nicht erreichbar ({error}). Das Programm versucht es weiter.',
   'rl_err_gone': 'Das Postfach ist weg oder hat einen anderen Schlüssel. Bitte richte es neu ein.',
   'rl_err_limit': 'Das kostenlose Tageslimit bei Cloudflare ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.',

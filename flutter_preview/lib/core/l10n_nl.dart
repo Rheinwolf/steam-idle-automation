@@ -3476,4 +3476,9 @@ const Map<String, String> nlTexts = {
   'WLAN (zu Hause)': 'wifi (thuis)',
   'ein anderes Netz': 'een ander netwerk',
   'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.': 'Normaal laat je dit zo. Een ander adres heb je alleen nodig voor Tailscale of een tweede netwerk, en het programma vraagt het voordat het wisselt. Cloudflare staat niet in de lijst, omdat de telefoon die weg vanzelf vindt.',
+  'Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.': 'Je postbus is nog de oudere versie. Plak nog één keer een token en klik op "Instellen", zodat berichten ook onderweg meteen aankomen. De telefoons blijven gekoppeld.',
+  'Direkt aus der Handy-App': 'Rechtstreeks uit de telefoonapp',
+  'Die Handy-App meldet sich selbst, ohne zweite App: Schalte dort einfach „Benachrichtigungen“ ein. Auf Android kommt die Meldung sofort. Auf dem iPhone entscheidet iOS, wann die App nachsehen darf; bis die App Apples Push-Zugang hat, kann es also dauern.': 'De telefoonapp meldt het zelf, zonder tweede app: zet daar gewoon "Meldingen" aan. Op Android komt het bericht meteen. Op de iPhone bepaalt iOS wanneer de app mag kijken, dus het kan duren tot de app Apples pushtoegang heeft.',
+  'Abgeschickt. Es erscheint auf jedem Handy, das gerade zuhört.': 'Verstuurd. Het verschijnt op elke telefoon die luistert.',
+  'Ein anderer Weg: die App ntfy': 'Een andere weg: de app ntfy',
 };
