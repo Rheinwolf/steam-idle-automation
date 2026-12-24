@@ -507,7 +507,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # Not ubuntu-latest: a program runs only on systems at least as new as the one it was built on.
+          - os: ubuntu-24.04
             tar_arch: x86_64
             deb_arch: amd64
           - os: ubuntu-24.04-arm

@@ -24,6 +24,7 @@ import importlib.util
 import os
 import platform
 import plistlib
+import re
 import shutil
 import stat
 import subprocess
@@ -655,6 +656,31 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
 
 # -- Smoke tests -------------------------------------------------------------
 
+# The newest C library a Linux package may ask for: that of Ubuntu 24.04. v4.7.0 was built on a newer system and
+# did not start on Ubuntu 24.04.
+OLDEST_GLIBC = (2, 39)
+
+
+def glibc_needed(data: bytes) -> tuple[int, int]:
+    """The newest glibc version named in a program or library; (0, 0) for other files."""
+    if not data.startswith(b"\x7fELF"):
+        return (0, 0)
+    return max(((int(a), int(b)) for a, b in re.findall(rb"GLIBC_(\d+)\.(\d+)", data)), default=(0, 0))
+
+
+def check_glibc(folder: Path) -> None:
+    """Stops the build when a file in it needs a newer Linux than the packages promise."""
+    found = [(glibc_needed(f.read_bytes()), f) for f in sorted(folder.rglob("*")) if f.is_file() and not f.is_symlink()]
+    if not any(need > (0, 0) for need, _f in found):
+        raise RuntimeError(f"No Linux program found in {folder}")
+    bad = [f"{f.relative_to(folder)} needs {need[0]}.{need[1]}" for need, f in found if need > OLDEST_GLIBC]
+    if bad:
+        raise RuntimeError(f"Built on a system that is too new (glibc over {OLDEST_GLIBC[0]}.{OLDEST_GLIBC[1]}): "
+                           + ", ".join(bad[:5]))
+    need = max(need for need, _f in found)
+    print(f"Smoke test OK: runs on Linux with glibc {need[0]}.{need[1]} or newer")
+
+
 def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None = None,
                          *, mcp: bool = True) -> None:
     if not exe.is_file():
@@ -815,6 +841,7 @@ def smoke_test(version: str, portable: bool = True, installer: bool = True) -> N
         if portable:
             _smoke_macos_zip(version, arch)
     else:
+        check_glibc(DIST / "SteamIdleAutomation")
         _smoke_worker_binary("linux-onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation")
         arch, deb_arch = host_arch()
         if portable:
