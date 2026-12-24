@@ -17,6 +17,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Pencere artık sessizce kaybolmuyor:** Program yeni sürüme geçerken yerinde küçük bir kart durur ve oyunlarının çalışmaya devam ettiğini söyler.
 - **Sonrasında bilgi:** Kendi başlattığın dahil her güncellemeden sonra bir bildirim hangi sürümün çalıştığını söyler ve yenilikler için bir düğme sunar.
 
+## [4.7.2] – 2026-12-24
+
+### Eklendi – Telefon uygulaması: ping geçmişi
+- **Her ping saklanır:** PC her ölçümü önbellek veritabanına yazar, telefon da geçmişi oradan yükler: bir gün, bir hafta ya da tümü. Yeni bir telefon veya yeniden kurulan uygulama eski ölçümleri hemen gösterir. PC'de bunu kapatabilir veya ping'lerin ne kadar kalacağını ayarlayabilirsiniz.
+- **İki yön:** Telefondan PC'ye olanı telefon, PC'den telefona olanı PC ölçer. İkisi de gidiş dönüştür, çünkü tek yön için milisaniyesine kadar aynı iki saat gerekir.
+
 ## [4.7.1] – 2026-12-24
 
 ### Değiştirildi – PC için tek program

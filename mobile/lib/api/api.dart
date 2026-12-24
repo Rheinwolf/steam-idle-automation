@@ -8,6 +8,7 @@ import '../shared/pc_protocol.dart';
 import '../shared/relay_letter.dart';
 import 'models.dart';
 import 'pairing.dart';
+import 'ping_history.dart';
 
 /// Why a call failed, so the screen can say it in the user's words.
 sealed class ApiError implements Exception {
@@ -254,6 +255,13 @@ class Api {
       rethrow;
     }
   }
+
+  /// The PC's history of the pings from [since] (milliseconds, 0 = all) on (PC v4.7.2+).
+  Future<PingHistory> pings({int since = 0, int limit = 200}) async =>
+      PingHistory.fromJson(await _call('GET', 'pings?since=$since&limit=$limit'));
+
+  /// Brings measurements to the PC, gives a mark back or asks for one: docs/REMOTE_API.md, "Pings".
+  Future<Map<String, dynamic>> sendPings(Map<String, Object> body) => _call('POST', 'pings', body: body);
 
   /// Does the PC answer directly? Quick, so the way through the letter box starts soon.
   Future<bool> _knock() async {

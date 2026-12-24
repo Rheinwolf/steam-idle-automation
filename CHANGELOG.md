@@ -17,6 +17,12 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **No more vanishing window:** While the program changes to the new version, a small card stands in its place and says that your games keep running.
 - **Told afterwards:** After every update, also one you started yourself, a notification says which version runs now, with a button to what is new.
 
+## [4.7.2] – 2026-12-24
+
+### Added – Phone app: ping history
+- **Every ping is kept:** The PC writes each measurement into its cache database, and the phone loads the history from there, for a day, a week or everything. A new phone or a reinstalled app shows the old measurements at once. On the PC you can switch it off or set how long pings are kept.
+- **Two directions:** Phone to PC is timed by the phone, PC to phone by the PC. Both are round trips, because a one-way time would need two clocks that agree to the millisecond.
+
 ## [4.7.1] – 2026-12-24
 
 ### Changed – One program for the PC

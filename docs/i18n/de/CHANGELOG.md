@@ -17,6 +17,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Das Fenster verschwindet nicht mehr wortlos:** Während das Programm auf die neue Version wechselt, steht an seiner Stelle eine kleine Karte und sagt, dass deine Spiele weiterlaufen.
 - **Danach Bescheid:** Nach jedem Update, auch einem selbst gestarteten, sagt eine Benachrichtigung, welche Version jetzt läuft, mit einem Knopf zu den Neuerungen.
 
+## [4.7.2] – 2026-12-24
+
+### Neu – Handy-App: Ping-Verlauf
+- **Jeder Ping wird aufgehoben:** Der PC schreibt jede Messung in seine Cache-Datenbank, und das Handy lädt den Verlauf von dort, für einen Tag, eine Woche oder alles. Ein neues Handy oder eine neu installierte App zeigt die alten Messungen sofort. Am PC lässt sich das abschalten oder einstellen, wie lange Pings bleiben.
+- **Zwei Richtungen:** Handy zu PC stoppt das Handy, PC zu Handy stoppt der PC. Beides sind Hin- und Rückwege, denn für einen einzelnen Weg müssten zwei Uhren auf die Millisekunde gleich gehen.
+
 ## [4.7.1] – 2026-12-24
 
 ### Geändert – Ein Programm für den PC

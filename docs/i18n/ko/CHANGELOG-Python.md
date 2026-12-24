@@ -10,6 +10,12 @@
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
+## [4.7.2] – 2026-12-24
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

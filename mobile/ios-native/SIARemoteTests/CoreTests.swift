@@ -353,6 +353,40 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(old.pingCount, 1); XCTAssertTrue(old.pingJokes); XCTAssertFalse(old.logOthers)
     }
 
+    // MARK: - v4.7.2: the history on the PC (Android: mobile/test/ping_history_test.dart)
+
+    func testReadsWhatThePCWroteDown() {
+        let rows: [Any] = [["t": 1_800_000_000_000, "dir": "up", "ms": 10, "way": "cloudflare", "name": "iPhone"],
+                           ["t": 1_800_000_000_001, "dir": "down", "ms": 21.5, "way": "pigeon"], ["t": "x", "ms": 5], NSNull()]
+        let h = PingHistory(["keep": false, "total": 3, "up": ["count": 2, "best": 10, "mean": 15.5, "slowest": 21], "down": ["count": 0], "pings": rows])
+        XCTAssertFalse(h.keep); XCTAssertEqual(h.total, 3); XCTAssertEqual(h.up.mean, 15.5); XCTAssertNil(h.down.best)
+        XCTAssertEqual(h.entries.map(\.ms), [10, 21.5]); XCTAssertEqual(h.entries.map(\.down), [false, true])
+        XCTAssertEqual(h.entries.map(\.reach), [.cloudflare, nil]); XCTAssertEqual(h.of(down: true).count, 1)
+        XCTAssertTrue(PingHistory([:]).keep); XCTAssertTrue(PingHistory([:]).entries.isEmpty)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertEqual(["day", "week", "all"].map { PingHistory.since($0, now: now) }, [1_799_913_600_000, 1_799_395_200_000, 0])
+    }
+
+    func testOptionsOfTheHistory() throws {
+        var p = AppPrefs(); p.pingBoth = false; p.pingDir = "down"; p.pingPeriod = "all"; p.pingId = "abcd1234"
+        var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
+        back.resetDesign()
+        XCTAssertFalse(back.pingBoth); XCTAssertEqual([back.pingDir, back.pingPeriod, back.pingId], ["down", "all", "abcd1234"])
+        let old = try JSONDecoder().decode(AppPrefs.self, from: Data("{\"pingDir\": \"left\", \"pingPeriod\": 5, \"pingId\": \"../x\"}".utf8))
+        XCTAssertTrue(old.pingBoth); XCTAssertEqual([old.pingDir, old.pingPeriod, old.pingId], ["both", "week", ""])
+    }
+
+    func testTheDemoMeasuresInBothDirections() async throws {
+        let api = API(pc: Demo.pc()), ping = try await api.ping(), before = try await api.pings()
+        XCTAssertTrue(ping.canPings); XCTAssertGreaterThan(before.up.count, 10); XCTAssertGreaterThan(before.down.count, 10)
+        let first = try await api.sendPings(["phone": "abcd1234", "shots": [["t": Int(Date().timeIntervalSince1970 * 1000), "ms": 12.5] as JSON], "next": true])
+        let mark = try XCTUnwrap(first["mark"] as? String)
+        let back = try await api.sendPings(["phone": "abcd1234", "mark": mark])
+        XCTAssertGreaterThan(J.d(back["ms"]), 0); XCTAssertNil(back["mark"])
+        let after = try await api.pings()
+        XCTAssertEqual(after.total, before.total + 2); XCTAssertEqual(after.down.count, before.down.count + 1)
+    }
+
     func testChangeLogReadsLikeThePCPrograms() throws {
         let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "changelog", withExtension: "json"))
         let fx = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)

@@ -10,6 +10,12 @@
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
+## [4.7.2] – 2026-12-24
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

@@ -16,6 +16,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `steam_cache.db` (3.7.4) | jeder Cache in einer SQLite-Datei im Cache-Ordner (Katalog, Profil-Prüfung, Free-Packages-Suche, Store-Details, Preise, Tags, Lizenzarten); die JSON-Caches oben werden einmal übernommen und danach gelöscht. *Einstellungen → Cache-Verwaltung*: aktualisieren, löschen, als JSON exportieren, nur Arbeitsspeicher |
 | `store_pictures.db` (4.5.7) | Spielbilder (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Spieleliste, Steam-Familie, Wunschliste, Inventar, Marktpreise, Bestand des Tauschbots, Neueste Mod-Versionen |
+| `ping_history` / `steam_cache.db` (4.7.2) | Ping-Verlauf. Wie lange Handy und PC für ihre Antworten gebraucht haben. Die Handy-App zeigt es an. Es gibt ihn nur hier: „Aktualisieren“ ändert nichts, und Löschen ist endgültig. |
 | `store_pictures.db` (4.1.7) | Bilder des ganzen Steam-Stores, nur wenn du sie eingeschaltet hast |
 | `family.json` (4.1.2) | Steam-Familie: Mitglieder, geteilte Spiele, zuletzt gespielt |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Änderungsprotokoll, von GitHub geladen |

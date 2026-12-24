@@ -16,6 +16,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `steam_cache.db` (3.7.4) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
 | `store_pictures.db` (4.5.7) | Spelafbeeldingen (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Spellenlijst, Steam-gezin, Verlanglijst, Inventaris, Marktprijzen, Voorraad van de ruilbot, Nieuwste modversies |
+| `ping_history` / `steam_cache.db` (4.7.2) | Pinggeschiedenis. Hoelang telefoon en pc nodig hadden om elkaar te antwoorden. De telefoon-app toont het. Het bestaat alleen hier: 'Vernieuwen' verandert niets en verwijderen is definitief. |
 | `store_pictures.db` (4.1.7) | Afbeeldingen van de hele Steam-winkel, alleen als je ze hebt ingeschakeld |
 | `family.json` (4.1.2) | Steam-familie: leden, gedeelde spellen, laatst gespeeld |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Wijzigingen, geladen van GitHub |

@@ -17,6 +17,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **La finestra non sparisce più senza dire nulla:** mentre il programma passa alla nuova versione, una piccola scheda prende il suo posto e dice che i tuoi giochi restano attivi.
 - **Avviso dopo:** dopo ogni aggiornamento, anche avviato da te, una notifica dice quale versione è in uso, con un pulsante per le novità.
 
+## [4.7.2] – 2026-12-24
+
+### Aggiunto – App per telefono: cronologia dei ping
+- **Ogni ping viene conservato:** Il PC annota ogni misura nel database della cache e il telefono carica la cronologia da lì, per un giorno, una settimana o tutto. Un telefono nuovo o un'app reinstallata mostra subito le vecchie misure. Sul PC puoi disattivarlo o scegliere per quanto conservarli.
+- **Due direzioni:** Dal telefono al PC cronometra il telefono, dal PC al telefono il PC. Entrambe sono andata e ritorno, perché per la sola andata servirebbero due orologi uguali al millisecondo.
+
 ## [4.7.1] – 2026-12-24
 
 ### Modificato – Un solo programma per il PC

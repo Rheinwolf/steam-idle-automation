@@ -67,6 +67,9 @@ struct PingCard: View {
                         }
                     }
                 }
+                if model.pingSince == nil, let down = log.down {
+                    Text("\(t("ping_down")): \(pingText(down))").font(.footnote.weight(.semibold)).foregroundStyle(Color.soft)
+                }
                 let text = model.pingSince == nil ? remark(log, jokes: model.prefs.pingJokes) : t("ping_wait")
                 if !text.isEmpty { Text(text).font(.footnote).foregroundStyle(Color.soft).multilineTextAlignment(.leading) }
             }
@@ -101,13 +104,21 @@ struct PingPage: View {
                 if model.pingSince == nil, log.run > 1, log.result != nil {
                     Text(t("ping_avg", log.run)).font(.caption).foregroundStyle(Color.soft)
                 }
+                if model.pingSince == nil, let down = log.down {
+                    VStack(spacing: 0) {
+                        FactRow(label: t("ping_up"), value: pingText(log.result), icon: "iphone", color: pingColor(log.result))
+                        FactRow(label: t("ping_down"), value: pingText(down), icon: "desktopcomputer", color: pingColor(down))
+                    }
+                }
                 PingButton().controlSize(.large).padding(.top, 4)
             }
             .frame(maxWidth: .infinity)
         }
-        if !log.shots.isEmpty {
+        if model.ping?.canPings == true {
+            PingHistoryCard()
+        } else if !log.shots.isEmpty {
             DetailCard(title: t("ping_history")) {
-                bars(log)
+                PingBars(times: log.shots.map(\.ms))
                 if let best = log.best, let mean = log.mean, let slowest = log.slowest {
                     FactRow(label: t("ping_best"), value: pingText(best), icon: "hare.fill")
                     FactRow(label: t("ping_mean"), value: pingText(mean), icon: "equal.circle.fill")
@@ -117,6 +128,7 @@ struct PingPage: View {
         }
         DetailCard(title: t("ping_what")) {
             Text(t("ping_what_text")).font(.subheadline).foregroundStyle(Color.soft)
+            if model.ping?.canPings == true { Text(t("ping_both_text")).font(.subheadline).foregroundStyle(Color.soft) }
             if last?.reach == .cloudflare { Text(t("ping_far_text")).font(.subheadline).foregroundStyle(Color.soft) }
         }
         DetailCard(title: t("ping_options")) {
@@ -127,6 +139,9 @@ struct PingPage: View {
                     ForEach([1, 3, 5, 10], id: \.self) { Text(rec("\($0)", $0 == AppPrefs.recommended.pingCount)).tag($0) }
                 }
                 .labelsHidden()
+            }
+            if model.ping?.canPings == true {
+                Toggle(rec(t("ping_both"), AppPrefs.recommended.pingBoth), isOn: pref(\.pingBoth)).font(.subheadline)
             }
             Toggle(rec(t("ping_jokes"), AppPrefs.recommended.pingJokes), isOn: pref(\.pingJokes)).font(.subheadline)
         }
@@ -140,20 +155,98 @@ struct PingPage: View {
         }
     }
 
-    private func bars(_ log: PingLog) -> some View {
-        let top = max(log.slowest ?? 1, 1)
-        return HStack(alignment: .bottom, spacing: 3) {
-            ForEach(log.shots) { shot in
-                Capsule().fill(pingColor(shot.ms).gradient)
-                    .frame(maxWidth: 14).frame(height: shot.ms.map { max(4, 64 * $0 / top) } ?? 64)
-                    .opacity(shot.ms == nil ? 0.35 : 1)
+    private func pref<T>(_ key: WritableKeyPath<AppPrefs, T>) -> Binding<T> {
+        Binding(get: { model.prefs[keyPath: key] }, set: { v in var p = model.prefs; p[keyPath: key] = v; model.setPrefs(p) })
+    }
+}
+
+/// One bar per measurement; nil = no answer.
+private struct PingBars: View {
+    var times: [Double?]
+    var body: some View {
+        let top = max(times.compactMap { $0 }.max() ?? 1, 1)
+        HStack(alignment: .bottom, spacing: 3) {
+            ForEach(Array(times.enumerated()), id: \.offset) { _, ms in
+                Capsule().fill(pingColor(ms).gradient)
+                    .frame(maxWidth: 14).frame(height: ms.map { max(4, 64 * $0 / top) } ?? 64)
+                    .opacity(ms == nil ? 0.35 : 1)
             }
         }
         .frame(maxWidth: .infinity, minHeight: 64, alignment: .bottomLeading)
         .accessibilityHidden(true)
     }
+}
 
-    private func pref<T>(_ key: WritableKeyPath<AppPrefs, T>) -> Binding<T> {
+/// What the PC wrote down (v4.7.2), split by direction; loaded when the page opens and after every press.
+private struct PingHistoryCard: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    @State private var open = false
+
+    var body: some View {
+        let dir = model.prefs.pingDir, h = model.pingHistory
+        DetailCard(title: t("ping_history")) {
+            Picker(t("ping_period"), selection: pref(\.pingPeriod)) {
+                Text(t("ping_day")).tag("day"); Text(t("ping_week")).tag("week"); Text(t("ping_everything")).tag("all")
+            }
+            .pickerStyle(.segmented)
+            HStack {
+                Text(t("ping_dir")).font(.subheadline)
+                Spacer()
+                Picker(t("ping_dir"), selection: pref(\.pingDir)) {
+                    Text(t("ping_dir_both")).tag("both"); Text(t("ping_up")).tag("up"); Text(t("ping_down")).tag("down")
+                }
+                .labelsHidden()
+            }
+            if let h {
+                let rows = Array(h.entries.reversed().filter { dir == "both" || $0.down == (dir == "down") })
+                if !h.keep { Text(t("ping_off")).font(.footnote).foregroundStyle(Sia.warn) }
+                if rows.isEmpty { Text(t("ping_empty")).font(.subheadline).foregroundStyle(Color.soft) }
+                if dir != "down" { side(h, down: false) }
+                if dir != "up" { side(h, down: true) }
+                if !rows.isEmpty { list(rows, total: h.total) }
+            } else {
+                ProgressView().frame(maxWidth: .infinity).padding(8)
+            }
+        }
+        .task(id: "\(model.prefs.pingPeriod)-\(model.openId ?? "")") { await model.loadPings() }
+    }
+
+    @ViewBuilder private func side(_ h: PingHistory, down: Bool) -> some View {
+        let stats = down ? h.down : h.up
+        if stats.count > 0 {
+            VStack(alignment: .leading, spacing: 4) {
+                Label(t(down ? "ping_down" : "ping_up"), systemImage: down ? "desktopcomputer" : "iphone").font(.subheadline.weight(.bold)).padding(.top, 8)
+                PingBars(times: h.of(down: down).suffix(30).map(\.ms))
+                FactRow(label: t("ping_best"), value: pingText(stats.best), icon: "hare.fill")
+                FactRow(label: t("ping_mean"), value: pingText(stats.mean), icon: "equal.circle.fill")
+                FactRow(label: t("ping_slowest"), value: pingText(stats.slowest), icon: "tortoise.fill")
+            }
+        }
+    }
+
+    private func list(_ rows: [PingHistory.Entry], total: Int) -> some View {
+        DisclosureGroup(isExpanded: $open) {
+            LazyVStack(spacing: 0) {
+                ForEach(rows.prefix(50)) { e in
+                    FactRow(label: line(e), value: pingText(e.ms), icon: e.down ? "desktopcomputer" : "iphone", color: pingColor(e.ms))
+                        .accessibilityHint(t(e.down ? "ping_down" : "ping_up"))
+                }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(t("ping_list")).font(.subheadline.weight(.semibold))
+                Text(t("ping_kept", total)).font(.caption).foregroundStyle(Color.soft)
+            }
+        }
+        .tint(d.accent).padding(.top, 6)
+    }
+
+    private func line(_ e: PingHistory.Entry) -> String {
+        [e.at.formatted(date: .numeric, time: .shortened), e.reach?.label ?? "", e.name].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    private func pref(_ key: WritableKeyPath<AppPrefs, String>) -> Binding<String> {
         Binding(get: { model.prefs[keyPath: key] }, set: { v in var p = model.prefs; p[keyPath: key] = v; model.setPrefs(p) })
     }
 }

@@ -17,6 +17,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Het venster verdwijnt niet meer zonder uitleg:** terwijl het programma naar de nieuwe versie gaat, staat er een kleine kaart op zijn plek die zegt dat je games blijven draaien.
 - **Achteraf bericht:** na elke update, ook een die je zelf startte, zegt een melding welke versie nu draait, met een knop naar wat er nieuw is.
 
+## [4.7.2] – 2026-12-24
+
+### Toegevoegd – Telefoon-app: pinggeschiedenis
+- **Elke ping wordt bewaard:** De pc schrijft elke meting in zijn cachedatabase en de telefoon laadt de geschiedenis daarvandaan, voor een dag, een week of alles. Een nieuwe telefoon of een opnieuw geïnstalleerde app toont de oude metingen meteen. Op de pc kun je dit uitzetten of instellen hoelang pings blijven.
+- **Twee richtingen:** Van telefoon naar pc klokt de telefoon, van pc naar telefoon de pc. Beide zijn heen- en terugreizen, want voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen.
+
 ## [4.7.1] – 2026-12-24
 
 ### Gewijzigd – Eén programma voor de pc

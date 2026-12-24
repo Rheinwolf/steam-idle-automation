@@ -385,6 +385,21 @@ cl_preview	预览
 cl_loading	正在加载更新日志…
 cl_english	部分内容暂时没有你所用语言的版本，因此以英文显示。
 cl_empty	未找到任何内容。
+# v4.7.2
+ping_up	手机到电脑
+ping_down	电脑到手机
+ping_dir	方向
+ping_dir_both	两者
+ping_period	时间段
+ping_day	24 小时
+ping_week	7 天
+ping_everything	全部
+ping_both	同时测量电脑到手机
+ping_both_text	两个数字都是往返时间。第一个由手机计时。第二个由电脑计时：电脑把球抛给手机，等它回来。只测单程需要两个精确到毫秒都一致的时钟，而这从来不会发生。
+ping_kept	已保存在电脑上：%1$s
+ping_list	逐次测量
+ping_empty	这段时间还没有测量。
+ping_off	电脑目前不做记录。这在电脑的设置中已关闭。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）
