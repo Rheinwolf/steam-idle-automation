@@ -10,6 +10,7 @@ struct PCSettingsView: View {
     @State private var slots: Double?
     @State private var askForget = false
     @State private var appSettings = false
+    @State private var pairing = false
 
     var body: some View {
         if let pc = model.current {
@@ -50,12 +51,31 @@ struct PCSettingsView: View {
                     Label(pc.encrypted ? "\(t("enc_on")) · \(Pairing.prettyFingerprint(pc.fp, groups: 4))" : t("enc_off"),
                           systemImage: pc.encrypted ? "lock.fill" : "lock.open.trianglebadge.exclamationmark")
                         .foregroundStyle(pc.encrypted ? Sia.ok : Sia.warn)
-                    if pc.relay != nil, model.conn == .online, let far = Roads.shared.way(pc.secret)?.far {
-                        Label(t(far ? "road_relay" : "road_direct"), systemImage: far ? "globe" : "house")
-                    }
+                    if let way = model.reach { Label(t("via_now", way.label), systemImage: way.icon) }
                     Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary)
                 }
                 .listRowBackground(rowBackground)
+
+                if !model.prefs.overview { // the overview is switched off: its list lives here
+                    Section(t("pcs_title")) {
+                        ForEach(model.pcs) { other in
+                            Button { Haptics.tap(model.prefs); Task { await model.open(other.id) } } label: {
+                                HStack {
+                                    VStack(alignment: .leading) {
+                                        Text(other.name).foregroundStyle(Color.primary)
+                                        Text("\(other.host):\(other.port)").font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if other.id == pc.id { Image(systemName: "checkmark") }
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .disabled(other.id == pc.id)
+                        }
+                        Button { pairing = true } label: { Label(t("add_pc"), systemImage: "plus") }
+                    }
+                    .listRowBackground(rowBackground)
+                }
 
                 Section {
                     Button { appSettings = true } label: { Label(t("settings_title"), systemImage: "paintpalette") }
@@ -68,6 +88,7 @@ struct PCSettingsView: View {
                 Button(t("cancel"), role: .cancel) {}
             }
             .sheet(isPresented: $appSettings) { AppSettingsView() }
+            .sheet(isPresented: $pairing) { PairView() }
         }
     }
 
@@ -139,6 +160,21 @@ struct AppSettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    Toggle(rec(t("ov_show"), r.overview), isOn: Binding(get: { model.prefs.overview }, set: { on in withAnimation { model.setOverview(on) } }))
+                    if model.prefs.overview {
+                        picker(t("start_title"), \.start, [("auto", t("start_auto")), ("overview", t("start_overview")), ("last", t("start_last"))]
+                               + model.pcs.map { ($0.id, t("start_pc", model.label($0))) }, r.start)
+                    } else {
+                        Picker(t("main_pc"), selection: Binding(get: { model.pcs.contains { $0.id == model.prefs.start } ? model.prefs.start : "last" },
+                                                                set: { v in var p = model.prefs; p.start = v; model.setPrefs(p) })) {
+                            ForEach(model.pcs) { Text(model.label($0)).tag($0.id) }
+                            Text(t("start_last")).tag("last")
+                        }
+                    }
+                } header: { Text(t("start_title")) } footer: { Text(t("ov_hint")) }
+                .listRowBackground(RowBackground())
+
+                Section {
                     DesignPreview()
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
@@ -208,12 +244,6 @@ struct AppSettingsView: View {
                 .listRowBackground(RowBackground())
 
                 Section {
-                    picker(t("start_title"), \.start, [("auto", t("start_auto")), ("overview", t("start_overview")), ("last", t("start_last"))]
-                           + model.pcs.map { ($0.id, t("start_pc", $0.name)) }, r.start)
-                } header: { Text(t("start_title")) } footer: { Text(t("start_hint")) }
-                .listRowBackground(RowBackground())
-
-                Section {
                     picker(t("road_title"), \.road, [("auto", t("road_auto")), ("home", t("road_home")), ("only", t("road_only"))], "")
                         .pickerStyle(.inline).labelsHidden()
                     ForEach(model.pcs) { pc in
@@ -225,7 +255,7 @@ struct AppSettingsView: View {
                 } header: { Text(t("road_title")) } footer: { Text(t("road_hint")) }
                 .listRowBackground(RowBackground())
 
-                if model.pcs.count > 1 {
+                if model.pcs.count > 1 && model.prefs.overview {
                     Section {
                         ForEach(model.pcs) { pc in
                             Toggle(isOn: Binding(get: { !model.prefs.hidden.contains(pc.id) }, set: { model.setHidden(pc.id, !$0) })) {

@@ -9,6 +9,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.7] – 2026-12-24
+
+### Dodano – Aplikacja na telefon: od razu do głównego komputera
+- **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
+- **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
+
 ## [4.6.5] – 2026-12-24
 
 ### Dodano – Cloudflare przy adresach telefonu

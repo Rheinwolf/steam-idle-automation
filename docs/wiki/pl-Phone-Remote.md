@@ -54,6 +54,11 @@ Przegląd z postępem i pozostałym czasem; start/stop Czasu gry, Osiągnięć i
 
 Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC, gdy wyświetlany jest tylko jeden), zawsze przegląd, ostatnio otwarty PC lub stały PC. **Wyświetlane PC** – ukryj PC, których nie używasz; pozostają sparowane.
 
+## Aplikacja na telefon: od razu do głównego komputera (4.6.7)
+
+- **Listę komputerów można wyłączyć:** Po wyłączeniu aplikacja zawsze otwiera się na głównym komputerze, a strzałka w lewym górnym rogu znika. Pozostałe komputery i dodawanie komputera są wtedy na karcie ustawień. Przełącznik jest na samej górze ustawień aplikacji, przy ekranie startowym; tam też wybiera się główny komputer.
+- **Widać drogę połączenia:** Pod nazwą komputera widać teraz, jak połączony jest telefon: sieć domowa, Tailscale lub Cloudflare.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.

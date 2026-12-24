@@ -9,6 +9,12 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.7] – 2026-12-24
+
+### 追加 – スマホアプリ: メイン PC を直接表示
+- **PC の一覧をオフにできます:** オフにすると、アプリは常にメイン PC の画面で開き、左上の矢印は消えます。ほかの PC と PC の追加は設定タブにあります。 アプリ設定の一番上、開始画面の項目にあります。メイン PC もそこで選びます。
+- **接続経路を表示:** PC 名の下に、スマホの接続方法(ホームネットワーク、Tailscale、Cloudflare)が表示されます。
+
 ## [4.6.5] – 2026-12-24
 
 ### 追加 – スマホ用アドレスの横に Cloudflare の状態

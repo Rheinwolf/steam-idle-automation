@@ -54,6 +54,11 @@ Overzicht met voortgang en resterende tijd; Speeltijd, Prestaties en Free Packag
 
 Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er maar één wordt getoond), altijd het overzicht, de laatst geopende pc of een vaste pc. **Getoonde pc's** – verberg pc's die je niet gebruikt; ze blijven gekoppeld.
 
+## Telefoon-app: meteen naar de hoofd-pc (4.6.7)
+
+- **Het overzicht kan uit:** Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen. De schakelaar staat bovenaan in de app-instellingen bij het startscherm; daar kies je ook de hoofd-pc.
+- **De weg is zichtbaar:** Onder de naam van de pc zie je nu hoe de telefoon verbonden is: thuisnetwerk, Tailscale of Cloudflare.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

@@ -54,6 +54,11 @@ Overview with progress and time left; start/stop Playtime, Achievements and Free
 
 Gear icon in the app: **Start screen** – automatic (straight to the PC when only one is shown), always the overview, the PC opened last, or one fixed PC. **Shown PCs** – hide PCs you don't use; they stay paired.
 
+## Phone app: straight to the main PC (4.6.7)
+
+- **The overview can be switched off:** Switched off, the app always opens with your main PC and the arrow at the top left is gone. Your other PCs and “Add PC” are then in the Settings tab. You find it at the top of the app settings, under *Start screen*, and the main PC is chosen there too.
+- **The way is shown:** Under the name of the PC you now see how the phone is connected: home network, Tailscale or Cloudflare.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.

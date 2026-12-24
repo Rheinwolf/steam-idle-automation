@@ -54,6 +54,11 @@ Steuere das PC-Programm vom Handy aus – keine Cloud, kein Konto. Das Handy spr
 
 Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur einer angezeigt wird), immer die Übersicht, der zuletzt geöffnete PC oder ein fester PC. **Angezeigte PCs** – PCs, die du nicht nutzt, ausblenden; sie bleiben gekoppelt.
 
+## Handy-App: direkt zum Haupt-PC (4.6.7)
+
+- **Die Übersicht lässt sich abschalten:** Ausgeschaltet öffnet die App immer direkt deinen Haupt-PC, und der Pfeil oben links verschwindet. Deine anderen PCs und „PC hinzufügen“ stehen dann im Reiter „Einstellungen“. Der Schalter steht ganz oben in den App-Einstellungen unter *Startbildschirm*, dort wählst du auch den Haupt-PC.
+- **Der Weg wird angezeigt:** Unter dem Namen des PCs steht jetzt, worüber das Handy verbunden ist: Heimnetz, Tailscale oder Cloudflare.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

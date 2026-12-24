@@ -116,6 +116,12 @@ start_auto	Automatisch – direct de pc als er maar één wordt getoond
 start_overview	Altijd het pc-overzicht
 start_last	De laatst gebruikte pc
 start_pc	%1$s direct openen
+ov_show	Pc-overzicht tonen
+ov_hint	Uitgeschakeld opent de app altijd met je hoofd-pc en verdwijnt de pijl linksboven. Je andere pc's en het toevoegen van een pc staan dan op het tabblad met instellingen.
+main_pc	Hoofd-pc
+via_home	Thuisnetwerk
+via_direct	Direct
+via_now	Verbonden via: %1$s
 shown_title	Pc's in het overzicht
 shown_hint	Verborgen pc's blijven gekoppeld en sturen nog meldingen.
 hidden_show	%1$d verborgen pc's tonen

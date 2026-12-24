@@ -54,6 +54,11 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 
 Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC si solo se muestra uno), siempre la vista general, el último PC abierto o un PC fijo. **PC mostrados**: oculta los PC que no usas; siguen emparejados.
 
+## App del móvil: directo al PC principal (4.6.7)
+
+- **La lista de PC se puede desactivar:** Si se desactiva, la app se abre siempre con tu PC principal y desaparece la flecha de arriba a la izquierda. Tus otros PC y la opción de añadir un PC están entonces en la pestaña de ajustes. La opción está arriba del todo en los ajustes de la app, en la pantalla de inicio; allí también se elige el PC principal.
+- **Se muestra el camino:** Bajo el nombre del PC ves ahora cómo está conectado el móvil: red doméstica, Tailscale o Cloudflare.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.
