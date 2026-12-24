@@ -133,8 +133,11 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 
 - **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
 - **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
-- **Good to know:** it is off until you set it up, and everybody uses their own account. Tailscale still works, now with steps and a check that says what is missing. Setting it up with a real Cloudflare account has worked, and no credit card was asked for. A phone on mobile data has not been tested yet.
-- This choice only decides which address goes into the QR code. At home, pick the home network. The way through Cloudflare needs no choice here: the phone learns it at home and uses it on the road by itself. (4.6.5)
+- **Tested on a real iPhone:** the way through Cloudflare works on mobile data, even with PC and phone each in their own VPN (Proton VPN). A VPN may stay on, on both devices.
+- **One card instead of two:** Wi-Fi at home and Cloudflare on the road now stand together, with simpler explanations. Once the mailbox is set up, its setup steps disappear.
+- **The address stays:** the address in the QR code is remembered. Another one is only used after you confirm it. Phones that are already paired are not affected.
+- **Which way is it using?** The card shows whether your phone is connected over Wi-Fi, Tailscale or Cloudflare right now, or when it was last there. In all three PC windows.
+- You normally leave this as it is. Another address is only needed for Tailscale or a second network, and the program asks before it changes. Cloudflare is not in this list because the phone finds that way by itself. (4.6.6)
 
 ### The other way: Tailscale (VPN)
 

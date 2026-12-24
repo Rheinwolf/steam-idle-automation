@@ -9,6 +9,14 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.6] – 2026-12-24
+
+### 新增 – 手机遥控合并为一张卡片
+- **两张卡片合为一张：** 在家的 Wi-Fi 和外出时的 Cloudflare 现在放在一起，说明也更简单。信箱设置好后，设置步骤会自动隐藏。
+- **地址保持不变：** 程序会记住二维码中的地址。只有在您确认后才会使用其他地址。已配对的手机不受影响。
+- **现在走哪条路径？** 卡片显示手机当前是经由 Wi-Fi、Tailscale 还是 Cloudflare 连接，或上次连接的时间。三个电脑窗口均已支持。
+- **已用真实 iPhone 测试：** 经由 Cloudflare 的路径在移动数据下可用，即使电脑和手机各自使用自己的 VPN（Proton VPN）也可以。两台设备上的 VPN 都可以保持开启。
+
 ## [4.6.5] – 2026-12-24
 
 ### 新增 – 手机地址旁显示 Cloudflare

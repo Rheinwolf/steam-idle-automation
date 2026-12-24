@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.6] – 2026-12-24
+
+### Ajouté – La télécommande dans une seule carte
+- **Une carte au lieu de deux :** le Wi-Fi à la maison et Cloudflare en déplacement sont maintenant réunis, avec des explications plus simples. Une fois la boîte aux lettres configurée, les étapes de configuration disparaissent.
+- **L'adresse reste :** l'adresse du QR code est mémorisée. Une autre n'est utilisée qu'après votre confirmation. Les téléphones déjà associés ne sont pas concernés.
+- **Par où passe la connexion ?** La carte indique si le téléphone est connecté par Wi-Fi, Tailscale ou Cloudflare, ou quand il l'était pour la dernière fois. Dans les trois fenêtres du PC.
+- **Testé sur un vrai iPhone :** le chemin par Cloudflare fonctionne sur réseau mobile, même si le PC et le téléphone sont chacun dans leur propre VPN (Proton VPN). Un VPN peut rester actif sur les deux appareils.
+
 ## [4.6.5] – 2026-12-24
 
 ### Ajouté – Cloudflare à côté des adresses du téléphone

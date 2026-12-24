@@ -52,6 +52,7 @@ RETRY_FIRST, RETRY_LAST = 2.0, 60.0
 REPLACED_PAUSE = 120.0                  # another program holds the line: do not fight over it
 AT_ONCE = 8
 API = "/api/v1/"
+IN_USE = 90                             # seconds: a phone that asked this lately is connected
 USER_AGENT = f"SteamIdleAutomation/{__version__}"
 
 SWITCHES = {"remote_relay": False, "remote_relay_actions": True, "remote_relay_login": True, "remote_relay_log": True}
@@ -274,7 +275,8 @@ class Postman:
         held = refused(o, method, path, body)
         if held:
             return 403, {"ok": False, "error": self._tr()("rl_held_" + held)}
-        self.last = now
+        if path != API + "ping":        # the test button, not a phone
+            self.last = now
         try:
             return self._ask(home, method, path, body)
         except (OSError, ValueError, http.client.HTTPException):
@@ -480,11 +482,27 @@ class Relay:
             text += " · " + t("rl_state_phone", time=time.strftime("%H:%M", time.localtime(s["phone"])))
         return text
 
-    def pick_line(self) -> str:
-        """For the list of addresses: the way through Cloudflare is not in it, so its state stands below."""
-        t = self._tr()
-        text = t("rl_pick_state", state=self.line())
-        return text if self.state()["state"] != "setup" else f"{text} {t('rl_pick_where', title=t('rl_title'))}"
+    def way_line(self) -> str:
+        """Which way phones use at this moment: Wi-Fi, Tailscale or Cloudflare."""
+        t, server, now = self._tr(), self._server(), time.time()
+        seen = dict(server.seen) if server is not None else {}
+        if self.postman.last:
+            seen["cloudflare"] = self.postman.last
+        if not seen:
+            return t("rl_now_never")
+        ways = sorted(seen, key=lambda way: -seen[way])
+
+        def name(way: str) -> str:
+            return {"tailscale": "Tailscale", "cloudflare": "Cloudflare"}.get(way) or t("rl_way_" + way)
+        using = [name(way) for way in ways if now - seen[way] < IN_USE]
+        if using:
+            return t("rl_now", ways=" + ".join(using))
+        return t("rl_now_last", way=name(ways[0]), time=time.strftime("%H:%M", time.localtime(seen[ways[0]])))
+
+    def needs_setup(self) -> bool:
+        """Whether the steps of the setup are of use: not done yet, or the box is gone or belongs to others."""
+        s = self.state()
+        return s["state"] == "setup" or s["error"] in ("gone", "key", "replaced")
 
     def test(self) -> None:
         """Sends a letter the way a phone on the road does and waits for the answer; result in ``state``."""

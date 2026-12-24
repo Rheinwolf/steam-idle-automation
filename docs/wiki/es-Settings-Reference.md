@@ -362,6 +362,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 |---|---|---|
 | `remote_enabled` | no | encendido/apagado |
 | `remote_port` | 8765 | puerto |
+| `remote_address` (4.6.6) | – | Dirección en el código QR; vacío = la primera (red doméstica) |
 | `remote_tls` | sí | cifrado |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovación del certificado |
 | `remote_relay` (4.5.9) | off | Llegar a este PC fuera de casa a través de mi buzón |

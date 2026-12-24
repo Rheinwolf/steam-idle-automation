@@ -362,6 +362,7 @@
 |---|---|---|
 | `remote_enabled` | बंद | चालू/बंद |
 | `remote_port` | 8765 | पोर्ट |
+| `remote_address` (4.6.6) | – | QR कोड का पता; खाली = पहला (घरेलू नेटवर्क) |
 | `remote_tls` | चालू | एन्क्रिप्शन |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | सर्टिफ़िकेट नवीनीकरण |
 | `remote_relay` (4.5.9) | off | घर से बाहर मेरी डाक पेटी से इस PC तक पहुँचें |

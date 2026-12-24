@@ -1,4 +1,4 @@
-"""Settings group "Phone remote on the road" of the classic window (v4.5.9) – the Tk side of :mod:`remote_relay`."""
+"""The road part of the settings group "Phone remote" of the classic window (v4.5.9) – the Tk side of :mod:`remote_relay`."""
 
 from __future__ import annotations
 
@@ -32,10 +32,14 @@ class RelayMixin:
         self._save_settings(self.settings)
         self._relay_show()
 
-    def _build_relay_group(self, inner: ttk.Frame) -> None:
+    def _build_relay_group(self, inner: ttk.Labelframe) -> ttk.Frame:
         t, s = self.t, self.settings
-        grp = ttk.Labelframe(inner, text=t("rl_title"), padding=(10, 6))
-        self._settings_groups["relay_group"] = grp
+        outer = ttk.Frame(inner)
+        outer.columnconfigure(0, weight=1)
+        ttk.Separator(outer).grid(row=0, column=0, sticky="we", pady=(0, 8))
+        ttk.Label(outer, text=t("rl_part_road"), font=("Segoe UI", 10, "bold")).grid(row=1, column=0, sticky="w")
+        grp = ttk.Frame(outer)
+        grp.grid(row=2, column=0, sticky="we", pady=(6, 0))
         grp.columnconfigure(0, weight=1)
         wide = {"wraplength": 780, "justify": "left"}
 
@@ -57,11 +61,13 @@ class RelayMixin:
         check(grp, "remote_relay", "rl_enable").grid(row=1, column=0, sticky="w")
         self._relay_state = tk.StringVar(value=self.phone_relay.line())
         ttk.Label(grp, textvariable=self._relay_state, **wide).grid(row=2, column=0, sticky="w", pady=(4, 0))
-        ttk.Label(grp, text=t("rl_steps"), **wide).grid(row=3, column=0, sticky="w", pady=(8, 0))
-        buttons(grp, 4, ("rl_signup", lambda: webbrowser.open(relay_setup.SIGN_UP), small),
+        steps = self._relay_steps = ttk.Frame(grp)      # out of the way once it is set up
+        steps.grid(row=3, column=0, sticky="w")
+        ttk.Label(steps, text=t("rl_steps"), **wide).grid(row=0, column=0, sticky="w", pady=(8, 0))
+        buttons(steps, 1, ("rl_signup", lambda: webbrowser.open(relay_setup.SIGN_UP), small),
                 ("rl_token_page", lambda: webbrowser.open(relay_setup.token_url()), small))
-        row = ttk.Frame(grp)
-        row.grid(row=5, column=0, sticky="w", pady=(6, 0))
+        row = ttk.Frame(steps)
+        row.grid(row=2, column=0, sticky="w", pady=(6, 0))
         ttk.Label(row, text=t("rl_token")).pack(side="left", padx=(0, 6))
         self._relay_token = tk.StringVar()          # not in ``vars``: it is never stored
         entry = ttk.Entry(row, textvariable=self._relay_token, width=34, show="•")
@@ -99,6 +105,7 @@ class RelayMixin:
         adv_btn.configure(command=toggle_adv)
         toggle_adv(False)
         self._relay_show()
+        return outer
 
     def _relay_apply(self) -> None:
         """What stands in the fields goes into the settings, checked."""
@@ -142,9 +149,13 @@ class RelayMixin:
             return
         relay = self.phone_relay.state()
         ready, busy = relay["state"] != "setup", self._relay_setup.running
+        if self.phone_relay.needs_setup() or busy:
+            self._relay_steps.grid()
+        else:
+            self._relay_steps.grid_remove()
         said = relay_setup.said(self.t, relay, self._relay_setup)
         for var, text in ((self._relay_state, self.phone_relay.line()), (self._relay_said, said),
-                          (self._relay_ts_said, self._relay_ts.text), (self._relay_pick, self.phone_relay.pick_line())):
+                          (self._relay_ts_said, self._relay_ts.text), (self._remote_now, self.phone_relay.way_line())):
             if var.get() != text:
                 var.set(text)
         for button, on in ((self._relay_go, not busy), (self._relay_test, ready and not relay["testing"] and not busy),

@@ -133,8 +133,11 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 
 - **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.
 - **Nadie lee nada:** cada mensaje se sella con AES-256 antes de salir del PC o del móvil. Cloudflare solo transporta sobres cerrados. No se abre ningún puerto en tu router y tú decides si fuera de casa el móvil puede controlar, iniciar sesión en Steam y ver el registro, o solo mirar.
-- **Conviene saber:** está desactivado hasta que lo configures y cada persona usa su propia cuenta. Tailscale sigue funcionando, ahora con pasos y una comprobación que dice qué falta. La configuración con una cuenta real de Cloudflare ha funcionado y no se pidió tarjeta de crédito. Aún no se ha probado un móvil con datos móviles.
-- Esta elección solo decide qué dirección lleva el código QR. En casa, elige la red doméstica. El camino por Cloudflare no se elige aquí: el móvil lo aprende en casa y lo usa solo cuando estás fuera. (4.6.5)
+- **Probado con un iPhone real:** el camino por Cloudflare funciona con datos móviles, incluso con el PC y el móvil cada uno en su propia VPN (Proton VPN). La VPN puede quedar activa en ambos dispositivos.
+- **Una tarjeta en vez de dos:** el Wi-Fi en casa y Cloudflare fuera ahora están juntos, con explicaciones más sencillas. Cuando el buzón está configurado, los pasos de configuración desaparecen.
+- **La dirección se queda:** el programa recuerda la dirección del código QR. Otra solo se usa cuando la confirmas. Los móviles ya vinculados no se ven afectados.
+- **¿Por dónde funciona ahora?** La tarjeta muestra si el móvil está conectado por Wi-Fi, Tailscale o Cloudflare, o cuándo lo estuvo por última vez. En las tres ventanas del PC.
+- Normalmente se deja así. Otra dirección solo hace falta para Tailscale o una segunda red, y el programa pregunta antes de cambiar. Cloudflare no está en la lista porque el móvil encuentra ese camino solo. (4.6.6)
 
 ### El otro camino: Tailscale (VPN)
 

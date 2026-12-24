@@ -133,8 +133,11 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
 - **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
-- **Bilmekte yarar var:** sen kurana kadar kapalıdır ve herkes kendi hesabını kullanır. Tailscale hâlâ çalışır; artık adımları ve neyin eksik olduğunu söyleyen bir denetimi var. Gerçek bir Cloudflare hesabıyla kurulum başarılı oldu ve kredi kartı istenmedi. Mobil veri kullanan bir telefon henüz denenmedi.
-- Bu seçim yalnızca QR kodunda hangi adresin olacağını belirler. Evde ev ağını seçin. Cloudflare yolu için burada seçim gerekmez: telefon onu evde öğrenir ve dışarıda kendiliğinden kullanır. (4.6.5)
+- **Gerçek bir iPhone ile denendi:** Cloudflare yolu mobil veride çalışıyor, bilgisayar ve telefonun her biri kendi VPN'indeyken bile (Proton VPN). VPN her iki cihazda da açık kalabilir.
+- **İki yerine tek kart:** evdeki Wi-Fi ile dışarıdaki Cloudflare artık bir arada ve açıklamalar daha basit. Posta kutusu kurulduktan sonra kurulum adımları kaybolur.
+- **Adres kalıcı:** program QR kodundaki adresi hatırlar. Başka bir adres ancak siz onaylayınca geçerli olur. Zaten eşleştirilmiş telefonlar etkilenmez.
+- **Şu anda hangi yol kullanılıyor?** Kart, telefonun Wi-Fi, Tailscale veya Cloudflare üzerinden bağlı olup olmadığını ya da en son ne zaman bağlandığını gösterir. Üç PC penceresinde de.
+- Normalde bunu olduğu gibi bırakırsınız. Başka bir adres yalnızca Tailscale veya ikinci bir ağ için gerekir ve program değiştirmeden önce sorar. Cloudflare listede yoktur, çünkü telefon o yolu kendiliğinden bulur. (4.6.6)
 
 ### Diğer yol: Tailscale (VPN)
 

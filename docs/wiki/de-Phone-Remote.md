@@ -133,8 +133,11 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 
 - **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
 - **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
-- **Gut zu wissen:** Es ist aus, bis du es einrichtest, und jeder benutzt sein eigenes Konto. Tailscale geht weiterhin, jetzt mit Anleitung und einer Prüfung, die sagt, was fehlt. Das Einrichten mit einem echten Cloudflare-Konto hat geklappt, eine Kreditkarte wurde nicht verlangt. Ein Handy im Mobilfunknetz ist noch nicht getestet.
-- Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst. (4.6.5)
+- **Mit echtem iPhone getestet:** Der Weg über Cloudflare klappt im Mobilfunknetz, sogar wenn PC und Handy jeweils in ihrem eigenen VPN stecken (Proton VPN). Ein VPN darf also auf beiden Geräten anbleiben.
+- **Eine Karte statt zwei:** WLAN zu Hause und Cloudflare unterwegs stehen jetzt zusammen, mit einfacheren Erklärungen. Ist das Postfach eingerichtet, verschwinden die Schritte zum Einrichten.
+- **Die Adresse bleibt:** Das Programm merkt sich die Adresse im QR-Code. Eine andere gilt erst, wenn du sie bestätigst. Bereits gekoppelte Handys sind davon nicht betroffen.
+- **Worüber läuft es gerade?** Die Karte zeigt, ob dein Handy gerade über WLAN, Tailscale oder Cloudflare verbunden ist oder wann es zuletzt da war. In allen drei PC-Fenstern.
+- Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet. (4.6.6)
 
 ### Der andere Weg: Tailscale (VPN)
 

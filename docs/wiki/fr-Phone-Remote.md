@@ -133,8 +133,11 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 
 - **Votre PC accessible de partout :** le téléphone et le PC se retrouvent dans une petite boîte aux lettres, dans votre propre compte Cloudflare gratuit. Elle se configure une fois en quelques clics dans les réglages, groupe Télécommande. Les applis apprennent le chemin d'elles-mêmes à la prochaine ouverture à la maison, sans nouveau QR code. À la maison, elles parlent toujours directement au PC.
 - **Personne ne lit :** chaque message est scellé en AES-256 avant de quitter le PC ou le téléphone. Cloudflare ne transporte que des enveloppes fermées. Aucun port n'est ouvert dans votre box, et vous décidez si le téléphone peut commander, se connecter à Steam et voir le journal en déplacement, ou seulement regarder.
-- **Bon à savoir :** la fonction est désactivée tant que vous ne la configurez pas, et chacun utilise son propre compte. Tailscale fonctionne toujours, désormais avec un guide et un contrôle qui dit ce qui manque. La configuration avec un vrai compte Cloudflare a fonctionné, sans demande de carte bancaire. Un téléphone sur réseau mobile n'a pas encore été testé.
-- Ce choix décide seulement quelle adresse figure dans le QR code. À la maison, prenez le réseau domestique. Le chemin par Cloudflare ne se choisit pas ici : le téléphone l'apprend à la maison et l'utilise de lui-même en déplacement. (4.6.5)
+- **Testé sur un vrai iPhone :** le chemin par Cloudflare fonctionne sur réseau mobile, même si le PC et le téléphone sont chacun dans leur propre VPN (Proton VPN). Un VPN peut rester actif sur les deux appareils.
+- **Une carte au lieu de deux :** le Wi-Fi à la maison et Cloudflare en déplacement sont maintenant réunis, avec des explications plus simples. Une fois la boîte aux lettres configurée, les étapes de configuration disparaissent.
+- **L'adresse reste :** l'adresse du QR code est mémorisée. Une autre n'est utilisée qu'après votre confirmation. Les téléphones déjà associés ne sont pas concernés.
+- **Par où passe la connexion ?** La carte indique si le téléphone est connecté par Wi-Fi, Tailscale ou Cloudflare, ou quand il l'était pour la dernière fois. Dans les trois fenêtres du PC.
+- Normalement, laissez ceci tel quel. Une autre adresse ne sert que pour Tailscale ou un deuxième réseau, et le programme demande avant de changer. Cloudflare n'est pas dans la liste, car le téléphone trouve ce chemin de lui-même. (4.6.6)
 
 ### L'autre chemin : Tailscale (VPN)
 

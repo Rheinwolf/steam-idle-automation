@@ -133,8 +133,11 @@ Raggiungi questo PC da ovunque. Telefono e PC si incontrano in una cassetta post
 
 - **Il tuo PC raggiungibile ovunque:** telefono e PC si incontrano in una piccola cassetta postale nel tuo account Cloudflare gratuito. Si configura una volta con pochi clic nelle impostazioni, gruppo del telecomando. Le app imparano la strada da sole alla prossima apertura in casa, senza nuovo codice QR. In casa continuano a parlare direttamente con il PC.
 - **Nessuno legge:** ogni messaggio viene sigillato con AES-256 prima di lasciare il PC o il telefono. Cloudflare trasporta solo buste chiuse. Nel router non si apre nessuna porta e decidi tu se fuori casa il telefono può comandare, accedere a Steam e vedere il registro, oppure solo guardare.
-- **Buono a sapersi:** è spento finché non lo configuri e ognuno usa il proprio account. Tailscale funziona ancora, ora con i passaggi e un controllo che dice cosa manca. La configurazione con un vero account Cloudflare ha funzionato e non è stata chiesta una carta di credito. Un telefono su rete mobile non è ancora stato provato.
-- Questa scelta decide solo quale indirizzo finisce nel codice QR. A casa scegli la rete domestica. La via attraverso Cloudflare non si sceglie qui: il telefono la impara a casa e la usa da solo quando sei fuori. (4.6.5)
+- **Provato con un vero iPhone:** la via attraverso Cloudflare funziona su rete mobile, anche con PC e telefono ciascuno nella propria VPN (Proton VPN). La VPN può restare attiva su entrambi i dispositivi.
+- **Una scheda invece di due:** il Wi-Fi a casa e Cloudflare fuori casa ora stanno insieme, con spiegazioni più semplici. Quando la cassetta postale è configurata, i passaggi di configurazione spariscono.
+- **L'indirizzo resta:** il programma ricorda l'indirizzo nel codice QR. Un altro vale solo dopo la tua conferma. I telefoni già associati non sono interessati.
+- **Quale via usa adesso?** La scheda mostra se il telefono è collegato tramite Wi-Fi, Tailscale o Cloudflare, oppure quando lo era l'ultima volta. In tutte e tre le finestre del PC.
+- Di norma si lascia così. Un altro indirizzo serve solo per Tailscale o una seconda rete, e il programma chiede prima di cambiare. Cloudflare non è nell'elenco perché il telefono trova quella via da solo. (4.6.6)
 
 ### L'altra strada: Tailscale (VPN)
 

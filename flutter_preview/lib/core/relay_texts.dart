@@ -4,7 +4,7 @@
 
 const Map<String, String> kRelayDe = {
   'rl_title': 'Handy-Fernbedienung unterwegs (ohne VPN)',
-  'rl_hint': 'Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in deinem eigenen, kostenlosen Cloudflare-Konto. Cloudflare trägt nur versiegelte Briefe: Sie sind verschlüsselt, und den Schlüssel haben nur dieser PC und deine gekoppelten Handys.',
+  'rl_hint': 'Stell dir einen Briefkasten vor: Handy und PC werfen ihre Briefe in einen Kasten in deinem eigenen, kostenlosen Cloudflare-Konto und holen sie dort ab. Cloudflare sieht nur verschlossene Umschläge. Öffnen können sie nur dieser PC und deine gekoppelten Handys.',
   'rl_enable': 'Diesen PC unterwegs über mein Postfach erreichen',
   'rl_steps': '1. Lege bei Cloudflare ein kostenloses Konto an (oder nimm dein vorhandenes).\n2. Öffne die Token-Seite. Dort ist schon alles ausgefüllt: „Continue to summary“, dann „Create Token“, und kopieren.\n3. Hier einfügen und einrichten. Das Programm benutzt den Token einmal und speichert ihn nicht.\n4. Öffne die Handy-App einmal zu Hause. Sie lernt den Weg von selbst, ohne neuen QR-Code.',
   'rl_signup': 'Kostenloses Konto anlegen',
@@ -60,7 +60,16 @@ const Map<String, String> kRelayDe = {
   'rl_ts_phone_on': '{name} ist verbunden.',
   'rl_ts_phone_off': '{name} ist nicht verbunden (zuletzt gesehen: {time}). Öffne Tailscale am Handy und schalte es ein.',
   'rl_ts_scan': 'Alles bereit. Wähle jetzt oben {ip} und scanne den QR-Code mit der Handy-App.',
-  'rl_pick_hint': 'Diese Auswahl bestimmt nur, welche Adresse im QR-Code steht. Zu Hause nimmst du das Heimnetz. Der Weg über Cloudflare braucht hier keine Auswahl: Das Handy lernt ihn zu Hause und nutzt ihn unterwegs von selbst.',
-  'rl_pick_state': 'Unterwegs über Cloudflare: {state}',
-  'rl_pick_where': 'Einrichten kannst du es in den Einstellungen unter „{title}“.',
+  'rl_intro': 'Sieh und steuere dieses Programm vom Handy aus. Zu Hause läuft das über dein WLAN, unterwegs über dein eigenes, kostenloses Cloudflare-Konto. Das Handy nimmt von selbst den passenden Weg, du musst nie umschalten.',
+  'rl_part_home': 'Zu Hause: über WLAN',
+  'rl_part_road': 'Unterwegs: über Cloudflare (ohne VPN)',
+  'rl_home_steps': '1. Das Handy muss im selben WLAN sein wie dieser PC.\n2. Öffne die Handy-App, tippe auf „PC hinzufügen“ und scanne diesen QR-Code. Ohne App: mit der Kamera scannen und den Link im Browser öffnen.\n3. Fragt Windows nach der Firewall, klicke auf „Zugriff zulassen“.\nDas machst du je Handy nur einmal.',
+  'rl_addr_title': 'Adresse im QR-Code (bleibt fest):',
+  'rl_addr_ask': 'Eine andere Adresse in den QR-Code nehmen?\n\nJetzt: {old}\nNeu: {new}\n\nBereits gekoppelte Handys sind davon nicht betroffen. Die neue Adresse gilt für Handys, die den QR-Code ab jetzt scannen.',
+  'rl_now': 'Läuft gerade über: {ways}',
+  'rl_now_last': 'Gerade ist kein Handy verbunden. Zuletzt: {way}, um {time} Uhr.',
+  'rl_now_never': 'Seit dem Programmstart hat sich noch kein Handy verbunden.',
+  'rl_way_home': 'WLAN (zu Hause)',
+  'rl_way_other': 'ein anderes Netz',
+  'rl_pick_hint': 'Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet.',
 };
