@@ -371,20 +371,6 @@ cl_preview	Vorschau
 cl_loading	Änderungsprotokoll wird geladen…
 cl_english	Ein Teil ist gerade nicht in deiner Sprache verfügbar und steht deshalb auf Englisch da.
 cl_empty	Nichts gefunden.
-own_text	Meldet, wenn etwas fertig wird oder stoppt.
-own_ios	Meldet, wenn etwas fertig wird oder stoppt. iOS entscheidet, wann diese App nachsehen darf, darum kann die Meldung später kommen. Sofort geht es erst, wenn die App Apples Push-Zugang hat.
-own_on	ntfy ist aus. Diese App meldet sich wieder selbst.
-double	ntfy ist auch noch an, darum kommt alles doppelt.
-live	Sofort melden
-live_hint	Die App hält eine Leitung zum PC offen. Android zeigt dafür eine kleine stumme Meldung, die du in den Systemeinstellungen dieser App ausblenden kannst. Ohne das sieht die App nur etwa alle 15 Minuten nach.
-live_road	Auch unterwegs, über dein Postfach
-live_every	Unterwegs ohne offene Leitung nachsehen alle
-live_awake	Prozessor wach halten (am sichersten, braucht mehr Akku)
-battery	Android kappt die Leitung vielleicht, um Akku zu sparen, vor allem nachts. Erlaube dieser App eine Ausnahme, damit Meldungen sofort kommen.
-battery_allow	Ausnahme erlauben
-line	Offene Leitung zum PC
-line_on	Hört zu: %1$s
-line_wait	Nicht erreichbar: %1$s
 push_title	Ein anderer Weg: die App ntfy
 push_hint	Kommt auch an, wenn die Handy-App geschlossen ist oder du unterwegs bist. Die kostenlose App ntfy zeigt die Meldungen an. Sie laufen über deren Server, der sie lesen kann und die Internetadresse dieses PCs sieht.
 push_enable	Meldungen aufs Handy schicken
@@ -399,20 +385,20 @@ push_open	Kanal in ntfy öffnen
 push_copied	Kanal kopiert
 push_plain	Der Kanal ist geheim und wird nur über die verschlüsselte Verbindung angezeigt. Schalte am PC die Verschlüsselung ein oder lies ihn dort ab.
 push_twice	Die eigenen Benachrichtigungen dieser App für diesen PC sind jetzt aus, damit nichts doppelt kommt.
-own_text	Meldet, wenn etwas fertig wird oder stoppt.
-own_ios	Meldet, wenn etwas fertig wird oder stoppt. iOS entscheidet, wann diese App nachsehen darf, darum kann die Meldung später kommen. Sofort geht es erst, wenn die App Apples Push-Zugang hat.
-own_on	ntfy ist aus. Diese App meldet sich wieder selbst.
-double	ntfy ist auch noch an, darum kommt alles doppelt.
-live	Sofort melden
-live_hint	Die App hält eine Leitung zum PC offen. Android zeigt dafür eine kleine stumme Meldung, die du in den Systemeinstellungen dieser App ausblenden kannst. Ohne das sieht die App nur etwa alle 15 Minuten nach.
-live_road	Auch unterwegs, über dein Postfach
-live_every	Unterwegs ohne offene Leitung nachsehen alle
-live_awake	Prozessor wach halten (am sichersten, braucht mehr Akku)
-battery	Android kappt die Leitung vielleicht, um Akku zu sparen, vor allem nachts. Erlaube dieser App eine Ausnahme, damit Meldungen sofort kommen.
-battery_allow	Ausnahme erlauben
-line	Offene Leitung zum PC
-line_on	Hört zu: %1$s
-line_wait	Nicht erreichbar: %1$s
+push_own_text	Meldet, wenn etwas fertig wird oder stoppt.
+push_own_ios	Meldet, wenn etwas fertig wird oder stoppt. iOS entscheidet, wann diese App nachsehen darf, darum kann die Meldung später kommen. Sofort geht es erst, wenn die App Apples Push-Zugang hat.
+push_own_on	ntfy ist aus. Diese App meldet sich wieder selbst.
+push_double	ntfy ist auch noch an, darum kommt alles doppelt.
+push_live	Sofort melden
+push_live_hint	Die App hält eine Leitung zum PC offen. Android zeigt dafür eine kleine stumme Meldung, die du in den Systemeinstellungen dieser App ausblenden kannst. Ohne das sieht die App nur etwa alle 15 Minuten nach.
+push_live_road	Auch unterwegs, über dein Postfach
+push_live_every	Unterwegs ohne offene Leitung nachsehen alle
+push_live_awake	Prozessor wach halten (am sichersten, braucht mehr Akku)
+push_battery	Android kappt die Leitung vielleicht, um Akku zu sparen, vor allem nachts. Erlaube dieser App eine Ausnahme, damit Meldungen sofort kommen.
+push_battery_allow	Ausnahme erlauben
+push_line	Offene Leitung zum PC
+push_line_on	Hört zu: %1$s
+push_line_wait	Nicht erreichbar: %1$s
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

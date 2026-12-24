@@ -371,20 +371,6 @@ cl_preview	Preview
 cl_loading	Loading the change log…
 cl_english	Part of it is not available in your language right now and is shown in English.
 cl_empty	Nothing found.
-own_text	Reports when something finishes or stops.
-own_ios	Reports when something finishes or stops. iOS decides when this app may look, so the message can be late. At once only works when the app has Apple's push access.
-own_on	ntfy is off. This app reports by itself again.
-double	ntfy is switched on too, so the same news arrives twice.
-live	Report at once
-live_hint	The app keeps a line to the PC open. Android shows a small silent message for it, which you can hide in the system settings of this app. Without this the app only looks about every 15 minutes.
-live_road	On the road too, through your mailbox
-live_every	On the road without an open line, look every
-live_awake	Keep the processor awake (surest, needs more battery)
-battery	Android may cut the line to save battery, above all at night. Allow this app an exception so that messages arrive at once.
-battery_allow	Allow exception
-line	Open line to the PC
-line_on	Listening to %1$s
-line_wait	Not reachable: %1$s
 push_title	Another way: the app ntfy
 push_hint	Reaches the phone even when the phone app is closed or you are away from home. The free app ntfy shows the messages. They pass through its server, which can read them and sees this PC's internet address.
 push_enable	Send messages to the phone
@@ -399,20 +385,20 @@ push_open	Open channel in ntfy
 push_copied	Channel copied
 push_plain	The channel is secret and only shown over the encrypted connection. Turn on encryption on the PC or read the channel there.
 push_twice	This app's own notifications for this PC were turned off so that nothing arrives twice.
-own_text	Reports when something finishes or stops.
-own_ios	Reports when something finishes or stops. iOS decides when this app may look, so the message can be late. At once only works when the app has Apple's push access.
-own_on	ntfy is off. This app reports by itself again.
-double	ntfy is switched on too, so the same news arrives twice.
-live	Report at once
-live_hint	The app keeps a line to the PC open. Android shows a small silent message for it, which you can hide in the system settings of this app. Without this the app only looks about every 15 minutes.
-live_road	On the road too, through your mailbox
-live_every	On the road without an open line, look every
-live_awake	Keep the processor awake (surest, needs more battery)
-battery	Android may cut the line to save battery, above all at night. Allow this app an exception so that messages arrive at once.
-battery_allow	Allow exception
-line	Open line to the PC
-line_on	Listening to %1$s
-line_wait	Not reachable: %1$s
+push_own_text	Reports when something finishes or stops.
+push_own_ios	Reports when something finishes or stops. iOS decides when this app may look, so the message can be late. At once only works when the app has Apple's push access.
+push_own_on	ntfy is off. This app reports by itself again.
+push_double	ntfy is switched on too, so the same news arrives twice.
+push_live	Report at once
+push_live_hint	The app keeps a line to the PC open. Android shows a small silent message for it, which you can hide in the system settings of this app. Without this the app only looks about every 15 minutes.
+push_live_road	On the road too, through your mailbox
+push_live_every	On the road without an open line, look every
+push_live_awake	Keep the processor awake (surest, needs more battery)
+push_battery	Android may cut the line to save battery, above all at night. Allow this app an exception so that messages arrive at once.
+push_battery_allow	Allow exception
+push_line	Open line to the PC
+push_line_on	Listening to %1$s
+push_line_wait	Not reachable: %1$s
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

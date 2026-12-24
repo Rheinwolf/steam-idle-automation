@@ -408,7 +408,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "Собственные уведомления этого приложения для этого ПК отключены, чтобы ничего не приходило дважды.", "Власні сповіщення цього застосунку для цього ПК вимкнено, щоб нічого не надходило двічі.",
         "Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.", "二重に届かないよう、この PC についてのこのアプリ自身の通知をオフにしました。", "为避免重复，本应用针对这台电脑的通知已关闭。", "為避免重複，本應用程式針對這台電腦的通知已關閉。",
         "중복되지 않도록 이 PC에 대한 이 앱의 자체 알림을 껐습니다.", "أُوقفت إشعارات هذا التطبيق الخاصة بهذا الحاسوب حتى لا يصل شيء مرتين.", "कुछ दो बार न आए, इसलिए इस PC के लिए इस ऐप की अपनी सूचनाएँ बंद कर दी गईं।"),
-    "pp_own_text": (
+    "pp_push_own_text": (
         "Reports when something finishes or stops.",
         "Meldet, wenn etwas fertig wird oder stoppt.",
         "Prévient quand quelque chose se termine ou s'arrête.",
@@ -427,7 +427,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "يُبلغك عندما ينتهي شيء أو يتوقف.",
         "कुछ पूरा होने या रुकने पर बताता है।",
     ),
-    "pp_own_ios": (
+    "pp_push_own_ios": (
         "Reports when something finishes or stops. iOS decides when this app may look, so the message can be late. At once only works when the app has Apple's push access.",
         "Meldet, wenn etwas fertig wird oder stoppt. iOS entscheidet, wann diese App nachsehen darf, darum kann die Meldung später kommen. Sofort geht es erst, wenn die App Apples Push-Zugang hat.",
         "Prévient quand quelque chose se termine ou s'arrête. iOS décide quand cette application peut vérifier, le message peut donc arriver en retard. L'envoi immédiat exige l'accès push d'Apple.",
@@ -446,7 +446,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "يُبلغك عندما ينتهي شيء أو يتوقف. يقرر iOS متى يُسمح لهذا التطبيق بالتحقق، لذلك قد تتأخر الرسالة. الوصول الفوري يحتاج إلى صلاحية الإشعارات الفورية من Apple.",
         "कुछ पूरा होने या रुकने पर बताता है। iOS तय करता है कि यह ऐप कब देख सकता है, इसलिए संदेश देर से आ सकता है। तुरंत तभी आता है जब ऐप को Apple की पुश अनुमति मिले।",
     ),
-    "pp_own_on": (
+    "pp_push_own_on": (
         "ntfy is off. This app reports by itself again.",
         "ntfy ist aus. Diese App meldet sich wieder selbst.",
         "ntfy est désactivé. Cette application prévient de nouveau elle-même.",
@@ -465,7 +465,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "أُوقف ntfy. يعود هذا التطبيق إلى الإبلاغ بنفسه.",
         "ntfy बंद है। यह ऐप फिर से खुद बताएगा।",
     ),
-    "pp_double": (
+    "pp_push_double": (
         "ntfy is switched on too, so the same news arrives twice.",
         "ntfy ist auch noch an, darum kommt alles doppelt.",
         "ntfy est aussi activé, tout arrive donc en double.",
@@ -484,7 +484,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "ntfy مفعّل أيضًا، لذلك يصل كل شيء مرتين.",
         "ntfy भी चालू है, इसलिए सब कुछ दो बार आता है।",
     ),
-    "pp_live": (
+    "pp_push_live": (
         "Report at once",
         "Sofort melden",
         "Prévenir aussitôt",
@@ -503,7 +503,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "الإبلاغ فورًا",
         "तुरंत बताएँ",
     ),
-    "pp_live_hint": (
+    "pp_push_live_hint": (
         "The app keeps a line to the PC open. Android shows a small silent message for it, which you can hide in the system settings of this app. Without this the app only looks about every 15 minutes.",
         "Die App hält eine Leitung zum PC offen. Android zeigt dafür eine kleine stumme Meldung, die du in den Systemeinstellungen dieser App ausblenden kannst. Ohne das sieht die App nur etwa alle 15 Minuten nach.",
         "L'application garde une ligne ouverte vers le PC. Android affiche pour cela un petit message silencieux, que vous pouvez masquer dans les réglages système de l'application. Sinon, elle ne vérifie que toutes les 15 minutes environ.",
@@ -522,7 +522,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "يُبقي التطبيق خطًا مفتوحًا مع الحاسوب. يعرض Android لذلك رسالة صغيرة صامتة يمكنك إخفاؤها من إعدادات النظام لهذا التطبيق. من دونه يتحقق التطبيق كل 15 دقيقة تقريبًا فقط.",
         "ऐप PC से एक लाइन खुली रखता है। इसके लिए Android एक छोटा मौन संदेश दिखाता है, जिसे आप इस ऐप की सिस्टम सेटिंग में छिपा सकते हैं। इसके बिना ऐप लगभग हर 15 मिनट में ही देखता है।",
     ),
-    "pp_live_road": (
+    "pp_push_live_road": (
         "On the road too, through your mailbox",
         "Auch unterwegs, über dein Postfach",
         "Aussi en déplacement, via votre boîte aux lettres",
@@ -541,7 +541,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "خارج المنزل أيضًا عبر صندوق بريدك",
         "बाहर भी, आपकी डाक पेटी से",
     ),
-    "pp_live_every": (
+    "pp_push_live_every": (
         "On the road without an open line, look every",
         "Unterwegs ohne offene Leitung nachsehen alle",
         "En déplacement sans ligne ouverte, vérifier toutes les",
@@ -560,7 +560,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "خارج المنزل دون خط مفتوح، تحقق كل",
         "बाहर बिना खुली लाइन के, देखने का अंतराल",
     ),
-    "pp_live_awake": (
+    "pp_push_live_awake": (
         "Keep the processor awake (surest, needs more battery)",
         "Prozessor wach halten (am sichersten, braucht mehr Akku)",
         "Garder le processeur éveillé (le plus sûr, consomme plus de batterie)",
@@ -579,7 +579,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "إبقاء المعالج مستيقظًا (الأضمن، يستهلك بطارية أكثر)",
         "प्रोसेसर को जगाए रखें (सबसे पक्का, बैटरी ज़्यादा लगती है)",
     ),
-    "pp_battery": (
+    "pp_push_battery": (
         "Android may cut the line to save battery, above all at night. Allow this app an exception so that messages arrive at once.",
         "Android kappt die Leitung vielleicht, um Akku zu sparen, vor allem nachts. Erlaube dieser App eine Ausnahme, damit Meldungen sofort kommen.",
         "Android peut couper la ligne pour économiser la batterie, surtout la nuit. Accordez une exception à cette application pour que les messages arrivent aussitôt.",
@@ -598,7 +598,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "قد يقطع Android الخط لتوفير البطارية، خصوصًا ليلًا. اسمح لهذا التطبيق باستثناء حتى تصل الرسائل فورًا.",
         "बैटरी बचाने के लिए Android लाइन काट सकता है, खासकर रात में। संदेश तुरंत आएँ, इसके लिए इस ऐप को छूट दें।",
     ),
-    "pp_battery_allow": (
+    "pp_push_battery_allow": (
         "Allow exception",
         "Ausnahme erlauben",
         "Autoriser l'exception",
@@ -617,7 +617,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "السماح بالاستثناء",
         "छूट दें",
     ),
-    "pp_line": (
+    "pp_push_line": (
         "Open line to the PC",
         "Offene Leitung zum PC",
         "Ligne ouverte vers le PC",
@@ -636,7 +636,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "خط مفتوح مع الحاسوب",
         "PC से खुली लाइन",
     ),
-    "pp_line_on": (
+    "pp_push_line_on": (
         "Listening to %1$s",
         "Hört zu: %1$s",
         "À l'écoute de %1$s",
@@ -655,7 +655,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
         "يستمع إلى %1$s",
         "%1$s को सुन रहा है",
     ),
-    "pp_line_wait": (
+    "pp_push_line_wait": (
         "Not reachable: %1$s",
         "Nicht erreichbar: %1$s",
         "Injoignable : %1$s",

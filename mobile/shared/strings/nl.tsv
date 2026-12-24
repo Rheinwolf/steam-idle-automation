@@ -371,20 +371,6 @@ cl_preview	voorvertoning
 cl_loading	Wijzigingen worden geladen…
 cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
 cl_empty	Niets gevonden.
-own_text	Meldt wanneer iets klaar is of stopt.
-own_ios	Meldt wanneer iets klaar is of stopt. iOS bepaalt wanneer deze app mag kijken, dus het bericht kan later komen. Meteen werkt pas met Apples pushtoegang.
-own_on	ntfy is uit. Deze app meldt het weer zelf.
-double	ntfy staat ook aan, dus alles komt dubbel aan.
-live	Meteen melden
-live_hint	De app houdt een lijn naar de pc open. Android toont daarvoor een kleine stille melding, die je in de systeeminstellingen van deze app kunt verbergen. Zonder dit kijkt de app maar ongeveer elke 15 minuten.
-live_road	Ook onderweg, via je postbus
-live_every	Onderweg zonder open lijn kijken om de
-live_awake	Processor wakker houden (zekerst, kost meer batterij)
-battery	Android kan de lijn verbreken om batterij te sparen, vooral 's nachts. Sta een uitzondering toe voor deze app, zodat berichten meteen aankomen.
-battery_allow	Uitzondering toestaan
-line	Open lijn naar de pc
-line_on	Luistert naar %1$s
-line_wait	Niet bereikbaar: %1$s
 push_title	Een andere weg: de app ntfy
 push_hint	Komt ook aan als de telefoonapp dicht is of je onderweg bent. De gratis app ntfy toont de berichten. Ze lopen via de server daarvan, die ze kan lezen en het internetadres van deze pc ziet.
 push_enable	Berichten naar de telefoon sturen
@@ -399,20 +385,20 @@ push_open	Kanaal openen in ntfy
 push_copied	Kanaal gekopieerd
 push_plain	Het kanaal is geheim en wordt alleen via de versleutelde verbinding getoond. Zet versleuteling aan op de pc of lees het daar af.
 push_twice	De eigen meldingen van deze app voor deze pc zijn uitgezet, zodat niets dubbel aankomt.
-own_text	Meldt wanneer iets klaar is of stopt.
-own_ios	Meldt wanneer iets klaar is of stopt. iOS bepaalt wanneer deze app mag kijken, dus het bericht kan later komen. Meteen werkt pas met Apples pushtoegang.
-own_on	ntfy is uit. Deze app meldt het weer zelf.
-double	ntfy staat ook aan, dus alles komt dubbel aan.
-live	Meteen melden
-live_hint	De app houdt een lijn naar de pc open. Android toont daarvoor een kleine stille melding, die je in de systeeminstellingen van deze app kunt verbergen. Zonder dit kijkt de app maar ongeveer elke 15 minuten.
-live_road	Ook onderweg, via je postbus
-live_every	Onderweg zonder open lijn kijken om de
-live_awake	Processor wakker houden (zekerst, kost meer batterij)
-battery	Android kan de lijn verbreken om batterij te sparen, vooral 's nachts. Sta een uitzondering toe voor deze app, zodat berichten meteen aankomen.
-battery_allow	Uitzondering toestaan
-line	Open lijn naar de pc
-line_on	Luistert naar %1$s
-line_wait	Niet bereikbaar: %1$s
+push_own_text	Meldt wanneer iets klaar is of stopt.
+push_own_ios	Meldt wanneer iets klaar is of stopt. iOS bepaalt wanneer deze app mag kijken, dus het bericht kan later komen. Meteen werkt pas met Apples pushtoegang.
+push_own_on	ntfy is uit. Deze app meldt het weer zelf.
+push_double	ntfy staat ook aan, dus alles komt dubbel aan.
+push_live	Meteen melden
+push_live_hint	De app houdt een lijn naar de pc open. Android toont daarvoor een kleine stille melding, die je in de systeeminstellingen van deze app kunt verbergen. Zonder dit kijkt de app maar ongeveer elke 15 minuten.
+push_live_road	Ook onderweg, via je postbus
+push_live_every	Onderweg zonder open lijn kijken om de
+push_live_awake	Processor wakker houden (zekerst, kost meer batterij)
+push_battery	Android kan de lijn verbreken om batterij te sparen, vooral 's nachts. Sta een uitzondering toe voor deze app, zodat berichten meteen aankomen.
+push_battery_allow	Uitzondering toestaan
+push_line	Open lijn naar de pc
+push_line_on	Luistert naar %1$s
+push_line_wait	Niet bereikbaar: %1$s
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -371,20 +371,6 @@ cl_preview	önizleme
 cl_loading	Değişiklikler yükleniyor…
 cl_english	Bir bölümü şu anda dilinizde yok ve İngilizce gösteriliyor.
 cl_empty	Hiçbir şey bulunamadı.
-own_text	Bir şey bittiğinde veya durduğunda haber verir.
-own_ios	Bir şey bittiğinde veya durduğunda haber verir. Uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden ileti gecikebilir. Hemen gelmesi için Apple'ın anlık bildirim erişimi gerekir.
-own_on	ntfy kapalı. Bu uygulama yeniden kendisi haber veriyor.
-double	ntfy de açık, bu yüzden her şey iki kez gelir.
-live	Hemen haber ver
-live_hint	Uygulama bilgisayara açık bir hat tutar. Android bunun için küçük, sessiz bir ileti gösterir; bunu uygulamanın sistem ayarlarından gizleyebilirsiniz. Bu olmadan uygulama yalnızca yaklaşık 15 dakikada bir bakar.
-live_road	Dışarıdayken de, posta kutunuz üzerinden
-live_every	Dışarıda açık hat yokken bakma aralığı
-live_awake	İşlemciyi uyanık tut (en güveniliri, daha çok pil harcar)
-battery	Android, özellikle geceleri pil tasarrufu için hattı kesebilir. İletilerin hemen gelmesi için bu uygulamaya ayrıcalık tanıyın.
-battery_allow	Ayrıcalığa izin ver
-line	Bilgisayara açık hat
-line_on	Dinleniyor: %1$s
-line_wait	Ulaşılamıyor: %1$s
 push_title	Başka bir yol: ntfy uygulaması
 push_hint	Telefon uygulaması kapalıyken veya dışarıdayken de ulaşır. İletileri ücretsiz ntfy uygulaması gösterir. İletiler onun sunucusundan geçer; sunucu bunları okuyabilir ve bu bilgisayarın internet adresini görür.
 push_enable	Telefona ileti gönder
@@ -399,20 +385,20 @@ push_open	Kanalı ntfy'de aç
 push_copied	Kanal kopyalandı
 push_plain	Kanal gizlidir ve yalnızca şifreli bağlantıda gösterilir. Bilgisayarda şifrelemeyi açın veya kanalı oradan okuyun.
 push_twice	Hiçbir şey iki kez gelmesin diye bu uygulamanın bu bilgisayar için kendi bildirimleri kapatıldı.
-own_text	Bir şey bittiğinde veya durduğunda haber verir.
-own_ios	Bir şey bittiğinde veya durduğunda haber verir. Uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden ileti gecikebilir. Hemen gelmesi için Apple'ın anlık bildirim erişimi gerekir.
-own_on	ntfy kapalı. Bu uygulama yeniden kendisi haber veriyor.
-double	ntfy de açık, bu yüzden her şey iki kez gelir.
-live	Hemen haber ver
-live_hint	Uygulama bilgisayara açık bir hat tutar. Android bunun için küçük, sessiz bir ileti gösterir; bunu uygulamanın sistem ayarlarından gizleyebilirsiniz. Bu olmadan uygulama yalnızca yaklaşık 15 dakikada bir bakar.
-live_road	Dışarıdayken de, posta kutunuz üzerinden
-live_every	Dışarıda açık hat yokken bakma aralığı
-live_awake	İşlemciyi uyanık tut (en güveniliri, daha çok pil harcar)
-battery	Android, özellikle geceleri pil tasarrufu için hattı kesebilir. İletilerin hemen gelmesi için bu uygulamaya ayrıcalık tanıyın.
-battery_allow	Ayrıcalığa izin ver
-line	Bilgisayara açık hat
-line_on	Dinleniyor: %1$s
-line_wait	Ulaşılamıyor: %1$s
+push_own_text	Bir şey bittiğinde veya durduğunda haber verir.
+push_own_ios	Bir şey bittiğinde veya durduğunda haber verir. Uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden ileti gecikebilir. Hemen gelmesi için Apple'ın anlık bildirim erişimi gerekir.
+push_own_on	ntfy kapalı. Bu uygulama yeniden kendisi haber veriyor.
+push_double	ntfy de açık, bu yüzden her şey iki kez gelir.
+push_live	Hemen haber ver
+push_live_hint	Uygulama bilgisayara açık bir hat tutar. Android bunun için küçük, sessiz bir ileti gösterir; bunu uygulamanın sistem ayarlarından gizleyebilirsiniz. Bu olmadan uygulama yalnızca yaklaşık 15 dakikada bir bakar.
+push_live_road	Dışarıdayken de, posta kutunuz üzerinden
+push_live_every	Dışarıda açık hat yokken bakma aralığı
+push_live_awake	İşlemciyi uyanık tut (en güveniliri, daha çok pil harcar)
+push_battery	Android, özellikle geceleri pil tasarrufu için hattı kesebilir. İletilerin hemen gelmesi için bu uygulamaya ayrıcalık tanıyın.
+push_battery_allow	Ayrıcalığa izin ver
+push_line	Bilgisayara açık hat
+push_line_on	Dinleniyor: %1$s
+push_line_wait	Ulaşılamıyor: %1$s
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)
