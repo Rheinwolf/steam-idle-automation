@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | 兩個物品庫之間的間隔（秒） (4.3.6) |
 | `inventory_double` | market | 按兩下 (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 欄位 (4.3.6) |
+| `inventory_old_prices` | on | 在有新價格之前繼續顯示舊價格（灰色） (4.7.6) |
+| `inventory_worth` | on | 每天記錄一次物品庫的價值 (4.7.6) |
+| `inventory_history_auto` | off | 與價格一起載入走勢（每件物品多問一次） (4.7.6) |
+| `inventory_history_hours` | 168 | 多少小時後重新詢問走勢 (4.7.6) |
+| `inventory_history_days` | 0 | 每件物品保留的走勢天數（0 = 全部） (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | 短輪次中最新的套件編號數量 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (4.6.2) |
 | `pkgs_single` | off | 在套件搜尋中也顯示只含一款遊戲的套件 (4.6.2) |
+| `mkt_on` | off | 在快取中保存整個 Steam 市集 (4.7.6) |
+| `mkt_scope` | all | 載入什麼 (4.7.6) |
+| `mkt_auto` | on | 自動重新載入全部 (4.7.6) |
+| `mkt_days` | 30 | 多少天後重新載入 (4.7.6) |
+| `mkt_pause` | 5 | 兩次詢問之間的間隔（秒） (4.7.6) |
+| `mkt_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.7.6) |
+| `mkt_only` | "" | 僅這些遊戲（AppID） (4.7.6) |
+| `mkt_skip` | "" | 略過這些遊戲（AppID） (4.7.6) |
+| `mkt_points` | 60 | 每件物品保留的先前價格數 (4.7.6) |
+| `mkt_results` | 1000 | 搜尋最多顯示的結果數 (4.7.6) |
+| `mkt_convert` | on | 把價格換算成我的貨幣 (4.7.6) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控

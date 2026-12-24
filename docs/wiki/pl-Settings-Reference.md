@@ -322,6 +322,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `inventory_load_pause` | 3.0 | Przerwa między dwoma ekwipunkami (sekundy) (4.3.6) |
 | `inventory_double` | market | Podwójne kliknięcie (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Kolumny (4.3.6) |
+| `inventory_old_prices` | on | Pokazuj stare ceny (na szaro), dopóki nie ma nowych (4.7.6) |
+| `inventory_worth` | on | Zapisuj raz dziennie, ile wart jest ekwipunek (4.7.6) |
+| `inventory_history_auto` | off | Wczytuj historię razem z cenami (jedno pytanie więcej na przedmiot) (4.7.6) |
+| `inventory_history_hours` | 168 | Pytaj ponownie o historię po (godzinach) (4.7.6) |
+| `inventory_history_days` | 0 | Dni historii na przedmiot (0 = wszystko) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `pkgs_recent` | 100000 | Najnowsze numery pakietów w krótkim przebiegu (4.6.2) |
 | `pkgs_pause_ms` | 500 | Przerwa między pytaniami (ms) (4.6.2) |
 | `pkgs_single` | off | Pokazuj w wyszukiwarce pakietów także pakiety z jedną grą (4.6.2) |
+| `mkt_on` | off | Przechowuj cały rynek Steam w pamięci podręcznej (4.7.6) |
+| `mkt_scope` | all | Co wczytać (4.7.6) |
+| `mkt_auto` | on | Samo wczytuj wszystko ponownie (4.7.6) |
+| `mkt_days` | 30 | Wczytaj ponownie po (dniach) (4.7.6) |
+| `mkt_pause` | 5 | Przerwa między pytaniami (sekundy) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna) (4.7.6) |
+| `mkt_only` | "" | Tylko te gry (AppID) (4.7.6) |
+| `mkt_skip` | "" | Pomiń te gry (AppID) (4.7.6) |
+| `mkt_points` | 60 | Wcześniejsze ceny na przedmiot (4.7.6) |
+| `mkt_results` | 1000 | Najwięcej pokazywanych trafień (4.7.6) |
+| `mkt_convert` | on | Przeliczaj ceny na moją walutę (4.7.6) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

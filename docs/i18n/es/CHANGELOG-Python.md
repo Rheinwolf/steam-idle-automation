@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.7.6] – 2026-12-24
+
+### Añadido – El inventario lo recuerda todo
+- **El contenido y los precios se quedan:** la página Inventario se abre al instante con lo último que sabía, incluso sin internet o sin sesión. Los precios viejos se ven en gris en vez de desaparecer. Nunca se vende según un precio viejo; antes se vuelve a preguntar a Steam.
+- **«Historial de precios»:** el clic derecho en un artículo muestra su gráfico con las unidades vendidas; además hay una columna con la tendencia de 30 días y exportación a CSV. «Valor en el tiempo» muestra cuánto valía tu inventario día a día.
+- **«Todo el mercado» (desactivado por defecto):** guarda unos 460.000 artículos con precio y ofertas en la caché y permite buscarlos. Pregunta despacio y sin tu sesión, recuerda por dónde iba y se puede pausar. Todos los límites se pueden ajustar.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
 ## [4.7.5] – 2026-12-24
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

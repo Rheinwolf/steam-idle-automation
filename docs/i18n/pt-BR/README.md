@@ -412,6 +412,7 @@ steam-idle serve playtime
 | 4.7.3 | Atualizações bem visíveis: botões na barra de título, notificação do Windows com contagem regressiva e um cartão enquanto a janela some | ✅ |
 | 4.7.4 | Falhas do dia a dia: arquivos em uso, jogos que a Steam recusa e o login do mercado | ✅ |
 | 4.7.5 | Notificações direto do app do celular, sem ntfy: na hora no Android, preparadas para o iPhone | ✅ |
+| 4.7.6 | Inventário guardado para sempre: conteúdo, preços, histórico e, se quiser, todo o mercado da Steam | ✅ |
 
 ## Comunidade
 

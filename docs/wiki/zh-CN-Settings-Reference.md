@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | 两个库存之间的间隔（秒） (4.3.6) |
 | `inventory_double` | market | 双击 (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 列 (4.3.6) |
+| `inventory_old_prices` | on | 在有新价格之前继续显示旧价格（灰色） (4.7.6) |
+| `inventory_worth` | on | 每天记录一次库存的价值 (4.7.6) |
+| `inventory_history_auto` | off | 与价格一起加载走势（每件物品多问一次） (4.7.6) |
+| `inventory_history_hours` | 168 | 多少小时后重新询问走势 (4.7.6) |
+| `inventory_history_days` | 0 | 每件物品保留的走势天数（0 = 全部） (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | 短轮次中最新的礼包编号数量 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 两次询问的间隔（毫秒） (4.6.2) |
 | `pkgs_single` | off | 在礼包搜索中也显示只含一款游戏的礼包 (4.6.2) |
+| `mkt_on` | off | 在缓存中保存整个 Steam 市场 (4.7.6) |
+| `mkt_scope` | all | 加载什么 (4.7.6) |
+| `mkt_auto` | on | 自动重新加载全部 (4.7.6) |
+| `mkt_days` | 30 | 多少天后重新加载 (4.7.6) |
+| `mkt_pause` | 5 | 两次询问之间的间隔（秒） (4.7.6) |
+| `mkt_rest_minutes` | 5 | “请求过多”后的休息（分钟，每次加倍） (4.7.6) |
+| `mkt_only` | "" | 仅这些游戏（AppID） (4.7.6) |
+| `mkt_skip` | "" | 跳过这些游戏（AppID） (4.7.6) |
+| `mkt_points` | 60 | 每件物品保留的以前价格数 (4.7.6) |
+| `mkt_results` | 1000 | 搜索最多显示的结果数 (4.7.6) |
+| `mkt_convert` | on | 把价格换算成我的货币 (4.7.6) |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控

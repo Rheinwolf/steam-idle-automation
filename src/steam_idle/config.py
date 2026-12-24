@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -919,6 +919,12 @@ class Settings:
     inventory_double: str = "market"
     inventory_columns: list[str] = field(default_factory=lambda: [
         "name", "game", "kind", "count", "net", "total", "state"])
+    inventory_old_prices: bool = True      # v4.7.6: what is kept (inventory.py)
+    inventory_worth: bool = True
+    inventory_history_auto: bool = False
+    inventory_history_hours: int = 168
+    inventory_history_days: int = 0        # 0 = everything Steam knows
+    inventory_chart_days: int = 365
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -1121,6 +1127,20 @@ class Settings:
     pkgs_recent: int = 100_000             # newest numbers the short walk looks at again
     pkgs_pause_ms: int = 500               # pause between two questions
     pkgs_single: bool = False              # pack search: also packages with only one game
+    # v4.7.6: everything on the Steam market in the cache (market_catalog.LIMITS and SWITCHES have the same values)
+    mkt_on: bool = False
+    mkt_paused: bool = False
+    mkt_scope: str = "all"                 # all | steam (cards, backgrounds …) | games
+    mkt_only: str = ""                     # AppIDs, "" = every game
+    mkt_skip: str = ""
+    mkt_auto: bool = True                  # through everything again after mkt_days
+    mkt_days: int = 30
+    mkt_pause: int = 5                     # seconds between two questions
+    mkt_rest_minutes: int = 5              # after "too many requests"; doubles every time
+    mkt_points: int = 60                   # earlier prices kept per thing
+    mkt_convert: bool = True               # show the prices in the own currency
+    mkt_results: int = 1000                # lines a search shows
+    mkt_order: str = "dear"                # dear | cheap | offers | name
     cart_max_items: int = 50               # into the cart with one click at most
     cart_batch: int = 10                   # sent to Steam together
     cart_pause_ms: int = 1000              # pause between two of these
@@ -1465,8 +1485,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
-        from . import bundles as _bd, cart as _cart, steam_packages as _sp
-        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings)}.items():
+        from . import bundles as _bd, cart as _cart, market_catalog as _mc, steam_packages as _sp
+        for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings),
+                           **_mc.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

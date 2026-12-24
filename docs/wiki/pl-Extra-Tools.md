@@ -27,6 +27,11 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Własne zasady:** najniższą cenę, liczbę zostawianych sztuk, rodzaje, limity dzienne, przerwy, kolumny i podwójne kliknięcie ustawiasz wprost na stronie. Okno rynku zachowuje własne, ostrożniejsze zasady. Listę można zapisać jako plik CSV.
 - **Sprawdzone tylko na przykładowych danych:** niczego z tego nie wypróbowano jeszcze na prawdziwym koncie Steam. Zacznij od taniego przedmiotu.
 
+### Ekwipunek pamięta wszystko (4.7.6)
+- **Zawartość i ceny zostają:** strona Ekwipunek otwiera się od razu z ostatnim znanym stanem, także bez internetu i bez logowania. Stare ceny szarzeją, zamiast znikać. Nic nie jest sprzedawane według starej ceny; najpierw program pyta Steam ponownie.
+- **„Historia cen”:** kliknięcie prawym przyciskiem na przedmiot pokazuje wykres z liczbą sprzedanych sztuk; jest też kolumna z trendem 30 dni i eksport do CSV. „Wartość w czasie” pokazuje, ile twój ekwipunek był wart dzień po dniu.
+- **„Cały rynek” (domyślnie wyłączone):** zapisuje około 460 000 przedmiotów z ceną i ofertami w pamięci podręcznej i pozwala je przeszukiwać. Pyta powoli i bez twojego logowania, pamięta miejsce i można to wstrzymać. Wszystkie limity da się ustawić.
+
 ## 💖 Lista życzeń i alarm promocji (3.1.9)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

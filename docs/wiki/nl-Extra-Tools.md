@@ -27,6 +27,11 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **Eigen regels:** laagste prijs, exemplaren die blijven, soorten, daglimieten, pauzes, kolommen en dubbelklik stel je op de pagina zelf in. Het marktvenster houdt zijn eigen, voorzichtigere regels. De lijst kan als CSV-bestand worden opgeslagen.
 - **Alleen met voorbeeldgegevens getest:** niets hiervan is al op een echt Steam-account geprobeerd. Begin met een goedkoop voorwerp.
 
+### De inventaris onthoudt alles (4.7.6)
+- **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
+- **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.
+- **‘Hele markt’ (standaard uit):** zet ongeveer 460.000 voorwerpen met prijs en aanbiedingen in de cache en maakt ze doorzoekbaar. Er wordt langzaam en zonder je aanmelding gevraagd, de plek wordt onthouden en pauzeren kan altijd. Alle grenzen zijn instelbaar.
+
 ## 💖 Verlanglijst en koopjesalarm (3.1.9)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 

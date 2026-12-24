@@ -20,6 +20,7 @@ from .debug_log import dlog_info, dlog_warn
 SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
 SELL_ORDER_HOURS = 0.1      # buy orders move faster
 SKIP_PROTECTED = "protected"
+SAVE_EVERY = 25             # prices of a long run are written down in between (v4.7.6)
 
 
 # the options page: key and kind of control; the rest is folded away under "Advanced"
@@ -151,6 +152,11 @@ class MarketDesk:
         return SELL_PRICE_HOURS
 
     @property
+    def view_hours(self) -> float:
+        """Prices up to this age are shown; for a sale only :attr:`fresh_hours` counts."""
+        return self.options["market_price_hours"]
+
+    @property
     def currency(self) -> int:
         return self.wallet.currency if self.wallet.known else self.options["market_currency"]
 
@@ -251,7 +257,7 @@ class MarketDesk:
         return text if self.wallet.known else text + " " + self.t("mk_no_wallet")
 
     def price_of(self, item: mk.Item) -> Optional[mk.Price]:
-        return self.book.get(item.market_key, self.currency, self.options["market_price_hours"])
+        return self.book.get(item.market_key, self.currency, self.view_hours)
 
     def net_of(self, item: mk.Item) -> Optional[int]:
         """What one piece brings by the chosen rule, after the fees."""
@@ -283,6 +289,8 @@ class MarketDesk:
                     self.pause(self.options["market_price_pause"])
                 self.book.put(name, currency, self._patient(lambda n=name: self.client.price(n, currency)))
                 self.done = number + 1
+                if self.done % SAVE_EVERY == 0:
+                    self.book.save()
                 self._say(self.t("mk_pricing", n=self.done, total=self.total))
         finally:
             if self.done:
@@ -304,7 +312,7 @@ class MarketDesk:
 
     def highest_order(self, hash_name: str) -> Optional[int]:
         """The most somebody offers to pay right now, ``None`` = not asked for or nobody."""
-        found = self.orders_of(hash_name)
+        found = self.orders_of(hash_name, self.view_hours)
         return found.highest if found is not None else None
 
     def _ask_orders(self, names: Iterable[str], hours: Optional[float] = None) -> None:
@@ -593,7 +601,10 @@ class MarketDesk:
     def plan(self, items: Iterable[mk.Item], to_orders: bool = False) -> mk.Plan:
         sold, value = self.log.today(self.client.steamid)
         chosen = list(items)
-        prices = {i.market_key: p for i in chosen if (p := self.price_of(i)) is not None}
+        # what is only shown because nothing newer is known must not become an offer (v4.7.6)
+        hours = max(self.fresh_hours, self.options["market_price_hours"])
+        prices = {i.market_key: p for i in chosen
+                  if (p := self.book.get(i.market_key, self.currency, hours)) is not None}
         orders = {i.market_key: o for i in chosen if (o := self.orders_of(i.market_key, SELL_ORDER_HOURS)) is not None}
         guard = self.protected
         plan = mk.make_plan([i for i in chosen if i.market_key not in guard], prices, self.wallet, self.sell_options,

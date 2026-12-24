@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.7.6] – 2026-12-24
+
+### Neu – Das Inventar merkt sich alles
+- **Inhalt und Preise bleiben:** Die Inventar-Seite öffnet sofort mit dem letzten Stand, auch ohne Internet oder Anmeldung. Alte Preise werden grau statt zu verschwinden. Verkauft wird nie nach einem alten Preis; vorher wird Steam neu gefragt.
+- **„Preisverlauf“:** Rechtsklick auf einen Gegenstand zeigt sein Diagramm mit verkauften Stückzahlen, dazu gibt es eine Spalte für den 30-Tage-Trend und den Export als CSV. „Wertverlauf“ zeigt, was dein Inventar Tag für Tag wert war.
+- **„Ganzer Markt“ (standardmäßig aus):** Legt rund 460.000 Gegenstände mit Preis und Angeboten in den Cache und macht sie durchsuchbar. Gefragt wird langsam und ohne deine Anmeldung, die Stelle wird gemerkt, anhalten geht jederzeit. Alle Grenzen sind einstellbar.
+- **Tests:** +16 (`tests/test_price_history.py`), +22 (`tests/test_market_catalog.py`), +2 (`tests/test_qt_inventory.py`)
+
 ## [4.7.5] – 2026-12-24
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

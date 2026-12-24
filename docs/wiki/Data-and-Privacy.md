@@ -21,6 +21,8 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `family.json` (4.1.2) | Steam family: members, shared games, last played |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Change log, loaded from GitHub |
 | `steam_packages` / `steam_cache.db` (4.6.2) | Package catalog: every package of Steam: name, price, contents, also those outside the Store. Refresh asks for prices and changes and deletes nothing. |
+| `price_history` / `steam_cache.db` (4.7.6) | Price histories: what items used to cost and what your inventory was worth. Refresh marks them as old, the next look asks Steam again; nothing is lost. |
+| `market_catalog` / `steam_cache.db` (4.7.6) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
 | `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |

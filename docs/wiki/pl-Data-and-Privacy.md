@@ -21,6 +21,8 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `family.json` (4.1.2) | Rodzina Steam: członkowie, wspólne gry, ostatnio grane |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Lista zmian, pobrane z GitHuba |
 | `steam_packages` / `steam_cache.db` (4.6.2) | Katalog pakietów: każdy pakiet Steam: nazwa, cena, zawartość, także poza sklepem. Odświeżanie pyta o ceny i zmiany i niczego nie usuwa. |
+| `price_history` / `steam_cache.db` (4.7.6) | Historie cen: ile kosztowały przedmioty i ile wart był twój ekwipunek. Odświeżenie oznacza je jako stare, przy następnym spojrzeniu Steam zostanie zapytany ponownie; nic nie ginie. |
+| `market_catalog` / `steam_cache.db` (4.7.6) | Rynek Steam: każdy przedmiot z rynku Steam z ceną i ofertami. Odświeżenie przechodzi rynek od nowa i niczego nie usuwa. |
 | `own_games.json` (4.1.5) | twoje własne gry z ostatnich minut, aby następny program nie wziął ich za inne urządzenie |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
 | `window_python.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |

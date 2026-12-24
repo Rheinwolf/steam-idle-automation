@@ -322,6 +322,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `inventory_load_pause` | 3.0 | Pause between two inventories (seconds) (4.3.6) |
 | `inventory_double` | market | Double-click (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Columns (4.3.6) |
+| `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (4.7.6) |
+| `inventory_worth` | on | Write down once a day what the inventory is worth (4.7.6) |
+| `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (4.7.6) |
+| `inventory_history_hours` | 168 | Ask for a price history again after (hours) (4.7.6) |
+| `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `pkgs_recent` | 100000 | Newest package numbers in the short run (4.6.2) |
 | `pkgs_pause_ms` | 500 | Pause between questions (ms) (4.6.2) |
 | `pkgs_single` | off | Show packages with a single game in the pack search, too (4.6.2) |
+| `mkt_on` | off | Keep the whole Steam market in the cache (4.7.6) |
+| `mkt_scope` | all | What to load (4.7.6) |
+| `mkt_auto` | on | Load everything again by itself (4.7.6) |
+| `mkt_days` | 30 | Load again after (days) (4.7.6) |
+| `mkt_pause` | 5 | Pause between two questions (seconds) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.7.6) |
+| `mkt_only` | "" | Only these games (AppIDs) (4.7.6) |
+| `mkt_skip` | "" | Leave out these games (AppIDs) (4.7.6) |
+| `mkt_points` | 60 | Earlier prices to keep per item (4.7.6) |
+| `mkt_results` | 1000 | Most hits a search shows (4.7.6) |
+| `mkt_convert` | on | Convert prices into my currency (4.7.6) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote

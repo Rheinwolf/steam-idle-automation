@@ -27,6 +27,11 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **Regole proprie:** prezzo minimo, copie che restano, tipi, limiti giornalieri, pause, colonne e doppio clic si impostano direttamente nella pagina. La finestra del mercato mantiene le proprie regole, più prudenti. L'elenco si può salvare come file CSV.
 - **Provato solo con dati di esempio:** niente di tutto questo è stato ancora provato su un vero account Steam. Comincia con un oggetto economico.
 
+### L’inventario ricorda tutto (4.7.6)
+- **Contenuto e prezzi restano:** la pagina Inventario si apre subito con l’ultimo stato noto, anche senza internet o senza accesso. I prezzi vecchi diventano grigi invece di sparire. Non si vende mai in base a un prezzo vecchio; prima si chiede di nuovo a Steam.
+- **«Storico prezzi»:** il clic destro su un oggetto mostra il suo grafico con i pezzi venduti; in più ci sono una colonna con la tendenza a 30 giorni e l’esportazione in CSV. «Valore nel tempo» mostra quanto valeva il tuo inventario giorno per giorno.
+- **«Tutto il mercato» (disattivato di base):** mette circa 460.000 oggetti con prezzo e offerte nella cache e li rende ricercabili. Chiede lentamente e senza il tuo accesso, ricorda il punto e si può mettere in pausa. Tutti i limiti sono regolabili.
+
 ## 💖 Lista desideri e allarme offerte (3.1.9)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

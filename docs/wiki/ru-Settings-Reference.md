@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | Пауза между двумя инвентарями (секунды) (4.3.6) |
 | `inventory_double` | market | Двойной щелчок (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Столбцы (4.3.6) |
+| `inventory_old_prices` | on | Показывать старые цены (серым), пока нет новых (4.7.6) |
+| `inventory_worth` | on | Раз в день записывать, сколько стоит инвентарь (4.7.6) |
+| `inventory_history_auto` | off | Загружать историю вместе с ценами (на один вопрос больше на предмет) (4.7.6) |
+| `inventory_history_hours` | 168 | Спрашивать историю снова через (часов) (4.7.6) |
+| `inventory_history_days` | 0 | Дней истории на предмет (0 = всё) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | Самые новые номера в коротком проходе (4.6.2) |
 | `pkgs_pause_ms` | 500 | Пауза между вопросами (мс) (4.6.2) |
 | `pkgs_single` | off | Показывать в поиске наборов и пакеты с одной игрой (4.6.2) |
+| `mkt_on` | off | Хранить всю площадку Steam в кэше (4.7.6) |
+| `mkt_scope` | all | Что загружать (4.7.6) |
+| `mkt_auto` | on | Загружать всё заново автоматически (4.7.6) |
+| `mkt_days` | 30 | Загружать заново через (дней) (4.7.6) |
+| `mkt_pause` | 5 | Пауза между вопросами (секунды) (4.7.6) |
+| `mkt_rest_minutes` | 5 | Пауза после «слишком много запросов» (минуты, каждый раз удваивается) (4.7.6) |
+| `mkt_only` | "" | Только эти игры (AppID) (4.7.6) |
+| `mkt_skip` | "" | Пропустить эти игры (AppID) (4.7.6) |
+| `mkt_points` | 60 | Хранить прежних цен на предмет (4.7.6) |
+| `mkt_results` | 1000 | Показывать не больше результатов (4.7.6) |
+| `mkt_convert` | on | Пересчитывать цены в мою валюту (4.7.6) |
 | `cleanup_steam_leftovers` | вкл | остатки Steam |
 
 ## Пульт с телефона

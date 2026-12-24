@@ -21,6 +21,8 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `family.json` (4.1.2) | Famille Steam : membres, jeux partagés, dernières parties |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Journal des modifications, chargé depuis GitHub |
 | `steam_packages` / `steam_cache.db` (4.6.2) | Catalogue des packages: tous les packages de Steam : nom, prix, contenu, même hors du magasin. Actualiser demande les prix et les changements et ne supprime rien. |
+| `price_history` / `steam_cache.db` (4.7.6) | Historiques de prix: ce que les objets coûtaient et ce que valait ton inventaire. Actualiser les marque comme anciens, Steam est redemandé à la prochaine consultation ; rien n'est perdu. |
+| `market_catalog` / `steam_cache.db` (4.7.6) | Marché Steam: chaque objet du marché Steam avec prix et offres. Actualiser parcourt à nouveau le marché et ne supprime rien. |
 | `own_games.json` (4.1.5) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |

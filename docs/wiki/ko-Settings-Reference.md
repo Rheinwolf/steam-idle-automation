@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | 보관함 사이 대기 시간 (초) (4.3.6) |
 | `inventory_double` | market | 두 번 클릭 (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | 열 (4.3.6) |
+| `inventory_old_prices` | on | 새 가격이 올 때까지 이전 가격을 (회색으로) 계속 표시 (4.7.6) |
+| `inventory_worth` | on | 하루에 한 번 보관함의 가치를 적어 두기 (4.7.6) |
+| `inventory_history_auto` | off | 가격과 함께 추이도 불러오기 (아이템마다 질문 하나 추가) (4.7.6) |
+| `inventory_history_hours` | 168 | 추이를 다시 묻는 간격(시간) (4.7.6) |
+| `inventory_history_days` | 0 | 아이템마다 보관할 추이 일수 (0 = 전체) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | 짧은 순회에서 확인할 최신 패키지 번호 수 (4.6.2) |
 | `pkgs_pause_ms` | 500 | 질문 사이 간격(ms) (4.6.2) |
 | `pkgs_single` | off | 패키지 검색에 게임이 하나뿐인 패키지도 표시 (4.6.2) |
+| `mkt_on` | off | Steam 장터 전체를 캐시에 보관 (4.7.6) |
+| `mkt_scope` | all | 불러올 것 (4.7.6) |
+| `mkt_auto` | on | 자동으로 전부 다시 불러오기 (4.7.6) |
+| `mkt_days` | 30 | 다시 불러오는 간격(일) (4.7.6) |
+| `mkt_pause` | 5 | 질문 사이 간격(초) (4.7.6) |
+| `mkt_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (4.7.6) |
+| `mkt_only` | "" | 이 게임만 (AppID) (4.7.6) |
+| `mkt_skip` | "" | 이 게임 제외 (AppID) (4.7.6) |
+| `mkt_points` | 60 | 아이템마다 보관할 이전 가격 수 (4.7.6) |
+| `mkt_results` | 1000 | 검색에 표시할 최대 결과 수 (4.7.6) |
+| `mkt_convert` | on | 가격을 내 통화로 환산 (4.7.6) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

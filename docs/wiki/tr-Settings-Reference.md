@@ -322,6 +322,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `inventory_load_pause` | 3.0 | İki envanter arasındaki bekleme (saniye) (4.3.6) |
 | `inventory_double` | market | Çift tıklama (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | Sütunlar (4.3.6) |
+| `inventory_old_prices` | on | Yenisi gelene kadar eski fiyatları (gri) göster (4.7.6) |
+| `inventory_worth` | on | Envanterin değerini günde bir kez yaz (4.7.6) |
+| `inventory_history_auto` | off | Geçmişi fiyatlarla birlikte yükle (eşya başına bir soru daha) (4.7.6) |
+| `inventory_history_hours` | 168 | Fiyat geçmişini şu kadar saat sonra yeniden sor (4.7.6) |
+| `inventory_history_days` | 0 | Eşya başına saklanacak geçmiş günü (0 = tümü) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `pkgs_recent` | 100000 | Kısa turdaki en yeni paket numaraları (4.6.2) |
 | `pkgs_pause_ms` | 500 | İki soru arasındaki ara (ms) (4.6.2) |
 | `pkgs_single` | off | Paket aramasında tek oyunlu paketleri de göster (4.6.2) |
+| `mkt_on` | off | Tüm Steam pazarını önbellekte tut (4.7.6) |
+| `mkt_scope` | all | Ne yüklensin (4.7.6) |
+| `mkt_auto` | on | Her şeyi kendiliğinden yeniden yükle (4.7.6) |
+| `mkt_days` | 30 | Şu kadar gün sonra yeniden yükle (4.7.6) |
+| `mkt_pause` | 5 | İki soru arasındaki ara (saniye) (4.7.6) |
+| `mkt_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (4.7.6) |
+| `mkt_only` | "" | Yalnızca bu oyunlar (AppID) (4.7.6) |
+| `mkt_skip` | "" | Bu oyunları atla (AppID) (4.7.6) |
+| `mkt_points` | 60 | Eşya başına saklanacak önceki fiyat (4.7.6) |
+| `mkt_results` | 1000 | En fazla gösterilecek sonuç (4.7.6) |
+| `mkt_convert` | on | Fiyatları para birimime çevir (4.7.6) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası

@@ -322,6 +322,11 @@
 | `inventory_load_pause` | 3.0 | الفاصل بين مخزونين (ثوانٍ) (4.3.6) |
 | `inventory_double` | market | النقر المزدوج (4.3.6) |
 | `inventory_columns` | name, game, kind, count, net, total, state | الأعمدة (4.3.6) |
+| `inventory_old_prices` | on | الاستمرار في عرض الأسعار القديمة (بالرمادي) حتى تتوفر الجديدة (4.7.6) |
+| `inventory_worth` | on | تدوين قيمة المخزون مرة في اليوم (4.7.6) |
+| `inventory_history_auto` | off | تحميل السجل مع الأسعار (سؤال إضافي لكل عنصر) (4.7.6) |
+| `inventory_history_hours` | 168 | السؤال عن السجل مجددًا بعد (ساعات) (4.7.6) |
+| `inventory_history_days` | 0 | أيام السجل المحفوظة لكل عنصر (0 = الكل) (4.7.6) |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
@@ -355,6 +360,17 @@
 | `pkgs_recent` | 100000 | أحدث أرقام الحزم في الجولة القصيرة (4.6.2) |
 | `pkgs_pause_ms` | 500 | فاصل بين سؤالين (مللي ثانية) (4.6.2) |
 | `pkgs_single` | off | إظهار الحزم ذات اللعبة الواحدة أيضًا في البحث عن الحزم (4.6.2) |
+| `mkt_on` | off | إبقاء سوق Steam كله في الذاكرة المؤقتة (4.7.6) |
+| `mkt_scope` | all | ما يُحمَّل (4.7.6) |
+| `mkt_auto` | on | إعادة تحميل كل شيء تلقائيًا (4.7.6) |
+| `mkt_days` | 30 | إعادة التحميل بعد (أيام) (4.7.6) |
+| `mkt_pause` | 5 | الفاصل بين سؤالين (ثوانٍ) (4.7.6) |
+| `mkt_rest_minutes` | 5 | الاستراحة بعد «طلبات كثيرة جدًا» (دقائق، تتضاعف كل مرة) (4.7.6) |
+| `mkt_only` | "" | هذه الألعاب فقط (AppID) (4.7.6) |
+| `mkt_skip` | "" | تجاوز هذه الألعاب (AppID) (4.7.6) |
+| `mkt_points` | 60 | الأسعار السابقة المحفوظة لكل عنصر (4.7.6) |
+| `mkt_results` | 1000 | أقصى عدد نتائج يعرضه البحث (4.7.6) |
+| `mkt_convert` | on | تحويل الأسعار إلى عملتي (4.7.6) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف
