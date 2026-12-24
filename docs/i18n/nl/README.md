@@ -62,7 +62,7 @@ Tien kant-en-klare ontwerpen of je eigen kleuren. Eén klik is genoeg, het venst
 </tr>
 </table>
 
-<sub>Klik op een afbeelding om die groot te zien. De games en getallen op de afbeeldingen zijn verzonnen. De afbeeldingen tonen het Python-programma.</sub>
+<sub>Klik op een afbeelding om die groot te zien. De games en getallen op de afbeeldingen zijn verzonnen.</sub>
 <!-- tour:end -->
 
 ## Eén programma voor de pc
@@ -141,7 +141,7 @@ Je krijgt het overzicht met voortgang en resterende tijd, starten/stoppen voor �
 
 ### 📱 Telefoon-app voor Android en iPhone (nieuw in 3.0.8)
 
-Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Eén Flutter-codebasis voor beide telefoons (`mobile/`); elke release levert hem met hetzelfde versienummer als de pc-programma's.
+Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Eén Flutter-codebasis voor beide telefoons (`mobile/`); elke release levert hem met hetzelfde versienummer als het pc-programma.
 
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` uit de release, open hem en sta één keer *Onbekende apps installeren* toe. Updates installeren over de oude versie heen.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.

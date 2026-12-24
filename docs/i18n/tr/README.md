@@ -62,7 +62,7 @@ On hazır tasarım ya da kendi renkleriniz. Bir tıklama yeter, pencere hemen de
 </tr>
 </table>
 
-<sub>Büyük görmek için bir resme tıklayın. Resimlerdeki oyunlar ve sayılar uydurmadır. Resimler Python programını gösterir.</sub>
+<sub>Büyük görmek için bir resme tıklayın. Resimlerdeki oyunlar ve sayılar uydurmadır.</sub>
 <!-- tour:end -->
 
 ## PC için tek program
@@ -141,7 +141,7 @@ Programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve
 
 ### 📱 Android ve iPhone için telefon uygulaması (3.0.8 ile yeni)
 
-Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca QR tarayıcı, birden çok PC ve arka planda bildirimler. İki telefon için tek bir Flutter kodu (`mobile/`); her sürüm onu PC programlarıyla aynı sürüm numarasıyla getirir.
+Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca QR tarayıcı, birden çok PC ve arka planda bildirimler. İki telefon için tek bir Flutter kodu (`mobile/`); her sürüm onu PC programıyla aynı sürüm numarasıyla getirir.
 
 - **Android:** sürümden `SteamIdleAutomation-vX.Y.Z-Android.apk` dosyasını indirin, açın ve bir kez *Bilinmeyen uygulamaları yükle* izni verin. Güncellemeler eski sürümün üzerine kurulur.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.

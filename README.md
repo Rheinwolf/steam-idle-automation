@@ -60,7 +60,7 @@ Ten ready-made designs or your own colours. A click is enough, the window change
 </tr>
 </table>
 
-<sub>Click a picture to see it large. The games and numbers in the pictures are made up. The pictures show the Python program.</sub>
+<sub>Click a picture to see it large. The games and numbers in the pictures are made up.</sub>
 <!-- tour:end -->
 
 ## One program for the PC
