@@ -241,18 +241,16 @@ def _replace_with_retry(src: Path, dst: Path) -> None:
             delay = min(delay * 2, 1.0)
 
 
-def _read_text(path: Path, retries: int = READ_RETRIES) -> str:
-    """The text of a file; waits a moment while another program holds it open (``PermissionError``)."""
+def _patiently(read: Callable[[], Any], retries: int = READ_RETRIES) -> Any:
+    """What ``read()`` returns; waits a moment while another program holds the file open (``PermissionError``)."""
     delay = 0.05
-    for attempt in range(retries):
+    for _ in range(retries - 1):
         try:
-            return path.read_text(encoding="utf-8")
+            return read()
         except PermissionError:
-            if attempt == retries - 1:
-                raise
             time.sleep(delay)
             delay = min(delay * 2, 1.0)
-    raise AssertionError("unreachable")
+    return read()
 
 
 def _fsync_dir(folder: Path) -> None:
@@ -272,7 +270,7 @@ def _fsync_dir(folder: Path) -> None:
 
 def _is_valid(path: Path, validate: Optional[Callable[[str], Any]]) -> bool:
     try:
-        text = _read_text(path)
+        text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return False
     if not text.strip():
@@ -390,7 +388,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
     retries = 1 if _last_status.get(key) == STATUS_LOCKED else READ_RETRIES
 
     def parse(p: Path) -> Any:
-        value = json.loads(_read_text(p, retries))
+        value = json.loads(p.read_text(encoding="utf-8"))
         if expect is not None and not isinstance(value, expect):
             raise ValueError(f"expected {expect.__name__}")
         return value
@@ -399,7 +397,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
         bak = path.with_name(path.name + BACKUP_SUFFIX)
         if recover and bak.exists():
             try:
-                value = parse(bak)
+                value = _patiently(lambda: parse(bak), retries)
                 _last_status[key] = STATUS_RECOVERED
                 _log("warn", f"{path.name} was missing; restored the values from {bak.name}")
                 return value
@@ -408,7 +406,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
         _last_status[key] = STATUS_MISSING
         return default
     try:
-        value = parse(path)
+        value = _patiently(lambda: parse(path), retries)
         _last_status[key] = STATUS_OK
         return value
     except FileNotFoundError:           # taken away between the look and the reading
@@ -421,7 +419,7 @@ def read_json(path: Path, default: Any = None, *, expect: Optional[type] = None,
     if recover:
         bak = path.with_name(path.name + BACKUP_SUFFIX)
         try:
-            value = parse(bak)
+            value = _patiently(lambda: parse(bak), retries)
             _last_status[key] = STATUS_RECOVERED
             _log("warn", f"{path.name} was damaged ({reason}); kept it as {path.name}{CORRUPT_SUFFIX} "
                          f"and used the last good backup {bak.name}")
