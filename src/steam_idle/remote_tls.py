@@ -7,12 +7,10 @@ asked. A new certificate (renewal) is accepted by the phone without scanning
 again: the PC proves it with an HMAC made with the pairing secret that only
 paired phones know (``GET /api/v1/cert``).
 
-No cryptography of our own: the key and the certificate come from the
-``cryptography`` package (OpenSSL), the TLS connections from Python's ``ssl``
-(OpenSSL), SHA-256 and HMAC from ``hashlib``/``hmac``. Without ``cryptography``
-installed the remote falls back to plain HTTP (``available()`` says why). The
-Flutter edition (``flutter_preview/lib/core/remote_tls.dart``) writes the same
-files, so the fingerprint stays the same when you switch programs.
+No cryptography of our own: the key and the certificate come from the ``cryptography`` package
+(OpenSSL), the TLS connections from Python's ``ssl`` (OpenSSL), SHA-256 and HMAC from
+``hashlib``/``hmac``. Without ``cryptography`` installed the remote falls back to plain HTTP
+(``available()`` says why).
 """
 from __future__ import annotations
 
@@ -201,7 +199,7 @@ class CertInfo:
 
 
 class CertStore:
-    """The certificate files in the data folder (shared with the Flutter edition)."""
+    """The certificate files in the data folder."""
 
     def __init__(self, folder: Path) -> None:
         self.folder = Path(folder)
@@ -238,7 +236,7 @@ class CertStore:
         self.folder.mkdir(parents=True, exist_ok=True)
         _write_private(self.key_file, pem("PRIVATE KEY", key_der))
         from . import safe_store
-        # Atomic: a crash can never leave half a certificate that both apps would reject.
+        # Atomic: a crash can never leave half a certificate that would be rejected.
         safe_store.atomic_write_text(self.cert_file, pem("CERTIFICATE", der), keep_backup=False)
         fp = fingerprint(der)
         safe_store.atomic_write_json(self.meta_file, {"created": now, "fingerprint": fp}, indent=None,

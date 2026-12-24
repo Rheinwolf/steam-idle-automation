@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:steam_idle_preview/core/column_filter.dart' show cellMatches;
 
 import '../api/models.dart';
 import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
+import '../shared/column_filter.dart';
 import 'change_log_page.dart';
 import 'detail_page.dart';
 import 'pair_page.dart';

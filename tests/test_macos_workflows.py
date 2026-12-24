@@ -79,8 +79,7 @@ class MacWorkflowTest(unittest.TestCase):
         self.assertIn('gh release create "$tag" --prerelease',
                       (ROOT / "packaging/announce_release.sh").read_text(encoding="utf-8"))
         publish = text[text.index("\n  publish:"):text.index("\n  build-linux:")]
-        for job in ("build-windows", "build-flutter-windows", "build-windows-arm64", "build-flutter-windows-arm64",
-                    "build-windows-setup"):
+        for job in ("build-windows", "build-windows-arm64", "build-windows-setup"):
             self.assertRegex(publish, rf"needs: \[[^\]]*\b{job}[,\]]")
         self.assertIn('gh release edit "$TAG" --prerelease=false', publish)
 

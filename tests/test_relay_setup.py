@@ -1,10 +1,8 @@
 """Setting up the letter box in the user's Cloudflare account, against a stand-in; and the Tailscale check."""
 from __future__ import annotations
 
-import contextlib
 import email
 import email.policy
-import io
 import json
 import re
 import shutil
@@ -198,23 +196,17 @@ class TailscaleTest(unittest.TestCase):
 
 
 class GeneratedFilesTest(unittest.TestCase):
-    """The Flutter program and the phone apps carry the same letter box and the same texts."""
+    """The phone apps carry the same texts."""
 
     def test_they_are_current(self):
         with tempfile.TemporaryDirectory() as tmp:
-            core, phone = Path(tmp, "core"), Path(tmp, "strings")
+            phone = Path(tmp, "strings")
             shutil.copytree(relay_l10n.PHONE, phone)
-            core.mkdir()
-            for path in relay_l10n.CORE.glob("l10n_*.dart"):
-                shutil.copy(path, core)
-            with mock.patch.multiple(relay_l10n, CORE=core, PHONE=phone, WORKER=core / "relay_worker.dart"), \
-                    contextlib.redirect_stdout(io.StringIO()):
-                relay_l10n.desktop()
+            with mock.patch.object(relay_l10n, "PHONE", phone):
                 relay_l10n.phone()
-            for made, there in ((core, relay_l10n.CORE), (phone, relay_l10n.PHONE)):
-                for path in made.iterdir():
-                    self.assertEqual(path.read_text(encoding="utf-8"), (there / path.name).read_text(encoding="utf-8"),
-                                     f"{path.name}: run python packaging/relay_l10n.py")
+            for path in phone.iterdir():
+                self.assertEqual(path.read_text(encoding="utf-8"), (relay_l10n.PHONE / path.name).read_text(encoding="utf-8"),
+                                 f"{path.name}: run python packaging/relay_l10n.py")
 
 
 if __name__ == "__main__":

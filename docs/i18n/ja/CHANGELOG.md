@@ -9,6 +9,11 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.9] – 2026-12-24
+
+### 変更 – PC 用プログラムは 1 つ、その 1
+- **Flutter 版はもうビルドされません：** スマホアプリは、共有していた部分の独自のコピーを持っています。
+
 ## [2.2.8] – 2026-12-24
 
 ### 追加 – お別れリリース

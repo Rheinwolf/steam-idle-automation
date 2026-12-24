@@ -6,9 +6,7 @@ can let the app collect the pictures of all games, DLC, demos ... in the backgro
 off by default): some 290,000 of them, about 12 GB in the normal size.
 
 They live in **one** database file (``store_pictures.db``) and not in a folder: hundreds of thousands
-of tiny files make Explorer, backups and virus scanners crawl. Both apps use the same file, format and
-options (``flutter_preview/lib/core/store_pictures.dart``); a small note in it ("this app is at work")
-keeps them from loading the same pictures twice.
+of tiny files make Explorer, backups and virus scanners crawl. A small note in it ("this app is at work") keeps them from loading the same pictures twice.
 
 Analogy: this is the archive in the basement. The lists drop off single photos at the counter; the
 archivist (:class:`Worker`) carries boxes of 100 down, puts the ledger straight after every box and
@@ -51,7 +49,7 @@ SIZES = ("small", "normal", "large")
 SCOPES = ("store", "library", "wishlist")
 WHEN = ("always", "idle", "window")
 KIND_KEYS = ("spic_games", "spic_dlc", "spic_demos", "spic_software", "spic_other")
-# setting -> default; the same keys and values in the Flutter app
+# setting -> default
 DEFAULTS: dict[str, Any] = {
     "spic_on": False,
     "spic_paused": False,
@@ -608,7 +606,7 @@ def _drop(path: str) -> None:
 
 def take_over(archive: Archive, folder: Path, halt: Callable[[], bool] = lambda: False) -> int:
     """Bring the pictures and notes of ``cover_cache`` into the database: copy, read back, compare, and only
-    then delete the file. May be interrupted at any time and goes on with what is left. Both apps may do it
+    then delete the file. May be interrupted at any time and goes on with what is left. Several windows may do it
     at once. Returns the number of pictures; raises ``OSError``/``sqlite3.Error`` when the disk is full ..."""
     names, parts = _old_files(folder)
     notes, count = _old_notes(folder), 0

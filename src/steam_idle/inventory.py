@@ -8,8 +8,7 @@ time, nothing is sent without a confirmed list). New here:
 * own rules for clearing out: by default nothing is kept back except what is expensive or protected,
 * a protection for single items that holds for every way of selling or destroying them.
 
-``flutter_preview/lib/core/inventory.dart`` follows the same rules; both are checked with
-``tests/fixtures/shared/inventory.json``.
+It is checked with ``tests/fixtures/shared/inventory.json``.
 """
 
 from __future__ import annotations

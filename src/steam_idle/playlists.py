@@ -10,9 +10,8 @@ It stays one and the same Playtime run, so stopping, pausing, schedules, the pho
 during an update and "Stop everything" need to know nothing about it. The run just reads its settings
 through :class:`RunView`, which answers with the values of the chosen list and passes everything else on.
 
-``config.json`` (shared with the Flutter app): ``playlists`` (list of dicts, see :data:`DEFAULTS`),
-``playlist_active`` ("" = the whole library, :data:`PAID` or the id of a list) and ``playlist_paid``.
-Both apps check these rules against ``tests/fixtures/shared/playlists.json``.
+``config.json``: ``playlists`` (list of dicts, see :data:`DEFAULTS`), ``playlist_active`` ("" = the
+whole library, :data:`PAID` or the id of a list) and ``playlist_paid``. The rules are checked against ``tests/fixtures/shared/playlists.json``.
 """
 from __future__ import annotations
 

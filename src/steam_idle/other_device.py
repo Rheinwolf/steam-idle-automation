@@ -42,7 +42,7 @@ SOURCES = ("profile", "devices")
 MODES = ("playtime", "achievements", "cards")
 ACTIONS = ("pause", "notify")
 OWN_GRACE_SECONDS = 300.0  # the Steam profile lags behind a stopped game
-OWN_FILE_NAME = "own_games.json"   # shared with the Flutter app
+OWN_FILE_NAME = "own_games.json"
 CHECK_MIN, CHECK_MAX, CHECK_DEFAULT = 30, 1800, 60
 MAX_DEVICES = 10
 TIMEOUT = 15.0
@@ -104,7 +104,7 @@ def parse_names(value: object) -> list[str]:
 
 
 def options_from(settings: Any) -> dict[str, Any]:
-    """The config.json values, cleaned (same keys and limits as in the Flutter app)."""
+    """The config.json values, cleaned."""
     modes = getattr(settings, "other_device_modes", None)
     action = getattr(settings, "other_device_action", "pause")
     return {

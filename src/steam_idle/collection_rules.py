@@ -13,9 +13,8 @@ both programs)::
 * ``min`` – smaller collections are left out; ``limit`` + ``by`` – only the first N games.
 * ``skip`` / ``add`` – AppIDs that never / always belong to the rule.
 
-Facts a game does not have (no store page, no reviews, achievements not loaded yet) never match,
-not even a negated condition: a game is only sorted by what is really known about it.
-The Flutter app has the same rules in ``lib/core/collection_rules.dart``; both are checked
+Facts a game does not have (no store page, no reviews, achievements not loaded yet) never match, not
+even a negated condition: a game is only sorted by what is really known about it. It is checked
 against ``tests/fixtures/shared/collection_rules.json``.
 """
 from __future__ import annotations

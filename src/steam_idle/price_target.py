@@ -17,9 +17,8 @@ comes from one of four sources (setting ``price_source``):
 
 A price the user entered for a game always wins over the other sources.
 
-Store prices come from ``IStoreBrowseService/GetItems`` (no key needed) and are
-cached for a day in ``prices_cache.json``; own prices live in
-``own_prices.json``. Both files are shared with the Flutter app.
+Store prices come from ``IStoreBrowseService/GetItems`` (no key needed) and are cached for a day in
+``prices_cache.json``; own prices live in ``own_prices.json``.
 """
 
 from __future__ import annotations

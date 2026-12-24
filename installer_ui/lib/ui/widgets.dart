@@ -196,7 +196,7 @@ class _TiltCardState extends State<TiltCard> with SingleTickerProviderStateMixin
     return LayoutBuilder(
       builder: (context, box) {
         return MouseRegion(
-          cursor: SystemMouseCursors.click,
+          cursor: widget.onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
           onEnter: (_) => setState(() => _hover = true),
           onExit: (_) => setState(() {
             _hover = false;

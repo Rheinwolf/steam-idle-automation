@@ -1,7 +1,6 @@
 """Texts of the pack search and the Steam cart (v2.1.1), all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
-``packaging/bundles_l10n.py`` writes them into the Flutter app.
 """
 from __future__ import annotations
 

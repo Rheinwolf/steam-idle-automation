@@ -1,4 +1,4 @@
-; Shared by installer.iss and installer_flutter.iss (#include).
+; Part of installer.iss (#include).
 ; Every Setup is also the updater: when the program is already installed, the
 ; Setup only asks what is new (no license, folder, Start menu or task pages
 ; again), keeps the folder, shortcuts and install mode (all users / current

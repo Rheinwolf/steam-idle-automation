@@ -9,6 +9,11 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [2.2.9] – 2026-12-24
+
+### تغيير – برنامج واحد للحاسوب، الجزء 1
+- **لم يعد برنامج Flutter يُبنى:** لدى تطبيق الهاتف نسخته الخاصة من الأجزاء التي كان يشاركها معه.
+
 ## [2.2.8] – 2026-12-24
 
 ### أُضيف – إصدارات وداعية

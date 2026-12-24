@@ -679,8 +679,8 @@ def _tag_end(text: str, lt: int) -> int:
 
 
 def xml_scan(text: str) -> XmlNode:
-    """Tiny XML scanner that records where every text and attribute value sits (same as the Dart app),
-    so edits are spliced into the original text and everything else stays byte for byte."""
+    """Tiny XML scanner that records where every text and attribute value sits, so edits are spliced
+    into the original text and everything else stays byte for byte."""
     n, i = len(text), 0
     root: Optional[XmlNode] = None
     cur: Optional[XmlNode] = None

@@ -396,7 +396,6 @@ class Crash(Case):
 
 
 class Rules(unittest.TestCase):
-    """The same table is checked by the Flutter app."""
 
     def test_vectors(self):
         for case in VECTORS["json"]:

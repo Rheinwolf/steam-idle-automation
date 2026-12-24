@@ -12,8 +12,7 @@ around it, because an old program does not know what came after it:
 Analogy: moving back into the old flat. The furniture bought since may not fit through the door, so it
 goes into storage with a list, and the list is still there when you move out again.
 
-No window code; ``flutter_preview/lib/core/version_back.dart`` has the same rules, both are checked with
-``tests/fixtures/shared/version_back.json``.
+No window code.
 """
 from __future__ import annotations
 

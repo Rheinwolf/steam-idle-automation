@@ -15,8 +15,7 @@ key) or, without a key, from the files the Steam client keeps in ``appcache/stat
 in ``ach_extras_cache``; a game is only asked again when its number of unlocked achievements
 changed or its rates got old.
 
-No window code in here. Same rules as ``flutter_preview/lib/core/ach_extras.dart``; both are
-checked against ``tests/fixtures/shared/ach_extras.json``.
+No window code in here. It is checked against ``tests/fixtures/shared/ach_extras.json``.
 """
 from __future__ import annotations
 

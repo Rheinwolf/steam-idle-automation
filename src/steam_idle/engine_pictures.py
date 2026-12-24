@@ -33,7 +33,7 @@ def wishes(settings: Any, log=lambda _text: None) -> list[int]:
 
 
 def state_text(t: Any, st: Status) -> str:
-    """What the archive is doing, one line for both windows."""
+    """What the archive is doing, in one line."""
     text = t("spic_st_" + st.state, time=time.strftime("%H:%M", time.localtime(st.until)), detail=st.detail)
     if st.state in (W_STEAM, W_OFFLINE) and st.detail:
         text += f" ({st.detail})"

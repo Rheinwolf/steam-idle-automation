@@ -4,8 +4,7 @@ Loading and swapping are old friends (:mod:`updater`, :mod:`self_update`), and t
 survive a change (:mod:`handoff`). What was missing is the question a polite waiter asks himself:
 *is this a good moment to take the plate away?* This module answers it and knows no window:
 :func:`decide` looks at the facts, :class:`Auto` remembers the countdown, "Later" and what was
-already tried. The Flutter edition (``flutter_preview/lib/core/update_auto.dart``) follows the same
-rules; both are checked with ``tests/fixtures/shared/update_auto.json``.
+already tried. It is checked with ``tests/fixtures/shared/update_auto.json``.
 """
 from __future__ import annotations
 

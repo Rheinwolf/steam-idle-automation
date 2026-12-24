@@ -1,7 +1,6 @@
 """Texts of "Stop everything" (v1.9.7) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``. The Flutter app uses the same wording
-(German text = key), see ``flutter_preview/lib/core/stop_all_texts.dart``.
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 

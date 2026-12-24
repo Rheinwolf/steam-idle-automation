@@ -12,7 +12,7 @@ site. The times come from two places instead:
 IGDB is asked in two steps: Steam AppID -> IGDB game (``external_games``), then IGDB game -> times
 (``game_time_to_beats``, in seconds). The answers are kept in ``beat_times`` of ``steam_cache.db``,
 also "IGDB knows nothing about this one", so a normal start asks for nothing. Own times live in
-``own_times.json``. Both are shared with the Flutter app (``core/beat_times.dart``).
+``own_times.json``.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ KINDS = (KIND_MAIN, KIND_EXTRA, KIND_FULL)
 MISSING_SKIP, MISSING_FIXED = "skip", "fixed"
 MISSING = (MISSING_SKIP, MISSING_FIXED)
 
-# setting -> default; the same keys and values in the Flutter app
+# setting -> default
 DEFAULTS: dict[str, Any] = {
     "beat_kind": KIND_MAIN,          # which of the three times
     "beat_next_best": True,          # that time is unknown: take the closest other one

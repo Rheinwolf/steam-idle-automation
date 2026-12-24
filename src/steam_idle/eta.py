@@ -110,7 +110,7 @@ class EtaStats:
     free_buckets: list[FreeHourBucket] = field(default_factory=list)
     # Any mode running (Playtime / Achievements / Free / Cards): hour_ts -> seconds
     activity: dict[int, float] = field(default_factory=dict)
-    # keys written by other app versions (e.g. the Flutter app) are kept untouched
+    # keys written by other app versions are kept untouched
     extra: dict = field(default_factory=dict)
 
     def prune_free_buckets(self, now_ts: Optional[float] = None) -> None:
@@ -786,7 +786,7 @@ class TotalEstimate:
 
 
 def _round_half_up(x: float) -> int:
-    """Same rounding in Python and Dart (Python's round() would round 2.5 down to 2)."""
+    """Rounds halves up (Python's round() would round 2.5 down to 2)."""
     return int(math.floor(x + 0.5))
 
 

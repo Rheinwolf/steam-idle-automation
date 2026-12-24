@@ -402,6 +402,7 @@ steam-idle serve playtime
 | 2.2.6 | Aplikacja na telefon: przycisk Ping z milisekundami do komputera i z powrotem, lista zmian po dotknięciu wersji aplikacji | ✅ |
 | 2.2.7 | Wspólne miejsca: wstrzymywana jest gra najdalej od celu, prawie ukończona nie czeka już po ponownym uruchomieniu | ✅ |
 | 2.2.8 | Jedno okno programu na PC, to z Qt; klasyczne okno i program Flutter na PC dostają pożegnalne wydanie | ✅ |
+| 2.2.9 | Jeden program na PC, część 1: Program Flutter nie jest już budowany | ✅ |
 
 ## Społeczność
 

@@ -30,7 +30,7 @@ String windowsName() {
 }
 
 class _WindowedBackend extends WindowsBackend {
-  _WindowedBackend(super.info, {super.pyFiles, super.flFiles});
+  _WindowedBackend(super.info, {super.pyFiles});
 
   @override
   Future<void> minimize() => windowManager.minimize();
@@ -81,22 +81,20 @@ Future<SetupBackend> createBackend(List<String> args) async {
   }
   if (args.contains('--demo') || !Platform.isWindows) return DemoBackend(info: info);
   final py = int.tryParse(argValue(args, 'py-files') ?? '') ?? 0;
-  final fl = int.tryParse(argValue(args, 'fl-files') ?? '') ?? 0;
-  final backend = _WindowedBackend(info, pyFiles: py, flFiles: fl);
+  final backend = _WindowedBackend(info, pyFiles: py);
   if (info.selfTest) {
     // CI check of the Setup shell: the window could be unpacked and started,
     // and it can read the PC. Writes what it found and ends with code 0.
     final found = await backend.detect();
-    // --selftest-install (CI): really update the Python program through the
+    // --selftest-install (CI): really update the program through the
     // same code path as the window and record what the live file list saw.
     Map<String, Object?>? installRun;
     if (args.contains('--selftest-install')) {
-      final py = found.firstWhere((a) => a.kind == AppKind.python);
       var events = 0, withFile = 0, maxFiles = 0;
       final phases = <String>[];
       final sample = <String>[];
       int? exitCode;
-      await for (final e in backend.install(py, desktopIcon: false)) {
+      await for (final e in backend.install(found.single, desktopIcon: false)) {
         events++;
         if (phases.isEmpty || phases.last != e.phase.name) phases.add(e.phase.name);
         if (e.file != null) {

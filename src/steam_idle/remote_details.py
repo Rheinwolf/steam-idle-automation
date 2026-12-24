@@ -4,7 +4,7 @@ The window's thread only takes a :class:`Snapshot`; files and Steam are read on 
 server, so a slow disk or network never holds up the window. All values are language-neutral numbers;
 only the texts Steam itself delivers (achievement names) come in the language of the PC program.
 
-Contract: ``docs/REMOTE_API.md``. Same answers as ``flutter_preview/lib/core/remote_details.dart``.
+Contract: ``docs/REMOTE_API.md``.
 """
 from __future__ import annotations
 

@@ -12,8 +12,8 @@ a sealed letter there and gets the PC's sealed answer back.
 * A letter is answered by this program's own web server, asked over 127.0.0.1. So the phone sees exactly
   what it sees at home, minus what the settings hold back.
 
-No cryptography of our own: AES-GCM and HKDF come from the ``cryptography`` package. The phone apps and the
-Flutter program use the same format (``tests/fixtures/shared/relay_vectors.json``).
+No cryptography of our own: AES-GCM and HKDF come from the ``cryptography`` package. The phone apps use the
+same format (``tests/fixtures/shared/relay_vectors.json``).
 """
 from __future__ import annotations
 

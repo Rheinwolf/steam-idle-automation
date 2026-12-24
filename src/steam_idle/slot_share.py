@@ -6,8 +6,7 @@ With it, Playtime may use all of them. As soon as games with open achievements w
 playtime games as needed are paused (by default the ones with the most time left), Achievements
 works through its list and hands the places back.
 
-Everything here is plain logic without threads or Steam; ``flutter_preview/lib/core/slot_share.dart``
-does the same and both are checked against ``tests/fixtures/shared/slot_share.json``.
+Everything here is plain logic without threads or Steam.
 """
 from __future__ import annotations
 

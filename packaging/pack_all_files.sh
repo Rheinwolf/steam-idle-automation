@@ -40,7 +40,7 @@ while read -r id name; do
   n=$((n+1))
 done < assets.txt
 if [ -n "$old" ] && [ "$n" -eq "$before" ]; then echo "nothing new to pack"; exit 0; fi
-if [ "$n" -lt 10 ]; then echo "::error::only $n single files found – not packing"; exit 1; fi
+if [ "$n" -lt 8 ]; then echo "::error::only $n single files found – not packing"; exit 1; fi
 (cd "SteamIdleAutomation-v$v-All-Files" && sha256sum * > SHA256SUMS.txt)
 zip -r -1 "all/SteamIdleAutomation-v$v-All-Files.zip" "SteamIdleAutomation-v$v-All-Files"
 unzip -t "all/SteamIdleAutomation-v$v-All-Files.zip" > /dev/null

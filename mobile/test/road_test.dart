@@ -6,7 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:steam_idle_preview/core/relay_letter.dart';
+import 'package:steam_idle_remote/shared/relay_letter.dart';
 import 'package:steam_idle_remote/api/api.dart';
 import 'package:steam_idle_remote/api/app_prefs.dart';
 import 'package:steam_idle_remote/api/models.dart';

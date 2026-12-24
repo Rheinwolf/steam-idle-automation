@@ -3,10 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:steam_idle_preview/core/relay_letter.dart';
-import 'package:steam_idle_preview/core/remote_server.dart' show kDiscoverMagic, kDiscoverMinBytes, kRemoteApiVersion;
-import 'package:steam_idle_preview/core/remote_tls.dart' show RemoteTls;
 
+import '../shared/pc_protocol.dart';
+import '../shared/relay_letter.dart';
 import 'models.dart';
 import 'pairing.dart';
 
@@ -131,7 +130,7 @@ class Api {
   String authHeader() {
     if (!_useOtp) return 'Bearer $token';
     final now = DateTime.now().millisecondsSinceEpoch ~/ 1000 + (_clockOffset[baseUrl] ?? 0);
-    return 'SIA-OTP ${RemoteTls.otpCode(secret, atSeconds: now)}';
+    return 'SIA-OTP ${PairSecret.otpCode(secret, atSeconds: now)}';
   }
 
   /// Connects without a pin and reports the PC's certificate fingerprint – only
@@ -353,7 +352,7 @@ class Api {
   /// `discover_answer`). Returns its address, `null` when none answered within [wait].
   static Future<String?> discover(String secret, int port,
       {Duration wait = const Duration(seconds: 2), InternetAddress? target}) async {
-    final id = RemoteTls.pcId(secret);
+    final id = PairSecret.pcId(secret);
     RawDatagramSocket? sock;
     try {
       sock = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
@@ -384,7 +383,7 @@ class Api {
     final (json, got) = await _once('GET', 'cert', auth: false, trustAny: true);
     final claimed = '${json['fingerprint'] ?? ''}'.toLowerCase();
     final proof = '${json['proof'] ?? ''}'.toLowerCase();
-    final expected = RemoteTls.certProof(secret, got);
+    final expected = PairSecret.certProof(secret, got);
     if (got.isEmpty || claimed != got || !_sameText(proof, expected)) throw CertError(got.isEmpty ? seen : got);
     return got;
   }

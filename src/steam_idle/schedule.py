@@ -17,11 +17,9 @@ How a function's state is decided at a moment ``now``:
 A window whose end is earlier than its start runs over midnight (22:00–06:00)
 and belongs to the weekday it starts on. Start = end means the whole day.
 
-Per function the settings say what happens outside the allowed time
-(``pause`` = workers stop and continue later, ``stop`` = the mode is stopped,
-``ignore`` = the schedule only reports) and whether the function is started by
-itself when its time begins. The Flutter app has the same logic in
-``flutter_preview/lib/core/schedule.dart``; both read the same config keys.
+Per function the settings say what happens outside the allowed time (``pause`` = workers stop and
+continue later, ``stop`` = the mode is stopped, ``ignore`` = the schedule only reports) and whether
+the function is started by itself when its time begins.
 """
 from __future__ import annotations
 

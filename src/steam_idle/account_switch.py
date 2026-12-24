@@ -17,9 +17,8 @@ A switch runs in this order, and every step before "write" leaves Steam untouche
 4. put the lists and settings of the old account away and lay out those of the new one,
 5. start Steam and look which account really signed in.
 
-No user interface in here: the caller passes callbacks, so Tk, Qt and the command line can all
-use it. The Flutter app has the same logic in ``lib/core/account_switch.dart`` and shares every
-file in ``<data folder>/accounts``.
+No user interface in here: the caller passes callbacks, so Tk, Qt and the command line can all use
+it.
 
 Analogy: a hotel key rack. The keys (logins) stay on their hooks; we only turn the sign that
 says whose key is handed out next, and swap the suitcase in the lobby.
@@ -44,7 +43,7 @@ STEAMID64_BASE = 76561197960265728
 STEAM_REG_PATH = r"Software\Valve\Steam"
 VDF_REG_PATH = ("Registry", "HKCU", "Software", "Valve", "Steam")
 
-# -- options (config.json, shared with the Flutter app) ----------------------------------
+# -- options (config.json) --------------------------------------------------------------
 PART_LISTS = "lists"        # finished games (playtime + achievements)
 PART_FREE = "free"          # Free Packages history and watcher
 PART_TARGETS = "targets"    # hours, parallel games, order, price target, achievement pace

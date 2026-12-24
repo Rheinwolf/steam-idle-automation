@@ -1,10 +1,9 @@
 """Clean up free licenses (#14 of the comparison checklist).
 
-Steam's own page https://store.steampowered.com/account/licenses/ shows a "Remove"
-link next to every free license (``javascript:RemoveFreeLicense( <packageid>, '<name>' )``).
-The link posts ``sessionid`` + ``packageid`` to ``/account/removelicense``. This module
-reads that page and removes the licenses the person picks – one at a time, with a pause,
-never on its own. The Flutter app does the same in ``license_cleanup.dart``.
+Steam's own page https://store.steampowered.com/account/licenses/ shows a "Remove" link next to
+every free license (``javascript:RemoveFreeLicense( <packageid>, '<name>' )``). The link posts
+``sessionid`` + ``packageid`` to ``/account/removelicense``. This module reads that page and removes
+the licenses the person picks – one at a time, with a pause, never on its own.
 
 Removed packages stay in ``claimed_free.json`` so that neither the Free Packages run nor
 the watcher claims them again.
@@ -63,7 +62,7 @@ class FreeLicense:
     packageid: int
     name: str
     acquired: str = ""      # date text as Steam shows it
-    claimed_by_app: bool = False  # this app (or the Flutter app) claimed it
+    claimed_by_app: bool = False  # this app claimed it
     kind: str = KIND_UNKNOWN      # game / demo / dlc / software / other ("" = not known yet)
     achievements: Optional[bool] = None  # a game in the package has Steam achievements
     appids: list[int] = field(default_factory=list)

@@ -407,6 +407,7 @@ steam-idle serve playtime
 | 2.2.6 | Handy-App: Ping-Knopf mit den Millisekunden zum PC und zurück, Änderungsliste per Tipp auf die App-Version | ✅ |
 | 2.2.7 | Geteilte Plätze: Das am weitesten vom Ziel entfernte Spiel pausiert, ein fast fertiges wartet nach einem Neustart nicht mehr | ✅ |
 | 2.2.8 | Ein Fenster für das PC-Programm, das mit Qt; klassisches Fenster und Flutter-Programm für den PC bekommen ein Abschieds-Release | ✅ |
+| 2.2.9 | Ein Programm für den PC, Teil 1: Das Flutter-Programm wird nicht mehr gebaut | ✅ |
 
 ## Community
 

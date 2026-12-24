@@ -7,7 +7,7 @@ question. Steam answers both to an *anonymous* sign-in, so no name, password or 
 The talk goes over an encrypted WebSocket to one of the servers Steam's public directory names. A
 message is ``uint32 kind | uint32 length of the header | header | body``; header and body are in
 protobuf's wire format. Only the few fields needed here are read and written, so no extra library is
-necessary. ``flutter_preview/lib/core/steam_stream.dart`` does the same for the Flutter app.
+necessary.
 """
 from __future__ import annotations
 

@@ -12,7 +12,6 @@ an option the user can switch off (all of them on by default = recommended):
 * before every change a backup of the old values can be written, so one click
   puts everything back (:func:`save_backup` / :func:`list_backups`).
 
-Same rules as ``flutter_preview/lib/core/stats_editor.dart``.
 """
 
 from __future__ import annotations

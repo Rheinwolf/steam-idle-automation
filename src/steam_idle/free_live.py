@@ -8,8 +8,7 @@ needed) which packages are new or different. A free one is looked up in the Stor
 * free without an offer    -> left alone (keys for testers, parts of something that costs money)
 
 After a long break Steam no longer tells what has changed. Package numbers only ever grow, so the new
-numbers are simply asked for one after the other. The state lives in ``free_live.json``, shared with
-the Flutter app (``core/free_live.dart``), which follows the same rules.
+numbers are simply asked for one after the other. The state lives in ``free_live.json``.
 
 Steam names the changed games, DLC and demos in the same answer. With the Steam catalog switched on, the
 Store is asked about them too, and the owner writes the answers into the catalog in the cache.

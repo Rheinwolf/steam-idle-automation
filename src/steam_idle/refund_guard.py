@@ -1,11 +1,10 @@
 """Refund protection: do not idle games that might still be refunded.
 
-Steam refunds a game bought less than 14 days ago with less than 2 hours of
-playtime. Idling such a game would quietly cost that right. Steam offers no
-purchase date to third-party tools, so the app remembers when it saw each game
-in the library for the first time (``first_seen.json``, shared with the Flutter
-app). The very first scan marks every game as "old", so nothing is blocked on a
-fresh install; only games that show up later count as new.
+Steam refunds a game bought less than 14 days ago with less than 2 hours of playtime. Idling such a
+game would quietly cost that right. Steam offers no purchase date to third-party tools, so the app
+remembers when it saw each game in the library for the first time (``first_seen.json``). The very
+first scan marks every game as "old", so nothing is blocked on a fresh install; only games that show
+up later count as new.
 
 A game is held back while all of this is true:
 

@@ -12,8 +12,7 @@ A borrowed game occupies somebody's copy while it runs. That is why borrowed gam
 only idled when ``family_idle`` / ``family_achievements`` is switched on, and then stay out of the way of
 people who played the game lately. Starting a single game by hand always works.
 
-Plain logic without threads; ``flutter_preview/lib/core/family.dart`` does the same and both are checked
-against ``tests/fixtures/shared/family.json``.
+Plain logic without threads.
 """
 from __future__ import annotations
 

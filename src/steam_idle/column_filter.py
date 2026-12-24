@@ -1,6 +1,6 @@
 """Search box per table column ("column filter").
 
-Same rules in both programs (Dart twin: ``flutter_preview/lib/core/column_filter.dart``):
+Same rules in both programs:
 
 * plain text      – the cell contains it, upper/lower case ignored: ``portal``
 * several words   – the cell contains every word, in any order: ``half life``

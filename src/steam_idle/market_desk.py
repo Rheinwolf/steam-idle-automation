@@ -22,7 +22,7 @@ SELL_ORDER_HOURS = 0.1      # buy orders move faster
 SKIP_PROTECTED = "protected"
 
 
-# the options page of both windows: key and kind of control; the rest is folded away under "Advanced"
+# the options page: key and kind of control; the rest is folded away under "Advanced"
 BASIC_OPTIONS = (("market_sell_enabled", "check"), ("market_strategy", "choice"), ("market_min_price", "money"),
                  ("market_keep_copies", "int"), ("market_keep_foil", "check"), ("market_daily_items", "int"),
                  ("market_trade_bot", "check"), ("market_trade_filter", "trade_filter"))

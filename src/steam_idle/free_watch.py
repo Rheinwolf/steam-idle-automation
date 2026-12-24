@@ -3,10 +3,9 @@
 While the app is open it asks the Steam Store every few hours which paid games are
 currently 100 % off ("free to keep") and claims the ones the account does not own yet.
 
-Steam lists such giveaways under the search filter ``maxprice=free`` together with
-``specials=1`` (only discounted items), so permanent free-to-play titles are left out.
-The state (last check, what was already seen) lives in ``free_watch.json`` and is shared
-with the Flutter app, which uses the same file and the same rules.
+Steam lists such giveaways under the search filter ``maxprice=free`` together with ``specials=1``
+(only discounted items), so permanent free-to-play titles are left out. The state (last check, what
+was already seen) lives in ``free_watch.json``.
 """
 
 from __future__ import annotations

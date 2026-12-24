@@ -49,7 +49,6 @@ def wait_for(test: unittest.TestCase, ready, pump=lambda: None) -> None:
 
 class SumTests(unittest.TestCase):
     def test_shared_cases(self) -> None:
-        """The same file is checked by ``flutter_preview/test/ach_reach_test.dart``."""
         for case in json.loads(FIXTURE.read_text("utf-8"))["cases"]:
             with self.subTest(case["name"]):
                 s = Settings(**case["settings"])
