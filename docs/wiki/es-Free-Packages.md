@@ -35,6 +35,13 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 - **El catálogo de Steam también se mantiene al día:** la misma lista nombra cada juego, DLC y demo que acaba de cambiar. Con el catálogo de Steam activado, el programa los consulta en la tienda y escribe las respuestas directamente en la caché: precio, descuento, fecha de lanzamiento, reseñas, títulos nuevos. La actualización normal del catálogo sigue funcionando para lo que la lista de Steam ya no cubre.
 - **Tú decides:** nueve opciones en el nuevo cuadro *En directo desde Steam* de Free Packages: con qué frecuencia, qué pasa al principio, de qué se avisa, si los hallazgos se obtienen al momento aunque Free Packages no esté en marcha (desactivado por defecto) y cuánto tiempo se recuerda todo.
 
+### Cada juego trae consigo sus DLC gratis (4.8.4)
+
+- **Primero el juego, justo detrás sus DLC:** cada vez que se añade un juego, el programa pregunta a Steam cuáles de sus DLC son gratis y los pone a continuación. El juego base ya está ahí, y «necesita el juego base» deja de pasarles.
+- **Juegos que ya tienes:** se repasan en segundo plano, y otra vez a los 14 días. Lo encontrado aparece en la lista con su número de logros. Lo que cuesta dinero se descarta.
+- **Gratis, pero solo desde Steam:** algunos DLC gratis no tienen paquete en la web y solo Steam puede añadirlos. Quedan entre los omitidos, un clic derecho los abre en Steam y, si quieres, el programa lo hace solo.
+- **Tú decides:** nueve opciones en el nuevo cuadro *DLC gratis de tus juegos*: qué juegos, qué va primero, qué se añade sin iniciar, avisos y cada cuánto se vuelve a mirar.
+
 ## Comprobaciones antes de reclamar (3.0.5)
 
 El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e ignorados, y omite paquetes que Steam rechazaría igualmente (DLC sin juego base, sin página de tienda). Ahorra tiempo y activaciones.

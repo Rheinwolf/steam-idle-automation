@@ -4,6 +4,15 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.8.4] – 2026-12-24
+
+### Nouveau – Chaque jeu amène ses DLC gratuits
+- **Le jeu d’abord, ses DLC juste derrière :** à chaque jeu ajouté, le programme demande à Steam lesquels de ses DLC sont gratuits et les place ensuite dans la file. Le jeu de base est donc déjà là, et « nécessite le jeu de base » ne leur arrive plus.
+- **Les jeux que vous avez déjà :** ils sont parcourus en arrière-plan, puis de nouveau après 14 jours. Les trouvailles figurent dans la liste avec leur nombre de succès. Tout ce qui est payant est écarté.
+- **Gratuit, mais seulement via Steam :** certains DLC gratuits n’ont pas de paquet sur le web, seul Steam peut les ajouter. Ils restent parmi les ignorés, un clic droit les ouvre dans Steam, et le programme peut le faire seul sur demande.
+- **À vous de choisir :** neuf options dans le nouveau bloc *DLC gratuits de vos jeux* : quels jeux, ce qui passe devant, ce qui est ajouté sans démarrer, les messages et la fréquence des vérifications.
+- **Tests:** +26 (`tests/test_free_dlc.py`)
+
 ## [4.8.3] – 2026-12-24
 
 ### Corrigé – Bloqué à 244 sur 1001 : le reste appartient à un DLC

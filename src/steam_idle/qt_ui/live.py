@@ -12,6 +12,7 @@ import queue
 import random
 import threading
 import time
+import webbrowser
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
@@ -132,7 +133,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             catalog_source=lambda: self.catalog,
             take_apps=lambda items: self.post(lambda: self.take_live_apps(items)),
             login_needed=lambda: self.post(self.phone_login.needed),
-            take_packages=lambda *news: self.packages.take(*news))
+            take_packages=lambda *news: self.packages.take(*news), open_link=webbrowser.open)
         self._extras_init()
         self._pictures_init()
         self._packages_init()
@@ -252,6 +253,10 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         now = time.monotonic()
         if not item.appid:       # only a SubID is known: Steam's library tells which game it is
             self._reload_at = self._reload_at or now + 12.0
+            return
+        if item.dlc_of is not None:      # v4.8.4: not a game of its own, it opens achievements of one
+            dlc_sets.opened(item.appid)
+            self._reload_at = self._reload_at or now + 20.0
             return
         total = item.achievements
         game = Game(appid=item.appid, name=item.display_name, playtime_minutes=0, has_stats=total is None or total > 0,

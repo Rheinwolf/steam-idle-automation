@@ -269,6 +269,15 @@
 | `free_live_claim` | 關 | 即使 Free Packages 未執行，也立即新增新發現 |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 開 / 6 / 30 | 記住尚未發行的套件；每 … 小時重新查看；… 天後忘記 |
 | `free_live_catalog` | 開 | 把有變更的遊戲寫入 Steam 目錄（需要 `catalog_cache`） |
+| `free_dlc` | 開 | 為每款遊戲尋找免費 DLC (4.8.4) |
+| `free_dlc_own` | 開 | 也包括已擁有的遊戲 (4.8.4) |
+| `free_dlc_first` | new | 排到佇列最前面: `new` = 剛新增的遊戲的 DLC, `all` = 所有免費 DLC, `off` = 無，保持清單順序 (4.8.4) |
+| `free_dlc_claim` | new | 無需「開始」即新增: `new` = 在其遊戲新增後立即, `all` = 全部, `off` = 從不，僅在 Free Packages 執行時 (4.8.4) |
+| `free_dlc_always` | 開 | 即使上方未勾選 DLC (4.8.4) |
+| `free_dlc_steam` | 關 | 在 Steam 中開啟只能由 Steam 本身新增的 DLC (4.8.4) |
+| `free_dlc_tell` | 開 | 找到時通知我 (4.8.4) |
+| `free_dlc_days` | 14 | 多少天後再次檢查遊戲 (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | 兩次查詢間隔（毫秒） (4.8.4) |
 | `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 3.4.8 中移除) |
 
 ## 工具

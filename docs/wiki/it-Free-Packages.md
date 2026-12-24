@@ -35,6 +35,13 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 - **Anche il catalogo di Steam resta aggiornato:** lo stesso elenco nomina ogni gioco, DLC e demo appena modificati. Con il catalogo di Steam attivo, il programma li consulta nel negozio e scrive le risposte direttamente nella cache: prezzo, sconto, data di uscita, recensioni, nuovi titoli. Il normale aggiornamento del catalogo resta attivo per ciò che l'elenco di Steam non copre più.
 - **Decidi tu:** nove opzioni nel nuovo riquadro *In diretta da Steam* di Free Packages: ogni quanto, che cosa passa in testa, che cosa viene segnalato, se le scoperte vengono prese subito anche quando Free Packages non è in funzione (disattivato di norma) e per quanto tempo tutto viene ricordato.
 
+### Ogni gioco porta con sé i suoi DLC gratuiti (4.8.4)
+
+- **Prima il gioco, subito dopo i DLC:** ogni volta che si aggiunge un gioco, il programma chiede a Steam quali dei suoi DLC sono gratuiti e li mette subito dopo. Il gioco base c’è già, e «serve il gioco base» per loro non succede più.
+- **I giochi che hai già:** vengono controllati in background, e di nuovo dopo 14 giorni. Ciò che si trova sta nell’elenco con il numero di obiettivi. Ciò che costa denaro viene scartato.
+- **Gratuito, ma solo tramite Steam:** alcuni DLC gratuiti non hanno un pacchetto sul web e solo Steam può aggiungerli. Restano tra i saltati, un clic destro li apre in Steam e, se vuoi, il programma lo fa da solo.
+- **Decidi tu:** nove opzioni nel nuovo riquadro *DLC gratuiti dei tuoi giochi*: quali giochi, cosa va davanti, cosa si aggiunge senza avviare, avvisi e ogni quanto ricontrollare.
+
 ## Controlli prima del riscatto (3.0.5)
 
 Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.

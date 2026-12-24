@@ -3325,6 +3325,11 @@ for _lang, _texts in _UPDATE_AUTO_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.2.7: new free packages from Steam's list of changes, also in their own file (all 17 languages)
+from .i18n_free_dlc import TEXTS as _FREE_DLC_TEXTS  # noqa: E402
+
+for _lang, _texts in _FREE_DLC_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 from .i18n_free_live import TEXTS as _FREE_LIVE_TEXTS  # noqa: E402
 
 for _lang, _texts in _FREE_LIVE_TEXTS.items():

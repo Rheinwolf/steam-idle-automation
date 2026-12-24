@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.4] – 2026-12-24
+
+### Neu – Jedes Spiel bringt seine Gratis-DLCs mit
+- **Erst das Spiel, direkt dahinter die DLCs:** Kommt ein Spiel dazu, fragt das Programm Steam, welche seiner DLCs gratis sind, und stellt sie als Nächste an. Das Basisspiel ist dann schon da, und „braucht das Basisspiel“ passiert bei ihnen nicht mehr.
+- **Spiele, die du schon hast:** Sie werden im Hintergrund durchgesehen und nach 14 Tagen erneut. Funde stehen mit ihrer Zahl an Achievements in der Liste. Was Geld kostet, fliegt raus.
+- **Gratis, aber nur über Steam:** Manche Gratis-DLCs haben im Web kein Paket, die kann nur Steam selbst hinzufügen. Sie stehen unter *Übersprungen*, ein Rechtsklick öffnet sie in Steam, und auf Wunsch macht das Programm das von selbst.
+- **Du entscheidest:** Neun Optionen im neuen Kasten *Gratis-DLCs deiner Spiele*: welche Spiele, was nach vorn kommt, was ohne *Start* geholt wird, Meldungen und wie oft erneut geschaut wird.
+- **Tests:** +26 (`tests/test_free_dlc.py`)
+
 ## [4.8.3] – 2026-12-24
 
 ### Behoben – Hänger bei 244 von 1001: Der Rest gehört zu einem DLC

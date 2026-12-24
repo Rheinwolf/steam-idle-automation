@@ -21,14 +21,15 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, claim_reason, config as cfg, dlc_sets, free_filter as ff, free_live, free_watch, play_detect, safe_store
+from . import cache_store, catalog, claim_reason, config as cfg, dlc_sets, free_dlc, free_filter as ff, free_live, free_watch, play_detect, safe_store
 from .debug_log import dlog_debug, dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
 from .free_claimer import ClaimMixin, format_clock
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OFFLINE, CLAIM_OK, CLAIM_OWNED,
                            CLAIM_RATE_LIMITED, CLAIM_SKIPPED, PLAYTEST_GRANTED, PLAYTEST_GRANTED_TEXT,
-                           PLAYTEST_REQUESTED_TEXT, RETRY_ALL_CATEGORIES, SKIP_CAT_MANUAL, SKIP_CAT_OWNED,
+                           PLAYTEST_REQUESTED_TEXT, RETRY_ALL_CATEGORIES, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
+                           SKIP_CAT_OWNED,
                            SORT_MOST_ACHIEVEMENTS, STATUS_TABS, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession, cached_kinds_view,
                            claim_free_license, count_status_tabs, fetch_free_achievement_counts, internet_available,
@@ -53,6 +54,7 @@ VERDICT_KEYS = frozenset({
 LIVE_KEYS = frozenset({
     "free_live", "free_live_minutes", "free_live_first", "free_live_claim", "free_live_tell", "free_live_unreleased",
     "free_live_recheck_hours", "free_live_keep_days", "free_live_catalog"})
+DLC_KEYS = frozenset(free_dlc.DEFAULTS)
 REFINE_KEYS = frozenset({
     "free_min_rating", "free_min_reviews", "free_keep_unrated", "free_rating_from_base", "free_tags_include",
     "free_tags_mode", "free_tags_exclude", "free_languages", "free_languages_mode", "free_language_audio",
@@ -101,12 +103,13 @@ class FreeEngine(ClaimMixin):
                  catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None,
                  take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
                  login_needed: Callable[[], None] = lambda: None,
-                 take_packages: Callable[..., None] = lambda *_news: None) -> None:
+                 take_packages: Callable[..., None] = lambda *_news: None,
+                 open_link: Callable[[str], Any] = lambda _url: None) -> None:
         self.settings = settings
         self._tr, self.log, self._emit = tr, log, emit
         self._games, self._active_appids = games, active_appids
         self._hand_over, self._new_login, self._login_needed = claimed, new_login, login_needed
-        self._eta_stats, self._catalog = eta_stats, catalog_source
+        self._eta_stats, self._catalog, self._open_link = eta_stats, catalog_source, open_link
         self.closed = threading.Event()
         self.held = False                         # the Steam account is changing: nothing may start
 
@@ -144,6 +147,10 @@ class FreeEngine(ClaimMixin):
             on_change=self._live_changed, on_look=self._live_look, count=self._count_achievements,
             catalog_on=lambda: self.settings.catalog_cache and self._catalog() is not None, take_apps=take_apps, take_packages=take_packages,
             rests=lambda: self.rests())
+        self.dlc = free_dlc.DlcFinder(
+            lambda: cfg.DATA_DIR / free_dlc.FILE_NAME, lambda: free_dlc.options_from(self.settings),
+            games=self._dlc_games, wanted=lambda: self.session().is_configured or self.saved_login(),
+            rests=lambda: self.held or self.rests(), on_change=self._live_changed, on_round=self._dlc_round)
         self._live_tries: collections.Counter = collections.Counter()
         self._claim_init()
 
@@ -205,6 +212,7 @@ class FreeEngine(ClaimMixin):
         self._watch_stop.set()
         self.claim_stop.set()
         self.live.close()
+        self.dlc.close()
         with self._paint:
             self._paint.notify_all()
         if wait and self._claim_thread is not None:
@@ -264,6 +272,7 @@ class FreeEngine(ClaimMixin):
         self.watch_state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)
         self._watch_after = 0.0
         self._live_tries.clear()
+        self.dlc.reread()
         self._set(claimed=0, imported=0, skipped=self._skipped_count())
         self._drop_list()
         self.reload_from_cache()
@@ -276,6 +285,7 @@ class FreeEngine(ClaimMixin):
         self._renew_login_early()
         if not self.held:
             self.live.tick()
+            self.dlc.tick()
 
     # -- options -----------------------------------------------------------------------------------
     def options_changed(self, keys: Iterable[str]) -> None:
@@ -294,6 +304,8 @@ class FreeEngine(ClaimMixin):
             if "free_live" in keys:
                 self.log(self.t("fl_on", n=s.free_live_minutes) if s.free_live else self.t("fl_off"))
             self.live.options_changed()
+        if keys & DLC_KEYS:
+            self.dlc.options_changed()
         if "free_watch_hours" in keys:
             self.log(self.t("free_watch_on", hours=s.free_watch_hours) if s.free_watch_hours > 0
                      else self.t("free_watch_off"))
@@ -465,7 +477,7 @@ class FreeEngine(ClaimMixin):
         loaded = len(catalog_items) + len(imported)
         grand_total = max(total + len(imported), len(entries))
         shown = free_live.finds_first(sort_view_entries(entries, self.settings.free_sort_by, self.seed),
-                                      self.live.front(), lambda e: e[0].key if e[1] == WAITING else "")
+                                      self.front(), lambda e: e[0].key if e[1] == WAITING else "")
         return FreeView(shown, count_status_tabs(entries),
                         loaded, grand_total, done, len(entries) - done, complete,
                         self._eta(grand_total - done) if entries else ("–", "", ""))
@@ -866,6 +878,8 @@ class FreeEngine(ClaimMixin):
                 self.forget_owned(steam=False)
                 self._changed()
             self._set(watching=False)
+        if CLAIM_OK in results.values():
+            self.follow_dlcs()
 
     def _watch_one(self, item: FreeItem, session: SteamWebSession, results: dict[str, str]) -> str:
         """Add one giveaway; a text means: stop here for now."""
@@ -888,7 +902,7 @@ class FreeEngine(ClaimMixin):
         if status == CLAIM_OK:
             self.edit_history(lambda h: h.record_success(item))
             self.log(t("free_watch_claimed", name=item.display_name))
-            self._hand_over(item)
+            self._added(item)
         elif status == CLAIM_OWNED:
             self.edit_history(lambda h: h.record_skipped(item, detail, category=SKIP_CAT_OWNED))
             self.log(t("free_single_owned", name=item.display_name))
@@ -905,7 +919,7 @@ class FreeEngine(ClaimMixin):
     # -- Steam's list of changes ---------------------------------------------------------------------------------
     def live_items(self) -> list[FreeItem]:
         """What the listener has found and the chosen filters want."""
-        return self.live.items(self.current_filter())
+        return self.live.items(self.current_filter()) + self.dlc_items()
 
     def _count_achievements(self, ids: list[int]) -> dict[int, int]:
         return fetch_free_achievement_counts(ids, self.settings.api_key, self.settings.steam_id, stop_event=self.closed)
@@ -934,7 +948,7 @@ class FreeEngine(ClaimMixin):
 
     def _open_finds(self) -> list[FreeItem]:
         owned_apps, owned_subs, hist = self.owned()
-        return [i for i in self.live_items()
+        return [i for i in self.live.items(self.current_filter())
                 if self._classify(i, self.states.get(i.key), owned_apps, owned_subs, hist)[0] == WAITING]
 
     def _add_finds(self, items: list[FreeItem]) -> None:
@@ -955,6 +969,9 @@ class FreeEngine(ClaimMixin):
                     continue
                 self._live_tries[item.key] += 1
                 stop_line = self._watch_one(item, session, results)
+                if item.dlc_of is not None and item.subid is None and results.get(item.key) == CLAIM_SKIPPED:
+                    category, why = no_free_sub_detail(item.appid)
+                    self.edit_history(lambda h, i=item, c=category, w=why: h.record_skipped(i, w, category=c))
                 if stop_line:
                     self._live_tries[item.key] -= 1       # Steam's limit, not the package's fault
                     dlog_debug("free", f"live: {stop_line}")
@@ -967,6 +984,112 @@ class FreeEngine(ClaimMixin):
                 self.forget_owned(steam=False)
                 self._changed()
             self._set(watching=False)
+        if any(i.dlc_of is None and results.get(i.key) == CLAIM_OK for i in items):
+            self.follow_dlcs()
+
+    # -- free DLCs of the games in the account ------------------------------------------------------------------
+    def dlc_items(self) -> list[FreeItem]:
+        return [d.item() for d in self.dlc.rows(self.current_filter())]
+
+    def front(self) -> dict[str, int]:
+        """Place of everything that is added before the long list: DLCs of new games, finds, then other DLCs."""
+        new = {d.item().key for d in self.dlc.all() if d.new}
+        dlcs = self.dlc.front()
+        keys = [k for k in dlcs if k in new] + list(self.live.front()) + [k for k in dlcs if k not in new]
+        return {key: place for place, key in reversed(list(enumerate(keys)))}
+
+    def _dlc_games(self) -> set[int]:
+        return {g.appid for g in self._games() or ()} | set(self.history().appids)
+
+    def _added(self, item: FreeItem) -> None:
+        """A package is in the account now. Its free DLCs are looked up at once, so they come right behind it."""
+        self._hand_over(item)
+        if item.appid is None or item.dlc_of is not None:
+            return
+        fresh = self.dlc.added(item.appid)
+        if not fresh:
+            return
+        back = {d.item().key for d in fresh}
+
+        def unskip(h: ClaimedHistory) -> bool:     # they waited for exactly this game
+            keys = [k for k in back if k in h.skipped and h.skipped[k].category == SKIP_CAT_BASE_GAME]
+            for key in keys:
+                h.unskip(key)
+            return bool(keys)
+
+        self.edit_history(unskip)
+        with self._lock:
+            for key in back:
+                if self.states.get(key, ("",))[0] == CLAIM_SKIPPED:
+                    self.states.pop(key)
+        self.log(self.t("fd_found_for", game=item.display_name, n=len(fresh), names=self._dlc_names(fresh)))
+
+    @staticmethod
+    def _dlc_names(dlcs: list[free_dlc.Dlc]) -> str:
+        return ", ".join(d.name or str(d.appid) for d in dlcs[:10]) + (" …" if len(dlcs) > 10 else "")
+
+    def _dlc_round(self, fresh: list[free_dlc.Dlc]) -> None:
+        """The finder went through some games: report, tidy up, add what should not wait for "Start"."""
+        if self.closed.is_set():
+            return
+        owned_apps, _subs, hist = self.owned()
+        open_now = {i.key for i in self._open_dlcs()}
+        shown = [d for d in fresh if d.item().key in open_now]
+        if shown:
+            self._load_refine_details()
+            text = self.t("fd_found", n=f"{len(shown):,}", names=self._dlc_names(shown))
+            self.log(text)
+            if self.settings.free_dlc_tell:
+                self.notice(text)
+        there = [d.item().key for d in self.dlc.all() if d.appid in owned_apps and d.item().key in hist.skipped]
+        if there:                                  # added in Steam itself meanwhile
+            self.edit_history(lambda h: len([h.unskip(k) for k in there]))
+            self._changed()
+        self.follow_dlcs()
+        self._open_in_steam()
+
+    def _open_dlcs(self, new_only: bool = False) -> list[FreeItem]:
+        owned_apps, owned_subs, hist = self.owned()
+        new = {d.appid for d in self.dlc.all() if d.new}
+        return [i for i in self.dlc_items() if (not new_only or i.appid in new)
+                and self._classify(i, self.states.get(i.key), owned_apps, owned_subs, hist)[0] == WAITING]
+
+    def follow_dlcs(self) -> None:
+        """Add free DLCs without "Start". A running claimer takes them from the top of the list itself."""
+        how = self.settings.free_dlc_claim
+        if how == free_dlc.OFF or self.claiming:
+            return
+        items = self._open_dlcs(how == free_dlc.NEW)
+        if items:
+            self._add_finds(items)
+
+    def client_only(self) -> list[free_dlc.Dlc]:
+        """Free DLCs without a package on the web: only Steam's own program can add them."""
+        owned_apps, _subs, hist = self.owned()
+        return [d for d in self.dlc.all() if d.appid not in owned_apps and (
+            entry := hist.skipped.get(d.item().key)) is not None and entry.category == SKIP_CAT_NO_FREE_SUB]
+
+    def _open_in_steam(self) -> None:
+        if not self.settings.free_dlc_steam or self.held or self.rests() or self._playing_now():
+            return
+        found = next((d for d in self.client_only() if not d.opened), None)     # one per round, and never twice
+        if found is not None:
+            self.dlc.note_opened(found.appid)
+            dlc_sets.opened(found.appid)
+            self._open_link(dlc_sets.RUN_LINK.format(found.appid))
+            self.log(self.t("fd_opened", name=found.name or found.appid))
+
+    def dlc_text(self) -> str:
+        """"12 free DLCs found, 3 only in Steam · 4,000 games still to ask" for the page."""
+        t, dlc = self.t, self.dlc
+        if not self.settings.free_dlc:
+            return t("free_watch_status_off")
+        parts = [t("fd_failed", error=dlc.error)] if dlc.error else []
+        parts.append(t("fd_numbers", found=f"{len(dlc.all()):,}", client=f"{len(self.client_only()):,}",
+                       games=f"{len(dlc.asked):,}"))
+        if dlc.left:
+            parts.append(t("fd_left", n=f"{dlc.left:,}"))
+        return "  ·  ".join(parts)
 
     def live_text(self) -> str:
         """"Listening · last look 14:20 · 3 finds, 271 not out yet" for the page."""
@@ -1046,6 +1169,7 @@ class FreeEngine(ClaimMixin):
         """The cache folder has changed."""
         self.cache = self._details = self._userdata = None
         self.live.reread()
+        self.dlc.reread()
         self.reload_from_cache()
 
     def save_cache(self) -> None:

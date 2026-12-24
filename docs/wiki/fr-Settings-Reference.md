@@ -269,6 +269,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `free_live_claim` | désactivé | ajouter les trouvailles aussitôt, même si Free Packages est arrêté |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | activé / 6 / 30 | retenir les paquets pas encore sortis ; les revoir toutes les … heures ; oublier une trouvaille après … jours |
 | `free_live_catalog` | activé | écrire les jeux modifiés dans le catalogue Steam (nécessite `catalog_cache`) |
+| `free_dlc` | activé | Chercher les DLC gratuits de chaque jeu (4.8.4) |
+| `free_dlc_own` | activé | Aussi pour les jeux déjà possédés (4.8.4) |
+| `free_dlc_first` | new | En tête de la file: `new` = DLC des jeux tout juste ajoutés, `all` = Tous les DLC gratuits, `off` = Aucun, garder l'ordre de la liste (4.8.4) |
+| `free_dlc_claim` | new | Ajouter sans « Démarrer »: `new` = Juste après l'ajout de leur jeu, `all` = Tous, `off` = Jamais, seulement quand Free Packages tourne (4.8.4) |
+| `free_dlc_always` | activé | Même si les DLC sont désactivés plus haut (4.8.4) |
+| `free_dlc_steam` | désactivé | Ouvrir dans Steam les DLC que seul Steam peut ajouter (4.8.4) |
+| `free_dlc_tell` | activé | Me prévenir quand il y en a (4.8.4) |
+| `free_dlc_days` | 14 | Revérifier un jeu après (jours) (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | Pause entre deux requêtes (ms) (4.8.4) |
 | `pipeline_loop` | activé | boucle continue : paquets suivants après l’attente (les autres étapes de la pipeline ont été supprimées en 3.4.8) |
 
 ## Outils

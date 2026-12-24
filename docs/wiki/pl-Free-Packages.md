@@ -35,6 +35,13 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 - **Katalog Steam też pozostaje świeży:** ta sama lista wymienia każdą grę, DLC i demo, które właśnie się zmieniły. Gdy katalog Steam jest włączony, program sprawdza je w sklepie i zapisuje odpowiedzi prosto do pamięci podręcznej: cenę, zniżkę, datę premiery, recenzje, nowe tytuły. Zwykła aktualizacja katalogu działa dalej dla tego, czego lista Steam już nie obejmuje.
 - **Ty decydujesz:** dziewięć opcji w nowym polu *Na żywo ze Steam* w Free Packages: jak często, co trafia na początek, o czym powiadamiać, czy odbierać znaleziska od razu, nawet gdy Free Packages nie działa (domyślnie wyłączone), i jak długo wszystko pamiętać.
 
+### Każda gra przynosi swoje darmowe DLC (4.8.4)
+
+- **Najpierw gra, zaraz za nią DLC:** przy każdej dodanej grze program pyta Steam, które z jej DLC są darmowe, i ustawia je jako następne. Gra podstawowa już wtedy jest, więc „wymaga gry podstawowej” im się nie zdarza.
+- **Gry, które już masz:** są przeglądane w tle i ponownie po 14 dniach. Znaleziska są na liście z liczbą osiągnięć. To, co kosztuje, odpada.
+- **Darmowe, ale tylko przez Steam:** niektóre darmowe DLC nie mają pakietu w sieci i może je dodać tylko sam Steam. Zostają wśród pominiętych, prawy przycisk otwiera je w Steam, a na życzenie program robi to sam.
+- **Ty decydujesz:** dziewięć opcji w nowym polu *Darmowe DLC do twoich gier*: które gry, co idzie na początek, co dodawać bez startu, powiadomienia i jak często sprawdzać ponownie.
+
 ## Sprawdzenia przed odebraniem (3.0.5)
 
 Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanych, i pomija pakiety, które Steam i tak by odrzucił (DLC bez gry podstawowej, brak strony w sklepie). Oszczędza czas i aktywacje.

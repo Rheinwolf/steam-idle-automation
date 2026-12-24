@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 4.8.1 | All cache settings of the whole app stand sorted in one place in the settings | ✅ |
 | 4.8.2 | Price history of every item on the Steam market if you like, and separate update intervals for your own items and the whole market | ✅ |
 | 4.8.3 | Achievements of a missing DLC no longer block the run, and the program shows which DLC holds the rest and what it costs | ✅ |
+| 4.8.4 | Free Packages looks for free DLCs of every game and adds them right after it | ✅ |
 
 ## For developers
 

@@ -67,7 +67,7 @@ E_READ, E_DIFFERENT, E_BUSY, E_CANCEL = "read", "different", "busy", "cancel"
 E_NOTHING, E_NEWER = "nothing", "newer"                  # connecting: no folder of ours, or of a newer program
 
 # -- which files are ours --------------------------------------------------------------------------
-_DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live",
+_DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live", "free_dlc",
               "eta_stats", "first_seen",
               "event_helper", "own_games", "own_prices", "tripwire", "own_times", "rank_hunter", "keys_redeemed",
               "licence", "dlc_sets", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "phone_push", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",

@@ -35,6 +35,13 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 - **Ook de Steam-catalogus blijft vers:** dezelfde lijst noemt elke game, DLC en demo die net is gewijzigd. Staat de Steam-catalogus aan, dan zoekt het programma ze op in de winkel en schrijft het de antwoorden meteen in de cache: prijs, korting, verschijningsdatum, recensies, nieuwe titels. De gewone catalogusupdate blijft lopen voor alles wat Steams lijst niet meer dekt.
 - **Jij beslist:** negen opties in het nieuwe vak *Live van Steam* in Free Packages: hoe vaak, wat vooraan komt, wat wordt gemeld, of vondsten meteen worden opgehaald, ook als Free Packages niet loopt (standaard uit), en hoe lang alles wordt onthouden.
 
+### Elke game brengt zijn gratis DLC's mee (4.8.4)
+
+- **Eerst de game, meteen daarna de DLC's:** telkens als er een game bij komt, vraagt het programma aan Steam welke DLC's gratis zijn en zet die als volgende klaar. De basisgame is er dan al, en ‘heeft de basisgame nodig’ gebeurt bij hen niet meer.
+- **Games die je al hebt:** die worden op de achtergrond doorlopen, en na 14 dagen opnieuw. Wat wordt gevonden, staat in de lijst met het aantal achievements. Wat geld kost, valt af.
+- **Gratis, maar alleen via Steam:** sommige gratis DLC's hebben geen pakket op het web, alleen Steam zelf kan ze toevoegen. Ze blijven bij de overgeslagen items staan, een rechtsklik opent ze in Steam, en op verzoek doet het programma dat zelf.
+- **Jij kiest:** negen opties in het nieuwe vak *Gratis DLC's van je games*: welke games, wat vooraan komt, wat zonder start wordt toegevoegd, meldingen en hoe vaak opnieuw wordt gekeken.
+
 ## Controles vóór het claimen (3.0.5)
 
 Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst staat, en slaat pakketten over die Steam toch zou weigeren (DLC zonder basisgame, geen winkelpagina). Scheelt tijd en activaties.

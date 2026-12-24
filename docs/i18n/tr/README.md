@@ -420,6 +420,7 @@ steam-idle serve playtime
 | 4.8.1 | Uygulamanın tüm önbellek ayarları, ayarlarda tek bir yerde sıralı duruyor | ✅ |
 | 4.8.2 | İstersen Steam pazarındaki her eşyanın fiyat geçmişi ve kendi eşyaların ile tüm pazar için ayrı güncelleme aralıkları | ✅ |
 | 4.8.3 | Eksik bir DLC'nin başarımları artık çalışmayı durdurmuyor ve program kalanın hangi DLC'de olduğunu ve fiyatını gösteriyor | ✅ |
+| 4.8.4 | Free Packages her oyunun ücretsiz DLC'lerini arar ve hemen ardından ekler | ✅ |
 
 ## Topluluk
 

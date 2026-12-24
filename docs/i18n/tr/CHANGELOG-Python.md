@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.4] – 2026-12-24
+
+### Yeni – Her oyun ücretsiz DLC'lerini de getirir
+- **Önce oyun, hemen ardından DLC'leri:** bir oyun eklendiğinde program Steam'e hangi DLC'lerinin ücretsiz olduğunu sorar ve onları sıradaki yapar. Ana oyun zaten vardır, bu yüzden “ana oyun gerekli” artık onlarda olmaz.
+- **Zaten sahip olduğun oyunlar:** arka planda taranır ve 14 gün sonra yeniden bakılır. Bulunanlar listede başarım sayısıyla durur. Ücretli olanlar elenir.
+- **Ücretsiz ama yalnızca Steam üzerinden:** bazı ücretsiz DLC'lerin web'de paketi yoktur, onları yalnızca Steam ekleyebilir. Atlananlar arasında kalırlar, sağ tık onları Steam'de açar ve istersen program bunu kendisi yapar.
+- **Karar senin:** yeni *Oyunlarının ücretsiz DLC'leri* kutusunda dokuz seçenek: hangi oyunlar, neyin öne geçeceği, neyin başlatmadan ekleneceği, bildirimler ve ne sıklıkla yeniden bakılacağı.
+- **Tests:** +26 (`tests/test_free_dlc.py`)
+
 ## [4.8.3] – 2026-12-24
 
 ### Düzeltildi – 1001'de 244'te takılma: kalanı bir DLC'ye ait

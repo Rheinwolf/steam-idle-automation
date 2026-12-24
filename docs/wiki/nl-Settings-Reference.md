@@ -269,6 +269,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `free_live_claim` | uit | vondsten meteen toevoegen, ook als Free Packages niet loopt |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | aan / 6 / 30 | pakketten onthouden die nog niet uit zijn; elke … uur opnieuw bekijken; een vondst na … dagen vergeten |
 | `free_live_catalog` | aan | gewijzigde games in de Steam-catalogus schrijven (vereist `catalog_cache`) |
+| `free_dlc` | aan | Bij elke game naar gratis DLC's zoeken (4.8.4) |
+| `free_dlc_own` | aan | Ook games die je al hebt (4.8.4) |
+| `free_dlc_first` | new | Vooraan in de rij: `new` = DLC's van net toegevoegde games, `all` = Alle gratis DLC's, `off` = Geen, volgorde van de lijst houden (4.8.4) |
+| `free_dlc_claim` | new | Toevoegen zonder "Start": `new` = Meteen nadat hun game is toegevoegd, `all` = Allemaal, `off` = Nooit, alleen als Free Packages loopt (4.8.4) |
+| `free_dlc_always` | aan | Ook als DLC's hierboven uit staan (4.8.4) |
+| `free_dlc_steam` | uit | DLC's in Steam openen die alleen Steam zelf kan toevoegen (4.8.4) |
+| `free_dlc_tell` | aan | Melden als er gevonden zijn (4.8.4) |
+| `free_dlc_days` | 14 | Een game opnieuw controleren na (dagen) (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | Pauze tussen twee verzoeken (ms) (4.8.4) |
 | `pipeline_loop` | aan | doorlopende lus: volgende pakketten na de wachttijd (de andere pipelinestappen zijn in 3.4.8 verwijderd) |
 
 ## Hulpmiddelen

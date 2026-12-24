@@ -269,6 +269,15 @@
 | `free_live_claim` | 关 | 即使 Free Packages 未运行，也立即添加新发现 |
 | `free_live_unreleased` / `free_live_recheck_hours` / `free_live_keep_days` | 开 / 6 / 30 | 记住尚未发行的包；每 … 小时重新查看；… 天后忘记 |
 | `free_live_catalog` | 开 | 把已变更的游戏写入 Steam 目录（需要 `catalog_cache`） |
+| `free_dlc` | 开 | 为每款游戏查找免费 DLC (4.8.4) |
+| `free_dlc_own` | 开 | 也包括已拥有的游戏 (4.8.4) |
+| `free_dlc_first` | new | 排到队列最前面: `new` = 刚添加的游戏的 DLC, `all` = 所有免费 DLC, `off` = 无，保持列表顺序 (4.8.4) |
+| `free_dlc_claim` | new | 无需“开始”即添加: `new` = 在其游戏添加后立即, `all` = 全部, `off` = 从不，仅在 Free Packages 运行时 (4.8.4) |
+| `free_dlc_always` | 开 | 即使上方未勾选 DLC (4.8.4) |
+| `free_dlc_steam` | 关 | 在 Steam 中打开只能由 Steam 自身添加的 DLC (4.8.4) |
+| `free_dlc_tell` | 开 | 找到时通知我 (4.8.4) |
+| `free_dlc_days` | 14 | 多少天后再次检查游戏 (4.8.4) |
+| `free_dlc_pause_ms` | 1000 | 两次查询间隔（毫秒） (4.8.4) |
 | `pipeline_loop` | 开 | 连续循环:冷却后领取下一批(其余流水线步骤已在 3.4.8 中移除) |
 
 ## 工具

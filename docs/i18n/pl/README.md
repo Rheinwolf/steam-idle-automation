@@ -420,6 +420,7 @@ steam-idle serve playtime
 | 4.8.1 | Wszystkie ustawienia pamięci podręcznej aplikacji są uporządkowane w jednym miejscu | ✅ |
 | 4.8.2 | Na życzenie historia cen każdego przedmiotu na rynku Steam oraz osobne odstępy aktualizacji dla twoich przedmiotów i całego rynku | ✅ |
 | 4.8.3 | Osiągnięcia z brakującego DLC nie wstrzymują już sesji, a program pokazuje, w którym DLC jest reszta i ile kosztuje | ✅ |
+| 4.8.4 | Free Packages szuka darmowych DLC do każdej gry i dodaje je zaraz po niej | ✅ |
 
 ## Społeczność
 
