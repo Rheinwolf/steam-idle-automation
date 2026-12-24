@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.7.7] – 2026-12-24
+
+### Fixed – The window waited for the cache
+- **Change log without a pause:** It was in the cache all along, but opening it had to wait until another part of the program had finished saving a big list, which could take seconds shortly after a start. It is now read beside the window.
+- **Reading no longer queues behind saving:** This holds for every list in the cache, such as prices, packages and the library.
+- **The log says where it got stuck:** If the window does not answer for more than 1.5 seconds, the log notes what it was doing.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Added – The inventory remembers everything

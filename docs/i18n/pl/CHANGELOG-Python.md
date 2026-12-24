@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.7.7] – 2026-12-24
+
+### Naprawiono – Okno czekało na pamięć podręczną
+- **Lista zmian bez przestoju:** była już w pamięci podręcznej, ale przy otwieraniu okno musiało czekać, aż inna część programu skończy zapisywać dużą listę. Krótko po starcie mogło to trwać kilka sekund. Teraz jest odczytywana obok okna.
+- **Odczyt nie czeka już na zapis:** dotyczy to wszystkich list w pamięci podręcznej, na przykład cen, pakietów i biblioteki.
+- **Dziennik mówi, gdzie się zacięło:** jeśli okno nie odpowiada dłużej niż 1,5 sekundy, dziennik zapisuje, co właśnie robiło.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [4.7.6] – 2026-12-24
 
 ### Dodano – Ekwipunek pamięta wszystko
