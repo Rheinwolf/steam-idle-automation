@@ -399,6 +399,7 @@ steam-idle serve playtime
 | 4.6.6 | Télécommande : une carte pour la maison et les déplacements, une adresse fixe et le chemin utilisé | ✅ |
 | 4.6.7 | Application mobile : s'ouvre directement sur le PC principal, liste des PC désactivable, chemin de connexion affiché | ✅ |
 | 4.6.8 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
+| 4.6.9 | Places partagées : le jeu le plus éloigné de son objectif se met en pause, un jeu presque terminé n'attend plus après un redémarrage | ✅ |
 
 ## Communauté
 

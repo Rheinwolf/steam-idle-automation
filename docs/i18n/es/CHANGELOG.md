@@ -9,6 +9,12 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.9] – 2026-12-24
+
+### Corregido – El juego correcto deja sitio a los logros
+- **Un juego casi terminado ya no espera:** mientras el tiempo de juego presta plazas a los logros, ahora siempre se pausa el juego más alejado de su objetivo. Tras un reinicio, por ejemplo por una actualización, un juego al que le quedaban unos minutos podía esperar mientras otro con muchas horas por delante seguía en marcha. Ahora los dos intercambian su sitio, y el juego en pausa continúa el primero en cuanto queda una plaza libre. Los juegos iniciados a mano conservan su plaza.
+- **El valor predeterminado para todos:** *El más alejado de su objetivo* es el valor predeterminado para el juego que deja sitio, también en instalaciones nuevas. Si elegiste otro juego u otro orden en los ajustes, se queda así y no se intercambia nada.
+
 ## [4.6.8] – 2026-12-24
 
 ### Añadido – App del móvil: ping y novedades

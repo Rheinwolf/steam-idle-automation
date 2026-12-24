@@ -399,6 +399,7 @@ steam-idle serve playtime
 | 4.6.6 | Afstandsbediening: één kaart voor thuis en onderweg, een vast adres en de weg die in gebruik is | ✅ |
 | 4.6.7 | Telefoon-app: opent meteen met de hoofd-pc, overzicht uitschakelbaar, verbindingsweg zichtbaar | ✅ |
 | 4.6.8 | Telefoon-app: pingknop met de milliseconden naar de pc en terug, wijzigingen via een tik op de app-versie | ✅ |
+| 4.6.9 | Gedeelde plaatsen: het spel dat het verst van zijn doel is pauzeert, een bijna klaar spel wacht niet meer na een herstart | ✅ |
 
 ## Community
 

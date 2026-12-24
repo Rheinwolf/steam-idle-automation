@@ -9,6 +9,12 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.6.9] – 2026-12-24
+
+### Opgelost – Het juiste spel maakt plaats voor prestaties
+- **Een bijna klaar spel wacht niet meer:** zolang Speeltijd plaatsen uitleent aan prestaties, pauzeert nu altijd het spel dat het verst van zijn doel is. Na een herstart, bijvoorbeeld voor een update, kon een spel met nog een paar minuten wachten terwijl een spel met nog vele uren bleef draaien. Nu wisselen die twee van plaats, en het gepauzeerde spel gaat als eerste verder zodra er een plaats vrij is. Spellen die je met de hand hebt gestart, houden hun plaats.
+- **De standaard voor iedereen:** *Het verst van zijn doel* is de standaard voor het spel dat plaatsmaakt, ook bij nieuwe installaties. Heb je in de instellingen een ander spel of een andere volgorde gekozen, dan blijft dat zo en wordt er niets gewisseld.
+
 ## [4.6.8] – 2026-12-24
 
 ### Toegevoegd – Telefoon-app: ping en wijzigingen

@@ -44,6 +44,11 @@ Oyun süresi tüm yerleri doldurur. Yeni başarımlı oyunlar beklediğinde gere
 - Bekleyen oyun zaten çalışıyorsa kendi yerini kullanır.
 - 32 yerin tamamı dolu: kendi başlattığın oyun süre kaydetmez. Sayıyı düşür ya da sen oynarken duraklatmayı aç.
 
+### Başarımlara doğru oyun yer açıyor (4.6.9)
+
+- **Neredeyse biten oyun artık beklemiyor:** Oynama süresi başarımlara yer ödünç verdiği sürece artık her zaman hedefine en uzak oyun duraklar. Örneğin bir güncelleme için yeniden başlatıldıktan sonra, birkaç dakikası kalan bir oyun beklerken saatlerce süresi kalan bir oyun çalışmaya devam edebiliyordu. Şimdi ikisi yer değiştirir ve duraklatılan oyun, bir yer boşalır boşalmaz ilk olarak devam eder. Elle başlattığın oyunlar yerini korur.
+- **Herkes için varsayılan:** Yer açan oyun için varsayılan, yeni kurulumlarda da *Hedefine en uzak olan* seçeneğidir. Ayarlarda başka bir oyun ya da başka bir sıra seçtiysen öyle kalır ve hiçbir şey yer değiştirmez.
+
 ## Oynatma listeleri ve yalnızca ücretli oyunlar (4.5.1)
 
 Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve siz durdurana kadar çalışırlar. Steam aynı anda 32 oyundan fazlasını saymaz.

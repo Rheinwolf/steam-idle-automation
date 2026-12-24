@@ -44,6 +44,11 @@ Speeltijd vult alle plekken. Wachten er spellen met nieuwe achievements, dan pau
 - Draait het wachtende spel zelf al, dan gebruikt het zijn eigen plek.
 - Alle 32 plekken zijn bezet: een spel dat je zelf start, telt geen speeltijd. Verlaag het aantal of zet de pauze tijdens het spelen aan.
 
+### Het juiste spel maakt plaats voor prestaties (4.6.9)
+
+- **Een bijna klaar spel wacht niet meer:** zolang Speeltijd plaatsen uitleent aan prestaties, pauzeert nu altijd het spel dat het verst van zijn doel is. Na een herstart, bijvoorbeeld voor een update, kon een spel met nog een paar minuten wachten terwijl een spel met nog vele uren bleef draaien. Nu wisselen die twee van plaats, en het gepauzeerde spel gaat als eerste verder zodra er een plaats vrij is. Spellen die je met de hand hebt gestart, houden hun plaats.
+- **De standaard voor iedereen:** *Het verst van zijn doel* is de standaard voor het spel dat plaatsmaakt, ook bij nieuwe installaties. Heb je in de instellingen een ander spel of een andere volgorde gekozen, dan blijft dat zo en wordt er niets gewisseld.
+
 ## Playlists en alleen betaalde games (4.5.1)
 
 In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien tot je ze stopt. Steam telt niet meer dan 32 games tegelijk.
