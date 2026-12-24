@@ -335,6 +335,7 @@ steam-idle serve playtime
 | 2.1.6 | Telefoonbediening onderweg zonder VPN: via een postbus in je eigen gratis Cloudflare-account; Tailscale blijft als optie met stap-voor-staphulp | ✅ |
 | 2.1.7 | Idle-spellen maken vanzelf plaats als je een spel start, het blijven er 32; geen 33 spellen na een update | ✅ |
 | 2.1.8 | Prestaties worden tijdens een run één keer geteld; speeltijd en statusregel volgen de open weergave; het klassieke venster tekent zonder haperen | ✅ |
+| 2.1.9 | Pakketcatalogus: elk pakket op Steam in de cachedatabase, bijgehouden door de wijzigingenlijst van Steam | ✅ |
 
 ## Community
 

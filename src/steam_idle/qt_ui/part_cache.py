@@ -273,6 +273,9 @@ class CacheTable(Part):
         if self.doc == cm.PICTURES:         # asks with the size and tells the lists
             self.page.group_page("cache").parts()["store_pictures"].delete()
             return
+        if self.doc == cm.PACKAGES:
+            self.page.group_page("cache").parts()["packages"].delete()
+            return
         doc, name = self.doc, plain(self.t("cache_name_" + self.doc))
         if ask(self.win, self.t("cache_delete_confirm", name=name)):
             self._empty([doc], lambda _n: self.t("cache_deleted", name=name))

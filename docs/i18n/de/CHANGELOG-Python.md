@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.1.9] – 2026-12-24
+
+### Behoben
+- **Einstellungen im neuen Fenster:** Optionen unterhalb eines zugeklappten Blocks *Erweitert* verschwanden mit ihm, zum Beispiel die Cache-Tabelle. Sie sind wieder zu sehen.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [2.1.8] – 2026-12-24
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

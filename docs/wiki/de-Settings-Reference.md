@@ -340,6 +340,14 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cart_warn_total` | 50 | Noch einmal fragen ab (€, 0 = nie) (2.1.1) |
 | `cart_unmark` | an | Danach die Markierungen entfernen (2.1.1) |
 | `cart_open` | browser | Danach (2.1.1) |
+| `pkgs_on` | off | Gesamten Paket-Katalog cachen (2.1.9) |
+| `pkgs_scope` | hidden | Umfang (2.1.9) |
+| `pkgs_stream` | an | Geänderte Pakete aus Steams Datenstrom auffrischen (2.1.9) |
+| `pkgs_minutes` | 5 | In den Datenstrom schauen alle (Minuten) (2.1.9) |
+| `pkgs_full_days` | 30 | Alles neu durchgehen nach (Tagen) (2.1.9) |
+| `pkgs_recent` | 100000 | Neueste Paketnummern im kurzen Durchlauf (2.1.9) |
+| `pkgs_pause_ms` | 500 | Pause zwischen zwei Fragen (ms) (2.1.9) |
+| `pkgs_single` | off | Auch Pakete mit nur einem Spiel in der Paketsuche zeigen (2.1.9) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

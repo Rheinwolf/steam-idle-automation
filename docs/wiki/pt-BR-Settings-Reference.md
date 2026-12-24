@@ -340,6 +340,14 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cart_warn_total` | 50 | Perguntar de novo acima de (€, 0 = nunca) (2.1.1) |
 | `cart_unmark` | sim | Tirar as marcas depois (2.1.1) |
 | `cart_open` | browser | Depois (2.1.1) |
+| `pkgs_on` | off | Guardar o catálogo inteiro de pacotes no cache (2.1.9) |
+| `pkgs_scope` | hidden | Quanto (2.1.9) |
+| `pkgs_stream` | sim | Atualizar pacotes alterados pela lista de mudanças da Steam (2.1.9) |
+| `pkgs_minutes` | 5 | Olhar a lista de mudanças a cada (minutos) (2.1.9) |
+| `pkgs_full_days` | 30 | Percorrer tudo de novo após (dias) (2.1.9) |
+| `pkgs_recent` | 100000 | Números mais novos na passada curta (2.1.9) |
+| `pkgs_pause_ms` | 500 | Pausa entre duas perguntas (ms) (2.1.9) |
+| `pkgs_single` | off | Mostrar também pacotes com um só jogo na busca de pacotes (2.1.9) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular

@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.1.9] – 2026-12-24
+
+### Düzeltildi
+- **Paket araması:** önbelleği bir kez boşaltıldıktan sonra yükleme bir sonraki başlatmaya kadar hemen duruyordu. Düzeltildi.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [2.1.8] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

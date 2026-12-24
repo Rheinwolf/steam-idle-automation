@@ -46,6 +46,7 @@ class FreeLiveMixin:
                                                             stop_event=self._fl.stop),
             catalog_on=lambda: self.settings.catalog_cache and self._catalog is not None,
             take_apps=lambda items: self.events.put(("call", lambda: self._fl_catalog(items))),
+            take_packages=lambda *news: self.packages is not None and self.packages.take(*news),
             rests=lambda: self._stop_holds("free"))
 
     # -- building ------------------------------------------------------------------------------

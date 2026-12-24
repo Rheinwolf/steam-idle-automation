@@ -19,6 +19,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `store_pictures.db` (1.7.4) | Immagini di tutto il negozio di Steam, solo se le hai attivate |
 | `family.json` (1.6.9) | Famiglia di Steam: membri, giochi condivisi, ultime partite |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Registro delle modifiche, caricato da GitHub |
+| `steam_packages` / `steam_cache.db` (2.1.9) | Catalogo dei pacchetti: tutti i pacchetti di Steam: nome, prezzo, contenuto, anche fuori dal negozio. Aggiorna chiede prezzi e modifiche e non elimina nulla. |
 | `own_games.json` (1.7.2) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `window_python.json`, `window_flutter.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |

@@ -335,6 +335,7 @@ steam-idle serve playtime
 | 2.1.6 | Dışarıdayken VPN'siz telefon kumandası: kendi ücretsiz Cloudflare hesabındaki bir posta kutusu üzerinden; Tailscale adım adım yardımla seçenek olarak kalıyor | ✅ |
 | 2.1.7 | Bir oyun başlattığında bekleyen oyunlar kendiliğinden yer açar ve 32 kalır; güncellemeden sonra 33 oyun yok | ✅ |
 | 2.1.8 | Başarımlar bir çalışma sırasında yalnızca bir kez sayılır; oyun süresi ve durum satırı açık görünüme uyar; klasik pencere takılmadan çizilir | ✅ |
+| 2.1.9 | Paket kataloğu: Steam'deki her paket önbellek veritabanında, Steam'in değişiklik listesiyle güncel tutulur | ✅ |
 
 ## Topluluk
 

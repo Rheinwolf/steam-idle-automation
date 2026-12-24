@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.1.9] – 2026-12-24
+
+### Corrigé
+- **Recherche de packs :** une fois son cache vidé, le chargement s'arrêtait aussitôt jusqu'au démarrage suivant. Corrigé.
+
+- **Tests:** +19 (`flutter_preview/test/steam_packages_test.dart`)
+
 ## [2.1.8] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -340,6 +340,14 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cart_warn_total` | 50 | Nog eens vragen boven (€, 0 = nooit) (2.1.1) |
 | `cart_unmark` | aan | Daarna de markeringen verwijderen (2.1.1) |
 | `cart_open` | browser | Daarna (2.1.1) |
+| `pkgs_on` | off | De hele pakkettencatalogus cachen (2.1.9) |
+| `pkgs_scope` | hidden | Omvang (2.1.9) |
+| `pkgs_stream` | aan | Gewijzigde pakketten verversen uit Steams lijst met wijzigingen (2.1.9) |
+| `pkgs_minutes` | 5 | Naar de lijst met wijzigingen kijken om de (minuten) (2.1.9) |
+| `pkgs_full_days` | 30 | Alles opnieuw doorlopen na (dagen) (2.1.9) |
+| `pkgs_recent` | 100000 | Nieuwste pakketnummers in de korte ronde (2.1.9) |
+| `pkgs_pause_ms` | 500 | Pauze tussen twee vragen (ms) (2.1.9) |
+| `pkgs_single` | off | Ook pakketten met maar één game tonen bij het zoeken naar pakketten (2.1.9) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening

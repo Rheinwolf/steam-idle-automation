@@ -340,6 +340,14 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cart_warn_total` | 50 | Şu tutarın üstünde bir kez daha sor (€, 0 = hiç) (2.1.1) |
 | `cart_unmark` | açık | Sonra işaretleri kaldır (2.1.1) |
 | `cart_open` | browser | Sonrasında (2.1.1) |
+| `pkgs_on` | off | Tüm paket kataloğunu önbelleğe al (2.1.9) |
+| `pkgs_scope` | hidden | Kapsam (2.1.9) |
+| `pkgs_stream` | açık | Değişen paketleri Steam'in değişiklik listesinden yenile (2.1.9) |
+| `pkgs_minutes` | 5 | Değişiklik listesine bakma aralığı (dakika) (2.1.9) |
+| `pkgs_full_days` | 30 | Hepsini baştan geçme aralığı (gün) (2.1.9) |
+| `pkgs_recent` | 100000 | Kısa turdaki en yeni paket numaraları (2.1.9) |
+| `pkgs_pause_ms` | 500 | İki soru arasındaki ara (ms) (2.1.9) |
+| `pkgs_single` | off | Paket aramasında tek oyunlu paketleri de göster (2.1.9) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası

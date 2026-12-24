@@ -19,6 +19,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `store_pictures.db` (1.7.4) | Tüm Steam mağazasının resimleri, yalnızca siz açtıysanız |
 | `family.json` (1.6.9) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Değişiklik günlüğü, GitHub'dan yüklenir |
+| `steam_packages` / `steam_cache.db` (2.1.9) | Paket kataloğu: Steam'in her paketi: ad, fiyat, içerik, mağaza dışındakiler de. Yenileme fiyatları ve değişiklikleri sorar, hiçbir şeyi silmez. |
 | `own_games.json` (1.7.2) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |

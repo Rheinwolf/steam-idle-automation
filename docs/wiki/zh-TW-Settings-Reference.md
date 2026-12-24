@@ -340,6 +340,14 @@
 | `cart_warn_total` | 50 | 超過此金額再次詢問（€，0 = 從不） (2.1.1) |
 | `cart_unmark` | 開 | 之後清除標記 (2.1.1) |
 | `cart_open` | browser | 之後 (2.1.1) |
+| `pkgs_on` | off | 快取整個套件目錄 (2.1.9) |
+| `pkgs_scope` | hidden | 範圍 (2.1.9) |
+| `pkgs_stream` | 開 | 依 Steam 的變更清單更新有變動的套件 (2.1.9) |
+| `pkgs_minutes` | 5 | 查看變更清單的間隔（分鐘） (2.1.9) |
+| `pkgs_full_days` | 30 | 全部重新查一遍的間隔（天） (2.1.9) |
+| `pkgs_recent` | 100000 | 短輪次中最新的套件編號數量 (2.1.9) |
+| `pkgs_pause_ms` | 500 | 兩次詢問的間隔（毫秒） (2.1.9) |
+| `pkgs_single` | off | 在套件搜尋中也顯示只含一款遊戲的套件 (2.1.9) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控

@@ -340,6 +340,14 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cart_warn_total` | 50 | Preguntar otra vez a partir de (€, 0 = nunca) (2.1.1) |
 | `cart_unmark` | sí | Quitar las marcas después (2.1.1) |
 | `cart_open` | browser | Después (2.1.1) |
+| `pkgs_on` | off | Guardar en caché todo el catálogo de paquetes (2.1.9) |
+| `pkgs_scope` | hidden | Cantidad (2.1.9) |
+| `pkgs_stream` | sí | Actualizar los paquetes modificados con la lista de cambios de Steam (2.1.9) |
+| `pkgs_minutes` | 5 | Mirar la lista de cambios cada (minutos) (2.1.9) |
+| `pkgs_full_days` | 30 | Recorrerlo todo de nuevo después de (días) (2.1.9) |
+| `pkgs_recent` | 100000 | Números más recientes en la pasada corta (2.1.9) |
+| `pkgs_pause_ms` | 500 | Pausa entre dos preguntas (ms) (2.1.9) |
+| `pkgs_single` | off | Mostrar también los paquetes de un solo juego en la búsqueda de paquetes (2.1.9) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil

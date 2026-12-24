@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.1.9] – 2026-12-24
+
+### Corrigido
+- **Configurações na nova janela:** opções abaixo de um bloco *Avançado* recolhido sumiam com ele, por exemplo a tabela de caches. Elas estão visíveis de novo.
+
+- **Tests:** +30 (`tests/test_steam_packages.py`, `tests/test_steam_packages_ui.py`)
+
 ## [2.1.8] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

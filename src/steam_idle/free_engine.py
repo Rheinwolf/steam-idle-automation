@@ -100,7 +100,8 @@ class FreeEngine(ClaimMixin):
                  eta_stats: Callable[[], EtaStats] = EtaStats,
                  catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None,
                  take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
-                 login_needed: Callable[[], None] = lambda: None) -> None:
+                 login_needed: Callable[[], None] = lambda: None,
+                 take_packages: Callable[..., None] = lambda *_news: None) -> None:
         self.settings = settings
         self._tr, self.log, self._emit = tr, log, emit
         self._games, self._active_appids = games, active_appids
@@ -141,7 +142,7 @@ class FreeEngine(ClaimMixin):
         self.live = free_live.LiveFinder(
             lambda: cfg.DATA_DIR / "free_live.json", lambda: free_live.LiveOptions.from_settings(self.settings),
             on_change=self._live_changed, on_look=self._live_look, count=self._count_achievements,
-            catalog_on=lambda: self.settings.catalog_cache and self._catalog() is not None, take_apps=take_apps,
+            catalog_on=lambda: self.settings.catalog_cache and self._catalog() is not None, take_apps=take_apps, take_packages=take_packages,
             rests=lambda: self.rests())
         self._live_tries: collections.Counter = collections.Counter()
         self._claim_init()

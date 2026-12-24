@@ -340,6 +340,14 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `cart_warn_total` | 50 | Redemander au-delà de (€, 0 = jamais) (2.1.1) |
 | `cart_unmark` | activé | Retirer les marques ensuite (2.1.1) |
 | `cart_open` | browser | Ensuite (2.1.1) |
+| `pkgs_on` | off | Mettre en cache tout le catalogue des packages (2.1.9) |
+| `pkgs_scope` | hidden | Étendue (2.1.9) |
+| `pkgs_stream` | activé | Actualiser les packages modifiés depuis la liste des changements de Steam (2.1.9) |
+| `pkgs_minutes` | 5 | Consulter la liste des changements toutes les (minutes) (2.1.9) |
+| `pkgs_full_days` | 30 | Tout parcourir à nouveau après (jours) (2.1.9) |
+| `pkgs_recent` | 100000 | Numéros les plus récents dans le passage court (2.1.9) |
+| `pkgs_pause_ms` | 500 | Pause entre deux questions (ms) (2.1.9) |
+| `pkgs_single` | off | Afficher aussi les packages d'un seul jeu dans la recherche de packs (2.1.9) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

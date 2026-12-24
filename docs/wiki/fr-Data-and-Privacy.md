@@ -19,6 +19,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `store_pictures.db` (1.7.4) | Images de toute la boutique Steam, seulement si vous les avez activées |
 | `family.json` (1.6.9) | Famille Steam : membres, jeux partagés, dernières parties |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Journal des modifications, chargé depuis GitHub |
+| `steam_packages` / `steam_cache.db` (2.1.9) | Catalogue des packages: tous les packages de Steam : nom, prix, contenu, même hors du magasin. Actualiser demande les prix et les changements et ne supprime rien. |
 | `own_games.json` (1.7.2) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json`, `window_flutter.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |

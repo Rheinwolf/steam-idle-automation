@@ -147,7 +147,7 @@ class StopAllMixin:
             return waiting + left + (max(1, len(sched.jobs)) if sched is not None else 0)
 
         desk, pictures = self._event_desk, getattr(self, "store_pictures", None)
-        worker = getattr(pictures, "_worker", None)
+        worker, packages = getattr(pictures, "_worker", None), getattr(self, "packages", None)
         farmer = getattr(self, "card_farmer", None)
         return {
             "playtime": games(self.playtime_scheduler, "playtime"),
@@ -159,7 +159,8 @@ class StopAllMixin:
             "pictures": int(worker is not None and worker.is_alive()),
             "scans": sum(map(bool, (self._free_scan_active, self._catalog_running, self._profile_scan_running,
                                     getattr(self, "_catalog_prices_running", False),
-                                    getattr(self, "_wishlist_busy", False)))),
+                                    getattr(self, "_wishlist_busy", False),
+                                    packages is not None and packages.running))),
         }
 
     def _stop_left(self) -> int:
@@ -261,6 +262,8 @@ class StopAllMixin:
             self._free_scan_stop.set()
             self._catalog_stop = self._profile_scan_stop = self._catalog_prices_stop = True
             self._profile_scan_again = False
+            if getattr(self, "packages", None) is not None:
+                self.packages.halt()
 
     def _stop_all(self, ask: bool = True) -> bool:
         """„Alles stoppen“: all work ends, the window stays."""
