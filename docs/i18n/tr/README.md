@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 2.3.3 | Ping geçmişi: her ölçüm iki yönde de PC'de saklanır ve telefon uygulamasında gösterilir | ✅ |
 | 2.3.4 | README’de yeni resimler: PC için tek program | ✅ |
 | 2.3.5 | Güncellemeler göz önünde: başlık çubuğunda düğmeler, geri sayımlı Windows bildirimi ve pencere yokken bir kart | ✅ |
+| 2.3.6 | Günlük kullanımdan hatalar: kullanımdaki dosyalar, Steam’in reddettiği oyunlar ve pazar oturumu | ✅ |
 
 ## Topluluk
 

@@ -74,6 +74,11 @@ def forget() -> None:
     _failed_at.clear()
 
 
+def drop() -> None:
+    """Steam no longer takes the cookie: fetch a new one. A profile that had none is not asked again at once."""
+    _held.clear()
+
+
 def _from_profile() -> str:
     from . import config as cfg, steam_login
     if steam_login.window_open.is_set():        # a second browser would close the sign-in window

@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 2.3.3 | Historial de pings: cada medición se guarda en el PC, en ambas direcciones, y se muestra en la app del móvil | ✅ |
 | 2.3.4 | Nuevas imágenes en el README: Un solo programa para el PC | ✅ |
 | 2.3.5 | Actualizaciones bien visibles: botones en la barra de título, notificación de Windows con cuenta atrás y una tarjeta mientras la ventana no está | ✅ |
+| 2.3.6 | Fallos del día a día: archivos en uso, juegos que Steam rechaza y el inicio de sesión del mercado | ✅ |
 
 ## Comunidad
 

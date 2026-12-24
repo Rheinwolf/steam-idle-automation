@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 2.3.3 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
 | 2.3.4 | New pictures in the README: One program for the PC | ✅ |
 | 2.3.5 | Updates in plain sight: buttons in the title bar, a Windows notification with a countdown, and a card while the window is away | ✅ |
+| 2.3.6 | Faults from everyday use: files in use, games Steam refuses, and the market sign-in | ✅ |
 
 ## For developers
 

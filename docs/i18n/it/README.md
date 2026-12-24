@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 2.3.3 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
 | 2.3.4 | Nuove immagini nel README: Un solo programma per il PC | ✅ |
 | 2.3.5 | Aggiornamenti ben visibili: pulsanti nella barra del titolo, notifica di Windows con conto alla rovescia e una scheda mentre la finestra è via | ✅ |
+| 2.3.6 | Difetti dell’uso quotidiano: file in uso, giochi rifiutati da Steam e accesso al mercato | ✅ |
 
 ## Comunità
 

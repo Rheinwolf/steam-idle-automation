@@ -586,8 +586,8 @@ def capture_steam_login(
                 if sig != last_cookie_sig:
                     dlog_debug(
                         "login",
-                        f"CDP cookies snapshot: total={len(cookies)} sessionid={'len=' + str(len(sid)) if sid else 'none'} "
-                        f"steamLoginSecure={'len=' + str(len(login_sec)) if login_sec else 'none'}",
+                        f"CDP cookies snapshot: total={len(cookies)}, session cookie {'yes' if sid else 'no'}, "
+                        f"store sign-in {'yes' if login_sec else 'no'}",
                     )
                     last_cookie_sig = sig
                 if login_sec:
@@ -629,6 +629,8 @@ def capture_steam_login(
             dlog_info("login", "Mini-Browser login cancelled via stop_event.")
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
         dlog_warn("login", f"Mini-Browser login timed out after {timeout_seconds:.0f}s (headless={headless}).")
+        if headless and last_cookie_sig is not None and not last_cookie_sig[2]:
+            dlog_info("login", "The Mini-Browser profile is not signed in (any more): sign in once under Free Packages.")
         return LoginCaptureResult(ok=False, reason="timeout")
     finally:
         try:

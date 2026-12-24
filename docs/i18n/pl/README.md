@@ -414,6 +414,7 @@ steam-idle serve playtime
 | 2.3.3 | Historia pingów: każdy pomiar jest zapisywany na komputerze, w obu kierunkach, i pokazywany w aplikacji na telefonie | ✅ |
 | 2.3.4 | Nowe obrazy w README: Jeden program na PC | ✅ |
 | 2.3.5 | Aktualizacje dobrze widoczne: przyciski na pasku tytułu, powiadomienie Windows z odliczaniem i karta, gdy okna nie ma | ✅ |
+| 2.3.6 | Usterki z codziennego użycia: pliki w użyciu, gry odrzucane przez Steam i logowanie do rynku | ✅ |
 
 ## Społeczność
 

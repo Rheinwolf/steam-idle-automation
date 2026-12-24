@@ -82,6 +82,7 @@ class MarketDesk:
         self.ready: Union[mk.Plan, mk.PricePlan, None] = None   # made by a prepare…(), waits for the preview
         self.status = ""
         self.problem = False
+        self.signed_out = False         # Steam Community did not take the login
         self.busy = ""              # name of the running work
         self.done, self.total = 0, 0
         self._stop = threading.Event()
@@ -181,6 +182,7 @@ class MarketDesk:
 
         def body() -> None:
             text, problem = "", False
+            self.signed_out = False
             try:
                 text = work() or ""
             except Stopped:
@@ -188,6 +190,7 @@ class MarketDesk:
             except Exception as exc:  # noqa: BLE001 - shown in the window
                 dlog_warn("market", f"{name}: {exc.__class__.__name__}: {exc}")
                 text, problem = self.error_text(exc), True
+                self.signed_out = isinstance(exc, mk.MarketError) and exc.code == "login"
             if name in self.CHANGES:        # what was sold or used is gone from the kept lists, too
                 self._keep(*(n for n in self.KEPT if n not in self.old and getattr(self, n)))
             self.busy = ""
@@ -212,7 +215,7 @@ class MarketDesk:
                 return ask()
             except mk.MarketError as exc:
                 if exc.code == "login":     # Steam ended this login: the next try fetches a new one
-                    community_login.forget()
+                    community_login.drop()
                 if exc.code != "limit" or attempt == tries - 1:
                     raise
             minutes = self.options["market_backoff_minutes"] * (attempt + 1)
