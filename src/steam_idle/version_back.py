@@ -80,23 +80,31 @@ def find(version: str, timeout: float = 15.0,
 
 
 # -- the copy of the data folder -------------------------------------------------------------
+def _inside(folder: Path, name: str) -> Path:
+    """``folder/name`` as a real path, refused when it would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise OSError(f"leads out of the folder: {name!r}")
+    return Path(full)
+
+
 def backup(data_dir: Path, version: str = __version__, keep: int = 5, now: Optional[float] = None) -> Path:
     """Copy settings and lists to ``version_backups``; no caches, they are loaded again. Raises ``OSError``."""
-    data_dir = Path(data_dir)
-    shelf = data_dir / BACKUPS
+    shelf = _inside(data_dir, BACKUPS)
     name = f"v{version}-" + time.strftime("%Y%m%d-%H%M%S", time.localtime(now))
-    target, n = shelf / name, 1
+    target, n = _inside(shelf, name), 1
     while target.exists():
         n += 1
-        target = shelf / f"{name}-{n}"
+        target = _inside(shelf, f"{name}-{n}")
     try:
         target.mkdir(parents=True)
-        for rel in folder_move.files_of(folder_move.DATA, data_dir):
+        for rel in folder_move.files_of(folder_move.DATA, Path(data_dir)):
             if not {*_SKIP_DIRS}.isdisjoint(Path(rel).parts) or _SKIP_FILES.fullmatch(rel):
                 continue
-            goal = target / rel
+            goal = _inside(target, rel)
             goal.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(data_dir / rel, goal)
+            shutil.copy2(_inside(data_dir, rel), goal)
     except OSError:
         shutil.rmtree(target, ignore_errors=True)       # half a copy is worse than none
         raise
@@ -171,10 +179,10 @@ def hold(settings: object, to: str, choice: str, save: Callable[[Any], None], da
 def come_back(data_dir: Optional[Path] = None, installed: str = __version__) -> bool:
     """Before the settings are read at every start. True: gaps an older version left were filled."""
     folder = Path(data_dir or cfg.DATA_DIR)
-    file = folder / NOTE_FILE
-    if not file.is_file():
-        return False
     try:
+        file = _inside(folder, NOTE_FILE)
+        if not file.is_file():
+            return False
         note = safe_store.read_json(file, default=None, expect=dict)
         if note is not None:
             if not due(note, installed):
