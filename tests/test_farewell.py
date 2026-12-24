@@ -40,6 +40,14 @@ class TagTest(unittest.TestCase):
             self.assertEqual("start-classic-window.sh" in note, key == "classic")
 
 
+    def test_the_classic_linux_file_says_which_systems_it_needs(self):
+        def text(program, version, *platforms):
+            return fw.release_notes(program, version, "o/r", "a" * 64, list(platforms))
+        self.assertIn("glibc 2.43", text("classic", "4.6.9", "Linux-x86_64"))
+        self.assertNotIn("glibc", text("classic", "4.6.9", "Windows-x64"))
+        self.assertNotIn("glibc", text("flutter", "4.7.0", "Linux-x86_64"))
+
+
 class PublishTest(unittest.TestCase):
     def test_a_refused_tag_on_an_old_commit_goes_on_main_instead(self):
         calls, latest = [], {"tag_name": "v4.7.0"}

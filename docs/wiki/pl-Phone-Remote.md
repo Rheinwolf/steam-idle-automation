@@ -88,7 +88,7 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Wypróbuj bez komputera:** demo na ekranie startowym lub w informacjach o aplikacji otwiera wszystkie strony z wymyślonym komputerem i grami. Mówi o tym baner, nic nie trafia do Steam, a sekunda liczy się jak minuta.
 - **TestFlight i AltStore PAL są przygotowane, ale jeszcze nie działają.** Potrzebne są płatne konto Apple i kontrola każdej wersji przez Apple. Do tego czasu instaluj przez Sideloadly jak dotąd. AltStore PAL działa tylko w UE, Japonii i Brazylii.
 
-## Powiadomienia – prosto z aplikacji w telefonie (4.7.7)
+## Powiadomienia – prosto z aplikacji w telefonie (4.7.5)
 
 - **Android: od razu i bez drugiej aplikacji:** Aplikacja w telefonie utrzymuje własną linię z komputerem, w domu bezpośrednio, a poza domem przez twoją własną skrzynkę. Android pokazuje przy tym małe ciche powiadomienie, które możesz ukryć. Sam wybierasz, co jest zgłaszane.
 - **iPhone: przygotowany, jeszcze nie gotowy:** Prawdziwy push wymaga płatnego konta deweloperskiego Apple i klucza we własnej skrzynce Cloudflare. Do tego czasu to iOS decyduje, kiedy aplikacja może sprawdzić, więc wiadomość może się spóźnić.

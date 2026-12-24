@@ -1,4 +1,4 @@
-"""Every text the phone apps ask for by name exists, or the user would read the name instead (v4.7.7)."""
+"""Every text the phone apps ask for by name exists, or the user would read the name instead (v4.7.5)."""
 import re
 import unittest
 from pathlib import Path

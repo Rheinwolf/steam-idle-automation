@@ -178,7 +178,7 @@ class Api {
   /// The Steam sign-in the PC hands to this phone (PC v4.4.6+).
   Future<LoginInfo> steamLogin() async => LoginInfo.fromJson(await _call('GET', 'steam_login'));
 
-  /// News since [since]. With [wait] (seconds, v4.7.7) the PC answers as soon as there is some; only the direct way waits.
+  /// News since [since]. With [wait] (seconds, v4.7.5) the PC answers as soon as there is some; only the direct way waits.
   Future<EventPage> events(int since, {int wait = 0}) async =>
       EventPage.fromJson(await _call('GET', 'events?since=${since < 0 ? 0 : since}', wait: wait));
 

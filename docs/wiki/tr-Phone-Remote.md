@@ -88,7 +88,7 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **PC olmadan deneyin:** başlangıç ekranındaki veya *Hakkında* bölümündeki demo, tüm sayfaları uydurma bir PC ve oyunlarla açar. Bir şerit bunu belirtir, Steam'e hiçbir şey gitmez ve bir saniye bir dakika sayılır.
 - **TestFlight ve AltStore PAL hazırlandı ama henüz açık değil.** Ücretli bir Apple hesabı ve her sürümün Apple tarafından denetlenmesi gerekir. O zamana kadar önceki gibi Sideloadly ile kurun. AltStore PAL yalnızca AB, Japonya ve Brezilya'da vardır.
 
-## Bildirimler – doğrudan telefon uygulamasından (4.7.7)
+## Bildirimler – doğrudan telefon uygulamasından (4.7.5)
 
 - **Android: anında, ikinci uygulama olmadan:** Telefon uygulaması PC ile kendi hattını açık tutar; evde doğrudan, dışarıda kendi posta kutunuz üzerinden. Android bunun için gizleyebileceğiniz küçük sessiz bir bildirim gösterir. Neyin bildirileceğini siz seçersiniz.
 - **iPhone: hazırlandı, henüz bitmedi:** Gerçek anlık bildirim için ücretli bir Apple geliştirici hesabı ve kendi Cloudflare posta kutunuzda bir anahtar gerekir. O zamana kadar uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden bir bildirim geç gelebilir.

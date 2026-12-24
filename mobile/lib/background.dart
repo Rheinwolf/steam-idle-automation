@@ -22,7 +22,7 @@ void backgroundDispatcher() {
   Workmanager().executeTask((task, _) async {
     WidgetsFlutterBinding.ensureInitialized();
     L10n.init();
-    // The open line (v4.7.7) already tells everything; if it is gone, look now and try to bring it back.
+    // The open line (v4.7.5) already tells everything; if it is gone, look now and try to bring it back.
     if (await Live.running) return true;
     await Background.checkAll();
     await Live.sync();

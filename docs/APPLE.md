@@ -13,7 +13,7 @@ Apple checks App Store apps against all rules, also 3.2.2 (vii), "artificially i
 5. **Last:** GitHub > Settings > Secrets and variables > Actions > Variables: `APPLE_TEAM_ID`. This is the main switch; deleting it switches everything off. Optional: `APPLE_DEVELOPER_NAME`, the name shown in AltStore.
 6. For AltStore: register at AltStore, enter its token under Integrations > Marketplace, GitHub > Settings > Pages > Source: *GitHub Actions*.
 
-## Push to your own iPhone (v4.7.7)
+## Push to your own iPhone (v4.7.5)
 The key belongs in your **own** Cloudflare mailbox and nowhere else: not in the app, not in this repository, not in a chat. Whoever has it can send messages in the app's name. It works only for the person who owns the Apple account; there is no shared service for other users.
 
 1. Apple Developer > Identifiers > `io.github.rheinwolf.steamidle.remote`: switch on *Push Notifications*.

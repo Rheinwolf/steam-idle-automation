@@ -2,7 +2,7 @@
 
 ## Gdzie są moje dane?
 
-Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu programów i wszystkich wersji. *Ustawienia → Folder danych* pozwala przełączyć na: obok programu (portable), systemowy folder danych aplikacji albo dowolny folder. Istniejące pliki są kopiowane, nic nie jest usuwane.
+Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich wersji. *Ustawienia → Folder danych* pozwala przełączyć na: obok programu (portable), systemowy folder danych aplikacji albo dowolny folder. Istniejące pliki są kopiowane, nic nie jest usuwane.
 
 ## Pliki
 
@@ -23,7 +23,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `steam_packages` / `steam_cache.db` (4.6.2) | Katalog pakietów: każdy pakiet Steam: nazwa, cena, zawartość, także poza sklepem. Odświeżanie pyta o ceny i zmiany i niczego nie usuwa. |
 | `own_games.json` (4.1.5) | twoje własne gry z ostatnich minut, aby następny program nie wziął ich za inne urządzenie |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
-| `window_python.json`, `window_flutter.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |
+| `window_python.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
 | `own_prices.json` | twoje własne ceny (cel ceny za godzinę) |
 | `own_times.json` (4.0.7) | twoje własne czasy ukończenia |
@@ -52,7 +52,6 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 
 - Każdy plik jest najpierw zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk pozostawiają poprzednią wersję nietkniętą.
 - Przed każdym zapisem ostatnia dobra wersja zostaje jako `<plik>.bak` (jedna kopia na plik). Jeśli przy starcie plik jest uszkodzony, program automatycznie przywraca go z `.bak`, zachowuje uszkodzony jako `<plik>.corrupt` i informuje o tym.
-- Oba programy mogą działać jednocześnie: zapis obejmuje tylko ustawienia, które naprawdę zmieniłeś, a zmiany drugiego programu zostają zachowane (przy tym samym ustawieniu wygrywa późniejszy zapis). Listy ukończonych gier są scalane, nic nie ginie.
 - Jeśli zapis się nie powiedzie (pełny dysk, brak uprawnień), pojawi się jasny komunikat – nigdy nie jest to pokazywane jako zapisane.
 
 ## Co trafia dokąd
@@ -62,7 +61,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Bez telemetrii, bez konta u nas, bez chmury.
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
 - Pilot poza domem (4.5.9, tylko jeśli go skonfigurujesz): zapieczętowane wiadomości idą przez twoje własne konto Cloudflare. Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
-- Powiadomienia – prosto z aplikacji w telefonie (4.7.7): Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
+- Powiadomienia – prosto z aplikacji w telefonie (4.7.5): Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 
 ## Sekrety
 

@@ -2,15 +2,15 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Python.md) · [Français](docs/i18n/fr/CHANGELOG-Python.md) · [Español](docs/i18n/es/CHANGELOG-Python.md) · [Italiano](docs/i18n/it/CHANGELOG-Python.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Python.md) · [Polski](docs/i18n/pl/CHANGELOG-Python.md) · [Русский](docs/i18n/ru/CHANGELOG-Python.md) · [Українська](docs/i18n/uk/CHANGELOG-Python.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Python.md) · [日本語](docs/i18n/ja/CHANGELOG-Python.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Python.md) · [한국어](docs/i18n/ko/CHANGELOG-Python.md) · [العربية](docs/i18n/ar/CHANGELOG-Python.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Python.md)
 
-Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
+A version that is missing here contains no changes to this program.
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Fixed – Found in the log of everyday use
 - **A file in use no longer counts as damaged:** When a virus scanner or a sync program held a settings file for a moment, the program fell back to the older backup copy. Now it waits briefly and reads the file again.
@@ -24,6 +24,10 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
+
+## [4.7.1] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

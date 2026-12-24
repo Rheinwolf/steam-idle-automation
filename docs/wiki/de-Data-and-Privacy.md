@@ -2,7 +2,7 @@
 
 ## Wo liegen meine Daten?
 
-Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beide Programme und alle Versionen. *Einstellungen → Datenordner* kann umstellen auf: neben dem Programm (portabel), den App-Daten-Ordner des Systems oder einen beliebigen Ordner. Vorhandene Dateien werden kopiert, nichts gelöscht.
+Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle Versionen. *Einstellungen → Datenordner* kann umstellen auf: neben dem Programm (portabel), den App-Daten-Ordner des Systems oder einen beliebigen Ordner. Vorhandene Dateien werden kopiert, nichts gelöscht.
 
 ## Dateien
 
@@ -23,7 +23,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `steam_packages` / `steam_cache.db` (4.6.2) | Paket-Katalog: jedes Paket von Steam: Name, Preis, Inhalt, auch außerhalb des Stores. Aktualisieren fragt Preise und Änderungen ab und löscht nichts. |
 | `own_games.json` (4.1.5) | deine eigenen Spiele der letzten Minuten, damit das nächste Programm sie nicht für ein anderes Gerät hält |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |
-| `window_python.json`, `window_flutter.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |
+| `window_python.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |
 | `own_prices.json` | deine eigenen Preise (Ziel Preis pro Stunde) |
 | `own_times.json` (4.0.7) | deine eigenen Durchspielzeiten |
@@ -52,7 +52,6 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 
 - Jede Datei wird zuerst in eine temporäre Datei mit eindeutigem Namen geschrieben, geprüft und erst dann ausgetauscht. Absturz, Stromausfall oder volle Festplatte lassen die vorige Fassung unangetastet.
 - Vor jedem Speichern bleibt die letzte gute Fassung als `<Datei>.bak` erhalten (eine Kopie pro Datei). Ist eine Datei beim Start beschädigt, stellt das Programm sie automatisch aus `.bak` wieder her, behält die beschädigte als `<Datei>.corrupt` und sagt dir Bescheid.
-- Beide Programme dürfen gleichzeitig laufen: Beim Speichern werden nur die Einstellungen geschrieben, die du wirklich geändert hast; Änderungen des anderen Programms bleiben erhalten (bei derselben Einstellung gewinnt das spätere Speichern). Listen fertiger Spiele werden zusammengeführt, nichts geht verloren.
 - Schlägt das Speichern fehl (Festplatte voll, keine Schreibrechte), erscheint eine klare Meldung – es wird nie als gespeichert angezeigt.
 
 ## Was geht wohin
@@ -62,7 +61,7 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 - Keine Telemetrie, kein Konto bei uns, keine Cloud.
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.
 - Handy-Fernbedienung unterwegs (4.5.9, nur wenn du sie einrichtest): Versiegelte Nachrichten laufen über dein eigenes Cloudflare-Konto. Cloudflare sieht Internetadressen, Zeit und Größe, aber nicht den Inhalt.
-- Benachrichtigungen – direkt aus der Handy-App (4.7.7): Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
+- Benachrichtigungen – direkt aus der Handy-App (4.7.5): Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
 
 ## Geheimnisse
 

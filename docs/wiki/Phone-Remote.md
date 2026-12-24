@@ -88,7 +88,7 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Try it without a PC:** *Try the demo* on the start screen or under *About* opens every page with an invented PC and invented games. A banner says so, nothing goes to Steam, and one second counts as one minute.
 - **TestFlight and AltStore PAL are prepared, but not open yet.** They need a paid Apple account and Apple's check of each version. Until then install with Sideloadly as before. AltStore PAL is available in the EU, Japan and Brazil only.
 
-## Notifications – straight from the phone app (4.7.7)
+## Notifications – straight from the phone app (4.7.5)
 
 - **Android: at once, without a second app:** The phone app keeps its own line to the PC, at home directly and on the road through your own mailbox. Android shows a small silent message for it, which you can hide. You choose what is reported.
 - **iPhone: prepared, not finished:** Real push needs a paid Apple developer account and a key in your own Cloudflare mailbox. Until then iOS decides when the app may look, so a message can be late.

@@ -13,7 +13,7 @@ import 'api/road_line.dart';
 import 'background.dart';
 import 'l10n/l10n.dart';
 
-/// Android's own way to news at once (v4.7.7), without Google, Firebase or a second app: a foreground service
+/// Android's own way to news at once (v4.7.5), without Google, Firebase or a second app: a foreground service
 /// that keeps a line to every PC. Like staying on the phone with the PC instead of calling it every quarter of an hour.
 ///
 /// At home the PC holds the request `events?wait=` until something happens; on the road the letter box rings

@@ -31,7 +31,7 @@ struct SIARemoteApp: App {
     }
 }
 
-/// What only the old kind of app object hears: Apple's push (v4.7.7).
+/// What only the old kind of app object hears: Apple's push (v4.7.5).
 final class PhoneDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Task { await ApplePush.got(deviceToken) }

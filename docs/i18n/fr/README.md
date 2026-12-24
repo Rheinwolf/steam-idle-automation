@@ -24,7 +24,7 @@
 
 > ℹ️ Ceci est une traduction. La version anglaise fait foi.
 
-Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. Elle existe en deux programmes indépendants – Python/Tkinter (Windows, macOS Apple Silicon et Linux) et Flutter/Dart (Windows, macOS Apple Silicon et Linux) – plus une télécommande mobile facultative (Android/iOS).
+Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. C'est un seul programme pour Windows, macOS (Apple Silicon) et Linux, plus une télécommande mobile facultative (Android/iOS).
 
 > ✅ **Version actuelle ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Paquets prêts à l'emploi pour les 4 plateformes (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), analyse locale/API, temps de jeu, succès (7 ordres), Free Packages avec mini-navigateur et dossier partagé `Documents/Steam Idle Automation`.
 
@@ -65,22 +65,27 @@ Dix designs prêts à l'emploi ou vos propres couleurs. Un clic suffit, la fenê
 <sub>Cliquez sur une image pour l'agrandir. Les jeux et les chiffres des images sont inventés. Les images montrent le programme Python.</sub>
 <!-- tour:end -->
 
-## Deux programmes indépendants
+## Un seul programme pour le PC
 
-Steam Idle Automation existe sous forme de **deux programmes indépendants** que vous pouvez installer, utiliser et mettre à jour séparément – ou côte à côte :
+Steam Idle Automation est **un seul programme** pour Windows, macOS et Linux, avec la même fenêtre partout.
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| Nom | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| Journal | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Journal | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-Setup.run` (animé, choisit x86_64 ou ARM64 tout seul, lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg` – chacun contient les deux programmes. Vous choisissez le(s) programme(s) voulu(s), et les Setups Windows et Linux indiquent pour chacun s'il est installé ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification de mise à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
+Les fichiers gardent « Python-Tkinter » dans leur nom pour que les anciennes versions trouvent leur mise à jour. Tkinter lui-même a disparu depuis la 4.7.0.
+
+**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-Setup.run` (animé, choisit x86_64 ou ARM64 tout seul, lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg`. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
 
 **🎒 Portable sous Linux & Mac :** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) est UN seul fichier – rendez-le exécutable (`chmod +x`, ou *Propriétés → Autoriser l'exécution*) puis double-cliquez, rien à installer. Sur Mac, décompressez `…-Python-Tkinter-macos-arm64-Portable.zip` et lancez `SteamIdleAutomation.app` (la première fois : clic droit → **Ouvrir**, car elle n'est pas signée par Apple).
 
-Chaque version contient les deux programmes avec un numéro de version commun. Chaque programme cherche lui-même ses mises à jour, n'affiche que ses propres changements et ne télécharge que son propre Setup. Les paramètres et la progression (`Documents/Steam Idle Automation`) sont partagés. Depuis 3.6.8, chaque programme se met à jour en quelques secondes sans Setup : il télécharge son propre `…-Update.zip` en arrière-plan et **⟳ Update now** l'installe pendant que les jeux continuent.
+Le programme cherche lui-même ses mises à jour. Depuis la 3.6.8, il se met à jour en quelques secondes sans Setup : il télécharge `…-Update.zip` en arrière-plan et **⟳ Update now** l'installe pendant que les jeux continuent.
+
+**Le programme Flutter pour PC est arrêté :** sa dernière version est la v4.7.0 et reste disponible sur [sa propre page](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Une copie installée continue de fonctionner, mais ne reçoit plus de mises à jour. Les réglages et la progression sont communs : installez le programme de cette version et continuez. Les applications mobiles restent et sont livrées avec chaque version.
 
 ## Ce qu'il fait
 
@@ -121,7 +126,7 @@ Chaque version contient les deux programmes avec un numéro de version commun. C
 
 ## 📱 Télécommande mobile (nouveau dans 3.0.0)
 
-Pilotez les deux programmes depuis le navigateur de votre téléphone – sans App Store, sans compte, sans cloud.
+Pilotez le programme depuis le navigateur de votre téléphone – sans App Store, sans compte, sans cloud.
 
 1. **Sur le PC :** *Paramètres → Télécommande mobile → Activer*. Un QR code et un code d'appairage de 8 caractères s'affichent.
 2. **Sur le téléphone (même Wi-Fi) :** scannez le QR code avec l'appareil photo. Au premier lancement, Windows pose une question sur le pare-feu – cliquez sur *Autoriser l'accès*.
@@ -141,7 +146,7 @@ Une vraie app au lieu de la page web – les mêmes fonctions, plus un scanner Q
 - **Android :** télécharge `SteamIdleAutomation-vX.Y.Z-Android.apk` depuis la version, ouvre-le et autorise une fois *Installer des applis inconnues*. Les mises à jour s'installent par-dessus l'ancienne version.
 - **iPhone :** télécharge `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` et installe-le avec [Sideloadly](https://sideloadly.io/) et ton propre identifiant Apple (gratuit). Apple laisse tourner ces apps 7 jours ; Sideloadly les renouvelle automatiquement tant qu'il tourne sur le PC.
 - **Appairer :** sur le PC active *Paramètres → Télécommande mobile*, dans l'app touche *Ajouter un PC → Scanner le code QR*.
-- **Notifications – directement depuis l'application du téléphone (4.7.7):** L'application garde sa propre ligne vers le PC, directement à la maison et par votre propre boîte aux lettres en déplacement. Android affiche pour cela un petit message muet que vous pouvez masquer. Vous choisissez ce qui est signalé. Le vrai push demande un compte développeur Apple payant et une clé dans votre propre boîte aux lettres Cloudflare. D'ici là, iOS décide quand l'application peut regarder ; un message peut donc arriver en retard.
+- **Notifications – directement depuis l'application du téléphone (4.7.5):** L'application garde sa propre ligne vers le PC, directement à la maison et par votre propre boîte aux lettres en déplacement. Android affiche pour cela un petit message muet que vous pouvez masquer. Vous choisissez ce qui est signalé. Le vrai push demande un compte développeur Apple payant et une clé dans votre propre boîte aux lettres Cloudflare. D'ici là, iOS décide quand l'application peut regarder ; un message peut donc arriver en retard.
 - **Messages push vers le téléphone (4.3.1):** un jeu a atteint son objectif, tout est terminé, quelque chose s'est arrêté, de nouveaux paquets gratuits ont été ajoutés. Le message vous parvient désormais aussi en déplacement, sans que l'application du téléphone tourne. Apple n'autorise pas le push pour les applications installées avec Sideloadly, c'est donc l'application gratuite *ntfy* (iPhone et Android) qui reçoit les messages. Activez, saisissez une fois le canal privé dans ntfy, envoyez un test.
 
 ## 🤖 Assistants IA (MCP) (nouveau dans 3.5.3)
@@ -402,9 +407,10 @@ steam-idle serve playtime
 | 4.6.8 | Application mobile : bouton Ping avec les millisecondes aller-retour vers le PC, nouveautés en touchant la version de l'application | ✅ |
 | 4.6.9 | Places partagées : le jeu le plus éloigné de son objectif se met en pause, un jeu presque terminé n'attend plus après un redémarrage | ✅ |
 | 4.7.0 | Une seule fenêtre pour le programme PC, celle en Qt ; la fenêtre classique et le programme Flutter pour PC reçoivent une version d’adieu | ✅ |
+| 4.7.1 | Un seul programme pour le PC : le programme Flutter n’est plus inclus, les applications mobiles restent | ✅ |
 | 4.7.2 | Historique des pings : chaque mesure est conservée sur le PC, dans les deux sens, et affichée dans l'app mobile | ✅ |
-| 4.7.6 | Défauts du quotidien : fichiers en cours d’utilisation, jeux refusés par Steam et connexion au marché | ✅ |
-| 4.7.7 | Notifications directement depuis l'application mobile, sans ntfy : immédiates sur Android, préparées pour l'iPhone | ✅ |
+| 4.7.4 | Défauts du quotidien : fichiers en cours d’utilisation, jeux refusés par Steam et connexion au marché | ✅ |
+| 4.7.5 | Notifications directement depuis l'application mobile, sans ntfy : immédiates sur Android, préparées pour l'iPhone | ✅ |
 
 ## Communauté
 

@@ -486,7 +486,7 @@ class Engine(RankMixin):
             self._apply_pauses()
 
     def _sort_out_refused(self, runner: Scheduler) -> None:
-        """Steam is online and still did not let these games connect (v4.7.6).
+        """Steam is online and still did not let these games connect (v4.7.4).
 
         The worker asks for a second opinion itself, but its own answer can be wrong: on a real PC three games
         without a licence stayed plain errors for hours while every other game connected. So the program asks,
@@ -1231,7 +1231,7 @@ class Engine(RankMixin):
         pushed = self.phone_push.action(action)
         if pushed is not None:
             return pushed
-        if action == "notify_test":         # v4.7.7: arrives in the phone app itself
+        if action == "notify_test":         # v4.7.5: arrives in the phone app itself
             if self._remote is not None:
                 self._remote.feed.emit("notice", title=t("pp_title"), text=t("pp_test_text"))
             return {"ok": True, "message": t("pp_own_sent")}

@@ -2,7 +2,7 @@
 
 ## Verilerim nerede?
 
-Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program ve tüm sürümler tarafından paylaşılır. *Ayarlar → Veri klasörü* şunlara geçebilir: programın yanı (taşınabilir), sistemin uygulama verisi klasörü veya seçtiğiniz herhangi bir klasör. Mevcut dosyalar kopyalanır, hiçbir şey silinmez.
+Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürümler tarafından paylaşılır. *Ayarlar → Veri klasörü* şunlara geçebilir: programın yanı (taşınabilir), sistemin uygulama verisi klasörü veya seçtiğiniz herhangi bir klasör. Mevcut dosyalar kopyalanır, hiçbir şey silinmez.
 
 ## Dosyalar
 
@@ -23,7 +23,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `steam_packages` / `steam_cache.db` (4.6.2) | Paket kataloğu: Steam'in her paketi: ad, fiyat, içerik, mağaza dışındakiler de. Yenileme fiyatları ve değişiklikleri sorar, hiçbir şeyi silmez. |
 | `own_games.json` (4.1.5) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
-| `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
+| `window_python.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `own_times.json` (4.0.7) | kendi bitirme sürelerin |
@@ -52,7 +52,6 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 
 - Her dosya önce benzersiz adlı geçici bir dosyaya yazılır, kontrol edilir ve ancak ondan sonra değiştirilir. Çökme, elektrik kesintisi veya dolu disk önceki sürüme dokunmaz.
 - Her kaydetmeden önce son sağlam sürüm `<dosya>.bak` olarak saklanır (dosya başına bir kopya). Başlangıçta bir dosya bozuksa program onu `.bak` dosyasından otomatik olarak geri yükler, bozuk olanı `<dosya>.corrupt` olarak saklar ve size bildirir.
-- İki program aynı anda çalışabilir: kaydetme yalnızca gerçekten değiştirdiğiniz ayarları yazar ve diğer programın değişikliklerini korur (aynı ayar için sonraki kayıt geçerli olur). Bitmiş oyun listeleri birleştirilir, hiçbir şey kaybolmaz.
 - Kaydetme başarısız olursa (disk dolu, yazma izni yok) açık bir mesaj görürsünüz – asla kaydedilmiş gibi gösterilmez.
 
 ## Ne nereye gider
@@ -62,7 +61,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Telemetri yok, bizde hesap yok, bulut yok.
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
 - Dışarıdayken telefon kumandası (4.5.9, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
-- Bildirimler – doğrudan telefon uygulamasından (4.7.7): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
+- Bildirimler – doğrudan telefon uygulamasından (4.7.5): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 
 ## Gizli bilgiler
 

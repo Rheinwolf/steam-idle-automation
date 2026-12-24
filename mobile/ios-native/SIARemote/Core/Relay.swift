@@ -122,7 +122,7 @@ extension RelayWay {
         throw ApiError.road("key")
     }
 
-    /// Can this box ring at an iPhone? (v4.7.7; an older one does not say)
+    /// Can this box ring at an iPhone? (v4.7.5; an older one does not say)
     func canPush() async -> Bool {
         guard let target = URL(string: url + "/health"), let raw = try? await post(target, nil) else { return false }
         return J.b(((try? JSONSerialization.jsonObject(with: raw)) as? JSON)?["push"])

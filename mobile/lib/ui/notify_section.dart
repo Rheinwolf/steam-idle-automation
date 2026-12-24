@@ -10,7 +10,7 @@ import '../live.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// The notifications of this app itself (v4.7.7): on Android they arrive at once, over a line the app keeps open.
+/// The notifications of this app itself (v4.7.5): on Android they arrive at once, over a line the app keeps open.
 class NotifySection extends StatefulWidget {
   const NotifySection({super.key, required this.s, required this.pc, this.android, this.spared});
   final AppState s;

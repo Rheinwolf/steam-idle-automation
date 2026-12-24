@@ -2,15 +2,15 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Português (BR)
 
-Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
+Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Corrigido – Encontrado no registro do dia a dia
 - **Um arquivo em uso não conta mais como danificado:** quando um antivírus ou programa de sincronização segurava por um instante um arquivo de configurações, o programa usava a cópia de segurança mais antiga. Agora ele espera um pouco e lê o arquivo de novo.
@@ -24,6 +24,10 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
+
+## [4.7.1] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

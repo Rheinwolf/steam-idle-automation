@@ -2,7 +2,7 @@
 
 ## Where is my data?
 
-By default in **`Documents/Steam Idle Automation`** – shared by both programs and all versions. *Settings → Data folder* can switch to: next to the program (portable), the system's app-data folder, or any folder you choose. Existing files are copied over, nothing is deleted.
+By default in **`Documents/Steam Idle Automation`** – shared by all versions. *Settings → Data folder* can switch to: next to the program (portable), the system's app-data folder, or any folder you choose. Existing files are copied over, nothing is deleted.
 
 ## Files
 
@@ -23,7 +23,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `steam_packages` / `steam_cache.db` (4.6.2) | Package catalog: every package of Steam: name, price, contents, also those outside the Store. Refresh asks for prices and changes and deletes nothing. |
 | `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
-| `window_python.json`, `window_flutter.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
+| `window_python.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
 | `own_times.json` (4.0.7) | your own playthrough times |
@@ -52,7 +52,6 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 
 - Every file is first written to a temporary file with a unique name, checked, and only then swapped in. A crash, power cut or full disk leaves the previous version untouched.
 - Before each save, the last good version is kept as `<file>.bak` (one copy per file). If a file is damaged on start, the program restores it from `.bak` automatically, keeps the damaged one as `<file>.corrupt` and tells you so.
-- Both programs may run at the same time: a save only writes the settings you actually changed and keeps the other program's changes (for the same setting, the later save wins). Finished-games lists are merged, nothing gets lost.
 - If a save fails (disk full, no write access), you see a clear message – it is never shown as saved.
 
 ## What goes where
@@ -62,7 +61,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - No telemetry, no account with us, no cloud.
 - Phone remote: phone ↔ PC directly, encrypted.
 - Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
-- Notifications – straight from the phone app (4.7.7): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
+- Notifications – straight from the phone app (4.7.5): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
 
 ## Secrets
 

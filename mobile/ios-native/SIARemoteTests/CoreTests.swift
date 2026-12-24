@@ -218,7 +218,7 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Background.text(RemoteEvent(["kind": "notice"])))
     }
 
-    // v4.7.7: what the letter box and Apple get to see for a push
+    // v4.7.5: what the letter box and Apple get to see for a push
     func testPushWordsFollowTheSwitches() {
         L10n.setUp(preferred: ["en"])
         var p = AppPrefs()

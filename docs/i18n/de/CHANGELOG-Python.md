@@ -2,15 +2,15 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Deutsch
 
-Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
+Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Behoben – Im Log aus dem Alltag gefunden
 - **Eine Datei in Benutzung gilt nicht mehr als beschädigt:** Hielt ein Virenscanner oder ein Sync-Programm eine Einstellungsdatei kurz fest, nahm das Programm die ältere Sicherungskopie. Jetzt wartet es kurz und liest die Datei noch einmal.
@@ -24,6 +24,10 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
+
+## [4.7.1] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

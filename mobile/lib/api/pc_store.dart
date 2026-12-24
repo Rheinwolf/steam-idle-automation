@@ -32,7 +32,7 @@ class PcStore {
   Future<void> save(List<Pc> pcs) => _s.write(key: _key, value: jsonEncode(pcs.map((p) => p.toJson()).toList()));
 
   /// What the watch in the background knows about a PC (last event, last sign of life). It has a place of its own
-  /// per PC since v4.7.7: the open line writes all the time and must never get in the way of the app's list of PCs.
+  /// per PC since v4.7.5: the open line writes all the time and must never get in the way of the app's list of PCs.
   static String _watchKey(String id) => 'watch_$id';
 
   Future<Pc> _watched(Pc pc) async {

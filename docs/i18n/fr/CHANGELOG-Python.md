@@ -2,15 +2,15 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Français
 
-Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
+Une version absente ici ne contient aucune modification de ce programme.
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Corrigé – Trouvé dans le journal du quotidien
 - **Un fichier en cours d’utilisation ne passe plus pour endommagé :** quand un antivirus ou un programme de synchronisation bloquait un instant un fichier de réglages, le programme prenait l’ancienne copie de sauvegarde. Il attend maintenant un peu et relit le fichier.
@@ -24,6 +24,10 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
+
+## [4.7.1] – 2026-12-24
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

@@ -95,7 +95,7 @@ struct Ping {
 
     /// The PC can send push messages through ntfy (an old PC cannot).
     var canPush: Bool { capabilities.contains("push") }
-    /// The PC sends a test the way all news go (v4.7.7+).
+    /// The PC sends a test the way all news go (v4.7.5+).
     var canNotifyTest: Bool { capabilities.contains("action:notify_test") }
     /// The PC can be reached on the road (v4.5.9+).
     var canRelay: Bool { capabilities.contains("relay") }

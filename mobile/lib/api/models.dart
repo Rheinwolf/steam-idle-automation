@@ -110,7 +110,7 @@ class Ping {
   /// v4.3.1: the PC can send push messages through ntfy (an old PC cannot).
   bool get canPush => capabilities.contains('push');
 
-  /// v4.7.7: the PC tells this app at once, and sends a test the same way.
+  /// v4.7.5: the PC tells this app at once, and sends a test the same way.
   bool get canNotifyTest => capabilities.contains('action:notify_test');
 
   /// The PC answers `details`, `game` and `achievements` (v4.4.8+).

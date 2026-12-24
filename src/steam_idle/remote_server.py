@@ -43,7 +43,7 @@ CAPABILITIES = (
     "pings",
 )
 EVENT_POLL_SECONDS = 5.0
-EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.7)
+EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
 EVENT_WAITERS = 16                      # requests that wait at the same time; one more is answered at once
 EVENT_WAIT_STEP = 30.0
 DEFAULT_PORT = 8765
@@ -658,7 +658,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # v4.4.6: whoever has this address could offer their own login to the PC, so encrypted only.
                 self._json(200, bridge.remote_steam_login(server.encrypted))
             elif method == "GET" and endpoint == "events":
-                # v4.7.7: with "wait" the answer comes as soon as there is news, so the phone hears it at once.
+                # v4.7.5: with "wait" the answer comes as soon as there is news, so the phone hears it at once.
                 since, wait = max(0, _int(q("since"), 0)), min(EVENT_WAIT_MAX, max(0, _int(q("wait"), 0)))
                 ip = self.client_address[0]
                 waited = bool(wait) and server.feed.wait(since, wait, lambda: server.note_phone(ip))

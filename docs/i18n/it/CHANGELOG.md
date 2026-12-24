@@ -4,12 +4,12 @@
 
 Le modifiche che riguardano entrambi i programmi sono elencate qui **una sola volta**, dalla più recente. I due registri dei programmi elencano solo ciò che è cambiato in quel programma.
 
-Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il proprio registro:
+Fino alla v4.7.0 c'erano due programmi per PC. Ciascuno ha il proprio registro; quello di Flutter finisce lì:
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 ### Aggiunto – Notifiche – direttamente dall'app del telefono
 - **Android: subito, senza una seconda app:** L'app del telefono tiene una propria linea con il PC, a casa direttamente e fuori casa tramite la tua casella. Android mostra per questo un piccolo messaggio silenzioso che puoi nascondere. Scegli tu che cosa viene segnalato.
@@ -22,6 +22,15 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 ### Aggiunto – App per telefono: cronologia dei ping
 - **Ogni ping viene conservato:** Il PC annota ogni misura nel database della cache e il telefono carica la cronologia da lì, per un giorno, una settimana o tutto. Un telefono nuovo o un'app reinstallata mostra subito le vecchie misure. Sul PC puoi disattivarlo o scegliere per quanto conservarli.
 - **Due direzioni:** Dal telefono al PC cronometra il telefono, dal PC al telefono il PC. Entrambe sono andata e ritorno, perché per la sola andata servirebbero due orologi uguali al millisecondo.
+
+## [4.7.1] – 2026-12-24
+
+### Modificato – Un solo programma per il PC
+- **Il programma Flutter per PC è terminato:** la sua ultima versione è la v4.7.0 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
+- **Setup più semplici:** i Setup per Windows, Linux e Mac contengono un solo programma e non chiedono più quale vuoi. Un programma Flutter installato non viene toccato; puoi disinstallarlo come qualsiasi altro programma.
+
+### Corretto – Linux si avvia di nuovo
+- **Sistemi Linux meno recenti:** le ultime versioni per Linux (x86_64), tra cui la v4.6.9 e la v4.7.0, si avviavano solo su sistemi molto nuovi come Ubuntu 26.04. Ora il programma funziona da Ubuntu 24.04 in poi (glibc 2.39), e la compilazione si ferma se un file richiede qualcosa di più nuovo. Se la tua copia non si avvia, scarica questa versione a mano.
 
 ## [4.7.0] – 2026-12-24
 

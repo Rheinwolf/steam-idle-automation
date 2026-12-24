@@ -133,7 +133,7 @@ enum Background {
     }
 }
 
-/// Apple's push (v4.7.7): the letter box asks Apple to ring, the app then fetches the news sealed as always.
+/// Apple's push (v4.7.5): the letter box asks Apple to ring, the app then fetches the news sealed as always.
 /// Only a box whose owner has the key of the app's publisher can do that; everybody else's says "push": false,
 /// and nothing is sent there. An app from Sideloadly gets no token from Apple, so this ends before it begins.
 @MainActor

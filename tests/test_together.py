@@ -129,7 +129,7 @@ class FailedGamesTests(unittest.TestCase):
         self.ask()
 
     def test_refused_twice_while_steam_is_online_is_left_out(self) -> None:
-        """v4.7.6, seen on a real PC: such games stayed errors, the worker's own question did not notice it."""
+        """v4.7.4, seen on a real PC: such games stayed errors, the worker's own question did not notice it."""
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         licence.reset()

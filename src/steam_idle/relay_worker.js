@@ -5,7 +5,7 @@
 // encrypt with a key that never comes here. Nothing is written to a log, and nothing is stored but what POST /device brings.
 //
 //   GET  /pc      WebSocket of the PC        message = id (16 bytes) + letter
-//                                       text "ring a,b" = there is news of these kinds (v4.7.7), never what they
+//                                       text "ring a,b" = there is news of these kinds (v4.7.5), never what they
 //                                       say; the box says "v2" at the start
 //   GET  /phone   WebSocket of a phone      only says "ring", "pc:1" and "pc:0" (the PC's line is there or gone)
 //   POST /call    letter of a phone          PC's answer = id (16 bytes) + 1 byte (0 = letter, 1 = wrong key) + letter

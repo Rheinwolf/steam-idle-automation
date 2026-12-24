@@ -1,4 +1,4 @@
-// The open line of the Android app (v4.7.7), against the real Python server and a stand-in for the letter box;
+// The open line of the Android app (v4.7.5), against the real Python server and a stand-in for the letter box;
 // how to start them: see live_pc_test.dart and road_test.dart.
 import 'dart:async';
 import 'dart:io';

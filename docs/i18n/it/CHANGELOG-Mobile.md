@@ -4,7 +4,7 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
@@ -15,6 +15,12 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.7.1] – 2026-12-24
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/shared_test.dart`)
 
 ## [4.6.9] – 2026-12-24
 

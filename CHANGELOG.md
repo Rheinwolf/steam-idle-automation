@@ -4,12 +4,12 @@
 
 Changes that concern both programs are listed here **once**, newest first. The two program change logs below only list what changed in that program alone.
 
-Steam Idle Automation consists of two separate programs. Each one has its own change log:
+Up to v4.7.0 there were two programs for the PC. Each one has its own change log; the Flutter one ends there:
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 ### Added – Notifications – straight from the phone app
 - **Android: at once, without a second app:** The phone app keeps its own line to the PC, at home directly and on the road through your own mailbox. Android shows a small silent message for it, which you can hide. You choose what is reported.
@@ -22,6 +22,15 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 ### Added – Phone app: ping history
 - **Every ping is kept:** The PC writes each measurement into its cache database, and the phone loads the history from there, for a day, a week or everything. A new phone or a reinstalled app shows the old measurements at once. On the PC you can switch it off or set how long pings are kept.
 - **Two directions:** Phone to PC is timed by the phone, PC to phone by the PC. Both are round trips, because a one-way time would need two clocks that agree to the millisecond.
+
+## [4.7.1] – 2026-12-24
+
+### Changed – One program for the PC
+- **The Flutter program for the PC has ended:** Its last version is v4.7.0 and stays available on [a page of its own](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). An installed copy keeps working but gets no more updates. Settings and progress are shared: install the program from this release and carry on. The phone apps stay and come with every release.
+- **Simpler Setups:** The Setups for Windows, Linux and Mac hold one program and no longer ask which one you want. An installed Flutter program is left alone; you can uninstall it like any other program.
+
+### Fixed – Linux starts again
+- **Older Linux systems:** The last releases for Linux (x86_64), v4.6.9 and v4.7.0 among them, started only on very new systems such as Ubuntu 26.04. The program now runs from Ubuntu 24.04 on (glibc 2.39), and the build stops if a file asks for something newer. If your copy does not start, download this version by hand.
 
 ## [4.7.0] – 2026-12-24
 

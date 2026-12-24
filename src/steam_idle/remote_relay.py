@@ -52,7 +52,7 @@ RETRY_FIRST, RETRY_LAST = 2.0, 60.0
 REPLACED_PAUSE = 120.0                  # another program holds the line: do not fight over it
 AT_ONCE = 8
 API = "/api/v1/"
-OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v4.5.9 to v4.7.6
+OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v4.5.9 to v4.7.4
 IN_USE = 90                             # seconds: a phone that asked this lately is connected
 USER_AGENT = f"SteamIdleAutomation/{__version__}"
 
@@ -352,7 +352,7 @@ class RelayLine(WebSocketLine):
         self.wake()
 
     def ring(self, kinds: Iterable[str] = ()) -> None:
-        """There is news (v4.7.7): the box rings at the phones that listen, and at iPhones that want these kinds.
+        """There is news (v4.7.5): the box rings at the phones that listen, and at iPhones that want these kinds.
         It learns the kinds of news, never what they say."""
         self._out.append((" ".join(["ring", ",".join(sorted(set(kinds)))]).strip().encode(), 0x1))
         self.wake()

@@ -15,7 +15,7 @@ from .part_base import Part
 
 
 class OwnPushPart(Part):
-    """v4.7.7: the phone app shows the news itself, there is nothing to set up here; only a test."""
+    """v4.7.5: the phone app shows the news itself, there is nothing to set up here; only a test."""
 
     def build(self) -> None:
         self.test_button = self.button("pp_test", self._test, FIF.SEND, primary=True)

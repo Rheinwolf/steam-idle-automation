@@ -1,6 +1,6 @@
 # Phone remote – API v1
 
-Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same JSON API, so one phone remote works with either of them. This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 3.0.8).
+The program for the PC serves a web page and a JSON API for the phone. (Up to 4.7.0 the second PC program, Flutter/Dart, served the same ones.) This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 3.0.8).
 
 **Stability promise:** inside API version 1, fields and endpoints are only ever *added*. A client must ignore fields it does not know. Anything that would break a client raises `api` to 2 and moves to `/api/v2/`. New features are announced in `capabilities` (see `/api/v1/ping`), so a client can show a button only when the PC can do it.
 
@@ -23,7 +23,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 
 ## Transport and security
 
-- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
+- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
 - On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-459)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
@@ -44,7 +44,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
-| GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.7) holds the answer until there is news |
+| GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.5) holds the answer until there is news |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
 | GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
@@ -62,7 +62,7 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
  "capabilities": ["status", "games", "log", "events", "tls", "action:playtime_start", "…"]}
 ```
 
-`app` is `python` or `flutter`. Use it to recognise a PC before pairing and to check `api`.
+`app` is `python` (`flutter`: the second PC program, up to 4.7.0). Use it to recognise a PC before pairing and to check `api`.
 
 ### `GET /api/v1/status`
 
@@ -206,7 +206,7 @@ The PC compares its status every 5 seconds and records what changed (ring buffer
 
 This feed is what a native app turns into notifications.
 
-**`wait` (4.7.7, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
+**`wait` (4.7.5, capability `events_wait`):** with `wait=S` (at most 300 seconds) the PC answers as soon as its `seq` differs from `N`, or after `S` seconds with an empty list. The answer then also holds `"wait"`: the seconds that counted, or `0` if the PC did not wait, because 16 requests are waiting already. After a `0` pause as with an older PC; otherwise ask again at once. Use it only on the direct way. The mailbox gives up on an answer after some seconds; on the road listen on `GET /phone` instead.
 
 ### `/api/v1/pings` (4.7.2)
 
@@ -251,7 +251,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
-| `notify_test` (4.7.7) | – | records a `notice`, so every phone that listens shows a test message |
+| `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
 
 ## Native app checklist
 
@@ -331,7 +331,7 @@ How a phone learns the way. It asks at home, over the encrypted line only; the c
 
 All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
 
-### News on the road (version 2 of the mailbox, 4.7.7)
+### News on the road (version 2 of the mailbox, 4.7.5)
 
 When something happens, the PC sends the text `ring kind,kind` (the kinds of the new events, nothing else) over its line. The mailbox passes `ring` on to every phone on `/phone`, without the kinds. The phone then fetches the events with a sealed letter through `/call`, as always. So Cloudflare learns that something happened and of which kind, but no names and no numbers.
 

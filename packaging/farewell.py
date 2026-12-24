@@ -97,6 +97,9 @@ def release_notes(program: str, version: str, repo: str, sha: str, platforms: li
     else:
         lines += ["- Unzip it anywhere and open the program, nothing is installed.",
                   "- It does not offer versions that no longer contain the Flutter program."]
+    if program == "classic" and "Linux-x86_64" in platforms and version == "4.6.9":
+        lines += ["- Linux x86_64: this file starts only on very new systems (glibc 2.43 or newer, such as Ubuntu "
+                  "26.04), because it was built on one. The ARM64 file needs glibc 2.39."]
     lines += ["- Close the current program first: both use the same settings folder.",
               f"- Source code of exactly this state: [`{sha[:12]}`](https://github.com/{repo}/tree/v{version}), "
               f"the same as [v{version}](https://github.com/{repo}/releases/tag/v{version}). The two \"Source code\" "

@@ -7,7 +7,7 @@
 /// [road] (v4.5.9): how the PCs are reached – `auto`, `home` (only directly) or `only` (only through the mailbox).
 /// [pingCount], [pingJokes], [logOthers], [logTests] (v4.6.8): measurements per press (1, 3, 5 or 10), funny remarks,
 /// and whether the change log also shows the PC programs and the lines about tests.
-/// [live] … [notifyStarted] (v4.7.7): notifications of this app. [live]: Android keeps a line open and hears news at
+/// [live] … [notifyStarted] (v4.7.5): notifications of this app. [live]: Android keeps a line open and hears news at
 /// once, [liveRoad]: through the mailbox too, [roadMinutes]: how often to look there while no line is possible,
 /// [liveAwake]: hold the processor awake. The rest: which news are worth a notification (same as on the iPhone).
 /// [pingBoth], [pingDir], [pingPeriod] (v4.7.2): also let the PC measure, and what the history shows (`both`, `up`, `down`;

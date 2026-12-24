@@ -2,15 +2,15 @@
 
 > 🌍 [English](../../../CHANGELOG-Python.md) · Nederlands
 
-Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
-## [4.7.6] – 2026-12-24
+## [4.7.4] – 2026-12-24
 
 ### Opgelost – Gevonden in het logboek van dagelijks gebruik
 - **Een bestand in gebruik telt niet meer als beschadigd:** hield een virusscanner of synchronisatieprogramma een instellingenbestand even vast, dan nam het programma de oudere reservekopie. Nu wacht het kort en leest het bestand opnieuw.
@@ -24,6 +24,10 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
+
+## [4.7.1] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 ## [4.7.0] – 2026-12-24
 

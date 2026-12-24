@@ -4,12 +4,12 @@
 
 Los cambios que afectan a ambos programas se listan aquí **una sola vez**, primero los más recientes. Los dos registros de los programas solo listan lo que cambió en ese programa.
 
-Steam Idle Automation consta de dos programas independientes, cada uno con su propio registro de cambios:
+Hasta la v4.7.0 había dos programas para PC. Cada uno tiene su propio registro de cambios; el de Flutter termina ahí:
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
-## [4.7.7] – 2026-12-24
+## [4.7.5] – 2026-12-24
 
 ### Añadido – Notificaciones – directamente desde la app del móvil
 - **Android: al momento y sin otra app:** La app del móvil mantiene su propia línea con el PC, en casa directamente y fuera a través de tu propio buzón. Android muestra para ello un pequeño aviso silencioso que puedes ocultar. Tú eliges qué se avisa.
@@ -22,6 +22,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 ### Añadido – App del móvil: historial de pings
 - **Se guarda cada ping:** El PC anota cada medición en su base de datos de caché y el móvil carga el historial desde allí, de un día, una semana o todo. Un móvil nuevo o una app reinstalada muestra enseguida las mediciones antiguas. En el PC puedes desactivarlo o elegir cuánto tiempo se guardan.
 - **Dos direcciones:** Del móvil al PC cronometra el móvil; del PC al móvil, el PC. Ambas son viajes de ida y vuelta, porque para medir solo la ida harían falta dos relojes iguales al milisegundo.
+
+## [4.7.1] – 2026-12-24
+
+### Cambiado – Un solo programa para el PC
+- **El programa Flutter para PC ha terminado:** su última versión es la v4.7.0 y sigue disponible en [su propia página](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia instalada sigue funcionando, pero ya no recibe actualizaciones. Los ajustes y el progreso son compartidos: instala el programa de esta versión y continúa. Las aplicaciones móviles siguen y vienen con cada versión.
+- **Setups más sencillos:** los Setups para Windows, Linux y Mac contienen un solo programa y ya no preguntan cuál quieres. Un programa Flutter instalado no se toca; puedes desinstalarlo como cualquier otro programa.
+
+### Corregido – Linux vuelve a arrancar
+- **Sistemas Linux más antiguos:** las últimas versiones para Linux (x86_64), entre ellas la v4.6.9 y la v4.7.0, solo arrancaban en sistemas muy nuevos como Ubuntu 26.04. Ahora el programa funciona desde Ubuntu 24.04 (glibc 2.39), y la compilación se detiene si un archivo pide algo más nuevo. Si tu copia no arranca, descarga esta versión a mano.
 
 ## [4.7.0] – 2026-12-24
 

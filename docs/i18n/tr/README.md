@@ -24,7 +24,7 @@
 
 > ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
 
-**Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. İki bağımsız program olarak gelir – Python/Tkinter (Windows, macOS Apple Silicon ve Linux) ve Flutter/Dart (Windows, macOS Apple Silicon ve Linux) – ayrıca isteğe bağlı bir telefon kumandası (Android/iOS).
+**Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. Windows, macOS (Apple Silicon) ve Linux için tek bir programdır; ayrıca isteğe bağlı bir telefon kumandası (Android/iOS) vardır.
 
 > ✅ **Güncel sürüm ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
 
@@ -65,22 +65,27 @@ On hazır tasarım ya da kendi renkleriniz. Bir tıklama yeter, pencere hemen de
 <sub>Büyük görmek için bir resme tıklayın. Resimlerdeki oyunlar ve sayılar uydurmadır. Resimler Python programını gösterir.</sub>
 <!-- tour:end -->
 
-## İki bağımsız program
+## PC için tek program
 
-Steam Idle Automation, ayrı ayrı ya da yan yana kurup kullanabileceğin ve güncelleyebileceğin **iki bağımsız program** olarak gelir:
+Steam Idle Automation, Windows, macOS ve Linux için **tek bir programdır** ve her yerde aynı pencereyi kullanır.
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| Ad | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| Değişiklik günlüğü | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Değişiklik günlüğü | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 Sistem başına bir Setup:** Windows `…-Windows-Setup.exe` (animasyonlu, x64 veya ARM64'ü kendisi seçer), Linux `…-Linux-Setup.run` (animasyonlu, x86_64 veya ARM64'ü kendisi seçer, `sh <dosya>` ile başlatın) ve macOS `…-macOS-Setup.dmg` – her biri iki programı da içerir. Hangi program(lar)ı istediğinizi seçersiniz; Windows ve Linux Setup'ları her biri için yeni kurulum mu güncelleme mi olduğunu gösterir. Her program kendi adını, klasörünü, kısayolunu, kaldırıcısını ve güncelleme denetimini korur. Yukarıdaki tablodaki tüm tekil dosyalar (Setup'lar, Portable'lar, paketler) sürüm sayfasındaki `…-All-Files.zip` içindedir.
+Eski sürümler güncellemelerini bulabilsin diye dosya adlarında hâlâ “Python-Tkinter” geçer. Tkinter'ın kendisi 4.7.0'dan beri yok.
+
+**🧩 Sistem başına bir Setup:** Windows `…-Windows-Setup.exe` (animasyonlu, x64 veya ARM64'ü kendisi seçer), Linux `…-Linux-Setup.run` (animasyonlu, x86_64 veya ARM64'ü kendisi seçer, `sh <dosya>` ile başlatın) ve macOS `…-macOS-Setup.dmg`. Yukarıdaki tablodaki tüm tekil dosyalar (Setup'lar, Portable'lar, paketler) sürüm sayfasındaki `…-All-Files.zip` içindedir.
 
 **🎒 Linux ve Mac'te taşınabilir:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (veya `-arm64-`) TEK bir dosyadır – çalıştırılabilir yapın (`chmod +x` ya da *Özellikler → Çalıştırmaya izin ver*) ve çift tıklayın, kurulum yok. Mac'te `…-Python-Tkinter-macos-arm64-Portable.zip` dosyasını açın ve `SteamIdleAutomation.app`'i başlatın (ilk sefer: sağ tık → **Aç**, çünkü Apple tarafından imzalı değil).
 
-Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program güncellemeleri kendisi denetler, yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup dosyasını indirir. Ayarlar ve ilerleme (`Belgeler/Steam Idle Automation`) ortaktır. 3.6.8'den beri her program Setup olmadan saniyeler içinde kendini günceller: kendi `…-Update.zip` dosyasını arka planda indirir ve **⟳ Update now** oyunlar devam ederken onu uygular.
+Program güncellemeleri kendisi arar. 3.6.8'den beri Setup olmadan saniyeler içinde güncellenir: `…-Update.zip` dosyasını arka planda indirir ve **⟳ Update now**, oyunlar çalışmaya devam ederken dosyaları değiştirir.
+
+**PC için Flutter programı sona erdi:** Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
 
 ## Neler yapar
 
@@ -121,7 +126,7 @@ Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program g�
 
 ## 📱 Telefondan uzaktan kumanda (3.0.0'da yeni)
 
-Her iki programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve bulut yok.
+Programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve bulut yok.
 
 1. **PC'de:** *Ayarlar → Telefondan uzaktan kumanda → Aç*. Bir QR kodu ve 8 karakterli eşleştirme kodu görünür.
 2. **Telefonda (aynı Wi-Fi):** QR kodunu kamerayla tara. İlk başlatmada Windows güvenlik duvarını sorar – *Erişime izin ver*'e tıkla.
@@ -141,7 +146,7 @@ Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca Q
 - **Android:** sürümden `SteamIdleAutomation-vX.Y.Z-Android.apk` dosyasını indirin, açın ve bir kez *Bilinmeyen uygulamaları yükle* izni verin. Güncellemeler eski sürümün üzerine kurulur.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.
 - **Eşleştirme:** PC'de *Ayarlar → Telefon kumandası*'nı açın, uygulamada *PC ekle → QR kodu tara*'ya dokunun.
-- **Bildirimler – doğrudan telefon uygulamasından (4.7.7):** Telefon uygulaması PC ile kendi hattını açık tutar; evde doğrudan, dışarıda kendi posta kutunuz üzerinden. Android bunun için gizleyebileceğiniz küçük sessiz bir bildirim gösterir. Neyin bildirileceğini siz seçersiniz. Gerçek anlık bildirim için ücretli bir Apple geliştirici hesabı ve kendi Cloudflare posta kutunuzda bir anahtar gerekir. O zamana kadar uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden bir bildirim geç gelebilir.
+- **Bildirimler – doğrudan telefon uygulamasından (4.7.5):** Telefon uygulaması PC ile kendi hattını açık tutar; evde doğrudan, dışarıda kendi posta kutunuz üzerinden. Android bunun için gizleyebileceğiniz küçük sessiz bir bildirim gösterir. Neyin bildirileceğini siz seçersiniz. Gerçek anlık bildirim için ücretli bir Apple geliştirici hesabı ve kendi Cloudflare posta kutunuzda bir anahtar gerekir. O zamana kadar uygulamanın ne zaman bakabileceğine iOS karar verir, bu yüzden bir bildirim geç gelebilir.
 - **Telefona anlık bildirimler (4.3.1):** bir oyun hedefine ulaştı, her şey bitti, bir şey durdu, yeni ücretsiz paketler eklendi. Mesaj artık dışarıdayken de, telefon uygulaması çalışmadan size ulaşır. Apple, Sideloadly ile kurulan uygulamalara anlık bildirim izni vermez; bu yüzden mesajları ücretsiz *ntfy* uygulaması (iPhone ve Android) alır. Açın, özel kanalı ntfy'ye bir kez girin, bir deneme gönderin.
 
 ## 🤖 Yapay zekâ asistanları (MCP) (3.5.3'te yeni)
@@ -402,9 +407,10 @@ steam-idle serve playtime
 | 4.6.8 | Telefon uygulaması: PC'ye gidiş dönüş milisaniyesini gösteren Ping düğmesi, uygulama sürümüne dokununca yenilikler | ✅ |
 | 4.6.9 | Paylaşılan yerler: hedefine en uzak oyun duraklar, neredeyse biten oyun yeniden başlatmadan sonra beklemez | ✅ |
 | 4.7.0 | PC programı için tek pencere, Qt penceresi; klasik pencere ve PC için Flutter programı birer veda sürümü alıyor | ✅ |
+| 4.7.1 | PC için tek program: Flutter programı artık dahil değil, telefon uygulamaları kalıyor | ✅ |
 | 4.7.2 | Ping geçmişi: her ölçüm iki yönde de PC'de saklanır ve telefon uygulamasında gösterilir | ✅ |
-| 4.7.6 | Günlük kullanımdan hatalar: kullanımdaki dosyalar, Steam’in reddettiği oyunlar ve pazar oturumu | ✅ |
-| 4.7.7 | Bildirimler doğrudan telefon uygulamasından, ntfy olmadan: Android'de anında, iPhone için hazırlandı | ✅ |
+| 4.7.4 | Günlük kullanımdan hatalar: kullanımdaki dosyalar, Steam’in reddettiği oyunlar ve pazar oturumu | ✅ |
+| 4.7.5 | Bildirimler doğrudan telefon uygulamasından, ntfy olmadan: Android'de anında, iPhone için hazırlandı | ✅ |
 
 ## Topluluk
 

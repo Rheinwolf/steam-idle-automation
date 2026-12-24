@@ -2,7 +2,7 @@
 
 ## Dove sono i miei dati?
 
-Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condivisa da entrambi i programmi e da tutte le versioni. *Impostazioni → Cartella dati* permette di passare a: accanto al programma (portable), la cartella dati delle app del sistema o qualsiasi cartella. I file esistenti vengono copiati, nulla viene cancellato.
+Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condivisa da tutte le versioni. *Impostazioni → Cartella dati* permette di passare a: accanto al programma (portable), la cartella dati delle app del sistema o qualsiasi cartella. I file esistenti vengono copiati, nulla viene cancellato.
 
 ## File
 
@@ -23,7 +23,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `steam_packages` / `steam_cache.db` (4.6.2) | Catalogo dei pacchetti: tutti i pacchetti di Steam: nome, prezzo, contenuto, anche fuori dal negozio. Aggiorna chiede prezzi e modifiche e non elimina nulla. |
 | `own_games.json` (4.1.5) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
-| `window_python.json`, `window_flutter.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |
+| `window_python.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |
 | `first_seen.json` | quando un gioco è comparso la prima volta (protezione rimborso) |
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |
 | `own_times.json` (4.0.7) | i tuoi tempi per finire un gioco |
@@ -52,7 +52,6 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 
 - Ogni file viene prima scritto in un file temporaneo con nome univoco, verificato e solo allora sostituito. Un crash, un blackout o un disco pieno lasciano intatta la versione precedente.
 - Prima di ogni salvataggio l'ultima versione valida resta come `<file>.bak` (una copia per file). Se all'avvio un file è danneggiato, il programma lo ripristina automaticamente da `.bak`, conserva quello danneggiato come `<file>.corrupt` e te lo segnala.
-- I due programmi possono essere aperti insieme: il salvataggio scrive solo le impostazioni che hai davvero cambiato e conserva le modifiche dell'altro programma (per la stessa impostazione vince il salvataggio più recente). Gli elenchi dei giochi completati vengono uniti, non si perde nulla.
 - Se il salvataggio non riesce (disco pieno, nessun permesso di scrittura) compare un messaggio chiaro: non viene mai mostrato come salvato.
 
 ## Cosa va dove
@@ -62,7 +61,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Nessuna telemetria, nessun account da noi, nessun cloud.
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 - Telecomando fuori casa (4.5.9, solo se lo configuri): i messaggi sigillati passano dal tuo account Cloudflare. Cloudflare vede indirizzi internet, ora e dimensione, ma non il contenuto.
-- Notifiche – direttamente dall'app del telefono (4.7.7): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
+- Notifiche – direttamente dall'app del telefono (4.7.5): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 
 ## Segreti
 
