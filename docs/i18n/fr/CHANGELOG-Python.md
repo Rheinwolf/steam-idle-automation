@@ -24,7 +24,9 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 ## [4.6.7] – 2026-12-24
 
-Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+### Corrigé – Recherche de packs
+- **Les anciens packs disparaissent :** Une fois le catalogue de packs complet pour la première fois, la recherche pouvait encore afficher des packs périmés. Ils disparaissent maintenant aussitôt.
+- **Tests:** +1 (`tests/test_steam_packages.py`)
 
 ## [4.6.6] – 2026-12-24
 
