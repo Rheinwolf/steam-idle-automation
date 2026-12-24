@@ -367,6 +367,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_relay_actions` | on | Commander aussi en déplacement (désactivé : regarder seulement) |
 | `remote_relay_login` | on | Connexion à Steam aussi en déplacement |
 | `remote_relay_log` | on | Afficher le journal aussi en déplacement |
+| `ping_keep` (4.7.2) | on | Garder un historique des pings |
+| `ping_keep_days` | 365 | Garder les pings (jours). 0 = pour toujours. Au plus, les 4 000 mesures les plus récentes sont gardées. |
 | `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
 | `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |

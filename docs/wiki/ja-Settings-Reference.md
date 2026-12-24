@@ -367,6 +367,8 @@
 | `remote_relay_actions` | on | 外出先でも操作する（オフ：閲覧のみ） |
 | `remote_relay_login` | on | 外出先でも Steam ログイン |
 | `remote_relay_log` | on | 外出先でもログを表示 |
+| `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
+| `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
 | `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |

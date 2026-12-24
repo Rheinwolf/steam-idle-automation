@@ -54,6 +54,12 @@ struct AppPrefs: Codable, Equatable {
     var pingJokes = true
     var logOthers = false
     var logTests = false
+    /// v4.7.2: the PC measures too; the history shows `both` · `up` · `down` of a `day` · `week` · `all`
+    var pingBoth = true
+    var pingDir = "both"
+    var pingPeriod = "week"
+    /// Random name of this phone in the PC's history, "" until the first ping.
+    var pingId = ""
 
     // ---- lock screen and Dynamic Island (v4.4.8) ----
     var liveActivity = true
@@ -98,6 +104,10 @@ struct AppPrefs: Codable, Equatable {
         hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
         pingCount = v(.pingCount, d.pingCount); if ![1, 3, 5, 10].contains(pingCount) { pingCount = 1 }
         pingJokes = v(.pingJokes, d.pingJokes); logOthers = v(.logOthers, d.logOthers); logTests = v(.logTests, d.logTests)
+        pingBoth = v(.pingBoth, d.pingBoth)
+        pingDir = v(.pingDir, d.pingDir); if !["up", "down"].contains(pingDir) { pingDir = "both" }
+        pingPeriod = v(.pingPeriod, d.pingPeriod); if !["day", "all"].contains(pingPeriod) { pingPeriod = "week" }
+        pingId = v(.pingId, d.pingId); if pingId.range(of: "^[a-z0-9]{4,16}$", options: .regularExpression) == nil { pingId = "" }
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
@@ -108,10 +118,11 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests)
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests), history = (pingBoth, pingDir, pingPeriod, pingId)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
         (pingCount, pingJokes, logOthers, logTests) = log
+        (pingBoth, pingDir, pingPeriod, pingId) = history
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.

@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.7.2] – 2026-12-24
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [4.7.1] – 2026-12-24
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

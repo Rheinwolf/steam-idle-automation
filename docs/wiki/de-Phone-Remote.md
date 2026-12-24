@@ -64,6 +64,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Ping-Knopf:** In der Übersicht, unter den Karten. Drücken, warten, und schon stehen die Millisekunden für den ganzen Weg vom Handy zum PC und zurück da, samt dem Weg, den es genommen hat. Ein Tipp auf die Karte zeigt die letzten Messungen, was gemessen wird und die Optionen.
 - **Änderungsliste in der App:** In den Einstellungen auf die App-Version tippen: alle Versionen, die neueste zuerst, in deiner Sprache, mit Suche und Markierung für die Version auf dem Handy und auf dem PC. Eine Kopie bleibt auf dem Handy, du kannst sie also auch ohne Internet lesen.
 
+## Handy-App: Ping-Verlauf (4.7.2)
+
+- **Jeder Ping wird aufgehoben:** Der PC schreibt jede Messung in seine Cache-Datenbank, und das Handy lädt den Verlauf von dort, für einen Tag, eine Woche oder alles. Ein neues Handy oder eine neu installierte App zeigt die alten Messungen sofort. Am PC lässt sich das abschalten oder einstellen, wie lange Pings bleiben.
+- **Zwei Richtungen:** Handy zu PC stoppt das Handy, PC zu Handy stoppt der PC. Beides sind Hin- und Rückwege, denn für einen einzelnen Weg müssten zwei Uhren auf die Millisekunde gleich gehen.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

@@ -367,6 +367,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_relay_actions` | on | Auch unterwegs steuern (aus: nur schauen) |
 | `remote_relay_login` | on | Steam-Anmeldung auch unterwegs |
 | `remote_relay_log` | on | Protokoll auch unterwegs zeigen |
+| `ping_keep` (4.7.2) | on | Ping-Verlauf speichern |
+| `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Was gemeldet wird: `game` = Ein Spiel hat sein Ziel erreicht, `finished` = Alles fertig, `stopped` = Gestoppt, obwohl noch etwas übrig ist, `standby` = Wartet auf neue Spiele, `free` = Neue Gratis-Pakete hinzugefügt, `notice` = Steam-Events (Sales, Sticker, Termine), `offline` = Alarm: Der PC ist nicht mehr erreichbar, `started` = Etwas wurde gestartet |
 | `push_topic` | – | Privater Kanal (geheim halten wie ein Passwort) |

@@ -367,6 +367,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_relay_actions` | on | Controlar también fuera de casa (desactivado: solo mirar) |
 | `remote_relay_login` | on | Inicio de sesión de Steam también fuera de casa |
 | `remote_relay_log` | on | Mostrar el registro también fuera de casa |
+| `ping_keep` (4.7.2) | on | Guardar un historial de los pings |
+| `ping_keep_days` | 365 | Conservar los pings (días). 0 = para siempre. Se guardan como máximo las 4.000 mediciones más recientes. |
 | `push_enabled` (4.3.1) | no | Enviar mensajes al móvil |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `notice` = Eventos de Steam (ofertas, pegatinas, fechas), `offline` = Alarma: el PC ya no responde, `started` = Algo se ha iniciado |
 | `push_topic` | – | Canal privado (mantenlo en secreto como una contraseña) |

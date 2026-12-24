@@ -179,6 +179,14 @@ final class API: @unchecked Sendable {
         }
     }
 
+    /// The PC's history of the pings from `since` (milliseconds, 0 = all) on (PC v4.7.2+).
+    func pings(since: Int = 0, limit: Int = 200) async throws -> PingHistory {
+        PingHistory(try await call("GET", "pings?since=\(since)&limit=\(limit)"))
+    }
+
+    /// Brings measurements to the PC, gives a mark back or asks for one: docs/REMOTE_API.md, "Pings".
+    func sendPings(_ body: JSON) async throws -> JSON { try await call("POST", "pings", body: body) }
+
     // MARK: - plumbing
 
     /// Directly, or through the letter box when the PC does not answer (docs/REMOTE_API.md, "On the road").

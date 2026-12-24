@@ -407,6 +407,7 @@ steam-idle serve playtime
 | 4.6.9 | Posti condivisi: va in pausa il gioco più lontano dal suo traguardo, uno quasi finito non aspetta più dopo un riavvio | ✅ |
 | 4.7.0 | Una sola finestra per il programma PC, quella in Qt; la finestra classica e il programma Flutter per PC ricevono una versione d’addio | ✅ |
 | 4.7.1 | Un solo programma per il PC: il programma Flutter non è più incluso, le app per telefono restano | ✅ |
+| 4.7.2 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
 
 ## Comunità
 

@@ -64,6 +64,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Ping düğmesi:** Genel bakışta, kartların altında. Dokunun, bekleyin; telefondan PC'ye ve geri giden tüm yolun milisaniyesi, kullanılan yolla birlikte görünür. Karta dokununca son ölçümler, neyin ölçüldüğü ve seçenekler açılır.
 - **Uygulamada yenilikler:** Ayarlarda uygulama sürümüne dokunun: tüm sürümler, en yenisi üstte, kendi dilinizde, arama ve telefondaki ile PC'deki sürüm için işaretlerle. Bir kopya telefonda kalır, internet olmadan da okunabilir.
 
+## Telefon uygulaması: ping geçmişi (4.7.2)
+
+- **Her ping saklanır:** PC her ölçümü önbellek veritabanına yazar, telefon da geçmişi oradan yükler: bir gün, bir hafta ya da tümü. Yeni bir telefon veya yeniden kurulan uygulama eski ölçümleri hemen gösterir. PC'de bunu kapatabilir veya ping'lerin ne kadar kalacağını ayarlayabilirsiniz.
+- **İki yön:** Telefondan PC'ye olanı telefon, PC'den telefona olanı PC ölçer. İkisi de gidiş dönüştür, çünkü tek yön için milisaniyesine kadar aynı iki saat gerekir.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.

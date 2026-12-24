@@ -9,6 +9,12 @@ Até a v4.7.0 havia dois programas para PC. Cada um tem seu próprio registro; o
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.2] – 2026-12-24
+
+### Adicionado – App do celular: histórico de pings
+- **Cada ping é guardado:** O PC anota cada medição no banco de cache, e o celular carrega o histórico de lá, de um dia, uma semana ou tudo. Um celular novo ou um app reinstalado mostra as medições antigas na hora. No PC você pode desativar isso ou definir por quanto tempo os pings ficam.
+- **Duas direções:** Do celular para o PC quem cronometra é o celular; do PC para o celular, o PC. As duas são viagens de ida e volta, pois medir só a ida exigiria dois relógios iguais no milissegundo.
+
 ## [4.7.1] – 2026-12-24
 
 ### Alterado – Um só programa para o PC

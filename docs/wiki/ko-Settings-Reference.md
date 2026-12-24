@@ -367,6 +367,8 @@
 | `remote_relay_actions` | on | 밖에서도 조작(끔: 보기만) |
 | `remote_relay_login` | on | 밖에서도 Steam 로그인 |
 | `remote_relay_log` | on | 밖에서도 로그 표시 |
+| `ping_keep` (4.7.2) | on | 핑 기록 저장 |
+| `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
 | `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |

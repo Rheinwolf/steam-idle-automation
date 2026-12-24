@@ -367,6 +367,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
 | `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
 | `remote_relay_log` | on | Logboek ook onderweg tonen |
+| `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
+| `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
 | `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |

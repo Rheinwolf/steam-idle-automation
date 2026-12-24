@@ -9,6 +9,12 @@ Tot en met v4.7.0 waren er twee programma's voor de pc. Elk heeft een eigen wijz
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.7.2] – 2026-12-24
+
+### Toegevoegd – Telefoon-app: pinggeschiedenis
+- **Elke ping wordt bewaard:** De pc schrijft elke meting in zijn cachedatabase en de telefoon laadt de geschiedenis daarvandaan, voor een dag, een week of alles. Een nieuwe telefoon of een opnieuw geïnstalleerde app toont de oude metingen meteen. Op de pc kun je dit uitzetten of instellen hoelang pings blijven.
+- **Twee richtingen:** Van telefoon naar pc klokt de telefoon, van pc naar telefoon de pc. Beide zijn heen- en terugreizen, want voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen.
+
 ## [4.7.1] – 2026-12-24
 
 ### Gewijzigd – Eén programma voor de pc

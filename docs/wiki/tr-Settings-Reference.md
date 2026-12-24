@@ -367,6 +367,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |
 | `remote_relay_login` | on | Dışarıdayken de Steam girişi |
 | `remote_relay_log` | on | Günlüğü dışarıdayken de göster |
+| `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
+| `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
 | `push_topic` | – | Özel kanal (parola gibi gizli tutun) |

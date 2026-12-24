@@ -367,6 +367,8 @@
 | `remote_relay_actions` | on | 外出时也可控制（关闭：仅查看） |
 | `remote_relay_login` | on | 外出时也可登录 Steam |
 | `remote_relay_log` | on | 外出时也显示日志 |
+| `ping_keep` (4.7.2) | on | 保存 Ping 历史 |
+| `ping_keep_days` | 365 | Ping 保存天数. 0 = 永久。最多保存最新的 4,000 次测量。 |
 | `push_enabled` (4.3.1) | 关 | 向手机发送消息 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `notice` = Steam 活动（特卖、贴纸、日期）, `offline` = 警报：电脑无法连接, `started` = 有任务启动 |
 | `push_topic` | – | 私人频道（像密码一样保密） |

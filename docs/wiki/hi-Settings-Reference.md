@@ -367,6 +367,8 @@
 | `remote_relay_actions` | on | घर से बाहर भी नियंत्रण करें (बंद: केवल देखें) |
 | `remote_relay_login` | on | घर से बाहर भी Steam साइन-इन |
 | `remote_relay_log` | on | घर से बाहर भी लॉग दिखाएँ |
+| `ping_keep` (4.7.2) | on | पिंग का इतिहास रखें |
+| `ping_keep_days` | 365 | पिंग कितने दिन रखें. 0 = हमेशा। अधिक से अधिक सबसे नए 4,000 माप रखे जाते हैं। |
 | `push_enabled` (4.3.1) | बंद | फ़ोन पर संदेश भेजें |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `notice` = Steam इवेंट (सेल, स्टिकर, तारीखें), `offline` = अलार्म: PC तक पहुँच नहीं, `started` = कुछ शुरू हुआ |
 | `push_topic` | – | निजी चैनल (पासवर्ड की तरह गुप्त रखें) |

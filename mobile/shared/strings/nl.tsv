@@ -385,6 +385,21 @@ cl_preview	voorvertoning
 cl_loading	Wijzigingen worden geladen…
 cl_english	Een deel is nu niet in je taal beschikbaar en staat er in het Engels.
 cl_empty	Niets gevonden.
+# v4.7.2
+ping_up	Telefoon naar pc
+ping_down	Pc naar telefoon
+ping_dir	Richting
+ping_dir_both	Beide
+ping_period	Periode
+ping_day	24 uur
+ping_week	7 dagen
+ping_everything	Alles
+ping_both	Ook van de pc naar de telefoon meten
+ping_both_text	Beide getallen zijn heen- en terugreizen. De eerste wordt door de telefoon geklokt. De tweede door de pc: die gooit de telefoon een bal toe en wacht tot hij terugkomt. Voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen, en dat doen ze nooit.
+ping_kept	Opgeslagen op de pc: %1$s
+ping_list	Losse metingen
+ping_empty	In deze periode is nog niets gemeten.
+ping_off	De pc schrijft nu niets op. Dat staat uit in zijn instellingen.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

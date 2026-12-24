@@ -16,6 +16,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `steam_cache.db` (3.7.4) | tous les caches dans un fichier SQLite du dossier de cache (catalogue, vérification du profil, recherche Free Packages, détails boutique, prix, tags, types de licence) ; les caches JSON ci-dessus sont repris une fois puis supprimés. *Paramètres → Gestion des caches* : actualiser, supprimer, exporter en JSON, mémoire uniquement |
 | `store_pictures.db` (4.5.7) | Images des jeux (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (4.5.7) | Liste des jeux, Famille Steam, Liste de souhaits, Inventaire, Prix du marché, Stock du bot d'échange, Dernières versions des mods |
+| `ping_history` / `steam_cache.db` (4.7.2) | Historique des pings. Le temps que le téléphone et le PC ont mis à se répondre. L'app mobile l'affiche. Il n'existe qu'ici : « Actualiser » ne change rien et le supprimer est définitif. |
 | `store_pictures.db` (4.1.7) | Images de toute la boutique Steam, seulement si vous les avez activées |
 | `family.json` (4.1.2) | Famille Steam : membres, jeux partagés, dernières parties |
 | `changelog_cache` / `steam_cache.db` (4.5.6) | Journal des modifications, chargé depuis GitHub |

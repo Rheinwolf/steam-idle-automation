@@ -3288,6 +3288,12 @@ from .i18n_kept import TEXTS as _KEPT_TEXTS  # noqa: E402
 for _lang, _texts in _KEPT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.7.2: history of the pings between phone and PC, also in their own file (all 17 languages)
+from .i18n_pings import TEXTS as _PINGS_TEXTS  # noqa: E402
+
+for _lang, _texts in _PINGS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.6.4: table "what is possible" in the Achievements tab, also in their own file (all 17 languages)
 from .i18n_ach_reach import TEXTS as _ACH_REACH_TEXTS  # noqa: E402
 

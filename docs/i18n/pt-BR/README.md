@@ -407,6 +407,7 @@ steam-idle serve playtime
 | 4.6.9 | Vagas compartilhadas: o jogo mais distante da meta pausa, um quase pronto não espera mais depois de um reinício | ✅ |
 | 4.7.0 | Uma só janela para o programa de PC, a de Qt; a janela clássica e o programa Flutter para PC ganham uma versão de despedida | ✅ |
 | 4.7.1 | Um só programa para o PC: o programa Flutter não vem mais incluído, os apps de celular ficam | ✅ |
+| 4.7.2 | Histórico de pings: cada medição fica guardada no PC, nas duas direções, e aparece no app do celular | ✅ |
 
 ## Comunidade
 

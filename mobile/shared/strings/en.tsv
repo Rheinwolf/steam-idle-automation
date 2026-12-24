@@ -385,6 +385,21 @@ cl_preview	Preview
 cl_loading	Loading the change log…
 cl_english	Part of it is not available in your language right now and is shown in English.
 cl_empty	Nothing found.
+# v4.7.2
+ping_up	Phone to PC
+ping_down	PC to phone
+ping_dir	Direction
+ping_dir_both	Both
+ping_period	Period
+ping_day	24 hours
+ping_week	7 days
+ping_everything	Everything
+ping_both	Also measure from the PC to the phone
+ping_both_text	Both numbers are round trips. The first one is timed by the phone. The second one is timed by the PC: it throws the phone a ball and waits until it comes back. The time for one way alone would need two clocks that agree to the millisecond, and they never do.
+ping_kept	Stored on the PC: %1$s
+ping_list	Single measurements
+ping_empty	Nothing measured in this period yet.
+ping_off	The PC writes nothing down at the moment. This is switched off in its settings.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

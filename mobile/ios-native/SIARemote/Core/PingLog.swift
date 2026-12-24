@@ -15,7 +15,10 @@ struct PingLog: Equatable {
     /// How many of the last shots belong to the last press of the button.
     private(set) var run = 0
 
-    mutating func begin() { run = 0 }
+    /// What the PC measured on the last press (PC → phone → PC, v4.7.2), nil = nothing.
+    var down: Double?
+
+    mutating func begin() { run = 0; down = nil }
     mutating func add(_ s: PingShot) { shots = (shots + [s]).suffix(Self.keep); run += 1 }
 
     /// What the last press gave: the average, nil when the PC did not answer.
