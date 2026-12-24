@@ -38,10 +38,12 @@ SCOPES = ("all", "steam", "games")              # everything | cards, background
 ORDERS = ("dear", "cheap", "offers", "name")
 FIRST_DELAY = 90.0
 REST_MOST = 120                 # minutes after "too many requests" at most
+EVERY = (1, 3, 7, 14, 30, 60, 90, 180, 365)     # days between two walks
+WALK_BYTES, WALK_SECONDS = 500_000_000, 7 * 3600        # one walk through everything, measured (24 Dec 2026)
 RATE_DAYS = 3
 RATE_THING = "440:Mann Co. Supply Crate Key"    # always offered, for more than two dollars
 
-LIMITS = {"mkt_pause": (5, 3, 60), "mkt_rest_minutes": (5, 1, 60), "mkt_days": (30, 1, 365), "mkt_points": (60, 0, 1000),
+LIMITS = {"mkt_pause": (5, 3, 60), "mkt_rest_minutes": (5, 1, 60), "mkt_days": (7, 1, 365), "mkt_points": (60, 0, 1000),
           "mkt_results": (1000, 100, 20_000)}
 SWITCHES = {"mkt_on": False, "mkt_paused": False, "mkt_auto": True, "mkt_convert": True}
 
@@ -53,6 +55,7 @@ def options_from(settings: Any) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for key, (default, low, high) in LIMITS.items():
         out[key] = max(low, min(mk.to_number(getattr(settings, key, default), default), high))
+    out["mkt_days"] = min(EVERY, key=lambda n: abs(n - out["mkt_days"]))
     out.update({key: bool(getattr(settings, key, default)) for key, default in SWITCHES.items()})
     scope, order = getattr(settings, "mkt_scope", SCOPES[0]), getattr(settings, "mkt_order", ORDERS[0])
     out["mkt_scope"] = scope if scope in SCOPES else SCOPES[0]

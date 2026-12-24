@@ -423,6 +423,7 @@ steam-idle serve playtime
 | 2.4.1 | Artık yalnızca iki ad var: masaüstü uygulaması ve telefon uygulaması | ✅ |
 | 2.4.2 | Envanter yüklenirken pencere artık donmuyor; Steam pazarı neyi beklediğini söylüyor | ✅ |
 | 2.4.3 | Uygulamanın tüm önbellek ayarları, ayarlarda tek bir yerde sıralı duruyor | ✅ |
+| 2.4.4 | İstersen Steam pazarındaki her eşyanın fiyat geçmişi ve kendi eşyaların ile tüm pazar için ayrı güncelleme aralıkları | ✅ |
 
 ## Topluluk
 

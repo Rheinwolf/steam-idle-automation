@@ -66,7 +66,7 @@ class QtPlaylistTests(unittest.TestCase):
         page.mine.select(lambda r: r.appid == 570)
         page._remove()                                  # changes count at once
         page.query.setText("space")
-        self.pump(0.3)
+        self.pump(10, lambda: len(page.found.model.rows()) == 1)     # the search waits a moment, a busy PC longer
         self.assertEqual([g.appid for g in page.found.model.rows()], [480])
         page.found.activated.emit(page.found.model.rows()[0])
         self.wait_for({620, 480})

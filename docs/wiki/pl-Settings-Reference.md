@@ -325,6 +325,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `inventory_old_prices` | on | Pokazuj stare ceny (na szaro), dopóki nie ma nowych (2.3.8) |
 | `inventory_worth` | on | Zapisuj raz dziennie, ile wart jest ekwipunek (2.3.8) |
 | `inventory_history_auto` | off | Wczytuj historię razem z cenami (jedno pytanie więcej na przedmiot) (2.3.8) |
+| `inventory_update_days` | 1 | Moje przedmioty (zawartość i ceny) (2.4.4) |
 | `inventory_history_hours` | 168 | Pytaj ponownie o historię po (godzinach) (2.3.8) |
 | `inventory_history_days` | 0 | Dni historii na przedmiot (0 = wszystko) (2.3.8) |
 | `inventory_log_keep` | off | Jak długo przechowywać (2.4.0) |
@@ -371,7 +372,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `mkt_on` | off | Przechowuj cały rynek Steam w pamięci podręcznej (2.3.8) |
 | `mkt_scope` | all | Co wczytać (2.3.8) |
 | `mkt_auto` | on | Aktualizuj automatycznie (2.3.8) |
-| `mkt_days` | 30 | Aktualizuj co (dni) (2.3.8) |
+| `mkt_days` | 7 | Aktualizuj co (dni) (2.3.8) |
 | `mkt_pause` | 5 | Przerwa między pytaniami (sekundy) (2.3.8) |
 | `mkt_rest_minutes` | 5 | Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna) (2.3.8) |
 | `mkt_only` | "" | Tylko te gry (AppID) (2.3.8) |
@@ -379,6 +380,21 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `mkt_points` | 60 | Wcześniejsze ceny na przedmiot (2.3.8) |
 | `mkt_results` | 1000 | Najwięcej pokazywanych trafień (2.3.8) |
 | `mkt_convert` | on | Przeliczaj ceny na moją walutę (2.3.8) |
+| `mh_on` | off | Wczytuj historię cen wszystkich przedmiotów (2.4.4) |
+| `mh_scope` | all | Co wczytać (2.4.4) |
+| `mh_own_first` | on | Moje przedmioty przed całą resztą (2.4.4) |
+| `mh_order` | offers | Co najpierw (2.4.4) |
+| `mh_days` | 0 | Ponowne pytanie Steam o historię (2.4.4) |
+| `mh_keep_days` | 0 | Ile historii zachować (2.4.4) |
+| `mh_min_offers` | 0 | Tylko przedmioty z co najmniej tyloma ofertami (2.4.4) |
+| `mh_min_price` | 0.0 | Tylko przedmioty od tej ceny (dolary USA) (2.4.4) |
+| `mh_only` | "" | Tylko te gry (AppID) (2.4.4) |
+| `mh_skip` | "" | Pomiń te gry (AppID) (2.4.4) |
+| `mh_pause` | 8 | Przerwa między pytaniami (sekundy) (2.4.4) |
+| `mh_adapt` | on | Samoczynnie zwalniaj po „zbyt wielu żądaniach” (2.4.4) |
+| `mh_rest_minutes` | 5 | Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna) (2.4.4) |
+| `mh_cap_gb` | 10 | Największy rozmiar tego pliku (GB) (2.4.4) |
+| `mh_min_free_gb` | 5 | Zawsze zostaw wolne na dysku (GB) (2.4.4) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

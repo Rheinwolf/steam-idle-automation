@@ -541,10 +541,10 @@ class InventoryPage(QWidget):
             show(self.one)
 
     def read_for_log(self) -> None:
-        """Nobody has to open this page for the logbook: it reads the inventory by itself when it is time."""
+        """Nobody has to open this page: contents, prices and the logbook are brought up to date when it is time."""
         own, engine = inv.options_from(self.win.settings), self.win.live.engine
-        hours = own["inventory_log_auto_hours"]
-        if not hours or not il.rules_from(own).on or time.monotonic() < self._log_after \
+        hours = own["inventory_log_auto_hours"] if il.rules_from(own).on else 0
+        if not hours and not own["inventory_update_days"] or time.monotonic() < self._log_after \
                 or engine.hold.blocks("tools") or engine.account_busy:
             return
         desk = self.open_desk()
@@ -552,10 +552,13 @@ class InventoryPage(QWidget):
             return
 
         def known(last: Any) -> None:
-            if isinstance(last, float) and time.time() - last >= hours * 3600 and desk is self.desk and not desk.busy:
-                self._log_after = time.monotonic() + 3600
-                desk.load(prices=own["inventory_log_auto_prices"])
-        in_background(self, lambda: desk.logbook.last_read(desk.client.steamid), known)
+            if isinstance(last, Exception) or desk is not self.desk or desk.busy:
+                return
+            read, due = last
+            if due or hours and time.time() - read >= hours * 3600:
+                self._log_after = time.monotonic() + 3600       # after a failure it waits that long
+                desk.load(prices=due or own["inventory_log_auto_prices"])
+        in_background(self, lambda: (desk.logbook.last_read(desk.client.steamid), desk.update_due()), known)
 
     def set_view(self, name: str) -> None:
         self.view = name

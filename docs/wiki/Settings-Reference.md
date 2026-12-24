@@ -325,6 +325,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `inventory_old_prices` | on | Go on showing old prices (grey) until there are new ones (2.3.8) |
 | `inventory_worth` | on | Write down once a day what the inventory is worth (2.3.8) |
 | `inventory_history_auto` | off | Load the price history together with the prices (one more question per item) (2.3.8) |
+| `inventory_update_days` | 1 | My items (contents and prices) (2.4.4) |
 | `inventory_history_hours` | 168 | Ask for a price history again after (hours) (2.3.8) |
 | `inventory_history_days` | 0 | Days of history to keep per item (0 = everything) (2.3.8) |
 | `inventory_log_keep` | off | How long to keep it (2.4.0) |
@@ -371,7 +372,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `mkt_on` | off | Keep the whole Steam market in the cache (2.3.8) |
 | `mkt_scope` | all | What to load (2.3.8) |
 | `mkt_auto` | on | Update automatically (2.3.8) |
-| `mkt_days` | 30 | Update every (days) (2.3.8) |
+| `mkt_days` | 7 | Update every (days) (2.3.8) |
 | `mkt_pause` | 5 | Pause between two questions (seconds) (2.3.8) |
 | `mkt_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (2.3.8) |
 | `mkt_only` | "" | Only these games (AppIDs) (2.3.8) |
@@ -379,6 +380,21 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `mkt_points` | 60 | Earlier prices to keep per item (2.3.8) |
 | `mkt_results` | 1000 | Most hits a search shows (2.3.8) |
 | `mkt_convert` | on | Convert prices into my currency (2.3.8) |
+| `mh_on` | off | Load the price history of every item (2.4.4) |
+| `mh_scope` | all | What to load (2.4.4) |
+| `mh_own_first` | on | My own items before everything else (2.4.4) |
+| `mh_order` | offers | What comes first (2.4.4) |
+| `mh_days` | 0 | Ask Steam for a history again (2.4.4) |
+| `mh_keep_days` | 0 | How much history to keep (2.4.4) |
+| `mh_min_offers` | 0 | Only items with at least this many offers (2.4.4) |
+| `mh_min_price` | 0.0 | Only items from this price (US dollars) (2.4.4) |
+| `mh_only` | "" | Only these games (AppIDs) (2.4.4) |
+| `mh_skip` | "" | Leave out these games (AppIDs) (2.4.4) |
+| `mh_pause` | 8 | Pause between two questions (seconds) (2.4.4) |
+| `mh_adapt` | on | Go slower by itself after "too many requests" (2.4.4) |
+| `mh_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (2.4.4) |
+| `mh_cap_gb` | 10 | This file may grow to at most (GB) (2.4.4) |
+| `mh_min_free_gb` | 5 | Always leave this much free on the drive (GB) (2.4.4) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote

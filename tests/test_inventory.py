@@ -72,7 +72,7 @@ class RulesTest(unittest.TestCase):
                  + inv.LOG_OPTIONS}
         self.assertEqual({k for k in inv.DEFAULTS} - shown,
                          {"inventory_filter", "inventory_protect", "inventory_columns", "inventory_chart_days",
-                          "inventory_log_items"})
+                          "inventory_log_items", "inventory_update_days"})        # that one is in the settings
         for key in shown:
             self.assertIn(inv.option_key(key), TEXTS["en"])
 

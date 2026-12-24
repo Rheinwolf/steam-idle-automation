@@ -325,6 +325,7 @@
 | `inventory_old_prices` | on | 새 가격이 올 때까지 이전 가격을 (회색으로) 계속 표시 (2.3.8) |
 | `inventory_worth` | on | 하루에 한 번 보관함의 가치를 적어 두기 (2.3.8) |
 | `inventory_history_auto` | off | 가격과 함께 추이도 불러오기 (아이템마다 질문 하나 추가) (2.3.8) |
+| `inventory_update_days` | 1 | 내 아이템(내용과 가격) (2.4.4) |
 | `inventory_history_hours` | 168 | 추이를 다시 묻는 간격(시간) (2.3.8) |
 | `inventory_history_days` | 0 | 아이템마다 보관할 추이 일수 (0 = 전체) (2.3.8) |
 | `inventory_log_keep` | off | 보관 기간 (2.4.0) |
@@ -371,7 +372,7 @@
 | `mkt_on` | off | Steam 장터 전체를 캐시에 보관 (2.3.8) |
 | `mkt_scope` | all | 불러올 것 (2.3.8) |
 | `mkt_auto` | on | 자동 업데이트 (2.3.8) |
-| `mkt_days` | 30 | 업데이트 간격(일) (2.3.8) |
+| `mkt_days` | 7 | 업데이트 간격(일) (2.3.8) |
 | `mkt_pause` | 5 | 질문 사이 간격(초) (2.3.8) |
 | `mkt_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (2.3.8) |
 | `mkt_only` | "" | 이 게임만 (AppID) (2.3.8) |
@@ -379,6 +380,21 @@
 | `mkt_points` | 60 | 아이템마다 보관할 이전 가격 수 (2.3.8) |
 | `mkt_results` | 1000 | 검색에 표시할 최대 결과 수 (2.3.8) |
 | `mkt_convert` | on | 가격을 내 통화로 환산 (2.3.8) |
+| `mh_on` | off | 모든 아이템의 가격 기록 불러오기 (2.4.4) |
+| `mh_scope` | all | 불러올 것 (2.4.4) |
+| `mh_own_first` | on | 내 아이템을 무엇보다 먼저 (2.4.4) |
+| `mh_order` | offers | 먼저 불러올 것 (2.4.4) |
+| `mh_days` | 0 | Steam에 기록을 다시 묻기 (2.4.4) |
+| `mh_keep_days` | 0 | 보관할 기록의 길이 (2.4.4) |
+| `mh_min_offers` | 0 | 판매 등록이 이만큼 이상인 아이템만 (2.4.4) |
+| `mh_min_price` | 0.0 | 이 가격 이상인 아이템만(미국 달러) (2.4.4) |
+| `mh_only` | "" | 이 게임만 (AppID) (2.4.4) |
+| `mh_skip` | "" | 이 게임 제외 (AppID) (2.4.4) |
+| `mh_pause` | 8 | 질문 사이 간격(초) (2.4.4) |
+| `mh_adapt` | on | “요청이 너무 많음” 이후 자동으로 느리게 (2.4.4) |
+| `mh_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (2.4.4) |
+| `mh_cap_gb` | 10 | 이 파일의 최대 크기(GB) (2.4.4) |
+| `mh_min_free_gb` | 5 | 드라이브에 항상 남겨 둘 공간(GB) (2.4.4) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨

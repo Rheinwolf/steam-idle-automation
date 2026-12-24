@@ -79,7 +79,7 @@ def parse(data: Any, now: float) -> History:
 
 
 def _average(days: Days, first: int, last: int) -> Optional[float]:
-    part = [(price, sold) for day, price, sold in days if first <= day <= last]
+    part = [(price, max(1, sold)) for day, price, sold in days if first <= day <= last]
     return sum(p * n for p, n in part) / sum(n for _p, n in part) if part else None
 
 

@@ -325,6 +325,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `inventory_old_prices` | on | Yenisi gelene kadar eski fiyatları (gri) göster (2.3.8) |
 | `inventory_worth` | on | Envanterin değerini günde bir kez yaz (2.3.8) |
 | `inventory_history_auto` | off | Geçmişi fiyatlarla birlikte yükle (eşya başına bir soru daha) (2.3.8) |
+| `inventory_update_days` | 1 | Eşyalarım (içerik ve fiyatlar) (2.4.4) |
 | `inventory_history_hours` | 168 | Fiyat geçmişini şu kadar saat sonra yeniden sor (2.3.8) |
 | `inventory_history_days` | 0 | Eşya başına saklanacak geçmiş günü (0 = tümü) (2.3.8) |
 | `inventory_log_keep` | off | Ne kadar saklansın (2.4.0) |
@@ -371,7 +372,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `mkt_on` | off | Tüm Steam pazarını önbellekte tut (2.3.8) |
 | `mkt_scope` | all | Ne yüklensin (2.3.8) |
 | `mkt_auto` | on | Otomatik güncelle (2.3.8) |
-| `mkt_days` | 30 | Güncelleme aralığı (gün) (2.3.8) |
+| `mkt_days` | 7 | Güncelleme aralığı (gün) (2.3.8) |
 | `mkt_pause` | 5 | İki soru arasındaki ara (saniye) (2.3.8) |
 | `mkt_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (2.3.8) |
 | `mkt_only` | "" | Yalnızca bu oyunlar (AppID) (2.3.8) |
@@ -379,6 +380,21 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `mkt_points` | 60 | Eşya başına saklanacak önceki fiyat (2.3.8) |
 | `mkt_results` | 1000 | En fazla gösterilecek sonuç (2.3.8) |
 | `mkt_convert` | on | Fiyatları para birimime çevir (2.3.8) |
+| `mh_on` | off | Tüm eşyaların fiyat geçmişini yükle (2.4.4) |
+| `mh_scope` | all | Ne yüklensin (2.4.4) |
+| `mh_own_first` | on | Kendi eşyalarım her şeyden önce (2.4.4) |
+| `mh_order` | offers | Önce ne gelsin (2.4.4) |
+| `mh_days` | 0 | Bir geçmiş Steam’e yeniden sorulsun (2.4.4) |
+| `mh_keep_days` | 0 | Ne kadar geçmiş saklansın (2.4.4) |
+| `mh_min_offers` | 0 | Yalnızca en az bu kadar teklifi olan eşyalar (2.4.4) |
+| `mh_min_price` | 0.0 | Yalnızca bu fiyattan başlayan eşyalar (ABD doları) (2.4.4) |
+| `mh_only` | "" | Yalnızca bu oyunlar (AppID) (2.4.4) |
+| `mh_skip` | "" | Bu oyunları atla (AppID) (2.4.4) |
+| `mh_pause` | 8 | İki soru arasındaki ara (saniye) (2.4.4) |
+| `mh_adapt` | on | “Çok fazla istek” sonrasında kendiliğinden yavaşla (2.4.4) |
+| `mh_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (2.4.4) |
+| `mh_cap_gb` | 10 | Bu dosya en fazla bu kadar büyüsün (GB) (2.4.4) |
+| `mh_min_free_gb` | 5 | Sürücüde her zaman boş kalsın (GB) (2.4.4) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası

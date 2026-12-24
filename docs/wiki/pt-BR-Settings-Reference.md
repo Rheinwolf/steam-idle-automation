@@ -325,6 +325,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `inventory_old_prices` | on | Continuar mostrando preços antigos (em cinza) até haver novos (2.3.8) |
 | `inventory_worth` | on | Anotar uma vez por dia quanto vale o inventário (2.3.8) |
 | `inventory_history_auto` | off | Carregar o histórico junto com os preços (uma pergunta a mais por item) (2.3.8) |
+| `inventory_update_days` | 1 | Meus itens (conteúdo e preços) (2.4.4) |
 | `inventory_history_hours` | 168 | Perguntar de novo por um histórico após (horas) (2.3.8) |
 | `inventory_history_days` | 0 | Dias de histórico a guardar por item (0 = tudo) (2.3.8) |
 | `inventory_log_keep` | off | Por quanto tempo guardar (2.4.0) |
@@ -371,7 +372,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `mkt_on` | off | Manter o mercado inteiro da Steam no cache (2.3.8) |
 | `mkt_scope` | all | O que carregar (2.3.8) |
 | `mkt_auto` | on | Atualizar automaticamente (2.3.8) |
-| `mkt_days` | 30 | Atualizar a cada (dias) (2.3.8) |
+| `mkt_days` | 7 | Atualizar a cada (dias) (2.3.8) |
 | `mkt_pause` | 5 | Pausa entre duas perguntas (segundos) (2.3.8) |
 | `mkt_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (2.3.8) |
 | `mkt_only` | "" | Só estes jogos (AppIDs) (2.3.8) |
@@ -379,6 +380,21 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `mkt_points` | 60 | Preços anteriores a guardar por item (2.3.8) |
 | `mkt_results` | 1000 | Máximo de resultados mostrados (2.3.8) |
 | `mkt_convert` | on | Converter os preços para a minha moeda (2.3.8) |
+| `mh_on` | off | Carregar o histórico de preços de todos os itens (2.4.4) |
+| `mh_scope` | all | O que carregar (2.4.4) |
+| `mh_own_first` | on | Os meus próprios itens antes de todo o resto (2.4.4) |
+| `mh_order` | offers | O que vem primeiro (2.4.4) |
+| `mh_days` | 0 | Perguntar de novo à Steam por um histórico (2.4.4) |
+| `mh_keep_days` | 0 | Quanto histórico guardar (2.4.4) |
+| `mh_min_offers` | 0 | Só itens com pelo menos esta quantidade de ofertas (2.4.4) |
+| `mh_min_price` | 0.0 | Só itens a partir deste preço (dólares) (2.4.4) |
+| `mh_only` | "" | Só estes jogos (AppIDs) (2.4.4) |
+| `mh_skip` | "" | Deixar de fora estes jogos (AppIDs) (2.4.4) |
+| `mh_pause` | 8 | Pausa entre duas perguntas (segundos) (2.4.4) |
+| `mh_adapt` | on | Ficar mais lento sozinho depois de “muitas solicitações” (2.4.4) |
+| `mh_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (2.4.4) |
+| `mh_cap_gb` | 10 | Tamanho máximo deste arquivo (GB) (2.4.4) |
+| `mh_min_free_gb` | 5 | Deixar sempre livre na unidade (GB) (2.4.4) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular

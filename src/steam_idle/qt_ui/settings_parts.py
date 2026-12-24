@@ -33,6 +33,7 @@ from .part_ai import Ai, AiRules
 from .part_base import Part
 from .part_inventory_log import CacheIndex, InventoryLogPart
 from .part_market import MarketPart
+from .part_market_history import MarketHistoryPart
 from .part_packages import PackagesPart
 from .part_store_pictures import StorePicturesPart
 from .part_cache import CachePlace, CacheTable
@@ -738,7 +739,7 @@ class Security(Part):
 PARTS: dict[str, type[Part]] = {
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "beat_times": BeatTimes, "pictures": GamePictures, "rank_key": RankKey,
-    "store_pictures": StorePicturesPart, "packages": PackagesPart, "market": MarketPart,
+    "store_pictures": StorePicturesPart, "packages": PackagesPart, "market": MarketPart, "market_history": MarketHistoryPart,
     "cache_index": CacheIndex, "inventory_log": InventoryLogPart,
     "pace_friend": PaceFriend, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,

@@ -470,7 +470,8 @@ class CatalogMixin:
         return {"steam_catalog": self._cat_running, "profile_features_cache": self._prof_running,
                 "free_cache": bool(self.free.scanning or self.free.claiming), "prices_cache": self._prices_running,
                 "ludusavi_manifest": self._ludusavi_busy, "ach_extras_cache": self.extras.running,
-                "steam_packages": self.packages.running, "market_catalog": self.market.running}
+                "steam_packages": self.packages.running, "market_catalog": self.market.running,
+                cm.HISTORY: self.market_history.running}
 
     def refresh_cache(self, doc: str, manual: bool = True) -> str:
         """Refresh one cache the way that fits it; nothing is deleted. Returns "" or why not."""
@@ -507,6 +508,8 @@ class CatalogMixin:
             return self.refresh_packages(manual)
         elif action == cm.ACTION_MARKET:
             return self.refresh_market(manual)
+        elif action == cm.ACTION_HISTORY:
+            return self.refresh_market_history(manual)
         elif doc == "prices_cache" and manual:
             self.reload_prices()
         elif action == cm.ACTION_NONE:

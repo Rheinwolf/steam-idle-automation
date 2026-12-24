@@ -505,7 +505,7 @@ class Mover:
                 if (i, rel) not in self.wrote and (i, rel) not in self.done and \
                         (step.conflict == REPLACE or rel.endswith(".db-wal") and not _has(step.dst, rel[:-4])):
                     self._set_aside(i, rel)
-            for name in ("steam_cache.db-shm", "store_pictures.db-shm"):
+            for name in ("steam_cache.db-shm", "market_history.db-shm", "store_pictures.db-shm"):
                 if step.place in (CACHE, PICTURES) and (step.dst / name).is_file() and not _has(step.dst, name[:-4]):
                     try:
                         (step.dst / name).unlink()

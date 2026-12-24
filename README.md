@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 2.4.1 | Only two names are left: desktop app and phone app | ✅ |
 | 2.4.2 | The window no longer freezes while the inventory loads; the Steam market says what it is waiting for | ✅ |
 | 2.4.3 | All cache settings of the whole app stand sorted in one place in the settings | ✅ |
+| 2.4.4 | Price history of every item on the Steam market if you like, and separate update intervals for your own items and the whole market | ✅ |
 
 ## For developers
 

@@ -423,6 +423,7 @@ steam-idle serve playtime
 | 2.4.1 | Restam só dois nomes: app para computador e app de celular | ✅ |
 | 2.4.2 | A janela não trava mais enquanto o inventário carrega; o mercado Steam diz o que está esperando | ✅ |
 | 2.4.3 | Todas as configurações de cache do aplicativo estão organizadas em um só lugar nas configurações | ✅ |
+| 2.4.4 | Se quiser, o histórico de preços de todos os itens do mercado da Steam, e intervalos de atualização separados para os seus itens e todo o mercado | ✅ |
 
 ## Comunidade
 

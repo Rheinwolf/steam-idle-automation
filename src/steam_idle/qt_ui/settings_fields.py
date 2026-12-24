@@ -10,8 +10,8 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import bundles, engine_market_history, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -87,6 +87,11 @@ class Group:
 
 def _pairs(prefix: str, values) -> tuple:
     return tuple((v, prefix + v) for v in values)
+
+
+def _spans(prefix: str, days, zero: str = "") -> tuple:
+    """Numbers of days as (value, text key)."""
+    return tuple((n, f"{prefix}{n}" if n else zero) for n in days)
 
 
 def switch(key: str, label: str = "", hint: str = "", **kw) -> Field:
@@ -1016,8 +1021,6 @@ GROUPS: tuple[Group, ...] = (
             switch("mkt_on"),
             Part("market", ("mc_start", "mc_update", "mc_go_on", "pk_pause", "mc_delete")),
             choice("mkt_scope", _pairs("mkt_scope_", market_catalog.SCOPES)),
-            switch("mkt_auto"),
-            number("mkt_days", *market_catalog.LIMITS["mkt_days"][1:], needs=on("mkt_auto")),
         ), "mc_hint"),
         Section("mc_title", (
             number("mkt_pause", *market_catalog.LIMITS["mkt_pause"][1:]),
@@ -1028,6 +1031,32 @@ GROUPS: tuple[Group, ...] = (
             number("mkt_results", *market_catalog.LIMITS["mkt_results"][1:], 100),
             switch("mkt_convert"),
         ), advanced=True),
+        Section("mh_title", (
+            switch("mh_on"),
+            Part("market_history", ("mh_start", "mc_go_on", "pk_pause", "mh_delete")),
+            choice("mh_scope", (*_pairs("mkt_scope_", market_catalog.SCOPES), ("own", "mh_scope_own")), "mkt_scope"),
+            switch("mh_own_first"),
+        ), "mh_hint"),
+        Section("mh_title", (
+            choice("mh_order", _pairs("mc_order_", market_history.ORDERS)),
+            choice("mh_days", _spans("upd_", market_history.EVERY, "upd_once")),
+            choice("mh_keep_days", _spans("mh_keep_", market_history.KEEPS, "mh_keep_0")),
+            number("mh_min_offers", *market_history.LIMITS["mh_min_offers"][1:]),
+            number("mh_min_price", *market_history.LIMITS["mh_min_price"][1:], 0.1, digits=2),
+            Field("mh_only", TEXT, "mkt_only", "mkt_ids_hint", clean=str.strip),
+            Field("mh_skip", TEXT, "mkt_skip", clean=str.strip),
+            number("mh_pause", *market_history.LIMITS["mh_pause"][1:], label="mkt_pause"),
+            switch("mh_adapt"),
+            number("mh_rest_minutes", *market_history.LIMITS["mh_rest_minutes"][1:], label="mkt_rest_minutes"),
+            number("mh_cap_gb", *market_history.LIMITS["mh_cap_gb"][1:]),
+            number("mh_min_free_gb", *market_history.LIMITS["mh_min_free_gb"][1:], label="spic_min_free_gb"),
+        ), advanced=True),
+        Section("upd_title", (
+            choice("inventory_update_days", _spans("upd_", inventory.UPDATE_EVERY, "upd_never"), "inv_opt_update_days"),
+            switch("mkt_auto", "mkt_auto_all"),
+            choice("mkt_days", _spans("upd_", market_catalog.EVERY), "mkt_every", needs=on("mkt_auto")),
+            Note(engine_market_history.market_traffic, engine_market_history.market_heavy),
+        ), "upd_hint"),
         Section("cache_sec_profile", (
             choice("profile_scan_scope", _pairs("profile_scope_", cfg.PROFILE_SCAN_SCOPES), "profile_scope_label",
                    needs=on("ach_count_steam")),

@@ -423,6 +423,7 @@ steam-idle serve playtime
 | 2.4.1 | Solo quedan dos nombres: aplicación de escritorio y aplicación móvil | ✅ |
 | 2.4.2 | La ventana ya no se congela al cargar el inventario; el mercado de Steam dice a qué espera | ✅ |
 | 2.4.3 | Todos los ajustes de caché de la aplicación están ordenados en un solo lugar de los ajustes | ✅ |
+| 2.4.4 | Si quieres, el historial de precios de todos los artículos del mercado de Steam, e intervalos de actualización separados para tus artículos y todo el mercado | ✅ |
 
 ## Comunidad
 

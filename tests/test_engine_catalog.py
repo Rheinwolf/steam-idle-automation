@@ -31,6 +31,8 @@ class FakeFree:
 class FakeEngine(ec.CatalogMixin):
     packages = SimpleNamespace(running=False, forget=lambda: None)
     market = SimpleNamespace(running=False, forget=lambda: None)
+    market_history = SimpleNamespace(running=False)
+    refresh_market_history = staticmethod(lambda _manual: "")
     by_hand = staticmethod(lambda _part: None)
     _holds = staticmethod(lambda _part: False)       # "Stop everything" was not pressed
 
