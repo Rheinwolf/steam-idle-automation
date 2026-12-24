@@ -2,12 +2,10 @@
 
 import io
 import json
-import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -186,68 +184,6 @@ class TagTests(unittest.TestCase):
             self.assertEqual(ct.main_tags([10], Path(tmp), "english", opener=broken, sleep=lambda s: None), {})
             cache = cache_store.load(Path(tmp) / ct.TAGS_CACHE)
             self.assertEqual(cache["apps"], {})
-
-
-class CollectionsWindowTests(unittest.TestCase):
-    def test_window_previews_and_writes(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import time
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, load_settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                steam = make_steam(Path(tmp))
-                folder = ct.cloud_dir(steam, ACC)
-                cfg.set_data_dir(Path(tmp) / "data")
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       steam_id=str(STEAMID64_BASE + ACC), collections_rules=["kind"]),
-                              cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                app.games = list(GAMES)
-                try:
-                    with mock.patch("steam_idle.library.find_steam_folder", lambda *a, **k: steam), \
-                            mock.patch("steam_idle.cleanup.steam_is_running", lambda: False), \
-                            mock.patch("steam_idle.cleanup.installed_appids", lambda s: set()), \
-                            mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
-                            mock.patch.object(app_mod.messagebox, "showinfo", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                        app._open_collections()
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-                        root.update()
-                        tree = win._sia["tree"]
-                        rows = [tree.item(i, "values") for i in tree.get_children()]
-                        states = sorted(r[2] for r in rows)
-                        self.assertEqual(states.count(app.t("coll_state_new")), 2)
-                        self.assertEqual(states.count(app.t("coll_state_user")), 2)
-                        win._sia["write"]()
-                        own = [c for c in ct.read_collections(folder) if c.own]
-                        self.assertEqual(sorted(c.name for c in own),
-                                         sorted("SIA · " + app.t(k) for k in ("coll_kind_free", "coll_kind_app")))
-                        self.assertEqual(len(ct.list_backups(cfg.DATA_DIR)), 1)
-                        self.assertEqual(load_settings(cfg.CONFIG_FILE).collections_rules, ["kind"])
-                        win._sia["remove"]()
-                        self.assertFalse(any(c.own for c in ct.read_collections(folder)))
-                        self.assertIn("uc-abcdefabcdef", {c.cid for c in ct.read_collections(folder)})
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
-        _ = time
 
 
 if __name__ == "__main__":

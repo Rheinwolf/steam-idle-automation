@@ -11,9 +11,9 @@ export PYTHONPATH="$DIR/src${PYTHONPATH:+:$PYTHONPATH}"
   || "${PYTHON:-python3}" -m pip install --user --quiet --upgrade -r requirements.txt 2>/dev/null \
   || echo "Note: pip install -r requirements.txt for an encrypted phone remote and its QR code." >&2
 
-# The new window (Qt). Without it the classic Tk window opens.
+# The window (Qt)
 "${PYTHON:-python3}" -c "import PySide6.QtWidgets, qfluentwidgets" >/dev/null 2>&1 \
   || "${PYTHON:-python3}" -m pip install --user --quiet --upgrade -r requirements-qt.txt 2>/dev/null \
-  || echo "Note: pip install -r requirements-qt.txt for the new window; opening the classic one." >&2
+  || echo "Note: the window needs pip install -r requirements-qt.txt" >&2
 
 exec "${PYTHON:-python3}" -m steam_idle.entry "$@"

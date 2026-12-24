@@ -1,6 +1,6 @@
 name: Qt window
 
-# Runs every test of the Qt window (PySide6 + QFluentWidgets, Qt Widgets only) on real Windows
+# Runs every test that needs the Qt window (PySide6 + QFluentWidgets, Qt Widgets only) on real Windows
 # and Linux, builds the portable .exe and checks that no Direct3D/OpenGL/Vulkan rendering library
 # gets loaded (that is what MSI Afterburner / RivaTuner hook).
 # The .exe is uploaded as the artifact "qt-preview-windows-x64" (kept 7 days).
@@ -9,7 +9,7 @@ on:
     paths:
       - "src/steam_idle/**"
       - "packaging/build.py"
-      - "tests/test_qt_*.py"
+      - "tests/**"
       - "requirements-qt.txt"
       - ".github/workflows/qt-preview.yml"
   workflow_dispatch:
@@ -74,7 +74,7 @@ jobs:
         run: |
           # one process per file: windows of earlier tests would stay in memory
           bad=""
-          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n" || bad="$bad $n"; done
+          for f in $(grep -l PySide6 tests/test_*.py); do n="$(basename "$f" .py)"; echo "== $n"; python -m unittest "$n" || bad="$bad $n"; done
           [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }
 
       - name: Build the portable .exe + smoke test (window opens, no GPU DLL)
@@ -115,5 +115,5 @@ jobs:
         run: |
           # one process per file, see above
           bad=""
-          for f in tests/test_qt_*.py; do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n" || bad="$bad $n"; done
+          for f in $(grep -l PySide6 tests/test_*.py); do n="$(basename "$f" .py)"; echo "== $n"; xvfb-run -a python -m unittest "$n" || bad="$bad $n"; done
           [ -z "$bad" ] || { echo "::error::failed:$bad"; exit 1; }

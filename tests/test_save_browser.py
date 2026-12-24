@@ -1,13 +1,10 @@
 """Savegame tab (v3.9.0): rows, search, filters, options, and the tab in the Tk app."""
 from __future__ import annotations
 
-import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -87,80 +84,6 @@ class SaveBrowserTests(unittest.TestCase):
         for lang, texts in TEXTS.items():
             for k in keys:
                 self.assertTrue(texts.get(k), (lang, k))
-
-
-class SaveTabWindowTests(unittest.TestCase):
-    def test_tab_scans_filters_and_opens_editor(self):
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import time
-        import tkinter as tk
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from test_savegames import ACC, make_steam
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                steam = make_steam(Path(tmp))
-                cfg.set_data_dir(Path(tmp) / "data")
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
-                                       steam_id=str(sg.STEAMID64_BASE + ACC), savegame_ludusavi=False),
-                              cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    from steam_idle.library import Game
-                    app.games = [Game(620, "Portal 2"), Game(440, "Team Fortress 2")]
-                    with mock.patch("steam_idle.library.find_steam_folder", lambda *a, **k: steam), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.ludusavi.Manifest, "update", lambda *a, **k: None):
-                        app.tabs.select(app.savetab_tab)
-                        app._on_tab_changed()
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and not app._savetab_scanned:
-                            root.update()
-                            time.sleep(0.02)
-                        self.assertTrue(app._savetab_scanned)
-                        tree = app.savetab_tree
-                        self.assertEqual(set(tree.get_children()), {"620", "440"})
-                        app.savetab_show.set(app._savetab_show_labels["with"])
-                        app._savetab_options_changed()
-                        self.assertEqual(tree.get_children(), ("620",))
-                        self.assertEqual(app.settings.savetab_show, "with")
-                        app.savetab_show.set(app._savetab_show_labels["all"])
-                        app._savetab_options_changed()
-                        app.savetab_query.set("team")
-                        self.assertEqual(tree.get_children(), ("440",))
-                        app._savetab_action("edit")      # no save → message, no editor
-                        self.assertIn("Team Fortress 2", app.savetab_status.get())
-                        app.savetab_query.set("")
-                        tree.selection_set("620")
-                        opened = []
-                        with mock.patch.object(app, "_open_save_editor", lambda parent, save=None, **k: opened.append(save)):
-                            app._savetab_action("edit")
-                        self.assertEqual([s.appid for s in opened], [620])
-                        app._savetab_action("backup")
-                        end = time.monotonic() + 5
-                        while time.monotonic() < end and not app._savetab_backups:
-                            root.update()
-                            time.sleep(0.02)
-                        self.assertEqual(len(sg.list_backups(cfg.DATA_DIR / "savegames")), 1)
-                        self.assertTrue(tree.set("620", "backups").startswith("1 ·"))
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

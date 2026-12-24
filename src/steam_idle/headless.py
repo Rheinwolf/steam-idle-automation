@@ -549,6 +549,10 @@ class Engine(RankMixin):
         targets: dict = dict(price_target.compute_targets(ids, store, own, s.price_source, s.price_goal,
                                                           s.price_max_hours))
         targets.update({g.appid: None for g in games if g.kind in ("free", "family")})
+        text = self.t("price_loaded", priced=sum(1 for v in targets.values() if v), total=len(targets), own=len(own))
+        if s.price_source == price_target.SOURCE_LOWEST and not s.itad_key.strip():
+            text += " " + self.t("price_no_itad_key")
+        self._show(text)
         return targets
 
     def _paid_games(self, games: list[Game], s: cfg.Settings) -> frozenset[int]:
@@ -734,7 +738,9 @@ class Engine(RankMixin):
 
     def _retarget(self) -> None:
         if PLAYTIME in self.runners and self.games:
-            self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
+            restarted, waiting = self.runners[PLAYTIME].retarget(self._wanted_games(self.games))
+            if restarted:
+                self.log(self.t("retarget_done", restarted=restarted, waiting=waiting))
 
     # -- runs ----------------------------------------------------------------------------------
     def _handed_over(self, _mode: str) -> int:
@@ -877,9 +883,9 @@ class Engine(RankMixin):
         if action == "pause":
             self._limit_desk.before_pause(now, playing, len(ours))
             names = [g.name for g in self.games or [] if g.appid in playing] or [str(a) for a in sorted(playing)]
-            self.log(f"Paused: you are playing {', '.join(names)}.")
+            self.log(self.t("play_paused", games=", ".join(names)))
         elif action == "resume":
-            self.log("You stopped playing: carrying on.")
+            self.log(self.t("play_resumed"))
         self._apply_pauses()
 
     def _other_paused(self) -> set[str]:

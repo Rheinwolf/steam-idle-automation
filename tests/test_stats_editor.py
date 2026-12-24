@@ -9,7 +9,6 @@ import struct
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 from pathlib import Path
 
@@ -272,87 +271,6 @@ class FakeSteamStatsTests(unittest.TestCase):
             self._check(steam)
         finally:
             steam.shutdown()
-
-
-class StatsGuiTests(unittest.TestCase):
-    def test_stats_tab_edits_and_saves_with_backup(self) -> None:
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        try:
-            import tkinter as tk
-        except ImportError:
-            self.skipTest("no tkinter")
-        from unittest import mock
-        from steam_idle import achievement_view as av
-        from steam_idle import app as app_mod
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.config import Settings, save_settings
-        from steam_idle.debug_log import get_logger
-
-        calls: list[dict] = []
-
-        def fake_stats(appid, **kw):
-            calls.append(kw)
-            rows = [se.StatRow("KILLS", "Kills", "int", 10, 0, 0, 1000), se.StatRow("RATE", "Rate", "avgrate", 1.0)]
-            changes = [(p.name, "set") for p in kw.get("plan", ())]
-            return se.StatsWorkerResult(rows if kw.get("list_all") else [], changes, bool(kw.get("list_all")))
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    with mock.patch.object(app_mod, "run_worker", lambda *a, **k: av.WorkerResult([], [], True)), \
-                            mock.patch.object(se, "run_worker", fake_stats), \
-                            mock.patch.object(App, "_dll", lambda self: "fake.dll"), \
-                            mock.patch.object(app_mod.simpledialog, "askstring", lambda *a, **k: "25"), \
-                            mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
-                            mock.patch.object(app_mod.messagebox, "showinfo", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showwarning", lambda *a, **k: None), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
-                        app._open_achievement_view(480, "Spacewar")
-                        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
-
-                        def walk(widget):
-                            for child in widget.winfo_children():
-                                yield child
-                                yield from walk(child)
-
-                        def pump(cond) -> None:
-                            end = time.monotonic() + 5
-                            while time.monotonic() < end and not cond():
-                                root.update()
-                                time.sleep(0.02)
-
-                        trees = [w for w in walk(win) if w.winfo_class() == "Treeview"]
-                        self.assertEqual(len(trees), 2)
-                        tree = trees[1]
-                        pump(lambda: len(tree.get_children()) == 2)
-                        tree.focus("KILLS")
-                        tree.stats_edit()
-                        root.update()
-                        self.assertEqual(tree.set("KILLS", "new"), "25")
-                        save = [w for w in walk(win) if w.winfo_class() == "TButton"
-                                and str(w.cget("text")).startswith("💾")][0]
-                        save.invoke()
-                        pump(lambda: len(calls) >= 3)
-                        self.assertEqual([(p.name, p.new) for p in calls[1]["plan"]], [("KILLS", 25.0)])
-                        self.assertEqual(len(se.list_backups(cfg.DATA_DIR, 480)), 1)
-                        win.destroy()
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
 
 if __name__ == "__main__":

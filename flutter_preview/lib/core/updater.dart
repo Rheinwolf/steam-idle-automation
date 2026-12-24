@@ -229,8 +229,12 @@ class AppUpdater {
   /// knew the newest one and could offer nothing but the download page during that time.
   /// Same rules as `choose` in `src/steam_idle/updater.py`.
   static UpdateLook choose(List<UpdateInfo> releases, String current, bool Function(UpdateInfo) hasFile,
-      {String unfinished = 'previous', DateTime? now}) {
-    final newer = [for (final r in releases) if (isNewer(r.version, current)) r];
+      {String unfinished = 'previous', DateTime? now, bool Function(UpdateInfo)? ships}) {
+    var newer = [for (final r in releases) if (isNewer(r.version, current)) r];
+    // v4.7.0: this program ends with the last version that still has files for it. Everything from the first
+    // finished one without them on is a different program: neither offered nor "still being built".
+    final end = ships == null ? null : newer.where((r) => !r.unfinished && !ships(r)).lastOrNull;
+    if (end != null) newer = [for (final r in newer) if (isNewer(end.version, r.version)) r];
     var offer = newer.where((r) => hasFile(r) && (!r.unfinished || unfinished == 'early')).firstOrNull;
     final building = newer.isNotEmpty && !identical(newer.first, offer) && _justOut(newer.first, now ?? DateTime.now())
         ? newer.first
@@ -242,10 +246,14 @@ class AppUpdater {
   /// Asks GitHub and chooses (see [choose]).
   static Future<UpdateLook> look(String currentVersion, bool Function(UpdateInfo) hasFile,
           {String unfinished = 'previous', HttpClient? client}) async =>
-      choose(await fetchReleases(currentVersion: currentVersion, client: client), currentVersion, hasFile, unfinished: unfinished);
+      choose(await fetchReleases(currentVersion: currentVersion, client: client), currentVersion, hasFile, unfinished: unfinished, ships: ships);
+
+  /// Does this release bring the Flutter program at all? The names of Setup and the Portable ZIPs do not tell.
+  static bool ships(UpdateInfo info) => info.assets.keys.any((n) => n.contains('Flutter-Dart'));
 
   /// Is there something for this copy yet? [canSwap]: it can install the `…-Update.zip` itself.
   static bool hasFile(UpdateInfo info, {required bool canSwap, String? system}) {
+    if (!ships(info)) return false;
     final os = system ?? Platform.operatingSystem;
     if (os == 'windows' && canSwap) return info.assetFor('Update') != null;
     return info.assets.keys.any((n) => n.toLowerCase().contains('-$os-'));

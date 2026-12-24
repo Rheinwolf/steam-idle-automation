@@ -112,7 +112,7 @@ class FastTable(TableView):
                 signal.connect(self._data_changed)
 
     def _note_marks(self) -> None:
-        """Fewer or more rows than before: Qt forgets what is marked, the classic window did not."""
+        """Fewer or more rows than before: Qt forgets what is marked, this puts it back."""
         model, chosen = self.model(), self.selectionModel()
         rows, now = model.rows(), self.currentIndex().row()
         self._marks = [model.key(rows[ix.row()]) for ix in chosen.selectedRows()] if chosen is not None else []

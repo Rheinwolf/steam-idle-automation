@@ -1,6 +1,5 @@
 """Column search boxes: matching rules and the VirtualTable filter."""
 
-import os
 import sys
 import unittest
 from pathlib import Path
@@ -43,63 +42,6 @@ class CellMatchTest(unittest.TestCase):
         self.assertTrue(row_matches({"name": "portal", "played": ">3"}, row))
         self.assertFalse(row_matches({"name": "portal", "played": ">4"}, row))
         self.assertTrue(row_matches({"name": "", "played": ""}, row))
-
-
-@unittest.skipUnless(sys.platform == "win32" or os.environ.get("DISPLAY"), "needs a display")
-class VirtualTableFilterTest(unittest.TestCase):
-    def setUp(self):
-        import tkinter as tk
-
-        from steam_idle.virtual_table import VirtualTable
-
-        self.root = tk.Tk()
-        self.root.withdraw()
-        self.table = VirtualTable(
-            self.root,
-            columns=(("rank", "#", 40, "e", False), ("name", "Name", 200, "w", True),
-                     ("hours", "Hours", 80, "e", False)),
-            height=5,
-            column_filters=True,
-        )
-        self.table.frame.pack()
-        self.items = [("a", "Portal 2", 3.5), ("b", "Half-Life", 12.0), ("c", "Portal Demo", 0.2)]
-        self.seen = []
-
-        def fmt(idx, it):
-            self.seen.append(idx)
-            return (idx + 1, it[1], f"{it[2]:.1f} h"), ()
-
-        self.table.set_data(self.items, fmt, key_fn=lambda it: it[0])
-
-    def tearDown(self):
-        self.root.destroy()
-
-    def test_filter_and_original_rank(self):
-        self.table.set_filter("name", "portal !demo")
-        self.assertEqual(self.table.total_rows, 1)
-        self.assertEqual(self.table.unfiltered_rows, 3)
-        self.assertTrue(self.table.filtered)
-        values = self.table.tree.item(self.table._slot_iids[0], "values")
-        self.assertEqual(str(values[0]), "1")  # rank of the full list, not of the filtered one
-
-    def test_numbers_and_clear(self):
-        self.table.set_filter("hours", ">1")
-        self.assertEqual(self.table.total_rows, 2)
-        self.table.clear_filters()
-        self.assertEqual(self.table.total_rows, 3)
-        self.assertFalse(self.table.filtered)
-
-    def test_upsert_while_filtered(self):
-        self.table.set_filter("name", "portal")
-        self.table.upsert_by_key("d", ("d", "Portal 3", 1.0))
-        self.assertEqual(self.table.total_rows, 3)
-        self.assertEqual(self.table.unfiltered_rows, 4)
-        self.table.upsert_by_key("a", ("a", "Something else", 1.0))
-        self.assertEqual(self.table.total_rows, 2)
-
-    def test_placeholder_is_not_a_filter(self):
-        self.assertEqual(self.table._filter_vars["name"].get(), "🔍")
-        self.assertFalse(self.table.filtered)
 
 
 if __name__ == "__main__":

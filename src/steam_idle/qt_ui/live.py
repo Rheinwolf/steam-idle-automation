@@ -13,6 +13,7 @@ import random
 import threading
 import time
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
@@ -44,6 +45,7 @@ from ..rgb_sync import RgbSync
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 from .common import Reply
 from .rows import demo_games
+from .sweep import Sweeper
 
 __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
 
@@ -88,6 +90,7 @@ class Snapshot:
     total: EtaText = EtaText()   # all modes side by side
     kept: float = 0.0         # v4.5.7: the list comes from the cache and is from then; Steam has not answered yet
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
+    used: int = 0             # places at Steam in use, whoever holds them
 
 
 class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, ExtrasMixin, Engine):
@@ -100,7 +103,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.listeners.append(emit)
         self._protected_retry: set[int] = set()
         self._cert_seen = self._beat_busy = False
-        self._schedule_first = False   # like the classic window: a schedule may start a run right away
+        self._schedule_first = False   # a schedule may start a run right away
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self.login_busy = False        # set by the window while it reads or asks for the sign-in
@@ -492,11 +495,21 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.log(self.t("price_loading", count=len(ids)))
         threading.Thread(target=work, name="prices", daemon=True).start()
 
+    def _save_done(self, done: set[int], file: Path) -> None:
+        """A failed save is never silent. The list stays in memory and is written with the next change."""
+        try:
+            cfg.save_done(done, file)
+        except OSError as exc:
+            get_logger().error("store", f"{file.name}: {exc}")
+            text = self.t("save_failed", file=file.name, error=type(exc).__name__)
+            self._show(text)
+            self._emit("answer", text)
+
     def forget_done(self) -> None:
         """Empty both "done" lists."""
         for done, file in ((self.done, cfg.DONE_FILE), (self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)):
             done.clear()
-            cfg.save_done(done, file)
+            self._save_done(done, file)
         self.log(self.t("reset_done"))
 
     def probe_other(self) -> other_device.Result:
@@ -534,7 +547,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         licence.retry([appid])      # started by hand: Steam is asked again, whatever it said before
         if appid in done:
             done.discard(appid)
-            cfg.save_done(done, file)
+            self._save_done(done, file)
         if runner is not None:
             runner.enqueue_games([game], force_requeue=True, front=True)
             msg = t("single_ach_queued_front" if ach else "single_playtime_queued_front", name=game.name)
@@ -555,7 +568,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             return 0
         licence.retry(wanted)
         self.ach_done.difference_update(wanted)
-        cfg.save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         if protected:
             self._protected_retry |= wanted
             self.games = without_protected(self.games, wanted)
@@ -676,7 +689,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.achievement_line(view) if mode == ACHIEVEMENTS and view.achievements_total else "",
             self.achievement_table(view) if mode == ACHIEVEMENTS and view.achievements_total else None,
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
-            0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began)
+            0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began,
+            self.slot_pool.counts()[0])
 
 
 class Live(QObject):
@@ -714,6 +728,7 @@ class Live(QObject):
         super().__init__(parent)
         self.engine = QtEngine(settings, self._event)
         self._thread: Optional[threading.Thread] = None
+        self._sweeper = Sweeper(self)
         self._give_way: list = []       # the links to Qt's loop, see start()
         self._asked: set[str] = set()       # views whose numbers are on the way
 
@@ -741,6 +756,7 @@ class Live(QObject):
         if self._thread is None:
             loop = QAbstractEventDispatcher.instance()
             self._give_way = [loop.awake.connect(give_way.window_works), loop.aboutToBlock.connect(give_way.window_rests)]
+            self._sweeper.start()
             self._thread = threading.Thread(target=self.engine.run, name="engine", daemon=True)
             self._thread.start()
 
@@ -752,6 +768,8 @@ class Live(QObject):
         self.engine.request_stop()
         if self._thread is not None and wait > 0:
             self._thread.join(timeout=wait)
+        if not self.running:        # otherwise Python must not start again by itself next to a thread that is still busy
+            self._sweeper.stop()
 
     def busy(self) -> bool:
         return self.engine.account_busy or self.engine.free.claiming or any(r.is_alive() for r in list(self.engine.runners.values()))

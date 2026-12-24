@@ -10,8 +10,8 @@ import webbrowser
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QRect, QSize, Qt
-from PySide6.QtGui import QColor, QPainter, QPixmap
+from PySide6.QtCore import QRect, QSize, Qt, QUrl
+from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -94,13 +94,20 @@ class Login(Part):
             "free_session_ready_badge" if login.configured else "free_session_missing_badge")))
 
 
+ITAD_KEYS = "https://isthereanydeal.com/apps/my/"
+
+
 class Prices(Part):
     def build(self) -> None:
-        self.row(self.button("price_reload", self.win.live.reload_prices, FIF.SYNC),
+        self.key = self.button("itad_get_key", lambda: QDesktopServices.openUrl(QUrl(ITAD_KEYS)), FIF.CERTIFICATE)
+        self.row(self.key, self.button("price_reload", self.win.live.reload_prices, FIF.SYNC),
                  self.button("price_import_csv", self._import, FIF.DOCUMENT))
 
     def shown(self) -> bool:
         return sf._prices(self.s)
+
+    def sync(self) -> None:
+        self.key.setVisible(self.s.price_source == price_target.SOURCE_LOWEST)
 
     def _import(self) -> None:
         file = self.pick_file("price_import_csv", "CSV (*.csv *.txt);;* (*)")

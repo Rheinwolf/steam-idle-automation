@@ -346,38 +346,6 @@ class FreeNoteTests(unittest.TestCase):
             self.assertIsNone(handoff.free_rest(self.read(broken)))
 
 
-class InstallerOrderTests(unittest.TestCase):
-    """v3.9.3: the Setup used to start first and found the program still running."""
-
-    def _app(self, active):
-        from steam_idle.app import App
-        app = App.__new__(App)
-        app.playtime_scheduler = object() if active else None
-        app.ach_scheduler = None
-        app.pipeline_active = app._free_scan_active = False
-        app.t = lambda key, **kw: key
-        app.on_close = unittest.mock.Mock()
-        return app
-
-    def test_setup_waits_until_the_window_is_closed(self):
-        app = self._app(active=False)
-        with unittest.mock.patch("steam_idle.app.subprocess.Popen") as popen, \
-                unittest.mock.patch("steam_idle.app.sys.platform", "linux"):
-            app._run_installer(Path("setup.exe"))
-            app.on_close.assert_called_once_with()
-            popen.assert_not_called()
-            app._launch_installer()
-            app._launch_installer()
-            popen.assert_called_once()
-
-    def test_no_to_quit_starts_nothing(self):
-        app = self._app(active=True)
-        with unittest.mock.patch("steam_idle.app.messagebox.askyesno", return_value=False):
-            app._run_installer(Path("setup.exe"))
-        app.on_close.assert_not_called()
-        self.assertIsNone(getattr(app, "_installer_path", None))
-
-
 OLD_APP = textwrap.dedent("""
     import sys, time
     sys.path.insert(0, {src!r})

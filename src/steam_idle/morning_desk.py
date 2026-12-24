@@ -1,6 +1,6 @@
 """Sends the good-morning report (v4.3.9) – no window in here.
 
-Every Python program (new window, classic window, server mode) owns one :class:`MorningDesk` and
+Every Python program (window, server mode) owns one :class:`MorningDesk` and
 calls :meth:`tick` once a second on its own thread. What the report says is decided in
 :mod:`morning_report`; the way to the phone is the one of :mod:`phone_push`.
 """

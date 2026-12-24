@@ -1,4 +1,4 @@
-"""A click on empty space takes the mark off a list, as in the classic window.
+"""A click on empty space takes the mark off a list.
 
 Empty space is the list itself below or beside its entries, and everything around it that does nothing with a
 click. Buttons, boxes and other lists keep a click to themselves, so what is marked stays marked for them.

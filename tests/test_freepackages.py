@@ -18,7 +18,6 @@ from steam_idle import cache_store  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.freepackages import (
     CLAIM_AUTH_ERROR,
-    CLAIM_CHECKING,
     CLAIM_CLAIMING,
     CLAIM_ERROR,
     CLAIM_OK,
@@ -30,7 +29,6 @@ from steam_idle.freepackages import (
     FreeItem,
     FreePackageCache,
     FreePackagesError,
-    FreeSearchFilter,
     SteamWebSession,
     _interpret_claim_response,
     claim_free_batch,
@@ -44,7 +42,6 @@ from steam_idle.freepackages import (
     preset_filter,
     probe_cooldown_ready,
     save_claimed,
-    save_free_cache,
     search_free_store_page,
     stream_all_store_packages,
     verify_session,
@@ -855,110 +852,6 @@ class FreePackagesTests(unittest.TestCase):
             save_settings(Settings(free_max_item_rejections=0), cfg_path)
             self.assertEqual(load_settings(cfg_path).free_max_item_rejections, 0)
 
-    def test_gui_skipped_tab_and_retry_rejected_isolated(self) -> None:
-        import os
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.debug_log import get_logger
-        from steam_idle.freepackages import SKIP_CAT_BASE_GAME, SKIP_CAT_REJECTED
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                hist = ClaimedHistory()
-                hist.record_skipped(
-                    FreeItem(appid=501, subid=650847, name="Easy Quiz - This One Is Free"),
-                    "3× rejected by Steam (HTTP 500)", category=SKIP_CAT_REJECTED, attempts=3,
-                )
-                hist.record_skipped(
-                    FreeItem(appid=502, subid=650848, name="Some Free DLC"),
-                    "base game required (code 24)", category=SKIP_CAT_BASE_GAME,
-                )
-                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
-
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    self.assertIn("2", app.free_card_vars["free_card_skipped"].get())
-                    # The skipped link opens the "Skipped" tab of the table (no extra window any more)
-                    from steam_idle.freepackages import STATUS_TAB_SKIPPED
-                    app._set_free_status_tab(STATUS_TAB_SKIPPED)
-                    self.assertEqual(app._free_status_tab, STATUS_TAB_SKIPPED)
-                    self.assertFalse(hasattr(app, "on_show_skipped_free_dialog"))
-                    # Re-enable all rejected items -> Easy Quiz removed, DLC stays!
-                    self.assertEqual(app.on_free_retry_rejected(), 1)
-                    self.assertIn("1", app.free_card_vars["free_card_skipped"].get())
-                    self.assertNotIn("app:501", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
-                    self.assertIn("app:502", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
-
-    def test_gui_manual_skip_and_unskip_live_overlay_isolated(self) -> None:
-        import os
-        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
-            self.skipTest("No display available for Tk smoke test")
-        import tkinter as tk
-        from steam_idle import config as cfg
-        from steam_idle.app import App, apply_theme
-        from steam_idle.debug_log import get_logger
-        from steam_idle.freepackages import SKIP_CAT_MANUAL
-
-        orig_data_dir = cfg.DATA_DIR
-        dlog = get_logger()
-        orig_level, orig_path = dlog.level, dlog.path
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                cfg.set_data_dir(Path(tmp))
-                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                root = tk.Tk()
-                root.withdraw()
-                apply_theme(root)
-                app = App(root)
-                try:
-                    easy = FreeItem(appid=777, subid=650847, name="Easy Quiz - This One Is Free")
-                    with app._free_lock:
-                        app._free_catalog_items = [easy]
-
-                    # Manually skip item -> saved as SKIP_CAT_MANUAL and visible in Skipped dialog
-                    entry = app._manual_skip_free_item(easy)
-                    self.assertEqual(entry.category, SKIP_CAT_MANUAL)
-                    persisted = load_claimed(cfg.CLAIMED_FREE_FILE)
-                    self.assertIn("app:777", persisted.skipped)
-                    self.assertEqual(persisted.skipped["app:777"].category, SKIP_CAT_MANUAL)
-                    self.assertIn(650847, persisted.subids)
-
-                    # Live overlay immediately updates an already-running pipeline's in-memory history!
-                    live_hist = ClaimedHistory()
-                    app._apply_manual_skip_overlay(live_hist)
-                    self.assertIn("app:777", live_hist.skipped)
-                    self.assertIn(650847, live_hist.subids)
-
-                    # Undo manual skip -> removed from disk and live overlay
-                    removed = app._unskip_free_item("app:777")
-                    self.assertIsNotNone(removed)
-                    self.assertNotIn("app:777", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
-                    app._apply_manual_skip_overlay(live_hist)
-                    self.assertNotIn("app:777", live_hist.skipped)
-                    self.assertNotIn(650847, live_hist.subids)
-                finally:
-                    app._dlog.remove_listener(app._on_dlog_entry)
-                    root.destroy()
-        finally:
-            cfg.set_data_dir(orig_data_dir)
-            dlog.configure(path=orig_path, level=orig_level)
 
     def test_cluster_of_ten_broken_packages_at_top_auto_skips_without_cooldown(self) -> None:
         """Even 10 back-to-back geo-blocked packages at the top must auto-skip cleanly without deadlocking."""
@@ -1135,7 +1028,6 @@ class FreePackagesTests(unittest.TestCase):
         self.assertEqual(len(picked), 1)
         self.assertEqual(events_by_key[picked[0]][-1], "waiting")
         self.assertNotIn(CLAIM_CLAIMING, [evs[-1] for evs in events_by_key.values()])
-
 
 
 if __name__ == "__main__":

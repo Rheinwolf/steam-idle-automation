@@ -1,18 +1,13 @@
 """v4.4.7: window and overview first, the rest one by one; a start before a restart is not lost."""
 
-import os
 import struct
-import sys
 import tempfile
-import threading
-import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import community_login, family, library, start_order
-from steam_idle.library import Game
 from steam_idle.start_order import StartOrder, Step
 
 
@@ -139,130 +134,6 @@ class ProtectedTests(unittest.TestCase):
                     want[appid] = 1
             self.assertEqual(library.read_protected_counts(Path(d)), want)
             self.assertGreater(len(want), 5)
-
-
-@unittest.skipIf(sys.platform != "win32" and not os.environ.get("DISPLAY"), "No display available")
-class WindowTests(unittest.TestCase):
-    def setUp(self):
-        import tkinter as tk
-        import tkinter.messagebox as mb
-        from steam_idle import app as app_mod, config as cfg
-        from steam_idle.config import Settings, save_settings
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        old = cfg.DATA_DIR
-        cfg.set_data_dir(Path(tmp.name))
-        self.addCleanup(cfg.set_data_dir, old)
-        self.release = threading.Event()
-        self.reads = 0
-
-        def fetch(*_a, **_k):
-            self.reads += 1
-            self.release.wait(10)
-            return [Game(10, "Ten", 5, True, "game")]
-        for target, name, value in (
-                *((mb, n, lambda *a, **k: None) for n in ("showerror", "showwarning", "showinfo")),
-                (app_mod, "fetch_library", fetch), (app_mod, "fetch_achievement_progress", lambda *a, **k: {}),
-                (app_mod.App, "_dll", lambda _s: "dll"), (app_mod.App, "_new_scheduler", mock.Mock()),
-                (app_mod.App, "_run_playtime", mock.Mock()),
-                (app_mod.App, "_maybe_start_catalog", mock.Mock()),
-                (app_mod.App, "_restore_login_from_profile", mock.Mock())):
-            p = mock.patch.object(target, name, value)
-            p.start()
-            self.addCleanup(p.stop)
-        save_settings(Settings(language="en"))
-        self.root = tk.Tk()
-        app_mod.apply_theme(self.root)
-        self.app = app_mod.App(self.root)
-        self.addCleanup(self._close)
-
-    def _close(self):
-        import gc
-        self.release.set()
-        self.pump(lambda: not self.app.loading)
-        self.app._closing = True
-        self.root.destroy()
-        del self.app
-        gc.collect()
-
-    def pump(self, until, seconds=8.0):
-        end = time.monotonic() + seconds
-        while not until() and time.monotonic() < end:
-            self.root.update()
-            time.sleep(0.01)
-        return until()
-
-    def test_a_start_that_waits_for_the_library_is_a_wish(self):
-        app = self.app
-        app.on_start()
-        self.assertEqual(list(app._start_wishes), ["playtime"])     # what _restart_with hands over
-        self.release.set()
-        self.assertTrue(self.pump(lambda: app._run_playtime.called))
-        self.assertEqual(app._start_wishes, {})
-
-    def test_stop_everything_calls_the_wish_off(self):
-        app = self.app
-        app.on_start()
-        app._stop_all(ask=False)
-        self.assertEqual(app._start_wishes, {})                     # the next version does not start it either
-        self.release.set()
-        self.assertTrue(self.pump(lambda: not app.loading))
-        self.pump(lambda: False, 0.3)
-        app._run_playtime.assert_not_called()
-
-    def test_background_loops_wait_until_the_news_are_drawn(self):
-        from steam_idle import give_way
-        self.addCleanup(give_way.window_rests)
-        seen = []
-        self.app.events.put(("call", lambda: seen.append(give_way._working)))
-        self.assertTrue(self.pump(lambda: seen))
-        self.assertEqual(seen, [True])
-        self.assertTrue(self.pump(lambda: not give_way._working))
-
-    def test_a_closing_window_starts_nothing(self):
-        app = self.app
-        app.on_start()
-        app._closing_for_update = True
-        self.release.set()
-        self.assertTrue(self.pump(lambda: not app.loading))
-        self.pump(lambda: False, 0.3)
-        app._run_playtime.assert_not_called()
-        self.assertEqual(list(app._start_wishes), ["playtime"])
-
-    def test_a_fresh_library_is_not_read_twice(self):
-        app = self.app
-        self.release.set()
-        self.assertTrue(self.pump(lambda: app.games is not None and not app.loading))
-        app._start_when_loaded("playtime", "dll", fresh_is_enough=True)
-        self.assertTrue(app._run_playtime.called)
-        self.assertEqual(self.reads, 1)
-
-    def test_the_rest_waits_for_the_overview(self):
-        app = self.app
-        app.settings.start_wait_seconds = app.settings.start_pause_seconds = 0
-        self.pump(lambda: False, 1.5)
-        app._restore_login_from_profile.assert_not_called()
-        app._maybe_start_catalog.assert_not_called()
-        self.release.set()
-        self.assertTrue(self.pump(lambda: app._start_order.done, 12))
-        app._restore_login_from_profile.assert_called_once()
-        self.assertTrue(app._maybe_start_catalog.called)
-
-    def test_the_settings_page_is_laid_out_when_it_opens(self):
-        app = self.app
-        self.pump(lambda: bool(app._settings_width))
-        self.assertGreater(app._settings_width, 0)
-        app.tabs.select(app.settings_tab)
-        self.assertTrue(self.pump(lambda: app._settings_width == 0 and app._settings_ncols > 0))
-
-    def test_options_are_saved(self):
-        from steam_idle.config import load_settings
-        app = self.app
-        app.vars["start_order"].set(app._so_labels["together"])
-        app.vars["start_wait_seconds"].set("11")
-        app._so_changed()
-        got = load_settings()
-        self.assertEqual((got.start_order, got.start_wait_seconds), ("together", 11))
 
 
 if __name__ == "__main__":

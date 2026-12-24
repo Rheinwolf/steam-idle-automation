@@ -122,7 +122,7 @@ def _report_crashes() -> None:
 
 
 def _start_log(settings) -> None:
-    """Same log file, level and limits as the classic window."""
+    """Log file, level and limits from the settings."""
     from .. import __version__
     from .. import config as cfg
     from ..debug_log import LOG_ALL, format_settings_summary, get_logger

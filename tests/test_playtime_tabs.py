@@ -2,18 +2,16 @@
 
 import os
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from steam_idle import config as cfg  # noqa: E402
-from steam_idle.config import Settings, save_settings  # noqa: E402
+from steam_idle.config import Settings  # noqa: E402
 from steam_idle.library import KIND_GAME, Game  # noqa: E402
 from steam_idle.progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_DONE, ACH_TAB_OPEN,  # noqa: E402
-                                 ACH_TAB_SKIPPED, PT_TABS, Row, achievement_tab_of, build_view,
+                                 PT_TABS, Row, achievement_tab_of, build_view,
                                  count_achievement_tabs)
 
 HAVE_SCREEN = sys.platform in ("win32", "darwin") or bool(os.environ.get("DISPLAY"))
@@ -40,56 +38,6 @@ class TabTests(unittest.TestCase):
         self.assertTrue(all(achievement_tab_of(r.state) in PT_TABS for r in rows))
         counts = count_achievement_tabs(rows)
         self.assertEqual([counts[t] for t in PT_TABS], [4, 2, 1, 1])
-
-
-@unittest.skipUnless(HAVE_SCREEN, "needs a screen")
-class ClassicWindowTests(unittest.TestCase):
-    def setUp(self) -> None:
-        import tkinter as tk
-        from steam_idle.app import App, apply_theme
-        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
-        self.addCleanup(tmp.cleanup)
-        self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
-        cfg.set_data_dir(Path(tmp.name))
-        save_settings(_settings(), cfg.CONFIG_FILE)
-        error = mock.patch("tkinter.messagebox.showerror")      # no Steam here
-        error.start()
-        self.addCleanup(error.stop)
-        root = tk.Tk()
-        root.withdraw()
-        apply_theme(root)
-        self.app = App(root)
-        self.addCleanup(self.app._finish_destroy)
-        self.app.games = list(GAMES)
-        self.app.done = set()
-        self.app._set_view_mode("playtime")
-        self.app._render()
-
-    def shown(self) -> list[int]:
-        return [int(row[0]) for row in self.app.lib_vtable._all_items]
-
-    def label(self, tab: str) -> str:
-        return str(self.app._pt_tab_buttons[tab].cget("text"))
-
-    def test_tabs_follow_run_order_and_view(self) -> None:
-        app = self.app
-        self.assertEqual(self.shown(), [10, 20, 30, 40])
-        app._pt_tab_buttons[ACH_TAB_OPEN].invoke()
-        self.assertEqual(self.shown(), [10, 20])
-        self.assertEqual(self.label(ACH_TAB_OPEN), "● " + app.t("ach_tab_open", n=2))
-        app.settings.playtime_order = "most_left"               # another order keeps the tab
-        app._render()
-        self.assertEqual(self.shown(), [20, 10])
-        app.session_hours[10] = 10.2                            # the run finishes a game: it leaves by itself
-        app._render()
-        self.assertEqual(self.shown(), [20])
-        self.assertEqual(self.label(ACH_TAB_DONE), app.t("ach_tab_done", n=2))
-        app._set_view_mode("achievements")                      # each view keeps its own tab
-        self.assertEqual(app._ach_status_tab, ACH_TAB_ALL)
-        app._set_view_mode("playtime")
-        self.assertEqual(self.shown(), [20])
-        app._pt_tab_buttons[ACH_TAB_SKIPPED].invoke()
-        self.assertEqual(self.shown(), [40])
 
 
 @unittest.skipUnless(HAVE_QT, "PySide6 is not installed")

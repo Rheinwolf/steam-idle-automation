@@ -133,12 +133,6 @@ class CountedOnceTests(unittest.TestCase):
         view = build_view([library], settings(), set(), sched.snapshot())
         self.assertAlmostEqual(view.rows[0].played_hours, 22.0, places=1)
 
-    def _merged_by_window(self, sched, library, fresh):
-        from test_realtime_handoff import _make_harness
-        app = _make_harness([library])
-        app.playtime_scheduler = sched
-        return app._merge_live_library([fresh])[0]
-
     def _merged_by_engine(self, sched, library, fresh):
         engine = Engine.__new__(Engine)
         engine.games, engine.runners = [library], {PLAYTIME: sched}
@@ -146,23 +140,19 @@ class CountedOnceTests(unittest.TestCase):
         return engine._merge([fresh])[0]
 
     def test_game_is_started_again_after_a_stop(self):
-        for merge in (self._merged_by_window, self._merged_by_engine):
-            with self.subTest(merge=merge.__name__):
-                sched, library = self._ended()
-                merged = merge(sched, library, library)
-                self.assertAlmostEqual(merged.playtime_hours, 22.0, places=1)
-                self.assertEqual([g.appid for g in select_games([merged], set(), settings()).todo], [905350])
+        sched, library = self._ended()
+        merged = self._merged_by_engine(sched, library, library)
+        self.assertAlmostEqual(merged.playtime_hours, 22.0, places=1)
+        self.assertEqual([g.appid for g in select_games([merged], set(), settings()).todo], [905350])
 
     def test_late_steam_number_does_not_lose_the_run(self):
-        for merge in (self._merged_by_window, self._merged_by_engine):
-            with self.subTest(merge=merge.__name__):
-                sched, _library = self._ended()
-                late = Game(905350, "Bang Bang Fruit 3", self.START)
-                self.assertAlmostEqual(merge(sched, late, late).playtime_hours, 22.0, places=1)
+        sched, _library = self._ended()
+        late = Game(905350, "Bang Bang Fruit 3", self.START)
+        self.assertAlmostEqual(self._merged_by_engine(sched, late, late).playtime_hours, 22.0, places=1)
 
     def test_paused_game_stays_in_the_queue_after_a_refresh(self):
         sched, library = self._ended(requeue=True)
-        merged = self._merged_by_window(sched, library, library)
+        merged = self._merged_by_engine(sched, library, library)
         self.assertEqual(sched.refresh_playtime_queue({merged.appid: merged}), 0)
         self.assertEqual([g.appid for g in sched.pending], [905350])
         self.assertAlmostEqual(sched.seconds_for(sched.pending[0]) / HOUR, 26.1 - 22.0, places=1)
@@ -218,12 +208,6 @@ class AchievementsCountedOnceTests(unittest.TestCase):
         sched = self._sched(LineJob(self._game(0), self.LINES))
         self.assertEqual(self._shown(self._game(700), sched.snapshot()).unlocked, 700)
 
-    def _merged_by_window(self, sched, library, fresh):
-        from test_realtime_handoff import _make_harness
-        app = _make_harness([library])
-        app.ach_scheduler = sched
-        return app._merge_live_library([fresh])[0]
-
     def _merged_by_engine(self, sched, library, fresh):
         engine = Engine.__new__(Engine)
         engine.games, engine.runners = [library], {ACHIEVEMENTS: sched}
@@ -231,7 +215,7 @@ class AchievementsCountedOnceTests(unittest.TestCase):
         return engine._merge([fresh])[0]
 
     def test_game_is_not_finished_after_a_stop(self):
-        for merge in (self._merged_by_window, self._merged_by_engine):
+        for merge in (self._merged_by_engine, self._merged_by_engine):
             for late in (0, self.REFRESHED, self.DONE):
                 with self.subTest(merge=merge.__name__, steam=late):
                     sched = self._sched(LineJob(self._game(0), self.LINES, alive=False))
