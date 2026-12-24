@@ -24,8 +24,10 @@ currencies without cents). It is checked with ``tests/fixtures/shared/market.jso
 
 from __future__ import annotations
 
+import copy
 import html
 import json
+import operator
 import re
 import threading
 import time
@@ -156,6 +158,31 @@ def options_from(source: Any) -> dict[str, Any]:
     if out["market_currency"] not in CURRENCIES:
         out["market_currency"] = DEFAULTS["market_currency"]
     return out
+
+
+class Cleaned:
+    """:func:`options_from` for lists that need the rules once per line (v4.8.0): cleaned again only when a value changed.
+
+    The answer is shared, so nobody may change it.
+    """
+
+    def __init__(self, make: Callable[[Any], dict[str, Any]], defaults: Mapping[str, Any]) -> None:
+        self._make, self._defaults = make, defaults
+        self._all_at_once = operator.attrgetter(*defaults)
+        self._last: tuple[tuple, dict[str, Any]] = ((), {})
+
+    def __call__(self, source: Any) -> dict[str, Any]:
+        try:
+            raw = self._all_at_once(source)
+        except AttributeError:              # a map, or settings that lack some of them
+            get = source.get if hasattr(source, "get") else lambda k, d: getattr(source, k, d)
+            raw = tuple(get(key, default) for key, default in self._defaults.items())
+        seen, made = self._last             # one step: the window and the worker thread both ask
+        if raw != seen or not made:
+            # copies, so that a list changed in place counts as a change, too
+            made = self._make(source)
+            self._last = (tuple(copy.deepcopy(v) if isinstance(v, (list, dict)) else v for v in raw), made)
+        return made
 
 
 # -- money ---------------------------------------------------------------------------------------

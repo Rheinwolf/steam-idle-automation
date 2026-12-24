@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.8.0] – 2026-12-24
+
+### Fixed – Freezes while the inventory loads
+- **No more standing still:** With a big inventory the window could stop for seconds, again and again, while prices or price histories were loading. Filling the list is now about 14 times faster in our measurement with 1,137 lines, and nothing is calculated while another page is open.
+- **The Steam market says why it waits:** It pauses while your inventory is asking Steam, but only showed “Asking Steam which games have a market”. Now it says that it is waiting and that nothing is lost.
+- **Straight on after a restart:** It continues at the saved place at once, without asking for the list of games again.
+- **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.9] – 2026-12-24
 
 - **Clearer settings:** “Load everything again by itself” is now called “Update automatically”, for the Steam market and for the bundles. Updating deletes nothing there. “Items of 1 games” is history as well. The market card also says which game it is reading: it starts with Steam itself.

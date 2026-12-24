@@ -27,13 +27,14 @@ class Steam:
         self.things = {753: [raw(f"440-Card {n:03}", 5 + n, kind="TF2 Trading Card") for n in range(230)],
                        730: [raw("Glove Case", 250, 900, "Base Grade Container"), raw("100% Real_Skin", 0, 0)],
                        4920: [raw("Helmet", 77)]}
-        self.asked, self.prices, self.fail = [], [], []
+        self.asked, self.prices, self.fail, self.lists = [], [], [], 0
 
     def _trouble(self):
         if self.fail and (code := self.fail.pop(0)):
             raise mk.MarketError(code)
 
     def _send(self, path, _query=None):
+        self.lists += 1
         self._trouble()
         rows = ",".join(f'\\"{a}\\":{{\\"appid\\":{a},\\"name\\":\\"{n}\\",\\"img\\":1}}' for a, n in NAMES.items())
         rows += ',\\"42960\\":{\\"appid\\":42960,\\"name\\":\\"Only cards\\",\\"icon\\":1}'
@@ -151,6 +152,7 @@ class WalkTest(unittest.TestCase):
         again.tick()
         again._thread.join(20)
         self.assertEqual(self.steam.asked[2:], [(753, 200), (730, 0), (4920, 0)])
+        self.assertEqual(self.steam.lists, 1)                               # v4.8.0: at once at the saved place
         self.assertEqual(again.status.things, 233)
 
     def test_second_walk_deletes_nothing(self):
@@ -205,6 +207,19 @@ class WalkTest(unittest.TestCase):
         c = self.catalog(busy=lambda: busy.pop(0) if busy else False)
         self.walk(c)
         self.assertEqual(self.waits[:2], [2.0, 2.0])
+
+    def test_says_that_it_waits_and_that_it_goes_on(self):
+        """v4.8.0: for hours it only said "Asking Steam which games have a market"."""
+        busy, seen = [True, True, False], []
+        c = self.catalog(busy=lambda: busy.pop(0) if busy else False)
+        c._changed = lambda: seen.append((c.status.waits, c.status.state))
+        self.steam.fail = ["", "limit", ""]
+        self.walk(c)
+        self.assertIn((True, mc.RUNNING), seen)
+        self.assertFalse(c.status.waits)
+        self.assertEqual(seen[seen.index((False, mc.RESTING)) + 1], (False, mc.RUNNING))     # after the rest, too
+        de = Translator("de")
+        self.assertEqual(em.state_text(de, mc.Status(mc.RUNNING, True, waits=True)), de("mc_st_waits"))
 
     def test_scope_and_games(self):
         for more, apps in ((dict(mkt_scope="steam"), {753}), (dict(mkt_scope="games"), {730, 4920}),

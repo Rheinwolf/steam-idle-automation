@@ -4,6 +4,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from steam_idle import cache_store, i18n_inventory, inventory as inv, market as mk, market_desk as md
 from steam_idle.config import Settings
@@ -237,6 +238,35 @@ class DeskTest(unittest.TestCase):
         many = desk.for_sale(desk.items)
         self.assertEqual(desk.plan(many).lines, [])
         self.assertEqual(len(desk.plan([i for i in many if "Redline" in i.name]).lines), 1)
+
+    def test_rules_are_cleaned_once_and_not_for_every_line(self):
+        """v4.8.0: with 1,137 lines the window stood still for seconds after every answer of Steam."""
+        desk, _client, s = self.loaded()
+        self.price(desk)
+        desk.net_of(desk.items[0])
+        with mock.patch.object(desk._own_rules, "_make") as own, mock.patch.object(desk._market_rules, "_make") as market, \
+                mock.patch.object(cache_store, "_folder_key") as disk:
+            for i in desk.items:
+                desk.net_of(i)
+                desk.is_old(i)
+                desk.trend(i)
+            for asked in (own, market, disk):
+                asked.assert_not_called()
+        self.assertEqual(desk.own, inv.options_from(s))
+        s.inventory_fresh_hours, s.market_undercut = 3, 7                   # a change counts at once
+        self.assertEqual((desk.own["inventory_fresh_hours"], desk.options["market_undercut"]), (3, 7))
+        s.inventory_log_items["a"] = "off"                                  # also one inside a value
+        self.assertEqual(desk.own["inventory_log_items"], {"a": "off"})
+        self.assertEqual(mk.Cleaned(mk.options_from, mk.DEFAULTS)({"market_undercut": 4})["market_undercut"], 4)
+
+    def test_deleting_the_prices_still_reaches_the_lists(self):
+        desk, _client, _s = self.loaded()
+        self.price(desk)
+        desk.book.save()
+        thing = next(i for i in desk.items if i.marketable)
+        self.assertIsNotNone(desk.price_of(thing))
+        cache_store.delete(desk.book.path)
+        self.assertIsNone(desk.price_of(thing))
 
 
 if __name__ == "__main__":

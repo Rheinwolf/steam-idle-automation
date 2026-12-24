@@ -289,6 +289,7 @@ class InventoryDesk(md.MarketDesk):
     ON_SHELF: dict[str, str] = {}
 
     def __init__(self, *args: Any, **kw: Any) -> None:
+        self._own_rules = mk.Cleaned(options_from, DEFAULTS)
         self.past = ph.Book(Path(kw["prices"]).parent)      # v4.7.6: what things used to cost
         self.logbook = il.Log(Path(kw["prices"]).parent)    # v4.7.8: what was there when
         self.read_at = 0.0                  # when the list came from Steam, 0 = it is the kept one
@@ -302,7 +303,7 @@ class InventoryDesk(md.MarketDesk):
 
     @property
     def own(self) -> dict[str, Any]:
-        return options_from(self._options())
+        return self._own_rules(self._options())
 
     @property
     def sell_options(self) -> dict[str, Any]:

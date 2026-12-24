@@ -416,6 +416,7 @@ steam-idle serve playtime
 | 4.7.7 | La ventana ya no se congela al abrir el registro de cambios | ✅ |
 | 4.7.8 | Historial de cada objeto del inventario: cuántos tenías, cuánto costaba y cuándo | ✅ |
 | 4.7.9 | Solo quedan dos nombres: aplicación de escritorio y aplicación móvil | ✅ |
+| 4.8.0 | La ventana ya no se congela al cargar el inventario; el mercado de Steam dice a qué espera | ✅ |
 
 ## Comunidad
 

@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.0] – 2026-12-24
+
+### Düzeltildi – Envanter yüklenirken donmalar
+- **Artık duraklama yok:** Büyük bir envanterde, fiyatlar veya fiyat geçmişleri yüklenirken pencere tekrar tekrar saniyelerce durabiliyordu. 1.137 satırlık ölçümümüzde liste artık yaklaşık 14 kat hızlı doluyor ve başka bir sayfa açıkken hiçbir şey hesaplanmıyor.
+- **Steam pazarı neden beklediğini söylüyor:** Envanterin Steam'e soru sorarken ara veriyor, ama yalnızca hangi oyunların pazarı olduğunu sorduğunu gösteriyordu. Artık beklediğini ve hiçbir şeyin kaybolmadığını yazıyor.
+- **Yeniden başlatınca hemen devam:** Oyun listesini tekrar sormadan kayıtlı yerden hemen sürdürüyor.
+- **Tests:** +2 (`tests/test_inventory.py`), +1 (`tests/test_market_catalog.py`), +1 (`tests/test_qt_inventory.py`)
+
 ## [4.7.9] – 2026-12-24
 
 - **Daha anlaşılır ayarlar:** “Her şeyi kendiliğinden yeniden yükle” artık “Otomatik güncelle” adını taşıyor; hem Steam pazarında hem de paketlerde. Steam pazarında hiçbir şey silinmez. Pazar kartı ayrıca hangi oyunu okuduğunu söyler: Steam'in kendisiyle başlar.

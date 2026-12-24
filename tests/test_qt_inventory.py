@@ -120,6 +120,21 @@ class InventoryPageTest(unittest.TestCase):
         self.assertTrue(self.page.desk.is_old(self.page.desk.items[0]))
         self.assertIn("EUR", self.page.card_value.value.text())
 
+    def test_hidden_lists_are_not_filled_while_something_loads(self):
+        """v4.8.0: every answer of Steam filled all lists again, also behind another page."""
+        page, desk = self.page, self.page.desk
+        self.win.switchTo(self.win.settings_page)
+        self.spin(0.3)
+        with mock.patch.object(page, "refresh") as fill:
+            desk.busy = "history"
+            desk.changed()
+            self.spin(0.2)
+            self.assertFalse(page._soon.isActive())
+            desk.busy = ""                          # done: the last state counts
+            desk.changed()
+            self.assertTrue(page._soon.isActive())
+            fill.assert_not_called()
+
     # -- v4.7.8: the logbook ---------------------------------------------------------------------------
     def test_the_logbook_is_switched_on_and_shows_what_changed(self):
         page = self.page
