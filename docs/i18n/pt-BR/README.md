@@ -62,7 +62,7 @@ Dez designs prontos ou suas próprias cores. Um clique basta e a janela muda na 
 </tr>
 </table>
 
-<sub>Clique em uma imagem para ampliá-la. Os jogos e números nas imagens são inventados. As imagens mostram o programa Python.</sub>
+<sub>Clique em uma imagem para ampliá-la. Os jogos e números nas imagens são inventados.</sub>
 <!-- tour:end -->
 
 ## Um só programa para o PC
@@ -141,7 +141,7 @@ Você tem a visão geral com progresso e tempo restante, iniciar/parar ⏱ Tempo
 
 ### 📱 App de celular para Android e iPhone (novo na 3.0.8)
 
-Um app de verdade em vez da página do navegador – as mesmas funções, mais leitor de QR, vários PCs e notificações em segundo plano. Um só código Flutter para os dois celulares (`mobile/`); cada release o traz com o mesmo número de versão dos programas do PC.
+Um app de verdade em vez da página do navegador – as mesmas funções, mais leitor de QR, vários PCs e notificações em segundo plano. Um só código Flutter para os dois celulares (`mobile/`); cada release o traz com o mesmo número de versão do programa do PC.
 
 - **Android:** baixe `SteamIdleAutomation-vX.Y.Z-Android.apk` do release, abra e permita *Instalar apps desconhecidos* uma vez. Atualizações instalam por cima da versão antiga.
 - **iPhone:** baixe `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e instale com o [Sideloadly](https://sideloadly.io/) e seu próprio Apple ID (grátis). A Apple deixa esses apps rodarem por 7 dias; o Sideloadly os renova automaticamente enquanto estiver rodando no PC.
