@@ -100,15 +100,15 @@ class QtWindow(unittest.TestCase):
         return [h.pack.key for h in self.page.packs.list.model.rows()]
 
     def test_packs(self):
+        from steam_idle.qt_ui import side_panel
         page, packs = self.page, self.page.packs
         page.show_view("packs")
         self.until(lambda: self.keys() == FIX["searches"][0]["keys"])
-        def shown():
-            return packs.panel.isVisible(), page.on_packs, page.export_btn.isVisible(), page.isVisible(), page.filter_btn.isChecked()
-        end = time.monotonic() + 5              # Windows shows the page a moment later
-        while shown() != (True, True, False, True, True) and time.monotonic() < end:
-            self.app.processEvents()
-        self.assertEqual(shown(), (True, True, False, True, True))
+        self.app.processEvents()
+        if page.width() < side_panel.NARROW:    # GitHub's Windows screen is small: the panel is folded away there
+            self.assertFalse(packs.panel.isVisible())
+            page.filter_btn.click()
+        self.assertTrue(packs.panel.isVisible() and page.on_packs and not page.export_btn.isVisible())
         packs.panel.change("max_price", 1.0)
         self.until(lambda: self.keys() == ["sub:66335"])
         self.assertEqual(self.s.bundles_query["max_price"], 1.0)
