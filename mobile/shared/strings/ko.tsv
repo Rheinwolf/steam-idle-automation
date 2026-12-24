@@ -349,19 +349,6 @@ say_game	%1$s에서 게임 열기
 lv_stop	모두 중지
 in_start	시작
 in_stop	중지
-road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
-road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
-road_auto	알아서 선택(권장)
-road_home	직접 연결만(집 네트워크 또는 VPN)
-road_only	우편함을 통해서만
-road_none	PC에서 아직 설정되지 않음: 설정 → "밖에서 쓰는 휴대폰 리모컨".
-road_ready	이 휴대폰은 길을 알고 있으니 집을 나서도 됩니다.
-road_direct	직접 연결되었습니다.
-road_relay	우편함을 통해 연결되었습니다.
-road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼져 있거나 인터넷이 없습니다.
-road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
-road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
-road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다.
 # v4.6.8
 ping_title	PC까지 핑
 ping_go	핑!
@@ -398,3 +385,16 @@ cl_preview	미리 보기
 cl_loading	변경 기록 불러오는 중…
 cl_english	일부는 현재 사용 중인 언어로 제공되지 않아 영어로 표시됩니다.
 cl_empty	찾은 항목이 없습니다.
+road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
+road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
+road_auto	알아서 선택(권장)
+road_home	직접 연결만(집 네트워크 또는 VPN)
+road_only	우편함을 통해서만
+road_none	PC에서 아직 설정되지 않음: 설정 → "밖에서 쓰는 휴대폰 리모컨".
+road_ready	이 휴대폰은 길을 알고 있으니 집을 나서도 됩니다.
+road_direct	직접 연결되었습니다.
+road_relay	우편함을 통해 연결되었습니다.
+road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼져 있거나 인터넷이 없습니다.
+road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
+road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
+road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다.

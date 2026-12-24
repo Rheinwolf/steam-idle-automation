@@ -349,19 +349,6 @@ say_game	Abre un juego en %1$s
 lv_stop	Detener todo
 in_start	Iniciar
 in_stop	Detener
-road_title	Control remoto fuera de casa (sin VPN)
-road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
-road_auto	Elegir por sí sola (recomendado)
-road_home	Solo directamente (red de casa o VPN)
-road_only	Solo a través del buzón
-road_none	Aún sin configurar en el PC: Ajustes → «Control remoto fuera de casa».
-road_ready	Este móvil conoce el camino y puede salir de casa.
-road_direct	Conectado directamente.
-road_relay	Conectado a través de tu buzón.
-road_offline	El buzón responde, pero el PC no. Está apagado o no tiene internet.
-road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
-road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
-road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo.
 # v4.6.8
 ping_title	Ping al PC
 ping_go	¡Ping!
@@ -398,3 +385,16 @@ cl_preview	vista previa
 cl_loading	Cargando los cambios…
 cl_english	Una parte no está disponible en tu idioma ahora mismo y se muestra en inglés.
 cl_empty	No se encontró nada.
+road_title	Control remoto fuera de casa (sin VPN)
+road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
+road_auto	Elegir por sí sola (recomendado)
+road_home	Solo directamente (red de casa o VPN)
+road_only	Solo a través del buzón
+road_none	Aún sin configurar en el PC: Ajustes → «Control remoto fuera de casa».
+road_ready	Este móvil conoce el camino y puede salir de casa.
+road_direct	Conectado directamente.
+road_relay	Conectado a través de tu buzón.
+road_offline	El buzón responde, pero el PC no. Está apagado o no tiene internet.
+road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
+road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
+road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo.
