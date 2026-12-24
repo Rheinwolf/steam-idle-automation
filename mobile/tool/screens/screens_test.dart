@@ -86,6 +86,11 @@ void main() {
     nav.push(MaterialPageRoute<void>(builder: (_) => PingPage(s: state))).ignore();
     await tester.pumpAndSettle();
     await shot('6-ping');
+    // v4.7.2: the history from the PC, further down on the same page
+    await tester.runAsync(state.loadPings);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -420));
+    await tester.pumpAndSettle();
+    await shot('8-ping-history');
     LogLoader.create = () => LogLoader(
         file: File('tool/screens/out/changelog.json'),
         fetch: (url, _) async {
@@ -99,6 +104,6 @@ void main() {
     }
     await shot('7-changelog');
     await tester.pumpWidget(const SizedBox()); // stops the timers of the app
-    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(minutes: 1));
   }, skip: addr == null);
 }
