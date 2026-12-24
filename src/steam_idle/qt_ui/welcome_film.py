@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from PySide6.QtCore import QBuffer, QElapsedTimer, QIODevice, QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QImage, QImageReader, QLinearGradient, QPainter, QPixmap, QPolygonF, QTransform
+from PySide6.QtGui import QColor, QFont, QImage, QImageReader, QLinearGradient, QPainter, QPixmap, QPolygonF, QRadialGradient, QTransform
 from PySide6.QtWidgets import QWidget
 
 from . import welcome_screen as screen
@@ -38,6 +38,8 @@ INTO = .8                       # so much of the monitor is seen when the camera
 # the introduction: text, stop, what the monitor shows meanwhile
 SCENES = (("run", "monitor", screen.running), ("unlock", "shelf", screen.unlocked),
           ("grab", "chest", screen.post), ("relax", "cat", screen.evening))
+
+CHEST = (.813, .64)             # the middle of the open chest in its pictures, as a part of width and height
 
 
 def smooth(x: float) -> float:
@@ -372,6 +374,8 @@ class Film(QWidget):
         p.drawImage(QRectF(self.rect()), self.pack.picture(name), view)
         self._paint_monitor(p, name, view)
         if self.scene >= 0:
+            if SCENES[self.scene][0] == "grab" and not self._route:
+                self._paint_gifts(p, view)
             self._paint_scene(p)
         if not self._over:
             line(p, self.look, QRectF(0, self.height() - 42, self.width(), 24), self.look.text("wel_skip"), 13,
@@ -420,6 +424,35 @@ class Film(QWidget):
         q.drawImage(QRectF(0, 0, box.width(), box.height()), see, part)
         q.end()
         p.drawImage(box.topLeft(), patch)
+
+    def _paint_gifts(self, p: QPainter, view: QRectF) -> None:
+        """The mail is here: games sail into the open chest, it lights up for each of them."""
+        k = self.width() / view.width()
+        w, h = self.pack.size.width(), self.pack.size.height()
+        into = QPointF((CHEST[0] * w - view.x()) * k, (CHEST[1] * h - view.y()) * k)
+        t = self.now - self._shown_since - 1.1
+        size = self.height() * .2
+        for i in range(8):
+            part = (t - i * .45) / 1.3
+            if not 0 < part < 1.35:
+                continue
+            if part >= 1:                       # it has arrived
+                glow = QRadialGradient(into, size * .9)
+                glow.setColorAt(0, QColor(236, 214, 255, round(190 * (1.35 - part) / .35)))
+                glow.setColorAt(1, QColor(236, 214, 255, 0))
+                p.fillRect(QRectF(into.x() - size, into.y() - size, size * 2, size * 2), glow)
+                continue
+            side = (-.34, .1, -.16, .16, -.26, .02, -.3, .08)[i] * self.width()
+            fall = part * part * .55 + part * .45
+            x = into.x() + side * (1 - smooth(part))
+            y = -size + (into.y() + size) * fall - math.sin(part * math.pi) * self.height() * .06
+            high = size * (1 - .62 * smooth((part - .55) / .45))
+            p.save()
+            p.setOpacity(clamp01((1 - part) / .12))
+            p.translate(x, y)
+            p.rotate((1 - part) * (24 if i % 2 else -24) + 8 * math.sin(part * 7 + i))
+            screen.cover(p, self.look, i, QRectF(-high / 3, -high / 2, high * 2 / 3, high), high * .05)
+            p.restore()
 
     def _paint_scene(self, p: QPainter) -> None:
         """The words of the introduction, on the quiet left side of the picture."""
