@@ -241,8 +241,9 @@ class QtWindowTest(unittest.TestCase):
         self.assertTrue(self._wait(lambda: page.model.achievements and page.model.rowCount()), "achievements view did not arrive")
         self.assertEqual(page.model.rowCount(), 20000)
         page.set_tab("done")
+        # the first list may still be the one worked out ahead, while the name search above was on
+        self.assertTrue(self._wait(lambda: page.model.rowCount()), "no finished games")
         self.assertTrue(all(r.state == "done" for r in page.model.rows()))
-        self.assertGreater(page.model.rowCount(), 0)
         page.set_tab("all")
         # one search box per column, sorting by a click, back to the order of the run
         page.column_search.box(COL_PROGRESS).setText("5..10")
