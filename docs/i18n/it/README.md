@@ -24,7 +24,7 @@
 
 > ℹ️ Questa è una traduzione. Fa fede la versione inglese.
 
-Una cassetta degli attrezzi tutto-in-uno con interfaccia grafica per la **tua** libreria Steam: accumula ore di gioco, sblocca gli achievement al tuo ritmo (opzionale, disattivato di default), riscatta i pacchetti Steam gratuiti e offre molti altri strumenti per Steam, senza avviare davvero alcun gioco, senza terminale e senza modificare a mano i file di configurazione. È disponibile come due programmi indipendenti – Python/Tkinter (Windows, macOS Apple Silicon e Linux) e Flutter/Dart (Windows, macOS Apple Silicon e Linux) – più un telecomando opzionale per smartphone (Android/iOS).
+Una cassetta degli attrezzi tutto-in-uno con interfaccia grafica per la **tua** libreria Steam: accumula ore di gioco, sblocca gli achievement al tuo ritmo (opzionale, disattivato di default), riscatta i pacchetti Steam gratuiti e offre molti altri strumenti per Steam, senza avviare davvero alcun gioco, senza terminale e senza modificare a mano i file di configurazione. È un solo programma per Windows, macOS (Apple Silicon) e Linux, più un telecomando opzionale per smartphone (Android/iOS).
 
 > ✅ **Release attuale ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacchetti pronti per tutte e 4 le piattaforme (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), libreria locale/API, ore di gioco, achievement (7 ordini), Free Packages con mini-browser e cartella condivisa `Documents/Steam Idle Automation`.
 
@@ -65,22 +65,27 @@ Dieci design pronti o i tuoi colori. Basta un clic e la finestra cambia subito.
 <sub>Fai clic su un'immagine per ingrandirla. I giochi e i numeri nelle immagini sono inventati. Le immagini mostrano il programma Python.</sub>
 <!-- tour:end -->
 
-## Due programmi indipendenti
+## Un solo programma per il PC
 
-Steam Idle Automation è disponibile come **due programmi indipendenti** che puoi installare, usare e aggiornare separatamente, oppure affiancati:
+Steam Idle Automation è **un solo programma** per Windows, macOS e Linux, con la stessa finestra ovunque.
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| Nome | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| Registro | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Registro | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 Un Setup per sistema:** Windows `…-Windows-Setup.exe` (animato, sceglie da solo x64 o ARM64), Linux `…-Linux-Setup.run` (animato, sceglie da solo x86_64 o ARM64, avvio con `sh <file>`) e macOS `…-macOS-Setup.dmg` – ognuno contiene entrambi i programmi. Scegli quale/i programma/i vuoi, e i Setup per Windows e Linux mostrano per ognuno se viene installato da zero o aggiornato. Ogni programma mantiene nome, cartella, collegamento, disinstallazione e controllo aggiornamenti propri. Tutti i file singoli della tabella sopra (Setup, Portable, pacchetti) sono in `…-All-Files.zip` nella pagina della release.
+I file hanno ancora «Python-Tkinter» nel nome, così le versioni più vecchie trovano l'aggiornamento. Tkinter non c'è più dalla 4.7.0.
+
+**🧩 Un Setup per sistema:** Windows `…-Windows-Setup.exe` (animato, sceglie da solo x64 o ARM64), Linux `…-Linux-Setup.run` (animato, sceglie da solo x86_64 o ARM64, avvio con `sh <file>`) e macOS `…-macOS-Setup.dmg`. Tutti i file singoli della tabella sopra (Setup, Portable, pacchetti) sono in `…-All-Files.zip` nella pagina della release.
 
 **🎒 Portable su Linux e Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (o `-arm64-`) è UN solo file: rendilo eseguibile (`chmod +x` o *Proprietà → Consenti l'esecuzione*) e fai doppio clic, niente da installare. Su Mac, estrai `…-Python-Tkinter-macos-arm64-Portable.zip` e avvia `SteamIdleAutomation.app` (la prima volta: clic destro → **Apri**, perché non è firmata da Apple).
 
-Ogni release contiene entrambi i programmi con un numero di versione comune. Ogni programma cerca da sé gli aggiornamenti, mostra solo le proprie modifiche e scarica solo il proprio Setup. Impostazioni e progressi (`Documenti/Steam Idle Automation`) sono condivisi. Dalla 3.6.8 ogni programma si aggiorna in pochi secondi senza Setup: scarica il proprio `…-Update.zip` in background e **⟳ Update now** lo applica mentre i giochi continuano.
+Il programma cerca da solo gli aggiornamenti. Dalla 3.6.8 si aggiorna in pochi secondi senza Setup: scarica `…-Update.zip` in background e **⟳ Update now** lo sostituisce mentre i giochi continuano.
+
+**Il programma Flutter per PC è terminato:** la sua ultima versione è la v4.7.0 e resta disponibile su [una pagina dedicata](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Una copia installata continua a funzionare, ma non riceve più aggiornamenti. Impostazioni e progressi sono condivisi: installa il programma di questa versione e continua. Le app per telefono restano e arrivano con ogni versione.
 
 ## Cosa fa
 
@@ -121,7 +126,7 @@ Ogni release contiene entrambi i programmi con un numero di versione comune. Ogn
 
 ## 📱 Telecomando dal telefono (novità in 3.0.0)
 
-Controlla entrambi i programmi dal browser del telefono – senza app store, senza account, senza cloud.
+Controlla il programma dal browser del telefono – senza app store, senza account, senza cloud.
 
 1. **Sul PC:** *Impostazioni → Telecomando dal telefono → Attiva*. Compaiono un codice QR e un codice di abbinamento di 8 caratteri.
 2. **Sul telefono (stessa Wi-Fi):** inquadra il codice QR con la fotocamera. Al primo avvio Windows chiede del firewall – fai clic su *Consenti accesso*.
@@ -401,6 +406,7 @@ steam-idle serve playtime
 | 4.6.8 | App per telefono: pulsante Ping con i millisecondi di andata e ritorno al PC, novità toccando la versione dell'app | ✅ |
 | 4.6.9 | Posti condivisi: va in pausa il gioco più lontano dal suo traguardo, uno quasi finito non aspetta più dopo un riavvio | ✅ |
 | 4.7.0 | Una sola finestra per il programma PC, quella in Qt; la finestra classica e il programma Flutter per PC ricevono una versione d’addio | ✅ |
+| 4.7.1 | Un solo programma per il PC: il programma Flutter non è più incluso, le app per telefono restano | ✅ |
 | 4.7.2 | Cronologia dei ping: ogni misura è conservata sul PC, in entrambe le direzioni, e mostrata nell'app del telefono | ✅ |
 
 ## Comunità

@@ -25,15 +25,11 @@ Steam Idle Automation은 **본인의** Steam 라이브러리를 순회하며 플
 | 문제 해결 | [FAQ 및 문제 해결](ko-FAQ) |
 | 코드 빌드 또는 수정 | [개발자 가이드](ko-Developer-Guide) |
 
-## 두 프로그램, 하나의 버전
+## PC용 프로그램은 하나
 
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| 운영체제 | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| 모양 | 클래식, 가벼움 | 모던, 테마 3종 |
-| 기능 | 동일 – 두 프로그램 모두 같은 수준으로 유지됩니다 | 동일 |
+Steam Idle Automation은 Windows, macOS, Linux용 **하나의 프로그램**이며 어디서나 같은 창을 씁니다.
 
-모든 릴리스에 공통 버전 번호로 두 프로그램이 함께 들어 있고, 설정과 진행 상황을 공유합니다(`문서/Steam Idle Automation`). 각 릴리스에는 Android와 iPhone 앱도 포함됩니다.
+**PC용 Flutter 프로그램은 종료되었습니다:** 마지막 버전은 v4.7.0이며 [전용 페이지](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)에서 계속 받을 수 있습니다. 설치된 프로그램은 계속 작동하지만 더 이상 업데이트를 받지 않습니다. 설정과 진행 상황은 공유되므로 이 릴리스의 프로그램을 설치하고 이어서 쓰면 됩니다. 휴대폰 앱은 유지되며 모든 릴리스에 포함됩니다.
 
 ## 중요
 

@@ -10,6 +10,10 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
+## [4.7.1] – 2026-12-24
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Zmieniono – Tylko jedno okno

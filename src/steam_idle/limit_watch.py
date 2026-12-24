@@ -4,9 +4,8 @@ Steam counts at most 32 games at once. Whoever idles 32 and starts one more may 
 for the very game they are playing. This module notices that, tells the person (Windows
 notification, phone, log) and, if they want, lets idle games make room.
 
-:class:`Watch` is plain logic without Steam or threads; ``flutter_preview/lib/core/limit_watch.dart``
-does the same and both are checked against ``tests/fixtures/shared/limit_watch.json``.
-:class:`Desk` connects it to a program (window, server mode).
+:class:`Watch` is plain logic without Steam or threads; :class:`Desk` connects it to a program
+(window, server mode).
 """
 from __future__ import annotations
 

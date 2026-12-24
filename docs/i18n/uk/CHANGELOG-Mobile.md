@@ -10,6 +10,12 @@
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.7.1] – 2026-12-24
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/test/shared_test.dart`)
+
 ## [4.6.9] – 2026-12-24
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

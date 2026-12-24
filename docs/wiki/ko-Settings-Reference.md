@@ -1,19 +1,15 @@
 # 설정 참조
 
-모든 설정은 데이터 폴더의 `config.json`에 저장되며 두 프로그램이 공유합니다. `code`에 있는 이름이 파일의 키입니다.
+모든 설정은 데이터 폴더의 `config.json`에 저장됩니다. `code`에 있는 이름이 파일의 키입니다.
 
-넓은 화면에서는 설정 페이지가 그룹을 최대 3열로 보여 줍니다. Python/Tkinter는 창 너비 약 2100 px부터(1300 px부터 2열), Flutter/Dart는 페이지 너비 약 1900 px부터(1150 px부터 2열)입니다. 더 좁은 창은 1열을 유지합니다.
+넓은 화면에서는 설정 페이지가 그룹을 최대 3열로 보여 줍니다. Python는 창 너비 약 2100 px부터(1300 px부터 2열)입니다. 더 좁은 창은 1열을 유지합니다.
 
 ## 일반
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `api_key` | 비어 있음 | Steam Web API 키(선택, 32자) |
 | `steam_id` | 자동 | 17자리 SteamID64 |
-| `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 중 하나; Flutter도 3.8.6부터 17개 모두 지원하며 바로 전환; 다시 시작한 후 적용 (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): 아직 번역되지 않은 텍스트를 `en`(권장) 또는 `de`(독일어 원문)로 표시 |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = 아랍어는 오른쪽에서 왼쪽(권장), `ltr` = 항상 왼쪽에서 오른쪽, `rtl` = 항상 오른쪽에서 왼쪽 |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = 언어에 맞춤(권장), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): Steam 상점 데이터(장르, 이름)를 앱 언어(`auto`, 권장) 또는 항상 `english`로; 힌디어는 항상 영어 |
+| `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 중 하나; 다시 시작한 후 적용 (3.8.3) |
 | `steam_path` | 자동 | Steam 폴더 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | `update_mode` = `off`: 그래도 새 버전을 찾아보고 알림만 받기 |

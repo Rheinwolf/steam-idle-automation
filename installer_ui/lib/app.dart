@@ -67,10 +67,8 @@ class SetupHomeState extends State<SetupHome> {
   S get s => S(german);
   late int page = math.min(widget.startPage, 1);
   List<AppState>? apps;
-  final Set<AppKind> selected = {};
-  /// Desktop shortcut per program. Starts as it is now: kept when there is
-  /// one, created for a new installation, left out for an installed program
-  /// without one (v3.6.9; before, one switch for both).
+  /// Desktop shortcut. Starts as it is now: kept when there is one, created for a
+  /// new installation, left out for an installed program without one (v3.6.9).
   final Map<AppKind, bool> desktopIcons = {};
   final Map<AppKind, AppRun> runs = {};
   final Set<AppKind> launched = {};
@@ -105,11 +103,6 @@ class SetupHomeState extends State<SetupHome> {
     if (!mounted) return;
     setState(() {
       apps = found.where((a) => a.available).toList();
-      // installed programs are pre-selected; with none installed, both are
-      selected
-        ..clear()
-        ..addAll(apps!.where((a) => a.installed).map((a) => a.kind));
-      if (selected.isEmpty) selected.addAll(apps!.map((a) => a.kind));
       desktopIcons
         ..clear()
         ..addEntries(apps!.map((a) => MapEntry(a.kind, a.installed ? a.desktopShortcut : true)));
@@ -120,9 +113,9 @@ class SetupHomeState extends State<SetupHome> {
     if (info.autopilot) unawaited(_autopilot());
   }
 
-  bool get anyUpdate => (apps ?? []).any((a) => selected.contains(a.kind) && a.installed);
+  bool get anyUpdate => chosen.any((a) => a.installed);
 
-  List<AppState> get chosen => (apps ?? []).where((a) => selected.contains(a.kind)).toList();
+  List<AppState> get chosen => apps ?? const [];
 
   Future<void> startInstall() async {
     setState(() {
@@ -440,10 +433,9 @@ class Entrance extends StatelessWidget {
 }
 
 class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.children, this.left});
+  const _BottomBar({required this.children});
 
   final List<Widget> children;
-  final Widget? left;
 
   @override
   Widget build(BuildContext context) {
@@ -451,7 +443,6 @@ class _BottomBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(40, 0, 40, 28),
       child: Row(
         children: [
-          ?left,
           const Spacer(),
           for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 12), children[i]],
         ],
@@ -700,15 +691,14 @@ class ChoosePage extends StatelessWidget {
                     runSpacing: 10,
                     children: [
                       for (final a in apps ?? const <AppState>[])
-                        if (state.selected.contains(a.kind))
-                          _Toggle(
-                            key: ValueKey('desktop-${a.kind.name}'),
-                            value: state.desktopIcons[a.kind] ?? false,
-                            label: s.desktopIconFor(a.kind == AppKind.python ? s.pythonName : s.flutterName),
-                            hint: desktopHint(a, state.desktopIcons[a.kind] ?? false, s).$1,
-                            hintColor: desktopHint(a, state.desktopIcons[a.kind] ?? false, s).$2,
-                            onChanged: (v) => state.update(() => state.desktopIcons[a.kind] = v),
-                          ),
+                        _Toggle(
+                          key: ValueKey('desktop-${a.kind.name}'),
+                          value: state.desktopIcons[a.kind] ?? false,
+                          label: s.desktopIcon,
+                          hint: desktopHint(a, state.desktopIcons[a.kind] ?? false, s).$1,
+                          hintColor: desktopHint(a, state.desktopIcons[a.kind] ?? false, s).$2,
+                          onChanged: (v) => state.update(() => state.desktopIcons[a.kind] = v),
+                        ),
                     ],
                   ),
                 ),
@@ -717,15 +707,12 @@ class ChoosePage extends StatelessWidget {
           ),
         ),
         _BottomBar(
-          left: state.selected.isEmpty && apps != null
-              ? Text(s.nothingSelected, style: const TextStyle(color: Sia.amber))
-              : null,
           children: [
             GlowButton(label: s.back, primary: false, onPressed: () => state.go(0)),
             GlowButton(
               label: s.next,
               icon: Icons.arrow_forward_rounded,
-              onPressed: apps == null || state.selected.isEmpty ? null : () => state.go(2),
+              onPressed: apps == null || apps.isEmpty ? null : () => state.go(2),
             ),
           ],
         ),
@@ -743,14 +730,10 @@ class _AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = state.s;
-    final py = app.kind == AppKind.python;
-    final sel = state.selected.contains(app.kind);
-    final accent = py ? Sia.amber : Sia.cyan;
     final (stText, stColor, stIcon) = statusOf(app, s, state.info.version);
     return TiltCard(
-      selected: sel,
-      accent: accent,
-      onTap: () => state.update(() => sel ? state.selected.remove(app.kind) : state.selected.add(app.kind)),
+      selected: true,
+      accent: Sia.amber,
       child: Padding(
         padding: const EdgeInsets.all(22),
         child: Column(
@@ -764,67 +747,40 @@ class _AppCard extends StatelessWidget {
                   height: 54,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    gradient: LinearGradient(colors: py ? [Sia.amber, const Color(0xFF3776AB)] : [Sia.cyan, Sia.blue]),
-                    boxShadow: [BoxShadow(color: accent.withValues(alpha: 0.45), blurRadius: 18)],
+                    gradient: const LinearGradient(colors: [Sia.amber, Color(0xFF3776AB)]),
+                    boxShadow: [BoxShadow(color: Sia.amber.withValues(alpha: 0.45), blurRadius: 18)],
                   ),
-                  child: Icon(py ? Icons.terminal_rounded : Icons.auto_awesome_rounded, color: Colors.white, size: 28),
-                ),
-                const Spacer(),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  transitionBuilder: (c, a) => ScaleTransition(
-                    scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
-                    child: c,
-                  ),
-                  child: Container(
-                    key: ValueKey(sel),
-                    width: 30,
-                    height: 30,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: sel ? Sia.accent : null,
-                      border: sel ? null : Border.all(color: Colors.white.withValues(alpha: 0.3), width: 2),
-                    ),
-                    child: sel ? const Icon(Icons.check_rounded, size: 19, color: Colors.white) : null,
-                  ),
+                  child: const Icon(Icons.sports_esports_rounded, color: Colors.white, size: 28),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            Text(py ? s.pythonName : s.flutterName, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+            Text(s.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
             Text(
-              py ? s.pythonTag : s.flutterTag,
-              style: TextStyle(fontSize: 13.5, color: accent, fontWeight: FontWeight.w600),
+              s.programTag,
+              style: const TextStyle(fontSize: 13.5, color: Sia.amber, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 10),
             Expanded(
               child: Text(
-                py ? s.pythonBlurb : s.flutterBlurb,
+                s.programBlurb,
                 overflow: TextOverflow.fade,
                 style: const TextStyle(fontSize: 13.5, color: Sia.muted, height: 1.45),
               ),
             ),
-            AnimatedOpacity(
-              duration: const Duration(milliseconds: 250),
-              opacity: sel ? 1 : 0.55,
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                Pill(text: stText, color: stColor, icon: stIcon),
+                if (app.running)
                   Pill(
-                    text: sel ? stText : s.notSelected,
-                    color: sel ? stColor : Sia.muted,
-                    icon: sel ? stIcon : Icons.remove_circle_outline,
+                    text: runningText(app, state.widget.backend.keepGames, s).$1,
+                    color: runningText(app, state.widget.backend.keepGames, s).$2,
+                    icon: Icons.bolt_rounded,
                   ),
-                  if (sel && app.running)
-                    Pill(
-                      text: runningText(app, state.widget.backend.keepGames, s).$1,
-                      color: runningText(app, state.widget.backend.keepGames, s).$2,
-                      icon: Icons.bolt_rounded,
-                    ),
-                ],
-              ),
+              ],
             ),
             if (app.location != null) ...[
               const SizedBox(height: 10),
@@ -1016,7 +972,6 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final py = app.kind == AppKind.python;
     final (stText, stColor, stIcon) = statusOf(app, s, info.version);
     final archText = app.installedArch != null && app.installedArch != info.arch
         ? s.archChange(app.installedArch == 'arm64' ? 'ARM64' : 'x64', info.archLabel)
@@ -1049,10 +1004,10 @@ class _SummaryCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(py ? Icons.terminal_rounded : Icons.auto_awesome_rounded, color: py ? Sia.amber : Sia.cyan),
+              const Icon(Icons.sports_esports_rounded, color: Sia.amber),
               const SizedBox(width: 10),
               Text(
-                py ? s.pythonName : s.flutterName,
+                s.title,
                 style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
               ),
             ],
@@ -1208,10 +1163,9 @@ class _RunRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final py = app.kind == AppKind.python;
     final failed = run.phase == Phase.failed;
     final done = run.phase == Phase.done;
-    final color = failed ? Sia.red : (done ? Sia.green : (py ? Sia.amber : Sia.cyan));
+    final color = failed ? Sia.red : (done ? Sia.green : Sia.amber);
     return Glass(
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
       child: Column(
@@ -1219,10 +1173,10 @@ class _RunRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(py ? Icons.terminal_rounded : Icons.auto_awesome_rounded, size: 18, color: color),
+              Icon(Icons.sports_esports_rounded, size: 18, color: color),
               const SizedBox(width: 10),
               Text(
-                py ? s.pythonName : s.flutterName,
+                s.title,
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
               const Spacer(),
@@ -1302,7 +1256,7 @@ class DonePage extends StatelessWidget {
                       child: SizedBox(
                         width: 620,
                         child: Text(
-                          ok ? s.doneText : s.failedText(state.runs[failed.first.kind]?.logPath ?? '-'),
+                          ok ? (state.runs.values.every((r) => r.handedOver) ? s.doneRunning : s.doneText) : s.failedText(state.runs[failed.first.kind]?.logPath ?? '-'),
                           textAlign: TextAlign.center,
                           style: _body,
                         ),
@@ -1346,7 +1300,6 @@ class _LaunchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = state.s;
-    final py = app.kind == AppKind.python;
     final run = state.runs[app.kind];
     final ok = run?.phase == Phase.done;
     final back = run?.handedOver ?? false; // it came back by itself
@@ -1356,13 +1309,13 @@ class _LaunchCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(py ? Icons.terminal_rounded : Icons.auto_awesome_rounded, color: py ? Sia.amber : Sia.cyan),
+          const Icon(Icons.sports_esports_rounded, color: Sia.amber),
           const SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                py ? s.pythonName : s.flutterName,
+                s.title,
                 style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
               ),
               Text(

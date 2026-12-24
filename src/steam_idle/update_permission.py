@@ -16,7 +16,6 @@ What keeps that key safe:
 
 The window starts the task, waits for the small result file in the program folder and restarts
 without admin rights as always. The uninstaller removes the task.
-Same protocol in ``flutter_preview/lib/core/update_permission.dart``.
 """
 from __future__ import annotations
 

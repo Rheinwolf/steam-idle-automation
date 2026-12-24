@@ -15,6 +15,12 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Chaque ping est conservé :** Le PC note chaque mesure dans sa base de cache et le téléphone charge l'historique de là, pour un jour, une semaine ou tout. Un nouveau téléphone ou une app réinstallée montre aussitôt les anciennes mesures. Sur le PC, vous pouvez le désactiver ou choisir la durée de conservation.
 - **Deux sens :** Du téléphone vers le PC, c'est le téléphone qui chronomètre ; du PC vers le téléphone, c'est le PC. Les deux sont des allers-retours, car un aller simple demanderait deux horloges d'accord à la milliseconde près.
 
+## [4.7.1] – 2026-12-24
+
+### Modifié – Un seul programme pour le PC
+- **Le programme Flutter pour PC est arrêté :** sa dernière version est la v4.7.0 et reste disponible sur [sa propre page](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Une copie installée continue de fonctionner, mais ne reçoit plus de mises à jour. Les réglages et la progression sont communs : installez le programme de cette version et continuez. Les applications mobiles restent et sont livrées avec chaque version.
+- **Setups plus simples :** les Setups pour Windows, Linux et Mac contiennent un seul programme et ne demandent plus lequel vous voulez. Un programme Flutter déjà installé n'est pas touché ; vous pouvez le désinstaller comme n'importe quel programme.
+
 ## [4.7.0] – 2026-12-24
 
 ### Ajouté – Versions d’adieu

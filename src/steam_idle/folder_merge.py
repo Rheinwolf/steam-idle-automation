@@ -18,8 +18,7 @@ only gain rows (or newer answers of Steam) and are not kept twice; store picture
 
 Every rule gives the same answer when it runs twice, so a crash half way does no harm: the next start
 simply does it again. The files are carried by :class:`folder_move.Mover`; it only comes here for the
-ones that exist on both sides. The Flutter app has the same rules in ``lib/core/folder_merge.dart``;
-``tests/fixtures/shared/folder_merge_vectors.json`` holds both to them.
+ones that exist on both sides. ``tests/fixtures/shared/folder_merge_vectors.json`` holds the results.
 
 Analogy: a Steam library folder on an external drive. Plug it in, point at it, and the games are back.
 """

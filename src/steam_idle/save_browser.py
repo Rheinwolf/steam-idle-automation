@@ -1,7 +1,6 @@
 """Savegame tab (v3.9.0): every game of the library next to the saves found for it.
 
-Pure logic only (no Tk), so it is easy to test and the Flutter app mirrors it in
-``flutter_preview/lib/core/save_browser.dart``. The tab itself lives in ``app.py``.
+Pure logic only, so it is easy to test. The tab itself lives in ``app.py``.
 
 A row joins three sources by AppID:
 

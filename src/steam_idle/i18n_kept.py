@@ -1,7 +1,6 @@
 """Texts of the caches of v4.5.7 in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One text per line, in the order of :data:`KEYS`. ``flutter_preview/lib/core/kept_texts.dart`` and the l10n
-tables of the Flutter app are generated from here (``packaging/kept_l10n.py``).
+One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations
 

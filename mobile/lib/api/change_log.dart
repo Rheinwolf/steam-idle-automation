@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:typed_data' show BytesBuilder;
 
 import 'package:path_provider/path_provider.dart';
-import 'package:steam_idle_preview/core/changelog.dart' show ChangeLogs;
-import 'package:steam_idle_preview/core/updater.dart' show AppUpdater;
+
+import '../shared/changelog.dart';
 
 /// What lies on this phone: the files by path, their ETags and which versions are not finished yet.
 class LogCache {
@@ -38,7 +38,7 @@ class LogCache {
 typedef LogAnswer = ({int code, String tag, String body});
 
 /// Fetches the change log from GitHub (v4.6.8). Nothing about the user or the PC is sent along.
-/// Reading and showing it is shared with the PC app ([ChangeLogs]); this is only the copy on the phone.
+/// Reading and showing it follows the same rules as on the PC ([ChangeLogs]); this is only the copy on the phone.
 class LogLoader {
   LogLoader({this.file, Future<LogAnswer> Function(String url, String tag)? fetch}) : _fetch = fetch ?? _web;
   File? file;
@@ -71,7 +71,7 @@ class LogLoader {
       if (!others && kind != ChangeLogs.shared && kind != 'mobile') continue;
       for (final path in {ChangeLogs.filePath(kind, language), ChangeLogs.filePath(kind, 'en')}) {
         try {
-          final got = await _fetch('https://raw.githubusercontent.com/${AppUpdater.repo}/main/$path',
+          final got = await _fetch('https://raw.githubusercontent.com/$kRepo/main/$path',
               cache.files.containsKey(path) ? cache.tags[path] ?? '' : '');
           if (got.code == 404) {
             cache.files.remove(path);
@@ -93,7 +93,7 @@ class LogLoader {
     if (!offline) {
       try {
         // A "pre-release" on GitHub is still being built. Without an answer the marks stay as they were.
-        final got = await _fetch('https://api.github.com/repos/${AppUpdater.repo}/releases?per_page=20', '');
+        final got = await _fetch('https://api.github.com/repos/$kRepo/releases?per_page=20', '');
         if (got.code == 200) {
           cache.unfinished = {
             for (final r in jsonDecode(got.body) as List)

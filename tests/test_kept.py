@@ -212,7 +212,7 @@ class OverviewTest(Folder):
 
 
 class SharedTest(Folder):
-    """The Flutter app reads and writes the same documents (flutter_preview/test/kept_test.dart)."""
+    """What the documents look like on disk; an installed Flutter program (until v4.7.0) reads them too."""
 
     def test_same_documents(self):
         want = json.loads(SHARED.read_text("utf-8"))

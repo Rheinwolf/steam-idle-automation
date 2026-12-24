@@ -14,7 +14,6 @@ savegame manifest (v3.8.2) is downloaded again when GitHub has a newer one, and 
 fill themselves on demand (App details, prices, tags, license kinds) are emptied – their next
 use asks Steam again.
 
-The same rules are in ``flutter_preview/lib/core/cache_manager.dart``.
 """
 
 from __future__ import annotations

@@ -20,8 +20,8 @@ Steam hesap başına aynı anda 32'ye izin verir. 30 size yer bırakır.
 **PC'nin açık kalması gerekir mi?**
 Evet, oyun süresi yalnızca program çalışırken sayılır. İstediğiniz zaman durdurup devam edin – ilerleme kaydedilir.
 
-**Python mı Flutter mı?**
-Aynı özellikler. Flutter daha modern görünür (yalnızca Windows); Python macOS ve Linux'ta da çalışır. Ayarlar paylaşılır, yani geçiş yapabilirsiniz.
+**PC için Flutter programı sona erdi**
+Son sürümü v4.7.0'dır ve [kendi sayfasında](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) kalır. Kurulu bir kopya çalışmaya devam eder, ama artık güncelleme almaz. Ayarlar ve ilerleme ortaktır: bu sürümdeki programı kur ve devam et. Telefon uygulamaları kalır ve her sürümle birlikte gelir.
 
 **Kapattığımda program nereye gitti?**
 *Pencere X düğmesi: saatin yanında çalışmaya devam* ile idle'a devam eder ve görev çubuğunun sağ altındaki bildirim alanında küçük bir simge olarak durur (belki ^ okunun arkasında). Genel bakış için tıklayın; menüden pencereyi yeniden açın veya *Çık*. *Ayarlar → Ekstralar* altında değiştirilir.
@@ -33,7 +33,7 @@ Hatalar: bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/n
 Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanları](tr-AI-Assistants).
 
 **Program hangi dilleri konuşuyor?**
-Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş ve Geleneksel), Korece, Arapça ve Hintçe (3.8.3). *Ayarlar → Dil: Auto / System* ile Windows'un görüntüleme dilini izler, o dil yoksa İngilizce kullanır. Değişiklik yeniden başlatmadan sonra geçerli olur. 3.8.6 sürümünden beri Flutter programı da aynı 17 dili konuşur; orada değişiklik hemen geçerli olur ve *Gelişmiş* bölümünde henüz çevrilmemiş metinler için yedek dili, metin yönünü, sayı biçimini ve Steam mağaza verilerinin dilini ayarlarsın.
+Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş ve Geleneksel), Korece, Arapça ve Hintçe (3.8.3). *Ayarlar → Dil: Auto / System* ile Windows'un görüntüleme dilini izler, o dil yoksa İngilizce kullanır. Değişiklik yeniden başlatmadan sonra geçerli olur.
 
 ## Sorunlar
 

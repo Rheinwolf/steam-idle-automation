@@ -1,4 +1,4 @@
-"""Secrets of both apps as ``sia1:`` AES-256-GCM, on every system (v3.7.9).
+"""Secrets as ``sia1:`` AES-256-GCM, on every system (v3.7.9).
 
 Until v3.6.4 the secrets of ``config.json`` were plain text, v3.6.5–v3.7.8 sealed
 them with Windows DPAPI only (``dpapi1:``, other systems kept plain text) and the
@@ -10,10 +10,9 @@ AES-256-GCM (``cryptography``, no own crypto) under the master key of
 day nobody types a password. ``dpapi1:`` values and plain text of older versions
 are opened and quietly sealed again as ``sia1:`` on the next save.
 
-Same prefix, associated data and base64 as ``secret_box.dart``, so a value sealed
-by one app opens in the other. A sealed value is cached per plain text, so saving
-an unchanged secret writes the same text again (every encryption uses a new random
-nonce, which would otherwise look like a change to the three-way merge).
+A sealed value is cached per plain text, so saving an unchanged secret writes the same text again
+(every encryption uses a new random nonce, which would otherwise look like a change to the three-way
+merge).
 """
 from __future__ import annotations
 

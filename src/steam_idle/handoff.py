@@ -21,7 +21,7 @@ them change owners:
    worker) and follows each worker through its ``.out`` file until it ends.
 
 A worker that nobody claims before the deadline stops by itself, exactly as it
-would have when its window closed. The Flutter edition uses the same files.
+would have when its window closed.
 
 Analogy: a relay race. The baton (the running game) is never put down; the
 next runner just has to grab it within the exchange zone (the deadline).
@@ -251,7 +251,7 @@ def hold_places(pool, jobs: Iterable["HandoffJob"]) -> None:
 @dataclass
 class HandoffJob:
     """One running worker, as the old window saw it."""
-    mode: str                 # "idle" | "achievements" (Python) / "idle" | "achievements" (Flutter owner)
+    mode: str                 # "idle" | "achievements"
     appid: int
     name: str
     pid: int

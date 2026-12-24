@@ -1,4 +1,4 @@
-; Shared by installer.iss, installer_flutter.iss and installer_combo.iss (#include).
+; Shared by installer.iss and installer_combo.iss (#include).
 ;
 ; "Is the program running right now?" Before anything is installed, Setup
 ; looks for running copies of the program that live in the installation
@@ -8,8 +8,8 @@
 ; worked after a few seconds, firmly (the whole process tree).
 ;
 ; Only copies from the installed folder count, so a Portable copy somewhere
-; else keeps running. In a silent Setup (the combo Setup runs the two normal
-; Setups silently) there is nobody to ask: the program is closed directly.
+; else keeps running. In a silent Setup (the Windows Setup runs the normal
+; Setup silently) there is nobody to ask: the program is closed directly.
 ;
 ; v3.9.3: the bridge of an AI app ("SteamIdleAutomation.exe --mcp", started and
 ; kept running by Claude Desktop & co.) is NOT "the program is running". It has
@@ -23,8 +23,8 @@
 ; program lets go of its games, closes its window and waits; the games keep running.
 ; Setup swaps the files (those in use are set aside), deletes the request, and the
 ; program starts again in the new version. No sign, no answer or /SIACLOSE: closed
-; as before. The other side: src/steam_idle/setup_live.py and
-; flutter_preview/lib/core/setup_live.dart (same names!).
+; as before. The other side: src/steam_idle/setup_live.py
+; (same names!).
 ;
 ; Provides (no event functions of its own):
 ;   SiaInstallDir(UninstallKey)          folder of an existing installation or ''

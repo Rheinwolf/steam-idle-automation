@@ -10,6 +10,10 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
+## [4.7.1] – 2026-12-24
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Geändert – Nur noch ein Fenster

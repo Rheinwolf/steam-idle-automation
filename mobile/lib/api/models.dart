@@ -4,7 +4,7 @@
 /// may add fields at any time inside API version 1.
 library;
 
-import 'package:steam_idle_preview/core/relay_letter.dart' show RelayWay;
+import '../shared/relay_letter.dart' show RelayWay;
 
 int _i(Object? v, [int d = 0]) => v is num ? v.toInt() : (v is String ? int.tryParse(v) ?? d : d);
 double _d(Object? v, [double d = 0]) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) ?? d : d);

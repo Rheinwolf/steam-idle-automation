@@ -10,9 +10,8 @@ This module also derives the *pauses*:
 Every pause belongs to one achievement ("time since the one before it"), so a game that is
 already half done takes about half the time, and a stopped run simply goes on later.
 
-Pure functions without Steam or window code; used by the worker, the scheduler (estimates) and
-the settings. Same rules as ``flutter_preview/lib/core/unlock_pacing.dart``; both are checked
-against ``tests/fixtures/shared/unlock_pacing.json``.
+Pure functions without Steam or window code; used by the worker, the scheduler (estimates) and the
+settings. It is checked against ``tests/fixtures/shared/unlock_pacing.json``.
 """
 
 from __future__ import annotations

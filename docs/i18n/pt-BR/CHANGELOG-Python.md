@@ -10,6 +10,10 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
+## [4.7.1] – 2026-12-24
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [4.7.0] – 2026-12-24
 
 ### Alterado – Uma só janela

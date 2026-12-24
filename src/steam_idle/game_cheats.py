@@ -1,12 +1,11 @@
 """Plain-text savegame values and cheat menu (v4.0.0).
 
-Pure logic without any window code, so the Tk window, a later Qt window and the Flutter app
-(``flutter_preview/lib/core/game_cheats.dart`` mirrors this file) all use the same rules.
+Pure logic without any window code.
 
-Everything a game needs is described in ``game_cheats.json`` (the Flutter app ships an identical copy):
-which save files, how to read them (``codec``), the values in plain words, ready-made cheats, and the
-codes, console commands and launch options the game has itself. A new game is usually only a new entry
-there; people can add their own file with the same layout (option ``cheats_own_file``).
+Everything a game needs is described in ``game_cheats.json``: which save files, how to read them
+(``codec``), the values in plain words, ready-made cheats, and the codes, console commands and launch
+options the game has itself. A new game is usually only a new entry there; people can add their own
+file with the same layout (option ``cheats_own_file``).
 
 Only offline saves: games with online accounts or anti-cheat are in ``blocked`` and stay locked.
 """

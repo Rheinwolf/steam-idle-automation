@@ -69,7 +69,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by["P kind_app"], [70, 80])
         self.assertEqual(by["P done"], [30, 40])             # protected achievements count as done
         self.assertTrue(all(c.own and ct.is_own(c.cid) for c in cols))
-        self.assertEqual(ct.own_id("abc"), "uc-siaa9993e3647")  # same id as the Flutter app
+        self.assertEqual(ct.own_id("abc"), "uc-siaa9993e3647")
 
     def test_labels_and_stable_ids(self):
         a = ct.build(GAMES, ["kind"], labels=lambda k: {"kind_free": "Gratis", "kind_app": "Tools"}[k])

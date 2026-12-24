@@ -14,8 +14,7 @@ False alarms are the hard part. Steam reports late and in steps, so
 * no answer from Steam is never "no playtime",
 * the longest normal gap of this account is learned: when Steam catches up in one go, it was only late.
 
-Plain logic without threads or Steam; ``flutter_preview/lib/core/tripwire.dart`` does the same and
-both are checked against ``tests/fixtures/shared/tripwire.json``.
+Plain logic without threads or Steam.
 """
 from __future__ import annotations
 

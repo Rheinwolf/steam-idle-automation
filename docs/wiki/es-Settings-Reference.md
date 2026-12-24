@@ -1,19 +1,15 @@
 # Referencia de ajustes
 
-Todos los ajustes se guardan en `config.json` en la carpeta de datos y los comparten ambos programas. El nombre en `code` es la clave del archivo.
+Todos los ajustes se guardan en `config.json` en la carpeta de datos. El nombre en `code` es la clave del archivo.
 
-En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres columnas: Python/Tkinter desde unos 2100 px de ancho de ventana (dos desde 1300 px), Flutter/Dart desde unos 1900 px de ancho de página (dos desde 1150 px). Las ventanas más estrechas mantienen una columna.
+En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres columnas: Python desde unos 2100 px de ancho de ventana (dos desde 1300 px). Las ventanas más estrechas mantienen una columna.
 
 ## General
 | Clave | Defecto | Significado |
 |---|---|---|
 | `api_key` | vacío | clave de Steam Web API (opcional, 32 caracteres) |
 | `steam_id` | auto | tu SteamID64 de 17 dígitos |
-| `language` | auto | idioma del programa: vacío = idioma del sistema (si no, inglés), o uno de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter también conoce los 17 desde la 3.8.6 y cambia al instante; se aplica tras reiniciar (3.8.3, Flutter 3.8.6) |
-| `language_fallback` | `en` | Flutter (3.8.6): los textos aún no traducidos aparecen en `en` (recomendado) o `de` (original alemán) |
-| `text_direction` | `auto` | Flutter (3.8.6): `auto` = árabe de derecha a izquierda (recomendado), `ltr` = siempre de izquierda a derecha, `rtl` = siempre de derecha a izquierda |
-| `number_format` | `auto` | Flutter (3.8.6): `auto` = como el idioma (recomendado), `comma` = 1.234,5, `point` = 1,234.5 |
-| `store_language` | `auto` | Flutter (3.8.6): datos de la tienda de Steam (géneros, nombres) en el idioma de la app (`auto`, recomendado) o siempre `english`; el hindi siempre recibe inglés |
+| `language` | auto | idioma del programa: vacío = idioma del sistema (si no, inglés), o uno de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; se aplica tras reiniciar (3.8.3) |
 | `steam_path` | auto | carpeta de Steam |
 | `steam_library` | `steamclient` | `steamclient` = el `steamclient64.dll` de Steam (recomendado); `game` = depuración: el `steam_api64.dll` de un juego, si no el de Steam. El antiguo `auto` pasa a `steamclient` |
 | `check_updates` | sí | `update_mode` = `off`: Buscar versiones nuevas de todos modos y solo avisarme |

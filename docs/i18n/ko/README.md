@@ -24,7 +24,7 @@
 
 > ℹ️ 이 문서는 번역본입니다. 영어 원문이 기준입니다.
 
-**본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. 두 개의 독립 프로그램(Python/Tkinter: Windows, macOS Apple Silicon, Linux / Flutter/Dart: Windows, macOS Apple Silicon, Linux)과 선택 사항인 휴대폰 리모컨(Android/iOS)으로 제공됩니다.
+**본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. Windows, macOS(Apple Silicon), Linux용 하나의 프로그램이며, 선택 사항인 휴대폰 리모컨(Android/iOS)이 있습니다.
 
 > ✅ **최신 릴리스 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
 
@@ -65,22 +65,27 @@
 <sub>그림을 클릭하면 크게 볼 수 있습니다. 그림 속 게임과 숫자는 지어낸 것입니다. 그림은 Python 프로그램을 보여 줍니다.</sub>
 <!-- tour:end -->
 
-## 두 개의 독립 프로그램
+## PC용 프로그램은 하나
 
-Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할 수 있는 **두 개의 독립 프로그램**으로 제공됩니다:
+Steam Idle Automation은 Windows, macOS, Linux용 **하나의 프로그램**이며 어디서나 같은 창을 씁니다.
 
-| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
-|---|---|---|
-| 이름 | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
-| 변경 내역 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+| | 🐍 **Steam Idle Automation** |
+|---|---|
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| 변경 내역 | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-**🧩 시스템마다 하나의 Setup:** Windows `…-Windows-Setup.exe`(애니메이션, x64/ARM64 자동 선택), Linux `…-Linux-Setup.run`(애니메이션, x86_64/ARM64 자동 선택, `sh <파일>`로 실행), macOS `…-macOS-Setup.dmg` – 각각 두 프로그램이 모두 들어 있습니다. 원하는 프로그램을 고르면 Windows와 Linux Setup이 프로그램마다 새로 설치인지 업데이트인지 보여 줍니다. 각 프로그램은 이름, 폴더, 바로 가기, 제거 프로그램, 업데이트 확인을 따로 유지합니다. 위 표의 모든 개별 파일(Setup, Portable, 패키지)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
+이전 버전이 업데이트를 찾을 수 있도록 파일 이름에는 여전히 “Python-Tkinter”가 들어 있습니다. Tkinter 자체는 4.7.0부터 없습니다.
+
+**🧩 시스템마다 하나의 Setup:** Windows `…-Windows-Setup.exe`(애니메이션, x64/ARM64 자동 선택), Linux `…-Linux-Setup.run`(애니메이션, x86_64/ARM64 자동 선택, `sh <파일>`로 실행), macOS `…-macOS-Setup.dmg`. 위 표의 모든 개별 파일(Setup, Portable, 패키지)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 
 **🎒 Linux와 Mac용 포터블:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(또는 `-arm64-`)는 파일 하나입니다. 실행 가능하게 만들고(`chmod +x` 또는 *속성 → 실행 허용*) 더블클릭하면 끝, 설치가 필요 없습니다. Mac에서는 `…-Python-Tkinter-macos-arm64-Portable.zip`의 압축을 풀고 `SteamIdleAutomation.app`을 실행하세요(처음에는 Apple 서명이 없으므로 오른쪽 클릭 → **열기**).
 
-모든 릴리스에는 공통 버전 번호로 두 프로그램이 함께 들어 있습니다. 각 프로그램은 스스로 업데이트를 확인하고, 자신의 변경 사항만 보여 주며, 자신의 Setup만 내려받습니다. 설정과 진행 상황(`문서/Steam Idle Automation`)은 공유됩니다. 3.6.8부터 각 프로그램은 Setup 없이 몇 초 만에 스스로 업데이트합니다. 자신의 `…-Update.zip`을 백그라운드에서 내려받고, **⟳ Update now**가 게임을 멈추지 않고 교체합니다.
+프로그램이 스스로 업데이트를 찾습니다. 3.6.8부터 Setup 없이 몇 초 만에 업데이트됩니다. `…-Update.zip`을 백그라운드에서 내려받고, **⟳ Update now**를 누르면 게임이 계속 실행되는 동안 교체합니다.
+
+**PC용 Flutter 프로그램은 종료되었습니다:** 마지막 버전은 v4.7.0이며 [전용 페이지](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app)에서 계속 받을 수 있습니다. 설치된 프로그램은 계속 작동하지만 더 이상 업데이트를 받지 않습니다. 설정과 진행 상황은 공유되므로 이 릴리스의 프로그램을 설치하고 이어서 쓰면 됩니다. 휴대폰 앱은 유지되며 모든 릴리스에 포함됩니다.
 
 ## 주요 기능
 
@@ -121,7 +126,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 
 ## 📱 휴대폰 리모컨 (3.0.0 신규)
 
-휴대폰 브라우저에서 두 프로그램을 모두 제어하세요 – 앱 스토어도, 계정도, 클라우드도 필요 없습니다.
+휴대폰 브라우저에서 프로그램을 제어하세요 – 앱 스토어도, 계정도, 클라우드도 필요 없습니다.
 
 1. **PC에서:** *설정 → 휴대폰 리모컨 → 켜기*. QR 코드와 8자리 페어링 코드가 나타납니다.
 2. **휴대폰에서 (같은 Wi-Fi):** 카메라로 QR 코드를 스캔합니다. 처음 실행할 때 Windows가 방화벽을 물으면 *액세스 허용*을 클릭하세요.
@@ -401,6 +406,7 @@ steam-idle serve playtime
 | 4.6.8 | 휴대폰 앱: PC까지 왕복 밀리초를 보여 주는 핑 버튼, 앱 버전을 탭하면 변경 내역 | ✅ |
 | 4.6.9 | 공유 자리: 목표에서 가장 먼 게임이 일시 정지하고, 거의 끝난 게임은 다시 시작한 뒤에도 기다리지 않음 | ✅ |
 | 4.7.0 | PC 프로그램의 창은 Qt 창 하나뿐; 클래식 창과 PC용 Flutter 프로그램은 작별 릴리스로 공개 | ✅ |
+| 4.7.1 | PC용 프로그램은 하나: Flutter 프로그램은 더 이상 포함되지 않고 휴대폰 앱은 유지 | ✅ |
 | 4.7.2 | 핑 기록: 모든 측정을 양방향으로 PC에 보관하고 휴대폰 앱에 표시 | ✅ |
 
 ## 커뮤니티

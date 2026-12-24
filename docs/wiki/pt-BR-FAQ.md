@@ -20,8 +20,8 @@ A Steam permite 32 ao mesmo tempo por conta. 30 deixa folga para você.
 **O PC precisa ficar ligado?**
 Sim, o tempo só conta enquanto o programa roda. Pare e continue quando quiser – o progresso é salvo.
 
-**Python ou Flutter?**
-Mesmas funções. Flutter é mais moderno (só Windows); Python roda também no macOS e Linux. As configurações são compartilhadas, dá para trocar.
+**O programa Flutter para PC foi encerrado**
+A última versão é a v4.7.0 e continua disponível em [uma página própria](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Uma cópia instalada continua funcionando, mas não recebe mais atualizações. As configurações e o progresso são compartilhados: instale o programa desta versão e continue. Os apps de celular ficam e vêm em cada versão.
 
 **Para onde foi o programa quando o fechei?**
 Com *Botão X da janela: continuar ao lado do relógio* ele continua o idle e fica como um pequeno ícone na área de notificação, no canto inferior direito da barra de tarefas (talvez atrás da seta ^). Clique para ver o resumo; o menu reabre a janela ou *Sair*. Altere em *Configurações → Extras*.
@@ -33,7 +33,7 @@ Bugs: abra uma [issue](https://github.com/Rheinwolf/steam-idle-automation/issues
 Sim: *Configurações → Assistentes de IA (MCP)*, veja [Assistentes de IA](pt-BR-AI-Assistants).
 
 **Quais idiomas o programa fala?**
-O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado e tradicional), coreano, árabe e hindi (3.8.3). Com *Configurações → Idioma: Auto / System* ele segue o idioma de exibição do Windows e usa inglês se esse idioma faltar. Uma troca vale depois de reiniciar. Desde a 3.8.6 o programa Flutter fala os mesmos 17 idiomas; lá a troca vale na hora, e *Avançado* define o idioma reserva dos textos ainda não traduzidos, a direção do texto, o formato de números e o idioma dos dados da loja Steam.
+O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado e tradicional), coreano, árabe e hindi (3.8.3). Com *Configurações → Idioma: Auto / System* ele segue o idioma de exibição do Windows e usa inglês se esse idioma faltar. Uma troca vale depois de reiniciar.
 
 ## Problemas
 

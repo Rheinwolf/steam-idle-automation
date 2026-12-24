@@ -101,7 +101,7 @@ class SecretBoxTests(unittest.TestCase):
             self.assertEqual(secret_box.open_value("sia1:QUJD"), ("", False))
 
     def test_shared_vectors_open(self):
-        """Values sealed by the Dart app with the fixed key of the fixture open here."""
+        """Values sealed by the Flutter program with the fixed key of the fixture open here."""
         data = json.loads((ROOT / "tests" / "fixtures" / "shared" / "sia1_vectors.json").read_text(encoding="utf-8"))
         key = base64.b64decode(data["key"])
         for v in data["values"]:
@@ -182,7 +182,7 @@ class ConfigSealingTests(unittest.TestCase):
 
 class OtpTests(unittest.TestCase):
     def test_shared_vectors(self):
-        """The same codes in Python, the Flutter PC app and the phone app (fixture shared by all)."""
+        """The same codes in Python and in the phone app (fixture shared by both)."""
         data = json.loads(SHARED.read_text(encoding="utf-8"))
         for v in data["codes"]:
             self.assertEqual(remote_tls.otp_code(data["secret"], v["time"]), v["code"], v)

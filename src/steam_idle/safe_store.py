@@ -1,8 +1,7 @@
-"""Crash-safe, merge-aware JSON storage (shared contract with flutter_preview/lib/core/safe_store.dart).
+"""Crash-safe, merge-aware JSON storage for every file in the data folder.
 
-Both programs (Python/Tkinter and Flutter/Dart) read and write the SAME files in the data
-folder (``config.json``, ``done.json`` …), sometimes at the same time. This module makes those
-writes safe:
+Several windows, the server mode and an installed Flutter program (until v4.7.0) may read and write
+the SAME files (``config.json``, ``done.json`` …) at the same time. This module makes those writes safe:
 
 * **Atomic replace** – data is written to a uniquely named temporary file in the same folder
   (``<name>.<pid>.<random>.tmp``), flushed to disk (``fsync``), read back and validated, and only
@@ -13,16 +12,15 @@ writes safe:
   exactly one ``.bak`` per file: nothing grows without limit.
 * **Recovery on load** – an empty or damaged file is kept as ``<name>.corrupt`` (for inspection)
   and the ``.bak`` copy is used instead.
-* **Cross-process lock** – ``<name>.lock`` is created exclusively (works the same in Python and
-  Dart, on Windows, Linux and macOS). A lock older than :data:`LOCK_STALE_SECONDS` is treated as
+* **Cross-process lock** – ``<name>.lock`` is created exclusively (works the same on Windows,
+  Linux and macOS, and in the Flutter program). A lock older than :data:`LOCK_STALE_SECONDS` is treated as
   left over from a crash and taken over.
 * **Three-way merge** – each process remembers the values it last loaded/saved (the *baseline*).
   On save, a key this process did not change keeps whatever is on disk now, so a setting changed
-  in the other app (or another window, or the phone remote) is not overwritten by stale values.
+  in another window (or with the phone remote) is not overwritten by stale values.
   If both changed the same key, the later save wins (documented, deterministic).
 
-The merge rules are pinned by ``tests/fixtures/shared/merge_cases.json``, which the Python and the
-Dart test suites both run.
+The merge rules are pinned by ``tests/fixtures/shared/merge_cases.json``, which the tests run.
 """
 
 from __future__ import annotations
@@ -89,7 +87,7 @@ def _key(path: Path) -> str:
 # ----------------------------------------------------------------------------- equality / merge
 
 def values_equal(a: Any, b: Any) -> bool:
-    """JSON-value equality where 1 == 1.0 (Dart decodes numbers differently than Python)."""
+    """JSON-value equality where 1 == 1.0 (the Flutter program wrote numbers differently)."""
     if isinstance(a, bool) or isinstance(b, bool):
         return type(a) is type(b) and a == b
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
@@ -157,7 +155,7 @@ def last_status(path: Path) -> str:
 # ----------------------------------------------------------------------------- lock
 
 class FileLock:
-    """Exclusive ``<file>.lock`` usable by both apps. Re-entrant within one process."""
+    """Exclusive ``<file>.lock`` that every program uses. Re-entrant within one process."""
 
     def __init__(self, path: Path, wait: float = LOCK_WAIT_SECONDS, stale: float = LOCK_STALE_SECONDS):
         self.target = Path(path)
