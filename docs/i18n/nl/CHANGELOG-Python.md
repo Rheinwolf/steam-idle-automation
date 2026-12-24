@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.3.3] – 2026-12-24
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [2.3.2] – 2026-12-24
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

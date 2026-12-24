@@ -411,6 +411,7 @@ steam-idle serve playtime
 | 2.3.0 | Jeden program na PC, część 2: Usunięto kod źródłowy | ✅ |
 | 2.3.1 | Jeden program na PC, część 3: Usunięto resztę | ✅ |
 | 2.3.2 | Jeden program na PC: program Flutter nie jest już dołączony, aplikacje na telefon zostają | ✅ |
+| 2.3.3 | Historia pingów: każdy pomiar jest zapisywany na komputerze, w obu kierunkach, i pokazywany w aplikacji na telefonie | ✅ |
 
 ## Społeczność
 

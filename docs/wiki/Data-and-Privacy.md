@@ -16,6 +16,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `steam_cache.db` (1.3.1) | every cache in one SQLite file in the cache folder (catalog, profile check, Free Packages search, store details, prices, tags, license kinds); the JSON caches above are taken over once and then deleted. *Settings → Cache management*: refresh, delete, export as JSON, memory only |
 | `store_pictures.db` (2.1.4) | Game pictures (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | Game list, Steam Family, Wishlist, Inventory, Market prices, Stock of the trading bot, Newest mod versions |
+| `ping_history` / `steam_cache.db` (2.3.3) | Ping history. How long phone and PC needed to answer each other. The phone app shows it. It only exists here, so "Refresh" changes nothing and deleting it is final. |
 | `store_pictures.db` (1.7.4) | Pictures of the whole Steam store, only if you switched them on |
 | `family.json` (1.6.9) | Steam family: members, shared games, last played |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Change log, loaded from GitHub |

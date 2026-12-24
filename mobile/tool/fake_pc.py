@@ -12,11 +12,13 @@ from __future__ import annotations
 import argparse
 import socket
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
 
 VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text(encoding="utf-8").strip()
@@ -39,6 +41,8 @@ class FakeBridge:
         self.push = False
         self.login = "idle"
         self.road = None
+        self.folder = tempfile.TemporaryDirectory()
+        self.history = PingHistory(dict, lambda: Path(self.folder.name))
         self.log = ["[12:00:01] INFO Library loaded: 15 titles (Steam Web API)",
                     "[12:00:02] INFO Playtime started with 4 games",
                     "[12:05:10] WARN Steam answered slowly, retrying"]
@@ -53,6 +57,9 @@ class FakeBridge:
 
     def rows(self) -> list[dict]:
         return [self._row(i, a, n) for i, (a, n) in enumerate(GAMES)]
+
+    def remote_pings(self) -> PingHistory:
+        return self.history
 
     def remote_status(self) -> dict:
         rows = self.rows()

@@ -411,6 +411,7 @@ steam-idle serve playtime
 | 2.3.0 | Eén programma voor de pc, deel 2: Broncode verwijderd | ✅ |
 | 2.3.1 | Eén programma voor de pc, deel 3: De rest is verwijderd | ✅ |
 | 2.3.2 | Eén programma voor de pc: het Flutter-programma zit er niet meer bij, de telefoon-apps blijven | ✅ |
+| 2.3.3 | Pinggeschiedenis: elke meting wordt op de pc bewaard, in beide richtingen, en in de telefoon-app getoond | ✅ |
 
 ## Community
 

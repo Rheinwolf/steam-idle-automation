@@ -411,6 +411,7 @@ steam-idle serve playtime
 | 2.3.0 | PC için tek program, bölüm 2: Kaynak kodu kaldırıldı | ✅ |
 | 2.3.1 | PC için tek program, bölüm 3: Geri kalanı kaldırıldı | ✅ |
 | 2.3.2 | PC için tek program: Flutter programı artık dahil değil, telefon uygulamaları kalıyor | ✅ |
+| 2.3.3 | Ping geçmişi: her ölçüm iki yönde de PC'de saklanır ve telefon uygulamasında gösterilir | ✅ |
 
 ## Topluluk
 

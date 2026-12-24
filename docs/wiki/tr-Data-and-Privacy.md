@@ -16,6 +16,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `steam_cache.db` (1.3.1) | tüm önbellekler önbellek klasöründe tek bir SQLite dosyasında (katalog, profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri); yukarıdaki JSON önbellekleri bir kez devralınır ve sonra silinir. *Ayarlar → Önbellek yönetimi*: yenile, sil, JSON olarak dışa aktar, yalnızca bellek |
 | `store_pictures.db` (2.1.4) | Oyun resimleri (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | Oyun listesi, Steam Ailesi, İstek listesi, Envanter, Pazar fiyatları, Takas botunun stoku, En yeni mod sürümleri |
+| `ping_history` / `steam_cache.db` (2.3.3) | Ping geçmişi. Telefon ve PC'nin birbirine yanıt vermesi ne kadar sürdü. Telefon uygulaması gösterir. Yalnızca burada bulunur: "Yenile" bir şey değiştirmez, silmek kalıcıdır. |
 | `store_pictures.db` (1.7.4) | Tüm Steam mağazasının resimleri, yalnızca siz açtıysanız |
 | `family.json` (1.6.9) | Steam ailesi: üyeler, paylaşılan oyunlar, son oynananlar |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | Değişiklik günlüğü, GitHub'dan yüklenir |

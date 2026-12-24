@@ -421,6 +421,7 @@ steam-idle serve playtime
 | 2.3.0 | One program for the PC, part 2: Source code removed | ✅ |
 | 2.3.1 | One program for the PC, part 3: The rest is removed | ✅ |
 | 2.3.2 | One program for the PC: the Flutter program is no longer included, the phone apps stay | ✅ |
+| 2.3.3 | Ping history: every measurement is kept on the PC, in both directions, and shown in the phone app | ✅ |
 
 ## For developers
 

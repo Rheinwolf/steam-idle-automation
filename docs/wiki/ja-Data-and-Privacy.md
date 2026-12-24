@@ -16,6 +16,7 @@
 | `steam_cache.db` (1.3.1) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
 | `store_pictures.db` (2.1.4) | ゲーム画像 (Steam, SteamGridDB) |
 | `library_cache`, `family`, `wishlist_cache`, `inventory_cache`, `market_prices`, `trade_stock`, `mod_releases` / `steam_cache.db` (2.1.4) | ゲーム一覧, Steamファミリー, ウィッシュリスト, インベントリ, マーケット価格, トレードボットの在庫, MODの最新バージョン |
+| `ping_history` / `steam_cache.db` (2.3.3) | Ping の履歴. スマホと PC が互いに応答するまでの時間です。スマホアプリに表示されます。ここにしかないため、「更新」しても何も変わらず、削除すると元に戻せません。 |
 | `store_pictures.db` (1.7.4) | Steamストア全体の画像（オンにした場合のみ） |
 | `family.json` (1.6.9) | Steam ファミリー：メンバー、共有ゲーム、最後に遊んだ日時 |
 | `changelog_cache` / `steam_cache.db` (2.1.3) | 変更履歴, GitHub から読み込み |

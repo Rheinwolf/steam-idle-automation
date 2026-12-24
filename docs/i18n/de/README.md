@@ -415,6 +415,7 @@ steam-idle serve playtime
 | 2.3.0 | Ein Programm für den PC, Teil 2: Quellcode entfernt | ✅ |
 | 2.3.1 | Ein Programm für den PC, Teil 3: Der Rest ist entfernt | ✅ |
 | 2.3.2 | Ein Programm für den PC: Das Flutter-Programm ist nicht mehr dabei, die Handy-Apps bleiben | ✅ |
+| 2.3.3 | Ping-Verlauf: Jede Messung wird auf dem PC gespeichert, in beiden Richtungen, und in der Handy-App angezeigt | ✅ |
 
 ## Community
 

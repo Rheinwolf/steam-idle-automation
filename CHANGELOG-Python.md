@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.3.3] – 2026-12-24
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_ping_history.py`)
+
 ## [2.3.2] – 2026-12-24
 
 No individual changes – see the [shared change log](CHANGELOG.md).

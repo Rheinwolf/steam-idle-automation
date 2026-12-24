@@ -411,6 +411,7 @@ steam-idle serve playtime
 | 2.3.0 | Un solo programa para el PC, parte 2: Código fuente eliminado | ✅ |
 | 2.3.1 | Un solo programa para el PC, parte 3: El resto se ha eliminado | ✅ |
 | 2.3.2 | Un solo programa para el PC: el programa Flutter ya no está incluido, las aplicaciones móviles siguen | ✅ |
+| 2.3.3 | Historial de pings: cada medición se guarda en el PC, en ambas direcciones, y se muestra en la app del móvil | ✅ |
 
 ## Comunidad
 
