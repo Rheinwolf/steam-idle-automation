@@ -77,7 +77,6 @@ class Clean(unittest.TestCase):
 
 
 class SharedCases(Clean):
-    """The same file is checked by flutter_preview/test/family_test.dart."""
 
     def test_options(self) -> None:
         self.assertEqual(fam.DEFAULTS, FX["defaults"])

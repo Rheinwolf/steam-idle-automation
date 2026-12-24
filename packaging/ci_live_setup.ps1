@@ -1,6 +1,6 @@
 # v4.1.6 - CI only: the finished Setup updates a RUNNING program (after ci_all_users_update.ps1,
 # which leaves an all-users installation behind). A pretend game runs from the program folder:
-# Flutter - ping.exe under the name of the game helper; Python - the program's own worker with a
+# the program's own worker with a
 # tiny stand-in for the Steam library, so even the main .exe is in use. Checked: the Setup and the window talk to each other,
 # the game survives, the program comes back by itself; with /SIACLOSE everything is closed as before.
 param(

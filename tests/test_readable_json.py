@@ -69,7 +69,7 @@ SHARED = Path(__file__).resolve().parent / "fixtures" / "shared"
 class SortedJsonTests(unittest.TestCase):
     """v3.6.0: every JSON file is written A to Z / 0 to infinity, the same way in both apps."""
 
-    def test_shared_fixture_matches_flutter(self) -> None:
+    def test_shared_fixture(self) -> None:
         data = json.loads((SHARED / "sorted_json_input.json").read_text(encoding="utf-8"))
         expected = (SHARED / "sorted_json_expected.json").read_text(encoding="utf-8")
         self.assertEqual(dumps_readable(data), expected)

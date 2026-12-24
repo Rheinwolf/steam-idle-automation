@@ -25,15 +25,11 @@ Zie het als een beleefde plaatsvervanger: hij bezet de stoel van de game zodat d
 | een probleem oplossen | [FAQ en probleemoplossing](nl-FAQ) |
 | de code bouwen of aanpassen | [Ontwikkelaarsgids](nl-Developer-Guide) |
 
-## Twee programma's, één versie
+## Eén programma voor de pc
 
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| Systemen | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| Uiterlijk | klassiek, licht | modern, 3 thema's |
-| Functies | gelijk – beide programma's worden op hetzelfde niveau gehouden | gelijk |
+Steam Idle Automation is **één programma** voor Windows, macOS en Linux, overal met hetzelfde venster.
 
-Beide programma's zitten in elke release met één gedeeld versienummer en delen instellingen en voortgang (`Documenten/Steam Idle Automation`). Elke release bevat ook een app voor Android en iPhone.
+**Het Flutter-programma voor de pc is gestopt:** de laatste versie is v4.7.0 en blijft beschikbaar op [een eigen pagina](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app). Een geïnstalleerde kopie blijft werken, maar krijgt geen updates meer. Instellingen en voortgang zijn gedeeld: installeer het programma uit deze release en ga verder. De telefoon-apps blijven en komen met elke release.
 
 ## Belangrijk
 

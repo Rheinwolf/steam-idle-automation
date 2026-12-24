@@ -26,6 +26,37 @@ def _load_build():
     return mod
 
 
+class OldEnoughLinuxTest(unittest.TestCase):
+    """v4.7.0 was built on a newer Ubuntu and did not start on Ubuntu 24.04."""
+
+    def setUp(self):
+        self.build = _load_build()
+        self.folder = Path(tempfile.mkdtemp())
+
+    def put(self, name, *versions):
+        (self.folder / name).write_bytes(b"\x7fELF\0" + b"\0".join(v.encode() for v in versions) + b"\0")
+
+    def test_a_library_from_a_newer_system_stops_the_build(self):
+        self.put("program", "GLIBC_2.2.5", "GLIBC_2.34")
+        self.put("libglib.so", "GLIBC_2.9", "GLIBC_2.43")
+        with self.assertRaisesRegex(RuntimeError, r"libglib\.so needs 2\.43"):
+            self.build.check_glibc(self.folder)
+
+    def test_the_promised_system_is_fine_and_other_files_do_not_count(self):
+        self.put("program", "GLIBC_2.9", "GLIBC_2.39")
+        (self.folder / "readme.txt").write_text("GLIBC_2.99", encoding="utf-8")
+        self.build.check_glibc(self.folder)
+
+    def test_an_empty_folder_is_not_taken_for_a_good_one(self):
+        with self.assertRaises(RuntimeError):
+            self.build.check_glibc(self.folder)
+
+    def test_the_release_is_not_built_on_whatever_is_newest(self):
+        job = RELEASE.split("  build-linux:\n", 1)[1].split("\n  build-linux-setup:", 1)[0]
+        self.assertNotIn("os: ubuntu-latest", job)
+        self.assertIn("os: ubuntu-24.04\n", job)
+
+
 class AppImageFolderTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()

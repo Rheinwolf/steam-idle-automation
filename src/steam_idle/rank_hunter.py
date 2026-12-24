@@ -17,8 +17,7 @@
   that shows the data (:data:`LADDER_SITE`), the key belongs to one account and is never passed on, at most
   1,000 requests an hour (a look takes two, see :data:`PAUSE_SECONDS`).
 
-No window code in here. Same rules as ``flutter_preview/lib/core/rank_hunter.dart``; both are
-checked against ``tests/fixtures/shared/rank_hunter.json``.
+No window code in here. It is checked against ``tests/fixtures/shared/rank_hunter.json``.
 """
 from __future__ import annotations
 
@@ -365,7 +364,7 @@ def fetch_ladder(key: str, steam_id: str, area: str, last: Optional[Ladder] = No
 # -- the file ----------------------------------------------------------------------------------
 
 class Keeper:
-    """Samples and the last ladder answer, kept apart per Steam account. Both apps share the file."""
+    """Samples and the last ladder answer, kept apart per Steam account."""
 
     def __init__(self, path: Callable[[], Path]) -> None:
         self._path = path

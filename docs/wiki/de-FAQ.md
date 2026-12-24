@@ -20,8 +20,8 @@ Steam erlaubt 32 gleichzeitig pro Konto. 30 lässt dir Luft.
 **Muss der PC anbleiben?**
 Ja, Spielzeit zählt nur, solange das Programm läuft. Jederzeit stoppen und weitermachen – der Fortschritt wird gespeichert.
 
-**Python oder Flutter?**
-Gleiche Funktionen. Flutter sieht moderner aus (nur Windows); Python läuft auch auf macOS und Linux. Die Einstellungen sind gemeinsam, du kannst also wechseln.
+**Das Flutter-Programm für den PC ist eingestellt**
+Seine letzte Version ist v4.7.0 und bleibt auf [einer eigenen Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/last-flutter-pc-app) verfügbar. Eine installierte Kopie läuft weiter, bekommt aber keine Updates mehr. Einstellungen und Fortschritt sind gemeinsam: Installiere das Programm aus diesem Release und mach einfach weiter. Die Handy-Apps bleiben und kommen mit jedem Release.
 
 **Wo ist das Programm hin, als ich es geschlossen habe?**
 Mit *X-Knopf des Fensters: Neben der Uhr weiterlaufen* idlet es weiter und sitzt als kleines Symbol im Infobereich unten rechts in der Taskleiste (evtl. hinter dem ^-Pfeil). Klick darauf zeigt die Übersicht, im Menü öffnest du das Fenster wieder oder *Beenden*. Umstellen unter *Einstellungen → Extras*.
@@ -33,7 +33,7 @@ Fehler: öffne ein [Issue](https://github.com/Rheinwolf/steam-idle-automation/is
 Ja: *Einstellungen → KI-Assistenten (MCP)*, siehe [KI-Assistenten](de-AI-Assistants).
 
 **Welche Sprachen spricht das Programm?**
-Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Arabisch und Hindi (3.8.3). Mit *Einstellungen → Sprache: Auto / System* folgt es der Windows-Anzeigesprache und nimmt Englisch, wenn diese Sprache fehlt. Ein Wechsel gilt nach einem Neustart. Seit 3.8.6 spricht auch das Flutter-Programm dieselben 17 Sprachen; dort gilt ein Wechsel sofort, und unter *Erweitert* stellst du Ersatzsprache für noch nicht übersetzte Texte, Schreibrichtung, Zahlenformat und Sprache der Steam-Store-Daten ein.
+Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Arabisch und Hindi (3.8.3). Mit *Einstellungen → Sprache: Auto / System* folgt es der Windows-Anzeigesprache und nimmt Englisch, wenn diese Sprache fehlt. Ein Wechsel gilt nach einem Neustart.
 
 ## Probleme
 

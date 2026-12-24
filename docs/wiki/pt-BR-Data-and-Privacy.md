@@ -2,7 +2,7 @@
 
 ## Onde ficam meus dados?
 
-Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos dois programas e todas as versões. *Configurações → Pasta de dados* permite trocar para: ao lado do programa (portable), a pasta de dados de apps do sistema ou qualquer pasta. Os arquivos existentes são copiados, nada é apagado.
+Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por todas as versões. *Configurações → Pasta de dados* permite trocar para: ao lado do programa (portable), a pasta de dados de apps do sistema ou qualquer pasta. Os arquivos existentes são copiados, nada é apagado.
 
 ## Arquivos
 
@@ -22,7 +22,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `steam_packages` / `steam_cache.db` (4.6.2) | Catálogo de pacotes: todos os pacotes da Steam: nome, preço, conteúdo, também fora da loja. Atualizar pergunta preços e mudanças e não exclui nada. |
 | `own_games.json` (4.1.5) | seus próprios jogos dos últimos minutos, para o próximo programa não achar que é outro dispositivo |
 | `eta_stats.json` | o que a estimativa de tempo aprendeu |
-| `window_python.json`, `window_flutter.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
+| `window_python.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (4.0.7) | os seus próprios tempos para zerar |
@@ -51,7 +51,6 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 
 - Cada arquivo é gravado primeiro num arquivo temporário com nome único, verificado e só então substituído. Uma falha, queda de energia ou disco cheio deixam a versão anterior intacta.
 - Antes de cada salvamento, a última versão boa fica guardada como `<arquivo>.bak` (uma cópia por arquivo). Se um arquivo estiver danificado ao iniciar, o programa o restaura automaticamente do `.bak`, guarda o danificado como `<arquivo>.corrupt` e avisa você.
-- Os dois programas podem rodar ao mesmo tempo: o salvamento grava só as configurações que você realmente mudou e mantém as alterações do outro programa (para a mesma configuração, vale o salvamento mais recente). As listas de jogos concluídos são mescladas, nada se perde.
 - Se o salvamento falhar (disco cheio, sem permissão de gravação), aparece uma mensagem clara – nunca é mostrado como salvo.
 
 ## O que vai para onde

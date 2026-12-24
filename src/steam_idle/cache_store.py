@@ -1,4 +1,4 @@
-"""v3.7.4: every cache in ONE SQLite file, the same format for all (shared with Flutter).
+"""v3.7.4: every cache in ONE SQLite file, the same format for all.
 
 Before, each cache was a JSON file of its own (``steam_catalog.json`` alone ~50 MB, rewritten
 completely at every save). Now they all live in ``steam_cache.db`` next to where the JSON files
@@ -21,7 +21,7 @@ is written to disk, and a restart starts from zero.
 Old JSON caches are taken over once (:func:`load` finds ``<name>.json`` when the document is
 missing) and then deleted.
 
-The schema is pinned by ``tests/test_cache_store.py`` and ``flutter_preview/test/cache_store_test.dart``.
+The schema is pinned by ``tests/test_cache_store.py``.
 """
 
 from __future__ import annotations
@@ -469,7 +469,7 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict,
 
 
 def save_entries(path: Path, part: str, entries: dict[Any, Any], head: Optional[dict[str, Any]] = None) -> bool:
-    """v4.2.7: write only these ``entries`` of the big map ``part``; everything else stays (Flutter: saveEntries).
+    """v4.2.7: write only these ``entries`` of the big map ``part``; everything else stays.
 
     ``head`` (v4.4.5): plain top-level values to write along with them, in the same step.
     False when the document is not stored that way (missing or still small): then :func:`save` all of it.
@@ -504,7 +504,7 @@ def save_entries(path: Path, part: str, entries: dict[Any, Any], head: Optional[
 
 def write_rows(path: Path, parts: dict[str, dict[Any, Any]], gone: Optional[dict[str, Iterable[Any]]] = None,
                head: Optional[dict[str, Any]] = None) -> None:
-    """v4.6.2: write and remove single entries of big maps without ever reading the document (Flutter: writeRows).
+    """v4.6.2: write and remove single entries of big maps without ever reading the document.
 
     The document and its maps come into being with the first row, however few there are.
     """

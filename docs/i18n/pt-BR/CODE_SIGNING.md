@@ -10,7 +10,7 @@
 
 ## O que é assinado
 
-Somente arquivos do Windows que o GitHub Actions compila a partir do código-fonte deste repositório: os `.exe` Portable e os Setups de Python e Flutter e o Setup combinado. Nada compilado em um computador pessoal é assinado, e este projeto nunca assina arquivos de terceiros.
+Somente arquivos do Windows que o GitHub Actions compila a partir do código-fonte deste repositório: os `.exe` Portable e os Setups de Python e o Setup combinado. Nada compilado em um computador pessoal é assinado, e este projeto nunca assina arquivos de terceiros.
 
 ## Papéis da equipe
 

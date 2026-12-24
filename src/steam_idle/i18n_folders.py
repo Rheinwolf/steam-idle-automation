@@ -1,7 +1,6 @@
 """Texts of "Folders" (v4.2.6: move every folder in one place) in all 17 languages, merged into :data:`i18n.TEXTS`.
 
-One row per text, languages in the order of ``LANGS``. ``packaging/folders_l10n.py`` writes the same
-wording into the Flutter app (German text = key of the l10n tables).
+One row per text, languages in the order of ``LANGS``.
 """
 from __future__ import annotations
 
@@ -139,23 +138,23 @@ _ROWS = {
         "移动 {files} 个文件（{size}）？\n\n{list}", "移動 {files} 個檔案（{size}）？\n\n{list}", "파일 {files}개({size})를 이동할까요?\n\n{list}",
         "نقل {files} من الملفات ({size})؟\n\n{list}", "{files} फ़ाइलें ({size}) ले जाएँ?\n\n{list}"),
     "fold_ask_restart": (
-        "The app restarts by itself for this; running games go on. If the other app (Python or Flutter) is open, please close it first.",
-        "Die App startet dafür von selbst neu, laufende Spiele laufen weiter. Ist die andere App (Python oder Flutter) offen, schließe sie bitte vorher.",
-        "L'application redémarre d'elle-même pour cela ; les jeux en cours continuent. Si l'autre application (Python ou Flutter) est ouverte, fermez-la d'abord.",
-        "Para ello la aplicación se reinicia sola; los juegos en marcha continúan. Si la otra aplicación (Python o Flutter) está abierta, ciérrala antes.",
-        "Per farlo l'app si riavvia da sola; i giochi in corso continuano. Se l'altra app (Python o Flutter) è aperta, chiudila prima.",
-        "Para isso o app reinicia sozinho; os jogos em execução continuam. Se o outro app (Python ou Flutter) estiver aberto, feche-o antes.",
-        "De app start hiervoor vanzelf opnieuw; lopende spellen gaan door. Is de andere app (Python of Flutter) open, sluit die dan eerst.",
-        "Aplikacja sama uruchomi się w tym celu ponownie; działające gry działają dalej. Jeśli druga aplikacja (Python lub Flutter) jest otwarta, najpierw ją zamknij.",
-        "Для этого приложение само перезапустится, запущенные игры продолжат работать. Если открыто другое приложение (Python или Flutter), сначала закройте его.",
-        "Для цього застосунок сам перезапуститься, запущені ігри працюватимуть далі. Якщо відкрито інший застосунок (Python або Flutter), спершу закрийте його.",
-        "Uygulama bunun için kendiliğinden yeniden başlar; çalışan oyunlar sürer. Diğer uygulama (Python veya Flutter) açıksa önce onu kapatın.",
-        "このためアプリは自動的に再起動します。実行中のゲームはそのまま続きます。もう一方のアプリ（PythonまたはFlutter）が開いている場合は、先に閉じてください。",
-        "为此应用会自动重启，正在运行的游戏会继续。如果另一个应用（Python 或 Flutter）已打开，请先关闭它。",
-        "為此應用程式會自動重新啟動，執行中的遊戲會繼續。如果另一個應用程式（Python 或 Flutter）已開啟，請先關閉它。",
-        "이를 위해 앱이 자동으로 다시 시작되며 실행 중인 게임은 계속됩니다. 다른 앱(Python 또는 Flutter)이 열려 있으면 먼저 닫아 주세요.",
-        "سيُعاد تشغيل التطبيق تلقائيًا لهذا الغرض، وتستمر الألعاب العاملة. إذا كان التطبيق الآخر (Python أو Flutter) مفتوحًا فأغلقه أولًا.",
-        "इसके लिए ऐप अपने आप फिर शुरू होता है; चल रहे गेम चलते रहते हैं। दूसरा ऐप (Python या Flutter) खुला हो तो पहले उसे बंद करें।"),
+        "The app restarts by itself for this; running games go on. If the other app (Flutter) is open, please close it first.",
+        "Die App startet dafür von selbst neu, laufende Spiele laufen weiter. Ist die andere App (Flutter) offen, schließe sie bitte vorher.",
+        "L'application redémarre d'elle-même pour cela ; les jeux en cours continuent. Si l'autre application (Flutter) est ouverte, fermez-la d'abord.",
+        "Para ello la aplicación se reinicia sola; los juegos en marcha continúan. Si la otra aplicación (Flutter) está abierta, ciérrala antes.",
+        "Per farlo l'app si riavvia da sola; i giochi in corso continuano. Se l'altra app (Flutter) è aperta, chiudila prima.",
+        "Para isso o app reinicia sozinho; os jogos em execução continuam. Se o outro app (Flutter) estiver aberto, feche-o antes.",
+        "De app start hiervoor vanzelf opnieuw; lopende spellen gaan door. Is de andere app (Flutter) open, sluit die dan eerst.",
+        "Aplikacja sama uruchomi się w tym celu ponownie; działające gry działają dalej. Jeśli druga aplikacja (Flutter) jest otwarta, najpierw ją zamknij.",
+        "Для этого приложение само перезапустится, запущенные игры продолжат работать. Если открыто другое приложение (Flutter), сначала закройте его.",
+        "Для цього застосунок сам перезапуститься, запущені ігри працюватимуть далі. Якщо відкрито інший застосунок (Flutter), спершу закрийте його.",
+        "Uygulama bunun için kendiliğinden yeniden başlar; çalışan oyunlar sürer. Diğer uygulama (Flutter) açıksa önce onu kapatın.",
+        "このためアプリは自動的に再起動します。実行中のゲームはそのまま続きます。もう一方のアプリ（Flutter）が開いている場合は、先に閉じてください。",
+        "为此应用会自动重启，正在运行的游戏会继续。如果另一个应用（Flutter）已打开，请先关闭它。",
+        "為此應用程式會自動重新啟動，執行中的遊戲會繼續。如果另一個應用程式（Flutter）已開啟，請先關閉它。",
+        "이를 위해 앱이 자동으로 다시 시작되며 실행 중인 게임은 계속됩니다. 다른 앱(Flutter)이 열려 있으면 먼저 닫아 주세요.",
+        "سيُعاد تشغيل التطبيق تلقائيًا لهذا الغرض، وتستمر الألعاب العاملة. إذا كان التطبيق الآخر (Flutter) مفتوحًا فأغلقه أولًا.",
+        "इसके लिए ऐप अपने आप फिर शुरू होता है; चल रहे गेम चलते रहते हैं। दूसरा ऐप (Flutter) खुला हो तो पहले उसे बंद करें।"),
     "fold_ask_cloud": (
         "Note: {path} looks like a cloud folder. The cloud program would upload files that change all the time. A normal folder is better.",
         "Achtung: {path} sieht nach einem Cloud-Ordner aus. Das Cloud-Programm würde ständig geänderte Dateien hochladen. Besser ist ein normaler Ordner.",

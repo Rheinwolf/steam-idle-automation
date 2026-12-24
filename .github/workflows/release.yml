@@ -1,30 +1,21 @@
 name: Release and package
 
-# Every push to main becomes ONE GitHub release (tag v<VERSION>) that contains
-# both programs – Python/Tkinter and Flutter/Dart. Release notes: changes of both
-# programs ONCE at the top (from CHANGELOG.md, since v3.6.4), then one section per
-# program and the phone app, "No individual changes" if there are none (packaging/release_notes.py, v3.9.9):
+# Every push to main becomes ONE GitHub release (tag v<VERSION>) with the PC program and
+# the phone apps. Release notes: what is new for both once at the top (CHANGELOG.md), then
+# one section per program (packaging/release_notes.py). The Flutter program for the PC ended
+# with v4.7.0; its last edition has a release of its own (farewell.yml).
 # - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v3.9.8, the
 #   server image with a Steam client (:X.Y.Z-server, :server)
-# - Windows: ONE animated Windows Setup (v3.6.7) for both programs and both
-#   architectures (x64/ARM64, picked by itself); each program still gets its
-#   own folder, uninstaller and update check
-# - Windows x64: Portable .exe & Setup.exe per program, plus an Update ZIP
-#   (program folder) per program for the built-in updater
-# - Windows ARM64 (native window; the per-game Steam worker stays x64 because
-#   Valve's Steam DLL is x64-only): Portable .exe & Setup.exe per program
-# - macOS Apple Silicon (ARM64): .dmg (.app bundle) & Portable .zip (same .app)
-# - Linux x86_64: Portable .AppImage, .tar.gz (+ install.sh) & amd64 .deb
-# - Linux ARM64:  Portable .AppImage, .tar.gz (+ install.sh) & arm64 .deb
-# - Phone app (Flutter, mobile/): Android .apk and an unsigned iPhone .ipa
-#   (install with Sideloadly/AltStore). Rebuilt for EVERY release, so the
-#   phone app always carries the same version number as the PC programs.
-# - Claude extension (.mcpb, v3.9.9): the AI plugin file, its own row in the downloads
-# - Flutter edition also for Linux x86_64/ARM64 (.tar.gz) and macOS (Portable .zip), v3.6.9
-# - ONE Setup per platform with both programs: Windows Setup.exe, Linux
-#   Setup.run (self-extracting, animated window, x86_64 + ARM64 in one file since
-#   v4.0.3), macOS Setup.dmg (v3.6.9)
-# - ONE Portable ZIP per platform with both programs (packaging/pack_portables.sh, v3.9.4)
+# - Windows: ONE animated Windows Setup (v3.6.7) for both architectures (x64/ARM64,
+#   picked by itself), plus Portable .exe, Setup.exe and an Update ZIP (program folder,
+#   for the built-in updater) per architecture. On ARM64 the window is native; the
+#   per-game Steam worker stays x64 because Valve's Steam DLL is x64-only.
+# - Linux x86_64 + ARM64: ONE Setup.run (self-extracting, animated window, v4.0.3),
+#   Portable .AppImage, .tar.gz (+ install.sh) and .deb
+# - Phone app (Flutter, mobile/): Android .apk. Rebuilt for EVERY release, so the
+#   phone app always carries the same version number as the PC program.
+# - Claude extension (.mcpb, v3.9.9) and the Steam Deck plugin
+# - ONE Portable ZIP per platform (packaging/pack_portables.sh, v3.9.4)
 # Everything that needs a Mac (macOS and iPhone files) is NOT built here since v3.9.4: GitHub has too
 # few Macs. mac-files.yml adds those files to the finished release later.
 # On the release page itself stay only: the Setups, Portable ZIPs, phone apps, Claude extension, Update ZIPs
@@ -69,7 +60,7 @@ jobs:
   # (the full matrix runs in tests.yml; this is the minimum that must be green).
   # Each step fails the job on the first error (bash -e, no pipes that hide exit codes).
   verify:
-    name: verify before release (Python + Flutter tests)
+    name: verify before release (Python tests)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -91,22 +82,6 @@ jobs:
           python3 -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
           # Same command as tests.yml (GUI tests skip themselves without a display).
           python3 -m unittest discover -s tests
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Flutter analyze & tests
-        working-directory: flutter_preview
-        run: |
-          flutter pub get
-          flutter analyze --no-fatal-infos
-          flutter test
 
   release:
     needs: verify
@@ -294,121 +269,6 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-windows-x64-Update.zip" \
             --clobber
 
-  build-flutter-windows:
-    needs: release
-    runs-on: windows-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Claude extension with this version (v3.9.9, bundled in the app)
-        shell: bash
-        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
-      - name: Run Flutter & Dart regression tests
-        shell: pwsh
-        run: |
-          Set-Location flutter_preview
-          flutter test
-
-      - name: Build Flutter Windows x64 Release + native Dart FFI worker
-        shell: pwsh
-        run: |
-          Set-Location flutter_preview
-          flutter build windows --release --build-name ${{ needs.release.outputs.version }}
-          # v3.7.4: the worker is built in its own small package (no sqlite3 build hooks)
-          Push-Location worker; dart pub get; dart compile exe bin\steam_worker.dart -o ..\build\windows\x64\runner\Release\steam_worker.exe; Pop-Location
-          if (-not (Test-Path build\windows\x64\runner\Release\steam_worker.exe)) { throw "steam_worker.exe was not built" }
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: flutter-x64-worker
-          path: flutter_preview/build/windows/x64/runner/Release/steam_worker.exe
-          if-no-files-found: error
-          retention-days: 3
-
-      - name: Package Portable ZIP and Inno Setup Windows Installer
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          $ver = "${{ needs.release.outputs.version }}"
-          Compress-Archive -Path "flutter_preview\build\windows\x64\runner\Release\*" `
-            -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Portable.zip" -Force
-          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
-          if (-not $iscc) {
-            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
-              if (Test-Path $p) { $iscc = $p; break }
-            }
-          }
-          if (-not $iscc) {
-            choco install innosetup -y --no-progress
-            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          }
-          & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
-          if ($LASTEXITCODE) { throw "Flutter Setup failed" }
-          # Update ZIP for the built-in updater: the same program folder (with steam_worker.exe)
-          Copy-Item "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Portable.zip" "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-x64-Update.zip"
-
-      - name: Install PyInstaller with a self-built bootloader
-        # The ready-made PyInstaller bootloader (the small "unpacker" at the start
-        # of every .exe) is byte-for-byte the same one thousands of malware samples
-        # use, so Microsoft Defender's machine learning often calls our .exe a
-        # "Trojan" (v3.5.7). Building it from source here gives our .exe its own
-        # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
-        shell: pwsh
-        run: |
-          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0
-          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
-          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
-          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
-          python packaging/check_bootloader.py
-
-      - name: Package Portable as ONE exe (PyInstaller one-file launcher)
-        shell: pwsh
-        run: |
-          $ver = "${{ needs.release.outputs.version }}"
-          $name = "SteamIdleAutomation-v$ver-Flutter-Dart-Portable"
-          python packaging\build.py --version-file "$name.exe" "Steam Idle Automation (Flutter, Portable)"
-          if ($LASTEXITCODE) { throw "version info failed" }
-          python -m PyInstaller --noconfirm --onefile --windowed `
-            --name "$name" `
-            --version-file "$PWD\build\version\$name.txt" `
-            --icon "$PWD\flutter_preview\windows\runner\resources\app_icon.ico" `
-            --add-data "$PWD\flutter_preview\build\windows\x64\runner\Release;app" `
-            --distpath dist --workpath build\flutter_onefile --specpath build\flutter_onefile `
-            "$PWD\packaging\flutter_portable_launcher.py"
-          if (-not (Test-Path "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Portable.exe")) { throw "one-file exe missing" }
-
-      - name: Upload Flutter Windows packages to release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.zip" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.exe" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup.exe" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-windows-x64-Update.zip" \
-            --clobber
-
   build-windows-arm64:
     # Native Windows ARM64 (Snapdragon laptops): the window runs as ARM64 code,
     # the per-game worker stays x64 (Valve's Steam DLL exists for x64 only) and
@@ -485,131 +345,11 @@ jobs:
             "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Update.zip" \
             --clobber
 
-  build-flutter-windows-arm64:
-    # Native Windows ARM64 Flutter window; steam_worker.exe stays x64 (from the x64 job).
-    needs: [release, build-flutter-windows]
-    runs-on: windows-11-arm
-    permissions:
-      contents: write
-    steps:
-      - name: Check out (SHA-256 repository)
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD
-
-      - name: Set up Flutter (stable)
-        id: flutter
-        # flutter-action only installs the x64 SDK (Flutter's release list has no
-        # Windows ARM64 entry), so the next step swaps in the ARM64 Dart SDK, which
-        # makes `flutter build windows` produce ARM64 (Flutter 3.44 or newer).
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          architecture: x64
-
-      - name: Switch Flutter to the native ARM64 Dart SDK + engine
-        shell: pwsh
-        run: |
-          $root = $env:FLUTTER_ROOT  # set by flutter-action (the folder that holds bin\flutter.bat)
-          if (-not $root) { $root = Split-Path (Split-Path (Get-Command flutter).Source) }
-          $root = (Resolve-Path $root).Path
-          Remove-Item -Force "$root\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
-          # the Flutter tool itself was compiled for the x64 Dart VM: let it rebuild for ARM64
-          Remove-Item -Force "$root\bin\cache\flutter_tools.snapshot", "$root\bin\cache\flutter_tools.stamp" -ErrorAction SilentlyContinue
-          & "$root\bin\internal\update_dart_sdk.ps1"
-          $dartVer = & "$root\bin\dart.bat" --version 2>&1 | Out-String
-          Write-Host $dartVer
-          if ($dartVer -notmatch "windows_arm64") { throw "Expected an ARM64 Dart SDK, got: $dartVer" }
-          & "$root\bin\flutter.bat" precache --windows
-          if (-not (Test-Path "$root\bin\cache\artifacts\engine\windows-arm64-release")) { throw "windows-arm64 engine missing" }
-
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Claude extension with this version (v3.9.9, bundled in the app)
-        shell: bash
-        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
-      - name: Build Flutter Windows ARM64 Release
-        shell: pwsh
-        run: |
-          Set-Location flutter_preview
-          flutter build windows --release --build-name ${{ needs.release.outputs.version }}
-          if (-not (Test-Path build\windows\arm64\runner\Release\steam_idle_preview.exe)) { throw "ARM64 build missing" }
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: flutter-x64-worker
-          path: flutter_preview/build/windows/arm64/runner/Release
-
-      - name: Package Portable ZIP and Inno Setup ARM64 Installer
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          $ver = "${{ needs.release.outputs.version }}"
-          $rel = "flutter_preview\build\windows\arm64\runner\Release"
-          if (-not (Test-Path "$rel\steam_worker.exe")) { throw "x64 steam_worker.exe missing" }
-          Compress-Archive -Path "$rel\*" -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-arm64-Portable.zip" -Force
-          choco install innosetup --version=6.7.1 -y --force --no-progress
-          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          & $iscc "/DAppVersion=$ver" /DArm64 packaging\installer_flutter.iss
-          if ($LASTEXITCODE) { throw "Flutter ARM64 Setup failed" }
-          Copy-Item "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-arm64-Portable.zip" "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-arm64-Update.zip"
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          architecture: arm64
-
-      - name: Install PyInstaller with a self-built bootloader
-        # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
-        shell: pwsh
-        run: |
-          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0
-          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
-          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
-          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
-          python packaging/check_bootloader.py
-
-      - name: Package Portable as ONE exe (ARM64 one-file launcher)
-        shell: pwsh
-        run: |
-          $ver = "${{ needs.release.outputs.version }}"
-          $name = "SteamIdleAutomation-v$ver-Flutter-Dart-windows-arm64-Portable"
-          python packaging\build.py --version-file "$name.exe" "Steam Idle Automation (Flutter, Windows ARM64, Portable)"
-          if ($LASTEXITCODE) { throw "version info failed" }
-          python -m PyInstaller --noconfirm --onefile --windowed `
-            --name "$name" `
-            --version-file "$PWD\build\version\$name.txt" `
-            --icon "$PWD\flutter_preview\windows\runner\resources\app_icon.ico" `
-            --add-data "$PWD\flutter_preview\build\windows\arm64\runner\Release;app" `
-            --distpath dist --workpath build\flutter_onefile --specpath build\flutter_onefile `
-            "$PWD\packaging\flutter_portable_launcher.py"
-          if (-not (Test-Path "dist\$name.exe")) { throw "one-file exe missing" }
-
-      - name: Upload Flutter Windows ARM64 packages to release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          gh release upload "v$v" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Portable.zip" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Portable.exe" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Setup.exe" \
-            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Update.zip" \
-            --clobber
-
   build-windows-setup:
-    # ONE Windows Setup for both programs and both architectures (v3.6.7): it
-    # carries the four program Setups built above plus the animated Setup
-    # window (installer_ui/, Flutter), picks x64 or ARM64 by itself and
-    # installs/updates the programs the user picks, each in its own folder.
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64]
+    # ONE Windows Setup for both architectures (v3.6.7): it carries the program
+    # Setups built above plus the animated Setup window (installer_ui/, written
+    # with Flutter), picks x64 or ARM64 by itself and installs/updates the program.
+    needs: [release, build-windows, build-windows-arm64]
     runs-on: windows-latest
     permissions:
       contents: write
@@ -633,9 +373,7 @@ jobs:
           mkdir -p dist
           gh release download "v$v" --repo "$GITHUB_REPOSITORY" --dir dist \
             --pattern "SteamIdleAutomation-v$v-Python-Tkinter-Setup.exe" \
-            --pattern "SteamIdleAutomation-v$v-Flutter-Dart-Setup.exe" \
             --pattern "SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Setup.exe" \
-            --pattern "SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Setup.exe" \
             --pattern "SteamIdleAutomation-v$v-*-windows-*-Update.zip"
           ls -l dist
 
@@ -666,8 +404,7 @@ jobs:
             try { ($z.Entries | Where-Object { $_.Name }).Count + 1 } finally { $z.Dispose() }
           }
           $counts = @(
-            "/DPyFilesX64=$(Count 'Python-Tkinter-windows-x64')", "/DPyFilesArm64=$(Count 'Python-Tkinter-windows-arm64')",
-            "/DFlFilesX64=$(Count 'Flutter-Dart-windows-x64')", "/DFlFilesArm64=$(Count 'Flutter-Dart-windows-arm64')")
+            "/DPyFilesX64=$(Count 'Python-Tkinter-windows-x64')", "/DPyFilesArm64=$(Count 'Python-Tkinter-windows-arm64')")
           Write-Host "file counts: $counts"
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
           if (-not $iscc) {
@@ -702,7 +439,7 @@ jobs:
   publish:
     # v4.1.4: the release becomes a finished one as soon as every Windows file is attached. If one of these
     # jobs fails it stays a pre-release: run the failed jobs again and this one follows.
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup]
+    needs: [release, build-windows, build-windows-arm64, build-windows-setup]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -770,7 +507,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # Not ubuntu-latest: a program runs only on systems at least as new as the one it was built on.
+          - os: ubuntu-24.04
             tar_arch: x86_64
             deb_arch: amd64
           - os: ubuntu-24.04-arm
@@ -816,8 +554,8 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
             --clobber
 
-      # v3.6.9: the Flutter edition for Linux. v4.0.3: plus the animated Setup window; the
-      # job build-linux-setup joins both processors into ONE Setup .run.
+      # v4.0.3: the animated Setup window (written with Flutter); the job build-linux-setup
+      # joins both processors into ONE Setup .run.
       - name: Set up Flutter (stable)
         if: matrix.tar_arch == 'x86_64'
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
@@ -831,34 +569,17 @@ jobs:
           git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
-        shell: bash
-        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
-      - name: Claude extension with this version (v3.9.9, bundled in the app)
-        shell: bash
-        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
-      - name: Build the Flutter app (Linux), its package and the Setup window
+      - name: Build the Setup window (Linux)
         run: |
           set -euo pipefail
           v="${{ needs.release.outputs.version }}"
           a="${{ matrix.tar_arch }}"
           b="$([ "$a" = arm64 ] && echo arm64 || echo x64)"
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev xvfb
-          (cd flutter_preview && flutter pub get && flutter build linux --release --build-name "$v" \
-            && cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o "../build/linux/$b/release/bundle/steam_worker")
-          python3 packaging/linux_setup.py flutter-tar --version "$v" --arch "$a" --bundle "flutter_preview/build/linux/$b/release/bundle"
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
           (cd installer_ui && flutter pub get && flutter build linux --release --build-name "$v")
           mkdir -p setup-part
           tar -czf "setup-part/setup-window-$a.tar.gz" -C "installer_ui/build/linux/$b/release/bundle" .
-          cp "dist/SteamIdleAutomation-v$v-Python-Tkinter-linux-$a.tar.gz" \
-             "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-$a.tar.gz" setup-part/
-
-      - name: Upload the Flutter Linux package to release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          gh release upload "v$v" "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-${{ matrix.tar_arch }}.tar.gz" --clobber
+          cp "dist/SteamIdleAutomation-v$v-Python-Tkinter-linux-$a.tar.gz" setup-part/
 
       - name: Hand the parts over to build-linux-setup
         uses: actions/upload-artifact@v4
@@ -869,7 +590,7 @@ jobs:
           retention-days: 3
 
   build-linux-setup:
-    # v4.0.3: ONE Setup .run for Linux with both programs, both processors (x86_64 +
+    # v4.0.3: ONE Setup .run for Linux, both processors (x86_64 +
     # ARM64, detected by itself) and the animated window of the Windows Setup
     # (installer_ui/). Without a desktop, or if the window cannot start, the text menu.
     # The upload comes last, after the file was tried on this machine.
@@ -902,7 +623,7 @@ jobs:
           sudo apt-get update
           # shellcheck disable=SC2046
           sudo apt-get install -y $(bash packaging/check_linux_setup.sh --packages)
-          part() { echo "$1 parts/SteamIdleAutomation-v$V-Python-Tkinter-linux-$1.tar.gz parts/SteamIdleAutomation-v$V-Flutter-Dart-linux-$1.tar.gz parts/setup-window-$1.tar.gz"; }
+          part() { echo "$1 parts/SteamIdleAutomation-v$V-Python-Tkinter-linux-$1.tar.gz parts/setup-window-$1.tar.gz"; }
           # shellcheck disable=SC2046
           python3 packaging/linux_setup.py setup --version "$V" --part $(part x86_64) --part $(part arm64)
           bash packaging/check_linux_setup.sh "dist/SteamIdleAutomation-v$V-Linux-Setup.run" "$V"
@@ -977,7 +698,7 @@ jobs:
           gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Android.apk" --clobber
 
   pack-portables-windows:
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64]
+    needs: [release, build-windows, build-windows-arm64]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -990,7 +711,7 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      - name: One Portable ZIP per platform, both programs inside
+      - name: One Portable ZIP per platform
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -1010,7 +731,7 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
-      - name: One Portable ZIP per platform, both programs inside
+      - name: One Portable ZIP per platform
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -1022,7 +743,7 @@ jobs:
     # and the source code. Every single file (each program's own Setups and
     # Portables for Windows x64/ARM64, Linux and macOS) still exists, updated
     # with every release, but packed into ONE "All-Files" ZIP.
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux]
+    needs: [release, build-windows, build-windows-arm64, build-windows-setup, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -1051,7 +772,7 @@ jobs:
   # failed, the version is still recorded, as "failure" with a note, instead of
   # leaving a gap (v3.6.5 and v3.6.7 had none). Older versions: deploy.yml.
   deploy:
-    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
+    needs: [release, build-windows, build-windows-arm64, build-windows-setup, publish, build-linux, build-linux-setup, build-mobile-android, pack-portables-windows, pack-portables-linux, pack-all-files]
     if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:

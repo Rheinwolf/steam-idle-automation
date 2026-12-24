@@ -1,13 +1,11 @@
-"""Update check for the Python/Tkinter edition.
+"""Update check of the PC program.
 
-Both editions (Python/Tkinter and Flutter/Dart) ship in the same GitHub
-release but update independently: each one only looks at its own files and
-its own section of the release notes.
+Until v4.7.0 a second program for the PC (Flutter/Dart) was in the same GitHub release. This one only
+looks at its own files (``Python-Tkinter`` in the name) and its own section of the release notes.
 
-Release notes are written with one ``## `` heading per edition, e.g.
-``## 🐍 Python/Tkinter`` and ``## 🎯 Flutter/Dart``; :func:`edition_notes`
-returns the part that belongs to this edition. Changes that concern both
-programs stand once under ``## ✨ What's new in both programs``;
+Release notes have one ``## `` heading per program, ``## 🐍 Python/Tkinter`` is ours; :func:`edition_notes`
+returns that part. What concerns everybody stands once under ``## ✨ What's new in both programs`` (older
+versions look for these words, so the heading stays);
 :func:`release_notes` puts that section in front (v3.9.3).
 """
 

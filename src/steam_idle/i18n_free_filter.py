@@ -1,6 +1,6 @@
 """Texts of the Free Packages fine filter (v3.9.4), merged into :data:`i18n.TEXTS` at import.
 
-All 17 languages in one file. The Flutter app gets the German texts as keys, generated from here.
+All 17 languages in one file.
 """
 from __future__ import annotations
 

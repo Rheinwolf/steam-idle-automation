@@ -11,8 +11,7 @@ body:
       label: For which program?
       multiple: true
       options:
-        - Python/Tkinter (desktop)
-        - Flutter/Dart (desktop)
+        - PC program (Windows, macOS, Linux)
         - Phone app
         - All
     validations:

@@ -9,7 +9,7 @@ is offline and instant:
 * :class:`Pack` – one bundle or package: price, number of games, what is inside.
 * :class:`Query` / :func:`search` – filters, sorting and the price for the games still missing.
 
-Nothing here talks to Tk; the Flutter app has the same rules in ``lib/core/bundles.dart``.
+Nothing here talks to Tk.
 """
 
 from __future__ import annotations
