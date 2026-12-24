@@ -103,7 +103,12 @@ class QtWindow(unittest.TestCase):
         page, packs = self.page, self.page.packs
         page.show_view("packs")
         self.until(lambda: self.keys() == FIX["searches"][0]["keys"])
-        self.assertTrue(packs.panel.isVisible() and page.on_packs and not page.export_btn.isVisible())
+        def shown():
+            return packs.panel.isVisible(), page.on_packs, page.export_btn.isVisible(), page.isVisible(), page.filter_btn.isChecked()
+        end = time.monotonic() + 5              # Windows shows the page a moment later
+        while shown() != (True, True, False, True, True) and time.monotonic() < end:
+            self.app.processEvents()
+        self.assertEqual(shown(), (True, True, False, True, True))
         packs.panel.change("max_price", 1.0)
         self.until(lambda: self.keys() == ["sub:66335"])
         self.assertEqual(self.s.bundles_query["max_price"], 1.0)
