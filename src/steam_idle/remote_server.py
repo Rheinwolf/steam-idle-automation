@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import remote_details, remote_tls
+from . import ping_history, remote_details, remote_tls
 
 API_VERSION = 1
 # What a client (the web page today, a native app later) may rely on. Bump
@@ -41,6 +41,7 @@ CAPABILITIES = (
     "game", "achievements", "details",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
+    "pings",
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
@@ -569,6 +570,15 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 except Exception:
                     pass
 
+        def _body(self, length: int) -> dict:
+            """The JSON object a phone sent, ``{}`` for anything else."""
+            raw = self.rfile.read(length) if length > 0 else b""
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except (ValueError, UnicodeDecodeError):
+                return {}
+            return body if isinstance(body, dict) else {}
+
         def _api(self, method: str, endpoint: str, query: dict) -> None:
             def q(name: str, default: str = "") -> str:
                 return (query.get(name) or [default])[0]
@@ -621,18 +631,24 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             elif method == "GET" and endpoint == "log":
                 n = min(1000, max(1, _int(q("n"), 100)))
                 self._json(200, {"lines": bridge.remote_log(n)})
+            elif endpoint == "pings" and method in ("GET", "POST") and hasattr(bridge, "remote_pings"):
+                # v4.7.2: straight to the history, the window's thread would only add its own waiting time
+                if method == "GET":
+                    self._json(200, bridge.remote_pings().read(phone=q("phone"), since=max(0, _int(q("since"), 0)),
+                                                               limit=_int(q("limit"), 200)))
+                    return
+                length = _int(self.headers.get("Content-Length", "0"), 0)
+                if length > 4096:
+                    self._json(413, {"error": "too large"})
+                    return
+                res = bridge.remote_pings().post(self._body(length))
+                self._json(200 if res["ok"] else 400, res)
             elif method == "POST" and endpoint == "action":
                 length = _int(self.headers.get("Content-Length", "0"), 0)
                 if length > 4096:
                     self._json(413, {"error": "too large"})
                     return
-                raw = self.rfile.read(length) if length > 0 else b""
-                try:
-                    body = json.loads(raw.decode("utf-8") or "{}")
-                except (ValueError, UnicodeDecodeError):
-                    body = {}
-                if not isinstance(body, dict):
-                    body = {}
+                body = self._body(length)
                 action = str(body.get("action") or "")
                 if not action:
                     self._json(400, {"ok": False, "error": "missing action"})
@@ -700,6 +716,9 @@ class UiThreadBridge:
 
     def remote_relay(self, encrypted: bool) -> dict:
         return self._call(lambda: self.inner.remote_relay(encrypted))  # type: ignore[attr-defined]
+
+    def remote_pings(self) -> ping_history.PingHistory:
+        return self.inner.remote_pings()  # type: ignore[attr-defined]    # it has its own lock
 
     # v4.4.8: the window's thread only copies what it knows, the reading happens here
     def _snapshot(self, appid: int = 0) -> remote_details.Snapshot:

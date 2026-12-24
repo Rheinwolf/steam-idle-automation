@@ -213,7 +213,7 @@ def refused(o: dict[str, Any], method: str, path: str, body: Any) -> str:
     action = str(body.get("action") or "") if method == "POST" and isinstance(body, dict) else ""
     if endpoint == "steam_login" or action.startswith("steam_login"):
         return "" if o["remote_relay_login"] else "login"
-    if method == "POST" and not o["remote_relay_actions"]:
+    if method == "POST" and endpoint != "pings" and not o["remote_relay_actions"]:    # a ping changes nothing
         return "actions"
     return "log" if endpoint == "log" and not o["remote_relay_log"] else ""
 

@@ -385,6 +385,21 @@ cl_preview	aperçu
 cl_loading	Chargement des modifications…
 cl_english	Une partie n'est pas disponible dans votre langue pour le moment et s'affiche en anglais.
 cl_empty	Aucun résultat.
+# v4.7.2
+ping_up	Téléphone vers PC
+ping_down	PC vers téléphone
+ping_dir	Sens
+ping_dir_both	Les deux
+ping_period	Période
+ping_day	24 heures
+ping_week	7 jours
+ping_everything	Tout
+ping_both	Mesurer aussi du PC vers le téléphone
+ping_both_text	Les deux chiffres sont des allers-retours. Le premier est chronométré par le téléphone. Le second par le PC : il lance une balle au téléphone et attend son retour. Pour un aller simple, il faudrait deux horloges d'accord à la milliseconde près, ce qui n'arrive jamais.
+ping_kept	Enregistrées sur le PC : %1$s
+ping_list	Mesures une par une
+ping_empty	Rien de mesuré sur cette période.
+ping_off	Le PC ne note rien en ce moment. C'est désactivé dans ses réglages.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

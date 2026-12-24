@@ -987,6 +987,9 @@ class Settings:
     remote_relay_actions: bool = True      # off: on the road the phone may only look
     remote_relay_login: bool = True        # Steam sign-in on the road too
     remote_relay_log: bool = True          # show the log on the road too
+    # v4.7.2 history of the pings between phone and PC (see ping_history.py)
+    ping_keep: bool = True                 # write every measurement of a phone into steam_cache.db
+    ping_keep_days: int = 365              # 0 = for good
     # v4.4.6 Steam sign-in approved in the Steam app of the phone (see phone_login.py)
     phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
     phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
@@ -1485,6 +1488,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     from . import event_helper, phone_push, remote_relay
     for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings)).items():
+        setattr(settings, key, value)
+    from . import ping_history
+    for key, value in ping_history.options_from(settings).items():
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
