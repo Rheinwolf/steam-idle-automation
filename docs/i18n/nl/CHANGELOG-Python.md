@@ -11,7 +11,10 @@ Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 - **‘Verloop’:** een nieuwe weergave toont alle veranderingen; ‘Wat er op een dag was’ laat zien wat je op een willekeurige dag had en wat het toen waard was. Rechtsklikken op een item en ‘Aantal en prijs in de tijd’ toont de grafiek, de lijst en de export als CSV.
 - **Jij kiest hoe lang:** 3, 7, 14 of 30 dagen, 3 of 6 maanden, 1 jaar, alles of een eigen aantal dagen; voor alle items of voor één item. Bij een kortere tijd wordt gevraagd voordat oudere regels verdwijnen. De inventaris kan elke 24 uur vanzelf worden gelezen, zodat geen dag ontbreekt.
 - **Grafieken** van prijzen en waarde bieden nu ook 3, 7 en 14 dagen en 6 maanden.
-- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+### Opgelost – Een zeldzame crash
+- **Zoeken naar een vastloper kon zelf een crash veroorzaken:** Sinds v4.7.7 noteert het logboek waar het venster vastzat. Daarbij kon een half getekend deel van het venster te lang blijven bestaan, en het programma kon crashen. Nu leest het alleen mee.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
 ## [4.7.7] – 2026-12-24
 

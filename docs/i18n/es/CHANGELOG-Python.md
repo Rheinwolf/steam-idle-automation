@@ -11,7 +11,10 @@ Una versión que falta aquí no contiene cambios en este programa.
 - **«Historial»:** una vista nueva enumera todos los cambios; «Qué había un día» muestra qué tenías cualquier día y cuánto valía entonces. Clic derecho en un objeto y «Cantidad y precio en el tiempo» muestra su gráfico, la lista y la exportación a CSV.
 - **Tú eliges cuánto tiempo:** 3, 7, 14 o 30 días, 3 o 6 meses, 1 año, todo o un número de días propio; para todos los objetos o para uno solo. Con un tiempo más corto se pregunta antes de borrar entradas antiguas. El inventario se puede leer solo cada 24 horas para que no falte ningún día.
 - **Los gráficos** de precios y valor ofrecen ahora también 3, 7 y 14 días y 6 meses.
-- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`)
+
+### Corregido – Un cierre inesperado poco frecuente
+- **Buscar un bloqueo podía provocar un cierre inesperado:** Desde la v4.7.7, el registro anota dónde se quedó atascada la ventana. Al mirarlo, una parte de la ventana a medio dibujar podía seguir viva demasiado tiempo y el programa podía cerrarse. Ahora solo lee.
+- **Tests:** +21 (`tests/test_inventory_log.py`), +4 (`tests/test_qt_inventory.py`), +1 (`tests/test_window_never_queues.py`)
 
 ## [4.7.7] – 2026-12-24
 
