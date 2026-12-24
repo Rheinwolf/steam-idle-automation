@@ -285,6 +285,8 @@ class Card(QFrame):
         self.account_box = QWidget()
         self.account_box.setObjectName("page")
         lay.addWidget(self.account_box)
+        # Beside the running program there is no account to ask for: this is how things are now.
+        self.now = self._lines(self.STEPS[1:-1], lay) if win.again else {}
         lay.addStretch(1)
         lay = QVBoxLayout(self.account_box)
         lay.setContentsMargins(0, 6, 0, 0)
@@ -397,17 +399,21 @@ class Card(QFrame):
         self.place_text = self._label("text", lay)
         self.place_problem = self._label("problem", lay)
 
+    def _lines(self, names, lay) -> dict[str, QPushButton]:
+        """One line for each question, a click leads there."""
+        lines = {}
+        for name in names:
+            lines[name] = b = QPushButton()
+            b.setObjectName("line")
+            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b.clicked.connect(lambda _c=False, i=self.STEPS.index(name): self.win.go_to(i))
+            lay.addWidget(b)
+        return lines
+
     def _end(self) -> QWidget:
         page, lay = self._page()
         self.end_text = self._label("text", lay)
-        self.lines: dict[str, QPushButton] = {}
-        for i, name in enumerate(self.STEPS[:-1]):
-            b = QPushButton()
-            b.setObjectName("line")
-            b.setCursor(Qt.CursorShape.PointingHandCursor)
-            b.clicked.connect(lambda _c=False, i=i: self.win.go_to(i))
-            self.lines[name] = b
-            lay.addWidget(b)
+        self.lines = self._lines(self.STEPS[:-1], lay)
         self.then = self._label("text", lay)
         lay.addStretch(1)
         return page
@@ -509,7 +515,7 @@ class Card(QFrame):
             self.check()
 
     def _sum_up(self) -> None:
-        """The last card: every answer once more, each line leads back to its question."""
+        """Every answer once more on the last card, and beside the running program on the first one too."""
         win, t = self.win, self.win.t
         chosen = self.accounts.checkedButton()
         who = chosen.text().strip().replace("&&", "&") if chosen else self.by_hand.text().strip()
@@ -520,7 +526,9 @@ class Card(QFrame):
             answer = win.answers.get(question, win.before[question])
             said[question] = (t("sg_n_" + question), t(f"sg_{question}_{answer}"))
         for name, (what, value) in said.items():
-            self.lines[name].setText(f"{what}:  {value}".replace("&", "&&"))
+            for lines in (self.lines, self.now):
+                if name in lines:
+                    lines[name].setText(f"{what}:  {value}".replace("&", "&&"))
         todo = sg.result(win.settings, win.answers, win.folder)["setup_todo"]
         self.then.setText("\n".join([t("sg_then")] + ["\u2022 " + t("sg_todo_" + name) for name in todo]) if todo else "")
 
@@ -528,7 +536,7 @@ class Card(QFrame):
         win, t = self.win, self.win.t
         name = self.STEPS[page]
         last = page == len(self.STEPS) - 1
-        if last:
+        if last or self.now and page == 0:
             self._sum_up()
         self.stack.setCurrentIndex(page)
         self.stack.currentWidget().verticalScrollBar().setValue(0)

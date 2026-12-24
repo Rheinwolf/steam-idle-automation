@@ -157,7 +157,9 @@ class WelcomeWindowTest(unittest.TestCase):
     def test_beside_the_running_program_it_saves_nothing(self):
         win = self.window(again=True, ai_enabled=False)
         self.assertTrue(win.card.account_box.isHidden(), "no secret goes through the pipe")
-        win.go_to(3)
+        self.assertIn(win.t("sg_ai_off"), win.card.now["ai"].text())
+        win.card.now["ai"].click()
+        self.assertEqual(win.page, 3)
         self.pick(win, "ai", "control")
         for _ in range(4):
             win.forward()
