@@ -696,7 +696,7 @@ packages:
       path: "../flutter_preview"
       relative: true
     source: path
-    version: "4.6.8+1"
+    version: "4.7.0+1"
   stream_channel:
     dependency: transitive
     description:
