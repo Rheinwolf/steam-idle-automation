@@ -573,17 +573,38 @@ class Card(QFrame):
         self.later.setText(t("wel_next" if win.quick else "wel_start_now" if page == 0 else "sg_later"))
         self.later.setVisible(not last and name != "look" and not (win.again and page == 0))
 
+    def _measure(self) -> None:
+        for i in range(self.stack.count()):
+            page = self.stack.widget(i).widget()
+            for part in page.findChildren(QLayout) + page.findChildren(QWidget):
+                part.invalidate() if isinstance(part, QLayout) else part.updateGeometry()   # now, not with the next events
+
+    def width_for_texts(self) -> int:
+        """What the widest page and the widest row of buttons need."""
+        self._measure()
+        t, edge = self.win.t, self.layout().contentsMargins()
+
+        def row(*buttons: tuple[QPushButton, str]) -> int:
+            return sum(b.sizeHint().width() + b.fontMetrics().horizontalAdvance(t(key))
+                       - b.fontMetrics().horizontalAdvance(b.text()) + 8 for b, key in buttons)
+
+        back, later, main = self.back, self.later, self.main
+        most = max(row((later, "wel_start_now"), (main, "wel_next")), row((later, "wel_next"), (main, "wel_start")),
+                   row((back, "wel_back"), (later, "sg_later"), (main, "wel_next")),
+                   row((back, "wel_back"), (main, "wel_start")), row((back, "wel_back"), (main, "wel_close")),
+                   *(self.stack.widget(i).widget().layout().totalMinimumSize().width() + 6 for i in range(self.stack.count())))
+        return most + edge.left() + edge.right()
+
     def height_for(self, width: int) -> int:
         """So high that no page has to scroll; the same for all of them, so the buttons stay where they are."""
         lay = self.layout()
         edge = lay.contentsMargins()
         inner = width - edge.left() - edge.right()
         metrics, wrap = self.title.fontMetrics(), int(Qt.TextFlag.TextWordWrap)
+        self._measure()
         most = 0
         for i, name in enumerate(self.STEPS):
             page = self.stack.widget(i).widget()
-            for part in page.findChildren(QLayout) + page.findChildren(QWidget):
-                part.invalidate() if isinstance(part, QLayout) else part.updateGeometry()                   # new texts are measured now, not with the next round of events
             title = metrics.boundingRect(QRect(0, 0, inner, 1000), wrap, self._title(name)).height()
             inside = page.layout()
             most = max(most, title + (inside.totalHeightForWidth(inner - 6) if inside.hasHeightForWidth()   # 6 = scroll bar

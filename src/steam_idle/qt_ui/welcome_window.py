@@ -176,7 +176,11 @@ class WelcomeWindow(QWidget):
     def _place_card(self) -> None:
         """As high as the longest question needs, in the middle of the left side."""
         wide = min(CARD_WIDTH, round(self.width() * .56))
+        most = round(self.width() * .68)
+        wide = max(wide, min(self.card.width_for_texts(), most))        # wide letters: more room
         room = self.height() - 2 * MARGIN
+        while wide < most and self.card.height_for(wide) > room:        # wider lines are fewer lines
+            wide = min(most, wide + 24)
         high = min(room, max(420, self.card.height_for(wide)))
         self._card_rect = QRect(MARGIN, MARGIN + (room - high) // 2, wide, high)
         self.card.setGeometry(self._card_rect)

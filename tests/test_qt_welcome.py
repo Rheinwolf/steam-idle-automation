@@ -252,6 +252,9 @@ class WelcomeWindowTest(unittest.TestCase):
         from PySide6.QtWidgets import QWidget
         from steam_idle.i18n_welcome import TEXTS
         win = self.window()
+        from PySide6.QtGui import QFontInfo
+        print("screen", win.screen().availableGeometry().getRect(), "scale", win.devicePixelRatioF(), "window", win.size().toTuple(),
+              "card", win.card.size().toTuple(), "letters", QFontInfo(win.card.title.font()).family(), file=sys.stderr)
         for lang in TEXTS:
             win.choose_language(lang)
             for page in range(win.last + 1):
@@ -261,7 +264,7 @@ class WelcomeWindowTest(unittest.TestCase):
                 for b in buttons:
                     if b.isVisible():
                         self.assertGreaterEqual(b.width(), b.fontMetrics().horizontalAdvance(b.text()) + 12,
-                                                f"{lang}: {b.text()}")
+                                                f"{lang} {page}: {b.text()} {win.card.size().toTuple()}")
                 area = win.card.stack.currentWidget()
                 needs = sorted(((w.minimumSizeHint().width(), type(w).__name__, w.objectName(), w.font().family())
                                 for w in area.widget().findChildren(QWidget) if w.isVisible()), reverse=True)[:8]
@@ -278,14 +281,14 @@ class WelcomeWindowTest(unittest.TestCase):
         font.setStretch(100 if sys.platform == "win32" else 185)          # there the letters are that wide already
         self.app.setFont(font)
         win = self.window()
-        win.resize(963, 677)
         for lang in ("en", "nl", "pl", "ru"):
             win.choose_language(lang)
             for page in range(win.last + 1):
                 win.go_to(page)
                 self.app.processEvents()
                 area = win.card.stack.currentWidget()
-                self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(), (lang, page))
+                self.assertLessEqual(area.widget().minimumSizeHint().width(), area.viewport().width(),
+                                     (lang, page, win.size().toTuple(), win.card.size().toTuple()))
                 self.assertLessEqual(win.card.geometry().bottom(), win.height())
             if lang == "en":
                 self.assertEqual([i for i in range(win.last + 1) if win.card.stack.widget(i).verticalScrollBar().maximum()], [])
