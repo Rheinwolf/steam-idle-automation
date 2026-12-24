@@ -418,6 +418,7 @@ steam-idle serve playtime
 | 2.3.6 | Usterki z codziennego użycia: pliki w użyciu, gry odrzucane przez Steam i logowanie do rynku | ✅ |
 | 2.3.7 | Powiadomienia prosto z aplikacji w telefonie, bez ntfy: od razu na Androidzie, przygotowane dla iPhone'a | ✅ |
 | 2.3.8 | Ekwipunek zapamiętany na stałe: zawartość, ceny, historia cen i na życzenie cały rynek Steam | ✅ |
+| 2.3.9 | Okno nie zawiesza się już przy otwieraniu listy zmian | ✅ |
 
 ## Społeczność
 

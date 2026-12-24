@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.3.9] – 2026-12-24
+
+### Behoben – Das Fenster wartete auf den Cache
+- **Changelog ohne Pause:** Er lag schon immer im Cache, aber beim Öffnen musste das Fenster warten, bis ein anderer Programmteil eine große Liste fertig gespeichert hatte. Kurz nach dem Start konnte das Sekunden dauern. Jetzt wird er neben dem Fenster gelesen.
+- **Lesen steht nicht mehr hinter dem Speichern an:** Das gilt für alle Listen im Cache, zum Beispiel Preise, Pakete und Bibliothek.
+- **Das Log sagt, wo es hakte:** Antwortet das Fenster länger als 1,5 Sekunden nicht, steht im Log, was es gerade tat.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [2.3.8] – 2026-12-24
 
 ### Neu – Das Inventar merkt sich alles

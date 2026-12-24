@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.3.9] – 2026-12-24
+
+### Düzeltildi – Pencere önbelleği bekliyordu
+- **Beklemesiz değişiklik günlüğü:** Zaten önbellekteydi, ama açılırken pencere programın başka bir bölümünün büyük bir listeyi kaydetmesini bekliyordu. Başlangıçtan hemen sonra bu saniyeler sürebiliyordu. Artık pencereden ayrı okunuyor.
+- **Okuma artık kaydetmeyi beklemiyor:** Bu, fiyatlar, paketler ve kitaplık gibi önbellekteki tüm listeler için geçerli.
+- **Günlük nerede takıldığını söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük o sırada ne yaptığını not eder.
+- **Tests:** +6 (`tests/test_window_never_queues.py`)
+
 ## [2.3.8] – 2026-12-24
 
 ### Eklendi – Envanter her şeyi hatırlıyor
