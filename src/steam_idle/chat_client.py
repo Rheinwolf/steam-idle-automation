@@ -1,4 +1,4 @@
-"""One device of the messenger (v4.9.5): its keys, who it knows, its chats. No window, no network, no files.
+"""One device of the messenger (v4.9.6): its keys, who it knows, its chats. No window, no network, no files.
 
 The desktop app uses it for the PC; ``core/Chat.kt`` and ``Core/Chat.swift`` are the same thing for the phones.
 All three follow the rules of ``docs/REMOTE_API.md``, "Messenger", and share the test cases.
@@ -439,7 +439,16 @@ class Client:
                 raise
             if refused == "full":
                 left.append(o)              # its box is full: later
+            elif refused:
+                self._not_sent(o)
         self.state["out"] = left
+
+    def _not_sent(self, o: dict) -> None:
+        """The post office does not take it for this reader, now or later. A message without any reader is a failed one."""
+        for chat in self.chats.values():
+            for m in chat["msgs"]:
+                if o["c"]["k"] == "text" and m["i"] == o["c"]["i"] and o["to"] in m["to"]:
+                    m["to"].remove(o["to"])
 
     def tidy(self) -> bool:
         """Burnt and old messages go. True = something went."""

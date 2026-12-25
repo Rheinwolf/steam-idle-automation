@@ -1,4 +1,4 @@
-"""Letters of the messenger (v4.9.5): sealed on one device, opened on one other, unreadable in between.
+"""Letters of the messenger (v4.9.6): sealed on one device, opened on one other, unreadable in between.
 
 No cryptography of our own, only known building blocks from the ``cryptography`` package:
 

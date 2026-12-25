@@ -1,4 +1,4 @@
-"""Messenger (v4.9.5): letters, the client of a device, the post office."""
+"""Messenger (v4.9.6): letters, the client of a device, the post office."""
 from __future__ import annotations
 
 import json
@@ -252,6 +252,13 @@ class Talk(unittest.TestCase):
         t.c["anna"].state = json.loads(json.dumps(t.c["anna"].state))      # the app was closed meanwhile
         t.round(), t.round()
         self.assertEqual(t.texts("pc", "anna"), ["später"])
+
+    def test_a_refused_message_has_no_reader(self) -> None:
+        t = self.t
+        m = t.c["anna"].write("pc", "darf ich?")
+        t.phones[0]["role"], t.rules["read_only"] = "read", False
+        t.round()
+        self.assertEqual((m["to"], t.c["anna"].waiting(m["i"])), ([], False))
 
     def test_letters_are_only_dropped_after_saving(self) -> None:
         t, order = self.t, []

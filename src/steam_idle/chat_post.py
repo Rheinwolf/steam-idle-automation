@@ -1,4 +1,4 @@
-"""The post office of the messenger (v4.9.5): the PC keeps sealed letters until their reader fetches them.
+"""The post office of the messenger (v4.9.6): the PC keeps sealed letters until their reader fetches them.
 
 It knows who writes to whom, when, and roughly how much. It never learns what: every letter is sealed for one
 device (:mod:`chat_letters`), and this module has no key at all. That holds for letters between two phones too.
