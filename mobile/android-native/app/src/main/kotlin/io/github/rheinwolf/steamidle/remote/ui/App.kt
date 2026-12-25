@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -137,7 +139,10 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
             topBar = { if (page !is Page.GameInfo) TopBar(m, page, scroll, if (stack.size > 1) back else if (page == Page.Home && m.prefs.overview) m::close else null, open) },
             snackbarHost = { SnackbarHost(notes) },
             floatingActionButton = {
-                if (page == Page.Pcs) ExtendedFloatingActionButton(text = { Text(t("add_pc")) }, icon = { Sym(R.drawable.ic_add) }, onClick = { open(Page.Pair) })
+                if (page == Page.Pcs) ExtendedFloatingActionButton(onClick = { open(Page.Pair) }) {
+                    // the version with text = and icon = hides the text from screen readers
+                    Sym(R.drawable.ic_add); Spacer(Modifier.width(12.dp)); Text(t("add_pc"))
+                }
             },
             bottomBar = {
                 if (page !in alone) ShortNavigationBar {

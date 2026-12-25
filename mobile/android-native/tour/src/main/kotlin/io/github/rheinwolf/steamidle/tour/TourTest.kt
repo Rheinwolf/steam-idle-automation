@@ -34,10 +34,20 @@ class TourTest {
 
     private fun see(what: BySelector, wait: Long = 15_000): UiObject2 {
         val found = phone.wait(Until.findObject(what), wait)
-        if (found == null) { shoot("missing"); phone.dumpWindowHierarchy(File(pictures, "missing.xml")) }
+        if (found == null) { shoot("missing"); phone.dumpWindowHierarchy(File(pictures, "%02d-missing.xml".format(number))) }
         assertNotNull("not on the screen: $what", found)
         return found
     }
+
+    private val missed = mutableListOf<String>()
+
+    /** One stop of the tour. When it fails the tour goes on with a fresh start of the app, so one run shows every problem. */
+    private fun stop(name: String, visit: () -> Unit) = try { visit() } catch (e: Throwable) {
+        missed += "$name: $e at ${e.stackTrace.firstOrNull { it.methodName == "everyPage" || it.methodName == "page" }}"
+        again()
+    }
+
+    private fun again() { phone.executeShellCommand("am force-stop $app"); open(); see(By.text("GAMING-PC"), 60_000) }
 
     private fun tap(text: String) = see(By.text(text)).click()
 
@@ -67,21 +77,21 @@ class TourTest {
         see(By.text("Connect").enabled(true)).click()
         see(By.text("GAMING-PC"), 30_000); see(By.desc("Stop Playtime")); shoot("home")
 
-        tap("Lists"); see(By.textContains("Portal 2")); shoot("lists")
-        tap("Log"); shoot("log")
-        tap("Settings"); shoot("pc-settings")
-        tap("Overview"); see(By.text("GAMING-PC"))
-        for ((tile, name) in listOf("Playtime" to "playtime", "Achievements" to "achievements", "Free packages" to "free", "Library" to "library")) page(tile, name, By.desc("Back"))
+        stop("lists") { tap("Lists"); see(By.textContains("Portal 2")); shoot("lists") }
+        stop("log") { tap("Log"); shoot("log") }
+        stop("settings of the PC") { tap("Settings"); shoot("pc-settings"); tap("Overview"); see(By.text("GAMING-PC")) }
+        for ((tile, name) in listOf("Playtime" to "playtime", "Achievements" to "achievements", "Free packages" to "free", "Library" to "library"))
+            stop(name) { page(tile, name, By.desc("Back")) }
 
         // press the stop button of the running playtime mode: the PC follows and the button turns into "start"
-        repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
-        see(By.desc("Stop Playtime")).click(); see(By.desc("Start Playtime")).click(); see(By.desc("Stop Playtime"))
-        see(By.desc("App settings")).click(); see(By.text("App settings")); shoot("app-settings")
-        phone.pressBack()
+        stop("start and stop") {
+            repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
+            see(By.desc("Stop Playtime")).click(); see(By.desc("Start Playtime")).click(); see(By.desc("Stop Playtime"))
+        }
+        stop("app settings") { see(By.desc("App settings")).click(); see(By.text("App settings")); shoot("app-settings"); phone.pressBack() }
 
         // the pairing survives a restart: it lies sealed in the phone's key store
-        phone.executeShellCommand("am force-stop $app")
-        open()
-        see(By.text("GAMING-PC"), 60_000); shoot("again")
+        stop("restart") { again(); shoot("again") }
+        assertTrue(missed.joinToString("\n", "missed stops:\n"), missed.isEmpty())
     }
 }
