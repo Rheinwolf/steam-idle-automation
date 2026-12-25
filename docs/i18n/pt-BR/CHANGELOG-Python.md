@@ -10,6 +10,22 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
+## [5.0.0] – 2026-12-25
+
+### Corrigido – Falha rara ao abrir ou fechar a janela
+- **A memória é sempre limpa no lugar certo:** Desde a 4.7.0, com a janela aberta, só a thread que a desenha limpa a memória. Ao iniciar e ao fechar, outra thread ainda podia fazer isso e desmontar uma janela que não é dela. Agora a regra vale da primeira janela até o fim.
+- **Por que isso importa para as atualizações:** Enquanto a versão antiga fecha, ela passa o trabalho para a nova. Uma falha nesse momento poderia ter impedido essa passagem.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
+## [4.9.9] – 2026-12-25
+
+### Adicionado – Uma lista de observação com alarme de preço para o mercado da Steam
+- **“Lista de observação” no inventário:** coloque itens com o botão direito, do seu inventário ou de todo o mercado, ou pelo link de uma página do mercado. Para cada um você escolhe um preço desejado mínimo e máximo, uma mudança em porcentagem, o período e um intervalo próprio.
+- **Ele só avisa:** o alarme nunca compra nem vende nada e consulta a Steam sem o seu login. Avisa uma vez, fica pronto de novo quando o preço volta e chega ao PC e ao celular. Nas horas de silêncio, espera até elas acabarem.
+- **“Alarme de preço” nas configurações:** com que frequência verifica, qual preço conta, quantas verificações seguidas são necessárias, lembretes, horas de silêncio e a pausa entre duas perguntas. Se for demais para a Steam, ele fica mais lento sozinho.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+
 ## [4.9.8] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -16,6 +16,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Geen aanmelding, niets ophalen:** de app leest alleen openbare pagina's. De game haal je zelf; de app is de vriend die ‘gratis pizza!’ roept, maar hem niet thuisbezorgt.
 - **Eerlijk over Prime:** Amazon noemt alleen de begindag, nooit het einde, dus staat er ‘einde niet genoemd’. Voor Prime-games is een betaald Amazon Prime-lidmaatschap nodig.
 
+## [5.0.1] – 2026-12-25
+
+### Opgelost – Messenger in de demo van de iPhone-app
+- **De demo chat weer:** de ingebouwde demo van de iPhone-app toonde een lege messenger als de app zijn sleutel niet in de sleutelhanger kon bewaren. De verzonnen mensen hebben geen sleutel nodig, dus de demo werkt nu zonder.
+- **Zegt wat er mis is:** geeft de sleutelhanger de sleutel van je eigen chats niet vrij, dan zegt de messenger dat. Tot nu toe beweerde hij dat er niemand was. Je chats blijven onaangeroerd.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Toegevoegd – Berichten naar Discord, Telegram en meer

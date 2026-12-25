@@ -7,7 +7,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from . import config as cfg, kept, market_catalog as mc, market_history as mh
+from . import config as cfg, kept, market_catalog as mc, market_history as mh, market_watch as mw
 from .cache_manager import describe_bytes
 from .engine_catalog import num
 from .eta import format_eta_duration
@@ -44,7 +44,7 @@ def estimate_text(t: Any, e: mh.Estimate) -> str:
 
 def busy(st: mh.Status) -> bool:
     return st.state in (mh.RUNNING, mh.RESTING) or st.state == mh.WAITING and st.waits in (
-        mh.LISTING, mh.BUSY_INVENTORY, mh.BUSY_MARKET)
+        mh.LISTING, mh.BUSY_INVENTORY, mh.BUSY_MARKET, mh.BUSY_WATCH)
 
 
 def share(st: mh.Status) -> int:
@@ -81,7 +81,8 @@ class MarketHistoryMixin:
 
     def _history_waits(self) -> str:
         """Steam counts the questions of the whole line, and this run is the one nobody is waiting for."""
-        return mh.BUSY_INVENTORY if self._inventory_busy() else mh.BUSY_MARKET if self.market.running else ""
+        return mh.BUSY_INVENTORY if self._inventory_busy() else mh.BUSY_MARKET if self.market.running else \
+            mh.BUSY_WATCH if self.market_watch.status.state in (mw.RUNNING, mw.RESTING) else ""
 
     @staticmethod
     def _own_things() -> list[str]:

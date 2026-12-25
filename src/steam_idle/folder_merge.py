@@ -222,6 +222,14 @@ def _giveaways(theirs: dict, ours: dict, newer: bool) -> dict:
     return out
 
 
+def _watch_list(theirs: dict, ours: dict, newer: bool) -> dict:
+    """Everything that is on one of the two lists; what is on both comes from the newer file."""
+    first, second = (theirs, ours) if newer else (ours, theirs)
+    items = {_dict(e).get("key"): e for e in (*_list(first.get("items")), *_list(second.get("items")))}
+    return {**first, **second, "items": list(items.values()), "held": _rows(first.get("held"), second.get("held")),
+            "alarms": _by_time(_rows(first.get("alarms"), second.get("alarms")), "time")}
+
+
 JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "done.json": lambda a, b, _n: _ids(a, b),
     "achievements_done.json": lambda a, b, _n: _ids(a, b),
@@ -238,6 +246,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "dlc_sets.json": _licence,
     "rank_hunter.json": _ranks,
     "tripwire.json": _tripwire,
+    "market_watch.json": _watch_list,
     "net_watch.json": lambda a, b, newer: b if newer else a,     # one outage, never half of two
     "giveaways.json": _giveaways,
     "messenger.json": lambda a, b, newer: b if newer else a,     # sealed as a whole

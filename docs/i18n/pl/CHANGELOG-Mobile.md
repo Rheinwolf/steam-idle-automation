@@ -8,6 +8,12 @@ Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana o
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
+## [5.0.1] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.9.8] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

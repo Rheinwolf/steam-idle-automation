@@ -16,6 +16,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Ni connexion ni récupération :** l'application lit seulement des pages publiques. Récupérer le jeu reste votre affaire ; c'est l'ami qui crie « pizza gratuite » sans vous la livrer.
 - **Honnête pour Prime :** Amazon n'indique que le jour de début, jamais la fin ; la liste affiche donc « fin non indiquée ». Les jeux Prime exigent un abonnement Amazon Prime payant.
 
+## [5.0.1] – 2026-12-25
+
+### Corrigé – Messagerie dans la démo de l'app iPhone
+- **La démo discute à nouveau :** la démo intégrée de l'app iPhone affichait une messagerie vide quand l'app ne pouvait pas ranger sa clé dans le trousseau. Les personnes inventées n'ont pas besoin de clé, la démo s'en passe donc désormais.
+- **Dit ce qui ne va pas :** si le trousseau ne donne pas la clé de vos propres discussions, la messagerie le dit. Jusqu'ici, elle prétendait qu'il n'y avait personne. Vos discussions restent intactes.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Ajouté – Messages vers Discord, Telegram et plus

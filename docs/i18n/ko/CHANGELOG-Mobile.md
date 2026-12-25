@@ -8,6 +8,12 @@
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
+## [5.0.1] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.9.8] – 2026-12-25
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

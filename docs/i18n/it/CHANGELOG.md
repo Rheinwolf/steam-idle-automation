@@ -16,6 +16,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Nessun accesso, nessun riscatto:** l'app legge solo pagine pubbliche. Prendere il gioco tocca a te; è l'amico che urla «pizza gratis!», ma non te la porta a casa.
 - **Sincera su Prime:** Amazon indica solo il giorno di inizio, mai la fine, perciò l'elenco dice «fine non indicata». I giochi Prime richiedono un abbonamento Amazon Prime a pagamento.
 
+## [5.0.1] – 2026-12-25
+
+### Corretto – Messenger nella demo dell'app per iPhone
+- **La demo chatta di nuovo:** la demo integrata dell'app per iPhone mostrava un messenger vuoto quando l'app non poteva salvare la sua chiave nel portachiavi. Le persone inventate non hanno bisogno di una chiave, quindi ora la demo funziona senza.
+- **Dice che cosa non va:** se il portachiavi non consegna la chiave delle tue chat, il messenger lo dice. Finora sosteneva che non ci fosse nessuno. Le tue chat restano intatte.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Aggiunto – Notizie su Discord, Telegram e altro

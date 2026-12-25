@@ -16,6 +16,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oturum açma yok, sizin yerinize alma yok:** uygulama yalnızca herkese açık sayfaları okur. Oyunu almak size kalır; o, “bedava pizza!” diye bağıran ama eve getirmeyen arkadaştır.
 - **Prime konusunda dürüst:** Amazon yalnızca başlangıç gününü belirtir, bitişi asla; bu yüzden listede “bitiş belirtilmemiş” yazar. Prime oyunları ücretli Amazon Prime üyeliği gerektirir.
 
+## [5.0.1] – 2026-12-25
+
+### Düzeltildi – iPhone uygulamasının demosunda mesajlaşma
+- **Demo yeniden yazışıyor:** iPhone uygulamasının yerleşik demosu, uygulama anahtarını Anahtar Zinciri'ne kaydedemediğinde boş bir mesajlaşma gösteriyordu. Uydurma kişilerin anahtara ihtiyacı yok, bu yüzden demo artık anahtarsız çalışıyor.
+- **Sorunu söylüyor:** Anahtar Zinciri kendi sohbetlerinizin anahtarını vermezse mesajlaşma bunu söyler. Şimdiye kadar yazacak kimse olmadığını iddia ediyordu. Sohbetlerinize dokunulmaz.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Eklendi – Discord, Telegram ve daha fazlasına bildirim

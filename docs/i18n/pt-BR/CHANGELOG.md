@@ -16,6 +16,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Sem login, sem resgate:** o app só lê páginas públicas. Pegar o jogo é com você; ele é o amigo que grita “pizza grátis!”, mas não leva até a sua casa.
 - **Honesto com o Prime:** a Amazon só informa o dia de início, nunca o fim, por isso a lista diz “fim não informado”. Jogos do Prime exigem uma assinatura paga do Amazon Prime.
 
+## [5.0.1] – 2026-12-25
+
+### Corrigido – Mensageiro na demonstração do app para iPhone
+- **A demonstração conversa de novo:** a demonstração embutida do app para iPhone mostrava um mensageiro vazio quando o app não conseguia guardar sua chave nas Chaves do iPhone. As pessoas inventadas não precisam de chave, então a demonstração agora funciona sem ela.
+- **Diz o que há de errado:** se as Chaves não entregam a chave das suas próprias conversas, o mensageiro avisa. Até agora ele dizia que não havia ninguém. Suas conversas não são tocadas.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Adicionado – Avisos no Discord, Telegram e mais

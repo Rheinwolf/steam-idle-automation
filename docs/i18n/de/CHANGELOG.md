@@ -16,6 +16,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Keine Anmeldung, kein Abholen:** Die App liest nur öffentliche Seiten der Läden. Das Spiel holst du selbst; sie ist der Kumpel, der „Gratis-Pizza!“ ruft, sie dir aber nicht nach Hause trägt.
 - **Ehrlich bei Prime:** Amazon nennt nur den Tag, an dem ein Spiel beginnt, nie das Ende. Deshalb steht dort „Ende nicht genannt“. Prime-Spiele brauchen eine bezahlte Amazon-Prime-Mitgliedschaft.
 
+## [5.0.1] – 2026-12-25
+
+### Behoben – Messenger in der Demo der iPhone-App
+- **Die Demo chattet wieder:** Die eingebaute Demo der iPhone-App zeigte einen leeren Messenger, wenn die App ihren Schlüssel nicht im Schlüsselbund ablegen konnte. Die erfundenen Leute brauchen keinen Schlüssel, deshalb geht die Demo jetzt ohne.
+- **Sagt, was los ist:** Gibt der Schlüsselbund den Schlüssel für deine eigenen Chats nicht heraus, sagt der Messenger das. Bisher behauptete er, es sei niemand da. Deine Chats bleiben dabei unangetastet.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Neu – Meldungen an Discord, Telegram und mehr

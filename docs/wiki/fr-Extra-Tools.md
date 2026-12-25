@@ -32,6 +32,11 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **« Fréquence des mises à jour » :** tes objets (chaque jour) et tout le marché (tous les 7 jours, 30 auparavant) ont chacun leur intervalle, de chaque jour à chaque année ou seulement à la main. Avant de charger tout le marché chaque jour, le programme avertit avec des chiffres : environ 14 Go par mois.
 - **Chargé une fois, prolongé sans frais :** ensuite, chaque mise à jour de la liste du marché ajoute le nouveau prix. La vue du marché a une colonne sur 30 jours, et un graphique s’ouvre sans redemander à Steam.
 
+### Une liste de suivi avec alerte de prix pour le marché Steam (4.9.9)
+- **« Liste de suivi » dans l’inventaire :** ajoute des objets d’un clic droit, depuis ton inventaire ou tout le marché, ou par le lien d’une page du marché. Pour chacun, tu choisis un prix souhaité minimal et maximal, une variation en pour cent, la période et un intervalle propre.
+- **Elle ne fait que prévenir :** l’alerte n’achète et ne vend jamais rien et interroge Steam sans ta connexion. Elle se déclenche une fois, est prête à nouveau quand le prix est revenu, et arrive sur le PC et le téléphone. Pendant les heures calmes, elle attend leur fin.
+- **« Alerte de prix » dans les réglages :** fréquence, prix pris en compte, nombre de vérifications de suite, rappels, heures calmes et pause entre deux questions. Si c’est trop pour Steam, elle ralentit d’elle-même.
+
 ### L’inventaire se souvient de tout (4.7.6)
 - **Contenu et prix restent :** la page Inventaire s’ouvre aussitôt avec le dernier état connu, même hors ligne ou sans connexion au compte. Les anciens prix deviennent gris au lieu de disparaître. Rien n’est jamais vendu d’après un ancien prix ; Steam est d’abord interrogé à nouveau.
 - **« Historique des prix » :** un clic droit sur un objet montre son graphique avec les quantités vendues ; s’y ajoutent une colonne de tendance sur 30 jours et l’export en CSV. « Valeur dans le temps » montre ce que ton inventaire valait jour après jour.

@@ -16,6 +16,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Sin iniciar sesión y sin reclamar:** la aplicación solo lee páginas públicas. Conseguir el juego es cosa tuya; es el amigo que grita «¡pizza gratis!», pero no te la lleva a casa.
 - **Sincera con Prime:** Amazon solo indica el día de inicio, nunca el final, así que la lista dice «sin fecha de fin». Los juegos de Prime requieren una suscripción de pago a Amazon Prime.
 
+## [5.0.1] – 2026-12-25
+
+### Corregido – Mensajería en la demo de la app para iPhone
+- **La demo vuelve a chatear:** la demo integrada de la app para iPhone mostraba una mensajería vacía cuando la app no podía guardar su clave en el llavero. Las personas inventadas no necesitan clave, así que la demo ya funciona sin ella.
+- **Dice qué pasa:** si el llavero no entrega la clave de tus propios chats, la mensajería lo dice. Hasta ahora afirmaba que no había nadie. Tus chats no se tocan.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Añadido – Avisos a Discord, Telegram y más

@@ -8,6 +8,12 @@ L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogn
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [5.0.1] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.9.8] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

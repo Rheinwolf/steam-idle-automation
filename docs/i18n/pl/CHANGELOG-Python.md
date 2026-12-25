@@ -10,6 +10,22 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
+## [5.0.0] – 2026-12-25
+
+### Naprawiono – Rzadka awaria przy otwieraniu lub zamykaniu okna
+- **Pamięć jest zawsze sprzątana we właściwym miejscu:** Od 4.7.0 przy otwartym oknie sprząta tylko wątek, który je rysuje. Przy starcie i zamykaniu mógł to jeszcze zrobić inny wątek i rozebrać okno, które do niego nie należy. Teraz zasada obowiązuje od pierwszego okna do samego końca.
+- **Dlaczego to ważne przy aktualizacjach:** Gdy stara wersja się zamyka, przekazuje pracę nowej. Awaria w tej chwili mogłaby to przekazanie uniemożliwić.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
+## [4.9.9] – 2026-12-25
+
+### Dodano – Lista obserwowanych z alarmem cenowym dla rynku Steam
+- **„Obserwowane” w ekwipunku:** dodawaj przedmioty prawym przyciskiem, z ekwipunku lub całego rynku, albo linkiem strony rynku. Dla każdego wybierasz najniższą i najwyższą wymarzoną cenę, zmianę w procentach, okres i własny odstęp.
+- **Tylko informuje:** alarm nigdy niczego nie kupuje ani nie sprzedaje i pyta Steam bez twojego logowania. Odzywa się raz, jest gotowy ponownie, gdy cena się cofnie, i trafia na PC oraz telefon. W czasie ciszy czeka na jej koniec.
+- **„Alarm cenowy” w ustawieniach:** jak często sprawdza, która cena się liczy, ile sprawdzeń z rzędu potrzeba, przypomnienia, cisza i przerwa między pytaniami. Gdy dla Steam to za dużo, sam zwalnia.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+
 ## [4.9.8] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

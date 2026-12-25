@@ -16,6 +16,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **No sign-in, no claiming:** The app only reads public pages of the stores. Fetching the game stays your job; think of it as the friend who shouts “free pizza” but does not carry it home for you.
 - **Honest about Prime:** Amazon only names the day a game begins, never the end, so the list says “end not stated”. Prime games need a paid Amazon Prime membership.
 
+## [5.0.1] – 2026-12-25
+
+### Fixed – Messenger in the demo of the iPhone app
+- **The demo chats again:** The built-in demo of the iPhone app showed an empty messenger when the app could not store its key in the Keychain. The invented people need no key, so the demo now works without one.
+- **Says what is wrong:** If the Keychain does not hand out the key for your own chats, the messenger says so. Until now it claimed that there was nobody to write to. Your chats are not touched in that case.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Added – News to Discord, Telegram and more

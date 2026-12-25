@@ -16,6 +16,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez logowania i bez odbierania:** aplikacja czyta tylko publiczne strony. Grę odbierasz samodzielnie; to kumpel, który krzyczy „darmowa pizza!”, ale nie przyniesie jej do domu.
 - **Uczciwie o Prime:** Amazon podaje tylko dzień rozpoczęcia, nigdy końca, dlatego na liście widnieje „koniec nie podany”. Gry Prime wymagają płatnego członkostwa Amazon Prime.
 
+## [5.0.1] – 2026-12-25
+
+### Naprawiono – Komunikator w wersji demo aplikacji na iPhone'a
+- **Demo znowu rozmawia:** wbudowane demo aplikacji na iPhone'a pokazywało pusty komunikator, gdy aplikacja nie mogła zapisać klucza w pęku kluczy. Zmyślone osoby nie potrzebują klucza, więc demo działa teraz bez niego.
+- **Mówi, co jest nie tak:** jeśli pęk kluczy nie wyda klucza do własnych czatów, komunikator o tym powie. Dotąd twierdził, że nikogo nie ma. Czaty pozostają nietknięte.
+
+
 ## [4.9.8] – 2026-12-25
 
 ### Dodano – Wiadomości na Discord, Telegram i inne

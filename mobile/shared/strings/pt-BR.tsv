@@ -606,6 +606,7 @@ chat_burn	Novas mensagens se autodestroem após a leitura
 chat_key_days	Nova chave de cartas após
 chat_keep_days	Apagar mensagens deste aparelho após
 ch_day_1	1 dia
+ch_shut	As Chaves não estão entregando a chave das suas conversas agora. Desbloqueie o iPhone e abra o app de novo. Nada se perdeu.
 chat_shots	Sem capturas de tela das conversas
 chat_shade	Cobrir as conversas no seletor de apps
 net_ask	O Android pergunta antes de um app poder acessar dispositivos da sua rede doméstica. Sem essa permissão, o app não encontra seu PC em casa.
