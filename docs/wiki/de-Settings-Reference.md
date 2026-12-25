@@ -39,6 +39,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `start_wait_seconds` | `3` | `staged`: Sekunden Wartezeit, wenn die Übersicht steht (0–120) |
 | `start_pause_seconds` | `2` | `staged`: Sekunden Pause zwischen zwei Teilen (0–60) |
 | `start_limit_seconds` | `90` | `staged`: nach so vielen Sekunden auch ohne Übersicht weiter (10–600) |
+| `start_pages` | `quiet` | Seiten hinter der Übersicht: `quiet` = In einem ruhigen Moment nach dem Start bauen (empfohlen) · `needed` = Erst wenn ich sie öffne (spart Arbeitsspeicher) · `together` = Alle, bevor das Fenster erscheint (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: So lange muss die Maus ruhen, bevor die nächste Seite kommt (Sekunden) (0–30) (4.9.4) |
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `tray_always` | an | Symbol neben der Uhr immer zeigen, solange das Programm läuft (4.3.0) |

@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：概要の表示後に待つ秒数 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：次の処理までの間隔、秒 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：この秒数が過ぎたら概要なしで続行 (10–600) |
+| `start_pages` | `quiet` | 概要以外のページ: `quiet` = 起動後の手が空いたときに準備（推奨） · `needed` = 開いたときだけ（メモリを節約） · `together` = ウィンドウの表示前にすべて (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 次のページまでのマウス静止時間（秒） (0–30) (4.9.4) |
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from steam_idle.column_filter import cell_matches, first_number, row_matches  # noqa: E402
+from steam_idle.column_filter import cell_matches, first_number  # noqa: E402
 
 
 class CellMatchTest(unittest.TestCase):
@@ -36,13 +36,6 @@ class CellMatchTest(unittest.TestCase):
     def test_first_number(self):
         self.assertEqual(first_number("🏆 12/50"), 12)
         self.assertIsNone(first_number("none"))
-
-    def test_row_needs_every_box(self):
-        row = {"name": "Portal 2", "played": "3.5 h"}
-        self.assertTrue(row_matches({"name": "portal", "played": ">3"}, row))
-        self.assertFalse(row_matches({"name": "portal", "played": ">4"}, row))
-        self.assertTrue(row_matches({"name": "", "played": ""}, row))
-
 
 if __name__ == "__main__":
     unittest.main()

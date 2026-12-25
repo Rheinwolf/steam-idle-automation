@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 4.9.1 | Menos bloqueos: Free Packages, el inventario y las estadísticas ya no frenan la ventana | ✅ |
 | 4.9.2 | Ritmo de desbloqueo según perfiles reales: varios perfiles, vista previa y perfil propio por juego, noches tranquilas | ✅ |
 | 4.9.3 | Partidas de juegos que no son de Steam y copias más seguras de las partidas en el registro de Windows | ✅ |
+| 4.9.4 | Inicio relámpago: la ventana se abre en cuanto está listo el resumen, las demás páginas llegan en un momento tranquilo | ✅ |
 
 ## Comunidad
 

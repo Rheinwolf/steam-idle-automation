@@ -440,6 +440,7 @@ steam-idle serve playtime
 | 4.9.1 | Fewer freezes: Free Packages, inventory and statistics no longer hold up the window | ✅ |
 | 4.9.2 | Unlock pace after real profiles: several profiles, preview per game, own profile per game, quiet nights | ✅ |
 | 4.9.3 | Savegames of games that are not from Steam, and safer backups of saves in the Windows registry | ✅ |
+| 4.9.4 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
 
 ## For developers
 

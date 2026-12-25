@@ -39,6 +39,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `start_wait_seconds` | `3` | `staged` : secondes d'attente une fois l'aperçu affiché (0–120) |
 | `start_pause_seconds` | `2` | `staged` : secondes entre deux parties (0–60) |
 | `start_limit_seconds` | `90` | `staged` : continuer sans l'aperçu après ce nombre de secondes (10–600) |
+| `start_pages` | `quiet` | Pages derrière l'aperçu: `quiet` = Les préparer dans un moment calme après le démarrage (recommandé) · `needed` = Seulement quand je les ouvre (économise la mémoire) · `together` = Toutes avant l'apparition de la fenêtre (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Repos de la souris avant la page suivante (secondes) (0–30) (4.9.4) |
 | `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |

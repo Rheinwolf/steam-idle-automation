@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.9.4] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [4.9.3] – 2026-12-25
 
 ### Dodano – Zapisy gier spoza Steam, bezpieczniejszy rejestr

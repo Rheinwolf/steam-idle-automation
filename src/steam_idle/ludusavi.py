@@ -65,7 +65,6 @@ SCOPES = (SCOPE_LIBRARY, SCOPE_INSTALLED, SCOPE_OFF)
 # placeholders that are turned back into portable form, longest/most specific first
 PORTABLE_ORDER = ("<base>", "<winLocalAppDataLow>", "<winLocalAppData>", "<winAppData>", "<winDocuments>",
                   "<winPublic>", "<winProgramData>", "<winDir>", "<xdgData>", "<xdgConfig>", "<root>", "<home>")
-GLOB_CHARS = re.compile(r"[*?\[]")
 
 
 def norm_title(name: str) -> str:

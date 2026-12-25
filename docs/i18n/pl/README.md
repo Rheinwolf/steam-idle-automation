@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 4.9.1 | Mniej zawieszeń: Free Packages, ekwipunek i statystyki nie wstrzymują już okna | ✅ |
 | 4.9.2 | Tempo odblokowywania według prawdziwych profili: kilka profili, podgląd i własny profil dla gry, spokojne noce | ✅ |
 | 4.9.3 | Zapisy gier spoza Steam i bezpieczniejsze kopie zapisów z rejestru Windows | ✅ |
+| 4.9.4 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
 
 ## Społeczność
 

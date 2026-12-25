@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.9.4] – 2026-12-25
+
+### Zmienione – Błyskawiczny start i wielkie porządki
+- **Okno otwiera się dużo wcześniej:** Dotąd budowało wszystkie dziewięć stron, zanim pokazało pierwszą. Teraz otwiera się z przeglądem. W naszym środowisku testowym trwało to 0,9 zamiast około 3 sekund; na twoim komputerze zależy to od komputera.
+- **Pozostałe strony dochodzą po cichu:** Są przygotowywane jedna po drugiej, gdy mysz i klawiatura odpoczywają. Kliknięta strona jest od razu. W ustawieniach można wybrać inaczej: dopiero przy otwarciu (oszczędza pamięć) albo wszystkie, zanim pojawi się okno.
+- **Wielkie porządki:** Zniknęło około 50 funkcji i wartości, których nic już nie używało. Twoje ustawienia, dane i funkcje pozostają bez zmian.
+
 ## [4.9.2] – 2026-12-25
 
 ### Dodano – Tempo odblokowywania według prawdziwych profili

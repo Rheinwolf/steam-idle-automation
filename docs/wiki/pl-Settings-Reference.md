@@ -39,6 +39,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `start_wait_seconds` | `3` | `staged`: sekundy czekania po wyświetleniu przeglądu (0–120) |
 | `start_pause_seconds` | `2` | `staged`: sekundy między dwiema częściami (0–60) |
 | `start_limit_seconds` | `90` | `staged`: po tylu sekundach kontynuuj bez przeglądu (10–600) |
+| `start_pages` | `quiet` | Strony poza przeglądem: `quiet` = Buduj w spokojnej chwili po starcie (zalecane) · `needed` = Dopiero gdy je otworzę (oszczędza pamięć) · `together` = Wszystkie, zanim pojawi się okno (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Spoczynek myszy przed następną stroną (sekundy) (0–30) (4.9.4) |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |

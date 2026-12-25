@@ -45,7 +45,6 @@ FORMAT = "sia-master-key"
 SERVICE = "SteamIdleAutomation"
 ACCOUNT = "master-key"
 KEY_BYTES = 32
-VAULTS = ("dpapi", "keychain", "secret-service", "file")
 
 _lock = threading.Lock()
 _key: Optional[bytes] = None

@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 4.9.1 | Menos travamentos: Free Packages, inventário e estatísticas não seguram mais a janela | ✅ |
 | 4.9.2 | Ritmo de desbloqueio conforme perfis reais: vários perfis, prévia e perfil próprio por jogo, noites tranquilas | ✅ |
 | 4.9.3 | Saves de jogos que não são da Steam e backups mais seguros dos saves no registro do Windows | ✅ |
+| 4.9.4 | Início relâmpago: a janela abre assim que a visão geral está pronta, as outras páginas vêm num momento calmo | ✅ |
 
 ## Comunidade
 

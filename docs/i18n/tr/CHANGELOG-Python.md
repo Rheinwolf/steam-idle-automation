@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.9.4] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [4.9.3] – 2026-12-25
 
 ### Eklendi – Steam dışı oyunların kayıtları, daha güvenli kayıt defteri

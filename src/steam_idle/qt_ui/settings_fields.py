@@ -728,10 +728,14 @@ GROUPS: tuple[Group, ...] = (
         ), "autostart_hint"),
         Section("sto_title", (
             choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
+            choice("start_pages", _pairs("stp_", start_order.PAGES), "stp_title", "stp_hint"),
         )),
         Section(items=tuple(
             number(key, *start_order.LIMITS[key][:2], 1, "sto_" + key.split("_")[1],
-                   needs=lambda s: s.start_order == start_order.STAGED) for key in start_order.LIMITS), advanced=True),
+                   needs=lambda s: s.start_order == start_order.STAGED)
+            for key in ("start_wait_seconds", "start_pause_seconds", "start_limit_seconds")) + (
+            number("start_pages_seconds", *start_order.LIMITS["start_pages_seconds"][:2], 1, "stp_seconds",
+                   needs=lambda s: s.start_pages == start_order.PAGES_QUIET),), advanced=True),
         Section("stopall_btn", (
             choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
             choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),

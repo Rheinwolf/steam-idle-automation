@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：總覽顯示後等待的秒數 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：兩個部分之間的秒數 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：超過此秒數後沒有總覽也繼續 (10–600) |
+| `start_pages` | `quiet` | 總覽以外的頁面: `quiet` = 啟動後在空閒時準備（建議） · `needed` = 僅在我開啟時（節省記憶體） · `together` = 在視窗出現之前全部準備 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 準備下一頁前滑鼠需靜止（秒） (0–30) (4.9.4) |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |

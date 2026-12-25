@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.9.4] – 2026-12-25
+
+### Değişti – Yıldırım başlangıç ve büyük temizlik
+- **Pencere çok daha erken açılır:** Eskiden ilk sayfayı göstermeden önce dokuz sayfanın tümünü hazırlardı. Artık genel bakışla açılıyor. Test ortamımızda bu yaklaşık 3 yerine 0,9 saniye sürdü; sizin bilgisayarınızda bilgisayara bağlıdır.
+- **Diğer sayfalar sessizce gelir:** Fare ve klavye dinlenirken birbiri ardına hazırlanırlar. Tıkladığınız sayfa hemen gelir. Ayarlarda başka türlü seçebilirsiniz: yalnızca açılınca (bellek tasarrufu) ya da pencere görünmeden önce hepsi.
+- **Büyük temizlik:** Artık hiçbir şeyin kullanmadığı yaklaşık 50 işlev ve değer kaldırıldı. Ayarlarınız, verileriniz ve işlevleriniz olduğu gibi kalır.
+
 ## [4.9.2] – 2026-12-25
 
 ### Eklendi – Gerçek profillere göre açma temposu

@@ -39,6 +39,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
 | `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
+| `start_pages` | `quiet` | Pages behind the overview: `quiet` = Build them in a quiet moment after the start (recommended) · `needed` = Only when I open them (saves memory) · `together` = All of them before the window appears (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Mouse must rest this long before the next page (seconds) (0–30) (4.9.4) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |

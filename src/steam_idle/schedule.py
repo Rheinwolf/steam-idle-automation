@@ -211,15 +211,6 @@ def parallel_limit(rules: Iterable[dict], mode: str, now: _dt.datetime) -> int:
     return min(limits) if limits else 0
 
 
-def matching_rule(rules: Iterable[dict], mode: str, now: _dt.datetime) -> Optional[dict]:
-    """The rule that decides right now (a covering block rule first, then an allow rule)."""
-    counting = [r for r in active_rules(rules, mode, now) if window_covers(r, now)]
-    for r in counting:
-        if r["action"] == "block":
-            return r
-    return counting[0] if counting else None
-
-
 def _candidates(rules: Iterable[dict], now: _dt.datetime, days: int) -> list[_dt.datetime]:
     base = now.replace(hour=0, minute=0, second=0, microsecond=0)
     times: set[_dt.datetime] = set()
