@@ -434,6 +434,7 @@ steam-idle serve playtime
 | 4.9.5 | Gerenciar celulares: lista de todos os celulares pareados, permissões para cada um (só ver, controlar, admin), desconectar um só | ✅ |
 | 4.9.6 | Mensageiro entre o PC e os celulares: conversas individuais e em grupo, com criptografia de ponta a ponta | ✅ |
 | 4.9.7 | Conjuntos de conquistas com barras e meta própria; o desbloqueio à mão ignora o que está fora de alcance | ✅ |
+| 4.9.8 | Avisos no Discord, Telegram, Home Assistant ou em um endereço seu, cada um com sua escolha de mensagens e um botão de teste | ✅ |
 
 ## Comunidade
 

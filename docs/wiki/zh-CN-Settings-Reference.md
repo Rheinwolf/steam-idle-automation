@@ -510,6 +510,19 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `started` = 有任务启动 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
+| `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 你的机器人的令牌 / 聊天编号或 @频道 / 群组话题（编号，0 = 无） |
+| `out_home_way` | `panel` | Home Assistant: 送达形式: `panel` = Home Assistant 内的通知, `notify` = 发给设备的消息（notify）, `event` = 供自动化使用的事件, `webhook` = Webhook（无需令牌） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 的地址 / 长期访问令牌 / 服务，例如 mobile_app_my_phone / Webhook 的 ID（请保密） |
+| `out_web_url` / `out_web_token` | – | 自己的地址（Webhook）: 地址（https://…） / 访问令牌（可选，以 Bearer 发送） |
+| `out_web_form` | `json` | 格式: `json` = 包含全部细节的 JSON, `slack` = Slack（也适用于 Mattermost、Rocket.Chat）, `text` = 纯文本 |
+| `out_home_alive` / `out_web_alive` | 0 | 存活信号间隔（分钟，0 = 无） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 关 / 22 / 8 | 安静时段：无声送达 / 安静开始（点） / 安静结束（点） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 关 / 200 | 汇总已完成的游戏（分钟，0 = 立即通知） / 写出这台电脑的名称 / 每天最多消息数 |
 | `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
 | `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
 | `phone_login_notify` | 开 | 需要登录时通知手机 |

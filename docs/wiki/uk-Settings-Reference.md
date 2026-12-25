@@ -510,6 +510,19 @@
 | `push_alarm_loud` | вимк. | Тривога про втрату зв'язку може лунати й тоді |
 | `push_day_max` | 100 | Не більше повідомлень на день |
 | `push_click` | увімк. | Дотик до повідомлення відкриває наш застосунок |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | вимк. | Повідомлення в Discord, Telegram та інші – Надсилати повідомлення сюди (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Про що повідомляти: `game` = Гра досягла мети, `finished` = Усе готово, `stopped` = Зупинено, хоча ще не все готово, `standby` = Очікування нових ігор, `free` = Додано нові безкоштовні пакети, `event` = Події Steam (розпродажі, наліпки, дати), `check` = Розтяжка: контроль часу гри, `limit` = Усі місця Steam зайняті, `net` = Обрив інтернету, `morning` = Ранковий звіт, `started` = Щось запущено |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | увімк. | Називати ігри |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | вимк. | Завжди надходять без звуку |
+| `out_discord_url` / `out_discord_card` | – / увімк. | Discord: URL вебхука (тримайте в таємниці) / Кольоровою карткою замість простого тексту |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Токен вашого бота / Номер чату або @канал / Тема групи (номер, 0 = немає) |
+| `out_home_way` | `panel` | Home Assistant: Надходить як: `panel` = Сповіщення в Home Assistant, `notify` = Повідомлення на пристрій (notify), `event` = Подія для автоматизацій, `webhook` = Вебхук (без токена) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Адреса Home Assistant / Довготривалий токен доступу / Служба, наприклад mobile_app_my_phone / ID вебхука (тримайте в таємниці) |
+| `out_web_url` / `out_web_token` | – | Власна адреса (вебхук): Адреса (https://…) / Токен доступу (необов'язково, передається як Bearer) |
+| `out_web_form` | `json` | Формат: `json` = JSON з усіма подробицями, `slack` = Slack (а також Mattermost, Rocket.Chat), `text` = Простий текст |
+| `out_home_alive` / `out_web_alive` | 0 | Сигнал життя кожні (хвилин, 0 = немає) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | вимк. / 22 / 8 | Тихі години: надходять без звуку / Тиша з (година) / Тиша до (година) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / вимк. / 200 | Збирати готові ігри (хвилин, 0 = повідомляти одразу) / Вказувати ім'я цього ПК / Не більше повідомлень на день |
 | `phone_login` (4.4.6) | увімк. | Вхід у Steam через телефон: Дозволити вхід через телефон |
 | `phone_login_keep` | увімк. | Зберігати цей вхід зашифрованим і подовжувати його автоматично |
 | `phone_login_notify` | увімк. | Повідомляти на телефон, коли потрібен вхід |

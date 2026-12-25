@@ -510,6 +510,19 @@
 | `push_alarm_loud` | बंद | ऑफ़लाइन अलार्म तब भी बज सकता है |
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `started` = कुछ शुरू हुआ |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
+| `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: आपके बॉट का टोकन / चैट का नंबर या @चैनल / समूह का विषय (नंबर, 0 = नहीं) |
+| `out_home_way` | `panel` | Home Assistant: किस रूप में पहुँचे: `panel` = Home Assistant में सूचना, `notify` = किसी डिवाइस पर संदेश (notify), `event` = ऑटोमेशन के लिए इवेंट, `webhook` = वेबहुक (बिना टोकन) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant का पता / लंबी अवधि का एक्सेस टोकन / सेवा, जैसे mobile_app_my_phone / वेबहुक की ID (गुप्त रखें) |
+| `out_web_url` / `out_web_token` | – | आपका अपना पता (वेबहुक): पता (https://…) / एक्सेस टोकन (वैकल्पिक, Bearer के रूप में) |
+| `out_web_form` | `json` | प्रारूप: `json` = सभी विवरण वाला JSON, `slack` = Slack (Mattermost, Rocket.Chat भी), `text` = सादा पाठ |
+| `out_home_alive` / `out_web_alive` | 0 | जीवित होने का संकेत हर (मिनट, 0 = नहीं) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | बंद / 22 / 8 | शांत समय: बिना आवाज़ आते हैं / शांति शुरू (बजे) / शांति समाप्त (बजे) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / बंद / 200 | पूरे हुए गेम इकट्ठा करें (मिनट, 0 = तुरंत) / इस PC का नाम बताएँ / प्रतिदिन अधिकतम संदेश |
 | `phone_login` (4.4.6) | चालू | फ़ोन से Steam साइन-इन: फ़ोन से साइन-इन की अनुमति दें |
 | `phone_login_keep` | चालू | यह साइन-इन एन्क्रिप्ट करके रखें और अपने-आप नवीनीकृत करें |
 | `phone_login_notify` | चालू | साइन-इन की ज़रूरत होने पर फ़ोन को बताएँ |

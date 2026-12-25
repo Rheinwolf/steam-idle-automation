@@ -68,6 +68,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 - Control remoto fuera de casa (4.5.9, solo si lo configuras): los mensajes sellados pasan por tu propia cuenta de Cloudflare. Cloudflare ve direcciones de internet, hora y tamaño, pero no el contenido.
 - Notificaciones – directamente desde la app del móvil (4.7.5): Los avisos son opcionales. La app pregunta ella misma a tu PC por novedades. Solo si pones una clave push de Apple en tu propio buzón de Cloudflare, ese buzón guarda la dirección push de este iPhone y Apple entrega un aviso breve y general, sin nombres de juegos. La app aparte ntfy es otra vía, con sus propias normas.
 - Mensajería (4.9.6): Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo. El PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
+- Avisos a Discord, Telegram, Home Assistant o una dirección propia (4.9.8, solo si los configuras): el mensaje va directamente desde tu PC. Discord y Telegram pueden leerlo y ven tu dirección IP. Los nombres de juegos se pueden omitir.
 
 ## Secretos
 

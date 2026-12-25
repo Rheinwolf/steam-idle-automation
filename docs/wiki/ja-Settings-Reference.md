@@ -510,6 +510,19 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `started` = 何かが開始された |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
+| `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: ボットのトークン / チャットの番号または @チャンネル / グループのトピック（番号、0 = なし） |
+| `out_home_way` | `panel` | Home Assistant: 届く形: `panel` = Home Assistant 内の通知, `notify` = 端末へのメッセージ（notify）, `event` = オートメーション用イベント, `webhook` = Webhook（トークン不要） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant のアドレス / 長期アクセストークン / サービス（例：mobile_app_my_phone） / Webhook の ID（秘密に） |
+| `out_web_url` / `out_web_token` | – | 自分のアドレス（Webhook）: アドレス（https://…） / アクセストークン（任意、Bearer として送信） |
+| `out_web_form` | `json` | 形式: `json` = すべての詳細を含む JSON, `slack` = Slack（Mattermost、Rocket.Chat も）, `text` = プレーンテキスト |
+| `out_home_alive` / `out_web_alive` | 0 | 生存信号の間隔（分、0 = なし） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | オフ / 22 / 8 | 静かな時間帯：音なしで届く / 静かな時間の開始（時） / 静かな時間の終了（時） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / オフ / 200 | 完了したゲームをまとめる時間（分、0 = すぐ通知） / この PC の名前を含める / 1 日の最大メッセージ数 |
 | `phone_login` (4.4.6) | オン | スマホで Steam にサインイン： スマホでのサインインを許可 |
 | `phone_login_keep` | オン | このサインインを暗号化して保存し、自動で更新する |
 | `phone_login_notify` | オン | サインインが必要なときにスマホへ知らせる |

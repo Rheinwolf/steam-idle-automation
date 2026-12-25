@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [4.9.8] – 2026-12-25
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [4.9.7] – 2026-12-25
 
 ### 带目标的成就组

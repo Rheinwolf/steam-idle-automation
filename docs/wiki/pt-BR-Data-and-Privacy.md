@@ -68,6 +68,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 - Controle fora de casa (4.5.9, só se você configurar): mensagens lacradas passam pela sua própria conta da Cloudflare. A Cloudflare vê endereços de internet, horário e tamanho, mas não o conteúdo.
 - Notificações – direto do app do celular (4.7.5): As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
 - Mensageiro (4.9.6): Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
+- Avisos no Discord, Telegram, Home Assistant ou em um endereço seu (4.9.8, só se você configurar): a mensagem sai direto do seu PC. O Discord e o Telegram podem lê-la e veem seu endereço IP. Os nomes dos jogos podem ser omitidos.
 
 ## Segredos
 

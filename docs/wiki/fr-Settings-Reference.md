@@ -510,6 +510,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_alarm_loud` | désactivé | L'alarme hors ligne peut sonner même alors |
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | désactivé | Messages vers Discord, Telegram et plus – Envoyer les messages ici (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `started` = Quelque chose a démarré |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | activé | Mentionner le nom des jeux |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | désactivé | Toujours arriver sans son |
+| `out_discord_url` / `out_discord_card` | – / activé | Discord: URL du webhook (à garder secrète) / Sous forme de carte colorée plutôt que de texte simple |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Jeton de votre bot / Numéro du chat ou @canal / Sujet d'un groupe (numéro, 0 = aucun) |
+| `out_home_way` | `panel` | Home Assistant: Arrive sous forme de: `panel` = Notification dans Home Assistant, `notify` = Message à un appareil (notify), `event` = Événement pour automatisations, `webhook` = Webhook (sans jeton) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Adresse de Home Assistant / Jeton d'accès longue durée / Service, par exemple mobile_app_mon_telephone / ID du webhook (à garder secret) |
+| `out_web_url` / `out_web_token` | – | Votre propre adresse (webhook): Adresse (https://…) / Jeton d'accès (facultatif, envoyé en Bearer) |
+| `out_web_form` | `json` | Format: `json` = JSON avec tous les détails, `slack` = Slack (aussi Mattermost, Rocket.Chat), `text` = Texte simple |
+| `out_home_alive` / `out_web_alive` | 0 | Signe de vie toutes les (minutes, 0 = aucun) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | désactivé / 22 / 8 | Heures calmes : arrivée sans son / Calme à partir de (heure) / Calme jusqu'à (heure) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / désactivé / 200 | Regrouper les jeux terminés pendant (minutes, 0 = tout de suite) / Mentionner le nom de ce PC / Nombre maximal de messages par jour |
 | `phone_login` (4.4.6) | activé | Connexion à Steam avec le téléphone: Autoriser la connexion avec le téléphone |
 | `phone_login_keep` | activé | Conserver cette connexion chiffrée et la renouveler automatiquement |
 | `phone_login_notify` | activé | Prévenir le téléphone quand une connexion est nécessaire |

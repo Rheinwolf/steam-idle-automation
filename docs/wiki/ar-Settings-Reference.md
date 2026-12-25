@@ -510,6 +510,19 @@
 | `push_alarm_loud` | معطّل | يمكن لإنذار الانقطاع أن يرن حتى حينها |
 | `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
 | `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | معطّل | رسائل إلى Discord وTelegram وغيرهما – إرسال الرسائل إلى هنا (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `event` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `check` = سلك الإنذار: مراقبة وقت اللعب, `limit` = كل أماكن Steam مشغولة, `net` = انقطاع الإنترنت, `morning` = تقرير الصباح, `started` = بدأ تشغيل شيء ما |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | مفعّل | ذكر أسماء الألعاب |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | معطّل | تصل دائمًا بلا صوت |
+| `out_discord_url` / `out_discord_card` | – / مفعّل | Discord: عنوان Webhook (أبقه سريًا) / كبطاقة ملوّنة بدل النص العادي |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: رمز البوت الخاص بك / رقم المحادثة أو ‎@القناة / موضوع في مجموعة (رقم، 0 = بلا) |
+| `out_home_way` | `panel` | Home Assistant: تصل بصفة: `panel` = إشعار داخل Home Assistant, `notify` = رسالة إلى جهاز (notify), `event` = حدث للأتمتة, `webhook` = Webhook (بلا رمز) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | عنوان Home Assistant / رمز وصول طويل الأمد / الخدمة، مثل mobile_app_my_phone / معرّف Webhook (أبقه سريًا) |
+| `out_web_url` / `out_web_token` | – | عنوانك الخاص (Webhook): العنوان (https://…) / رمز الوصول (اختياري، يُرسل كـ Bearer) |
+| `out_web_form` | `json` | الصيغة: `json` = ‏JSON بكل التفاصيل, `slack` = Slack (وأيضًا Mattermost وRocket.Chat), `text` = نص عادي |
+| `out_home_alive` / `out_web_alive` | 0 | إشارة حياة كل (دقائق، 0 = بلا) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | معطّل / 22 / 8 | ساعات الهدوء: تصل بلا صوت / الهدوء من (الساعة) / الهدوء حتى (الساعة) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / معطّل / 200 | تجميع الألعاب المكتملة لمدة (دقائق، 0 = فورًا) / ذكر اسم هذا الحاسوب / أقصى عدد رسائل في اليوم |
 | `phone_login` (4.4.6) | مفعّل | تسجيل الدخول إلى Steam بالهاتف: السماح بتسجيل الدخول بالهاتف |
 | `phone_login_keep` | مفعّل | حفظ تسجيل الدخول هذا مشفّرًا وتجديده تلقائيًا |
 | `phone_login_notify` | مفعّل | إبلاغ الهاتف عند الحاجة إلى تسجيل الدخول |

@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Dodano – Wiadomości na Discord, Telegram i inne
+- **Cztery nowe miejsca na wiadomości:** Discord, Telegram, Home Assistant i dowolny własny webhook (n8n, Node-RED, Slack …). Trafiają tam ukończone gry, zatrzymania, darmowe pakiety, wydarzenia Steam, awarie internetu i raport poranny, także bez telefonu.
+- **Każdy używa własnych dostępów:** pośrodku nie ma żadnej wspólnej usługi, a wszystko jest wyłączone, dopóki tego nie włączysz. Adresy i tokeny są zapisywane w postaci zaszyfrowanej i zamazywane w dzienniku.
+- **Każde miejsce ma swoje zasady:** które wiadomości, z nazwami gier czy bez, po cichu czy nie. Cisza nocna, zbieranie i limit dzienny obowiązują wszędzie. Home Assistant i własny adres mogą też dostawać regularny znak życia.
+- **Najpierw test, potem zaufanie:** każde miejsce ma przycisk testu i jasno mówi, co jest nie tak. Czat Telegrama znajdziesz jednym przyciskiem. Gdy jedna usługa się zawiesi, inne i gry działają dalej.
+
 ## [4.9.6] – 2026-12-25
 
 ### Dodano – Komunikator między komputerem a telefonami, szyfrowany end-to-end

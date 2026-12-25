@@ -510,6 +510,19 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `started` = 무언가 시작됨 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
+| `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 봇 토큰 / 채팅 번호 또는 @채널 / 그룹 주제(번호, 0 = 없음) |
+| `out_home_way` | `panel` | Home Assistant: 도착 형태: `panel` = Home Assistant 안의 알림, `notify` = 기기로 보내는 메시지(notify), `event` = 자동화용 이벤트, `webhook` = 웹훅(토큰 없음) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 주소 / 장기 액세스 토큰 / 서비스, 예: mobile_app_my_phone / 웹훅 ID(비밀로 유지) |
+| `out_web_url` / `out_web_token` | – | 내 주소(웹훅): 주소(https://…) / 액세스 토큰(선택, Bearer로 전송) |
+| `out_web_form` | `json` | 형식: `json` = 모든 세부 정보가 담긴 JSON, `slack` = Slack(Mattermost, Rocket.Chat 포함), `text` = 일반 텍스트 |
+| `out_home_alive` / `out_web_alive` | 0 | 생존 신호 간격(분, 0 = 없음) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 꺼짐 / 22 / 8 | 조용한 시간: 소리 없이 도착 / 조용한 시간 시작(시) / 조용한 시간 끝(시) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 꺼짐 / 200 | 완료된 게임 모으기(분, 0 = 바로 알림) / 이 PC의 이름 표시 / 하루 최대 메시지 수 |
 | `phone_login` (4.4.6) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
 | `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
 | `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |

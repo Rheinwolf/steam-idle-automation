@@ -30,9 +30,16 @@ ENTROPY = b"SteamIdleAutomation/config-secrets/v1"  # DPAPI extra entropy (dpapi
 # Keys of config.json that hold secrets (v3.7.9: the Steam login cookies too).
 SECRET_KEYS = ("api_key", "itad_key", "igdb_client_secret", "remote_token", "remote_pair_secret", "ai_key", "sgdb_key",
                "free_sessionid", "free_steam_login_secure", "push_topic", "push_token", "ladder_key",
-               "remote_relay_access", "remote_relay_key", "remote_phones")
+               "remote_relay_access", "remote_relay_key", "remote_phones",
+               "out_discord_url", "out_telegram_token", "out_telegram_chat", "out_home_token", "out_home_hook",
+               "out_web_url", "out_web_token")
 
 CRYPTPROTECT_UI_FORBIDDEN = 0x1
+
+
+def values_of(settings: object) -> list[str]:
+    """Every secret of these settings, for the log to black out."""
+    return [str(getattr(settings, key, "") or "") for key in SECRET_KEYS]
 
 
 class Backend(Protocol):

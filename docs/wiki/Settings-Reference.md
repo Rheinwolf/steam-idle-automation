@@ -510,6 +510,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `started` = Something was started |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
+| `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token of your bot / Number of the chat or @channel / Topic of a group (number, 0 = none) |
+| `out_home_way` | `panel` | Home Assistant: Arrives as: `panel` = Note in Home Assistant, `notify` = Message to a device (notify), `event` = Event for automations, `webhook` = Webhook (without a token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Address of Home Assistant / Long-lived access token / Service, such as mobile_app_my_phone / ID of the webhook (keep it secret) |
+| `out_web_url` / `out_web_token` | – | Your own address (webhook): Address (https://…) / Access token (optional, sent as Bearer) |
+| `out_web_form` | `json` | Format: `json` = JSON with every detail, `slack` = Slack (also Mattermost, Rocket.Chat), `text` = Plain text |
+| `out_home_alive` / `out_web_alive` | 0 | Sign of life every (minutes, 0 = none) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | off / 22 / 8 | Quiet hours: arrive without a sound / Quiet from (hour) / Quiet until (hour) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / off / 200 | Collect finished games for (minutes, 0 = tell at once) / Mention the name of this PC / Messages per day at most |
 | `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
 | `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
 | `phone_login_notify` | on | Tell the phone when a sign-in is needed |
