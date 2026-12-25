@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.7.2] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_phones.py`)
+
 ## [2.7.1] – 2026-12-25
 
 ### Fixed – The Setup no longer gives up because of a program that has already ended

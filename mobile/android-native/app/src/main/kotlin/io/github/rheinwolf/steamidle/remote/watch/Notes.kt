@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -25,6 +26,8 @@ fun Context.allowed(permission: String) = ContextCompat.checkSelfPermission(this
 
 /** Android 17 lets an app into the home network only when the user agrees. */
 val Context.mayUseHome get() = Build.VERSION.SDK_INT < 37 || allowed(Manifest.permission.ACCESS_LOCAL_NETWORK)
+/** A VPN is on, which often blocks the way to a PC in the same Wi-Fi. */
+val Context.vpn: Boolean get() = getSystemService(ConnectivityManager::class.java).run { getNetworkCapabilities(activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
 val Context.mayNotify get() = NotificationManagerCompat.from(this).areNotificationsEnabled()
 
 fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }, ring = { pc, letter -> Notes.letter(context, pc, letter) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }

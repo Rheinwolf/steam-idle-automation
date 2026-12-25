@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.7.2] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_phones.py`)
+
 ## [2.7.1] – 2026-12-25
 
 ### Opgelost – De Setup geeft niet meer op vanwege een programma dat al gestopt is

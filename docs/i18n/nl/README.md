@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 2.6.9 | Opgelost: Zelfvernietigingsmodus op de Mac | ✅ |
 | 2.7.0 | Opgelost: Eén vermelding in de taakbalk en het Startmenu van Windows | ✅ |
 | 2.7.1 | Opgelost: De Setup geeft niet meer op vanwege een programma dat al gestopt is | ✅ |
+| 2.7.2 | Een telefoon vanaf elke plek koppelen, via mobiele data en met een VPN aan | ✅ |
 
 ## Community
 

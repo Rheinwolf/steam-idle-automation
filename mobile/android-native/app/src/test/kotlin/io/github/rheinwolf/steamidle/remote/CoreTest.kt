@@ -127,6 +127,10 @@ class CoreTest {
         val typed = Pairing.parse("pc.local", "k7qm-3xrp")!!
         assertEquals(listOf("pc.local", Pairing.PORT, "K7QM3XRP", null), listOf(typed.host, typed.port, typed.token, typed.https))
         for (bad in listOf("", "ftp://a/?t=X", "https://a:1/")) assertNull(Pairing.parse(bad))
+        val a = "A".repeat(43); val i = "E".repeat(43)
+        assertEquals(RelayWay("https://sia.example.workers.dev", a, i), Pairing.parse(" https://sia.example.workers.dev/#a=$a&i=$i ")!!.invite)
+        assertNull(t.invite)
+        for (bad in listOf("http://sia.example/#a=$a&i=$i", "https://me@sia.example/#a=$a&i=$i", "https://sia.example/#a=$a&i=short", "https://sia.example/#i=$i")) assertNull(Pairing.parse(bad))
     }
 
     @Test fun qrCodes() {

@@ -19,6 +19,7 @@ import io.github.rheinwolf.steamidle.remote.watch.Notes
 import io.github.rheinwolf.steamidle.remote.watch.Updater
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import io.github.rheinwolf.steamidle.remote.watch.news
+import io.github.rheinwolf.steamidle.remote.watch.vpn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -30,6 +31,7 @@ class MainActivity : ComponentActivity() {
                 AppModel(Store.of(app), object : Phone {
                     override fun sync() { Watching.sync(app); Updater.sync(app) }
                     override val lineRuns get() = LineService.running
+                    override val vpn get() = app.vpn
                     override suspend fun check() = news(app).checkAll()
                     override fun readChat(pc: String, chat: String) = Notes.readChat(app, pc, chat)
                 })

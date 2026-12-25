@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.7.2] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +4 (`tests/test_phones.py`)
+
 ## [2.7.1] – 2026-12-25
 
 ### Düzeltildi – Setup, çoktan sona ermiş bir program yüzünden artık pes etmiyor

@@ -10,8 +10,8 @@ import webbrowser
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QRect, QSize, Qt, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
+from PySide6.QtCore import QSize, Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QButtonGroup, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -27,7 +27,7 @@ from ..cleanup import cleanup_steam_leftovers, restart_steam
 from ..library import find_steam_folder
 from . import settings_fields as sf
 from .collections_dialog import open_collections
-from .common import TextDialog, ask, in_background, mnemonic_safe, plain, tell
+from .common import TextDialog, ask, in_background, mnemonic_safe, plain, qr_pixmap, tell
 from .part_accounts import AccountBackups, Accounts
 from .part_ai import Ai, AiRules
 from .part_base import Part
@@ -438,26 +438,6 @@ class OtherDevice(Part):
 
 
 # -- phone remote ------------------------------------------------------------------------------
-def qr_pixmap(text: str, size: int, ratio: float = 1.0) -> Optional[QPixmap]:
-    rows = qr.matrix(text)
-    if rows is None:
-        return None
-    n = len(rows) + 4                                       # two white modules around it
-    cell = max(1, int(size * ratio) // n)                   # whole pixels: sharp edges for the camera
-    side = max(int(size * ratio), cell * n)
-    pix = QPixmap(side, side)
-    pix.fill(QColor("white"))
-    p = QPainter(pix)
-    start = (side - cell * len(rows)) // 2
-    for y, row in enumerate(rows):
-        for x, dark in enumerate(row):
-            if dark:
-                p.fillRect(QRect(start + x * cell, start + y * cell, cell, cell), QColor("black"))
-    p.end()
-    pix.setDevicePixelRatio(ratio)
-    return pix
-
-
 class SecretDialog(MessageBoxBase):
     """The password the one-time codes are made from: generated (128 characters) or typed."""
 
