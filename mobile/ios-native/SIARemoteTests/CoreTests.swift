@@ -383,13 +383,14 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(p.chatNote, "off") // nobody expects the look of the app to change this
     }
 
-    @MainActor func testChatsLieSealedOnThePhone() throws {
+    @MainActor func testChatsLieSealedOnThePhone() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString), key = SymmetricKey(size: .bits256)
         defer { try? FileManager.default.removeItem(at: folder) }
         let first = try ChatVault(folder: folder) { key }.chat("ab12")
-        first.wipe() // saves
+        _ = try await first.sync(ChatLine(api: API(pc: Demo.pc())))
+        XCTAssertTrue(first.write("pc", "00000000"))
         let raw = try Data(contentsOf: folder.appending(path: "ab12"))
-        XCTAssertNil(raw.range(of: Data("seed".utf8)))
+        XCTAssertNil(raw.range(of: Data("00000000".utf8))); XCTAssertNil(raw.range(of: Data("seed".utf8)))
         XCTAssertEqual(try ChatVault(folder: folder) { key }.chat("ab12").state, first.state)
         XCTAssertNotEqual(try ChatVault(folder: folder) { SymmetricKey(size: .bits256) }.chat("ab12").state.seed, first.state.seed)
         XCTAssertThrowsError(try ChatVault(folder: folder) { throw ChatVault.Shut() }.chat("ab12"))
