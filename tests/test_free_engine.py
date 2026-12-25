@@ -117,6 +117,42 @@ class ListTests(FreeEngineCase):
         self.assertEqual(sorted(self.codes()), [1, 2])
         self.assertTrue(self.engine.complete)
 
+    def test_finds_outside_the_store_search_are_not_missing(self) -> None:
+        """v4.8.5: 19 finds of the listener stood there as "19 not loaded yet", and no click could load them."""
+        self.fill(game(1), game(2))
+        self.engine.imported = [77]
+        with mock.patch.object(self.engine, "live_items", lambda: [game(3), game(2)]):
+            view = self.engine._build_view()
+        self.assertEqual((len(view.entries), view.loaded, view.total, view.open), (4, 4, 4, 4))
+
+    def test_only_an_unfinished_search_has_something_left(self) -> None:
+        self.fill(game(1), game(2), complete=False)
+        self.engine.total = 10
+        with mock.patch.object(self.engine, "live_items", lambda: [game(3)]):
+            view = self.engine._build_view()
+            self.assertEqual((view.loaded, view.total), (3, 11))
+            self.engine.complete = True        # Steam's own number counts some titles twice
+            view = self.engine._build_view()
+        self.assertEqual((view.loaded, view.total), (3, 3))
+
+    def test_a_click_is_answered_while_packages_are_being_added(self) -> None:
+        self.patch(fe, "stream_all_kinds", lambda *_a, **_kw: mock.Mock(items=[game(1), game(2)], complete=True, total=2))
+        self.patch(self.engine, "live_items", lambda: [game(3)])
+        notices = lambda: [d for k, d in self.events if k == "notice"]  # noqa: E731
+        self.engine._set(claiming=True, line="Steam limit")
+        self.engine.scan()                     # started by the program itself: only the log
+        self.assertTrue(wait_for(lambda: not self.engine.scanning))
+        self.assertEqual(notices(), [])
+        self.engine.toggle_scan()
+        self.assertTrue(wait_for(lambda: not self.engine.scanning))
+        self.assertEqual([(text.count("3 / 3"), bad) for text, bad in notices()], [(1, False)])
+        self.assertEqual(self.engine.status.line, "Steam limit")
+        self.patch(fe, "stream_all_kinds", mock.Mock(side_effect=ValueError("boom")))
+        self.engine.toggle_scan()
+        self.assertTrue(wait_for(lambda: not self.engine.scanning))
+        self.assertEqual(notices()[-1], ("boom", True))
+        self.engine._set(claiming=False)
+
     def test_scan_error_is_told_and_ends(self) -> None:
         self.patch(fe, "stream_all_kinds", mock.Mock(side_effect=ValueError("boom")))
         self.engine.scan()

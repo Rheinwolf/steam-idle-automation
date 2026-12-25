@@ -4,6 +4,13 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.8.5] – 2026-12-25
+
+### Corretto – «19 non ancora caricati» anche se c'era tutto
+- **Conteggio corretto:** I pacchetti del flusso in diretta e i DLC gratuiti erano nell'elenco, ma non nel numero dei *caricati*. La pagina chiedeva quindi pacchetti che nessun clic poteva caricare. Ora conta tutto ciò che è nell'elenco, e manca qualcosa solo finché la ricerca non è davvero finita.
+- ***Carica TUTTO* risponde:** Mentre si aggiungevano pacchetti o il programma aspettava Steam, un clic non mostrava nulla. Ora un breve messaggio indica il risultato.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Novità – Ogni gioco porta con sé i suoi DLC gratuiti

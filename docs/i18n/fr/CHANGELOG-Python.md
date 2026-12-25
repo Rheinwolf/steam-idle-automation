@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.8.5] – 2026-12-25
+
+### Corrigé – « 19 pas encore chargés » alors que tout était là
+- **Un compte juste :** Les paquets du flux en direct et les DLC gratuits étaient dans la liste, mais pas dans le nombre *chargés*. La page réclamait donc des paquets qu'aucun clic ne pouvait charger. Désormais, tout ce qui est dans la liste compte, et il ne manque quelque chose que tant que la recherche n'est vraiment pas terminée.
+- ***Tout charger* répond :** Pendant l'ajout de paquets ou l'attente de Steam, un clic n'affichait rien du tout. Un court message donne maintenant le résultat.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Nouveau – Chaque jeu amène ses DLC gratuits

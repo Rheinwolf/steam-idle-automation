@@ -42,6 +42,11 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 - **Ücretsiz ama yalnızca Steam üzerinden:** bazı ücretsiz DLC'lerin web'de paketi yoktur, onları yalnızca Steam ekleyebilir. Atlananlar arasında kalırlar, sağ tık onları Steam'de açar ve istersen program bunu kendisi yapar.
 - **Karar senin:** yeni *Oyunlarının ücretsiz DLC'leri* kutusunda dokuz seçenek: hangi oyunlar, neyin öne geçeceği, neyin başlatmadan ekleneceği, bildirimler ve ne sıklıkla yeniden bakılacağı.
 
+### Her şey yerindeyken “19 henüz yüklenmedi” (4.8.5)
+
+- **Doğru sayım:** Canlı akıştan gelen paketler ve ücretsiz DLC'ler listedeydi ama *yüklenen* sayısında yoktu. Sayfa bu yüzden hiçbir tıklamanın yükleyemeyeceği paketler istiyordu. Artık listedeki her şey sayılıyor; yalnızca arama gerçekten bitmemişse eksik görünüyor.
+- ***HEPSİNİ yükle* yanıt veriyor:** Paketler eklenirken veya program Steam'i beklerken tıklamak hiçbir şey göstermiyordu. Şimdi kısa bir mesaj sonucu bildiriyor.
+
 ## Almadan önce kontroller (3.0.5)
 
 Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne olduğunu sorar ve Steam'in zaten reddedeceği paketleri atlar (temel oyunsuz DLC, mağaza sayfası olmayanlar). Zaman ve aktivasyon kazandırır.

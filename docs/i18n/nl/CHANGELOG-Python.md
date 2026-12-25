@@ -4,6 +4,13 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.5] – 2026-12-25
+
+### Opgelost – “19 nog niet geladen”, terwijl alles er al was
+- **Goed geteld:** Pakketten uit de livestroom en gratis DLC's stonden in de lijst, maar niet in het aantal *geladen*. De pagina vroeg dus om pakketten die geen klik kon laden. Nu telt alles wat in de lijst staat, en ontbreekt er alleen iets zolang het zoeken echt niet klaar is.
+- ***ALLES laden* antwoordt:** Terwijl er pakketten werden toegevoegd of het programma op Steam wachtte, liet een klik helemaal niets zien. Nu meldt een kort bericht het resultaat.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Nieuw – Elke game brengt zijn gratis DLC's mee

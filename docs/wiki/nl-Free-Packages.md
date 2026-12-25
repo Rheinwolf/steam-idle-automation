@@ -42,6 +42,11 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 - **Gratis, maar alleen via Steam:** sommige gratis DLC's hebben geen pakket op het web, alleen Steam zelf kan ze toevoegen. Ze blijven bij de overgeslagen items staan, een rechtsklik opent ze in Steam, en op verzoek doet het programma dat zelf.
 - **Jij kiest:** negen opties in het nieuwe vak *Gratis DLC's van je games*: welke games, wat vooraan komt, wat zonder start wordt toegevoegd, meldingen en hoe vaak opnieuw wordt gekeken.
 
+### “19 nog niet geladen”, terwijl alles er al was (4.8.5)
+
+- **Goed geteld:** Pakketten uit de livestroom en gratis DLC's stonden in de lijst, maar niet in het aantal *geladen*. De pagina vroeg dus om pakketten die geen klik kon laden. Nu telt alles wat in de lijst staat, en ontbreekt er alleen iets zolang het zoeken echt niet klaar is.
+- ***ALLES laden* antwoordt:** Terwijl er pakketten werden toegevoegd of het programma op Steam wachtte, liet een klik helemaal niets zien. Nu meldt een kort bericht het resultaat.
+
 ## Controles vóór het claimen (3.0.5)
 
 Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst staat, en slaat pakketten over die Steam toch zou weigeren (DLC zonder basisgame, geen winkelpagina). Scheelt tijd en activaties.

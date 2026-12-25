@@ -42,6 +42,11 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 - **Gratuit, mais seulement via Steam :** certains DLC gratuits n’ont pas de paquet sur le web, seul Steam peut les ajouter. Ils restent parmi les ignorés, un clic droit les ouvre dans Steam, et le programme peut le faire seul sur demande.
 - **À vous de choisir :** neuf options dans le nouveau bloc *DLC gratuits de vos jeux* : quels jeux, ce qui passe devant, ce qui est ajouté sans démarrer, les messages et la fréquence des vérifications.
 
+### « 19 pas encore chargés » alors que tout était là (4.8.5)
+
+- **Un compte juste :** Les paquets du flux en direct et les DLC gratuits étaient dans la liste, mais pas dans le nombre *chargés*. La page réclamait donc des paquets qu'aucun clic ne pouvait charger. Désormais, tout ce qui est dans la liste compte, et il ne manque quelque chose que tant que la recherche n'est vraiment pas terminée.
+- ***Tout charger* répond :** Pendant l'ajout de paquets ou l'attente de Steam, un clic n'affichait rien du tout. Un court message donne maintenant le résultat.
+
 ## Vérifications avant récupération (3.0.5)
 
 Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votre liste de souhaits et d'ignorés, et saute les paquets que Steam refuserait de toute façon (DLC sans jeu de base, pas de page magasin). Économise du temps et des activations.
