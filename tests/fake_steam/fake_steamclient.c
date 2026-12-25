@@ -38,7 +38,17 @@ static bool refused(const char *n) {
 static bool us_set(object_t *self, const char *n) { int i = find(n); if (i < 0 || refused(n)) return false; achieved[i] = true; return true; }
 static bool us_clear(object_t *self, const char *n) { int i = find(n); if (i < 0) return false; achieved[i] = false; return true; }
 static bool us_get_time(object_t *self, const char *n, bool *out, uint32_t *t) { int i = find(n); if (i < 0) return false; *out = achieved[i]; *t = achieved[i] ? 1700000000u : 0; return true; }
-static bool us_store(object_t *self) { stored++; return true; }
+/* v4.9.7: Steam's servers turn these down afterwards (",ACH_ONE,"): the client puts them back without a word */
+static bool us_store(object_t *self) {
+    const char *back = getenv("FAKE_TAKES_BACK");
+    char want[64];
+    stored++;
+    for (int i = 0; back && i < 3; i++) {
+        snprintf(want, sizeof want, ",%s,", names[i]);
+        if (strstr(back, want)) achieved[i] = false;
+    }
+    return true;
+}
 static const char *us_attr(object_t *self, const char *n, const char *key) { return strcmp(key, "name") == 0 ? n : ""; }
 static uint32_t us_num(object_t *self) { return 3; }
 static const char *us_name(object_t *self, uint32_t i) { return i < 3 ? names[i] : NULL; }

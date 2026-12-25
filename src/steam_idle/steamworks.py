@@ -681,12 +681,31 @@ class Steamworks:
             })
         return items
 
+    def achievement_states(self, load: bool = True) -> dict[str, bool]:
+        """API name -> unlocked (v4.9.7). ``load=False`` reads what Steam holds right now, after a change."""
+        if load and not self.load_stats():
+            return {}
+        stats = self._user_stats()
+        get_num = self._stats_fn("GetNumAchievements", c_uint32)
+        get_name = self._stats_fn("GetAchievementName", c_char_p, [c_uint32])
+        get_state = self._stats_fn("GetAchievement", c_bool, [c_char_p, POINTER(c_bool)])
+        if not (get_num and get_name and get_state):
+            raise SteamworksError("Achievement functions are missing in this DLL.")
+        out: dict[str, bool] = {}
+        for index in range(get_num(stats)):
+            name = get_name(stats, index)
+            achieved = c_bool(False)
+            if name and get_state(stats, name, ctypes.byref(achieved)):
+                out[name.decode("utf-8", "replace")] = bool(achieved.value)
+        return out
+
     def set_achievements(self, unlock: Iterable[str] = (), lock: Iterable[str] = (),
-                         skip: Optional[set[str]] = None) -> list[tuple[str, str]]:
+                         skip: Optional[set[str]] = None, closed: Iterable[str] = ()) -> list[tuple[str, str]]:
         """Unlock and lock (clear) exactly the named achievements, then save once.
 
         Returns ``(name, result)`` pairs, result = ``unlocked``, ``locked``,
-        ``unchanged``, ``protected``, ``unknown`` or ``failed``.
+        ``unchanged``, ``protected``, ``closed``, ``unknown`` or ``failed``. ``closed``: not unlocked,
+        because they need a DLC the account lacks or are archived (v4.9.7); locking them again is fine.
         """
         total = self.load_stats()
         stats = self._user_stats()
@@ -702,7 +721,7 @@ class Steamworks:
             raw = get_name(stats, index)
             if raw:
                 known.add(raw.decode("utf-8", "replace"))
-        skip = skip or set()
+        skip, shut = skip or set(), set(closed)
         results: list[tuple[str, str]] = []
         changed = 0
         for want, names in ((True, list(unlock)), (False, list(lock))):
@@ -712,6 +731,9 @@ class Steamworks:
                     continue
                 if api in skip:
                     results.append((api, "protected"))
+                    continue
+                if want and api in shut:
+                    results.append((api, "closed"))
                     continue
                 key = api.encode("utf-8")
                 if get_state is not None:

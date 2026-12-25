@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import dlc_sets, family, handoff, licence, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import ach_sets, dlc_sets, family, handoff, licence, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -499,7 +499,7 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
                    frozen: Optional[bool] = None, achievements_max: int = 0,
                    achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "",
                    achievements_natural: bool = False, achievements_delay_max: float = 0.0,
-                   achievements_pacing: str = "", dlc_mode: str = "") -> list[str]:
+                   achievements_pacing: str = "", dlc_mode: str = "", set_goals: str = "") -> list[str]:
     from .worker_launch import worker_prefix
 
     prefix = worker_prefix(frozen)
@@ -522,6 +522,8 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
             cmd += ["--achievements-pacing", achievements_pacing]
         if dlc_mode:
             cmd += ["--dlc-sets", dlc_mode]
+        if set_goals:
+            cmd += ["--set-goals", set_goals]
     if dll:
         cmd += ["--dll", dll]
     if stop_file:
@@ -617,7 +619,7 @@ class Job:
                  achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False,
                  achievements_natural: bool = False, achievements_delay_max: float = 0.0,
                  steam_path: str = "", achievements_pacing: str = "", pacing_key: str = "",
-                 dlc_mode: str = "") -> None:
+                 dlc_mode: str = "", set_goals: str = "") -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -645,7 +647,8 @@ class Job:
         cmd = worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
                              achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug,
                              achievements_natural=achievements_natural, achievements_delay_max=achievements_delay_max,
-                             steam_path=steam_path, achievements_pacing=achievements_pacing, dlc_mode=dlc_mode)
+                             steam_path=steam_path, achievements_pacing=achievements_pacing, dlc_mode=dlc_mode,
+                             set_goals=set_goals)
         self.process = subprocess.Popen(
             cmd,
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -1759,6 +1762,7 @@ class Scheduler:
                                          debug=is_debug_all(),
                                          steam_path=getattr(self.settings, "steam_path", "") or "",
                                          achievements_pacing=pacing, dlc_mode=dlc_sets.worker_mode(self.settings),
+                                         set_goals=ach_sets.worker_goals(self.settings, game.appid),
                                          pacing_key=self.settings.api_key if friend_mode and (ach_only or want_ach)
                                          else ""))
                     started = True

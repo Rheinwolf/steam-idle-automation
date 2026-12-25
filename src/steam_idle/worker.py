@@ -91,6 +91,12 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--dlc-sets", default="", choices=("", "missing", "all"),
                         help="leave out achievements of DLCs this account does not have "
                              "(all = archived sets as well, see dlc_sets.py)")
+    parser.add_argument("--set-goals", default="", metavar="pick=common;base=100%;3=50%",
+                        help="unlock every achievement set only up to its goal (see ach_sets.py)")
+    parser.add_argument("--sets-language", default="english",
+                        help="achievement view: language for the names of the sets")
+    parser.add_argument("--names-file", default="",
+                        help="achievement view: JSON file with \"unlock\" and \"lock\", for long lists")
     parser.add_argument("--list-achievements", action="store_true",
                         help="print every achievement as 'ACH_ITEM <json>' and exit")
     parser.add_argument("--unlock", default="", help="comma-separated achievement API names to unlock")
@@ -134,6 +140,19 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         args.seconds = ACHIEVEMENT_FLUSH_SECONDS
     args.unlock_names = split_names(args.unlock)
     args.lock_names = split_names(args.lock)
+    if args.names_file:
+        try:
+            with open(args.names_file, encoding="utf-8") as handle:
+                names = json.load(handle)
+            args.unlock_names += [str(n) for n in names.get("unlock", ())]
+            args.lock_names += [str(n) for n in names.get("lock", ())]
+        except (OSError, ValueError, AttributeError, TypeError) as exc:
+            parser.error(f"--names-file: {exc.__class__.__name__}")
+    if args.set_goals:
+        try:
+            args.goals = _set_modules()[0].decode_goals(args.set_goals)
+        except ValueError as exc:
+            parser.error(f"--set-goals: {exc}")
     args.stat_changes = []
     for item in args.set_stat:
         parsed = _parse_set_stat(item)
@@ -151,6 +170,15 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         if args.stat_changes or args.reset_stats:
             args.seconds = max(args.seconds, args.save_wait or ACHIEVEMENT_FLUSH_SECONDS)
     return args
+
+
+def _set_modules():
+    """``ach_sets, dlc_sets``; loaded late, a plain playtime worker needs neither."""
+    if __package__ in (None, ""):
+        from steam_idle import ach_sets, dlc_sets
+    else:
+        from . import ach_sets, dlc_sets
+    return ach_sets, dlc_sets
 
 
 def _parse_set_stat(text: str):
@@ -290,24 +318,35 @@ def _protected_names(appid: int, steam_path: str = "") -> set[str]:
         return set()
 
 
-def _closed_sets(steam: Steamworks, appid: int, mode: str) -> tuple[dict, dict]:
-    """v4.8.3: achievement -> the DLC this account lacks, and the sets as Steam lists them.
+def _closed_sets(steam: Steamworks, appid: int, mode: str, language: str = "english",
+                 always: bool = False) -> tuple[dict, dict, Optional[dict]]:
+    """v4.8.3: achievement -> the DLC this account lacks, the sets as Steam lists them, and Steam's whole answer.
 
-    Both empty when a question stays unanswered: then nothing is left out."""
-    if not mode:
-        return {}, {}
-    if __package__ in (None, ""):
-        from steam_idle import dlc_sets
-    else:
-        from . import dlc_sets
+    All empty when a question stays unanswered: then nothing is left out. ``always``: the answer is wanted
+    without a mode as well (goals of the sets, v4.9.7)."""
+    if not mode and not always:
+        return {}, {}, None
+    dlc_sets, answer = _set_modules()[1], None
     try:
-        sets = dlc_sets.fetch_sets(appid)
+        answer = dlc_sets.fetch_list(appid, language)
+        sets = dlc_sets.parse_sets(answer) if mode else {}
         if any(s.dlc for s in sets.values()) and steam.owns_app(appid) is not True:
-            return {}, {}       # Steam does not even admit the game itself, so its answers mean nothing here
-        return dlc_sets.closed(sets, steam.owns_app, mode), sets
+            return {}, {}, answer       # Steam does not even admit the game itself, so its answers mean nothing here
+        return dlc_sets.closed(sets, steam.owns_app, mode), sets, answer
     except Exception as exc:  # noqa: BLE001 - never let a side question stop the worker
         say(appid, f"DEBUG DLC sets unknown: {exc.__class__.__name__}")
-        return {}, {}
+        return {}, {}, answer
+
+
+def _beyond_goals(steam: Steamworks, goals, answer: Optional[dict], closed: set) -> list[str]:
+    """v4.9.7: locked achievements past the goal of their set. Without Steam's list nothing is unlocked at all."""
+    if goals is None:
+        return []
+    if answer is None:
+        raise SteamworksError("the goals of the achievement sets need Steam's list, and it did not answer")
+    sets = _set_modules()[0]
+    book = sets.parse(answer)
+    return sets.within(steam.achievement_states(), closed, book.group_of, goals, book.rates)[1]
 
 
 def _global_rates(appid: int) -> dict[str, float]:
@@ -484,21 +523,20 @@ def run(args: argparse.Namespace) -> int:
                 if protected:
                     say(appid, f"{len(protected)} protected achievement(s) skipped "
                                "(server-only, Steam ignores a client unlock)")
-                shut, sets = _closed_sets(steam, appid, getattr(args, "dlc_sets", ""))
+                goals = getattr(args, "goals", None)
+                shut, sets, answer = _closed_sets(steam, appid, getattr(args, "dlc_sets", ""), always=goals is not None)
+                beyond = _beyond_goals(steam, goals, answer, protected | set(shut))
 
                 def on_start(done: int, count: int) -> None:
                     # always, not only with --debug: the window counts from this number (v4.6.1)
                     say(appid, f"DEBUG Achievements at start: {done}/{count}")
-                    if not getattr(args, "dlc_sets", ""):
+                    if not getattr(args, "dlc_sets", "") and goals is None:
                         return
-                    if __package__ in (None, ""):
-                        from steam_idle import dlc_sets
-                    else:
-                        from . import dlc_sets
-                    found = dlc_sets.report((n for n in steam.last_skipped if n not in protected), shut, sets)
+                    dlc_sets = _set_modules()[1]
+                    found = dlc_sets.report((n for n in steam.last_skipped if n not in protected), shut, sets, beyond)
                     say(appid, f"DEBUG {dlc_sets.LINE}{found}")
                     if text := dlc_sets.sentence(found):
-                        say(appid, f"Out of reach on this account: {text}")
+                        say(appid, f"Left out: {text}" if beyond else f"Out of reach on this account: {text}")
 
                 order = None
                 if planner is None and getattr(args, "achievements_natural", False):
@@ -510,7 +548,7 @@ def run(args: argparse.Namespace) -> int:
                     delay_seconds=args.achievements_delay,
                     should_stop=should_stop,
                     on_unlock=on_unlock,
-                    skip=protected | set(shut),
+                    skip=protected | set(shut) | set(beyond),
                     order=order,
                     delay_max_seconds=getattr(args, "achievements_delay_max", 0.0),
                     planner=planner,
@@ -565,8 +603,18 @@ def _manage_achievements(steam: Steamworks, args: argparse.Namespace, should_sto
         say(appid, f"Connected to Steam via {method} ({dll_name})")
         protected = _protected_names(appid, getattr(args, "steam_path", ""))
         status(appid, "achievements")
+        shut, _sets, answer = _closed_sets(steam, appid, getattr(args, "dlc_sets", ""),
+                                           getattr(args, "sets_language", "english"))
         if args.list_achievements:
             items = steam.list_achievements(skip=protected)
+            if answer is not None:
+                sets = _set_modules()[0]
+                book = sets.parse(answer)
+                say(appid, sets.LINE + json.dumps(sets.describe(book, shut), ensure_ascii=False))
+                for item in items:
+                    item["set"] = book.group_of(item["name"]).id
+                    if item["name"] in shut:
+                        item["closed"] = sets.MISSING if shut[item["name"]] else sets.ARCHIVED
             for item in items:
                 say(appid, "ACH_ITEM " + json.dumps(item, ensure_ascii=False))
             say(appid, f"ACH_LIST_DONE {len(items)}")
@@ -579,16 +627,22 @@ def _manage_achievements(steam: Steamworks, args: argparse.Namespace, should_sto
                 time.sleep(0.25)
         if args.unlock_names or args.lock_names:
             skip = set() if getattr(args, "allow_protected", False) else protected
-            results = steam.set_achievements(args.unlock_names, args.lock_names, skip=skip)
+            results = steam.set_achievements(args.unlock_names, args.lock_names, skip=skip, closed=shut)
             for name, result in results:
                 say(appid, f"ACH_SET {result} {name}")
-            changed = sum(1 for _, r in results if r in ("unlocked", "locked"))
-            say(appid, f"ACH_SET_DONE {changed}/{len(results)}")
             status(appid, "saving")
             end = time.monotonic() + args.seconds  # let Steam send the change to its servers
             while time.monotonic() < end and not should_stop():
                 steam.run_callbacks()
                 time.sleep(0.25)
+            # When Steam's servers turn a change down, the client puts the old state back without another word.
+            now = steam.achievement_states(load=False) if any(r in ("unlocked", "locked") for _, r in results) else {}
+            wanted = {"unlocked": True, "locked": False}
+            back = {n for n, r in results if r in wanted and now.get(n, wanted[r]) != wanted[r]}
+            for name in sorted(back):
+                say(appid, f"ACH_SET reverted {name}")
+            changed = sum(1 for n, r in results if r in wanted and n not in back)
+            say(appid, f"ACH_SET_DONE {changed}/{len(results)}")
     except SteamworksError as exc:
         status(appid, "error", str(exc))
         steam.shutdown()

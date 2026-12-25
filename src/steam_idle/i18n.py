@@ -3276,6 +3276,12 @@ from .i18n_dlc_sets import TEXTS as _DLC_SETS_TEXTS  # noqa: E402
 for _lang, _texts in _DLC_SETS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.9.7: achievement sets and their goals, also in their own file (all 17 languages)
+from .i18n_ach_sets import TEXTS as _ACH_SETS_TEXTS  # noqa: E402
+
+for _lang, _texts in _ACH_SETS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.1: game pictures and the QR package, also in their own file (all 17 languages)
 from .i18n_pictures import TEXTS as _PICTURES_TEXTS  # noqa: E402
 

@@ -20,7 +20,8 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 MessageBoxBase, PrimaryPushButton, PushButton, RoundMenu, SearchLineEdit,
                                 SegmentedWidget, SubtitleLabel)
 
-from .. import ach_extras, achievement_view as av, config as cfg, price_target, stats_editor as se
+from .. import ach_extras, ach_sets, dlc_sets, achievement_view as av, config as cfg, price_target, stats_editor as se
+from ..i18n import steam_language
 from .common import ask, in_background, mnemonic_safe, plain, show_path, tell
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, show
@@ -81,21 +82,26 @@ class GamePage(QWidget):
         self.show_box.addItems([plain(self.t(self.SHOW_TEXT + key)) for key in self.SHOW])
         self.show_box.setCurrentIndex(self.SHOW.index(first))
         self.show_box.currentIndexChanged.connect(lambda _i: self.fill())
-        top = QHBoxLayout()
-        top.addWidget(self.search)
-        top.addWidget(self.show_box)
-        top.addStretch(1)
-        self.lay.addLayout(top)
-        self.list = ListTable(columns, lambda r: r.name, self.t, self, search=False, multi=True)
+        self.top = QHBoxLayout()
+        self.top.addWidget(self.search)
+        self.top.addWidget(self.show_box)
+        self.top.addStretch(1)
+        self.lay.addLayout(self.top)
+        self.list = ListTable(columns, self.row_key, self.t, self, search=False, multi=True)
         self.list.apply_look(self.win.settings)
         self.lay.addWidget(self.list, 1)
+
+    @staticmethod
+    def row_key(row: Any) -> Any:
+        """What stays the same when the numbers of a row change."""
+        return row.name
 
     @property
     def filter(self) -> str:
         return self.SHOW[max(0, self.show_box.currentIndex())]
 
     def bar(self, *buttons: tuple[str, Callable[[], Any], bool]) -> list[PushButton]:
-        """A row of buttons that wraps in narrow windows: (text key, action, highlighted)."""
+        """A row of buttons that wraps in narrow windows: (text key or "=text", action, highlighted)."""
         holder = QWidget(self)
         flow = FlowLayout(holder, needAni=False)
         flow.setContentsMargins(0, 0, 0, 0)
@@ -103,7 +109,7 @@ class GamePage(QWidget):
         flow.setVerticalSpacing(6)
         made = []
         for key, fn, primary in buttons:
-            btn = (PrimaryPushButton if primary else PushButton)(mnemonic_safe(plain(self.t(key))), holder)
+            btn = (PrimaryPushButton if primary else PushButton)(mnemonic_safe(key[1:] if key.startswith("=") else plain(self.t(key))), holder)
             btn.clicked.connect(lambda _c=False, fn=fn: fn())
             flow.addWidget(btn)
             made.append(btn)
@@ -149,17 +155,30 @@ class GamePage(QWidget):
 
 class AchievementsPage(GamePage):
     SHOW, SHOW_TEXT = se.ACHV_FILTERS, "achv_show_"
+    SET_COLUMN = 2
 
     def __init__(self, dialog: "AchievementsDialog") -> None:
         t = dialog.t
+        self.groups: dict[int, ach_sets.Group] = {}
+        self.missing: set[int] = set()          # DLCs with a set that this account lacks
+        self._choices: list[Optional[int]] = [None]
         super().__init__(dialog, "achv_hint", (
-            Column(t("achv_col_state"), lambda r: ("🔒" if r.protected else "") + ("✓" if r.achieved else "✗"), 62,
-                   key=lambda r: (r.achieved, r.protected), color=lambda r: GREEN if r.achieved else GREY),
+            Column(t("achv_col_state"), lambda r: ("🔒" if r.protected else "🧩" if r.closed and not r.achieved else "")
+                   + ("✓" if r.achieved else "✗"), 62,
+                   key=lambda r: (r.achieved, r.protected, bool(r.closed)), color=lambda r: GREEN if r.achieved else GREY),
             Column(t("achv_col_display"), lambda r: r.display, 230),
+            Column(t("achs_col_set"), lambda r: self.set_name(r.set), 150),
             Column(t("achv_col_desc"), lambda r: r.desc or (t("achv_hidden") if r.hidden else "")),
             Column(t("achv_col_when"), lambda r: av.format_unlock_time(r.unlocktime), 140, key=lambda r: r.unlocktime),
             Column(t("achv_col_percent"), lambda r: "" if r.percent is None else f"{r.percent:.1f} %", 90, right=True,
                    key=lambda r: -1.0 if r.percent is None else r.percent)), dialog.opts["achv_default_filter"])
+        self.set_box = ComboBox(self)
+        self.set_box.setMinimumWidth(170)
+        self.set_box.setAccessibleName(plain(t("achs_col_set")))
+        self.set_box.hide()
+        self.set_box.currentIndexChanged.connect(lambda _i: self.fill())
+        self.top.insertWidget(2, self.set_box)
+        self.list.show_columns(lambda c: c != self.SET_COLUMN)
         self.bar(("achv_select_all", self.list.table.selectAll, False), ("achv_select_invert", self.invert, False),
                  ("achv_select_none", self.list.table.clearSelection, False))
         self.locked = self.bar(("achv_unlock", lambda: self.change(True), True),
@@ -191,18 +210,49 @@ class AchievementsPage(GamePage):
             table.updateSelectedRows()
 
     def fill(self) -> None:
-        needle, wanted = self.search.text().strip().lower(), self.filter
-        self.list.set_rows(r for r in self.rows if (wanted == "all" or r.achieved == (wanted == "unlocked"))
+        needle, chosen = self.search.text().strip().lower(), self._choices[max(0, self.set_box.currentIndex())]
+        fits = {"all": lambda _r: True, "unlocked": lambda r: r.achieved, "locked": lambda r: not r.achieved,
+                "reachable": lambda r: not (r.achieved or r.protected or r.closed),
+                "closed": lambda r: bool(r.closed) and not r.achieved}[self.filter]
+        self.list.set_rows(r for r in self.rows if fits(r) and (chosen is None or r.set == chosen)
                            and needle in f"{r.display} {r.desc} {r.name}".lower())
         if self.rows and not self.busy:
             got, total, protected = av.summary(self.rows)
-            self.head.setText(self.t("achv_summary", name=self.dialog.name, got=got, total=total, protected=protected))
+            text = self.t("achv_summary", name=self.dialog.name, got=got, total=total, protected=protected)
+            closed = sum(1 for r in self.rows if r.closed and not r.achieved)
+            self.head.setText(text + (" · " + self.t("achs_closed_count", n=closed) if closed else ""))
+
+    # -- sets (v4.9.7) -------------------------------------------------------------------------
+    def set_name(self, number: int) -> str:
+        group = self.groups.get(number)
+        return group.name if group is not None and group.name else self.t("achs_base") if not number else f"#{number}"
+
+    def show_set(self, number: Optional[int]) -> None:
+        """Only the achievements of this set."""
+        self.set_box.setCurrentIndex(self._choices.index(number) if number in self._choices else 0)
+        self.fill()
+
+    def take_sets(self, result: av.WorkerResult) -> None:
+        self.groups, self.missing = result.groups, result.missing
+        used = {r.set for r in result.rows}
+        order = sorted(used, key=lambda n: (self.groups[n].order if n in self.groups else 0, n))
+        several, before = len(used) > 1, self._choices[max(0, self.set_box.currentIndex())]
+        self._choices = [None, *order] if several else [None]
+        self.set_box.blockSignals(True)
+        self.set_box.clear()
+        self.set_box.addItems([self.t("achs_all_sets"), *(self.set_name(n) for n in order)] if several
+                              else [self.t("achs_all_sets")])
+        self.set_box.setCurrentIndex(self._choices.index(before) if before in self._choices else 0)
+        self.set_box.blockSignals(False)
+        self.set_box.setVisible(several)
+        self.list.show_columns(lambda c: c != self.SET_COLUMN or (several and self.dialog.set_opts["achs_column"]))
 
     def load(self) -> None:
         d = self.dialog
+        language = "english" if d.set_opts["achs_english"] else steam_language(self.t.language)
 
         def work() -> av.WorkerResult:
-            result = av.run_worker(d.appid, list_all=True, dll=d.dll, steam_path=d.s.steam_path)
+            result = av.run_worker(d.appid, list_all=True, dll=d.dll, steam_path=d.s.steam_path, language=language)
             if result.rows and d.opts["achv_fetch_percent"]:
                 av.apply_percentages(result.rows, self.win.live.engine.extras.percentages(
                     d.appid, d.s.ach_rates_days, av.fetch_global_percentages))
@@ -212,20 +262,29 @@ class AchievementsPage(GamePage):
 
     def counted(self, result: Any) -> None:
         """The list is here: its count is also the right one for the overview (v4.6.1)."""
+        if not isinstance(result, Exception) and not self.dialog.closed:
+            self.take_sets(result)
         self.arrived(result, "achv_none")
+        self.dialog.sets_changed()
         if not isinstance(result, Exception) and result.rows:
             unlocked, total, _protected = av.summary(result.rows)
             engine, appid = self.win.live.engine, self.dialog.appid
             engine.post(lambda: engine.achievements_read(appid, unlocked, total))
 
     def change(self, unlock: bool) -> None:
+        picked = self.list.selected()
+        out = unlock and not self.dialog.opts["achv_allow_closed"] and any(r.closed and not r.achieved for r in picked)
+        self.send([r.name for r in picked], unlock, "achs_only_closed" if out else "achv_nothing_selected")
+
+    def send(self, wanted: Iterable[str], unlock: bool, nothing: str) -> None:
+        """Unlock or lock these achievements; ``nothing``: the text when none of them would change."""
         d, t = self.dialog, self.t
         if self.busy:
             return
-        allow = bool(d.opts["achv_allow_protected"])
-        names = av.plan_changes(self.rows, [r.name for r in self.list.selected()], unlock, allow_protected=allow)
+        allow, closed_too = bool(d.opts["achv_allow_protected"]), bool(d.opts["achv_allow_closed"])
+        names = av.plan_changes(self.rows, wanted, unlock, allow_protected=allow, allow_closed=closed_too)
         if not names:
-            tell(self.win, t("achv_nothing_selected"), error=True)
+            tell(self.win, t(nothing), error=True)
             return
         question = t("achv_confirm_unlock" if unlock else "achv_confirm_lock", n=len(names), name=d.name)
         if d.opts["achv_confirm"] and not ask(self.win, question, plain(t("achv_unlock" if unlock else "achv_lock"))):
@@ -236,12 +295,151 @@ class AchievementsPage(GamePage):
             if error:
                 self.report(t("achv_error", error=error))
                 return
-            ok = sum(answer in av.RESULTS_OK for _name, answer in result.changes)
-            self.report(t("achv_changed", ok=ok, n=len(names), name=d.name))
+            text = t("achv_changed", ok=result.count(*av.RESULTS_OK), n=len(names), name=d.name)
+            for answer, key in (("closed", "achs_left_closed"), ("reverted", "achs_reverted"), ("failed", "achs_refused")):
+                if n := result.count(answer):
+                    text += " " + t(key, n=n)
+            self.report(text)
 
         self.run(t("achv_saving"), lambda: av.run_worker(
             d.appid, unlock=names if unlock else (), lock=() if unlock else names, dll=d.dll,
-            steam_path=d.s.steam_path, allow_protected=allow), done)
+            steam_path=d.s.steam_path, allow_protected=allow, allow_closed=closed_too), done)
+
+
+class SetsPage(GamePage):
+    """v4.9.7: every achievement set of the game with a bar and a goal of its own (rules: ach_sets.py)."""
+    SHOW, SHOW_TEXT = ach_sets.SHOWS, "achs_show_"
+
+    def __init__(self, dialog: "AchievementsDialog") -> None:
+        t = dialog.t
+        super().__init__(dialog, "achs_hint", (
+            Column(t("achs_col_set"), self.name),
+            Column(t("achs_col_progress"), lambda r: f"{r.got} / {r.total}  ·  {int(r.fraction * 100)} %", 270,
+                   key=lambda r: r.fraction, bar=lambda r: r.fraction),
+            Column(t("achs_col_goal"), self.goal_text, 150, key=lambda r: r.want,
+                   color=lambda r: "" if r.own else GREY),
+            Column(t("achs_col_left"), lambda r: f"{r.left}" if r.left else "", 100, right=True, key=lambda r: r.left),
+            Column(t("achs_col_out"), lambda r: f"{r.out}" if r.out else "", 130, right=True, key=lambda r: r.out),
+            Column(t("achs_col_state"), self.state_text, 250, color=self.state_color)), dialog.set_opts["achs_show"])
+        self.list.activated.connect(self.open_set)
+        self.list.menu.connect(self.row_menu)
+        self.locked = self.bar(("achs_to_goal", self.to_goal, True), ("achs_set_goal", self.ask_goal, False),
+                               ("achs_drop_goal", lambda: self.take_goal(None), False),
+                               ("achv_reload", self.load, False))
+        self.bar(*((f"={goal[:-1]} %", lambda g=goal: self.take_goal(g), False) for goal in ach_sets.QUICK),
+                 ("achs_open_set", self.open_set, False))
+
+    @staticmethod
+    def row_key(row: ach_sets.SetRow) -> int:
+        return row.id
+
+    # -- texts ---------------------------------------------------------------------------------
+    def name(self, row: ach_sets.SetRow) -> str:
+        return self.dialog.achievements.set_name(row.id)
+
+    def goal_text(self, row: ach_sets.SetRow) -> str:
+        if not row.goal.endswith("%"):
+            return row.goal
+        return f"{row.goal[:-1]} %" + ("" if row.closed else f"  =  {row.want}")
+
+    def state_text(self, row: ach_sets.SetRow) -> str:
+        if row.state == "closed":
+            return self.t("achs_state_archived" if row.group.archived and not row.missing else "achs_state_dlc")
+        return self.t(f"achs_state_{row.state}")
+
+    @staticmethod
+    def state_color(row: ach_sets.SetRow) -> str:
+        return {"closed": AMBER, "open": "", "skipped": GREY}.get(row.state, GREEN)
+
+    # -- list ----------------------------------------------------------------------------------
+    @property
+    def goals(self) -> ach_sets.Goals:
+        return ach_sets.goals_for(self.dialog.s, self.dialog.appid)
+
+    def load(self) -> None:
+        self.dialog.achievements.load()
+        if self.dialog.achievements.busy:       # its answer ends with refresh()
+            self.set_busy(True, self.t("achv_loading", name=self.dialog.name))
+
+    def refresh(self) -> None:
+        """The achievements page has a new answer from Steam."""
+        page = self.dialog.achievements
+        self.set_busy(page.busy)
+        self.rows = ach_sets.rows(page.rows, page.groups, page.missing, self.goals)
+        self.loaded = bool(self.rows)
+        self.fill()
+        if not self.rows:
+            self.head.setText(page.head.text())
+
+    def fill(self) -> None:
+        needle = self.search.text().strip().casefold()
+        found = ach_sets.shown(self.rows, self.filter, self.dialog.set_opts["achs_sort"], self.name)
+        self.list.set_rows(r for r in found if needle in self.name(r).casefold())
+        if self.rows and not self.busy:
+            self.head.setText(self.t("achs_summary", name=self.dialog.name, sets=len(self.rows),
+                                     done=sum(1 for r in self.rows if r.state in ("full", "reached", "skipped")),
+                                     left=sum(r.left for r in self.rows)))
+
+    def row_menu(self, row: ach_sets.SetRow, pos: QPoint) -> None:
+        menu = RoundMenu(parent=self)
+        for icon, key, fn in ((FIF.SEARCH, "achs_open_set", lambda: self.open_set(row)),
+                              (FIF.EDIT, "achs_set_goal", self.ask_goal), (FIF.PLAY, "achs_to_goal", self.to_goal)):
+            menu.addAction(Action(icon, mnemonic_safe(plain(self.t(key))), menu, triggered=lambda *_a, fn=fn: fn()))
+        menu.exec(pos)
+
+    def picked(self) -> list[ach_sets.SetRow]:
+        """The chosen sets; a game with a single one needs no click."""
+        found = self.list.selected() or (self.rows if len(self.rows) == 1 else [])
+        if not found:
+            tell(self.win, self.t("achs_pick_first"), error=True)
+        return found
+
+    def open_set(self, row: Optional[ach_sets.SetRow] = None) -> None:
+        found = [row] if row is not None else self.picked()
+        if found:
+            self.dialog.achievements.show_set(found[0].id)
+            self.dialog.show_page(self.dialog.achievements)
+
+    # -- goals ---------------------------------------------------------------------------------
+    def ask_goal(self) -> None:
+        found = self.picked()
+        if not found:
+            return
+        answer = ask_text(self.win, self.t("achs_set_goal"), self.t("achs_goal_prompt"), found[0].goal)
+        if answer is None:
+            return
+        goal = ach_sets.parse_goal(answer) if answer.strip() else None
+        if goal is None and answer.strip():
+            tell(self.win, self.t("achs_bad_goal", text=answer), error=True)
+            return
+        self.take_goal(goal, found)
+
+    def take_goal(self, goal: Optional[str], found: Optional[list[ach_sets.SetRow]] = None) -> None:
+        """``None`` = the goal from the settings counts again."""
+        d, chosen = self.dialog, found or self.picked()
+        if not chosen:
+            return
+        try:
+            ach_sets.set_goals(d.appid, [r.id for r in chosen], goal)
+        except OSError as exc:
+            tell(self.win, str(exc), error=True)
+            return
+        self.refresh()
+        if dlc_sets.drop_goals([d.appid]):      # the run had checked it off with the old goals
+            self.win.live.requeue([d.appid], d.name)
+
+    def to_goal(self) -> None:
+        """Unlock the chosen sets, or all of them, as far as their goals say."""
+        page = self.dialog.achievements
+        ids = {r.id for r in self.list.selected() or self.rows}
+        inside = [r for r in page.rows if (r.set if r.set in page.groups else 0) in ids]
+        by_name = {r.name: r for r in inside}
+        take, _leave = ach_sets.within(
+            {r.name: r.achieved for r in inside}, [r.name for r in inside if (r.closed or r.protected) and not r.achieved],
+            lambda n: page.groups.get(by_name[n].set) or ach_sets.Group(0), self.goals,
+            {r.name: r.percent for r in inside if r.percent is not None})
+        page.send(take, True, "achs_nothing_left")
+        self.set_busy(page.busy, page.head.text() if page.busy else "")
 
 
 class StatsPage(GamePage):
@@ -492,6 +690,7 @@ class AchievementsDialog(ToolDialog):
     def __init__(self, win, appid: int, name: str, dll: str) -> None:
         self.appid, self.name, self.dll = int(appid), name, dll
         self.opts = se.options_from(win.settings)
+        self.set_opts = ach_sets.options_from(win.settings)
         super().__init__(win, win.t("achv_title", name=name), width=1160, height=780)
         self.pages = QStackedWidget(self)
         self.tabs = SegmentedWidget(self)
@@ -503,8 +702,13 @@ class AchievementsDialog(ToolDialog):
             self.stats = StatsPage(self)
             self.pages.addWidget(self.stats)
             self.tabs.addItem("stats", plain(self.t("achv_tab_stats")), lambda: self.open_tab(1))
+        self.sets: Optional[SetsPage] = None
+        if self.set_opts["achs_on"]:
+            self.sets = SetsPage(self)
+            self.pages.addWidget(self.sets)
+            self.tabs.addItem("sets", plain(self.t("achs_tab")), lambda: self.show_page(self.sets))
         self.tabs.setCurrentItem("ach")
-        self.tabs.setVisible(self.stats is not None)
+        self.sets_changed()
         self.viewLayout.addWidget(self.tabs, 0, Qt.AlignmentFlag.AlignLeading)
         self.viewLayout.addWidget(self.pages, 1)
         self.achievements.load()
@@ -515,6 +719,21 @@ class AchievementsDialog(ToolDialog):
         page = self.pages.widget(i)
         if not page.loaded and not page.busy:
             page.load()
+
+    def show_page(self, page: GamePage) -> None:
+        self.tabs.setCurrentItem({self.sets: "sets", self.stats: "stats"}.get(page, "ach"))
+        self.open_tab(self.pages.indexOf(page))
+
+    def sets_changed(self) -> None:
+        """New numbers for the page "Sets"; its tab only shows where there is something to see."""
+        if self.closed:
+            return
+        shown = False
+        if self.sets is not None:
+            self.sets.refresh()
+            shown = bool(self.sets.rows) and (len(self.sets.rows) > 1 or self.set_opts["achs_single"])
+            self.tabs.widget("sets").setVisible(shown)
+        self.tabs.setVisible(self.stats is not None or shown)
 
 
 def open_achievements(win, appid: int, name: str) -> None:

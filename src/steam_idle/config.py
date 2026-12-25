@@ -560,6 +560,17 @@ class Settings:
     dlc_prices: bool = True
     dlc_price_hours: int = 24
     dlc_button: bool = True
+    # v4.9.7 achievement sets and their goals (ach_sets.DEFAULTS explains all of them)
+    achs_on: bool = True
+    achs_run: bool = True
+    achs_goal: int = 100
+    achs_goal_dlc: int = 100
+    achs_pick: str = "common"
+    achs_sort: str = "steam"
+    achs_show: str = "all"
+    achs_single: bool = True
+    achs_column: bool = True
+    achs_english: bool = False
     # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
     limit_watch: bool = True
     limit_watch_action: str = "room"
@@ -1253,6 +1264,7 @@ class Settings:
     achv_fetch_percent: bool = True
     achv_default_filter: str = "all"
     achv_allow_protected: bool = False
+    achv_allow_closed: bool = False
     steam_library: str = "steamclient"  # "steamclient" = Steam's own steamclient64.dll (default); "game" = debug: a game's steam_api64.dll
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
@@ -1623,10 +1635,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
+    from . import ach_sets, dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
