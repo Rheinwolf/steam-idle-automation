@@ -75,13 +75,5 @@ def cell_matches(query: str, value: object) -> bool:
     return _match_one(query, text)
 
 
-def row_matches(queries: Mapping[str, str], values: Mapping[str, object]) -> bool:
-    """True when every non-empty query matches its column's value."""
-    for col, query in queries.items():
-        if query and query.strip() and not cell_matches(query, values.get(col, "")):
-            return False
-    return True
-
-
 def active(queries: Mapping[str, str]) -> bool:
     return any(q and q.strip() for q in queries.values())

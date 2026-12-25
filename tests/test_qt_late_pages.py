@@ -155,7 +155,7 @@ class QuickStylesTest(unittest.TestCase):
         from qfluentwidgets import FluentStyleSheet, Theme, setTheme, setThemeColor
         from qfluentwidgets.common.config import qconfig
         from steam_idle.qt_ui import quick_styles
-        _app = QApplication.instance() or QApplication([])
+        self.app = QApplication.instance() or QApplication([])
         old = qconfig.themeColor.value, qconfig.theme
         self.addCleanup(lambda: (setTheme(old[1]), setThemeColor(old[0])))
         seen = set()

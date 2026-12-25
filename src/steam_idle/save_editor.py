@@ -33,7 +33,6 @@ import binascii
 import datetime as _dt
 import gzip
 import hashlib
-import io
 import json
 import os
 import plistlib
@@ -44,7 +43,7 @@ import struct
 import sys
 import time
 import zlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
@@ -899,15 +898,6 @@ class HexDocument(Document):
         self.data[offset:offset + len(raw)] = raw
         self.changes.append((f"{offset:08X}", old.hex(" "), raw.hex(" ")))
 
-    def dump_rows(self, start: int = 0, rows: int = 64) -> list[tuple[int, str, str]]:
-        """(offset, hex, ascii) for the classic three-column view."""
-        w = self.options.hex_width
-        out = []
-        for off in range(start, min(len(self.data), start + rows * w), w):
-            chunk = bytes(self.data[off:off + w])
-            out.append((off, chunk.hex(" "), "".join(chr(b) if 32 <= b < 127 else "." for b in chunk)))
-        return out
-
     def dumps(self) -> bytes:
         return bytes(self.data)
 
@@ -1500,17 +1490,6 @@ def hex_replace(doc: HexDocument, offset: int, label: str, new_text: str) -> byt
     return raw
 
 
-def compare_snapshots(before: bytes, after: bytes, limit: int = 5000) -> list[tuple[int, int, int]]:
-    """Bytes that differ between two copies of a save: (offset, old, new) – find where a value lives."""
-    out = []
-    for i, (a, b) in enumerate(zip(before, after)):
-        if a != b:
-            out.append((i, a, b))
-            if len(out) >= limit:
-                break
-    return out
-
-
 # ----------------------------------------------------------------------------- backups
 
 def _stamp(now: float) -> str:
@@ -1692,4 +1671,3 @@ def b64_view(value: str) -> Optional[str]:
 
 
 __all__ = [n for n in dir() if not n.startswith("_") and n not in ("annotations",)]
-_unused = io  # keep import for type checkers of older versions

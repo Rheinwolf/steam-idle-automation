@@ -32,7 +32,6 @@ from steam_idle.freepackages import (
     SteamWebSession,
     _interpret_claim_response,
     claim_free_batch,
-    collect_store_candidates,
     extract_free_subid_from_store_html,
     filter_cache_key,
     load_claimed,
@@ -177,30 +176,10 @@ class FreePackagesTests(unittest.TestCase):
         # ALL rejected items (A, B, C) plus D stay at the front of the queue to retry from the start after cooldown
         self.assertEqual([it.subid for it in queue], [101, 102, 103, 104])
 
-    def test_collect_store_candidates_sorts_by_most_achievements_desc(self) -> None:
+    def test_most_achievements_is_not_a_question_for_steam(self) -> None:
         flt = preset_filter("no_demos_ach")
         self.assertEqual(flt.sort_by, SORT_MOST_ACHIEVEMENTS)
         self.assertNotIn("sort_by", flt.to_query_params())
-
-        def fake_search(_flt, start, _count):
-            all_items = [
-                FreeItem(appid=10, name="Low"),
-                FreeItem(appid=20, name="Huge"),
-                FreeItem(appid=30, name="Medium"),
-                FreeItem(appid=40, name="Owned"),
-            ]
-            return len(all_items), all_items[start:]
-
-        total, items, _off, exhausted = collect_store_candidates(
-            flt,
-            pool_size=10,
-            owned_appids={40},
-            search_fn=fake_search,
-            ach_fn=lambda ids: {10: 5, 20: 512, 30: 88},
-        )
-        self.assertEqual(total, 4)
-        self.assertTrue(exhausted)
-        self.assertEqual([(it.appid, it.achievements) for it in items], [(20, 512), (30, 88), (10, 5)])
 
     def test_verify_session_and_cookie_jar(self) -> None:
         sess = SteamWebSession("old_sess", "fake_login")

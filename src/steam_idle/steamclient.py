@@ -87,15 +87,6 @@ def normalize_mode(value: object) -> str:
     return text if text in MODES else DEFAULT_MODE
 
 
-def library_names(plat: Optional[str] = None) -> tuple[str, ...]:
-    target = sys.platform if plat is None else plat
-    if target == "win32":
-        return ("steamclient64.dll",)
-    if target == "darwin":
-        return ("steamclient.dylib",)
-    return ("steamclient.so",)
-
-
 def is_steamclient(path: object) -> bool:
     """True when ``path`` names the Steam client library rather than a game's steam_api."""
     name = str(path).replace("\\", "/").rsplit("/", 1)[-1].lower()

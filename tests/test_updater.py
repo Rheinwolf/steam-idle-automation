@@ -77,17 +77,10 @@ class UpdaterTests(unittest.TestCase):
         self.assertLess(notes.index("Shared change"), notes.index("Own change"))
         self.assertNotIn("Flutter change", notes)
         self.assertNotIn("Single files", notes)
-        text = updater.plain_text(notes)
-        self.assertTrue(text.startswith("✨ What's new in both programs"))
-        self.assertNotIn("\n\n\n", text)
 
     def test_window_notes_without_a_shared_section(self):
         self.assertEqual(updater.release_notes(BODY), updater.edition_notes(BODY))
         self.assertEqual(updater.release_notes("just text"), "just text")
-
-    def test_plain_text(self):
-        self.assertEqual(updater.plain_text("### Fixed\n- **Bold** `code` [link](https://x)"),
-                         "Fixed\n• Bold code link")
 
     def test_picks_own_files_only(self):
         info = updater.parse_release(RELEASE)

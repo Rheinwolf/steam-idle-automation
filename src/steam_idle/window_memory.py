@@ -10,7 +10,6 @@ Windows. On other systems it reports one monitor the size of the Tk screen.
 """
 from __future__ import annotations
 
-import re
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -78,23 +77,6 @@ class WindowState:
 
 
 # -- geometry ---------------------------------------------------------------
-_GEOMETRY = re.compile(r"^\s*(\d+)x(\d+)([+-])(-?\d+)([+-])(-?\d+)\s*$")
-
-
-def parse_geometry(text: str) -> Optional[tuple[int, int, int, int]]:
-    """``"1200x800+-1900+40"`` -> (x, y, w, h). Tk writes ``+-`` for negative positions."""
-    m = _GEOMETRY.match(str(text or ""))
-    if not m:
-        return None
-    w, h = int(m.group(1)), int(m.group(2))
-    x = int(m.group(4)) * (-1 if m.group(3) == "-" else 1)
-    y = int(m.group(6)) * (-1 if m.group(5) == "-" else 1)
-    return x, y, w, h
-
-
-def format_geometry(x: int, y: int, w: int, h: int) -> str:
-    """Tk geometry string; ``+-1900`` puts the window on a monitor left of the primary one."""
-    return f"{int(w)}x{int(h)}+{int(x)}+{int(y)}"
 
 
 def _overlap(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> tuple[int, int]:
@@ -148,20 +130,6 @@ def _centered(w: int, h: int, m: Monitor, min_w: int, min_h: int) -> tuple[int, 
     w = max(min(w, aw), min(min_w, aw))
     h = max(min(h, ah), min(min_h, ah))
     return ax + (aw - w) // 2, ay + (ah - h) // 3, w, h
-
-
-def follow_monitor(normal: tuple[int, int, int, int], now: tuple[int, int, int, int],
-                   monitors: list[Monitor]) -> tuple[int, int, int, int]:
-    """The normal rectangle to remember for a maximized or fullscreen window (v4.2.9).
-
-    The window may have been moved to another monitor while it was maximized
-    (Win+Shift+arrow): the rectangle goes along, or it would open on the old one.
-    """
-    source, target = monitor_of(*normal, monitors), monitor_of(*now, monitors)
-    if target is None or target is source:
-        return normal
-    ox, oy = (normal[0] - source.x, normal[1] - source.y) if source is not None else (40, 40)
-    return _fit_into(target.x + ox, target.y + oy, normal[2], normal[3], target.work, 0, 0)
 
 
 def restore_rect(saved: WindowState, monitors: list[Monitor], min_w: int = 640,
@@ -252,51 +220,6 @@ def _win_monitors() -> list[Monitor]:  # pragma: no cover - Windows only
     user32.EnumDisplayMonitors.argtypes = [wintypes.HDC, ctypes.c_void_p, proc_type, wintypes.LPARAM]
     user32.EnumDisplayMonitors(None, None, proc_type(callback), 0)
     return result
-
-
-def on_other_monitor(root: Any, rect: tuple[int, int, int, int]) -> bool:
-    """Windows: is the window of ``root`` on another monitor than most of ``rect``?"""
-    if sys.platform != "win32":
-        return False
-    try:  # pragma: no cover - Windows only
-        import ctypes
-        from ctypes import wintypes
-
-        user32 = ctypes.windll.user32
-        user32.MonitorFromWindow.argtypes = [wintypes.HWND, wintypes.DWORD]
-        user32.MonitorFromWindow.restype = wintypes.HMONITOR
-        user32.MonitorFromRect.argtypes = [ctypes.POINTER(wintypes.RECT), wintypes.DWORD]
-        user32.MonitorFromRect.restype = wintypes.HMONITOR
-        x, y, w, h = rect
-        want = user32.MonitorFromRect(ctypes.byref(wintypes.RECT(x, y, x + w, y + h)), 2)
-        have = user32.MonitorFromWindow(int(root.wm_frame(), 16), 2)
-        return bool(want and have and want != have)
-    except Exception:  # noqa: BLE001 - only a check, the window stays usable
-        return False
-
-
-def minimized_from_maximized(root: Any) -> Optional[bool]:
-    """Windows: will the minimized window of ``root`` come back maximized? None = cannot tell."""
-    if sys.platform != "win32":
-        return None
-    try:  # pragma: no cover - Windows only
-        import ctypes
-        from ctypes import wintypes
-
-        class WINDOWPLACEMENT(ctypes.Structure):
-            _fields_ = [("length", wintypes.UINT), ("flags", wintypes.UINT), ("showCmd", wintypes.UINT),
-                        ("ptMinPosition", wintypes.POINT), ("ptMaxPosition", wintypes.POINT),
-                        ("rcNormalPosition", wintypes.RECT)]
-
-        get = ctypes.WinDLL("user32").GetWindowPlacement
-        get.argtypes = [wintypes.HWND, ctypes.POINTER(WINDOWPLACEMENT)]
-        get.restype = wintypes.BOOL
-        place = WINDOWPLACEMENT(length=ctypes.sizeof(WINDOWPLACEMENT))
-        if not get(int(root.wm_frame(), 16), ctypes.byref(place)) or place.showCmd != 2:  # SW_SHOWMINIMIZED
-            return None
-        return bool(place.flags & 2)    # WPF_RESTORETOMAXIMIZED
-    except Exception:  # noqa: BLE001 - then the last state we saw counts
-        return None
 
 
 # -- file --------------------------------------------------------------------
