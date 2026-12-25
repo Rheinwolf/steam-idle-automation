@@ -217,6 +217,7 @@ def owner_alive(parent_pid: int, handoff_file: Optional[str | os.PathLike],
 def write_worker_handoff(stop_file: str | os.PathLike, deadline: float, parent: int = 0) -> None:
     path = handoff_path(stop_file)
     tmp = path.with_name(path.name + ".tmp")
+    path.parent.mkdir(exist_ok=True)      # somebody tidied the temp folder: the game still looks there
     tmp.write_text(json.dumps({"deadline": round(deadline, 1), "parent": int(parent), "v": FILE_VERSION},
                               sort_keys=True), encoding="utf-8")
     os.replace(tmp, path)
