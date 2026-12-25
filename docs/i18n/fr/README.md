@@ -432,6 +432,7 @@ steam-idle serve playtime
 | 2.5.0 | Application Android : entièrement refaite dans le style Pixel | ✅ |
 | 2.5.1 | Panne d'internet : les jeux continuent, l'application compare ensuite avec Steam, et un panneau sur le téléphone montre le résultat | ✅ |
 | 2.5.2 | L'app Android se met à jour elle-même, juste à côté des nouveautés ; l'app iPhone signale les nouvelles versions | ✅ |
+| 2.5.3 | Moins de blocages : Free Packages, l'inventaire et les statistiques ne retiennent plus la fenêtre | ✅ |
 
 ## Communauté
 

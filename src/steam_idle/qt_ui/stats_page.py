@@ -20,7 +20,7 @@ from .. import price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from .click_away import ClickAway
-from .common import apply_scrolling, flow_row, list_text_percent, mnemonic_safe, plain, size_rows
+from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
 from .extras_view import UnlockHistory, open_quickest
 from .rank_view import RankCard
 from .review_dialog import open_review, reminder
@@ -131,6 +131,7 @@ class StatsPage(ScrollArea):
         self.win = win
         t = win.t
         self.last: Optional[stats_dashboard.Stats] = None
+        self._round = 0         # only the newest count is shown
         self.setWidgetResizable(True)
         body = QWidget(self)
         body.setObjectName("statsBody")
@@ -147,7 +148,7 @@ class StatsPage(ScrollArea):
         self.review_btn.clicked.connect(lambda: open_review(self.win))
         top.addWidget(self.review_btn)
         refresh = PushButton(FIF.SYNC, plain(t("stats_refresh")), body)
-        refresh.clicked.connect(lambda: self.render_stats())
+        refresh.clicked.connect(lambda: self.render_soon())
         self.price_btn = PushButton(FIF.TAG, plain(t("stats_load_prices")), body)
         self.price_btn.clicked.connect(self.load_prices)
         self.fast_btn = PushButton(FIF.CERTIFICATE, mnemonic_safe(plain(t("xt_fast_btn"))), body)
@@ -239,7 +240,7 @@ class StatsPage(ScrollArea):
         line = reminder(self.win.t, self.win.settings)
         self.review_line.setText(line)
         self.review_line.setVisible(bool(line))
-        self.render_stats()
+        self.render_soon()
 
     # -- numbers ----------------------------------------------------------------
     def _show_total(self, total: float) -> None:
@@ -248,21 +249,44 @@ class StatsPage(ScrollArea):
         self.cards["st_hours"].set(*stats_dashboard.hours_card(total, t, decimal_comma(t.language)))
 
     def render_stats(self) -> None:
+        self._round += 1        # what is still being counted would be older
+        self._show_stats(*self._count(self.source()))
+
+    def render_soon(self) -> None:
+        """The same, counted on a thread: with thousands of games the window stood still for it."""
+        self._round += 1
+        number, source = self._round, self.source()
+
+        def done(answer) -> None:
+            if isinstance(answer, Exception):
+                self.win.log.logger.warn("stats", f"not counted: {answer}")
+            elif number == self._round:
+                self._show_stats(*answer)
+        in_background(self, lambda: self._count(source), done)
+
+    def source(self) -> str:
+        return price_target.normalize_source(self.win.settings.price_source)
+
+    def _count(self, source: str) -> tuple:
+        """(numbers, are there prices, their source); ``None`` for the numbers = no games. Any thread."""
         engine = self.win.live.engine
         games = engine.rank_games() + engine.demo       # with the hours of right now, like the rank hunter above
         if not games:
-            self.status.setText(self.win.t("stats_empty"))
-            return
-        t = self.win.t
-        german = decimal_comma(t.language)
-        source = price_target.normalize_source(self.win.settings.price_source)
+            return None, False, source
         try:
             store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME,
                                             [g.appid for g in games])
             own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
         except Exception:  # noqa: BLE001 – a broken cache file must not break the page
             store, own = {}, {}
-        st = self.last = stats_dashboard.compute(games, store, own, source)
+        return stats_dashboard.compute(games, store, own, source), bool(store), source
+
+    def _show_stats(self, st, store: bool, source: str) -> None:
+        t = self.win.t
+        if st is None:
+            self.status.setText(t("stats_empty"))
+            return
+        german, self.last = decimal_comma(t.language), st
         for key, (value, sub) in stats_dashboard.card_texts(st, t, german).items():
             self.cards[key].set(value, sub)
         if self.win.settings.rank_card:

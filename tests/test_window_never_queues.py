@@ -122,6 +122,37 @@ class WindowTest(unittest.TestCase):
         self.assertIn("test_window_never_queues.py", texts[0])
         self.assertIn("answers again", texts[1])
 
+    def test_the_log_says_who_was_at_work_meanwhile(self):
+        from steam_idle.qt_ui import stall_log
+        here, stop = threading.get_ident(), threading.Event()
+
+        def grinding():
+            while not stop.is_set():
+                sum(range(50))
+                sorted(range(50))
+
+        threads = [threading.Thread(target=grinding, daemon=True), threading.Thread(target=stop.wait, daemon=True)]
+        for thread in threads:
+            thread.start()
+        look = stall_log.StallLog()
+        try:
+            with mock.patch.object(stall_log, "dlog_warn") as said:
+                for seconds in (2.0, 2.5, 3.0, 3.5, 0.0):
+                    with mock.patch.object(give_way, "busy", return_value=(1.0, here, seconds)):
+                        look.look()
+        finally:
+            stop.set()
+        last = said.call_args_list[-1].args[1]
+        self.assertIn("at work meanwhile", last)
+        self.assertIn("grinding", last)
+        self.assertNotIn("Event", last.split("at work meanwhile")[1].replace("grinding", ""))
+
+    def test_only_threads_that_move_are_at_work(self):
+        from steam_idle.qt_ui import stall_log
+        before = {1: ["a.py:1 x"], 2: ["b.py:1 y"], 3: ["c.py:1 z"]}
+        after = {1: ["a.py:2 x"], 2: ["b.py:1 y"], 3: ["c.py:2 z", "main.py:9 run"], 4: ["new.py:1 n"]}
+        self.assertEqual(stall_log.at_work(before, after, (1,)), ["main.py:9 run > c.py:2 z"])
+
 
 class BusyTest(unittest.TestCase):
     def test_looking_keeps_nothing_alive(self):

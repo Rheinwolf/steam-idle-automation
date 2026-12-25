@@ -36,6 +36,12 @@ class WorkerOwnerTests(unittest.TestCase):
         self.assertTrue(handoff.owner_alive(111, None, alive=lambda pid: pid == 111))
         self.assertFalse(handoff.owner_alive(111, handoff.handoff_path(self.stop), alive=lambda pid: False))
 
+    def test_a_tidied_temp_folder_does_not_lose_the_game(self):
+        """Real log, 24.12.: 4 of 32 games were not handed over, their folder in Temp was gone."""
+        shutil.rmtree(self.tmp)
+        handoff.write_worker_handoff(self.stop, deadline=1000.0)
+        self.assertTrue(handoff.owner_alive(111, handoff.handoff_path(self.stop), now=999.0, alive=lambda pid: False))
+
     def test_waits_until_the_deadline_then_new_owner_counts(self):
         handoff.write_worker_handoff(self.stop, deadline=1000.0)
         hf = handoff.handoff_path(self.stop)

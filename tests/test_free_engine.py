@@ -43,8 +43,7 @@ class FreeEngineCase(unittest.TestCase):
         self.patch(cfg, "DATA_DIR", root)
         for name, value in paths.items():
             self.patch(cfg, name, value)
-        self.patch(fe, "read_packageinfo", lambda _steam: {})
-        self.patch(fe, "read_owned_package_ids", lambda _steam: set())
+        self.patch(fe, "owned_packages", lambda _steam: (frozenset(), frozenset()))
         self.patch(fc, "fetch_userdata", lambda _open: None)
         self.settings = cfg.Settings(free_sessionid="sid", free_steam_login_secure="secure", free_precheck=False,
                                      free_owned_from_steam=False, free_request_delay=0.0, free_watch_hours=0,

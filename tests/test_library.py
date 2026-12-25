@@ -141,6 +141,33 @@ class InstalledAppsTests(unittest.TestCase):
 
 
 class LocalSteamCacheTests(unittest.TestCase):
+    def test_package_file_is_read_again_only_when_steam_changed_it(self):
+        from unittest import mock
+
+        from steam_idle import library
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp)
+            self.assertEqual(library.owned_packages(steam), (frozenset(), frozenset()))
+            _write_packageinfo_v28(steam, [(0, 0, [999]), (42, 10, [100, 101])])
+            with mock.patch.object(library, "read_packageinfo", wraps=read_packageinfo) as read:
+                for _ in range(3):
+                    self.assertEqual(library.owned_packages(steam), ({100, 101}, {42}))
+                self.assertEqual(read.call_count, 1)
+                _write_packageinfo_v28(steam, [(42, 10, [100, 101]), (43, 10, [102])])
+                self.assertEqual(library.owned_packages(steam), ({100, 101, 102}, {42, 43}))
+
+    def test_long_package_file_lets_the_window_go_first(self):
+        from unittest import mock
+
+        from steam_idle import library
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp)
+            _write_packageinfo_v28(steam, [(n, 10, [n]) for n in range(1, 51)])
+            with mock.patch.object(library, "breathe") as breathe:
+                library.read_packageinfo(steam)
+                library.read_owned_package_ids(steam)
+            self.assertGreaterEqual(breathe.call_count, 100)
+
     def test_appinfo_packageinfo_and_localconfig_v29(self):
         with tempfile.TemporaryDirectory() as tmp:
             steam = Path(tmp) / "Steam"

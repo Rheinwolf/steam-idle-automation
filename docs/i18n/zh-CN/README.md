@@ -432,6 +432,7 @@ steam-idle serve playtime
 | 2.5.0 | Android 应用：以 Pixel 风格从零重做 | ✅ |
 | 2.5.1 | 网络中断：游戏继续运行，恢复后应用与 Steam 核对，手机上的信息板显示结果 | ✅ |
 | 2.5.2 | Android 应用可自行更新，就在更新日志旁边；iPhone 应用会提示新版本 | ✅ |
+| 2.5.3 | 减少卡顿：Free Packages、库存和统计不再拖住窗口 | ✅ |
 
 ## 社区
 

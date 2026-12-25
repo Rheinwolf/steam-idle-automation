@@ -325,6 +325,7 @@ class Client:
         self._token = ""
         self._fresh = False
         self.last_answer = ""
+        self.known = 0          # apps Steam answered with 29: they had been looked at before
 
     @property
     def signed_in(self) -> bool:
@@ -436,7 +437,9 @@ class Client:
         return []
 
     def seen(self, kind: str, appid: int) -> None:
-        self._call("IStoreService/SkipDiscoveryQueueItem", {"queue_type": QUEUE_TYPES[kind], "appid": appid}, post=True)
+        _response, result = self._call("IStoreService/SkipDiscoveryQueueItem",
+                                       {"queue_type": QUEUE_TYPES[kind], "appid": appid}, post=True)
+        self.known += result == 29
 
 
 def shape(response: dict[str, Any]) -> str:
@@ -689,7 +692,8 @@ class Helper:
                 if wanted and earned <= before and not self.stop.wait(CREDIT_SECONDS):
                     earned = client.earned()
                     if earned <= before:
-                        dlog_info("events", f"queue finished, but no item was added; Steam's answer: {client.last_answer}")
+                        dlog_info("events", f"queue finished, but no item was added; Steam's answer: {client.last_answer}; "
+                                            f"{client.known} of {len(apps)} apps were not new to Steam")
                 self._note(store, account, earned=earned, reward=view.reward)
                 rep = replace(rep, gained=rep.gained + max(0, earned - before))
                 if wanted and earned <= before:     # Steam counts no more today: do not go on for nothing
