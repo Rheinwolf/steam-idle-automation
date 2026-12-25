@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 2.6.2 | Se acabó el fallo raro al abrir o cerrar la ventana | ✅ |
 | 2.6.3 | App para iPhone: la mensajería funciona en la demo y avisa cuando el llavero está cerrado | ✅ |
 | 2.6.4 | Muestra y avisa de juegos gratis en Epic, GOG y Prime Gaming, con fecha de fin y enlace a la tienda | ✅ |
+| 2.6.5 | Cambiar cromos repetidos uno por uno con amigos | ✅ |
 
 ## Comunidad
 

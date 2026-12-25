@@ -25,6 +25,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `inventory_log` / `steam_cache.db` (2.4.0) | Verlauf des Inventars: Wie viele du von jedem Gegenstand wann hattest, mit Preisen. Es gibt ihn nur hier: „Aktualisieren“ ändert nichts, und Löschen ist endgültig. |
 | `market_catalog` / `steam_cache.db` (2.3.8) | Steam-Markt: jeder Gegenstand des Steam-Markts mit Preis und Angeboten. Aktualisieren geht den Markt neu durch und löscht nichts. |
 | `market_history.db` (2.4.4) | Preisverläufe des Markts: Was jeder Gegenstand auf dem Steam-Markt früher gekostet hat, in einer eigenen Datei (market_history.db). Aktualisieren lädt weiter, was noch fehlt. |
+| `card_swaps` / `steam_cache.db` (2.6.5) | Deine Freundesliste und die Sammelkarten der Leute, mit denen du verglichen hast. |
 | `market_watch.json` (2.6.1) | Merkliste / Preisalarm |
 | `own_games.json` (1.7.2) | deine eigenen Spiele der letzten Minuten, damit das nächste Programm sie nicht für ein anderes Gerät hält |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |

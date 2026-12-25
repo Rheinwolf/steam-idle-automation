@@ -467,6 +467,24 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `mh_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (2.4.4) |
 | `mh_cap_gb` | 10 | Diese Datei darf höchstens so groß werden (GB) (2.4.4) |
 | `mh_min_free_gb` | 5 | So viel bleibt auf dem Laufwerk immer frei (GB) (2.4.4) |
+| `swap_need` | missing | Karten tauschen – Du bekommst (2.6.5) |
+| `swap_fair` | missing | Karten tauschen – Die andere Person bekommt (2.6.5) |
+| `swap_keep` | 1 | Karten tauschen – So viele Stück jeder Karte behältst du (2.6.5) |
+| `swap_max` | 20 | Karten tauschen – Höchstens so viele Tausche je Angebot (0 = alle) (2.6.5) |
+| `swap_foil` | on | Karten tauschen – Auch Glanzkarten tauschen (nur gegen Glanzkarten) (2.6.5) |
+| `swap_skip_full` | on | Karten tauschen – Abzeichen auslassen, die schon auf der höchsten Stufe sind (2.6.5) |
+| `swap_keep_theirs` | 1 | Karten tauschen – So viele Stück jeder Karte behält die andere Person (2.6.5) |
+| `swap_max_loss` | 0.0 | Karten tauschen – Deine Karte darf höchstens so viel mehr wert sein (0 = egal) (2.6.5) |
+| `swap_skip_games` | – | Karten tauschen – Diese Spiele auslassen (AppIDs) (2.6.5) |
+| `swap_remember_days` | 3 | Karten tauschen – Karten eines geöffneten Angebots so viele Tage zurücklegen (0 = nein) (2.6.5) |
+| `swap_most` | 50 | Karten tauschen – Höchstens so viele Personen je Suche (0 = alle) (2.6.5) |
+| `swap_pause` | 8 | Karten tauschen – Pause zwischen zwei Fragen (Sekunden) (2.6.5) |
+| `swap_login` | off | Karten tauschen – Mit deiner Anmeldung lesen (zeigt auch Inventare nur für Freunde) (2.6.5) |
+| `swap_fill` | on | Karten tauschen – Karten im Link zur Tauschseite nennen (2.6.5) |
+| `swap_only` | off | Karten tauschen – Nur Personen mit passenden Tauschen zeigen (2.6.5) |
+| `swap_hours` | 12 | Karten tauschen – Karten von Freunden gelten so viele Stunden als aktuell (2.6.5) |
+| `swap_people` | [] | Karten tauschen – Person hinzufügen (2.6.5) |
+| `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (2.6.5) |
 | `mw_on` | on | Preisalarm – Preise der Merkliste prüfen (empfohlen) (2.6.1) |
 | `mw_minutes` | 30 | Preisalarm – Prüfen alle … Minuten (2.6.1) |
 | `mw_desktop` | on | Preisalarm – Meldung auf diesem PC (2.6.1) |

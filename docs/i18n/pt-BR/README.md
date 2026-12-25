@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 2.6.2 | Fim da falha rara ao abrir ou fechar a janela | ✅ |
 | 2.6.3 | App para iPhone: o mensageiro funciona na demonstração e avisa quando as Chaves estão fechadas | ✅ |
 | 2.6.4 | Mostra e avisa sobre jogos grátis na Epic, GOG e Prime Gaming, com data de término e link para a loja | ✅ |
+| 2.6.5 | Trocar cartas repetidas uma por uma com amigos | ✅ |
 
 ## Comunidade
 

@@ -454,6 +454,7 @@ steam-idle serve playtime
 | 2.6.2 | No more rare crash while the window opens or closes | ✅ |
 | 2.6.3 | iPhone app: the messenger works in the demo, and says so when the Keychain is closed | ✅ |
 | 2.6.4 | Shows and reports free games at Epic, GOG and Prime Gaming, with end date and link to the store page | ✅ |
+| 2.6.5 | Swap spare trading cards one for one with friends | ✅ |
 
 ## For developers
 

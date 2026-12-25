@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 2.6.2 | Koniec z rzadką awarią przy otwieraniu lub zamykaniu okna | ✅ |
 | 2.6.3 | Aplikacja na iPhone'a: komunikator działa w demo i informuje, gdy pęk kluczy jest zamknięty | ✅ |
 | 2.6.4 | Pokazuje i zgłasza darmowe gry w Epic, GOG i Prime Gaming, z datą końca i linkiem do sklepu | ✅ |
+| 2.6.5 | Wymiana zdublowanych kart jeden za jeden ze znajomymi | ✅ |
 
 ## Społeczność
 

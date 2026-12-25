@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 2.6.2 | Niente più raro arresto all'apertura o alla chiusura della finestra | ✅ |
 | 2.6.3 | App per iPhone: il messenger funziona nella demo e avvisa quando il portachiavi è chiuso | ✅ |
 | 2.6.4 | Mostra e segnala i giochi gratis su Epic, GOG e Prime Gaming, con data di fine e link al negozio | ✅ |
+| 2.6.5 | Scambiare carte doppie una a una con gli amici | ✅ |
 
 ## Comunità
 

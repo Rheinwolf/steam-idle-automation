@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 2.6.2 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
 | 2.6.3 | iPhone uygulaması: mesajlaşma demoda çalışıyor ve Anahtar Zinciri kapalıysa bunu söylüyor | ✅ |
 | 2.6.4 | Epic, GOG ve Prime Gaming'deki ücretsiz oyunları bitiş tarihi ve mağaza bağlantısıyla gösterir ve bildirir | ✅ |
+| 2.6.5 | Fazla kartları arkadaşlarla bire bir takas et | ✅ |
 
 ## Topluluk
 

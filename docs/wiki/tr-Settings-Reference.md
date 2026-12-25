@@ -467,6 +467,24 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `mh_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (2.4.4) |
 | `mh_cap_gb` | 10 | Bu dosya en fazla bu kadar büyüsün (GB) (2.4.4) |
 | `mh_min_free_gb` | 5 | Sürücüde her zaman boş kalsın (GB) (2.4.4) |
+| `swap_need` | missing | Kart takası – Aldığın (2.6.5) |
+| `swap_fair` | missing | Kart takası – Karşı tarafın aldığı (2.6.5) |
+| `swap_keep` | 1 | Kart takası – Her karttan sende kalacak adet (2.6.5) |
+| `swap_max` | 20 | Kart takası – Teklif başına en çok bu kadar takas (0 = hepsi) (2.6.5) |
+| `swap_foil` | on | Kart takası – Parlak kartları da takas et (yalnızca parlak karşılığı parlak) (2.6.5) |
+| `swap_skip_full` | on | Kart takası – En üst seviyedeki rozetleri atla (2.6.5) |
+| `swap_keep_theirs` | 1 | Kart takası – Her karttan karşı tarafta kalacak adet (2.6.5) |
+| `swap_max_loss` | 0.0 | Kart takası – Kartın en çok bu kadar daha değerli olabilir (0 = fark etmez) (2.6.5) |
+| `swap_skip_games` | – | Kart takası – Bu oyunları atla (AppID) (2.6.5) |
+| `swap_remember_days` | 3 | Kart takası – Açılan teklifin kartlarını bu kadar gün ayır (0 = hayır) (2.6.5) |
+| `swap_most` | 50 | Kart takası – Arama başına en çok bu kadar kişi (0 = hepsi) (2.6.5) |
+| `swap_pause` | 8 | Kart takası – İki soru arasındaki ara (saniye) (2.6.5) |
+| `swap_login` | off | Kart takası – Kendi oturumunla oku (yalnızca arkadaşlara açık envanterleri de gösterir) (2.6.5) |
+| `swap_fill` | on | Kart takası – Kartları takas sayfasının bağlantısında belirt (2.6.5) |
+| `swap_only` | off | Kart takası – Yalnızca uyan takası olan kişileri göster (2.6.5) |
+| `swap_hours` | 12 | Kart takası – Arkadaş kartları bu kadar saat güncel sayılır (2.6.5) |
+| `swap_people` | [] | Kart takası – Kişi ekle (2.6.5) |
+| `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (2.6.5) |
 | `mw_on` | on | Fiyat alarmı – İzleme listesindeki fiyatları denetle (önerilir) (2.6.1) |
 | `mw_minutes` | 30 | Fiyat alarmı – Şu kadar dakikada bir denetle (2.6.1) |
 | `mw_desktop` | on | Fiyat alarmı – Bu bilgisayarda ileti (2.6.1) |

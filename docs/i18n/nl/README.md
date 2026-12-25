@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 2.6.2 | Geen zeldzame crash meer bij het openen of sluiten van het venster | ✅ |
 | 2.6.3 | iPhone-app: de messenger werkt in de demo en meldt het als de sleutelhanger dicht is | ✅ |
 | 2.6.4 | Toont en meldt gratis games bij Epic, GOG en Prime Gaming, met einddatum en link naar de winkelpagina | ✅ |
+| 2.6.5 | Dubbele ruilkaarten één tegen één ruilen met vrienden | ✅ |
 
 ## Community
 
