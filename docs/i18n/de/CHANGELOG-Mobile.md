@@ -4,6 +4,10 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [2.6.4] – 2026-12-25
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [2.6.3] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

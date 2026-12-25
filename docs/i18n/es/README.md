@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 2.6.1 | Una lista de seguimiento para artículos del mercado de Steam con alarma de precio en el PC y el móvil | ✅ |
 | 2.6.2 | Se acabó el fallo raro al abrir o cerrar la ventana | ✅ |
 | 2.6.3 | App para iPhone: la mensajería funciona en la demo y avisa cuando el llavero está cerrado | ✅ |
+| 2.6.4 | Muestra y avisa de juegos gratis en Epic, GOG y Prime Gaming, con fecha de fin y enlace a la tienda | ✅ |
 
 ## Comunidad
 

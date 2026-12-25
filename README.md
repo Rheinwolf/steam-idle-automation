@@ -453,6 +453,7 @@ steam-idle serve playtime
 | 2.6.1 | A watch list for items on the Steam market with a price alarm on PC and phone | ✅ |
 | 2.6.2 | No more rare crash while the window opens or closes | ✅ |
 | 2.6.3 | iPhone app: the messenger works in the demo, and says so when the Keychain is closed | ✅ |
+| 2.6.4 | Shows and reports free games at Epic, GOG and Prime Gaming, with end date and link to the store page | ✅ |
 
 ## For developers
 

@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 2.6.1 | Eine Merkliste für Gegenstände auf dem Steam-Markt mit Preisalarm auf PC und Handy | ✅ |
 | 2.6.2 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
 | 2.6.3 | iPhone-App: Der Messenger geht in der Demo und sagt Bescheid, wenn der Schlüsselbund zu ist | ✅ |
+| 2.6.4 | Zeigt und meldet Gratis-Spiele bei Epic, GOG und Prime Gaming, mit Ablaufdatum und Link zur Laden-Seite | ✅ |
 
 ## Community
 

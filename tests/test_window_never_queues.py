@@ -126,22 +126,36 @@ class WindowTest(unittest.TestCase):
         from steam_idle.qt_ui import stall_log
         here, stop = threading.get_ident(), threading.Event()
 
+        side, seen, stacks = [0], [None], stall_log.stacks
+
         def grinding():
             while not stop.is_set():
-                sum(range(50))
-                sorted(range(50))
+                while side[0] == 0:
+                    seen[0] = 0
+                while side[0] == 1:
+                    seen[0] = 1
+
+        def one_look():
+            """The real look; the busy thread is at another line at the next one. By chance it can be the same one four times."""
+            out = stacks()
+            side[0] = 1 - side[0]
+            end = time.monotonic() + 10
+            while seen[0] != side[0] and time.monotonic() < end:
+                time.sleep(0.001)
+            return out
 
         threads = [threading.Thread(target=grinding, daemon=True), threading.Thread(target=stop.wait, daemon=True)]
         for thread in threads:
             thread.start()
         look = stall_log.StallLog()
         try:
-            with mock.patch.object(stall_log, "dlog_warn") as said:
+            with mock.patch.object(stall_log, "dlog_warn") as said, mock.patch.object(stall_log, "stacks", one_look):
                 for seconds in (2.0, 2.5, 3.0, 3.5, 0.0):
                     with mock.patch.object(give_way, "busy", return_value=(1.0, here, seconds)):
                         look.look()
         finally:
             stop.set()
+            side[0] = 2
         last = said.call_args_list[-1].args[1]
         self.assertIn("at work meanwhile", last)
         self.assertIn("grinding", last)

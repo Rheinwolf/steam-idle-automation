@@ -224,6 +224,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._stop_tick(now)
         if self.account_busy:       # everything ends, nothing begins
             self.steam_events.stop()
+            self.giveaways.stop()
             self.phone_login.stop()
             self._reap()
             self._reap_cards()
@@ -412,6 +413,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._watch_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
+        if any(k.startswith("gw_") for k in keys):
+            self.giveaways.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
         if any(k.startswith("out_") for k in keys):
@@ -755,6 +758,7 @@ class Live(QObject):
     market_watch = Signal(object)     # market_watch.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
+    giveaways = Signal(object)        # free games at Epic, GOG and Prime: the list changed
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
     chat = Signal(object)             # the messenger moved; number of new messages
@@ -783,7 +787,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

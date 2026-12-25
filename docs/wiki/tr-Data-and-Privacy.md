@@ -70,6 +70,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Bildirimler – doğrudan telefon uygulamasından (2.3.7): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Mesajlaşma (2.5.8): Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir. PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
 - Discord, Telegram, Home Assistant veya kendi adresinize bildirimler (2.6.0, yalnızca siz ayarlarsanız): ileti doğrudan bilgisayarınızdan gider. Discord ve Telegram onu okuyabilir ve IP adresinizi görür. Oyun adları çıkarılabilir.
+- Epic, GOG ve Prime Gaming'deki ücretsiz oyunlar (2.6.4, kapatılabilir): uygulama Epic, GOG ve Amazon'un herkese açık sayfalarını oturum açmadan ve çerez kullanmadan okur. Mağazalar IP adresinizi görür; Epic ve GOG ayrıca ülkenizin iki harfini alır.
 
 ## Gizli bilgiler
 
