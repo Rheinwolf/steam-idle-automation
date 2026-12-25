@@ -4,6 +4,13 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.7] – 2026-12-25
+
+### Düzeltildi – Mac’te kendini imha modu
+- **Mac’in belleği artık görünüyor:** kırmızı uyarı ve günlük, boş ve toplam belleği ve işlemci yükünü artık Mac’te de gösteriyor. Eskiden yalnızca bir çizgi vardı ve “Acil fren” sınırı hiç çalışmıyordu.
+- **Çökmeden sonra:** uygulama artık Mac’te de bütün bilgisayarın mı yeniden başladığını yoksa yalnızca uygulamanın mı çöktüğünü anlıyor.
+- **Tests:** +1 (`tests/test_self_destruct.py`)
+
 ## [5.0.6] – 2026-12-25
 
 ### Eklendi – Yılın özetinde Steam Replay

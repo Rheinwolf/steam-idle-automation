@@ -15,6 +15,7 @@ known, so nothing here credits any hours.
 from __future__ import annotations
 
 import ctypes
+import functools
 import os
 import platform
 import re
@@ -145,6 +146,52 @@ class _PerformanceInfo(ctypes.Structure):
         *((name, ctypes.c_uint32) for name in ("HandleCount", "ProcessCount", "ThreadCount"))]
 
 
+class _Mac:
+    """The numbers of macOS (v5.0.7), asked straight from the system library. No helper program is started:
+    when the memory runs out, a new process would be the first thing to fail. Raises OSError without an answer."""
+    CPU_LOAD, MEMORY = 3, 4                 # HOST_CPU_LOAD_INFO, HOST_VM_INFO64
+    MEMORY_WORDS = 38                       # size of vm_statistics64 in 32-bit words; word 0 = free pages, 2 = inactive
+
+    def __init__(self, lib: Any = None) -> None:
+        self._lib = lib = lib or ctypes.CDLL("/usr/lib/libSystem.B.dylib")
+        lib.mach_host_self.restype = ctypes.c_uint32
+        for ask in (lib.host_statistics, lib.host_statistics64):
+            ask.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p]
+        lib.sysctlbyname.argtypes = [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t]
+        self._host = lib.mach_host_self()
+
+    def _words(self, ask: Any, what: int, count: int) -> list[int]:
+        words, size = (ctypes.c_uint32 * count)(), ctypes.c_uint32(count)
+        if ask(self._host, what, ctypes.addressof(words), ctypes.addressof(size)):
+            raise OSError(f"host_statistics {what}")
+        return list(words)
+
+    def _number(self, name: bytes, room: int) -> int:
+        """The first 64 bits of a system value that is ``room`` bytes long."""
+        value, size = (ctypes.c_int64 * (room // 8))(), ctypes.c_size_t(room)
+        if self._lib.sysctlbyname(name, ctypes.addressof(value), ctypes.addressof(size), None, 0):
+            raise OSError(name.decode())
+        return value[0]
+
+    def busy_idle(self) -> tuple[float, float]:
+        user, system, idle, nice = self._words(self._lib.host_statistics, self.CPU_LOAD, 4)
+        return float(user + system + nice), float(idle)
+
+    def memory(self) -> dict[str, int]:
+        words = self._words(self._lib.host_statistics64, self.MEMORY, self.MEMORY_WORDS)
+        mb = 1024 * 1024
+        return {"ram_free": (words[0] + words[2]) * os.sysconf("SC_PAGE_SIZE") // mb,
+                "ram_total": self._number(b"hw.memsize", 8) // mb}
+
+    def booted(self) -> float:
+        return float(self._number(b"kern.boottime", 16))
+
+
+@functools.lru_cache(maxsize=1)
+def _mac() -> _Mac:
+    return _Mac()
+
+
 def _busy_idle() -> Optional[tuple[float, float]]:
     """Time all processors were busy and idle since the PC started, in whatever unit the system counts."""
     if sys.platform == "win32":
@@ -153,8 +200,10 @@ def _busy_idle() -> Optional[tuple[float, float]]:
             return None
         return float(kernel.value + user.value - idle.value), float(idle.value)      # "kernel" contains "idle"
     try:
+        if sys.platform == "darwin":
+            return _mac().busy_idle()
         parts = [float(x) for x in Path("/proc/stat").read_text().split("\n", 1)[0].split()[1:9]]
-    except (OSError, ValueError):
+    except (OSError, ValueError, AttributeError):
         return None
     rest = parts[3] + parts[4]
     return sum(parts) - rest, rest
@@ -188,6 +237,8 @@ def memory() -> dict[str, int]:
                     "commit": int(info.CommitTotal * pages), "commit_limit": int(info.CommitLimit * pages),
                     "kernel": int(info.KernelTotal * pages), "processes": info.ProcessCount,
                     "threads": info.ThreadCount, "handles": info.HandleCount}
+        if sys.platform == "darwin":
+            return _mac().memory()
         rows = dict(line.split(":", 1) for line in Path("/proc/meminfo").read_text().splitlines() if ":" in line)
         value = {k: int(v.split()[0]) // 1024 for k, v in rows.items() if v.split()}
         out = {"ram_free": value["MemAvailable"], "ram_total": value["MemTotal"]}
@@ -205,6 +256,8 @@ def booted() -> Optional[float]:
             ticks = ctypes.windll.kernel32.GetTickCount64
             ticks.restype = ctypes.c_uint64
             return time.time() - ticks() / 1000
+        if sys.platform == "darwin":
+            return _mac().booted()
         return time.time() - float(Path("/proc/uptime").read_text().split()[0])
     except (OSError, ValueError, IndexError, AttributeError):
         return None

@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.0.7] – 2026-12-25
+
+### Behoben – Selbstzerstörungsmodus auf dem Mac
+- **Der Speicher des Macs ist da:** Die rote Warnung und das Protokoll zeigen freien und gesamten Arbeitsspeicher und die Prozessorlast jetzt auch auf dem Mac. Bisher stand dort nur ein Strich, und die Grenze „Notbremse“ griff nie.
+- **Nach einem Absturz:** Die App erkennt jetzt auch auf dem Mac, ob der ganze Rechner neu gestartet wurde oder nur die App abgestürzt war.
+- **Tests:** +1 (`tests/test_self_destruct.py`)
+
 ## [5.0.6] – 2026-12-25
 
 ### Neu – Steam Replay im Jahresrückblick

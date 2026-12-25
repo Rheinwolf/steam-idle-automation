@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 5.0.4 | Tryb samozniszczenia: cała biblioteka naraz | ✅ |
 | 5.0.5 | Naprawiono: Błędne nagłówki w ustawieniach | ✅ |
 | 5.0.6 | Podsumowanie roku ze stroną Steam Replay: liczby Steam obok liczb aplikacji | ✅ |
+| 5.0.7 | Naprawiono: Tryb samozniszczenia na Macu | ✅ |
 
 ## Społeczność
 

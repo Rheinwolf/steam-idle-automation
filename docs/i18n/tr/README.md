@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 5.0.4 | Kendini imha modu: tüm kütüphane aynı anda | ✅ |
 | 5.0.5 | Düzeltildi: Ayarlarda yanlış başlıklar | ✅ |
 | 5.0.6 | Steam Replay sayfalı yılın özeti: uygulamanın sayılarının yanında Steam’in kendi sayıları | ✅ |
+| 5.0.7 | Düzeltildi: Mac’te kendini imha modu | ✅ |
 
 ## Topluluk
 
