@@ -507,6 +507,41 @@ net_li_free	Free Packages wachtte en gaat verder
 net_close	Oké
 net_checking	De pc was offline. Vergelijken met Steam…
 net_title	Internetstoring
+upd_title	App-updates
+upd_auto	Vanzelf installeren (aanbevolen)
+upd_load	Downloaden, dan vragen
+upd_tell	Alleen melden
+upd_off	Uit
+upd_new	Versie %1$s is er
+upd_current	De app is up-to-date
+upd_checked	Laatst gekeken: %1$s
+upd_look	Nu kijken
+upd_looking	Zoekt naar een nieuwe versie…
+upd_get	Downloaden en installeren
+upd_loading	Downloadt… %1$s
+upd_ready	Gedownload en gecontroleerd
+upd_install	Nu installeren
+upd_installing	Installeert… De app sluit even.
+upd_skip	Deze versie overslaan
+upd_allow	Sta de app één keer toe om apps te installeren, dan kan hij zichzelf bijwerken.
+upd_silent	Daarna vraagt Android niets meer.
+upd_asks	Deze Android-versie vraagt toch voor elke update.
+upd_tap	Versie %1$s is gedownload. Tik om te installeren.
+upd_done	De app heeft zichzelf bijgewerkt naar versie %1$s.
+upd_every	Kijken elke
+upd_wifi	Alleen via wifi downloaden
+upd_when	Vanzelf installeren
+upd_unused	Zodra je de app niet gebruikt
+upd_night	's Nachts van 2 tot 5 uur
+upd_charging	Alleen tijdens het opladen installeren
+upd_tell_after	Melden na een update
+upd_err_net	GitHub is nu niet bereikbaar.
+upd_err_file	Het gedownloade bestand is niet echt of beschadigd. Het is verwijderd.
+upd_err_space	Er is niet genoeg vrije opslag voor de update.
+upd_err_install	Android heeft de update niet geïnstalleerd. %1$s
+upd_iphone	Een iPhone staat niet toe dat een app van de computer zichzelf bijwerkt. Download het bestand op je computer en installeer het zoals de eerste keer, bijvoorbeeld met Sideloadly. Je gekoppelde pc's blijven.
+upd_file	Bestand ophalen
+upd_tell_new	Nieuwe app-versies melden
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

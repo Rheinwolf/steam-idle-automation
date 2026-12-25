@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.9.0] – 2026-12-25
+
+### Toegevoegd – De Android-app werkt zichzelf bij
+- **Updates vanzelf (Android):** De app zoekt op GitHub naar een nieuwe versie, downloadt en installeert die. Sta hem één keer toe om apps te installeren; vanaf Android 12 vraagt hij daarna niets meer. Op oudere telefoons vraagt Android het elke keer. De knop om het meteen te doen staat bovenaan bij het nieuws.
+- **Zoals jij wilt:** Vanzelf installeren, downloaden en vragen, alleen melden of uit. Onder "Geavanceerd": hoe vaak hij kijkt, alleen via wifi, wanneer hij mag installeren, alleen tijdens het opladen.
+- **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
+- **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
+
 ## [4.8.9] – 2026-12-25
 
 ### Toegevoegd – Internetstoring: doordraaien, daarna vergelijken

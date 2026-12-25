@@ -507,6 +507,41 @@ net_li_free	Free Packages hat gewartet und macht weiter
 net_close	Alles klar
 net_checking	Der PC war offline. Vergleich mit Steam läuft …
 net_title	Internet-Ausfall
+upd_title	App-Updates
+upd_auto	Von selbst installieren (empfohlen)
+upd_load	Laden, dann fragen
+upd_tell	Nur Bescheid sagen
+upd_off	Aus
+upd_new	Version %1$s ist da
+upd_current	Die App ist aktuell
+upd_checked	Zuletzt nachgesehen: %1$s
+upd_look	Jetzt nachsehen
+upd_looking	Suche nach einer neuen Version …
+upd_get	Laden und installieren
+upd_loading	Lädt … %1$s
+upd_ready	Geladen und geprüft
+upd_install	Jetzt installieren
+upd_installing	Installiert … Die App schließt sich kurz.
+upd_skip	Diese Version überspringen
+upd_allow	Damit sich die App selbst aktualisieren kann, erlaube ihr einmal, Apps zu installieren.
+upd_silent	Danach fragt Android nicht mehr.
+upd_asks	Diese Android-Version fragt trotzdem vor jedem Update.
+upd_tap	Version %1$s ist geladen. Tippe, um sie zu installieren.
+upd_done	Die App hat sich auf Version %1$s aktualisiert.
+upd_every	Nachsehen alle
+upd_wifi	Nur im WLAN laden
+upd_when	Von selbst installieren
+upd_unused	Sobald du die App nicht benutzt
+upd_night	Nachts von 2 bis 5 Uhr
+upd_charging	Nur beim Laden des Akkus installieren
+upd_tell_after	Nach einem Update Bescheid sagen
+upd_err_net	GitHub ist gerade nicht erreichbar.
+upd_err_file	Die geladene Datei ist nicht echt oder beschädigt. Sie wurde gelöscht.
+upd_err_space	Für das Update ist nicht genug Speicher frei.
+upd_err_install	Android hat das Update nicht installiert. %1$s
+upd_iphone	Ein iPhone lässt nicht zu, dass sich eine App vom Computer selbst aktualisiert. Lade die Datei am Computer und installiere sie wie beim ersten Mal, zum Beispiel mit Sideloadly. Deine gekoppelten PCs bleiben.
+upd_file	Datei holen
+upd_tell_new	Neue App-Versionen melden
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

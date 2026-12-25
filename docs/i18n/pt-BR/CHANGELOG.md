@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.9.0] – 2026-12-25
+
+### Adicionado – O app Android se atualiza sozinho
+- **Atualizações automáticas (Android):** O app procura uma nova versão no GitHub, baixa e instala. Permita uma vez que ele instale apps; a partir do Android 12, ele não pergunta mais. Em celulares mais antigos, o Android pergunta toda vez. O botão para fazer na hora fica no topo das novidades.
+- **Do seu jeito:** Instalar sozinho, baixar e perguntar, só avisar ou desligado. Em “Avançado”: com que frequência verifica, só no Wi-Fi, quando pode instalar, só durante o carregamento.
+- **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
+- **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
+
 ## [4.8.9] – 2026-12-25
 
 ### Adicionado – Queda da internet: continuar e comparar depois

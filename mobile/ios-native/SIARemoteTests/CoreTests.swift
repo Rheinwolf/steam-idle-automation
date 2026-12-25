@@ -481,6 +481,28 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(got.offline); XCTAssertEqual(got.cache, first); XCTAssertEqual(loader.stored(), first)
     }
 
+    /// v4.9.0: iOS lets no app from a computer replace itself, so the app points at the file.
+    func testNewestVersionForTheIPhone() async throws {
+        func release(_ v: String, _ rest: JSON = [:], file: String? = nil) -> JSON {
+            let name = "SteamIdleAutomation-v\(v)-iOS-unsigned.ipa"
+            return ["tag_name": "v\(v)", "assets": [["name": file ?? name, "browser_download_url": "https://github.com/x/y/releases/download/v\(v)/\(name)"]]].merging(rest) { $1 }
+        }
+        let list = [release("99.0.3", ["prerelease": true]), release("99.0.2", file: "other.ipa"), release("99.0.0"), release("99.0.1"), release("0.0.1")]
+        XCTAssertEqual(PhoneRelease.newest(list, own: "4.9.0")?.version, "99.0.1")
+        XCTAssertNil(PhoneRelease.newest(list, own: "99.0.1"))
+
+        final class Web { var asked = 0 }
+        let web = Web(), file = FileManager.default.temporaryDirectory.appendingPathComponent("new-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+        let data = try JSONSerialization.data(withJSONObject: list)
+        let loader = LogLoader(file: file, fetch: { _, _ in web.asked += 1; return (200, "", data) })
+        let now = Date()
+        let first = await loader.newest(now: now), again = await loader.newest(now: now.addingTimeInterval(3600))
+        XCTAssertEqual(first?.version, "99.0.1"); XCTAssertEqual(again, first); XCTAssertEqual(web.asked, 1)
+        _ = await loader.newest(now: now.addingTimeInterval(7 * 3600))
+        XCTAssertEqual(web.asked, 2)
+    }
+
     func testRoutesToPingAndChangeLog() {
         XCTAssertEqual(Route(url: URL(string: "steamidle://ping")!), .ping)
         XCTAssertEqual(Route(url: Route.changelog.url), .changelog)

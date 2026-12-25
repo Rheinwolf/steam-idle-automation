@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.9.0] – 2026-12-25
+
+### Aggiunto – L'app Android si aggiorna da sola
+- **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.
+- **Come preferisci:** Installa da sola, scarica e chiedi, solo avvisa oppure disattivato. In «Avanzate»: ogni quanto controlla, solo con il Wi-Fi, quando può installare, solo durante la ricarica.
+- **Controllato prima di installare:** L'app confronta la somma di controllo del file con quella di GitHub e la firma con la propria. Un file che non corrisponde viene eliminato.
+- **iPhone:** Apple non permette a un'app installata da un computer di sostituirsi da sola. L'app avvisa quando c'è una nuova versione e porta al file.
+
 ## [4.8.9] – 2026-12-25
 
 ### Aggiunto – Internet assente: continuare, poi confrontare

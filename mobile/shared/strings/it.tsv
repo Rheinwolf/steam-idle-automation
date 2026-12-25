@@ -507,6 +507,41 @@ net_li_free	Free Packages ha aspettato e continua
 net_close	Va bene
 net_checking	Il PC era offline. Confronto con Steam…
 net_title	Internet assente
+upd_title	Aggiornamenti dell'app
+upd_auto	Installa da sola (consigliato)
+upd_load	Scarica, poi chiedi
+upd_tell	Solo avvisami
+upd_off	Disattivato
+upd_new	È arrivata la versione %1$s
+upd_current	L'app è aggiornata
+upd_checked	Ultimo controllo: %1$s
+upd_look	Controlla ora
+upd_looking	Cerco una nuova versione…
+upd_get	Scarica e installa
+upd_loading	Scaricamento… %1$s
+upd_ready	Scaricata e controllata
+upd_install	Installa ora
+upd_installing	Installazione… L'app si chiude per un momento.
+upd_skip	Salta questa versione
+upd_allow	Perché l'app possa aggiornarsi da sola, permettile una volta di installare app.
+upd_silent	Dopo, Android non chiede più.
+upd_asks	Questa versione di Android chiede comunque prima di ogni aggiornamento.
+upd_tap	La versione %1$s è scaricata. Tocca per installarla.
+upd_done	L'app si è aggiornata alla versione %1$s.
+upd_every	Controlla ogni
+upd_wifi	Scarica solo con il Wi-Fi
+upd_when	Installa da sola
+upd_unused	Appena non usi l'app
+upd_night	Di notte, dalle 2 alle 5
+upd_charging	Installa solo durante la ricarica
+upd_tell_after	Avvisami dopo un aggiornamento
+upd_err_net	GitHub non è raggiungibile in questo momento.
+upd_err_file	Il file scaricato non è autentico o è danneggiato. È stato eliminato.
+upd_err_space	Non c'è abbastanza spazio libero per l'aggiornamento.
+upd_err_install	Android non ha installato l'aggiornamento. %1$s
+upd_iphone	Un iPhone non permette a un'app installata dal computer di aggiornarsi da sola. Scarica il file sul computer e installalo come la prima volta, per esempio con Sideloadly. I tuoi PC associati restano.
+upd_file	Scarica il file
+upd_tell_new	Avvisami delle nuove versioni
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)
