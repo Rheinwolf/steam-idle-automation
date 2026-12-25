@@ -11,12 +11,35 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Güncellemeler için neden önemli:** Eski sürüm kapanırken işi yenisine devreder. O anda bir çökme bu devri engelleyebilirdi.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.9] – 2026-12-25
+
+### Eklendi – Steam pazarı için fiyat alarmlı izleme listesi
+- **Envanterde “İzleme listesi”:** eşyaları envanterinden ya da tüm pazardan sağ tıkla veya bir pazar sayfasının bağlantısıyla ekle. Her biri için en düşük ve en yüksek istediğin fiyatı, yüzde olarak değişimi, süreyi ve kendi aralığını seçersin.
+- **Yalnızca haber verir:** alarm asla bir şey almaz ya da satmaz ve Steam'e senin girişin olmadan sorar. Bir kez haber verir, fiyat geri dönünce yeniden hazır olur ve PC'ye ve telefona gelir. Sessiz saatlerde bitmelerini bekler.
+- **Ayarlarda “Fiyat alarmı”:** ne sıklıkla denetlediği, hangi fiyatın geçerli olduğu, art arda kaç denetim gerektiği, hatırlatmalar, sessiz saatler ve iki soru arasındaki ara. Steam için fazla olursa kendiliğinden yavaşlar.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Hedefli başarım setleri
+- **“Setler” sekmesi:** Oyuna sağ tık → başarımlar → “Setler”. Steam'in set olarak listelediği her güncelleme, DLC veya sınıf; çubuk, kalanlar ve ulaşılamayanlarla kendi satırını alır.
+- **Set başına hedef:** 50%, bir sayı ya da dokunmamak için 0. “Hedefe kadar aç” tam o kadarını açar, varsayılan olarak önce en yaygın olanları.
+- **Otomatik çalışma buna uyar:** Tüm setler hedefindeyse oyun işaretlenir, yeri sıradakine geçer. Yeni bir hedef oyunu yeniden açar.
+- **Elle de:** Eksik DLC'lerin başarımları ve arşivlenenler 🧩 ile işaretlenir ve elle açarken atlanır; otomatik çalışma bunu zaten yapıyordu.
+- **Dürüst sonuç:** Program kaydettikten sonra yeniden bakar ve Steam'in kaç tanesini atladığını, reddettiğini ya da geri aldığını söyler.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
-
 
 ## [4.9.5] – 2026-12-25
 

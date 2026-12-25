@@ -11,12 +11,35 @@ A version that is missing here contains no changes to this program.
 - **Why it matters for updates:** While the old version closes, it hands over to the new one. A crash at that moment could have stopped the handover.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.9] – 2026-12-25
+
+### Added – A watch list with a price alarm for the Steam market
+- **“Watch list” in the inventory:** Put items on it with a right-click, from your inventory or the whole market, or by the link of a market page. For each one you choose a lowest and a highest wish price, a rise or fall in percent, the time span and its own interval.
+- **It only tells you:** The alarm never buys or sells anything and asks Steam without your login. It rings once, is ready again when the price has gone back, and comes to the PC and the phone. In the quiet hours it waits until they are over.
+- **“Price alarm” in the settings:** How often it checks, which price counts, how many checks in a row it takes, reminders, quiet hours and the pause between two questions. Under heavy load it slows down by itself.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Achievement sets with goals
+- **Tab “Sets”:** Right-click a game → achievements → “Sets”. Every update, DLC or class that Steam lists as a set gets its own row with a bar, what is still to go and what is out of reach.
+- **A goal per set:** 50%, a plain number or 0 to leave a set alone. “Unlock up to the goal” unlocks exactly that much, by default the most common ones first.
+- **The run keeps to it:** Once every set is at its goal, the game is checked off and its place goes to the next one. A new goal opens it again.
+- **By hand too:** Achievements of a missing DLC and archived ones are marked 🧩 and left out when you unlock them yourself, as the run already did.
+- **An honest result:** The program looks again after saving and says how many Steam left out, refused or took back.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
-
 
 ## [4.9.5] – 2026-12-25
 

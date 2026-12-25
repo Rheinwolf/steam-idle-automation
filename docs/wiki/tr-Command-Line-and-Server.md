@@ -33,6 +33,7 @@ Pencereyi bir arabanın gösterge paneli gibi düşünün. Komut satırı uzakta
 | `steam-idle log` | son günlük satırlarını gösterir |
 | `steam-idle remote on` | telefon kumandasını açar; adresi, kodu ve QR kodunu gösterir |
 | `steam-idle relay show` | dışarıdayken telefon kumandası: ayrıca `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle notify-test` | Discord, Telegram, Home Assistant veya kendi adresinize deneme iletisi (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | eşleştirilmiş telefonları listeler; tek bir telefon için `role`, `rename` ve `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | ayarları listeler veya birini değiştirir |
 | `steam-idle check` | Steam'i, oturumu ve veri klasörünü denetler |

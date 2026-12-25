@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 多少天後重新檢查此類遊戲 (4.8.3) |
 | `dlc_click_minutes` | 10 | 在 Steam 中開啟 DLC 後多久重新檢查（分鐘） (4.8.3) |
 | `dlc_price_hours` | 24 | 缺少的 DLC 價格保留（小時） (4.8.3) |
+| `achs_on` | 開 | 成就視窗中的「組別」頁面 (4.9.7) |
+| `achs_run` | 開 | 自動執行遵守目標 (4.9.7) |
+| `achs_goal` | 100 | 每組目標（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | 每個 DLC 組的目標（%） (4.9.7) |
+| `achs_pick` | common | 低於 100 % 時先解鎖哪些: `common` = 先解鎖最常見的（建議）, `rare` = 先解鎖最稀有的, `order` = 依遊戲中的順序, `random` = 隨機 (4.9.7) |
+| `achs_sort` | steam | 組別的順序: `steam` = 與 Steam 相同, `name` = 依名稱, `least` = 進度最少的在前, `most` = 進度最多的在前, `size` = 最大的組在前 (4.9.7) |
+| `achs_show` | all | 開啟時顯示的組別: `all` = 所有組別, `open` = 未完成, `done` = 已達目標, `closed` = 無法達成 (4.9.7) |
+| `achs_single` | 開 | 只有一組的遊戲也顯示 (4.9.7) |
+| `achs_column` | 開 | 成就清單中的「組別」欄 (4.9.7) |
+| `achs_english` | 關 | 組別名稱使用英文 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
 | `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |
@@ -450,6 +460,28 @@
 | `mh_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.8.2) |
 | `mh_cap_gb` | 10 | 此檔案的最大大小（GB） (4.8.2) |
 | `mh_min_free_gb` | 5 | 磁碟一律保留的可用空間（GB） (4.8.2) |
+| `mw_on` | on | 價格提醒 – 檢查關注清單的價格（建議） (4.9.9) |
+| `mw_minutes` | 30 | 價格提醒 – 檢查間隔（分鐘） (4.9.9) |
+| `mw_desktop` | on | 價格提醒 – 在這台電腦上顯示訊息 (4.9.9) |
+| `mw_phone` | on | 價格提醒 – 在手機上顯示訊息 (4.9.9) |
+| `mw_quiet` | off | 價格提醒 – 安靜時段：此期間不提醒 (4.9.9) |
+| `mw_quiet_from` | 22 | 價格提醒 – 安靜開始（點） (4.9.9) |
+| `mw_quiet_to` | 8 | 價格提醒 – 安靜結束（點） (4.9.9) |
+| `mw_quiet_do` | later | 價格提醒 – 安靜時段內的提醒 (4.9.9) |
+| `mw_new_drop` | 10 | 價格提醒 – 下跌多少 % 時通知（0 = 否） (4.9.9) |
+| `mw_new_rise` | 0 | 價格提醒 – 上漲多少 % 時通知（0 = 否） (4.9.9) |
+| `mw_new_days` | 7 | 價格提醒 – 變動的計算範圍 (4.9.9) |
+| `mw_new_once` | off | 價格提醒 – 只提醒一次，然後關閉 (4.9.9) |
+| `mw_source` | lowest | 價格提醒 – 以哪個價格為準 (4.9.9) |
+| `mw_confirm` | 1 | 價格提醒 – 連續檢查到多少次才提醒 (4.9.9) |
+| `mw_rearm` | 3 | 價格提醒 – 價格回調多少 % 後重新待命 (4.9.9) |
+| `mw_more` | 10 | 價格提醒 – 價格再變動多少 % 時再次提醒（0 = 否） (4.9.9) |
+| `mw_repeat_hours` | 0 | 價格提醒 – 持續期間每隔幾小時提醒一次（0 = 否） (4.9.9) |
+| `mw_min_sold` | 0 | 價格提醒 – 僅在 24 小時內至少售出這麼多件時提醒 (4.9.9) |
+| `mw_pause` | 8 | 價格提醒 – 兩次詢問之間的間隔（秒） (4.9.9) |
+| `mw_adapt` | on | 價格提醒 – 出現「請求過多」後自動放慢 (4.9.9) |
+| `mw_rest_minutes` | 5 | 價格提醒 – 「請求過多」後的休息（分鐘，每次加倍） (4.9.9) |
+| `mw_log_most` | 200 | 價格提醒 – 保留多少筆以往提醒 (4.9.9) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -500,6 +532,19 @@
 | `push_alarm_loud` | 關 | 離線警報在此時段仍可響鈴 |
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `started` = 有工作啟動 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
+| `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 你的機器人的權杖 / 聊天編號或 @頻道 / 群組主題（編號，0 = 無） |
+| `out_home_way` | `panel` | Home Assistant: 送達形式: `panel` = Home Assistant 內的通知, `notify` = 傳給裝置的訊息（notify）, `event` = 供自動化使用的事件, `webhook` = Webhook（不需權杖） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 的位址 / 長期存取權杖 / 服務，例如 mobile_app_my_phone / Webhook 的 ID（請保密） |
+| `out_web_url` / `out_web_token` | – | 自己的位址（Webhook）: 位址（https://…） / 存取權杖（選填，以 Bearer 傳送） |
+| `out_web_form` | `json` | 格式: `json` = 包含全部細節的 JSON, `slack` = Slack（也適用於 Mattermost、Rocket.Chat）, `text` = 純文字 |
+| `out_home_alive` / `out_web_alive` | 0 | 存活訊號間隔（分鐘，0 = 無） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 關 / 22 / 8 | 安靜時段：無聲送達 / 安靜開始（點） / 安靜結束（點） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 關 / 200 | 彙整已完成的遊戲（分鐘，0 = 立即通知） / 寫出這台電腦的名稱 / 每天最多訊息數 |
 | `phone_login` (4.4.6) | 開 | 用手機登入 Steam： 允許用手機登入 |
 | `phone_login_keep` | 開 | 加密保存此登入並自動續期 |
 | `phone_login_notify` | 開 | 需要登入時通知手機 |
@@ -587,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | 等待 Steam 儲存完成的秒數 |
 | `stats_float_decimals` | 2 | 顯示的小數位數 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解鎖/鎖定前詢問 / 載入全球百分比 |
-| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保護的成就 |
+| `achv_allow_closed` | `false` | 也嘗試缺少的 DLC 和已封存的成就 (4.9.7) |

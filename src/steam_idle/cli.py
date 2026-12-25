@@ -361,6 +361,32 @@ def cmd_phones(args) -> int:
 
 
 # -- phone remote on the road ------------------------------------------------------------------------------
+def cmd_notify_test(args) -> int:
+    """A test message to Discord, Telegram, Home Assistant or the own address, for computers without a window."""
+    from . import outlets
+    from .i18n import Translator
+    t = Translator("en")
+    o = outlets.options_from(cfg.load_settings())
+    targets = [args.target] if args.target else [x for x in outlets.TARGETS if outlets.ready(x, o)]
+    failed = not targets
+    if failed:
+        err(t("out_missing") + " (steam-idle config list out_)")
+    for target in targets:
+        name = t("out_" + target)
+        if not outlets.ready(target, o):
+            err(f"{name}: {t('out_missing')} (steam-idle config list out_{target})")
+            failed = True
+            continue
+        try:
+            outlets.send_test(target, o, t)
+        except outlets.OutletError as exc:
+            err(f"{name}: " + t("out_err_" + exc.code, error=exc.detail))
+            failed = True
+        else:
+            out(f"{name}: OK")
+    return EXIT_FAILED if failed else EXIT_OK
+
+
 def cmd_relay(args) -> int:
     """The mailbox in the user's own Cloudflare account, for computers without a window."""
     from . import relay_setup, remote_relay
@@ -791,6 +817,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = add("relay", cmd_relay, "phone remote on the road through your own Cloudflare account, without a VPN", json_flag=False)
     p.add_argument("what", nargs="?", choices=("show", "setup", "test", "on", "off", "remove"), default="show")
+
+    p = add("notify-test", cmd_notify_test, "test message to Discord, Telegram, Home Assistant or your own address", json_flag=False)
+    p.add_argument("target", nargs="?", choices=("discord", "telegram", "home", "web"), help="only this one (default: all that are set up)")
 
     p = add("config", None, "read and change settings", json_flag=False)
     p.set_defaults(fn=cmd_config)

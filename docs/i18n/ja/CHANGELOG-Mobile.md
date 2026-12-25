@@ -10,6 +10,10 @@
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.9.8] – 2026-12-25
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
 ## [4.9.6] – 2026-12-25
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

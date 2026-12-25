@@ -187,6 +187,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dlc_retry_days` | 7 | Check such games again after (days) (4.8.3) |
 | `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (4.8.3) |
 | `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (4.8.3) |
+| `achs_on` | on | Page "Sets" in the achievements window (4.9.7) |
+| `achs_run` | on | The automatic run keeps to the goals (4.9.7) |
+| `achs_goal` | 100 | Goal per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Goal per DLC set (%) (4.9.7) |
+| `achs_pick` | common | Which come first below 100 %: `common` = Most common first (recommended), `rare` = Rarest first, `order` = In the game's order, `random` = Random (4.9.7) |
+| `achs_sort` | steam | Order of the sets: `steam` = As on Steam, `name` = By name, `least` = Least progress first, `most` = Most progress first, `size` = Biggest set first (4.9.7) |
+| `achs_show` | all | Sets shown at first: `all` = All sets, `open` = Still to do, `done` = At their goal, `closed` = Out of reach (4.9.7) |
+| `achs_single` | on | Also for games with a single set (4.9.7) |
+| `achs_column` | on | Column "Set" in the list of achievements (4.9.7) |
+| `achs_english` | off | Names of the sets in English (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
 | `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
@@ -450,6 +460,28 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `mh_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.8.2) |
 | `mh_cap_gb` | 10 | This file may grow to at most (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Always leave this much free on the drive (GB) (4.8.2) |
+| `mw_on` | on | Price alarm – Check the prices of the watch list (recommended) (4.9.9) |
+| `mw_minutes` | 30 | Price alarm – Check every … minutes (4.9.9) |
+| `mw_desktop` | on | Price alarm – Message on this PC (4.9.9) |
+| `mw_phone` | on | Price alarm – Message on the phone (4.9.9) |
+| `mw_quiet` | off | Price alarm – Quiet hours: no alarm during this time (4.9.9) |
+| `mw_quiet_from` | 22 | Price alarm – Quiet from (hour) (4.9.9) |
+| `mw_quiet_to` | 8 | Price alarm – Quiet until (hour) (4.9.9) |
+| `mw_quiet_do` | later | Price alarm – Alarms from the quiet hours (4.9.9) |
+| `mw_new_drop` | 10 | Price alarm – Tell me when it falls by … % (0 = no) (4.9.9) |
+| `mw_new_rise` | 0 | Price alarm – Tell me when it rises by … % (0 = no) (4.9.9) |
+| `mw_new_days` | 7 | Price alarm – The change counts within (4.9.9) |
+| `mw_new_once` | off | Price alarm – Ring only once, then switch off (4.9.9) |
+| `mw_source` | lowest | Price alarm – Which price counts (4.9.9) |
+| `mw_confirm` | 1 | Price alarm – Only ring after this many checks in a row (4.9.9) |
+| `mw_rearm` | 3 | Price alarm – Ready to ring again once the price has gone back by … % (4.9.9) |
+| `mw_more` | 10 | Price alarm – Ring again if the price moves another … % (0 = no) (4.9.9) |
+| `mw_repeat_hours` | 0 | Price alarm – Remind me every … hours while it lasts (0 = no) (4.9.9) |
+| `mw_min_sold` | 0 | Price alarm – Only ring if at least this many were sold in 24 hours (4.9.9) |
+| `mw_pause` | 8 | Price alarm – Pause between two questions (seconds) (4.9.9) |
+| `mw_adapt` | on | Price alarm – Go slower by itself after "too many requests" (4.9.9) |
+| `mw_rest_minutes` | 5 | Price alarm – Break after "too many requests" (minutes, doubles each time) (4.9.9) |
+| `mw_log_most` | 200 | Price alarm – How many past alarms to keep (4.9.9) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
@@ -500,6 +532,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `started` = Something was started |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
+| `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token of your bot / Number of the chat or @channel / Topic of a group (number, 0 = none) |
+| `out_home_way` | `panel` | Home Assistant: Arrives as: `panel` = Note in Home Assistant, `notify` = Message to a device (notify), `event` = Event for automations, `webhook` = Webhook (without a token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Address of Home Assistant / Long-lived access token / Service, such as mobile_app_my_phone / ID of the webhook (keep it secret) |
+| `out_web_url` / `out_web_token` | – | Your own address (webhook): Address (https://…) / Access token (optional, sent as Bearer) |
+| `out_web_form` | `json` | Format: `json` = JSON with every detail, `slack` = Slack (also Mattermost, Rocket.Chat), `text` = Plain text |
+| `out_home_alive` / `out_web_alive` | 0 | Sign of life every (minutes, 0 = none) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | off / 22 / 8 | Quiet hours: arrive without a sound / Quiet from (hour) / Quiet until (hour) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / off / 200 | Collect finished games for (minutes, 0 = tell at once) / Mention the name of this PC / Messages per day at most |
 | `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
 | `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
 | `phone_login_notify` | on | Tell the phone when a sign-in is needed |
@@ -587,5 +632,6 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
 | `stats_float_decimals` | 2 | decimal places shown |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
-| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |
+| `achv_allow_closed` | `false` | Also try achievements of missing DLCs and archived ones (4.9.7) |

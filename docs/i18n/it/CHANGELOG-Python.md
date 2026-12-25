@@ -11,12 +11,35 @@ Una versione assente qui non contiene modifiche a questo programma.
 - **Perché conta per gli aggiornamenti:** Mentre la vecchia versione si chiude, passa il testimone alla nuova. Un arresto in quel momento avrebbe potuto impedirlo.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.9] – 2026-12-25
+
+### Aggiunto – Una lista osservati con avviso di prezzo per il mercato di Steam
+- **«Lista osservati» nell’inventario:** aggiungi oggetti con il clic destro, dal tuo inventario o da tutto il mercato, oppure con il link di una pagina del mercato. Per ognuno scegli un prezzo desiderato minimo e massimo, una variazione in percentuale, il periodo e un intervallo proprio.
+- **Avvisa soltanto:** l’avviso non compra e non vende mai nulla e interroga Steam senza il tuo accesso. Si fa sentire una volta, è di nuovo pronto quando il prezzo è tornato indietro e arriva su PC e telefono. Nelle ore di silenzio aspetta che finiscano.
+- **«Avviso di prezzo» nelle impostazioni:** ogni quanto controlla, quale prezzo conta, quanti controlli di fila servono, promemoria, ore di silenzio e la pausa tra due domande. Se è troppo per Steam, rallenta da solo.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Set di obiettivi con traguardi
+- **Scheda «Set»:** Clic destro su un gioco → obiettivi → «Set». Ogni aggiornamento, DLC o classe che Steam elenca come set ha la sua riga con una barra, ciò che manca e ciò che è irraggiungibile.
+- **Un traguardo per set:** 50%, un numero o 0 per non toccarlo. «Sblocca fino al traguardo» sblocca esattamente quella quantità, di norma prima i più comuni.
+- **La modalità automatica lo rispetta:** Quando tutti i set sono al traguardo, il gioco è spuntato e il posto passa al prossimo. Un nuovo traguardo lo riapre.
+- **Anche a mano:** Gli obiettivi di un DLC mancante e quelli archiviati hanno il segno 🧩 e vengono saltati quando sblocchi a mano, come già faceva la modalità automatica.
+- **Un risultato onesto:** Dopo il salvataggio il programma ricontrolla e dice quanti ne ha saltati, rifiutati o annullati Steam.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
-
 
 ## [4.9.5] – 2026-12-25
 

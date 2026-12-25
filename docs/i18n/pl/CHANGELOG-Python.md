@@ -11,12 +11,35 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 - **Dlaczego to ważne przy aktualizacjach:** Gdy stara wersja się zamyka, przekazuje pracę nowej. Awaria w tej chwili mogłaby to przekazanie uniemożliwić.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.9] – 2026-12-25
+
+### Dodano – Lista obserwowanych z alarmem cenowym dla rynku Steam
+- **„Obserwowane” w ekwipunku:** dodawaj przedmioty prawym przyciskiem, z ekwipunku lub całego rynku, albo linkiem strony rynku. Dla każdego wybierasz najniższą i najwyższą wymarzoną cenę, zmianę w procentach, okres i własny odstęp.
+- **Tylko informuje:** alarm nigdy niczego nie kupuje ani nie sprzedaje i pyta Steam bez twojego logowania. Odzywa się raz, jest gotowy ponownie, gdy cena się cofnie, i trafia na PC oraz telefon. W czasie ciszy czeka na jej koniec.
+- **„Alarm cenowy” w ustawieniach:** jak często sprawdza, która cena się liczy, ile sprawdzeń z rzędu potrzeba, przypomnienia, cisza i przerwa między pytaniami. Gdy dla Steam to za dużo, sam zwalnia.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Zestawy osiągnięć z celami
+- **Karta „Zestawy”:** Kliknij grę prawym przyciskiem → osiągnięcia → „Zestawy”. Każda aktualizacja, DLC lub klasa, którą Steam podaje jako zestaw, ma własny wiersz z paskiem, tym, czego brakuje, i tym, co nieosiągalne.
+- **Cel dla zestawu:** 50%, liczba albo 0, by go nie ruszać. „Odblokuj do celu” odblokowuje dokładnie tyle, domyślnie najpierw najczęstsze.
+- **Tryb automatyczny się tego trzyma:** Gdy wszystkie zestawy są u celu, gra zostaje odhaczona, a miejsce dostaje następna. Nowy cel otwiera ją ponownie.
+- **Ręcznie też:** Osiągnięcia z brakującego DLC i zarchiwizowane mają znak 🧩 i są pomijane przy ręcznym odblokowywaniu, tak jak dotąd w trybie automatycznym.
+- **Uczciwy wynik:** Po zapisie program sprawdza jeszcze raz i podaje, ile Steam pominął, odrzucił lub cofnął.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
-
 
 ## [4.9.5] – 2026-12-25
 

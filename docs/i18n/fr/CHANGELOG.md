@@ -14,6 +14,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **La démo discute à nouveau :** la démo intégrée de l'app iPhone affichait une messagerie vide quand l'app ne pouvait pas ranger sa clé dans le trousseau. Les personnes inventées n'ont pas besoin de clé, la démo s'en passe donc désormais.
 - **Dit ce qui ne va pas :** si le trousseau ne donne pas la clé de vos propres discussions, la messagerie le dit. Jusqu'ici, elle prétendait qu'il n'y avait personne. Vos discussions restent intactes.
 
+## [4.9.8] – 2026-12-25
+
+### Ajouté – Messages vers Discord, Telegram et plus
+- **Quatre nouveaux endroits pour les messages :** Discord, Telegram, Home Assistant et tout webhook à vous (n8n, Node-RED, Slack …). Jeux terminés, arrêts, paquets gratuits, événements Steam, pannes d'internet et rapport du matin y arrivent, même sans téléphone.
+- **Chacun utilise ses propres accès :** aucun service commun ne s'interpose, et tout est désactivé jusqu'à ce que vous l'activiez. Adresses et jetons sont enregistrés chiffrés et masqués dans le journal.
+- **Chaque endroit a ses règles :** quels messages, avec ou sans noms de jeux, silencieux ou non. Les heures de repos, le regroupement et la limite par jour valent pour tous. Home Assistant et votre propre adresse peuvent aussi recevoir un signe de vie régulier.
+- **Tester avant de faire confiance :** chaque endroit a un bouton de test et dit clairement ce qui ne va pas. Le chat Telegram se trouve d'une pression. Si un service bloque, les autres et les jeux continuent.
+
+
 ## [4.9.6] – 2026-12-25
 
 ### Ajouté – Messagerie entre le PC et les téléphones, chiffrée de bout en bout

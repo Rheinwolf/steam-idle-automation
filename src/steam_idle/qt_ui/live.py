@@ -30,6 +30,7 @@ from ..engine_extras import ExtrasMixin
 from ..engine_lifecycle import LifecycleMixin
 from ..engine_market import MarketCatalogMixin
 from ..engine_market_history import MarketHistoryMixin
+from ..engine_market_watch import MarketWatchMixin
 from ..engine_packages import PackagesMixin
 from ..engine_pictures import PicturesMixin
 from ..engine_stop import StopMixin
@@ -99,7 +100,7 @@ class Snapshot:
     used: int = 0             # places at Steam in use, whoever holds them
 
 
-class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, MarketCatalogMixin, MarketHistoryMixin, ExtrasMixin,
+class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, MarketCatalogMixin, MarketHistoryMixin, MarketWatchMixin, ExtrasMixin,
                Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
@@ -142,13 +143,15 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._packages_init()
         self._market_init()
         self._history_init()
+        self._watch_init()
         self.rgb = RgbSync(
             lambda: self.settings, lambda: self.t, log=self._show, changed=lambda: self._emit("rgb", None),
             games=lambda: bool(self.slot_pool.active_appids()), blocked=lambda: self.account_busy)
         self.steam_events = EventDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
-            phone=self._phone_note, blocked=lambda: self.account_busy)
+            phone=self._phone_note, out=lambda title, text: self.outlets.send("event", title, text),
+            blocked=lambda: self.account_busy)
         self._stop_init()
 
     # The window has already opened the log file, so this is Engine.run() without that part.
@@ -209,6 +212,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._catalog_shutdown()
         self._pictures_shutdown()
         self.packages.close()
+        self.market_watch.close()
         self.market_history.close()
         self.market.close()
         super()._shutdown()
@@ -237,6 +241,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._pictures_tick(now)
             self._packages_tick(now)
             self._market_tick(now)
+            self._watch_tick(now)
             self._history_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
@@ -404,10 +409,13 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._packages_options(keys)
         self._market_options(keys)
         self._history_options(keys)
+        self._watch_options(keys)
         if any(k.startswith("event_") for k in keys):
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
+        if any(k.startswith("out_") for k in keys):
+            self.outlets.options_changed()
         if any(k.startswith("phone_login") for k in keys):
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
@@ -744,6 +752,7 @@ class Live(QObject):
     packages = Signal(object)         # steam_packages.Status
     market = Signal(object)           # market_catalog.Status
     market_history = Signal(object)   # market_history.Status
+    market_watch = Signal(object)     # market_watch.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
     net = Signal(object)              # internet gone, back, or compared with Steam
@@ -774,7 +783,7 @@ class Live(QObject):
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
-                 "market_history": self.market_history, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
+                 "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state, "chat": self.chat,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)

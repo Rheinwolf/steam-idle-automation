@@ -11,12 +11,35 @@ Uma versão que não aparece aqui não traz mudanças para este programa.
 - **Por que isso importa para as atualizações:** Enquanto a versão antiga fecha, ela passa o trabalho para a nova. Uma falha nesse momento poderia ter impedido essa passagem.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.9] – 2026-12-25
+
+### Adicionado – Uma lista de observação com alarme de preço para o mercado da Steam
+- **“Lista de observação” no inventário:** coloque itens com o botão direito, do seu inventário ou de todo o mercado, ou pelo link de uma página do mercado. Para cada um você escolhe um preço desejado mínimo e máximo, uma mudança em porcentagem, o período e um intervalo próprio.
+- **Ele só avisa:** o alarme nunca compra nem vende nada e consulta a Steam sem o seu login. Avisa uma vez, fica pronto de novo quando o preço volta e chega ao PC e ao celular. Nas horas de silêncio, espera até elas acabarem.
+- **“Alarme de preço” nas configurações:** com que frequência verifica, qual preço conta, quantas verificações seguidas são necessárias, lembretes, horas de silêncio e a pausa entre duas perguntas. Se for demais para a Steam, ele fica mais lento sozinho.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Conjuntos de conquistas com metas
+- **Aba “Conjuntos”:** Clique direito em um jogo → conquistas → “Conjuntos”. Cada atualização, DLC ou classe que a Steam lista como conjunto ganha uma linha com barra, o que falta e o que está fora de alcance.
+- **Uma meta por conjunto:** 50%, um número ou 0 para não mexer. “Desbloquear até a meta” desbloqueia exatamente isso, por padrão as mais comuns primeiro.
+- **O modo automático respeita:** Quando todos os conjuntos atingem a meta, o jogo é marcado e a vaga passa ao próximo. Uma meta nova o reabre.
+- **À mão também:** Conquistas de uma DLC em falta e as arquivadas recebem 🧩 e são ignoradas no desbloqueio manual, como o modo automático já fazia.
+- **Um resultado honesto:** Depois de salvar, o programa confere de novo e diz quantas a Steam ignorou, recusou ou desfez.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
-
 
 ## [4.9.5] – 2026-12-25
 

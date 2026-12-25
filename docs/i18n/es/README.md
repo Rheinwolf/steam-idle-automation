@@ -433,6 +433,9 @@ steam-idle serve playtime
 | 4.9.4 | Inicio relámpago: la ventana se abre en cuanto está listo el resumen, las demás páginas llegan en un momento tranquilo | ✅ |
 | 4.9.5 | Gestionar móviles: lista de todos los móviles vinculados, permisos para cada uno (solo ver, controlar, admin), desconectar uno solo | ✅ |
 | 4.9.6 | Mensajería entre el PC y los móviles: chats individuales y de grupo, cifrados de extremo a extremo | ✅ |
+| 4.9.7 | Conjuntos de logros con barras y objetivo propio; el desbloqueo manual omite lo inalcanzable | ✅ |
+| 4.9.8 | Avisos a Discord, Telegram, Home Assistant o una dirección propia, cada uno con su selección de mensajes y un botón de prueba | ✅ |
+| 4.9.9 | Una lista de seguimiento para artículos del mercado de Steam con alarma de precio en el PC y el móvil | ✅ |
 | 5.0.0 | Se acabó el fallo raro al abrir o cerrar la ventana | ✅ |
 | 5.0.1 | App para iPhone: la mensajería funciona en la demo y avisa cuando el llavero está cerrado | ✅ |
 

@@ -77,3 +77,11 @@ With an API key you see *unlocked / total* for every game at once, and games at 
 Right-click a game → *Edit stats (change values) …* opens every stat of the game: name, current value, default and the limits the game sets. Tap a row, type a new value (`1 000`, `1,5` and `1.5` all work) and press *Save*. Before anything goes to Steam the program checks the game's rules: below the minimum, above the maximum or lower than before for a stat that may only increase is blocked; a bigger jump than the game allows per save or a very large change shows a warning. 🔒 marks protected stats (only the game's server may change them), ⌀ average rates (read-only).
 
 Before every save the old values go into `stats_backups/<AppID>/` in the data folder; *Backup …* puts them back. *Reset everything …* (switch it on in the settings first) resets every stat, optionally every achievement too – Steam cannot undo that. Every option is in *Settings → Stats & achievement editor*; see the [settings reference](Settings-Reference).
+
+## Achievement sets with goals (4.9.7)
+
+- **Tab “Sets”:** Right-click a game → achievements → “Sets”. Every update, DLC or class that Steam lists as a set gets its own row with a bar, what is still to go and what is out of reach.
+- **A goal per set:** 50%, a plain number or 0 to leave a set alone. “Unlock up to the goal” unlocks exactly that much, by default the most common ones first.
+- **The run keeps to it:** Once every set is at its goal, the game is checked off and its place goes to the next one. A new goal opens it again.
+- **By hand too:** Achievements of a missing DLC and archived ones are marked 🧩 and left out when you unlock them yourself, as the run already did.
+- **An honest result:** The program looks again after saving and says how many Steam left out, refused or took back.

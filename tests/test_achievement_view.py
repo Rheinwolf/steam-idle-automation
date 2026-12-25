@@ -100,9 +100,12 @@ class AchievementViewTests(unittest.TestCase):
                 return [{"name": "A", "display": "A", "desc": "", "hidden": False,
                          "achieved": False, "unlocktime": 0, "protected": False}]
 
-            def set_achievements(self, unlock, lock, skip=None):
+            def set_achievements(self, unlock, lock, skip=None, closed=()):
                 self.calls.append((list(unlock), list(lock)))
                 return [(n, "unlocked") for n in unlock] + [(n, "locked") for n in lock]
+
+            def achievement_states(self, load=True):
+                return {"A": True, "B": False}
 
             def run_callbacks(self) -> None:
                 pass
