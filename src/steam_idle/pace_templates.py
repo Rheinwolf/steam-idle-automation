@@ -79,13 +79,19 @@ def _mark(profile: str) -> str:
     return hashlib.sha256(("pace:" + profile.lower()).encode("utf-8")).hexdigest()[:12]
 
 
-def _path(folder: Path, appid: int) -> Path:
-    return Path(folder) / f"{int(appid)}.json"
+def _path(folder: Path, appid: int) -> str:
+    """The file of one game, always directly inside ``folder``."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, f"{int(appid)}.json"))
+    if not full.startswith(base.rstrip(os.sep) + os.sep):
+        raise OSError("outside of the folder for pace templates")
+    return full
 
 
 def _read(folder: Path, appid: int) -> dict:
     try:
-        data = json.loads(_path(folder, appid).read_text("utf-8"))
+        with open(_path(folder, appid), encoding="utf-8") as file:
+            data = json.load(file)
     except (OSError, ValueError):
         return {}
     return data["profiles"] if isinstance(data, dict) and isinstance(data.get("profiles"), dict) else {}
@@ -108,8 +114,9 @@ def save(folder: Path, appid: int, profile: str, times: dict[str, int], now: flo
     newest = sorted(entries, key=lambda k: -float((entries[k] or {}).get("read") or 0)
                     if isinstance(entries[k], dict) else 0.0)[:up.MAX_PROFILES]
     try:
-        Path(folder).mkdir(parents=True, exist_ok=True)
-        safe_store.atomic_write_json(_path(folder, appid), {"version": VERSION, "profiles": {k: entries[k] for k in newest}},
+        path = _path(folder, appid)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        safe_store.atomic_write_json(Path(path), {"version": VERSION, "profiles": {k: entries[k] for k in newest}},
                                      indent=None, keep_backup=False)
     except OSError:
         pass
