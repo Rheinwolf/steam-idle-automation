@@ -4,6 +4,13 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.6.9] – 2026-12-25
+
+### Fixed – Self-destruct mode on a Mac
+- **The Mac's memory is back:** the red warning and the log now show free and total memory and the processor load on a Mac too. Before, there was only a dash, and the limit “Emergency brake” never took effect.
+- **After a crash:** the app now also notices on a Mac whether the whole computer was restarted or only the app had crashed.
+- **Tests:** +1 (`tests/test_self_destruct.py`)
+
 ## [2.6.8] – 2026-12-25
 
 ### Added – Steam Replay in the year in review

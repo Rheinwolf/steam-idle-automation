@@ -458,6 +458,7 @@ steam-idle serve playtime
 | 2.6.6 | Self-destruct mode: the whole library at once | ✅ |
 | 2.6.7 | Fixed: Wrong headings in the settings | ✅ |
 | 2.6.8 | Year in review with a Steam Replay page: Steam's own numbers next to those of the app | ✅ |
+| 2.6.9 | Fixed: Self-destruct mode on a Mac | ✅ |
 
 ## For developers
 
