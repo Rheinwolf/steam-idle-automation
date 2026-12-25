@@ -1,7 +1,10 @@
 """Every phone by itself (v4.9.2): own key, own rights, signing off at home and on the road."""
 from __future__ import annotations
 
+import contextlib
 import dataclasses
+import importlib.util
+import io
 import json
 import os
 import ssl
@@ -14,16 +17,18 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
 
-from steam_idle import config as cfg, i18n_phones, phones as ph, remote_relay as rr, remote_server as rs, remote_tls  # noqa: E402
+from steam_idle import cli, config as cfg, control, i18n_phones, phones as ph, remote_relay as rr, remote_server as rs, remote_tls  # noqa: E402
 from fake_relay import FakeRelay  # noqa: E402
 from test_remote_relay import REAL, SECRET, Ear, tr, until  # noqa: E402
 from test_remote_server import FakeBridge, free_port  # noqa: E402
 
 CODE = "ABCD2345"
+HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 
 
 class Program:
@@ -424,6 +429,111 @@ class RoadTest(unittest.TestCase):
         self.told()
         self.assertEqual(self.call(phone, "GET", "status")[0], 200)     # … and the phone has got one of its own
         self.assertNotEqual(phone.way["access"], self.box.phone_key)
+
+
+class CommandLineTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
+        cfg.set_data_dir(Path(tmp.name))
+        self.file = Path(tmp.name) / "control.json"
+        self.client = mock.patch.object(cli, "_client", lambda: None)
+        self.client.start()
+        self.addCleanup(mock.patch.stopall)
+
+    def run_cli(self, *words: str) -> tuple[int, str]:
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            code = cli.main(["phones", *words])
+        return code, said.getvalue()
+
+    def fill(self, phones) -> list[str]:
+        return [phones.join({"secret": rr.new_key(), "name": name}, ph.Who("", ph.CONTROL))["id"] for name in ("Pixel", "Tablet")]
+
+    def test_without_a_running_program(self):
+        s = cfg.Settings(remote_token=CODE, remote_pair_secret=SECRET)
+        phones = cli._phone_list(s)
+        one, two = self.fill(phones)
+        phones.tick()
+        cfg.save_settings(s)
+        code, text = self.run_cli()
+        self.assertEqual(code, 0)
+        self.assertTrue(one in text and "Tablet" in text and "shared" in text)
+        self.assertEqual(self.run_cli("role", "pixel", "read")[0], 0)
+        self.assertNotEqual(cfg.load_settings().remote_token, CODE)     # it knew the shared code, which may do more
+        self.assertEqual(self.run_cli("rename", two, "Mum's")[0], 0)
+        self.assertEqual(self.run_cli("remove", "Mum's")[0], 0)
+        left = ph.parse(cfg.load_settings().remote_phones)
+        self.assertEqual([(p["id"], p["role"]) for p in left["phones"]], [(one, "read")])
+        self.assertEqual([p["id"] for p in left["out"]], [two])
+        for words in (("remove", "Mum's"), ("remove",), ("role", "Pixel"), ("role", "Pixel", "king")):
+            self.assertEqual(self.run_cli(*words)[0], cli.EXIT_USAGE, words)
+        self.assertNotIn(left["phones"][0]["secret"], self.run_cli("--json")[1])
+
+    def test_with_the_running_program(self):
+        p = Program(self, tls=False)
+        one, two = self.fill(p.phones)
+        server = control.ControlServer(p.bridge, kind="window", file=self.file, phones=p.phones)
+        server.start()
+        self.addCleanup(server.stop)
+        mock.patch.object(cli, "_client", lambda: control.ControlClient(self.file)).start()
+        self.assertIn(two, self.run_cli()[1])
+        self.assertEqual(self.run_cli("remove", "Pixel")[0], 0)
+        self.assertEqual(self.run_cli("role", two, "admin")[0], 0)
+        self.assertEqual([(r["id"], r["role"]) for r in p.phones.rows()], [(two, "admin")])
+        before = p.s.remote_token
+        self.assertEqual(self.run_cli("remove", "shared")[0], 0)
+        self.assertNotEqual(p.s.remote_token, before)
+        self.assertFalse(server.dispatch("phones", {"do": "dance"})["ok"])
+
+
+@unittest.skipUnless(HAVE_QT, "needs PySide6 and QFluentWidgets")
+class WindowTest(unittest.TestCase):
+    def test_the_list_in_the_settings(self):
+        if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+        from steam_idle.i18n import Translator
+        from steam_idle.qt_ui import part_phones, window
+        app = QApplication.instance() or QApplication([])
+        for p in (mock.patch.object(window.MainWindow, "_begin", lambda _self: None),
+                  mock.patch.object(window, "save_settings", lambda _s: None)):
+            p.start()
+            self.addCleanup(p.stop)
+        win = window.MainWindow(cfg.Settings(language="en", remote_token=CODE), Translator("en"))
+
+        def end_window() -> None:
+            win._leaving = True
+            win.close()
+            win.deleteLater()
+            app.processEvents()
+        self.addCleanup(end_window)
+        engine = win.live.engine
+        engine.post = lambda fn: fn()
+        engine._push_save = lambda **values: vars(engine.settings).update(values)
+        win.show()
+        win.switchTo(win.settings_page)
+        win.settings_page.open("remote")
+        part = win.settings_page.pages["remote"].parts()["phones"]
+        part.tick()
+        self.assertEqual((part.lines, part.none.isHidden()), ({}, False))
+        one, two = (engine.phones.join({"secret": rr.new_key(), "name": name}, ph.Who("", ph.CONTROL))["id"] for name in ("<b>A</b>", "B"))
+        engine.phones.touch("", "home")
+        part.tick()
+        self.assertEqual((set(part.lines), part.none.isHidden()), ({one, two, ph.SHARED}, True))
+        box = part.boxes[one]
+        part.tick()
+        self.assertIs(part.boxes[one], box)                         # an open list is not pulled away
+        with mock.patch.object(part_phones, "ask", lambda *_a: False):
+            box.setCurrentIndex(2)
+            self.assertEqual({r["role"] for r in engine.phones.rows()}, {"control"})
+            self.assertEqual(part.boxes[one].currentIndex(), 1)
+        with mock.patch.object(part_phones, "ask", lambda *_a: True):
+            part.boxes[one].setCurrentIndex(2)
+            part._remove(next(r for r in engine.phones.rows() if r["id"] == two))
+        self.assertEqual([(r["id"], r["role"]) for r in engine.phones.rows()], [(one, "admin")])
+        self.assertNotEqual(engine.settings.remote_token, CODE)
 
 
 if __name__ == "__main__":

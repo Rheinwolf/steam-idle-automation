@@ -512,7 +512,7 @@ fleet_role_control	Sterowanie
 fleet_role_admin	Admin
 fleet_roles	Tylko podgląd: widzi wszystko, niczego nie zmienia. Sterowanie: uruchamia i zatrzymuje rzeczy na tym komputerze. Admin: może też zarządzać innymi telefonami.
 fleet_shared	Przeglądarka lub starsza aplikacja (wspólny kod)
-fleet_seen	Ostatnio widziany %1$s (%2$s)
+fleet_seen	Ostatnio widziany %1$s · %2$s
 fleet_never	Jeszcze niewidziany
 fleet_rename	Zmień nazwę
 fleet_name	Nazwa tego telefonu

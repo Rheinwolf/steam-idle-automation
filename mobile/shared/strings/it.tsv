@@ -512,7 +512,7 @@ fleet_role_control	Controllo
 fleet_role_admin	Admin
 fleet_roles	Solo lettura: vede tutto, non cambia nulla. Controllo: avvia e ferma cose su questo PC. Admin: può anche gestire gli altri telefoni.
 fleet_shared	Browser o app più vecchia (codice comune)
-fleet_seen	Visto l'ultima volta %1$s (%2$s)
+fleet_seen	Visto l'ultima volta %1$s · %2$s
 fleet_never	Non ancora visto
 fleet_rename	Rinomina
 fleet_name	Nome di questo telefono

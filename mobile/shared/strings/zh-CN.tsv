@@ -512,7 +512,7 @@ fleet_role_control	控制
 fleet_role_admin	管理员
 fleet_roles	仅查看：什么都能看，什么都不能改。控制：可以在这台电脑上启动和停止。管理员：还可以管理其他手机。
 fleet_shared	浏览器或旧版应用（共用配对码）
-fleet_seen	上次在线 %1$s（%2$s）
+fleet_seen	上次在线 %1$s · %2$s
 fleet_never	尚未出现
 fleet_rename	重命名
 fleet_name	这部手机的名称

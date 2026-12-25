@@ -288,6 +288,78 @@ def cmd_remote(args) -> int:
     return EXIT_OK
 
 
+# -- the paired phones -------------------------------------------------------------------------------------
+def _phone_list(s: cfg.Settings):
+    """The list in the settings, for when no program is running; ``s`` takes over what changes."""
+    from . import phones, remote_server, remote_tls
+
+    def renew() -> None:
+        s.remote_token, s.remote_pair_secret = remote_server.generate_token(), remote_tls.new_pair_secret()
+    return phones.Phones(lambda: s, lambda **values: vars(s).update(values), renew)
+
+
+def cmd_phones(args) -> int:
+    """Every paired phone by itself (v4.9.2): see them, name them, change their rights, sign one off."""
+    from .i18n import Translator
+    from .phones import SHARED, PhoneError
+    t = Translator("en")
+    if args.do != "list" and not args.phone or args.do in ("role", "rename") and not args.value:
+        err(f"Which one? steam-idle phones {args.do} PHONE" + {"role": " read|control|admin", "rename": " NAME"}.get(args.do, ""))
+        return EXIT_USAGE
+    client, s = _client(), cfg.load_settings()
+    here = _phone_list(s) if client is None else None
+
+    def call(body: dict) -> dict:
+        if here is None:
+            return client.call("phones", body)
+        try:
+            if body:
+                here.manage(body["do"], body["id"], body)
+        except PhoneError as exc:
+            return {"ok": False, "error": exc.code}
+        return {"ok": True, "phones": here.rows(), "shared": here.shared_row()}
+
+    got = call({})
+    if not got.get("ok"):
+        err(str(got.get("error")))
+        return EXIT_FAILED
+    if args.do != "list":
+        wanted = args.phone.casefold()
+        ids = [p["id"] for p in got["phones"] if p["id"] == wanted] \
+            or [p["id"] for p in got["phones"] if p["name"].casefold() == wanted]
+        if args.do == "remove" and wanted == SHARED:
+            ids = [SHARED]
+        if len(ids) != 1:
+            err("No such phone. All of them: steam-idle phones" if not ids
+                else f"Several phones have this name. Use the ID: {', '.join(ids)}")
+            return EXIT_USAGE
+        if args.do == "role" and args.value not in ("read", "control", "admin"):
+            err("The rights are: read, control, admin")
+            return EXIT_USAGE
+        got = call({"do": args.do, "id": ids[0], {"role": "role", "rename": "name"}.get(args.do, "_"): args.value})
+        if not got.get("ok"):
+            err(t("ph_err_" + str(got.get("error"))))
+            return EXIT_FAILED
+        if here is not None:
+            here.tick()
+            keys = ("remote_phones", "remote_token", "remote_pair_secret")
+            code = _config_store({key: getattr(s, key) for key in keys})
+            if code != EXIT_OK:
+                return code
+    if args.json:
+        _json({"phones": got["phones"], "shared": got["shared"]})
+        return EXIT_OK
+
+    def seen(row: dict) -> str:
+        return time.strftime("%Y-%m-%d %H:%M", time.localtime(row["seen"])) + f" ({row['way']})" if row["seen"] else "never"
+    for p in got["phones"]:
+        out(f"{p['id']}  {p['role']:<8}  {p['name'][:32]:<32}  last seen {seen(p)}")
+    if not got["phones"]:
+        out(t("ph_none"))
+    out(f"{SHARED:<12}  {got['shared']['role']:<8}  {'browsers and older apps':<32}  last seen {seen(got['shared'])}")
+    return EXIT_OK
+
+
 # -- phone remote on the road ------------------------------------------------------------------------------
 def cmd_relay(args) -> int:
     """The mailbox in the user's own Cloudflare account, for computers without a window."""
@@ -328,10 +400,11 @@ def cmd_relay(args) -> int:
         return EXIT_OK
     if args.what != "test":
         return EXIT_OK
+    access = _phone_list(s).road_access(o["remote_relay_access"], "", remote_relay.phone_access)
     begin = time.monotonic()
     try:
         status, _content = remote_relay.call_as_phone(
-            o["remote_relay_url"], remote_relay.phone_access(o["remote_relay_access"]), o["remote_relay_key"],
+            o["remote_relay_url"], access, o["remote_relay_key"],
             s.remote_pair_secret, "GET", remote_relay.API + "ping")
         if status != 200:
             raise remote_relay.RelayError("http", f"HTTP {status}")
@@ -599,7 +672,7 @@ def cmd_serve(args) -> int:
     engine.control = control.ControlServer(
         UiThreadBridge(engine, engine.post), kind=control.KIND_SERVER, on_quit=engine.request_stop,
         on_reload=lambda: engine.post(engine.reload_settings),
-        allow_achievements=lambda: engine.settings.cli_achievements)
+        allow_achievements=lambda: engine.settings.cli_achievements, phones=engine.phones)
     for name in ("SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), engine.request_stop)
@@ -710,6 +783,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("switch", nargs="?", choices=("show", "on", "off"), default="show")
     p.add_argument("--address", help="address the phone should use")
     p.add_argument("--no-qr", action="store_true")
+
+    p = add("phones", cmd_phones, "the paired phones: list them, change their rights, sign one off")
+    p.add_argument("do", nargs="?", choices=("list", "role", "rename", "remove"), default="list")
+    p.add_argument("phone", nargs="?", help='ID or name; "shared" with remove = a new code for browsers and older apps')
+    p.add_argument("value", nargs="?", help="role: read, control or admin; rename: the new name")
 
     p = add("relay", cmd_relay, "phone remote on the road through your own Cloudflare account, without a VPN", json_flag=False)
     p.add_argument("what", nargs="?", choices=("show", "setup", "test", "on", "off", "remove"), default="show")

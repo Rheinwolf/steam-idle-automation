@@ -731,14 +731,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 elif not admin:
                     self._denied(who, "ph_only_admin", "only an admin phone may do that")
                     return
-                elif do == "rename":
-                    phones.rename(ident, str(body.get("name") or ""))
-                elif do == "role":
-                    phones.set_role(ident, str(body.get("role") or ""))
-                elif ident == ph.SHARED:
-                    phones.renew_shared()
-                elif not phones.sign_off([ident]):
-                    raise ph.PhoneError("unknown", 404)
+                else:
+                    phones.manage(do, ident, body)
                 self._json(200, {"ok": True})
             except ph.PhoneError as exc:
                 self._json(exc.status, {"ok": False, "error": server.say("ph_err_" + exc.code, exc.code), "code": exc.code})

@@ -512,7 +512,7 @@ fleet_role_control	नियंत्रण
 fleet_role_admin	एडमिन
 fleet_roles	केवल देखना: सब देखता है, कुछ नहीं बदलता। नियंत्रण: इस PC पर चीज़ें शुरू और बंद करता है। एडमिन: दूसरे फ़ोन भी प्रबंधित कर सकता है।
 fleet_shared	ब्राउज़र या पुराना ऐप (साझा कोड)
-fleet_seen	आखिरी बार दिखा %1$s (%2$s)
+fleet_seen	आखिरी बार दिखा %1$s · %2$s
 fleet_never	अभी तक नहीं दिखा
 fleet_rename	नाम बदलें
 fleet_name	इस फ़ोन का नाम

@@ -512,7 +512,7 @@ fleet_role_control	تحكم
 fleet_role_admin	مشرف
 fleet_roles	عرض فقط: يرى كل شيء ولا يغيّر شيئًا. تحكم: يشغّل ويوقف الأشياء على هذا الحاسوب. مشرف: يمكنه أيضًا إدارة الهواتف الأخرى.
 fleet_shared	متصفح أو تطبيق أقدم (رمز مشترك)
-fleet_seen	آخر ظهور %1$s (%2$s)
+fleet_seen	آخر ظهور %1$s · %2$s
 fleet_never	لم يظهر بعد
 fleet_rename	إعادة التسمية
 fleet_name	اسم هذا الهاتف

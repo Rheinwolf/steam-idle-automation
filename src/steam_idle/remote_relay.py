@@ -115,6 +115,10 @@ def is_set_up(o: dict[str, Any]) -> bool:
     return all(o[key] for key in TEXTS)
 
 
+def way_name(t: Callable[..., str], way: str) -> str:
+    return {"tailscale": "Tailscale", "cloudflare": "Cloudflare"}.get(way) or t("rl_way_" + way)
+
+
 def phone_access(access: str) -> str:
     """The key to the box all phones shared up to v4.9.1. It is made from the PC's, but does not lead back to it."""
     mac = hmac.new(access.encode("ascii"), b"sia-relay-phone-v1", hashlib.sha256).digest()
@@ -598,12 +602,10 @@ class Relay:
             return t("rl_now_never")
         ways = sorted(seen, key=lambda way: -seen[way])
 
-        def name(way: str) -> str:
-            return {"tailscale": "Tailscale", "cloudflare": "Cloudflare"}.get(way) or t("rl_way_" + way)
-        using = [name(way) for way in ways if now - seen[way] < IN_USE]
+        using = [way_name(t, way) for way in ways if now - seen[way] < IN_USE]
         if using:
             return t("rl_now", ways=" + ".join(using))
-        return t("rl_now_last", way=name(ways[0]), time=time.strftime("%H:%M", time.localtime(seen[ways[0]])))
+        return t("rl_now_last", way=way_name(t, ways[0]), time=time.strftime("%H:%M", time.localtime(seen[ways[0]])))
 
     def needs_setup(self) -> bool:
         """Whether the steps of the setup are of use: not done yet, an old box, or it is gone or belongs to others."""

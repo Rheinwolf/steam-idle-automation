@@ -512,7 +512,7 @@ fleet_role_control	Bedienen
 fleet_role_admin	Beheerder
 fleet_roles	Alleen kijken: ziet alles, verandert niets. Bedienen: start en stopt dingen op deze pc. Beheerder: mag ook de andere telefoons beheren.
 fleet_shared	Browser of oudere app (gedeelde code)
-fleet_seen	Laatst gezien %1$s (%2$s)
+fleet_seen	Laatst gezien %1$s · %2$s
 fleet_never	Nog niet gezien
 fleet_rename	Naam wijzigen
 fleet_name	Naam van deze telefoon

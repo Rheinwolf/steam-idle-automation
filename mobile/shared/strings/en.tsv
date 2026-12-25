@@ -512,7 +512,7 @@ fleet_role_control	Control
 fleet_role_admin	Admin
 fleet_roles	Look only: sees everything, changes nothing. Control: starts and stops things on this PC. Admin: may manage the other phones as well.
 fleet_shared	Browser or older app (shared code)
-fleet_seen	Last seen %1$s (%2$s)
+fleet_seen	Last seen %1$s · %2$s
 fleet_never	Not seen yet
 fleet_rename	Rename
 fleet_name	Name of this phone
