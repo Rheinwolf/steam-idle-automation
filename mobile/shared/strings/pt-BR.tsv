@@ -507,6 +507,27 @@ net_li_free	O Free Packages esperou e continua
 net_close	Entendi
 net_checking	O PC ficou offline. Comparando com a Steam…
 net_title	Queda da internet
+fleet_role_read	Só ver
+fleet_role_control	Controlar
+fleet_role_admin	Admin
+fleet_roles	Só ver: vê tudo, não muda nada. Controlar: inicia e para coisas neste PC. Admin: também pode gerenciar os outros celulares.
+fleet_shared	Navegador ou app antigo (código comum)
+fleet_seen	Visto pela última vez %1$s (%2$s)
+fleet_never	Ainda não visto
+fleet_rename	Renomear
+fleet_name	Nome deste celular
+fleet_remove	Desconectar
+fleet_remove_ask	Desconectar %1$s? Ele sai na hora, fora de casa também. Os outros celulares ficam. O código de pareamento muda, então navegadores e apps antigos precisam do novo.
+fleet_shared_ask	Renovar o código comum? Navegadores e apps antigos vão precisar do novo. Celulares com chave própria ficam.
+fleet_removed	%1$s foi desconectado.
+fleet_admin_ask	Tornar %1$s admin? Ele poderá desconectar outros celulares e mudar as permissões deles.
+fleet_way_home	Wi-Fi (em casa)
+fleet_way_other	outra rede
+fleet_out_title	Este celular foi desconectado
+fleet_out_text	%1$s não deixa mais este celular entrar. Nada quebrou: pareie de novo quando quiser ou remova o PC aqui.
+fleet_title	Gerenciar celulares
+fleet_mine	Permissões deste celular
+fleet_me	este celular
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

@@ -507,6 +507,27 @@ net_li_free	Free Packages は待機後に再開しました
 net_close	了解
 net_checking	PC はオフラインでした。Steam と照合中…
 net_title	インターネットの切断
+fleet_role_read	閲覧のみ
+fleet_role_control	操作
+fleet_role_admin	管理者
+fleet_roles	閲覧のみ：すべて見られますが、何も変更できません。操作：この PC で開始や停止ができます。管理者：ほかのスマホの管理もできます。
+fleet_shared	ブラウザーまたは古いアプリ（共通コード）
+fleet_seen	最終確認 %1$s（%2$s）
+fleet_never	まだ確認されていません
+fleet_rename	名前を変更
+fleet_name	このスマホの名前
+fleet_remove	登録解除
+fleet_remove_ask	%1$s の登録を解除しますか？外出先でもすぐに使えなくなります。ほかのスマホはそのままです。ペアリングコードが変わるため、ブラウザーと古いアプリには新しいコードが必要です。
+fleet_shared_ask	共通コードを更新しますか？ブラウザーと古いアプリには新しいコードが必要になります。自分の鍵を持つスマホはそのままです。
+fleet_removed	%1$s の登録を解除しました。
+fleet_admin_ask	%1$s を管理者にしますか？ほかのスマホの登録解除や権限の変更ができるようになります。
+fleet_way_home	Wi-Fi（自宅）
+fleet_way_other	別のネットワーク
+fleet_out_title	このスマホは登録解除されました
+fleet_out_text	%1$s はこのスマホを受け付けなくなりました。故障ではありません。いつでも再ペアリングするか、ここで PC を削除できます。
+fleet_title	スマホの管理
+fleet_mine	このスマホの権限
+fleet_me	このスマホ
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

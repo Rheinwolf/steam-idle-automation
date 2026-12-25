@@ -507,6 +507,27 @@ net_li_free	Free Packages czekał i działa dalej
 net_close	W porządku
 net_checking	Komputer był offline. Porównywanie ze Steam…
 net_title	Awaria internetu
+fleet_role_read	Tylko podgląd
+fleet_role_control	Sterowanie
+fleet_role_admin	Admin
+fleet_roles	Tylko podgląd: widzi wszystko, niczego nie zmienia. Sterowanie: uruchamia i zatrzymuje rzeczy na tym komputerze. Admin: może też zarządzać innymi telefonami.
+fleet_shared	Przeglądarka lub starsza aplikacja (wspólny kod)
+fleet_seen	Ostatnio widziany %1$s (%2$s)
+fleet_never	Jeszcze niewidziany
+fleet_rename	Zmień nazwę
+fleet_name	Nazwa tego telefonu
+fleet_remove	Wyloguj
+fleet_remove_ask	Wylogować %1$s? Od razu traci dostęp, także poza domem. Pozostałe telefony zostają. Kod parowania się zmieni, więc przeglądarki i starsze aplikacje będą potrzebować nowego.
+fleet_shared_ask	Odnowić wspólny kod? Przeglądarki i starsze aplikacje będą potrzebować nowego. Telefony z własnym kluczem zostają.
+fleet_removed	%1$s: wylogowano.
+fleet_admin_ask	Nadać %1$s rolę admina? Będzie mógł wylogowywać inne telefony i zmieniać ich uprawnienia.
+fleet_way_home	Wi-Fi (w domu)
+fleet_way_other	inna sieć
+fleet_out_title	Ten telefon został wylogowany
+fleet_out_text	%1$s nie wpuszcza już tego telefonu. Nic się nie zepsuło: sparuj go ponownie, kiedy chcesz, albo usuń tu komputer.
+fleet_title	Zarządzaj telefonami
+fleet_mine	Uprawnienia tego telefonu
+fleet_me	ten telefon
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)
