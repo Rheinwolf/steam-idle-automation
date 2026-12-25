@@ -14,6 +14,7 @@ import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.NetReport
+import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
@@ -25,6 +26,7 @@ import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RoadError
+import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Term
@@ -46,7 +48,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class Conn { Connecting, Online, Offline, Auth, Locked, TooNew, Cert }
+enum class Conn { Connecting, Online, Offline, Auth, Locked, TooNew, Cert, Out }
 
 /** What the app asks of Android; tests leave it out. */
 interface Phone {
@@ -102,12 +104,14 @@ class AppModel(
 
     val current get() = pcs.firstOrNull { it.id == openId }
     val online get() = conn == Conn.Online || conn == Conn.Connecting
-    fun can(action: String) = ping?.can(action) ?: true
+    /** The PC offers it and this phone may do it. The PC checks that once more itself. */
+    fun can(action: String) = status?.me?.may(action) != false && ping?.can(action) ?: true
     fun has(what: String) = ping?.has(what) ?: false
 
     /** The app came to the front again. */
     suspend fun resume() {
-        if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
+        if (pcs.isEmpty()) return
+        pcs = withContext(disk) { phone.sync(); store.pcs() } // the service may have learned something meanwhile
     }
 
     // ---- settings of the app ----
@@ -126,10 +130,7 @@ class AppModel(
     // ---- the PCs ----
     private suspend fun change(work: (List<Pc>) -> List<Pc>) { pcs = withContext(disk) { store.change(work) } }
     private suspend fun edit(id: String, work: (Pc) -> Pc) = change { l -> l.map { if (it.id == id) work(it) else it } }
-    private fun api(pc: Pc) = Api(
-        pc, onPin = { fp -> viewModelScope.launch { edit(pc.id) { it.copy(fp = fp) } } },
-        onHost = { host -> viewModelScope.launch { edit(pc.id) { it.copy(host = host) } } }, // the router gave the PC another address
-    )
+    private fun api(pc: Pc) = Api(pc) { work -> viewModelScope.launch { edit(pc.id, work) } }
 
     fun edit(work: (Pc) -> Pc) {
         val id = openId ?: return
@@ -143,7 +144,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        again = null; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
         termJob?.cancel(); terminal.reset()
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
@@ -156,6 +157,9 @@ class AppModel(
     val backTo: (() -> Unit)? get() = if (prefs.overview) ::close else startPc?.takeIf { it != openId }?.let { id -> { open(id) } }
 
     fun forget(id: String) {
+        pcs.firstOrNull { it.id == id && it.own && !it.gone }?.let { pc -> // the PC need not keep a phone that is no longer there
+            viewModelScope.launch { try { Api(pc).manage("leave") } catch (_: ApiError) { } }
+        }
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null) }
@@ -174,13 +178,17 @@ class AppModel(
 
     suspend fun refresh() {
         val pc = current ?: return
+        if (pc.gone) { status = null; conn = Conn.Out; return }
         try {
             val s = api(pc).status()
             if (openId != pc.id) return
             status = s; conn = Conn.Online; roadError = ""; fails = 0
             if (s.host.isNotEmpty() && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os))
                 edit(pc.id) { it.copy(name = s.host, version = s.version, app = s.app, os = s.os) }
-            if (ping == null) loadPing(pc)
+            val fresh = ping?.version != s.version // first contact, or the PC program was updated
+            if (fresh) loadPing(pc)
+            val p = ping
+            if (p != null && (fresh || pc.own && s.me?.road != pc.road)) current?.let { settle(it, p, s) }
         } catch (e: ApiError) {
             if (openId == pc.id) failed(e)
         }
@@ -188,6 +196,7 @@ class AppModel(
 
     private fun failed(e: ApiError) {
         when (e) {
+            is SignedOut -> { status = null; conn = Conn.Out }
             is WrongCode -> conn = Conn.Auth
             is Locked -> conn = Conn.Locked
             is WrongCert -> conn = Conn.Cert
@@ -201,13 +210,36 @@ class AppModel(
             val p = api(pc).ping()
             if (openId != pc.id) return
             ping = p
-            if (p.has("relay") && pc.encrypted) { // does the PC have a mailbox for the road, and is it still the same?
-                val way = api(pc).road()
-                if (way != current?.relay && openId == pc.id) edit(pc.id) { it.copy(relay = way) }
-            }
         } catch (e: TooNew) {
             conn = Conn.TooNew
         } catch (_: ApiError) { } // again with the next poll
+    }
+
+    private suspend fun settle(pc: Pc, p: Ping, s: Status) { try { api(pc).settle(p, s) } catch (e: ApiError) { if (e is SignedOut) failed(e) } }
+
+    // ---- the other phones, for an admin phone ----
+    var fleet by mutableStateOf<Pair<List<Paired>, Paired?>?>(null); private set
+    var fleetError by mutableStateOf(""); private set
+
+    suspend fun loadFleet() {
+        val pc = current ?: return
+        try {
+            val got = api(pc).phones()
+            if (openId == pc.id) { fleet = got; fleetError = "" }
+        } catch (e: ApiError) {
+            if (openId == pc.id) { fleetError = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
+    suspend fun manage(what: String, phone: Paired, vararg more: Pair<String, String>) {
+        val pc = current ?: return
+        try {
+            api(pc).manage(what, phone.id, *more)
+            if (what == "remove" && phone.id != "shared") message = t("fleet_removed", phone.name)
+        } catch (e: ApiError) {
+            message = reason(e)
+        }
+        loadFleet()
     }
 
     suspend fun loadDetails() { 
@@ -230,7 +262,7 @@ class AppModel(
         } catch (e: ApiError) {
             when (e) {
                 is Refused -> message = e.message
-                is WrongCode, is WrongCert -> failed(e)
+                is WrongCode, is WrongCert, is SignedOut -> failed(e)
                 else -> message = t("err_offline")
             }
             false
@@ -422,6 +454,7 @@ class AppModel(
             val old = pcs.firstOrNull { it.host == target.host && it.port == target.port }
             val pc = (old ?: Pc(random(16).hex(), target.host, target.port)).copy(
                 token = target.token, name = s.host.ifEmpty { p.name.ifEmpty { target.host } }, app = p.app, os = s.os, version = p.version, fp = target.fp, secret = secret,
+                phone = "", key = if (old == null || old.gone) "" else old.key, gone = false, relay = null, road = "", // the same phone again, or after a sign-off a new one
             )
             change { l -> l.filter { it.id != pc.id } + pc }
             withContext(disk) { store.save(pc.id, null); phone.sync() }
@@ -444,6 +477,7 @@ class AppModel(
         /** Why the PC did not answer, in the user's words. */
         fun reason(e: Exception): String = when (e) {
             is Refused -> e.message.orEmpty() // e.g. switched off on the road
+            is SignedOut -> t("fleet_out_title")
             is WrongCode -> t("err_auth"); is Locked -> t("err_locked"); is TooNew -> t("err_api"); is WrongCert -> t("conn_cert")
             is RoadError -> road(e.code)
             else -> t("offline_banner")

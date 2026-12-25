@@ -466,6 +466,13 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_relay_actions` | on | Steruj także poza domem (wyłączone: tylko podgląd) |
 | `remote_relay_login` | on | Logowanie do Steam także poza domem |
 | `remote_relay_log` | on | Pokazuj dziennik także poza domem |
+| `remote_phones` (4.9.5) | – | Sparowane telefony z kluczami i uprawnieniami, zapisane w postaci zaszyfrowanej |
+| `remote_new_role` | `control` | Uprawnienia nowo sparowanych telefonów (`read`, `control`) |
+| `remote_relay_admin` | wł. | Telefony admina mogą zarządzać telefonami także poza domem |
+| `remote_control_login` | wł. | Telefony z rolą „Sterowanie” mogą też logować się do Steam |
+| `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
+| `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
+| `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
 | `ping_keep` (4.7.2) | on | Zapisuj historię pingów |
 | `ping_keep_days` | 365 | Przechowuj pingi (dni). 0 = na zawsze. Przechowywanych jest najwyżej 4000 najnowszych pomiarów. |
 | `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |

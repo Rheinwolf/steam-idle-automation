@@ -466,6 +466,13 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_relay_actions` | on | Controlar también fuera de casa (desactivado: solo mirar) |
 | `remote_relay_login` | on | Inicio de sesión de Steam también fuera de casa |
 | `remote_relay_log` | on | Mostrar el registro también fuera de casa |
+| `remote_phones` (4.9.5) | – | Los móviles vinculados con sus llaves y permisos, guardados cifrados |
+| `remote_new_role` | `control` | Permisos de los móviles recién vinculados (`read`, `control`) |
+| `remote_relay_admin` | sí | Los móviles admin también pueden gestionar móviles fuera de casa |
+| `remote_control_login` | sí | Los móviles con «Controlar» también pueden iniciar sesión en Steam |
+| `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
+| `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
+| `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |
 | `ping_keep` (4.7.2) | on | Guardar un historial de los pings |
 | `ping_keep_days` | 365 | Conservar los pings (días). 0 = para siempre. Se guardan como máximo las 4.000 mediciones más recientes. |
 | `push_enabled` (4.3.1) | no | Enviar mensajes al móvil |

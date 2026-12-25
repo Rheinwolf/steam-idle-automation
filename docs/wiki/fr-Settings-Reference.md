@@ -466,6 +466,13 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_relay_actions` | on | Commander aussi en déplacement (désactivé : regarder seulement) |
 | `remote_relay_login` | on | Connexion à Steam aussi en déplacement |
 | `remote_relay_log` | on | Afficher le journal aussi en déplacement |
+| `remote_phones` (4.9.5) | – | Les téléphones associés avec leurs clés et leurs droits, enregistrés chiffrés |
+| `remote_new_role` | `control` | Droits des téléphones nouvellement associés (`read`, `control`) |
+| `remote_relay_admin` | activé | Les téléphones admin peuvent aussi gérer les téléphones en déplacement |
+| `remote_control_login` | activé | Les téléphones avec « Commande » peuvent aussi se connecter à Steam |
+| `remote_read_log` | activé | Les téléphones en « Lecture seule » peuvent voir le journal |
+| `remote_phone_note` | activé | Message sur ce PC quand un téléphone est associé |
+| `remote_away_days` | 0 | Déconnecter les téléphones absents depuis autant de jours (0 = jamais) |
 | `ping_keep` (4.7.2) | on | Garder un historique des pings |
 | `ping_keep_days` | 365 | Garder les pings (jours). 0 = pour toujours. Au plus, les 4 000 mesures les plus récentes sont gardées. |
 | `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |

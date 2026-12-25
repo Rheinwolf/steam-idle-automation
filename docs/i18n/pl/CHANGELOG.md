@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Dodano – Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami
+- **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
+- **Uprawnienia:** Tylko podgląd, Sterowanie lub Admin dla każdego telefonu. Tylko telefon z prawami admina może zarządzać innymi. Komputer sprawdza uprawnienia przy każdym żądaniu; aplikacja jedynie ukrywa to, co niedozwolone.
+- **Wylogowany znaczy na zewnątrz, także w drodze:** Każdy telefon ma teraz własny klucz do komputera i do skrzynki Cloudflare. Dotąd nowy kod nie zamykał skrzynki przed starymi telefonami. O ponowne ustawienie starszej skrzynki komputer poprosi raz; telefony tego nie zauważą.
+- **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
+- **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
+
 ## [4.9.4] – 2026-12-25
 
 ### Zmienione – Błyskawiczny start i wielkie porządki

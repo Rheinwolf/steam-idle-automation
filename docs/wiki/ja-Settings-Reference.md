@@ -466,6 +466,13 @@
 | `remote_relay_actions` | on | 外出先でも操作する（オフ：閲覧のみ） |
 | `remote_relay_login` | on | 外出先でも Steam ログイン |
 | `remote_relay_log` | on | 外出先でもログを表示 |
+| `remote_phones` (4.9.5) | – | ペアリング済みのスマホとその鍵・権限（暗号化して保存） |
+| `remote_new_role` | `control` | 新しくペアリングしたスマホの権限 (`read`, `control`) |
+| `remote_relay_admin` | オン | 管理者のスマホは外出先でもスマホを管理できる |
+| `remote_control_login` | オン | 「操作」のスマホに Steam へのサインインも許可 |
+| `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
+| `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
+| `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
 | `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
 | `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |

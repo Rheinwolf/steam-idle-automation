@@ -466,6 +466,13 @@
 | `remote_relay_actions` | on | 밖에서도 조작(끔: 보기만) |
 | `remote_relay_login` | on | 밖에서도 Steam 로그인 |
 | `remote_relay_log` | on | 밖에서도 로그 표시 |
+| `remote_phones` (4.9.5) | – | 페어링된 휴대폰과 열쇠·권한, 암호화하여 저장 |
+| `remote_new_role` | `control` | 새로 페어링한 휴대폰의 권한 (`read`, `control`) |
+| `remote_relay_admin` | 켜짐 | 관리자 휴대폰은 밖에서도 휴대폰을 관리할 수 있음 |
+| `remote_control_login` | 켜짐 | "제어" 권한의 휴대폰은 Steam 로그인도 가능 |
+| `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
+| `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
+| `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
 | `ping_keep` (4.7.2) | on | 핑 기록 저장 |
 | `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |

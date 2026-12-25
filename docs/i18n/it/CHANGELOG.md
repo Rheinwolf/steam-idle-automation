@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Aggiunto – Gestire i telefoni: ognuno con chiave e permessi propri
+- **Ogni telefono per sé:** *Impostazioni → Telecomando dal telefono* elenca tutti i telefoni associati con nome, dispositivo, ultima visita e percorso. Ognuno si può rinominare e scollegare da solo, gli altri restano associati.
+- **Permessi:** Sola lettura, Controllo o Admin per ogni telefono. Solo un telefono admin può gestire gli altri. Il PC controlla i permessi a ogni singola richiesta; l'app nasconde soltanto ciò che non è permesso.
+- **Scollegato vuol dire fuori, anche in viaggio:** Ogni telefono ha ora una chiave propria per il PC e per la casella Cloudflare. Finora un nuovo codice non chiudeva la casella ai vecchi telefoni. Il PC chiede di configurare ancora una volta una casella più vecchia; i telefoni non se ne accorgono.
+- **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
+- **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Modificato – Avvio lampo e grandi pulizie

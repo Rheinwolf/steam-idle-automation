@@ -94,6 +94,14 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
 - **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
 
+## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (4.9.5)
+
+- **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
+- **Rechten:** Alleen kijken, Bedienen of Beheerder voor elke telefoon. Alleen een beheerderstelefoon mag de andere beheren. De pc controleert de rechten bij elk verzoek; de app verbergt alleen wat niet mag.
+- **Afgemeld is buiten, ook onderweg:** Elke telefoon heeft nu een eigen sleutel voor de pc en voor de Cloudflare-postbus. Tot nu toe sloot een nieuwe code de postbus niet voor oude telefoons. Een oudere postbus laat de pc één keer opnieuw instellen; de telefoons merken er niets van.
+- **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
+- **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

@@ -33,27 +33,35 @@ final class Store: @unchecked Sendable {
     private let lock = NSLock()
     private static let pcsKey = "pcs_v1", prefsKey = "prefs_v1"
 
-    func loadPCs() -> [PC] {
-        lock.lock(); defer { lock.unlock() }
+    /// What the safe holds. Only the app itself opens it, so this copy is always right.
+    private var pcs: [PC]?
+
+    private func read() -> [PC] {
         if let d = Keychain.read(Self.pcsKey), let list = try? JSONDecoder().decode([PC].self, from: d) { return list }
         // first start after the Flutter app: take its pairings over
-        if let d = Keychain.read(Self.pcsKey, service: Keychain.flutterService),
-           let list = try? JSONDecoder().decode([PC].self, from: d) {
-            if let enc = try? JSONEncoder().encode(list) { Keychain.write(Self.pcsKey, enc) }
-            return list
-        }
+        if let d = Keychain.read(Self.pcsKey, service: Keychain.flutterService), let list = try? JSONDecoder().decode([PC].self, from: d) { return list }
         return []
     }
 
-    func savePCs(_ list: [PC]) {
+    func loadPCs() -> [PC] { change { _ in } }
+
+    /// The only way to write: screen, background check and Shortcuts may all learn something at the same moment.
+    /// Every PC gets its own key of this phone here, exactly once.
+    @discardableResult
+    func change(_ work: (inout [PC]) -> Void) -> [PC] {
         lock.lock(); defer { lock.unlock() }
-        if let d = try? JSONEncoder().encode(list) { Keychain.write(Self.pcsKey, d) }
+        let before = pcs ?? read()
+        var list = before
+        work(&list)
+        for i in list.indices where list[i].key.isEmpty { list[i].key = SiaCrypto.newKey() }
+        if list != before, let d = try? JSONEncoder().encode(list) { Keychain.write(Self.pcsKey, d) }
+        if list != before || !list.isEmpty { pcs = list } // an empty answer may only mean that the phone is still locked
+        return list
     }
 
-    func update(_ id: String, _ change: (inout PC) -> Void) {
-        var list = loadPCs()
-        for i in list.indices where list[i].id == id { change(&list[i]) }
-        savePCs(list)
+    @discardableResult
+    func update(_ id: String, _ change: (inout PC) -> Void) -> [PC] {
+        self.change { list in for i in list.indices where list[i].id == id { change(&list[i]) } }
     }
 
     func loadPrefs() -> AppPrefs {

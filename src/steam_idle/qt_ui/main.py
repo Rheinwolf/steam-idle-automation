@@ -167,7 +167,7 @@ def _report_crashes() -> None:
 def _start_log(settings) -> None:
     """Log file, level and limits from the settings."""
     from .. import __version__
-    from .. import config as cfg
+    from .. import config as cfg, phones
     from ..debug_log import LOG_ALL, format_settings_summary, get_logger
 
     logger = get_logger()
@@ -175,7 +175,8 @@ def _start_log(settings) -> None:
                         settings.remote_token, settings.remote_pair_secret, settings.itad_key,
                         settings.igdb_client_secret, settings.ai_key, settings.sgdb_key,
                         settings.push_topic, settings.push_token, settings.ladder_key,
-                        settings.remote_relay_access, settings.remote_relay_key))
+                        settings.remote_relay_access, settings.remote_relay_key,
+                        *phones.secrets_in(settings.remote_phones)))
     logger.install_exception_hooks()
     level = settings.debug_log_level
     logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,

@@ -94,6 +94,14 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Geprüft, bevor sie installiert:** Die App vergleicht die Prüfsumme der Datei mit der von GitHub und die Signatur mit ihrer eigenen. Passt etwas nicht, wird die Datei gelöscht.
 - **iPhone:** Apple lässt nicht zu, dass sich eine vom Computer installierte App selbst ersetzt. Die App sagt, wenn es eine neue Version gibt, und führt zur Datei.
 
+## Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten (4.9.5)
+
+- **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.
+- **Rechte:** Nur lesen, Steuern oder Admin, für jedes Handy. Nur ein Admin-Handy darf die anderen verwalten. Der PC prüft die Rechte bei jeder einzelnen Anfrage; die App blendet nur aus, was nicht erlaubt ist.
+- **Abgemeldet heißt draußen, auch unterwegs:** Jedes Handy hat jetzt einen eigenen Schlüssel zum PC und zum Cloudflare-Postfach. Bisher hat ein neuer Code das Postfach für alte Handys nicht geschlossen. Ein älteres Postfach lässt der PC einmal neu einrichten, die Handys merken davon nichts.
+- **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
+- **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

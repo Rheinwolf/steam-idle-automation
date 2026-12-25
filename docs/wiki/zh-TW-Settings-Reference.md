@@ -466,6 +466,13 @@
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
 | `remote_relay_login` | on | 外出時也可登入 Steam |
 | `remote_relay_log` | on | 外出時也顯示記錄 |
+| `remote_phones` (4.9.5) | – | 已配對的手機及其鑰匙和權限，加密儲存 |
+| `remote_new_role` | `control` | 新配對手機的權限 (`read`, `control`) |
+| `remote_relay_admin` | 開 | 管理員手機外出時也可以管理手機 |
+| `remote_control_login` | 開 | 擁有「控制」權限的手機也可以登入 Steam |
+| `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
+| `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
+| `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
 | `ping_keep` (4.7.2) | on | 儲存 Ping 歷史 |
 | `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
 | `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |

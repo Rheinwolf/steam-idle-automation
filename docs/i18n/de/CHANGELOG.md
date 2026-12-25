@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Neu – Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten
+- **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.
+- **Rechte:** Nur lesen, Steuern oder Admin, für jedes Handy. Nur ein Admin-Handy darf die anderen verwalten. Der PC prüft die Rechte bei jeder einzelnen Anfrage; die App blendet nur aus, was nicht erlaubt ist.
+- **Abgemeldet heißt draußen, auch unterwegs:** Jedes Handy hat jetzt einen eigenen Schlüssel zum PC und zum Cloudflare-Postfach. Bisher hat ein neuer Code das Postfach für alte Handys nicht geschlossen. Ein älteres Postfach lässt der PC einmal neu einrichten, die Handys merken davon nichts.
+- **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
+- **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
+
 ## [4.9.4] – 2026-12-25
 
 ### Geändert – Blitzstart und Großputz

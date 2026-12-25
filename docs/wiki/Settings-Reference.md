@@ -466,6 +466,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_relay_actions` | on | Control on the road too (off: only look) |
 | `remote_relay_login` | on | Steam sign-in on the road too |
 | `remote_relay_log` | on | Show the log on the road too |
+| `remote_phones` (4.9.5) | – | The paired phones with their keys and rights, stored encrypted |
+| `remote_new_role` | `control` | Rights of newly paired phones (`read`, `control`) |
+| `remote_relay_admin` | on | Admin phones may manage phones on the road too |
+| `remote_control_login` | on | Phones with “Control” may sign in to Steam too |
+| `remote_read_log` | on | Phones with “Look only” may see the log |
+| `remote_phone_note` | on | Message on this PC when a phone is paired |
+| `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
 | `ping_keep` (4.7.2) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |

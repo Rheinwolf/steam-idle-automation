@@ -466,6 +466,13 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_relay_actions` | on | Controlar também fora de casa (desligado: só olhar) |
 | `remote_relay_login` | on | Login na Steam também fora de casa |
 | `remote_relay_log` | on | Mostrar o registro também fora de casa |
+| `remote_phones` (4.9.5) | – | Os celulares pareados com chaves e permissões, salvos criptografados |
+| `remote_new_role` | `control` | Permissões de celulares recém-pareados (`read`, `control`) |
+| `remote_relay_admin` | sim | Celulares admin também podem gerenciar celulares fora de casa |
+| `remote_control_login` | sim | Celulares com “Controlar” também podem entrar na Steam |
+| `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
+| `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
+| `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |
 | `ping_keep` (4.7.2) | on | Guardar um histórico dos pings |
 | `ping_keep_days` | 365 | Guardar os pings (dias). 0 = para sempre. São guardadas no máximo as 4.000 medições mais recentes. |
 | `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |

@@ -738,6 +738,14 @@ class Settings:
     remote_cert_every: int = 30           # with "interval": renew after this many …
     remote_cert_unit: str = "days"        # … "days" or "weeks"
     remote_pair_secret: str = ""          # proves renewed certificates to paired phones; new with "New code"
+    # v4.9.5: every phone by itself, with rights (see phones.py)
+    remote_phones: str = ""               # the paired phones with their secrets (stored encrypted)
+    remote_new_role: str = "control"      # what a newly paired phone may do, and the shared code: "read" | "control"
+    remote_control_login: bool = True     # phones that may control may sign in to Steam as well; off = only admin phones
+    remote_read_log: bool = True          # phones that may only look see the log too
+    remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
+    remote_phone_note: bool = True        # message on this PC when a phone was paired
+    remote_away_days: int = 0             # sign off phones that did not ask for so many days, 0 = never
     ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766
@@ -1612,8 +1620,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper, phone_push, remote_relay
-    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings)).items():
+    from . import event_helper, phone_push, phones, remote_relay
+    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings) | phones.options_from(settings)).items():
         setattr(settings, key, value)
     from . import ping_history
     for key, value in ping_history.options_from(settings).items():

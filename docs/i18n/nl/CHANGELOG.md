@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Toegevoegd – Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten
+- **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
+- **Rechten:** Alleen kijken, Bedienen of Beheerder voor elke telefoon. Alleen een beheerderstelefoon mag de andere beheren. De pc controleert de rechten bij elk verzoek; de app verbergt alleen wat niet mag.
+- **Afgemeld is buiten, ook onderweg:** Elke telefoon heeft nu een eigen sleutel voor de pc en voor de Cloudflare-postbus. Tot nu toe sloot een nieuwe code de postbus niet voor oude telefoons. Een oudere postbus laat de pc één keer opnieuw instellen; de telefoons merken er niets van.
+- **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
+- **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Gewijzigd – Bliksemstart en grote schoonmaak

@@ -94,6 +94,14 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
 - **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
 
+## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (4.9.5)
+
+- **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
+- **Uprawnienia:** Tylko podgląd, Sterowanie lub Admin dla każdego telefonu. Tylko telefon z prawami admina może zarządzać innymi. Komputer sprawdza uprawnienia przy każdym żądaniu; aplikacja jedynie ukrywa to, co niedozwolone.
+- **Wylogowany znaczy na zewnątrz, także w drodze:** Każdy telefon ma teraz własny klucz do komputera i do skrzynki Cloudflare. Dotąd nowy kod nie zamykał skrzynki przed starymi telefonami. O ponowne ustawienie starszej skrzynki komputer poprosi raz; telefony tego nie zauważą.
+- **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
+- **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.

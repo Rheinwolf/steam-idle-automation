@@ -466,6 +466,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
 | `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
 | `remote_relay_log` | on | Logboek ook onderweg tonen |
+| `remote_phones` (4.9.5) | – | De gekoppelde telefoons met sleutels en rechten, versleuteld opgeslagen |
+| `remote_new_role` | `control` | Rechten van nieuw gekoppelde telefoons (`read`, `control`) |
+| `remote_relay_admin` | aan | Beheerders mogen ook onderweg telefoons beheren |
+| `remote_control_login` | aan | Telefoons met "Bedienen" mogen ook bij Steam inloggen |
+| `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
+| `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
+| `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
 | `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
 | `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |

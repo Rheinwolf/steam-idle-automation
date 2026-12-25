@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.9.5] – 2026-12-25
+
+### Eklendi – Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var
+- **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.
+- **Yetkiler:** Her telefon için Yalnızca bakma, Kumanda veya Yönetici. Diğerlerini yalnızca yönetici telefon yönetebilir. Bilgisayar yetkileri her istekte denetler; uygulama yalnızca izin verilmeyeni gizler.
+- **Çıkarılan dışarıdadır, yolda da:** Her telefonun artık bilgisayar ve Cloudflare posta kutusu için kendi anahtarı var. Şimdiye kadar yeni bir kod, posta kutusunu eski telefonlara kapatmıyordu. Bilgisayar eski bir posta kutusunu bir kez daha kurmanı ister; telefonlar bunu fark etmez.
+- **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
+- **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
+
 ## [4.9.4] – 2026-12-25
 
 ### Değişti – Yıldırım başlangıç ve büyük temizlik

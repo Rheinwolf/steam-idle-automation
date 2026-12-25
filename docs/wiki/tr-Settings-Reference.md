@@ -466,6 +466,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |
 | `remote_relay_login` | on | Dışarıdayken de Steam girişi |
 | `remote_relay_log` | on | Günlüğü dışarıdayken de göster |
+| `remote_phones` (4.9.5) | – | Eşleştirilmiş telefonlar, anahtarları ve yetkileriyle; şifreli saklanır |
+| `remote_new_role` | `control` | Yeni eşleştirilen telefonların hakları (`read`, `control`) |
+| `remote_relay_admin` | açık | Yönetici telefonlar dışarıdayken de telefonları yönetebilir |
+| `remote_control_login` | açık | “Kumanda” hakkı olan telefonlar Steam'de oturum da açabilir |
+| `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
+| `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
+| `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
 | `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
 | `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |

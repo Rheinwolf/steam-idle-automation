@@ -88,7 +88,7 @@ object Watching {
 
     fun sync(context: Context) {
         val store = Store.of(context)
-        val any = store.pcs().any { it.notify }
+        val any = store.pcs().any { it.watched }
         val work = WorkManager.getInstance(context)
         if (any) work.enqueueUniquePeriodicWork(
             "news", ExistingPeriodicWorkPolicy.KEEP,

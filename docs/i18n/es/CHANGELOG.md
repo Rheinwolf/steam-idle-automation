@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Añadido – Gestionar móviles: cada uno con su llave y sus permisos
+- **Cada móvil por separado:** *Ajustes → Mando desde el móvil* muestra todos los móviles vinculados con nombre, dispositivo, cuándo se vieron por última vez y por qué vía. Cada uno se puede renombrar y desconectar solo; los demás siguen vinculados.
+- **Permisos:** Solo ver, Controlar o Admin para cada móvil. Solo un móvil admin puede gestionar los demás. El PC comprueba los permisos en cada petición; la app solo oculta lo que no está permitido.
+- **Desconectado es fuera, también de viaje:** Cada móvil tiene ahora su propia llave del PC y del buzón de Cloudflare. Hasta ahora, un código nuevo no cerraba el buzón a los móviles antiguos. El PC pide configurar una vez más un buzón anterior; los móviles no notan nada.
+- **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
+- **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Cambiado – Inicio relámpago y limpieza general

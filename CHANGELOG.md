@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Added – Manage phones: every phone with a key and rights of its own
+- **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.
+- **Rights:** Look only, Control or Admin for each phone. Only an admin phone may manage the others. The PC checks the rights at every single request; the app merely hides what is not allowed.
+- **Signed off means out, on the road too:** Every phone now has a key of its own to the PC and to the Cloudflare mailbox. Until now a new code did not close the mailbox to old phones. The PC asks you to set up an older mailbox once more; the phones notice nothing of it.
+- **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
+- **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Changed – Quick start and spring clean

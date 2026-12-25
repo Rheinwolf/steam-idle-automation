@@ -512,12 +512,33 @@ upd_err_install	Android did not install the update. %1$s
 upd_iphone	An iPhone does not allow an app from the computer to update itself. Load the file on your computer and install it the way you did the first time, for example with Sideloadly. Your paired PCs stay.
 upd_file	Get the file
 upd_tell_new	Tell me about new app versions
-net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
+fleet_role_read	Look only
+fleet_role_control	Control
+fleet_role_admin	Admin
+fleet_roles	Look only: sees everything, changes nothing. Control: starts and stops things on this PC. Admin: may manage the other phones as well.
+fleet_shared	Browser or older app (shared code)
+fleet_seen	Last seen %1$s · %2$s
+fleet_never	Not seen yet
+fleet_rename	Rename
+fleet_name	Name of this phone
+fleet_remove	Sign off
+fleet_remove_ask	Sign off %1$s? It is out at once, on the road too. The other phones stay. The pairing code changes, so browsers and older apps need the new one.
+fleet_shared_ask	Renew the shared code? Browsers and older apps then need the new one. Phones with a key of their own stay.
+fleet_removed	%1$s is signed off.
+fleet_admin_ask	Make %1$s an admin? It may then sign off other phones and change their rights.
+fleet_way_home	Wi-Fi (at home)
+fleet_way_other	another network
+fleet_out_title	This phone was signed off
+fleet_out_text	%1$s no longer lets this phone in. Nothing is broken: pair it again whenever you like, or remove the PC here.
+fleet_title	Manage phones
+fleet_mine	Rights of this phone
+fleet_me	this phone
+net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
 net_state_offline	No internet for %s. The games keep running.
 net_good	The PC was offline, but all is well
 net_good_sub	The games did not even notice.

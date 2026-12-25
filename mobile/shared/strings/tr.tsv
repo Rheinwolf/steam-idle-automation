@@ -512,12 +512,33 @@ upd_err_install	Android güncellemeyi yüklemedi. %1$s
 upd_iphone	iPhone, bilgisayardan yüklenen bir uygulamanın kendini güncellemesine izin vermez. Dosyayı bilgisayarında indir ve ilk seferki gibi yükle, örneğin Sideloadly ile. Eşleştirilmiş PC'lerin kalır.
 upd_file	Dosyayı al
 upd_tell_new	Yeni uygulama sürümlerini bildir
-net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
 notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
 live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
 wallpaper	Duvar kâğıdının renkleri
 scheme_system	Telefondaki gibi
+fleet_role_read	Yalnızca bakma
+fleet_role_control	Kumanda
+fleet_role_admin	Yönetici
+fleet_roles	Yalnızca bakma: her şeyi görür, hiçbir şeyi değiştirmez. Kumanda: bu bilgisayarda işleri başlatır ve durdurur. Yönetici: diğer telefonları da yönetebilir.
+fleet_shared	Tarayıcı veya eski uygulama (ortak kod)
+fleet_seen	Son görülme %1$s · %2$s
+fleet_never	Henüz görülmedi
+fleet_rename	Yeniden adlandır
+fleet_name	Bu telefonun adı
+fleet_remove	Oturumunu kapat
+fleet_remove_ask	%1$s çıkarılsın mı? Dışarıdayken de hemen erişimi biter. Diğer telefonlar kalır. Eşleştirme kodu değişir; tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar.
+fleet_shared_ask	Ortak kod yenilensin mi? Tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar. Kendi anahtarı olan telefonlar kalır.
+fleet_removed	%1$s çıkarıldı.
+fleet_admin_ask	%1$s yönetici yapılsın mı? Diğer telefonları çıkarabilir ve haklarını değiştirebilir.
+fleet_way_home	Wi-Fi (evde)
+fleet_way_other	başka bir ağ
+fleet_out_title	Bu telefonun oturumu kapatıldı
+fleet_out_text	%1$s bu telefonu artık içeri almıyor. Bozulan bir şey yok: istediğiniz zaman yeniden eşleştirin ya da bilgisayarı buradan kaldırın.
+fleet_title	Telefonları yönet
+fleet_mine	Bu telefonun hakları
+fleet_me	bu telefon
+net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
 net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
 net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
 net_good_sub	Oyunlar fark etmedi bile.

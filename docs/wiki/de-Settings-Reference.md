@@ -466,6 +466,13 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_relay_actions` | on | Auch unterwegs steuern (aus: nur schauen) |
 | `remote_relay_login` | on | Steam-Anmeldung auch unterwegs |
 | `remote_relay_log` | on | Protokoll auch unterwegs zeigen |
+| `remote_phones` (4.9.5) | – | Die gekoppelten Handys mit Schlüsseln und Rechten, verschlüsselt gespeichert |
+| `remote_new_role` | `control` | Rechte neu gekoppelter Handys (`read`, `control`) |
+| `remote_relay_admin` | an | Admin-Handys dürfen auch unterwegs Handys verwalten |
+| `remote_control_login` | an | Handys mit „Steuern“ dürfen sich auch bei Steam anmelden |
+| `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
+| `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
+| `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
 | `ping_keep` (4.7.2) | on | Ping-Verlauf speichern |
 | `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |

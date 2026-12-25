@@ -33,6 +33,7 @@ Pomyśl o oknie jak o desce rozdzielczej samochodu. Wiersz poleceń to pilot do 
 | `steam-idle log` | pokazuje ostatnie wiersze dziennika |
 | `steam-idle remote on` | włącza pilota w telefonie, pokazuje adres, kod i kod QR |
 | `steam-idle relay show` | pilot poza domem: także `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle phones` | pokazuje sparowane telefony; dla jednego także `role`, `rename` i `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | wyświetla ustawienia lub zmienia jedno |
 | `steam-idle check` | sprawdza Steam, logowanie i folder danych |
 | `steam-idle quit` | kończy tryb serwera i porządnie zamyka jego gry |

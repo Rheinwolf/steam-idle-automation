@@ -7,21 +7,23 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
 import io.github.rheinwolf.steamidle.remote.core.RoadError
+import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.t
 import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 
 /** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? */
 class News(private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit) {
 
-    fun api(pc: Pc) = Api(pc, onPin = { fp -> store.update(pc.id) { it.copy(fp = fp) } }, onHost = { host -> store.update(pc.id) { it.copy(host = host) } })
+    fun api(pc: Pc) = Api(pc) { work -> store.update(pc.id, work) }
 
     /** Every PC once, like a night porter on the round. */
     suspend fun checkAll() {
         val prefs = store.prefs()
         Api.roadMode = prefs.road
-        for (pc in store.pcs().filter { it.notify }) try { check(pc, prefs) } catch (_: IOException) { } // [check] has seen to the offline alarm
+        for (pc in store.pcs().filter { it.watched }) try { val api = api(pc); check(pc, prefs, api); settle(pc, api) } catch (_: IOException) { } // [check] has seen to the offline alarm
     }
 
     /** Fetches the news of one PC, shows them and keeps the offline alarm up to date. The error goes on to the caller. */
@@ -33,6 +35,9 @@ class News(private val store: Store, private val connected: (Pc) -> Boolean = { 
             if (seen.lastSeq >= 0 && page.seq >= seen.lastSeq) for (e in page.events) if (e.seq > seen.lastSeq) wording(e, prefs)?.let { show(pc, e.seq, it, false) }
             mind(pc, seen.copy(lastSeq = page.seq), true)
             return page
+        } catch (e: SignedOut) {
+            show(pc, OUT, t("fleet_out_text", pc.name), true)
+            throw e
         } catch (e: RoadError) {
             if (e.pcOffline) mind(pc, seen, false)
             throw e
@@ -40,6 +45,14 @@ class News(private val store: Store, private val connected: (Pc) -> Boolean = { 
             mind(pc, seen, false)
             throw e
         } // wrong code, locked, …: the PC answered, so it is not offline; the app shows the reason
+    }
+
+    /** Also a phone whose app is never opened gets its own key and keeps the way on the road up to date. */
+    suspend fun settle(pc: Pc, api: Api) {
+        val now = System.currentTimeMillis()
+        if (now - (settled[pc.id] ?: 0) < SETTLE) return
+        settled[pc.id] = now
+        try { api.settle(api.ping(), api.status()) } catch (_: IOException) { }
     }
 
     private fun mind(pc: Pc, seen: Watch, reachable: Boolean) {
@@ -55,6 +68,9 @@ class News(private val store: Store, private val connected: (Pc) -> Boolean = { 
 
     companion object {
         const val OFFLINE = -1
+        const val OUT = -2
+        private const val SETTLE = 6 * 3_600_000L
+        private val settled = ConcurrentHashMap<String, Long>()
 
         /**
          * The offline alarm as a pure rule: the new state and the text, or null when there is nothing to say.

@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -888,6 +888,10 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_enabled", "remote_enable"),
             Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
         ), hint="rl_intro"),
+        Section("ph_title", items=(
+            Part("phones", ("ph_rename", "ph_remove", "ph_shared", "ph_role_read", "ph_role_control", "ph_role_admin")),
+            choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
+        ), hint="ph_hint"),
         Section("rl_part_road", items=(
             switch("remote_relay", "rl_enable"),
             Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
@@ -904,6 +908,11 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            switch("remote_relay_admin", "ph_relay_admin", needs=on("remote_relay")),
+            switch("remote_control_login", "ph_control_login"),
+            switch("remote_read_log", "ph_read_log"),
+            switch("remote_phone_note", "ph_note"),
+            number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
                   check=lambda x: bool(remote_relay.clean_url(x))),
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),

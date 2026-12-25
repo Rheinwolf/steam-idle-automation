@@ -512,12 +512,33 @@ upd_err_install	Android hat das Update nicht installiert. %1$s
 upd_iphone	Ein iPhone lässt nicht zu, dass sich eine App vom Computer selbst aktualisiert. Lade die Datei am Computer und installiere sie wie beim ersten Mal, zum Beispiel mit Sideloadly. Deine gekoppelten PCs bleiben.
 upd_file	Datei holen
 upd_tell_new	Neue App-Versionen melden
-net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
 notify_blocked	Android blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen des Handys.
 live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
+fleet_role_read	Nur lesen
+fleet_role_control	Steuern
+fleet_role_admin	Admin
+fleet_roles	Nur lesen: sieht alles, ändert nichts. Steuern: startet und stoppt Dinge auf diesem PC. Admin: darf zusätzlich die anderen Handys verwalten.
+fleet_shared	Browser oder ältere App (gemeinsamer Code)
+fleet_seen	Zuletzt gesehen %1$s · %2$s
+fleet_never	Noch nicht gesehen
+fleet_rename	Umbenennen
+fleet_name	Name dieses Handys
+fleet_remove	Abmelden
+fleet_remove_ask	%1$s abmelden? Es ist sofort draußen, auch unterwegs. Die anderen Handys bleiben. Der Kopplungscode wird neu, Browser und ältere Apps brauchen also den neuen.
+fleet_shared_ask	Den gemeinsamen Code erneuern? Browser und ältere Apps brauchen dann den neuen. Handys mit eigenem Schlüssel bleiben.
+fleet_removed	%1$s ist abgemeldet.
+fleet_admin_ask	%1$s zum Admin machen? Es darf dann andere Handys abmelden und ihre Rechte ändern.
+fleet_way_home	WLAN (zu Hause)
+fleet_way_other	ein anderes Netz
+fleet_out_title	Dieses Handy wurde abgemeldet
+fleet_out_text	%1$s lässt dieses Handy nicht mehr herein. Kaputt ist nichts: Kopple es neu, wann du magst, oder entferne den PC hier.
+fleet_title	Handys verwalten
+fleet_mine	Rechte dieses Handys
+fleet_me	dieses Handy
+net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
 net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
 net_good	Der PC war offline, aber alles gut
 net_good_sub	Die Spiele haben nicht mal was gemerkt.

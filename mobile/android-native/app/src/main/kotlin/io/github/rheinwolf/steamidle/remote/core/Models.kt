@@ -102,17 +102,32 @@ data class Net(val state: String, val seconds: Long, val board: Boolean, val rep
     constructor(j: JSONObject) : this(j.text("state"), j.optLong("seconds"), j.optBoolean("board", true), j.optJSONObject("report")?.let(::NetReport))
 }
 
+/** What this phone is to the PC and what it may do there; a PC before v4.9.5 does not say. */
+data class Me(val id: String, val role: String, val login: Boolean, val log: Boolean, val road: String) {
+    constructor(j: JSONObject) : this(j.text("id"), j.text("role"), j.optBoolean("login", true), j.optBoolean("log", true), j.text("road").ifEmpty { "-" })
+    val admin get() = role == "admin"
+    fun may(action: String) = role != "read" && (login || !action.startsWith("steam_login"))
+}
+
+/** A paired phone, as an admin phone sees it. */
+data class Paired(val id: String, val name: String, val facts: String, val role: String, val seen: Long, val way: String) {
+    constructor(j: JSONObject) : this(
+        j.text("id"), j.text("name"), listOf(j.text("model").takeIf { it != j.text("name") }.orEmpty(), j.text("os"), j.text("app").let { if (it.isEmpty()) "" else "v$it" }).filter { it.isNotEmpty() }.joinToString(" · "),
+        j.text("role"), j.optLong("seen"), j.text("way"),
+    )
+}
+
 data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
-    val net: Net?,
+    val net: Net?, val me: Me?,
 ) {
     constructor(j: JSONObject) : this(
         j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
         j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
-        j.optJSONObject("net")?.let(::Net),
+        j.optJSONObject("net")?.let(::Net), j.optJSONObject("me")?.let(::Me),
     )
 }
 

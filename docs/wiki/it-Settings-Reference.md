@@ -466,6 +466,13 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_relay_actions` | on | Comandare anche fuori casa (disattivato: solo guardare) |
 | `remote_relay_login` | on | Accesso a Steam anche fuori casa |
 | `remote_relay_log` | on | Mostrare il registro anche fuori casa |
+| `remote_phones` (4.9.5) | – | I telefoni associati con chiavi e permessi, salvati cifrati |
+| `remote_new_role` | `control` | Diritti dei telefoni appena associati (`read`, `control`) |
+| `remote_relay_admin` | sì | I telefoni admin possono gestire i telefoni anche fuori casa |
+| `remote_control_login` | sì | I telefoni con «Controllo» possono anche accedere a Steam |
+| `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
+| `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
+| `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |
 | `ping_keep` (4.7.2) | on | Conserva una cronologia dei ping |
 | `ping_keep_days` | 365 | Conserva i ping (giorni). 0 = per sempre. Si conservano al massimo le 4.000 misurazioni più recenti. |
 | `push_enabled` (4.3.1) | no | Invia messaggi al telefono |
