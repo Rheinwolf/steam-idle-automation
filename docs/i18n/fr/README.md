@@ -440,6 +440,7 @@ steam-idle serve playtime
 | 2.5.8 | Messagerie entre le PC et les téléphones : discussions à deux et en groupe, chiffrées de bout en bout | ✅ |
 | 2.5.9 | Ensembles de succès avec barres et objectif propre ; le déblocage à la main ignore ce qui est hors de portée | ✅ |
 | 2.6.0 | Messages vers Discord, Telegram, Home Assistant ou votre propre adresse, chacun avec son choix de messages et un bouton de test | ✅ |
+| 2.6.1 | Une liste de suivi pour les objets du marché Steam, avec alerte de prix sur le PC et le téléphone | ✅ |
 
 ## Communauté
 

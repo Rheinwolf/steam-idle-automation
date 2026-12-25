@@ -31,8 +31,10 @@ from .price_chart import PriceDialog, WorthView
 from .side_panel import CheckLine, Fold, RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, StatCard, ZoomBar
 from .tool_dialogs import AMBER, GREEN, GREY, RED, show
+from .watch_view import WatchView
 
-VIEWS = ("items", "games", "sold", "log", "worth", "market")
+VIEWS = ("items", "games", "sold", "log", "worth", "market", "watch")
+WHOLE_VIEWS = ("market", "watch")               # with a filter of their own, not about the inventory
 BUTTON_VIEWS = ("items", "games", "sold")       # where the buttons below the list mean something
 FILTER_KEYS = tuple(inv.Filter.__dataclass_fields__)
 COLUMN_TEXTS = {"name": "mk_col_name", "game": "mk_col_game", "kind": "mk_col_kind", "count": "mk_col_count",
@@ -282,7 +284,7 @@ class InventoryPage(QWidget):
             row.addWidget(card, 1)
         root.addLayout(row)
 
-        row = flow_row()                    # six tabs and the zoom do not always fit side by side
+        row = flow_row()                    # seven tabs and the zoom do not always fit side by side
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((name, plain(t("inv_view_" + name))) for name in VIEWS), self.set_view)
         row.addWidget(self.tabs)
@@ -292,7 +294,8 @@ class InventoryPage(QWidget):
         self.stack = QStackedWidget(self)
         self.items, self.games, self.sold = self._items_list(), self._games_list(), self._sold_list()
         self.log, self.worth, self.market = LogView(self), WorthView(self), MarketView(self)
-        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market):
+        self.watch = WatchView(self)
+        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market, self.watch):
             self.stack.addWidget(made)
         self.table = self.items.table
         root.addWidget(self.stack, 1)
@@ -451,12 +454,14 @@ class InventoryPage(QWidget):
             made.apply_look(self.win.settings)
         self.log.apply_look(self.win.settings)
         self.market.apply_look(self.win.settings)
+        self.watch.apply_look(self.win.settings)
         self.panel.apply_look()
 
     def delegates(self) -> tuple:
         return (self.items.table.scrollDelagate, self.games.table.scrollDelagate, self.sold.table.scrollDelagate,
                 self.market.list.table.scrollDelagate, self.log.changes.table.scrollDelagate,
                 self.log.state.table.scrollDelagate,
+                self.watch.list.table.scrollDelagate, self.watch.past.table.scrollDelagate,
                 self.panel.scrollDelagate)
 
     def resizeEvent(self, e) -> None:  # noqa: N802
@@ -471,7 +476,7 @@ class InventoryPage(QWidget):
 
     def _fit_top(self) -> None:
         """Without room for all words the buttons at the top only show their icon, the text moves to the tooltip."""
-        whole = self.view == "market"           # it has its own filter, this one is about the inventory
+        whole = self.view in WHOLE_VIEWS
         self.filter_btn.setHidden(whole)
         self.panel.setVisible(self.filter_btn.isChecked() and not whole)
         row = [btn for btn, _small in self.top_pairs] + ([] if whole else [self.filter_btn]) + (
@@ -638,6 +643,8 @@ class InventoryPage(QWidget):
             self.worth.refresh()
         elif self.view == "market":
             self.market.refresh()
+        elif self.view == "watch":
+            self.watch.refresh()
         else:
             # two equal cards can be listed in the same second: the place keeps the lines apart
             rows = desk.history() if desk is not None else []
@@ -826,6 +833,8 @@ class InventoryPage(QWidget):
 
         add(FIF.CALENDAR, "il_title", lambda: self.show_log(item.market_key, item.name), bool(item.market_key))
         add(FIF.HISTORY, "ph_title", lambda: self.show_history(item.market_key, item.name), item.marketable)
+        add(FIF.TAG, "mw_add", lambda: self.watch.add((i.market_key, i.name, i.game) for i in rows if i.marketable),
+            any(i.marketable for i in rows))
         add(FIF.GLOBE, "mk_open_market", lambda: self._browse(i.market_key for i in rows))
         add(FIF.SHOPPING_CART, "mk_sell", lambda: self._prepare(self.desk, rows), idle)
         add(FIF.MARKET, "mk_prices", lambda: self.desk.load_prices(rows), idle)

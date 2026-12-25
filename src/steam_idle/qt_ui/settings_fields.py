@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -312,6 +312,10 @@ def _outlet(target: str, access: tuple, more: tuple = ()) -> Section:
     ))
 
 
+def _watch(key: str, step: float = 1, label: str = "") -> Field:
+    return number(key, *market_watch.LIMITS[key][1:], step, label, needs=on("mw_on"))
+
+
 def _country(text: str) -> bool:
     return len(text.strip()) == 2 and text.strip().isalpha()
 
@@ -458,6 +462,33 @@ GROUPS: tuple[Group, ...] = (
             switch("net_phone", "ev_phone", needs=on("net_watch")),
         )),
     ), hint="net_hint"),
+    Group("watch", "mw_title", "TAG", (
+        Section(items=(
+            switch("mw_on"),
+            Part("market_watch", ("mw_look", "mw_open_list", "mw_test", "inv_view_watch")),
+            _watch("mw_minutes", 5),
+            switch("mw_desktop", "ev_desktop", needs=on("mw_on")),
+            switch("mw_phone", "ev_phone", needs=on("mw_on")),
+            switch("mw_quiet", needs=on("mw_on")),
+            *(number(f"mw_quiet_{side}", 0, 23, label=f"pp_quiet_{side}", when=on("mw_quiet"), needs=on("mw_on"))
+              for side in ("from", "to")),
+            choice("mw_quiet_do", _pairs("mw_quiet_", market_watch.CHOICES["mw_quiet_do"]), when=on("mw_quiet"), needs=on("mw_on")),
+        )),
+        Section("mw_new_title", (
+            number("mw_new_drop", *market_watch.LIMITS["mw_new_drop"][1:], label="mw_drop"),
+            number("mw_new_rise", *market_watch.LIMITS["mw_new_rise"][1:], label="mw_rise"),
+            choice("mw_new_days", _spans("mw_days_", market_watch.SPANS, "mw_days_0"), "mw_days"),
+            switch("mw_new_once", "mw_once"),
+        )),
+        Section(advanced=True, items=(
+            choice("mw_source", _pairs("mw_source_", market_watch.CHOICES["mw_source"]), needs=on("mw_on")),
+            *(_watch(key) for key in ("mw_confirm", "mw_rearm", "mw_more", "mw_repeat_hours", "mw_min_sold")),
+            _watch("mw_pause", label="mkt_pause"),
+            switch("mw_adapt", "mh_adapt", needs=on("mw_on")),
+            _watch("mw_rest_minutes", label="mkt_rest_minutes"),
+            number("mw_log_most", *market_watch.LIMITS["mw_log_most"][1:], 50),
+        )),
+    ), hint="mw_hint"),
     Group("events", "ev_title", "CALENDAR", (
         Section(items=(
             choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
@@ -1294,7 +1325,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
-    ("set_area_library", ("library", "folders", "review", "cache", "editor")),
+    ("set_area_library", ("library", "folders", "review", "cache", "watch", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "cli")),
 )
