@@ -16,6 +16,29 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Ogni posto ha le sue regole:** quali messaggi, con o senza nomi dei giochi, silenziosi o no. Ore di silenzio, raccolta e limite giornaliero valgono per tutti. Home Assistant e il tuo indirizzo possono ricevere anche un segno di vita regolare.
 - **Prima provare, poi fidarsi:** ogni posto ha un pulsante di prova e dice chiaramente che cosa non va. La chat di Telegram si trova con un clic. Se un servizio si blocca, gli altri e i giochi continuano.
 
+## [4.9.4] – 2026-12-25
+
+### Modificato – Avvio lampo e grandi pulizie
+- **La finestra si apre molto prima:** Prima costruiva tutte e nove le pagine prima di mostrare la prima. Ora si apre con la panoramica. Nel nostro ambiente di prova ci sono voluti 0,9 secondi invece di circa 3; sul tuo PC dipende dal PC.
+- **Le altre pagine seguono in silenzio:** Vengono preparate una dopo l'altra mentre mouse e tastiera riposano. Una pagina su cui fai clic è subito pronta. Nelle impostazioni puoi scegliere diversamente: solo quando vengono aperte (risparmia memoria) o tutte prima che appaia la finestra.
+- **Grandi pulizie:** Circa 50 funzioni e valori che nulla usava più sono spariti. Impostazioni, dati e funzioni restano come sono.
+
+## [4.9.2] – 2026-12-25
+
+### Aggiunto – Ritmo di sblocco secondo profili reali
+- **Più profili:** Fino a cinque profili pubblici possono fare da modello. L'app usa il primo adatto o quello con più achievement. Scarta i profili privati, quelli con troppo pochi orari e quelli che hanno ricevuto la maggior parte degli achievement nello stesso momento.
+- **Adatto al tuo tempo:** Prendi ordine e pause o solo l'ordine, e allunga o accorcia tutto il modello alle ore che vuoi. Gli achievement che mancano al profilo possono andare in mezzo, dove si adatta la loro percentuale mondiale. A richiesta di notte non si sblocca nulla.
+- **Anteprima per gioco:** «Modello di ritmo» negli achievement di un gioco mostra ordine, pausa e ora prevista prima che succeda qualcosa. Ogni gioco può avere il proprio profilo.
+- **Si conserva poco:** Solo i nomi degli achievement e i secondi tra l'uno e l'altro, nessun nome, nessuno SteamID, nessuna data. Un gioco in pausa continua con lo stesso modello, anche offline (30 giorni, regolabile, eliminabile nella pagina della cache).
+
+## [4.9.0] – 2026-12-25
+
+### Aggiunto – L'app Android si aggiorna da sola
+- **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.
+- **Come preferisci:** Installa da sola, scarica e chiedi, solo avvisa oppure disattivato. In «Avanzate»: ogni quanto controlla, solo con il Wi-Fi, quando può installare, solo durante la ricarica.
+- **Controllato prima di installare:** L'app confronta la somma di controllo del file con quella di GitHub e la firma con la propria. Un file che non corrisponde viene eliminato.
+- **iPhone:** Apple non permette a un'app installata da un computer di sostituirsi da sola. L'app avvisa quando c'è una nuova versione e porta al file.
+
 ## [4.8.9] – 2026-12-25
 
 ### Aggiunto – Internet assente: continuare, poi confrontare

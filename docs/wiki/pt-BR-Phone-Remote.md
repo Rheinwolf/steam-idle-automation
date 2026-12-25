@@ -87,6 +87,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Painel no celular:** Na próxima vez que você abrir o aplicativo do celular, um painel aparece uma única vez: quanto tempo o PC ficou fora, o que continuou e o que chegou. Uma mensagem avisa quando o PC voltou e como a comparação terminou.
 
+## O app Android se atualiza sozinho (4.9.0)
+
+- **Atualizações automáticas (Android):** O app procura uma nova versão no GitHub, baixa e instala. Permita uma vez que ele instale apps; a partir do Android 12, ele não pergunta mais. Em celulares mais antigos, o Android pergunta toda vez. O botão para fazer na hora fica no topo das novidades.
+- **Do seu jeito:** Instalar sozinho, baixar e perguntar, só avisar ou desligado. Em “Avançado”: com que frequência verifica, só no Wi-Fi, quando pode instalar, só durante o carregamento.
+- **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
+- **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

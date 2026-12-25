@@ -16,6 +16,29 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Chaque endroit a ses règles :** quels messages, avec ou sans noms de jeux, silencieux ou non. Les heures de repos, le regroupement et la limite par jour valent pour tous. Home Assistant et votre propre adresse peuvent aussi recevoir un signe de vie régulier.
 - **Tester avant de faire confiance :** chaque endroit a un bouton de test et dit clairement ce qui ne va pas. Le chat Telegram se trouve d'une pression. Si un service bloque, les autres et les jeux continuent.
 
+## [4.9.4] – 2026-12-25
+
+### Modifié – Démarrage éclair et grand ménage
+- **La fenêtre s'ouvre bien plus tôt :** Avant, elle construisait les neuf pages avant de montrer la première. Maintenant, elle s'ouvre avec l'aperçu. Dans notre environnement de test, cela a pris 0,9 seconde au lieu d'environ 3 ; sur votre PC, cela dépend du PC.
+- **Les autres pages suivent en silence :** Elles sont préparées l'une après l'autre pendant que la souris et le clavier se reposent. Une page cliquée est là aussitôt. Dans les réglages, vous pouvez choisir autrement : seulement à l'ouverture (économise la mémoire) ou toutes avant l'apparition de la fenêtre.
+- **Grand ménage :** Une cinquantaine de fonctions et de valeurs que plus rien n'utilisait ont disparu. Vos réglages, données et fonctions restent tels quels.
+
+## [4.9.2] – 2026-12-25
+
+### Ajouté – Rythme de déblocage d'après de vrais profils
+- **Plusieurs profils :** Jusqu'à cinq profils publics peuvent servir de modèle. L'application prend le premier qui convient ou celui qui a le plus de succès. Elle ignore les profils privés, ceux qui ont trop peu de succès datés et ceux qui ont reçu la plupart des succès au même moment.
+- **Adapté à votre temps :** Reprenez l'ordre et les pauses ou seulement l'ordre, et étirez ou réduisez tout le modèle aux heures voulues. Les succès absents du profil peuvent se placer entre les autres, là où leur taux mondial convient. Sur demande, rien n'est débloqué la nuit.
+- **Aperçu par jeu :** « Modèle de rythme » dans les succès d'un jeu montre l'ordre, la pause et l'heure prévue avant que quoi que ce soit n'arrive. Chaque jeu peut avoir son propre profil.
+- **Peu de données gardées :** Seulement les noms des succès et les secondes entre eux, ni nom, ni SteamID, ni date. Un jeu en pause continue avec le même modèle, même hors ligne (30 jours, réglable, effaçable sur la page du cache).
+
+## [4.9.0] – 2026-12-25
+
+### Ajouté – L'app Android se met à jour elle-même
+- **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.
+- **Comme tu veux :** Installer toute seule, télécharger et demander, seulement prévenir ou désactivé. Sous « Avancé » : la fréquence, seulement en Wi-Fi, quand installer, seulement pendant la charge.
+- **Vérifié avant l'installation :** L'app compare la somme de contrôle du fichier avec celle de GitHub et sa signature avec la sienne. Un fichier qui ne correspond pas est supprimé.
+- **iPhone :** Apple ne permet pas à une app installée depuis un ordinateur de se remplacer elle-même. L'app signale une nouvelle version et mène au fichier.
+
 ## [4.8.9] – 2026-12-25
 
 ### Ajouté – Panne d'internet : continuer, puis comparer

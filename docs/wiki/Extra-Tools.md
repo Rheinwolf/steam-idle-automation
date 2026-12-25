@@ -64,6 +64,12 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 - **Mods from their own GitHub repository:** installed, updated and removed with one click, first the Buckshot Mod Menu. A setup is only started when its checksum matches the one GitHub reports.
 - **Offline only:** online games and games with anti-cheat stay locked. Every save is backed up before a change and read again afterwards. The truck values were checked with real saves, but not yet inside the running game. Options: `cheats_*` in `config.json`, own game descriptions included.
 
+**Savegames of games that are not from Steam, safer registry saves (4.9.3):**
+- **Games not from Steam:** The *Savegames* tab now also finds saves of games you added to Steam yourself and of games in folders you name. It looks them up in the Ludusavi database (about 2,700 games that are not on Steam, plus those that also exist elsewhere).
+- **Own games:** For everything no list knows, enter a name and pick the folders or files. Backing up and restoring work as for every other game. Whole drives and folders such as Documents are refused.
+- **Registry saves restored safely:** Before a restore, the present registry keys are now backed up too, and the question lists the keys. Only keys the database assigns to this game are written; everything else in a backup stays out. If one part of a backup is broken, nothing is changed at all.
+- **No more half values:** Unity games store some numbers in an unusual form that backups used to cut in half. They are now kept byte for byte. New options: also keys for all users, keep newer values or restore exactly, size limit. Registry saves of games running through Proton on Linux are not covered yet.
+
 ## 💽 Disk space & installs (3.2.0)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 

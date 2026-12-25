@@ -39,6 +39,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `start_wait_seconds` | `3` | `staged`: Sekunden Wartezeit, wenn die Übersicht steht (0–120) |
 | `start_pause_seconds` | `2` | `staged`: Sekunden Pause zwischen zwei Teilen (0–60) |
 | `start_limit_seconds` | `90` | `staged`: nach so vielen Sekunden auch ohne Übersicht weiter (10–600) |
+| `start_pages` | `quiet` | Seiten hinter der Übersicht: `quiet` = In einem ruhigen Moment nach dem Start bauen (empfohlen) · `needed` = Erst wenn ich sie öffne (spart Arbeitsspeicher) · `together` = Alle, bevor das Fenster erscheint (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: So lange muss die Maus ruhen, bevor die nächste Seite kommt (Sekunden) (0–30) (4.9.4) |
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `tray_always` | an | Symbol neben der Uhr immer zeigen, solange das Programm läuft (4.3.0) |
@@ -240,8 +242,20 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ach_pace_first_delay_minutes` | 5 | Wartezeit vor dem ersten Achievement (Minuten) |
 | `ach_pace_friend` | – | Freund (SteamID64, Profil-Link oder eigener Name) |
 | `ach_pace_friend_speed` | 1 | Tempo (2 = doppelt so schnell wie der Freund) |
-| `ach_pace_missing` | `global` | Achievements, die dem Freund fehlen: `global` = danach nach weltweiter Quote freischalten / `skip` = gesperrt lassen |
+| `ach_pace_missing` | `global` | Achievements, die dem Freund fehlen: `global` = danach nach weltweiter Quote freischalten / `blend` = dazwischen freischalten, wo die weltweite Quote passt / `skip` = gesperrt lassen |
 | `ach_pace_fallback` | `global` | Wenn das Profil zu einem Spiel nichts zeigt: `global` = die weltweiten Quoten nehmen / `skip` = das Spiel in Ruhe lassen |
+| `ach_pace_more` | – | Weitere Profile (mit Komma getrennt) (4.9.2) |
+| `ach_pace_pick` | `first` | Bei mehreren Profilen: `first` = das erste nehmen, das passt / `most` = das mit den meisten Achievements nehmen (4.9.2) |
+| `ach_pace_take` | `both` | Aus dem Profil übernehmen: `both` = Reihenfolge und Pausen / `order` = nur die Reihenfolge (4.9.2) |
+| `ach_pace_stretch` | `speed` | Länge eines Spiels: `speed` = wie im Profil, geändert durch das Tempo / `total` = auf die unten eingestellte Zeit strecken oder stauchen (4.9.2) |
+| `ach_pace_min_cover` | 20 | So viele Achievements mit Uhrzeit muss das Profil haben (%, 0 = egal) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Profil übergehen, wenn mehr auf einmal kamen (%, 100 = nie) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Vorlagen behalten (Tage, 0 = Steam jedes Mal fragen) (4.9.2) |
+| `ach_pace_night` | aus | Nachts nichts freischalten (4.9.2) |
+| `ach_pace_night_from` | 23 | Ruhe ab (Uhr) (4.9.2) |
+| `ach_pace_night_to` | 7 | Ruhe bis (Uhr) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Nach der Nacht zufällig bis zu … Minuten später weitermachen (4.9.2) |
+| `ach_pace_games` | – | Eigenes Profil für dieses Spiel (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Schnellste 100 %: Reihenfolge (`effort`, `rarest`, `open`, `progress`, `hours`), höchstens offene Achievements, kleinste Quote, kleinster Fortschritt, welche Spiele fehlen sollen, Gewicht der seltenen |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Wie lange weltweite Quoten frisch bleiben, gleichzeitig gelesene Spiele, Pause zwischen zwei Anfragen |
 | `ach_guide_*` | `steam` | Anleitungssuche: Seite (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigene Adresse, zusätzliche Wörter, genaue Wortfolge, Reihenfolge bei Steam |
@@ -369,6 +383,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Auch deren Spielstände suchen (empfohlen) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Spiele, die du selbst in Steam eingetragen hast (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Auch die in Steam ausgeblendeten (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Auch zeigen, wenn kein Speicherort bekannt ist (4.9.3) |
+| `savegame_nonsteam_match` | folder | In der Datenbank finden (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Auch Orte prüfen, die nur für die Steam-Fassung gelten (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Ordner mit anderen Spielen (mit ; getrennt) (4.9.3) |
+| `savegame_own_games` | [] | Eigene Spiele (4.9.3) |
+| `savegame_registry_machine` | true | Auch Schlüssel für alle Nutzer des PCs (Zurückholen braucht Administratorrechte) (4.9.3) |
+| `savegame_registry_mode` | merge | Beim Zurückholen (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Sicherheitsbremse – höchstens KB pro Spiel (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | Savegame-Editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Spielstände (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Spielstände im Klartext, Cheat-Menü und Mods (4.0.0) |

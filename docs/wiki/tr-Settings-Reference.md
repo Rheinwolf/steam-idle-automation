@@ -39,6 +39,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `start_wait_seconds` | `3` | `staged`: genel bakış geldikten sonra beklenecek saniye (0–120) |
 | `start_pause_seconds` | `2` | `staged`: iki bölüm arasındaki saniye (0–60) |
 | `start_limit_seconds` | `90` | `staged`: bu kadar saniye sonra genel bakış olmadan devam et (10–600) |
+| `start_pages` | `quiet` | Genel bakışın ardındaki sayfalar: `quiet` = Başlangıçtan sonra sakin bir anda hazırla (önerilir) · `needed` = Yalnızca ben açınca (bellek tasarrufu) · `together` = Hepsi pencere görünmeden önce (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Sonraki sayfadan önce farenin durma süresi (saniye) (0–30) (4.9.4) |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
@@ -240,8 +242,20 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_pace_first_delay_minutes` | 5 | İlk başarımdan önce bekleme (dakika) |
 | `ach_pace_friend` | – | Arkadaş (SteamID64, profil bağlantısı veya özel ad) |
 | `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
-| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
+| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `blend` = araya, dünya oranının uyduğu yere koy / `skip` = kilitli bırak |
 | `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
+| `ach_pace_more` | – | Başka profiller (virgülle ayrılmış) (4.9.2) |
+| `ach_pace_pick` | `first` | Birden çok profil varsa: `first` = uyan ilk profili al / `most` = en çok başarımı olan profili al (4.9.2) |
+| `ach_pace_take` | `both` | Profilden al: `both` = sıra ve aralar / `order` = yalnızca sıra (4.9.2) |
+| `ach_pace_stretch` | `speed` | Bir oyunun süresi: `speed` = profildeki gibi, hıza göre değişir / `total` = aşağıda ayarlanan süreye uzat veya kısalt (4.9.2) |
+| `ach_pace_min_cover` | 20 | Profilde saati belli olması gereken başarımlar (%, 0 = fark etmez) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Daha fazlası bir anda geldiyse profili atla (%, 100 = asla) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Şablonları sakla (gün, 0 = her seferinde Steam'e sor) (4.9.2) |
+| `ach_pace_night` | kapalı | Gece hiçbir şey açma (4.9.2) |
+| `ach_pace_night_from` | 23 | Sessizlik başlangıcı (saat) (4.9.2) |
+| `ach_pace_night_to` | 7 | Sessizlik bitişi (saat) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Geceden sonra rastgele en çok … dakika sonra devam et (4.9.2) |
+| `ach_pace_games` | – | Bu oyun için ayrı profil (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | En hızlı %100: sıralama (`effort`, `rarest`, `open`, `progress`, `hours`), en fazla açık kalan başarım, en düşük oran, en düşük ilerleme, dışarıda kalan oyunlar, nadir olanların ağırlığı |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Dünya geneli oranların ne kadar geçerli kaldığı, aynı anda okunan oyunlar, iki istek arasındaki ara |
 | `ach_guide_*` | `steam` | Rehber arama: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), kendi adresin, ek kelimeler, tam ifade, Steam'deki sıralama |
@@ -369,6 +383,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Onların kayıtlarını da ara (önerilir) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Steam'e kendi eklediğin oyunlar (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam'de gizlenenler de (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Kayıt yeri bilinmese de göster (4.9.3) |
+| `savegame_nonsteam_match` | folder | Veritabanında bul (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Yalnızca Steam sürümüne ait yerleri de denetle (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Diğer oyunların klasörleri (; ile ayrılmış) (4.9.3) |
+| `savegame_own_games` | [] | Kendi oyunların (4.9.3) |
+| `savegame_registry_machine` | true | PC'deki tüm kullanıcıların anahtarları da (geri yükleme yönetici hakkı ister) (4.9.3) |
+| `savegame_registry_mode` | merge | Geri yüklerken (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Güvenlik freni – oyun başına en çok KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | kayıt düzenleyici (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Kayıtlar (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Anlaşılır oyun kayıtları, hile menüsü ve modlar (4.0.0) |

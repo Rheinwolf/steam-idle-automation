@@ -27,6 +27,13 @@ Para el modo Logros: el orden y las pausas siguen una partida real en vez de un 
 - **O como el perfil público de un amigo:** el mismo orden y las mismas pausas que sus fechas de desbloqueo, más rápido si quieres. Los logros que el amigo no tiene y los juegos que el perfil no muestra siguen los porcentajes mundiales o quedan bloqueados: tú decides.
 - **Desactivado por defecto, cada valor ajustable:** nuevo grupo *Ritmo de desbloqueo (como una partida)* en los ajustes con variación aleatoria, pausa mínima y máxima y vista previa en vivo (`ach_pace_*` en `config.json`). La lista de exclusión sigue vigente, una ejecución detenida continúa más tarde y Steam muestra como siempre la fecha real de desbloqueo.
 
+## Ritmo de desbloqueo según perfiles reales (4.9.2)
+
+- **Varios perfiles:** Hasta cinco perfiles públicos pueden servir de plantilla. La aplicación usa el primero que encaja o el que tiene más logros. Descarta perfiles privados, con muy pocos logros con hora o que recibieron la mayoría de los logros en el mismo momento.
+- **Se adapta a tu tiempo:** Toma el orden y las pausas o solo el orden, y estira o encoge toda la plantilla a las horas que quieras. Los logros que le faltan al perfil pueden ir en medio, donde encaje su porcentaje mundial. Si quieres, de noche no se desbloquea nada.
+- **Vista previa por juego:** «Plantilla de ritmo» en los logros de un juego muestra el orden, la pausa y la hora prevista antes de que pase nada. Cada juego puede tener su propio perfil.
+- **Se guarda poco:** Solo los nombres de los logros y los segundos entre ellos, ni nombre, ni SteamID, ni fecha. Un juego en pausa sigue con la misma plantilla, también sin conexión (30 días, ajustable, se borra en la página de caché).
+
 ## 100 % más rápidos, búsqueda de guías y logros a lo largo del tiempo (4.0.8)
 
 - **¿Qué juego está casi terminado?** *100 % más rápidos …* en el resumen y en las estadísticas ordena tus juegos sin terminar según lo que aún falta, a partir de los porcentajes mundiales de desbloqueo de los logros que te faltan. El esfuerzo es una puntuación para comparar juegos, no un número de horas.

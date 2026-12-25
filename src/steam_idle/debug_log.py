@@ -167,9 +167,6 @@ class DebugLogger:
     def is_off(self) -> bool:
         return self._level == LOG_OFF
 
-    def is_important(self) -> bool:
-        return self._level == LOG_IMPORTANT
-
     def is_all(self) -> bool:
         return self._level == LOG_ALL
 
@@ -196,19 +193,6 @@ class DebugLogger:
                 cleaned.add(quoted)
         with self._lock:
             self._secrets = cleaned
-
-    def register_secrets(self, *values: str) -> None:
-        with self._lock:
-            merged = set(self._secrets)
-            for raw in values:
-                val = str(raw or "").strip()
-                if len(val) < 6:
-                    continue
-                merged.add(val)
-                unquoted = urllib.parse.unquote(val)
-                if len(unquoted) >= 6:
-                    merged.add(unquoted)
-            self._secrets = merged
 
     def redact(self, text: str) -> str:
         if not text:
@@ -348,14 +332,6 @@ class DebugLogger:
             self._rotate_keep = kept
             self._rotate_checked = False
             self._writes_since_check = 0
-
-    @property
-    def rotate_bytes(self) -> int:
-        return self._rotate_bytes
-
-    @property
-    def rotate_keep(self) -> int:
-        return self._rotate_keep
 
     def part_paths(self) -> list[Path]:
         """Old parts ``steam_idle.log.1``, ``.2`` … that exist, newest first."""
@@ -582,6 +558,3 @@ def dlog_warn(component: str, message: str) -> None:
 def dlog_error(component: str, message: str, *, exc_info: Any = None) -> None:
     _GLOBAL_LOGGER.error(component, message, exc_info=exc_info)
 
-
-def dlog_exc(component: str, message: str) -> None:
-    _GLOBAL_LOGGER.exception(component, message)

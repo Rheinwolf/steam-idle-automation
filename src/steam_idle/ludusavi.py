@@ -19,6 +19,9 @@ Paths in the manifest use placeholders (``<base>``, ``<winAppData>``, ``<home>``
 filled in for this computer, then evaluated as globs. A backup stores every found path in a
 *portable* form (``<winAppData>/Game/save1.dat``) so it can be restored on another PC.
 
+v4.9.3: games that are not on Steam are kept too, under a number of their own (:func:`own_id`), and
+:meth:`Manifest.by_title` finds a game by its name or folder. :mod:`nonsteam` uses both.
+
 """
 from __future__ import annotations
 
@@ -28,11 +31,16 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
+
+from . import reg_saves
+from .reg_saves import RegistryKey
 
 DOC = "ludusavi_manifest"
 MANIFEST_URL = "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/refs/heads/data/data/manifest.yaml"
@@ -40,7 +48,8 @@ PROJECT_URL = "https://github.com/mtkennerly/ludusavi-manifest"
 DATA_SOURCE_URL = "https://www.pcgamingwiki.com/"
 LICENSE_TEXT = "Ludusavi Manifest (MIT, Matthew T. Kennerly) · data: PCGamingWiki (CC BY-NC-SA 3.0)"
 USER_AGENT = "SteamIdleAutomation (savegame paths)"
-FORMAT = 1                      # layout of the boiled-down entries in the cache
+FORMAT = 2                      # layout of the boiled-down entries in the cache (2: with games that are not on Steam)
+OWN_BASE = 1 << 31              # numbers from here on are never an AppID: games that are not from Steam
 AUTO_DAYS = 7                   # rule "auto": look for a new manifest once a week (ETag → mostly 304)
 
 TAG_SAVE = "save"
@@ -56,7 +65,22 @@ SCOPES = (SCOPE_LIBRARY, SCOPE_INSTALLED, SCOPE_OFF)
 # placeholders that are turned back into portable form, longest/most specific first
 PORTABLE_ORDER = ("<base>", "<winLocalAppDataLow>", "<winLocalAppData>", "<winAppData>", "<winDocuments>",
                   "<winPublic>", "<winProgramData>", "<winDir>", "<xdgData>", "<xdgConfig>", "<root>", "<home>")
-GLOB_CHARS = re.compile(r"[*?\[]")
+
+
+def norm_title(name: str) -> str:
+    """The part of a name that two spellings of the same game share."""
+    text = re.sub(r"[™®©]|\((?:tm|r|c)\)", "", str(name), flags=re.I)
+    text = unicodedata.normalize("NFKC", text).casefold().replace("&", " and ")
+    return "".join(c for c in text if c.isalnum()) or text.strip()
+
+
+def own_id(name: str) -> int:
+    """The number of a game that is not from Steam: the same for the same name, on every PC."""
+    return OWN_BASE | (zlib.crc32(norm_title(name).encode("utf-8")) & 0x7FFFFFFF)
+
+
+def is_own(appid: int) -> bool:
+    return int(appid) >= OWN_BASE
 
 
 # -- options -----------------------------------------------------------------------------------
@@ -70,7 +94,10 @@ class Options:
     untagged: bool = True          # entries without tags (the manifest leaves some untagged)
     other_os: bool = False         # also check entries the manifest marks for another system
     proton: bool = True            # Linux: look inside Proton prefixes (compatdata/<appid>/pfx)
-    registry: bool = True          # Windows: export/import the game's registry keys (reg.exe)
+    registry: bool = True          # Windows: back up and restore the game's registry keys
+    registry_machine: bool = True  # also keys for all users (HKEY_LOCAL_MACHINE; writing needs an administrator)
+    registry_mode: str = reg_saves.MODE_MERGE     # what a restore does with newer values
+    registry_max_kb: int = 10240   # per game: refuse to back up more (safety brake)
     include_cloud: bool = True     # keep backing up Steam's own cloud folder too
     max_files: int = 20000         # per game: refuse to back up more files (safety brake)
     max_mb: int = 4096             # per game: refuse to back up more megabytes (safety brake)
@@ -93,6 +120,9 @@ def options_from(settings: Any) -> Options:
         other_os=bool(g("savegame_ludusavi_other_os", False)),
         proton=bool(g("savegame_ludusavi_proton", True)),
         registry=bool(g("savegame_ludusavi_registry", True)),
+        registry_machine=bool(g("savegame_registry_machine", True)),
+        registry_mode=normalize_mode(g("savegame_registry_mode", reg_saves.MODE_MERGE)),
+        registry_max_kb=normalize_int(g("savegame_registry_max_kb", 10240), 10240, 1, 1_000_000),
         include_cloud=bool(g("savegame_ludusavi_cloud", True)),
         max_files=normalize_int(g("savegame_ludusavi_max_files", 20000), 20000, 1, 1_000_000),
         max_mb=normalize_int(g("savegame_ludusavi_max_mb", 4096), 4096, 1, 1_000_000),
@@ -104,6 +134,10 @@ def options_from(settings: Any) -> Options:
 def normalize_scope(value: object) -> str:
     text = str(value or "").strip().lower()
     return text if text in SCOPES else SCOPE_LIBRARY
+
+
+def normalize_mode(value: object) -> str:
+    return str(value) if value in reg_saves.MODES else reg_saves.MODE_MERGE
 
 
 def normalize_int(value: object, default: int, low: int, high: int) -> int:
@@ -189,7 +223,9 @@ def _scalar(raw: str) -> Any:
 
 
 def parse_manifest(text: str) -> dict[int, dict]:
-    """The manifest YAML → ``{appid: entry}`` for every Steam game with files or registry keys.
+    """The manifest YAML → ``{appid: entry}`` for every game with files or registry keys.
+
+    A game without an AppID stands under :func:`own_id` of its name.
 
     ``entry = {"name", "dirs": [installDir …], "files": [[path, [tags], [[os, store] …]] …],
     "registry": [[key, [tags], [[os, store] …]] …], "cloud": bool}``.
@@ -207,9 +243,9 @@ def parse_manifest(text: str) -> dict[int, dict]:
         if not entry:
             return
         ids = entry.pop("_ids")
-        if not ids or not (entry["files"] or entry["registry"]):
+        if not (entry["files"] or entry["registry"]):
             return
-        for appid in ids:
+        for appid in ids or [own_id(entry["name"])]:
             if appid > 0 and appid not in games:
                 games[appid] = entry
 
@@ -281,6 +317,12 @@ def parse_manifest(text: str) -> dict[int, dict]:
     return games
 
 
+def parse_aliases(text: str) -> dict[str, str]:
+    """Other name → name in the manifest."""
+    found = re.findall(r"^([^ \n].*):\n  alias: (.+)$", text, re.M)
+    return {_unquote(name): _unquote(target) for name, target in found}
+
+
 def _set_when(when: list, key: str, raw: str) -> None:
     v = _scalar(raw)
     if key == "os" and isinstance(v, str):
@@ -318,9 +360,14 @@ def fetch(url: str = MANIFEST_URL, etag: str = "", *, opener: Callable[..., Any]
         raise
 
 
-def to_doc(games: Mapping[int, dict], etag: str, url: str, now: float) -> dict:
+def _steam_games(games: Iterable[int]) -> int:
+    return sum(not is_own(appid) for appid in games)
+
+
+def to_doc(games: Mapping[int, dict], etag: str, url: str, now: float,
+           aliases: Optional[Mapping[str, str]] = None) -> dict:
     return {"format": FORMAT, "etag": etag, "url": url, "fetched": now, "checked": now,
-            "count": len(games), "games": {str(k): v for k, v in games.items()}}
+            "count": _steam_games(games), "aliases": dict(aliases or {}), "games": {str(k): v for k, v in games.items()}}
 
 
 class Manifest:
@@ -330,6 +377,7 @@ class Manifest:
         self.path = Path(cache_dir) / f"{DOC}.json"
         self._games: Optional[dict[int, dict]] = None
         self._meta: dict = {}
+        self._titles: Optional[tuple[dict, dict]] = None      # names and folders → number in the manifest
 
     def _load(self) -> None:
         if self._games is not None:
@@ -341,12 +389,12 @@ class Manifest:
             doc = None
         games: dict[int, dict] = {}
         meta: dict = {}
-        if isinstance(doc, dict) and doc.get("format") == FORMAT:
+        if isinstance(doc, dict) and doc.get("format") in (1, FORMAT):       # 1 serves until 2 is loaded
             for key, value in (doc.get("games") or {}).items():
                 if str(key).isdigit() and isinstance(value, dict):
                     games[int(key)] = value
             meta = {k: v for k, v in doc.items() if k != "games"}
-        self._games, self._meta = games, meta
+        self._games, self._meta, self._titles = games, meta, None
 
     def reload(self) -> None:
         self._games = None
@@ -354,8 +402,9 @@ class Manifest:
 
     @property
     def count(self) -> int:
+        """Steam games in the database."""
         self._load()
-        return len(self._games or {})
+        return _steam_games(self._games or {})
 
     @property
     def fetched(self) -> float:
@@ -376,13 +425,51 @@ class Manifest:
         self._load()
         return (self._games or {}).get(int(appid))
 
+    def _index(self) -> tuple[dict[str, int], dict[str, int]]:
+        self._load()
+        if self._titles is None:
+            names: dict[str, int] = {}
+            dirs: dict[str, int] = {}
+            games = self._games or {}
+            for appid, entry in games.items():
+                names.setdefault(norm_title(entry.get("name") or ""), appid)
+                for folder in entry.get("dirs") or []:
+                    key = norm_title(folder)
+                    other = dirs.setdefault(key, appid)
+                    if other and games[other].get("name") != entry.get("name"):
+                        dirs[key] = 0                  # several games use this folder name: no answer
+            for alias, target in (self._meta.get("aliases") or {}).items():
+                if appid := names.get(norm_title(target)):
+                    names.setdefault(norm_title(alias), appid)
+            names.pop("", None)
+            self._titles = names, dirs
+        return self._titles
+
+    def by_title(self, *names: str, folders: Iterable[str] = ()) -> Optional[dict]:
+        """The entry of a game by one of its names, else by the name of its install folder."""
+        titles, dirs = self._index()
+        for name in names:
+            if name and (appid := titles.get(norm_title(name))):
+                return self.get(appid)
+        for folder in folders:
+            key = norm_title(folder)
+            if len(key) > 3 and (appid := dirs.get(key) or titles.get(key)):    # "bin", "exe", … say nothing
+                return self.get(appid)
+        return None
+
+    @property
+    def complete(self) -> bool:
+        """False for a database from before 4.9.3: it lacks the games that are not on Steam."""
+        self._load()
+        return self._meta.get("format") == FORMAT
+
     def appids(self) -> list[int]:
         self._load()
         return sorted(self._games or {})
 
     def due(self, now: Optional[float] = None, days: int = AUTO_DAYS) -> bool:
         now = time.time() if now is None else now
-        return self.count == 0 or now - self.checked >= days * 86400
+        return self.count == 0 or not self.complete or now - self.checked >= days * 86400
 
     def update(self, url: str = MANIFEST_URL, *, force: bool = False,
                opener: Callable[..., Any] = urllib.request.urlopen, now: Optional[float] = None) -> FetchResult:
@@ -390,7 +477,7 @@ class Manifest:
         from . import cache_store
         now = time.time() if now is None else now
         self._load()
-        etag = "" if force or not self._games else self.etag
+        etag = "" if force or not self._games or not self.complete else self.etag
         try:
             status, new_etag, body = fetch(url, etag, opener=opener)
         except (OSError, ValueError, urllib.error.URLError) as exc:
@@ -403,25 +490,27 @@ class Manifest:
         if status != 200:
             return FetchResult(False, self.count, etag, f"HTTP {status}", True)
         try:
-            games = parse_manifest(body.decode("utf-8", errors="replace"))
+            text = body.decode("utf-8", errors="replace")
+            games, aliases = parse_manifest(text), parse_aliases(text)
         except Exception as exc:  # noqa: BLE001 – keep the old data on any parser problem
             return FetchResult(False, self.count, etag, f"parse error: {exc}", True)
         if not games:
             return FetchResult(False, self.count, etag, "empty manifest", True)
-        cache_store.save(self.path, to_doc(games, new_etag, url, now))
+        cache_store.save(self.path, to_doc(games, new_etag, url, now, aliases))
         self._games = None
         self._load()
-        return FetchResult(True, len(games), new_etag)
+        return FetchResult(True, self.count, new_etag)
 
     def import_text(self, text: str, now: Optional[float] = None) -> int:
         """Take a manifest file the user picked (offline use)."""
         from . import cache_store
         games = parse_manifest(text)
         if games:
-            cache_store.save(self.path, to_doc(games, "", "file", time.time() if now is None else now))
+            cache_store.save(self.path, to_doc(games, "", "file", time.time() if now is None else now,
+                                               parse_aliases(text)))
             self._games = None
             self._load()
-        return len(games)
+        return _steam_games(games)
 
 
 # -- placeholders → paths ----------------------------------------------------------------------
@@ -511,14 +600,15 @@ def wanted_tags(tags: Iterable[str], opts: Options) -> bool:
     return (opts.tag_save and TAG_SAVE in tags) or (opts.tag_config and TAG_CONFIG in tags)
 
 
-def applies(whens: Iterable[Iterable[str]], osname: str, opts: Options) -> bool:
-    """A ``when`` list matches when one of its conditions fits this OS (or other_os) and Steam."""
+def applies(whens: Iterable[Iterable[str]], osname: str, opts: Options, steam: Optional[bool] = True) -> bool:
+    """A ``when`` list matches when one of its conditions fits this OS (or other_os) and the shop:
+    ``steam`` True = Steam, False = any other, None = no matter which."""
     whens = [list(w) for w in whens]
     if not whens:
         return True
     for w in whens:
         os_ok = not w[0] or w[0] == osname or opts.other_os
-        store_ok = not w[1] or w[1] == STORE_STEAM
+        store_ok = not w[1] or steam is None or (w[1] == STORE_STEAM) == steam
         if os_ok and store_ok:
             return True
     return False
@@ -578,12 +668,6 @@ class Location:
 
 
 @dataclass
-class RegistryKey:
-    key: str
-    tags: tuple[str, ...] = ()
-
-
-@dataclass
 class Found:
     appid: int
     name: str
@@ -596,11 +680,11 @@ class Found:
 
     @property
     def size(self) -> int:
-        return sum(loc.size for loc in self.locations)
+        return sum(loc.size for loc in self.locations) + sum(key.size for key in self.registry)
 
     @property
     def modified(self) -> float:
-        best = 0.0
+        best = max((key.modified for key in self.registry), default=0.0)
         for loc in self.locations:
             for p in _walk(Path(loc.path)):
                 try:
@@ -622,7 +706,7 @@ def _walk(path: Path) -> Iterable[Path]:
         return
 
 
-def _stats(path: Path) -> tuple[int, int]:
+def count_files(path: Path) -> tuple[int, int]:
     files = size = 0
     for p in _walk(path):
         try:
@@ -674,11 +758,32 @@ def from_portable(portable: str, ctx: Context, bases: list[str]) -> Optional[str
     return os.path.normpath(full)
 
 
+def registry_rules(appid: int, entry: Optional[dict], ctx: Context, opts: Options,
+                   steam: Optional[bool] = True) -> list[reg_saves.Rule]:
+    """The registry keys the manifest gives to one game; nothing else may be read or written."""
+    if not opts.registry or ctx.os != OS_WINDOWS or ctx.prefix:
+        return []
+    out: list[reg_saves.Rule] = []
+    for raw in (entry or {}).get("registry") or []:
+        if not isinstance(raw, (list, tuple)) or not raw:
+            continue
+        tags = [str(t) for t in (raw[1] if len(raw) > 1 else [])]
+        whens = raw[2] if len(raw) > 2 else []
+        if wanted_tags(tags, opts) and applies(whens, OS_WINDOWS, opts, steam):
+            out += reg_saves.make_rule(str(raw[0]), tags, appid=0 if is_own(appid) else appid,
+                                       user_ids=ctx.store_user_ids, machine=opts.registry_machine)
+    return out
+
+
 def locate(appid: int, entry: dict, ctx: Context, opts: Options,
-           installdirs: Mapping[int, str] | None = None, *, skip: Iterable[str] = ()) -> Found:
-    """Every existing file/folder the manifest names for one game, on this PC (or Proton prefix)."""
+           installdirs: Mapping[int, str] | None = None, *, skip: Iterable[str] = (),
+           bases: Optional[list[str]] = None, steam: Optional[bool] = True, registry: Any = None) -> Found:
+    """Every existing file/folder the manifest names for one game, on this PC (or Proton prefix).
+
+    ``bases`` are the install folders of a game that is not from Steam; ``registry`` is the registry of this PC."""
     installdirs = installdirs or {}
-    names, bases = base_dirs_for(appid, entry, ctx, installdirs)
+    names, own_bases = base_dirs_for(appid, entry, ctx, installdirs)
+    bases = own_bases if bases is None else bases
     found = Found(appid, str(entry.get("name") or f"App {appid}"))
     seen: set[str] = {os.path.normcase(os.path.normpath(s)) for s in skip}
     for raw in entry.get("files") or []:
@@ -692,37 +797,31 @@ def locate(appid: int, entry: dict, ctx: Context, opts: Options,
         if not wanted_tags(tags, opts):
             continue
         # entries for Windows are checked inside a Proton prefix too (ctx.os == windows there)
-        if not applies(whens, ctx.os, opts):
+        if not applies(whens, ctx.os, opts, steam):
             continue
-        template = template.replace("<storeGameId>", str(appid))
+        template = template.replace("<storeGameId>", "*" if is_own(appid) else str(appid))
         for pattern in _expand(template, ctx, names, bases):
             for hit in sorted(glob.glob(pattern, recursive=True)):
                 norm = os.path.normcase(os.path.normpath(hit))
                 if norm in seen or any(norm.startswith(s + os.sep) for s in seen):
                     continue
-                if not os.path.exists(hit) or _too_broad(hit, ctx):
+                if not os.path.exists(hit) or too_broad(hit, ctx):
                     continue
                 seen.add(norm)
                 kind = "dir" if os.path.isdir(hit) else "file"
-                files, size = _stats(Path(hit))
+                files, size = count_files(Path(hit))
                 if kind == "dir" and files == 0:
                     continue
                 found.locations.append(Location(os.path.normpath(hit), to_portable(hit, ctx, bases),
                                                 kind, files, size, tuple(tags)))
-    if ctx.os == OS_WINDOWS and not ctx.prefix:
-        for raw in entry.get("registry") or []:
-            if not isinstance(raw, (list, tuple)) or not raw:
-                continue
-            tags = [str(t) for t in (raw[1] if len(raw) > 1 else [])]
-            whens = raw[2] if len(raw) > 2 else []
-            if wanted_tags(tags, opts) and applies(whens, OS_WINDOWS, opts):
-                found.registry.append(RegistryKey(str(raw[0]), tuple(tags)))
+    if registry is not None:
+        found.registry = reg_saves.find(registry_rules(appid, entry, ctx, opts, steam), registry)
     # nested matches: keep only the outermost folder
-    found.locations = _outermost(found.locations)
+    found.locations = outermost(found.locations)
     return found
 
 
-def _outermost(locs: list[Location]) -> list[Location]:
+def outermost(locs: list[Location]) -> list[Location]:
     out: list[Location] = []
     for loc in sorted(locs, key=lambda l: len(l.path)):
         p = os.path.normcase(loc.path)
@@ -733,8 +832,8 @@ def _outermost(locs: list[Location]) -> list[Location]:
     return sorted(out, key=lambda l: l.path.lower())
 
 
-def _too_broad(path: str, ctx: Context) -> bool:
-    """Never take a whole well-known folder (home, AppData, Documents, a library root …)."""
+def too_broad(path: str, ctx: Context) -> bool:
+    """Never take a whole well-known folder (home, AppData, Documents, a library root …) or one around it."""
     norm = os.path.normcase(os.path.normpath(path))
     protected = {os.path.normcase(os.path.normpath(v)) for v in ctx.values.values() if v and os.path.isabs(v)}
     protected |= {os.path.normcase(os.path.normpath(r)) for r in ctx.roots}
@@ -742,7 +841,7 @@ def _too_broad(path: str, ctx: Context) -> bool:
         protected.add(os.path.normcase(os.path.normpath(os.path.join(r, "steamapps"))))
         protected.add(os.path.normcase(os.path.normpath(os.path.join(r, "steamapps", "common"))))
     anchor = os.path.normcase(os.path.splitdrive(norm)[0] + os.sep)
-    return norm in protected or norm == anchor
+    return norm in protected or norm == anchor or any(p.startswith(norm.rstrip(os.sep) + os.sep) for p in protected)
 
 
 def find(appids: Iterable[int], manifest: Manifest, opts: Options, *, steam: Optional[Path],
@@ -756,9 +855,10 @@ def find(appids: Iterable[int], manifest: Manifest, opts: Options, *, steam: Opt
     skip = list(skip)
     out: list[Found] = []
     ids = [a for a in appids if manifest.get(a) is not None]
+    registry = reg_saves.registry() if opts.registry else None
     for i, appid in enumerate(ids):
         entry = manifest.get(appid) or {}
-        found = locate(appid, entry, ctx, opts, installdirs, skip=skip)
+        found = locate(appid, entry, ctx, opts, installdirs, skip=skip, registry=registry)
         if opts.proton and ctx.os == OS_LINUX:
             for root in roots:
                 pctx = proton_context(root, appid, account)
@@ -803,7 +903,7 @@ def installdirs_of(steam_roots: Iterable[Path]) -> dict[int, str]:
 def resolver(appid: int, manifest: Optional[Manifest], *, steam_roots: Iterable[Path] = (),
              extra_roots: Iterable[str] = (), account: int = 0, platform: Optional[str] = None,
              installdirs: Mapping[int, str] | None = None, env: Optional[Mapping[str, str]] = None,
-             home: Optional[str] = None) -> Callable[[dict], Optional[Path]]:
+             home: Optional[str] = None, bases: Optional[list[str]] = None) -> Callable[[dict], Optional[Path]]:
     """For :func:`savegames.restore`: a recorded location → its place on this PC (None = skip).
 
     The portable path is filled in for this computer first (another user name, another drive,
@@ -814,7 +914,8 @@ def resolver(appid: int, manifest: Optional[Manifest], *, steam_roots: Iterable[
     roots = list(steam_roots)
     ctx = system_context(roots, extra_roots, account=account, platform=platform, env=env, home=home)
     entry = (manifest.get(appid) if manifest is not None else None) or {"name": "", "dirs": []}
-    _, bases = base_dirs_for(appid, entry, ctx, installdirs or {})
+    if bases is None:
+        _, bases = base_dirs_for(appid, entry, ctx, installdirs or {})
 
     def resolve(loc: dict) -> Optional[Path]:
         portable = str(loc.get("portable") or "")

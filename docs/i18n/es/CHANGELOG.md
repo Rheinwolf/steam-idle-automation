@@ -16,6 +16,29 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Cada lugar tiene sus reglas:** qué mensajes, con o sin nombres de juegos, en silencio o no. Las horas de silencio, la agrupación y el límite diario valen para todos. Home Assistant y tu propia dirección también pueden recibir una señal de vida periódica.
 - **Probar antes de confiar:** cada lugar tiene un botón de prueba y dice con claridad qué falla. El chat de Telegram se encuentra con un clic. Si un servicio se cuelga, los demás y los juegos siguen.
 
+## [4.9.4] – 2026-12-25
+
+### Cambiado – Inicio relámpago y limpieza general
+- **La ventana se abre mucho antes:** Antes construía las nueve páginas antes de mostrar la primera. Ahora se abre con el resumen. En nuestro entorno de pruebas tardó 0,9 segundos en lugar de unos 3; en tu PC depende del PC.
+- **Las demás páginas llegan en silencio:** Se preparan una tras otra mientras el ratón y el teclado descansan. Una página en la que haces clic aparece al momento. En los ajustes puedes elegir otra cosa: solo al abrirlas (ahorra memoria) o todas antes de que aparezca la ventana.
+- **Limpieza general:** Han desaparecido unas 50 funciones y valores que ya nada usaba. Tus ajustes, datos y funciones siguen igual.
+
+## [4.9.2] – 2026-12-25
+
+### Añadido – Ritmo de desbloqueo según perfiles reales
+- **Varios perfiles:** Hasta cinco perfiles públicos pueden servir de plantilla. La aplicación usa el primero que encaja o el que tiene más logros. Descarta perfiles privados, con muy pocos logros con hora o que recibieron la mayoría de los logros en el mismo momento.
+- **Se adapta a tu tiempo:** Toma el orden y las pausas o solo el orden, y estira o encoge toda la plantilla a las horas que quieras. Los logros que le faltan al perfil pueden ir en medio, donde encaje su porcentaje mundial. Si quieres, de noche no se desbloquea nada.
+- **Vista previa por juego:** «Plantilla de ritmo» en los logros de un juego muestra el orden, la pausa y la hora prevista antes de que pase nada. Cada juego puede tener su propio perfil.
+- **Se guarda poco:** Solo los nombres de los logros y los segundos entre ellos, ni nombre, ni SteamID, ni fecha. Un juego en pausa sigue con la misma plantilla, también sin conexión (30 días, ajustable, se borra en la página de caché).
+
+## [4.9.0] – 2026-12-25
+
+### Añadido – La app de Android se actualiza sola
+- **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.
+- **Como prefieras:** Instalar sola, descargar y preguntar, solo avisar o desactivado. En «Avanzado»: cada cuánto mira, solo con Wi-Fi, cuándo puede instalar, solo durante la carga.
+- **Comprobado antes de instalar:** La app compara la suma de comprobación del archivo con la de GitHub y su firma con la propia. Un archivo que no coincide se elimina.
+- **iPhone:** Apple no permite que una app instalada desde un ordenador se sustituya a sí misma. La app avisa cuando hay una versión nueva y lleva al archivo.
+
 ## [4.8.9] – 2026-12-25
 
 ### Añadido – Corte de internet: seguir y comparar después

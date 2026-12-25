@@ -37,7 +37,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            save_claimed, save_free_cache, scan_sort_for, sort_free_items, sort_view_entries,
                            stream_all_kinds)
 from .give_way import breathe
-from .library import Game, find_steam_folder, own_appids, read_owned_package_ids, read_packageinfo
+from .library import Game, find_steam_folder, own_appids, owned_packages
 from .store_userdata import AppDetailsCache, UserData, list_filter_reason
 
 WAITING = "waiting"
@@ -135,6 +135,7 @@ class FreeEngine(ClaimMixin):
         self.rests: Callable[[], bool] = lambda: False      # v4.4.0: automatic starts rest after "Stop everything"
         self._owned_cache: Optional[tuple[float, set[int], set[int]]] = None
         self._history_cache: Optional[tuple[float, ClaimedHistory]] = None
+        self._client_count = 0      # free DLCs only Steam itself can add, counted before every "status"
         self._userdata: Optional[UserData] = None
         self._details: Optional[AppDetailsCache] = None
 
@@ -230,6 +231,7 @@ class FreeEngine(ClaimMixin):
             if self.closed.is_set():
                 return
             if status:
+                self._count_client_only()
                 self._emit("status", self._status)
             left = ready_at - time.monotonic()
             if self._dirty_view and left <= 0:
@@ -356,8 +358,9 @@ class FreeEngine(ClaimMixin):
         subs: set[int] = set()
         steam = find_steam_folder(self.settings.steam_path)
         if steam is not None:
-            apps |= set(read_packageinfo(steam).keys())
-            subs = set(read_owned_package_ids(steam))
+            steam_apps, steam_subs = owned_packages(steam)
+            apps |= steam_apps
+            subs |= steam_subs
         ud = self._userdata if self.settings.free_owned_from_steam else None
         if ud is not None:
             apps |= ud.owned_apps
@@ -1078,6 +1081,13 @@ class FreeEngine(ClaimMixin):
         return [d for d in self.dlc.all() if d.appid not in owned_apps and (
             entry := hist.skipped.get(d.item().key)) is not None and entry.category == SKIP_CAT_NO_FREE_SUB]
 
+    def _count_client_only(self) -> None:
+        """Counted here on the list's thread: it reads Steam's files, and the page asks for its text all the time."""
+        try:
+            self._client_count = len(self.client_only()) if self.settings.free_dlc else 0
+        except Exception as exc:  # noqa: BLE001 - only a number; the old one stays
+            dlog_warn("free", f"DLCs for Steam: {exc.__class__.__name__}: {exc}")
+
     def _open_in_steam(self) -> None:
         if not self.settings.free_dlc_steam or self.held or self.rests() or self._playing_now():
             return
@@ -1094,7 +1104,7 @@ class FreeEngine(ClaimMixin):
         if not self.settings.free_dlc:
             return t("free_watch_status_off")
         parts = [t("fd_failed", error=dlc.error)] if dlc.error else []
-        parts.append(t("fd_numbers", found=f"{len(dlc.all()):,}", client=f"{len(self.client_only()):,}",
+        parts.append(t("fd_numbers", found=f"{len(dlc.all()):,}", client=f"{self._client_count:,}",
                        games=f"{len(dlc.asked):,}"))
         if dlc.left:
             parts.append(t("fd_left", n=f"{dlc.left:,}"))
@@ -1174,13 +1184,6 @@ class FreeEngine(ClaimMixin):
         else:
             self._details = self._userdata = None
         self._changed()
-
-    def reread_cache(self) -> None:
-        """The cache folder has changed."""
-        self.cache = self._details = self._userdata = None
-        self.live.reread()
-        self.dlc.reread()
-        self.reload_from_cache()
 
     def save_cache(self) -> None:
         if self.cache is not None:

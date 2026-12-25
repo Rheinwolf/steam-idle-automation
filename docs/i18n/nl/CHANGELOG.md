@@ -16,6 +16,29 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Elke plek heeft eigen regels:** welke berichten, met of zonder spelnamen, stil of niet. Rusttijden, verzamelen en een daglimiet gelden voor alle. Home Assistant en je eigen adres kunnen ook regelmatig een levensteken krijgen.
 - **Eerst testen, dan vertrouwen:** elke plek heeft een testknop en zegt duidelijk wat er mis is. De Telegram-chat vind je met één druk op de knop. Hangt een dienst, dan gaan de andere en de spellen door.
 
+## [4.9.4] – 2026-12-25
+
+### Gewijzigd – Bliksemstart en grote schoonmaak
+- **Het venster opent veel eerder:** Vroeger bouwde het alle negen pagina's op voordat het de eerste liet zien. Nu opent het met het overzicht. In onze testomgeving duurde dat 0,9 in plaats van ongeveer 3 seconden; op jouw pc hangt het van de pc af.
+- **De andere pagina's volgen stil:** Ze worden een voor een voorbereid terwijl muis en toetsenbord rusten. Een pagina waarop je klikt is er meteen. In de instellingen kun je anders kiezen: pas bij het openen (bespaart geheugen) of allemaal voordat het venster verschijnt.
+- **Grote schoonmaak:** Ongeveer 50 functies en waarden die niets meer gebruikte zijn weg. Je instellingen, gegevens en functies blijven zoals ze zijn.
+
+## [4.9.2] – 2026-12-25
+
+### Toegevoegd – Ontgrendeltempo volgens echte profielen
+- **Meerdere profielen:** Tot vijf openbare profielen kunnen als sjabloon dienen. De app neemt het eerste dat past of het profiel met de meeste achievements. Profielen die privé zijn, te weinig tijdstippen hebben of de meeste achievements op hetzelfde moment kregen, slaat hij over.
+- **Past bij jouw tijd:** Neem volgorde en pauzes over of alleen de volgorde, en rek het hele sjabloon uit of kort het in tot de uren die je wilt. Achievements die het profiel mist, kunnen ertussen komen waar hun wereldwijde percentage past. Op verzoek wordt 's nachts niets ontgrendeld.
+- **Voorbeeld per spel:** “Temposjabloon” bij de achievements van een spel toont volgorde, pauze en verwachte tijd voordat er iets gebeurt. Elk spel kan een eigen profiel hebben.
+- **Weinig wordt bewaard:** Alleen de namen van achievements en de seconden ertussen, geen naam, geen SteamID, geen datum. Een gepauzeerd spel gaat verder met hetzelfde sjabloon, ook offline (30 dagen, instelbaar, te verwijderen op de cachepagina).
+
+## [4.9.0] – 2026-12-25
+
+### Toegevoegd – De Android-app werkt zichzelf bij
+- **Updates vanzelf (Android):** De app zoekt op GitHub naar een nieuwe versie, downloadt en installeert die. Sta hem één keer toe om apps te installeren; vanaf Android 12 vraagt hij daarna niets meer. Op oudere telefoons vraagt Android het elke keer. De knop om het meteen te doen staat bovenaan bij het nieuws.
+- **Zoals jij wilt:** Vanzelf installeren, downloaden en vragen, alleen melden of uit. Onder "Geavanceerd": hoe vaak hij kijkt, alleen via wifi, wanneer hij mag installeren, alleen tijdens het opladen.
+- **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
+- **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
+
 ## [4.8.9] – 2026-12-25
 
 ### Toegevoegd – Internetstoring: doordraaien, daarna vergelijken

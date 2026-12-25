@@ -64,6 +64,12 @@ Liste chaque jeu avec sauvegardes Steam Cloud sur ce PC. Sauvegardez certains ou
 - **Mods depuis leur propre dépôt GitHub :** installés, mis à jour et supprimés en un clic, d'abord le Buckshot Mod Menu. Un programme d'installation n'est lancé que si sa somme de contrôle correspond à celle de GitHub.
 - **Hors ligne uniquement :** les jeux en ligne ou avec anti-triche restent verrouillés. Chaque sauvegarde est copiée avant une modification et relue ensuite. Les valeurs des camions ont été vérifiées avec de vraies sauvegardes, mais pas encore dans le jeu lancé. Options : `cheats_*` dans `config.json`, y compris vos propres descriptions de jeux.
 
+**Sauvegardes des jeux hors Steam, registre plus sûr (4.9.3):**
+- **Jeux hors Steam :** L'onglet *Sauvegardes* trouve maintenant aussi celles des jeux que vous avez ajoutés vous-même à Steam et des jeux situés dans les dossiers que vous indiquez. Il les cherche dans la base Ludusavi (environ 2 700 jeux absents de Steam, plus ceux qui existent aussi ailleurs).
+- **Mes propres jeux :** Pour tout ce qu'aucune liste ne connaît, saisissez un nom et choisissez les dossiers ou fichiers. La copie et la restauration fonctionnent comme pour tout autre jeu. Les disques entiers et les dossiers comme Documents sont refusés.
+- **Restauration sûre du registre :** Avant une restauration, les clés de registre actuelles sont désormais copiées aussi, et la question affiche les clés. Seules les clés que la base attribue à ce jeu sont écrites ; tout le reste d'une copie est ignoré. Si une partie de la copie est abîmée, rien n'est modifié.
+- **Plus de valeurs coupées :** Les jeux Unity stockent certains nombres sous une forme inhabituelle que les copies coupaient en deux. Ils sont maintenant conservés octet par octet. Nouvelles options : clés communes à tous les utilisateurs, garder les valeurs plus récentes ou restaurer à l'identique, limite de taille. Les sauvegardes dans le registre des jeux lancés avec Proton sous Linux ne sont pas encore prises en charge.
+
 ## 💽 Espace disque et installations (3.2.0)
 Chaque dossier de bibliothèque Steam avec espace libre, chaque jeu installé par taille et date de dernier jeu, *Ouvrir le dossier*, *Désinstaller dans Steam*. Les **restes** (cache de shaders, fichiers workshop, téléchargements abandonnés de jeux disparus) vont uniquement à la **corbeille** – jamais supprimés définitivement, jamais un dossier de jeu.
 

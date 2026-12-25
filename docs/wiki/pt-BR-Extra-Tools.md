@@ -64,6 +64,12 @@ Lista cada jogo com saves na Steam Cloud neste PC. Faça backup de jogos escolhi
 - **Mods do próprio repositório no GitHub:** instalados, atualizados e removidos com um clique, primeiro o Buckshot Mod Menu. Um instalador só é iniciado se a soma de verificação for igual à do GitHub.
 - **Somente offline:** jogos online ou com anti-cheat continuam bloqueados. Cada jogo salvo é copiado antes de uma mudança e lido de novo depois. Os valores dos caminhões foram conferidos com jogos salvos reais, mas ainda não com o jogo em execução. Opções: `cheats_*` em `config.json`, inclusive descrições de jogos próprias.
 
+**Saves de jogos que não são da Steam, registro mais seguro (4.9.3):**
+- **Jogos que não são da Steam:** A aba de saves agora também encontra os de jogos que você mesmo adicionou à Steam e os de jogos nas pastas que você indicar. Ela os procura no banco de dados Ludusavi (cerca de 2.700 jogos que não estão na Steam, além dos que também existem em outros lugares).
+- **Jogos próprios:** Para tudo que nenhuma lista conhece, digite um nome e escolha as pastas ou arquivos. Backup e restauração funcionam como em qualquer outro jogo. Unidades inteiras e pastas como Documentos são recusadas.
+- **Registro restaurado com segurança:** Antes de restaurar, as chaves atuais do registro agora também são salvas, e a pergunta mostra as chaves. Só são gravadas as chaves que o banco de dados atribui a este jogo; todo o resto de um backup fica de fora. Se uma parte do backup estiver danificada, nada é alterado.
+- **Sem valores pela metade:** Jogos em Unity guardam alguns números em um formato incomum que os backups cortavam ao meio. Agora eles são mantidos byte a byte. Novas opções: chaves de todos os usuários, manter valores mais novos ou restaurar exatamente, limite de tamanho. Os saves no registro de jogos executados pelo Proton no Linux ainda não estão incluídos.
+
 ## 💽 Espaço em disco e instalações (3.2.0)
 Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanho e última vez jogado, *Abrir pasta*, *Desinstalar na Steam*. **Sobras** (cache de shaders, arquivos do workshop, downloads abandonados de jogos que não existem mais) vão só para a **lixeira** – nunca apagadas de vez, nunca uma pasta de jogo.
 

@@ -426,6 +426,11 @@ steam-idle serve playtime
 | 4.8.7 | Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie | ✅ |
 | 4.8.8 | Aplikacja na Androida: zbudowana od nowa w stylu Pixela | ✅ |
 | 4.8.9 | Awaria internetu: gry działają dalej, potem aplikacja porównuje dane ze Steam, a tablica na telefonie pokazuje wynik | ✅ |
+| 4.9.0 | Aplikacja na Androida aktualizuje się sama, tuż obok listy zmian; aplikacja na iPhone'a informuje o nowej wersji | ✅ |
+| 4.9.1 | Mniej zawieszeń: Free Packages, ekwipunek i statystyki nie wstrzymują już okna | ✅ |
+| 4.9.2 | Tempo odblokowywania według prawdziwych profili: kilka profili, podgląd i własny profil dla gry, spokojne noce | ✅ |
+| 4.9.3 | Zapisy gier spoza Steam i bezpieczniejsze kopie zapisów z rejestru Windows | ✅ |
+| 4.9.4 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
 | 4.9.8 | Wiadomości na Discord, Telegram, Home Assistant lub własny adres, każde miejsce z własnym wyborem wiadomości i przyciskiem testu | ✅ |
 
 ## Społeczność

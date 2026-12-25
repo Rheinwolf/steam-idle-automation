@@ -149,10 +149,6 @@ def available() -> bool:
     return _key() is not None
 
 
-def is_sealed(value: object) -> bool:
-    return isinstance(value, str) and (value.startswith(PREFIX) or value.startswith(LEGACY_PREFIX))
-
-
 def needs_seal(value: object) -> bool:
     """Plain text or an old ``dpapi1:`` value: to be sealed as ``sia1:``."""
     return isinstance(value, str) and bool(value) and not value.startswith(PREFIX)

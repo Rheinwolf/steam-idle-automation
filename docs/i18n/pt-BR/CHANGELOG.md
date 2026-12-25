@@ -16,6 +16,29 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Cada lugar tem suas regras:** quais mensagens, com ou sem nomes de jogos, em silêncio ou não. Horário de silêncio, agrupamento e limite diário valem para todos. O Home Assistant e o seu endereço também podem receber um sinal de vida regular.
 - **Teste antes de confiar:** cada lugar tem um botão de teste e diz com clareza o que está errado. O chat do Telegram é encontrado com um clique. Se um serviço travar, os outros e os jogos continuam.
 
+## [4.9.4] – 2026-12-25
+
+### Alterado – Início relâmpago e faxina geral
+- **A janela abre muito antes:** Antes ela montava as nove páginas antes de mostrar a primeira. Agora abre com a visão geral. No nosso ambiente de teste isso levou 0,9 segundo em vez de cerca de 3; no seu PC depende do PC.
+- **As outras páginas vêm em silêncio:** Elas são preparadas uma após a outra enquanto o mouse e o teclado descansam. Uma página clicada aparece na hora. Nas configurações você pode escolher outra forma: só ao abrir (economiza memória) ou todas antes de a janela aparecer.
+- **Faxina geral:** Cerca de 50 funções e valores que nada mais usava foram removidos. Suas configurações, dados e funções continuam como estão.
+
+## [4.9.2] – 2026-12-25
+
+### Adicionado – Ritmo de desbloqueio conforme perfis reais
+- **Vários perfis:** Até cinco perfis públicos podem servir de modelo. O aplicativo usa o primeiro que servir ou o que tiver mais conquistas. Ele ignora perfis privados, com poucos horários ou que receberam a maioria das conquistas no mesmo momento.
+- **Cabe no seu tempo:** Aproveite a ordem e as pausas ou só a ordem, e estique ou encolha o modelo inteiro para as horas que quiser. As conquistas que faltam no perfil podem entrar no meio, onde a taxa mundial delas se encaixa. Se quiser, nada é desbloqueado à noite.
+- **Prévia por jogo:** “Modelo de ritmo” nas conquistas de um jogo mostra ordem, pausa e horário previsto antes que algo aconteça. Cada jogo pode ter o próprio perfil.
+- **Pouco fica guardado:** Só os nomes das conquistas e os segundos entre elas, nenhum nome, nenhum SteamID, nenhuma data. Um jogo pausado continua com o mesmo modelo, até sem internet (30 dias, ajustável, pode ser excluído na página do cache).
+
+## [4.9.0] – 2026-12-25
+
+### Adicionado – O app Android se atualiza sozinho
+- **Atualizações automáticas (Android):** O app procura uma nova versão no GitHub, baixa e instala. Permita uma vez que ele instale apps; a partir do Android 12, ele não pergunta mais. Em celulares mais antigos, o Android pergunta toda vez. O botão para fazer na hora fica no topo das novidades.
+- **Do seu jeito:** Instalar sozinho, baixar e perguntar, só avisar ou desligado. Em “Avançado”: com que frequência verifica, só no Wi-Fi, quando pode instalar, só durante o carregamento.
+- **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
+- **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
+
 ## [4.8.9] – 2026-12-25
 
 ### Adicionado – Queda da internet: continuar e comparar depois

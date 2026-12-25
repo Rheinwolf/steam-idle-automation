@@ -8,6 +8,16 @@ La app móvil comparte el número de versión de los programas del PC y se compi
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
+## [4.9.2] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+## [4.9.0] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.8.9] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

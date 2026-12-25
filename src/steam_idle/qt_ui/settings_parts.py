@@ -20,7 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 TitleLabel, StrongBodyLabel)
 
 from .. import (autostart, beat_times, cli, config as cfg, key_vault, other_device, pictures, price_target, qr,
-                rank_hunter, remote_server, remote_tls, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
+                rank_hunter, remote_server, remote_tls, pace_templates, safe_store, secret_box, self_update, transfer_pack, tray, unlock_pacing as up,
                 update_auto, update_permission, __version__)
 from ..cache_manager import describe_bytes
 from ..cleanup import cleanup_steam_leftovers, restart_steam
@@ -202,22 +202,48 @@ class PaceFriend(Part):
         return sf._friend(self.s)
 
     def _check(self) -> None:
-        text, key = self.s.ach_pace_friend, self.s.api_key
+        asked, key = (self.s.ach_pace_friend, self.s.ach_pace_more), self.s.api_key
+        people = up.profiles(up.options_from(self.s))
+        if up.parse_friend(asked[0]) is None:
+            self.say(self.state, self.t("pace_err_invalid"))
+            return
         self.check.setEnabled(False)
         self.say(self.state, self.t("pace_checking"))
 
+        def look(text: str) -> tuple:
+            try:
+                return ("", *up.check_friend(key, text)[1:])
+            except up.FriendError as exc:
+                return ("private" if exc.code == "no_data" else exc.code, "", 0)
+
         def done(res) -> None:
             self.check.setEnabled(True)
-            if text != self.s.ach_pace_friend:   # edited meanwhile
+            if asked != (self.s.ach_pace_friend, self.s.ach_pace_more):   # edited meanwhile
                 self.say(self.state, "")
-            elif isinstance(res, up.FriendError):
-                self.say(self.state, self.t("pace_err_" + ("private" if res.code == "no_data" else res.code)))
-            elif isinstance(res, Exception):
-                self.say(self.state, self.t("pace_err_network"))
-            else:
-                self.say(self.state, self.t("pace_ok", name=res[1], n=res[2]))
+                return
+            if isinstance(res, Exception):
+                res = [("network", "", 0)]
+            lines = [self.t("pace_err_" + code) if code else self.t("pace_ok", name=name, n=n) for code, name, n in res]
+            self.say(self.state, lines[0] if len(lines) == 1 else
+                     "\n".join(f"{i}: {line}" for i, line in enumerate(lines, 1)))
 
-        in_background(self, lambda: up.check_friend(key, text), done)
+        in_background(self, lambda: [look(person) for person in people], done)
+
+
+class PaceTemplates(Part):
+    """Kept unlock pace templates: how many games have one, and away with them (v4.9.2)."""
+
+    def build(self) -> None:
+        self.state = self.note()
+        self.row(self.button("pace_forget", self._forget, FIF.DELETE))
+        self._count()
+
+    def _count(self) -> None:
+        self.say(self.state, self.t("pace_kept", n=len(pace_templates.kept(pace_templates.folder()))))
+
+    def _forget(self) -> None:
+        pace_templates.forget(pace_templates.folder())
+        self._count()
 
 
 class DoneLists(Part):
@@ -743,7 +769,7 @@ PARTS: dict[str, type[Part]] = {
     "beat_times": BeatTimes, "pictures": GamePictures, "rank_key": RankKey,
     "store_pictures": StorePicturesPart, "packages": PackagesPart, "market": MarketPart, "market_history": MarketHistoryPart,
     "cache_index": CacheIndex, "inventory_log": InventoryLogPart,
-    "pace_friend": PaceFriend, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
+    "pace_friend": PaceFriend, "pace_templates": PaceTemplates, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
     "autostart": Autostart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,

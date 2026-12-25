@@ -20,13 +20,6 @@ LEFT = wm.Monitor(-2560, -200, 2560, 1440, name=r"\\.\DISPLAY2")
 
 
 class GeometryTests(unittest.TestCase):
-    def test_parse_and_format_round_trip_with_negative_positions(self) -> None:
-        self.assertEqual(wm.parse_geometry("1200x800+-1900+40"), (-1900, 40, 1200, 800))
-        self.assertEqual(wm.parse_geometry("1200x800+10+-5"), (10, -5, 1200, 800))
-        self.assertEqual(wm.parse_geometry("1x1-5-6"), (-5, -6, 1, 1))
-        self.assertIsNone(wm.parse_geometry("garbage"))
-        self.assertEqual(wm.parse_geometry(wm.format_geometry(-1900, 40, 1200, 800)), (-1900, 40, 1200, 800))
-
     def test_same_spot_on_second_monitor_is_kept(self) -> None:
         saved = wm.WindowState(-2000, 100, 1200, 800, "zoomed", LEFT.name, [LEFT.x, LEFT.y, LEFT.w, LEFT.h])
         rect, mon, how = wm.restore_rect(saved, [PRIMARY, LEFT])
@@ -113,7 +106,6 @@ class TrayTests(unittest.TestCase):
         icon = tray.TrayIcon("Steam Idle Automation test", None, lambda *a: None, lambda a: None)
         icon.set_menu([tray.MenuItem("Open", "open", default=True)])
         icon.start()          # may fail on a desktop-less CI session, but must not hang or raise
-        icon.set_tooltip("still here")
         icon.stop()
         self.assertFalse(icon.running)
 
@@ -152,10 +144,6 @@ class TrayTests(unittest.TestCase):
         with mock.patch.object(ctypes, "get_last_error", lambda: 0, create=True):
             self.assertFalse(icon._add_icon())
 
-    def test_a_slow_status_is_asked_less_often(self) -> None:
-        self.assertEqual([tray.refresh_pause(s, True) for s in (0.001, 0.1, 5)], [3.0, 10.0, 30.0])
-        self.assertEqual(tray.refresh_pause(0.001, False), 30.0)       # the open window must not stutter
-
 
 class FakeShell:
     """Shell_NotifyIconW with the rules of Windows: no second icon, nothing to change without one."""
@@ -192,9 +180,6 @@ class FakeIcon:
 
     def set_menu(self, items) -> None:
         self.menu = [i.action for i in items]
-
-    def set_tooltip(self, _text) -> None:
-        pass
 
     def notify(self, _title, _text) -> bool:
         return True

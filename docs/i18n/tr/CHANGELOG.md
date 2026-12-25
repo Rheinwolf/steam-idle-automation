@@ -16,6 +16,29 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Her yerin kendi kuralları var:** hangi bildirimler, oyun adlarıyla veya adsız, sessiz veya sesli. Sessiz saatler, toplama ve günlük sınır hepsi için geçerlidir. Home Assistant ve kendi adresiniz ayrıca düzenli yaşam belirtisi alabilir.
 - **Önce dene, sonra güven:** her yerin bir deneme düğmesi vardır ve neyin yanlış olduğunu açıkça söyler. Telegram sohbeti tek düğmeyle bulunur. Bir hizmet takılırsa diğerleri ve oyunlar devam eder.
 
+## [4.9.4] – 2026-12-25
+
+### Değişti – Yıldırım başlangıç ve büyük temizlik
+- **Pencere çok daha erken açılır:** Eskiden ilk sayfayı göstermeden önce dokuz sayfanın tümünü hazırlardı. Artık genel bakışla açılıyor. Test ortamımızda bu yaklaşık 3 yerine 0,9 saniye sürdü; sizin bilgisayarınızda bilgisayara bağlıdır.
+- **Diğer sayfalar sessizce gelir:** Fare ve klavye dinlenirken birbiri ardına hazırlanırlar. Tıkladığınız sayfa hemen gelir. Ayarlarda başka türlü seçebilirsiniz: yalnızca açılınca (bellek tasarrufu) ya da pencere görünmeden önce hepsi.
+- **Büyük temizlik:** Artık hiçbir şeyin kullanmadığı yaklaşık 50 işlev ve değer kaldırıldı. Ayarlarınız, verileriniz ve işlevleriniz olduğu gibi kalır.
+
+## [4.9.2] – 2026-12-25
+
+### Eklendi – Gerçek profillere göre açma temposu
+- **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.
+- **Zamanına uyar:** Sırayı ve araları ya da yalnızca sırayı al, bütün şablonu istediğin saate uzat veya kısalt. Profilde olmayan başarımlar, dünya oranlarının uyduğu yerde araya girebilir. İstersen gece hiçbir şey açılmaz.
+- **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
+- **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
+
+## [4.9.0] – 2026-12-25
+
+### Eklendi – Android uygulaması kendini günceller
+- **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.
+- **İstediğin gibi:** Kendiliğinden yükle, indir ve sor, yalnızca haber ver ya da kapalı. “Gelişmiş” altında: ne sıklıkta baktığı, yalnızca Wi-Fi, ne zaman yükleyebileceği, yalnızca şarj olurken.
+- **Yüklemeden önce denetlenir:** Uygulama dosyanın sağlama toplamını GitHub'dakiyle, imzasını da kendi imzasıyla karşılaştırır. Uymayan dosya silinir.
+- **iPhone:** Apple, bilgisayardan yüklenen bir uygulamanın kendini değiştirmesine izin vermez. Uygulama yeni sürümü haber verir ve dosyaya götürür.
+
 ## [4.8.9] – 2026-12-25
 
 ### Eklendi – İnternet kesintisi: çalışmaya devam et, sonra karşılaştır

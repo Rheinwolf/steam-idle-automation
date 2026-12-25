@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: अवलोकन आने के बाद प्रतीक्षा, सेकंड में (0–120) |
 | `start_pause_seconds` | `2` | `staged`: दो हिस्सों के बीच सेकंड (0–60) |
 | `start_limit_seconds` | `90` | `staged`: इतने सेकंड बाद अवलोकन के बिना आगे बढ़ें (10–600) |
+| `start_pages` | `quiet` | अवलोकन के पीछे के पेज: `quiet` = शुरू होने के बाद शांत पल में बनाएँ (अनुशंसित) · `needed` = केवल जब मैं उन्हें खोलूँ (मेमोरी बचती है) · `together` = विंडो दिखने से पहले सभी (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: अगले पेज से पहले माउस का विराम (सेकंड) (0–30) (4.9.4) |
 | `close_action` | पूछें | विंडो का X क्या करे: `ask` (पूछें), `tray` (घड़ी के पास चलता रहे) या `quit` (बंद करें) |
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
 | `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.3.0) |
@@ -240,8 +242,20 @@
 | `ach_pace_first_delay_minutes` | 5 | पहली उपलब्धि से पहले प्रतीक्षा (मिनट) |
 | `ach_pace_friend` | – | मित्र (SteamID64, प्रोफ़ाइल लिंक या कस्टम नाम) |
 | `ach_pace_friend_speed` | 1 | गति (2 = मित्र से दोगुनी तेज़) |
-| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `skip` = लॉक ही रहने दें |
+| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `blend` = बीच में अनलॉक करें, जहाँ विश्वव्यापी दर ठीक बैठे / `skip` = लॉक ही रहने दें |
 | `ach_pace_fallback` | `global` | जब प्रोफ़ाइल किसी गेम का कुछ न दिखाए: `global` = विश्वव्यापी दरें इस्तेमाल करें / `skip` = गेम को न छेड़ें |
+| `ach_pace_more` | – | और प्रोफ़ाइल (अल्पविराम से अलग) (4.9.2) |
+| `ach_pace_pick` | `first` | कई प्रोफ़ाइल होने पर: `first` = पहली उपयुक्त प्रोफ़ाइल लें / `most` = सबसे ज़्यादा उपलब्धियों वाली लें (4.9.2) |
+| `ach_pace_take` | `both` | प्रोफ़ाइल से लें: `both` = क्रम और विराम / `order` = केवल क्रम (4.9.2) |
+| `ach_pace_stretch` | `speed` | एक गेम की अवधि: `speed` = प्रोफ़ाइल जैसी, गति के अनुसार बदली हुई / `total` = नीचे तय समय तक खींचें या घटाएँ (4.9.2) |
+| `ach_pace_min_cover` | 20 | प्रोफ़ाइल में अनलॉक समय वाली कितनी उपलब्धियाँ हों (%, 0 = कोई भी) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | इससे ज़्यादा एक साथ मिली हों तो प्रोफ़ाइल छोड़ें (%, 100 = कभी नहीं) (4.9.2) |
+| `ach_pace_keep_days` | 30 | टेम्पलेट रखें (दिन, 0 = हर बार Steam से पूछें) (4.9.2) |
+| `ach_pace_night` | बंद | रात में कुछ अनलॉक न करें (4.9.2) |
+| `ach_pace_night_from` | 23 | शांति शुरू (बजे) (4.9.2) |
+| `ach_pace_night_to` | 7 | शांति समाप्त (बजे) (4.9.2) |
+| `ach_pace_night_spread` | 45 | रात के बाद यादृच्छिक रूप से … मिनट तक बाद में जारी रखें (4.9.2) |
+| `ach_pace_games` | – | इस गेम के लिए अलग प्रोफ़ाइल (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | सबसे तेज़ 100 %: क्रम (`effort`, `rarest`, `open`, `progress`, `hours`), बची उपलब्धियों की अधिकतम संख्या, न्यूनतम दर, न्यूनतम प्रगति, कौन से गेम छोड़ने हैं, दुर्लभ का वज़न |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | दुनिया भर की दरें कितने दिन मान्य रहें, एक साथ पढ़े जाने वाले गेम, दो अनुरोधों के बीच विराम |
 | `ach_guide_*` | `steam` | गाइड की खोज: साइट (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), अपना पता, अतिरिक्त शब्द, सटीक वाक्यांश, Steam पर क्रम |
@@ -369,6 +383,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | इनके सेव भी खोजें (अनुशंसित) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | वे गेम जिन्हें आपने खुद Steam में जोड़ा (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam में छिपाए गए भी (4.9.3) |
+| `savegame_nonsteam_unknown` | true | सेव की जगह पता न हो तब भी दिखाएँ (4.9.3) |
+| `savegame_nonsteam_match` | folder | डेटाबेस में खोजें (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | केवल Steam संस्करण वाली जगहें भी जाँचें (4.9.3) |
+| `savegame_nonsteam_folders` | [] | अन्य गेम वाले फ़ोल्डर (; से अलग) (4.9.3) |
+| `savegame_own_games` | [] | अपने गेम (4.9.3) |
+| `savegame_registry_machine` | true | PC के सभी उपयोगकर्ताओं की कुंजियाँ भी (वापस लाने के लिए एडमिन अधिकार चाहिए) (4.9.3) |
+| `savegame_registry_mode` | merge | वापस लाते समय (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | सुरक्षा सीमा – प्रति गेम अधिकतम KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | सरल शब्दों में सेव फ़ाइलें, चीट मेनू और मॉड (4.0.0) |

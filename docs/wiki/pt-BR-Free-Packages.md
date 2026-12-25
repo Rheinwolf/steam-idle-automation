@@ -47,6 +47,13 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 - **Contagem certa:** Os pacotes do fluxo ao vivo e as DLCs gratuitas estavam na lista, mas não no número de *carregados*. A página pedia pacotes que nenhum clique conseguia carregar. Agora conta tudo o que está na lista, e só falta algo enquanto a busca realmente não terminou.
 - ***Carregar TUDO* responde:** Enquanto pacotes eram adicionados ou o programa esperava pela Steam, um clique não mostrava nada. Agora uma mensagem curta informa o resultado.
 
+### A janela ficava parada embora só o segundo plano estivesse trabalhando (4.9.1)
+
+- **Free Packages:** A página relia sem parar a longa lista de pacotes da Steam na própria janela. Agora isso acontece em segundo plano e só quando a Steam alterou a lista.
+- **Inventário e estatísticas:** Os preços após as taxas são calculados uma vez por preço em vez de uma vez por linha. As estatísticas são contadas ao lado da janela.
+- **Nenhum jogo perdido na atualização:** Se o Windows ou um programa de limpeza tivesse esvaziado a pasta temporária, alguns jogos não podiam ser passados para a nova versão. Agora a pasta é simplesmente criada de novo.
+- **O registro aponta o culpado:** Se a janela não responder por mais de 1,5 segundo, o registro também anota qual outra parte do programa estava ocupada.
+
 ## Verificações antes de resgatar (3.0.5)
 
 O programa pergunta à Steam o que você já tem, o que está na lista de desejos e de ignorados, e pula pacotes que a Steam recusaria de qualquer jeito (DLC sem jogo base, sem página na loja). Economiza tempo e ativações.
