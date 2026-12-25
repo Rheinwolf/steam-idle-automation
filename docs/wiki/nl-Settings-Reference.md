@@ -44,6 +44,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
+| `tray_keep_shown` | aan | Pictogram ingeschakeld houden in de taakbalkinstellingen (5.0.8) |
 | `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
 | `stop_all_buttons` | `both` | Knoppen in het venster (4.4.0): `both` = Beide (aanbevolen) / `stop` = Alleen "Alles stoppen" / `quit` = Alleen "Alles stoppen en afsluiten" / `none` = Geen (blijven in het menu naast de klok) |
 | `stop_all_hold` | `manual` | Automatische starts daarna: `manual` = Rusten tot ik zelf iets start (aanbevolen) / `minutes` = Rusten een vaste tijd / `none` = Meteen weer toegestaan (een schema kan opnieuw starten) |

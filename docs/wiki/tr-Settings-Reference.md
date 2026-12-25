@@ -44,6 +44,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
+| `tray_keep_shown` | açık | Simgeyi görev çubuğu ayarlarında açık tut (5.0.8) |
 | `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
 | `stop_all_buttons` | `both` | Penceredeki düğmeler (4.4.0): `both` = İkisi de (önerilen) / `stop` = Yalnızca "Her şeyi durdur" / `quit` = Yalnızca "Her şeyi durdur ve çık" / `none` = Hiçbiri (saatin yanındaki menüde kalır) |
 | `stop_all_hold` | `manual` | Sonrasında otomatik başlatmalar: `manual` = Ben bir şey başlatana kadar beklesin (önerilen) / `minutes` = Belirli bir süre beklesin / `none` = Hemen serbest (bir zamanlama yeniden başlatabilir) |

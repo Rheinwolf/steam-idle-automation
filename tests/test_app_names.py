@@ -67,6 +67,17 @@ class NameTests(unittest.TestCase):
         self.assertGreater(len(shown), 80)
         self.assertEqual([str(p) for p in shown if OUTDATED in p.read_text(encoding="utf-8")], [])
 
+    def test_windows_linux_and_mac_show_the_short_name(self):
+        """v5.0.8: Start menu, desktop and "Installed apps"; only the program folder keeps the old name."""
+        iss, build = ((ROOT / "packaging" / f).read_text(encoding="utf-8") for f in ("installer.iss", "build.py"))
+        self.assertIn('#define AppName "Steam Idle Automation"\n', iss)
+        self.assertIn("DefaultDirName={autopf}\\{#OldName}\n", iss)
+        icons = iss.partition("[Icons]\n")[2].partition("\n\n")[0].splitlines()
+        self.assertEqual([line.partition(";")[0] for line in icons],
+                         ['Name: "{autoprograms}\\{#ShortName}"', 'Name: "{autodesktop}\\{#ShortName}"'])
+        self.assertIn('"Name=Steam Idle Automation\\n"', build)
+        self.assertNotIn("Automation (Python", build)
+
     def test_both_names_in_every_language(self):
         for lang in LANGUAGE_NAMES:
             t = Translator(lang)

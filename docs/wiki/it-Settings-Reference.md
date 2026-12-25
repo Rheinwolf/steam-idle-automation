@@ -44,6 +44,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |
+| `tray_keep_shown` | sì | Mantieni l'icona attiva nelle impostazioni della barra delle applicazioni (5.0.8) |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
 | `stop_all_buttons` | `both` | Pulsanti nella finestra (4.4.0): `both` = Entrambi (consigliato) / `stop` = Solo «Ferma tutto» / `quit` = Solo «Ferma tutto ed esci» / `none` = Nessuno (restano nel menu accanto all'orologio) |
 | `stop_all_hold` | `manual` | Avvii automatici dopo: `manual` = Fermi finché non avvio qualcosa (consigliato) / `minutes` = Fermi per un tempo fisso / `none` = Subito permessi (una pianificazione può riavviare) |

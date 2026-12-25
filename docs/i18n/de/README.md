@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 5.0.5 | Behoben: Falsche Überschriften in den Einstellungen | ✅ |
 | 5.0.6 | Jahresrückblick mit Seite „Steam Replay“: Steams eigene Zahlen neben denen der App | ✅ |
 | 5.0.7 | Behoben: Selbstzerstörungsmodus auf dem Mac | ✅ |
+| 5.0.8 | Behoben: Ein Eintrag in Taskleiste und Startmenü von Windows | ✅ |
 
 ## Community
 

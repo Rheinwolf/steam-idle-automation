@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, MessageBoxBase, PrimaryPushButton, ProgressBar,
                                 PushButton, StrongBodyLabel, SubtitleLabel, isDarkTheme)
 
-from .. import __version__, config as cfg, window_memory
+from .. import __version__, config as cfg, tray_places, window_memory
 from ..debug_log import dlog_info, dlog_warn
 from ..tray_info import mode_lines, panel_position, summary_line
 from .common import ask, mnemonic_safe, plain, tell
@@ -28,6 +28,8 @@ STATUS_MS = 3000
 NOTE_ICON_MS = 25_000       # a borrowed icon stays this long for its notification
 STATUS_MS_OPEN = 10_000            # while the window itself shows everything
 RETRY_MS = 15_000
+PLACE_MS = 60_000           # how often to look whether the icon is still switched on in the taskbar settings
+FIRST_PLACE_MS = 5_000      # a new icon needs a moment until Windows has an entry for it
 PANEL_WIDTH = 380
 REOPEN_SECONDS = 0.3        # the click that closed the overview must not open it again
 STATE_COLORS = {"running": "#6ccb5f", "standby": "#f0b429", "off": "#8a8a8a"}
@@ -184,6 +186,8 @@ class Background(QObject):
         self._timer.timeout.connect(self.ask_status)
         self._retry = QTimer(self, interval=RETRY_MS)
         self._retry.timeout.connect(self.sync)
+        self._place = QTimer(self, interval=PLACE_MS)
+        self._place.timeout.connect(self.check_place)
         QShortcut(QKeySequence(Qt.Key.Key_F11), win, self.toggle_fullscreen)
         win.installEventFilter(self)
 
@@ -254,8 +258,11 @@ class Background(QObject):
             self.icon.messageClicked.connect(self.show_window)
             self._fill_menu()
             self.icon.setContextMenu(self._menu)
+            self.check_place()          # before Windows sees the icon: it reads the entry right then
             self.icon.show()
             self._timer.start()
+            self._place.start()
+            QTimer.singleShot(FIRST_PLACE_MS, self, self.check_place)
             self.ask_status()
         elif not wanted and self.icon is not None:
             self.remove_icon()
@@ -264,10 +271,21 @@ class Background(QObject):
     def remove_icon(self) -> None:
         self._timer.stop()
         self._retry.stop()
+        self._place.stop()
         icon, self.icon = self.icon, None
         if icon is not None:
             icon.hide()
             icon.deleteLater()
+
+    def check_place(self) -> None:
+        """One entry in the taskbar settings, switched on if the user had switched it on."""
+        s = self.win.settings
+        shown, ticked = tray_places.tidy(s.tray_shown, s.tray_keep_shown)
+        if shown is not None and shown != s.tray_shown:
+            self.win.set_option("tray_shown", shown)
+        if ticked and self.icon is not None and self.icon.isVisible():
+            self.icon.hide()            # Windows looks at the entry when an icon arrives
+            self.icon.show()
 
     def ask_status(self) -> None:
         if self._asked:
@@ -280,7 +298,7 @@ class Background(QObject):
         if not isinstance(status, dict):
             return
         self.status = status
-        if self.icon is not None:
+        if self.icon is not None and not self.win.updates.swapping:     # renamed file: Windows could make a new entry
             self.icon.setToolTip(f"{plain(self.t('title'))} – {summary_line(status, self.t)}")
             self._fill_menu()
         if self.panel is not None and self.panel.isVisible():

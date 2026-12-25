@@ -606,6 +606,7 @@ class MainWindow(FluentWindow):
         self.background.sync()
         self.updates.begin()
         self.pages.begin()
+        in_background(self, update_tools.tidy_names, lambda _res: None)
         in_background(self, control.find_running, self._other_program)
 
     def _other_program(self, client) -> None:

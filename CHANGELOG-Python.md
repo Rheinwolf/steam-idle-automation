@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.8] – 2026-12-25
+
+### Fixed – One entry in the taskbar and Start menu of Windows
+- **No more leftovers in the taskbar settings:** entries like “SteamIdleAutomation.exe.sia-old7” are removed. They came from updates of the old window. Entries of other programs are not touched.
+- **The icon stays switched on:** if you switched it on in the taskbar settings and Windows forgets it, the program switches it on again. If you switch it off, it stays off. New setting: “Keep the icon switched on in the taskbar settings”.
+- **One shortcut, called “Steam Idle Automation”:** no more “Python/Tkinter” in the Start menu, on the desktop and under “Installed apps”. Installed copies rename themselves. You uninstall through “Installed apps”.
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### Fixed – Self-destruct mode on a Mac

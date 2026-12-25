@@ -454,6 +454,7 @@ steam-idle serve playtime
 | 5.0.5 | Fixed: Wrong headings in the settings | ✅ |
 | 5.0.6 | Year in review with a Steam Replay page: Steam's own numbers next to those of the app | ✅ |
 | 5.0.7 | Fixed: Self-destruct mode on a Mac | ✅ |
+| 5.0.8 | Fixed: One entry in the taskbar and Start menu of Windows | ✅ |
 
 ## For developers
 

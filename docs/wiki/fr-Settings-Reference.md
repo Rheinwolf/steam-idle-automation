@@ -44,6 +44,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `tray_always` | activé | Toujours afficher l'icône près de l'horloge tant que le programme tourne (4.3.0) |
+| `tray_keep_shown` | activé | Garder l'icône activée dans les paramètres de la barre des tâches (5.0.8) |
 | `remember_window` | activé | rouvrir sur le même écran, au même endroit et à la même taille, agrandie/plein écran comme la dernière fois |
 | `stop_all_buttons` | `both` | Boutons dans la fenêtre (4.4.0): `both` = Les deux (recommandé) / `stop` = Seulement « Tout arrêter » / `quit` = Seulement « Tout arrêter et quitter » / `none` = Aucun (restent dans le menu près de l'horloge) |
 | `stop_all_hold` | `manual` | Démarrages automatiques ensuite: `manual` = Suspendus jusqu'à ce que je lance quelque chose (recommandé) / `minutes` = Suspendus pendant un temps fixe / `none` = Autorisés tout de suite (un planning peut relancer) |

@@ -13,7 +13,7 @@
 ;   unticking it removes the shortcut.
 ;
 ; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace),
-;        #define ShortName (name of the shortcut), #define CloseExes
+;        #define ShortName and OldName (shortcut now and until v5.0.7), #define CloseExes
 ;        (comma-separated exe names to close, e.g. "app.exe,worker.exe").
 
 [CustomMessages]
@@ -142,7 +142,9 @@ end;
 
 function DesktopIconExists(): Boolean;
 begin
-  Result := FileExists(ExpandConstant('{autodesktop}\{#ShortName}.lnk'));
+  { OldName: the shortcut until v5.0.7 }
+  Result := FileExists(ExpandConstant('{autodesktop}\{#ShortName}.lnk')) or
+            FileExists(ExpandConstant('{autodesktop}\{#OldName}.lnk'));
 end;
 
 { 4) Update: the checkbox follows the desktop as it is now. }

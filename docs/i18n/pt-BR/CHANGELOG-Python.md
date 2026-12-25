@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.0.8] – 2026-12-25
+
+### Corrigido – Uma só entrada na barra de tarefas e no menu Iniciar do Windows
+- **Sem restos nas configurações da barra de tarefas:** entradas como “SteamIdleAutomation.exe.sia-old7” são removidas. Elas vinham das atualizações da janela antiga. Entradas de outros programas não são tocadas.
+- **O ícone continua ativado:** se você o ativou nas configurações da barra de tarefas e o Windows esquecer, o programa o ativa de novo. Se você o desativar, ele fica desativado. Nova opção: “Manter o ícone ativado nas configurações da barra de tarefas”.
+- **Um só atalho, chamado “Steam Idle Automation”:** sem “Python/Tkinter” no menu Iniciar, na área de trabalho e em “Aplicativos instalados”. As cópias instaladas se renomeiam sozinhas. Para desinstalar, use “Aplicativos instalados”.
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### Corrigido – Modo autodestruição no Mac

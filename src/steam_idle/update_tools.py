@@ -8,8 +8,8 @@ import time
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import (__version__, autostart, config as cfg, handoff, safe_store, self_update, update_auto, update_permission,
-               updater)
+from . import (__version__, autostart, config as cfg, handoff, safe_store, self_update, start_menu, update_auto,
+               update_permission, updater)
 from .debug_log import dlog_info, dlog_warn
 
 EDITION = "python"
@@ -167,6 +167,18 @@ def after_update(argv: list[str], settings: cfg.Settings) -> tuple[bool, Optiona
             except OSError as exc:
                 dlog_warn("update", f"could not move the autostart entry: {exc}")
     return True, handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, EDITION), EDITION)
+
+
+def tidy_names() -> None:
+    """Old names in the Start menu, on the desktop and in "Installed apps" (v5.0.8). Not on the window's thread."""
+    copy = self_update.detect_copy()
+    if copy.kind != self_update.KIND_FOLDER or (everybody := start_menu.outdated(copy.folder)) is None:
+        return
+    try:
+        done = update_permission.tidy_names(copy) if everybody else start_menu.tidy(copy.folder)
+        dlog_info("update", "old shortcut names changed" if done else "old shortcut names stay until the next update")
+    except (self_update.SelfUpdateError, OSError) as exc:
+        dlog_warn("update", f"old shortcut names not changed: {exc}")
 
 
 def _leftover_file() -> Path:

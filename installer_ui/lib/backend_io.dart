@@ -18,7 +18,8 @@ const _uninstallRoot = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
 // (tests/test_windows_setup.py checks this).
 const pythonAppId = '{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}';
 const setupFile = 'python-setup.exe';
-const shortcutName = 'Steam Idle Automation (Python-Tkinter).lnk';
+/// The desktop shortcut: today's name and the one until v5.0.7.
+const shortcutNames = ['Steam Idle Automation.lnk', 'Steam Idle Automation (Python-Tkinter).lnk'];
 
 /// `reg query` output → value of [name] (REG_SZ), or null.
 String? parseRegValue(String output, String name) {
@@ -200,7 +201,7 @@ class WindowsBackend extends SetupBackend {
       if (env['OneDrive'] != null) '${env['OneDrive']}\\Desktop',
       if (env['PUBLIC'] != null) '${env['PUBLIC']}\\Desktop',
     ];
-    return dirs.any((d) => File('$d\\$shortcutName').existsSync());
+    return dirs.any((d) => shortcutNames.any((n) => File('$d\\$n').existsSync()));
   }
 
   @override

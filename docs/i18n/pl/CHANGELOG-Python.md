@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.0.8] – 2026-12-25
+
+### Naprawiono – Jeden wpis na pasku zadań i w menu Start systemu Windows
+- **Koniec z pozostałościami w ustawieniach paska zadań:** wpisy takie jak „SteamIdleAutomation.exe.sia-old7” są usuwane. Pochodziły z aktualizacji starego okna. Wpisy innych programów pozostają nietknięte.
+- **Ikona pozostaje włączona:** jeśli włączono ją w ustawieniach paska zadań, a Windows o tym zapomni, program włączy ją ponownie. Jeśli ją wyłączysz, pozostanie wyłączona. Nowe ustawienie: „Utrzymuj ikonę włączoną w ustawieniach paska zadań”.
+- **Jeden skrót o nazwie „Steam Idle Automation”:** bez „Python/Tkinter” w menu Start, na pulpicie i w „Zainstalowanych aplikacjach”. Zainstalowane kopie same zmieniają nazwy. Odinstalowanie przez „Zainstalowane aplikacje”.
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### Naprawiono – Tryb samozniszczenia na Macu

@@ -44,6 +44,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `tray_always` | an | Symbol neben der Uhr immer zeigen, solange das Programm läuft (4.3.0) |
+| `tray_keep_shown` | an | Symbol in den Taskleisten-Einstellungen eingeschaltet lassen (5.0.8) |
 | `remember_window` | an | auf demselben Monitor, an derselben Stelle und in derselben Größe öffnen, maximiert/Vollbild wie zuletzt |
 | `stop_all_buttons` | `both` | Knöpfe im Fenster (4.4.0): `both` = Beide (empfohlen) / `stop` = Nur „Alles stoppen“ / `quit` = Nur „Alles stoppen und beenden“ / `none` = Keine (im Menü neben der Uhr bleiben sie) |
 | `stop_all_hold` | `manual` | Automatische Starts danach: `manual` = Ruhen, bis ich selbst etwas starte (empfohlen) / `minutes` = Ruhen eine feste Zeit lang / `none` = Sofort wieder erlaubt (ein Zeitplan kann neu starten) |

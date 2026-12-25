@@ -14,6 +14,9 @@ What keeps that key safe:
   file the task starts, and it only changes the folder that file is in.
 * Signed-in people may start and read the task, only administrators may change it.
 
+If old names still hang in the Start menu (v5.0.8), a run of the task changes those and nothing else, so
+the window can ask for it without setting off an update.
+
 The window starts the task, waits for the small result file in the program folder and restarts
 without admin rights as always. The uninstaller removes the task.
 """
@@ -30,7 +33,7 @@ from pathlib import Path
 from typing import Callable, Optional
 from xml.sax.saxutils import escape
 
-from . import self_update, updater
+from . import self_update, start_menu, updater
 from .self_update import (HELPER_BAD_CALL, HELPER_FAILED, HELPER_OK, KIND_FOLDER, CopyInfo, SelfUpdateError)
 
 TASK_NAME = r"\Steam Idle Automation\Update Python"     # packaging/installer.iss deletes it
@@ -39,6 +42,7 @@ TASK_FLAG = "--update-task"         # what the task runs
 RESULT_NAME = ".sia-update-result.json"
 TASK_XML_NAME = ".sia-update-task.xml"
 NOTHING_NEW = 30
+NAMES_DONE = 31         # v5.0.8: old shortcut names were changed, nothing else was done
 WAIT_SECONDS = 20 * 60
 # Administrators and Windows itself: everything. Signed-in people: read and start.
 SECURITY = "D:P(A;;FA;;;BA)(A;;FA;;;SY)(A;;GRGX;;;IU)"
@@ -117,9 +121,9 @@ def read_result(folder: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def install(copy: CopyInfo, version: str, *, start: Optional[Callable[[], bool]] = None,
-            sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Path:
-    """Let the task put the newest version in place; returns the program file to start."""
+def run_task(copy: CopyInfo, *, start: Optional[Callable[[], bool]] = None,
+             sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> dict:
+    """Start the task and wait for its answer."""
     assert copy.folder is not None
     before = read_result(copy.folder)
     if not (start or (lambda: _schtasks("/Run", "/TN", TASK_NAME).returncode == 0))():
@@ -129,6 +133,21 @@ def install(copy: CopyInfo, version: str, *, start: Optional[Callable[[], bool]]
         if clock() > deadline:
             raise SelfUpdateError("the update task did not finish in time")
         sleep(0.5)
+    return result
+
+
+def tidy_names(copy: CopyInfo, run: Callable[[CopyInfo], dict] = run_task) -> bool:
+    """All-users installation: let the task change the old shortcut names. Only if there are any."""
+    return bool(start_menu.outdated(copy.folder)) and granted(copy) and run(copy).get("code") == NAMES_DONE
+
+
+def install(copy: CopyInfo, version: str, *, start: Optional[Callable[[], bool]] = None,
+            sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Path:
+    """Let the task put the newest version in place; returns the program file to start."""
+    assert copy.folder is not None
+    result = run_task(copy, start=start, sleep=sleep, clock=clock)
+    if result.get("code") == NAMES_DONE:        # it was busy with the names: now the update
+        result = run_task(copy, start=start, sleep=sleep, clock=clock)
     if result.get("code") != HELPER_OK:
         raise SelfUpdateError(f"the update task ended with code {result.get('code')} ({result.get('detail') or '-'})")
     if updater.parse_version(str(result.get("version"))) < updater.parse_version(version):
@@ -184,9 +203,11 @@ def task_main(copy: Optional[CopyInfo] = None, roots: Optional[list[str]] = None
         return HELPER_BAD_CALL
     code, version, detail = HELPER_FAILED, "", ""
     try:
-        offer = look(lambda r: (file := r.asset_for("Update")) is not None and file[0] in r.digests).offer
+        tidied = start_menu.tidy(copy.folder)
+        offer = None if tidied else look(
+            lambda r: (file := r.asset_for("Update")) is not None and file[0] in r.digests).offer
         if offer is None:
-            code = NOTHING_NEW
+            code = NAMES_DONE if tidied else NOTHING_NEW
         else:
             name, url = offer.asset_for("Update")
             version, digest = offer.version, offer.digests[name]

@@ -4,6 +4,14 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [5.0.8] – 2026-12-25
+
+### 修复 – Windows 任务栏和开始菜单中只有一个条目
+- **任务栏设置中不再有残留：** “SteamIdleAutomation.exe.sia-old7”这类条目会被删除。它们来自旧窗口的更新。其他程序的条目不受影响。
+- **图标保持开启：** 如果您在任务栏设置中开启了它而 Windows 忘记了，程序会重新开启。您自己关闭后则保持关闭。新设置：“让图标在任务栏设置中保持开启”。
+- **只有一个名为“Steam Idle Automation”的快捷方式：** 开始菜单、桌面和“安装的应用”中不再出现“Python/Tkinter”。已安装的程序会自行改名。卸载请通过“安装的应用”。
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### 修复 – Mac 上的自毁模式

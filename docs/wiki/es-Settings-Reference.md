@@ -44,6 +44,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |
+| `tray_keep_shown` | sí | Mantener el icono activado en la configuración de la barra de tareas (5.0.8) |
 | `remember_window` | activado | volver a abrir en el mismo monitor, lugar y tamaño, maximizada/pantalla completa como la última vez |
 | `stop_all_buttons` | `both` | Botones en la ventana (4.4.0): `both` = Ambos (recomendado) / `stop` = Solo «Detener todo» / `quit` = Solo «Detener todo y salir» / `none` = Ninguno (siguen en el menú junto al reloj) |
 | `stop_all_hold` | `manual` | Inicios automáticos después: `manual` = Descansan hasta que inicie algo (recomendado) / `minutes` = Descansan un tiempo fijo / `none` = Permitidos enseguida (un horario puede reiniciar) |

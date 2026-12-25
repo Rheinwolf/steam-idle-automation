@@ -4,6 +4,14 @@
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [5.0.8] – 2026-12-25
+
+### 修正 – Windows 工作列和開始功能表中只有一個項目
+- **工作列設定中不再有殘留：** 「SteamIdleAutomation.exe.sia-old7」這類項目會被移除。它們來自舊視窗的更新。其他程式的項目不受影響。
+- **圖示保持開啟：** 如果您在工作列設定中開啟了它而 Windows 忘記了，程式會重新開啟。您自己關閉後則保持關閉。新設定：「讓圖示在工作列設定中保持開啟」。
+- **只有一個名為「Steam Idle Automation」的捷徑：** 開始功能表、桌面和「已安裝的應用程式」中不再出現「Python/Tkinter」。已安裝的程式會自行改名。解除安裝請透過「已安裝的應用程式」。
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### 修正 – Mac 上的自毀模式

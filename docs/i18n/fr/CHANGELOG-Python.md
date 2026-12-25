@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.0.8] – 2026-12-25
+
+### Corrigé – Une seule entrée dans la barre des tâches et le menu Démarrer de Windows
+- **Plus de restes dans les paramètres de la barre des tâches :** les entrées comme « SteamIdleAutomation.exe.sia-old7 » sont supprimées. Elles venaient des mises à jour de l’ancienne fenêtre. Les entrées des autres programmes ne sont pas touchées.
+- **L’icône reste activée :** si vous l’avez activée dans les paramètres de la barre des tâches et que Windows l’oublie, le programme la réactive. Si vous la désactivez, elle reste désactivée. Nouveau réglage : « Garder l'icône activée dans les paramètres de la barre des tâches ».
+- **Un seul raccourci, nommé « Steam Idle Automation » :** plus de « Python/Tkinter » dans le menu Démarrer, sur le bureau et dans « Applications installées ». Les copies installées se renomment d’elles-mêmes. La désinstallation passe par « Applications installées ».
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### Corrigé – Mode autodestruction sur Mac

@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 5.0.5 | Düzeltildi: Ayarlarda yanlış başlıklar | ✅ |
 | 5.0.6 | Steam Replay sayfalı yılın özeti: uygulamanın sayılarının yanında Steam’in kendi sayıları | ✅ |
 | 5.0.7 | Düzeltildi: Mac’te kendini imha modu | ✅ |
+| 5.0.8 | Düzeltildi: Windows görev çubuğunda ve Başlat menüsünde tek kayıt | ✅ |
 
 ## Topluluk
 
