@@ -48,7 +48,6 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Il registro indica il colpevole:** Se la finestra non risponde per più di 1,5 secondi, il registro annota anche quale altra parte del programma era occupata.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -48,7 +48,6 @@
 - **로그가 원인을 알려 줌:** 창이 1.5초 넘게 응답하지 않으면 그때 프로그램의 다른 어느 부분이 바빴는지도 로그에 남습니다.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

@@ -42,7 +42,6 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Anteprima per gioco:** «Modello di ritmo» negli achievement di un gioco mostra ordine, pausa e ora prevista prima che succeda qualcosa. Ogni gioco può avere il proprio profilo.
 - **Si conserva poco:** Solo i nomi degli achievement e i secondi tra l'uno e l'altro, nessun nome, nessuno SteamID, nessuna data. Un gioco in pausa continua con lo stesso modello, anche offline (30 giorni, regolabile, eliminabile nella pagina della cache).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Aggiunto – L'app Android si aggiorna da sola

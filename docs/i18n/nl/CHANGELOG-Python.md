@@ -48,7 +48,6 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 - **Het logboek noemt de schuldige:** Reageert het venster langer dan 1,5 seconde niet, dan staat in het logboek ook welk ander deel van het programma bezig was.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -48,7 +48,6 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **O registro aponta o culpado:** Se a janela não responder por mais de 1,5 segundo, o registro também anota qual outra parte do programa estava ocupada.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

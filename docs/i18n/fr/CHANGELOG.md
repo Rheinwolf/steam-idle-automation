@@ -42,7 +42,6 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Aperçu par jeu :** « Modèle de rythme » dans les succès d'un jeu montre l'ordre, la pause et l'heure prévue avant que quoi que ce soit n'arrive. Chaque jeu peut avoir son propre profil.
 - **Peu de données gardées :** Seulement les noms des succès et les secondes entre eux, ni nom, ni SteamID, ni date. Un jeu en pause continue avec le même modèle, même hors ligne (30 jours, réglable, effaçable sur la page du cache).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Ajouté – L'app Android se met à jour elle-même

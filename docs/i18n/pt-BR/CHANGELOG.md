@@ -42,7 +42,6 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Prévia por jogo:** “Modelo de ritmo” nas conquistas de um jogo mostra ordem, pausa e horário previsto antes que algo aconteça. Cada jogo pode ter o próprio perfil.
 - **Pouco fica guardado:** Só os nomes das conquistas e os segundos entre elas, nenhum nome, nenhum SteamID, nenhuma data. Um jogo pausado continua com o mesmo modelo, até sem internet (30 dias, ajustável, pode ser excluído na página do cache).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Adicionado – O app Android se atualiza sozinho

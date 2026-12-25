@@ -42,7 +42,6 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
 - **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Eklendi – Android uygulaması kendini günceller

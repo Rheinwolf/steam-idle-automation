@@ -83,6 +83,22 @@ def is_own(appid: int) -> bool:
     return int(appid) >= OWN_BASE
 
 
+def norm_title(name: str) -> str:
+    """The part of a name that two spellings of the same game share."""
+    text = re.sub(r"[™®©]|\((?:tm|r|c)\)", "", str(name), flags=re.I)
+    text = unicodedata.normalize("NFKC", text).casefold().replace("&", " and ")
+    return "".join(c for c in text if c.isalnum()) or text.strip()
+
+
+def own_id(name: str) -> int:
+    """The number of a game that is not from Steam: the same for the same name, on every PC."""
+    return OWN_BASE | (zlib.crc32(norm_title(name).encode("utf-8")) & 0x7FFFFFFF)
+
+
+def is_own(appid: int) -> bool:
+    return int(appid) >= OWN_BASE
+
+
 # -- options -----------------------------------------------------------------------------------
 
 @dataclass

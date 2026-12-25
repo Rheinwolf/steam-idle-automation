@@ -42,7 +42,6 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **Preview per game:** “Pace template” in the achievements of a game shows order, pause and expected time before anything happens. Every game can have its own profile.
 - **Little is kept:** Only the achievement names and the seconds between them, no name, no SteamID, no date. A paused game goes on with the same template, even offline (30 days, adjustable, deletable on the cache page).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Added – The Android app updates itself

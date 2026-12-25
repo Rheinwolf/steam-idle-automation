@@ -48,7 +48,6 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Günlük suçluyu söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük, programın başka hangi bölümünün meşgul olduğunu da yazar.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

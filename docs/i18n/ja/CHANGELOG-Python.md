@@ -48,7 +48,6 @@
 - **ログが原因を示す：** ウィンドウが 1.5 秒より長く応答しないと、そのとき忙しかったプログラムの別の部分もログに残ります。
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

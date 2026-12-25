@@ -42,7 +42,6 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Podgląd dla gry:** „Szablon tempa” w osiągnięciach gry pokazuje kolejność, przerwę i przewidywany czas, zanim cokolwiek się stanie. Każda gra może mieć własny profil.
 - **Zapisuje się niewiele:** Tylko nazwy osiągnięć i sekundy między nimi, bez nazwy, bez SteamID, bez daty. Wstrzymana gra idzie dalej z tym samym szablonem, także offline (30 dni, do ustawienia, do usunięcia na stronie pamięci podręcznej).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Dodano – Aplikacja na Androida aktualizuje się sama

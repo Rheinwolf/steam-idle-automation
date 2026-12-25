@@ -42,7 +42,6 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Vista previa por juego:** «Plantilla de ritmo» en los logros de un juego muestra el orden, la pausa y la hora prevista antes de que pase nada. Cada juego puede tener su propio perfil.
 - **Se guarda poco:** Solo los nombres de los logros y los segundos entre ellos, ni nombre, ni SteamID, ni fecha. Un juego en pausa sigue con la misma plantilla, también sin conexión (30 días, ajustable, se borra en la página de caché).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Añadido – La app de Android se actualiza sola

@@ -48,7 +48,6 @@
 - **日志指出原因：** 如果窗口超过 1.5 秒没有响应，日志还会记录当时程序的哪个其他部分正在忙。
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

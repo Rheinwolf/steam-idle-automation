@@ -42,7 +42,6 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Voorbeeld per spel:** “Temposjabloon” bij de achievements van een spel toont volgorde, pauze en verwachte tijd voordat er iets gebeurt. Elk spel kan een eigen profiel hebben.
 - **Weinig wordt bewaard:** Alleen de namen van achievements en de seconden ertussen, geen naam, geen SteamID, geen datum. Een gepauzeerd spel gaat verder met hetzelfde sjabloon, ook offline (30 dagen, instelbaar, te verwijderen op de cachepagina).
 
-
 ## [4.9.0] – 2026-12-25
 
 ### Toegevoegd – De Android-app werkt zichzelf bij

@@ -48,7 +48,6 @@
 - **السجل يسمّي السبب:** إذا لم تستجب النافذة لأكثر من 1.5 ثانية، يسجّل السجل أيضًا أي جزء آخر من البرنامج كان مشغولًا.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

@@ -48,7 +48,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Das Protokoll nennt den Schuldigen:** Antwortet das Fenster länger als 1,5 Sekunden nicht, steht im Protokoll auch, welcher andere Teil des Programms gerade beschäftigt war.
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

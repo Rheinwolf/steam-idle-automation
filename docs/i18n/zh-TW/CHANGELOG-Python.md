@@ -48,7 +48,6 @@
 - **記錄指出原因：** 如果視窗超過 1.5 秒沒有回應，記錄還會寫下當時程式的哪個其他部分正在忙。
 - **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
-
 ## [4.8.9] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
