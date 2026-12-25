@@ -54,6 +54,7 @@ class Base:
         self.settings, self.t = Settings(language="en", **options), Translator("en")
         self.runners, self._want, self.lines, self.control, self.stopped = {}, [], [], None, False
         self.slot_pool = SteamSlotPool()
+        self.phones = None
         self.free = SimpleNamespace(baton=lambda: None, carry_on=mock.Mock(return_value=""))
         folder = tempfile.mkdtemp(prefix="steam_idle_")
         atexit.register(shutil.rmtree, folder, True)

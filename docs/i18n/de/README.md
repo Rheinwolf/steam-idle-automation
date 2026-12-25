@@ -430,6 +430,8 @@ steam-idle serve playtime
 | 4.8.7 | Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone | ✅ |
 | 4.8.8 | Android-App: von Grund auf neu im Pixel-Look | ✅ |
 | 4.8.9 | Internet-Ausfall: Die Spiele laufen weiter, danach vergleicht die App mit Steam, und eine Info-Tafel auf dem Handy zeigt das Ergebnis | ✅ |
+| 4.9.0 | Die Android-App aktualisiert sich selbst, direkt neben dem Changelog; die iPhone-App sagt, wenn es eine neue Version gibt | ✅ |
+| 4.9.5 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
 
 ## Community
 

@@ -477,36 +477,46 @@ term_wrap	Renvoi à la ligne
 back	Retour
 allow	Autoriser
 pair_again	Cette application a été entièrement refaite. Associe ton PC une nouvelle fois : sur le PC, ouvre Paramètres → Télécommande mobile et scanne le code QR. Rien ne change sur le PC.
-net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
+upd_title	Mises à jour de l'app
+upd_auto	Installer toute seule (recommandé)
+upd_load	Télécharger, puis demander
+upd_tell	Seulement prévenir
+upd_off	Désactivé
+upd_new	La version %1$s est là
+upd_current	L'app est à jour
+upd_checked	Dernière vérification : %1$s
+upd_look	Vérifier maintenant
+upd_looking	Recherche d'une nouvelle version…
+upd_get	Télécharger et installer
+upd_loading	Téléchargement… %1$s
+upd_ready	Téléchargée et vérifiée
+upd_install	Installer maintenant
+upd_installing	Installation… L'app se ferme un instant.
+upd_skip	Ignorer cette version
+upd_allow	Pour que l'app puisse se mettre à jour elle-même, autorise-la une fois à installer des apps.
+upd_silent	Ensuite, Android ne demande plus rien.
+upd_asks	Cette version d'Android demande quand même avant chaque mise à jour.
+upd_tap	La version %1$s est téléchargée. Touche pour l'installer.
+upd_done	L'app s'est mise à jour vers la version %1$s.
+upd_every	Vérifier toutes les
+upd_wifi	Télécharger seulement en Wi-Fi
+upd_when	Installer toute seule
+upd_unused	Dès que tu n'utilises pas l'app
+upd_night	La nuit, de 2 h à 5 h
+upd_charging	Installer seulement pendant la charge
+upd_tell_after	Me prévenir après une mise à jour
+upd_err_net	GitHub n'est pas joignable pour le moment.
+upd_err_file	Le fichier téléchargé n'est pas authentique ou est endommagé. Il a été supprimé.
+upd_err_space	Il n'y a pas assez d'espace libre pour la mise à jour.
+upd_err_install	Android n'a pas installé la mise à jour. %1$s
+upd_iphone	Un iPhone ne permet pas à une app venue de l'ordinateur de se mettre à jour elle-même. Télécharge le fichier sur ton ordinateur et installe-le comme la première fois, par exemple avec Sideloadly. Tes PC associés restent.
+upd_file	Obtenir le fichier
+upd_tell_new	Me signaler les nouvelles versions
 notify_blocked	Android bloque les notifications de cette application. Autorise-les dans les paramètres du téléphone.
 live_update	Progression en direct
 live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
 wallpaper	Couleurs du fond d’écran
 scheme_system	Comme le téléphone
-net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
-net_good	Le PC était hors ligne, mais tout va bien
-net_good_sub	Les jeux n'ont rien remarqué.
-net_partly	Le PC était hors ligne et Steam a raté quelque chose
-net_partly_sub	Steam a cligné des yeux. Pas l'application.
-net_unsure	Le PC était hors ligne et Steam reste muet
-net_unsure_sub	Tout n'a pas pu être vérifié.
-net_off_for	Hors ligne pendant %s
-net_li_games	Jeux restés actifs : %s
-net_li_time_ok	Temps de jeu arrivé chez Steam
-net_li_time_wait	Temps de jeu pas encore confirmé par Steam, jeux : %s
-net_li_time_missing	Temps de jeu non arrivé, minutes : %s
-net_li_time_unsure	Temps de jeu non vérifiable, jeux : %s
-net_li_time_short	Trop court pour mesurer le temps de jeu
-net_li_time_nokey	Temps de jeu non vérifié : pas de clé Steam Web API
-net_li_ach_ok	Succès arrivés : %s
-net_li_ach_wait	Succès encore en route : %s
-net_li_ach_missing	Succès non arrivés : %s
-net_li_ach_unsure	Succès non vérifiables : %s
-net_li_catch_up	L'application rattrape ce qui manque
-net_li_free	Free Packages a attendu et continue
-net_close	D'accord
-net_checking	Le PC était hors ligne. Comparaison avec Steam…
-net_title	Panne d'internet
 fleet_role_read	Lecture seule
 fleet_role_control	Commande
 fleet_role_admin	Admin
@@ -598,6 +608,31 @@ chat_keep_days	Supprimer les messages de cet appareil après
 ch_day_1	1 jour
 chat_shots	Pas de captures d'écran des discussions
 chat_shade	Masquer les discussions dans le sélecteur d'apps
+net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
+net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
+net_good	Le PC était hors ligne, mais tout va bien
+net_good_sub	Les jeux n'ont rien remarqué.
+net_partly	Le PC était hors ligne et Steam a raté quelque chose
+net_partly_sub	Steam a cligné des yeux. Pas l'application.
+net_unsure	Le PC était hors ligne et Steam reste muet
+net_unsure_sub	Tout n'a pas pu être vérifié.
+net_off_for	Hors ligne pendant %s
+net_li_games	Jeux restés actifs : %s
+net_li_time_ok	Temps de jeu arrivé chez Steam
+net_li_time_wait	Temps de jeu pas encore confirmé par Steam, jeux : %s
+net_li_time_missing	Temps de jeu non arrivé, minutes : %s
+net_li_time_unsure	Temps de jeu non vérifiable, jeux : %s
+net_li_time_short	Trop court pour mesurer le temps de jeu
+net_li_time_nokey	Temps de jeu non vérifié : pas de clé Steam Web API
+net_li_ach_ok	Succès arrivés : %s
+net_li_ach_wait	Succès encore en route : %s
+net_li_ach_missing	Succès non arrivés : %s
+net_li_ach_unsure	Succès non vérifiables : %s
+net_li_catch_up	L'application rattrape ce qui manque
+net_li_free	Free Packages a attendu et continue
+net_close	D'accord
+net_checking	Le PC était hors ligne. Comparaison avec Steam…
+net_title	Panne d'internet
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -36,6 +36,12 @@ data class Prefs(
     val chatKeyDays: Int = 7, val chatKeepDays: Int = 0, val chatShots: Boolean = false,
     /** the last outage of each PC (its id) whose report was seen here */
     val netSeen: Map<String, Long> = emptyMap(),
+    /** updates of this app (v4.9.0): `off`, `tell`, `load` (and tell) or `auto`; looked for every [updateHours] */
+    val updateMode: String = "auto", val updateHours: Int = 6, val updateWifi: Boolean = true,
+    /** by itself only when nobody uses the app (`unused`) or also only at `night`, and only on the charger */
+    val updateWhen: String = "unused", val updateCharging: Boolean = false, val updateTellAfter: Boolean = true,
+    /** the version the user does not want */
+    val updateSkip: String = "",
 ) {
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
@@ -49,6 +55,8 @@ data class Prefs(
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots)
         .put("netSeen", JSONObject(netSeen))
+        .put("updateMode", updateMode).put("updateHours", updateHours).put("updateWifi", updateWifi).put("updateWhen", updateWhen)
+        .put("updateCharging", updateCharging).put("updateTellAfter", updateTellAfter).put("updateSkip", updateSkip)
 
     /** The PC to open when the app starts, null = the overview. [ids] are all paired PCs in their order. */
     fun startPc(ids: List<String>): String? {
@@ -73,6 +81,7 @@ data class Prefs(
         val pingChoices = listOf(1, 3, 5, 10)
         val chatNotes = listOf("off", "some", "name", "full")
         val chatKeeps = listOf(0, 1, 7, 30, 90, 365)
+        val updateChoices = listOf(1, 6, 12, 24, 168)
 
         fun of(j: JSONObject): Prefs {
             val d = Prefs()
@@ -98,6 +107,9 @@ data class Prefs(
                 chatBurn = one(j.optInt("chatBurn"), ChatClient.BURN, 0), chatKeyDays = one(j.optInt("chatKeyDays"), ChatClient.KEY_DAYS, 7),
                 chatKeepDays = one(j.optInt("chatKeepDays"), chatKeeps, 0), chatShots = j.optBoolean("chatShots"),
                 netSeen = j.optJSONObject("netSeen")?.let { o -> o.keys().asSequence().associateWith { o.optLong(it) } }.orEmpty(),
+                updateMode = one(j.text("updateMode"), setOf("off", "tell", "load"), "auto"), updateHours = one(j.optInt("updateHours"), updateChoices, 6),
+                updateWifi = j.optBoolean("updateWifi", true), updateWhen = one(j.text("updateWhen"), setOf("night"), "unused"),
+                updateCharging = j.optBoolean("updateCharging"), updateTellAfter = j.optBoolean("updateTellAfter", true), updateSkip = j.text("updateSkip"),
             )
         }
     }

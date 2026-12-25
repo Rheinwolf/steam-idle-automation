@@ -477,36 +477,46 @@ term_wrap	긴 줄 바꿈
 back	뒤로
 allow	허용
 pair_again	이 앱은 처음부터 새로 만들어졌습니다. PC를 한 번 더 페어링해 주세요. PC에서 설정 → 휴대폰 리모컨을 열고 QR 코드를 스캔하세요. PC의 내용은 그대로 유지됩니다.
-net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.
+upd_title	앱 업데이트
+upd_auto	스스로 설치(권장)
+upd_load	내려받은 뒤 물어보기
+upd_tell	알리기만 하기
+upd_off	끄기
+upd_new	버전 %1$s이(가) 나왔습니다
+upd_current	앱이 최신 상태입니다
+upd_checked	마지막 확인: %1$s
+upd_look	지금 확인
+upd_looking	새 버전을 찾는 중…
+upd_get	내려받아 설치
+upd_loading	내려받는 중… %1$s
+upd_ready	내려받아 확인했습니다
+upd_install	지금 설치
+upd_installing	설치 중… 앱이 잠시 닫힙니다.
+upd_skip	이 버전 건너뛰기
+upd_allow	앱이 스스로 업데이트할 수 있도록 앱 설치를 한 번 허용해 주세요.
+upd_silent	그 뒤로는 Android가 더 이상 묻지 않습니다.
+upd_asks	이 Android 버전은 업데이트할 때마다 묻습니다.
+upd_tap	버전 %1$s을(를) 내려받았습니다. 탭하여 설치하세요.
+upd_done	앱이 버전 %1$s(으)로 업데이트되었습니다.
+upd_every	확인 간격
+upd_wifi	Wi-Fi에서만 내려받기
+upd_when	스스로 설치하는 때
+upd_unused	앱을 사용하지 않을 때
+upd_night	밤 2시부터 5시까지
+upd_charging	충전 중에만 설치
+upd_tell_after	업데이트 후 알리기
+upd_err_net	지금은 GitHub에 연결할 수 없습니다.
+upd_err_file	내려받은 파일이 진짜가 아니거나 손상되어 삭제했습니다.
+upd_err_space	업데이트에 필요한 저장 공간이 부족합니다.
+upd_err_install	Android가 업데이트를 설치하지 않았습니다. %1$s
+upd_iphone	iPhone은 컴퓨터에서 설치한 앱이 스스로 업데이트하는 것을 허용하지 않습니다. 컴퓨터에서 파일을 내려받아 처음처럼 설치하세요(예: Sideloadly). 연결된 PC는 그대로 유지됩니다.
+upd_file	파일 받기
+upd_tell_new	새 앱 버전 알리기
 notify_blocked	Android가 이 앱의 알림을 차단하고 있습니다. 휴대폰 설정에서 허용해 주세요.
 live_update	실시간 진행 상황
 live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다.
 wallpaper	배경화면 색상 사용
 scheme_system	휴대폰 설정과 동일
-net_state_offline	%s째 인터넷 없음. 게임은 계속 실행됩니다.
-net_good	PC가 오프라인이었지만 문제없습니다
-net_good_sub	게임은 눈치채지도 못했습니다.
-net_partly	PC가 오프라인인 동안 Steam이 일부를 놓쳤습니다
-net_partly_sub	Steam은 한눈을 팔았지만 앱은 아니었습니다.
-net_unsure	PC가 오프라인이었고 Steam은 답이 없습니다
-net_unsure_sub	모두 확인하지는 못했습니다.
-net_off_for	오프라인 %s
-net_li_games	계속 실행된 게임: %s
-net_li_time_ok	플레이 시간이 Steam에 도착했습니다
-net_li_time_wait	Steam이 아직 반영하지 않은 게임: %s
-net_li_time_missing	도착하지 않은 플레이 시간(분): %s
-net_li_time_unsure	플레이 시간을 확인할 수 없는 게임: %s
-net_li_time_short	너무 짧아 플레이 시간을 잴 수 없습니다
-net_li_time_nokey	플레이 시간 미확인: Steam Web API 키 없음
-net_li_ach_ok	도착한 도전 과제: %s
-net_li_ach_wait	아직 도착 중인 도전 과제: %s
-net_li_ach_missing	도착하지 않은 도전 과제: %s
-net_li_ach_unsure	확인할 수 없는 도전 과제: %s
-net_li_catch_up	빠진 부분은 앱이 채웁니다
-net_li_free	Free Packages가 기다렸다가 계속합니다
-net_close	확인
-net_checking	PC가 오프라인이었습니다. Steam과 비교 중…
-net_title	인터넷 끊김
 fleet_role_read	보기 전용
 fleet_role_control	제어
 fleet_role_admin	관리자
@@ -598,6 +608,31 @@ chat_keep_days	이 기기의 메시지 삭제 시점
 ch_day_1	1일
 chat_shots	채팅 스크린샷 금지
 chat_shade	앱 전환 화면에서 채팅 가리기
+net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.
+net_state_offline	%s째 인터넷 없음. 게임은 계속 실행됩니다.
+net_good	PC가 오프라인이었지만 문제없습니다
+net_good_sub	게임은 눈치채지도 못했습니다.
+net_partly	PC가 오프라인인 동안 Steam이 일부를 놓쳤습니다
+net_partly_sub	Steam은 한눈을 팔았지만 앱은 아니었습니다.
+net_unsure	PC가 오프라인이었고 Steam은 답이 없습니다
+net_unsure_sub	모두 확인하지는 못했습니다.
+net_off_for	오프라인 %s
+net_li_games	계속 실행된 게임: %s
+net_li_time_ok	플레이 시간이 Steam에 도착했습니다
+net_li_time_wait	Steam이 아직 반영하지 않은 게임: %s
+net_li_time_missing	도착하지 않은 플레이 시간(분): %s
+net_li_time_unsure	플레이 시간을 확인할 수 없는 게임: %s
+net_li_time_short	너무 짧아 플레이 시간을 잴 수 없습니다
+net_li_time_nokey	플레이 시간 미확인: Steam Web API 키 없음
+net_li_ach_ok	도착한 도전 과제: %s
+net_li_ach_wait	아직 도착 중인 도전 과제: %s
+net_li_ach_missing	도착하지 않은 도전 과제: %s
+net_li_ach_unsure	확인할 수 없는 도전 과제: %s
+net_li_catch_up	빠진 부분은 앱이 채웁니다
+net_li_free	Free Packages가 기다렸다가 계속합니다
+net_close	확인
+net_checking	PC가 오프라인이었습니다. Steam과 비교 중…
+net_title	인터넷 끊김
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

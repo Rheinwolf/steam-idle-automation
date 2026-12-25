@@ -477,36 +477,46 @@ term_wrap	लंबी पंक्तियाँ मोड़ें
 back	वापस
 allow	अनुमति दें
 pair_again	यह ऐप पूरी तरह नए सिरे से बनाया गया है। कृपया अपने PC को एक बार फिर से जोड़ें: PC पर सेटिंग्स → फ़ोन रिमोट खोलें और QR कोड स्कैन करें। PC पर सब कुछ वैसा ही रहेगा।
-net_ask	किसी ऐप को घर के नेटवर्क के डिवाइस तक पहुँचने देने से पहले Android पूछता है। इस अनुमति के बिना ऐप घर पर आपका PC नहीं ढूँढ सकता।
+upd_title	ऐप अपडेट
+upd_auto	अपने आप इंस्टॉल करें (सुझाया गया)
+upd_load	डाउनलोड करें, फिर पूछें
+upd_tell	केवल बताएँ
+upd_off	बंद
+upd_new	संस्करण %1$s आ गया है
+upd_current	ऐप अप-टू-डेट है
+upd_checked	पिछली जाँच: %1$s
+upd_look	अभी जाँचें
+upd_looking	नया संस्करण खोजा जा रहा है…
+upd_get	डाउनलोड करके इंस्टॉल करें
+upd_loading	डाउनलोड हो रहा है… %1$s
+upd_ready	डाउनलोड और जाँच पूरी
+upd_install	अभी इंस्टॉल करें
+upd_installing	इंस्टॉल हो रहा है… ऐप थोड़ी देर के लिए बंद होगा।
+upd_skip	यह संस्करण छोड़ें
+upd_allow	ऐप खुद को अपडेट कर सके, इसके लिए उसे एक बार ऐप इंस्टॉल करने की अनुमति दें।
+upd_silent	उसके बाद Android फिर नहीं पूछता।
+upd_asks	यह Android संस्करण फिर भी हर अपडेट से पहले पूछता है।
+upd_tap	संस्करण %1$s डाउनलोड हो गया है। इंस्टॉल करने के लिए टैप करें।
+upd_done	ऐप ने खुद को संस्करण %1$s पर अपडेट किया।
+upd_every	जाँच का अंतराल
+upd_wifi	केवल Wi-Fi पर डाउनलोड करें
+upd_when	अपने आप इंस्टॉल करने का समय
+upd_unused	जब आप ऐप इस्तेमाल नहीं कर रहे हों
+upd_night	रात में 2 से 5 बजे
+upd_charging	केवल चार्जिंग के दौरान इंस्टॉल करें
+upd_tell_after	अपडेट के बाद बताएँ
+upd_err_net	GitHub से अभी संपर्क नहीं हो पा रहा है।
+upd_err_file	डाउनलोड की गई फ़ाइल असली नहीं है या खराब है। उसे हटा दिया गया।
+upd_err_space	अपडेट के लिए पर्याप्त खाली जगह नहीं है।
+upd_err_install	Android ने अपडेट इंस्टॉल नहीं किया। %1$s
+upd_iphone	iPhone कंप्यूटर से डाले गए ऐप को खुद अपडेट नहीं होने देता। फ़ाइल कंप्यूटर पर डाउनलोड करें और पहली बार की तरह इंस्टॉल करें, जैसे Sideloadly से। जोड़े गए PC बने रहेंगे।
+upd_file	फ़ाइल पाएँ
+upd_tell_new	नए ऐप संस्करणों की सूचना दें
 notify_blocked	Android इस ऐप की सूचनाएँ रोक रहा है। कृपया फ़ोन की सेटिंग्स में उन्हें अनुमति दें।
 live_update	लाइव प्रगति
 live_update_hint	गेम चलते समय स्टेटस बार और लॉक स्क्रीन पर दिखाता है कि PC कहाँ तक पहुँचा है।
 wallpaper	वॉलपेपर के रंग
 scheme_system	फ़ोन के अनुसार
-net_state_offline	%s से इंटरनेट नहीं। गेम चल रहे हैं।
-net_good	पीसी ऑफ़लाइन था, पर सब ठीक है
-net_good_sub	गेम को पता भी नहीं चला।
-net_partly	पीसी ऑफ़लाइन था और Steam से कुछ छूट गया
-net_partly_sub	Steam की पलक झपकी, ऐप की नहीं।
-net_unsure	पीसी ऑफ़लाइन था और Steam चुप है
-net_unsure_sub	सब कुछ जाँचा नहीं जा सका।
-net_off_for	%s ऑफ़लाइन
-net_li_games	चलते रहे गेम: %s
-net_li_time_ok	खेल समय Steam तक पहुँचा
-net_li_time_wait	जिनका समय Steam ने अभी नहीं बताया, गेम: %s
-net_li_time_missing	नहीं पहुँचा खेल समय, मिनट: %s
-net_li_time_unsure	जिनका समय जाँचा नहीं जा सकता, गेम: %s
-net_li_time_short	खेल समय मापने के लिए बहुत कम
-net_li_time_nokey	खेल समय नहीं जाँचा: Steam Web API कुंजी नहीं है
-net_li_ach_ok	पहुँची उपलब्धियाँ: %s
-net_li_ach_wait	रास्ते में उपलब्धियाँ: %s
-net_li_ach_missing	नहीं पहुँची उपलब्धियाँ: %s
-net_li_ach_unsure	जाँची न जा सकी उपलब्धियाँ: %s
-net_li_catch_up	जो छूटा उसे ऐप पूरा करता है
-net_li_free	Free Packages रुका और अब जारी है
-net_close	ठीक है
-net_checking	पीसी ऑफ़लाइन था। Steam से मिलान जारी…
-net_title	इंटरनेट बंद होना
 fleet_role_read	केवल देखना
 fleet_role_control	नियंत्रण
 fleet_role_admin	एडमिन
@@ -598,6 +608,31 @@ chat_keep_days	इस डिवाइस के संदेश इतने स
 ch_day_1	1 दिन
 chat_shots	चैट के स्क्रीनशॉट नहीं
 chat_shade	ऐप स्विचर में चैट छिपाएँ
+net_ask	किसी ऐप को घर के नेटवर्क के डिवाइस तक पहुँचने देने से पहले Android पूछता है। इस अनुमति के बिना ऐप घर पर आपका PC नहीं ढूँढ सकता।
+net_state_offline	%s से इंटरनेट नहीं। गेम चल रहे हैं।
+net_good	पीसी ऑफ़लाइन था, पर सब ठीक है
+net_good_sub	गेम को पता भी नहीं चला।
+net_partly	पीसी ऑफ़लाइन था और Steam से कुछ छूट गया
+net_partly_sub	Steam की पलक झपकी, ऐप की नहीं।
+net_unsure	पीसी ऑफ़लाइन था और Steam चुप है
+net_unsure_sub	सब कुछ जाँचा नहीं जा सका।
+net_off_for	%s ऑफ़लाइन
+net_li_games	चलते रहे गेम: %s
+net_li_time_ok	खेल समय Steam तक पहुँचा
+net_li_time_wait	जिनका समय Steam ने अभी नहीं बताया, गेम: %s
+net_li_time_missing	नहीं पहुँचा खेल समय, मिनट: %s
+net_li_time_unsure	जिनका समय जाँचा नहीं जा सकता, गेम: %s
+net_li_time_short	खेल समय मापने के लिए बहुत कम
+net_li_time_nokey	खेल समय नहीं जाँचा: Steam Web API कुंजी नहीं है
+net_li_ach_ok	पहुँची उपलब्धियाँ: %s
+net_li_ach_wait	रास्ते में उपलब्धियाँ: %s
+net_li_ach_missing	नहीं पहुँची उपलब्धियाँ: %s
+net_li_ach_unsure	जाँची न जा सकी उपलब्धियाँ: %s
+net_li_catch_up	जो छूटा उसे ऐप पूरा करता है
+net_li_free	Free Packages रुका और अब जारी है
+net_close	ठीक है
+net_checking	पीसी ऑफ़लाइन था। Steam से मिलान जारी…
+net_title	इंटरनेट बंद होना
 road_title	घर से बाहर फ़ोन रिमोट (बिना VPN)
 road_hint	घर पर ऐप सीधे PC से बात करता है। बाहर वह आपके अपने Cloudflare खाते की डाक पेटी इस्तेमाल करता है; वहाँ से गुज़रने वाली बातें केवल यह फ़ोन और PC पढ़ सकते हैं।
 road_auto	खुद चुने (अनुशंसित)

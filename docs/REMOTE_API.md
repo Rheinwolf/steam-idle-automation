@@ -20,6 +20,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - `<FINGERPRINT>`: SHA-256 of the PC's certificate (DER), base64url without padding (43 characters). The app accepts only this certificate (pinning).
 - `<SECRET>`: pairing secret, 32 random bytes as base64url. It lets the phone take over a *new* certificate without scanning again (see *Certificate renewal*). Keep it secret like the code.
 - *New code* on the PC invalidates every paired phone at once (it also makes a new pairing secret).
+- Since 4.9.5 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-495).
 
 ## Transport and security
 
@@ -39,7 +40,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/` | – | the web page |
 | GET | `/icon.png` · `/manifest.webmanifest` | – | icon and PWA manifest (home screen) |
 | GET | `/api/v1/ping` | – | who is this PC (see below) |
-| GET | `/api/v1/cert` | – | `{"fingerprint", "proof"}` of the current certificate (`404` without encryption) |
+| GET | `/api/v1/cert` | – | `{"fingerprint", "proof"}` of the current certificate (`404` without encryption). `?phone=<id>` (4.9.5): the proof is made with that phone's secret |
 | GET | `/api/v1/pairing` | ✔ | `{"fingerprint", "secret"}` – for a phone paired by typing the address |
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
@@ -52,9 +53,10 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
+| GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
-Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
+Errors: `{"error": "…"}` with `400`, `401` (wrong code, or `"signed_out": true`), `403` (this phone's rights are not enough), `404`, `413`, `429`, `500`.
 
 ### `GET /api/v1/log?page=1`
 
@@ -123,6 +125,14 @@ ping and `os` was missing). To recognise the program use the ping, it does not t
 A client only translates: `title`, `sub` and the second value of each line are names of texts (`mobile/shared/strings/<language>.tsv`), the
 third value fills the text's `%s`. The first value is the mark: `ok`, `waiting`, `missing`, `unsure` or `info`. The report has more numbers
 (`games`, `minutes`, `missing_minutes`, `ach`, …) for clients that word it themselves.
+
+`me` (since 4.9.5; missing in older versions) tells the phone who it is and what it may do. Hide what is not allowed, but
+do not rely on it: the PC checks every request itself. With the shared code `id` is `""`. `login` and `log`: may this phone
+sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
+
+```json
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93"}
+```
 
 ### `GET /api/v1/games`
 
@@ -296,6 +306,46 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
 | `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
 
+## Phones and rights (4.9.5)
+
+Announced as `phones` in `capabilities`, only on an encrypted line. Every phone has an ID and a secret of its own (32 random
+bytes, base64url) instead of the code all phones share. That is what makes signing off a single phone possible.
+
+**Bringing a key.** Paired as always (code or one-time code), the phone makes its secret itself and sends it once:
+
+```jsonc
+POST /api/v1/phones
+{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "4.9.5"}
+→ {"ok": true, "phone": {"id": "k3v9…", "role": "control", …}}
+```
+
+The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
+`Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
+Phones paired before 4.9.5 do the same on their first contact, nobody has to scan again. A client that never joins keeps
+working with the shared code and has the rights of `remote_new_role`.
+
+**Rights** (`role`): `read` may look, `control` may also run commands, `admin` may also manage phones. New phones get
+`remote_new_role` (`control` or `read`, never `admin`). Only the PC or an admin phone makes a phone an admin.
+
+| Request to `/api/v1/phones` | Who | What it does |
+| --- | --- | --- |
+| `GET` | admin | `{"phones": […], "shared": {…}, "me": "<id>", "max": 32}` |
+| `{"do": "leave"}` | every phone with its own key | signs this phone off |
+| `{"do": "rename", "id", "name"}` | admin | another name; an empty one brings the phone's own back |
+| `{"do": "role", "id", "role"}` | admin | other rights |
+| `{"do": "remove", "id"}` | admin | signs that phone off; the ID `shared` renews the shared code |
+
+A phone in the list: `{"id", "name", "own_name", "model", "os", "app", "role", "paired", "seen", "way"}`. `seen` and `paired`
+are Unix times, `way` is how it came last. `shared` stands for browsers and older apps that use the shared code.
+
+Signing a phone off, or taking rights away from it, also renews the shared code where the phone could use it to get back in.
+Phones with a key of their own do not notice.
+
+**Signed off:** the phone gets `401` with `{"error": "signed out", "signed_out": true}`, but only if its one-time code is right;
+everybody else gets the usual `401`. It should say so kindly, stop asking and offer to pair again. **Not allowed:** `403` with
+`{"ok": false, "error": "<text>", "role": "read", "denied": "only_read"}`. Other errors carry a `code`: `invalid`, `unknown`
+(`404`), `full` (`409`, too many phones), `busy` (`429`, too many new phones in a minute).
+
 ## Native app checklist
 
 Both phone apps in `mobile/` follow these steps (`android-native`: `core/`, `AppModel.kt`, `watch/`; `ios-native`: `Core/`). For development without Steam, `python mobile/tool/fake_pc.py` runs the real Python server with made-up games.
@@ -360,7 +410,15 @@ How a phone learns the way. It asks at home, over the encrypted line only; the c
 { "enabled": true, "encrypted": true, "url": "https://steam-idle-relay-ab12c.example.workers.dev", "access": "<43 chars>", "key": "<43 chars>" }
 ```
 
-`access` opens the mailbox for phones, `key` seals the letters. Both are 32 bytes in base64url without padding. With `"enabled": false` the phone forgets the way. The key of the PC itself is never handed out; the phone's `access` is `base64url(HMAC-SHA256(PC key, "sia-relay-phone-v1"))`.
+`access` opens the mailbox for phones, `key` seals the letters. Both are 32 bytes in base64url without padding. With `"enabled": false` the phone forgets the way. The key of the PC itself is never handed out; the phone's `access` is made from it. Since 4.9.5 (mailbox version 3) it is different for every phone:
+
+```
+name   = first 8 bytes of SHA-256("sia-relay-name|" + phone ID)
+access = base64url(name | first 24 bytes of HMAC-SHA256(PC key, "sia-relay-phone-v2|" + name))
+```
+
+The mailbox can check that by itself, and the PC tells it which names are signed off. The shared code has a name there as well (`shared|` and a random number in place of the phone ID). A mailbox of version 1 or 2 knows only one
+`access` for all phones, `base64url(HMAC-SHA256(PC key, "sia-relay-phone-v1"))`; the PC then asks its user to set it up once more.
 
 ### The mailbox
 
@@ -370,9 +428,9 @@ How a phone learns the way. It asks at home, over the encrypted line only; the c
 | `POST /call` | phone | one letter in the body, the PC's letter as the answer |
 | `GET /phone` (version 2) | phone | WebSocket that only listens: `pc:1` / `pc:0` (is the PC connected?) and `ring` (there is news). At most 16 phones; the oldest line is closed with `4002` |
 | `POST /device` (version 2) | iPhone | registers for Apple's push, see below |
-| `GET /health` | both | `{"relay": 1, "version": 2, "pc": true, "push": false}`; `push`: Apple's key is there |
+| `GET /health` | both | `{"relay": 1, "version": 3, "pc": true, "push": false}`; `push`: Apple's key is there |
 
-All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
+All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `410` this phone was signed off (version 3), `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
 
 ### News on the road (version 2 of the mailbox, 4.7.5)
 
@@ -388,11 +446,11 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 { "id": "<the app's own name for this PC>", "token": "<device token, hex>", "texts": { "game_finished": "A game has reached its target." } }
 ```
 
-`texts` holds the wanted kinds with a general text in the phone's language. Empty `texts` make the mailbox forget the phone. At most 8 phones; without the secrets the answer is `409`. On `ring` the mailbox sends that text through Apple. The push also wakes the app, which fetches the sealed news and puts them in its place.
+`texts` holds the wanted kinds with a general text in the phone's language. Empty `texts` make the mailbox forget the phone, and so does signing it off (version 3: the entry belongs to the phone's `access`). At most 8 phones; without the secrets the answer is `409`. On `ring` the mailbox sends that text through Apple. The push also wakes the app, which fetches the sealed news and puts them in its place.
 
 ### The letter
 
-`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. The pairing secret never travels through the mailbox: a phone that was not paired at home cannot make a valid letter.
+`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 4.9.5 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox: a phone that was not paired at home cannot make a valid letter.
 
 ```json
 { "v": 1, "t": 1766500000, "m": "POST", "p": "/api/v1/action", "b": { "action": "playtime_stop" } }

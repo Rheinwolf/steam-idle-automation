@@ -477,36 +477,46 @@ term_wrap	Vai a capo
 back	Indietro
 allow	Consenti
 pair_again	Questa app è stata rifatta da zero. Associa di nuovo il PC: sul PC apri Impostazioni → Telecomando del telefono e scansiona il codice QR. Sul PC non cambia nulla.
-net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.
+upd_title	Aggiornamenti dell'app
+upd_auto	Installa da sola (consigliato)
+upd_load	Scarica, poi chiedi
+upd_tell	Solo avvisami
+upd_off	Disattivato
+upd_new	È arrivata la versione %1$s
+upd_current	L'app è aggiornata
+upd_checked	Ultimo controllo: %1$s
+upd_look	Controlla ora
+upd_looking	Cerco una nuova versione…
+upd_get	Scarica e installa
+upd_loading	Scaricamento… %1$s
+upd_ready	Scaricata e controllata
+upd_install	Installa ora
+upd_installing	Installazione… L'app si chiude per un momento.
+upd_skip	Salta questa versione
+upd_allow	Perché l'app possa aggiornarsi da sola, permettile una volta di installare app.
+upd_silent	Dopo, Android non chiede più.
+upd_asks	Questa versione di Android chiede comunque prima di ogni aggiornamento.
+upd_tap	La versione %1$s è scaricata. Tocca per installarla.
+upd_done	L'app si è aggiornata alla versione %1$s.
+upd_every	Controlla ogni
+upd_wifi	Scarica solo con il Wi-Fi
+upd_when	Installa da sola
+upd_unused	Appena non usi l'app
+upd_night	Di notte, dalle 2 alle 5
+upd_charging	Installa solo durante la ricarica
+upd_tell_after	Avvisami dopo un aggiornamento
+upd_err_net	GitHub non è raggiungibile in questo momento.
+upd_err_file	Il file scaricato non è autentico o è danneggiato. È stato eliminato.
+upd_err_space	Non c'è abbastanza spazio libero per l'aggiornamento.
+upd_err_install	Android non ha installato l'aggiornamento. %1$s
+upd_iphone	Un iPhone non permette a un'app installata dal computer di aggiornarsi da sola. Scarica il file sul computer e installalo come la prima volta, per esempio con Sideloadly. I tuoi PC associati restano.
+upd_file	Scarica il file
+upd_tell_new	Avvisami delle nuove versioni
 notify_blocked	Android blocca le notifiche di questa app. Consentile nelle impostazioni del telefono.
 live_update	Avanzamento in diretta
 live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.
 wallpaper	Colori dallo sfondo
 scheme_system	Come il telefono
-net_state_offline	Senza internet da %s. I giochi continuano.
-net_good	Il PC era offline, ma va tutto bene
-net_good_sub	I giochi non se ne sono nemmeno accorti.
-net_partly	Il PC era offline e Steam si è perso qualcosa
-net_partly_sub	Steam ha battuto ciglio. L'app no.
-net_unsure	Il PC era offline e Steam tace
-net_unsure_sub	Non è stato possibile controllare tutto.
-net_off_for	Offline per %s
-net_li_games	Giochi rimasti attivi: %s
-net_li_time_ok	Tempo di gioco arrivato a Steam
-net_li_time_wait	Tempo non ancora confermato da Steam, giochi: %s
-net_li_time_missing	Tempo di gioco non arrivato, minuti: %s
-net_li_time_unsure	Tempo di gioco non verificabile, giochi: %s
-net_li_time_short	Troppo breve per misurare il tempo di gioco
-net_li_time_nokey	Tempo di gioco non controllato: manca la chiave Steam Web API
-net_li_ach_ok	Achievement arrivati: %s
-net_li_ach_wait	Achievement ancora in viaggio: %s
-net_li_ach_missing	Achievement non arrivati: %s
-net_li_ach_unsure	Achievement non verificabili: %s
-net_li_catch_up	L'app recupera ciò che manca
-net_li_free	Free Packages ha aspettato e continua
-net_close	Va bene
-net_checking	Il PC era offline. Confronto con Steam…
-net_title	Internet assente
 fleet_role_read	Solo lettura
 fleet_role_control	Controllo
 fleet_role_admin	Admin
@@ -598,6 +608,31 @@ chat_keep_days	Elimina i messaggi su questo dispositivo dopo
 ch_day_1	1 giorno
 chat_shots	Niente screenshot delle chat
 chat_shade	Copri le chat nel selettore delle app
+net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.
+net_state_offline	Senza internet da %s. I giochi continuano.
+net_good	Il PC era offline, ma va tutto bene
+net_good_sub	I giochi non se ne sono nemmeno accorti.
+net_partly	Il PC era offline e Steam si è perso qualcosa
+net_partly_sub	Steam ha battuto ciglio. L'app no.
+net_unsure	Il PC era offline e Steam tace
+net_unsure_sub	Non è stato possibile controllare tutto.
+net_off_for	Offline per %s
+net_li_games	Giochi rimasti attivi: %s
+net_li_time_ok	Tempo di gioco arrivato a Steam
+net_li_time_wait	Tempo non ancora confermato da Steam, giochi: %s
+net_li_time_missing	Tempo di gioco non arrivato, minuti: %s
+net_li_time_unsure	Tempo di gioco non verificabile, giochi: %s
+net_li_time_short	Troppo breve per misurare il tempo di gioco
+net_li_time_nokey	Tempo di gioco non controllato: manca la chiave Steam Web API
+net_li_ach_ok	Achievement arrivati: %s
+net_li_ach_wait	Achievement ancora in viaggio: %s
+net_li_ach_missing	Achievement non arrivati: %s
+net_li_ach_unsure	Achievement non verificabili: %s
+net_li_catch_up	L'app recupera ciò che manca
+net_li_free	Free Packages ha aspettato e continua
+net_close	Va bene
+net_checking	Il PC era offline. Confronto con Steam…
+net_title	Internet assente
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -8,6 +8,23 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Neu – Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten
+- **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.
+- **Rechte:** Nur lesen, Steuern oder Admin, für jedes Handy. Nur ein Admin-Handy darf die anderen verwalten. Der PC prüft die Rechte bei jeder einzelnen Anfrage; die App blendet nur aus, was nicht erlaubt ist.
+- **Abgemeldet heißt draußen, auch unterwegs:** Jedes Handy hat jetzt einen eigenen Schlüssel zum PC und zum Cloudflare-Postfach. Bisher hat ein neuer Code das Postfach für alte Handys nicht geschlossen. Ein älteres Postfach lässt der PC einmal neu einrichten, die Handys merken davon nichts.
+- **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
+- **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
+
+## [4.9.0] – 2026-12-25
+
+### Neu – Die Android-App aktualisiert sich selbst
+- **Updates von selbst (Android):** Die App sucht auf GitHub nach einer neuen Version, lädt sie und installiert sie. Erlaube ihr einmal, Apps zu installieren; ab Android 12 fragt sie danach nicht mehr. Auf älteren Handys fragt Android jedes Mal. Der Knopf für sofort steht ganz oben unter „Was ist neu“.
+- **Wie du es magst:** Von selbst installieren, laden und fragen, nur Bescheid sagen oder aus. Unter „Erweitert“: wie oft sie nachsieht, nur im WLAN, wann sie installieren darf, nur beim Laden des Akkus.
+- **Geprüft, bevor sie installiert:** Die App vergleicht die Prüfsumme der Datei mit der von GitHub und die Signatur mit ihrer eigenen. Passt etwas nicht, wird die Datei gelöscht.
+- **iPhone:** Apple lässt nicht zu, dass sich eine vom Computer installierte App selbst ersetzt. Die App sagt, wenn es eine neue Version gibt, und führt zur Datei.
+
 ## [4.8.9] – 2026-12-25
 
 ### Neu – Internet-Ausfall: weiterlaufen, danach vergleichen

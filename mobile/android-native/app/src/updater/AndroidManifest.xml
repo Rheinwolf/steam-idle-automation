@@ -1,0 +1,10 @@
+<!-- The app updates itself from GitHub. Not part of a build for Google Play, which forbids it (app/build.gradle.kts, sia.store). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- the user has to allow it once: "install unknown apps" -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12 and newer: no question before an app replaces itself -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <application>
+        <receiver android:name="io.github.rheinwolf.steamidle.remote.watch.InstallAnswer" android:exported="false" />
+    </application>
+</manifest>

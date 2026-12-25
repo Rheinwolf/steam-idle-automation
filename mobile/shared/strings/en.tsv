@@ -477,36 +477,46 @@ term_wrap	Wrap long lines
 back	Back
 allow	Allow
 pair_again	This app was rebuilt from the ground up. Please pair your PC once more: on the PC open Settings → Phone remote and scan the QR code. Everything on the PC stays as it is.
-net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
+upd_title	App updates
+upd_auto	Install by itself (recommended)
+upd_load	Download, then ask me
+upd_tell	Only tell me
+upd_off	Off
+upd_new	Version %1$s is here
+upd_current	The app is up to date
+upd_checked	Last looked: %1$s
+upd_look	Look now
+upd_looking	Looking for a new version…
+upd_get	Download and install
+upd_loading	Downloading… %1$s
+upd_ready	Downloaded and checked
+upd_install	Install now
+upd_installing	Installing… The app closes for a moment.
+upd_skip	Skip this version
+upd_allow	So that the app can update itself, allow it once to install apps.
+upd_silent	After that, Android no longer asks.
+upd_asks	This Android version still asks before every update.
+upd_tap	Version %1$s is downloaded. Tap to install it.
+upd_done	The app updated itself to version %1$s.
+upd_every	Look every
+upd_wifi	Download only on Wi-Fi
+upd_when	Install by itself
+upd_unused	As soon as you do not use the app
+upd_night	At night, from 2 to 5 o'clock
+upd_charging	Install only while charging
+upd_tell_after	Tell me after an update
+upd_err_net	GitHub cannot be reached right now.
+upd_err_file	The downloaded file is not genuine or is damaged. It was deleted.
+upd_err_space	There is not enough free storage for the update.
+upd_err_install	Android did not install the update. %1$s
+upd_iphone	An iPhone does not allow an app from the computer to update itself. Load the file on your computer and install it the way you did the first time, for example with Sideloadly. Your paired PCs stay.
+upd_file	Get the file
+upd_tell_new	Tell me about new app versions
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
-net_state_offline	No internet for %s. The games keep running.
-net_good	The PC was offline, but all is well
-net_good_sub	The games did not even notice.
-net_partly	The PC was offline, and Steam missed something
-net_partly_sub	Steam blinked. The app did not.
-net_unsure	The PC was offline, and Steam keeps quiet about it
-net_unsure_sub	Not everything could be checked.
-net_off_for	Offline for %s
-net_li_games	Games that kept running: %s
-net_li_time_ok	Playtime arrived at Steam
-net_li_time_wait	Playtime Steam has not reported yet, games: %s
-net_li_time_missing	Playtime that did not arrive, minutes: %s
-net_li_time_unsure	Playtime that cannot be checked, games: %s
-net_li_time_short	Too short to measure the playtime
-net_li_time_nokey	Playtime not checked: no Steam Web API key
-net_li_ach_ok	Achievements that arrived: %s
-net_li_ach_wait	Achievements still on their way: %s
-net_li_ach_missing	Achievements that did not arrive: %s
-net_li_ach_unsure	Achievements that cannot be checked: %s
-net_li_catch_up	The app catches up on what is missing
-net_li_free	Free Packages waited and carries on
-net_close	All right
-net_checking	The PC was offline. Comparing with Steam …
-net_title	Internet outage
 fleet_role_read	Look only
 fleet_role_control	Control
 fleet_role_admin	Admin
@@ -598,6 +608,31 @@ chat_keep_days	Delete messages on this device after
 ch_day_1	1 day
 chat_shots	No screenshots of chats
 chat_shade	Cover chats in the app switcher
+net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
+net_state_offline	No internet for %s. The games keep running.
+net_good	The PC was offline, but all is well
+net_good_sub	The games did not even notice.
+net_partly	The PC was offline, and Steam missed something
+net_partly_sub	Steam blinked. The app did not.
+net_unsure	The PC was offline, and Steam keeps quiet about it
+net_unsure_sub	Not everything could be checked.
+net_off_for	Offline for %s
+net_li_games	Games that kept running: %s
+net_li_time_ok	Playtime arrived at Steam
+net_li_time_wait	Playtime Steam has not reported yet, games: %s
+net_li_time_missing	Playtime that did not arrive, minutes: %s
+net_li_time_unsure	Playtime that cannot be checked, games: %s
+net_li_time_short	Too short to measure the playtime
+net_li_time_nokey	Playtime not checked: no Steam Web API key
+net_li_ach_ok	Achievements that arrived: %s
+net_li_ach_wait	Achievements still on their way: %s
+net_li_ach_missing	Achievements that did not arrive: %s
+net_li_ach_unsure	Achievements that cannot be checked: %s
+net_li_catch_up	The app catches up on what is missing
+net_li_free	Free Packages waited and carries on
+net_close	All right
+net_checking	The PC was offline. Comparing with Steam …
+net_title	Internet outage
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

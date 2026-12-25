@@ -29,8 +29,8 @@ def phone() -> None:
     for lang in PHONE_TEXTS:
         path = PHONE / f"{lang}.tsv"
         old = path.read_text(encoding="utf-8").splitlines()
-        keep = [line for line in old if not line.startswith((*OWN, "road_"))]
-        road = [line for line in old if line.startswith("road_")]       # relay_l10n.py wants those at the end
+        keep = [line for line in old if not line.startswith((*OWN, "net_", "road_"))]
+        road = [line for line in old if line.startswith(("net_", "road_"))]       # net_l10n.py and relay_l10n.py want those at the end
         path.write_text("\n".join([*keep, *lines(lang), *road]) + "\n", encoding="utf-8", newline="\n")
 
 

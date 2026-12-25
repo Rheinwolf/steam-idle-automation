@@ -11,6 +11,12 @@ import javax.crypto.spec.SecretKeySpec
 const val API_VERSION = 1
 
 fun sha256(data: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").digest(data)
+/** The checksum of something too big for the memory, as text. */
+fun sha256(data: java.io.InputStream): String = MessageDigest.getInstance("SHA-256").let { sum ->
+    val piece = ByteArray(64 * 1024)
+    while (true) { val n = data.read(piece); if (n < 0) break; sum.update(piece, 0, n) }
+    sum.digest().hex()
+}
 fun hmac(key: ByteArray, data: ByteArray): ByteArray = Mac.getInstance("HmacSHA256").run { init(SecretKeySpec(key, algorithm)); doFinal(data) }
 fun ByteArray.hex(): String = joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
 fun ByteArray.b64(): String = B64.encode(this)

@@ -39,6 +39,7 @@ import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
 import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.News
@@ -79,6 +80,8 @@ class AppModel(
     /** The app before v4.8.8 was paired; this one cannot read its safe. */
     var oldApp by mutableStateOf(false); private set
     var message by mutableStateOf<String?>(null)
+    /** The page a tapped notification asks for, until it is open. */
+    var jump by mutableStateOf<Page?>(null)
 
     // ---- the open PC ----
     var openId by mutableStateOf<String?>(null); private set
