@@ -478,6 +478,28 @@
 | `swap_hours` | 12 | 交换卡牌 – 好友卡牌在多少小时内视为最新 (5.0.3) |
 | `swap_people` | [] | 交换卡牌 – 添加用户 (5.0.3) |
 | `swap_hidden` | [] | 交换卡牌 – 永不询问此人 (5.0.3) |
+| `mw_on` | on | 价格提醒 – 检查关注列表的价格（推荐） (4.9.9) |
+| `mw_minutes` | 30 | 价格提醒 – 检查间隔（分钟） (4.9.9) |
+| `mw_desktop` | on | 价格提醒 – 在这台电脑上显示消息 (4.9.9) |
+| `mw_phone` | on | 价格提醒 – 在手机上显示消息 (4.9.9) |
+| `mw_quiet` | off | 价格提醒 – 安静时段：此期间不提醒 (4.9.9) |
+| `mw_quiet_from` | 22 | 价格提醒 – 安静开始（点） (4.9.9) |
+| `mw_quiet_to` | 8 | 价格提醒 – 安静结束（点） (4.9.9) |
+| `mw_quiet_do` | later | 价格提醒 – 安静时段内的提醒 (4.9.9) |
+| `mw_new_drop` | 10 | 价格提醒 – 下跌多少 % 时通知（0 = 否） (4.9.9) |
+| `mw_new_rise` | 0 | 价格提醒 – 上涨多少 % 时通知（0 = 否） (4.9.9) |
+| `mw_new_days` | 7 | 价格提醒 – 变动的计算范围 (4.9.9) |
+| `mw_new_once` | off | 价格提醒 – 只提醒一次，然后关闭 (4.9.9) |
+| `mw_source` | lowest | 价格提醒 – 以哪个价格为准 (4.9.9) |
+| `mw_confirm` | 1 | 价格提醒 – 连续检查到多少次才提醒 (4.9.9) |
+| `mw_rearm` | 3 | 价格提醒 – 价格回调多少 % 后重新待命 (4.9.9) |
+| `mw_more` | 10 | 价格提醒 – 价格再变动多少 % 时再次提醒（0 = 否） (4.9.9) |
+| `mw_repeat_hours` | 0 | 价格提醒 – 持续期间每隔几小时提醒一次（0 = 否） (4.9.9) |
+| `mw_min_sold` | 0 | 价格提醒 – 仅当 24 小时内至少售出这么多件时提醒 (4.9.9) |
+| `mw_pause` | 8 | 价格提醒 – 两次询问之间的间隔（秒） (4.9.9) |
+| `mw_adapt` | on | 价格提醒 – 出现“请求过多”后自动放慢 (4.9.9) |
+| `mw_rest_minutes` | 5 | 价格提醒 – “请求过多”后的休息（分钟，每次加倍） (4.9.9) |
+| `mw_log_most` | 200 | 价格提醒 – 保留多少条以往提醒 (4.9.9) |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控
@@ -528,6 +550,19 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `started` = 有任务启动 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
+| `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 你的机器人的令牌 / 聊天编号或 @频道 / 群组话题（编号，0 = 无） |
+| `out_home_way` | `panel` | Home Assistant: 送达形式: `panel` = Home Assistant 内的通知, `notify` = 发给设备的消息（notify）, `event` = 供自动化使用的事件, `webhook` = Webhook（无需令牌） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 的地址 / 长期访问令牌 / 服务，例如 mobile_app_my_phone / Webhook 的 ID（请保密） |
+| `out_web_url` / `out_web_token` | – | 自己的地址（Webhook）: 地址（https://…） / 访问令牌（可选，以 Bearer 发送） |
+| `out_web_form` | `json` | 格式: `json` = 包含全部细节的 JSON, `slack` = Slack（也适用于 Mattermost、Rocket.Chat）, `text` = 纯文本 |
+| `out_home_alive` / `out_web_alive` | 0 | 存活信号间隔（分钟，0 = 无） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 关 / 22 / 8 | 安静时段：无声送达 / 安静开始（点） / 安静结束（点） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 关 / 200 | 汇总已完成的游戏（分钟，0 = 立即通知） / 写出这台电脑的名称 / 每天最多消息数 |
 | `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
 | `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
 | `phone_login_notify` | 开 | 需要登录时通知手机 |

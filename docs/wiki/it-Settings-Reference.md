@@ -478,6 +478,28 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (5.0.3) |
 | `swap_people` | [] | Scambia carte – Aggiungi persona (5.0.3) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (5.0.3) |
+| `mw_on` | on | Avviso di prezzo – Controlla i prezzi della lista osservati (consigliato) (4.9.9) |
+| `mw_minutes` | 30 | Avviso di prezzo – Controlla ogni … minuti (4.9.9) |
+| `mw_desktop` | on | Avviso di prezzo – Messaggio su questo PC (4.9.9) |
+| `mw_phone` | on | Avviso di prezzo – Messaggio sul telefono (4.9.9) |
+| `mw_quiet` | off | Avviso di prezzo – Ore di silenzio: nessun avviso in questo periodo (4.9.9) |
+| `mw_quiet_from` | 22 | Avviso di prezzo – Silenzio dalle (ora) (4.9.9) |
+| `mw_quiet_to` | 8 | Avviso di prezzo – Silenzio fino alle (ora) (4.9.9) |
+| `mw_quiet_do` | later | Avviso di prezzo – Avvisi delle ore di silenzio (4.9.9) |
+| `mw_new_drop` | 10 | Avviso di prezzo – Avvisa quando scende del … % (0 = no) (4.9.9) |
+| `mw_new_rise` | 0 | Avviso di prezzo – Avvisa quando sale del … % (0 = no) (4.9.9) |
+| `mw_new_days` | 7 | Avviso di prezzo – La variazione conta entro (4.9.9) |
+| `mw_new_once` | off | Avviso di prezzo – Avvisa una volta sola, poi disattiva (4.9.9) |
+| `mw_source` | lowest | Avviso di prezzo – Quale prezzo conta (4.9.9) |
+| `mw_confirm` | 1 | Avviso di prezzo – Avvisa solo dopo così tanti controlli di fila (4.9.9) |
+| `mw_rearm` | 3 | Avviso di prezzo – Di nuovo pronto quando il prezzo è tornato indietro del … % (4.9.9) |
+| `mw_more` | 10 | Avviso di prezzo – Avvisa ancora se il prezzo si muove di un altro … % (0 = no) (4.9.9) |
+| `mw_repeat_hours` | 0 | Avviso di prezzo – Ricorda ogni … ore finché dura (0 = no) (4.9.9) |
+| `mw_min_sold` | 0 | Avviso di prezzo – Avvisa solo se in 24 ore ne sono stati venduti almeno (4.9.9) |
+| `mw_pause` | 8 | Avviso di prezzo – Pausa tra due domande (secondi) (4.9.9) |
+| `mw_adapt` | on | Avviso di prezzo – Rallentare da solo dopo «troppe richieste» (4.9.9) |
+| `mw_rest_minutes` | 5 | Avviso di prezzo – Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta) (4.9.9) |
+| `mw_log_most` | 200 | Avviso di prezzo – Quanti avvisi passati conservare (4.9.9) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono
@@ -528,6 +550,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Notizie su Discord, Telegram e altro – Invia qui le notizie (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `price` = Avviso di prezzo, `started` = È stato avviato qualcosa |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sì | Indica i nomi dei giochi |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Arrivano sempre senza suono |
+| `out_discord_url` / `out_discord_card` | – / sì | Discord: URL del webhook (tienilo segreto) / Come scheda colorata invece di testo semplice |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token del tuo bot / Numero della chat o @canale / Argomento di un gruppo (numero, 0 = nessuno) |
+| `out_home_way` | `panel` | Home Assistant: Arriva come: `panel` = Avviso in Home Assistant, `notify` = Messaggio a un dispositivo (notify), `event` = Evento per automazioni, `webhook` = Webhook (senza token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Indirizzo di Home Assistant / Token di accesso a lunga durata / Servizio, ad esempio mobile_app_mio_telefono / ID del webhook (tienilo segreto) |
+| `out_web_url` / `out_web_token` | – | Un tuo indirizzo (webhook): Indirizzo (https://…) / Token di accesso (facoltativo, inviato come Bearer) |
+| `out_web_form` | `json` | Formato: `json` = JSON con tutti i dettagli, `slack` = Slack (anche Mattermost, Rocket.Chat), `text` = Testo semplice |
+| `out_home_alive` / `out_web_alive` | 0 | Segno di vita ogni (minuti, 0 = nessuno) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | no / 22 / 8 | Ore di silenzio: arrivano senza suono / Silenzio dalle (ora) / Silenzio fino alle (ora) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / no / 200 | Raggruppa i giochi finiti per (minuti, 0 = subito) / Indica il nome di questo PC / Numero massimo di messaggi al giorno |
 | `phone_login` (4.4.6) | sì | Accesso a Steam con il telefono: Consenti l'accesso con il telefono |
 | `phone_login_keep` | sì | Conserva questo accesso cifrato e rinnovalo da solo |
 | `phone_login_notify` | sì | Avvisa il telefono quando serve un accesso |

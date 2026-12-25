@@ -37,6 +37,11 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **Guarda soltanto:** il programma non invia, accetta o conferma mai un’offerta. Mostra la lista esatta e apre la pagina di scambio di Steam nel browser; componi l’offerta, la invii e la confermi tu. Un messaggio per la chat è pronto da copiare.
 - **«Scambia carte» nelle impostazioni:** cosa può ricevere ognuno, quante copie restano, carte foil, medaglie finite, limite di prezzo, giochi saltati e la pausa tra due inventari. In una finestra stretta l’inventario mostra ora un elenco invece di schede tagliate.
 
+### Una lista osservati con avviso di prezzo per il mercato di Steam (4.9.9)
+- **«Lista osservati» nell’inventario:** aggiungi oggetti con il clic destro, dal tuo inventario o da tutto il mercato, oppure con il link di una pagina del mercato. Per ognuno scegli un prezzo desiderato minimo e massimo, una variazione in percentuale, il periodo e un intervallo proprio.
+- **Avvisa soltanto:** l’avviso non compra e non vende mai nulla e interroga Steam senza il tuo accesso. Si fa sentire una volta, è di nuovo pronto quando il prezzo è tornato indietro e arriva su PC e telefono. Nelle ore di silenzio aspetta che finiscano.
+- **«Avviso di prezzo» nelle impostazioni:** ogni quanto controlla, quale prezzo conta, quanti controlli di fila servono, promemoria, ore di silenzio e la pausa tra due domande. Se è troppo per Steam, rallenta da solo.
+
 ### L’inventario ricorda tutto (4.7.6)
 - **Contenuto e prezzi restano:** la pagina Inventario si apre subito con l’ultimo stato noto, anche senza internet o senza accesso. I prezzi vecchi diventano grigi invece di sparire. Non si vende mai in base a un prezzo vecchio; prima si chiede di nuovo a Steam.
 - **«Storico prezzi»:** il clic destro su un oggetto mostra il suo grafico con i pezzi venduti; in più ci sono una colonna con la tendenza a 30 giorni e l’esportazione in CSV. «Valore nel tempo» mostra quanto valeva il tuo inventario giorno per giorno.
@@ -141,3 +146,34 @@ Scheda principale dopo **📊 Statistiche**: cerca offline in tutto il catalogo 
 
 ## 🔎 Ricerca in ogni colonna (3.0.2)
 Ogni tabella ha un campo di ricerca per colonna: testo, `!parola` (senza), `>20`, `<5`, `5..10`, `a | b` (oppure).
+
+## Notizie su Discord, Telegram e altro (4.9.8)
+
+Tutto è spento finché non lo attivi e usi i tuoi accessi; non c'è alcun servizio comune in mezzo. Discord e Telegram possono leggere ciò che viene inviato lì. Indirizzi e token sono salvati cifrati e non compaiono mai nel registro.
+
+- **Quattro nuovi posti per le notizie:** Discord, Telegram, Home Assistant e qualsiasi tuo webhook (n8n, Node-RED, Slack …). Giochi finiti, arresti, pacchetti gratuiti, eventi Steam, interruzioni di internet e il rapporto del mattino arrivano lì, anche senza telefono.
+- **Ognuno usa i propri accessi:** non c'è alcun servizio comune in mezzo e tutto è spento finché non lo attivi. Indirizzi e token sono salvati cifrati e oscurati nel registro.
+- **Ogni posto ha le sue regole:** quali messaggi, con o senza nomi dei giochi, silenziosi o no. Ore di silenzio, raccolta e limite giornaliero valgono per tutti. Home Assistant e il tuo indirizzo possono ricevere anche un segno di vita regolare.
+- **Prima provare, poi fidarsi:** ogni posto ha un pulsante di prova e dice chiaramente che cosa non va. La chat di Telegram si trova con un clic. Se un servizio si blocca, gli altri e i giochi continuano.
+
+### Discord
+
+1. In Discord: clic destro sul tuo canale → Modifica canale → Integrazioni → Webhook → Nuovo webhook.
+2. Copia l'URL del webhook e incollalo qui sopra.
+3. Invia una prova, poi attiva.
+
+### Telegram
+
+1. In Telegram scrivi /newbot a @BotFather, scegli un nome e incolla il token qui sopra.
+2. Apri il tuo nuovo bot, tocca Avvia e scrivigli qualcosa.
+3. Premi «Trova la mia chat», invia una prova, poi attiva.
+
+### Home Assistant
+
+1. In Home Assistant apri il tuo profilo → Sicurezza → crea un token di accesso a lunga durata e incollalo qui sopra. La via «webhook» non richiede token, solo l'ID del trigger webhook.
+2. Invia una prova, poi attiva.
+Come evento (steam_idle_message) o webhook, le tue automazioni possono reagire a kind, title e text.
+
+### Un tuo indirizzo (webhook)
+
+Per tutto il resto che accetta un webhook, come n8n, Node-RED, Slack, Mattermost o un tuo script. Fuori dalla rete di casa l'indirizzo deve iniziare con https.

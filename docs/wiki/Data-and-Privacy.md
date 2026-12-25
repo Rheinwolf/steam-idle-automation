@@ -26,6 +26,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam market: every item of the Steam market with price and offers. Refresh walks through the market again and deletes nothing. |
 | `market_history.db` (4.8.2) | Price histories of the market: What every item on the Steam market used to cost, in a file of its own (market_history.db). Refreshing goes on loading what is missing. |
 | `card_swaps` / `steam_cache.db` (5.0.3) | Your friend list and the trading cards of the people you compared with. |
+| `market_watch.json` (4.9.9) | Watch list / Price alarm |
 | `own_games.json` (4.1.5) | your own games of the last minutes, so that the next program does not take them for another device |
 | `eta_stats.json` | what the time estimate has learned |
 | `window_python.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
@@ -69,6 +70,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
 - Notifications – straight from the phone app (4.7.5): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
 - Messenger (4.9.6): Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle. The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
+- News to Discord, Telegram, Home Assistant or your own address (4.9.8, only if you set it up): the message goes there directly from your PC. Discord and Telegram can read it and see your IP address. Names of games can be left out.
 
 ## Secrets
 

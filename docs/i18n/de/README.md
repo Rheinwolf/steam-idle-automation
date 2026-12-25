@@ -438,6 +438,10 @@ steam-idle serve playtime
 | 4.9.5 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
 | 4.9.6 | Messenger zwischen PC und Handys: Einzel- und Gruppenchats, Ende-zu-Ende verschlüsselt | ✅ |
 | 4.9.7 | Achievement-Sets mit Balken und eigenem Ziel; das Freischalten von Hand lässt Unerreichbares aus | ✅ |
+| 4.9.8 | Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse, je mit eigener Meldungsauswahl und Testknopf | ✅ |
+| 4.9.9 | Eine Merkliste für Gegenstände auf dem Steam-Markt mit Preisalarm auf PC und Handy | ✅ |
+| 5.0.0 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
+| 5.0.1 | iPhone-App: Der Messenger geht in der Demo und sagt Bescheid, wenn der Schlüsselbund zu ist | ✅ |
 | 5.0.3 | Doppelte Sammelkarten eins zu eins mit Freunden tauschen | ✅ |
 
 ## Community

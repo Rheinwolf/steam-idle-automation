@@ -37,6 +37,11 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **Elle ne fait que regarder :** l’application n’envoie, n’accepte et ne confirme jamais d’offre. Elle montre la liste exacte et ouvre la page d’échange de Steam dans ton navigateur ; tu composes l’offre, l’envoies et la confirmes toi-même. Un message pour le chat est prêt à copier.
 - **« Échanger des cartes » dans les réglages :** ce que chacun peut recevoir, les exemplaires à garder, cartes brillantes, badges terminés, limite de prix, jeux ignorés et pause entre deux inventaires. Dans une fenêtre étroite, l’inventaire montre désormais une liste au lieu d’onglets coupés.
 
+### Une liste de suivi avec alerte de prix pour le marché Steam (4.9.9)
+- **« Liste de suivi » dans l’inventaire :** ajoute des objets d’un clic droit, depuis ton inventaire ou tout le marché, ou par le lien d’une page du marché. Pour chacun, tu choisis un prix souhaité minimal et maximal, une variation en pour cent, la période et un intervalle propre.
+- **Elle ne fait que prévenir :** l’alerte n’achète et ne vend jamais rien et interroge Steam sans ta connexion. Elle se déclenche une fois, est prête à nouveau quand le prix est revenu, et arrive sur le PC et le téléphone. Pendant les heures calmes, elle attend leur fin.
+- **« Alerte de prix » dans les réglages :** fréquence, prix pris en compte, nombre de vérifications de suite, rappels, heures calmes et pause entre deux questions. Si c’est trop pour Steam, elle ralentit d’elle-même.
+
 ### L’inventaire se souvient de tout (4.7.6)
 - **Contenu et prix restent :** la page Inventaire s’ouvre aussitôt avec le dernier état connu, même hors ligne ou sans connexion au compte. Les anciens prix deviennent gris au lieu de disparaître. Rien n’est jamais vendu d’après un ancien prix ; Steam est d’abord interrogé à nouveau.
 - **« Historique des prix » :** un clic droit sur un objet montre son graphique avec les quantités vendues ; s’y ajoutent une colonne de tendance sur 30 jours et l’export en CSV. « Valeur dans le temps » montre ce que ton inventaire valait jour après jour.
@@ -141,3 +146,34 @@ Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le cata
 
 ## 🔎 Recherche dans chaque colonne (3.0.2)
 Chaque tableau a un champ de recherche par colonne : texte, `!mot` (sans), `>20`, `<5`, `5..10`, `a | b` (ou).
+
+## Messages vers Discord, Telegram et plus (4.9.8)
+
+Tout est désactivé jusqu'à ce que vous l'activiez, et vous utilisez vos propres accès ; aucun service commun ne s'interpose. Discord et Telegram peuvent lire ce qui y est envoyé. Les adresses et les jetons sont enregistrés chiffrés et n'apparaissent jamais dans le journal.
+
+- **Quatre nouveaux endroits pour les messages :** Discord, Telegram, Home Assistant et tout webhook à vous (n8n, Node-RED, Slack …). Jeux terminés, arrêts, paquets gratuits, événements Steam, pannes d'internet et rapport du matin y arrivent, même sans téléphone.
+- **Chacun utilise ses propres accès :** aucun service commun ne s'interpose, et tout est désactivé jusqu'à ce que vous l'activiez. Adresses et jetons sont enregistrés chiffrés et masqués dans le journal.
+- **Chaque endroit a ses règles :** quels messages, avec ou sans noms de jeux, silencieux ou non. Les heures de repos, le regroupement et la limite par jour valent pour tous. Home Assistant et votre propre adresse peuvent aussi recevoir un signe de vie régulier.
+- **Tester avant de faire confiance :** chaque endroit a un bouton de test et dit clairement ce qui ne va pas. Le chat Telegram se trouve d'une pression. Si un service bloque, les autres et les jeux continuent.
+
+### Discord
+
+1. Dans Discord : clic droit sur votre salon → Modifier le salon → Intégrations → Webhooks → Nouveau webhook.
+2. Copiez l'URL du webhook et collez-la ci-dessus.
+3. Envoyez un test, puis activez.
+
+### Telegram
+
+1. Dans Telegram, écrivez /newbot à @BotFather, choisissez un nom et collez le jeton ci-dessus.
+2. Ouvrez votre nouveau bot, touchez Démarrer et écrivez-lui n'importe quoi.
+3. Appuyez sur « Trouver mon chat », envoyez un test, puis activez.
+
+### Home Assistant
+
+1. Dans Home Assistant, ouvrez votre profil → Sécurité → créez un jeton d'accès longue durée et collez-le ci-dessus. La voie « webhook » n'a pas besoin de jeton, seulement de l'ID du déclencheur webhook.
+2. Envoyez un test, puis activez.
+En tant qu'événement (steam_idle_message) ou webhook, vos automatisations peuvent réagir à kind, title et text.
+
+### Votre propre adresse (webhook)
+
+Pour tout ce qui accepte un webhook, par exemple n8n, Node-RED, Slack, Mattermost ou votre propre script. En dehors de votre réseau domestique, l'adresse doit commencer par https.

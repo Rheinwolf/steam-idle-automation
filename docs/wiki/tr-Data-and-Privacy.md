@@ -26,6 +26,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam pazarı: Steam pazarının her eşyası, fiyatı ve teklifleriyle. Yenile pazarı baştan dolaşır ve hiçbir şey silmez. |
 | `market_history.db` (4.8.2) | Pazarın fiyat geçmişleri: Steam pazarındaki her eşyanın eskiden ne kadar tuttuğu, ayrı bir dosyada (market_history.db). Yenilemek eksikleri yüklemeye devam eder. |
 | `card_swaps` / `steam_cache.db` (5.0.3) | Arkadaş listen ve karşılaştırdığın kişilerin kartları. |
+| `market_watch.json` (4.9.9) | İzleme listesi / Fiyat alarmı |
 | `own_games.json` (4.1.5) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `window_python.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
@@ -69,6 +70,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Dışarıdayken telefon kumandası (4.5.9, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
 - Bildirimler – doğrudan telefon uygulamasından (4.7.5): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Mesajlaşma (4.9.6): Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir. PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
+- Discord, Telegram, Home Assistant veya kendi adresinize bildirimler (4.9.8, yalnızca siz ayarlarsanız): ileti doğrudan bilgisayarınızdan gider. Discord ve Telegram onu okuyabilir ve IP adresinizi görür. Oyun adları çıkarılabilir.
 
 ## Gizli bilgiler
 

@@ -26,6 +26,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `market_catalog` / `steam_cache.db` (4.7.6) | Mercato di Steam: ogni oggetto del mercato di Steam con prezzo e offerte. Aggiorna ripercorre il mercato e non elimina nulla. |
 | `market_history.db` (4.8.2) | Andamenti dei prezzi del mercato: Quanto costava prima ogni oggetto del mercato di Steam, in un file a parte (market_history.db). Aggiornare continua a caricare ciò che manca. |
 | `card_swaps` / `steam_cache.db` (5.0.3) | La tua lista amici e le carte delle persone con cui hai confrontato. |
+| `market_watch.json` (4.9.9) | Lista osservati / Avviso di prezzo |
 | `own_games.json` (4.1.5) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `window_python.json` | dov'era la finestra l'ultima volta (monitor, posizione, dimensione, ingrandita/schermo intero) |
@@ -69,6 +70,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Telecomando fuori casa (4.5.9, solo se lo configuri): i messaggi sigillati passano dal tuo account Cloudflare. Cloudflare vede indirizzi internet, ora e dimensione, ma non il contenuto.
 - Notifiche – direttamente dall'app del telefono (4.7.5): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 - Messenger (4.9.6): Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo. Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
+- Notizie su Discord, Telegram, Home Assistant o un tuo indirizzo (4.9.8, solo se le configuri): il messaggio parte direttamente dal tuo PC. Discord e Telegram possono leggerlo e vedono il tuo indirizzo IP. I nomi dei giochi si possono omettere.
 
 ## Segreti
 

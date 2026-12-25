@@ -26,6 +26,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `market_catalog` / `steam_cache.db` (4.7.6) | Mercado da Steam: cada item do mercado da Steam com preço e ofertas. Atualizar percorre o mercado de novo e não exclui nada. |
 | `market_history.db` (4.8.2) | Históricos de preços do mercado: Quanto cada item do mercado da Steam custava antes, em um arquivo próprio (market_history.db). Atualizar continua carregando o que falta. |
 | `card_swaps` / `steam_cache.db` (5.0.3) | Sua lista de amigos e as cartas das pessoas com quem você comparou. |
+| `market_watch.json` (4.9.9) | Lista de observação / Alarme de preço |
 | `own_games.json` (4.1.5) | seus próprios jogos dos últimos minutos, para o próximo programa não achar que é outro dispositivo |
 | `eta_stats.json` | o que a estimativa de tempo aprendeu |
 | `window_python.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
@@ -69,6 +70,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 - Controle fora de casa (4.5.9, só se você configurar): mensagens lacradas passam pela sua própria conta da Cloudflare. A Cloudflare vê endereços de internet, horário e tamanho, mas não o conteúdo.
 - Notificações – direto do app do celular (4.7.5): As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
 - Mensageiro (4.9.6): Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
+- Avisos no Discord, Telegram, Home Assistant ou em um endereço seu (4.9.8, só se você configurar): a mensagem sai direto do seu PC. O Discord e o Telegram podem lê-la e veem seu endereço IP. Os nomes dos jogos podem ser omitidos.
 
 ## Segredos
 

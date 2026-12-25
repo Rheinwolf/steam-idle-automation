@@ -12,6 +12,27 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Ayarlarda “Kart takası”:** herkesin ne alabileceği, kaç kopyanın kalacağı, parlak kartlar, tamamlanmış rozetler, fiyat sınırı, atlanan oyunlar ve iki envanter arasındaki ara. Dar bir pencerede envanter artık kesik sekmeler yerine bir liste gösterir.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
+## [5.0.0] – 2026-12-25
+
+### Düzeltildi – Pencere açılırken veya kapanırken nadir çökme
+- **Bellek her zaman doğru yerde temizlenir:** 4.7.0'dan beri pencere açıkken belleği yalnızca pencereyi çizen iş parçacığı temizler. Başlangıçta ve kapanışta bunu hâlâ başka bir iş parçacığı yapabiliyor ve kendisine ait olmayan bir pencereyi sökebiliyordu. Artık kural ilk pencereden en sona kadar geçerli.
+- **Güncellemeler için neden önemli:** Eski sürüm kapanırken işi yenisine devreder. O anda bir çökme bu devri engelleyebilirdi.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
+## [4.9.9] – 2026-12-25
+
+### Eklendi – Steam pazarı için fiyat alarmlı izleme listesi
+- **Envanterde “İzleme listesi”:** eşyaları envanterinden ya da tüm pazardan sağ tıkla veya bir pazar sayfasının bağlantısıyla ekle. Her biri için en düşük ve en yüksek istediğin fiyatı, yüzde olarak değişimi, süreyi ve kendi aralığını seçersin.
+- **Yalnızca haber verir:** alarm asla bir şey almaz ya da satmaz ve Steam'e senin girişin olmadan sorar. Bir kez haber verir, fiyat geri dönünce yeniden hazır olur ve PC'ye ve telefona gelir. Sessiz saatlerde bitmelerini bekler.
+- **Ayarlarda “Fiyat alarmı”:** ne sıklıkla denetlediği, hangi fiyatın geçerli olduğu, art arda kaç denetim gerektiği, hatırlatmalar, sessiz saatler ve iki soru arasındaki ara. Steam için fazla olursa kendiliğinden yavaşlar.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [4.9.7] – 2026-12-25
 
 ### Hedefli başarım setleri

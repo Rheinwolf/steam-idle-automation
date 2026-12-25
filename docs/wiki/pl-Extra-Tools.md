@@ -37,6 +37,11 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **Tylko patrzy:** program nigdy nie wysyła, nie przyjmuje ani nie potwierdza oferty. Pokazuje dokładną listę i otwiera stronę wymiany Steam w przeglądarce; ofertę składasz, wysyłasz i potwierdzasz samodzielnie. Wiadomość na czat jest gotowa do skopiowania.
 - **„Wymiana kart” w ustawieniach:** co każdy może dostać, ile sztuk zostaje, karty foliowane, ukończone odznaki, limit ceny, pomijane gry i przerwa między ekwipunkami. W wąskim oknie ekwipunek pokazuje teraz listę zamiast uciętych kart.
 
+### Lista obserwowanych z alarmem cenowym dla rynku Steam (4.9.9)
+- **„Obserwowane” w ekwipunku:** dodawaj przedmioty prawym przyciskiem, z ekwipunku lub całego rynku, albo linkiem strony rynku. Dla każdego wybierasz najniższą i najwyższą wymarzoną cenę, zmianę w procentach, okres i własny odstęp.
+- **Tylko informuje:** alarm nigdy niczego nie kupuje ani nie sprzedaje i pyta Steam bez twojego logowania. Odzywa się raz, jest gotowy ponownie, gdy cena się cofnie, i trafia na PC oraz telefon. W czasie ciszy czeka na jej koniec.
+- **„Alarm cenowy” w ustawieniach:** jak często sprawdza, która cena się liczy, ile sprawdzeń z rzędu potrzeba, przypomnienia, cisza i przerwa między pytaniami. Gdy dla Steam to za dużo, sam zwalnia.
+
 ### Ekwipunek pamięta wszystko (4.7.6)
 - **Zawartość i ceny zostają:** strona Ekwipunek otwiera się od razu z ostatnim znanym stanem, także bez internetu i bez logowania. Stare ceny szarzeją, zamiast znikać. Nic nie jest sprzedawane według starej ceny; najpierw program pyta Steam ponownie.
 - **„Historia cen”:** kliknięcie prawym przyciskiem na przedmiot pokazuje wykres z liczbą sprzedanych sztuk; jest też kolumna z trendem 30 dni i eksport do CSV. „Wartość w czasie” pokazuje, ile twój ekwipunek był wart dzień po dniu.
@@ -141,3 +146,34 @@ Osobna główna karta po **📊 Statystyki**: przeszukuje offline cały zapisany
 
 ## 🔎 Szukanie w każdej kolumnie (3.0.2)
 Każda tabela ma pole wyszukiwania w każdej kolumnie: tekst, `!słowo` (bez), `>20`, `<5`, `5..10`, `a | b` (lub).
+
+## Wiadomości na Discord, Telegram i inne (4.9.8)
+
+Wszystko jest wyłączone, dopóki tego nie włączysz, i używasz własnych dostępów; pośrodku nie ma żadnej wspólnej usługi. Discord i Telegram mogą czytać to, co tam trafia. Adresy i tokeny są zapisywane w postaci zaszyfrowanej i nigdy nie pojawiają się w dzienniku.
+
+- **Cztery nowe miejsca na wiadomości:** Discord, Telegram, Home Assistant i dowolny własny webhook (n8n, Node-RED, Slack …). Trafiają tam ukończone gry, zatrzymania, darmowe pakiety, wydarzenia Steam, awarie internetu i raport poranny, także bez telefonu.
+- **Każdy używa własnych dostępów:** pośrodku nie ma żadnej wspólnej usługi, a wszystko jest wyłączone, dopóki tego nie włączysz. Adresy i tokeny są zapisywane w postaci zaszyfrowanej i zamazywane w dzienniku.
+- **Każde miejsce ma swoje zasady:** które wiadomości, z nazwami gier czy bez, po cichu czy nie. Cisza nocna, zbieranie i limit dzienny obowiązują wszędzie. Home Assistant i własny adres mogą też dostawać regularny znak życia.
+- **Najpierw test, potem zaufanie:** każde miejsce ma przycisk testu i jasno mówi, co jest nie tak. Czat Telegrama znajdziesz jednym przyciskiem. Gdy jedna usługa się zawiesi, inne i gry działają dalej.
+
+### Discord
+
+1. W Discordzie: kliknij kanał prawym przyciskiem → Edytuj kanał → Integracje → Webhooki → Nowy webhook.
+2. Skopiuj adres URL webhooka i wklej go powyżej.
+3. Wyślij test, a potem włącz.
+
+### Telegram
+
+1. W Telegramie napisz /newbot do @BotFather, wybierz nazwę i wklej token powyżej.
+2. Otwórz nowego bota, dotknij Start i napisz do niego cokolwiek.
+3. Naciśnij „Znajdź mój czat”, wyślij test, a potem włącz.
+
+### Home Assistant
+
+1. W Home Assistant otwórz swój profil → Bezpieczeństwo → utwórz długoterminowy token dostępu i wklej go powyżej. Droga „webhook” nie wymaga tokenu, tylko ID wyzwalacza webhook.
+2. Wyślij test, a potem włącz.
+Jako zdarzenie (steam_idle_message) lub webhook twoje automatyzacje mogą reagować na kind, title i text.
+
+### Własny adres (webhook)
+
+Dla wszystkiego innego, co przyjmuje webhook, na przykład n8n, Node-RED, Slack, Mattermost lub własny skrypt. Poza siecią domową adres musi zaczynać się od https.

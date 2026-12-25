@@ -12,6 +12,27 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **„Karten tauschen“ in den Einstellungen:** Was jeder bekommen darf, wie viele Stück bleiben, Glanzkarten, fertige Abzeichen, Preisgrenze, ausgelassene Spiele und die Pause zwischen zwei Inventaren. In einem schmalen Fenster zeigt das Inventar jetzt eine Auswahlliste statt abgeschnittener Reiter.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
+## [5.0.0] – 2026-12-25
+
+### Behoben – Seltener Absturz, während das Fenster auf- oder zugeht
+- **Der Speicher wird immer an der richtigen Stelle aufgeräumt:** Seit 4.7.0 räumt bei offenem Fenster nur der Thread auf, der das Fenster zeichnet. Beim Starten und Beenden konnte das noch ein anderer Thread tun und dabei ein Fenster zerlegen, das ihm nicht gehört. Jetzt gilt die Regel vom ersten Fenster bis ganz zum Schluss.
+- **Warum das für Updates wichtig ist:** Während die alte Version schließt, übergibt sie an die neue. Ein Absturz in diesem Moment hätte die Übergabe verhindern können.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
+## [4.9.9] – 2026-12-25
+
+### Neu – Eine Merkliste mit Preisalarm für den Steam-Markt
+- **„Merkliste“ im Inventar:** Gegenstände kommen per Rechtsklick darauf, aus deinem Inventar oder dem ganzen Markt, oder über den Link einer Marktseite. Für jeden stellst du Wunschpreise nach unten und oben, eine Änderung in Prozent, den Zeitraum und einen eigenen Abstand ein.
+- **Er meldet nur:** Der Alarm kauft und verkauft nie etwas und fragt Steam ohne deine Anmeldung. Er meldet sich einmal, ist wieder scharf, wenn der Preis zurückgegangen ist, und kommt auf den PC und aufs Handy. In der Ruhezeit wartet er, bis sie vorbei ist.
+- **„Preisalarm“ in den Einstellungen:** Wie oft geprüft wird, welcher Preis zählt, wie viele Prüfungen hintereinander nötig sind, Erinnerungen, Ruhezeit und die Pause zwischen zwei Fragen. Wird es Steam zu viel, wird er von selbst langsamer.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [4.9.7] – 2026-12-25
 
 ### Achievement-Sets mit Zielen

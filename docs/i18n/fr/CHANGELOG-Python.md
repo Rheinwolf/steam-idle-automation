@@ -12,6 +12,27 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **« Échanger des cartes » dans les réglages :** ce que chacun peut recevoir, les exemplaires à garder, cartes brillantes, badges terminés, limite de prix, jeux ignorés et pause entre deux inventaires. Dans une fenêtre étroite, l’inventaire montre désormais une liste au lieu d’onglets coupés.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
+## [5.0.0] – 2026-12-25
+
+### Corrigé – Plantage rare à l'ouverture ou à la fermeture de la fenêtre
+- **La mémoire est toujours nettoyée au bon endroit :** Depuis la 4.7.0, tant que la fenêtre est ouverte, seul le fil qui la dessine nettoie la mémoire. Au démarrage et à la fermeture, un autre fil pouvait encore le faire et démonter une fenêtre qui n'est pas la sienne. La règle vaut maintenant de la première fenêtre jusqu'à la toute fin.
+- **Pourquoi c'est important pour les mises à jour :** Pendant que l'ancienne version se ferme, elle passe le relais à la nouvelle. Un plantage à ce moment aurait pu empêcher ce passage.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
+## [4.9.9] – 2026-12-25
+
+### Ajouté – Une liste de suivi avec alerte de prix pour le marché Steam
+- **« Liste de suivi » dans l’inventaire :** ajoute des objets d’un clic droit, depuis ton inventaire ou tout le marché, ou par le lien d’une page du marché. Pour chacun, tu choisis un prix souhaité minimal et maximal, une variation en pour cent, la période et un intervalle propre.
+- **Elle ne fait que prévenir :** l’alerte n’achète et ne vend jamais rien et interroge Steam sans ta connexion. Elle se déclenche une fois, est prête à nouveau quand le prix est revenu, et arrive sur le PC et le téléphone. Pendant les heures calmes, elle attend leur fin.
+- **« Alerte de prix » dans les réglages :** fréquence, prix pris en compte, nombre de vérifications de suite, rappels, heures calmes et pause entre deux questions. Si c’est trop pour Steam, elle ralentit d’elle-même.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [4.9.7] – 2026-12-25
 
 ### Ensembles de succès avec objectifs

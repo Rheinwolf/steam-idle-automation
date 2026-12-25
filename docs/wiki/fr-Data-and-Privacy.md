@@ -26,6 +26,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `market_catalog` / `steam_cache.db` (4.7.6) | Marché Steam: chaque objet du marché Steam avec prix et offres. Actualiser parcourt à nouveau le marché et ne supprime rien. |
 | `market_history.db` (4.8.2) | Historiques des prix du marché: Ce que chaque objet du marché Steam coûtait auparavant, dans un fichier à part (market_history.db). Actualiser continue de charger ce qui manque. |
 | `card_swaps` / `steam_cache.db` (5.0.3) | Votre liste d'amis et les cartes des personnes avec qui vous avez comparé. |
+| `market_watch.json` (4.9.9) | Liste de suivi / Alerte de prix |
 | `own_games.json` (4.1.5) | vos propres jeux des dernières minutes, pour que le programme suivant ne les prenne pas pour un autre appareil |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
@@ -69,6 +70,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Télécommande en déplacement (4.5.9, seulement si vous la configurez) : des messages scellés passent par votre propre compte Cloudflare. Cloudflare voit les adresses internet, l'heure et la taille, mais pas le contenu.
 - Notifications – directement depuis l'application du téléphone (4.7.5): Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
 - Messagerie (4.9.6): Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
+- Messages vers Discord, Telegram, Home Assistant ou votre propre adresse (4.9.8, seulement si vous les configurez) : le message part directement de votre PC. Discord et Telegram peuvent le lire et voient votre adresse IP. Les noms de jeux peuvent être omis.
 
 ## Secrets
 

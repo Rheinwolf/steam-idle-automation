@@ -606,6 +606,7 @@ chat_burn	Les nouveaux messages s'autodétruisent après lecture
 chat_key_days	Nouvelle clé de lettre après
 chat_keep_days	Supprimer les messages de cet appareil après
 ch_day_1	1 jour
+ch_shut	Le trousseau ne donne pas la clé de vos discussions pour le moment. Déverrouillez l'iPhone et rouvrez l'app. Rien n'est perdu.
 chat_shots	Pas de captures d'écran des discussions
 chat_shade	Masquer les discussions dans le sélecteur d'apps
 net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.

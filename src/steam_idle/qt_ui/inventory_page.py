@@ -32,9 +32,10 @@ from .side_panel import CheckLine, Fold, RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, StatCard, ZoomBar
 from .swap_view import SwapView
 from .tool_dialogs import AMBER, GREEN, GREY, RED, show
+from .watch_view import WatchView
 
-VIEWS = ("items", "games", "sold", "log", "worth", "market", "swap")
-WHOLE_VIEWS = ("market", "swap")                # with a filter of their own, not about the inventory
+VIEWS = ("items", "games", "sold", "log", "worth", "market", "watch", "swap")
+WHOLE_VIEWS = ("market", "watch", "swap")       # with a filter of their own, not about the inventory
 BUTTON_VIEWS = ("items", "games", "sold")       # where the buttons below the list mean something
 FILTER_KEYS = tuple(inv.Filter.__dataclass_fields__)
 COLUMN_TEXTS = {"name": "mk_col_name", "game": "mk_col_game", "kind": "mk_col_kind", "count": "mk_col_count",
@@ -302,8 +303,9 @@ class InventoryPage(QWidget):
         self.stack = QStackedWidget(self)
         self.items, self.games, self.sold = self._items_list(), self._games_list(), self._sold_list()
         self.log, self.worth, self.market = LogView(self), WorthView(self), MarketView(self)
+        self.watch = WatchView(self)
         self.swap = SwapView(self)
-        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market, self.swap):
+        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market, self.watch, self.swap):
             self.stack.addWidget(made)
         self.table = self.items.table
         root.addWidget(self.stack, 1)
@@ -462,6 +464,7 @@ class InventoryPage(QWidget):
             made.apply_look(self.win.settings)
         self.log.apply_look(self.win.settings)
         self.market.apply_look(self.win.settings)
+        self.watch.apply_look(self.win.settings)
         self.swap.apply_look(self.win.settings)
         self.panel.apply_look()
 
@@ -469,6 +472,7 @@ class InventoryPage(QWidget):
         return (self.items.table.scrollDelagate, self.games.table.scrollDelagate, self.sold.table.scrollDelagate,
                 self.market.list.table.scrollDelagate, self.log.changes.table.scrollDelagate,
                 self.log.state.table.scrollDelagate,
+                self.watch.list.table.scrollDelagate, self.watch.past.table.scrollDelagate,
                 self.swap.people.table.scrollDelagate, self.swap.pairs.table.scrollDelagate,
                 self.panel.scrollDelagate)
 
@@ -659,6 +663,8 @@ class InventoryPage(QWidget):
             self.worth.refresh()
         elif self.view == "market":
             self.market.refresh()
+        elif self.view == "watch":
+            self.watch.refresh()
         elif self.view == "swap":
             self.swap.refresh()
         else:
@@ -849,6 +855,8 @@ class InventoryPage(QWidget):
 
         add(FIF.CALENDAR, "il_title", lambda: self.show_log(item.market_key, item.name), bool(item.market_key))
         add(FIF.HISTORY, "ph_title", lambda: self.show_history(item.market_key, item.name), item.marketable)
+        add(FIF.TAG, "mw_add", lambda: self.watch.add((i.market_key, i.name, i.game) for i in rows if i.marketable),
+            any(i.marketable for i in rows))
         add(FIF.GLOBE, "mk_open_market", lambda: self._browse(i.market_key for i in rows))
         add(FIF.SHOPPING_CART, "mk_sell", lambda: self._prepare(self.desk, rows), idle)
         add(FIF.MARKET, "mk_prices", lambda: self.desk.load_prices(rows), idle)

@@ -25,9 +25,10 @@ class EventDesk:
                  log: Callable[[str], None], post: Callable[[Callable[[], None]], None],
                  changed: Callable[[], None], desktop: Callable[[str, str], None] = lambda _t, _x: None,
                  phone: Callable[[str, str], None] = lambda _t, _x: None,
+                 out: Callable[[str, str], None] = lambda _t, _x: None,
                  blocked: Callable[[], bool] = lambda: False, helper: Optional[eh.Helper] = None) -> None:
         self._settings, self._tr, self.log, self.post, self.changed = settings, tr, log, post, changed
-        self.desktop, self.phone, self.blocked = desktop, phone, blocked
+        self.desktop, self.phone, self.out, self.blocked = desktop, phone, out, blocked
         self.helper = helper or eh.Helper(
             lambda: cfg.DATA_DIR, community=lambda sid, secure: CommunitySession(sid, secure).open)
         self.live: Optional[eh.Report] = None       # while the queue is running
@@ -153,4 +154,5 @@ class EventDesk:
                 self.desktop(title, text)
             if opts["event_phone"]:
                 self.phone(title, text)
+            self.out(title, text)
         self.changed()
