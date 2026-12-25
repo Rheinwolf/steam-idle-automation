@@ -76,11 +76,18 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **No more “empty” by mistake:** The page said “The log is empty” even while it was still loading or the PC did not answer. Now it says what is going on and why. On the iPhone the background also fills the whole width again.
 - **Everything adjustable:** Speed (or no show at all), once per visit or every time, green, amber, white or the colour of the app, number of lines, font size and line wrapping.
 
+## Android app: rebuilt from the ground up in the Pixel look (4.8.8)
+
+- **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.
+- **Everything is there again:** Every page, message and setting came along, plus the total hours live with two decimals and a tile for the quick settings. The download shrinks from 58 MB to under 4 MB.
+- **Pair once more:** Install it over the old app and scan the QR code of your PC again. The app reminds you. Nothing changes on the PC. Android 17 also asks whether the app may talk to devices in your home network.
+- **Two real apps:** Both phone apps are now written in the language of their phone, the shared Flutter code is gone. The extra iPhone file for iOS older than 17 therefore ends with v4.8.7.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.
 - **Settings → Design** chooses the look (automatic, Liquid Glass, frosted glass, solid cards), clear or regular glass, accent colour, background (aurora, gradient, game cover, plain), dark/light and vibration. **Advanced** folds out corner radius, spacing, morphing, tab bar and status bar (iOS 26), covers, ring or bar, refresh interval, log size, *ask before stopping*. Recommended values are marked.
-- The app icon follows the Home Screen: light, dark, tinted, and on iOS 26 clear or tinted glass. iPhones older than iOS 17 can use the classic Flutter build (`…-iOS-Flutter-classic.ipa` in the All-Files ZIP).
+- The app icon follows the Home Screen: light, dark, tinted, and on iOS 26 clear or tinted glass. iPhones older than iOS 17 can use the classic Flutter build (`…-iOS-Flutter-classic.ipa` in the All-Files ZIP of v4.8.7, the last one).
 
 ## iPhone app with every detail and a new design (4.4.8)
 

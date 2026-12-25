@@ -141,7 +141,7 @@ Steam Idle Automation은 Windows, macOS, Linux용 **하나의 프로그램**이�
 
 ### 📱 Android 및 iPhone용 휴대폰 앱 (3.0.8 신규)
 
-브라우저 페이지 대신 진짜 앱 – 같은 기능에 QR 스캐너, 여러 PC, 백그라운드 알림이 더해졌습니다. 두 휴대폰에 하나의 Flutter 코드(`mobile/`)를 사용하며, 모든 릴리스에 PC 프로그램과 같은 버전 번호로 포함됩니다.
+브라우저 페이지 대신 진짜 앱 – 같은 기능에 QR 스캐너, 여러 PC, 백그라운드 알림이 더해졌습니다. 휴대폰마다 네이티브 앱: Android는 구글의 Material 3 Expressive와 Kotlin, iPhone은 Liquid Glass와 SwiftUI(`mobile/`)를 사용하며, 모든 릴리스에 PC 프로그램과 같은 버전 번호로 포함됩니다.
 
 - **Android:** 릴리스에서 `SteamIdleAutomation-vX.Y.Z-Android.apk`를 내려받아 열고 *알 수 없는 앱 설치*를 한 번 허용하세요. 업데이트는 이전 버전 위에 설치됩니다.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`를 내려받아 [Sideloadly](https://sideloadly.io/)와 본인 Apple ID(무료)로 설치하세요. Apple은 이런 앱을 7일 동안 실행하도록 허용하며, Sideloadly가 PC에서 실행 중이면 자동으로 갱신합니다.
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages가 다시 올바르게 셉니다: 이미 목록에 있는 패키지가 더는 “아직 불러오지 않음”으로 나오지 않습니다 | ✅ |
 | 4.8.6 | 휴대폰 앱: 미니 터미널이 된 로그 | ✅ |
 | 4.8.7 | 랭킹 헌터: 유료 게임만 비교, iPhone에서 실시간 시간 표시 | ✅ |
+| 4.8.8 | Android 앱: Pixel 스타일로 처음부터 새로 제작 | ✅ |
 
 ## 커뮤니티
 

@@ -446,19 +446,6 @@ term_amber	Bernstein wie 1983
 term_white	Weiß
 term_app	Farbe der App
 term_wrap	Lange Zeilen umbrechen
-road_title	Handy-Fernbedienung unterwegs (ohne VPN)
-road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
-road_auto	Selbst wählen (empfohlen)
-road_home	Nur direkt (Heimnetz oder VPN)
-road_only	Nur über das Postfach
-road_none	Am PC noch nicht eingerichtet: Einstellungen → „Handy-Fernbedienung unterwegs“.
-road_ready	Dieses Handy kennt den Weg und darf aus dem Haus.
-road_direct	Direkt verbunden.
-road_relay	Über dein Postfach verbunden.
-road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein Internet.
-road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
-road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
-road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.
 term_way	Weg zum PC: %1$s
 term_sealed	Verschlüsselung: %1$s
 term_unsealed	keine
@@ -496,3 +483,16 @@ live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
+road_title	Handy-Fernbedienung unterwegs (ohne VPN)
+road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
+road_auto	Selbst wählen (empfohlen)
+road_home	Nur direkt (Heimnetz oder VPN)
+road_only	Nur über das Postfach
+road_none	Am PC noch nicht eingerichtet: Einstellungen → „Handy-Fernbedienung unterwegs“.
+road_ready	Dieses Handy kennt den Weg und darf aus dem Haus.
+road_direct	Direkt verbunden.
+road_relay	Über dein Postfach verbunden.
+road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein Internet.
+road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
+road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
+road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.

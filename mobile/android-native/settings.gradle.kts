@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "SteamIdleRemote"
-include(":app")
+include(":app", ":tour")

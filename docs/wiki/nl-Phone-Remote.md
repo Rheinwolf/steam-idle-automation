@@ -76,11 +76,18 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Niet meer ten onrechte “leeg”:** De pagina zei “Het log is leeg”, ook terwijl ze nog laadde of de pc niet antwoordde. Nu staat er wat er gebeurt en waarom. Op de iPhone vult de achtergrond bovendien weer de hele breedte.
 - **Alles instelbaar:** Snelheid (of helemaal geen show), één keer per bezoek of elke keer, groen, amber, wit of de kleur van de app, aantal regels, lettergrootte en regelafbreking.
 
+## Android-app: van de grond af opnieuw gebouwd in Pixel-stijl (4.8.8)
+
+- **Googles eigen bouwstenen:** De Android-app gebruikt nu Googles nieuwste ontwerp, Material 3 Expressive: de kleuren van je achtergrond, grote getallen, bewegende voortgangsgolven en echte spelafbeeldingen. Hij ziet eruit en beweegt als de apps op een Pixel.
+- **Alles is er weer:** Elke pagina, melding en instelling is meegekomen, plus de totale uren live met twee decimalen en een tegel voor de snelle instellingen. De download krimpt van 58 MB naar minder dan 4 MB.
+- **Nog één keer koppelen:** Installeer hem over de oude app heen en scan de QR-code van je pc opnieuw. De app herinnert je eraan. Op de pc verandert niets. Android 17 vraagt ook of de app met apparaten in je thuisnetwerk mag praten.
+- **Twee echte apps:** Beide telefoon-apps zijn nu geschreven in de taal van hun telefoon, de gedeelde Flutter-code is weg. Het extra iPhone-bestand voor iOS ouder dan 17 stopt daarom met v4.8.7.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.
 - **Instellingen → Uiterlijk** kiest de stijl (automatisch, Liquid Glass, matglas, effen kaarten), helder of normaal glas, accentkleur, achtergrond (noorderlicht, verloop, spelafbeelding, effen), donker/licht en trillen. **Geavanceerd** klapt hoekradius, ruimte, samensmelten, tabbalk en statusbalk (iOS 26), afbeeldingen, ring of balk, verversen, loggrootte en *vragen voor stoppen* open. Aanbevolen waarden zijn gemarkeerd.
-- Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP).
+- Het app-icoon volgt het beginscherm: licht, donker, getint en op iOS 26 helder of getint glas. iPhones onder iOS 17 kunnen de klassieke Flutter-build gebruiken (`…-iOS-Flutter-classic.ipa` in de All-Files-ZIP van v4.8.7, de laatste).
 
 ## iPhone-app met alle details en een nieuw ontwerp (4.4.8)
 

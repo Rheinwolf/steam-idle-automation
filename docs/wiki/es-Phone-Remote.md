@@ -76,11 +76,18 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Se acabó el «vacío» por error:** La página decía «El registro está vacío» incluso mientras cargaba o cuando el PC no respondía. Ahora dice qué ocurre y por qué. En el iPhone el fondo vuelve a llenar todo el ancho.
 - **Todo ajustable:** Velocidad (o sin espectáculo), una vez por visita o siempre, verde, ámbar, blanco o el color de la app, número de líneas, tamaño de letra y ajuste de línea.
 
+## App de Android: rehecha desde cero con el aspecto Pixel (4.8.8)
+
+- **Las piezas de Google:** La app de Android usa ahora el diseño más nuevo de Google, Material 3 Expressive: los colores de tu fondo de pantalla, números grandes, ondas de progreso en movimiento e imágenes reales de los juegos. Se ve y se mueve como las apps de un Pixel.
+- **Todo vuelve a estar:** Han venido todas las páginas, avisos y ajustes, además del total de horas en directo con dos decimales y un botón para los ajustes rápidos. La descarga baja de 58 MB a menos de 4 MB.
+- **Emparejar una vez más:** Instálala sobre la app antigua y vuelve a escanear el código QR de tu PC. La app te lo recuerda. En el PC no cambia nada. Android 17 pregunta además si la app puede hablar con los dispositivos de tu red doméstica.
+- **Dos apps de verdad:** Las dos apps móviles están escritas ahora en el lenguaje de su teléfono, el código Flutter común ha desaparecido. Por eso el archivo adicional para iPhone con iOS anterior a 17 termina con la v4.8.7.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.
 - **Ajustes → Diseño** elige el estilo (automático, Liquid Glass, vidrio esmerilado, tarjetas sólidas), vidrio transparente o normal, color de acento, fondo (aurora, degradado, portada, liso), oscuro/claro y vibración. **Avanzado** despliega radio, espacio, fusión, barra de pestañas y de estado (iOS 26), portadas, anillo o barra, actualización, tamaño del registro y *preguntar antes de detener*. Los valores recomendados están marcados.
-- El icono sigue a la pantalla de inicio: claro, oscuro, teñido y, en iOS 26, vidrio transparente o teñido. Los iPhone con menos de iOS 17 pueden usar la versión Flutter clásica (`…-iOS-Flutter-classic.ipa` en el ZIP All-Files).
+- El icono sigue a la pantalla de inicio: claro, oscuro, teñido y, en iOS 26, vidrio transparente o teñido. Los iPhone con menos de iOS 17 pueden usar la versión Flutter clásica (`…-iOS-Flutter-classic.ipa` en el ZIP All-Files de la v4.8.7, la última).
 
 ## App de iPhone con todos los detalles y un nuevo diseño (4.4.8)
 

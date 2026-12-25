@@ -5,7 +5,7 @@
 | パス | 内容 |
 |---|---|
 | `src/steam_idle/` | Python/Qt プログラム（`app.py` GUI、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 1 ゲーム、`library.py`、`freepackages.py`、ツール …） |
-| `mobile/` | スマホアプリ（Flutter、Android + iOS） |
+| `mobile/` | スマホアプリ（`android-native/` Kotlin, `ios-native/` Swift） |
 | `tests/` | Python テスト（`unittest`）、C で書いた偽の Steam ライブラリ |
 | `packaging/` | PyInstaller/Inno Setup スクリプト、ビルド補助 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` の翻訳、**この Wiki は `docs/wiki/`** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: GUI
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI は unittest を使用 – テストは unittest.TestCase で書く
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 ワーカーは `STATUS starting|achievements|running|finished|stopped|error` を出力します。終了コード `0` 完了/停止、`2` ライブラリの問題、`3` Steam init failed。
@@ -26,7 +26,7 @@ cd mobile && flutter test                :: the phone app
 ## プロジェクトのルール
 
 - すべて**英語**、さらに 16 の翻訳：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`。
-- 共通のバージョン番号を `VERSION`、`src/steam_idle/__init__.py`、`mobile/pubspec.yaml`、`mobile/lib/version.dart` の `kAppVersion` に。2 桁の部分は使わない（2.10.0 は不可）。小さな変更 = パッチ番号。
+- 共通のバージョン番号を `VERSION`、`src/steam_idle/__init__.py`、`mobile/ios-native/project.yml` に。2 桁の部分は使わない（2.10.0 は不可）。小さな変更 = パッチ番号。
 - 各バージョン：`CHANGELOG.md`、`CHANGELOG-Python.md`（スマホアプリが変わった場合は `CHANGELOG-Mobile.md` も）に記入し、その 16 の翻訳も。
 - リポジトリは **SHA-256 オブジェクト ID** を使用：`actions/checkout` は動かないため、ワークフローは `git init --object-format=sha256` を使います。
 - データファイルの保存は必ず **safe_store**（`src/steam_idle/safe_store.py`）を通します：一意の一時ファイル、検証、`.bak`、ロック、そして複数のプログラム（ウィンドウ、サーバーモード）が保存するときの統合。共通のテストデータ：`tests/fixtures/shared/`。
@@ -35,7 +35,7 @@ cd mobile && flutter test                :: the phone app
 
 `main` への push ごとに 1 つのリリース `v<VERSION>` をビルド：Windows Setup/Portable、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、署名なし iOS `.ipa`、ソース ZIP、GHCR の Docker パッケージ。Mac と iPhone のファイルはリリース後に追加されます (`mac-files.yml`)。
 
-リリースは、ジョブ `verify`(`python -m unittest`, `flutter test`)が成功した後にのみビルドされます。
+リリースは、ジョブ `verify`(`python -m unittest`)が成功した後にのみビルドされます。
 
 ## SQLite (3.7.6)
 

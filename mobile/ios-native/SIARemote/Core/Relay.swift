@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 
 /// The way to a PC on the road (v4.5.9), as `GET /api/v1/relay` tells it at home: the user's own letter box
-/// at Cloudflare. The letters are sealed; the format is the one of `remote_relay.py` and `relay_letter.dart`.
+/// at Cloudflare. The letters are sealed; the format is the one of `remote_relay.py` and `Relay.kt`.
 struct RelayWay: Codable, Equatable {
     var url: String
     var access: String

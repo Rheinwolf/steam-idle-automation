@@ -141,7 +141,7 @@ Dostajesz przegląd z postępem i pozostałym czasem, start/stop dla ⏱ Czasu g
 
 ### 📱 Aplikacja na telefon z Androidem i iPhone (nowość w 3.0.8)
 
-Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego skaner QR, kilka komputerów i powiadomienia w tle. Jeden kod Flutter dla obu telefonów (`mobile/`); każde wydanie zawiera ją z tym samym numerem wersji co program na PC.
+Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego skaner QR, kilka komputerów i powiadomienia w tle. Natywna aplikacja na każdy telefon: Kotlin z Material 3 Expressive od Google na Androidzie, SwiftUI z Liquid Glass na iPhonie (`mobile/`); każde wydanie zawiera ją z tym samym numerem wersji co program na PC.
 
 - **Android:** pobierz `SteamIdleAutomation-vX.Y.Z-Android.apk` z wydania, otwórz i raz zezwól na *Instalowanie nieznanych aplikacji*. Aktualizacje instalują się na starą wersję.
 - **iPhone:** pobierz `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` i zainstaluj przez [Sideloadly](https://sideloadly.io/) z własnym Apple ID (za darmo). Apple pozwala takim aplikacjom działać 7 dni; Sideloadly odnawia je automatycznie, dopóki działa na PC.
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages znów liczy poprawnie: koniec z „niewczytanymi” pakietami, które już są na liście | ✅ |
 | 4.8.6 | Aplikacja na telefon: dziennik jako mini terminal | ✅ |
 | 4.8.7 | Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie | ✅ |
+| 4.8.8 | Aplikacja na Androida: zbudowana od nowa w stylu Pixela | ✅ |
 
 ## Społeczność
 

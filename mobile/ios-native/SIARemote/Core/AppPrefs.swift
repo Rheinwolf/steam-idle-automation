@@ -4,7 +4,7 @@ import Foundation
 /// defaults are only marked "recommended"). Stored as JSON in the Keychain next to the PCs.
 /// Unknown or missing keys fall back to the recommended value, so older/newer apps agree.
 struct AppPrefs: Codable, Equatable {
-    // ---- start screen (same keys as the Flutter app, v3.6.5) ----
+    // ---- start screen (v3.6.5) ----
     /// `auto`, `overview`, `last` or the id of one PC.
     var start = "auto"
     /// Off (v4.6.7): no list of PCs and no arrow to it, the app always shows a PC (`start`, else the last one).

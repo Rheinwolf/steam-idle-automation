@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Gewijzigd – Android-app: van de grond af opnieuw gebouwd in Pixel-stijl
+- **Googles eigen bouwstenen:** De Android-app gebruikt nu Googles nieuwste ontwerp, Material 3 Expressive: de kleuren van je achtergrond, grote getallen, bewegende voortgangsgolven en echte spelafbeeldingen. Hij ziet eruit en beweegt als de apps op een Pixel.
+- **Alles is er weer:** Elke pagina, melding en instelling is meegekomen, plus de totale uren live met twee decimalen en een tegel voor de snelle instellingen. De download krimpt van 58 MB naar minder dan 4 MB.
+- **Nog één keer koppelen:** Installeer hem over de oude app heen en scan de QR-code van je pc opnieuw. De app herinnert je eraan. Op de pc verandert niets. Android 17 vraagt ook of de app met apparaten in je thuisnetwerk mag praten.
+- **Twee echte apps:** Beide telefoon-apps zijn nu geschreven in de taal van hun telefoon, de gedeelde Flutter-code is weg. Het extra iPhone-bestand voor iOS ouder dan 17 stopt daarom met v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Toegevoegd – Ranglijstjager: alleen betaalde games vergelijken, uren live op de iPhone

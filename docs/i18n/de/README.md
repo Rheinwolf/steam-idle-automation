@@ -145,7 +145,7 @@ Du bekommst die Übersicht mit Fortschritt und Restzeit, Start/Stopp für ⏱ Sp
 
 ### 📱 Handy-App für Android und iPhone (neu in 3.0.8)
 
-Eine echte App statt der Browserseite – dieselben Funktionen, dazu QR-Scanner, mehrere PCs und Benachrichtigungen im Hintergrund. Ein Flutter-Code für beide Handys (`mobile/`); jedes Release liefert sie mit derselben Versionsnummer wie das PC-Programm.
+Eine echte App statt der Browserseite – dieselben Funktionen, dazu QR-Scanner, mehrere PCs und Benachrichtigungen im Hintergrund. Eine native App je Handy: Kotlin mit Googles Material 3 Expressive auf Android, SwiftUI mit Liquid Glass auf dem iPhone (`mobile/`); jedes Release liefert sie mit derselben Versionsnummer wie das PC-Programm.
 
 - **Android:** `SteamIdleAutomation-vX.Y.Z-Android.apk` aus dem Release laden, öffnen, einmal *Unbekannte Apps installieren* erlauben. Updates installieren sich über die alte Version.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` laden und mit [Sideloadly](https://sideloadly.io/) und deiner eigenen Apple-ID (kostenlos) installieren. Apple lässt solche Apps 7 Tage laufen; Sideloadly erneuert sie automatisch, solange es am PC läuft.
@@ -428,6 +428,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages zählt wieder richtig: keine „noch nicht geladenen“ Pakete mehr, die längst in der Liste stehen | ✅ |
 | 4.8.6 | Handy-App: das Protokoll als Mini-Terminal | ✅ |
 | 4.8.7 | Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone | ✅ |
+| 4.8.8 | Android-App: von Grund auf neu im Pixel-Look | ✅ |
 
 ## Community
 

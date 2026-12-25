@@ -76,11 +76,18 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Niente più «vuoto» per errore:** La pagina diceva «Il registro è vuoto» anche mentre caricava o quando il PC non rispondeva. Ora dice che cosa succede e perché. Su iPhone lo sfondo riempie di nuovo tutta la larghezza.
 - **Tutto regolabile:** Velocità (o nessuno spettacolo), una volta per visita o sempre, verde, ambra, bianco o il colore dell'app, numero di righe, dimensione del testo e a capo automatico.
 
+## App Android: rifatta da zero nello stile Pixel (4.8.8)
+
+- **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
+- **C'è di nuovo tutto:** Ogni pagina, avviso e impostazione è arrivata, in più le ore totali in diretta con due decimali e un riquadro per le impostazioni rapide. Il download scende da 58 MB a meno di 4 MB.
+- **Da associare ancora una volta:** Installala sopra la vecchia app e scansiona di nuovo il codice QR del PC. L'app te lo ricorda. Sul PC non cambia nulla. Android 17 chiede inoltre se l'app può parlare con i dispositivi della rete di casa.
+- **Due app vere:** Entrambe le app sono ora scritte nel linguaggio del loro telefono, il codice Flutter comune non c'è più. Il file iPhone aggiuntivo per iOS precedenti a 17 finisce quindi con la v4.8.7.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.
 - **Impostazioni → Aspetto** sceglie lo stile (automatico, Liquid Glass, vetro smerigliato, schede piene), vetro trasparente o normale, colore di accento, sfondo (aurora, sfumatura, copertina, tinta unita), scuro/chiaro e vibrazione. **Avanzate** apre raggio, spazio, fusione, barra delle schede e di stato (iOS 26), copertine, anello o barra, aggiornamento, dimensione del registro e *chiedi prima di fermare*. I valori consigliati sono indicati.
-- L'icona segue la schermata Home: chiara, scura, colorata e su iOS 26 vetro trasparente o colorato. Gli iPhone sotto iOS 17 possono usare la build Flutter classica (`…-iOS-Flutter-classic.ipa` nello ZIP All-Files).
+- L'icona segue la schermata Home: chiara, scura, colorata e su iOS 26 vetro trasparente o colorato. Gli iPhone sotto iOS 17 possono usare la build Flutter classica (`…-iOS-Flutter-classic.ipa` nello ZIP All-Files della v4.8.7, l'ultima).
 
 ## App per iPhone con tutti i dettagli e un nuovo design (4.4.8)
 

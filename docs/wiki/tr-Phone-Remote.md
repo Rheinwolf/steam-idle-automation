@@ -76,11 +76,18 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yanlışlıkla “boş” demek yok:** Sayfa, hâlâ yüklenirken veya bilgisayar yanıt vermezken bile “Günlük boş” diyordu. Artık ne olduğunu ve nedenini söylüyor. iPhone'da arka plan da yeniden tüm genişliği dolduruyor.
 - **Her şey ayarlanabilir:** Hız (ya da hiç gösteri yok), ziyaret başına bir kez veya her seferinde, yeşil, kehribar, beyaz ya da uygulamanın rengi, satır sayısı, yazı boyutu ve satır kaydırma.
 
+## Android uygulaması: Pixel görünümüyle sıfırdan yapıldı (4.8.8)
+
+- **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.
+- **Her şey yine yerinde:** Her sayfa, bildirim ve ayar taşındı; ayrıca iki ondalıkla canlı toplam saat ve hızlı ayarlar için bir kutucuk geldi. İndirme 58 MB'tan 4 MB'ın altına iniyor.
+- **Bir kez daha eşleştir:** Eski uygulamanın üzerine kur ve bilgisayarının QR kodunu yeniden tara. Uygulama bunu hatırlatır. Bilgisayarda hiçbir şey değişmez. Android 17 ayrıca uygulamanın ev ağındaki cihazlarla konuşup konuşamayacağını sorar.
+- **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v4.8.7 ile sona eriyor.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.
 - **Ayarlar → Tasarım** görünümü (otomatik, Liquid Glass, buzlu cam, düz kartlar), şeffaf ya da normal camı, vurgu rengini, arka planı (kutup ışığı, geçiş, oyun kapağı, düz), koyu/açık modu ve titreşimi seçer. **Gelişmiş** köşe yarıçapını, boşluğu, birleşmeyi, sekme ve durum çubuğunu (iOS 26), kapakları, halka ya da çubuğu, yenilemeyi, günlük boyutunu ve *durdurmadan önce sor*u açar. Önerilen değerler işaretlidir.
-- Simge ana ekrana uyar: açık, koyu, renklendirilmiş ve iOS 26'da şeffaf ya da renkli cam. iOS 17'den eski iPhone'lar klasik Flutter sürümünü kullanabilir (All-Files ZIP'indeki `…-iOS-Flutter-classic.ipa`).
+- Simge ana ekrana uyar: açık, koyu, renklendirilmiş ve iOS 26'da şeffaf ya da renkli cam. iOS 17'den eski iPhone'lar klasik Flutter sürümünü kullanabilir (All-Files ZIP'indeki `…-iOS-Flutter-classic.ipa`, v4.8.7 sürümünde, sonuncusu).
 
 ## Tüm ayrıntılar ve yeni tasarımla iPhone uygulaması (4.4.8)
 

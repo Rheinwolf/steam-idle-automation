@@ -446,19 +446,6 @@ term_amber	1983년풍 호박색
 term_white	흰색
 term_app	앱 색상
 term_wrap	긴 줄 바꿈
-road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
-road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
-road_auto	알아서 선택(권장)
-road_home	직접 연결만(집 네트워크 또는 VPN)
-road_only	우편함을 통해서만
-road_none	PC에서 아직 설정되지 않음: 설정 → "밖에서 쓰는 휴대폰 리모컨".
-road_ready	이 휴대폰은 길을 알고 있으니 집을 나서도 됩니다.
-road_direct	직접 연결되었습니다.
-road_relay	우편함을 통해 연결되었습니다.
-road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼져 있거나 인터넷이 없습니다.
-road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
-road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
-road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다.
 term_way	PC까지의 경로: %1$s
 term_sealed	암호화: %1$s
 term_unsealed	없음
@@ -496,3 +483,16 @@ live_update	실시간 진행 상황
 live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다.
 wallpaper	배경화면 색상 사용
 scheme_system	휴대폰 설정과 동일
+road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
+road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
+road_auto	알아서 선택(권장)
+road_home	직접 연결만(집 네트워크 또는 VPN)
+road_only	우편함을 통해서만
+road_none	PC에서 아직 설정되지 않음: 설정 → "밖에서 쓰는 휴대폰 리모컨".
+road_ready	이 휴대폰은 길을 알고 있으니 집을 나서도 됩니다.
+road_direct	직접 연결되었습니다.
+road_relay	우편함을 통해 연결되었습니다.
+road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼져 있거나 인터넷이 없습니다.
+road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
+road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
+road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다.

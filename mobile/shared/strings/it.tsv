@@ -446,19 +446,6 @@ term_amber	Ambra come nel 1983
 term_white	Bianco
 term_app	Colore dell'app
 term_wrap	Vai a capo
-road_title	Telecomando fuori casa (senza VPN)
-road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
-road_auto	Scegli da sola (consigliato)
-road_home	Solo direttamente (rete di casa o VPN)
-road_only	Solo tramite la cassetta postale
-road_none	Non ancora configurato sul PC: Impostazioni → «Telecomando fuori casa».
-road_ready	Questo telefono conosce la strada e può uscire di casa.
-road_direct	Connesso direttamente.
-road_relay	Connesso tramite la tua cassetta postale.
-road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet.
-road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
-road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
-road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.
 term_way	Via verso il PC: %1$s
 term_sealed	Crittografia: %1$s
 term_unsealed	nessuna
@@ -496,3 +483,16 @@ live_update	Avanzamento in diretta
 live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.
 wallpaper	Colori dallo sfondo
 scheme_system	Come il telefono
+road_title	Telecomando fuori casa (senza VPN)
+road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
+road_auto	Scegli da sola (consigliato)
+road_home	Solo direttamente (rete di casa o VPN)
+road_only	Solo tramite la cassetta postale
+road_none	Non ancora configurato sul PC: Impostazioni → «Telecomando fuori casa».
+road_ready	Questo telefono conosce la strada e può uscire di casa.
+road_direct	Connesso direttamente.
+road_relay	Connesso tramite la tua cassetta postale.
+road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet.
+road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
+road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
+road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.

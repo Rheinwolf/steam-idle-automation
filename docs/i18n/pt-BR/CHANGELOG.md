@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Alterado – App Android: refeito do zero com o visual do Pixel
+- **As peças do próprio Google:** O app Android usa agora o design mais novo do Google, o Material 3 Expressive: as cores do seu papel de parede, números grandes, ondas de progresso em movimento e imagens reais dos jogos. Ele parece e se move como os apps de um Pixel.
+- **Está tudo de volta:** Todas as páginas, avisos e ajustes vieram junto, além do total de horas ao vivo com duas casas decimais e um bloco para as configurações rápidas. O download cai de 58 MB para menos de 4 MB.
+- **Parear mais uma vez:** Instale por cima do app antigo e escaneie de novo o código QR do seu PC. O app lembra você disso. No PC nada muda. O Android 17 também pergunta se o app pode falar com aparelhos da sua rede doméstica.
+- **Dois apps de verdade:** Os dois apps agora são escritos na linguagem do próprio celular, o código Flutter em comum acabou. Por isso o arquivo extra para iPhone com iOS anterior ao 17 termina na v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Adicionado – Caçador de rankings: comparar só jogos pagos, horas ao vivo no iPhone

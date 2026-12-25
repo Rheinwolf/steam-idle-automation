@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Changed – Android app: rebuilt from the ground up in the Pixel look
+- **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.
+- **Everything is there again:** Every page, message and setting came along, plus the total hours live with two decimals and a tile for the quick settings. The download shrinks from 58 MB to under 4 MB.
+- **Pair once more:** Install it over the old app and scan the QR code of your PC again. The app reminds you. Nothing changes on the PC. Android 17 also asks whether the app may talk to devices in your home network.
+- **Two real apps:** Both phone apps are now written in the language of their phone, the shared Flutter code is gone. The extra iPhone file for iOS older than 17 therefore ends with v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Added – Rank hunter: compare paid games only, live hours on the iPhone

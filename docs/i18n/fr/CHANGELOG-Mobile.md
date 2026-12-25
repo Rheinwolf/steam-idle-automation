@@ -4,6 +4,12 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [4.8.8] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +28 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`)
+
 ## [4.8.7] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

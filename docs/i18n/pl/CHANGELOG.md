@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Zmieniono – Aplikacja na Androida: zbudowana od nowa w stylu Pixela
+- **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.
+- **Wszystko jest z powrotem:** Przeszła każda strona, powiadomienie i ustawienie, a do tego łączne godziny na żywo z dwoma miejscami po przecinku i kafelek szybkich ustawień. Pobieranie maleje z 58 MB do poniżej 4 MB.
+- **Sparuj jeszcze raz:** Zainstaluj ją na starej aplikacji i ponownie zeskanuj kod QR z komputera. Aplikacja o tym przypomni. Na komputerze nic się nie zmienia. Android 17 pyta też, czy aplikacja może rozmawiać z urządzeniami w sieci domowej.
+- **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Dodano – Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie

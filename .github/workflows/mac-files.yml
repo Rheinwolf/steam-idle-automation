@@ -208,36 +208,16 @@ jobs:
           git checkout -q FETCH_HEAD
 
       # v3.8.5: the iPhone app is native SwiftUI (Liquid Glass on iOS 26, frosted glass from iOS 17)
-      # and is THE "-iOS-unsigned.ipa". The Flutter build of the same app stays available as
-      # "-iOS-Flutter-classic.ipa" in the All-Files ZIP (e.g. for iPhones older than iOS 17).
+      # and is THE "-iOS-unsigned.ipa".
       - name: Build the native iPhone app (unsigned IPA)
         run: bash packaging/build_ios_native.sh "$VERSION" "$PWD/dist/SteamIdleAutomation-v$VERSION-iOS-unsigned.ipa"
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: stable
-          cache: true
-
-      - name: Build the classic Flutter IPA
-        working-directory: mobile
-        run: |
-          v="$VERSION"
-          IFS=. read -r a b c <<< "$v"
-          flutter pub get
-          flutter build ios --release --no-codesign --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"
-          rm -rf Payload && mkdir Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          mkdir -p ../dist
-          zip -qry "../dist/SteamIdleAutomation-v$v-iOS-Flutter-classic.ipa" Payload
 
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v$VERSION"
-          gh release upload "$tag" "dist/SteamIdleAutomation-v$VERSION-iOS-unsigned.ipa" \
-            "dist/SteamIdleAutomation-v$VERSION-iOS-Flutter-classic.ipa" --clobber
+          gh release upload "$tag" "dist/SteamIdleAutomation-v$VERSION-iOS-unsigned.ipa" --clobber
 
   testflight:
     # v4.4.9: the same app, signed, for TestFlight. Off until the repository variable APPLE_TEAM_ID exists

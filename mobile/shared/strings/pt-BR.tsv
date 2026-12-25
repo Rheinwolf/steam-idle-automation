@@ -446,19 +446,6 @@ term_amber	Âmbar como em 1983
 term_white	Branco
 term_app	Cor do app
 term_wrap	Quebrar linhas longas
-road_title	Controle remoto fora de casa (sem VPN)
-road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
-road_auto	Escolher sozinho (recomendado)
-road_home	Só diretamente (rede de casa ou VPN)
-road_only	Só pela caixa postal
-road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
-road_ready	Este celular conhece o caminho e pode sair de casa.
-road_direct	Conectado diretamente.
-road_relay	Conectado pela sua caixa postal.
-road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
-road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
-road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
-road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.
 term_way	Caminho até o PC: %1$s
 term_sealed	Criptografia: %1$s
 term_unsealed	nenhuma
@@ -496,3 +483,16 @@ live_update	Progresso ao vivo
 live_update_hint	Mostra na barra de status e na tela de bloqueio até onde o PC chegou enquanto há jogos em execução.
 wallpaper	Cores do papel de parede
 scheme_system	Igual ao celular
+road_title	Controle remoto fora de casa (sem VPN)
+road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
+road_auto	Escolher sozinho (recomendado)
+road_home	Só diretamente (rede de casa ou VPN)
+road_only	Só pela caixa postal
+road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
+road_ready	Este celular conhece o caminho e pode sair de casa.
+road_direct	Conectado diretamente.
+road_relay	Conectado pela sua caixa postal.
+road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
+road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
+road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
+road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.

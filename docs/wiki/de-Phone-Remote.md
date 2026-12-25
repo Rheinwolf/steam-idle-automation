@@ -76,11 +76,18 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Kein falsches „leer“ mehr:** Die Seite sagte „Das Protokoll ist leer“, auch wenn sie noch lud oder der PC nicht antwortete. Jetzt steht da, was gerade passiert und woran es liegt. Auf dem iPhone füllt der Hintergrund außerdem wieder die ganze Breite.
 - **Alles einstellbar:** Tempo (oder ganz ohne Show), einmal je Besuch oder jedes Mal, Grün, Bernstein, Weiß oder die Farbe der App, Zeilenzahl, Schriftgröße und Zeilenumbruch.
 
+## Android-App: von Grund auf neu im Pixel-Look (4.8.8)
+
+- **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.
+- **Alles ist wieder da:** Jede Seite, Meldung und Einstellung ist mitgekommen, dazu die Gesamtstunden live mit zwei Nachkommastellen und eine Kachel für die Schnelleinstellungen. Der Download schrumpft von 58 MB auf unter 4 MB.
+- **Einmal neu koppeln:** Installiere sie über die alte App und scanne den QR-Code deines PCs noch einmal. Die App erinnert dich daran. Am PC ändert sich nichts. Android 17 fragt außerdem, ob die App mit Geräten in deinem Heimnetz sprechen darf.
+- **Zwei echte Apps:** Beide Handy-Apps sind jetzt in der Sprache ihres Handys geschrieben, der gemeinsame Flutter-Code ist weg. Die zusätzliche iPhone-Datei für iOS unter 17 endet deshalb mit v4.8.7.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.
 - **Einstellungen → Design** wählt die Darstellung (automatisch, Liquid Glass, Milchglas, feste Karten), klares oder normales Glas, Akzentfarbe, Hintergrund (Polarlicht, Verlauf, Spielbild, einfarbig), dunkel/hell und Vibration. **Erweitert** klappt Eckenradius, Abstand, Verschmelzen, Tab-Leiste und Statusleiste (iOS 26), Spielbilder, Ring oder Balken, Aktualisierung, Protokollgröße und *vor dem Stoppen fragen* auf. Empfohlene Werte sind markiert.
-- Das App-Symbol folgt dem Home-Bildschirm: hell, dunkel, getönt und auf iOS 26 klares oder getöntes Glas. iPhones unter iOS 17 können den klassischen Flutter-Build nutzen (`…-iOS-Flutter-classic.ipa` im All-Files-ZIP).
+- Das App-Symbol folgt dem Home-Bildschirm: hell, dunkel, getönt und auf iOS 26 klares oder getöntes Glas. iPhones unter iOS 17 können den klassischen Flutter-Build nutzen (`…-iOS-Flutter-classic.ipa` im All-Files-ZIP von v4.8.7, der letzte).
 
 ## iPhone-App mit allen Details und neuem Design (4.4.8)
 

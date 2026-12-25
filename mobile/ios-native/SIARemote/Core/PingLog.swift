@@ -8,7 +8,7 @@ struct PingShot: Equatable, Identifiable {
     var problem = ""
 }
 
-/// The round trips since the PC was opened (v4.6.8), oldest first. Same rules as `ping_log.dart`.
+/// The round trips since the PC was opened (v4.6.8), oldest first. Same rules as `Pings.kt` of the Android app.
 struct PingLog: Equatable {
     static let keep = 30
     private(set) var shots: [PingShot] = []

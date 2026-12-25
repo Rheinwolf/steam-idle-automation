@@ -5,7 +5,7 @@
 | Yol | İçerik |
 |---|---|
 | `src/steam_idle/` | Python/Qt programı (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = tek oyun, `library.py`, `freepackages.py`, araçlar …) |
-| `mobile/` | telefon uygulaması (Flutter, Android + iOS) |
+| `mobile/` | telefon uygulaması (`android-native/` Kotlin, `ios-native/` Swift) |
 | `tests/` | Python testleri (`unittest`), C ile sahte Steam kütüphaneleri |
 | `packaging/` | PyInstaller/Inno Setup betikleri, derleme yardımcıları |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` içinde çeviriler, **bu wiki `docs/wiki/` içinde** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: GUI
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI unittest kullanır – testleri unittest.TestCase olarak yazın
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır; çıkış kodları `0` bitti/durduruldu, `2` kütüphane sorunu, `3` Steam init failed.
@@ -26,7 +26,7 @@ Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır;
 ## Projenin kuralları
 
 - Her şey **İngilizce**, artı 16 çeviri: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
-- `VERSION`, `src/steam_idle/__init__.py`, `mobile/pubspec.yaml`, `mobile/lib/version.dart` içindeki `kAppVersion` içinde tek ortak sürüm numarası. Asla iki haneli parçalar yok (2.10.0 yok); küçük şeyler = yama adımı.
+- `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml` içinde tek ortak sürüm numarası. Asla iki haneli parçalar yok (2.10.0 yok); küçük şeyler = yama adımı.
 - Her sürüm: `CHANGELOG.md`, `CHANGELOG-Python.md` (ve telefon uygulaması değiştiyse `CHANGELOG-Mobile.md`) kayıtları artı 16 çevirisi.
 - Depo **SHA-256 nesne kimlikleri** kullanır: `actions/checkout` çalışmaz, iş akışları `git init --object-format=sha256` kullanır.
 - Veri dosyalarını yalnızca **safe_store** üzerinden kaydedin (`src/steam_idle/safe_store.py`): benzersiz geçici dosya, kontrol, `.bak`, kilit ve birden çok program (pencere, sunucu modu) kaydettiğinde birleştirme. Ortak test verileri: `tests/fixtures/shared/`.
@@ -35,7 +35,7 @@ Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır;
 
 `main`'e her push tek bir `v<VERSION>` sürümü derler: Windows Setup/Portable, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, imzasız iOS `.ipa`, kaynak ZIP ve bir GHCR Docker paketi. Mac ve iPhone dosyaları sürümden sonra eklenir (`mac-files.yml`).
 
-Bir sürüm ancak `verify` işi (`python -m unittest`, `flutter test`) başarılı olduktan sonra derlenir.
+Bir sürüm ancak `verify` işi (`python -m unittest`) başarılı olduktan sonra derlenir.
 
 ## SQLite (3.7.6)
 
