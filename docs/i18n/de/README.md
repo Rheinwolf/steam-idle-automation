@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 2.5.7 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
 | 2.5.8 | Messenger zwischen PC und Handys: Einzel- und Gruppenchats, Ende-zu-Ende verschlüsselt | ✅ |
 | 2.5.9 | Achievement-Sets mit Balken und eigenem Ziel; das Freischalten von Hand lässt Unerreichbares aus | ✅ |
+| 2.6.0 | Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse, je mit eigener Meldungsauswahl und Testknopf | ✅ |
 
 ## Community
 

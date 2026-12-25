@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.6.0] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [2.5.9] – 2026-12-25
 
 ### Set di obiettivi con traguardi

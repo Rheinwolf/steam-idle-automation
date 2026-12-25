@@ -33,6 +33,7 @@ Imagina la ventana como el salpicadero de un coche. La línea de comandos es el 
 | `steam-idle log` | muestra las últimas líneas del registro |
 | `steam-idle remote on` | activa el control remoto del móvil, muestra dirección, código y código QR |
 | `steam-idle relay show` | control remoto fuera de casa: también `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle notify-test` | mensaje de prueba a Discord, Telegram, Home Assistant o tu propia dirección (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | muestra los móviles vinculados; también `role`, `rename` y `remove` para uno solo |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lista los ajustes o cambia uno |
 | `steam-idle check` | comprueba Steam, la sesión y la carpeta de datos |

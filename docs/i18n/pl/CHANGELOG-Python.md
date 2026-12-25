@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.6.0] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [2.5.9] – 2026-12-25
 
 ### Zestawy osiągnięć z celami

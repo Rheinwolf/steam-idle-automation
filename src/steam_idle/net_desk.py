@@ -50,13 +50,14 @@ class NetDesk:
                  gone: Callable[[], None] = lambda: None, back: Callable[[], None] = lambda: None,
                  again: Callable[[Mapping[int, int], list[int]], bool] = lambda _m, _a: False,
                  changed: Callable[[], None] = lambda: None, desktop: Callable[[str, str], None] = lambda _t, _x: None,
-                 phone: Callable[[str, str], None] = lambda _t, _x: None, blocked: Callable[[], bool] = lambda: False,
+                 phone: Callable[[str, str], None] = lambda _t, _x: None,
+                 out: Callable[[str, str], None] = lambda _t, _x: None, blocked: Callable[[], bool] = lambda: False,
                  probe: Optional[Callable[[], bool]] = None, ask: Callable[..., Any] = ask_steam,
                  clock: Callable[[], float] = time.time, sleep: Callable[[float], None] = time.sleep) -> None:
         self._settings, self._tr, self.log, self.post = settings, tr, log, post
         self._running, self._unlocks, self._waiting = running, unlocks, waiting
         self._gone_hook, self._back_hook, self._again, self.changed = gone, back, again, changed
-        self.desktop, self.phone, self.blocked = desktop, phone, blocked
+        self.desktop, self.phone, self.out, self.blocked = desktop, phone, out, blocked
         self._probe = probe or (lambda: internet_available())
         self._ask, self.clock, self._sleep = ask, clock, sleep
         self.meter = nw.Meter()
@@ -315,6 +316,7 @@ class NetDesk:
             self.desktop(title, text)
         if opts["net_phone"]:
             self.phone(title, text)
+        self.out(title, text)
 
     # -- net_watch.json ----------------------------------------------------------------------
     def _load(self) -> None:

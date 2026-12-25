@@ -68,6 +68,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Dışarıdayken telefon kumandası (2.1.6, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
 - Bildirimler – doğrudan telefon uygulamasından (2.3.7): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
 - Mesajlaşma (2.5.8): Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir. PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
+- Discord, Telegram, Home Assistant veya kendi adresinize bildirimler (2.6.0, yalnızca siz ayarlarsanız): ileti doğrudan bilgisayarınızdan gider. Discord ve Telegram onu okuyabilir ve IP adresinizi görür. Oyun adları çıkarılabilir.
 
 ## Gizli bilgiler
 

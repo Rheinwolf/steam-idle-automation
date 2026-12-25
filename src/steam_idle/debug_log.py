@@ -51,6 +51,9 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)([?&;]key=)([0-9a-f]{16,64})"), r"\1<REDACTED>"),
     (re.compile(r"(?i)(?<![a-z_])(steamLoginSecure\s*=\s*)(?!<)([^\s;\"',&]+)"), r"\1<REDACTED>"),
     (re.compile(r"(?i)(?<![a-z_])(sessionid\s*=\s*)(?!<)([^\s;\"',&]+)"), r"\1<REDACTED>"),
+    (re.compile(r"(?i)(/webhooks/\d+/)[\w-]+"), r"\1<REDACTED>"),                  # Discord
+    (re.compile(r"(?<!\d)\d{5,20}:[A-Za-z0-9_-]{20,100}"), "<REDACTED_BOT_TOKEN>"),     # Telegram
+    (re.compile(r"(?i)(/api/webhook/)[^\s\"'<>]+"), r"\1<REDACTED>"),              # Home Assistant
     (re.compile(r"\b7656\d{13}(?:%7C%7C|\|\|)[^\s\"'&;,<>]+"), "<REDACTED_STEAM_TOKEN>"),
 )
 
@@ -58,7 +61,9 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 _SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
                                  "itad_key", "igdb_client_secret", "ai_key", "remote_token",
                                  "remote_pair_secret", "sgdb_key", "push_topic", "push_token", "ladder_key",
-                                 "remote_relay_access", "remote_relay_key", "remote_phones"})
+                                 "remote_relay_access", "remote_relay_key", "remote_phones",
+                                 "out_discord_url", "out_telegram_token", "out_telegram_chat", "out_home_token",
+                                 "out_home_hook", "out_web_url", "out_web_token"})
 
 
 def normalize_log_level(value: Any) -> str:

@@ -439,6 +439,7 @@ steam-idle serve playtime
 | 2.5.7 | Telefoons beheren: lijst van alle gekoppelde telefoons, rechten per telefoon (alleen kijken, bedienen, beheerder), apart afmelden | ✅ |
 | 2.5.8 | Messenger tussen de pc en de telefoons: losse chats en groepen, end-to-end versleuteld | ✅ |
 | 2.5.9 | Sets met achievements met balken en een eigen doel; ontgrendelen met de hand slaat het onbereikbare over | ✅ |
+| 2.6.0 | Berichten naar Discord, Telegram, Home Assistant of een eigen adres, elk met een eigen keuze aan berichten en een testknop | ✅ |
 
 ## Community
 

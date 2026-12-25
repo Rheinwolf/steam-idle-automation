@@ -33,6 +33,7 @@ Pense na janela como o painel de um carro. A linha de comando é a chave com con
 | `steam-idle log` | mostra as últimas linhas do registro |
 | `steam-idle remote on` | liga o controle pelo celular, mostra endereço, código e QR code |
 | `steam-idle relay show` | controle fora de casa: também `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle notify-test` | mensagem de teste para Discord, Telegram, Home Assistant ou seu próprio endereço (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | lista os celulares pareados; também `role`, `rename` e `remove` para um só |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | lista as configurações ou altera uma |
 | `steam-idle check` | verifica Steam, login e pasta de dados |

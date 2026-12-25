@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.6.0] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [2.5.9] – 2026-12-25
 
 ### Achievement sets with goals
