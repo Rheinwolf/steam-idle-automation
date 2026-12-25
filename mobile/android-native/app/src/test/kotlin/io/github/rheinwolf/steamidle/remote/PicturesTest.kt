@@ -12,7 +12,8 @@ import coil3.SingletonImageLoader
 import coil3.decode.BitmapFactoryDecoder
 import com.materialkolor.dynamicColorScheme
 import com.materialkolor.dynamiccolor.ColorSpec
-import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
@@ -21,6 +22,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assume.assumeNotNull
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.ParameterizedRobolectricTestRunner.Parameters
@@ -38,21 +40,27 @@ import java.util.Locale
 abstract class Pictures(private val name: String, private val page: Page, private val dark: Boolean) {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
+    @get:Rule val temp = TemporaryFolder()
+
     @Test fun picture() {
         val pc = System.getenv("SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
         assumeNotNull(pc, folder)
         Texts.load(rule.activity, Locale.forLanguageTag(System.getenv("SIA_LANG") ?: "de"))
         SingletonImageLoader.setUnsafe(ImageLoader.Builder(rule.activity).components { add(BitmapFactoryDecoder.Factory()) }.build())
-        val m = PcModel(Api("http://$pc", "TESTTEST"))
+        val safe = store(temp.root).apply {
+            if (page != Page.Pcs && page != Page.Pair) change { listOf(Pc("a", pc.substringBefore(':'), pc.substringAfter(':').toInt(), "TESTTEST")) }
+            save(Prefs(termSpeed = 0))
+        }
+        val m = AppModel(safe)
         rule.mainClock.autoAdvance = false
         val wallpaper = Color((System.getenv("SIA_WALLPAPER") ?: "4C6FBF").toLong(16) or 0xFF000000)
         rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, page) } }
-        repeat(100) { // the network and the pictures need real time, the animations the test clock
-            Thread.sleep(80)
+        repeat(60) { // the network and the pictures need real time, the animations the test clock
+            Thread.sleep(60)
             ShadowLooper.idleMainLooper()
-            rule.mainClock.advanceTimeBy(50)
+            rule.mainClock.advanceTimeBy(80)
         }
-        assertNotNull(m.status)
+        if (m.pcs.isNotEmpty()) assertNotNull(m.status)
         val file = File(folder, "$name-${if (dark) "dark" else "light"}.png").apply { parentFile!!.mkdirs() }
         file.outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -72,4 +80,7 @@ class LightPicturesTest(name: String, page: Page) : Pictures(name, page, false) 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
+    arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
+    arrayOf("pings", Page.Pings), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
+    arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
 )

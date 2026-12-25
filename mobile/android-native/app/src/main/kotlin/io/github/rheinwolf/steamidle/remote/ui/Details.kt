@@ -112,7 +112,7 @@ fun AchievementsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) 
     val c = MaterialTheme.colorScheme
     val x = m.details?.obj("stats")?.obj("achievements")
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Head(a.progress, number(a.unlocked), waitText(a.paused).ifEmpty { t("ach_progress", number(a.unlocked), number(a.total)) }, c.tertiaryContainer, c.onTertiaryContainer, c.tertiary) }
+        item { Head(a.progress, number(a.unlocked), waitText(a.paused).ifEmpty { t("ach_progress", number(a.unlocked), number(a.total)) }, c.tertiaryContainer, c.onTertiaryContainer, c.onTertiaryContainer) }
         item { Block(t("d_games"), side) { Fact(t("k_active"), "${a.active} / ${a.slots}"); Fact(t("k_open"), number(a.open)); Fact(t("k_eta"), a.eta.ifEmpty { "–" }) } }
         if (x != null && x.optInt("games") > 0) item {
             Block(t("d_stats"), side) {
@@ -228,7 +228,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         val v = s.obj("value"); val cur = v.text("currency").ifEmpty { "EUR" }
         item {
             val games = s.optInt("games"); val played = s.optInt("played")
-            Head(if (games > 0) played.toFloat() / games else 0f, number(games), t("d_played_sub", number(played), number(s.optInt("unplayed"))), c.tertiaryContainer, c.onTertiaryContainer, c.tertiary)
+            Head(if (games > 0) played.toFloat() / games else 0f, number(games), t("d_played_sub", number(played), number(s.optInt("unplayed"))), c.tertiaryContainer, c.onTertiaryContainer, c.onTertiaryContainer)
         }
         item {
             Block(t("d_buckets"), side) {

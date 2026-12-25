@@ -30,7 +30,7 @@ android {
         isIncludeAndroidResources = true
         all { test ->
             test.maxHeapSize = "3g"
-            for (k in listOf("SIA_FAKE_PC", "SIA_SHOTS", "SIA_LANG")) System.getenv(k)?.let { v -> test.environment(k, v) }
+            for (k in listOf("SIA_FAKE_PC", "SIA_FAKE_PC_TLS", "SIA_FAKE_PC_ROAD", "SIA_SHOTS", "SIA_LANG", "SIA_WALLPAPER")) System.getenv(k)?.let { v -> test.environment(k, v) }
             test.maxParallelForks = 2
             if (System.getenv("SIA_SHOTS") != null) test.outputs.upToDateWhen { false } // pictures are drawn every time
             test.systemProperty("robolectric.graphicsMode", "NATIVE")
