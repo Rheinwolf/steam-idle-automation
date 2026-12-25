@@ -3,7 +3,7 @@ import Observation
 
 /// Somebody one can write to. `new`: the device shows another key than before, nothing goes there until the user agrees.
 struct ChatPerson: Codable, Equatable, Sendable {
-    var name: String, kind: String, card: ChatCard, checked = false, new: ChatCard?, gone = false
+    var name: String, kind: String, card: ChatCard, checked = false, new: ChatCard? = nil, gone = false
     var canGet: Bool { !gone && new == nil }
 }
 
@@ -76,7 +76,7 @@ struct NewMsg: Equatable, Sendable { var chat: String, msg: ChatMsg }
 /// known to the devices in it and to nobody else.
 @MainActor @Observable
 final class ChatClient {
-    static let day = 86400, maxText = 4000, maxName = 160, maxGroup = 17
+    nonisolated static let day = 86400, maxText = 4000, maxName = 160, maxGroup = 17
     nonisolated static let burns = [0, 10, 60, 3600, 86400], keyChoices = [1, 7, 30]
     private static let maxEarly = 50, maxOut = 500, seenDays = 70
 
@@ -330,7 +330,8 @@ final class ChatClient {
             }
         }
         for who in state.people.keys where !there.contains(who) { state.people[who]?.gone = true }
-        state.out.removeAll { state.people[$0.to]?.gone ?? true }
+        let people = state.people // read before: `state` may not be read while it changes
+        state.out.removeAll { people[$0.to]?.gone ?? true }
     }
 
     // MARK: - letters that came in

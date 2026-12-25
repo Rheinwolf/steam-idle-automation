@@ -94,7 +94,7 @@ enum ChatLetters {
         encoder.outputFormatting = .withoutEscapingSlashes
         var text = try encoder.encode(content)
         text += Data(repeating: UInt8(ascii: " "), count: (pad - text.count % pad) % pad)
-        var sender = try HPKE.Sender(recipientKey: .init(rawRepresentation: k), ciphersuite: suite, info: info)
+        var sender = try HPKE.Sender(recipientKey: Curve25519.KeyAgreement.PublicKey(rawRepresentation: k), ciphersuite: suite, info: info)
         let sealed = try sender.seal(me.signature(for: info + k + text) + text)
         let letter = Data([1]) + keyId(k) + sender.encapsulatedKey + sealed
         guard letter.count <= longest else { throw LetterError("too long") }
