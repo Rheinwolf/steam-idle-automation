@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.8.5] – 2026-12-25
+
+### Naprawiono – „19 jeszcze niewczytanych”, choć wszystko już było
+- **Poprawne liczenie:** Pakiety ze strumienia na żywo i darmowe DLC były na liście, ale nie w liczbie *wczytanych*. Strona domagała się więc pakietów, których żadne kliknięcie nie mogło wczytać. Teraz liczy się wszystko, co jest na liście, a czegoś brakuje tylko wtedy, gdy wyszukiwanie naprawdę się nie skończyło.
+- ***Wczytaj WSZYSTKO* odpowiada:** Podczas dodawania pakietów lub czekania na Steam kliknięcie nie pokazywało niczego. Teraz krótki komunikat podaje wynik.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Nowość – Każda gra przynosi swoje darmowe DLC

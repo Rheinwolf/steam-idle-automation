@@ -42,6 +42,11 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 - **Gratuito, ma solo tramite Steam:** alcuni DLC gratuiti non hanno un pacchetto sul web e solo Steam può aggiungerli. Restano tra i saltati, un clic destro li apre in Steam e, se vuoi, il programma lo fa da solo.
 - **Decidi tu:** nove opzioni nel nuovo riquadro *DLC gratuiti dei tuoi giochi*: quali giochi, cosa va davanti, cosa si aggiunge senza avviare, avvisi e ogni quanto ricontrollare.
 
+### «19 non ancora caricati» anche se c'era tutto (4.8.5)
+
+- **Conteggio corretto:** I pacchetti del flusso in diretta e i DLC gratuiti erano nell'elenco, ma non nel numero dei *caricati*. La pagina chiedeva quindi pacchetti che nessun clic poteva caricare. Ora conta tutto ciò che è nell'elenco, e manca qualcosa solo finché la ricerca non è davvero finita.
+- ***Carica TUTTO* risponde:** Mentre si aggiungevano pacchetti o il programma aspettava Steam, un clic non mostrava nulla. Ora un breve messaggio indica il risultato.
+
 ## Controlli prima del riscatto (3.0.5)
 
 Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.

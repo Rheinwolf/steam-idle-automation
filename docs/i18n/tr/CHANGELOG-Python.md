@@ -4,6 +4,13 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.8.5] – 2026-12-25
+
+### Düzeltildi – Her şey yerindeyken “19 henüz yüklenmedi”
+- **Doğru sayım:** Canlı akıştan gelen paketler ve ücretsiz DLC'ler listedeydi ama *yüklenen* sayısında yoktu. Sayfa bu yüzden hiçbir tıklamanın yükleyemeyeceği paketler istiyordu. Artık listedeki her şey sayılıyor; yalnızca arama gerçekten bitmemişse eksik görünüyor.
+- ***HEPSİNİ yükle* yanıt veriyor:** Paketler eklenirken veya program Steam'i beklerken tıklamak hiçbir şey göstermiyordu. Şimdi kısa bir mesaj sonucu bildiriyor.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Yeni – Her oyun ücretsiz DLC'lerini de getirir

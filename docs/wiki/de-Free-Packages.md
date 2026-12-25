@@ -42,6 +42,11 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 - **Gratis, aber nur über Steam:** Manche Gratis-DLCs haben im Web kein Paket, die kann nur Steam selbst hinzufügen. Sie stehen unter *Übersprungen*, ein Rechtsklick öffnet sie in Steam, und auf Wunsch macht das Programm das von selbst.
 - **Du entscheidest:** Neun Optionen im neuen Kasten *Gratis-DLCs deiner Spiele*: welche Spiele, was nach vorn kommt, was ohne *Start* geholt wird, Meldungen und wie oft erneut geschaut wird.
 
+### „19 noch nicht geladen“, obwohl alles da war (4.8.5)
+
+- **Richtig gezählt:** Pakete aus dem Live-Datenstrom und Gratis-DLCs standen in der Liste, fehlten aber in der Zahl *Geladen*. Die Seite verlangte also nach Paketen, die kein Klick laden konnte. Jetzt zählt alles, was in der Liste steht, und es fehlt nur noch etwas, solange die Suche wirklich nicht fertig ist.
+- ***ALLE laden* antwortet:** Während Pakete geholt wurden oder das Programm auf Steam wartete, zeigte ein Klick darauf gar nichts. Jetzt nennt eine kurze Meldung das Ergebnis.
+
 ## Prüfungen vor dem Holen (3.0.5)
 
 Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierliste steht, und überspringt Pakete, die Steam ohnehin ablehnen würde (DLC ohne Hauptspiel, keine Store-Seite). Spart Zeit und Aktivierungen.

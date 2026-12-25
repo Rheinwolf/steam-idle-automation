@@ -421,6 +421,7 @@ steam-idle serve playtime
 | 4.8.2 | Als je wilt het prijsverloop van elk voorwerp op de Steam-markt, en aparte intervallen voor je eigen voorwerpen en de hele markt | ✅ |
 | 4.8.3 | Achievements van een ontbrekende DLC houden de run niet meer op, en het programma toont welke DLC de rest bevat en wat die kost | ✅ |
 | 4.8.4 | Free Packages zoekt bij elke game de gratis DLC's en voegt ze er meteen achteraan toe | ✅ |
+| 4.8.5 | Free Packages telt weer goed: geen pakketten meer die “nog niet geladen” heten maar al in de lijst staan | ✅ |
 
 ## Community
 

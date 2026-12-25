@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.5] – 2026-12-25
+
+### Behoben – „19 noch nicht geladen“, obwohl alles da war
+- **Richtig gezählt:** Pakete aus dem Live-Datenstrom und Gratis-DLCs standen in der Liste, fehlten aber in der Zahl *Geladen*. Die Seite verlangte also nach Paketen, die kein Klick laden konnte. Jetzt zählt alles, was in der Liste steht, und es fehlt nur noch etwas, solange die Suche wirklich nicht fertig ist.
+- ***ALLE laden* antwortet:** Während Pakete geholt wurden oder das Programm auf Steam wartete, zeigte ein Klick darauf gar nichts. Jetzt nennt eine kurze Meldung das Ergebnis.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Neu – Jedes Spiel bringt seine Gratis-DLCs mit
