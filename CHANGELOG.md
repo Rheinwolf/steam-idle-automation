@@ -8,7 +8,7 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 ### Changed – Quick start and spring clean
 - **The window opens much sooner:** It used to build all nine pages before it showed the first one. Now it opens with the overview. In our test environment that took 0.9 instead of about 3 seconds; how much it is on your PC depends on the PC.

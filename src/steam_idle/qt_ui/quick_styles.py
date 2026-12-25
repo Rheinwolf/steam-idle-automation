@@ -1,4 +1,4 @@
-"""Finished style sheets are kept instead of made again for every single widget (v4.9.5).
+"""Finished style sheets are kept instead of made again for every single widget (v4.9.4).
 
 QFluentWidgets opens the same few files and works out the same nine shades of the accent colour each time it
 styles a label or a button, about 2,000 times for all pages. The files never change while the program runs, and the

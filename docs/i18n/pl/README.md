@@ -427,7 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | Aplikacja na Androida: zbudowana od nowa w stylu Pixela | ✅ |
 | 4.8.9 | Awaria internetu: gry działają dalej, potem aplikacja porównuje dane ze Steam, a tablica na telefonie pokazuje wynik | ✅ |
 | 4.9.1 | Mniej zawieszeń: Free Packages, ekwipunek i statystyki nie wstrzymują już okna | ✅ |
-| 4.9.5 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
+| 4.9.4 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
 
 ## Społeczność
 

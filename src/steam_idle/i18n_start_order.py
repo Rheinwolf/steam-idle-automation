@@ -95,7 +95,7 @@ _ROWS = {
         "沒有總覽也繼續（秒後）", "개요 없이도 계속하기까지(초)", "المتابعة بدون النظرة العامة بعد (ثوانٍ)",
         "अवलोकन के बिना भी आगे बढ़ें (सेकंड बाद)",
     ),
-    # v4.9.5: the pages behind the overview
+    # v4.9.4: the pages behind the overview
     "stp_title": (
         "Pages behind the overview:",
         "Seiten hinter der Übersicht:",

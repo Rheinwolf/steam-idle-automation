@@ -1,4 +1,4 @@
-"""Pages that are made when somebody needs them (v4.9.5).
+"""Pages that are made when somebody needs them (v4.9.4).
 
 The window used to build all nine pages before it showed the first one: more than half of the time until it
 appeared. Now it opens with the overview, and an empty :class:`Slot` keeps the place of every other page.

@@ -8,7 +8,7 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 ### Modifié – Démarrage éclair et grand ménage
 - **La fenêtre s'ouvre bien plus tôt :** Avant, elle construisait les neuf pages avant de montrer la première. Maintenant, elle s'ouvre avec l'aperçu. Dans notre environnement de test, cela a pris 0,9 seconde au lieu d'environ 3 ; sur votre PC, cela dépend du PC.

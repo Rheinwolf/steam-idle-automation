@@ -431,7 +431,7 @@ steam-idle serve playtime
 | 4.8.8 | Android-App: von Grund auf neu im Pixel-Look | ✅ |
 | 4.8.9 | Internet-Ausfall: Die Spiele laufen weiter, danach vergleicht die App mit Steam, und eine Info-Tafel auf dem Handy zeigt das Ergebnis | ✅ |
 | 4.9.1 | Weniger Hänger: Free Packages, Inventar und Statistik halten das Fenster nicht mehr auf | ✅ |
-| 4.9.5 | Blitzstart: Das Fenster geht auf, sobald die Übersicht steht, die anderen Seiten folgen in einem ruhigen Moment | ✅ |
+| 4.9.4 | Blitzstart: Das Fenster geht auf, sobald die Übersicht steht, die anderen Seiten folgen in einem ruhigen Moment | ✅ |
 
 ## Community
 

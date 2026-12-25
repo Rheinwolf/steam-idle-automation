@@ -1,4 +1,4 @@
-"""v4.9.5: the window opens with the overview, the other pages are made later or when somebody opens them."""
+"""v4.9.4: the window opens with the overview, the other pages are made later or when somebody opens them."""
 import importlib.util
 import time
 import unittest

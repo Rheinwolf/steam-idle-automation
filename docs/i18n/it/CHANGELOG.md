@@ -8,7 +8,7 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 ### Modificato – Avvio lampo e grandi pulizie
 - **La finestra si apre molto prima:** Prima costruiva tutte e nove le pagine prima di mostrare la prima. Ora si apre con la panoramica. Nel nostro ambiente di prova ci sono voluti 0,9 secondi invece di circa 3; sul tuo PC dipende dal PC.

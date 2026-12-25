@@ -437,7 +437,7 @@ steam-idle serve playtime
 | 4.8.8 | Android app: rebuilt from the ground up in the Pixel look | ✅ |
 | 4.8.9 | Internet outage: the games keep running, afterwards the app compares with Steam, and an info board on the phone shows the result | ✅ |
 | 4.9.1 | Fewer freezes: Free Packages, inventory and statistics no longer hold up the window | ✅ |
-| 4.9.5 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
+| 4.9.4 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
 
 ## For developers
 

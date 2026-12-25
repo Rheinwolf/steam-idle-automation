@@ -4,7 +4,7 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 

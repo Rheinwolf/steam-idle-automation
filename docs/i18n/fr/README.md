@@ -427,7 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | Application Android : entièrement refaite dans le style Pixel | ✅ |
 | 4.8.9 | Panne d'internet : les jeux continuent, l'application compare ensuite avec Steam, et un panneau sur le téléphone montre le résultat | ✅ |
 | 4.9.1 | Moins de blocages : Free Packages, l'inventaire et les statistiques ne retiennent plus la fenêtre | ✅ |
-| 4.9.5 | Démarrage éclair : la fenêtre s'ouvre dès que l'aperçu est prêt, les autres pages suivent dans un moment calme | ✅ |
+| 4.9.4 | Démarrage éclair : la fenêtre s'ouvre dès que l'aperçu est prêt, les autres pages suivent dans un moment calme | ✅ |
 
 ## Communauté
 

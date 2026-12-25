@@ -4,7 +4,7 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 

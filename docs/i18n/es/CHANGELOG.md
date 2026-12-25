@@ -8,7 +8,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 ### Cambiado – Inicio relámpago y limpieza general
 - **La ventana se abre mucho antes:** Antes construía las nueve páginas antes de mostrar la primera. Ahora se abre con el resumen. En nuestro entorno de pruebas tardó 0,9 segundos en lugar de unos 3; en tu PC depende del PC.

@@ -8,7 +8,7 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 ### Gewijzigd – Bliksemstart en grote schoonmaak
 - **Het venster opent veel eerder:** Vroeger bouwde het alle negen pagina's op voordat het de eerste liet zien. Nu opent het met het overzicht. In onze testomgeving duurde dat 0,9 in plaats van ongeveer 3 seconden; op jouw pc hangt het van de pc af.

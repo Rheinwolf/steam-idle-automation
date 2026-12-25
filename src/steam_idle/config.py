@@ -692,7 +692,7 @@ class Settings:
     start_wait_seconds: int = 3           # staged: pause after the overview is there (0-120)
     start_pause_seconds: int = 2          # staged: pause between two parts (0-60)
     start_limit_seconds: int = 90         # staged: go on without the overview after this long (10-600)
-    start_pages: str = "quiet"            # v4.9.5: pages behind the overview: "quiet" moment after the start · "needed" · "together"
+    start_pages: str = "quiet"            # v4.9.4: pages behind the overview: "quiet" moment after the start · "needed" · "together"
     start_pages_seconds: int = 1          # quiet: the mouse has to rest this long before the next page is made (0-30)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area

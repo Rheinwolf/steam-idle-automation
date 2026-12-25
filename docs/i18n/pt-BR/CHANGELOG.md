@@ -8,7 +8,7 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
-## [4.9.5] – 2026-12-25
+## [4.9.4] – 2026-12-25
 
 ### Alterado – Início relâmpago e faxina geral
 - **A janela abre muito antes:** Antes ela montava as nove páginas antes de mostrar a primeira. Agora abre com a visão geral. No nosso ambiente de teste isso levou 0,9 segundo em vez de cerca de 3; no seu PC depende do PC.
