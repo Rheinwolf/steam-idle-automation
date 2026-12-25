@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.7.0] – 2026-12-25
+
+### Behoben – Ein Eintrag in Taskleiste und Startmenü von Windows
+- **Keine Überbleibsel mehr in den Taskleisten-Einstellungen:** Einträge wie „SteamIdleAutomation.exe.sia-old7“ werden entfernt. Sie stammten von Updates des alten Fensters. Einträge anderer Programme bleiben unberührt.
+- **Das Symbol bleibt eingeschaltet:** Hast du es in den Taskleisten-Einstellungen eingeschaltet und Windows vergisst es, schaltet das Programm es wieder ein. Schaltest du es aus, bleibt es aus. Neue Einstellung: „Symbol in den Taskleisten-Einstellungen eingeschaltet lassen“.
+- **Eine Verknüpfung namens „Steam Idle Automation“:** kein „Python/Tkinter“ mehr im Startmenü, auf dem Desktop und unter „Installierte Apps“. Installierte Programme benennen sich selbst um. Deinstalliert wird über „Installierte Apps“.
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [2.6.9] – 2026-12-25
 
 ### Behoben – Selbstzerstörungsmodus auf dem Mac

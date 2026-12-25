@@ -44,6 +44,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (1.8.7) |
+| `tray_keep_shown` | on | Keep the icon switched on in the taskbar settings (2.7.0) |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
 | `stop_all_buttons` | `both` | Buttons in the window (1.9.7): `both` = Both (recommended) / `stop` = Only "Stop everything" / `quit` = Only "Stop everything and quit" / `none` = None (still in the menu next to the clock) |
 | `stop_all_hold` | `manual` | Automatic starts afterwards: `manual` = Rest until I start something (recommended) / `minutes` = Rest for a set time / `none` = Allowed right away (a schedule may start again) |

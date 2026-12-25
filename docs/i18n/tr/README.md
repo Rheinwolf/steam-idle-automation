@@ -449,6 +449,7 @@ steam-idle serve playtime
 | 2.6.7 | Düzeltildi: Ayarlarda yanlış başlıklar | ✅ |
 | 2.6.8 | Steam Replay sayfalı yılın özeti: uygulamanın sayılarının yanında Steam’in kendi sayıları | ✅ |
 | 2.6.9 | Düzeltildi: Mac’te kendini imha modu | ✅ |
+| 2.7.0 | Düzeltildi: Windows görev çubuğunda ve Başlat menüsünde tek kayıt | ✅ |
 
 ## Topluluk
 

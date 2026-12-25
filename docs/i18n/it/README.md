@@ -449,6 +449,7 @@ steam-idle serve playtime
 | 2.6.7 | Corretto: Titoli sbagliati nelle impostazioni | ✅ |
 | 2.6.8 | Riepilogo dell’anno con una pagina Steam Replay: i numeri di Steam accanto a quelli dell’app | ✅ |
 | 2.6.9 | Corretto: Modalità autodistruzione su Mac | ✅ |
+| 2.7.0 | Corretto: Una sola voce nella barra delle applicazioni e nel menu Start di Windows | ✅ |
 
 ## Comunità
 

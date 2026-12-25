@@ -354,7 +354,7 @@ def build_macos_app(version: str) -> Path:
     if plist_path.is_file():
         with plist_path.open("rb") as fh:
             info = plistlib.load(fh)
-        info["CFBundleDisplayName"] = "Steam Idle Automation (Python-Tkinter)"
+        info["CFBundleDisplayName"] = "Steam Idle Automation"
         info["CFBundleName"] = "Steam Idle Automation"
         info["CFBundleIdentifier"] = MACOS_BUNDLE_ID
         info["CFBundleShortVersionString"] = version
@@ -456,7 +456,7 @@ def _linux_desktop_entry(exec_path: str, icon_name: str) -> str:
     return (
         "[Desktop Entry]\n"
         "Type=Application\n"
-        "Name=Steam Idle Automation (Python/Tkinter)\n"
+        "Name=Steam Idle Automation\n"
         "Comment=Idle your own Steam library, unlock achievements and claim free packages\n"
         f"Exec={exec_path}\n"
         f"Icon={icon_name}\n"
