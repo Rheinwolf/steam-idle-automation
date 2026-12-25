@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.0.1] – 2026-12-25
+
+### Corretto – Messenger nella demo dell'app per iPhone
+- **La demo chatta di nuovo:** la demo integrata dell'app per iPhone mostrava un messenger vuoto quando l'app non poteva salvare la sua chiave nel portachiavi. Le persone inventate non hanno bisogno di una chiave, quindi ora la demo funziona senza.
+- **Dice che cosa non va:** se il portachiavi non consegna la chiave delle tue chat, il messenger lo dice. Finora sosteneva che non ci fosse nessuno. Le tue chat restano intatte.
+
 ## [4.9.6] – 2026-12-25
 
 ### Aggiunto – Messenger tra PC e telefoni, cifrato end-to-end

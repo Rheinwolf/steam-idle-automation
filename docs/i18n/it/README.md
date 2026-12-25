@@ -433,6 +433,8 @@ steam-idle serve playtime
 | 4.9.4 | Avvio lampo: la finestra si apre appena la panoramica è pronta, le altre pagine seguono in un momento tranquillo | ✅ |
 | 4.9.5 | Gestire i telefoni: elenco di tutti i telefoni associati, permessi per ognuno (sola lettura, controllo, admin), scollegarne uno solo | ✅ |
 | 4.9.6 | Messenger tra il PC e i telefoni: chat singole e di gruppo, cifrate end-to-end | ✅ |
+| 5.0.0 | Niente più raro arresto all'apertura o alla chiusura della finestra | ✅ |
+| 5.0.1 | App per iPhone: il messenger funziona nella demo e avvisa quando il portachiavi è chiuso | ✅ |
 
 ## Comunità
 

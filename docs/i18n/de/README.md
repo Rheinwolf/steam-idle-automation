@@ -437,6 +437,8 @@ steam-idle serve playtime
 | 4.9.4 | Blitzstart: Das Fenster geht auf, sobald die Übersicht steht, die anderen Seiten folgen in einem ruhigen Moment | ✅ |
 | 4.9.5 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
 | 4.9.6 | Messenger zwischen PC und Handys: Einzel- und Gruppenchats, Ende-zu-Ende verschlüsselt | ✅ |
+| 5.0.0 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
+| 5.0.1 | iPhone-App: Der Messenger geht in der Demo und sagt Bescheid, wenn der Schlüsselbund zu ist | ✅ |
 
 ## Community
 

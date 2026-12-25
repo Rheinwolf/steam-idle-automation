@@ -4,11 +4,19 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.0.0] – 2026-12-25
+
+### Corregido – Fallo raro al abrir o cerrar la ventana
+- **La memoria se limpia siempre en el lugar correcto:** Desde la 4.7.0, con la ventana abierta solo limpia la memoria el hilo que la dibuja. Al iniciar y al cerrar aún podía hacerlo otro hilo y desmontar una ventana que no es suya. Ahora la regla vale desde la primera ventana hasta el final.
+- **Por qué importa para las actualizaciones:** Mientras la versión antigua se cierra, da paso a la nueva. Un fallo en ese momento habría podido impedirlo.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 
 ## [4.9.5] – 2026-12-25
 

@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.0.1] – 2026-12-25
+
+### Behoben – Messenger in der Demo der iPhone-App
+- **Die Demo chattet wieder:** Die eingebaute Demo der iPhone-App zeigte einen leeren Messenger, wenn die App ihren Schlüssel nicht im Schlüsselbund ablegen konnte. Die erfundenen Leute brauchen keinen Schlüssel, deshalb geht die Demo jetzt ohne.
+- **Sagt, was los ist:** Gibt der Schlüsselbund den Schlüssel für deine eigenen Chats nicht heraus, sagt der Messenger das. Bisher behauptete er, es sei niemand da. Deine Chats bleiben dabei unangetastet.
+
 ## [4.9.6] – 2026-12-25
 
 ### Neu – Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt

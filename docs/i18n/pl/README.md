@@ -433,6 +433,8 @@ steam-idle serve playtime
 | 4.9.4 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
 | 4.9.5 | Zarządzanie telefonami: lista wszystkich sparowanych telefonów, uprawnienia dla każdego (tylko podgląd, sterowanie, admin), wylogowanie pojedynczego | ✅ |
 | 4.9.6 | Komunikator między komputerem a telefonami: czaty prywatne i grupowe, szyfrowane end-to-end | ✅ |
+| 5.0.0 | Koniec z rzadką awarią przy otwieraniu lub zamykaniu okna | ✅ |
+| 5.0.1 | Aplikacja na iPhone'a: komunikator działa w demo i informuje, gdy pęk kluczy jest zamknięty | ✅ |
 
 ## Społeczność
 

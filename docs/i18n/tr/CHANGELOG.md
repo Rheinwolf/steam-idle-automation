@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.0.1] – 2026-12-25
+
+### Düzeltildi – iPhone uygulamasının demosunda mesajlaşma
+- **Demo yeniden yazışıyor:** iPhone uygulamasının yerleşik demosu, uygulama anahtarını Anahtar Zinciri'ne kaydedemediğinde boş bir mesajlaşma gösteriyordu. Uydurma kişilerin anahtara ihtiyacı yok, bu yüzden demo artık anahtarsız çalışıyor.
+- **Sorunu söylüyor:** Anahtar Zinciri kendi sohbetlerinizin anahtarını vermezse mesajlaşma bunu söyler. Şimdiye kadar yazacak kimse olmadığını iddia ediyordu. Sohbetlerinize dokunulmaz.
+
 ## [4.9.6] – 2026-12-25
 
 ### Eklendi – PC ile telefonlar arasında uçtan uca şifreli mesajlaşma

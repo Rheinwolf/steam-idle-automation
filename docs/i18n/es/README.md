@@ -433,6 +433,8 @@ steam-idle serve playtime
 | 4.9.4 | Inicio relámpago: la ventana se abre en cuanto está listo el resumen, las demás páginas llegan en un momento tranquilo | ✅ |
 | 4.9.5 | Gestionar móviles: lista de todos los móviles vinculados, permisos para cada uno (solo ver, controlar, admin), desconectar uno solo | ✅ |
 | 4.9.6 | Mensajería entre el PC y los móviles: chats individuales y de grupo, cifrados de extremo a extremo | ✅ |
+| 5.0.0 | Se acabó el fallo raro al abrir o cerrar la ventana | ✅ |
+| 5.0.1 | App para iPhone: la mensajería funciona en la demo y avisa cuando el llavero está cerrado | ✅ |
 
 ## Comunidad
 

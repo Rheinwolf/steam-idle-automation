@@ -433,6 +433,8 @@ steam-idle serve playtime
 | 4.9.4 | Yıldırım başlangıç: genel bakış hazır olur olmaz pencere açılır, diğer sayfalar sakin bir anda gelir | ✅ |
 | 4.9.5 | Telefonları yönet: eşleştirilmiş tüm telefonların listesi, her biri için yetkiler (yalnızca bakma, kumanda, yönetici), tek tek çıkarma | ✅ |
 | 4.9.6 | PC ile telefonlar arasında mesajlaşma: tekli ve grup sohbetleri, uçtan uca şifreli | ✅ |
+| 5.0.0 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
+| 5.0.1 | iPhone uygulaması: mesajlaşma demoda çalışıyor ve Anahtar Zinciri kapalıysa bunu söylüyor | ✅ |
 
 ## Topluluk
 

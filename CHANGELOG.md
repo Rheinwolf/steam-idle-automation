@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.0.1] – 2026-12-25
+
+### Fixed – Messenger in the demo of the iPhone app
+- **The demo chats again:** The built-in demo of the iPhone app showed an empty messenger when the app could not store its key in the Keychain. The invented people need no key, so the demo now works without one.
+- **Says what is wrong:** If the Keychain does not hand out the key for your own chats, the messenger says so. Until now it claimed that there was nobody to write to. Your chats are not touched in that case.
+
 ## [4.9.6] – 2026-12-25
 
 ### Added – Messenger between PC and phones, end-to-end encrypted

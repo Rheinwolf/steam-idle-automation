@@ -433,6 +433,8 @@ steam-idle serve playtime
 | 4.9.4 | Démarrage éclair : la fenêtre s'ouvre dès que l'aperçu est prêt, les autres pages suivent dans un moment calme | ✅ |
 | 4.9.5 | Gérer les téléphones : liste de tous les téléphones associés, droits pour chacun (lecture seule, commande, admin), déconnexion individuelle | ✅ |
 | 4.9.6 | Messagerie entre le PC et les téléphones : discussions à deux et en groupe, chiffrées de bout en bout | ✅ |
+| 5.0.0 | Plus de plantage rare à l'ouverture ou à la fermeture de la fenêtre | ✅ |
+| 5.0.1 | App iPhone : la messagerie fonctionne dans la démo et prévient quand le trousseau est fermé | ✅ |
 
 ## Communauté
 

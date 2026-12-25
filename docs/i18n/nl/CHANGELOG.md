@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.0.1] – 2026-12-25
+
+### Opgelost – Messenger in de demo van de iPhone-app
+- **De demo chat weer:** de ingebouwde demo van de iPhone-app toonde een lege messenger als de app zijn sleutel niet in de sleutelhanger kon bewaren. De verzonnen mensen hebben geen sleutel nodig, dus de demo werkt nu zonder.
+- **Zegt wat er mis is:** geeft de sleutelhanger de sleutel van je eigen chats niet vrij, dan zegt de messenger dat. Tot nu toe beweerde hij dat er niemand was. Je chats blijven onaangeroerd.
+
 ## [4.9.6] – 2026-12-25
 
 ### Toegevoegd – Messenger tussen pc en telefoons, end-to-end versleuteld
