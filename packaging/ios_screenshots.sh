@@ -40,12 +40,13 @@ for lang in $langs; do
     esac
     video=""
     if [ "$page" = log ]; then
-      xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/$lang-log.mp4" & video=$!
-      sleep 2
+      xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/$lang-log.mp4" 2> "$out/video.log" & video=$!
+      # a slow Mac needs many seconds; stopped before it records, simctl never ends (v4.9.6)
+      for _ in $(seq 60); do ! grep -q "Recording started" "$out/video.log" || break; sleep 1; done
     fi
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
-    [ -z "$video" ] || { kill -INT "$video"; wait "$video" || true; }
+    [ -z "$video" ] || { kill -INT "$video"; (sleep 60; kill -9 "$video" 2>/dev/null) & wait "$video" || true; }
     xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island
