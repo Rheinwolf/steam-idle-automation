@@ -47,6 +47,13 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 - **Richtig gezählt:** Pakete aus dem Live-Datenstrom und Gratis-DLCs standen in der Liste, fehlten aber in der Zahl *Geladen*. Die Seite verlangte also nach Paketen, die kein Klick laden konnte. Jetzt zählt alles, was in der Liste steht, und es fehlt nur noch etwas, solange die Suche wirklich nicht fertig ist.
 - ***ALLE laden* antwortet:** Während Pakete geholt wurden oder das Programm auf Steam wartete, zeigte ein Klick darauf gar nichts. Jetzt nennt eine kurze Meldung das Ergebnis.
 
+### Das Fenster stand still, obwohl nur der Hintergrund arbeitete (4.9.1)
+
+- **Free Packages:** Die Seite las Steams lange Paketliste immer wieder im Fenster selbst. Das passiert jetzt im Hintergrund und nur, wenn Steam die Liste geändert hat.
+- **Inventar und Statistik:** Preise nach Gebühren werden einmal je Preis statt einmal je Zeile berechnet. Die Statistik wird neben dem Fenster gezählt.
+- **Kein Spiel geht beim Update verloren:** Hatte Windows oder ein Aufräumprogramm den temporären Ordner geleert, konnten einzelne Spiele nicht an die neue Version übergeben werden. Der Ordner wird jetzt einfach neu angelegt.
+- **Das Protokoll nennt den Schuldigen:** Antwortet das Fenster länger als 1,5 Sekunden nicht, steht im Protokoll auch, welcher andere Teil des Programms gerade beschäftigt war.
+
 ## Prüfungen vor dem Holen (3.0.5)
 
 Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierliste steht, und überspringt Pakete, die Steam ohnehin ablehnen würde (DLC ohne Hauptspiel, keine Store-Seite). Spart Zeit und Aktivierungen.

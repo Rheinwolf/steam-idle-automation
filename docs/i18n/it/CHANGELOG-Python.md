@@ -4,6 +4,15 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.9.1] – 2026-12-25
+
+### Corretto – La finestra restava ferma anche se lavorava solo lo sfondo
+- **Free Packages:** La pagina rileggeva di continuo il lungo elenco di pacchetti di Steam nella finestra stessa. Ora avviene in background e solo quando Steam ha modificato l'elenco.
+- **Inventario e statistiche:** I prezzi al netto delle commissioni vengono calcolati una volta per prezzo invece che una volta per riga. Le statistiche vengono contate accanto alla finestra.
+- **Nessun gioco perso durante un aggiornamento:** Se Windows o un programma di pulizia aveva svuotato la cartella temporanea, singoli giochi non potevano passare alla nuova versione. Ora la cartella viene semplicemente ricreata.
+- **Il registro indica il colpevole:** Se la finestra non risponde per più di 1,5 secondi, il registro annota anche quale altra parte del programma era occupata.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
