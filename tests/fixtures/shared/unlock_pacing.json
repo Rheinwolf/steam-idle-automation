@@ -648,7 +648,7 @@
     ],
     [
      "B",
-     20.0
+     5103.751862
     ]
    ]
   },
@@ -804,7 +804,18 @@
     "ach_pace_friend": "",
     "ach_pace_friend_speed": 1.0,
     "ach_pace_missing": "global",
-    "ach_pace_fallback": "global"
+    "ach_pace_fallback": "global",
+    "ach_pace_more": "",
+    "ach_pace_pick": "first",
+    "ach_pace_take": "both",
+    "ach_pace_stretch": "speed",
+    "ach_pace_min_cover": 20,
+    "ach_pace_max_bulk": 50,
+    "ach_pace_keep_days": 30,
+    "ach_pace_night": false,
+    "ach_pace_night_from": 23,
+    "ach_pace_night_to": 7,
+    "ach_pace_night_spread": 45
    }
   ],
   [
@@ -827,7 +838,18 @@
     "ach_pace_friend": "me",
     "ach_pace_friend_speed": 1.0,
     "ach_pace_missing": "global",
-    "ach_pace_fallback": "global"
+    "ach_pace_fallback": "global",
+    "ach_pace_more": "",
+    "ach_pace_pick": "first",
+    "ach_pace_take": "both",
+    "ach_pace_stretch": "speed",
+    "ach_pace_min_cover": 20,
+    "ach_pace_max_bulk": 50,
+    "ach_pace_keep_days": 30,
+    "ach_pace_night": false,
+    "ach_pace_night_from": 23,
+    "ach_pace_night_to": 7,
+    "ach_pace_night_spread": 45
    }
   ]
  ],

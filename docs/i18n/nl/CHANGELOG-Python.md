@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.5.4] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [2.5.3] – 2026-12-25
 
 ### Opgelost – Het venster stond stil terwijl alleen de achtergrond bezig was

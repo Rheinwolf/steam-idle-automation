@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 2.5.1 | Internet assente: i giochi continuano, poi l'app confronta con Steam e un pannello sul telefono mostra il risultato | ✅ |
 | 2.5.2 | L'app Android si aggiorna da sola, proprio accanto alle novità; l'app iPhone avvisa quando c'è una nuova versione | ✅ |
 | 2.5.3 | Meno blocchi: Free Packages, inventario e statistiche non fermano più la finestra | ✅ |
+| 2.5.4 | Ritmo di sblocco secondo profili reali: più profili, anteprima e profilo proprio per gioco, notti tranquille | ✅ |
 
 ## Comunità
 

@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 2.5.1 | Internetstoring: de spellen draaien door, daarna vergelijkt de app met Steam, en een infobord op de telefoon toont het resultaat | ✅ |
 | 2.5.2 | De Android-app werkt zichzelf bij, direct naast het wijzigingslogboek; de iPhone-app meldt nieuwe versies | ✅ |
 | 2.5.3 | Minder haperingen: Free Packages, inventaris en statistieken houden het venster niet meer op | ✅ |
+| 2.5.4 | Ontgrendeltempo volgens echte profielen: meerdere profielen, voorbeeld en eigen profiel per spel, rustige nachten | ✅ |
 
 ## Community
 

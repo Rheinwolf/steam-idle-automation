@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.5.4] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [2.5.3] – 2026-12-25
 
 ### Corrigé – La fenêtre se figeait alors que seul l'arrière-plan travaillait

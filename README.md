@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 2.5.1 | Internet outage: the games keep running, afterwards the app compares with Steam, and an info board on the phone shows the result | ✅ |
 | 2.5.2 | The Android app updates itself, right next to the change log; the iPhone app says when there is a new version | ✅ |
 | 2.5.3 | Fewer freezes: Free Packages, inventory and statistics no longer hold up the window | ✅ |
+| 2.5.4 | Unlock pace after real profiles: several profiles, preview per game, own profile per game, quiet nights | ✅ |
 
 ## For developers
 

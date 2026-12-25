@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 2.5.1 | Queda da internet: os jogos continuam, depois o aplicativo compara com a Steam e um painel no celular mostra o resultado | ✅ |
 | 2.5.2 | O app Android se atualiza sozinho, bem ao lado das novidades; o app do iPhone avisa quando há uma nova versão | ✅ |
 | 2.5.3 | Menos travamentos: Free Packages, inventário e estatísticas não seguram mais a janela | ✅ |
+| 2.5.4 | Ritmo de desbloqueio conforme perfis reais: vários perfis, prévia e perfil próprio por jogo, noites tranquilas | ✅ |
 
 ## Comunidade
 
