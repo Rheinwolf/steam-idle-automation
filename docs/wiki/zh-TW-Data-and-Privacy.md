@@ -25,6 +25,7 @@
 | `inventory_log` / `steam_cache.db` (4.7.8) | 物品庫歷史: 每件物品在什麼時候有多少，以及價格。它只存在於這裡：「重新整理」不會改變任何內容，刪除後無法復原。 |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam 市集: Steam 市集的每件物品，帶價格和上架數量。重新整理會重新走一遍市集，不刪除任何東西。 |
 | `market_history.db` (4.8.2) | 市場的價格歷史: Steam 市場上每件物品過去的價格，儲存在單獨的檔案中（market_history.db）。重新整理會繼續載入缺少的部分。 |
+| `card_swaps` / `steam_cache.db` (5.0.3) | 你的好友清單，以及你比較過的使用者的交換卡片。 |
 | `market_watch.json` (4.9.9) | 關注清單 / 價格提醒 |
 | `own_games.json` (4.1.5) | 最近幾分鐘你自己的遊戲，避免下一個程式誤認為是其他裝置 |
 | `eta_stats.json` | 時間估算學到的內容 |

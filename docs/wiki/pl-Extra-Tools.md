@@ -32,6 +32,11 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 - **„Jak często aktualizować”:** twoje przedmioty (codziennie) i cały rynek (co 7 dni, wcześniej 30) mają teraz osobne odstępy, od codziennie do raz w roku albo tylko ręcznie. Zanim cały rynek będzie wczytywany codziennie, program ostrzega liczbami: około 14 GB pobierania miesięcznie.
 - **Wczytane raz, uzupełniane za darmo:** potem każda aktualizacja listy rynku dopisuje nową cenę. Widok rynku ma kolumnę 30 dni, a wykres otwiera się bez ponownego pytania Steam.
 
+### Wymiana zdublowanych kart ze znajomymi (5.0.3)
+- **„Wymiana kart” w ekwipunku:** program porównuje twoje zdublowane karty z publicznymi ekwipunkami znajomych i pokazuje wymiany jeden za jeden, zawsze ta sama gra i ten sam rodzaj. Inne osoby dodasz ich linkiem wymiany.
+- **Tylko patrzy:** program nigdy nie wysyła, nie przyjmuje ani nie potwierdza oferty. Pokazuje dokładną listę i otwiera stronę wymiany Steam w przeglądarce; ofertę składasz, wysyłasz i potwierdzasz samodzielnie. Wiadomość na czat jest gotowa do skopiowania.
+- **„Wymiana kart” w ustawieniach:** co każdy może dostać, ile sztuk zostaje, karty foliowane, ukończone odznaki, limit ceny, pomijane gry i przerwa między ekwipunkami. W wąskim oknie ekwipunek pokazuje teraz listę zamiast uciętych kart.
+
 ### Lista obserwowanych z alarmem cenowym dla rynku Steam (4.9.9)
 - **„Obserwowane” w ekwipunku:** dodawaj przedmioty prawym przyciskiem, z ekwipunku lub całego rynku, albo linkiem strony rynku. Dla każdego wybierasz najniższą i najwyższą wymarzoną cenę, zmianę w procentach, okres i własny odstęp.
 - **Tylko informuje:** alarm nigdy niczego nie kupuje ani nie sprzedaje i pyta Steam bez twojego logowania. Odzywa się raz, jest gotowy ponownie, gdy cena się cofnie, i trafia na PC oraz telefon. W czasie ciszy czeka na jej koniec.

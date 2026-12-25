@@ -32,6 +32,11 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **“How often to update”:** Your own items (daily) and the whole market (every 7 days, was 30) now have an interval each, from daily to yearly or only by hand. Before the whole market is loaded every day, the program warns you with numbers: about 14 GB of download a month.
 - **Loaded once, continued for free:** After that, every update of the market list adds the new price. The market view has a 30-day column, and a chart opens without asking Steam again.
 
+### Swap spare trading cards with friends (5.0.3)
+- **“Card swaps” in the inventory:** The app compares your spare cards with the public inventories of your friends and lists swaps one for one, always the same game and the same kind. You can add other people with their trade link.
+- **It only looks:** The app never sends, accepts or confirms an offer. It shows the exact list and opens Steam's trade page in your browser; you put the offer together, send it and confirm it yourself. A message for the chat is ready to copy.
+- **“Swap cards” in the settings:** What each of you may get, how many copies stay, foil cards, finished badges, price limit, skipped games and the pause between two inventories. In a narrow window the inventory now shows a list instead of cut-off tabs.
+
 ### A watch list with a price alarm for the Steam market (4.9.9)
 - **“Watch list” in the inventory:** Put items on it with a right-click, from your inventory or the whole market, or by the link of a market page. For each one you choose a lowest and a highest wish price, a rise or fall in percent, the time span and its own interval.
 - **It only tells you:** The alarm never buys or sells anything and asks Steam without your login. It rings once, is ready again when the price has gone back, and comes to the PC and the phone. In the quiet hours it waits until they are over.

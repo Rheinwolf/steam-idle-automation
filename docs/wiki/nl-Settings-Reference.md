@@ -467,6 +467,24 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `mh_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.8.2) |
 | `mh_cap_gb` | 10 | Dit bestand mag hoogstens zo groot worden (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Altijd vrij laten op de schijf (GB) (4.8.2) |
+| `swap_need` | missing | Kaarten ruilen – Jij krijgt (5.0.3) |
+| `swap_fair` | missing | Kaarten ruilen – De ander krijgt (5.0.3) |
+| `swap_keep` | 1 | Kaarten ruilen – Hoeveel van elke kaart je houdt (5.0.3) |
+| `swap_max` | 20 | Kaarten ruilen – Hoogstens zoveel ruilen per aanbod (0 = alle) (5.0.3) |
+| `swap_foil` | on | Kaarten ruilen – Ook glanskaarten ruilen (alleen glans tegen glans) (5.0.3) |
+| `swap_skip_full` | on | Kaarten ruilen – Badges overslaan die al op het hoogste niveau zijn (5.0.3) |
+| `swap_keep_theirs` | 1 | Kaarten ruilen – Hoeveel van elke kaart de ander houdt (5.0.3) |
+| `swap_max_loss` | 0.0 | Kaarten ruilen – Jouw kaart mag hoogstens zoveel meer waard zijn (0 = maakt niet uit) (5.0.3) |
+| `swap_skip_games` | – | Kaarten ruilen – Deze spellen overslaan (AppID's) (5.0.3) |
+| `swap_remember_days` | 3 | Kaarten ruilen – Kaarten van een geopend aanbod zoveel dagen vrijhouden (0 = nee) (5.0.3) |
+| `swap_most` | 50 | Kaarten ruilen – Hoogstens zoveel mensen per zoekactie (0 = iedereen) (5.0.3) |
+| `swap_pause` | 8 | Kaarten ruilen – Pauze tussen twee vragen (seconden) (5.0.3) |
+| `swap_login` | off | Kaarten ruilen – Lezen met je eigen login (toont ook inventarissen alleen voor vrienden) (5.0.3) |
+| `swap_fill` | on | Kaarten ruilen – Kaarten noemen in de link naar de ruilpagina (5.0.3) |
+| `swap_only` | off | Kaarten ruilen – Alleen mensen met passende ruilen tonen (5.0.3) |
+| `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (5.0.3) |
+| `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (5.0.3) |
+| `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (5.0.3) |
 | `mw_on` | on | Prijsalarm – Prijzen van de volglijst controleren (aanbevolen) (4.9.9) |
 | `mw_minutes` | 30 | Prijsalarm – Controleren elke … minuten (4.9.9) |
 | `mw_desktop` | on | Prijsalarm – Melding op deze pc (4.9.9) |

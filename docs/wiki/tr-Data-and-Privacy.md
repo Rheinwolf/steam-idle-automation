@@ -25,6 +25,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `inventory_log` / `steam_cache.db` (4.7.8) | Envanterin geçmişi: Her eşyadan ne zaman kaç tane olduğu, fiyatlarıyla. Yalnızca burada var: “Yenile” hiçbir şeyi değiştirmez, silme ise kalıcıdır. |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam pazarı: Steam pazarının her eşyası, fiyatı ve teklifleriyle. Yenile pazarı baştan dolaşır ve hiçbir şey silmez. |
 | `market_history.db` (4.8.2) | Pazarın fiyat geçmişleri: Steam pazarındaki her eşyanın eskiden ne kadar tuttuğu, ayrı bir dosyada (market_history.db). Yenilemek eksikleri yüklemeye devam eder. |
+| `card_swaps` / `steam_cache.db` (5.0.3) | Arkadaş listen ve karşılaştırdığın kişilerin kartları. |
 | `market_watch.json` (4.9.9) | İzleme listesi / Fiyat alarmı |
 | `own_games.json` (4.1.5) | son dakikalardaki kendi oyunların; sonraki program onları başka bir cihaz sanmasın diye |
 | `eta_stats.json` | süre tahmininin öğrendikleri |

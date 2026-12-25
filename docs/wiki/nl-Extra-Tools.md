@@ -32,6 +32,11 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **‘Hoe vaak bijwerken’:** je eigen voorwerpen (elke dag) en de hele markt (elke 7 dagen, eerst 30) hebben nu elk een eigen interval, van dagelijks tot jaarlijks of alleen met de hand. Voordat de hele markt elke dag wordt geladen, waarschuwt het programma met cijfers: ongeveer 14 GB download per maand.
 - **Eén keer geladen, gratis aangevuld:** daarna voegt elke update van de marktlijst de nieuwe prijs toe. De marktweergave heeft een kolom van 30 dagen, en een grafiek opent zonder Steam opnieuw te vragen.
 
+### Dubbele ruilkaarten ruilen met vrienden (5.0.3)
+- **“Kaarten ruilen” in de inventaris:** het programma vergelijkt je dubbele kaarten met de openbare inventarissen van je vrienden en toont ruilen één tegen één, altijd hetzelfde spel en dezelfde soort. Andere mensen voeg je toe met hun ruillink.
+- **Het kijkt alleen:** het programma verstuurt, accepteert of bevestigt nooit een aanbod. Het toont de precieze lijst en opent de ruilpagina van Steam in je browser; je stelt het aanbod zelf samen, verstuurt en bevestigt het. Een bericht voor de chat staat klaar om te kopiëren.
+- **“Kaarten ruilen” in de instellingen:** wat ieder mag krijgen, hoeveel exemplaren blijven, glanskaarten, voltooide badges, prijsgrens, overgeslagen spellen en de pauze tussen twee inventarissen. In een smal venster toont de inventaris nu een lijst in plaats van afgesneden tabbladen.
+
 ### Een volglijst met prijsalarm voor de Steam-markt (4.9.9)
 - **“Volglijst” in de inventaris:** zet er voorwerpen op met een rechtermuisklik, uit je inventaris of de hele markt, of met de link van een marktpagina. Per voorwerp kies je een laagste en hoogste gewenste prijs, een verandering in procenten, de periode en een eigen interval.
 - **Het meldt alleen:** het alarm koopt en verkoopt nooit iets en vraagt Steam zonder je aanmelding. Het meldt zich één keer, is weer klaar als de prijs is teruggegaan en komt op de pc en de telefoon. In de stille uren wacht het tot die voorbij zijn.

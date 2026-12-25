@@ -32,6 +32,11 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 - **«Ogni quanto aggiornare»:** i tuoi oggetti (ogni giorno) e tutto il mercato (ogni 7 giorni, prima 30) hanno ora ciascuno il proprio intervallo, da ogni giorno a ogni anno o solo a mano. Prima di caricare tutto il mercato ogni giorno, il programma avvisa con i numeri: circa 14 GB di download al mese.
 - **Caricato una volta, continuato gratis:** poi ogni aggiornamento dell’elenco del mercato aggiunge il nuovo prezzo. La vista del mercato ha una colonna a 30 giorni e un grafico si apre senza chiedere di nuovo a Steam.
 
+### Scambiare carte doppie con gli amici (5.0.3)
+- **«Scambio carte» nell’inventario:** il programma confronta le tue carte doppie con gli inventari pubblici dei tuoi amici ed elenca scambi uno a uno, sempre stesso gioco e stesso tipo. Puoi aggiungere altre persone con il loro link di scambio.
+- **Guarda soltanto:** il programma non invia, accetta o conferma mai un’offerta. Mostra la lista esatta e apre la pagina di scambio di Steam nel browser; componi l’offerta, la invii e la confermi tu. Un messaggio per la chat è pronto da copiare.
+- **«Scambia carte» nelle impostazioni:** cosa può ricevere ognuno, quante copie restano, carte foil, medaglie finite, limite di prezzo, giochi saltati e la pausa tra due inventari. In una finestra stretta l’inventario mostra ora un elenco invece di schede tagliate.
+
 ### Una lista osservati con avviso di prezzo per il mercato di Steam (4.9.9)
 - **«Lista osservati» nell’inventario:** aggiungi oggetti con il clic destro, dal tuo inventario o da tutto il mercato, oppure con il link di una pagina del mercato. Per ognuno scegli un prezzo desiderato minimo e massimo, una variazione in percentuale, il periodo e un intervallo proprio.
 - **Avvisa soltanto:** l’avviso non compra e non vende mai nulla e interroga Steam senza il tuo accesso. Si fa sentire una volta, è di nuovo pronto quando il prezzo è tornato indietro e arriva su PC e telefono. Nelle ore di silenzio aspetta che finiscano.

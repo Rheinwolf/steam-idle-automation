@@ -32,6 +32,11 @@ Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine 
 - **„Wie oft aktualisieren“:** Deine eigenen Gegenstände (täglich) und der ganze Markt (alle 7 Tage, vorher 30) haben jetzt je einen eigenen Abstand, von täglich bis jährlich oder nur von Hand. Bevor der ganze Markt jeden Tag geladen wird, warnt das Programm mit Zahlen: etwa 14 GB Download im Monat.
 - **Einmal geladen, kostenlos fortgeschrieben:** Danach hängt jede Aktualisierung der Marktliste den neuen Preis an. Die Marktansicht hat eine 30-Tage-Spalte, und ein Diagramm öffnet sich, ohne Steam noch einmal zu fragen.
 
+### Doppelte Sammelkarten mit Freunden tauschen (5.0.3)
+- **„Kartentausch“ im Inventar:** Das Programm vergleicht deine doppelten Karten mit den öffentlichen Inventaren deiner Freunde und zeigt Tausche eins zu eins, immer gleiches Spiel und gleiche Art. Andere Leute fügst du mit ihrem Tauschlink hinzu.
+- **Es schaut nur:** Das Programm verschickt, nimmt oder bestätigt nie ein Angebot. Es zeigt die genaue Liste und öffnet Steams Tauschseite im Browser; zusammenstellen, abschicken und bestätigen machst du selbst. Eine Nachricht für den Chat liegt zum Kopieren bereit.
+- **„Karten tauschen“ in den Einstellungen:** Was jeder bekommen darf, wie viele Stück bleiben, Glanzkarten, fertige Abzeichen, Preisgrenze, ausgelassene Spiele und die Pause zwischen zwei Inventaren. In einem schmalen Fenster zeigt das Inventar jetzt eine Auswahlliste statt abgeschnittener Reiter.
+
 ### Eine Merkliste mit Preisalarm für den Steam-Markt (4.9.9)
 - **„Merkliste“ im Inventar:** Gegenstände kommen per Rechtsklick darauf, aus deinem Inventar oder dem ganzen Markt, oder über den Link einer Marktseite. Für jeden stellst du Wunschpreise nach unten und oben, eine Änderung in Prozent, den Zeitraum und einen eigenen Abstand ein.
 - **Er meldet nur:** Der Alarm kauft und verkauft nie etwas und fragt Steam ohne deine Anmeldung. Er meldet sich einmal, ist wieder scharf, wenn der Preis zurückgegangen ist, und kommt auf den PC und aufs Handy. In der Ruhezeit wartet er, bis sie vorbei ist.

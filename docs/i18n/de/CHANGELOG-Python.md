@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.0.3] – 2026-12-25
+
+### Neu – Doppelte Sammelkarten mit Freunden tauschen
+- **„Kartentausch“ im Inventar:** Das Programm vergleicht deine doppelten Karten mit den öffentlichen Inventaren deiner Freunde und zeigt Tausche eins zu eins, immer gleiches Spiel und gleiche Art. Andere Leute fügst du mit ihrem Tauschlink hinzu.
+- **Es schaut nur:** Das Programm verschickt, nimmt oder bestätigt nie ein Angebot. Es zeigt die genaue Liste und öffnet Steams Tauschseite im Browser; zusammenstellen, abschicken und bestätigen machst du selbst. Eine Nachricht für den Chat liegt zum Kopieren bereit.
+- **„Karten tauschen“ in den Einstellungen:** Was jeder bekommen darf, wie viele Stück bleiben, Glanzkarten, fertige Abzeichen, Preisgrenze, ausgelassene Spiele und die Pause zwischen zwei Inventaren. In einem schmalen Fenster zeigt das Inventar jetzt eine Auswahlliste statt abgeschnittener Reiter.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [5.0.2] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

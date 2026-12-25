@@ -439,6 +439,7 @@ steam-idle serve playtime
 | 5.0.0 | Plus de plantage rare à l'ouverture ou à la fermeture de la fenêtre | ✅ |
 | 5.0.1 | App iPhone : la messagerie fonctionne dans la démo et prévient quand le trousseau est fermé | ✅ |
 | 5.0.2 | Affiche et signale les jeux gratuits chez Epic, GOG et Prime Gaming, avec date de fin et lien vers la boutique | ✅ |
+| 5.0.3 | Échanger des cartes en double une contre une avec des amis | ✅ |
 
 ## Communauté
 

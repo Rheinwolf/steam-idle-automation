@@ -25,6 +25,7 @@
 | `inventory_log` / `steam_cache.db` (4.7.8) | 库存历史: 每件物品在什么时候有多少，以及价格。它只存在于这里：“刷新”不会改变任何内容，删除后无法恢复。 |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam 市场: Steam 市场的每件物品，带价格和出售数量。刷新会重新走一遍市场，不删除任何东西。 |
 | `market_history.db` (4.8.2) | 市场的价格历史: Steam 市场上每件物品过去的价格，保存在单独的文件中（market_history.db）。刷新会继续加载缺少的部分。 |
+| `card_swaps` / `steam_cache.db` (5.0.3) | 你的好友列表，以及你比较过的用户的集换式卡牌。 |
 | `market_watch.json` (4.9.9) | 关注列表 / 价格提醒 |
 | `own_games.json` (4.1.5) | 最近几分钟你自己的游戏，避免下一个程序误认为是其他设备 |
 | `eta_stats.json` | 时间估算学到的内容 |

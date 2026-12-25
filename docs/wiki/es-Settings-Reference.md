@@ -467,6 +467,24 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `mh_rest_minutes` | 5 | Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (4.8.2) |
 | `mh_cap_gb` | 10 | Tamaño máximo de este archivo (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Dejar siempre libre en la unidad (GB) (4.8.2) |
+| `swap_need` | missing | Cambiar cromos – Recibes (5.0.3) |
+| `swap_fair` | missing | Cambiar cromos – La otra persona recibe (5.0.3) |
+| `swap_keep` | 1 | Cambiar cromos – Cuántos de cada cromo te quedas (5.0.3) |
+| `swap_max` | 20 | Cambiar cromos – Máximo de cambios por oferta (0 = todos) (5.0.3) |
+| `swap_foil` | on | Cambiar cromos – Cambiar también cromos brillantes (solo brillante por brillante) (5.0.3) |
+| `swap_skip_full` | on | Cambiar cromos – Omitir insignias que ya están al nivel máximo (5.0.3) |
+| `swap_keep_theirs` | 1 | Cambiar cromos – Cuántos de cada cromo se queda la otra persona (5.0.3) |
+| `swap_max_loss` | 0.0 | Cambiar cromos – Tu cromo puede valer como máximo esto más (0 = da igual) (5.0.3) |
+| `swap_skip_games` | – | Cambiar cromos – Omitir estos juegos (AppID) (5.0.3) |
+| `swap_remember_days` | 3 | Cambiar cromos – Reservar los cromos de una oferta abierta tantos días (0 = no) (5.0.3) |
+| `swap_most` | 50 | Cambiar cromos – Máximo de personas por búsqueda (0 = todas) (5.0.3) |
+| `swap_pause` | 8 | Cambiar cromos – Pausa entre dos preguntas (segundos) (5.0.3) |
+| `swap_login` | off | Cambiar cromos – Leer con tu sesión (muestra también inventarios solo para amigos) (5.0.3) |
+| `swap_fill` | on | Cambiar cromos – Nombrar los cromos en el enlace a la página de intercambio (5.0.3) |
+| `swap_only` | off | Cambiar cromos – Mostrar solo personas con cambios posibles (5.0.3) |
+| `swap_hours` | 12 | Cambiar cromos – Los cromos de amigos valen como actuales tantas horas (5.0.3) |
+| `swap_people` | [] | Cambiar cromos – Añadir persona (5.0.3) |
+| `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (5.0.3) |
 | `mw_on` | on | Alarma de precio – Comprobar los precios de la lista de seguimiento (recomendado) (4.9.9) |
 | `mw_minutes` | 30 | Alarma de precio – Comprobar cada … minutos (4.9.9) |
 | `mw_desktop` | on | Alarma de precio – Mensaje en este PC (4.9.9) |

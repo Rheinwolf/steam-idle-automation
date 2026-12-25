@@ -467,6 +467,24 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `mh_rest_minutes` | 5 | Pause après « trop de requêtes » (minutes, doublée à chaque fois) (4.8.2) |
 | `mh_cap_gb` | 10 | Taille maximale de ce fichier (Go) (4.8.2) |
 | `mh_min_free_gb` | 5 | Toujours laisser libre sur le disque (Go) (4.8.2) |
+| `swap_need` | missing | Échanger des cartes – Vous recevez (5.0.3) |
+| `swap_fair` | missing | Échanger des cartes – L'autre personne reçoit (5.0.3) |
+| `swap_keep` | 1 | Échanger des cartes – Exemplaires de chaque carte que vous gardez (5.0.3) |
+| `swap_max` | 20 | Échanger des cartes – Nombre maximal d'échanges par offre (0 = tous) (5.0.3) |
+| `swap_foil` | on | Échanger des cartes – Échanger aussi les cartes brillantes (brillante contre brillante seulement) (5.0.3) |
+| `swap_skip_full` | on | Échanger des cartes – Laisser de côté les badges déjà au niveau maximal (5.0.3) |
+| `swap_keep_theirs` | 1 | Échanger des cartes – Exemplaires de chaque carte que l'autre personne garde (5.0.3) |
+| `swap_max_loss` | 0.0 | Échanger des cartes – Votre carte peut valoir au plus autant de plus (0 = peu importe) (5.0.3) |
+| `swap_skip_games` | – | Échanger des cartes – Ignorer ces jeux (AppID) (5.0.3) |
+| `swap_remember_days` | 3 | Échanger des cartes – Réserver les cartes d'une offre ouverte pendant tant de jours (0 = non) (5.0.3) |
+| `swap_most` | 50 | Échanger des cartes – Nombre maximal de personnes par recherche (0 = toutes) (5.0.3) |
+| `swap_pause` | 8 | Échanger des cartes – Pause entre deux questions (secondes) (5.0.3) |
+| `swap_login` | off | Échanger des cartes – Lire avec votre connexion (montre aussi les inventaires réservés aux amis) (5.0.3) |
+| `swap_fill` | on | Échanger des cartes – Nommer les cartes dans le lien vers la page d'échange (5.0.3) |
+| `swap_only` | off | Échanger des cartes – Ne montrer que les personnes avec des échanges possibles (5.0.3) |
+| `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (5.0.3) |
+| `swap_people` | [] | Échanger des cartes – Ajouter une personne (5.0.3) |
+| `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (5.0.3) |
 | `mw_on` | on | Alerte de prix – Vérifier les prix de la liste de suivi (conseillé) (4.9.9) |
 | `mw_minutes` | 30 | Alerte de prix – Vérifier toutes les … minutes (4.9.9) |
 | `mw_desktop` | on | Alerte de prix – Message sur ce PC (4.9.9) |

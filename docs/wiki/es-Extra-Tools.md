@@ -32,6 +32,11 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **«Con qué frecuencia actualizar»:** tus artículos (cada día) y todo el mercado (cada 7 días, antes 30) tienen ahora su propio intervalo, de cada día a cada año o solo a mano. Antes de cargar todo el mercado cada día, el programa avisa con cifras: unos 14 GB de descarga al mes.
 - **Cargado una vez, continuado gratis:** después, cada actualización de la lista del mercado añade el precio nuevo. La vista del mercado tiene una columna de 30 días y un gráfico se abre sin volver a preguntar a Steam.
 
+### Cambiar cromos repetidos con amigos (5.0.3)
+- **«Cambio de cromos» en el inventario:** el programa compara tus cromos repetidos con los inventarios públicos de tus amigos y muestra cambios uno por uno, siempre del mismo juego y tipo. Puedes añadir a otras personas con su enlace de intercambio.
+- **Solo mira:** el programa nunca envía, acepta ni confirma una oferta. Muestra la lista exacta y abre la página de intercambio de Steam en el navegador; tú preparas la oferta, la envías y la confirmas. Hay un mensaje para el chat listo para copiar.
+- **«Cambiar cromos» en los ajustes:** qué puede recibir cada uno, cuántas copias se quedan, cromos brillantes, insignias terminadas, límite de precio, juegos omitidos y la pausa entre dos inventarios. En una ventana estrecha el inventario muestra ahora una lista en lugar de pestañas cortadas.
+
 ### Una lista de seguimiento con alarma de precio para el mercado de Steam (4.9.9)
 - **«Lista de seguimiento» en el inventario:** añade artículos con clic derecho, desde tu inventario o todo el mercado, o con el enlace de una página del mercado. Para cada uno eliges un precio deseado mínimo y máximo, un cambio en porcentaje, el periodo y un intervalo propio.
 - **Solo avisa:** la alarma nunca compra ni vende nada y pregunta a Steam sin tu sesión. Avisa una vez, vuelve a estar lista cuando el precio ha retrocedido y llega al PC y al móvil. En las horas de silencio espera a que terminen.

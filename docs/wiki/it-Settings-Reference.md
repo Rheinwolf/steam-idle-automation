@@ -467,6 +467,24 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `mh_rest_minutes` | 5 | Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta) (4.8.2) |
 | `mh_cap_gb` | 10 | Dimensione massima di questo file (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Lascia sempre libero sull'unità (GB) (4.8.2) |
+| `swap_need` | missing | Scambia carte – Ricevi (5.0.3) |
+| `swap_fair` | missing | Scambia carte – L'altra persona riceve (5.0.3) |
+| `swap_keep` | 1 | Scambia carte – Quante copie di ogni carta tieni (5.0.3) |
+| `swap_max` | 20 | Scambia carte – Massimo di scambi per offerta (0 = tutti) (5.0.3) |
+| `swap_foil` | on | Scambia carte – Scambia anche carte foil (solo foil con foil) (5.0.3) |
+| `swap_skip_full` | on | Scambia carte – Salta le medaglie già al livello massimo (5.0.3) |
+| `swap_keep_theirs` | 1 | Scambia carte – Quante copie di ogni carta tiene l'altra persona (5.0.3) |
+| `swap_max_loss` | 0.0 | Scambia carte – La tua carta può valere al massimo questo in più (0 = non importa) (5.0.3) |
+| `swap_skip_games` | – | Scambia carte – Salta questi giochi (AppID) (5.0.3) |
+| `swap_remember_days` | 3 | Scambia carte – Riserva le carte di un'offerta aperta per tanti giorni (0 = no) (5.0.3) |
+| `swap_most` | 50 | Scambia carte – Massimo di persone per ricerca (0 = tutte) (5.0.3) |
+| `swap_pause` | 8 | Scambia carte – Pausa tra due domande (secondi) (5.0.3) |
+| `swap_login` | off | Scambia carte – Leggi con il tuo accesso (mostra anche gli inventari solo per amici) (5.0.3) |
+| `swap_fill` | on | Scambia carte – Indica le carte nel link alla pagina di scambio (5.0.3) |
+| `swap_only` | off | Scambia carte – Mostra solo persone con scambi possibili (5.0.3) |
+| `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (5.0.3) |
+| `swap_people` | [] | Scambia carte – Aggiungi persona (5.0.3) |
+| `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (5.0.3) |
 | `mw_on` | on | Avviso di prezzo – Controlla i prezzi della lista osservati (consigliato) (4.9.9) |
 | `mw_minutes` | 30 | Avviso di prezzo – Controlla ogni … minuti (4.9.9) |
 | `mw_desktop` | on | Avviso di prezzo – Messaggio su questo PC (4.9.9) |

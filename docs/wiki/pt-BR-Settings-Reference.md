@@ -467,6 +467,24 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `mh_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (4.8.2) |
 | `mh_cap_gb` | 10 | Tamanho máximo deste arquivo (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Deixar sempre livre na unidade (GB) (4.8.2) |
+| `swap_need` | missing | Trocar cartas – Você recebe (5.0.3) |
+| `swap_fair` | missing | Trocar cartas – A outra pessoa recebe (5.0.3) |
+| `swap_keep` | 1 | Trocar cartas – Quantas de cada carta você guarda (5.0.3) |
+| `swap_max` | 20 | Trocar cartas – Máximo de trocas por oferta (0 = todas) (5.0.3) |
+| `swap_foil` | on | Trocar cartas – Trocar também cartas brilhantes (só brilhante por brilhante) (5.0.3) |
+| `swap_skip_full` | on | Trocar cartas – Pular insígnias que já estão no nível máximo (5.0.3) |
+| `swap_keep_theirs` | 1 | Trocar cartas – Quantas de cada carta a outra pessoa guarda (5.0.3) |
+| `swap_max_loss` | 0.0 | Trocar cartas – Sua carta pode valer no máximo isto a mais (0 = tanto faz) (5.0.3) |
+| `swap_skip_games` | – | Trocar cartas – Pular estes jogos (AppIDs) (5.0.3) |
+| `swap_remember_days` | 3 | Trocar cartas – Reservar as cartas de uma oferta aberta por tantos dias (0 = não) (5.0.3) |
+| `swap_most` | 50 | Trocar cartas – Máximo de pessoas por busca (0 = todas) (5.0.3) |
+| `swap_pause` | 8 | Trocar cartas – Pausa entre duas perguntas (segundos) (5.0.3) |
+| `swap_login` | off | Trocar cartas – Ler com o seu login (mostra também inventários só para amigos) (5.0.3) |
+| `swap_fill` | on | Trocar cartas – Citar as cartas no link para a página de troca (5.0.3) |
+| `swap_only` | off | Trocar cartas – Mostrar só pessoas com trocas possíveis (5.0.3) |
+| `swap_hours` | 12 | Trocar cartas – As cartas dos amigos valem como atuais por tantas horas (5.0.3) |
+| `swap_people` | [] | Trocar cartas – Adicionar pessoa (5.0.3) |
+| `swap_hidden` | [] | Trocar cartas – Nunca perguntar a esta pessoa (5.0.3) |
 | `mw_on` | on | Alarme de preço – Verificar os preços da lista de observação (recomendado) (4.9.9) |
 | `mw_minutes` | 30 | Alarme de preço – Verificar a cada … minutos (4.9.9) |
 | `mw_desktop` | on | Alarme de preço – Mensagem neste PC (4.9.9) |
