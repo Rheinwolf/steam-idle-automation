@@ -381,6 +381,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Also look for their saves (recommended) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Also those hidden in Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | List them even if no save place is known (4.9.3) |
+| `savegame_nonsteam_match` | folder | Find in the database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Also check places meant only for the Steam version (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Folders with other games (separated by ;) (4.9.3) |
+| `savegame_own_games` | [] | Own games (4.9.3) |
+| `savegame_registry_machine` | true | Also keys for all users of the PC (restoring them needs administrator rights) (4.9.3) |
+| `savegame_registry_mode` | merge | When restoring (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Safety brake – at most KB per game (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in plain words, cheat menu and mods (4.0.0) |

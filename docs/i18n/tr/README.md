@@ -429,6 +429,7 @@ steam-idle serve playtime
 | 4.9.0 | Android uygulaması, değişiklik günlüğünün hemen yanında kendini günceller; iPhone uygulaması yeni sürümü haber verir | ✅ |
 | 4.9.1 | Daha az donma: Free Packages, envanter ve istatistikler artık pencereyi bekletmiyor | ✅ |
 | 4.9.2 | Gerçek profillere göre açma temposu: birden çok profil, oyuna özel önizleme ve profil, sakin geceler | ✅ |
+| 4.9.3 | Steam dışı oyunların kayıtları ve Windows kayıt defterindeki kayıtlar için daha güvenli yedekler | ✅ |
 
 ## Topluluk
 

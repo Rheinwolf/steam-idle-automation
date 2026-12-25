@@ -381,6 +381,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarma de ofertas |
 | `savegame_dir` / `savegame_keep` | carpeta de datos / 10 | partidas guardadas |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Buscar también sus partidas (recomendado) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Juegos que has añadido tú a Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | También los ocultos en Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Mostrarlos aunque no se conozca dónde guardan (4.9.3) |
+| `savegame_nonsteam_match` | folder | Encontrar en la base de datos (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Comprobar también los sitios propios de la versión de Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Carpetas con otros juegos (separadas por ;) (4.9.3) |
+| `savegame_own_games` | [] | Juegos propios (4.9.3) |
+| `savegame_registry_machine` | true | También claves de todos los usuarios del PC (restaurarlas requiere permisos de administrador) (4.9.3) |
+| `savegame_registry_mode` | merge | Al restaurar (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Freno de seguridad: máximo de KB por juego (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor de partidas (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Partidas (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Partidas guardadas en texto claro, menú de trucos y mods (4.0.0) |

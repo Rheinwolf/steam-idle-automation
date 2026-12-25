@@ -429,6 +429,7 @@ steam-idle serve playtime
 | 4.9.0 | L'app Android se met à jour elle-même, juste à côté des nouveautés ; l'app iPhone signale les nouvelles versions | ✅ |
 | 4.9.1 | Moins de blocages : Free Packages, l'inventaire et les statistiques ne retiennent plus la fenêtre | ✅ |
 | 4.9.2 | Rythme de déblocage d'après de vrais profils : plusieurs profils, aperçu et profil propre par jeu, nuits calmes | ✅ |
+| 4.9.3 | Sauvegardes des jeux hors Steam, et copies plus sûres des sauvegardes dans le registre Windows | ✅ |
 
 ## Communauté
 

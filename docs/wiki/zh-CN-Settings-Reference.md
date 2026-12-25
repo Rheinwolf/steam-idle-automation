@@ -381,6 +381,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隐藏的 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 即使存档位置未知也列出 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 在数据库中查找方式 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | 同时检查仅适用于 Steam 版的位置 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 其他游戏的文件夹（以 ; 分隔） (4.9.3) |
+| `savegame_own_games` | [] | 自定义游戏 (4.9.3) |
+| `savegame_registry_machine` | true | 包括适用于所有用户的键（恢复需要管理员权限） (4.9.3) |
+| `savegame_registry_mode` | merge | 恢复时 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每个游戏最多 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存档编辑器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存档 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存档、作弊菜单和模组 (4.0.0) |

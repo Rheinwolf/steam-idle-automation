@@ -381,6 +381,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam에서 숨긴 게임도 포함 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 저장 위치를 몰라도 표시 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 데이터베이스에서 찾기 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Steam 버전 전용 위치도 확인 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 다른 게임이 있는 폴더(;로 구분) (4.9.3) |
+| `savegame_own_games` | [] | 직접 등록한 게임 (4.9.3) |
+| `savegame_registry_machine` | true | 모든 사용자용 키도 포함(복원에는 관리자 권한 필요) (4.9.3) |
+| `savegame_registry_mode` | merge | 복원할 때 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 안전 제한 – 게임당 최대 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 세이브 편집기 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 세이브 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 알아보기 쉬운 세이브, 치트 메뉴와 모드 (4.0.0) |

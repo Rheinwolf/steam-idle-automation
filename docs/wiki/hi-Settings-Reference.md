@@ -381,6 +381,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | इनके सेव भी खोजें (अनुशंसित) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | वे गेम जिन्हें आपने खुद Steam में जोड़ा (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam में छिपाए गए भी (4.9.3) |
+| `savegame_nonsteam_unknown` | true | सेव की जगह पता न हो तब भी दिखाएँ (4.9.3) |
+| `savegame_nonsteam_match` | folder | डेटाबेस में खोजें (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | केवल Steam संस्करण वाली जगहें भी जाँचें (4.9.3) |
+| `savegame_nonsteam_folders` | [] | अन्य गेम वाले फ़ोल्डर (; से अलग) (4.9.3) |
+| `savegame_own_games` | [] | अपने गेम (4.9.3) |
+| `savegame_registry_machine` | true | PC के सभी उपयोगकर्ताओं की कुंजियाँ भी (वापस लाने के लिए एडमिन अधिकार चाहिए) (4.9.3) |
+| `savegame_registry_mode` | merge | वापस लाते समय (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | सुरक्षा सीमा – प्रति गेम अधिकतम KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | सरल शब्दों में सेव फ़ाइलें, चीट मेनू और मॉड (4.0.0) |

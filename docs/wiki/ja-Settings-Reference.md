@@ -381,6 +381,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | これらのセーブも探す (推奨) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam で非表示のものも含む (4.9.3) |
+| `savegame_nonsteam_unknown` | true | セーブ場所が不明でも表示する (4.9.3) |
+| `savegame_nonsteam_match` | folder | データベースでの検索方法 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Steam 版専用の場所も確認する (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 他のゲームのフォルダー (; 区切り) (4.9.3) |
+| `savegame_own_games` | [] | 自分で登録したゲーム (4.9.3) |
+| `savegame_registry_machine` | true | 全ユーザー共通のキーも含む (復元には管理者権限が必要) (4.9.3) |
+| `savegame_registry_mode` | merge | 復元時 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全ブレーキ – 1 ゲームの最大 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | セーブデータエディター (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 セーブデータ (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | わかりやすいセーブデータ編集、チートメニュー、MOD (4.0.0) |

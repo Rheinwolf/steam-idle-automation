@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.9.3] – 2026-12-25
+
+### Toegevoegd – Savegames van spellen die niet van Steam zijn, veiliger register
+- **Spellen die niet van Steam zijn:** Het tabblad met savegames vindt nu ook die van spellen die je zelf aan Steam hebt toegevoegd en van spellen in mappen die je opgeeft. Het zoekt ze op in de Ludusavi-database (ongeveer 2.700 spellen die niet op Steam staan, plus spellen die ook elders bestaan).
+- **Eigen spellen:** Voor alles wat geen enkele lijst kent, voer je een naam in en kies je de mappen of bestanden. Back-ups maken en terugzetten werkt zoals bij elk ander spel. Hele schijven en mappen zoals Documenten worden geweigerd.
+- **Register veilig terugzetten:** Vóór het terugzetten worden nu ook de huidige registersleutels geback-upt, en de vraag noemt de sleutels. Alleen sleutels die de database aan dit spel toewijst, worden geschreven; al het andere in een back-up blijft buiten. Is een deel van de back-up beschadigd, dan verandert er helemaal niets.
+- **Geen halve waarden meer:** Unity-spellen bewaren sommige getallen in een ongewone vorm die back-ups vroeger doormidden sneden. Ze blijven nu byte voor byte behouden. Nieuwe opties: ook sleutels voor alle gebruikers, nieuwere waarden houden of precies terugzetten, maximale grootte. Registersavegames van spellen die op Linux via Proton draaien, zijn nog niet inbegrepen.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
 ## [4.9.2] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

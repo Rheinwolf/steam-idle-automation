@@ -381,6 +381,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | ابحث عن ملفات حفظها أيضًا (موصى به) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | ألعاب أضفتها بنفسك إلى Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | بما فيها المخفية في Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | اعرضها حتى إن لم يُعرف مكان الحفظ (4.9.3) |
+| `savegame_nonsteam_match` | folder | البحث في قاعدة البيانات (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | افحص أيضًا الأماكن الخاصة بنسخة Steam فقط (4.9.3) |
+| `savegame_nonsteam_folders` | [] | مجلدات فيها ألعاب أخرى (مفصولة بـ ;) (4.9.3) |
+| `savegame_own_games` | [] | ألعابي الخاصة (4.9.3) |
+| `savegame_registry_machine` | true | أيضًا المفاتيح الخاصة بكل مستخدمي الحاسوب (استعادتها تتطلب صلاحيات المسؤول) (4.9.3) |
+| `savegame_registry_mode` | merge | عند الاستعادة (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | حد الأمان – أقصى KB لكل لعبة (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | ملفات حفظ بنص واضح وقائمة غش وتعديلات (4.0.0) |

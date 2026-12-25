@@ -25,6 +25,7 @@ class Manifest:
     def due(self): return False
     def update(self, *_a, **_k): raise OSError("offline")
     def get(self, _appid): return None
+    def by_title(self, *_names, folders=()): return None
 
 
 def make_steam(root: Path) -> Path:
@@ -231,6 +232,80 @@ class SavesPageTest(unittest.TestCase):
             self.win.open_saves(447020, True)
         self.assertEqual(opened, [100, -447020, 447020])
         self.assertEqual(self.appids(), [447020])
+
+    # -- registry and games that are not from Steam (v4.9.3) -----------------------------------------------------
+    def own_dialog(self, name="", folder=""):
+        from steam_idle import nonsteam
+        from steam_idle.qt_ui import own_games_dialog as og
+        d = og.OwnGameDialog(self.win, nonsteam.OwnGame(name, folder=folder))
+        self.addCleanup(d.done, 0)
+        return og, d
+
+    def test_own_game_from_the_form_to_the_restore(self):
+        file = self.root / "Mine" / "slot.sav"
+        file.parent.mkdir()
+        file.write_text("then", encoding="utf-8")
+        og, form = self.own_dialog()
+        self.assertFalse(form.validate())                       # no name
+        form.name.setText("Mine")
+        form._add(str(Path.home()))
+        self.assertFalse(form.validate())                       # the whole home folder
+        self.assertIn(str(Path.home()), form.problem.text())
+        form.paths.setPlainText(f'"{file.parent}"\n\n')
+        self.assertTrue(form.validate())
+        self.show()
+        with mock.patch.object(og, "OwnGameDialog", lambda _w, _g: SimpleNamespace(exec=lambda: 1, game=form.game)):
+            manage = self.dialog(og.OwnGamesDialog, self.page.scan)
+            manage.edit()
+        self.assertEqual([g["name"] for g in manage.table.model.rows()], ["Mine"])
+        row = next(r for r in self.page.games.model.rows() if r.nonsteam)
+        self.assertIn("(not from Steam)", self.page._game_name(row))
+        texts = [a.text() for a in self.page.row_menu(row).actions()]
+        self.assertIn(self.win.t("nst_places_btn"), texts)
+        self.page.panel.change("savetab_show", "nonsteam")
+        self.assertEqual(self.appids(), [row.appid])
+        self.page.act("backup", row)
+        file.write_text("now", encoding="utf-8")
+        self.s.steam_id = ""                                    # nobody has to be signed in for this one
+        self.page.restore(next(b for b in self.page.found.backups if b.name == "Mine"))
+        self.assertEqual(file.read_text(encoding="utf-8"), "then", self.said)
+        self.page.focus(row.appid)
+        self.assertEqual(self.appids(), [row.appid])
+        manage.table.table.selectRow(0)
+        with mock.patch.object(og, "ask", lambda *_a: True):
+            manage.remove()
+        self.assertEqual(self.s.savegame_own_games, [])
+        self.assertEqual(file.read_text(encoding="utf-8"), "then")
+
+    def test_the_question_names_the_registry_keys(self):
+        self.show()
+        self.page.back_up_all()
+        backup = next(b for b in self.page.found.backups if b.appid == 100)
+        self.answer = False
+        keys = [f"HKEY_CURRENT_USER\\Software\\X{i}" for i in range(8)]
+        with mock.patch.object(self.page.tools, "registry_keys", lambda *_a: keys):
+            self.page.restore(backup)
+            self.s.savegame_registry_mode = "exact"
+            self.page.restore(backup)
+        self.assertIn(keys[5], self.asked[0])
+        self.assertIn("(+2)", self.asked[0])
+        self.assertNotIn("removed", self.asked[0])
+        self.assertIn("removed", self.asked[1])
+
+    def test_new_options(self):
+        panel, s = self.page.panel, self.s
+        searched = []
+        panel.searched.connect(lambda: searched.append(1))
+        panel.change("savegame_registry_mode", "exact")
+        panel.change("savegame_registry_max_kb", 5)
+        self.assertEqual(searched, [])
+        panel.change("savegame_nonsteam_folders", "D:/A; E:/B")
+        panel.change("savegame_nonsteam_match", "name")
+        self.assertEqual((s.savegame_nonsteam_folders, len(searched)), (["D:/A", "E:/B"], 2))
+        self.assertEqual(panel.lines["savegame_nonsteam_folders"].text(), "D:/A; E:/B")
+        save = savegames.SaveSet(0, 5, None, registry=[ludusavi.RegistryKey("HKEY_CURRENT_USER\\Software\\A", (), ("x",), 1, 4)])
+        places = self.dialog(self.sp.PlacesDialog, save)
+        self.assertEqual(places.table.model.rows()[0][1:4:2], ("HKEY_CURRENT_USER\\Software\\A  (x)", "1"))
 
     # -- the editor ------------------------------------------------------------------------------------------------
     def editor(self, appid=100):

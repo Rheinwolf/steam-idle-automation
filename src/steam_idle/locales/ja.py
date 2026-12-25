@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "レジストリ",
     "lud_too_big": "バックアップしません: {name} ({appid}) は安全ブレーキの上限を超えています（{detail}）。問題なければ「詳細」で上限を上げてください。",
     "lud_restore_skipped": "{n} 個のファイルをスキップしました（この PC に場所が存在しません）。",
-    "lud_restore_registry": "レジストリファイルを {n} 個インポートしました。",
     "save_dir": "バックアップフォルダー",
     "save_dir_pick": "選択 …",
     "save_keep": "ゲームごとに保持",

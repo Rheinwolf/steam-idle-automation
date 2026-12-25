@@ -381,6 +381,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | Schnäppchen-Alarm |
 | `savegame_dir` / `savegame_keep` | Datenordner / 10 | Spielstände |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Auch deren Spielstände suchen (empfohlen) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Spiele, die du selbst in Steam eingetragen hast (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Auch die in Steam ausgeblendeten (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Auch zeigen, wenn kein Speicherort bekannt ist (4.9.3) |
+| `savegame_nonsteam_match` | folder | In der Datenbank finden (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Auch Orte prüfen, die nur für die Steam-Fassung gelten (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Ordner mit anderen Spielen (mit ; getrennt) (4.9.3) |
+| `savegame_own_games` | [] | Eigene Spiele (4.9.3) |
+| `savegame_registry_machine` | true | Auch Schlüssel für alle Nutzer des PCs (Zurückholen braucht Administratorrechte) (4.9.3) |
+| `savegame_registry_mode` | merge | Beim Zurückholen (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Sicherheitsbremse – höchstens KB pro Spiel (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | Savegame-Editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Spielstände (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Spielstände im Klartext, Cheat-Menü und Mods (4.0.0) |
