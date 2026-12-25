@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 4.9.9 | Een volglijst voor voorwerpen op de Steam-markt met prijsalarm op pc en telefoon | ✅ |
 | 5.0.0 | Geen zeldzame crash meer bij het openen of sluiten van het venster | ✅ |
 | 5.0.1 | iPhone-app: de messenger werkt in de demo en meldt het als de sleutelhanger dicht is | ✅ |
+| 5.0.2 | Toont en meldt gratis games bij Epic, GOG en Prime Gaming, met einddatum en link naar de winkelpagina | ✅ |
 
 ## Community
 

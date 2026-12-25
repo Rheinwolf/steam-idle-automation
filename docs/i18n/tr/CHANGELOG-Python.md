@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.2] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
+
 ## [5.0.0] – 2026-12-25
 
 ### Düzeltildi – Pencere açılırken veya kapanırken nadir çökme
@@ -18,6 +24,7 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Yalnızca haber verir:** alarm asla bir şey almaz ya da satmaz ve Steam'e senin girişin olmadan sorar. Bir kez haber verir, fiyat geri dönünce yeniden hazır olur ve PC'ye ve telefona gelir. Sessiz saatlerde bitmelerini bekler.
 - **Ayarlarda “Fiyat alarmı”:** ne sıklıkla denetlediği, hangi fiyatın geçerli olduğu, art arda kaç denetim gerektiği, hatırlatmalar, sessiz saatler ve iki soru arasındaki ara. Steam için fazla olursa kendiliğinden yavaşlar.
 - **Tests:** +27 (`tests/test_market_watch.py`)
+
 
 ## [4.9.8] – 2026-12-25
 

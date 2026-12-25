@@ -8,11 +8,20 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Adicionado – Jogos grátis de outras lojas
+- **Uma lista para três lojas:** *Pacotes grátis → Epic, GOG, Prime* mostra o que a Epic, a GOG e o Prime Gaming estão dando agora, até quando, e o que foi anunciado. Um clique abre a página da loja.
+- **Avisa a tempo:** novos jogos grátis são avisados no PC, no celular e, se quiser, no Discord e afins. Em “Avançado” dá para incluir um lembrete antes do fim e os jogos anunciados. O que você marcar nunca mais é mencionado.
+- **Sem login, sem resgate:** o app só lê páginas públicas. Pegar o jogo é com você; ele é o amigo que grita “pizza grátis!”, mas não leva até a sua casa.
+- **Honesto com o Prime:** a Amazon só informa o dia de início, nunca o fim, por isso a lista diz “fim não informado”. Jogos do Prime exigem uma assinatura paga do Amazon Prime.
+
 ## [5.0.1] – 2026-12-25
 
 ### Corrigido – Mensageiro na demonstração do app para iPhone
 - **A demonstração conversa de novo:** a demonstração embutida do app para iPhone mostrava um mensageiro vazio quando o app não conseguia guardar sua chave nas Chaves do iPhone. As pessoas inventadas não precisam de chave, então a demonstração agora funciona sem ela.
 - **Diz o que há de errado:** se as Chaves não entregam a chave das suas próprias conversas, o mensageiro avisa. Até agora ele dizia que não havia ninguém. Suas conversas não são tocadas.
+
 
 ## [4.9.8] – 2026-12-25
 
@@ -21,7 +30,6 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Cada um usa seus próprios acessos:** não há nenhum serviço comum no meio, e tudo fica desligado até você ligar. Endereços e tokens são guardados criptografados e ocultados no registro.
 - **Cada lugar tem suas regras:** quais mensagens, com ou sem nomes de jogos, em silêncio ou não. Horário de silêncio, agrupamento e limite diário valem para todos. O Home Assistant e o seu endereço também podem receber um sinal de vida regular.
 - **Teste antes de confiar:** cada lugar tem um botão de teste e diz com clareza o que está errado. O chat do Telegram é encontrado com um clique. Se um serviço travar, os outros e os jogos continuam.
-
 
 ## [4.9.6] – 2026-12-25
 

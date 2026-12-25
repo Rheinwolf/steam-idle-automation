@@ -33,6 +33,7 @@ from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, 
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator, steam_language
 from .chat_desk import ChatDesk
+from .giveaway_desk import GiveawayDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -192,6 +193,11 @@ class Engine(RankMixin):
             lambda: self.settings, lambda: self.t, measure=self._morning_now, log=self.log, busy=lambda: self.loading,
             changed=lambda: self._emit("morning", None), desktop=lambda *note: self._emit("event_note", note),
             phone=self._morning_phone, out=lambda *note: self.outlets.send("morning", *note))
+        self.giveaways = GiveawayDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
+            changed=lambda: self._emit("giveaways", None), desktop=lambda *note: self._emit("event_note", note),
+            phone=self._phone_note, out=lambda *note: self.outlets.send("giveaway", *note),
+            blocked=lambda: getattr(self, "account_busy", False))
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -215,6 +221,7 @@ class Engine(RankMixin):
         self._next_schedule = 0.0
         self.tripwire.options_changed()
         self.net.options_changed()
+        self.giveaways.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
         self.outlets.options_changed()
@@ -411,6 +418,7 @@ class Engine(RankMixin):
         threads.append(threading.Thread(target=self.phone_relay.close, daemon=True))
         self.phones.close()
         self.chat.close()
+        self.giveaways.stop()
         for th in threads:
             th.start()
         for th in threads:
@@ -445,6 +453,8 @@ class Engine(RankMixin):
         self.phone_relay.tick(now)
         self._rank_tick(now)
         self.morning.tick(now)
+        if not self.net.offline and not self._holds("events"):
+            self.giveaways.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
         if self._want and self._ready() and not self.loading and reachable:
             self._start_wanted()

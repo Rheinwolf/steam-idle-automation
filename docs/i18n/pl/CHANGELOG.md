@@ -8,11 +8,20 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Dodano – Darmowe gry w innych sklepach
+- **Jedna lista dla trzech sklepów:** *Darmowe pakiety → Epic, GOG, Prime* pokazuje, co teraz rozdają Epic, GOG i Prime Gaming, do kiedy, i co zapowiedziano. Jedno kliknięcie otwiera stronę sklepu.
+- **Daje znać na czas:** nowe darmowe gry są zgłaszane na komputerze, na telefonie, a jeśli chcesz, także na Discordzie i podobnych. W „Zaawansowane” można dodać przypomnienie przed końcem i zapowiedziane gry. To, co odhaczysz, nie wróci w żadnej wiadomości.
+- **Bez logowania i bez odbierania:** aplikacja czyta tylko publiczne strony. Grę odbierasz samodzielnie; to kumpel, który krzyczy „darmowa pizza!”, ale nie przyniesie jej do domu.
+- **Uczciwie o Prime:** Amazon podaje tylko dzień rozpoczęcia, nigdy końca, dlatego na liście widnieje „koniec nie podany”. Gry Prime wymagają płatnego członkostwa Amazon Prime.
+
 ## [5.0.1] – 2026-12-25
 
 ### Naprawiono – Komunikator w wersji demo aplikacji na iPhone'a
 - **Demo znowu rozmawia:** wbudowane demo aplikacji na iPhone'a pokazywało pusty komunikator, gdy aplikacja nie mogła zapisać klucza w pęku kluczy. Zmyślone osoby nie potrzebują klucza, więc demo działa teraz bez niego.
 - **Mówi, co jest nie tak:** jeśli pęk kluczy nie wyda klucza do własnych czatów, komunikator o tym powie. Dotąd twierdził, że nikogo nie ma. Czaty pozostają nietknięte.
+
 
 ## [4.9.8] – 2026-12-25
 
@@ -21,7 +30,6 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Każdy używa własnych dostępów:** pośrodku nie ma żadnej wspólnej usługi, a wszystko jest wyłączone, dopóki tego nie włączysz. Adresy i tokeny są zapisywane w postaci zaszyfrowanej i zamazywane w dzienniku.
 - **Każde miejsce ma swoje zasady:** które wiadomości, z nazwami gier czy bez, po cichu czy nie. Cisza nocna, zbieranie i limit dzienny obowiązują wszędzie. Home Assistant i własny adres mogą też dostawać regularny znak życia.
 - **Najpierw test, potem zaufanie:** każde miejsce ma przycisk testu i jasno mówi, co jest nie tak. Czat Telegrama znajdziesz jednym przyciskiem. Gdy jedna usługa się zawiesi, inne i gry działają dalej.
-
 
 ## [4.9.6] – 2026-12-25
 

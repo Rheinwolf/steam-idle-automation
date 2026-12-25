@@ -1057,6 +1057,20 @@ class Settings:
     event_last_days: int = 2               # warn this many days before the end, 0-14
     event_desktop: bool = True             # message on the PC
     event_phone: bool = True               # message on the phone
+    # v5.0.2 free games at Epic, GOG and Prime Gaming (see giveaways.py)
+    gw_on: bool = True                     # look by itself
+    gw_stores: list[str] = field(default_factory=lambda: ["epic", "gog", "prime"])
+    gw_hours: int = 6                      # look every … hours, 1-168
+    gw_tell: list[str] = field(default_factory=lambda: ["new"])    # new | ending | next
+    gw_end_hours: int = 6                  # "ends soon" this many hours before the end, 1-72
+    gw_extras: bool = False                # also free add-ons
+    gw_upcoming: bool = True               # also announced games in the list
+    gw_on_time: bool = True                # look again shortly after an announced start
+    gw_prime_days: int = 34                # Amazon names no end: so long a game stays listed, 7-120
+    gw_country: str = ""                   # two letters, "" = as for the wishlist
+    gw_hide_done: bool = False             # hide what the person already has
+    gw_desktop: bool = True                # message on the PC
+    gw_phone: bool = True                  # message on the phone
     # v4.3.1 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
     push_enabled: bool = False             # off: nothing goes to the ntfy server
     push_server: str = "https://ntfy.sh"   # or an ntfy server of your own
@@ -1081,7 +1095,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1089,7 +1103,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1100,7 +1114,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1109,7 +1123,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning", "price"])   # + started
+                                                              "check", "limit", "net", "morning", "price", "giveaway"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1720,8 +1734,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import net_watch, tripwire
-    for key, value in {**tripwire.options_from(settings), **net_watch.options_from(settings)}.items():
+    from . import giveaways, net_watch, tripwire
+    for key, value in {**giveaways.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():

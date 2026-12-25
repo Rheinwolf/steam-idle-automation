@@ -8,11 +8,20 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Aggiunto – Giochi gratis di altri negozi
+- **Un elenco per tre negozi:** *Pacchetti gratuiti → Epic, GOG, Prime* mostra cosa regalano ora Epic, GOG e Prime Gaming, fino a quando, e cosa è stato annunciato. Un clic apre la pagina del negozio.
+- **Avvisa in tempo:** i nuovi giochi gratis vengono segnalati sul PC, sul telefono e, se vuoi, su Discord e simili. In «Avanzate» puoi aggiungere un promemoria prima della fine e i giochi annunciati. Ciò che spunti non viene più nominato.
+- **Nessun accesso, nessun riscatto:** l'app legge solo pagine pubbliche. Prendere il gioco tocca a te; è l'amico che urla «pizza gratis!», ma non te la porta a casa.
+- **Sincera su Prime:** Amazon indica solo il giorno di inizio, mai la fine, perciò l'elenco dice «fine non indicata». I giochi Prime richiedono un abbonamento Amazon Prime a pagamento.
+
 ## [5.0.1] – 2026-12-25
 
 ### Corretto – Messenger nella demo dell'app per iPhone
 - **La demo chatta di nuovo:** la demo integrata dell'app per iPhone mostrava un messenger vuoto quando l'app non poteva salvare la sua chiave nel portachiavi. Le persone inventate non hanno bisogno di una chiave, quindi ora la demo funziona senza.
 - **Dice che cosa non va:** se il portachiavi non consegna la chiave delle tue chat, il messenger lo dice. Finora sosteneva che non ci fosse nessuno. Le tue chat restano intatte.
+
 
 ## [4.9.8] – 2026-12-25
 
@@ -21,7 +30,6 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Ognuno usa i propri accessi:** non c'è alcun servizio comune in mezzo e tutto è spento finché non lo attivi. Indirizzi e token sono salvati cifrati e oscurati nel registro.
 - **Ogni posto ha le sue regole:** quali messaggi, con o senza nomi dei giochi, silenziosi o no. Ore di silenzio, raccolta e limite giornaliero valgono per tutti. Home Assistant e il tuo indirizzo possono ricevere anche un segno di vita regolare.
 - **Prima provare, poi fidarsi:** ogni posto ha un pulsante di prova e dice chiaramente che cosa non va. La chat di Telegram si trova con un clic. Se un servizio si blocca, gli altri e i giochi continuano.
-
 
 ## [4.9.6] – 2026-12-25
 

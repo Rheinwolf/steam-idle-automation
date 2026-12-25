@@ -22,7 +22,7 @@ from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CL
                             SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB, STATUS_TABS, VIEW_SORTS, FreeItem,
                             normalize_view_sort, status_tab_of)
 from ..store_userdata import base_appid_from_reason
-from . import market_dialog, tool_dialogs as tools
+from . import giveaways_dialog, market_dialog, tool_dialogs as tools
 from .common import add_tabs, flow_row, ask, guard_wheel, mnemonic_safe, plain, tell
 from .free_filters import FilterPanel
 from .side_panel import RoomForList, name_of
@@ -100,8 +100,7 @@ class FreePage(QWidget):
         top.addWidget(self.filter_btn)
         root.addLayout(top)
 
-        run = QHBoxLayout()
-        run.setSpacing(8)
+        run = flow_row()
         self.start_btn = PrimaryPushButton(FIF.PLAY_SOLID, "", self)
         self.start_btn.clicked.connect(lambda: self.toggle())
         self.scan_btn = PushButton(FIF.DOWNLOAD, "", self)
@@ -111,7 +110,9 @@ class FreePage(QWidget):
                     self._button(FIF.PASTE, "free_import_btn",
                                  lambda: tools.show(tools.ImportDialog(win, self.free.imported)))):
             run.addWidget(btn)
-        run.addStretch(1)
+        self.stores_btn = PushButton(FIF.TAG, "", self)         # v5.0.2: what other stores give away
+        self.stores_btn.clicked.connect(lambda: giveaways_dialog.open_giveaways(win))
+        run.addWidget(self.stores_btn)
         self.more_btn = DropDownPushButton(FIF.MORE, t("qt_more"), self)
         self.more_btn.setMenu(self._more_menu())
         run.addWidget(self.more_btn)
@@ -186,6 +187,8 @@ class FreePage(QWidget):
 
         win.live.free_view.connect(self.on_view)
         win.live.free_status.connect(self.on_status)
+        win.live.giveaways.connect(lambda _none: self._show_stores())
+        self._show_stores()
         win.steam_login.changed.connect(self._show_login)
         win.steam_login.status.connect(lambda _text: self._show_login())
         self.apply_look()
@@ -214,6 +217,11 @@ class FreePage(QWidget):
         self._action(menu, FIF.SETTING, t("tab_settings"), lambda: win.open_settings("free"))
         self._action(menu, FIF.DELETE, t("free_clear_history_btn"), self.clear_history)
         return menu
+
+    def _show_stores(self) -> None:
+        n = self.win.live.engine.giveaways.view.open
+        text = self.t("gw_btn", n=n) if n else self.t("gw_btn", n=n).partition(" (")[0]
+        self.stores_btn.setText(text)
 
     def apply_look(self) -> None:
         self.list.apply_look(self.win.settings)

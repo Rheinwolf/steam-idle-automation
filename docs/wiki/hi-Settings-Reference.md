@@ -96,6 +96,13 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | चालू / बंद / चालू / चालू / चालू | Steam इवेंट – जब सेल इसके बदले कुछ दे, तब डिस्कवरी कतार देखें / सेल के बिना भी (कुछ नहीं मिलता) / अगर सेल में हो, तो दिन का मुफ़्त स्टिकर लें / इस PC पर संदेश / फ़ोन पर संदेश |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam इवेंट – दो जाँचों के बीच घंटे [1–48] / दिन के इस घंटे से पहले नहीं (0–23) [0–23] / प्रतिदिन अधिकतम कतारें [1–10] / हर गेम पर विराम, सेकंड में [1–60] / इतने दिन पहले बताएँ (0 = सिर्फ़ शुरुआत पर) [0–14] / अंत से इतने दिन पहले चेताएँ (0 = कभी नहीं) [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam इवेंट – इनके बारे में बताएँ: `sale` = बड़ी सेल की शुरुआत, `open` = आज बाकी आइटम, `ending` = बाकी आइटम वाली सेल का अंत, `awards` = Steam Awards, `nextfest` = मुफ़्त डेमो वाला Next Fest, `fest` = थीम वाले फ़ेस्ट |
+| `gw_on` / `gw_on_time` / `gw_upcoming` / `gw_desktop` / `gw_phone` | चालू / चालू / चालू / चालू / चालू | दूसरे स्टोर के मुफ़्त गेम – दूसरे स्टोर के मुफ़्त गेम देखें / घोषित गेम शुरू होने के तुरंत बाद फिर देखें / घोषित गेम भी दिखाएँ / इस PC पर संदेश / फ़ोन पर संदेश |
+| `gw_stores` | `epic, gog, prime` | दूसरे स्टोर के मुफ़्त गेम – स्टोर: `epic` = Epic Games, `gog` = GOG, `prime` = Prime Gaming |
+| `gw_tell` | `new` | दूसरे स्टोर के मुफ़्त गेम – किसकी सूचना दें: `new` = नए मुफ़्त गेम, `ending` = जल्द खत्म होने वाले ऑफ़र, `next` = घोषित गेम |
+| `gw_hours` / `gw_end_hours` | 6 / 6 | दूसरे स्टोर के मुफ़्त गेम – हर (घंटे) देखें [1–168] / "जल्द खत्म" कब से (अंत से पहले घंटे) [1–72] |
+| `gw_prime_days` | 34 | दूसरे स्टोर के मुफ़्त गेम – Prime गेम सूची में रखें (दिन) [7–120]. Amazon सिर्फ़ गेम शुरू होने का दिन बताता है, अंत कभी नहीं। इतने दिनों बाद गेम सूची से हट जाता है; हो सकता है वह फिर भी उपलब्ध हो। |
+| `gw_extras` / `gw_hide_done` | बंद / बंद | दूसरे स्टोर के मुफ़्त गेम – मुफ़्त ऐड-ऑन (DLC) भी दिखाएँ / जो गेम मेरे पास हैं उन्हें छिपाएँ |
+| `gw_country` | – | दूसरे स्टोर के मुफ़्त गेम – स्टोर देश. दो अक्षर, मुद्रा तय करते हैं (DE = यूरो)। |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | चालू / चालू / चालू | चौकीदार – खेल के समय पर नज़र रखें (अनुशंसित) / Steam समय न जोड़े तो बताएँ / ऐप और Steam के घंटे अलग हों तो बताएँ |
 | `tripwire_minutes` | 120 | चौकीदार – चेतावनी से पहले बिना नए समय के मिनट (30–1440, अनुशंसित 120) |
 | `tripwire_diff_hours` | 3 | चौकीदार – अनुमत अंतर घंटों में (0.5–100, अनुशंसित 3) |
@@ -533,7 +540,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `started` = कुछ शुरू हुआ |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `started` = कुछ शुरू हुआ |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

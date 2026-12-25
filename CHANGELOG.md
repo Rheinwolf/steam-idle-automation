@@ -8,11 +8,20 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Added – Free games at other stores
+- **One list for three stores:** *Free Packages → Epic, GOG, Prime* shows what Epic, GOG and Prime Gaming are giving away right now, until when, and what has been announced. One click opens the store page.
+- **Tells you in time:** New free games are reported on the PC, on the phone and, if you like, on Discord and the like. Under “Advanced” you can add a reminder before the end and announced games. What you tick off is never mentioned again.
+- **No sign-in, no claiming:** The app only reads public pages of the stores. Fetching the game stays your job; think of it as the friend who shouts “free pizza” but does not carry it home for you.
+- **Honest about Prime:** Amazon only names the day a game begins, never the end, so the list says “end not stated”. Prime games need a paid Amazon Prime membership.
+
 ## [5.0.1] – 2026-12-25
 
 ### Fixed – Messenger in the demo of the iPhone app
 - **The demo chats again:** The built-in demo of the iPhone app showed an empty messenger when the app could not store its key in the Keychain. The invented people need no key, so the demo now works without one.
 - **Says what is wrong:** If the Keychain does not hand out the key for your own chats, the messenger says so. Until now it claimed that there was nobody to write to. Your chats are not touched in that case.
+
 
 ## [4.9.8] – 2026-12-25
 
@@ -21,7 +30,6 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **Everybody uses their own access:** there is no shared service in between, and everything is off until you switch it on. Addresses and tokens are stored encrypted and blackened in the log.
 - **Every place has its own rules:** which messages, with or without names of games, silent or not. Quiet hours, collecting and a daily limit apply to all. Home Assistant and your own address can also get a regular sign of life.
 - **Test before you trust:** each place has a test button and says in plain words what is wrong. The Telegram chat is found at the press of a button. If one service hangs, the others and the games carry on.
-
 
 ## [4.9.6] – 2026-12-25
 

@@ -70,6 +70,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Meldingen – rechtstreeks uit de telefoonapp (4.7.5): Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
 - Messenger (4.9.6): Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen. De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
 - Berichten naar Discord, Telegram, Home Assistant of een eigen adres (4.9.8, alleen als je ze instelt): het bericht gaat rechtstreeks vanaf je pc. Discord en Telegram kunnen het lezen en zien je IP-adres. Spelnamen kun je weglaten.
+- Gratis games bij Epic, GOG en Prime Gaming (5.0.2, uit te zetten): de app leest openbare pagina's van Epic, GOG en Amazon, zonder aanmelding en zonder cookies. De winkels zien je IP-adres; Epic en GOG krijgen ook de twee letters van je land.
 
 ## Geheimen
 

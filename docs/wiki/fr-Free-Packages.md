@@ -121,3 +121,12 @@ Vérifie toutes les N heures les nouvelles offres (`free_watch_hours`, 0 = désa
 Liste les licences gratuites de votre compte avec type (jeu, démo, DLC, logiciel) et succès. Retirez celles dont vous ne voulez pas (ex. toutes les démos). **Les jeux avec succès sont protégés** par défaut.
 
 **Pourquoi Free Packages affichait soudain ~29 000 entrées au lieu de ~24 700 ?** Jusqu'à 3.8.7, le catalogue Steam complet ajoutait environ 4 600 jeux annoncés mais non sortis (*Bientôt disponible*) que Steam dit gratuits. Aucune démo. Depuis 3.8.8 ils restent dans le cache et n'apparaissent qu'à leur sortie.
+
+## Jeux gratuits d'autres boutiques (5.0.2)
+
+Regarde ce qu'Epic, GOG et Prime Gaming offrent et vous prévient. Aucune connexion à ces boutiques n'est nécessaire et rien n'est récupéré à votre place : le bouton ouvre la page de la boutique, le reste vous revient. Prime exige un abonnement Amazon Prime payant, et Amazon n'indique pas de date de fin.
+
+- **Une liste pour trois boutiques :** *Paquets gratuits → Epic, GOG, Prime* montre ce qu'Epic, GOG et Prime Gaming offrent en ce moment, jusqu'à quand, et ce qui est annoncé. Un clic ouvre la page de la boutique.
+- **Prévient à temps :** les nouveaux jeux gratuits sont signalés sur le PC, sur le téléphone et, si vous le souhaitez, sur Discord et autres. Sous « Avancé », ajoutez un rappel avant la fin et les jeux annoncés. Ce que vous cochez n'est plus jamais mentionné.
+- **Ni connexion ni récupération :** l'application lit seulement des pages publiques. Récupérer le jeu reste votre affaire ; c'est l'ami qui crie « pizza gratuite » sans vous la livrer.
+- **Honnête pour Prime :** Amazon n'indique que le jour de début, jamais la fin ; la liste affiche donc « fin non indiquée ». Les jeux Prime exigent un abonnement Amazon Prime payant.

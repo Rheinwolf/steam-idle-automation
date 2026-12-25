@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.2] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
+
 ## [5.0.0] – 2026-12-25
 
 ### Fixed – Rare crash while the window opens or closes
@@ -18,6 +24,7 @@ A version that is missing here contains no changes to this program.
 - **It only tells you:** The alarm never buys or sells anything and asks Steam without your login. It rings once, is ready again when the price has gone back, and comes to the PC and the phone. In the quiet hours it waits until they are over.
 - **“Price alarm” in the settings:** How often it checks, which price counts, how many checks in a row it takes, reminders, quiet hours and the pause between two questions. Under heavy load it slows down by itself.
 - **Tests:** +27 (`tests/test_market_watch.py`)
+
 
 ## [4.9.8] – 2026-12-25
 

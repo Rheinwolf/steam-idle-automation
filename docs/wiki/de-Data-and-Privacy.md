@@ -70,6 +70,7 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 - Benachrichtigungen – direkt aus der Handy-App (4.7.5): Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
 - Messenger (4.9.6): Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte. Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
 - Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse (4.9.8, nur wenn du sie einrichtest): Die Meldung geht direkt von deinem PC dorthin. Discord und Telegram können sie lesen und sehen deine IP-Adresse. Spielnamen lassen sich weglassen.
+- Gratis-Spiele bei Epic, GOG und Prime Gaming (5.0.2, abschaltbar): Die App liest öffentliche Seiten von Epic, GOG und Amazon, ohne Anmeldung und ohne Cookies. Die Läden sehen deine IP-Adresse; Epic und GOG bekommen dazu die zwei Buchstaben deines Landes.
 
 ## Geheimnisse
 

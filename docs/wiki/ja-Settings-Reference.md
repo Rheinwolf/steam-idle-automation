@@ -96,6 +96,13 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | オン / オフ / オン / オン / オン | Steam イベント – セールで報酬があるときにディスカバリーキューを巡回する / セール以外でも巡回する（報酬なし） / セールにあれば、その日の無料ステッカーを受け取る / この PC に通知 / スマホに通知 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam イベント – 確認の間隔（時間） [1–48] / この時刻より前は実行しない（0～23 時） [0–23] / 1 日の最大キュー数 [1–10] / ゲームごとの待ち時間（秒） [1–60] / 何日前に予告するか（0 = 開始時のみ） [0–14] / 終了の何日前に警告するか（0 = しない） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam イベント – お知らせする内容: `sale` = 大型セールの開始, `open` = 今日まだ受け取っていないアイテム, `ending` = 未取得アイテムがあるセールの終了, `awards` = Steam Awards, `nextfest` = 無料体験版の Next Fest, `fest` = テーマ別フェス |
+| `gw_on` / `gw_on_time` / `gw_upcoming` / `gw_desktop` / `gw_phone` | オン / オン / オン / オン / オン | 他ストアの無料ゲーム – 他ストアの無料ゲームを調べる / 予告されたゲームの開始直後にもう一度確認する / 予告されたゲームも表示 / この PC に通知 / スマホに通知 |
+| `gw_stores` | `epic, gog, prime` | 他ストアの無料ゲーム – ストア: `epic` = Epic Games, `gog` = GOG, `prime` = Prime Gaming |
+| `gw_tell` | `new` | 他ストアの無料ゲーム – 通知する内容: `new` = 新しい無料ゲーム, `ending` = まもなく終了する配布, `next` = 予告されたゲーム |
+| `gw_hours` / `gw_end_hours` | 6 / 6 | 他ストアの無料ゲーム – 確認の間隔（時間） [1–168] / 「まもなく終了」とする時間（終了前、時間） [1–72] |
+| `gw_prime_days` | 34 | 他ストアの無料ゲーム – Prime のゲームをリストに残す日数 [7–120]. Amazon が公表するのは開始日だけで、終了日はありません。この日数を過ぎるとリストから消えますが、まだ受け取れる場合もあります。 |
+| `gw_extras` / `gw_hide_done` | オフ / オフ | 他ストアの無料ゲーム – 無料の追加コンテンツ（DLC）も表示 / 入手済みのゲームを隠す |
+| `gw_country` | – | 他ストアの無料ゲーム – ストアの国. 2 文字、通貨を決めます（DE = ユーロ）。 |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
 | `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
 | `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
@@ -533,7 +540,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `started` = 何かが開始された |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

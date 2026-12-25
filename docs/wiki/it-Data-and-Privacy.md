@@ -70,6 +70,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Notifiche – direttamente dall'app del telefono (4.7.5): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
 - Messenger (4.9.6): Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo. Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
 - Notizie su Discord, Telegram, Home Assistant o un tuo indirizzo (4.9.8, solo se le configuri): il messaggio parte direttamente dal tuo PC. Discord e Telegram possono leggerlo e vedono il tuo indirizzo IP. I nomi dei giochi si possono omettere.
+- Giochi gratis su Epic, GOG e Prime Gaming (5.0.2, disattivabile): l'app legge pagine pubbliche di Epic, GOG e Amazon, senza accesso e senza cookie. I negozi vedono il tuo indirizzo IP; Epic e GOG ricevono anche le due lettere del tuo paese.
 
 ## Segreti
 

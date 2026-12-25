@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.0.2] – 2026-12-25
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
+
 ## [5.0.0] – 2026-12-25
 
 ### Behoben – Seltener Absturz, während das Fenster auf- oder zugeht
@@ -18,6 +24,7 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **Er meldet nur:** Der Alarm kauft und verkauft nie etwas und fragt Steam ohne deine Anmeldung. Er meldet sich einmal, ist wieder scharf, wenn der Preis zurückgegangen ist, und kommt auf den PC und aufs Handy. In der Ruhezeit wartet er, bis sie vorbei ist.
 - **„Preisalarm“ in den Einstellungen:** Wie oft geprüft wird, welcher Preis zählt, wie viele Prüfungen hintereinander nötig sind, Erinnerungen, Ruhezeit und die Pause zwischen zwei Fragen. Wird es Steam zu viel, wird er von selbst langsamer.
 - **Tests:** +27 (`tests/test_market_watch.py`)
+
 
 ## [4.9.8] – 2026-12-25
 

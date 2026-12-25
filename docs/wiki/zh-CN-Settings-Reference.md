@@ -96,6 +96,13 @@
 | `event_queue` / `event_queue_always` / `event_sticker` / `event_desktop` / `event_phone` | 开 / 关 / 开 / 开 / 开 | Steam 活动 – 特卖有奖励时浏览探索队列 / 没有特卖时也浏览（没有奖励） / 如果特卖提供，领取每日免费贴纸 / 在这台电脑上显示消息 / 在手机上显示消息 |
 | `event_check_hours` / `event_start_hour` / `event_queues_max` / `event_item_seconds` / `event_days_before` / `event_last_days` | 6 / 0 / 3 / 5 / 1 / 2 | Steam 活动 – 两次检查之间的小时数 [1–48] / 不早于这个钟点（0–23） [0–23] / 每天最多队列数 [1–10] / 每个游戏的停顿秒数 [1–60] / 提前多少天预告（0 = 仅开始时） [0–14] / 结束前多少天提醒（0 = 从不） [0–14] |
 | `event_notify` | `sale, open, ending, awards, nextfest` | Steam 活动 – 提醒内容: `sale` = 大型特卖开始, `open` = 今天尚未领取的物品, `ending` = 特卖即将结束且仍有物品未领, `awards` = Steam 大奖, `nextfest` = 提供免费试玩的 Next Fest, `fest` = 主题游戏节 |
+| `gw_on` / `gw_on_time` / `gw_upcoming` / `gw_desktop` / `gw_phone` | 开 / 开 / 开 / 开 / 开 | 其他商店的免费游戏 – 查看其他商店的免费游戏 / 预告的游戏开始后不久再次查看 / 同时显示已预告的游戏 / 在这台电脑上显示消息 / 在手机上显示消息 |
+| `gw_stores` | `epic, gog, prime` | 其他商店的免费游戏 – 商店: `epic` = Epic Games, `gog` = GOG, `prime` = Prime Gaming |
+| `gw_tell` | `new` | 其他商店的免费游戏 – 通知内容: `new` = 新的免费游戏, `ending` = 即将结束的赠送, `next` = 已预告的游戏 |
+| `gw_hours` / `gw_end_hours` | 6 / 6 | 其他商店的免费游戏 – 查看间隔（小时） [1–168] / “即将结束”的界限（结束前小时数） [1–72] |
+| `gw_prime_days` | 34 | 其他商店的免费游戏 – Prime 游戏在列表中保留（天） [7–120]. Amazon 只公布游戏开始的日期，从不公布结束日期。超过这个天数后游戏会从列表中消失，但可能仍可领取。 |
+| `gw_extras` / `gw_hide_done` | 关 / 关 | 其他商店的免费游戏 – 同时显示免费附加内容（DLC） / 隐藏已领取的游戏 |
+| `gw_country` | – | 其他商店的免费游戏 – 商店国家/地区. 两个字母，决定货币（DE = 欧元）。 |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | 开 / 开 / 开 | 绊线 – 监视游戏时间（推荐） / 当 Steam 没有增加游戏时间时提醒 / 当应用与 Steam 显示的时长不同时提醒 |
 | `tripwire_minutes` | 120 | 绊线 – 提醒前没有新增时间的分钟数（30–1440，推荐 120） |
 | `tripwire_diff_hours` | 3 | 绊线 – 允许的小时差（0.5–100，推荐 3） |
@@ -533,7 +540,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `started` = 有任务启动 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `started` = 有任务启动 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

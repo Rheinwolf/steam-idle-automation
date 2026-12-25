@@ -8,11 +8,20 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Neu – Gratis-Spiele anderer Läden
+- **Eine Liste für drei Läden:** *Free Packages → Epic, GOG, Prime* zeigt, was Epic, GOG und Prime Gaming gerade verschenken, bis wann, und was angekündigt ist. Ein Klick öffnet die Laden-Seite.
+- **Sagt rechtzeitig Bescheid:** Neue Gratis-Spiele werden am PC, auf dem Handy und auf Wunsch bei Discord und Co. gemeldet. Unter „Erweitert“ gibt es dazu eine Erinnerung vor dem Ende und angekündigte Spiele. Was du abhakst, wird nie wieder erwähnt.
+- **Keine Anmeldung, kein Abholen:** Die App liest nur öffentliche Seiten der Läden. Das Spiel holst du selbst; sie ist der Kumpel, der „Gratis-Pizza!“ ruft, sie dir aber nicht nach Hause trägt.
+- **Ehrlich bei Prime:** Amazon nennt nur den Tag, an dem ein Spiel beginnt, nie das Ende. Deshalb steht dort „Ende nicht genannt“. Prime-Spiele brauchen eine bezahlte Amazon-Prime-Mitgliedschaft.
+
 ## [5.0.1] – 2026-12-25
 
 ### Behoben – Messenger in der Demo der iPhone-App
 - **Die Demo chattet wieder:** Die eingebaute Demo der iPhone-App zeigte einen leeren Messenger, wenn die App ihren Schlüssel nicht im Schlüsselbund ablegen konnte. Die erfundenen Leute brauchen keinen Schlüssel, deshalb geht die Demo jetzt ohne.
 - **Sagt, was los ist:** Gibt der Schlüsselbund den Schlüssel für deine eigenen Chats nicht heraus, sagt der Messenger das. Bisher behauptete er, es sei niemand da. Deine Chats bleiben dabei unangetastet.
+
 
 ## [4.9.8] – 2026-12-25
 
@@ -21,7 +30,6 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Jeder nutzt seine eigenen Zugänge:** Es sitzt kein gemeinsamer Dienst dazwischen, und alles ist aus, bis du es einschaltest. Adressen und Tokens werden verschlüsselt gespeichert und im Protokoll geschwärzt.
 - **Jeder Ort hat eigene Regeln:** welche Meldungen, mit oder ohne Spielnamen, lautlos oder nicht. Ruhezeit, Sammeln und Tageslimit gelten für alle. Home Assistant und die eigene Adresse können zusätzlich regelmäßig ein Lebenszeichen bekommen.
 - **Erst testen, dann vertrauen:** Jeder Ort hat einen Testknopf und sagt in klaren Worten, was nicht stimmt. Den Telegram-Chat findet die App auf Knopfdruck. Hängt ein Dienst, laufen die anderen und die Spiele weiter.
-
 
 ## [4.9.6] – 2026-12-25
 

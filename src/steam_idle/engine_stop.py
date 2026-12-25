@@ -60,7 +60,7 @@ class StopMixin:
             "free": int(bool(self.free.claiming)) + int(bool(self.free.status.watching)),
             "cards": max(1, len(cards.farmer.running_appids())) if cards is not None and cards.is_alive() else 0,
             "tools": sum(1 for _stop, busy in list(self.stop_tools.values()) if busy()),
-            "events": int(bool(self.steam_events.running)),
+            "events": int(self.steam_events.running) + int(self.giveaways.running),
             "pictures": int(worker is not None and worker.is_alive()),
             "scans": sum(map(bool, (self.free.scanning, self._cat_running, self._prof_running, self._prices_running,
                                     self._wish_busy, self.packages.running, self.market.running,
@@ -138,6 +138,7 @@ class StopMixin:
                 stop()
         if "events" in parts:
             self.steam_events.stop()
+            self.giveaways.stop()
         if "pictures" in parts:
             self.store_pictures.held = True
             self.store_pictures.tick()
@@ -183,6 +184,7 @@ class StopMixin:
         self.free.stop_claiming()
         self.free.stop_watching()
         self.steam_events.stop()
+        self.giveaways.stop()
         self._stop_scans()
 
     def kill_left(self) -> int:

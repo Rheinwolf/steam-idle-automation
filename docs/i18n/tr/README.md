@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 4.9.9 | Steam pazarındaki eşyalar için PC ve telefonda fiyat alarmlı bir izleme listesi | ✅ |
 | 5.0.0 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
 | 5.0.1 | iPhone uygulaması: mesajlaşma demoda çalışıyor ve Anahtar Zinciri kapalıysa bunu söylüyor | ✅ |
+| 5.0.2 | Epic, GOG ve Prime Gaming'deki ücretsiz oyunları bitiş tarihi ve mağaza bağlantısıyla gösterir ve bildirir | ✅ |
 
 ## Topluluk
 

@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 4.9.9 | Uma lista de observação para itens do mercado da Steam com alarme de preço no PC e no celular | ✅ |
 | 5.0.0 | Fim da falha rara ao abrir ou fechar a janela | ✅ |
 | 5.0.1 | App para iPhone: o mensageiro funciona na demonstração e avisa quando as Chaves estão fechadas | ✅ |
+| 5.0.2 | Mostra e avisa sobre jogos grátis na Epic, GOG e Prime Gaming, com data de término e link para a loja | ✅ |
 
 ## Comunidade
 

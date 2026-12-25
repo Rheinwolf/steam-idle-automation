@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 4.9.9 | Une liste de suivi pour les objets du marché Steam, avec alerte de prix sur le PC et le téléphone | ✅ |
 | 5.0.0 | Plus de plantage rare à l'ouverture ou à la fermeture de la fenêtre | ✅ |
 | 5.0.1 | App iPhone : la messagerie fonctionne dans la démo et prévient quand le trousseau est fermé | ✅ |
+| 5.0.2 | Affiche et signale les jeux gratuits chez Epic, GOG et Prime Gaming, avec date de fin et lien vers la boutique | ✅ |
 
 ## Communauté
 

@@ -70,6 +70,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Powiadomienia – prosto z aplikacji w telefonie (4.7.5): Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
 - Komunikator (4.9.6): Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami. Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
 - Wiadomości na Discord, Telegram, Home Assistant lub własny adres (4.9.8, tylko jeśli je skonfigurujesz): wiadomość idzie bezpośrednio z twojego komputera. Discord i Telegram mogą ją przeczytać i widzą twój adres IP. Nazwy gier można pominąć.
+- Darmowe gry w Epic, GOG i Prime Gaming (5.0.2, można wyłączyć): aplikacja czyta publiczne strony Epic, GOG i Amazona, bez logowania i bez plików cookie. Sklepy widzą twój adres IP; Epic i GOG dostają też dwie litery twojego kraju.
 
 ## Sekrety
 
