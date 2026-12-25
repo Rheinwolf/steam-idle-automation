@@ -83,6 +83,10 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Parear mais uma vez:** Instale por cima do app antigo e escaneie de novo o código QR do seu PC. O app lembra você disso. No PC nada muda. O Android 17 também pergunta se o app pode falar com aparelhos da sua rede doméstica.
 - **Dois apps de verdade:** Os dois apps agora são escritos na linguagem do próprio celular, o código Flutter em comum acabou. Por isso o arquivo extra para iPhone com iOS anterior ao 17 termina na v4.8.7.
 
+## Painel informativo após uma queda da internet (4.8.9)
+
+- **Painel no celular:** Na próxima vez que você abrir o aplicativo do celular, um painel aparece uma única vez: quanto tempo o PC ficou fora, o que continuou e o que chegou. Uma mensagem avisa quando o PC voltou e como a comparação terminou.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

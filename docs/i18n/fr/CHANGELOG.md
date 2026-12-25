@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Ajouté – Panne d'internet : continuer, puis comparer
+- **Garde son calme :** Quand internet tombe, l'application le remarque au lieu de se plaindre. Les jeux et les succès continuent, seul Free Packages attend. Une fois par minute (réglable, 1–60), elle regarde si internet est revenu.
+- **Liste de contrôle ensuite :** Dès que le PC est de nouveau en ligne, l'application compare avec Steam si le temps de jeu et les succès sont arrivés, et rattrape ce qui manque. Elle mesure au lieu de promettre : Valve documente que les succès sont envoyés plus tard, mais ne dit rien du temps de jeu.
+- **Panneau sur le téléphone :** À la prochaine ouverture de l'application mobile, un panneau s'affiche une fois : combien de temps le PC était absent, ce qui a continué et ce qui est arrivé. Un message indique quand le PC est revenu et comment la comparaison s'est terminée.
+- **Fausse alerte supprimée :** Pendant une panne, l'application prenait sa propre connexion de test pour un jeu que vous aviez lancé (« Spacewar ») et redémarrait un autre jeu chaque minute.
+
 ## [4.8.8] – 2026-12-25
 
 ### Modifié – Application Android : entièrement refaite dans le style Pixel

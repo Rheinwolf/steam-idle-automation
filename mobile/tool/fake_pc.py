@@ -43,6 +43,7 @@ class FakeBridge:
         self.push = False
         self.login = "idle"
         self.road = None
+        self.outage = "none"
         self.folder = tempfile.TemporaryDirectory()
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
         self.feed = LogFeed()
@@ -82,7 +83,7 @@ class FakeBridge:
             "free": {"running": self.free, "available": True, "waiting": 12, "claimed": 120, "skipped": 3,
                      "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
                      "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed")},
-            "active": active, "tripwire": self._tripwire(), "steam_events": self._events(),
+            "active": active, "tripwire": self._tripwire(), "steam_events": self._events(), "net": self._net(),
         }
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -129,6 +130,21 @@ class FakeBridge:
 
     def _tripwire(self) -> dict:
         return {"state": "ok", "checked": int(time.time()) - 540, "games": self.slots, "problems": [], "learned_minutes": 4}
+
+    def _net(self) -> dict:
+        """v4.8.9: the PC was offline for a while, and Steam has nearly everything."""
+        if self.outage == "none":
+            return {"state": "online", "seconds": 0, "checked": int(time.time()) - 20, "check_minutes": 1, "board": True, "report": None}
+        end = int(self.start) - 900
+        if self.outage == "now":
+            return {"state": "offline", "seconds": 821, "checked": int(time.time()) - 20, "check_minutes": 1, "board": True, "report": None}
+        good = self.outage == "good"
+        return {"state": "online", "seconds": 0, "checked": int(time.time()) - 20, "check_minutes": 1, "board": True, "report": {
+            "id": end - 821, "start": end - 821, "end": end, "seconds": 821, "state": "done", "verdict": "good" if good else "partly",
+            "title": "net_good" if good else "net_partly", "sub": "net_good_sub" if good else "net_partly_sub",
+            "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0], ["ok", "net_li_ach_ok", 3], ["ok", "net_li_free", 0]] if good else
+                     [["ok", "net_li_games", 32], ["missing", "net_li_time_missing", 412], ["ok", "net_li_ach_ok", 3],
+                      ["info", "net_li_catch_up", 0], ["ok", "net_li_free", 0]]}}
 
     def _events(self) -> dict:
         now = int(time.time())
@@ -225,11 +241,12 @@ def main() -> None:
     ap.add_argument("--tls", action="store_true", help="HTTPS with a fresh self-made certificate")
     ap.add_argument("--secret", default="test-pair-secret", help="pairing secret for certificate renewals")
     ap.add_argument("--signed-in", action="store_true", help="the PC is signed in to Steam")
+    ap.add_argument("--outage", choices=("none", "now", "good", "partly"), default="none", help="the PC was offline, and how that ended")
     ap.add_argument("--relay", default="", help="address of a letter box (tests/fake_relay.py) for the way on the road")
     ap.add_argument("--relay-access", default="", help="the PC's key to that letter box")
     a = ap.parse_args()
     bridge = FakeBridge()
-    bridge.signed_in = a.signed_in
+    bridge.signed_in, bridge.outage = a.signed_in, a.outage
     srv = bridge.server = RemoteServer(bridge, version=VERSION)
     cert = None
     if a.tls:

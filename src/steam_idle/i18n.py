@@ -3604,6 +3604,12 @@ from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 for _lang, _texts in _TRADE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.8.9: internet outage, in its own file (all 17 languages)
+from .i18n_net import TEXTS as _NET_TEXTS  # noqa: E402
+
+for _lang, _texts in _NET_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.3.7: tripwire for the playtime, also in its own file (all 17 languages)
 from .i18n_tripwire import TEXTS as _TRIPWIRE_TEXTS  # noqa: E402
 

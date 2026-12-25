@@ -103,6 +103,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | wł. / wł. / wł. / wł. | Czujka – Ucz się, jak późno zwykle zgłasza Steam, i w razie potrzeby czekaj dłużej (zalecane) / Powiadom też, gdy znów jest dobrze / Wiadomość na tym komputerze / Wiadomość na telefonie |
 | `tripwire_action` | `notify` (`restart`) | Czujka – Gdy pojedyncze gry nie dostają czasu: `notify` = Tylko powiadom (zalecane), `restart` = Powiadom i raz uruchom te gry ponownie |
 | `tripwire_ignore` | puste | Czujka – Nigdy nie sprawdzaj tych gier (AppID po przecinku) |
+| `net_watch` | wł. | Awaria internetu – Wykrywaj brak internetu (zalecane) (4.8.9) |
+| `net_check_minutes` | 1 | Awaria internetu – Sprawdzaj internet co … minut (1–60, zalecane 1) (4.8.9) |
+| `net_compare` | wł. | Awaria internetu – Potem porównaj ze Steam (zalecane) (4.8.9) |
+| `net_compare_minutes` | 120 | Awaria internetu – Tyle minut ma Steam na odpowiedź (30–720, zalecane 120) (4.8.9) |
+| `net_catch_up` | wł. | Awaria internetu – Nadrabiaj brakujący czas gry i osiągnięcia (zalecane) (4.8.9) |
+| `net_min_minutes` | 2 | Awaria internetu – Zgłaszaj awarie dopiero od tylu minut (0–120, zalecane 2) (4.8.9) |
+| `net_note_back` | wł. | Awaria internetu – Powiadom, gdy internet wróci (zalecane) (4.8.9) |
+| `net_note_result` | wł. | Awaria internetu – Powiadom o wyniku porównania (zalecane) (4.8.9) |
+| `net_board` | wł. | Awaria internetu – Pokaż wynik raz na tablicy w aplikacji na telefonie (zalecane) (4.8.9) |
+| `net_desktop` | wł. | Awaria internetu – Wiadomość na tym komputerze (4.8.9) |
+| `net_phone` | wł. | Awaria internetu – Wiadomość na telefonie (4.8.9) |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |

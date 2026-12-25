@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.8.9] – 2026-12-25
+
+### Eklendi – İnternet kesintisi: çalışmaya devam et, sonra karşılaştır
+- **Sakin kalır:** İnternet kesilince uygulama yakınmak yerine bunu fark eder. Oyunlar ve başarımlar devam eder, yalnızca Free Packages bekler. Dakikada bir (ayarlanabilir, 1–60) internetin geri gelip gelmediğine bakar.
+- **Sonrasında kontrol listesi:** Bilgisayar yeniden çevrimiçi olunca uygulama, oyun süresinin ve başarımların ulaşıp ulaşmadığını Steam ile karşılaştırır ve eksikleri telafi eder. Söz vermek yerine ölçer: Valve başarımların sonradan gönderildiğini belgeler, ancak oyun süresi hakkında bir şey söylemez.
+- **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
+- **Yanlış alarm yok:** Kesinti sırasında uygulama kendi deneme bağlantısını senin başlattığın bir oyun (“Spacewar”) sanıyor ve her dakika başka bir oyunu yeniden başlatıyordu.
+
 ## [4.8.8] – 2026-12-25
 
 ### Değişti – Android uygulaması: Pixel görünümüyle sıfırdan yapıldı

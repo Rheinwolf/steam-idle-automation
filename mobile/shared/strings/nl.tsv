@@ -483,6 +483,30 @@ live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
 wallpaper	Kleuren van de achtergrond
 scheme_system	Zoals de telefoon
+net_state_offline	Al %s geen internet. De spellen draaien door.
+net_good	De pc was offline, maar alles is goed
+net_good_sub	De spellen hebben er niets van gemerkt.
+net_partly	De pc was offline en Steam heeft iets gemist
+net_partly_sub	Steam knipperde. De app niet.
+net_unsure	De pc was offline en Steam zwijgt erover
+net_unsure_sub	Niet alles kon worden gecontroleerd.
+net_off_for	%s offline
+net_li_games	Spellen die doordraaiden: %s
+net_li_time_ok	Speeltijd is bij Steam aangekomen
+net_li_time_wait	Speeltijd die Steam nog niet meldde, spellen: %s
+net_li_time_missing	Speeltijd die niet aankwam, minuten: %s
+net_li_time_unsure	Speeltijd niet te controleren, spellen: %s
+net_li_time_short	Te kort om de speeltijd na te meten
+net_li_time_nokey	Speeltijd niet gecontroleerd: geen Steam Web API-sleutel
+net_li_ach_ok	Prestaties aangekomen: %s
+net_li_ach_wait	Prestaties nog onderweg: %s
+net_li_ach_missing	Prestaties niet aangekomen: %s
+net_li_ach_unsure	Prestaties niet te controleren: %s
+net_li_catch_up	De app haalt in wat ontbreekt
+net_li_free	Free Packages wachtte en gaat verder
+net_close	Oké
+net_checking	De pc was offline. Vergelijken met Steam…
+net_title	Internetstoring
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

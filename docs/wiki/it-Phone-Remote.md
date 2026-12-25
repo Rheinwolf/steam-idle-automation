@@ -83,6 +83,10 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Da associare ancora una volta:** Installala sopra la vecchia app e scansiona di nuovo il codice QR del PC. L'app te lo ricorda. Sul PC non cambia nulla. Android 17 chiede inoltre se l'app può parlare con i dispositivi della rete di casa.
 - **Due app vere:** Entrambe le app sono ora scritte nel linguaggio del loro telefono, il codice Flutter comune non c'è più. Il file iPhone aggiuntivo per iOS precedenti a 17 finisce quindi con la v4.8.7.
 
+## Pannello informativo dopo un'interruzione di internet (4.8.9)
+
+- **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.

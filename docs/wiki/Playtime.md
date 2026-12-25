@@ -101,6 +101,13 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
 - **Hardly any false alarms:** Steam often reports late. So only real running time counts, an alarm needs several checks in a row, a pause, a sleeping PC or missing answers from Steam start the waiting again, and the app learns how late Steam usually is.
 - **Your choice:** all limits are in the settings under “Tripwire”. If you like, the app starts a silent game again once. The Steam Web API key is needed; borrowed family games cannot be checked.
 
+## Internet outage: keep running, compare afterwards (4.8.9)
+
+- **Keeps calm:** When the internet drops, the app notices it instead of complaining. Games and achievements keep running, only Free Packages waits. Once a minute (adjustable, 1–60) it looks whether the internet is back.
+- **Check list afterwards:** Once the PC is online again, the app compares with Steam whether playtime and achievements arrived, and catches up on what is missing. It measures instead of promising: Valve documents that achievements are sent later, but says nothing about playtime.
+- **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.
+- **False alarm gone:** During an outage the app took its own test connection for a game you had started (“Spacewar”) and restarted another game every minute.
+
 ## Protection
 
 - **Refund protection** (3.0.6): games bought less than 14 days ago **and** played less than 2 hours are left alone, so idling never costs you your refund right.

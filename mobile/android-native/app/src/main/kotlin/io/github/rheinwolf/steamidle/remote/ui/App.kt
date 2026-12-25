@@ -117,6 +117,7 @@ fun App(m: AppModel, start: Page = Page.Home) {
     val notes = remember { SnackbarHostState() }
     LaunchedEffect(m.message) { m.message?.let { m.message = null; notes.showSnackbar(it) } }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { if (m.loaded) key(m.openId) { Pages(m, if (m.openId == null && start !in alone) Page.Pcs else start, notes) } }
+    m.board?.let { NetBoard(it, m::closeBoard) }
     val scope = rememberCoroutineScope()
     AskForNotifications(m.pcs.any { it.notify }) { scope.launch { m.resume() } }
 }

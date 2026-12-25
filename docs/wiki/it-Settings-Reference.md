@@ -103,6 +103,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sì / sì / sì / sì | Allarme – Impara quanto tarda di solito Steam e aspetta di più se serve (consigliato) / Avvisa anche quando torna tutto a posto / Messaggio su questo PC / Messaggio sul telefono |
 | `tripwire_action` | `notify` (`restart`) | Allarme – Se singoli giochi non ricevono tempo: `notify` = Avvisa soltanto (consigliato), `restart` = Avvisa e riavvia questi giochi una volta |
 | `tripwire_ignore` | vuoto | Allarme – Non controllare mai questi giochi (AppID separati da virgole) |
+| `net_watch` | sì | Internet assente – Rileva quando manca internet (consigliato) (4.8.9) |
+| `net_check_minutes` | 1 | Internet assente – Controlla internet ogni … minuti (1–60, consigliato 1) (4.8.9) |
+| `net_compare` | sì | Internet assente – Confronta poi con Steam (consigliato) (4.8.9) |
+| `net_compare_minutes` | 120 | Internet assente – Minuti concessi a Steam per aggiornare (30–720, consigliato 120) (4.8.9) |
+| `net_catch_up` | sì | Internet assente – Recupera tempo di gioco e achievement mancanti (consigliato) (4.8.9) |
+| `net_min_minutes` | 2 | Internet assente – Segnala solo interruzioni da … minuti (0–120, consigliato 2) (4.8.9) |
+| `net_note_back` | sì | Internet assente – Avvisa quando torna internet (consigliato) (4.8.9) |
+| `net_note_result` | sì | Internet assente – Avvisa con l'esito del confronto (consigliato) (4.8.9) |
+| `net_board` | sì | Internet assente – Mostra una volta l'esito nell'app del telefono (consigliato) (4.8.9) |
+| `net_desktop` | sì | Internet assente – Messaggio su questo PC (4.8.9) |
+| `net_phone` | sì | Internet assente – Messaggio sul telefono (4.8.9) |
 
 ## Libreria
 | Chiave | Predefinito | Significato |

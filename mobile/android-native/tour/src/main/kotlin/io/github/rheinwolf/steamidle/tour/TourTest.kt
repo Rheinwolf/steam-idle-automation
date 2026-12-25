@@ -81,7 +81,10 @@ class TourTest {
         tap("Add PC"); see(By.text("Scan QR code")); shoot("pair")
         see(By.clazz("android.widget.EditText")).text = pc
         see(By.text("Connect").enabled(true)).click()
-        see(By.text("GAMING-PC"), 30_000); see(By.desc("Stop Playtime")); shoot("home")
+        // the PC was offline: its report lies over the app, once
+        see(By.text("The PC was offline, but all is well"), 30_000); see(By.text("Playtime arrived at Steam")); shoot("outage")
+        tap("All right")
+        see(By.text("GAMING-PC")); see(By.desc("Stop Playtime")); shoot("home")
 
         stop("lists") { tap("Lists"); see(By.textContains("Portal 2")); shoot("lists") }
         stop("log") { tap("Log"); shoot("log") }
@@ -97,7 +100,10 @@ class TourTest {
         stop("app settings") { see(By.desc("App settings")).click(); see(By.text("App settings")); shoot("app-settings"); phone.pressBack() }
 
         // the pairing survives a restart: it lies sealed in the phone's key store
-        stop("restart") { again(); shoot("again") }
+        stop("restart") {
+            again(); shoot("again")
+            assertTrue("the report about the outage came twice", !phone.hasObject(By.text("All right")))
+        }
         assertTrue(missed.joinToString("\n", "missed stops:\n"), missed.isEmpty())
     }
 }

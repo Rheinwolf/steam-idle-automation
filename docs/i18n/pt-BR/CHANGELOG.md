@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Adicionado – Queda da internet: continuar e comparar depois
+- **Mantém a calma:** Quando a internet cai, o aplicativo percebe em vez de reclamar. Jogos e conquistas continuam, só o Free Packages espera. Uma vez por minuto (ajustável, 1–60) ele verifica se a internet voltou.
+- **Lista de verificação depois:** Quando o PC volta a ficar on-line, o aplicativo compara com a Steam se o tempo de jogo e as conquistas chegaram e recupera o que falta. Ele mede em vez de prometer: a Valve documenta que as conquistas são enviadas depois, mas não diz nada sobre o tempo de jogo.
+- **Painel no celular:** Na próxima vez que você abrir o aplicativo do celular, um painel aparece uma única vez: quanto tempo o PC ficou fora, o que continuou e o que chegou. Uma mensagem avisa quando o PC voltou e como a comparação terminou.
+- **Alarme falso eliminado:** Durante uma queda, o aplicativo confundia a própria conexão de teste com um jogo iniciado por você (“Spacewar”) e reiniciava outro jogo a cada minuto.
+
 ## [4.8.8] – 2026-12-25
 
 ### Alterado – App Android: refeito do zero com o visual do Pixel

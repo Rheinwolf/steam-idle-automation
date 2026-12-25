@@ -110,6 +110,7 @@ class FreeEngine(ClaimMixin):
         self._games, self._active_appids = games, active_appids
         self._hand_over, self._new_login, self._login_needed = claimed, new_login, login_needed
         self._eta_stats, self._catalog, self._open_link = eta_stats, catalog_source, open_link
+        self.net_gone: Callable[[], bool] = lambda: False       # v4.8.9: the engine knows the internet is gone
         self.closed = threading.Event()
         self.held = False                         # the Steam account is changing: nothing may start
 
@@ -281,6 +282,8 @@ class FreeEngine(ClaimMixin):
         """Once a second from the engine: watcher, play check, running time for the estimate."""
         self._check_play(now)
         self._tick_claimer(now)
+        if self.net_gone():             # v4.8.9: a claim run waits by itself, nothing new begins
+            return
         self._maybe_watch(now)
         self._renew_login_early()
         if not self.held:
@@ -1145,7 +1148,8 @@ class FreeEngine(ClaimMixin):
                 "claimed": counts["claimed"],
                 "skipped": counts["skipped"], "total": len(self._view.entries),
                 "claimed_session": self._status.claimed,
-                "pause_reason": self.t("free_login_paused") if self._status.waits_for_login else "", "pause_until": None}
+                "pause_reason": self.t("free_login_paused") if self._status.waits_for_login
+                else self.t("free_offline_short") if self.net_gone() else "", "pause_until": None}
 
     def remote_rows(self, flt: str, query: str) -> list[dict]:
         q, rows = (query or "").strip().lower(), []

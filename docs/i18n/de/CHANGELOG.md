@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Neu – Internet-Ausfall: weiterlaufen, danach vergleichen
+- **Bleibt ruhig:** Fällt das Internet aus, erkennt die App das, statt zu meckern. Spiele und Achievements laufen weiter, nur Free Packages wartet. Einmal pro Minute (einstellbar, 1–60) schaut sie nach, ob das Internet wieder da ist.
+- **Checkliste danach:** Ist der PC wieder online, vergleicht die App mit Steam, ob Spielzeit und Achievements angekommen sind, und holt nach, was fehlt. Sie misst, statt zu versprechen: Valve dokumentiert, dass Achievements nachgereicht werden, sagt zur Spielzeit aber nichts.
+- **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
+- **Fehlalarm weg:** Während eines Ausfalls hielt die App ihre eigene Testverbindung für ein Spiel, das du gestartet hast („Spacewar“), und startete jede Minute ein anderes Spiel neu.
+
 ## [4.8.8] – 2026-12-25
 
 ### Geändert – Android-App: von Grund auf neu im Pixel-Look

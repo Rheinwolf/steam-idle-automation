@@ -103,6 +103,17 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | an / an / an / an | Stolperdraht – Lernen, wie spät Steam sonst meldet, und bei Bedarf länger warten (empfohlen) / Auch melden, wenn wieder alles stimmt / Meldung auf diesem PC / Meldung auf dem Handy |
 | `tripwire_action` | `notify` (`restart`) | Stolperdraht – Wenn einzelne Spiele keine Spielzeit bekommen: `notify` = Nur melden (empfohlen), `restart` = Melden und diese Spiele einmal neu starten |
 | `tripwire_ignore` | leer | Stolperdraht – Diese Spiele nie prüfen (AppIDs, mit Komma getrennt) |
+| `net_watch` | an | Internet-Ausfall – Erkennen, wenn das Internet weg ist (empfohlen) (4.8.9) |
+| `net_check_minutes` | 1 | Internet-Ausfall – Alle … Minuten prüfen, ob das Internet da ist (1–60, empfohlen 1) (4.8.9) |
+| `net_compare` | an | Internet-Ausfall – Danach mit Steam vergleichen (empfohlen) (4.8.9) |
+| `net_compare_minutes` | 120 | Internet-Ausfall – So viele Minuten hat Steam Zeit zum Melden (30–720, empfohlen 120) (4.8.9) |
+| `net_catch_up` | an | Internet-Ausfall – Fehlende Spielzeit und Achievements nachholen (empfohlen) (4.8.9) |
+| `net_min_minutes` | 2 | Internet-Ausfall – Ausfälle erst ab so vielen Minuten melden (0–120, empfohlen 2) (4.8.9) |
+| `net_note_back` | an | Internet-Ausfall – Melden, wenn das Internet wieder da ist (empfohlen) (4.8.9) |
+| `net_note_result` | an | Internet-Ausfall – Ergebnis des Vergleichs melden (empfohlen) (4.8.9) |
+| `net_board` | an | Internet-Ausfall – Ergebnis einmal als Info-Tafel in der Handy-App zeigen (empfohlen) (4.8.9) |
+| `net_desktop` | an | Internet-Ausfall – Meldung auf diesem PC (4.8.9) |
+| `net_phone` | an | Internet-Ausfall – Meldung auf dem Handy (4.8.9) |
 
 ## Bibliothek
 | Schlüssel | Standard | Bedeutung |

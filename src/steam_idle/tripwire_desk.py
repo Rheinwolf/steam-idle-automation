@@ -43,11 +43,12 @@ class TripwireDesk:
                  restart: Callable[[list[int]], int], changed: Callable[[], None] = lambda: None,
                  desktop: Callable[[str, str], None] = lambda _t, _x: None,
                  phone: Callable[[str, str], None] = lambda _t, _x: None,
-                 blocked: Callable[[], bool] = lambda: False,
+                 blocked: Callable[[], bool] = lambda: False, paused: Callable[[], bool] = lambda: False,
                  ask: Callable[[cfg.Settings], Answer] = ask_steam, clock: Callable[[], float] = time.time) -> None:
         self._settings, self._tr, self.log, self.post = settings, tr, log, post
         self._running, self._shown, self._restart, self.changed = running, shown, restart, changed
         self.desktop, self.phone, self.blocked, self._ask, self.clock = desktop, phone, blocked, ask, clock
+        self.paused = paused                # v4.8.9: an outage explains late numbers, net_desk.py looks after them
         self.watch: Optional[tw.Watch] = None
         self.state = "idle"                 # off | idle | wait | no_key | error | ok | bad
         self.checked = 0.0
@@ -84,6 +85,10 @@ class TripwireDesk:
         """``now``: monotonic seconds. The wall clock is looked at as well: one of them runs on while the PC sleeps."""
         watch, wall = self._load(), self.clock()
         last, self._last = self._last, (now, wall)
+        if self.paused():
+            watch.restart()
+            self._next = 0.0
+            return
         running = set(self._running())
         watch.tick(running, max(now - last[0], wall - last[1]) if last is not None else 0.0)
         if not self.options()["tripwire"] or self.blocked():
@@ -129,7 +134,7 @@ class TripwireDesk:
     def _done(self, answer: Any) -> None:
         self.busy = False
         watch, opts = self._load(), self.options()
-        if self.blocked() or not opts["tripwire"]:
+        if self.blocked() or self.paused() or not opts["tripwire"]:
             return
         if isinstance(answer, Exception):
             self.state = "no_key" if isinstance(answer, NoKey) else "error"

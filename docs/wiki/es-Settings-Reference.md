@@ -103,6 +103,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sí / sí / sí / sí | Alarma – Aprender cuánto suele tardar Steam y esperar más si hace falta (recomendado) / Avisar también cuando vuelva a estar bien / Mensaje en este PC / Mensaje en el teléfono |
 | `tripwire_action` | `notify` (`restart`) | Alarma – Cuando algunos juegos no suman tiempo: `notify` = Solo avisar (recomendado), `restart` = Avisar y reiniciar esos juegos una vez |
 | `tripwire_ignore` | vacío | Alarma – No comprobar nunca estos juegos (AppID separados por comas) |
+| `net_watch` | sí | Corte de internet – Detectar cuando no hay internet (recomendado) (4.8.9) |
+| `net_check_minutes` | 1 | Corte de internet – Comprobar internet cada … minutos (1–60, recomendado 1) (4.8.9) |
+| `net_compare` | sí | Corte de internet – Comparar después con Steam (recomendado) (4.8.9) |
+| `net_compare_minutes` | 120 | Corte de internet – Minutos que tiene Steam para informar (30–720, recomendado 120) (4.8.9) |
+| `net_catch_up` | sí | Corte de internet – Recuperar tiempo de juego y logros que falten (recomendado) (4.8.9) |
+| `net_min_minutes` | 2 | Corte de internet – Avisar solo de cortes desde … minutos (0–120, recomendado 2) (4.8.9) |
+| `net_note_back` | sí | Corte de internet – Avisar cuando vuelva internet (recomendado) (4.8.9) |
+| `net_note_result` | sí | Corte de internet – Avisar del resultado de la comparación (recomendado) (4.8.9) |
+| `net_board` | sí | Corte de internet – Mostrar una vez el resultado en la app del móvil (recomendado) (4.8.9) |
+| `net_desktop` | sí | Corte de internet – Mensaje en este PC (4.8.9) |
+| `net_phone` | sí | Corte de internet – Mensaje en el teléfono (4.8.9) |
 
 ## Biblioteca
 | Clave | Defecto | Significado |

@@ -103,6 +103,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sim / sim / sim / sim | Alarme – Aprender o atraso habitual da Steam e esperar mais se preciso (recomendado) / Avisar também quando voltar ao normal / Mensagem neste PC / Mensagem no celular |
 | `tripwire_action` | `notify` (`restart`) | Alarme – Quando alguns jogos não recebem tempo: `notify` = Apenas avisar (recomendado), `restart` = Avisar e reiniciar esses jogos uma vez |
 | `tripwire_ignore` | vazio | Alarme – Nunca verificar estes jogos (AppIDs separados por vírgulas) |
+| `net_watch` | sim | Queda da internet – Perceber quando a internet cai (recomendado) (4.8.9) |
+| `net_check_minutes` | 1 | Queda da internet – Verificar a internet a cada … minutos (1–60, recomendado 1) (4.8.9) |
+| `net_compare` | sim | Queda da internet – Comparar depois com a Steam (recomendado) (4.8.9) |
+| `net_compare_minutes` | 120 | Queda da internet – Minutos que a Steam tem para informar (30–720, recomendado 120) (4.8.9) |
+| `net_catch_up` | sim | Queda da internet – Recuperar tempo de jogo e conquistas que faltam (recomendado) (4.8.9) |
+| `net_min_minutes` | 2 | Queda da internet – Avisar só de quedas a partir de … minutos (0–120, recomendado 2) (4.8.9) |
+| `net_note_back` | sim | Queda da internet – Avisar quando a internet voltar (recomendado) (4.8.9) |
+| `net_note_result` | sim | Queda da internet – Avisar o resultado da comparação (recomendado) (4.8.9) |
+| `net_board` | sim | Queda da internet – Mostrar o resultado uma vez no app do celular (recomendado) (4.8.9) |
+| `net_desktop` | sim | Queda da internet – Mensagem neste PC (4.8.9) |
+| `net_phone` | sim | Queda da internet – Mensagem no celular (4.8.9) |
 
 ## Biblioteca
 | Chave | Padrão | Significado |

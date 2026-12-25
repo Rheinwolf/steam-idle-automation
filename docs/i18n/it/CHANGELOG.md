@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Aggiunto – Internet assente: continuare, poi confrontare
+- **Mantiene la calma:** Quando internet cade, l'app se ne accorge invece di lamentarsi. Giochi e achievement continuano, solo Free Packages aspetta. Una volta al minuto (regolabile, 1–60) controlla se internet è tornato.
+- **Lista di controllo dopo:** Quando il PC è di nuovo online, l'app confronta con Steam se tempo di gioco e achievement sono arrivati e recupera ciò che manca. Misura invece di promettere: Valve documenta che gli achievement vengono inviati più tardi, ma non dice nulla sul tempo di gioco.
+- **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
+- **Falso allarme eliminato:** Durante un'interruzione l'app scambiava la propria connessione di prova per un gioco avviato da te («Spacewar») e riavviava un altro gioco ogni minuto.
+
 ## [4.8.8] – 2026-12-25
 
 ### Modificato – App Android: rifatta da zero nello stile Pixel

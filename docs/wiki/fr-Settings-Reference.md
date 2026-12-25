@@ -103,6 +103,17 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | activé / activé / activé / activé | Fil d'alerte – Apprendre le retard habituel de Steam et attendre plus si besoin (recommandé) / Me prévenir aussi quand tout est rentré dans l'ordre / Message sur ce PC / Message sur le téléphone |
 | `tripwire_action` | `notify` (`restart`) | Fil d'alerte – Si certains jeux ne reçoivent pas de temps: `notify` = Seulement prévenir (recommandé), `restart` = Prévenir et relancer ces jeux une fois |
 | `tripwire_ignore` | vide | Fil d'alerte – Ne jamais vérifier ces jeux (AppID séparés par des virgules) |
+| `net_watch` | activé | Panne d'internet – Détecter la perte d'internet (recommandé) (4.8.9) |
+| `net_check_minutes` | 1 | Panne d'internet – Vérifier internet toutes les … minutes (1–60, conseillé 1) (4.8.9) |
+| `net_compare` | activé | Panne d'internet – Comparer ensuite avec Steam (recommandé) (4.8.9) |
+| `net_compare_minutes` | 120 | Panne d'internet – Minutes laissées à Steam pour répondre (30–720, conseillé 120) (4.8.9) |
+| `net_catch_up` | activé | Panne d'internet – Rattraper le temps de jeu et les succès manquants (recommandé) (4.8.9) |
+| `net_min_minutes` | 2 | Panne d'internet – Signaler les pannes à partir de … minutes (0–120, conseillé 2) (4.8.9) |
+| `net_note_back` | activé | Panne d'internet – Me prévenir quand internet revient (recommandé) (4.8.9) |
+| `net_note_result` | activé | Panne d'internet – M'annoncer le résultat de la comparaison (recommandé) (4.8.9) |
+| `net_board` | activé | Panne d'internet – Afficher une fois le résultat dans l'appli mobile (recommandé) (4.8.9) |
+| `net_desktop` | activé | Panne d'internet – Message sur ce PC (4.8.9) |
+| `net_phone` | activé | Panne d'internet – Message sur le téléphone (4.8.9) |
 
 ## Bibliothèque
 | Clé | Défaut | Signification |

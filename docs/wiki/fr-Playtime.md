@@ -101,6 +101,13 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 - **Presque pas de fausses alertes :** Steam répond souvent en retard. Seul le vrai temps de marche compte, il faut plusieurs contrôles suspects d'affilée, une pause, un PC en veille ou des réponses manquantes de Steam relancent l'attente, et l'application apprend le retard habituel de Steam.
 - **À vous de choisir :** toutes les limites se trouvent dans les réglages sous « Fil d'alerte ». Si vous le souhaitez, l'application relance une fois un jeu muet. La clé Steam Web API est nécessaire ; les jeux empruntés à la famille ne peuvent pas être vérifiés.
 
+## Panne d'internet : continuer, puis comparer (4.8.9)
+
+- **Garde son calme :** Quand internet tombe, l'application le remarque au lieu de se plaindre. Les jeux et les succès continuent, seul Free Packages attend. Une fois par minute (réglable, 1–60), elle regarde si internet est revenu.
+- **Liste de contrôle ensuite :** Dès que le PC est de nouveau en ligne, l'application compare avec Steam si le temps de jeu et les succès sont arrivés, et rattrape ce qui manque. Elle mesure au lieu de promettre : Valve documente que les succès sont envoyés plus tard, mais ne dit rien du temps de jeu.
+- **Panneau sur le téléphone :** À la prochaine ouverture de l'application mobile, un panneau s'affiche une fois : combien de temps le PC était absent, ce qui a continué et ce qui est arrivé. Un message indique quand le PC est revenu et comment la comparaison s'est terminée.
+- **Fausse alerte supprimée :** Pendant une panne, l'application prenait sa propre connexion de test pour un jeu que vous aviez lancé (« Spacewar ») et redémarrait un autre jeu chaque minute.
+
 ## Protection
 
 - **Protection remboursement** (3.0.6) : les jeux achetés il y a moins de 14 jours **et** joués moins de 2 heures ne sont pas touchés, pour ne jamais perdre votre droit au remboursement.

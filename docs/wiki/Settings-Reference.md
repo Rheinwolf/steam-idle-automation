@@ -103,6 +103,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
 | `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
 | `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
+| `net_watch` | on | Internet outage – Notice when the internet is gone (recommended) (4.8.9) |
+| `net_check_minutes` | 1 | Internet outage – Check every … minutes whether the internet is there (1–60, recommended 1) (4.8.9) |
+| `net_compare` | on | Internet outage – Compare with Steam afterwards (recommended) (4.8.9) |
+| `net_compare_minutes` | 120 | Internet outage – Give Steam this many minutes to report (30–720, recommended 120) (4.8.9) |
+| `net_catch_up` | on | Internet outage – Catch up on missing playtime and achievements (recommended) (4.8.9) |
+| `net_min_minutes` | 2 | Internet outage – Only report outages from this many minutes (0–120, recommended 2) (4.8.9) |
+| `net_note_back` | on | Internet outage – Tell me when the internet is back (recommended) (4.8.9) |
+| `net_note_result` | on | Internet outage – Tell me what the comparison found (recommended) (4.8.9) |
+| `net_board` | on | Internet outage – Show the result once as a board in the phone app (recommended) (4.8.9) |
+| `net_desktop` | on | Internet outage – Message on this PC (4.8.9) |
+| `net_phone` | on | Internet outage – Message on the phone (4.8.9) |
 
 ## Library
 | Key | Default | Meaning |

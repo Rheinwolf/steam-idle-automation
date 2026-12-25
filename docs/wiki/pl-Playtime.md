@@ -101,6 +101,13 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 - **Prawie bez fałszywych alarmów:** Steam często podaje dane z opóźnieniem. Dlatego liczy się tylko prawdziwy czas działania, potrzeba kilku podejrzanych kontroli z rzędu, pauza, uśpiony komputer lub brak odpowiedzi Steam zaczynają czekanie od nowa, a aplikacja uczy się zwykłego opóźnienia Steam.
 - **Twój wybór:** wszystkie limity są w ustawieniach pod „Czujka”. Na życzenie aplikacja raz uruchomi ponownie niemą grę. Potrzebny jest klucz Steam Web API; gier pożyczonych z rodziny nie da się sprawdzić.
 
+## Awaria internetu: działaj dalej, potem porównaj (4.8.9)
+
+- **Zachowuje spokój:** Gdy internet zniknie, aplikacja to zauważa, zamiast narzekać. Gry i osiągnięcia działają dalej, czeka tylko Free Packages. Raz na minutę (do ustawienia, 1–60) sprawdza, czy internet wrócił.
+- **Lista kontrolna potem:** Gdy komputer jest znów online, aplikacja porównuje ze Steam, czy dotarły czas gry i osiągnięcia, i nadrabia to, czego brakuje. Mierzy, zamiast obiecywać: Valve dokumentuje, że osiągnięcia są wysyłane później, ale o czasie gry nie mówi nic.
+- **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
+- **Koniec fałszywego alarmu:** Podczas awarii aplikacja brała własne połączenie testowe za grę uruchomioną przez ciebie („Spacewar”) i co minutę uruchamiała ponownie inną grę.
+
 ## Ochrona
 
 - **Ochrona zwrotu** (3.0.6): gry kupione mniej niż 14 dni temu **i** grane krócej niż 2 godziny pozostają nietknięte – idle nigdy nie odbierze ci prawa do zwrotu.

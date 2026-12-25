@@ -101,6 +101,13 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
 - **Quase sem alarmes falsos:** a Steam costuma atualizar com atraso. Por isso só conta o tempo real de execução, são necessárias várias verificações seguidas, uma pausa, um PC suspenso ou a falta de resposta da Steam reiniciam a espera, e o aplicativo aprende o atraso habitual da Steam.
 - **Você decide:** todos os limites estão nas configurações, em “Alarme”. Se quiser, o aplicativo reinicia uma vez um jogo parado. É necessária a chave da Steam Web API; jogos emprestados da família não podem ser verificados.
 
+## Queda da internet: continuar e comparar depois (4.8.9)
+
+- **Mantém a calma:** Quando a internet cai, o aplicativo percebe em vez de reclamar. Jogos e conquistas continuam, só o Free Packages espera. Uma vez por minuto (ajustável, 1–60) ele verifica se a internet voltou.
+- **Lista de verificação depois:** Quando o PC volta a ficar on-line, o aplicativo compara com a Steam se o tempo de jogo e as conquistas chegaram e recupera o que falta. Ele mede em vez de prometer: a Valve documenta que as conquistas são enviadas depois, mas não diz nada sobre o tempo de jogo.
+- **Painel no celular:** Na próxima vez que você abrir o aplicativo do celular, um painel aparece uma única vez: quanto tempo o PC ficou fora, o que continuou e o que chegou. Uma mensagem avisa quando o PC voltou e como a comparação terminou.
+- **Alarme falso eliminado:** Durante uma queda, o aplicativo confundia a própria conexão de teste com um jogo iniciado por você (“Spacewar”) e reiniciava outro jogo a cada minuto.
+
 ## Proteção
 
 - **Proteção de reembolso** (3.0.6): jogos comprados há menos de 14 dias **e** jogados menos de 2 horas não são tocados, para você nunca perder o direito ao reembolso.

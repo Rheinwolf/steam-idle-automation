@@ -101,6 +101,13 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
 - **Kaum Fehlalarme:** Steam meldet oft verspätet. Deshalb zählt nur echte Laufzeit, eine Meldung braucht mehrere auffällige Prüfungen in Folge, nach einer Pause, einem schlafenden PC oder ausbleibenden Antworten von Steam beginnt das Warten neu, und die App lernt, wie spät Steam sonst dran ist.
 - **Deine Wahl:** Alle Grenzen stehen in den Einstellungen unter „Stolperdraht“. Auf Wunsch startet die App ein stummes Spiel einmal neu. Nötig ist der Steam-Web-API-Schlüssel; geliehene Familienspiele lassen sich nicht prüfen.
 
+## Internet-Ausfall: weiterlaufen, danach vergleichen (4.8.9)
+
+- **Bleibt ruhig:** Fällt das Internet aus, erkennt die App das, statt zu meckern. Spiele und Achievements laufen weiter, nur Free Packages wartet. Einmal pro Minute (einstellbar, 1–60) schaut sie nach, ob das Internet wieder da ist.
+- **Checkliste danach:** Ist der PC wieder online, vergleicht die App mit Steam, ob Spielzeit und Achievements angekommen sind, und holt nach, was fehlt. Sie misst, statt zu versprechen: Valve dokumentiert, dass Achievements nachgereicht werden, sagt zur Spielzeit aber nichts.
+- **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
+- **Fehlalarm weg:** Während eines Ausfalls hielt die App ihre eigene Testverbindung für ein Spiel, das du gestartet hast („Spacewar“), und startete jede Minute ein anderes Spiel neu.
+
 ## Schutz
 
 - **Rückerstattungs-Schutz** (3.0.6): Spiele, die vor weniger als 14 Tagen gekauft **und** weniger als 2 Stunden gespielt wurden, bleiben unangetastet – Idlen kostet dich nie dein Rückgaberecht.

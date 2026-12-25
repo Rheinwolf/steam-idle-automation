@@ -101,6 +101,13 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
 - **Casi sin falsas alarmas:** Steam suele informar tarde. Por eso solo cuenta el tiempo real de ejecución, hacen falta varias comprobaciones seguidas, una pausa, un PC en suspensión o la falta de respuesta de Steam reinician la espera, y la aplicación aprende cuánto suele tardar Steam.
 - **Tú decides:** todos los límites están en los ajustes, en «Alarma». Si quieres, la aplicación reinicia una vez un juego que no suma. Hace falta la clave de la Steam Web API; los juegos prestados de la familia no se pueden comprobar.
 
+## Corte de internet: seguir y comparar después (4.8.9)
+
+- **Mantiene la calma:** Cuando se cae internet, la aplicación lo nota en vez de quejarse. Los juegos y los logros siguen, solo Free Packages espera. Una vez por minuto (ajustable, 1–60) mira si internet ha vuelto.
+- **Lista de comprobación después:** Cuando el PC vuelve a estar en línea, la aplicación compara con Steam si han llegado el tiempo de juego y los logros, y recupera lo que falta. Mide en lugar de prometer: Valve documenta que los logros se envían más tarde, pero no dice nada del tiempo de juego.
+- **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.
+- **Falsa alarma eliminada:** Durante un corte, la aplicación tomaba su propia conexión de prueba por un juego iniciado por ti («Spacewar») y reiniciaba otro juego cada minuto.
+
 ## Protección
 
 - **Protección de reembolso** (3.0.6): los juegos comprados hace menos de 14 días **y** jugados menos de 2 horas no se tocan, para que nunca pierdas tu derecho a reembolso.

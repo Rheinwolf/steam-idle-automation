@@ -195,6 +195,35 @@ struct Game: Identifiable, Equatable {
     }
 }
 
+/// One line of the check list after an outage: `mark` is ok, waiting, missing, unsure or info, `key` the name of its text.
+struct NetLine: Equatable { var mark = "", key = "", count = 0 }
+
+/// What came of an outage of the PC's internet (PC v4.8.9+): how long it was gone and what arrived at Steam.
+/// The PC words it with the names of the texts, the phone only translates.
+struct NetReport: Identifiable, Equatable {
+    var id = 0, start = 0, end = 0, seconds = 0
+    var done = false
+    var verdict = "", title = "", sub = ""
+    var lines: [NetLine] = []
+
+    init(_ j: JSON) {
+        id = J.i(j["id"]); start = J.i(j["start"]); end = J.i(j["end"]); seconds = J.i(j["seconds"]); done = J.s(j["state"]) == "done"
+        verdict = J.s(j["verdict"]); title = J.s(j["title"]); sub = J.s(j["sub"])
+        lines = ((j["lines"] as? [Any]) ?? []).compactMap { $0 as? [Any] }.filter { $0.count >= 3 }
+            .map { NetLine(mark: J.s($0[0]), key: J.s($0[1]), count: J.i($0[2])) }
+    }
+}
+
+/// `state`: off, online, offline or checking. `board`: the user wants to see the report over the app once.
+struct Net: Equatable {
+    var state = "", seconds = 0, board = true
+    var report: NetReport?
+
+    init(_ j: JSON) {
+        state = J.s(j["state"]); seconds = J.i(j["seconds"]); board = J.b(j["board"], true); report = (j["report"] as? JSON).map(NetReport.init)
+    }
+}
+
 struct Status {
     var app = "", os = "", version = "", host = ""
     var time = 0
@@ -205,6 +234,7 @@ struct Status {
     var active: [Game] = []
     var tripwire: Tripwire?      // PC v4.3.7+
     var events: SteamEvents?     // PC v4.0.5+, not in server mode
+    var net: Net?                // PC v4.8.9+
 
     init() {}
     init(_ j: JSON) {
@@ -224,6 +254,7 @@ struct Status {
         active = J.ml(j["active"]).map(Game.init)
         tripwire = (j["tripwire"] as? JSON).map(Tripwire.init)
         events = (j["steam_events"] as? JSON).map(SteamEvents.init)
+        net = (j["net"] as? JSON).map(Net.init)
     }
 }
 

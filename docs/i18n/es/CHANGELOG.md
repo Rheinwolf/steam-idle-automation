@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Añadido – Corte de internet: seguir y comparar después
+- **Mantiene la calma:** Cuando se cae internet, la aplicación lo nota en vez de quejarse. Los juegos y los logros siguen, solo Free Packages espera. Una vez por minuto (ajustable, 1–60) mira si internet ha vuelto.
+- **Lista de comprobación después:** Cuando el PC vuelve a estar en línea, la aplicación compara con Steam si han llegado el tiempo de juego y los logros, y recupera lo que falta. Mide en lugar de prometer: Valve documenta que los logros se envían más tarde, pero no dice nada del tiempo de juego.
+- **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.
+- **Falsa alarma eliminada:** Durante un corte, la aplicación tomaba su propia conexión de prueba por un juego iniciado por ti («Spacewar») y reiniciaba otro juego cada minuto.
+
 ## [4.8.8] – 2026-12-25
 
 ### Cambiado – App de Android: rehecha desde cero con el aspecto Pixel

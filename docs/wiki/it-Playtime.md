@@ -101,6 +101,13 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
 - **Quasi nessun falso allarme:** Steam spesso aggiorna in ritardo. Perciò conta solo il vero tempo di esecuzione, servono più controlli sospetti di fila, una pausa, un PC in sospensione o le mancate risposte di Steam fanno ripartire l'attesa, e l'app impara quanto tarda di solito Steam.
 - **Decidi tu:** tutti i limiti sono nelle impostazioni sotto «Allarme». Se vuoi, l'app riavvia una volta un gioco muto. Serve la chiave Steam Web API; i giochi in prestito dalla famiglia non si possono controllare.
 
+## Internet assente: continuare, poi confrontare (4.8.9)
+
+- **Mantiene la calma:** Quando internet cade, l'app se ne accorge invece di lamentarsi. Giochi e achievement continuano, solo Free Packages aspetta. Una volta al minuto (regolabile, 1–60) controlla se internet è tornato.
+- **Lista di controllo dopo:** Quando il PC è di nuovo online, l'app confronta con Steam se tempo di gioco e achievement sono arrivati e recupera ciò che manca. Misura invece di promettere: Valve documenta che gli achievement vengono inviati più tardi, ma non dice nulla sul tempo di gioco.
+- **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
+- **Falso allarme eliminato:** Durante un'interruzione l'app scambiava la propria connessione di prova per un gioco avviato da te («Spacewar») e riavviava un altro gioco ogni minuto.
+
 ## Protezione
 
 - **Protezione rimborso** (3.0.6): i giochi comprati da meno di 14 giorni **e** giocati meno di 2 ore non vengono toccati, così non perdi mai il diritto al rimborso.

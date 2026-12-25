@@ -203,6 +203,12 @@ def note_refused(game: Any, now: Optional[float] = None) -> bool:
     return True
 
 
+def refused() -> set[int]:
+    """Games Steam has turned away."""
+    with _lock:
+        return set(_refused)
+
+
 def retry(appids: Iterable[int]) -> None:
     """Asked for by hand: forget the refusal and let these games run once more."""
     wanted = set(appids)
