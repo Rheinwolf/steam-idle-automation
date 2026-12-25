@@ -596,6 +596,8 @@ chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
 chat_key_days	Neuer Briefschlüssel nach
 chat_keep_days	Nachrichten auf diesem Gerät löschen nach
 ch_day_1	1 Tag
+chat_shots	Keine Screenshots von Chats
+chat_shade	Chats in der App-Übersicht verdecken
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

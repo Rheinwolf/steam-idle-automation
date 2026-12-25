@@ -150,7 +150,7 @@ jobs:
 
       - name: Test against the real remote server
         run: |
-          python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y python3-cryptography
+          python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
           python3 mobile/tool/fake_pc.py --port 18765 --signed-in &
           python3 mobile/tool/fake_pc.py --port 18766 --tls &
           python3 mobile/tool/fake_pc.py --port 18769 --tls --admin &
@@ -209,7 +209,7 @@ jobs:
 
       - name: Build the app and the tour
         run: |
-          python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y python3-cryptography
+          python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
           cd mobile/android-native
           ./gradlew :app:assembleRelease :tour:assembleRelease --console=plain
 

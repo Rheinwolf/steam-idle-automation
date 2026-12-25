@@ -596,6 +596,8 @@ chat_burn	Les nouveaux messages s'autodétruisent après lecture
 chat_key_days	Nouvelle clé de lettre après
 chat_keep_days	Supprimer les messages de cet appareil après
 ch_day_1	1 jour
+chat_shots	Pas de captures d'écran des discussions
+chat_shade	Masquer les discussions dans le sélecteur d'apps
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

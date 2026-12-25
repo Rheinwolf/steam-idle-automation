@@ -236,6 +236,65 @@ class FakeBridge:
         return {"ok": True, "message": f"OK: {action}"}
 
 
+class FakeChat:
+    """v4.9.6: the REAL messenger of the PC, with somebody at the keyboard who repeats everything. Made-up phones say hello."""
+
+    def __init__(self, bridge: FakeBridge, options, phones, made_up: list[str]) -> None:
+        import os
+        import queue
+        from steam_idle.chat_client import Client
+        from steam_idle.chat_desk import ChatDesk
+        folder, key = Path(tempfile.mkdtemp(prefix="sia_fake_chat_")), os.urandom(32)
+        self.jobs: queue.Queue = queue.Queue()
+        self.friends, self.greeted = {ident: Client() for ident in made_up}, set()
+        self.desk = ChatDesk(lambda: options, lambda: lambda key, /, **_: key, rows=phones.rows, feed=lambda: bridge.server.feed,
+                             folder=lambda: folder, post=self.jobs.put, key=lambda: key)
+        bridge.remote_chat, bridge.remote_chat_on = self.desk.answer, self.desk.on
+        phones.on_out.append(self.desk.signed_out)
+        threading.Thread(target=self.run, daemon=True).start()
+
+    def run(self) -> None:
+        import queue
+        while True:
+            try:
+                self.jobs.get(timeout=1)()
+                self.repeat()
+                self.greet()
+            except queue.Empty:
+                self.desk.tick()
+            except Exception as exc:  # noqa: BLE001 - a pretend PC talks on
+                print("chat:", type(exc).__name__, exc, flush=True)
+
+    def repeat(self) -> None:
+        with self.desk.lock:
+            new = [(chat, m) for chat, c in self.desk.client.chats.items() for m in c["msgs"] if not m["open"] and m["f"] != "pc"]
+            for chat, m in new:
+                self.desk.client.uncover(chat, m["i"]) if m["sec"] else self.desk.client.read(chat)
+                self.desk.client.write(chat, m["x"], secret=m["sec"], burn=m["burn"])
+        if new:
+            self.desk.wake()
+
+    def greet(self) -> None:
+        """Only with made-up phones: something to look at."""
+        office = self.desk.office
+        for who, friend in self.friends.items():
+            friend.sync(office.of(who))
+        for who in [w for w in self.desk.client.people if w not in self.friends and w not in self.greeted] if self.friends else []:
+            if any(who not in f.people for f in self.friends.values()):
+                continue
+            self.greeted.add(who)
+            tablet, sofa = self.friends.values()
+            room = tablet.make_group("War Room", [who, "pc", *list(self.friends)[1:]])
+            tablet.sync(office.of(list(self.friends)[0]))
+            tablet.write(room, "Gentlemen, you can't fight in here! This is the War Room!")
+            tablet.sync(office.of(list(self.friends)[0]))
+            sofa.write(who, "I am still between the cushions. Send snacks.")
+            sofa.sync(office.of(list(self.friends)[1]))
+            for text, secret, burn in (("32 games are running. The electricity meter says hello.", False, 0), ("00000000", True, 60)):
+                self.desk.client.write(who, text, secret=secret, burn=burn)
+            self.desk.wake()
+
+
 def main() -> None:
     socket.gethostname = lambda: "GAMING-PC"  # pictures should not show the name of the build machine
     ap = argparse.ArgumentParser()
@@ -252,9 +311,12 @@ def main() -> None:
     bridge = FakeBridge()
     bridge.signed_in, bridge.outage = a.signed_in, a.outage
     from types import SimpleNamespace
+    from steam_idle import chat_options
     from steam_idle.phones import Phones
     options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
-                              remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False)
+                              remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False,
+                              **chat_options.options_from({}))
+    made_up = []
     # a new shared code stays the old one here, so that one test cannot lock the others out
     phones = Phones(lambda: options, lambda **values: vars(options).update(values))
     if a.admin:
@@ -263,10 +325,12 @@ def main() -> None:
             row = phones.join({"secret": "ab"[n] * 42 + "A", "name": name, "model": model, "os": system, "app": VERSION}, phones.shared())
             phones.set_role(row["id"], role)
             phones.touch(row["id"], ("home", "cloudflare")[n])
+            made_up.append(row["id"])
         phones.on_new.append(lambda row: phones.set_role(row["id"], "admin"))
     srv = bridge.server = RemoteServer(bridge, version=VERSION, phones=phones)
     cert = None
     if a.tls:
+        FakeChat(bridge, options, phones, made_up)
         import tempfile
         from steam_idle.remote_tls import CertStore
         cert = CertStore(Path(tempfile.mkdtemp(prefix="sia_fake_pc_"))).create()

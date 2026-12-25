@@ -596,6 +596,8 @@ chat_burn	新しいメッセージは読んだ後に消滅
 chat_key_days	手紙の鍵を取り替える間隔
 chat_keep_days	この端末のメッセージを削除するまでの期間
 ch_day_1	1 日
+chat_shots	チャットのスクリーンショットを禁止
+chat_shade	アプリ切り替え画面でチャットを隠す
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -26,7 +26,7 @@ fun Context.allowed(permission: String) = ContextCompat.checkSelfPermission(this
 val Context.mayUseHome get() = Build.VERSION.SDK_INT < 37 || allowed(Manifest.permission.ACCESS_LOCAL_NETWORK)
 val Context.mayNotify get() = NotificationManagerCompat.from(this).areNotificationsEnabled()
 
-fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
+fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }, ring = { pc, letter -> Notes.letter(context, pc, letter) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
 
 /** Without a network, or without the permission for the home network, nothing can be said about the PC. */
 private fun Context.canReach(pc: Pc): Boolean =
@@ -36,12 +36,16 @@ object Notes {
     private const val ACTIVITY = "pc_activity"
     private const val OFFLINE = "pc_offline"
     private const val LINE = "pc_line"
+    private const val CHAT = "pc_chat"
+    const val EXTRA_PC = "pc"
+    const val EXTRA_CHAT = "chat"
 
     /** Also gives the channels their names again after a change of the phone's language. */
     private fun channels(context: Context) = NotificationManagerCompat.from(context).createNotificationChannelsCompat(
         listOf(
             NotificationChannelCompat.Builder(ACTIVITY, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName(t("n_channel")).build(),
             NotificationChannelCompat.Builder(OFFLINE, NotificationManagerCompat.IMPORTANCE_HIGH).setName(t("n_channel_offline")).build(),
+            NotificationChannelCompat.Builder(CHAT, NotificationManagerCompat.IMPORTANCE_HIGH).setName(t("ch_title")).build(),
             // the lowest that a Live Update may have: no sound, nothing jumps up
             NotificationChannelCompat.Builder(LINE, NotificationManagerCompat.IMPORTANCE_LOW).setName(t("push_line")).setShowBadge(false).build(),
         ),
@@ -60,6 +64,25 @@ object Notes {
             NotificationManagerCompat.from(context).notify(pc.id, id, note)
         } catch (_: SecurityException) { } // not allowed: the user's choice
     }
+
+    private fun tag(pc: String) = "chat $pc"
+
+    /** One per chat, a newer message takes the place of the older one. A tap opens the chat. */
+    fun letter(context: Context, pc: Pc, letter: Letter) {
+        channels(context)
+        val go = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(EXTRA_PC, pc.id).putExtra(EXTRA_CHAT, letter.chat)
+        val number = letter.chat.hashCode()
+        fun note() = NotificationCompat.Builder(context, CHAT).setSmallIcon(R.drawable.ic_notification).setCategory(NotificationCompat.CATEGORY_MESSAGE)
+        val note = note().setContentTitle(letter.title).setContentText(letter.text).setStyle(NotificationCompat.BigTextStyle().bigText(letter.text))
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(note().setContentTitle(t("ch_title")).setContentText(t("ch_note_one")).build())
+            .setAutoCancel(true).setContentIntent(PendingIntent.getActivity(context, "${pc.id} $number".hashCode(), go, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build()
+        try {
+            NotificationManagerCompat.from(context).notify(tag(pc.id), number, note)
+        } catch (_: SecurityException) { } // not allowed: the user's choice
+    }
+
+    /** The user reads this chat now. */
+    fun readChat(context: Context, pc: String, chat: String) = NotificationManagerCompat.from(context).run { cancel(tag(pc), chat.hashCode()); cancel(tag(pc), "".hashCode()) }
 
     /** The note Android demands for the open line. While games run it becomes a Live Update with the PC's progress. */
     fun line(context: Context, lines: List<Line>): Notification {

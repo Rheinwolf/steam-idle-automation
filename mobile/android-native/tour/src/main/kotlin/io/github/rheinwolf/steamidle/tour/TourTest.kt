@@ -97,6 +97,15 @@ class TourTest {
             repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
             see(By.desc("Stop Playtime")).click(); see(By.desc("Start Playtime")).click(); see(By.desc("Stop Playtime"))
         }
+        // the seal of the messenger works in the finished app too, on this Android: the pretend PC repeats every message
+        stop("messenger") {
+            see(By.desc("Messenger")).click(); see(By.text("What is protected")); shoot("chats")
+            tap("GAMING-PC"); see(By.desc("Send"))
+            see(By.clazz("android.widget.EditText")).text = "00000000"
+            see(By.desc("Send").enabled(true)).click()
+            assertTrue("no answer from the PC", phone.wait({ it.findObjects(By.text("00000000")).size == 2 }, 40_000)); shoot("talk")
+            again()
+        }
         stop("app settings") { see(By.desc("App settings")).click(); see(By.text("App settings")); shoot("app-settings"); phone.pressBack() }
 
         // the pairing survives a restart: it lies sealed in the phone's key store

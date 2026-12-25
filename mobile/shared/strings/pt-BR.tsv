@@ -596,6 +596,8 @@ chat_burn	Novas mensagens se autodestroem após a leitura
 chat_key_days	Nova chave de cartas após
 chat_keep_days	Apagar mensagens deste aparelho após
 ch_day_1	1 dia
+chat_shots	Sem capturas de tela das conversas
+chat_shade	Cobrir as conversas no seletor de apps
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

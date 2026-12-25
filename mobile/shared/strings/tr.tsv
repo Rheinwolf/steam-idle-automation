@@ -596,6 +596,8 @@ chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
 chat_key_days	Yeni mektup anahtarı
 chat_keep_days	Bu cihazdaki mesajları silme süresi
 ch_day_1	1 gün
+chat_shots	Sohbetlerin ekran görüntüsü alınamaz
+chat_shade	Uygulama değiştiricide sohbetleri gizle
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

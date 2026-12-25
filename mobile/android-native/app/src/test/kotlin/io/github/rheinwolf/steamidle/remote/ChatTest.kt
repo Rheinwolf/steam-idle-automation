@@ -5,11 +5,13 @@ import io.github.rheinwolf.steamidle.remote.core.Card
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.ChatLetters
 import io.github.rheinwolf.steamidle.remote.core.ChatPost
+import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.LetterError
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.watch.Letter
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -191,6 +193,31 @@ class ChatTest {
         time += 2 * ChatClient.DAY; anna.tidy()
         assertEquals(emptyList<String>(), texts(anna, "pc"))
         assertEquals(0, anna.now.unread)
+    }
+
+    @Test fun newNumberOfTheSamePhone() {
+        round(); round()
+        anna.write("bert", "alt"); anna.setGroup("", "Bunker", listOf("bert"))
+        round(); round()
+        office.names.remove("anna"); office.names["neu"] = "Pixel"; office.cards.remove("anna") // paired once more: the PC gives out a new number
+        runBlocking { anna.sync(office.of("neu")) }
+        assertEquals("neu", anna.now.me)
+        assertEquals(listOf("neu"), anna.now.chats.getValue("bert").msgs.map { it.from }) // still an own message
+        assertTrue(anna.now.chats.filterKeys { it.startsWith(ChatState.GROUP) }.values.single().out) // the group only knows the old number
+        assertTrue(anna.write("bert", "neu"))
+        runBlocking { anna.sync(office.of("neu")); bert.sync(office.of("bert")) }
+        assertEquals(listOf("neu"), texts(bert, "neu"))
+    }
+
+    @Test fun wordsOfANotification() {
+        round(); round()
+        anna.write("bert", "00000000", secret = true); anna.write("bert", "Kuh gerettet")
+        val news = runBlocking { anna.sync(office.of("anna")); bert.sync(office.of("bert")) }
+        fun words(note: String) = Letter.of(bert.now, news, note).map { it.title to it.text }
+        assertEquals(emptyList<Pair<String, String>>(), words("off"))
+        assertFalse(words("some").any { "Pixel" in "$it" || "Kuh" in "$it" })
+        assertTrue(words("name").any { "Pixel" in "$it" } && words("name").none { "Kuh" in "$it" })
+        assertTrue(words("full").any { "Kuh gerettet" in "$it" } && words("full").none { "00000000" in "$it" }) // a secret one never
     }
 
     @Test fun keysAreThrownAway() = runBlocking {

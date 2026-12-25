@@ -596,6 +596,8 @@ chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
 chat_key_days	Nuova chiave delle lettere dopo
 chat_keep_days	Elimina i messaggi su questo dispositivo dopo
 ch_day_1	1 giorno
+chat_shots	Niente screenshot delle chat
+chat_shade	Copri le chat nel selettore delle app
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -156,6 +156,12 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 }
             }
         }
+        if (m.chatOn) item {
+            Rows(t("ch_title")) {
+                row(t("ch_title"), icon = R.drawable.ic_chat) { open(Page.Chats) }
+                row(t("tab_settings"), icon = R.drawable.ic_tune) { open(Page.ChatSettings) }
+            }
+        }
         if (m.has("push") && m.can("push_on")) item { Push(m) }
         item {
             Rows(t("about")) {

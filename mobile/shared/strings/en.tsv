@@ -596,6 +596,8 @@ chat_burn	New messages destroy themselves after reading
 chat_key_days	New letter key after
 chat_keep_days	Delete messages on this device after
 ch_day_1	1 day
+chat_shots	No screenshots of chats
+chat_shade	Cover chats in the app switcher
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

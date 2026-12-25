@@ -596,6 +596,8 @@ chat_burn	Los mensajes nuevos se autodestruyen al leerlos
 chat_key_days	Nueva clave de cartas tras
 chat_keep_days	Eliminar mensajes de este dispositivo tras
 ch_day_1	1 día
+chat_shots	Sin capturas de pantalla de los chats
+chat_shade	Ocultar los chats en el selector de apps
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

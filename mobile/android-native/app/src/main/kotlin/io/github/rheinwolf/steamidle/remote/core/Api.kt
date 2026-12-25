@@ -13,6 +13,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import java.net.DatagramPacket
@@ -164,6 +165,16 @@ class Api(
     /** Runs a command and returns the PC's own words. */
     suspend fun action(name: String, extra: Map<String, Any> = emptyMap()): String =
         call("POST", "action", body = JSONObject(extra).put("action", name)).text("message")
+
+    /** The messenger: the PC is the post office and only sees sealed letters. */
+    val post = object : ChatPost {
+        override suspend fun hello(card: JSONObject) = call("POST", "chat/hello", body = JSONObject().put("card", card))
+        override suspend fun people() = call("GET", "chat/people")
+        override suspend fun send(to: String, n: String, letter: String, quiet: Boolean) =
+            call("POST", "chat/send", body = JSONObject().put("to", to).put("n", n).put("l", letter).put("quiet", quiet)).text("refused")
+        override suspend fun box() = call("GET", "chat/box").list("letters").map { BoxLetter(it.optLong("q"), it.text("from"), it.text("l")) }
+        override suspend fun got(numbers: List<Long>) { call("POST", "chat/got", body = JSONObject().put("q", JSONArray(numbers))) }
+    }
 
     /** The next call goes through the mailbox. */
     val far get() = wayOf(pc) == true

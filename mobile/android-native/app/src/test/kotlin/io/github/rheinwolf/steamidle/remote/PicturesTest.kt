@@ -22,6 +22,7 @@ import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -46,15 +47,17 @@ abstract class Pictures(private val name: String, private val page: Page, privat
 
     @get:Rule val temp = TemporaryFolder()
 
+    private val joined = page == Page.Fleet || page in chats
+
     @Test fun picture() {
-        val pc = System.getenv(if (page == Page.Fleet) "SIA_FAKE_PC_ADMIN" else "SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
+        val pc = System.getenv(if (joined) "SIA_FAKE_PC_ADMIN" else "SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
         assumeNotNull(pc, folder)
         Texts.load(rule.activity, Locale.forLanguageTag(System.getenv("SIA_LANG") ?: "de"))
         SingletonImageLoader.setUnsafe(ImageLoader.Builder(rule.activity).components { add(BitmapFactoryDecoder.Factory()) }.build())
         val safe = store(temp.root).apply {
             if (page != Page.Pcs && page != Page.Pair) change {
                 val (host, port) = pc.split(':')
-                val fp = if (page == Page.Fleet) runBlocking { Api.probe(host, port.toInt()) } else ""
+                val fp = if (joined) runBlocking { Api.probe(host, port.toInt()) } else ""
                 listOf(Pc("a", host, port.toInt(), "TESTTEST", fp = fp, secret = if (fp.isEmpty()) "" else "test-pair-secret", gone = name == "signedoff"))
             }
             save(Prefs(termSpeed = 0))
@@ -63,12 +66,18 @@ abstract class Pictures(private val name: String, private val page: Page, privat
         rule.mainClock.autoAdvance = false
         val wallpaper = Color((System.getenv("SIA_WALLPAPER") ?: "4C6FBF").toLong(16) or 0xFF000000)
         rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, page) } }
-        repeat(60) { // the network and the pictures need real time, the animations the test clock
+        val talks = listOf("Steht die Leitung?", "Startcode: 00000000", "Und bitte nichts anfassen, was rot ist. ☢")
+        var group = if (name == "group") "" else "-"
+        repeat(if (page is Page.Talk) 150 else 60) { // the network and the pictures need real time, the animations the test clock
             Thread.sleep(60)
             ShadowLooper.idleMainLooper()
+            if (name == "talk" && it == 60) talks.forEachIndexed { i, text -> m.talk { chat -> chat.write("pc", text, i == 1, if (i == 1) 60 else 0) } }
+            if (group.isEmpty() && name == "group") m.chat?.now?.chats?.keys?.firstOrNull { id -> id.startsWith("g:") }?.let { id -> group = id; m.wantedChat = id }
             if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
+        if (page in chats && page != Page.ChatSafe) assertTrue(m.chatOn && m.chatError.isEmpty())
+        assertTrue("the made-up phones have not said hello", group.isNotEmpty())
         if (m.pcs.isNotEmpty() && name != "signedoff") assertNotNull(m.status)
         val file = File(folder, "$name-${if (dark) "dark" else "light"}.png").apply { parentFile!!.mkdirs() }
         file.outputStream().use { (if (m.board != null) rule.onNode(isDialog()) else rule.onRoot()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -86,10 +95,13 @@ class LightPicturesTest(name: String, page: Page) : Pictures(name, page, false) 
     companion object { @JvmStatic @Parameters(name = "{0}") fun all() = pages }
 }
 
+private val chats = setOf(Page.Chats, Page.Talk("pc"), Page.ChatSettings, Page.ChatSafe)
+
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
     arrayOf("pings", Page.Pings), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
     arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("fleet", Page.Fleet), arrayOf("signedoff", Page.Home), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
+    arrayOf("chats", Page.Chats), arrayOf("talk", Page.Talk("pc")), arrayOf("group", Page.Talk("pc")), arrayOf("chatsettings", Page.ChatSettings), arrayOf("chatsafe", Page.ChatSafe),
 )

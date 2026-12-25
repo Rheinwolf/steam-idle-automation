@@ -459,9 +459,25 @@ _ROWS: dict[str, tuple[str, ...]] = {
 }
 _ROWS["ch_day_1"] = _ROWS["ch_burn_86400"]
 
+# only the phones have these switches
+_PHONE_ONLY: dict[str, tuple[str, ...]] = {
+    "chat_shots": (
+        "No screenshots of chats", "Keine Screenshots von Chats", "Pas de captures d'écran des discussions", "Sin capturas de pantalla de los chats",
+        "Niente screenshot delle chat", "Sem capturas de tela das conversas", "Geen schermafbeeldingen van chats", "Bez zrzutów ekranu czatów",
+        "Без снимков экрана в чатах", "Без знімків екрана в чатах", "Sohbetlerin ekran görüntüsü alınamaz", "チャットのスクリーンショットを禁止",
+        "禁止对聊天截屏", "禁止對聊天截圖", "채팅 스크린샷 금지", "منع لقطات الشاشة للمحادثات", "चैट के स्क्रीनशॉट नहीं"),
+    "chat_shade": (
+        "Cover chats in the app switcher", "Chats in der App-Übersicht verdecken", "Masquer les discussions dans le sélecteur d'apps",
+        "Ocultar los chats en el selector de apps", "Copri le chat nel selettore delle app", "Cobrir as conversas no seletor de apps",
+        "Chats verbergen in de appkiezer", "Zakrywaj czaty w przełączniku aplikacji", "Скрывать чаты в списке приложений", "Приховувати чати в списку програм",
+        "Uygulama değiştiricide sohbetleri gizle", "アプリ切り替え画面でチャットを隠す", "在应用切换器中遮住聊天", "在 App 切換器中遮住聊天", "앱 전환 화면에서 채팅 가리기",
+        "إخفاء المحادثات في مبدّل التطبيقات", "ऐप स्विचर में चैट छिपाएँ"),
+}
+
 PC_ONLY = ("ch_pick", "ch_need_library", "ch_need_key", "ch_need_remote", "rl_held_chat", "chat_on", "chat_sound", "chat_between", "chat_read_only",
            "chat_road", "chat_days", "chat_enter")
 
 TEXTS: dict[str, dict[str, str]] = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}
 PHONE_TEXTS: dict[str, dict[str, str]] = {
-    lang: {key: text for key, text in texts.items() if key not in PC_ONLY} for lang, texts in TEXTS.items()}
+    lang: {key: text for key, text in texts.items() if key not in PC_ONLY} | {key: row[i] for key, row in _PHONE_ONLY.items()}
+    for i, (lang, texts) in enumerate(TEXTS.items())}

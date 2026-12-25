@@ -596,6 +596,8 @@ chat_burn	Nowe wiadomości niszczą się po przeczytaniu
 chat_key_days	Nowy klucz do listów po
 chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
 ch_day_1	1 dzień
+chat_shots	Bez zrzutów ekranu czatów
+chat_shade	Zakrywaj czaty w przełączniku aplikacji
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

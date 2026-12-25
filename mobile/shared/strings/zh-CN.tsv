@@ -596,6 +596,8 @@ chat_burn	新消息阅后即焚
 chat_key_days	信件密钥更换间隔
 chat_keep_days	此设备上的消息保留
 ch_day_1	1 天
+chat_shots	禁止对聊天截屏
+chat_shade	在应用切换器中遮住聊天
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

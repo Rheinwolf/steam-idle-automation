@@ -311,6 +311,11 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         return copy(keys = all.filterIndexed { i, _ -> i == 0 || t - all[i - 1].t < (days + 1) * DAY })
     }
 
+    /** Paired again, this phone has another number: what I wrote stays mine, the groups know only the old one. */
+    private fun ChatState.moved(id: String) = if (me.isEmpty() || me == id) this else copy(chats = chats.mapValues { (room, c) ->
+        c.copy(out = c.out || room.startsWith(ChatState.GROUP), msgs = c.msgs.map { if (it.from == me) it.copy(from = id) else it })
+    })
+
     private fun ChatState.learn(answer: JSONObject): ChatState {
         val id = answer.text("me")
         val rows = answer.list("people").filter { it.text("id").isNotEmpty() && it.text("id") != id }
@@ -328,7 +333,7 @@ class ChatClient(state: JSONObject, private val keep: (JSONObject) -> Unit = {},
         }
         val there = rows.mapTo(HashSet()) { it.text("id") }
         for ((who, p) in all) if (who !in there) all[who] = p.copy(gone = true)
-        return copy(me = id, days = answer.optInt("days", 30).coerceIn(1, 30), mayWrite = answer.optBoolean("write", true), people = all, out = out.filter { all[it.to]?.gone == false })
+        return moved(id).copy(me = id, days = answer.optInt("days", 30).coerceIn(1, 30), mayWrite = answer.optBoolean("write", true), people = all, out = out.filter { all[it.to]?.gone == false })
     }
 
     // ---- letters that came in ----
