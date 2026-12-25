@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 2.5.9 | Sets met achievements met balken en een eigen doel; ontgrendelen met de hand slaat het onbereikbare over | ✅ |
 | 2.6.0 | Berichten naar Discord, Telegram, Home Assistant of een eigen adres, elk met een eigen keuze aan berichten en een testknop | ✅ |
 | 2.6.1 | Een volglijst voor voorwerpen op de Steam-markt met prijsalarm op pc en telefoon | ✅ |
+| 2.6.2 | Geen zeldzame crash meer bij het openen of sluiten van het venster | ✅ |
 
 ## Community
 

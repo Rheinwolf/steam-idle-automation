@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 2.5.9 | Achievement-Sets mit Balken und eigenem Ziel; das Freischalten von Hand lässt Unerreichbares aus | ✅ |
 | 2.6.0 | Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse, je mit eigener Meldungsauswahl und Testknopf | ✅ |
 | 2.6.1 | Eine Merkliste für Gegenstände auf dem Steam-Markt mit Preisalarm auf PC und Handy | ✅ |
+| 2.6.2 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
 
 ## Community
 

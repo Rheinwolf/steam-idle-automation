@@ -4,6 +4,13 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.6.2] – 2026-12-25
+
+### Corrigido – Falha rara ao abrir ou fechar a janela
+- **A memória é sempre limpa no lugar certo:** Desde a 2.2.8, com a janela aberta, só a thread que a desenha limpa a memória. Ao iniciar e ao fechar, outra thread ainda podia fazer isso e desmontar uma janela que não é dela. Agora a regra vale da primeira janela até o fim.
+- **Por que isso importa para as atualizações:** Enquanto a versão antiga fecha, ela passa o trabalho para a nova. Uma falha nesse momento poderia ter impedido essa passagem.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [2.6.1] – 2026-12-25
 
 ### Adicionado – Uma lista de observação com alarme de preço para o mercado da Steam

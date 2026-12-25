@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 2.5.9 | Conjuntos de conquistas com barras e meta própria; o desbloqueio à mão ignora o que está fora de alcance | ✅ |
 | 2.6.0 | Avisos no Discord, Telegram, Home Assistant ou em um endereço seu, cada um com sua escolha de mensagens e um botão de teste | ✅ |
 | 2.6.1 | Uma lista de observação para itens do mercado da Steam com alarme de preço no PC e no celular | ✅ |
+| 2.6.2 | Fim da falha rara ao abrir ou fechar a janela | ✅ |
 
 ## Comunidade
 
