@@ -70,6 +70,16 @@ class ChatPageTest(unittest.TestCase):
             self.app.processEvents()
             time.sleep(0.005)
 
+    def test_the_window_can_ask_every_page_if_it_scrolls(self) -> None:
+        self.assertIs(self.win.stackedWidget.currentWidget(), self.page)
+        self.assertFalse(self.win._scrolling())
+        self.win.pages.make_all()
+        stack = self.win.stackedWidget
+        for i in range(stack.count()):
+            with self.subTest(stack.widget(i).objectName()), mock.patch.object(stack, "currentWidget",
+                                                                               lambda i=i: stack.widget(i)):
+                self.assertFalse(self.win._scrolling())
+
     def shot(self, name: str) -> None:
         if SHOTS:
             self.spin(0.4)
