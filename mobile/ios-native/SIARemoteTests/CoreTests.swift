@@ -472,9 +472,11 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(got.offline); XCTAssertEqual(got.cache.unfinished, ["99.0.0"])
         XCTAssertEqual(Set(got.cache.texts("de").texts.keys), ["shared", "mobile"]); XCTAssertTrue(got.cache.texts("de").english)
         XCTAssertFalse(web.asked.contains { $0.0.contains("Python") })
-        let first = got.cache
+        var first = got.cache
         web.asked = []
         got = await loader.load("de", others: false)
+        XCTAssertGreaterThanOrEqual(got.cache.looked ?? 0, first.looked ?? .infinity) // GitHub was asked again
+        first.looked = got.cache.looked
         XCTAssertEqual(web.asked.first?.1, "e"); XCTAssertEqual(got.cache, first) // 304: the copy stays
         web.down = true
         got = await loader.load("de", others: false)
