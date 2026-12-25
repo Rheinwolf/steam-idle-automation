@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 2.5.6 | Início relâmpago: a janela abre assim que a visão geral está pronta, as outras páginas vêm num momento calmo | ✅ |
 | 2.5.7 | Gerenciar celulares: lista de todos os celulares pareados, permissões para cada um (só ver, controlar, admin), desconectar um só | ✅ |
 | 2.5.8 | Mensageiro entre o PC e os celulares: conversas individuais e em grupo, com criptografia de ponta a ponta | ✅ |
+| 2.5.9 | Conjuntos de conquistas com barras e meta própria; o desbloqueio à mão ignora o que está fora de alcance | ✅ |
 
 ## Comunidade
 

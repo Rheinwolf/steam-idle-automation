@@ -187,6 +187,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dlc_retry_days` | 7 | Check such games again after (days) (2.4.5) |
 | `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (2.4.5) |
 | `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (2.4.5) |
+| `achs_on` | on | Page "Sets" in the achievements window (2.5.9) |
+| `achs_run` | on | The automatic run keeps to the goals (2.5.9) |
+| `achs_goal` | 100 | Goal per set (%) (2.5.9) |
+| `achs_goal_dlc` | 100 | Goal per DLC set (%) (2.5.9) |
+| `achs_pick` | common | Which come first below 100 %: `common` = Most common first (recommended), `rare` = Rarest first, `order` = In the game's order, `random` = Random (2.5.9) |
+| `achs_sort` | steam | Order of the sets: `steam` = As on Steam, `name` = By name, `least` = Least progress first, `most` = Most progress first, `size` = Biggest set first (2.5.9) |
+| `achs_show` | all | Sets shown at first: `all` = All sets, `open` = Still to do, `done` = At their goal, `closed` = Out of reach (2.5.9) |
+| `achs_single` | on | Also for games with a single set (2.5.9) |
+| `achs_column` | on | Column "Set" in the list of achievements (2.5.9) |
+| `achs_english` | off | Names of the sets in English (2.5.9) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (1.9.9) |
 | `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
@@ -587,5 +597,6 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
 | `stats_float_decimals` | 2 | decimal places shown |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
-| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |
+| `achv_allow_closed` | `false` | Also try achievements of missing DLCs and archived ones (2.5.9) |

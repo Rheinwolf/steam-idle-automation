@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 2.5.6 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
 | 2.5.7 | Manage phones: a list of all paired phones, rights for each one (look only, control, admin), signing off single phones | ✅ |
 | 2.5.8 | Messenger between the PC and the phones: single and group chats, end-to-end encrypted | ✅ |
+| 2.5.9 | Achievement sets with bars and a goal of their own; unlocking by hand skips what is out of reach | ✅ |
 
 ## For developers
 

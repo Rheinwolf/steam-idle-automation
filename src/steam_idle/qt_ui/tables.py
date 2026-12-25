@@ -373,6 +373,7 @@ class Column:
     color: Optional[Callable[[Any], str]] = None
     number: bool = False                                # shows the place in the list
     search: bool = True                                 # has a search box above it
+    bar: Optional[Callable[[Any], float]] = None        # 0-1: a bar in front of the text (one column per list)
 
 
 class ListModel(QAbstractTableModel):
@@ -450,7 +451,7 @@ class ListModel(QAbstractTableModel):
             text = f"{index.row() + 1:,}"
             return (text, True, PLACE_COLOR, 0.0) if role == CELL_ROLE else text
         if role == CELL_ROLE:
-            return col.text(row), col.right, col.color(row) if col.color else "", 0.0
+            return col.text(row), col.right, col.color(row) if col.color else "", col.bar(row) if col.bar else 0.0
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
             return col.text(row)
         return row if role == ROW_ROLE else None
@@ -471,7 +472,8 @@ class ListTable(QWidget):
         self._linked = False
         self._waiting: Optional[list] = None      # rows that arrived while the list was scrolling
         self.table = FastTable(self)
-        self.table.delegate = ListDelegate(self.table)
+        bars = [i for i, c in enumerate(self.model.columns) if c.bar is not None]
+        self.table.delegate = ListDelegate(self.table, bars[0] if bars else -1)
         self.table.setItemDelegate(self.table.delegate)
         self.table.setModel(self.model)
         self.table.setBorderVisible(True)

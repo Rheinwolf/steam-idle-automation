@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 2.5.6 | Avvio lampo: la finestra si apre appena la panoramica è pronta, le altre pagine seguono in un momento tranquillo | ✅ |
 | 2.5.7 | Gestire i telefoni: elenco di tutti i telefoni associati, permessi per ognuno (sola lettura, controllo, admin), scollegarne uno solo | ✅ |
 | 2.5.8 | Messenger tra il PC e i telefoni: chat singole e di gruppo, cifrate end-to-end | ✅ |
+| 2.5.9 | Set di obiettivi con barre e traguardo proprio; lo sblocco a mano salta ciò che è irraggiungibile | ✅ |
 
 ## Comunità
 

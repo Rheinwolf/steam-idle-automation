@@ -187,6 +187,16 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `dlc_retry_days` | 7 | Volver a comprobar estos juegos tras (días) (2.4.5) |
 | `dlc_click_minutes` | 10 | Volver a comprobar tras abrir un DLC en Steam (minutos) (2.4.5) |
 | `dlc_price_hours` | 24 | Conservar los precios de los DLC que faltan (horas) (2.4.5) |
+| `achs_on` | sí | Página «Conjuntos» en la ventana de logros (2.5.9) |
+| `achs_run` | sí | El modo automático respeta los objetivos (2.5.9) |
+| `achs_goal` | 100 | Objetivo por conjunto (%) (2.5.9) |
+| `achs_goal_dlc` | 100 | Objetivo por conjunto de DLC (%) (2.5.9) |
+| `achs_pick` | common | Cuáles van primero por debajo del 100 %: `common` = Primero los más comunes (recomendado), `rare` = Primero los más raros, `order` = En el orden del juego, `random` = Al azar (2.5.9) |
+| `achs_sort` | steam | Orden de los conjuntos: `steam` = Como en Steam, `name` = Por nombre, `least` = Primero los menos avanzados, `most` = Primero los más avanzados, `size` = Primero el más grande (2.5.9) |
+| `achs_show` | all | Conjuntos mostrados al abrir: `all` = Todos los conjuntos, `open` = Pendientes, `done` = En su objetivo, `closed` = Inalcanzables (2.5.9) |
+| `achs_single` | sí | También en juegos con un solo conjunto (2.5.9) |
+| `achs_column` | sí | Columna «Conjunto» en la lista de logros (2.5.9) |
+| `achs_english` | no | Nombres de los conjuntos en inglés (2.5.9) |
 | `pause_when_playing` / `pause_ignore` | sí / vacío | pausa mientras juegas |
 | `limit_watch` | sí | Avisarme cuando inicio un juego yo mismo y todas las plazas de Steam están ocupadas (1.9.9) |
 | `limit_watch_action` | `room` | Qué ocurre entonces: `tell` = Solo avisarme / `room` = Avisarme, y un juego en idle deja sitio |
@@ -587,5 +597,6 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `stats_save_wait_seconds` | 5 | segundos de espera hasta que Steam haya guardado |
 | `stats_float_decimals` | 2 | decimales mostrados |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | preguntar antes de desbloquear/bloquear / cargar porcentajes globales |
-| `achv_default_filter` | `all` | filtro al abrir: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtro al abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | cambiar igualmente los logros protegidos |
+| `achv_allow_closed` | `false` | Probar también los logros de DLC que faltan y los archivados (2.5.9) |

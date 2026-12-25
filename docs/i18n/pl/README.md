@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 2.5.6 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
 | 2.5.7 | Zarządzanie telefonami: lista wszystkich sparowanych telefonów, uprawnienia dla każdego (tylko podgląd, sterowanie, admin), wylogowanie pojedynczego | ✅ |
 | 2.5.8 | Komunikator między komputerem a telefonami: czaty prywatne i grupowe, szyfrowane end-to-end | ✅ |
+| 2.5.9 | Zestawy osiągnięć z paskami i własnym celem; ręczne odblokowywanie pomija to, co nieosiągalne | ✅ |
 
 ## Społeczność
 

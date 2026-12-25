@@ -187,6 +187,16 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `dlc_retry_days` | 7 | Ricontrollare questi giochi dopo (giorni) (2.4.5) |
 | `dlc_click_minutes` | 10 | Ricontrollare dopo aver aperto un DLC in Steam (minuti) (2.4.5) |
 | `dlc_price_hours` | 24 | Conservare i prezzi dei DLC mancanti (ore) (2.4.5) |
+| `achs_on` | sì | Pagina "Set" nella finestra degli obiettivi (2.5.9) |
+| `achs_run` | sì | La modalità automatica rispetta i traguardi (2.5.9) |
+| `achs_goal` | 100 | Traguardo per set (%) (2.5.9) |
+| `achs_goal_dlc` | 100 | Traguardo per set di DLC (%) (2.5.9) |
+| `achs_pick` | common | Quali per primi sotto il 100 %: `common` = Prima i più comuni (consigliato), `rare` = Prima i più rari, `order` = Nell'ordine del gioco, `random` = A caso (2.5.9) |
+| `achs_sort` | steam | Ordine dei set: `steam` = Come su Steam, `name` = Per nome, `least` = Prima i meno avanzati, `most` = Prima i più avanzati, `size` = Prima il set più grande (2.5.9) |
+| `achs_show` | all | Set mostrati all'apertura: `all` = Tutti i set, `open` = Da fare, `done` = Al traguardo, `closed` = Irraggiungibili (2.5.9) |
+| `achs_single` | sì | Anche per i giochi con un solo set (2.5.9) |
+| `achs_column` | sì | Colonna "Set" nell'elenco degli obiettivi (2.5.9) |
+| `achs_english` | no | Nomi dei set in inglese (2.5.9) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
 | `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (1.9.9) |
 | `limit_watch_action` | `room` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
@@ -587,5 +597,6 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
 | `stats_float_decimals` | 2 | cifre decimali mostrate |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
-| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |
+| `achv_allow_closed` | `false` | Prova anche gli obiettivi di DLC mancanti e quelli archiviati (2.5.9) |

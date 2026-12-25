@@ -187,6 +187,16 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `dlc_retry_days` | 7 | Verificar esses jogos de novo após (dias) (2.4.5) |
 | `dlc_click_minutes` | 10 | Verificar de novo após abrir uma DLC na Steam (minutos) (2.4.5) |
 | `dlc_price_hours` | 24 | Guardar preços das DLCs em falta (horas) (2.4.5) |
+| `achs_on` | sim | Página "Conjuntos" na janela de conquistas (2.5.9) |
+| `achs_run` | sim | O modo automático respeita as metas (2.5.9) |
+| `achs_goal` | 100 | Meta por conjunto (%) (2.5.9) |
+| `achs_goal_dlc` | 100 | Meta por conjunto de DLC (%) (2.5.9) |
+| `achs_pick` | common | Quais vêm primeiro abaixo de 100 %: `common` = Primeiro as mais comuns (recomendado), `rare` = Primeiro as mais raras, `order` = Na ordem do jogo, `random` = Aleatória (2.5.9) |
+| `achs_sort` | steam | Ordem dos conjuntos: `steam` = Como na Steam, `name` = Por nome, `least` = Primeiro os menos avançados, `most` = Primeiro os mais avançados, `size` = Primeiro o maior (2.5.9) |
+| `achs_show` | all | Conjuntos mostrados ao abrir: `all` = Todos os conjuntos, `open` = Pendentes, `done` = Na meta, `closed` = Fora de alcance (2.5.9) |
+| `achs_single` | sim | Também em jogos com um só conjunto (2.5.9) |
+| `achs_column` | sim | Coluna "Conjunto" na lista de conquistas (2.5.9) |
+| `achs_english` | não | Nomes dos conjuntos em inglês (2.5.9) |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
 | `limit_watch` | sim | Avisar quando eu mesmo iniciar um jogo e todas as vagas do Steam estiverem ocupadas (1.9.9) |
 | `limit_watch_action` | `room` | O que acontece então: `tell` = Apenas avisar / `room` = Avisar, e um jogo em idle cede a vaga |
@@ -587,5 +597,6 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `stats_save_wait_seconds` | 5 | segundos de espera até a Steam salvar |
 | `stats_float_decimals` | 2 | casas decimais exibidas |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | perguntar antes de desbloquear/bloquear / carregar porcentagens globais |
-| `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | alterar mesmo assim conquistas protegidas |
+| `achv_allow_closed` | `false` | Tentar também conquistas de DLCs em falta e arquivadas (2.5.9) |
