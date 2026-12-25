@@ -415,19 +415,6 @@ push_battery_allow	允許例外
 push_line	與電腦的連線
 push_line_on	正在接收 %1$s
 push_line_wait	無法連線：%1$s
-road_title	外出時的手機遙控（無需 VPN）
-road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
-road_auto	自動選擇（建議）
-road_home	僅直接連線（家用網路或 VPN）
-road_only	僅透過信箱
-road_none	電腦上尚未設定：設定 →「外出時的手機遙控」。
-road_ready	這支手機已經認路，可以出門了。
-road_direct	已直接連線。
-road_relay	已透過您的信箱連線。
-road_offline	信箱有回應，但電腦沒有。它已關機或沒有網路。
-road_key	電腦有了新的配對碼。請在家中開啟一次應用程式，或重新配對電腦。
-road_limit	您信箱的每日免費額度已用完，UTC 午夜重新開始。
-road_gone	信箱已不存在或已重新設定。在家中開啟一次應用程式，它就會認識新的信箱。
 term_way	到電腦的路徑：%1$s
 term_sealed	加密：%1$s
 term_unsealed	無
@@ -455,3 +442,16 @@ term_amber	1983 年的琥珀色
 term_white	白色
 term_app	應用程式的顏色
 term_wrap	長行自動換行
+road_title	外出時的手機遙控（無需 VPN）
+road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
+road_auto	自動選擇（建議）
+road_home	僅直接連線（家用網路或 VPN）
+road_only	僅透過信箱
+road_none	電腦上尚未設定：設定 →「外出時的手機遙控」。
+road_ready	這支手機已經認路，可以出門了。
+road_direct	已直接連線。
+road_relay	已透過您的信箱連線。
+road_offline	信箱有回應，但電腦沒有。它已關機或沒有網路。
+road_key	電腦有了新的配對碼。請在家中開啟一次應用程式，或重新配對電腦。
+road_limit	您信箱的每日免費額度已用完，UTC 午夜重新開始。
+road_gone	信箱已不存在或已重新設定。在家中開啟一次應用程式，它就會認識新的信箱。

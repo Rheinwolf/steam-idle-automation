@@ -415,19 +415,6 @@ push_battery_allow	例外を許可
 push_line	PC との回線
 push_line_on	%1$s を待ち受け中
 push_line_wait	応答なし：%1$s
-road_title	外出先でのスマホリモコン（VPN 不要）
-road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
-road_auto	自動で選ぶ（推奨）
-road_home	直接のみ（自宅ネットワークまたは VPN）
-road_only	郵便受け経由のみ
-road_none	PC でまだ設定されていません：設定 →「外出先でのスマホリモコン」。
-road_ready	このスマホは行き方を知っています。外出しても大丈夫です。
-road_direct	直接接続しています。
-road_relay	郵便受け経由で接続しています。
-road_offline	郵便受けは応答しますが、PC が応答しません。電源が切れているか、インターネットにつながっていません。
-road_key	PC のペアリングコードが新しくなりました。自宅でアプリを一度開くか、もう一度ペアリングしてください。
-road_limit	郵便受けの無料の 1 日の上限に達しました。UTC の午前 0 時に再開します。
-road_gone	郵便受けがなくなったか、設定し直されました。自宅でアプリを一度開くと、新しいものを覚えます。
 term_way	PC への経路：%1$s
 term_sealed	暗号化：%1$s
 term_unsealed	なし
@@ -455,3 +442,16 @@ term_amber	1983 年風アンバー
 term_white	白
 term_app	アプリの色
 term_wrap	長い行を折り返す
+road_title	外出先でのスマホリモコン（VPN 不要）
+road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
+road_auto	自動で選ぶ（推奨）
+road_home	直接のみ（自宅ネットワークまたは VPN）
+road_only	郵便受け経由のみ
+road_none	PC でまだ設定されていません：設定 →「外出先でのスマホリモコン」。
+road_ready	このスマホは行き方を知っています。外出しても大丈夫です。
+road_direct	直接接続しています。
+road_relay	郵便受け経由で接続しています。
+road_offline	郵便受けは応答しますが、PC が応答しません。電源が切れているか、インターネットにつながっていません。
+road_key	PC のペアリングコードが新しくなりました。自宅でアプリを一度開くか、もう一度ペアリングしてください。
+road_limit	郵便受けの無料の 1 日の上限に達しました。UTC の午前 0 時に再開します。
+road_gone	郵便受けがなくなったか、設定し直されました。自宅でアプリを一度開くと、新しいものを覚えます。

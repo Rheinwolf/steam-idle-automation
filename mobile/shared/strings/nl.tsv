@@ -415,19 +415,6 @@ push_battery_allow	Uitzondering toestaan
 push_line	Open lijn naar de pc
 push_line_on	Luistert naar %1$s
 push_line_wait	Niet bereikbaar: %1$s
-road_title	Afstandsbediening onderweg (zonder VPN)
-road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
-road_auto	Zelf kiezen (aanbevolen)
-road_home	Alleen rechtstreeks (thuisnetwerk of VPN)
-road_only	Alleen via de postbus
-road_none	Nog niet ingesteld op de pc: Instellingen → "Afstandsbediening onderweg".
-road_ready	Deze telefoon kent de weg en mag de deur uit.
-road_direct	Rechtstreeks verbonden.
-road_relay	Verbonden via je postbus.
-road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen internet.
-road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
-road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
-road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.
 term_way	Weg naar de pc: %1$s
 term_sealed	Versleuteling: %1$s
 term_unsealed	geen
@@ -455,3 +442,16 @@ term_amber	Amber zoals in 1983
 term_white	Wit
 term_app	Kleur van de app
 term_wrap	Lange regels afbreken
+road_title	Afstandsbediening onderweg (zonder VPN)
+road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
+road_auto	Zelf kiezen (aanbevolen)
+road_home	Alleen rechtstreeks (thuisnetwerk of VPN)
+road_only	Alleen via de postbus
+road_none	Nog niet ingesteld op de pc: Instellingen → "Afstandsbediening onderweg".
+road_ready	Deze telefoon kent de weg en mag de deur uit.
+road_direct	Rechtstreeks verbonden.
+road_relay	Verbonden via je postbus.
+road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen internet.
+road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
+road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
+road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.

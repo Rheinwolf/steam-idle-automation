@@ -415,19 +415,6 @@ push_battery_allow	Zezwól na wyjątek
 push_line	Otwarte połączenie z komputerem
 push_line_on	Nasłuchuje: %1$s
 push_line_wait	Nieosiągalny: %1$s
-road_title	Pilot w telefonie poza domem (bez VPN)
-road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
-road_auto	Wybieraj samodzielnie (zalecane)
-road_home	Tylko bezpośrednio (sieć domowa lub VPN)
-road_only	Tylko przez skrzynkę
-road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „Pilot w telefonie poza domem”.
-road_ready	Ten telefon zna drogę i może wyjść z domu.
-road_direct	Połączono bezpośrednio.
-road_relay	Połączono przez Twoją skrzynkę.
-road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma internetu.
-road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
-road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
-road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.
 term_way	Droga do komputera: %1$s
 term_sealed	Szyfrowanie: %1$s
 term_unsealed	brak
@@ -455,3 +442,16 @@ term_amber	Bursztyn jak w 1983
 term_white	Biały
 term_app	Kolor aplikacji
 term_wrap	Zawijaj długie wiersze
+road_title	Pilot w telefonie poza domem (bez VPN)
+road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
+road_auto	Wybieraj samodzielnie (zalecane)
+road_home	Tylko bezpośrednio (sieć domowa lub VPN)
+road_only	Tylko przez skrzynkę
+road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „Pilot w telefonie poza domem”.
+road_ready	Ten telefon zna drogę i może wyjść z domu.
+road_direct	Połączono bezpośrednio.
+road_relay	Połączono przez Twoją skrzynkę.
+road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma internetu.
+road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
+road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
+road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.
