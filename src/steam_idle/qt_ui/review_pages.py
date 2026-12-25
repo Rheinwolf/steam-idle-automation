@@ -14,17 +14,18 @@ from PySide6.QtCore import QLocale, QPointF, QRectF, Qt
 from PySide6.QtGui import (QBrush, QColor, QFont, QFontMetricsF, QLinearGradient, QPainter, QPainterPath, QPen,
                            QRadialGradient)
 
+from .. import steam_replay
 from ..idle_review import Review
 
 W, H = 1200.0, 760.0
-PAGES = ("card", "shift", "duty", "medal", "letter")
+PAGES = ("card", "shift", "duty", "medal", "letter", "replay")
 LEFT = QRectF(58, 62, 400, 640)         # the cover sheet
 SHEET = QRectF(500, 62, 560, 640)       # the page that changes
 INK, FADED, LINE = QColor("#1f2a44"), QColor("#66708a"), QColor("#c9ccd2")
 PAPER, CARD = QColor("#f3f2ec"), QColor("#dfe7e1")
 FOLDER, FOLDER_DARK = QColor("#3f7277"), QColor("#2c5358")
 RED, MARKER = QColor("#c23a2e"), QColor("#f3d64a")
-TABS = tuple(QColor(c) for c in ("#dfe7e1", "#b9d2e6", "#f0c98f", "#e7b3a8", "#d6cdea"))
+TABS = tuple(QColor(c) for c in ("#dfe7e1", "#b9d2e6", "#f0c98f", "#e7b3a8", "#d6cdea", "#bfe0d0"))
 TYPED = ["Courier New", "Liberation Mono", "Courier", "monospace"]
 PLAIN = ["Segoe UI", "Noto Sans", "SF Pro Text", "Helvetica Neue", "Arial"]
 Tr = Callable[..., str]
@@ -35,7 +36,12 @@ _TOP = int(Qt.AlignmentFlag.AlignTop)
 
 
 def tab_rect(i: int) -> QRectF:
-    return QRectF(1066, 92 + i * 112, 92, 100)
+    return QRectF(1066, 86 + i * 104, 92, 94)
+
+
+def pages(opts: Mapping) -> tuple[str, ...]:
+    """The pages of the file: Steam's own numbers only when they are wanted."""
+    return PAGES if opts["review_steam"] else tuple(key for key in PAGES if key != "replay")
 
 
 class Artist:
@@ -108,7 +114,7 @@ class Artist:
         self.p.fillRect(QRectF(462, 34, 34, 696), QBrush(fold))
 
     def tabs(self, active: int) -> None:
-        for i, key in enumerate(PAGES):
+        for i, key in enumerate(pages(self.opts)):
             box = tab_rect(i)
             box = box.adjusted(-18, 0, 0 if i == active else -12, 0)
             self.fill(box, TABS[i] if i == active else TABS[i].darker(118), radius=9)
@@ -361,6 +367,77 @@ class Artist:
         self.p.drawLine(QPointF(x, y + 2), QPointF(x + 270, y + 2))
         self.text(QRectF(x, y + 6, 290, 36), t("rv_sign"), 13, FADED, _LEFT | _TOP | _WRAP)
 
+    def replay_state(self) -> str:
+        return self.r.replay.state if self.r.replay is not None else steam_replay.LOADING
+
+    def page_replay(self) -> None:
+        """Steam's own look at the year, next to what the app recorded."""
+        r, t, x, w, top = self.r, self.t, SHEET.x() + 32, SHEET.width() - 64, SHEET.y()
+        s = r.replay
+        if s is None or s.state != steam_replay.READY:
+            self.text(QRectF(x, top + 90, w, 240), t("rv_rp_" + self.replay_state()), 17, FADED, _LEFT | _TOP | _WRAP)
+            return
+        both, y = bool(self.opts["review_steam_compare"]), top + 66
+        here, steam = QRectF(x + w - 260, 0, 124, 22), QRectF(x + w - 124, 0, 124, 22)
+        since = self.day(r.since) if r.since is not None else "–"
+        rows = [("", t("rv_rp_app"), "Steam"),
+                (t("rv_rp_from"), since, self.day(_dt.date(s.year, 1, 1))),
+                (t("rv_rp_hours"), self.hours(r.machine), self.hours(s.seconds)),
+                (t("rv_rp_games"), self.num(r.games), self.num(s.games)),
+                # unlock times come from Steam and count from 1 January, so they are no number of the app
+                (t("rv_rp_ach"), "–", "–" if s.achievements is None else self.num(s.achievements))]
+        for i, (label, ours, theirs) in enumerate(rows):
+            line, size = y + i * 27, 14 if i < 2 else 17
+            self.text(QRectF(x, line, w - (270 if both else 134), 22), label, 14, FADED)
+            for box, value, wanted in ((here, ours, both), (steam, theirs, True)):
+                if wanted:
+                    self.text(box.translated(0, line), value, size, INK, _RIGHT | _MID, bold=i != 1)
+            self.p.setPen(QPen(LINE, 1))
+            self.p.drawLine(QPointF(x, line + 24), QPointF(x + w, line + 24))
+        y += len(rows) * 27 + 8
+        for i, (label, value) in enumerate((("rv_rp_streak", self.num(s.streak)), ("rv_rp_sessions", self.num(s.sessions)),
+                                            ("rv_rp_new", self.num(s.new_games)))):
+            self.fact(QRectF(x + i * w / 3, y, w / 3 - 12, 50), t(label), value)
+        y += 58
+        listed = s.top[:int(self.opts["review_steam_top"])]
+        note = SHEET.bottom() - 62
+        if self.opts["review_steam_months"]:
+            high, slot = 74.0, w / 12
+            self.text(QRectF(x, y, w, 18), t("rv_rp_months"), 13, FADED)
+            base, peak = y + 38 + high, max(s.months) or 1
+            for i, seconds in enumerate(s.months):
+                size = high * seconds / peak
+                bar = QRectF(x + i * slot + 5, base - size, slot - 10, size)
+                if seconds:
+                    self.fill(bar, FOLDER if seconds < peak else FOLDER_DARK, radius=2)
+                    self.text(QRectF(bar.x() - 5, bar.y() - 16, bar.width() + 10, 15), self.num(seconds / 3600), 12, INK,
+                              _CENTER | _MID, least=7)
+                self.text(QRectF(x + i * slot, base + 3, slot, 16), self.loc.standaloneMonthName(
+                    i + 1, QLocale.FormatType.ShortFormat), 12, FADED, _CENTER | _MID, least=7)
+            self.p.setPen(QPen(LINE, 1))
+            self.p.drawLine(QPointF(x, base), QPointF(x + w, base))
+            y = base + 26
+        if listed:
+            self.text(QRectF(x, y, w, 18), t("rv_rp_top"), 13, FADED)
+            y += 20
+            row = min(30.0, (note - 4 - y) / len(listed))
+            for i, (appid, seconds) in enumerate(listed):
+                line, size = y + i * row, min(16.0, row * 0.62)
+                self.fill(QRectF(x + 26, line + row * 0.74, (w - 26) * seconds / listed[0][1], max(2.0, row * 0.13)), MARKER,
+                          radius=1)
+                self.text(QRectF(x, line, 24, row * 0.74), f"{i + 1}.", size, FADED, typed=True)
+                name = r.names.get(appid, f"App {appid}") if self.opts["review_names"] else t("rv_game_n", n=i + 1)
+                self.text(QRectF(x + 26, line, w - 130, row * 0.74), name, size, bold=True)
+                self.text(QRectF(x + w - 100, line, 100, row * 0.74), f"{self.hours(seconds)} h", size, INK, _RIGHT | _MID)
+        self.text(QRectF(x, note, w, 56), t("rv_rp_note"), 12, FADED, _LEFT | _TOP | _WRAP, least=8)
+
+    def replay_line(self) -> str:
+        """The page as one sentence, for screen readers."""
+        s = self.r.replay
+        if s is None or s.state != steam_replay.READY:
+            return self.t("rv_rp_" + self.replay_state())
+        return self.t("rv_rp_spoken", hours=self.hours(s.seconds), games=self.num(s.games))
+
     def stamp(self, scale: float = 1.0, strength: float = 1.0) -> None:
         p, c = self.p, QPointF(SHEET.right() - 122, SHEET.bottom() - 84)
         p.save()
@@ -386,7 +463,7 @@ def draw(p: QPainter, t: Tr, review: Review, opts: Mapping, key: str, stamp: boo
     p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
     a = Artist(p, t, review, opts)
     a.desk()
-    a.tabs(PAGES.index(key))
+    a.tabs(pages(opts).index(key))
     a.cover()
     a.page(key)
     if stamp and a.has_stamp(key):
@@ -395,4 +472,5 @@ def draw(p: QPainter, t: Tr, review: Review, opts: Mapping, key: str, stamp: boo
 
 def spoken(t: Tr, review: Review, opts: Mapping, painter: Optional[QPainter] = None) -> str:
     """The same as text, for screen readers."""
-    return " ".join(Artist(painter, t, review, opts).letter())  # type: ignore[arg-type]
+    a = Artist(painter, t, review, opts)  # type: ignore[arg-type]
+    return " ".join([*a.letter(), *([a.replay_line()] if opts["review_steam"] else [])])

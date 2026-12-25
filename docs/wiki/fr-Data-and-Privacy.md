@@ -74,6 +74,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Messagerie (4.9.6): Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
 - Messages vers Discord, Telegram, Home Assistant ou votre propre adresse (4.9.8, seulement si vous les configurez) : le message part directement de votre PC. Discord et Telegram peuvent le lire et voient votre adresse IP. Les noms de jeux peuvent être omis.
 - Jeux gratuits chez Epic, GOG et Prime Gaming (5.0.2, désactivable) : l'application lit des pages publiques d'Epic, de GOG et d'Amazon, sans connexion ni cookies. Les boutiques voient votre adresse IP ; Epic et GOG reçoivent aussi les deux lettres de votre pays.
+- Steam Replay (5.0.6, désactivable) : à l’ouverture du bilan de l’année, l’app demande votre Replay à Steam, avec votre connexion Steam ou votre clé Web API. La demande ne va qu’à Steam et rien de la réponse n’est enregistré.
 
 ## Secrets
 

@@ -75,6 +75,11 @@
 | `review_humor` | 开 | 年度回顾: 带点幽默的推荐信 (Python, 4.4.1) |
 | `review_animate` | 开 | 年度回顾: 页面和印章带动画 (Python, 4.4.1) |
 | `review_remind` | 开 | 年度回顾: 新年前后提醒 (Python, 4.4.1) |
+| `review_steam` | 开 | 年度回顾: 显示 Steam Replay 数字的页面. 打开年度回顾时向 Steam 获取您的 Replay，不会保存任何内容。 (5.0.6) |
+| `review_steam_compare` | 开 | 年度回顾: 并排显示本应用的数字 (5.0.6) |
+| `review_steam_months` | 开 | 年度回顾: 每月小时数（Steam 统计） (5.0.6) |
+| `review_steam_top` | 5 | 年度回顾: 玩得最多的游戏（Steam 统计） (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | 年度回顾: 打开 Steam 页面的位置: `browser` = 在浏览器中, `steam` = 在 Steam 中 (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 开 | Python: 滑动手感: `direct` = 立即开始，柔和停下（推荐）, `soft` = 柔和开始，柔和停下 / 保留已绘制的行（滚动更流畅，推荐） (4.1.5) |
 | `row_numbers` | 开 | Python: 为游戏列表的行编号（仅供滚动时参考，不影响排序） (4.1.9) |
 | `test_appid` | 480 | 测试按钮使用的游戏 |

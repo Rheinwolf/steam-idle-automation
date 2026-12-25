@@ -129,6 +129,12 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **Both programs write it down:** which game ran when, and when a free package was claimed, is now kept for good in one small file per year in the data folder (`play_history_2026.json`). It stays on your computer.
 - **Six options:** for example the number of games on the list, hiding game names, or plain sentences instead of the wink.
 
+**Steam Replay (5.0.6)**
+
+- **A sixth page, “Steam Replay”:** The year in review now also shows what Steam itself counted: hours, games, achievements, days in a row, hours per month and the most played games, next to what the app recorded.
+- **Nothing estimated:** Steam counts from 1 January to 14 December on all your devices, the app only what it started on this PC. The page says so. If Steam gives no numbers, it tells you why, and a button opens the Replay on Steam's own page.
+- **Honest note:** Reading was tested with real public Replays. A private Replay needs your Steam sign-in or your Web API key; that has only been tested with a simulated Steam so far.
+
 ## 🔎 Store search (3.9.2)
 Own main tab after **📊 Statistics**: searches the whole cached Steam catalog (~200,000 apps) offline. Filter by type, price, discount, achievements, review score, release date, platforms, Steam Deck, tags, categories, developer and publisher – or type a search line like `trophies>=5000 price<=2`. **Hide owned games** is on by default. Presets: *5000+ achievements*, *cheapest games for the game count* (real paid games, no free-to-play, sorted by price), *well rated and cheap* and more; save your own. Columns, sorting and the result limit are in *Display options*; export as CSV. The first time the catalog fetches the extra fields once (about 25 minutes in the background).
 

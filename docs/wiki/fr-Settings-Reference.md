@@ -75,6 +75,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `review_humor` | activé | Bilan de l’année: Certificat avec un clin d’œil (Python, 4.4.1) |
 | `review_animate` | activé | Bilan de l’année: Pages et tampon animés (Python, 4.4.1) |
 | `review_remind` | activé | Bilan de l’année: Le rappeler autour du Nouvel An (Python, 4.4.1) |
+| `review_steam` | activé | Bilan de l’année: Page avec les chiffres de Steam Replay. Demande le Replay à Steam à l’ouverture du bilan de l’année. Rien n’en est enregistré. (5.0.6) |
+| `review_steam_compare` | activé | Bilan de l’année: Afficher à côté les chiffres de l’app (5.0.6) |
+| `review_steam_months` | activé | Bilan de l’année: Heures par mois, comptées par Steam (5.0.6) |
+| `review_steam_top` | 5 | Bilan de l’année: Jeux les plus joués, comptés par Steam (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | Bilan de l’année: Ouvrir la page de Steam: `browser` = dans le navigateur, `steam` = dans Steam (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / activé | Python: Sensation du glissement: `direct` = Démarre aussitôt, finit en douceur (recommandé), `soft` = Démarre et finit en douceur / Garder les lignes dessinées prêtes (défilement plus fluide, recommandé) (4.1.5) |
 | `row_numbers` | activé | Python: Numéroter les lignes des listes de jeux (simple repère pour le défilement, ne trie rien) (4.1.9) |
 | `test_appid` | 480 | jeu du bouton de test |

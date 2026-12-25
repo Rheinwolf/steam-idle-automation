@@ -442,6 +442,7 @@ steam-idle serve playtime
 | 5.0.3 | Scambiare carte doppie una a una con gli amici | ✅ |
 | 5.0.4 | Modalità autodistruzione: tutta la libreria insieme | ✅ |
 | 5.0.5 | Corretto: Titoli sbagliati nelle impostazioni | ✅ |
+| 5.0.6 | Riepilogo dell’anno con una pagina Steam Replay: i numeri di Steam accanto a quelli dell’app | ✅ |
 
 ## Comunità
 

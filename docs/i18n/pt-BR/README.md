@@ -442,6 +442,7 @@ steam-idle serve playtime
 | 5.0.3 | Trocar cartas repetidas uma por uma com amigos | ✅ |
 | 5.0.4 | Modo autodestruição: a biblioteca inteira ao mesmo tempo | ✅ |
 | 5.0.5 | Corrigido: Títulos errados nas configurações | ✅ |
+| 5.0.6 | Retrospectiva do ano com uma página Steam Replay: os números da Steam ao lado dos do app | ✅ |
 
 ## Comunidade
 

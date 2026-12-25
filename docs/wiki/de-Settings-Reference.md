@@ -75,6 +75,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `review_humor` | an | Jahresrückblick: Zeugnis mit Augenzwinkern (Python, 4.4.1) |
 | `review_animate` | an | Jahresrückblick: Blätter und Stempel bewegen sich (Python, 4.4.1) |
 | `review_remind` | an | Jahresrückblick: Rund um Silvester darauf hinweisen (Python, 4.4.1) |
+| `review_steam` | an | Jahresrückblick: Seite mit den Zahlen von Steam Replay. Fragt Steam nach deinem Replay, wenn du den Jahresrückblick öffnest. Gespeichert wird davon nichts. (5.0.6) |
+| `review_steam_compare` | an | Jahresrückblick: Eigene Zahlen der App danebenstellen (5.0.6) |
+| `review_steam_months` | an | Jahresrückblick: Stunden pro Monat, von Steam gezählt (5.0.6) |
+| `review_steam_top` | 5 | Jahresrückblick: Meistgespielt, von Steam gezählt (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | Jahresrückblick: Seite von Steam öffnen: `browser` = im Browser, `steam` = in Steam (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / an | Python: Gefühl beim Gleiten: `direct` = Startet sofort, endet sanft (empfohlen), `soft` = Startet und endet sanft / Gezeichnete Zeilen bereithalten (flüssigeres Scrollen, empfohlen) (4.1.5) |
 | `row_numbers` | an | Python: Zeilen der Spielelisten durchnummerieren (nur Orientierung beim Scrollen, sortiert nichts) (4.1.9) |
 | `test_appid` | 480 | Spiel für den Test-Knopf |

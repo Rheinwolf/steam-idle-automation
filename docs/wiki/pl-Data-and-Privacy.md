@@ -74,6 +74,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Komunikator (4.9.6): Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami. Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
 - Wiadomości na Discord, Telegram, Home Assistant lub własny adres (4.9.8, tylko jeśli je skonfigurujesz): wiadomość idzie bezpośrednio z twojego komputera. Discord i Telegram mogą ją przeczytać i widzą twój adres IP. Nazwy gier można pominąć.
 - Darmowe gry w Epic, GOG i Prime Gaming (5.0.2, można wyłączyć): aplikacja czyta publiczne strony Epic, GOG i Amazona, bez logowania i bez plików cookie. Sklepy widzą twój adres IP; Epic i GOG dostają też dwie litery twojego kraju.
+- Steam Replay (5.0.6, można wyłączyć): po otwarciu podsumowania roku aplikacja pyta Steam o twój Replay, używając logowania do Steam lub klucza Web API. Zapytanie trafia tylko do Steam i nic z odpowiedzi nie jest zapisywane.
 
 ## Sekrety
 

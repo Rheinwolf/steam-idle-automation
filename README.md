@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 5.0.3 | Swap spare trading cards one for one with friends | ✅ |
 | 5.0.4 | Self-destruct mode: the whole library at once | ✅ |
 | 5.0.5 | Fixed: Wrong headings in the settings | ✅ |
+| 5.0.6 | Year in review with a Steam Replay page: Steam's own numbers next to those of the app | ✅ |
 
 ## For developers
 

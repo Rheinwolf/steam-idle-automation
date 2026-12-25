@@ -74,6 +74,7 @@
 - 訊息 (4.9.6): 每則訊息都在傳送裝置上加封，只能在接收裝置上開啟（採用 X25519 和 AES-256 的 HPKE，並以 Ed25519 簽章）。Cloudflare 無法讀取，兩支手機之間的電腦也無法讀取。 電腦能看到誰在何時傳訊息給誰以及大致的長度。Cloudflare 只能看到有東西經過。
 - 傳送到 Discord、Telegram、Home Assistant 或自己位址的訊息（4.9.8，僅在你設定後）：訊息直接從你的電腦發出。Discord 和 Telegram 可以讀取內容並看到你的 IP 位址。可以不包含遊戲名稱。
 - Epic、GOG 和 Prime Gaming 的免費遊戲（5.0.2，可關閉）：應用程式讀取 Epic、GOG 和 Amazon 的公開頁面，不登入，也不使用 Cookie。商店能看到你的 IP 位址；Epic 和 GOG 還會收到你所在國家的兩位字母代碼。
+- Steam Replay（5.0.6，可關閉）：開啟年度回顧時，本應用程式使用您的 Steam 登入或 Web API 金鑰向 Steam 要求您的 Replay。要求只傳送給 Steam，回應內容不會儲存。
 
 ## 機密資訊
 

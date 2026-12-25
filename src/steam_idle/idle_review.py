@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 
-from . import play_history as ph
+from . import play_history as ph, steam_replay
 
 DEFAULTS: dict = {
     "review_top": 8,                # games on the duty list
@@ -21,16 +21,25 @@ DEFAULTS: dict = {
     "review_humor": True,           # the reference letter with a wink, else plain sentences
     "review_animate": True,         # pages turn, the stamp comes down
     "review_remind": True,          # a line on the statistics page around New Year
+    "review_steam": True,           # the page with the numbers of Steam Replay (v5.0.6)
+    "review_steam_compare": True,   # what the app recorded next to it
+    "review_steam_months": True,    # hours per month
+    "review_steam_top": 5,          # most played games, 0 = none
+    "review_steam_open": "browser", # where the button opens Steam's own page: browser | steam
 }
 TOP_LIMITS = (3, 12)
+STEAM_TOP_LIMITS = (0, 10)        # Steam gives exact hours for ten games
 
 
 def options_from(settings: object) -> dict:
     out = {k: getattr(settings, k, v) for k, v in DEFAULTS.items()}
-    try:
-        out["review_top"] = max(TOP_LIMITS[0], min(TOP_LIMITS[1], int(out["review_top"])))
-    except (TypeError, ValueError):
-        out["review_top"] = DEFAULTS["review_top"]
+    for key, (low, high) in (("review_top", TOP_LIMITS), ("review_steam_top", STEAM_TOP_LIMITS)):
+        try:
+            out[key] = max(low, min(high, int(out[key])))
+        except (TypeError, ValueError):
+            out[key] = DEFAULTS[key]
+    if out["review_steam_open"] not in steam_replay.OPEN:
+        out["review_steam_open"] = DEFAULTS["review_steam_open"]
     for key, value in DEFAULTS.items():
         if isinstance(value, bool):
             out[key] = bool(out[key])
@@ -61,6 +70,8 @@ class Review:
     unlock_read: int = 0                        # games whose unlock times are known
     unlock_total: int = 0                       # games that have unlocked achievements
     free: int = 0
+    names: Mapping[int, str] = field(default_factory=dict)      # of every game the app knows
+    replay: Optional[steam_replay.Replay] = None    # what Steam says about the same year, None = not asked
 
     @property
     def factor(self) -> float:
@@ -111,8 +122,8 @@ def build(history: ph.History, times: Mapping[int, Mapping[str, int]], year: int
           names: Optional[Mapping[int, str]] = None, unlock_total: int = 0) -> Review:
     first, last = bounds(year)
     last = min(last, now)
-    out = Review(year, until=last)
     known = {**history.names, **(names or {})}
+    out = Review(year, until=last, names=known)
 
     kinds = ph.KINDS if opts.get("review_ach_runs", True) else (ph.IDLE,)
     games: dict[int, list[tuple[float, float]]] = {}

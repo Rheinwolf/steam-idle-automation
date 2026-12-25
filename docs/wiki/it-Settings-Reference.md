@@ -75,6 +75,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `review_humor` | sì | Riepilogo dell’anno: Referenze con una strizzata d’occhio (Python, 4.4.1) |
 | `review_animate` | sì | Riepilogo dell’anno: Pagine e timbro animati (Python, 4.4.1) |
 | `review_remind` | sì | Riepilogo dell’anno: Ricordalo intorno a Capodanno (Python, 4.4.1) |
+| `review_steam` | sì | Riepilogo dell’anno: Pagina con i numeri di Steam Replay. Chiede a Steam il tuo Replay quando apri il riepilogo dell’anno. Non ne viene salvato nulla. (5.0.6) |
+| `review_steam_compare` | sì | Riepilogo dell’anno: Mostra accanto i numeri dell’app (5.0.6) |
+| `review_steam_months` | sì | Riepilogo dell’anno: Ore al mese, contate da Steam (5.0.6) |
+| `review_steam_top` | 5 | Riepilogo dell’anno: Giochi più giocati, contati da Steam (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | Riepilogo dell’anno: Apri la pagina di Steam: `browser` = nel browser, `steam` = in Steam (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sì | Python: Sensazione dello scorrimento: `direct` = Parte subito, finisce dolcemente (consigliato), `soft` = Parte e finisce dolcemente / Tieni pronte le righe disegnate (scorrimento più fluido, consigliato) (4.1.5) |
 | `row_numbers` | sì | Python: Numera le righe degli elenchi di giochi (solo un riferimento durante lo scorrimento, non ordina nulla) (4.1.9) |
 | `test_appid` | 480 | gioco del pulsante di prova |

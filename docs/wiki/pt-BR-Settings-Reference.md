@@ -75,6 +75,11 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `review_humor` | sim | Retrospectiva do ano: Carta com uma piscadela (Python, 4.4.1) |
 | `review_animate` | sim | Retrospectiva do ano: Páginas e carimbo com movimento (Python, 4.4.1) |
 | `review_remind` | sim | Retrospectiva do ano: Lembrar perto do Ano-Novo (Python, 4.4.1) |
+| `review_steam` | sim | Retrospectiva do ano: Página com os números do Steam Replay. Pede o seu Replay à Steam quando você abre a retrospectiva do ano. Nada disso é salvo. (5.0.6) |
+| `review_steam_compare` | sim | Retrospectiva do ano: Mostrar ao lado os números do app (5.0.6) |
+| `review_steam_months` | sim | Retrospectiva do ano: Horas por mês, contadas pela Steam (5.0.6) |
+| `review_steam_top` | 5 | Retrospectiva do ano: Jogos mais jogados, contados pela Steam (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | Retrospectiva do ano: Abrir a página da Steam: `browser` = no navegador, `steam` = na Steam (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sim | Python: Sensação do deslizamento: `direct` = Começa na hora, termina suave (recomendado), `soft` = Começa e termina suave / Manter as linhas desenhadas prontas (rolagem mais fluida, recomendado) (4.1.5) |
 | `row_numbers` | sim | Python: Numerar as linhas das listas de jogos (só orientação ao rolar, não ordena nada) (4.1.9) |
 | `test_appid` | 480 | jogo do botão de teste |
