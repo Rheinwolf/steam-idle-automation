@@ -381,6 +381,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
+| `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隱藏的 (2.5.5) |
+| `savegame_nonsteam_unknown` | true | 即使存檔位置未知也列出 (2.5.5) |
+| `savegame_nonsteam_match` | folder | 在資料庫中尋找方式 (2.5.5) |
+| `savegame_nonsteam_steam_places` | false | 同時檢查僅適用於 Steam 版的位置 (2.5.5) |
+| `savegame_nonsteam_folders` | [] | 其他遊戲的資料夾（以 ; 分隔） (2.5.5) |
+| `savegame_own_games` | [] | 自訂遊戲 (2.5.5) |
+| `savegame_registry_machine` | true | 包括適用於所有使用者的機碼（還原需要系統管理員權限） (2.5.5) |
+| `savegame_registry_mode` | merge | 還原時 (2.5.5) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每個遊戲最多 KB (2.5.5) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (1.4.1) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (1.4.7) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存檔、作弊選單和模組 (1.5.7) |

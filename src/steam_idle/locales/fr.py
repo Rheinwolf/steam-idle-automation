@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "Registre",
     "lud_too_big": "Non sauvegardé : {name} ({appid}) dépasse ce que permet le frein de sécurité ({detail}). Augmentez-le sous Avancé si c'est voulu.",
     "lud_restore_skipped": "{n} fichiers ignorés (leur emplacement n'existe pas sur ce PC).",
-    "lud_restore_registry": "{n} fichiers de registre importés.",
     "save_dir": "Dossier de sauvegarde",
     "save_dir_pick": "Choisir …",
     "save_keep": "Conserver par jeu",

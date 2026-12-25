@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "Rejestr",
     "lud_too_big": "Bez kopii: {name} ({appid}) jest większa, niż pozwala hamulec bezpieczeństwa ({detail}). Podnieś go w Zaawansowanych, jeśli to prawidłowe.",
     "lud_restore_skipped": "Pominięto {n} plików (ich miejsce nie istnieje na tym PC).",
-    "lud_restore_registry": "Zaimportowano {n} plików rejestru.",
     "save_dir": "Folder kopii",
     "save_dir_pick": "Wybierz …",
     "save_keep": "Zachowaj na grę",

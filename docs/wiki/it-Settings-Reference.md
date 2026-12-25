@@ -381,6 +381,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_nonsteam` | true | Cerca anche i loro salvataggi (consigliato) (2.5.5) |
+| `savegame_nonsteam_shortcuts` | true | Giochi che hai aggiunto tu a Steam (2.5.5) |
+| `savegame_nonsteam_hidden` | true | Anche quelli nascosti in Steam (2.5.5) |
+| `savegame_nonsteam_unknown` | true | Mostrali anche se il percorso non è noto (2.5.5) |
+| `savegame_nonsteam_match` | folder | Trova nel database (2.5.5) |
+| `savegame_nonsteam_steam_places` | false | Controlla anche i percorsi validi solo per la versione Steam (2.5.5) |
+| `savegame_nonsteam_folders` | [] | Cartelle con altri giochi (separate da ;) (2.5.5) |
+| `savegame_own_games` | [] | Giochi personali (2.5.5) |
+| `savegame_registry_machine` | true | Anche chiavi per tutti gli utenti del PC (il ripristino richiede diritti di amministratore) (2.5.5) |
+| `savegame_registry_mode` | merge | Durante il ripristino (2.5.5) |
+| `savegame_registry_max_kb` | 10240 | Freno di sicurezza – massimo KB per gioco (2.5.5) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor dei salvataggi (1.4.1) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Salvataggi (1.4.7) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Salvataggi in chiaro, menu trucchi e mod (1.5.7) |

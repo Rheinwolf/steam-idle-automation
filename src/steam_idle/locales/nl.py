@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "Register",
     "lud_too_big": "Geen back-up: {name} ({appid}) is groter dan de veiligheidsrem toestaat ({detail}). Verhoog die onder Geavanceerd als dit klopt.",
     "lud_restore_skipped": "{n} bestanden overgeslagen (hun plaats bestaat niet op deze pc).",
-    "lud_restore_registry": "{n} registerbestanden geïmporteerd.",
     "save_dir": "Back-upmap",
     "save_dir_pick": "Kiezen …",
     "save_keep": "Bewaren per game",

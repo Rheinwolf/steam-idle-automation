@@ -381,6 +381,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_nonsteam` | true | Ook hun savegames zoeken (aanbevolen) (2.5.5) |
+| `savegame_nonsteam_shortcuts` | true | Spellen die je zelf aan Steam hebt toegevoegd (2.5.5) |
+| `savegame_nonsteam_hidden` | true | Ook de in Steam verborgen spellen (2.5.5) |
+| `savegame_nonsteam_unknown` | true | Ook tonen als er geen opslagplek bekend is (2.5.5) |
+| `savegame_nonsteam_match` | folder | Vinden in de database (2.5.5) |
+| `savegame_nonsteam_steam_places` | false | Ook plekken controleren die alleen voor de Steam-versie gelden (2.5.5) |
+| `savegame_nonsteam_folders` | [] | Mappen met andere spellen (gescheiden door ;) (2.5.5) |
+| `savegame_own_games` | [] | Eigen spellen (2.5.5) |
+| `savegame_registry_machine` | true | Ook sleutels voor alle gebruikers van de pc (terugzetten vereist beheerdersrechten) (2.5.5) |
+| `savegame_registry_mode` | merge | Bij het terugzetten (2.5.5) |
+| `savegame_registry_max_kb` | 10240 | Veiligheidsrem – hooguit KB per spel (2.5.5) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame-editor (1.4.1) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (1.4.7) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in gewone taal, cheatmenu en mods (1.5.7) |

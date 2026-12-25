@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "Registro",
     "lud_too_big": "Sem backup: {name} ({appid}) é maior do que o freio de segurança permite ({detail}). Aumente em Avançado se estiver certo.",
     "lud_restore_skipped": "{n} arquivos ignorados (o local deles não existe neste PC).",
-    "lud_restore_registry": "{n} arquivos de registro importados.",
     "save_dir": "Pasta de backup",
     "save_dir_pick": "Escolher …",
     "save_keep": "Manter por jogo",

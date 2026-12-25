@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "登錄檔",
     "lud_too_big": "未備份：{name}（{appid}）超過了安全剎車允許的大小（{detail}）。如無問題，請在「高階」中調高。",
     "lud_restore_skipped": "已跳過 {n} 個檔案（其位置在本機上不存在）。",
-    "lud_restore_registry": "已匯入 {n} 個登錄檔檔案。",
     "save_dir": "備份資料夾",
     "save_dir_pick": "選擇 …",
     "save_keep": "每個遊戲保留",
