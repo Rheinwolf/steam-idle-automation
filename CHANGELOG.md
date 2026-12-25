@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.0.4] – 2026-12-25
+
+### Added – Self-destruct mode
+- **The whole library at once, for real:** *Playtime → What runs → Self-destruct mode*, or the red button on the first page of the phone app. A fire-red warning shows how many games it is for you, and “Start” stays locked for at least 120 seconds, on the PC and on the phone. The PC measures the time itself.
+- **A log that outlives the crash:** Every line goes straight to the disk: each game that starts, plus memory, processor and handles every second. After a crash the app shows how long your PC survived, how many games were running and which one was the last.
+- **The safety net:** Before the start the app copies settings, lists and databases. “Stop everything” always works, also from the phone. The mode never starts or carries on by itself after a crash, a restart or an update, and it unlocks no achievements.
+- This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start. Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+
 ## [5.0.2] – 2026-12-25
 
 ### Added – Free games at other stores

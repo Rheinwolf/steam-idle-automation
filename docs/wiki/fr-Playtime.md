@@ -64,6 +64,13 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
   - objectif des paramètres
 - **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
 
+## Mode autodestruction (5.0.4)
+
+- **Toute la bibliothèque d’un coup, pour de vrai :** *Temps de jeu → Ce qui tourne → Mode autodestruction*, ou le bouton rouge sur la première page de l’appli mobile. Un avertissement rouge feu indique combien de jeux cela fait chez toi, et « Démarrer » reste bloqué au moins 120 secondes, sur le PC comme sur le téléphone. C’est le PC qui mesure le temps.
+- **Un journal qui survit au plantage :** chaque ligne est écrite aussitôt sur le disque : chaque jeu lancé, et chaque seconde la mémoire, le processeur et les handles. Après un plantage, l’appli montre combien de temps le PC a tenu, combien de jeux tournaient et lequel était le dernier.
+- **Le filet de sécurité :** avant le départ, l’appli copie les réglages, les listes et les bases de données. « Tout arrêter » marche toujours, aussi depuis le téléphone. Le mode ne démarre et ne reprend jamais seul après un plantage, un redémarrage ou une mise à jour, et il ne débloque aucun succès.
+- Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer. On sait que Steam compte 32 jeux à la fois. Rien ne prouve qu'il en compte plus. Les jeux exclus, empruntés ou encore remboursables restent à l'écart.
+
 ## Tu lances toi-même un 33e jeu (4.4.2)
 
 - **Tu lances toi-même un 33e jeu :** Steam compte au plus 32 jeux à la fois. Si l'idle les occupe tous et que tu en lances un de plus, une notification Windows, l'application mobile et le journal te préviennent désormais, car ton propre jeu risque de ne pas recevoir de temps de jeu.

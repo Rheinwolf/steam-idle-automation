@@ -25,6 +25,7 @@ struct RemoteView: View {
         .siaTabBarMinimize(model.prefs.tabBarMinimize)
         .siaBottomAccessory(model.prefs.statusAccessory && model.status != nil) { StatusAccessory() }
         .sheet(item: Binding(get: { model.board }, set: { if $0 == nil { model.closeBoard() } })) { NetBoard(report: $0) }
+        .fullScreenCover(item: Binding(get: { model.armed }, set: { if $0 == nil { model.disarm() } })) { BoomAlarm(armed: $0) }
         .task(id: model.openId) { await poll() }
         .task(id: model.openId) { await model.followChat() }
         .onChange(of: Front(tab: tab, page: home.last), initial: true) { _, now in

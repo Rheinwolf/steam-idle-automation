@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.0.4] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
+
 ## [5.0.3] – 2026-12-25
 
 ### Ajouté – Échanger des cartes en double avec des amis

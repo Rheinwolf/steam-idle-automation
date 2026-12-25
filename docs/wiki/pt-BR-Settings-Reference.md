@@ -485,6 +485,18 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `swap_hours` | 12 | Trocar cartas – As cartas dos amigos valem como atuais por tantas horas (5.0.3) |
 | `swap_people` | [] | Trocar cartas – Adicionar pessoa (5.0.3) |
 | `swap_hidden` | [] | Trocar cartas – Nunca perguntar a esta pessoa (5.0.3) |
+| `boom_timer_seconds` | 120 | Modo autodestruição – Timer de segurança (segundos, no mínimo 120) (5.0.4) |
+| `boom_kinds` | game, free, app, extra, family | Modo autodestruição – O que inicia (5.0.4) |
+| `boom_excluded` | off | Modo autodestruição – Iniciar também jogos excluídos (5.0.4) |
+| `boom_wave` | 10 | Modo autodestruição – Jogos por onda (5.0.4) |
+| `boom_wave_pause` | 1.0 | Modo autodestruição – Pausa entre ondas (segundos) (5.0.4) |
+| `boom_minutes` | 0 | Modo autodestruição – Encerrar após (minutos, 0 = até eu parar) (5.0.4) |
+| `boom_min_free_mb` | 0 | Modo autodestruição – Freio de emergência: encerrar abaixo de (MB livres, 0 = desligado) (5.0.4) |
+| `boom_low_priority` | on | Modo autodestruição – Deixar o processador primeiro para o Windows e o registro (5.0.4) |
+| `boom_resume` | on | Modo autodestruição – Depois continuar com o que rodava antes (5.0.4) |
+| `boom_backup` | on | Modo autodestruição – Copiar configurações e bancos de dados antes de iniciar (5.0.4) |
+| `boom_beat_seconds` | 1.0 | Modo autodestruição – Registro: anotar o estado a cada (segundos) (5.0.4) |
+| `boom_keep_logs` | 10 | Modo autodestruição – Registros a manter (5.0.4) |
 | `mw_on` | on | Alarme de preço – Verificar os preços da lista de observação (recomendado) (4.9.9) |
 | `mw_minutes` | 30 | Alarme de preço – Verificar a cada … minutos (4.9.9) |
 | `mw_desktop` | on | Alarme de preço – Mensagem neste PC (4.9.9) |

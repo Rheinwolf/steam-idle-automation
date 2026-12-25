@@ -44,6 +44,8 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `keys_redeemed.json` | etkinleştirilen anahtarlar, **maskelenmiş** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | telefon kumandası sertifikası |
 | `steam_idle.log` (+ parçalar) | günlük dosyası |
+| `self_destruct_….log` (5.0.4) | Kendini imha modu: çökme günlükleri, her çalıştırma için bir tane |
+| `self_destruct_backup/` (5.0.4) | Kendini imha modu: son üç başlatmadan önceki ayar, liste ve veritabanı kopyaları |
 | `accounts/` (4.0.2) | kullanılmayan hesapların listeleri ve ayarları, hesap başına bir klasör, gizli bilgiler şifreli; `steam_backup/` Steam ayarlarının yedeklerini içerir. Taşıma paketi yalnızca kullanılan hesabın giriş bilgilerini içerir |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Eski sürüme dönüş: Eski sürüme dönmeden önce ayarları ve listeleri kopyala |
 | `screenshots/` (4.0.6) | silinen ekran görüntülerinin yedekleri (`shots_backup_dir` klasörü değiştirir). Atölye öğelerinin adları hesabın olmadan Steam'e sorulur ve önbelleğe alınır |

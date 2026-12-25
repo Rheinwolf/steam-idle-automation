@@ -485,6 +485,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (5.0.3) |
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
+| `boom_timer_seconds` | 120 | Tryb samozniszczenia – Licznik bezpieczeństwa (sekundy, co najmniej 120) (5.0.4) |
+| `boom_kinds` | game, free, app, extra, family | Tryb samozniszczenia – Co się uruchamia (5.0.4) |
+| `boom_excluded` | off | Tryb samozniszczenia – Uruchamiaj też wykluczone gry (5.0.4) |
+| `boom_wave` | 10 | Tryb samozniszczenia – Gier na falę (5.0.4) |
+| `boom_wave_pause` | 1.0 | Tryb samozniszczenia – Przerwa między falami (sekundy) (5.0.4) |
+| `boom_minutes` | 0 | Tryb samozniszczenia – Zakończ po (minuty, 0 = aż zatrzymam) (5.0.4) |
+| `boom_min_free_mb` | 0 | Tryb samozniszczenia – Hamulec awaryjny: zakończ poniżej (MB wolnej pamięci, 0 = wył.) (5.0.4) |
+| `boom_low_priority` | on | Tryb samozniszczenia – Procesor najpierw dla Windowsa i dziennika (5.0.4) |
+| `boom_resume` | on | Tryb samozniszczenia – Potem kontynuuj to, co działało wcześniej (5.0.4) |
+| `boom_backup` | on | Tryb samozniszczenia – Zabezpiecz ustawienia i bazy danych przed startem (5.0.4) |
+| `boom_beat_seconds` | 1.0 | Tryb samozniszczenia – Dziennik: zapisuj stan co (sekundy) (5.0.4) |
+| `boom_keep_logs` | 10 | Tryb samozniszczenia – Ile dzienników zachować (5.0.4) |
 | `mw_on` | on | Alarm cenowy – Sprawdzaj ceny obserwowanych przedmiotów (zalecane) (4.9.9) |
 | `mw_minutes` | 30 | Alarm cenowy – Sprawdzaj co … minut (4.9.9) |
 | `mw_desktop` | on | Alarm cenowy – Wiadomość na tym komputerze (4.9.9) |

@@ -398,17 +398,44 @@ final class AppModel {
             show(msg.isEmpty ? t("sent") : msg)
             if name.hasSuffix("_start") { Haptics.started(prefs) } else if name.hasSuffix("_stop") { Haptics.stopped(prefs) } else { Haptics.success(prefs) }
         } catch let e as ApiError {
-            switch e {
-            case .server(_, let text): show(text); Haptics.error(prefs)
-            case .signedOut: out(); return
-            case .auth: conn = .auth
-            case .cert: conn = .cert
-            default: show(t("err_offline")); Haptics.error(prefs)
-            }
+            sorry(e)
+            if case .signedOut = e { return }
         } catch {}
         try? await Task.sleep(for: .milliseconds(600))
         await refresh()
         if !items.isEmpty { reloadList() }
+    }
+
+    private func sorry(_ e: ApiError) {
+        switch e {
+        case .server(_, let text): show(text); Haptics.error(prefs)
+        case .signedOut: out()
+        case .auth: conn = .auth
+        case .cert: conn = .cert
+        default: show(t("err_offline")); Haptics.error(prefs)
+        }
+    }
+
+    // MARK: - self-destruct mode (v5.0.4)
+
+    /// Set while the timer runs and the red page lies over the app.
+    private(set) var armed: Armed?
+
+    func arm() async {
+        guard let pc = current else { return }
+        do {
+            let key = try await api(pc).arm()
+            guard openId == pc.id else { return }
+            armed = key
+            Haptics.error(prefs) // the warning kind of buzz
+        } catch let e as ApiError { sorry(e) } catch {}
+    }
+
+    func disarm(go: Bool = false) {
+        guard let key = armed else { return }
+        armed = nil
+        if go { Task { await action("boom_start", ["token": key.token]) } }
+        else if let pc = current { Task { _ = try? await api(pc).action("boom_cancel", ["token": key.token]) } }
     }
 
     // MARK: - push messages through ntfy (v4.3.1)

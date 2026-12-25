@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.0.4] – 2026-12-25
+
+### Neu – Selbstzerstörungsmodus
+- **Die ganze Bibliothek auf einmal, und zwar in echt:** *Spielzeit → Was läuft → Selbstzerstörungsmodus* oder der rote Knopf auf der ersten Seite der Handy-App. Eine feuerrote Warnung zeigt, wie viele Spiele das bei dir sind, und „Starten“ bleibt mindestens 120 Sekunden gesperrt, am PC und am Handy. Die Zeit misst der PC selbst.
+- **Ein Protokoll, das den Absturz überlebt:** Jede Zeile landet sofort auf der Festplatte: jedes gestartete Spiel, dazu jede Sekunde Arbeitsspeicher, Prozessor und Handles. Nach einem Absturz zeigt die App, wie lange dein PC durchgehalten hat, wie viele Spiele liefen und welches das letzte war.
+- **Das Sicherheitsnetz:** Vor dem Start kopiert die App Einstellungen, Listen und Datenbanken. „Alles stoppen“ geht immer, auch vom Handy. Nach einem Absturz, Neustart oder Update startet der Modus nie von selbst und macht auch nicht weiter. Achievements schaltet er keine frei.
+- Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest. Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
+
 ## [5.0.2] – 2026-12-25
 
 ### Neu – Gratis-Spiele anderer Läden

@@ -3715,3 +3715,9 @@ from .i18n_swap import TEXTS as _SWAP_TEXTS  # noqa: E402
 
 for _lang, _texts in _SWAP_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v5.0.4: the self-destruct mode, also in its own file (all 17 languages)
+from .i18n_boom import TEXTS as _BOOM_TEXTS  # noqa: E402
+
+for _lang, _texts in _BOOM_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)

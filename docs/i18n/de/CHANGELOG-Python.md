@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.0.4] – 2026-12-25
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
+
 ## [5.0.3] – 2026-12-25
 
 ### Neu – Doppelte Sammelkarten mit Freunden tauschen

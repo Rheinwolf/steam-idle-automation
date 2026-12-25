@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.0.4] – 2026-12-25
+
+### Eklendi – Kendini imha modu
+- **Tüm kütüphane bir seferde, hem de gerçekten:** *Oyun süresi → Ne çalışsın → Kendini imha modu* ya da telefon uygulamasının ilk sayfasındaki kırmızı düğme. Ateş kırmızısı bir uyarı sizde kaç oyun olduğunu gösterir ve “Başlat” hem bilgisayarda hem telefonda en az 120 saniye kilitli kalır. Süreyi bilgisayarın kendisi ölçer.
+- **Çökmeden sağ çıkan günlük:** her satır hemen diske yazılır: başlayan her oyun ve her saniye bellek, işlemci ve tanıtıcılar. Bir çökmeden sonra uygulama bilgisayarın ne kadar dayandığını, kaç oyunun çalıştığını ve sonuncusunun hangisi olduğunu gösterir.
+- **Güvenlik ağı:** başlamadan önce uygulama ayarları, listeleri ve veritabanlarını kopyalar. “Her şeyi durdur” telefondan da her zaman çalışır. Mod bir çökme, yeniden başlatma veya güncellemeden sonra asla kendiliğinden başlamaz ya da devam etmez ve başarım açmaz.
+- Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın. Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
+
 ## [5.0.2] – 2026-12-25
 
 ### Eklendi – Diğer mağazalardaki ücretsiz oyunlar

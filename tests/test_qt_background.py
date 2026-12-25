@@ -65,7 +65,7 @@ class Base:
     def request_stop(self): self.stopped = True
     def post(self, fn): fn()
     def _run(self, mode, runner): self.runners[mode] = runner
-    def _stop_mode(self, mode): self._want = [m for m in self._want if m != mode]
+    def _stop_mode(self, mode, forget=True): self._want = [m for m in self._want if m != mode]
 
 
 class Engine(engine_lifecycle.LifecycleMixin, Base):

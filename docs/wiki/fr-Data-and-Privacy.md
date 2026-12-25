@@ -44,6 +44,8 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `keys_redeemed.json` | clés activées, **masquées** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
 | `steam_idle.log` (+ parties) | fichier journal |
+| `self_destruct_….log` (5.0.4) | Mode autodestruction : journaux de plantage, un par lancement |
+| `self_destruct_backup/` (5.0.4) | Mode autodestruction : copies des réglages, listes et bases de données d’avant les trois derniers lancements |
 | `accounts/` (4.0.2) | listes et réglages des comptes non utilisés, un dossier par compte, secrets chiffrés ; `steam_backup/` contient les sauvegardes des réglages de Steam. Le paquet de transfert ne contient que les données de connexion du compte utilisé |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Retour à une ancienne version: Copier réglages et listes avant un retour en arrière |
 | `screenshots/` (4.0.6) | sauvegardes des captures supprimées (`shots_backup_dir` change le dossier). Les noms des éléments du Workshop sont demandés à Steam sans ton compte et mis en cache |

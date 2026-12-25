@@ -20,6 +20,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import playlists as pl
 from ..library import Game
 from ..scheduler import select_games
+from . import boom
 from .common import DecimalBox, IntBox, NameDialog, ask, flow_row, guard_wheel, mnemonic_safe, plain, tell
 from .side_panel import CheckLine
 from .tables import Column, ListTable
@@ -211,6 +212,9 @@ class PlaylistsDialog(ToolDialog):
             side.addLayout(row)
             sides.addLayout(side, 1)
         self.viewLayout.addWidget(self.both, 1)
+        self.boom_btn = boom.red_button(t("boom_name") + " …", self.buttonGroup)
+        self.boom_btn.clicked.connect(lambda _c=False: self._boom())
+        self.buttonLayout.insertWidget(0, self.boom_btn, 1)
         self.filler = QWidget(self)         # keeps the options at the top when there is no list to show
         self.viewLayout.addWidget(self.filler, 1)
         self.viewLayout.addWidget(self.status)
@@ -245,6 +249,10 @@ class PlaylistsDialog(ToolDialog):
         table = ListTable(columns, key, self.t, self, search=False, multi=True)
         table.apply_look(self.s)
         return table
+
+    def _boom(self) -> None:
+        self.done(0)                # one page at a time, and the red one wants all the attention
+        self.win.boom.open()
 
     def _fold(self, out: bool) -> None:
         self.advanced.setVisible(out)

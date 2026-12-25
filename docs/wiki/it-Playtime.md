@@ -64,6 +64,13 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
   - obiettivo delle impostazioni
 - **Avvia anche i giochi della lista di esclusione:** Attenzione: quella lista contiene giochi online con anti-cheat, come Counter-Strike 2. Restano fuori se non decidi diversamente.
 
+## Modalità autodistruzione (5.0.4)
+
+- **Tutta la libreria in un colpo solo, per davvero:** *Tempo di gioco → Cosa gira → Modalità autodistruzione*, o il pulsante rosso nella prima pagina dell’app per telefono. Un avviso rosso fuoco mostra quanti giochi sono nel tuo caso, e «Avvia» resta bloccato per almeno 120 secondi, sul PC e sul telefono. Il tempo lo misura il PC stesso.
+- **Un registro che sopravvive al crash:** ogni riga finisce subito sul disco: ogni gioco avviato e, ogni secondo, memoria, processore e handle. Dopo un crash l’app mostra quanto ha resistito il PC, quanti giochi giravano e quale è stato l’ultimo.
+- **La rete di sicurezza:** prima dell’avvio l’app copia impostazioni, liste e database. «Ferma tutto» funziona sempre, anche dal telefono. La modalità non parte e non riprende mai da sola dopo un crash, un riavvio o un aggiornamento, e non sblocca obiettivi.
+- Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare. È noto che Steam conta 32 giochi insieme. Che ne conti di più non è dimostrato. I giochi esclusi, in prestito o ancora rimborsabili restano fuori.
+
 ## Avvii tu un 33º gioco (4.4.2)
 
 - **Avvii tu un 33º gioco:** Steam conta al massimo 32 giochi alla volta. Se l'idle li occupa tutti e ne avvii un altro, ora ti avvisano una notifica di Windows, l'app del telefono e il registro, perché il tuo gioco potrebbe non ricevere tempo di gioco.

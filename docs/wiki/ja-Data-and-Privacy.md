@@ -44,6 +44,8 @@
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |
 | `steam_idle.log`（＋分割ファイル） | ログファイル |
+| `self_destruct_….log` (5.0.4) | 自爆モード：クラッシュログ、1回につき1つ |
+| `self_destruct_backup/` (5.0.4) | 自爆モード：直近3回の開始前の設定、リスト、データベースのコピー |
 | `accounts/` (4.0.2) | 使用していないアカウントのリストと設定。アカウントごとに 1 フォルダー、秘密情報は暗号化。`steam_backup/` には Steam の設定のバックアップが入ります。移行パッケージに含まれるログイン情報は使用中のアカウントの分だけです |
 | `version_backups/`, `version_back_*.json` (4.6.3) | 以前のバージョンに戻す: 以前のバージョンに戻す前に設定とリストをコピー |
 | `screenshots/` (4.0.6) | 削除したスクリーンショットのバックアップ (`shots_backup_dir` でフォルダーを変更)。ワークショップのアイテム名はアカウントを使わずに Steam に問い合わせ、キャッシュします |

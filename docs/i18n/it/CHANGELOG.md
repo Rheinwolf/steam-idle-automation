@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.0.4] – 2026-12-25
+
+### Aggiunto – Modalità autodistruzione
+- **Tutta la libreria in un colpo solo, per davvero:** *Tempo di gioco → Cosa gira → Modalità autodistruzione*, o il pulsante rosso nella prima pagina dell’app per telefono. Un avviso rosso fuoco mostra quanti giochi sono nel tuo caso, e «Avvia» resta bloccato per almeno 120 secondi, sul PC e sul telefono. Il tempo lo misura il PC stesso.
+- **Un registro che sopravvive al crash:** ogni riga finisce subito sul disco: ogni gioco avviato e, ogni secondo, memoria, processore e handle. Dopo un crash l’app mostra quanto ha resistito il PC, quanti giochi giravano e quale è stato l’ultimo.
+- **La rete di sicurezza:** prima dell’avvio l’app copia impostazioni, liste e database. «Ferma tutto» funziona sempre, anche dal telefono. La modalità non parte e non riprende mai da sola dopo un crash, un riavvio o un aggiornamento, e non sblocca obiettivi.
+- Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare. È noto che Steam conta 32 giochi insieme. Che ne conti di più non è dimostrato. I giochi esclusi, in prestito o ancora rimborsabili restano fuori.
+
 ## [5.0.2] – 2026-12-25
 
 ### Aggiunto – Giochi gratis di altri negozi

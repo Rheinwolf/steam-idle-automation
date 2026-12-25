@@ -440,6 +440,7 @@ steam-idle serve playtime
 | 5.0.1 | App per iPhone: il messenger funziona nella demo e avvisa quando il portachiavi è chiuso | ✅ |
 | 5.0.2 | Mostra e segnala i giochi gratis su Epic, GOG e Prime Gaming, con data di fine e link al negozio | ✅ |
 | 5.0.3 | Scambiare carte doppie una a una con gli amici | ✅ |
+| 5.0.4 | Modalità autodistruzione: tutta la libreria insieme | ✅ |
 
 ## Comunità
 

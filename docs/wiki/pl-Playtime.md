@@ -64,6 +64,13 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
   - cel z ustawień
 - **Uruchamiaj też gry z listy wykluczeń:** Uwaga: na tej liście są gry online z ochroną przed oszustwami, np. Counter-Strike 2. Pozostają wyłączone, chyba że zdecydujesz inaczej.
 
+## Tryb samozniszczenia (5.0.4)
+
+- **Cała biblioteka za jednym razem, i to naprawdę:** *Czas gry → Co działa → Tryb samozniszczenia* albo czerwony przycisk na pierwszej stronie aplikacji na telefon. Ogniście czerwone ostrzeżenie pokazuje, ile to u ciebie gier, a „Start” jest zablokowany przez co najmniej 120 sekund, na komputerze i na telefonie. Czas mierzy sam komputer.
+- **Dziennik, który przeżyje awarię:** każdy wiersz trafia od razu na dysk: każda uruchomiona gra, a co sekundę pamięć, procesor i uchwyty. Po awarii aplikacja pokazuje, jak długo wytrzymał komputer, ile gier działało i która była ostatnia.
+- **Siatka bezpieczeństwa:** przed startem aplikacja kopiuje ustawienia, listy i bazy danych. „Zatrzymaj wszystko” działa zawsze, także z telefonu. Po awarii, restarcie lub aktualizacji tryb nigdy nie rusza ani nie wznawia się sam i nie odblokowuje osiągnięć.
+- To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz. Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
+
 ## Sam uruchamiasz 33. grę (4.4.2)
 
 - **Sam uruchamiasz 33. grę:** Steam liczy najwyżej 32 gry naraz. Gdy idle zajmuje wszystkie, a ty uruchomisz jeszcze jedną, informują cię o tym teraz powiadomienie Windows, aplikacja w telefonie i dziennik, bo twoja własna gra może nie dostać czasu gry.

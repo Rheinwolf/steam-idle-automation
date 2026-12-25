@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.0.4] – 2026-12-25
+
+### Dodano – Tryb samozniszczenia
+- **Cała biblioteka za jednym razem, i to naprawdę:** *Czas gry → Co działa → Tryb samozniszczenia* albo czerwony przycisk na pierwszej stronie aplikacji na telefon. Ogniście czerwone ostrzeżenie pokazuje, ile to u ciebie gier, a „Start” jest zablokowany przez co najmniej 120 sekund, na komputerze i na telefonie. Czas mierzy sam komputer.
+- **Dziennik, który przeżyje awarię:** każdy wiersz trafia od razu na dysk: każda uruchomiona gra, a co sekundę pamięć, procesor i uchwyty. Po awarii aplikacja pokazuje, jak długo wytrzymał komputer, ile gier działało i która była ostatnia.
+- **Siatka bezpieczeństwa:** przed startem aplikacja kopiuje ustawienia, listy i bazy danych. „Zatrzymaj wszystko” działa zawsze, także z telefonu. Po awarii, restarcie lub aktualizacji tryb nigdy nie rusza ani nie wznawia się sam i nie odblokowuje osiągnięć.
+- To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz. Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
+
 ## [5.0.2] – 2026-12-25
 
 ### Dodano – Darmowe gry w innych sklepach

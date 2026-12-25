@@ -284,6 +284,7 @@ struct Status {
     var events: SteamEvents?     // PC v4.0.5+, not in server mode
     var net: Net?                // PC v4.8.9+
     var me: Me?                  // PC v4.9.5+
+    var boom: Boom?              // PC v5.0.4+
 
     init() {}
     init(_ j: JSON) {
@@ -305,7 +306,45 @@ struct Status {
         events = (j["steam_events"] as? JSON).map(SteamEvents.init)
         net = (j["net"] as? JSON).map(Net.init)
         me = (j["me"] as? JSON).map(Me.init)
+        boom = (j["boom"] as? JSON).map(Boom.init)
     }
+}
+
+/// v5.0.4: the self-destruct mode of the PC. `phase` is "", clearing, running or stopping.
+struct Boom: Equatable {
+    /// What the PC's crash log still knows about the last time.
+    struct Crash: Equatable {
+        var crashed = false, rebooted = false, began = "", seconds = 0, peak = 0, total = 0, last = "", freeMB = -1
+        init(_ j: JSON) {
+            crashed = J.b(j["crashed"]); rebooted = J.b(j["rebooted"]); began = J.s(j["began"]); seconds = J.i(j["seconds"]); peak = J.i(j["peak"])
+            total = J.i(j["total"]); last = J.s(j["last"]); freeMB = J.i(j["ram_free_mb"], -1)
+        }
+    }
+
+    var phase = "", ready = false, count = 0, running = 0, failed = 0, freeMB = -1
+    var before: Crash?
+    var on: Bool { !phase.isEmpty }
+
+    init(_ j: JSON) {
+        phase = J.s(j["phase"]); ready = J.b(j["ready"]); count = J.i(j["count"]); running = J.i(j["running"]); failed = J.i(j["failed"])
+        freeMB = J.i(j["ram_free_mb"], -1); before = (j["before"] as? JSON).map(Crash.init)
+    }
+}
+
+/// The PC's answer to "arm": a key that works only after `seconds` and is forgotten `open` seconds later.
+struct Armed: Identifiable, Equatable {
+    var token = "", seconds = 120, open = 600, count = 0, needMB = 0, freeMB = -1, totalMB = -1
+    var at: ContinuousClock.Instant // this phone's own clock, it also runs while the phone sleeps
+    var id: String { token }
+
+    init(_ j: JSON, at: ContinuousClock.Instant = .now) {
+        token = J.s(j["token"]); seconds = max(120, J.i(j["seconds"], 120)); open = J.i(j["open"], 600); count = J.i(j["count"])
+        needMB = J.i(j["need_mb"]); freeMB = J.i(j["ram_free_mb"], -1); totalMB = J.i(j["ram_total_mb"], -1); self.at = at
+    }
+
+    /// Seconds until "Start" works, rounded up.
+    func left(_ now: ContinuousClock.Instant = .now) -> Int { min(seconds, max(0, Int((Double(seconds) - (now - at) / .seconds(1)).rounded(.up)))) }
+    func over(_ now: ContinuousClock.Instant = .now) -> Bool { now - at > .seconds(seconds + open) }
 }
 
 struct GamePage { var total: Int; var offset: Int; var items: [Game] }

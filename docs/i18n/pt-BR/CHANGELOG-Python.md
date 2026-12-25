@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.0.4] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
+
 ## [5.0.3] – 2026-12-25
 
 ### Adicionado – Trocar cartas repetidas com amigos

@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.4] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
+
 ## [5.0.3] – 2026-12-25
 
 ### Added – Swap spare trading cards with friends

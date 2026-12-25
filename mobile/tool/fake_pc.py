@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
+from steam_idle.self_destruct import Gate  # noqa: E402
 
 VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text(encoding="utf-8").strip()
 GAMES = [
@@ -43,6 +44,7 @@ class FakeBridge:
         self.push = False
         self.login = "idle"
         self.road = None
+        self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v5.0.4: the real timer in front of a pretend bang
         self.outage = "none"
         self.folder = tempfile.TemporaryDirectory()
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
@@ -83,7 +85,7 @@ class FakeBridge:
             "free": {"running": self.free, "available": True, "waiting": 12, "claimed": 120, "skipped": 3,
                      "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
                      "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed")},
-            "active": active, "tripwire": self._tripwire(), "steam_events": self._events(), "net": self._net(),
+            "active": active, "tripwire": self._tripwire(), "steam_events": self._events(), "net": self._net(), "boom": self._boom(),
         }
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -130,6 +132,18 @@ class FakeBridge:
 
     def _tripwire(self) -> dict:
         return {"state": "ok", "checked": int(time.time()) - 540, "games": self.slots, "problems": [], "learned_minutes": 4}
+
+    def _boom(self) -> dict:
+        """v5.0.4: a library of 1284 games that starts on paper, and the note of a PC that did not survive."""
+        out = {"phase": "running" if self.boom else "", "count": 1284, "ready": True, "timer": 120, "need_mb": 1284 * 45,
+               "ram_free_mb": 9216, "ram_total_mb": 16384, "cpu": 12}
+        if self.boom:
+            on = min(1284, int((time.time() - self.boom) * 4))
+            out.update(running=on, starting=0, failed=0, waiting=1284 - on, ram_free_mb=max(120, 9216 - on * 45))
+        if self.crashed:
+            out["before"] = {"crashed": True, "rebooted": True, "noted": "", "began": "2026-12-25 11:46:36", "seconds": 312, "peak": 417,
+                             "launched": 420, "total": 1284, "last": "Hades", "ram_free_mb": 96, "end": "", "log": "boom.log"}
+        return out
 
     def _net(self) -> dict:
         """v4.8.9: the PC was offline for a while, and Steam has nearly everything."""
@@ -211,7 +225,21 @@ class FakeBridge:
         self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
         if action == "achievements_start" and body.get("confirm") is not True:
             return {"ok": False, "error": "confirm required"}
-        if action in ("playtime_start", "playtime_stop"):
+        if action == "boom_arm":
+            return {"ok": True, "token": self.gate.arm(), "seconds": 120, "open": 600, **{
+                k: v for k, v in self._boom().items() if k in ("count", "need_mb", "ram_free_mb", "ram_total_mb")}}
+        if action == "boom_start":
+            no = self.gate.use(body.get("token"))
+            if no:
+                return {"ok": False, "error": f"boom: {no}"}
+            self.boom = time.time()
+        elif action == "boom_cancel":
+            self.gate.cancel(body.get("token") or "")
+        elif action == "boom_stop":
+            self.boom = 0.0
+        elif action == "boom_seen":
+            self.crashed = False
+        elif action in ("playtime_start", "playtime_stop"):
             self.playtime = action.endswith("start")
         elif action in ("achievements_start", "achievements_stop"):
             self.ach = action.endswith("start")

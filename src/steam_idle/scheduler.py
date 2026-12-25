@@ -613,6 +613,8 @@ class Job:
     """One running worker process."""
 
     turned_away = False             # v4.7.4: Steam did not let this game connect
+    remembered = True               # its hours go into the history of this program
+    flags = 0                       # more creation flags for Windows, see self_destruct.py
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
@@ -655,7 +657,7 @@ class Job:
         self.process = subprocess.Popen(
             cmd,
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            stdin=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW,
+            stdin=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW | self.flags,
         )
         dlog_debug(
             "sched",
@@ -665,7 +667,8 @@ class Job:
         )
         self._reader = threading.Thread(target=self._read, args=(on_line,), daemon=True)
         self._reader.start()
-        play_history.watch(self, play_history.ACH if achievements_only else play_history.IDLE)
+        if self.remembered:
+            play_history.watch(self, play_history.ACH if achievements_only else play_history.IDLE)
 
     def _read(self, on_line) -> None:
         assert self.process.stdout is not None

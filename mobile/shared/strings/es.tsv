@@ -634,6 +634,22 @@ net_li_free	Free Packages esperó y continúa
 net_close	Entendido
 net_checking	El PC estuvo sin conexión. Comparando con Steam…
 net_title	Corte de internet
+boom_name	Modo autodestrucción
+boom_warning	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones)
+boom_text	Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar.
+boom_unproven	Se sabe que Steam cuenta 32 juegos a la vez. No está demostrado que cuente más. Los juegos excluidos, prestados o aún reembolsables quedan fuera.
+boom_ram	Memoria necesaria: unos %1$s GB. Libre ahora: %2$s de %3$s GB.
+boom_wait	«Iniciar» se desbloquea en %1$s. Aprovecha para guardar todo.
+boom_open	«Iniciar» está desbloqueado. ¿Está todo guardado?
+boom_go	Iniciar todo
+boom_stop	Detener la autodestrucción
+boom_live	%1$s de %2$s en marcha, %3$s con error, %4$s GB de memoria libre
+boom_clearing	Preparando: los juegos en marcha terminan y se guardan los ajustes …
+boom_stopping	La autodestrucción termina. Todos los juegos se cierran …
+boom_crash_pc	La última vez el PC no sobrevivió.
+boom_crash_app	La última vez el programa no sobrevivió.
+boom_crash_facts	Inicio %1$s, aguantó %2$s, hasta %3$s de %4$s juegos, memoria libre al final: %5$s, último juego iniciado: %6$s.
+boom_seen	Entendido
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

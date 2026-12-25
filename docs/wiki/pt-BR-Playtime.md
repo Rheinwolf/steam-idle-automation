@@ -64,6 +64,13 @@ Uma playlist comporta até 32 jogos favoritos. Um botão os inicia e eles rodam 
   - meta das configurações
 - **Rodar também jogos da lista de exclusão:** Cuidado: essa lista contém jogos online com antitrapaça, como Counter-Strike 2. Eles ficam de fora, a menos que você queira diferente.
 
+## Modo autodestruição (5.0.4)
+
+- **A biblioteca inteira de uma vez, de verdade:** *Tempo de jogo → O que roda → Modo autodestruição*, ou o botão vermelho na primeira página do app do celular. Um aviso vermelho-fogo mostra quantos jogos são no seu caso, e “Iniciar” fica bloqueado por pelo menos 120 segundos, no PC e no celular. Quem mede o tempo é o próprio PC.
+- **Um registro que sobrevive à queda:** cada linha vai direto para o disco: cada jogo iniciado e, a cada segundo, memória, processador e handles. Depois de uma queda, o app mostra quanto tempo o PC aguentou, quantos jogos rodavam e qual foi o último.
+- **A rede de segurança:** antes do início, o app copia configurações, listas e bancos de dados. “Parar tudo” sempre funciona, também pelo celular. O modo nunca inicia nem continua sozinho depois de uma queda, reinício ou atualização, e não desbloqueia conquistas.
+- Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar. Sabe-se que a Steam conta 32 jogos ao mesmo tempo. Não há prova de que conte mais. Jogos excluídos, emprestados ou ainda reembolsáveis ficam de fora.
+
 ## Você mesmo inicia um 33º jogo (4.4.2)
 
 - **Você mesmo inicia um 33º jogo:** o Steam conta no máximo 32 jogos ao mesmo tempo. Se o idle ocupar todos e você iniciar mais um, agora uma notificação do Windows, o app do celular e o registro avisam, pois o seu próprio jogo pode não receber tempo de jogo.

@@ -634,6 +634,22 @@ net_li_free	Free Packages 已等待并继续
 net_close	知道了
 net_checking	电脑断过网，正在与 Steam 核对…
 net_title	网络中断
+boom_name	自毁模式
+boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
+boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
+boom_unproven	已知 Steam 可同时计算 32 款游戏，能否计算更多尚无证据。已排除、借来的以及仍可退款的游戏不会启动。
+boom_ram	所需内存：约 %1$s GB。当前可用：%2$s / %3$s GB。
+boom_wait	“开始”将在 %1$s 后解锁。请趁此时间保存所有内容。
+boom_open	“开始”已解锁。一切都保存了吗？
+boom_go	全部启动
+boom_stop	停止自毁
+boom_live	运行中 %1$s / %2$s，失败 %3$s，可用内存 %4$s GB
+boom_clearing	准备中：正在结束运行中的游戏并备份设置…
+boom_stopping	自毁正在结束，所有游戏正在关闭…
+boom_crash_pc	上次电脑没能撑住。
+boom_crash_app	上次程序没能撑住。
+boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
+boom_seen	知道了
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

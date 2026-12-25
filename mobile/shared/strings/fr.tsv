@@ -634,6 +634,22 @@ net_li_free	Free Packages a attendu et continue
 net_close	D'accord
 net_checking	Le PC était hors ligne. Comparaison avec Steam…
 net_title	Panne d'internet
+boom_name	Mode autodestruction
+boom_warning	ATTENTION ! Ce mode lance TOUTE VOTRE BIBLIOTHÈQUE EN MÊME TEMPS !! (Chez vous : %1$s applications)
+boom_text	Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer.
+boom_unproven	On sait que Steam compte 32 jeux à la fois. Rien ne prouve qu'il en compte plus. Les jeux exclus, empruntés ou encore remboursables restent à l'écart.
+boom_ram	Mémoire nécessaire : environ %1$s Go. Libre en ce moment : %2$s sur %3$s Go.
+boom_wait	« Démarrer » se débloque dans %1$s. Profitez-en pour tout enregistrer.
+boom_open	« Démarrer » est débloqué. Tout est enregistré ?
+boom_go	Tout démarrer
+boom_stop	Arrêter l'autodestruction
+boom_live	%1$s sur %2$s en cours, %3$s en échec, %4$s Go de mémoire libre
+boom_clearing	Préparation : les jeux en cours s'arrêtent, les réglages sont sauvegardés …
+boom_stopping	L'autodestruction se termine. Tous les jeux se ferment …
+boom_crash_pc	La dernière fois, le PC n'a pas survécu.
+boom_crash_app	La dernière fois, le programme n'a pas survécu.
+boom_crash_facts	Début %1$s, durée %2$s, jusqu'à %3$s jeux sur %4$s, mémoire libre à la fin : %5$s, dernier jeu lancé : %6$s.
+boom_seen	Compris
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

@@ -44,6 +44,8 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `keys_redeemed.json` | redeemed keys, **masked** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | phone remote certificate |
 | `steam_idle.log` (+ parts) | log file |
+| `self_destruct_….log` (5.0.4) | Self-destruct mode: crash logs, one per run |
+| `self_destruct_backup/` (5.0.4) | Self-destruct mode: copies of settings, lists and databases from before the last three starts |
 | `accounts/` (4.0.2) | lists and settings of the accounts not in use, one folder per account, secrets encrypted; `steam_backup/` holds the backups of the Steam settings. The transfer package only contains the login data of the account in use |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Downgrade: Copy settings and lists before a downgrade |
 | `screenshots/` (4.0.6) | backups of deleted screenshots (`shots_backup_dir` changes the folder). Names of Workshop items are asked from Steam without your account and cached |

@@ -485,6 +485,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_hours` | 12 | Karten tauschen – Karten von Freunden gelten so viele Stunden als aktuell (5.0.3) |
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (5.0.3) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (5.0.3) |
+| `boom_timer_seconds` | 120 | Selbstzerstörungsmodus – Sicherheits-Timer (Sekunden, mindestens 120) (5.0.4) |
+| `boom_kinds` | game, free, app, extra, family | Selbstzerstörungsmodus – Was startet (5.0.4) |
+| `boom_excluded` | off | Selbstzerstörungsmodus – Auch ausgeschlossene Spiele starten (5.0.4) |
+| `boom_wave` | 10 | Selbstzerstörungsmodus – Spiele je Welle (5.0.4) |
+| `boom_wave_pause` | 1.0 | Selbstzerstörungsmodus – Pause zwischen zwei Wellen (Sekunden) (5.0.4) |
+| `boom_minutes` | 0 | Selbstzerstörungsmodus – Beenden nach (Minuten, 0 = bis ich stoppe) (5.0.4) |
+| `boom_min_free_mb` | 0 | Selbstzerstörungsmodus – Notbremse: beenden unter (MB freier Arbeitsspeicher, 0 = aus) (5.0.4) |
+| `boom_low_priority` | on | Selbstzerstörungsmodus – Prozessor zuerst Windows und dem Protokoll überlassen (5.0.4) |
+| `boom_resume` | on | Selbstzerstörungsmodus – Danach mit dem weitermachen, was vorher lief (5.0.4) |
+| `boom_backup` | on | Selbstzerstörungsmodus – Einstellungen und Datenbanken vor dem Start sichern (5.0.4) |
+| `boom_beat_seconds` | 1.0 | Selbstzerstörungsmodus – Crash-Protokoll: Zustand notieren alle (Sekunden) (5.0.4) |
+| `boom_keep_logs` | 10 | Selbstzerstörungsmodus – So viele Crash-Protokolle behalten (5.0.4) |
 | `mw_on` | on | Preisalarm – Preise der Merkliste prüfen (empfohlen) (4.9.9) |
 | `mw_minutes` | 30 | Preisalarm – Prüfen alle … Minuten (4.9.9) |
 | `mw_desktop` | on | Preisalarm – Meldung auf diesem PC (4.9.9) |

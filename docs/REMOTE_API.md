@@ -305,7 +305,26 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `library_reload` | – | |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs |
+| `boom_arm`, `boom_start`, `boom_cancel`, `boom_stop`, `boom_seen` | see "Self-destruct mode" | the whole library at once (5.0.4) |
 | `notify_test` (4.7.5) | – | records a `notice`, so every phone that listens shows a test message |
+
+## Self-destruct mode (5.0.4)
+
+Starts the entire library at the same time. Offered when `capabilities` contains `boom`; phones that may only look get `403` as usual.
+
+1. `{"action": "boom_arm"}` → `{"ok": true, "token": "…", "seconds": 120, "open": 600, "count": 1284, "need_mb": 57780, "ram_free_mb": 9216, "ram_total_mb": 16384}`.
+   The PC's timer runs from now on, never less than 120 seconds. Show the warning (`boom_warning` with `count`) and keep "Start" locked for `seconds`.
+2. `{"action": "boom_start", "token": "…"}` works once, from `seconds` to `seconds + open` after arming. Too early, unknown, used up or
+   without a token: `400` with `error`. The PC measures the time itself and forgets every token when the program restarts.
+3. `{"action": "boom_cancel", "token": "…"}` when the person leaves the page. `{"action": "boom_stop"}` ends the mode at any time.
+   `{"action": "boom_seen"}` puts the crash report away.
+
+While it is on, `playtime_start`, `achievements_start` and `game_toggle` are refused.
+
+`GET /api/v1/status` has a `boom` object: `phase` (`""` = off, `clearing`, `running`, `stopping`), `count`, `ready` (the library is loaded),
+`timer`, `need_mb`, `ram_free_mb`, `ram_total_mb`, `cpu` (`-1` = unknown); while it is on also `running`, `starting`, `failed`, `waiting`, `peak`,
+`last`, `seconds` and `log`. After a run there is `before`: `crashed`, `rebooted` (the whole PC went down, not only the program), `began`, `seconds`,
+`peak`, `launched`, `total`, `last`, `ram_free_mb`, `end`, `log`. Show it when `crashed` is true.
 
 ## Phones and rights (4.9.5)
 

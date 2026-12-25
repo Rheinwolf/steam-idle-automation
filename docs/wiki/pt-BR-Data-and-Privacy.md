@@ -44,6 +44,8 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
 | `steam_idle.log` (+ partes) | arquivo de log |
+| `self_destruct_….log` (5.0.4) | Modo autodestruição: registros de queda, um por execução |
+| `self_destruct_backup/` (5.0.4) | Modo autodestruição: cópias de configurações, listas e bancos de dados de antes dos três últimos inícios |
 | `accounts/` (4.0.2) | listas e configurações das contas que não estão em uso, uma pasta por conta, segredos criptografados; `steam_backup/` guarda os backups das configurações da Steam. O pacote de transferência só contém os dados de login da conta em uso |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Voltar a uma versão anterior: Copiar configurações e listas antes de voltar de versão |
 | `screenshots/` (4.0.6) | backups das capturas excluídas (`shots_backup_dir` muda a pasta). Os nomes dos itens da Oficina são pedidos à Steam sem a sua conta e ficam em cache |

@@ -91,6 +91,9 @@ class TourTest {
         // the PC was offline: its report lies over the app, once
         see(By.text("The PC was offline, but all is well"), 30_000); see(By.text("Playtime arrived at Steam")); shoot("outage")
         tap("All right")
+        // it did not survive the self-destruct mode either: that report stays on top until somebody has read it
+        see(By.textContains("last game started: Hades")); shoot("crash"); tap("Got it")
+        assertTrue("the report about the crash stays", phone.wait(Until.gone(By.textContains("last game started: Hades")), 15_000))
         see(By.text("GAMING-PC")); see(By.desc("Stop Playtime")); shoot("home")
 
         stop("lists") { tap("Lists"); see(By.textContains("Portal 2")); shoot("lists") }
@@ -103,6 +106,20 @@ class TourTest {
         stop("start and stop") {
             repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
             press(By.desc("Stop Playtime")); press(By.desc("Start Playtime")); see(By.desc("Stop Playtime"))
+        }
+        // the way in lies at the very end of the page. Pressing "start" before the timer is over does nothing
+        stop("self-destruct") {
+            val across = phone.displayWidth / 2
+            var more = 2 // once it shows up, on to the real end: the bar at the bottom must not cover it
+            for (i in 0..12) {
+                if (phone.hasObject(By.text("Self-destruct mode")) && more-- == 0) break
+                phone.swipe(across, phone.displayHeight * 6 / 10, across, phone.displayHeight * 3 / 10, 40)
+                Thread.sleep(800)
+            }
+            tap("Self-destruct mode"); see(By.textContains("ENTIRE LIBRARY AT ONCE")); see(By.textContains("unlocks in")); shoot("self-destruct")
+            tap("Start everything"); Thread.sleep(3000); see(By.textContains("unlocks in"))
+            tap("Cancel"); assertTrue("the warning stays", phone.wait(Until.gone(By.textContains("unlocks in")), 15_000))
+            again()
         }
         // the seal of the messenger works in the finished app too, on this Android: the pretend PC repeats every message
         stop("messenger") {

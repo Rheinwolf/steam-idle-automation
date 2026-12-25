@@ -450,6 +450,7 @@ steam-idle serve playtime
 | 5.0.1 | iPhone app: the messenger works in the demo, and says so when the Keychain is closed | ✅ |
 | 5.0.2 | Shows and reports free games at Epic, GOG and Prime Gaming, with end date and link to the store page | ✅ |
 | 5.0.3 | Swap spare trading cards one for one with friends | ✅ |
+| 5.0.4 | Self-destruct mode: the whole library at once | ✅ |
 
 ## For developers
 

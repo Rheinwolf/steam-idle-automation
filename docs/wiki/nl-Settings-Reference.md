@@ -485,6 +485,18 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (5.0.3) |
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (5.0.3) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (5.0.3) |
+| `boom_timer_seconds` | 120 | Zelfvernietigingsmodus – Veiligheidstimer (seconden, minstens 120) (5.0.4) |
+| `boom_kinds` | game, free, app, extra, family | Zelfvernietigingsmodus – Wat start (5.0.4) |
+| `boom_excluded` | off | Zelfvernietigingsmodus – Ook uitgesloten games starten (5.0.4) |
+| `boom_wave` | 10 | Zelfvernietigingsmodus – Games per golf (5.0.4) |
+| `boom_wave_pause` | 1.0 | Zelfvernietigingsmodus – Pauze tussen twee golven (seconden) (5.0.4) |
+| `boom_minutes` | 0 | Zelfvernietigingsmodus – Stoppen na (minuten, 0 = tot ik stop) (5.0.4) |
+| `boom_min_free_mb` | 0 | Zelfvernietigingsmodus – Noodrem: stoppen onder (MB vrij geheugen, 0 = uit) (5.0.4) |
+| `boom_low_priority` | on | Zelfvernietigingsmodus – Processor eerst aan Windows en het log laten (5.0.4) |
+| `boom_resume` | on | Zelfvernietigingsmodus – Daarna verdergaan met wat eerst draaide (5.0.4) |
+| `boom_backup` | on | Zelfvernietigingsmodus – Instellingen en databases vooraf veiligstellen (5.0.4) |
+| `boom_beat_seconds` | 1.0 | Zelfvernietigingsmodus – Crashlog: toestand noteren elke (seconden) (5.0.4) |
+| `boom_keep_logs` | 10 | Zelfvernietigingsmodus – Crashlogs bewaren (5.0.4) |
 | `mw_on` | on | Prijsalarm – Prijzen van de volglijst controleren (aanbevolen) (4.9.9) |
 | `mw_minutes` | 30 | Prijsalarm – Controleren elke … minuten (4.9.9) |
 | `mw_desktop` | on | Prijsalarm – Melding op deze pc (4.9.9) |
