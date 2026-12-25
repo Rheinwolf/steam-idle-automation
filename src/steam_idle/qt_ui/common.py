@@ -7,16 +7,17 @@ import io
 import threading
 import unicodedata
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QEvent, QObject, Qt, QUrl, Signal
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtCore import QEvent, QObject, QRect, Qt, QUrl, Signal
+from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit,
                                 SpinBox, SubtitleLabel, setCustomStyleSheet)
 
+from .. import qr
 from ..config import Settings
 from . import scrolling
 
@@ -273,3 +274,23 @@ def tell(win, text: str, *, error: bool = False, title: str = "") -> None:
                                                           parent=win)
     for label in (bar.titleLabel, bar.contentLabel):    # names from phones, shops and Steam are never HTML
         label.setTextFormat(Qt.TextFormat.PlainText)
+
+
+def qr_pixmap(text: str, size: int, ratio: float = 1.0) -> Optional[QPixmap]:
+    rows = qr.matrix(text)
+    if rows is None:
+        return None
+    n = len(rows) + 4                                       # two white modules around it
+    cell = max(1, int(size * ratio) // n)                   # whole pixels: sharp edges for the camera
+    side = max(int(size * ratio), cell * n)
+    pix = QPixmap(side, side)
+    pix.fill(QColor("white"))
+    p = QPainter(pix)
+    start = (side - cell * len(rows)) // 2
+    for y, row in enumerate(rows):
+        for x, dark in enumerate(row):
+            if dark:
+                p.fillRect(QRect(start + x * cell, start + y * cell, cell, cell), QColor("black"))
+    p.end()
+    pix.setDevicePixelRatio(ratio)
+    return pix

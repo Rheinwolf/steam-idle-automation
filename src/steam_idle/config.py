@@ -778,6 +778,9 @@ class Settings:
     remote_read_log: bool = True          # phones that may only look see the log too
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
+    remote_relay_pair: bool = True        # a new phone may be paired through the mailbox (v5.1.0)
+    remote_invite_minutes: int = 10       # how long such a QR code is valid
+    remote_invite_phones: int = 1         # how many phones it lets in
     remote_away_days: int = 0             # sign off phones that did not ask for so many days, 0 = never
     # v4.9.6 messenger between this PC and the phones, end-to-end encrypted (see chat_options.py)
     chat_on: bool = True

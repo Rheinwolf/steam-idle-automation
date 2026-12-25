@@ -48,8 +48,10 @@ data class Pc(
     }
 }
 
-/** What a QR code or the typed fields say. [https] null = only an address was typed. */
-data class PairTarget(val host: String, val port: Int, val token: String, val https: Boolean? = null, val fp: String = "", val secret: String = "") {
+/** What a QR code or the typed fields say. [https] null = only an address was typed. [invite]: pair through the mailbox (v5.1.0). */
+data class PairTarget(
+    val host: String, val port: Int, val token: String, val https: Boolean? = null, val fp: String = "", val secret: String = "", val invite: RelayWay? = null,
+) {
     fun pc() = Pc("", host, port, token, fp = fp, secret = secret)
 }
 
@@ -59,7 +61,10 @@ object Pairing {
     /** "abcd-efgh " -> "ABCDEFGH" */
     fun code(raw: String) = raw.uppercase().filter { it in 'A'..'Z' || it in '0'..'9' }
 
-    /** `https://<ip>:<port>/?t=<code>&fp=<fingerprint>&s=<secret>`, or `host:port` with the [code] typed beside it. */
+    /**
+     * `https://<ip>:<port>/?t=<code>&fp=<fingerprint>&s=<secret>`, or `host:port` with the [code] typed beside it.
+     * `https://<mailbox>/#a=<access>&i=<key>` is an invitation, which works from anywhere.
+     */
     fun parse(text: String, code: String = ""): PairTarget? {
         val raw = text.trim()
         if (raw.isEmpty()) return null
@@ -68,6 +73,11 @@ object Pairing {
         val host = uri.host?.removeSurrounding("[", "]").orEmpty()
         if (uri.scheme?.lowercase() !in setOf("http", "https") || host.isEmpty()) return null
         fun query(key: String) = runCatching { uri.getQueryParameter(key) }.getOrNull().orEmpty()
+        val hidden = uri.encodedFragment.orEmpty().split('&').associate { it.substringBefore('=') to it.substringAfter('=', "") }
+        if (named && "i" in hidden) {
+            val box = JSONObject().put("url", "${uri.scheme}://${uri.encodedAuthority}").put("access", hidden["a"]).put("key", hidden["i"])
+            return RelayWay.of(box)?.let { PairTarget(host, uri.port, "", https = true, invite = it) }
+        }
         val token = code(query("t").ifEmpty { code })
         if (token.isEmpty()) return null
         val fp = fingerprint(query("fp"))

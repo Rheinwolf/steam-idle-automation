@@ -10,6 +10,8 @@ a sealed letter there and gets the PC's sealed answer back.
   A new pairing code changes those keys too, so phones that were locked out stay outside.
 * From v4.9.5 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
   so one phone can be signed off: the box closes its door and tells it why, and its letters open nothing here.
+* From v5.1.0 a phone can also be paired this way (:meth:`Relay.invite`): the QR code holds a key to the box and one
+  for sealing, both only for this. The PC answers such a letter with nothing but the pairing.
 * A letter is accepted once and only for two minutes, so a copy of it is worth nothing.
 * A letter is answered by this program's own web server, asked over 127.0.0.1. So the phone sees exactly
   what it sees at home, minus what the settings hold back.
@@ -39,10 +41,10 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, NamedTuple, Optional
+from typing import Any, Callable, Iterable, NamedTuple, Optional, Union
 from urllib.parse import urlsplit
 
-from . import __version__, chat_options, remote_tls
+from . import __version__, chat_options, remote_server, remote_tls
 from . import phones as ph
 from .steam_login import encode_ws_frame
 from .steam_stream import StreamError, WebSocketLine
@@ -187,14 +189,16 @@ class Home:
     cert_file: Path
     phones: tuple[ph.Key, ...] = ()     # those with a secret of their own
     who: Optional[ph.Key] = None        # the one who asks, None = somebody with the shared code
+    invite: Optional[ph.Invite] = None  # for a phone that is not paired yet
 
 
 def home_of(server: Any) -> Optional[Home]:
     """``server`` = :class:`remote_server.RemoteServer` or None."""
     if server is None or not server.running or not server.encrypted or server.tls is None or not server.pair_secret:
         return None
-    return Home(server.port, server.pair_secret, Path(server.tls.cert_file),
-                getattr(server, "phones", None).keys() if getattr(server, "phones", None) is not None else ())
+    phones = getattr(server, "phones", None)
+    return Home(server.port, server.pair_secret, Path(server.tls.cert_file), phones.keys() if phones is not None else (),
+                invite=phones.invited() if phones is not None else None)
 
 
 def ask_home(home: Home, method: str, path: str, body: Any = None, timeout: float = 15.0) -> tuple[int, Any]:
@@ -241,8 +245,9 @@ class Postman:
     """Opens the letters, has them answered and seals the answers. Any thread."""
 
     def __init__(self, tr: Callable[[], Callable[..., str]], *, clock: Callable[[], float] = time.time,
-                 ask: Callable[..., tuple[int, Any]] = ask_home) -> None:
-        self._tr, self._clock, self._ask = tr, clock, ask
+                 ask: Callable[..., tuple[int, Any]] = ask_home,
+                 welcome: Callable[[str, dict[str, Any]], tuple[int, Any]] = lambda _id, _body: (410, {"ok": False})) -> None:
+        self._tr, self._clock, self._ask, self._welcome = tr, clock, ask, welcome
         self._lock = threading.Lock()
         self._seen: dict[bytes, float] = {}
         self._cache: dict[tuple[str, str], Keys] = {}
@@ -257,11 +262,13 @@ class Postman:
                 found = self._cache[(key, secret)] = make_keys(key, secret)
             return found
 
-    def _open(self, letter: bytes, o: dict[str, Any], home: Home) -> Optional[tuple[Keys, dict[str, Any], Optional[ph.Key]]]:
+    def _open(self, letter: bytes, o: dict[str, Any], home: Home
+              ) -> Optional[tuple[Keys, dict[str, Any], Union[ph.Key, ph.Invite, None]]]:
         """Nothing on the letter says who it is from: the key that opens it does. None = nobody's key."""
-        for who in (None, *home.phones):
+        for who in (None, *home.phones, *([home.invite] if home.invite else [])):
             try:
-                keys = self._keys(o["remote_relay_key"], who.secret if who else home.pair_secret)
+                keys = self._keys(who.key, ph.road_access(o["remote_relay_access"], who.road)) if isinstance(who, ph.Invite) \
+                    else self._keys(o["remote_relay_key"], who.secret if who else home.pair_secret)
                 return keys, unseal(keys.up, letter, ASK), who
             except LetterError:
                 continue
@@ -284,14 +291,17 @@ class Postman:
         if opened is None:
             return None
         keys, asked, who = opened
-        if who is not None and who.out:
+        if isinstance(who, ph.Invite):
+            status, content = self._handle(asked, letter[1:13], o, home, who)
+        elif who is not None and who.out:
             status, content = 401, {"error": "signed out", "signed_out": True, "phones": True}
         else:
             status, content = self._handle(asked, letter[1:13], o, dataclasses.replace(home, who=who))
         out = {"v": 1, "t": int(self._clock()), "s": status, "b": content}
         return seal(keys.down, out, _reply_to(letter))
 
-    def _handle(self, asked: dict[str, Any], nonce: bytes, o: dict[str, Any], home: Home) -> tuple[int, Any]:
+    def _handle(self, asked: dict[str, Any], nonce: bytes, o: dict[str, Any], home: Home,
+                guest: Optional[ph.Invite] = None) -> tuple[int, Any]:
         now = self._clock()
         try:
             late = abs(now - float(asked.get("t") or 0)) > WINDOW
@@ -305,6 +315,11 @@ class Postman:
         if method not in ("GET", "POST") or not isinstance(path, str) or not path.startswith(API) \
                 or not re.fullmatch(r"[!-~]{1,2000}", path) or ".." in path.split("?")[0]:
             return 400, {"error": "bad request"}
+        if guest is not None:           # not paired yet: it may do that and nothing else
+            if method != "POST" or path != API + "phones" or not isinstance(body, dict) or body.get("do") != "join":
+                return 403, {"ok": False, "error": "pair first"}
+            self.last = now
+            return self._welcome(guest.id, body)
         held = refused(o, method, path, body)
         if held:
             return 403, {"ok": False, "error": self._tr()("rl_held_" + held)}
@@ -460,8 +475,8 @@ class Relay:
                  server: Callable[[], Any], log: Callable[[str], None], *,
                  line: Callable[[str, str], RelayLine] = RelayLine) -> None:
         self._settings, self._tr, self._server, self._log, self._line = settings, tr, server, log, line
-        self.postman = Postman(tr)
-        self._lock = threading.Lock()
+        self.postman = Postman(tr, welcome=self._welcome)
+        self._lock, self._list_lock = threading.Lock(), threading.Lock()
         self._o = options_from({})
         self._where = ("", "")              # address and key of the running thread
         self._stop = threading.Event()
@@ -515,10 +530,11 @@ class Relay:
         phones.box_version(line.version)
         if line.version < 3:
             return
-        names = phones.road_list()
-        if self._listed != (line, names):
-            self._listed = (line, names)
-            line.tell_phones(names)
+        with self._list_lock:               # the newest list has to be the last one
+            names = phones.road_list()
+            if self._listed != (line, names):
+                self._listed = (line, names)
+                line.tell_phones(names)
 
     def _ring(self) -> None:
         """Once a second at most, however much happened."""
@@ -574,6 +590,52 @@ class Relay:
         on = bool(encrypted and o["remote_relay"] and is_set_up(o))
         return {"enabled": on, "encrypted": encrypted, "url": o["remote_relay_url"] if on else "",
                 "access": self.access_of(o, phone) if on else "", "key": o["remote_relay_key"] if on else ""}
+
+    # -- pairing on the road (v5.1.0)
+    def can_invite(self) -> str:
+        """"" = yes, else why not, in the user's language."""
+        t, s = self._tr(), self.state()
+        phones = self._phones
+        if phones is None or not phones.options()["remote_relay_pair"]:
+            return t("rl_pair_off")
+        with self._lock:
+            old = self._open is not None and self._open.version < 3
+        return "" if s["state"] == "on" and not old else t("rl_box_old") if s["state"] == "on" else self.line()
+
+    def invite(self) -> str:
+        """A new invitation; the answer is its link for the QR code. Raises :class:`RelayError` ("off") when it cannot be."""
+        why, phones = self.can_invite(), self._phones
+        if why or phones is None:
+            raise RelayError("off", why)
+        phones.invite()
+        self._list()                        # the box has to know it before the phone comes
+        return self.invite_link()
+
+    def invite_link(self) -> str:
+        """"" = there is no valid invitation. The keys stand behind the "#", which a browser never sends anywhere."""
+        phones, o = self._phones, options_from(self._settings())
+        found = phones.invited() if phones is not None else None
+        if found is None or not is_set_up(o):
+            return ""
+        return f"{o['remote_relay_url']}/#a={ph.road_access(o['remote_relay_access'], found.road)}&i={found.key}"
+
+    def _welcome(self, ident: str, body: dict[str, Any]) -> tuple[int, Any]:
+        """Any thread: a phone wants in with an invitation. It gets what it would have learned at home, but not the
+        shared code: it has a key of its own from the first second."""
+        phones, server = self._phones, self._server()
+        try:
+            if phones is None or server is None or server.tls is None:
+                raise ph.PhoneError("invite", 410)
+            row = phones.redeem(ident, body)
+        except ph.PhoneError as exc:
+            return exc.status, {"ok": False, "error": self._tr()("ph_err_" + exc.code), "code": exc.code}
+        phones.touch(row["id"], "cloudflare")
+        self._list()                        # before the answer, on the same line: its next letter gets through
+        places = remote_server.local_addresses()
+        i = remote_server.used_address(places, str(getattr(self._settings(), "remote_address", "") or ""))
+        return 200, {"ok": True, "phone": row, "pc": {
+            "name": socket.gethostname(), "host": places[i][0] if i >= 0 else "", "port": server.port,
+            "fp": server.tls.fingerprint, "relay": self.answer(True, row["id"]), "road": self.road(row["id"])}}
 
     def state(self) -> dict[str, Any]:
         o, home = options_from(self._settings()), home_of(self._server())

@@ -242,7 +242,7 @@ def cmd_quit(args) -> int:
 
 # -- phone remote ---------------------------------------------------------------------------------------
 def cmd_remote(args) -> int:
-    from . import qr, remote_server, remote_tls
+    from . import remote_server, remote_tls
     if args.switch in ("on", "off"):
         code = _config_set("remote_enabled", args.switch == "on", quiet=True)
         if code != EXIT_OK:
@@ -275,17 +275,22 @@ def cmd_remote(args) -> int:
     out(f"Pairing code  {remote_server.pretty_token(s.remote_token)}")
     if len(ips) > 1:
         out(f"Also          {', '.join(ips[1:])}")
-    rows = None if args.no_qr else qr.matrix(url, strong=False)
-    if rows is None and not args.no_qr:
-        out(f"No QR code: the Python package '{qr.PACKAGE}' is missing (pip install {qr.PACKAGE}). "
-            "Type the address and the code into the phone app.")
-    if rows is not None:
-        out("Scan with the phone app (keep it to yourself, it is the key to your remote):")
-        n = len(rows)
-        dark = [[0 <= x < n and 0 <= y < n and rows[y][x] for x in range(-2, n + 2)] for y in range(-2, n + 3)]
-        for y in range(0, len(dark) - 1, 2):  # two rows per line; light modules are drawn (dark terminals)
-            out("".join(" ▄▀█"[2 * (not up) + (not down)] for up, down in zip(dark[y], dark[y + 1])))
+    if not args.no_qr:
+        _print_qr(url, "Type the address and the code into the phone app.")
     return EXIT_OK
+
+
+def _print_qr(link: str, instead: str) -> None:
+    from . import qr
+    rows = qr.matrix(link, strong=False)
+    if rows is None:
+        out(f"No QR code: the Python package '{qr.PACKAGE}' is missing (pip install {qr.PACKAGE}). {instead}")
+        return
+    out("Scan with the phone app (keep it to yourself, it is the key to your remote):")
+    n = len(rows)
+    dark = [[0 <= x < n and 0 <= y < n and rows[y][x] for x in range(-2, n + 2)] for y in range(-2, n + 3)]
+    for y in range(0, len(dark) - 1, 2):  # two rows per line; light modules are drawn (dark terminals)
+        out("".join(" ▄▀█"[2 * (not up) + (not down)] for up, down in zip(dark[y], dark[y + 1])))
 
 
 # -- the paired phones -------------------------------------------------------------------------------------
@@ -408,6 +413,21 @@ def cmd_relay(args) -> int:
         if code == EXIT_OK:
             out(t("rl_done"))
         return code
+    if args.what == "pair":
+        client = _client()
+        if client is None:
+            err("The phone needs an answer, so the program has to run: open the window or start: steam-idle serve")
+            return EXIT_FAILED
+        got = client.call("relay_pair", {})
+        if not got.get("ok"):
+            err(str(got.get("error")))
+            return EXIT_FAILED
+        out(t("rl_pair_hint"))
+        if not args.no_qr:
+            _print_qr(got["link"], "Copy the link into the phone app.")
+        out(got["link"])
+        out(t("rl_pair_left", time=time.strftime("%H:%M", time.localtime(got["until"])), n=got["phones"]))
+        return EXIT_OK
     if args.what in ("on", "off", "remove"):
         code = _config_store(relay_setup.FORGET if args.what == "remove" else {"remote_relay": args.what == "on"})
         if code != EXIT_OK:
@@ -698,7 +718,7 @@ def cmd_serve(args) -> int:
     engine.control = control.ControlServer(
         UiThreadBridge(engine, engine.post), kind=control.KIND_SERVER, on_quit=engine.request_stop,
         on_reload=lambda: engine.post(engine.reload_settings),
-        allow_achievements=lambda: engine.settings.cli_achievements, phones=engine.phones)
+        allow_achievements=lambda: engine.settings.cli_achievements, phones=engine.phones, relay=engine.phone_relay)
     for name in ("SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), engine.request_stop)
@@ -816,7 +836,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("value", nargs="?", help="role: read, control or admin; rename: the new name")
 
     p = add("relay", cmd_relay, "phone remote on the road through your own Cloudflare account, without a VPN", json_flag=False)
-    p.add_argument("what", nargs="?", choices=("show", "setup", "test", "on", "off", "remove"), default="show")
+    p.add_argument("what", nargs="?", choices=("show", "setup", "pair", "test", "on", "off", "remove"), default="show",
+                   help="pair: a QR code for a phone that is not in this network (v5.1.0)")
+    p.add_argument("--no-qr", action="store_true", help="with pair: only the link")
 
     p = add("notify-test", cmd_notify_test, "test message to Discord, Telegram, Home Assistant or your own address", json_flag=False)
     p.add_argument("target", nargs="?", choices=("discord", "telegram", "home", "web"), help="only this one (default: all that are set up)")

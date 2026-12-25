@@ -161,7 +161,8 @@ class LifecycleMixin:
             self._control_stop()
         elif self.control is None:
             server = control.ControlServer(UiThreadBridge(self, self.post), kind=control.KIND_WINDOW,
-                                           allow_achievements=lambda: self.settings.cli_achievements, phones=self.phones)
+                                           allow_achievements=lambda: self.settings.cli_achievements, phones=self.phones,
+                                           relay=self.phone_relay)
             try:
                 server.start()
                 self.control = server

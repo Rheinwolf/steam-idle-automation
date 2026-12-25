@@ -40,8 +40,8 @@ class Base(unittest.TestCase):
         step(3)
         return dict(self.got)
 
-    def server(self, bridge) -> remote_server.RemoteServer:
-        server = remote_server.RemoteServer(bridge, version="4.5.9")
+    def server(self, bridge, phones=None) -> remote_server.RemoteServer:
+        server = remote_server.RemoteServer(bridge, version="4.5.9", phones=phones)
         info = remote_tls.CertStore(cfg.DATA_DIR).ensure("never", 30, "days", starting=False)
         server.start(free_port(), "ABCD2345", host="127.0.0.1", tls=info, pair_secret="secret")
         self.addCleanup(server.stop)
@@ -95,7 +95,7 @@ class QtTest(Base):
         self.assertEqual(part.said.text(), win.t("rl_done"))
         self.assertTrue(all(w.isHidden() for w in part.steps))
         self.assertEqual(part.state.text(), win.t("rl_state_home"))
-        engine._remote = self.server(engine)
+        engine._remote = self.server(engine, engine.phones)
         engine.phone_relay.tick()
         self.addCleanup(engine.phone_relay.close)
         while engine.phone_relay.state()["state"] != "on" and time.monotonic() < end:
@@ -105,6 +105,26 @@ class QtTest(Base):
             time.sleep(0.01)
         part.tick()
         self.assertIn("Works", part.said.text())
+        # v5.1.0: a phone that is not in this network
+        self.assertTrue(part.pairing.isHidden())
+        part.pair_button.click()
+        self.assertFalse(part.pairing.isHidden() or part.qr.isHidden())
+        self.assertIn("lets in: 1", part.pair_left.text())
+        part.copy_button.click()
+        link = qapp.clipboard().text()
+        self.assertTrue(link.startswith(self.box.url + "/#a=") and link == engine.phone_relay.invite_link())
+        part.pair_button.click()
+        self.assertNotEqual(engine.phone_relay.invite_link(), link)
+        engine.phones.redeem(engine.phones.invited().id, {"secret": rr.new_key(), "name": "Far away"})
+        part.tick()
+        self.assertEqual((part.pair_left.text(), part.qr.isHidden()), (win.t("rl_pair_used"), True))
+        part.end_button.click()
+        self.assertTrue(part.pairing.isHidden() and part.pair_over.isHidden())
+        part.pair_button.click()
+        engine.phones._clock = lambda: time.time() + 3600
+        part.tick()
+        self.assertEqual((part.pairing.isHidden(), part.pair_over.text()), (True, win.t("ph_err_invite")))
+        engine.phones._clock = time.time
         s.remote_enabled = True
         phone = page.parts()["remote"]
         phone.tick()

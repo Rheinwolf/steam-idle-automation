@@ -214,15 +214,29 @@ final class API: @unchecked Sendable {
     /// The post office of the messenger (v4.9.6); what goes through is sealed already.
     func chat(_ method: String, _ what: String, _ body: JSON? = nil) async throws -> JSON { try await call(method, "chat/\(what)", body: body) }
 
+    /// What a new phone brings to the PC: the `key` it signs with from now on, and how it is shown there.
+    private static func joining(_ key: String) async -> JSON {
+        let v = ProcessInfo.processInfo.operatingSystemVersion
+        let (name, kind, system) = await MainActor.run { (UIDevice.current.name, UIDevice.current.model, UIDevice.current.systemName) }
+        return ["do": "join", "secret": key, "name": name, "model": kind, "os": "\(system) \(v.majorVersion).\(v.minorVersion)", "app": AppInfo.version]
+    }
+
+    /// Pairs through the letter box (v5.1.0): the PC lets this phone in with its own `key` and tells what it would have learned at home.
+    static func join(_ invite: RelayWay, key: String) async throws -> JSON {
+        let (code, json) = try await invite.call(pairSecret: invite.access, "POST", "phones", body: joining(key))
+        if code == 429 { throw ApiError.locked }
+        if code == 408 { throw ApiError.road("key") }
+        let err = J.s(json["error"])
+        if code >= 400 || !J.b(json["ok"], true) { throw ApiError.server(code: code, text: err.isEmpty ? "HTTP \(code)" : err) }
+        return json
+    }
+
     /// Gets this phone a key of its own, and the way to the letter box that belongs to it. `p` and `s`: what the PC just said.
     func settle(_ p: Ping, _ s: Status) async throws {
         var me = s.me
         if !pc.own, pc.encrypted, !pc.key.isEmpty, p.canPhones {
-            let v = ProcessInfo.processInfo.operatingSystemVersion
-            let (name, kind, system) = await MainActor.run { (UIDevice.current.name, UIDevice.current.model, UIDevice.current.systemName) }
             do {
-                let row = J.m(try await call("POST", "phones", body: ["do": "join", "secret": pc.key, "name": name, "model": kind,
-                    "os": "\(system) \(v.majorVersion).\(v.minorVersion)", "app": AppInfo.version])["phone"])
+                let row = J.m(try await call("POST", "phones", body: API.joining(pc.key))["phone"])
                 let id = J.s(row["id"])
                 if !id.isEmpty { learn { $0.phone = id }; me = try await status().me }
             } catch ApiError.server {} // the list is full: the shared code still works
@@ -332,7 +346,8 @@ final class API: @unchecked Sendable {
     /// The PC does not know this phone's own key: an older program or older settings are back. Then the shared code may still open.
     private func shared(_ error: ApiError, _ go: () async throws -> JSON) async throws -> JSON {
         let own = pc
-        guard own.own, ApiMemory.shared.doubt(own.phone) else { throw error }
+        // paired through the letter box it has no shared code to fall back to
+        guard own.own, !(own.token.isEmpty && own.secret.isEmpty), ApiMemory.shared.doubt(own.phone) else { throw error }
         pc.phone = ""
         do {
             let got = try await go()
@@ -356,6 +371,7 @@ final class API: @unchecked Sendable {
     private func renewPin(_ seen: String) async throws -> String {
         var last = seen
         for own in (pc.own ? [true, false] : [false]) { // an older program only knows the shared secret
+            if !own && pc.secret.isEmpty { continue } // a proof made with nothing is one that everybody can make
             let json: JSON, got: String
             do { (json, got) = try await once("GET", own ? "cert?phone=\(pc.phone)" : "cert", auth: false, trustAny: true) } catch ApiError.server { continue }
             let expected = SiaCrypto.certProof(secret: own ? pc.key : pc.secret, fingerprintHex: got)

@@ -7,6 +7,8 @@ import io.github.rheinwolf.steamidle.remote.core.ChatPost
 import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
+import io.github.rheinwolf.steamidle.remote.core.PairTarget
+import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Refused
@@ -22,6 +24,7 @@ import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.b64
 import io.github.rheinwolf.steamidle.remote.core.random
+import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.Line
 import io.github.rheinwolf.steamidle.remote.watch.News
@@ -297,6 +300,48 @@ class PcTest {
         refuses<SignedOut> { one.api.status() }
         assertTrue(one.pc.gone && one.pc.relay == null)
         assertEquals(two.pc.phone, two.api.status().me!!.id)
+    }
+
+    @Test fun pairedFromAnywhere() = runBlocking {
+        val home = sealed("SIA_FAKE_PC_ROAD"); val link = Api(home).action("test_invite"); val invite = Pairing.parse(link)!!.invite!!
+        val safe = store(folder.newFolder()); val m = AppModel(safe, disk = Dispatchers.Unconfined)
+        assertTrue(m.pairError, m.pair(Pairing.parse(link)))
+        val pc = m.pcs.single()
+        assertEquals(listOf("GAMING-PC", home.fp, "", ""), listOf(pc.name, pc.fp, pc.token, pc.secret))
+        assertTrue(pc.own && pc.relay != null && pc.relay!!.access != invite.access && pc.road.length > 5)
+        val phone = Kept(pc.copy(host = "127.0.0.1", port = 1))
+        Api.forgetWays()
+        assertEquals(pc.phone, phone.api.status().me!!.id)
+        assertEquals(true, Api.wayOf(phone.pc))
+        Api.forgetWays()
+        assertEquals(pc.phone, Api(pc.copy(host = home.host, port = home.port)).status().me!!.id) // and at home without the mailbox
+
+        assertTrue(m.pair(Pairing.parse(link))) // the same phone once more: no second one
+        assertEquals(pc.phone, m.pcs.single().phone)
+        val other = AppModel(store(folder.newFolder()), disk = Dispatchers.Unconfined)
+        assertFalse(other.pair(Pairing.parse(link))) // it was for one phone
+        assertEquals(t("err_invite"), other.pairError)
+        assertEquals(403, refuses<Refused> { Api(home.copy(port = 1, relay = invite, secret = invite.access)).status() }.code) // good for pairing only
+        Api(home).action("test_invite") // a new one: the one before is void
+        withTimeout(10_000) { while (other.pair(Pairing.parse(link)) || other.pairError != t("err_invite")) delay(200) }
+        assertTrue(other.pcs.isEmpty())
+        phone.api.manage("leave")
+    }
+
+    /** Without a shared secret nobody may talk this phone into another certificate. */
+    @Test fun noProofOutOfNothing() = runBlocking {
+        val pc = sealed("SIA_FAKE_PC_TLS").copy(fp = "ab".repeat(32), secret = "", token = "", key = random(32).b64(), phone = "abcdefghijkm")
+        refuses<WrongCert> { Api(pc).status() }
+        Unit
+    }
+
+    @Test fun vpnIsNamed() = runBlocking {
+        fun model(on: Boolean) = AppModel(store(folder.newFolder()), object : Phone { override val vpn get() = on }, Dispatchers.Unconfined)
+        for ((on, host, text) in listOf(Triple(true, "nobody.lan", "err_vpn"), Triple(false, "nobody.lan", "err_offline"), Triple(true, "nobody.ts.net", "err_offline"))) {
+            val m = model(on)
+            assertFalse(m.pair(PairTarget(host, 1, "ABCDEFGH", https = true, fp = "ab".repeat(32))))
+            assertEquals(t(text), m.pairError)
+        }
     }
 
     @Test fun theServiceSaysItOnce() = runBlocking {

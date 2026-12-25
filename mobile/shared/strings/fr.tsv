@@ -11,8 +11,10 @@ pair_port	Port
 pair_code	Code d'appairage
 pair_connect	Connecter
 pair_checking	Vérification…
-pair_tailscale	En déplacement ? Associez d'abord le téléphone à la maison, puis configurez « Télécommande en déplacement (sans VPN) » dans les réglages du PC. Ou installez Tailscale sur les deux appareils et utilisez l'adresse 100.x du PC.
+pair_tailscale	Ce téléphone n'est pas sur le Wi-Fi du PC ou un VPN bloque ? Sur le PC, ouvrez Réglages → Télécommande → « Associer un téléphone de n'importe où » et scannez ce QR code. Il faut la boîte aux lettres dans votre compte Cloudflare. Avec Tailscale sur les deux appareils, l'adresse 100.x du PC marche aussi.
 err_offline	PC injoignable. Est-il allumé et sur le même réseau ? En déplacement, il faut la boîte aux lettres ou Tailscale.
+err_vpn	Le PC ne répond pas et un VPN est actif sur ce téléphone. Un VPN bloque souvent le chemin vers le PC sur votre propre Wi-Fi. Ce qui aide : choisissez « Associer un téléphone de n'importe où » sur le PC et scannez ce QR code, ou autorisez les connexions au réseau local (LAN) dans l'application VPN, ou suspendez le VPN pendant l'association. Un VPN sur le PC peut aussi être en cause.
+err_invite	Ce QR code n'est plus valable. Créez-en un nouveau sur le PC.
 err_auth	Code d'appairage incorrect. Appaire le PC à nouveau.
 err_locked	Trop de codes erronés. Attends une minute et réessaie.
 err_api	Ce PC utilise une version plus récente de la télécommande. Mets cette app à jour.
@@ -662,4 +664,4 @@ road_relay	Connecté par votre boîte aux lettres.
 road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'a pas Internet.
 road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
 road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
-road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle.
+road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle. Ou scannez le QR code « Associer un téléphone de n'importe où » sur le PC.

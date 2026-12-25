@@ -32,6 +32,7 @@ from typing import Any, Callable, Optional
 
 from . import __version__, config as cfg, key_vault
 from .phones import PhoneError
+from .remote_relay import RelayError
 
 KIND_WINDOW = "window"
 KIND_SERVER = "server"
@@ -70,13 +71,13 @@ class ControlServer:
 
     def __init__(self, bridge: Any, *, kind: str, on_quit: Optional[Callable[[], None]] = None,
                  on_reload: Optional[Callable[[], None]] = None, file: Optional[Path] = None,
-                 allow_achievements: Callable[[], bool] = lambda: True, phones: Any = None) -> None:
+                 allow_achievements: Callable[[], bool] = lambda: True, phones: Any = None, relay: Any = None) -> None:
         self.bridge = bridge
         self.kind = kind
         self.on_quit = on_quit
         self.on_reload = on_reload
         self.allow_achievements = allow_achievements
-        self.phones = phones
+        self.phones, self.relay = phones, relay
         self.token = ""
         self.started = time.time()
         self._file = file
@@ -150,6 +151,13 @@ class ControlServer:
                 except PhoneError as exc:
                     return {"ok": False, "error": exc.code}
             return {"ok": True, "phones": self.phones.rows(), "shared": self.phones.shared_row()}
+        if cmd == "relay_pair" and self.relay is not None:      # v5.1.0
+            try:
+                link = self.relay.invite()
+            except RelayError as exc:
+                return {"ok": False, "error": exc.detail}
+            found = self.phones.invited()
+            return {"ok": True, "link": link, "until": found.until, "phones": found.left}
         if cmd == "reload":
             if self.on_reload is None:
                 return {"ok": False, "error": "the window reads its settings only when it starts"}

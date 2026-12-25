@@ -259,6 +259,8 @@ class FakeBridge:
                 threading.Timer(float(body["value"]), lambda: srv.feed.emit("notice", text="Test")).start()
             else:
                 srv.feed.emit("notice", text="Test")
+        elif action == "test_invite":  # tests: the link that the QR code for pairing on the road would show
+            return {"ok": True, "message": self.road.invite()}
         elif action not in ("library_reload", "game_toggle", "push_test"):
             return {"ok": False, "error": f"unknown action: {action}"}
         return {"ok": True, "message": f"OK: {action}"}
