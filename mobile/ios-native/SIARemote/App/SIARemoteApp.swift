@@ -26,6 +26,7 @@ struct SIARemoteApp: App {
                 #endif
         }
         .onChange(of: phase) { _, p in
+            if p == .active { model.wakeUp() }
             if p == .background && model.pcs.contains(where: { $0.notify }) { Background.schedule() }
         }
     }

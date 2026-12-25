@@ -4,7 +4,7 @@ The API is documented in ``docs/REMOTE_API.md``.
 
 Security: every API call needs the 8-character pairing code (``Authorization:
 Bearer <code>``) or, from v3.6.5, a one-time code made from the pairing secret
-(``Authorization: SIA-OTP <8 digits>``, TOTP/RFC 6238, see ``remote_tls``). From v4.9.2 a phone app has a
+(``Authorization: SIA-OTP <8 digits>``, TOTP/RFC 6238, see ``remote_tls``). From v4.9.5 a phone app has a
 secret of its own (``Authorization: SIA-PHONE <id> <8 digits>``) and rights of its own, see ``phones``; they are
 checked here for every request. After ``max_failures`` wrong codes an address is locked out
 for ``lockout_seconds``. With encryption on (the default) the server speaks
@@ -199,7 +199,7 @@ def discover_answer(request: bytes, port: int, pair_secret: str, tls: bool,
                     secrets_: Collection[str] = ()) -> Optional[bytes]:
     """Answer to a UDP broadcast of the phone app looking for its PC at a new address.
     Only the port and a secret-derived ID (``remote_tls.pc_id``) – no name, no code.
-    v4.9.2: a phone with a secret of its own (one of ``secrets_``) names the ID it is looking for."""
+    v4.9.5: a phone with a secret of its own (one of ``secrets_``) names the ID it is looking for."""
     if not pair_secret or len(request) < DISCOVER_MIN_BYTES or not request.startswith(DISCOVER_MAGIC):
         return None
     wanted = re.match(rb" ([0-9a-f]{16})(?![0-9a-f])", request[len(DISCOVER_MAGIC):])
@@ -518,7 +518,7 @@ class RemoteServer:
         """The answer in the language of the PC."""
         return self.tr(key) if self.tr is not None else plain
 
-    # -- rights (v4.9.2) --------------------------------------------------------
+    # -- rights (v4.9.5) --------------------------------------------------------
     def _option(self, key: str) -> bool:
         return self.phones is None or bool(self.phones.options()[key])
 
@@ -704,7 +704,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             self._json(403, {"ok": False, "error": server.say(key, plain), "role": who.role, "denied": key[3:]})
 
         def _phones(self, method: str, who: ph.Who, phones: ph.Phones) -> None:
-            """v4.9.2: a phone brings its own key ("join") or goes ("leave"); an admin phone manages the others."""
+            """v4.9.5: a phone brings its own key ("join") or goes ("leave"); an admin phone manages the others."""
             admin = ph.may(who.role, ph.ADMIN)
             if method == "GET":
                 if not admin:

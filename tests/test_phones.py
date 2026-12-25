@@ -1,4 +1,4 @@
-"""Every phone by itself (v4.9.2): own key, own rights, signing off at home and on the road."""
+"""Every phone by itself (v4.9.5): own key, own rights, signing off at home and on the road."""
 from __future__ import annotations
 
 import contextlib
@@ -40,7 +40,7 @@ class Program:
         self.saves = 0
         self.phones = ph.Phones(lambda: self.s, self.save, self.renew, clock=lambda: self.now)
         self.bridge = FakeBridge()
-        self.server = rs.RemoteServer(self.bridge, version="4.9.2", phones=self.phones)
+        self.server = rs.RemoteServer(self.bridge, version="4.9.5", phones=self.phones)
         info = None
         if tls:
             tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
@@ -83,7 +83,7 @@ class Phone:
 
     def join(self, header: str):
         return self.p.ask(header, "POST", "phones", {"do": "join", "secret": self.secret, "name": self.name, "model": "Pixel 10",
-                                                     "os": "Android 17", "app": "4.9.2"})
+                                                     "os": "Android 17", "app": "4.9.5"})
 
     @property
     def header(self) -> str:
@@ -122,7 +122,7 @@ class ListTest(unittest.TestCase):
     def test_the_key_to_the_box(self):
         access = rr.new_key()
         key = ph.road_access(access, "abcdefgh1234")
-        self.assertTrue(rr._key_bytes(key))                 # phone apps before v4.9.2 take it as well
+        self.assertTrue(rr._key_bytes(key))                 # phone apps before v4.9.5 take it as well
         self.assertNotEqual(key, ph.road_access(access, "abcdefgh1235"))
         self.assertEqual(rr._key_bytes(key)[:8].hex(), ph.road_name("abcdefgh1234"))
 

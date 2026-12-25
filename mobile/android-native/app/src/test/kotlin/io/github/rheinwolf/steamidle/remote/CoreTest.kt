@@ -162,7 +162,11 @@ class CoreTest {
         val s = store(dir)
         s.change { listOf(pc) }; s.save(Prefs(road = "only", hidden = setOf("a"))); s.save("a", Watch(5, 6, true))
         val again = store(dir)
-        assertEquals(listOf(pc), again.pcs()); assertEquals(Prefs(road = "only", hidden = setOf("a")), again.prefs()); assertEquals(Watch(5, 6, true), again.watch("a"))
+        val kept = again.pcs().single()
+        assertEquals(pc.copy(key = kept.key), kept); assertEquals(43, kept.key.length); assertEquals(kept, s.pcs().single()) // its own key is made exactly once
+        assertEquals(true to "s", kept.watched to kept.sign); assertEquals(kept.key, kept.copy(phone = "x").sign); assertFalse(kept.copy(gone = true).watched)
+        s.change { l -> l.map { it.copy(phone = "x", gone = true, road = "r") } }; assertEquals(kept.copy(phone = "x", gone = true, road = "r"), store(dir).pcs().single())
+        assertEquals(Prefs(road = "only", hidden = setOf("a")), again.prefs()); assertEquals(Watch(5, 6, true), again.watch("a"))
         assertEquals(Prefs(), Prefs.of(JSONObject())); assertEquals(15, Prefs.of(JSONObject().put("roadMinutes", 1)).roadMinutes)
         val old = folder.newFile()
         assertTrue(io.github.rheinwolf.steamidle.remote.core.Store(folder.newFolder(), Plain, old).cameFromOldApp)

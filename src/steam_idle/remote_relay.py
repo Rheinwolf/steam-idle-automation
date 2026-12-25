@@ -8,7 +8,7 @@ a sealed letter there and gets the PC's sealed answer back.
 * Off until it is set up. Every user has a box of their own; there is no server of this project.
 * Cloudflare cannot read the letters: AES-256-GCM with keys that only the PC and its paired phones know.
   A new pairing code changes those keys too, so phones that were locked out stay outside.
-* From v4.9.2 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
+* From v4.9.5 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
   so one phone can be signed off: the box closes its door and tells it why, and its letters open nothing here.
 * A letter is accepted once and only for two minutes, so a copy of it is worth nothing.
 * A letter is answered by this program's own web server, asked over 127.0.0.1. So the phone sees exactly
@@ -120,7 +120,7 @@ def way_name(t: Callable[..., str], way: str) -> str:
 
 
 def phone_access(access: str) -> str:
-    """The key to the box all phones shared up to v4.9.1. It is made from the PC's, but does not lead back to it."""
+    """The key to the box all phones shared up to v4.9.4. It is made from the PC's, but does not lead back to it."""
     mac = hmac.new(access.encode("ascii"), b"sia-relay-phone-v1", hashlib.sha256).digest()
     return base64.urlsafe_b64encode(mac).decode("ascii").rstrip("=")
 
@@ -391,7 +391,7 @@ class RelayLine(WebSocketLine):
         self.wake()
 
     def tell_phones(self, phones: dict[str, list[str]]) -> None:
-        """v4.9.2: whom the box lets in from now on."""
+        """v4.9.5: whom the box lets in from now on."""
         self._out.append((b"phones " + json.dumps(phones, separators=(",", ":")).encode(), 0x1))
         self.wake()
 

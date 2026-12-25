@@ -723,7 +723,7 @@ class Settings:
     remote_cert_every: int = 30           # with "interval": renew after this many …
     remote_cert_unit: str = "days"        # … "days" or "weeks"
     remote_pair_secret: str = ""          # proves renewed certificates to paired phones; new with "New code"
-    # v4.9.2: every phone by itself, with rights (see phones.py)
+    # v4.9.5: every phone by itself, with rights (see phones.py)
     remote_phones: str = ""               # the paired phones with their secrets (stored encrypted)
     remote_new_role: str = "control"      # what a newly paired phone may do, and the shared code: "read" | "control"
     remote_control_login: bool = True     # phones that may control may sign in to Steam as well; off = only admin phones

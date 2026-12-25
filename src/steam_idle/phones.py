@@ -1,6 +1,6 @@
-"""Every paired phone by itself: who it is, what it may do, and how it is signed off (v4.9.2).
+"""Every paired phone by itself: who it is, what it may do, and how it is signed off (v4.9.5).
 
-Up to v4.9.1 all phones shared one pairing code. Whoever knew it was in, and the only way to get rid of one
+Up to v4.9.4 all phones shared one pairing code. Whoever knew it was in, and the only way to get rid of one
 phone was "New code", which threw all of them out. Now the code in the QR code only opens the door:
 
 * A phone app that comes in with it makes a secret of its own (256 random bits) and leaves it here (:meth:`Phones.join`).

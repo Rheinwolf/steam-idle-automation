@@ -299,7 +299,7 @@ def _phone_list(s: cfg.Settings):
 
 
 def cmd_phones(args) -> int:
-    """Every paired phone by itself (v4.9.2): see them, name them, change their rights, sign one off."""
+    """Every paired phone by itself (v4.9.5): see them, name them, change their rights, sign one off."""
     from .i18n import Translator
     from .phones import SHARED, PhoneError
     t = Translator("en")

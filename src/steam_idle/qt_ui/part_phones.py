@@ -1,4 +1,4 @@
-"""The paired phones in the settings: who is there, what each may do, and signing one off (v4.9.2)."""
+"""The paired phones in the settings: who is there, what each may do, and signing one off (v4.9.5)."""
 from __future__ import annotations
 
 import contextlib
