@@ -33,6 +33,7 @@
 | `steam-idle log` | показывает последние строки журнала |
 | `steam-idle remote on` | включает пульт на телефоне, показывает адрес, код и QR-код |
 | `steam-idle relay show` | пульт вне дома: также `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle relay pair` (5.1.0) | QR-код, который подключает телефон откуда угодно (`--no-qr`: только ссылка) |
 | `steam-idle notify-test` | проверочное сообщение в Discord, Telegram, Home Assistant или на свой адрес (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | показывает сопряжённые телефоны; для одного также `role`, `rename` и `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | показывает настройки или меняет одну |

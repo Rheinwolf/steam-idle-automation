@@ -33,6 +33,7 @@ Immagina la finestra come il cruscotto di un'auto. La riga di comando è il tele
 | `steam-idle log` | mostra le ultime righe del registro |
 | `steam-idle remote on` | attiva il telecomando del telefono, mostra indirizzo, codice e codice QR |
 | `steam-idle relay show` | telecomando fuori casa: anche `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle relay pair` (5.1.0) | codice QR che associa un telefono da ovunque (`--no-qr`: solo il link) |
 | `steam-idle notify-test` | messaggio di prova a Discord, Telegram, Home Assistant o un tuo indirizzo (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | elenca i telefoni associati; anche `role`, `rename` e `remove` per uno solo |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | elenca le impostazioni o ne cambia una |

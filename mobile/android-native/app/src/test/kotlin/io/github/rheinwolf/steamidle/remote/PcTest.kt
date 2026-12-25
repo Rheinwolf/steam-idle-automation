@@ -325,6 +325,7 @@ class PcTest {
         Api(home).action("test_invite") // a new one: the one before is void
         withTimeout(10_000) { while (other.pair(Pairing.parse(link)) || other.pairError != t("err_invite")) delay(200) }
         assertTrue(other.pcs.isEmpty())
+        Api.forgetWays() // it was at home a moment ago, and a command is never sent twice
         phone.api.manage("leave")
     }
 

@@ -548,6 +548,9 @@
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
+| `remote_relay_pair` (5.1.0) | 開 | 透過信箱配對新手機 |
+| `remote_invite_minutes` | 10 | 從任何地方配對：QR 碼有效分鐘數 |
+| `remote_invite_phones` | 1 | 從任何地方配對：一個 QR 碼可配對的手機數 |
 | `chat_on` (4.9.6) | 開 | 此電腦與手機之間的訊息功能 |
 | `chat_between` | 開 | 手機之間可以互傳訊息 |
 | `chat_read_only` | 開 | 僅可檢視的手機也能傳訊息 |

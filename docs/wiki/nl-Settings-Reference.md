@@ -548,6 +548,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
+| `remote_relay_pair` (5.1.0) | aan | Nieuwe telefoons via de postbus koppelen |
+| `remote_invite_minutes` | 10 | Vanaf elke plek koppelen: minuten tot de QR-code verloopt |
+| `remote_invite_phones` | 1 | Vanaf elke plek koppelen: telefoons per QR-code |
 | `chat_on` (4.9.6) | aan | Messenger tussen deze pc en de telefoons |
 | `chat_between` | aan | Telefoons mogen elkaar schrijven |
 | `chat_read_only` | aan | Telefoons die alleen mogen kijken, mogen schrijven |

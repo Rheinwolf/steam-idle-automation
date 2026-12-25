@@ -548,6 +548,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
 | `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |
+| `remote_relay_pair` (5.1.0) | sí | Vincular móviles nuevos por el buzón |
+| `remote_invite_minutes` | 10 | Vincular desde cualquier lugar: minutos hasta que caduca el código QR |
+| `remote_invite_phones` | 1 | Vincular desde cualquier lugar: móviles que admite un código QR |
 | `chat_on` (4.9.6) | sí | Mensajería entre este PC y los móviles |
 | `chat_between` | sí | Los móviles pueden escribirse entre sí |
 | `chat_read_only` | sí | Los móviles que solo pueden ver pueden escribir |

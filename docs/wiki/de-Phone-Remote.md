@@ -199,7 +199,7 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 1. Lege bei Cloudflare ein kostenloses Konto an (oder nimm dein vorhandenes).
 2. Öffne die Token-Seite. Dort ist schon alles ausgefüllt: „Continue to summary“, dann „Create Token“, und kopieren.
 3. Hier einfügen und einrichten. Das Programm benutzt den Token einmal und speichert ihn nicht.
-4. Öffne die Handy-App einmal zu Hause. Sie lernt den Weg von selbst, ohne neuen QR-Code.
+4. Öffne die Handy-App einmal zu Hause. Sie lernt den Weg von selbst, ohne neuen QR-Code. Ein neues Handy koppelst du gleich hier mit einem QR-Code, egal wo es gerade ist.
 
 - **Deinen PC von überall erreichen:** Handy und PC treffen sich an einem kleinen Postfach in deinem eigenen kostenlosen Cloudflare-Konto. Einmal mit wenigen Klicks einrichten, in den Einstellungen in der Gruppe Handy-Fernbedienung. Die Handy-Apps lernen den Weg von selbst, sobald du sie das nächste Mal zu Hause öffnest, ohne neuen QR-Code. Zu Hause reden sie weiter direkt mit dem PC.
 - **Niemand liest mit:** Jede Nachricht wird mit AES-256 versiegelt, bevor sie PC oder Handy verlässt. Cloudflare trägt nur verschlossene Umschläge. In deinem Router wird kein Port geöffnet, und du entscheidest, ob das Handy unterwegs steuern, sich bei Steam anmelden und das Protokoll sehen darf oder nur zuschaut.
@@ -208,6 +208,13 @@ Erreiche diesen PC von überall. Handy und PC treffen sich an einem Postfach in 
 - **Die Adresse bleibt:** Das Programm merkt sich die Adresse im QR-Code. Eine andere gilt erst, wenn du sie bestätigst. Bereits gekoppelte Handys sind davon nicht betroffen.
 - **Worüber läuft es gerade?** Die Karte zeigt, ob dein Handy gerade über WLAN, Tailscale oder Cloudflare verbunden ist oder wann es zuletzt da war. In allen drei PC-Fenstern.
 - Das lässt du normalerweise so. Eine andere Adresse brauchst du nur für Tailscale oder ein zweites Netz, und vor dem Wechsel fragt das Programm nach. Cloudflare steht nicht in der Liste, weil das Handy diesen Weg von selbst findet. (4.6.6)
+
+### Handy von überall koppeln (5.1.0)
+
+- **Kein Heimnetz nötig:** *Einstellungen → Handy-Fernbedienung → Handy von überall koppeln* zeigt einen QR-Code. Scanne ihn mit der Handy-App, über mobile Daten, in einem anderen WLAN oder mit eingeschaltetem VPN. Bisher musste ein Handy einmal im selben WLAN sein.
+- **Eine Einladung, kein Generalschlüssel:** Der QR-Code lässt ein Handy herein, 10 Minuten lang, und kann sonst nichts. Beide Zahlen lassen sich einstellen. Der gemeinsame Kopplungscode steht nicht darin. Das Handy bekommt sofort einen eigenen Schlüssel, du kannst ihm also Rechte geben und es abmelden wie jedes andere.
+- **Das VPN wird beim Namen genannt:** Antwortet der PC nicht und ist ein VPN an, sagt die Handy-App das jetzt und erklärt, was hilft, statt nur „nicht erreichbar“.
+- **Was es braucht:** das Postfach in deinem eigenen Cloudflare-Konto. Ist deines zu alt und muss einmal neu eingerichtet werden, sagt es dir der PC.
 
 ### Der andere Weg: Tailscale (VPN)
 

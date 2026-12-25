@@ -199,7 +199,7 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 1. Załóż bezpłatne konto w Cloudflare (lub użyj swojego).
 2. Otwórz stronę tokenu. Wszystko jest już wypełnione: „Continue to summary”, potem „Create Token” i skopiuj go.
 3. Wklej go tutaj i skonfiguruj. Program używa tokenu tylko raz i go nie zapisuje.
-4. Otwórz raz aplikację w telefonie w domu. Sama pozna drogę, bez nowego kodu QR.
+4. Otwórz raz aplikację w telefonie w domu. Sama pozna drogę, bez nowego kodu QR. Nowy telefon sparujesz tutaj kodem QR, gdziekolwiek jest.
 
 - **Komputer dostępny z każdego miejsca:** telefon i komputer spotykają się przy małej skrzynce na twoim własnym darmowym koncie Cloudflare. Konfigurujesz ją raz kilkoma kliknięciami w ustawieniach, w grupie pilota w telefonie. Aplikacje same poznają drogę, gdy następnym razem otworzysz je w domu, bez nowego kodu QR. W domu nadal łączą się bezpośrednio z komputerem.
 - **Nikt nie czyta:** każda wiadomość jest pieczętowana AES-256, zanim opuści komputer lub telefon. Cloudflare przenosi tylko zamknięte koperty. W routerze nie otwiera się żaden port, a ty decydujesz, czy poza domem telefon może sterować, logować się do Steam i widzieć dziennik, czy tylko patrzeć.
@@ -208,6 +208,13 @@ Połącz się z tym komputerem z każdego miejsca. Telefon i komputer spotykają
 - **Adres zostaje:** program pamięta adres w kodzie QR. Inny zaczyna działać dopiero po potwierdzeniu. Nie dotyczy to już sparowanych telefonów.
 - **Którędy działa teraz?** Karta pokazuje, czy telefon jest połączony przez Wi-Fi, Tailscale czy Cloudflare, albo kiedy był ostatnio. We wszystkich trzech oknach na PC.
 - Zwykle zostawiasz to bez zmian. Inny adres jest potrzebny tylko do Tailscale albo drugiej sieci, a program pyta przed zmianą. Cloudflare nie ma na liście, bo telefon sam znajduje tę drogę. (4.6.6)
+
+### Sparuj telefon z dowolnego miejsca (5.1.0)
+
+- **Bez sieci domowej:** *Ustawienia → Pilot w telefonie → Sparuj telefon z dowolnego miejsca* pokazuje kod QR. Zeskanuj go aplikacją, przez dane komórkowe, w innej sieci Wi-Fi lub z włączonym VPN. Dotąd telefon musiał raz być w tej samej sieci Wi-Fi.
+- **Zaproszenie, nie klucz uniwersalny:** kod QR wpuszcza jeden telefon, przez 10 minut, i do niczego innego się nie nadaje. Obie liczby można ustawić. Wspólnego kodu parowania w nim nie ma. Telefon od razu dostaje własny klucz, więc możesz nadać mu uprawnienia i wylogować go jak każdy inny.
+- **VPN nazwany po imieniu:** gdy komputer nie odpowiada, a VPN jest włączony, aplikacja mówi to teraz i wyjaśnia, co pomaga, zamiast samego „nieosiągalny”.
+- **Czego potrzeba:** skrzynki na własnym koncie Cloudflare. Jeśli twoja jest za stara i trzeba ją skonfigurować ponownie, komputer to powie.
 
 ### Druga droga: Tailscale (VPN)
 

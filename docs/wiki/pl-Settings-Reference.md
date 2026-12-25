@@ -548,6 +548,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
 | `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
+| `remote_relay_pair` (5.1.0) | wł. | Paruj nowe telefony przez skrzynkę |
+| `remote_invite_minutes` | 10 | Parowanie z dowolnego miejsca: minuty do wygaśnięcia kodu QR |
+| `remote_invite_phones` | 1 | Parowanie z dowolnego miejsca: ile telefonów wpuszcza jeden kod QR |
 | `chat_on` (4.9.6) | wł. | Komunikator między tym komputerem a telefonami |
 | `chat_between` | wł. | Telefony mogą pisać do siebie |
 | `chat_read_only` | wł. | Telefony tylko do podglądu mogą pisać |

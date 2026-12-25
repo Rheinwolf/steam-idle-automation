@@ -548,6 +548,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |
+| `remote_relay_pair` (5.1.0) | sì | Associa nuovi telefoni tramite la cassetta postale |
+| `remote_invite_minutes` | 10 | Associazione da ovunque: minuti alla scadenza del codice QR |
+| `remote_invite_phones` | 1 | Associazione da ovunque: telefoni ammessi da un codice QR |
 | `chat_on` (4.9.6) | sì | Messenger tra questo PC e i telefoni |
 | `chat_between` | sì | I telefoni possono scriversi tra loro |
 | `chat_read_only` | sì | I telefoni in sola lettura possono scrivere |

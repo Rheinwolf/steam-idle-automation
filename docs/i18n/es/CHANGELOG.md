@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Añadido – Vincular un móvil desde cualquier lugar, con datos móviles y con una VPN activa
+- **Sin red doméstica:** *Ajustes → Control remoto → Vincular un móvil desde cualquier lugar* muestra un código QR. Escanéalo con la app, con datos móviles, en otra Wi-Fi o con una VPN activa. Hasta ahora el móvil tenía que estar una vez en la misma Wi-Fi.
+- **Una invitación, no una llave maestra:** el código QR deja entrar a un móvil, durante 10 minutos, y no sirve para nada más. Ambos números se pueden ajustar. El código de vinculación común no está en él. El móvil recibe enseguida su propia clave, así que puedes darle permisos y desconectarlo como a cualquier otro.
+- **La VPN se llama por su nombre:** si el PC no responde y hay una VPN activa, la app lo dice y explica qué ayuda, en lugar de solo «no accesible».
+- **Qué necesita:** el buzón en tu propia cuenta de Cloudflare. Si el tuyo es demasiado antiguo y hay que configurarlo otra vez, el PC te lo dice.
+
 ## [5.0.4] – 2026-12-25
 
 ### Añadido – Modo autodestrucción

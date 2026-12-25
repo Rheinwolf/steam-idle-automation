@@ -199,7 +199,7 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 1. Maak een gratis account bij Cloudflare (of gebruik je bestaande).
 2. Open de tokenpagina. Alles is daar al ingevuld: "Continue to summary", dan "Create Token", en kopieer het.
 3. Plak het hier en stel in. Het programma gebruikt het token één keer en bewaart het niet.
-4. Open de telefoon-app één keer thuis. Die leert de weg vanzelf, zonder nieuwe QR-code.
+4. Open de telefoon-app één keer thuis. Die leert de weg vanzelf, zonder nieuwe QR-code. Een nieuwe telefoon koppel je hier met een QR-code, waar die ook is.
 
 - **Je pc overal bereikbaar:** telefoon en pc ontmoeten elkaar bij een kleine postbus in je eigen gratis Cloudflare-account. Je stelt het één keer met een paar klikken in, in de instellingen bij de groep telefoonbediening. De apps leren de weg vanzelf zodra je ze weer thuis opent, zonder nieuwe QR-code. Thuis praten ze gewoon rechtstreeks met de pc.
 - **Niemand leest mee:** elk bericht wordt met AES-256 verzegeld voordat het de pc of telefoon verlaat. Cloudflare vervoert alleen gesloten enveloppen. Er gaat geen poort open in je router, en jij bepaalt of de telefoon onderweg mag bedienen, inloggen bij Steam en het logboek zien, of alleen mag kijken.
@@ -208,6 +208,13 @@ Bereik deze pc overal vandaan. Telefoon en pc ontmoeten elkaar bij een postbus i
 - **Het adres blijft:** het programma onthoudt het adres in de QR-code. Een ander geldt pas als je het bevestigt. Telefoons die al gekoppeld zijn, merken hier niets van.
 - **Welke weg gebruikt hij nu?** De kaart toont of je telefoon nu via wifi, Tailscale of Cloudflare verbonden is, of wanneer dat voor het laatst was. In alle drie de pc-vensters.
 - Normaal laat je dit zo. Een ander adres heb je alleen nodig voor Tailscale of een tweede netwerk, en het programma vraagt het voordat het wisselt. Cloudflare staat niet in de lijst, omdat de telefoon die weg vanzelf vindt. (4.6.6)
+
+### Telefoon vanaf elke plek koppelen (5.1.0)
+
+- **Geen thuisnetwerk nodig:** *Instellingen → Afstandsbediening → Telefoon vanaf elke plek koppelen* toont een QR-code. Scan hem met de app, via mobiele data, in een andere wifi of met een VPN aan. Tot nu toe moest een telefoon één keer in dezelfde wifi zijn.
+- **Een uitnodiging, geen loper:** de QR-code laat één telefoon binnen, 10 minuten lang, en kan verder niets. Beide getallen zijn in te stellen. De gedeelde koppelcode staat er niet in. De telefoon krijgt meteen een eigen sleutel, dus u kunt hem rechten geven en afmelden zoals elke andere.
+- **De VPN wordt bij naam genoemd:** antwoordt de pc niet en staat er een VPN aan, dan zegt de app dat nu en legt uit wat helpt, in plaats van alleen “niet bereikbaar”.
+- **Wat het nodig heeft:** de postbus in uw eigen Cloudflare-account. Is die te oud en moet hij opnieuw worden ingesteld, dan zegt de pc dat.
 
 ### De andere weg: Tailscale (VPN)
 

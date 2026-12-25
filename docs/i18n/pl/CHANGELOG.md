@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Dodano – Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN
+- **Bez sieci domowej:** *Ustawienia → Pilot w telefonie → Sparuj telefon z dowolnego miejsca* pokazuje kod QR. Zeskanuj go aplikacją, przez dane komórkowe, w innej sieci Wi-Fi lub z włączonym VPN. Dotąd telefon musiał raz być w tej samej sieci Wi-Fi.
+- **Zaproszenie, nie klucz uniwersalny:** kod QR wpuszcza jeden telefon, przez 10 minut, i do niczego innego się nie nadaje. Obie liczby można ustawić. Wspólnego kodu parowania w nim nie ma. Telefon od razu dostaje własny klucz, więc możesz nadać mu uprawnienia i wylogować go jak każdy inny.
+- **VPN nazwany po imieniu:** gdy komputer nie odpowiada, a VPN jest włączony, aplikacja mówi to teraz i wyjaśnia, co pomaga, zamiast samego „nieosiągalny”.
+- **Czego potrzeba:** skrzynki na własnym koncie Cloudflare. Jeśli twoja jest za stara i trzeba ją skonfigurować ponownie, komputer to powie.
+
 ## [5.0.4] – 2026-12-25
 
 ### Dodano – Tryb samozniszczenia

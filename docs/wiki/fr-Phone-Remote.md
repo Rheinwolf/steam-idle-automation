@@ -199,7 +199,7 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 1. Créez un compte gratuit chez Cloudflare (ou utilisez le vôtre).
 2. Ouvrez la page du jeton. Tout y est déjà rempli : « Continue to summary », puis « Create Token », et copiez-le.
 3. Collez-le ici et lancez la configuration. Le programme utilise le jeton une seule fois et ne le garde pas.
-4. Ouvrez l'application du téléphone une fois à la maison. Elle apprend le chemin toute seule, sans nouveau QR code.
+4. Ouvrez l'application du téléphone une fois à la maison. Elle apprend le chemin toute seule, sans nouveau QR code. Un nouveau téléphone s'associe ici même avec un QR code, où qu'il soit.
 
 - **Votre PC accessible de partout :** le téléphone et le PC se retrouvent dans une petite boîte aux lettres, dans votre propre compte Cloudflare gratuit. Elle se configure une fois en quelques clics dans les réglages, groupe Télécommande. Les applis apprennent le chemin d'elles-mêmes à la prochaine ouverture à la maison, sans nouveau QR code. À la maison, elles parlent toujours directement au PC.
 - **Personne ne lit :** chaque message est scellé en AES-256 avant de quitter le PC ou le téléphone. Cloudflare ne transporte que des enveloppes fermées. Aucun port n'est ouvert dans votre box, et vous décidez si le téléphone peut commander, se connecter à Steam et voir le journal en déplacement, ou seulement regarder.
@@ -208,6 +208,13 @@ Accédez à ce PC de partout. Le téléphone et le PC se retrouvent à une boît
 - **L'adresse reste :** l'adresse du QR code est mémorisée. Une autre n'est utilisée qu'après votre confirmation. Les téléphones déjà associés ne sont pas concernés.
 - **Par où passe la connexion ?** La carte indique si le téléphone est connecté par Wi-Fi, Tailscale ou Cloudflare, ou quand il l'était pour la dernière fois. Dans les trois fenêtres du PC.
 - Normalement, laissez ceci tel quel. Une autre adresse ne sert que pour Tailscale ou un deuxième réseau, et le programme demande avant de changer. Cloudflare n'est pas dans la liste, car le téléphone trouve ce chemin de lui-même. (4.6.6)
+
+### Associer un téléphone de n'importe où (5.1.0)
+
+- **Pas besoin du réseau domestique :** *Réglages → Télécommande → Associer un téléphone de n'importe où* affiche un QR code. Scannez-le avec l'application, avec les données mobiles, sur un autre Wi-Fi ou avec un VPN actif. Jusqu'ici, un téléphone devait être une fois sur le même Wi-Fi.
+- **Une invitation, pas un passe-partout :** le QR code laisse entrer un téléphone, pendant 10 minutes, et ne permet rien d'autre. Les deux nombres sont réglables. Le code d'association commun n'y figure pas. Le téléphone reçoit aussitôt sa propre clé : vous pouvez lui donner des droits et le déconnecter comme tout autre.
+- **Le VPN est nommé :** si le PC ne répond pas et qu'un VPN est actif, l'application le dit et explique quoi faire, au lieu d'un simple « injoignable ».
+- **Ce qu'il faut :** la boîte aux lettres dans votre propre compte Cloudflare. Si la vôtre est trop ancienne et doit être réinstallée une fois, le PC vous le dit.
 
 ### L'autre chemin : Tailscale (VPN)
 

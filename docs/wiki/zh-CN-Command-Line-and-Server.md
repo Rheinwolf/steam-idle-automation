@@ -33,6 +33,7 @@
 | `steam-idle log` | 显示最新的日志 |
 | `steam-idle remote on` | 开启手机遥控，显示地址、代码和二维码 |
 | `steam-idle relay show` | 外出时的手机遥控：还有 `setup`、`test`、`on`、`off`、`remove` |
+| `steam-idle relay pair` (5.1.0) | 可从任何地方配对手机的二维码（`--no-qr`：仅链接） |
 | `steam-idle notify-test` | 向 Discord、Telegram、Home Assistant 或自己的地址发送测试消息（`discord`、`telegram`、`home`、`web`） |
 | `steam-idle phones` | 列出已配对的手机；对单部手机还可用 `role`、`rename` 和 `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 列出设置或修改一项 |

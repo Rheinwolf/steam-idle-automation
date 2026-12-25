@@ -446,6 +446,7 @@ steam-idle serve playtime
 | 5.0.7 | Corretto: Modalità autodistruzione su Mac | ✅ |
 | 5.0.8 | Corretto: Una sola voce nella barra delle applicazioni e nel menu Start di Windows | ✅ |
 | 5.0.9 | Corretto: Il Setup non si arrende più per un programma già terminato | ✅ |
+| 5.1.0 | Associare un telefono da ovunque, con i dati mobili e con una VPN attiva | ✅ |
 
 ## Comunità
 

@@ -33,6 +33,7 @@
 | `steam-idle log` | 顯示最新的記錄 |
 | `steam-idle remote on` | 開啟手機遙控，顯示位址、代碼和 QR Code |
 | `steam-idle relay show` | 外出時的手機遙控：還有 `setup`、`test`、`on`、`off`、`remove` |
+| `steam-idle relay pair` (5.1.0) | 可從任何地方配對手機的 QR 碼（`--no-qr`：僅連結） |
 | `steam-idle notify-test` | 向 Discord、Telegram、Home Assistant 或自己的位址傳送測試訊息（`discord`、`telegram`、`home`、`web`） |
 | `steam-idle phones` | 列出已配對的手機；對單支手機還可用 `role`、`rename` 和 `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 列出設定或變更一項 |

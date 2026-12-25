@@ -548,6 +548,9 @@
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
+| `remote_relay_pair` (5.1.0) | 开 | 通过信箱配对新手机 |
+| `remote_invite_minutes` | 10 | 从任何地方配对：二维码有效分钟数 |
+| `remote_invite_phones` | 1 | 从任何地方配对：一个二维码可配对的手机数 |
 | `chat_on` (4.9.6) | 开 | 此电脑与手机之间的消息功能 |
 | `chat_between` | 开 | 手机之间可以互发消息 |
 | `chat_read_only` | 开 | 仅可查看的手机也能发消息 |

@@ -33,6 +33,7 @@ Zie het venster als het dashboard van een auto. De opdrachtregel is de afstandsb
 | `steam-idle log` | toont de laatste logregels |
 | `steam-idle remote on` | zet de telefoonbediening aan, toont adres, code en QR-code |
 | `steam-idle relay show` | telefoonbediening onderweg: ook `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle relay pair` (5.1.0) | QR-code die een telefoon vanaf elke plek koppelt (`--no-qr`: alleen de link) |
 | `steam-idle notify-test` | testbericht naar Discord, Telegram, Home Assistant of je eigen adres (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | toont de gekoppelde telefoons; voor één telefoon ook `role`, `rename` en `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | toont instellingen of wijzigt er één |

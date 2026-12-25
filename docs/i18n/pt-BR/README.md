@@ -446,6 +446,7 @@ steam-idle serve playtime
 | 5.0.7 | Corrigido: Modo autodestruição no Mac | ✅ |
 | 5.0.8 | Corrigido: Uma só entrada na barra de tarefas e no menu Iniciar do Windows | ✅ |
 | 5.0.9 | Corrigido: O Setup não desiste mais por causa de um programa que já terminou | ✅ |
+| 5.1.0 | Parear um celular de qualquer lugar, com dados móveis e com uma VPN ligada | ✅ |
 
 ## Comunidade
 

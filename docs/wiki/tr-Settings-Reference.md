@@ -548,6 +548,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
+| `remote_relay_pair` (5.1.0) | açık | Yeni telefonları posta kutusu üzerinden eşleştir |
+| `remote_invite_minutes` | 10 | Her yerden eşleştirme: QR kodunun süresi (dakika) |
+| `remote_invite_phones` | 1 | Her yerden eşleştirme: bir QR kodunun aldığı telefon sayısı |
 | `chat_on` (4.9.6) | açık | Bu PC ile telefonlar arasında mesajlaşma |
 | `chat_between` | açık | Telefonlar birbirine yazabilir |
 | `chat_read_only` | açık | Yalnızca bakabilen telefonlar yazabilir |

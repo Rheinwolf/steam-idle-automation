@@ -199,7 +199,7 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 1. Create a free account at Cloudflare (or use the one you have).
 2. Open the token page. Everything is already filled in: "Continue to summary", then "Create Token", and copy it.
 3. Paste it here and set up. The program uses the token once and does not keep it.
-4. Open the phone app once at home. It learns the way by itself, without a new QR code.
+4. Open the phone app once at home. It learns the way by itself, without a new QR code. You can pair a new phone right here with a QR code, wherever it is.
 
 - **Reach your PC from anywhere:** phone and PC meet at a small mailbox in your own free Cloudflare account. Set it up once with a few clicks in Settings, group Phone remote. The phone apps learn the way by themselves the next time you open them at home, without a new QR code. At home they keep talking to the PC directly.
 - **Nobody reads along:** every message is sealed with AES-256 before it leaves the PC or the phone. Cloudflare only carries closed envelopes. No port is opened in your router, and you decide whether the phone may control, sign in to Steam and see the log on the road, or only look.
@@ -208,6 +208,13 @@ Reach this PC from anywhere. Phone and PC meet at a mailbox in your own free Clo
 - **The address stays:** the address in the QR code is remembered. Another one is only used after you confirm it. Phones that are already paired are not affected.
 - **Which way is it using?** The card shows whether your phone is connected over Wi-Fi, Tailscale or Cloudflare right now, or when it was last there. In all three PC windows.
 - You normally leave this as it is. Another address is only needed for Tailscale or a second network, and the program asks before it changes. Cloudflare is not in this list because the phone finds that way by itself. (4.6.6)
+
+### Pair a phone from anywhere (5.1.0)
+
+- **No home network needed:** *Settings → Phone remote → Pair a phone from anywhere* shows a QR code. Scan it with the phone app, over mobile data, in another Wi-Fi or with a VPN on. Until now a phone had to be in the same Wi-Fi once.
+- **An invitation, not a master key:** the QR code lets in one phone, for 10 minutes, and can do nothing else. Both numbers can be set. The shared pairing code is not in it. The phone gets a key of its own at once, so you can give it rights and sign it off like any other.
+- **The VPN is called by its name:** when the PC does not answer and a VPN is on, the phone app now says so and tells you what helps, instead of only “not reachable”.
+- **What it needs:** the mailbox in your own Cloudflare account. The PC tells you if yours is too old and has to be set up once more.
 
 ### The other way: Tailscale (VPN)
 

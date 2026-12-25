@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Aggiunto – Associare un telefono da ovunque, con i dati mobili e con una VPN attiva
+- **Senza rete di casa:** *Impostazioni → Telecomando → Associa un telefono da ovunque* mostra un codice QR. Scansionalo con l'app, con i dati mobili, in un altro Wi-Fi o con una VPN attiva. Finora un telefono doveva essere una volta nello stesso Wi-Fi.
+- **Un invito, non un passe-partout:** il codice QR fa entrare un telefono, per 10 minuti, e non può fare altro. Entrambi i numeri si possono impostare. Il codice di associazione comune non c'è. Il telefono riceve subito una chiave propria: puoi dargli diritti e disconnetterlo come ogni altro.
+- **La VPN viene chiamata per nome:** se il PC non risponde e una VPN è attiva, l'app lo dice e spiega cosa aiuta, invece di un semplice «non raggiungibile».
+- **Cosa serve:** la cassetta postale nel tuo account Cloudflare. Se la tua è troppo vecchia e va configurata di nuovo, te lo dice il PC.
+
 ## [5.0.4] – 2026-12-25
 
 ### Aggiunto – Modalità autodistruzione

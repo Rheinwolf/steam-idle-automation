@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Added – Pair a phone from anywhere, over mobile data and with a VPN on
+- **No home network needed:** *Settings → Phone remote → Pair a phone from anywhere* shows a QR code. Scan it with the phone app, over mobile data, in another Wi-Fi or with a VPN on. Until now a phone had to be in the same Wi-Fi once.
+- **An invitation, not a master key:** the QR code lets in one phone, for 10 minutes, and can do nothing else. Both numbers can be set. The shared pairing code is not in it. The phone gets a key of its own at once, so you can give it rights and sign it off like any other.
+- **The VPN is called by its name:** when the PC does not answer and a VPN is on, the phone app now says so and tells you what helps, instead of only “not reachable”.
+- **What it needs:** the mailbox in your own Cloudflare account. The PC tells you if yours is too old and has to be set up once more.
+
 ## [5.0.4] – 2026-12-25
 
 ### Added – Self-destruct mode

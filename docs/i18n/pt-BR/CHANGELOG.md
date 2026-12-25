@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Adicionado – Parear um celular de qualquer lugar, com dados móveis e com uma VPN ligada
+- **Sem rede doméstica:** *Configurações → Controle remoto → Parear um celular de qualquer lugar* mostra um QR code. Escaneie com o app, com dados móveis, em outro Wi-Fi ou com uma VPN ligada. Até agora o celular precisava estar uma vez no mesmo Wi-Fi.
+- **Um convite, não uma chave mestra:** o QR code deixa entrar um celular, por 10 minutos, e não serve para mais nada. Os dois números podem ser ajustados. O código de pareamento comum não está nele. O celular recebe logo uma chave própria, então você pode dar permissões e desconectá-lo como qualquer outro.
+- **A VPN é chamada pelo nome:** se o PC não responde e há uma VPN ligada, o app diz isso e explica o que ajuda, em vez de só “inacessível”.
+- **O que é preciso:** a caixa postal na sua própria conta da Cloudflare. Se a sua for antiga demais e precisar ser configurada de novo, o PC avisa.
+
 ## [5.0.4] – 2026-12-25
 
 ### Adicionado – Modo autodestruição

@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.0] – 2026-12-26
+
+### Eklendi – Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken
+- **Ev ağı gerekmez:** *Ayarlar → Telefon kumandası → Telefonu her yerden eşleştir* bir QR kodu gösterir. Uygulamayla tarayın: mobil veriyle, başka bir Wi-Fi ağında veya VPN açıkken. Şimdiye kadar telefonun bir kez aynı Wi-Fi ağında olması gerekiyordu.
+- **Maymuncuk değil, davetiye:** QR kodu 10 dakika boyunca bir telefonu içeri alır ve başka hiçbir işe yaramaz. İki sayı da ayarlanabilir. Ortak eşleştirme kodu içinde yoktur. Telefon hemen kendi anahtarını alır; ona diğerleri gibi yetki verebilir ve oturumunu kapatabilirsiniz.
+- **VPN adıyla söyleniyor:** bilgisayar yanıt vermiyorsa ve VPN açıksa uygulama artık yalnızca “ulaşılamıyor” demek yerine bunu söyler ve neyin işe yarayacağını açıklar.
+- **Gereken:** kendi Cloudflare hesabınızdaki posta kutusu. Sizinki çok eskiyse ve bir kez daha kurulması gerekiyorsa bilgisayar bunu söyler.
+
 ## [5.0.4] – 2026-12-25
 
 ### Eklendi – Kendini imha modu
