@@ -7,9 +7,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import config as cfg, debug_log, rank_engine, rank_hunter as rh, secret_box
+from steam_idle import (cache_store, config as cfg, debug_log, price_target, rank_engine, rank_hunter as rh, rank_words,
+                        secret_box)
 from steam_idle.config import Settings
-from steam_idle.i18n import TEXTS
+from steam_idle.i18n import TEXTS, Translator
 from steam_idle.library import KIND_APP, KIND_FAMILY, KIND_FREE, Game, parse_owned_games
 
 SHARED = json.loads((Path(__file__).parent / "fixtures/shared/rank_hunter.json").read_text(encoding="utf-8"))
@@ -189,7 +190,7 @@ class EngineTest(unittest.TestCase):
                          Game(3, "C", playtime_minutes=6000, kind=KIND_FAMILY)],
                         SimpleNamespace(completed={2: 12.0}, running=[job]))
         self.assertEqual({g.appid: g.playtime_hours for g in e.rank_games()}, {1: 22, 2: 12, 3: 100})
-        self.assertEqual(e.rank_running(), 1)
+        self.assertEqual(e.rank_playing(), {1})
         self.assertEqual(rank_engine.total_hours(e.rank_games(), rh.DEFAULTS), 34)
 
     def test_kinds(self):
@@ -203,14 +204,57 @@ class EngineTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "DATA_DIR", Path(tmp)):
             games = [Game(1, "A", playtime_minutes=600, recent_minutes=14 * 60), Game(2, "B", playtime_minutes=3000)]
             e = self.engine(games, skip_above_hours=26.0, hours_per_game=0.0, rank_goals="50; 100")
-            r = e.rank_report()
+            r = e.rank_views().all.report
             self.assertEqual((r.total, r.pace.source, r.pace.per_day), (60, "two_weeks", 1))
             self.assertGreater(r.limit, 75)
             self.assertLess(r.limit, 77)
             self.assertTrue(r.next.beyond)
             self.assertAlmostEqual(r.target, 50)
-            self.assertIsNone(self.engine(games, skip_above_hours=0.0, hours_per_game=0.0).rank_report().limit)
-            self.assertIsNone(self.engine([]).rank_report())
+            self.assertIsNone(self.engine(games, skip_above_hours=0.0, hours_per_game=0.0).rank_views().all.report.limit)
+            self.assertIsNone(self.engine([]).rank_views())
+
+    def test_paid_games_only(self):
+        """v4.8.7: a second total for the games that cost money, with its own pace, goals and limit."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "DATA_DIR", Path(tmp)), \
+                mock.patch.object(cfg, "CACHE_DIR", Path(tmp)):
+            self.addCleanup(cache_store.close_all)
+            games = [Game(1, "Paid", playtime_minutes=60 * 60, recent_minutes=14 * 60), Game(2, "Free", 600),
+                     Game(3, "Gone", 1200), Game(4, "New", 1800), Game(5, "Gift", 60, kind=KIND_FREE),
+                     Game(6, "Lent", 60, kind=KIND_FAMILY)]
+            running = SimpleNamespace(completed={}, running=[SimpleNamespace(appid=i, start_hours=-1, elapsed=0)
+                                                             for i in (1, 2)])
+            e = self.engine(games, running, rank_goals="65; 1000", skip_above_hours=0.0, hours_per_game=2.0)
+            self.assertIsNone(e.rank_views().paid)
+            self.assertEqual(e.rank_views().pick("paid").report.total, 121)
+            price_target.save_cache(Path(tmp) / price_target.CACHE_FILE_NAME, {
+                1: price_target.StorePrice(final=0, regular=999), 2: price_target.StorePrice(free=True),
+                3: price_target.StorePrice(), 5: price_target.StorePrice(final=500, regular=500)})
+            v = e.rank_views()
+            self.assertEqual((v.all.report.total, v.all.running, v.all.games), (121, 2, 5))
+            self.assertEqual((v.paid.report.total, v.paid.running, v.paid.games), (60, 1, 1))
+            self.assertEqual((v.paid.report.next.goal.hours, v.all.report.next.goal.hours), (65, 1000))
+            self.assertEqual(v.paid.report.pace.per_day, 1)
+            self.assertLess(v.paid.report.limit, v.all.report.limit)
+            self.assertEqual((v.prices.unasked, v.prices.unsold, v.prices.unsold_hours), (1, 1, 20))
+            self.assertIs(v.pick("paid"), v.paid)
+            e.settings.rank_paid_unsold = True
+            self.assertEqual((e.rank_views().paid.report.total, e.rank_views().prices.unsold), (80, 0))
+            rank_engine.take_sample(e.rank, games, e.settings)
+            self.assertEqual([[h for _t, h in e.rank.samples(SID, view)] for view in rh.VIEWS], [[121], [80]])
+
+    def test_table_of_both_views(self):
+        pace, opts = rh.Pace(24.0, "measured", 24), rh.normalize_options({"rank_goals": "2000", "rank_ladder": True})
+        one = rank_engine.View(rh.report(1000.0, pace, opts, ladder=rh.Ladder(at=5.0, hours=700.0)), 32, 1200)
+        two = rank_engine.View(rh.report(500.0, pace, opts), 0, 9)
+        words = rank_words.Words(Translator("de"))
+        table = words.table(rank_engine.Views(one, two, rank_engine.Paid(frozenset(), True, 3, 2, 50.0)), 60, str)
+        self.assertEqual(table.rows[0][:6], ("Gesamt", "1.000,53 h", "1.200", "32", "24,0 h", "2.000 h"))
+        self.assertEqual(table.rows[1][:4], ("Nur bezahlte Spiele", "500 h", "9", "0"))
+        self.assertEqual(table.rows[2][:3], ("Steam Ladder (5.0)", "700 h", "–"))
+        self.assertEqual({len(r) for r in (table.head, *table.rows)}, {7})
+        self.assertEqual(len(table.notes), 3)
+        self.assertEqual(words.table(rank_engine.Views(two, None), 0, str).rows[1],
+                         ("Nur bezahlte Spiele", TEXTS["de"]["rk_no_prices"], "", "", "", "", ""))
 
     def test_tick_writes_one_sample(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cfg, "DATA_DIR", Path(tmp)):

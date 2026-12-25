@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.8.7] – 2026-12-25
+
+### Eklendi – Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler
+- **Alt alta iki toplam:** Sıralama avcısı artık tüm kütüphaneyi ve yalnızca ücretli oyunları gösteren bir tablo sunuyor: saat, oyunlar, şu an çalışanlar, tempo ve sıradaki hedef. İkisi de her saniye ilerliyor.
+- **Her şey için tek anahtar:** Büyük sayı, geri sayım ve hedef tablosu *Tümü* ile *Yalnızca ücretli oyunlar* arasında geçiş yapıyor. Artık satılmayan oyunların ücretli sayılıp sayılmayacağına sen karar veriyorsun.
+- **Steam Ladder'a dürüst bakış:** Steam Ladder ücretsiz oyunları da sayıyor. Bu yüzden tablo, onun senden bildiği saatleri de gösteriyor; oradaki oyuncularla karşılaştırılacak sayı budur.
+- **iPhone uygulaması:** Toplam saat iki ondalık basamakla canlı ilerliyor, ücretli oyunlar için aynı anahtar da var.
+
 ## [4.8.6] – 2026-12-25
 
 ### Eklendi – Telefon uygulaması: mini terminal olarak günlük

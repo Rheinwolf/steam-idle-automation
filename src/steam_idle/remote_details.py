@@ -20,7 +20,7 @@ from typing import Any, Callable, Optional
 from . import ach_extras, beat_times, config as cfg, price_target, protondb, rank_hunter, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
-from .rank_engine import account_id, make_report
+from .rank_engine import View, account_id, make_views
 
 ICON_URL = "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appid}/{file}"
 SCHEDULED = ("playtime", "achievements", "cards", "free")
@@ -37,14 +37,15 @@ class Snapshot:
     games: list = field(default_factory=list)
     done: set = field(default_factory=set)
     keeper: Any = None                              # rank_hunter.Keeper
+    playing: frozenset[int] = frozenset()           # AppIDs that collect playtime right now
     rows: dict[str, dict] = field(default_factory=dict)     # mode -> the row of the asked game
     runs: dict[str, dict] = field(default_factory=dict)     # mode -> its running job
     blocks: dict[str, dict] = field(default_factory=dict)   # tripwire, steam_events
 
 
 def snapshot(settings: cfg.Settings, language: str, games: Optional[list], done: set, keeper: Any = None,
-             **blocks: dict) -> Snapshot:
-    return Snapshot(copy.copy(settings), language, list(games or []), set(done), keeper, blocks=blocks)
+             playing: frozenset[int] = frozenset(), **blocks: dict) -> Snapshot:
+    return Snapshot(copy.copy(settings), language, list(games or []), set(done), keeper, playing, blocks=blocks)
 
 
 def run_of(snap: Any, appid: int) -> Optional[dict]:
@@ -88,7 +89,7 @@ def _stats(snap: Snapshot) -> Optional[dict]:
     limits = {key: (low, high) for key, low, high in stats_dashboard.BUCKETS}
     return {
         "games": st.total, "by_kind": st.by_kind, "played": st.played, "unplayed": st.unplayed,
-        "hours": round(st.total_hours, 1), "avg_hours": round(st.avg_hours, 2),
+        "hours": round(st.total_hours, 2), "avg_hours": round(st.avg_hours, 2),
         "median_hours": round(st.median_hours, 2),
         "recent_hours": round(sum(g.recent_minutes for g in snap.games) / 60, 1),
         "buckets": [{"key": key, "from": limits[key][0], "to": limits[key][1], "count": n} for key, n in st.buckets],
@@ -108,8 +109,16 @@ def _stats(snap: Snapshot) -> Optional[dict]:
 def _rank(snap: Snapshot) -> Optional[dict]:
     if not snap.games or snap.keeper is None:
         return None
-    rep = make_report(snap.games, snap.done, snap.settings, snap.keeper)
-    return {"total_hours": round(rep.total, 1), "title": rank_hunter.title_of(rep.total),
+    views = make_views(snap.games, snap.done, snap.settings, snap.keeper, snap.playing)
+    ladder = views.all.report.ladder
+    return {**_view(views.all), "paid": _view(views.paid) if views.paid else None,
+            "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2)} if ladder else None}
+
+
+def _view(v: View) -> dict:
+    """The phone counts on by itself: ``total_hours`` plus ``running`` hours per hour."""
+    rep = v.report
+    return {"total_hours": round(rep.total, 2), "running": v.running, "games": v.games, "title": rank_hunter.title_of(rep.total),
             "per_day": round(rep.pace.per_day, 1), "source": rep.pace.source, "reached": rep.reached,
             "limit": None if rep.limit is None else round(rep.limit, 1),
             "steps": [{"hours": s.goal.hours, "name": s.goal.name, "place": s.goal.place,

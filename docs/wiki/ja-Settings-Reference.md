@@ -189,6 +189,8 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
 | `rank_card` | オン | 統計ページにランキングハンターを表示 (4.3.8) |
+| `rank_view` | `all` | カウントダウンと目標の対象: `all` = すべて / `paid` = 有料ゲームのみ (4.8.7) |
+| `rank_table` | オン | 「すべて / 有料ゲームのみ」の表を表示 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = リストから / `step` = 一定時間ごと |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標のリスト. セミコロンで区切ります。50k も使えます。名前を付けるとライバルになります: Friend = 40k。ライバルはどちらの方式でも有効です。 |
 | `rank_step_hours` | 2000 | … 時間ごとに目標を置く |
@@ -202,6 +204,7 @@
 | `rank_count_free` | オン | 無料ゲームを数える |
 | `rank_count_apps` | オン | ソフトウェアを数える |
 | `rank_count_family` | オフ | ファミリーから借りたゲームを数える |
+| `rank_paid_unsold` | オフ | 販売終了のゲームも有料として数える (4.8.7) |
 | `rank_ladder` | オフ | Steam Ladder に自分の順位を問い合わせる. Steam ID とキーだけを steamladder.com に送ります。上の機能はすべて、これなしでも使えます。 (4.5.5) |
 | `ladder_key` | `""` | Steam Ladder のキー. steamladder.com のアカウントで取得します。暗号化して保存されます。 |
 | `rank_ladder_area` | `country` | ライバルの範囲:`country` = 自分の国 / `world` = 全世界 |

@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Dodano – Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie
+- **Dwie sumy jedna pod drugą:** Łowca rankingów pokazuje tabelę z całą biblioteką i z samymi płatnymi grami: godziny, gry, co teraz działa, tempo i następny cel. Obie rosną co sekundę.
+- **Jeden przełącznik do wszystkiego:** Duża liczba, odliczanie i tabela celów przełączają się między *Wszystko* a *Tylko płatne gry*. Ty decydujesz, czy gry wycofane ze sprzedaży liczą się jako płatne.
+- **Uczciwe spojrzenie na Steam Ladder:** Steam Ladder liczy też darmowe gry. Dlatego tabela pokazuje również godziny, które zna on o tobie, i to tę liczbę warto porównywać z tamtejszymi graczami.
+- **Aplikacja na iPhone'a:** Suma godzin ma dwa miejsca po przecinku i rośnie na żywo, z tym samym przełącznikiem dla płatnych gier.
+
 ## [4.8.6] – 2026-12-25
 
 ### Dodano – Aplikacja na telefon: dziennik jako mini terminal

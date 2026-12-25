@@ -188,6 +188,9 @@ final class Demo: @unchecked Sendable {
         let steps: [JSON] = [next, next + 100, next + 400].map { goal in
             ["hours": goal, "name": "", "place": 0, "missing": goal - hours, "days": (goal - hours) / 96, "beyond": false]
         }
+        let part = hours * 0.6, goal = (part / 100).rounded(.down) * 100 + 100, active = running().count
+        let paidStep: JSON = ["hours": goal, "name": "", "place": 0, "missing": goal - part, "days": (goal - part) / 48, "beyond": false]
+        let paid: JSON = ["total_hours": part, "running": active / 2, "per_day": 48, "reached": goal - 100, "steps": [paidStep]]
         return ["ok": true,
                 "stats": ["games": rows.count, "played": rows.filter { $0.hours > 0 }.count, "unplayed": rows.filter { $0.hours == 0 }.count,
                           "hours": hours, "avg_hours": hours / Double(rows.count), "median_hours": sorted[rows.count / 2].hours, "recent_hours": hours / 2,
@@ -196,7 +199,8 @@ final class Demo: @unchecked Sendable {
                                            "started": ach.filter { $0.ach > 0 }.count, "percent": 100 * Double(unlocked) / Double(total)] as JSON,
                           "value": ["currency": "EUR", "priced": rows.count, "at_goal": 2, "regular": value * 2, "current": value, "lowest": value / 2,
                                     "chosen": value, "unplayed": 9.99, "per_hour": value / max(1, hours)] as JSON] as JSON,
-                "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "steps": steps] as JSON,
+                "rank": ["total_hours": hours, "per_day": 96, "reached": next - 100, "games": rows.count, "steps": steps,
+                         "running": active, "paid": paid, "ladder": NSNull()] as JSON,
                 "schedule": ["enabled": false, "rules": 0, "modes": JSON()] as JSON]
     }
 

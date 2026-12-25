@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Añadido – Cazador de rankings: comparar solo juegos de pago, horas en directo en el iPhone
+- **Dos totales uno debajo del otro:** El cazador de rankings muestra una tabla con toda la biblioteca y con solo los juegos de pago: horas, juegos, lo que está en marcha, ritmo y la próxima meta. Ambos avanzan cada segundo.
+- **Un interruptor para todo:** El número grande, la cuenta atrás y la tabla de metas cambian entre *Todo* y *Solo juegos de pago*. Tú decides si los juegos que ya no se venden cuentan como de pago.
+- **Una mirada justa a Steam Ladder:** Steam Ladder también cuenta los juegos gratuitos. Por eso la tabla muestra además las horas que conoce de ti, y ese es el número para compararte con sus jugadores.
+- **App de iPhone:** Las horas totales tienen dos decimales y avanzan en directo, con el mismo interruptor para juegos de pago.
+
 ## [4.8.6] – 2026-12-25
 
 ### Añadido – App móvil: el registro como mini terminal

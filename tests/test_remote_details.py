@@ -63,8 +63,20 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual(d["stats"]["value"]["unplayed"], 5.0)
         self.assertEqual(d["stats"]["worst"][0]["per_hour"], 2.0)
         self.assertGreater(len(d["rank"]["steps"]), 0)
+        self.assertEqual((d["rank"]["total_hours"], d["rank"]["running"], d["rank"]["games"]), (11.0, 0, 3))
+        self.assertEqual((d["rank"]["paid"]["total_hours"], d["rank"]["paid"]["games"]), (10.0, 2))
+        self.assertIsNone(d["rank"]["ladder"])
         self.assertEqual(d["tripwire"], {"state": "ok"})
         self.assertEqual(d["schedule"], {"enabled": False, "rules": 0, "modes": {}})
+
+    def test_rank_counts_on_at_the_phone(self):
+        """v4.8.7: two decimals and how many games add to each total right now."""
+        self.keeper.save_ladder(self.settings.steam_id, rank_hunter.Ladder(at=7.0, hours=8.126))
+        self.settings.rank_ladder = True
+        games = [Game(10, "Alpha", 601), *GAMES[1:]]
+        rank = rd.overview(rd.snapshot(self.settings, "de", games, set(), self.keeper, frozenset({10, 30})))["rank"]
+        self.assertEqual((rank["total_hours"], rank["running"], rank["paid"]), (11.02, 2, None))
+        self.assertEqual(rank["ladder"], {"at": 7, "hours": 8.13})
 
     def test_empty_library(self):
         d = rd.overview(rd.snapshot(self.settings, "en", None, set(), self.keeper))

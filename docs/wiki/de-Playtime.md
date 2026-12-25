@@ -119,6 +119,13 @@ In eine Playlist passen bis zu 32 Lieblingsspiele. Ein Knopf startet sie, und si
 - **Dein echtes Tempo:** Das Programm misst, wie viele Stunden am Tag wirklich zusammenkommen, statt einfach mit 32 Spielen rund um die Uhr zu rechnen. Ist dein Spielzeit-Ziel schon vor dem nächsten Meilenstein erreicht, sagt es das. Dazu gibt es einen Rang-Titel, von „Frischling“ bis „Herr der Uhren“.
 - **Dein Platz bei Steam Ladder (4.5.5):** Mit einem eigenen Steam-Ladder-Schlüssel siehst du auch deinen Rang in Welt, Region und Land und wen du als Nächstes wann überholst. Ohne Schlüssel funktioniert alles andere genauso. Der Schlüssel kommt aus deinem Konto auf steamladder.com, wird verschlüsselt gespeichert und geht sonst nirgendwohin. Von selbst fragt das Programm einmal am Tag (einstellbar), öfter nur per Knopf, und neben den Zahlen steht ein Link zu steamladder.com.
 
+### Nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone (4.8.7)
+
+- **Zwei Summen untereinander:** Der Ranglisten-Jäger zeigt jetzt eine Tabelle mit der ganzen Bibliothek und mit nur den bezahlten Spielen: Stunden, Spiele, was gerade läuft, Tempo und die nächste Etappe. Beide zählen jede Sekunde mit.
+- **Ein Umschalter für alles:** Große Zahl, Countdown und die Tabelle der Etappen wechseln zwischen *Gesamt* und *Nur bezahlte Spiele*. Ob nicht mehr verkaufte Spiele als bezahlt zählen, entscheidest du.
+- **Ehrlicher Blick auf Steam Ladder:** Steam Ladder zählt auch kostenlose Spiele. Darum zeigt die Tabelle zusätzlich die Stunden, die es von dir kennt, und das ist die Zahl für den Vergleich mit den Spielern dort.
+- **iPhone-App:** Die Gesamtstunden haben zwei Nachkommastellen und zählen live, mit demselben Umschalter für bezahlte Spiele.
+
 ## Geschätzte Zeit (ETA)
 
 Das Programm lernt, wie schnell es wirklich arbeitet und wann dein PC meist an ist. Die Fertig-Zeit ist ein echtes Datum. Fahr mit der Maus über die ETA-Kachel, um die Rechnung zu sehen.
