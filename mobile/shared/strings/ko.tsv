@@ -477,12 +477,68 @@ term_wrap	긴 줄 바꿈
 back	뒤로
 allow	허용
 pair_again	이 앱은 처음부터 새로 만들어졌습니다. PC를 한 번 더 페어링해 주세요. PC에서 설정 → 휴대폰 리모컨을 열고 QR 코드를 스캔하세요. PC의 내용은 그대로 유지됩니다.
-net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.
+upd_title	앱 업데이트
+upd_auto	스스로 설치(권장)
+upd_load	내려받은 뒤 물어보기
+upd_tell	알리기만 하기
+upd_off	끄기
+upd_new	버전 %1$s이(가) 나왔습니다
+upd_current	앱이 최신 상태입니다
+upd_checked	마지막 확인: %1$s
+upd_look	지금 확인
+upd_looking	새 버전을 찾는 중…
+upd_get	내려받아 설치
+upd_loading	내려받는 중… %1$s
+upd_ready	내려받아 확인했습니다
+upd_install	지금 설치
+upd_installing	설치 중… 앱이 잠시 닫힙니다.
+upd_skip	이 버전 건너뛰기
+upd_allow	앱이 스스로 업데이트할 수 있도록 앱 설치를 한 번 허용해 주세요.
+upd_silent	그 뒤로는 Android가 더 이상 묻지 않습니다.
+upd_asks	이 Android 버전은 업데이트할 때마다 묻습니다.
+upd_tap	버전 %1$s을(를) 내려받았습니다. 탭하여 설치하세요.
+upd_done	앱이 버전 %1$s(으)로 업데이트되었습니다.
+upd_every	확인 간격
+upd_wifi	Wi-Fi에서만 내려받기
+upd_when	스스로 설치하는 때
+upd_unused	앱을 사용하지 않을 때
+upd_night	밤 2시부터 5시까지
+upd_charging	충전 중에만 설치
+upd_tell_after	업데이트 후 알리기
+upd_err_net	지금은 GitHub에 연결할 수 없습니다.
+upd_err_file	내려받은 파일이 진짜가 아니거나 손상되어 삭제했습니다.
+upd_err_space	업데이트에 필요한 저장 공간이 부족합니다.
+upd_err_install	Android가 업데이트를 설치하지 않았습니다. %1$s
+upd_iphone	iPhone은 컴퓨터에서 설치한 앱이 스스로 업데이트하는 것을 허용하지 않습니다. 컴퓨터에서 파일을 내려받아 처음처럼 설치하세요(예: Sideloadly). 연결된 PC는 그대로 유지됩니다.
+upd_file	파일 받기
+upd_tell_new	새 앱 버전 알리기
 notify_blocked	Android가 이 앱의 알림을 차단하고 있습니다. 휴대폰 설정에서 허용해 주세요.
 live_update	실시간 진행 상황
 live_update_hint	게임이 실행되는 동안 PC의 진행 상황을 상태 표시줄과 잠금 화면에 보여 줍니다.
 wallpaper	배경화면 색상 사용
 scheme_system	휴대폰 설정과 동일
+fleet_role_read	보기 전용
+fleet_role_control	제어
+fleet_role_admin	관리자
+fleet_roles	보기 전용: 모두 볼 수 있지만 아무것도 바꿀 수 없습니다. 제어: 이 PC에서 시작하고 중지할 수 있습니다. 관리자: 다른 휴대폰도 관리할 수 있습니다.
+fleet_shared	브라우저 또는 이전 앱(공용 코드)
+fleet_seen	마지막 접속 %1$s · %2$s
+fleet_never	아직 접속 없음
+fleet_rename	이름 바꾸기
+fleet_name	이 휴대폰의 이름
+fleet_remove	등록 해제
+fleet_remove_ask	%1$s의 등록을 해제할까요? 밖에서도 바로 접속할 수 없게 됩니다. 다른 휴대폰은 그대로입니다. 페어링 코드가 바뀌므로 브라우저와 이전 앱에는 새 코드가 필요합니다.
+fleet_shared_ask	공용 코드를 새로 만들까요? 브라우저와 이전 앱에는 새 코드가 필요합니다. 자기 열쇠가 있는 휴대폰은 그대로입니다.
+fleet_removed	%1$s의 등록을 해제했습니다.
+fleet_admin_ask	%1$s을(를) 관리자로 지정할까요? 다른 휴대폰의 등록을 해제하고 권한을 바꿀 수 있게 됩니다.
+fleet_way_home	Wi-Fi(집)
+fleet_way_other	다른 네트워크
+fleet_out_title	이 휴대폰의 등록이 해제되었습니다
+fleet_out_text	%1$s에서 이 휴대폰을 더 이상 받아 주지 않습니다. 고장이 아닙니다. 언제든 다시 페어링하거나 여기서 PC를 제거하세요.
+fleet_title	휴대폰 관리
+fleet_mine	이 휴대폰의 권한
+fleet_me	이 휴대폰
+net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.
 net_state_offline	%s째 인터넷 없음. 게임은 계속 실행됩니다.
 net_good	PC가 오프라인이었지만 문제없습니다
 net_good_sub	게임은 눈치채지도 못했습니다.

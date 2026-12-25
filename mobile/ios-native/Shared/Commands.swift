@@ -45,7 +45,7 @@ enum Remote {
         return pc
     }
 
-    private static func api(_ pc: PC) -> API { API(pc: pc) { fp in Store.shared.update(pc.id) { $0.fp = fp } } }
+    private static func api(_ pc: PC) -> API { API(pc: pc) { Store.shared.update(pc.id, $0) } }
 
     static func status() async throws -> (PC, Status) {
         let pc = try pc()
@@ -85,6 +85,7 @@ enum Remote {
     private static func plain(_ error: Error) -> Error {
         if error is RemoteError { return error }
         if case ApiError.server(_, let text) = error { return RemoteError.refused(text) }
+        if case ApiError.signedOut = error { return RemoteError.refused(t("fleet_out_title")) }
         return RemoteError.offline
     }
 }

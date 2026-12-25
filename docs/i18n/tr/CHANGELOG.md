@@ -8,6 +8,38 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.9.5] – 2026-12-25
+
+### Eklendi – Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var
+- **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.
+- **Yetkiler:** Her telefon için Yalnızca bakma, Kumanda veya Yönetici. Diğerlerini yalnızca yönetici telefon yönetebilir. Bilgisayar yetkileri her istekte denetler; uygulama yalnızca izin verilmeyeni gizler.
+- **Çıkarılan dışarıdadır, yolda da:** Her telefonun artık bilgisayar ve Cloudflare posta kutusu için kendi anahtarı var. Şimdiye kadar yeni bir kod, posta kutusunu eski telefonlara kapatmıyordu. Bilgisayar eski bir posta kutusunu bir kez daha kurmanı ister; telefonlar bunu fark etmez.
+- **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
+- **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
+
+## [4.9.4] – 2026-12-25
+
+### Değişti – Yıldırım başlangıç ve büyük temizlik
+- **Pencere çok daha erken açılır:** Eskiden ilk sayfayı göstermeden önce dokuz sayfanın tümünü hazırlardı. Artık genel bakışla açılıyor. Test ortamımızda bu yaklaşık 3 yerine 0,9 saniye sürdü; sizin bilgisayarınızda bilgisayara bağlıdır.
+- **Diğer sayfalar sessizce gelir:** Fare ve klavye dinlenirken birbiri ardına hazırlanırlar. Tıkladığınız sayfa hemen gelir. Ayarlarda başka türlü seçebilirsiniz: yalnızca açılınca (bellek tasarrufu) ya da pencere görünmeden önce hepsi.
+- **Büyük temizlik:** Artık hiçbir şeyin kullanmadığı yaklaşık 50 işlev ve değer kaldırıldı. Ayarlarınız, verileriniz ve işlevleriniz olduğu gibi kalır.
+
+## [4.9.2] – 2026-12-25
+
+### Eklendi – Gerçek profillere göre açma temposu
+- **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.
+- **Zamanına uyar:** Sırayı ve araları ya da yalnızca sırayı al, bütün şablonu istediğin saate uzat veya kısalt. Profilde olmayan başarımlar, dünya oranlarının uyduğu yerde araya girebilir. İstersen gece hiçbir şey açılmaz.
+- **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
+- **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
+
+## [4.9.0] – 2026-12-25
+
+### Eklendi – Android uygulaması kendini günceller
+- **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.
+- **İstediğin gibi:** Kendiliğinden yükle, indir ve sor, yalnızca haber ver ya da kapalı. “Gelişmiş” altında: ne sıklıkta baktığı, yalnızca Wi-Fi, ne zaman yükleyebileceği, yalnızca şarj olurken.
+- **Yüklemeden önce denetlenir:** Uygulama dosyanın sağlama toplamını GitHub'dakiyle, imzasını da kendi imzasıyla karşılaştırır. Uymayan dosya silinir.
+- **iPhone:** Apple, bilgisayardan yüklenen bir uygulamanın kendini değiştirmesine izin vermez. Uygulama yeni sürümü haber verir ve dosyaya götürür.
+
 ## [4.8.9] – 2026-12-25
 
 ### Eklendi – İnternet kesintisi: çalışmaya devam et, sonra karşılaştır

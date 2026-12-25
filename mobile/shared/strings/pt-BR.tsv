@@ -477,12 +477,68 @@ term_wrap	Quebrar linhas longas
 back	Voltar
 allow	Permitir
 pair_again	Este app foi refeito do zero. Pareie seu PC mais uma vez: no PC, abra Configurações → Controle pelo celular e escaneie o código QR. No PC tudo continua como está.
-net_ask	O Android pergunta antes de um app poder acessar dispositivos da sua rede doméstica. Sem essa permissão, o app não encontra seu PC em casa.
+upd_title	Atualizações do app
+upd_auto	Instalar sozinho (recomendado)
+upd_load	Baixar e depois perguntar
+upd_tell	Só me avisar
+upd_off	Desligado
+upd_new	A versão %1$s chegou
+upd_current	O app está atualizado
+upd_checked	Última verificação: %1$s
+upd_look	Verificar agora
+upd_looking	Procurando uma nova versão…
+upd_get	Baixar e instalar
+upd_loading	Baixando… %1$s
+upd_ready	Baixada e verificada
+upd_install	Instalar agora
+upd_installing	Instalando… O app fecha por um momento.
+upd_skip	Pular esta versão
+upd_allow	Para que o app possa se atualizar sozinho, permita uma vez que ele instale apps.
+upd_silent	Depois disso, o Android não pergunta mais.
+upd_asks	Esta versão do Android ainda pergunta antes de cada atualização.
+upd_tap	A versão %1$s foi baixada. Toque para instalar.
+upd_done	O app se atualizou para a versão %1$s.
+upd_every	Verificar a cada
+upd_wifi	Baixar só no Wi-Fi
+upd_when	Instalar sozinho
+upd_unused	Assim que você não estiver usando o app
+upd_night	À noite, das 2 às 5 horas
+upd_charging	Instalar só durante o carregamento
+upd_tell_after	Avisar depois de uma atualização
+upd_err_net	O GitHub não está acessível no momento.
+upd_err_file	O arquivo baixado não é autêntico ou está danificado. Ele foi excluído.
+upd_err_space	Não há espaço livre suficiente para a atualização.
+upd_err_install	O Android não instalou a atualização. %1$s
+upd_iphone	Um iPhone não permite que um app vindo do computador se atualize sozinho. Baixe o arquivo no computador e instale como da primeira vez, por exemplo com o Sideloadly. Seus PCs pareados continuam.
+upd_file	Baixar o arquivo
+upd_tell_new	Avisar sobre novas versões do app
 notify_blocked	O Android está bloqueando as notificações deste app. Permita-as nas configurações do celular.
 live_update	Progresso ao vivo
 live_update_hint	Mostra na barra de status e na tela de bloqueio até onde o PC chegou enquanto há jogos em execução.
 wallpaper	Cores do papel de parede
 scheme_system	Igual ao celular
+fleet_role_read	Só ver
+fleet_role_control	Controlar
+fleet_role_admin	Admin
+fleet_roles	Só ver: vê tudo, não muda nada. Controlar: inicia e para coisas neste PC. Admin: também pode gerenciar os outros celulares.
+fleet_shared	Navegador ou app antigo (código comum)
+fleet_seen	Visto pela última vez %1$s · %2$s
+fleet_never	Ainda não visto
+fleet_rename	Renomear
+fleet_name	Nome deste celular
+fleet_remove	Desconectar
+fleet_remove_ask	Desconectar %1$s? Ele sai na hora, fora de casa também. Os outros celulares ficam. O código de pareamento muda, então navegadores e apps antigos precisam do novo.
+fleet_shared_ask	Renovar o código comum? Navegadores e apps antigos vão precisar do novo. Celulares com chave própria ficam.
+fleet_removed	%1$s foi desconectado.
+fleet_admin_ask	Tornar %1$s admin? Ele poderá desconectar outros celulares e mudar as permissões deles.
+fleet_way_home	Wi-Fi (em casa)
+fleet_way_other	outra rede
+fleet_out_title	Este celular foi desconectado
+fleet_out_text	%1$s não deixa mais este celular entrar. Nada quebrou: pareie de novo quando quiser ou remova o PC aqui.
+fleet_title	Gerenciar celulares
+fleet_mine	Permissões deste celular
+fleet_me	este celular
+net_ask	O Android pergunta antes de um app poder acessar dispositivos da sua rede doméstica. Sem essa permissão, o app não encontra seu PC em casa.
 net_state_offline	Sem internet há %s. Os jogos continuam.
 net_good	O PC ficou offline, mas está tudo bem
 net_good_sub	Os jogos nem perceberam.

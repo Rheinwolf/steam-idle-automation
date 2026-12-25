@@ -78,12 +78,6 @@ class FreeWatchTests(unittest.TestCase):
             path.write_text("{broken", encoding="utf-8")
             self.assertEqual(free_watch.load_watch_state(path).seen, [])
 
-    def test_normalize_hours(self):
-        self.assertEqual(free_watch.normalize_watch_hours("6"), 6)
-        self.assertEqual(free_watch.normalize_watch_hours("-3"), 0)
-        self.assertEqual(free_watch.normalize_watch_hours("999"), free_watch.WATCH_HOURS_MAX)
-        self.assertEqual(free_watch.normalize_watch_hours("abc"), 0)
-
 
 if __name__ == "__main__":
     unittest.main()

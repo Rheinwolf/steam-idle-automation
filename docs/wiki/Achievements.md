@@ -27,6 +27,13 @@ For the Achievements mode: order and pauses follow a real playthrough instead of
 - **Or like a friend's public profile:** the same order and pauses as in the friend's unlock times, faster if you like. Achievements the friend does not have and games the profile does not show follow the worldwide rates or stay locked – your choice.
 - **Off by default, every value adjustable:** new settings group *Unlock pace (like a playthrough)* with random variation, shortest and longest pause and a live preview (`ach_pace_*` in `config.json`). The exclusion list still applies, a stopped run continues later, and Steam shows the real unlock date as always.
 
+## Unlock pace after real profiles (4.9.2)
+
+- **Several profiles:** Up to five public profiles can serve as template. The app takes the first one that fits or the one with the most achievements. It passes over profiles that are private, have too few unlock times or got most achievements in the same moment.
+- **Fits your time:** Take order and pauses or only the order, and stretch or shrink the whole template to the hours you want. Achievements the profile lacks can go in between, where their worldwide rate fits. On request nothing is unlocked at night.
+- **Preview per game:** “Pace template” in the achievements of a game shows order, pause and expected time before anything happens. Every game can have its own profile.
+- **Little is kept:** Only the achievement names and the seconds between them, no name, no SteamID, no date. A paused game goes on with the same template, even offline (30 days, adjustable, deletable on the cache page).
+
 ## Quickest 100 %, guide search and achievements over time (4.0.8)
 
 - **Which game is nearly done?** *Quickest 100 % …* in the overview and in the statistics ranks your unfinished games by how much is still in the way, from the worldwide unlock rates of the achievements you still need. Effort is a number of points for comparing games, not a number of hours.

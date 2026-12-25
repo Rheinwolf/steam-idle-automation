@@ -39,6 +39,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `start_wait_seconds` | `3` | `staged`: seconden wachten zodra het overzicht er is (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconden tussen twee onderdelen (0–60) |
 | `start_limit_seconds` | `90` | `staged`: na zoveel seconden ook zonder overzicht doorgaan (10–600) |
+| `start_pages` | `quiet` | Pagina's achter het overzicht: `quiet` = Opbouwen op een rustig moment na de start (aanbevolen) · `needed` = Pas als ik ze open (bespaart geheugen) · `together` = Allemaal voordat het venster verschijnt (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Rust van de muis vóór de volgende pagina (seconden) (0–30) (4.9.4) |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
@@ -250,8 +252,20 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_pace_first_delay_minutes` | 5 | Wachttijd voor de eerste achievement (minuten) |
 | `ach_pace_friend` | – | Vriend (SteamID64, profiellink of eigen naam) |
 | `ach_pace_friend_speed` | 1 | Snelheid (2 = twee keer zo snel als de vriend) |
-| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `skip` = vergrendeld laten |
+| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `blend` = ertussen ontgrendelen, waar het wereldwijde percentage past / `skip` = vergrendeld laten |
 | `ach_pace_fallback` | `global` | Als het profiel niets toont voor een spel: `global` = de wereldwijde percentages gebruiken / `skip` = het spel met rust laten |
+| `ach_pace_more` | – | Meer profielen (gescheiden door komma's) (4.9.2) |
+| `ach_pace_pick` | `first` | Bij meerdere profielen: `first` = het eerste nemen dat past / `most` = het profiel met de meeste achievements nemen (4.9.2) |
+| `ach_pace_take` | `both` | Uit het profiel overnemen: `both` = volgorde en pauzes / `order` = alleen de volgorde (4.9.2) |
+| `ach_pace_stretch` | `speed` | Lengte van een spel: `speed` = zoals in het profiel, aangepast door de snelheid / `total` = uitrekken of inkorten tot de tijd hieronder (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievements met tijdstip die het profiel moet hebben (%, 0 = maakt niet uit) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Profiel overslaan als er meer tegelijk kwamen (%, 100 = nooit) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Sjablonen bewaren (dagen, 0 = Steam elke keer vragen) (4.9.2) |
+| `ach_pace_night` | uit | 's Nachts niets ontgrendelen (4.9.2) |
+| `ach_pace_night_from` | 23 | Stil vanaf (uur) (4.9.2) |
+| `ach_pace_night_to` | 7 | Stil tot (uur) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Na de nacht willekeurig tot … minuten later doorgaan (4.9.2) |
+| `ach_pace_games` | – | Eigen profiel voor dit spel (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Snelste 100 %: volgorde (`effort`, `rarest`, `open`, `progress`, `hours`), hoogste aantal open achievements, laagste percentage, laagste voortgang, welke games wegblijven, gewicht van zeldzame |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Hoe lang wereldwijde percentages geldig blijven, tegelijk gelezen games, pauze tussen twee verzoeken |
 | `ach_guide_*` | `steam` | Gidsen zoeken: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigen adres, extra woorden, exacte woordgroep, volgorde op Steam |
@@ -379,6 +393,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Ook hun savegames zoeken (aanbevolen) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Spellen die je zelf aan Steam hebt toegevoegd (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Ook de in Steam verborgen spellen (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Ook tonen als er geen opslagplek bekend is (4.9.3) |
+| `savegame_nonsteam_match` | folder | Vinden in de database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Ook plekken controleren die alleen voor de Steam-versie gelden (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Mappen met andere spellen (gescheiden door ;) (4.9.3) |
+| `savegame_own_games` | [] | Eigen spellen (4.9.3) |
+| `savegame_registry_machine` | true | Ook sleutels voor alle gebruikers van de pc (terugzetten vereist beheerdersrechten) (4.9.3) |
+| `savegame_registry_mode` | merge | Bij het terugzetten (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Veiligheidsrem – hooguit KB per spel (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame-editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in gewone taal, cheatmenu en mods (4.0.0) |
@@ -451,6 +476,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
 | `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
 | `remote_relay_log` | on | Logboek ook onderweg tonen |
+| `remote_phones` (4.9.5) | – | De gekoppelde telefoons met sleutels en rechten, versleuteld opgeslagen |
+| `remote_new_role` | `control` | Rechten van nieuw gekoppelde telefoons (`read`, `control`) |
+| `remote_relay_admin` | aan | Beheerders mogen ook onderweg telefoons beheren |
+| `remote_control_login` | aan | Telefoons met "Bedienen" mogen ook bij Steam inloggen |
+| `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
+| `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
+| `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
 | `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
 | `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |

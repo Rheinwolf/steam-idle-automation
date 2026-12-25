@@ -6,11 +6,12 @@ settings and the library of the running program. Every method may run on a helpe
 from __future__ import annotations
 
 import os
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import config as cfg, ludusavi, safe_store, savegames
+from . import config as cfg, ludusavi, nonsteam, reg_saves, safe_store, savegames
 from .library import detect_local_steam_id, find_steam_folder, library_folders
 
 EDITOR_FOLDER = "editor"      # inside the backup folder: what the savegame editor put aside
@@ -46,6 +47,7 @@ def folder_of(save: Any) -> Optional[Path]:
 class Saves:
     saves: list = field(default_factory=list)        # savegames.SaveSet
     backups: list = field(default_factory=list)      # savegames.Backup
+    others: list = field(default_factory=list)       # nonsteam.Game: listed even without a save
 
 
 @dataclass
@@ -118,7 +120,19 @@ class SaveTools:
             except Exception as exc:  # noqa: BLE001 - the cloud saves are still worth showing
                 self.engine.log(self.engine.t("lud_update_failed", detail=str(exc)))
             saves = savegames.merge(saves if opts.include_cloud else [], found, account)
-        return Saves(saves, savegames.list_backups(self.folder()))
+        others, found = self._others(steam, account, opts)
+        return Saves(savegames.merge(saves, found), savegames.list_backups(self.folder()), others)
+
+    def _other_games(self, steam: Path, account: int) -> dict[int, nonsteam.Game]:
+        return nonsteam.collect(nonsteam.options_from(self.s), steam, [account] if account else savegames.accounts(steam),
+                                lambda text: self.engine.log(self.engine.t("nst_unreadable", detail=text)))
+
+    def _others(self, steam: Path, account: int, opts: ludusavi.Options) -> tuple[list, list]:
+        """(games to list, their saves) of everything that is not from Steam."""
+        games = self._other_games(steam, account)
+        found = nonsteam.find(games.values(), self.engine.ludusavi_manifest(), opts, nonsteam.options_from(self.s),
+                              problem=lambda text: self.engine.log(self.engine.t("nst_too_broad", detail=text)))
+        return [g for g in games.values() if g.shown], found
 
     def _places(self, steam: Path, account: int, opts: ludusavi.Options, name: Callable[[int], str],
                 progress: Optional[Callable[[int, int], None]]) -> list:
@@ -147,7 +161,7 @@ class SaveTools:
         for save in saves:
             try:
                 made = savegames.backup(save, self.folder(), tag=tag, keep=self.s.savegame_keep, registry=opts.registry,
-                                        max_files=opts.max_files, max_bytes=opts.max_mb * 1024 * 1024)
+                                        max_reg_bytes=opts.registry_max_kb * 1024, max_files=opts.max_files, max_bytes=opts.max_mb * 1024 * 1024)
             except savegames.TooBigError as exc:
                 run.problems.append(t("lud_too_big", name=save.name, appid=save.appid, detail=str(exc)))
             except OSError as exc:
@@ -155,6 +169,8 @@ class SaveTools:
             else:
                 run.done += 1
                 run.size += made.size
+                if made.missed:
+                    run.problems.append(t("save_missed", name=save.name, n=len(made.missed), detail=made.missed[0]))
                 log(t("save_backup_log", name=save.name, appid=save.appid, path=str(made.path)))
         for problem in run.problems:
             log(problem)
@@ -169,16 +185,46 @@ class SaveTools:
             account = every[0] if len(every) == 1 else 0
         return account
 
+    def _places_of(self, backup: savegames.Backup, steam: Path, account: int,
+                   opts: ludusavi.Options) -> tuple[Callable, list[reg_saves.Rule]]:
+        """Where the files of a backup belong on this PC, and which registry keys are the game's own."""
+        manifest = self.engine.ludusavi_manifest()
+        if manifest.count == 0 and backup.registry and opts.registry:
+            manifest.update(opts.url)           # without it nobody knows whose keys these are
+        if ludusavi.is_own(backup.appid):
+            other = nonsteam.options_from(self.s)
+            game = self._other_games(steam, account).get(backup.appid) or nonsteam.Game(backup.appid, backup.name)
+            bases = nonsteam.bases_of(game, nonsteam.entry_of(game, manifest, other), nonsteam.context())
+            return (ludusavi.resolver(backup.appid, None, bases=bases),
+                    nonsteam.rules_of(game, manifest, opts, other))
+        roots = library_folders(steam)
+        ctx = ludusavi.system_context(roots, opts.extra_roots, account=account)
+        return (ludusavi.resolver(backup.appid, manifest, steam_roots=roots, extra_roots=opts.extra_roots,
+                                  account=account, installdirs=ludusavi.installdirs_of(roots)),
+                ludusavi.registry_rules(backup.appid, manifest.get(backup.appid), ctx, opts))
+
+    def registry_keys(self, backup: savegames.Backup, account: int) -> list[str]:
+        """The keys a restore would write, for the question before it."""
+        opts = ludusavi.options_from(self.s)
+        if not backup.registry or not opts.registry or reg_saves.registry() is None:
+            return []
+        try:
+            parts = savegames.registry_plan(backup, self._places_of(backup, self.steam(), account, opts)[1]).parts
+        except (OSError, zipfile.BadZipFile, reg_saves.BadFile):
+            return []                   # the restore itself says what is wrong
+        out: list[str] = []
+        for key, _values in parts:
+            if not any(key.casefold().startswith(k.casefold() + "\\") for k in out):
+                out.append(key)
+        return out
+
     def restore(self, backup: savegames.Backup, account: int) -> tuple[bool, str]:
         """Put a backup back; the present files are backed up before. Answer: worked?, text for the person."""
         t, steam, opts = self.engine.t, self.steam(), ludusavi.options_from(self.s)
-        roots = library_folders(steam)
-        resolve = ludusavi.resolver(backup.appid, self.engine.ludusavi_manifest(), steam_roots=roots,
-                                    extra_roots=opts.extra_roots, account=account,
-                                    installdirs=ludusavi.installdirs_of(roots))
+        resolve, rules = self._places_of(backup, steam, account, opts)
         target = savegames.target_for(steam, account, backup.appid) if backup.has_remote else None
         res = savegames.restore(backup, target, self.folder(), account=account, resolve=resolve,
-                                registry=opts.registry)
+                                registry=opts.registry, rules=rules, registry_mode=opts.registry_mode)
         if not res.ok:
             text = t("save_restore_failed", detail=res.detail)
         else:
@@ -187,6 +233,10 @@ class SaveTools:
             if res.skipped:
                 text += " " + t("lud_restore_skipped", n=res.skipped)
             if res.registry:
-                text += " " + t("lud_restore_registry", n=res.registry)
+                text += " " + t("reg_restored", n=res.registry)
+            if res.registry_left:
+                text += " " + t("reg_left", n=len(res.registry_left), detail=res.registry_left[0])
+            if res.registry_failed:
+                text += " " + t("reg_failed", n=len(res.registry_failed), detail=res.registry_failed[0])
         self.engine.log(text)
         return res.ok, text

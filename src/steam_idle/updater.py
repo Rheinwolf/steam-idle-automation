@@ -266,18 +266,6 @@ def release_notes(body: str, marker: str = NOTES_MARKER) -> str:
     return "\n\n".join(parts)
 
 
-def plain_text(markdown: str) -> str:
-    """Release notes without Markdown marks, for a plain text box."""
-    lines = []
-    for line in (markdown or "").splitlines():
-        line = re.sub(r"\*\*|__|`", "", line)
-        line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
-        line = re.sub(r"^(\s*)[-*] ", r"\1• ", line)
-        line = re.sub(r"^#+\s*", "", line)
-        lines.append(line)
-    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
-
-
 def parse_release(data: dict) -> ReleaseInfo:
     tag = str(data.get("tag_name") or "")
     assets = {

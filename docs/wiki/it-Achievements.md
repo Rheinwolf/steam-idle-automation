@@ -27,6 +27,13 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 - **Oppure come il profilo pubblico di un amico:** lo stesso ordine e le stesse pause delle sue date di sblocco, più veloce se vuoi. Gli achievement che l'amico non ha e i giochi che il profilo non mostra seguono le percentuali mondiali o restano bloccati: decidi tu.
 - **Disattivato di default, ogni valore regolabile:** nuovo gruppo *Ritmo di sblocco (come una partita)* nelle impostazioni con variazione casuale, pausa minima e massima e anteprima dal vivo (`ach_pace_*` in `config.json`). L'elenco delle esclusioni resta valido, un'esecuzione fermata continua più tardi e Steam mostra come sempre la vera data di sblocco.
 
+## Ritmo di sblocco secondo profili reali (4.9.2)
+
+- **Più profili:** Fino a cinque profili pubblici possono fare da modello. L'app usa il primo adatto o quello con più achievement. Scarta i profili privati, quelli con troppo pochi orari e quelli che hanno ricevuto la maggior parte degli achievement nello stesso momento.
+- **Adatto al tuo tempo:** Prendi ordine e pause o solo l'ordine, e allunga o accorcia tutto il modello alle ore che vuoi. Gli achievement che mancano al profilo possono andare in mezzo, dove si adatta la loro percentuale mondiale. A richiesta di notte non si sblocca nulla.
+- **Anteprima per gioco:** «Modello di ritmo» negli achievement di un gioco mostra ordine, pausa e ora prevista prima che succeda qualcosa. Ogni gioco può avere il proprio profilo.
+- **Si conserva poco:** Solo i nomi degli achievement e i secondi tra l'uno e l'altro, nessun nome, nessuno SteamID, nessuna data. Un gioco in pausa continua con lo stesso modello, anche offline (30 giorni, regolabile, eliminabile nella pagina della cache).
+
 ## 100 % più rapidi, ricerca di guide e achievement nel tempo (4.0.8)
 
 - **Quale gioco è quasi finito?** *100 % più rapidi …* nella panoramica e nelle statistiche ordina i tuoi giochi incompleti in base a quanto manca, secondo le percentuali di sblocco mondiali degli achievement che ti mancano. Lo sforzo è un punteggio per confrontare i giochi, non un numero di ore.

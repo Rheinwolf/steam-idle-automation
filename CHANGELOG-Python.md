@@ -14,6 +14,42 @@ A version that is missing here contains no changes to this program.
 - **An honest result:** The program looks again after saving and says how many Steam left out, refused or took back.
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
+## [4.9.5] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
+## [4.9.4] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
+## [4.9.3] – 2026-12-25
+
+### Added – Savegames of games that are not from Steam, safer registry saves
+- **Games not from Steam:** The *Savegames* tab now also finds saves of games you added to Steam yourself and of games in folders you name. It looks them up in the Ludusavi database (about 2,700 games that are not on Steam, plus those that also exist elsewhere).
+- **Own games:** For everything no list knows, enter a name and pick the folders or files. Backing up and restoring work as for every other game. Whole drives and folders such as Documents are refused.
+- **Registry saves restored safely:** Before a restore, the present registry keys are now backed up too, and the question lists the keys. Only keys the database assigns to this game are written; everything else in a backup stays out. If one part of a backup is broken, nothing is changed at all.
+- **No more half values:** Unity games store some numbers in an unusual form that backups used to cut in half. They are now kept byte for byte. New options: also keys for all users, keep newer values or restore exactly, size limit. Registry saves of games running through Proton on Linux are not covered yet.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+## [4.9.2] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
+## [4.9.1] – 2026-12-25
+
+### Fixed – The window stood still although only the background was busy
+- **Free Packages:** The page read Steam's long list of packages again and again in the window itself. Now this happens in the background, and only when Steam has changed the list.
+- **Inventory and statistics:** Prices after fees are calculated once per price instead of once per line. The statistics are counted beside the window.
+- **No game lost during an update:** If Windows or a cleaning tool had emptied the temporary folder, single games could not be handed over to the new version. The folder is now simply created again.
+- **The log names the culprit:** If the window does not answer for more than 1.5 seconds, the log also notes which other part of the program was busy.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

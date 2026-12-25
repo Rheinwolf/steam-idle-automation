@@ -47,6 +47,13 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 - **Counted correctly:** Packages from the live stream and free DLCs were in the list, but not in the *loaded* number. So the page asked for packages that no click could load. Now everything in the list counts, and something is only missing while the search is really unfinished.
 - ***Load ALL* answers:** While packages were being added or the program waited for Steam, a click on it showed nothing at all. Now a short message tells the result.
 
+### The window stood still although only the background was busy (4.9.1)
+
+- **Free Packages:** The page read Steam's long list of packages again and again in the window itself. Now this happens in the background, and only when Steam has changed the list.
+- **Inventory and statistics:** Prices after fees are calculated once per price instead of once per line. The statistics are counted beside the window.
+- **No game lost during an update:** If Windows or a cleaning tool had emptied the temporary folder, single games could not be handed over to the new version. The folder is now simply created again.
+- **The log names the culprit:** If the window does not answer for more than 1.5 seconds, the log also notes which other part of the program was busy.
+
 ## Checks before claiming (3.0.5)
 
 The program asks Steam what you already own, what's on your wishlist and ignore list, and skips packages that Steam would refuse anyway (DLC without base game, no store page). Saves time and activations.

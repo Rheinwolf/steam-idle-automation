@@ -29,6 +29,7 @@ import signal
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
@@ -393,9 +394,9 @@ def _pacing_planner(args: argparse.Namespace):
     if not text:
         return None
     if __package__ in (None, ""):
-        from steam_idle import unlock_pacing as pacing
+        from steam_idle import pace_templates, unlock_pacing as pacing
     else:
-        from . import unlock_pacing as pacing
+        from . import pace_templates, unlock_pacing as pacing
     options = pacing.decode_options(text)
     if not pacing.is_active(options):
         return None
@@ -404,22 +405,30 @@ def _pacing_planner(args: argparse.Namespace):
     def planner(locked: list[str], names: list[str]) -> list[tuple[str, float]]:
         times = None
         if options["ach_pace_mode"] == pacing.MODE_FRIEND:
-            try:
-                times = pacing.fetch_friend_times(os.environ.get(pacing.KEY_ENV, ""),
-                                                  options["ach_pace_friend"], appid)
-                say(appid, f"Playthrough pace: {len(times)} unlock time(s) read from the profile")
-            except pacing.FriendError as exc:
-                say(appid, f"Playthrough pace: profile not usable for this game ({exc.code}), "
-                           + ("game left alone" if options["ach_pace_fallback"] == "skip"
-                              else "using the worldwide unlock rates"))
+            found = pace_templates.find(options, os.environ.get(pacing.KEY_ENV, ""), appid, names,
+                                        pace_templates.env_folder())
+            times, many = found.times, len(pacing.profiles(options)) > 1
+            for number, why in found.reasons:       # numbers, no names: the log can be sent to others
+                say(appid, f"Playthrough pace: profile {f'{number} ' if many else ''}not usable for this game ({why})")
+            if times is not None:
+                say(appid, f"Playthrough pace: {f'profile {found.number}, ' if many else ''}{found.cover} % of the "
+                           f"achievements with an unlock time{' (kept template)' if found.kept else ''}")
+            else:
+                say(appid, "Playthrough pace: " + ("game left alone" if options["ach_pace_fallback"] == "skip"
+                                                   else "using the worldwide unlock rates"))
         rates = _global_rates(appid)
         plan = pacing.build_plan(locked, names, rates, options, times)
         if args.achievements_max > 0:
             plan = plan[:args.achievements_max]
+        clock = pacing.clock_plan(plan, datetime.now(), options)
         say(appid, f"Playthrough pace: {len(plan)} achievement(s) over about "
-                   f"{format_duration(sum(wait for _, wait in plan))} ({len(rates)} worldwide unlock rate(s))")
+                   f"{format_duration(sum(row[1] for row in clock))} ({len(rates)} worldwide unlock rate(s))"
+                   + (f", nothing between {options['ach_pace_night_from']}:00 and {options['ach_pace_night_to']}:00"
+                      if options["ach_pace_night"] else ""))
         return plan
 
+    # asked again right before each pause: the clock may have moved on differently than planned
+    planner.settle = lambda wait: pacing.night_wait(datetime.now(), wait, options)
     return planner
 
 
@@ -552,6 +561,7 @@ def run(args: argparse.Namespace) -> int:
                     order=order,
                     delay_max_seconds=getattr(args, "achievements_delay_max", 0.0),
                     planner=planner,
+                    settle=getattr(planner, "settle", None),
                     on_wait=lambda n, planned, wait: say(
                         appid, f"Next achievement ({n}/{planned}) in {format_duration(wait)}"),
                     on_start=on_start,

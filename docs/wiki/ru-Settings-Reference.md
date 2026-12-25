@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: секунд ожидания после появления обзора (0–120) |
 | `start_pause_seconds` | `2` | `staged`: секунд между двумя частями (0–60) |
 | `start_limit_seconds` | `90` | `staged`: через столько секунд продолжить без обзора (10–600) |
+| `start_pages` | `quiet` | Страницы помимо обзора: `quiet` = Готовить в спокойный момент после запуска (рекомендуется) · `needed` = Только когда я их открою (экономит память) · `together` = Все до появления окна (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Покой мыши перед следующей страницей (секунд) (0–30) (4.9.4) |
 | `close_action` | спрашивать | что делает X окна: `ask` (спрашивать), `tray` (работать дальше у часов) или `quit` (выйти) |
 | `minimize_to_tray` | выкл. | кнопка «Свернуть» тоже прячет окно у часов |
 | `tray_always` | вкл | Всегда показывать значок у часов, пока программа работает (4.3.0) |
@@ -250,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | Ожидание перед первым достижением (минуты) |
 | `ach_pace_friend` | – | Друг (SteamID64, ссылка на профиль или имя в ссылке) |
 | `ach_pace_friend_speed` | 1 | Скорость (2 = вдвое быстрее друга) |
-| `ach_pace_missing` | `global` | Достижения, которых нет у друга: `global` = открыть потом по мировому проценту / `skip` = оставить закрытыми |
+| `ach_pace_missing` | `global` | Достижения, которых нет у друга: `global` = открыть потом по мировому проценту / `blend` = открывать между другими, где подходит мировой процент / `skip` = оставить закрытыми |
 | `ach_pace_fallback` | `global` | Если в профиле нет данных об игре: `global` = использовать мировой процент / `skip` = не трогать игру |
+| `ach_pace_more` | – | Другие профили (через запятую) (4.9.2) |
+| `ach_pace_pick` | `first` | Если профилей несколько: `first` = брать первый подходящий / `most` = брать тот, где больше всего достижений (4.9.2) |
+| `ach_pace_take` | `both` | Взять из профиля: `both` = порядок и паузы / `order` = только порядок (4.9.2) |
+| `ach_pace_stretch` | `speed` | Длительность игры: `speed` = как в профиле, с учётом скорости / `total` = растянуть или сжать до времени, заданного ниже (4.9.2) |
+| `ach_pace_min_cover` | 20 | Сколько достижений с временем должно быть в профиле (%, 0 = неважно) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Пропустить профиль, если больше пришло разом (%, 100 = никогда) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Хранить шаблоны (дней, 0 = каждый раз спрашивать Steam) (4.9.2) |
+| `ach_pace_night` | выкл | Ночью ничего не открывать (4.9.2) |
+| `ach_pace_night_from` | 23 | Тишина с (час) (4.9.2) |
+| `ach_pace_night_to` | 7 | Тишина до (час) (4.9.2) |
+| `ach_pace_night_spread` | 45 | После ночи продолжить случайно в течение … минут (4.9.2) |
+| `ach_pace_games` | – | Свой профиль для этой игры (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Самые быстрые 100 %: порядок (`effort`, `rarest`, `open`, `progress`, `hours`), максимум оставшихся достижений, наименьший процент, наименьший прогресс, какие игры пропускать, вес редких |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Как долго действуют мировые проценты, сколько игр читать одновременно, пауза между запросами |
 | `ach_guide_*` | `steam` | Поиск руководств: сайт (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), свой адрес, дополнительные слова, точная фраза, порядок в Steam |
@@ -379,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Искать и их сохранения (рекомендуется) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Игры, которые вы сами добавили в Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Также скрытые в Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Показывать, даже если место сохранений неизвестно (4.9.3) |
+| `savegame_nonsteam_match` | folder | Искать в базе (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Проверять и места только для версии Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Папки с другими играми (через ;) (4.9.3) |
+| `savegame_own_games` | [] | Свои игры (4.9.3) |
+| `savegame_registry_machine` | true | Также ключи для всех пользователей ПК (восстановление требует прав администратора) (4.9.3) |
+| `savegame_registry_mode` | merge | При восстановлении (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Предохранитель – не более КБ на игру (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор сохранений (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Сохранения (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Сохранения понятным языком, меню читов и моды (4.0.0) |
@@ -451,6 +476,13 @@
 | `remote_relay_actions` | on | Управлять и вне дома (выкл.: только просмотр) |
 | `remote_relay_login` | on | Вход в Steam и вне дома |
 | `remote_relay_log` | on | Показывать журнал и вне дома |
+| `remote_phones` (4.9.5) | – | Сопряжённые телефоны с ключами и правами, хранятся зашифрованно |
+| `remote_new_role` | `control` | Права новых телефонов (`read`, `control`) |
+| `remote_relay_admin` | вкл | Телефоны-админы управляют телефонами и вне дома |
+| `remote_control_login` | вкл | Телефоны с правом «Управление» могут и входить в Steam |
+| `remote_read_log` | вкл | Телефоны с правом «Только просмотр» видят журнал |
+| `remote_phone_note` | вкл | Сообщение на этом ПК при сопряжении телефона |
+| `remote_away_days` | 0 | Отключать телефоны, которых не было столько дней (0 = никогда) |
 | `ping_keep` (4.7.2) | on | Сохранять историю пингов |
 | `ping_keep_days` | 365 | Хранить пинги (дней). 0 = навсегда. Хранится не более 4000 последних замеров. |
 | `push_enabled` (4.3.1) | выкл | Отправлять сообщения на телефон |

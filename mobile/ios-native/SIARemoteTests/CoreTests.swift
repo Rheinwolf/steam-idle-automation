@@ -105,7 +105,44 @@ final class CoreTests: XCTestCase {
         var p = AppPrefs(); p.road = "only"; p.resetDesign()
         XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)).road, "only")
         XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"road":"x"}"#.utf8)).road, "auto")
-        XCTAssertEqual([401, 404, 409, 429, 503, 504, 502].map(RelayWay.problem), ["gone", "gone", "key", "limit", "offline", "silent", "net"])
+        XCTAssertEqual([401, 404, 409, 429, 503, 504, 502, 410].map(RelayWay.problem), ["gone", "gone", "key", "limit", "offline", "silent", "net", "out"])
+    }
+
+    func testEveryPhoneHasItsOwnKey() throws {
+        var pc = PC(id: "a", host: "h", port: 1, token: "CODE")
+        pc.secret = "shared"; pc.key = SiaCrypto.newKey()
+        XCTAssertTrue(Letter.validKey(pc.key))
+        XCTAssertNotEqual(pc.key, SiaCrypto.newKey())
+        XCTAssertEqual(pc.sign, "shared")
+        XCTAssertTrue(API(pc: pc).authHeader(now: 59).hasPrefix("SIA-OTP "))
+        pc.phone = "abcdefghijkm"
+        XCTAssertEqual(pc.sign, pc.key)
+        XCTAssertEqual(API(pc: pc).authHeader(now: 59), "SIA-PHONE abcdefghijkm \(SiaCrypto.otpCode(secret: pc.key, at: 59))")
+        pc.gone = true; pc.road = "r"
+        XCTAssertFalse(pc.watched)
+        XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)), pc)
+    }
+
+    func testRightsOfThisPhone() {
+        XCTAssertNil(Status([:]).me) // an older PC says nothing, then everything stays visible
+        let reader = Me(["id": "x", "role": "read"]), hand = Me(["role": "control", "login": false]), admin = Me(["role": "admin", "road": "r"])
+        XCTAssertFalse(reader.may("playtime_start"))
+        XCTAssertEqual([hand.may("playtime_start"), hand.may("steam_login_start"), hand.admin, admin.may("steam_login_start"), admin.admin], [true, false, false, true, true])
+        XCTAssertEqual([reader.road, admin.road], ["-", "r"])
+        XCTAssertEqual(Paired(["name": "iPhone", "model": "iPhone", "os": "iOS 26.1", "app": "4.9.5"]).facts, "iOS 26.1 · v4.9.5")
+    }
+
+    func testPhonesOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), before = try await api.phones()
+        XCTAssertEqual(before.phones.count, 3)
+        XCTAssertNil(before.shared)
+        let status = try await api.status()
+        XCTAssertEqual(status.me?.admin, true)
+        try await api.manage("rename", "tablet", ["name": "Fridge"])
+        try await api.manage("role", "tablet", ["role": "control"])
+        let row = try await api.phones().phones.first { $0.id == "tablet" }
+        XCTAssertEqual([row?.name, row?.role], ["Fridge", "control"])
+        do { try await api.manage("remove", "me"); XCTFail("the demo keeps this phone") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
     }
 
     func testPushInfoAndCapability() {
@@ -386,7 +423,7 @@ final class CoreTests: XCTestCase {
         let got = try await API(pc: Demo.pc()).timedPing()
         XCTAssertGreaterThanOrEqual(got.ms, 0); XCTAssertFalse(got.far)
         do {
-            _ = try await API(baseURL: "http://127.0.0.1:1", token: "t").timedPing()
+            _ = try await API(pc: PC(id: "", host: "127.0.0.1", port: 1, token: "t")).timedPing()
             XCTFail("nobody lives there")
         } catch {}
     }
@@ -472,13 +509,37 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(got.offline); XCTAssertEqual(got.cache.unfinished, ["99.0.0"])
         XCTAssertEqual(Set(got.cache.texts("de").texts.keys), ["shared", "mobile"]); XCTAssertTrue(got.cache.texts("de").english)
         XCTAssertFalse(web.asked.contains { $0.0.contains("Python") })
-        let first = got.cache
+        var first = got.cache
         web.asked = []
         got = await loader.load("de", others: false)
+        XCTAssertGreaterThanOrEqual(got.cache.looked ?? 0, first.looked ?? .infinity) // GitHub was asked again
+        first.looked = got.cache.looked
         XCTAssertEqual(web.asked.first?.1, "e"); XCTAssertEqual(got.cache, first) // 304: the copy stays
         web.down = true
         got = await loader.load("de", others: false)
         XCTAssertTrue(got.offline); XCTAssertEqual(got.cache, first); XCTAssertEqual(loader.stored(), first)
+    }
+
+    /// v4.9.0: iOS lets no app from a computer replace itself, so the app points at the file.
+    func testNewestVersionForTheIPhone() async throws {
+        func release(_ v: String, _ rest: JSON = [:], file: String? = nil) -> JSON {
+            let name = "SteamIdleAutomation-v\(v)-iOS-unsigned.ipa"
+            return ["tag_name": "v\(v)", "assets": [["name": file ?? name, "browser_download_url": "https://github.com/x/y/releases/download/v\(v)/\(name)"]]].merging(rest) { $1 }
+        }
+        let list = [release("99.0.3", ["prerelease": true]), release("99.0.2", file: "other.ipa"), release("99.0.0"), release("99.0.1"), release("0.0.1")]
+        XCTAssertEqual(PhoneRelease.newest(list, own: "4.9.0")?.version, "99.0.1")
+        XCTAssertNil(PhoneRelease.newest(list, own: "99.0.1"))
+
+        final class Web { var asked = 0 }
+        let web = Web(), file = FileManager.default.temporaryDirectory.appendingPathComponent("new-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+        let data = try JSONSerialization.data(withJSONObject: list)
+        let loader = LogLoader(file: file, fetch: { _, _ in web.asked += 1; return (200, "", data) })
+        let now = Date()
+        let first = await loader.newest(now: now), again = await loader.newest(now: now.addingTimeInterval(3600))
+        XCTAssertEqual(first?.version, "99.0.1"); XCTAssertEqual(again, first); XCTAssertEqual(web.asked, 1)
+        _ = await loader.newest(now: now.addingTimeInterval(7 * 3600))
+        XCTAssertEqual(web.asked, 2)
     }
 
     func testRoutesToPingAndChangeLog() {

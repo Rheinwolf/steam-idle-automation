@@ -8,6 +8,38 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Añadido – Gestionar móviles: cada uno con su llave y sus permisos
+- **Cada móvil por separado:** *Ajustes → Mando desde el móvil* muestra todos los móviles vinculados con nombre, dispositivo, cuándo se vieron por última vez y por qué vía. Cada uno se puede renombrar y desconectar solo; los demás siguen vinculados.
+- **Permisos:** Solo ver, Controlar o Admin para cada móvil. Solo un móvil admin puede gestionar los demás. El PC comprueba los permisos en cada petición; la app solo oculta lo que no está permitido.
+- **Desconectado es fuera, también de viaje:** Cada móvil tiene ahora su propia llave del PC y del buzón de Cloudflare. Hasta ahora, un código nuevo no cerraba el buzón a los móviles antiguos. El PC pide configurar una vez más un buzón anterior; los móviles no notan nada.
+- **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
+- **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
+
+## [4.9.4] – 2026-12-25
+
+### Cambiado – Inicio relámpago y limpieza general
+- **La ventana se abre mucho antes:** Antes construía las nueve páginas antes de mostrar la primera. Ahora se abre con el resumen. En nuestro entorno de pruebas tardó 0,9 segundos en lugar de unos 3; en tu PC depende del PC.
+- **Las demás páginas llegan en silencio:** Se preparan una tras otra mientras el ratón y el teclado descansan. Una página en la que haces clic aparece al momento. En los ajustes puedes elegir otra cosa: solo al abrirlas (ahorra memoria) o todas antes de que aparezca la ventana.
+- **Limpieza general:** Han desaparecido unas 50 funciones y valores que ya nada usaba. Tus ajustes, datos y funciones siguen igual.
+
+## [4.9.2] – 2026-12-25
+
+### Añadido – Ritmo de desbloqueo según perfiles reales
+- **Varios perfiles:** Hasta cinco perfiles públicos pueden servir de plantilla. La aplicación usa el primero que encaja o el que tiene más logros. Descarta perfiles privados, con muy pocos logros con hora o que recibieron la mayoría de los logros en el mismo momento.
+- **Se adapta a tu tiempo:** Toma el orden y las pausas o solo el orden, y estira o encoge toda la plantilla a las horas que quieras. Los logros que le faltan al perfil pueden ir en medio, donde encaje su porcentaje mundial. Si quieres, de noche no se desbloquea nada.
+- **Vista previa por juego:** «Plantilla de ritmo» en los logros de un juego muestra el orden, la pausa y la hora prevista antes de que pase nada. Cada juego puede tener su propio perfil.
+- **Se guarda poco:** Solo los nombres de los logros y los segundos entre ellos, ni nombre, ni SteamID, ni fecha. Un juego en pausa sigue con la misma plantilla, también sin conexión (30 días, ajustable, se borra en la página de caché).
+
+## [4.9.0] – 2026-12-25
+
+### Añadido – La app de Android se actualiza sola
+- **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.
+- **Como prefieras:** Instalar sola, descargar y preguntar, solo avisar o desactivado. En «Avanzado»: cada cuánto mira, solo con Wi-Fi, cuándo puede instalar, solo durante la carga.
+- **Comprobado antes de instalar:** La app compara la suma de comprobación del archivo con la de GitHub y su firma con la propia. Un archivo que no coincide se elimina.
+- **iPhone:** Apple no permite que una app instalada desde un ordenador se sustituya a sí misma. La app avisa cuando hay una versión nueva y lleva al archivo.
+
 ## [4.8.9] – 2026-12-25
 
 ### Añadido – Corte de internet: seguir y comparar después

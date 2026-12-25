@@ -477,12 +477,68 @@ term_wrap	Zawijaj długie wiersze
 back	Wstecz
 allow	Zezwól
 pair_again	Ta aplikacja powstała od nowa. Sparuj komputer jeszcze raz: na komputerze otwórz Ustawienia → Pilot w telefonie i zeskanuj kod QR. Na komputerze nic się nie zmienia.
-net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
+upd_title	Aktualizacje aplikacji
+upd_auto	Instaluj samodzielnie (zalecane)
+upd_load	Pobierz, potem zapytaj
+upd_tell	Tylko powiadom
+upd_off	Wyłączone
+upd_new	Jest wersja %1$s
+upd_current	Aplikacja jest aktualna
+upd_checked	Ostatnio sprawdzono: %1$s
+upd_look	Sprawdź teraz
+upd_looking	Szukanie nowej wersji…
+upd_get	Pobierz i zainstaluj
+upd_loading	Pobieranie… %1$s
+upd_ready	Pobrana i sprawdzona
+upd_install	Zainstaluj teraz
+upd_installing	Instalowanie… Aplikacja na chwilę się zamknie.
+upd_skip	Pomiń tę wersję
+upd_allow	Aby aplikacja mogła się sama aktualizować, zezwól jej raz na instalowanie aplikacji.
+upd_silent	Potem Android już nie pyta.
+upd_asks	Ta wersja Androida i tak pyta przed każdą aktualizacją.
+upd_tap	Wersja %1$s jest pobrana. Dotknij, aby ją zainstalować.
+upd_done	Aplikacja zaktualizowała się do wersji %1$s.
+upd_every	Sprawdzaj co
+upd_wifi	Pobieraj tylko przez Wi-Fi
+upd_when	Instaluj samodzielnie
+upd_unused	Gdy tylko nie używasz aplikacji
+upd_night	W nocy, od 2 do 5
+upd_charging	Instaluj tylko podczas ładowania
+upd_tell_after	Powiadom po aktualizacji
+upd_err_net	GitHub jest teraz nieosiągalny.
+upd_err_file	Pobrany plik nie jest autentyczny lub jest uszkodzony. Został usunięty.
+upd_err_space	Za mało wolnego miejsca na aktualizację.
+upd_err_install	Android nie zainstalował aktualizacji. %1$s
+upd_iphone	iPhone nie pozwala, aby aplikacja z komputera sama się aktualizowała. Pobierz plik na komputerze i zainstaluj go jak za pierwszym razem, na przykład przez Sideloadly. Sparowane komputery zostają.
+upd_file	Pobierz plik
+upd_tell_new	Powiadamiaj o nowych wersjach
 notify_blocked	Android blokuje powiadomienia tej aplikacji. Zezwól na nie w ustawieniach telefonu.
 live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
+fleet_role_read	Tylko podgląd
+fleet_role_control	Sterowanie
+fleet_role_admin	Admin
+fleet_roles	Tylko podgląd: widzi wszystko, niczego nie zmienia. Sterowanie: uruchamia i zatrzymuje rzeczy na tym komputerze. Admin: może też zarządzać innymi telefonami.
+fleet_shared	Przeglądarka lub starsza aplikacja (wspólny kod)
+fleet_seen	Ostatnio widziany %1$s · %2$s
+fleet_never	Jeszcze niewidziany
+fleet_rename	Zmień nazwę
+fleet_name	Nazwa tego telefonu
+fleet_remove	Wyloguj
+fleet_remove_ask	Wylogować %1$s? Od razu traci dostęp, także poza domem. Pozostałe telefony zostają. Kod parowania się zmieni, więc przeglądarki i starsze aplikacje będą potrzebować nowego.
+fleet_shared_ask	Odnowić wspólny kod? Przeglądarki i starsze aplikacje będą potrzebować nowego. Telefony z własnym kluczem zostają.
+fleet_removed	%1$s: wylogowano.
+fleet_admin_ask	Nadać %1$s rolę admina? Będzie mógł wylogowywać inne telefony i zmieniać ich uprawnienia.
+fleet_way_home	Wi-Fi (w domu)
+fleet_way_other	inna sieć
+fleet_out_title	Ten telefon został wylogowany
+fleet_out_text	%1$s nie wpuszcza już tego telefonu. Nic się nie zepsuło: sparuj go ponownie, kiedy chcesz, albo usuń tu komputer.
+fleet_title	Zarządzaj telefonami
+fleet_mine	Uprawnienia tego telefonu
+fleet_me	ten telefon
+net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
 net_state_offline	Brak internetu od %s. Gry działają dalej.
 net_good	Komputer był offline, ale wszystko gra
 net_good_sub	Gry nawet nie zauważyły.

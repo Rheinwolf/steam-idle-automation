@@ -84,6 +84,7 @@ sealed interface Page {
     data object Tripwire : Page
     data object Events : Page
     data object Pings : Page
+    data object Fleet : Page
     data class GameInfo(val appid: Int, val name: String) : Page
 
     // the app itself
@@ -130,6 +131,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
     val back: () -> Unit = { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
     val away = if (m.openId == null) null else if (stack.size == 1 && page != Page.Home) ({ stack[0] = Page.Home }) else m.backTo
     BackHandler(stack.size > 1 || away != null) { if (stack.size > 1) back() else away?.invoke() }
+    LaunchedEffect(m.jump) { m.jump?.let { m.jump = null; if (page != it) open(it) } }
     LaunchedEffect(page) { if (page in fresh) while (true) { if (System.currentTimeMillis() - m.read > 20_000) m.loadDetails(); delay(60_000) } }
     val kept = rememberSaveableStateHolder() // a list stays where it was while another page lies on top
 
@@ -159,7 +161,8 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                 val pad = PaddingValues(top = 4.dp, bottom = inner.calculateBottomPadding() + if (page == Page.Pcs) 96.dp else 16.dp)
                 Refreshing(m, page in fresh, Modifier.widthIn(max = 840.dp).weight(1f)) {
                     kept.SaveableStateProvider("${stack.size} $page") {
-                        when (page) {
+                        if (m.conn == Conn.Out && page !in alone && page != Page.PcSettings) SignedOutPage(m, pad) { open(Page.Pair) }
+                        else when (page) {
                             Page.Home -> HomePage(m, pad, open)
                             Page.Lists -> ListsPage(m, pad, open)
                             Page.Log -> LogPage(m, pad)
@@ -172,6 +175,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
                             Page.Pings -> PingPage(m, pad)
+                            Page.Fleet -> FleetPage(m, pad)
                             is Page.GameInfo -> GameInfoPage(m, page, pad, back)
                             Page.Pcs -> PcsPage(m, pad)
                             Page.Settings -> SettingsPage(m, pad, open)
@@ -224,7 +228,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title")
+                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Fleet -> t("fleet_title")
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 is Page.GameInfo -> page.name
             },
@@ -235,7 +239,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
         if (back != null) FilledTonalIconButton(back, modifier = Modifier.padding(horizontal = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
     }
     val actions: @Composable () -> Unit = {
-        if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_settings, label = t("settings_title")) }
+        if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { UpdateDot(m) { Sym(R.drawable.ic_settings, label = t("settings_title")) } }
         if (page == Page.ChangeLog) ChangeLogMenu(m)
     }
     if (page == Page.Log || page == Page.Scan) TopAppBar(title, navigationIcon = arrow) // these pages need the height

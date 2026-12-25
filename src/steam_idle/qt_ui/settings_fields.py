@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -191,9 +191,13 @@ def pace(t: Tr, s: Settings) -> str:
     if not up.is_active(opts):
         return t("pace_preview_manual")
     if opts["ach_pace_mode"] == up.MODE_FRIEND:
-        return t("pace_err_invalid" if up.parse_friend(opts["ach_pace_friend"]) is None else "pace_preview_friend")
+        if up.parse_friend(opts["ach_pace_friend"]) is None:
+            return t("pace_err_invalid")
+        if opts["ach_pace_take"] == "both" and opts["ach_pace_stretch"] == "speed":
+            return t("pace_preview_friend") + " " + t("pace_tip")
     seconds = up.estimate_seconds(40, 40, opts, s.achievements_max)
-    return t("pace_preview_active", time=format_eta_duration(t, seconds))
+    text = t("pace_preview_active", time=format_eta_duration(t, seconds))
+    return f"{text} {t('pace_tip')}" if opts["ach_pace_mode"] == up.MODE_FRIEND else text
 
 
 def target_signature(s: Settings) -> dict:
@@ -244,6 +248,14 @@ def _pace_on(s: Settings) -> bool:
 
 def _friend(s: Settings) -> bool:
     return s.ach_pace_mode == up.MODE_FRIEND
+
+
+def _whole_template(s: Settings) -> bool:
+    return _friend(s) and s.ach_pace_take == "both"
+
+
+def _night(s: Settings) -> bool:
+    return _pace_on(s) and s.ach_pace_night
 
 
 def _manual(s: Settings) -> bool:
@@ -574,8 +586,15 @@ GROUPS: tuple[Group, ...] = (
         Section("pace_group", (
             choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
             Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
+            Field("ach_pace_more", TEXT, "pace_more", clean=str.strip, when=_friend,
+                  check=lambda x: not up.bad_profiles(x)),
             Part("pace_friend", ("pace_check",)),
-            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5, when=_friend),
+            choice("ach_pace_pick", _pairs("pace_pick_", up.PICKS), "pace_pick",
+                   when=lambda s: _friend(s) and bool(s.ach_pace_more)),
+            choice("ach_pace_take", _pairs("pace_take_", up.TAKES), "pace_take", when=_friend),
+            choice("ach_pace_stretch", _pairs("pace_stretch_", up.STRETCHES), "pace_stretch", when=_whole_template),
+            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5,
+                  when=lambda s: _whole_template(s) and s.ach_pace_stretch == "speed"),
             choice("ach_pace_missing", _pairs("pace_missing_", up.MISSING), "pace_missing", when=_friend),
             choice("ach_pace_fallback", _pairs("pace_fallback_", up.FALLBACKS), "pace_fallback", when=_friend),
             choice("ach_pace_basis", _pairs("pace_basis_", up.BASES), "pace_basis", when=_pace_on),
@@ -583,6 +602,9 @@ GROUPS: tuple[Group, ...] = (
                   when=lambda s: _pace_on(s) and s.ach_pace_basis == "game"),
             _pace("ach_pace_minutes", "pace_minutes", 1, 10_000,
                   when=lambda s: _pace_on(s) and s.ach_pace_basis != "game"),
+            switch("ach_pace_night", "pace_night", when=_pace_on),
+            _pace("ach_pace_night_from", "pp_quiet_from", 0, 23, when=_night),
+            _pace("ach_pace_night_to", "pp_quiet_to", 0, 23, when=_night),
             Note(pace),
         ), "pace_intro"),
         Section("ach_count_label", (
@@ -603,6 +625,9 @@ GROUPS: tuple[Group, ...] = (
             _pace("ach_pace_jitter", "pace_jitter", 0, 90, 5, needs=_pace_on),
             _pace("ach_pace_min_gap_seconds", "pace_min_gap", 1, 86_400, 5, needs=_pace_on),
             _pace("ach_pace_max_gap_minutes", "pace_max_gap", 0, 43_200, 15, needs=_pace_on),
+            _pace("ach_pace_night_spread", "pace_night_spread", 0, 600, 5, needs=_night),
+            _pace("ach_pace_min_cover", "pace_min_cover", 0, 100, 5, needs=_friend),
+            _pace("ach_pace_max_bulk", "pace_max_bulk", 5, 100, 5, needs=_friend),
         ), advanced=True),
         Section("xt_section_fast", (
             choice("ach_fast_sort", _pairs("xt_sort_", ax.SORTS), "xt_sort"),
@@ -715,10 +740,14 @@ GROUPS: tuple[Group, ...] = (
         ), "autostart_hint"),
         Section("sto_title", (
             choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
+            choice("start_pages", _pairs("stp_", start_order.PAGES), "stp_title", "stp_hint"),
         )),
         Section(items=tuple(
             number(key, *start_order.LIMITS[key][:2], 1, "sto_" + key.split("_")[1],
-                   needs=lambda s: s.start_order == start_order.STAGED) for key in start_order.LIMITS), advanced=True),
+                   needs=lambda s: s.start_order == start_order.STAGED)
+            for key in ("start_wait_seconds", "start_pause_seconds", "start_limit_seconds")) + (
+            number("start_pages_seconds", *start_order.LIMITS["start_pages_seconds"][:2], 1, "stp_seconds",
+                   needs=lambda s: s.start_pages == start_order.PAGES_QUIET),), advanced=True),
         Section("stopall_btn", (
             choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
             choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
@@ -871,6 +900,10 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_enabled", "remote_enable"),
             Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
         ), hint="rl_intro"),
+        Section("ph_title", items=(
+            Part("phones", ("ph_rename", "ph_remove", "ph_shared", "ph_role_read", "ph_role_control", "ph_role_admin")),
+            choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
+        ), hint="ph_hint"),
         Section("rl_part_road", items=(
             switch("remote_relay", "rl_enable"),
             Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
@@ -887,6 +920,11 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            switch("remote_relay_admin", "ph_relay_admin", needs=on("remote_relay")),
+            switch("remote_control_login", "ph_control_login"),
+            switch("remote_read_log", "ph_read_log"),
+            switch("remote_phone_note", "ph_note"),
+            number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
                   check=lambda x: bool(remote_relay.clean_url(x))),
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
@@ -1120,6 +1158,10 @@ GROUPS: tuple[Group, ...] = (
             switch("ping_keep", hint="ping_keep_hint"),
             number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
         )),
+        Section("pace_sec_cache", (
+            _pace("ach_pace_keep_days", "pace_keep_days", 0, 3650),
+            Part("pace_templates", ("pace_forget",)),
+        ), "pace_cache_hint"),
         Section("pic_title", (
             switch("pic_library", hint="qt_pic_first"),
             switch("pic_store_lists"),

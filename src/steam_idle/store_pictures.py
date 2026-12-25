@@ -78,7 +78,6 @@ LIMITS = {"spic_min_reviews": (0, 100_000), "spic_cap_gb": (0, 100_000), "spic_m
           "spic_parallel": (1, 16), "spic_per_second": (1, 200), "spic_mbit": (0, 10_000),
           "spic_from_hour": (0, 23), "spic_to_hour": (0, 23), "spic_refresh_days": (0, 3650)}
 CHOICES = {"spic_scope": SCOPES, "spic_size": SIZES, "spic_when": WHEN}
-PLAN_KEYS = {"spic_scope", "spic_size", *KIND_KEYS, "spic_soon", "spic_min_reviews", "spic_refresh_days"}
 
 # assets of the store details, best first
 ASSETS = {"small": ("small_capsule", "header"), "normal": ("header", "main_capsule"),

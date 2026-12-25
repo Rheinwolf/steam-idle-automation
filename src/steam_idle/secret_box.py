@@ -30,7 +30,7 @@ ENTROPY = b"SteamIdleAutomation/config-secrets/v1"  # DPAPI extra entropy (dpapi
 # Keys of config.json that hold secrets (v3.7.9: the Steam login cookies too).
 SECRET_KEYS = ("api_key", "itad_key", "igdb_client_secret", "remote_token", "remote_pair_secret", "ai_key", "sgdb_key",
                "free_sessionid", "free_steam_login_secure", "push_topic", "push_token", "ladder_key",
-               "remote_relay_access", "remote_relay_key")
+               "remote_relay_access", "remote_relay_key", "remote_phones")
 
 CRYPTPROTECT_UI_FORBIDDEN = 0x1
 
@@ -140,10 +140,6 @@ def _key() -> Optional[bytes]:
 def available() -> bool:
     """True when new secrets can be sealed (the master key is at hand)."""
     return _key() is not None
-
-
-def is_sealed(value: object) -> bool:
-    return isinstance(value, str) and (value.startswith(PREFIX) or value.startswith(LEGACY_PREFIX))
 
 
 def needs_seal(value: object) -> bool:

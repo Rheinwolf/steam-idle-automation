@@ -35,6 +35,12 @@ enum SiaCrypto {
         String(hmacHex(secret, Data(pcIdLabel.utf8)).prefix(16))
     }
 
+    /// 32 random bytes in base64url without padding.
+    static func newKey() -> String {
+        SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    }
+
     static func sha256Hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }

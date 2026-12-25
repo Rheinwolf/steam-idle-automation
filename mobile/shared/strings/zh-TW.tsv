@@ -477,12 +477,68 @@ term_wrap	長行自動換行
 back	返回
 allow	允許
 pair_again	此應用程式已全新重寫。請重新配對一次電腦：在電腦上開啟「設定 → 手機遙控」，然後掃描 QR 碼。電腦上的內容保持不變。
-net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
+upd_title	應用程式更新
+upd_auto	自動安裝（建議）
+upd_load	先下載，再詢問
+upd_tell	只通知我
+upd_off	關閉
+upd_new	新版本 %1$s 已推出
+upd_current	應用程式已是最新版本
+upd_checked	上次檢查：%1$s
+upd_look	立即檢查
+upd_looking	正在尋找新版本…
+upd_get	下載並安裝
+upd_loading	正在下載… %1$s
+upd_ready	已下載並檢查
+upd_install	立即安裝
+upd_installing	正在安裝… 應用程式會短暫關閉。
+upd_skip	略過此版本
+upd_allow	若要讓應用程式自行更新，請允許它安裝應用程式，只需一次。
+upd_silent	之後 Android 不會再詢問。
+upd_asks	這個 Android 版本仍會在每次更新前詢問。
+upd_tap	版本 %1$s 已下載。輕觸即可安裝。
+upd_done	應用程式已自行更新到版本 %1$s。
+upd_every	檢查間隔
+upd_wifi	只透過 Wi-Fi 下載
+upd_when	自動安裝時機
+upd_unused	不使用應用程式時
+upd_night	夜間 2 點到 5 點
+upd_charging	只在充電時安裝
+upd_tell_after	更新後通知我
+upd_err_net	目前無法連線到 GitHub。
+upd_err_file	下載的檔案不是正版或已損毀，已刪除。
+upd_err_space	可用儲存空間不足，無法更新。
+upd_err_install	Android 未安裝此更新。%1$s
+upd_iphone	iPhone 不允許從電腦安裝的應用程式自行更新。請在電腦上下載檔案，並像第一次那樣安裝，例如使用 Sideloadly。已配對的電腦會保留。
+upd_file	取得檔案
+upd_tell_new	有新版本時通知我
 notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
 live_update	即時進度
 live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
 wallpaper	使用桌布顏色
 scheme_system	跟隨手機
+fleet_role_read	僅檢視
+fleet_role_control	控制
+fleet_role_admin	管理員
+fleet_roles	僅檢視：什麼都能看，什麼都不能改。控制：可以在這台電腦上啟動和停止。管理員：還可以管理其他手機。
+fleet_shared	瀏覽器或舊版應用程式（共用配對碼）
+fleet_seen	上次上線 %1$s · %2$s
+fleet_never	尚未出現
+fleet_rename	重新命名
+fleet_name	這支手機的名稱
+fleet_remove	登出
+fleet_remove_ask	要登出 %1$s 嗎？它會立即失去存取權，外出時也一樣。其他手機不受影響。配對碼會更換，因此瀏覽器和舊版應用程式需要新的配對碼。
+fleet_shared_ask	要更換共用配對碼嗎？瀏覽器和舊版應用程式將需要新的配對碼。擁有自己鑰匙的手機不受影響。
+fleet_removed	%1$s 已登出。
+fleet_admin_ask	要將 %1$s 設為管理員嗎？它將可以登出其他手機並變更其權限。
+fleet_way_home	Wi-Fi（在家）
+fleet_way_other	其他網路
+fleet_out_title	這支手機已被登出
+fleet_out_text	%1$s 不再允許這支手機連線。並沒有故障：您可以隨時重新配對，或在此移除這台電腦。
+fleet_title	管理手機
+fleet_mine	這支手機的權限
+fleet_me	這支手機
+net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
 net_state_offline	已斷網 %s，遊戲繼續執行。
 net_good	電腦斷過網，但一切正常
 net_good_sub	遊戲甚至都沒察覺。

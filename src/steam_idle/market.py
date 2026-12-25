@@ -35,6 +35,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field, replace
+from functools import lru_cache
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
@@ -234,6 +235,7 @@ def buyer_pays(net: int, wallet: Wallet, game_fee: Optional[float] = None) -> in
     return net + fee(wallet.steam_fee) + fee(wallet.game_fee if game_fee is None else game_fee)
 
 
+@lru_cache(maxsize=20_000)      # asked for every line of the inventory, and most lines share a few prices
 def seller_gets(price: int, wallet: Wallet, game_fee: Optional[float] = None) -> int:
     """The most the seller can ask for so that the buyer pays at most ``price`` (0 = impossible)."""
     low, high = 0, max(0, price)

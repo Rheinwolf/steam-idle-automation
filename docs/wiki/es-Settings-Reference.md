@@ -39,6 +39,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `start_wait_seconds` | `3` | `staged`: segundos de espera cuando ya está el resumen (0–120) |
 | `start_pause_seconds` | `2` | `staged`: segundos entre dos partes (0–60) |
 | `start_limit_seconds` | `90` | `staged`: seguir sin el resumen tras estos segundos (10–600) |
+| `start_pages` | `quiet` | Páginas detrás del resumen: `quiet` = Prepararlas en un momento tranquilo tras el inicio (recomendado) · `needed` = Solo cuando las abro (ahorra memoria) · `together` = Todas antes de que aparezca la ventana (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Reposo del ratón antes de la página siguiente (segundos) (0–30) (4.9.4) |
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |
@@ -250,8 +252,20 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_pace_first_delay_minutes` | 5 | Espera antes del primer logro (minutos) |
 | `ach_pace_friend` | – | Amigo (SteamID64, enlace del perfil o nombre personalizado) |
 | `ach_pace_friend_speed` | 1 | Velocidad (2 = el doble de rápido que el amigo) |
-| `ach_pace_missing` | `global` | Logros que el amigo no tiene: `global` = desbloquear después según el porcentaje mundial / `skip` = dejarlos bloqueados |
+| `ach_pace_missing` | `global` | Logros que el amigo no tiene: `global` = desbloquear después según el porcentaje mundial / `blend` = desbloquear en medio, donde encaje el porcentaje mundial / `skip` = dejarlos bloqueados |
 | `ach_pace_fallback` | `global` | Si el perfil no muestra nada de un juego: `global` = usar los porcentajes mundiales / `skip` = no tocar el juego |
+| `ach_pace_more` | – | Más perfiles (separados por comas) (4.9.2) |
+| `ach_pace_pick` | `first` | Con varios perfiles: `first` = usar el primero que encaje / `most` = usar el que tenga más logros (4.9.2) |
+| `ach_pace_take` | `both` | Tomar del perfil: `both` = orden y pausas / `order` = solo el orden (4.9.2) |
+| `ach_pace_stretch` | `speed` | Duración de un juego: `speed` = como en el perfil, cambiada por la velocidad / `total` = estirar o encoger al tiempo indicado abajo (4.9.2) |
+| `ach_pace_min_cover` | 20 | Logros con hora que debe tener el perfil (%, 0 = da igual) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Descartar un perfil si llegaron más de golpe (%, 100 = nunca) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Guardar plantillas (días, 0 = preguntar a Steam cada vez) (4.9.2) |
+| `ach_pace_night` | no | No desbloquear nada de noche (4.9.2) |
+| `ach_pace_night_from` | 23 | Silencio desde (hora) (4.9.2) |
+| `ach_pace_night_to` | 7 | Silencio hasta (hora) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Seguir al azar hasta … minutos después de la noche (4.9.2) |
+| `ach_pace_games` | – | Perfil propio para este juego (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % más rápidos: orden (`effort`, `rarest`, `open`, `progress`, `hours`), máximo de logros pendientes, porcentaje mínimo, progreso mínimo, juegos que se omiten, peso de los raros |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Cuánto tiempo valen los porcentajes mundiales, juegos leídos a la vez, pausa entre dos consultas |
 | `ach_guide_*` | `steam` | Búsqueda de guías: sitio (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), dirección propia, palabras extra, frase exacta, orden en Steam |
@@ -379,6 +393,17 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarma de ofertas |
 | `savegame_dir` / `savegame_keep` | carpeta de datos / 10 | partidas guardadas |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Buscar también sus partidas (recomendado) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Juegos que has añadido tú a Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | También los ocultos en Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Mostrarlos aunque no se conozca dónde guardan (4.9.3) |
+| `savegame_nonsteam_match` | folder | Encontrar en la base de datos (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Comprobar también los sitios propios de la versión de Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Carpetas con otros juegos (separadas por ;) (4.9.3) |
+| `savegame_own_games` | [] | Juegos propios (4.9.3) |
+| `savegame_registry_machine` | true | También claves de todos los usuarios del PC (restaurarlas requiere permisos de administrador) (4.9.3) |
+| `savegame_registry_mode` | merge | Al restaurar (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Freno de seguridad: máximo de KB por juego (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor de partidas (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Partidas (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Partidas guardadas en texto claro, menú de trucos y mods (4.0.0) |
@@ -451,6 +476,13 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_relay_actions` | on | Controlar también fuera de casa (desactivado: solo mirar) |
 | `remote_relay_login` | on | Inicio de sesión de Steam también fuera de casa |
 | `remote_relay_log` | on | Mostrar el registro también fuera de casa |
+| `remote_phones` (4.9.5) | – | Los móviles vinculados con sus llaves y permisos, guardados cifrados |
+| `remote_new_role` | `control` | Permisos de los móviles recién vinculados (`read`, `control`) |
+| `remote_relay_admin` | sí | Los móviles admin también pueden gestionar móviles fuera de casa |
+| `remote_control_login` | sí | Los móviles con «Controlar» también pueden iniciar sesión en Steam |
+| `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
+| `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
+| `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |
 | `ping_keep` (4.7.2) | on | Guardar un historial de los pings |
 | `ping_keep_days` | 365 | Conservar los pings (días). 0 = para siempre. Se guardan como máximo las 4.000 mediciones más recientes. |
 | `push_enabled` (4.3.1) | no | Enviar mensajes al móvil |

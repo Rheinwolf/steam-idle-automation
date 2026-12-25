@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：總覽顯示後等待的秒數 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：兩個部分之間的秒數 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：超過此秒數後沒有總覽也繼續 (10–600) |
+| `start_pages` | `quiet` | 總覽以外的頁面: `quiet` = 啟動後在空閒時準備（建議） · `needed` = 僅在我開啟時（節省記憶體） · `together` = 在視窗出現之前全部準備 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 準備下一頁前滑鼠需靜止（秒） (0–30) (4.9.4) |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
@@ -250,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 第一個成就之前的等待時間（分鐘） |
 | `ach_pace_friend` | – | 好友（SteamID64、個人檔案連結或自訂名稱） |
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
-| `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `skip` = 保持鎖定 |
+| `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `blend` = 插在中間，放到全球解鎖率合適的位置 / `skip` = 保持鎖定 |
 | `ach_pace_fallback` | `global` | 個人檔案中沒有某個遊戲的資料時: `global` = 使用全球解鎖率 / `skip` = 不處理該遊戲 |
+| `ach_pace_more` | – | 更多個人檔案（以逗號分隔） (4.9.2) |
+| `ach_pace_pick` | `first` | 有多個個人檔案時：: `first` = 使用第一個合適的 / `most` = 使用成就最多的 (4.9.2) |
+| `ach_pace_take` | `both` | 從個人檔案採用：: `both` = 順序和間隔 / `order` = 僅順序 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 每個遊戲的時長：: `speed` = 與個人檔案相同，依速度調整 / `total` = 拉長或縮短到下方設定的時間 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 個人檔案中至少要有解鎖時間的成就（%，0 = 不限） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 同一時刻解鎖的超過此比例則略過該個人檔案（%，100 = 從不） (4.9.2) |
+| `ach_pace_keep_days` | 30 | 保留範本（天，0 = 每次都詢問 Steam） (4.9.2) |
+| `ach_pace_night` | 關 | 夜間不解鎖 (4.9.2) |
+| `ach_pace_night_from` | 23 | 安靜開始（點） (4.9.2) |
+| `ach_pace_night_to` | 7 | 安靜結束（點） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜間結束後隨機延後最多 … 分鐘再繼續 (4.9.2) |
+| `ach_pace_games` | – | 此遊戲專用的個人檔案 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解鎖成就上限、最低解鎖率、最低進度、排除哪些遊戲、稀有成就的權重 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解鎖率的有效期、同時讀取的遊戲數、兩次請求之間的間隔 |
 | `ach_guide_*` | `steam` | 指南搜尋：網站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自訂網址、附加詞語、精確片語、Steam 上的排序 |
@@ -379,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隱藏的 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 即使存檔位置未知也列出 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 在資料庫中尋找方式 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | 同時檢查僅適用於 Steam 版的位置 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 其他遊戲的資料夾（以 ; 分隔） (4.9.3) |
+| `savegame_own_games` | [] | 自訂遊戲 (4.9.3) |
+| `savegame_registry_machine` | true | 包括適用於所有使用者的機碼（還原需要系統管理員權限） (4.9.3) |
+| `savegame_registry_mode` | merge | 還原時 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每個遊戲最多 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存檔、作弊選單和模組 (4.0.0) |
@@ -451,6 +476,13 @@
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
 | `remote_relay_login` | on | 外出時也可登入 Steam |
 | `remote_relay_log` | on | 外出時也顯示記錄 |
+| `remote_phones` (4.9.5) | – | 已配對的手機及其鑰匙和權限，加密儲存 |
+| `remote_new_role` | `control` | 新配對手機的權限 (`read`, `control`) |
+| `remote_relay_admin` | 開 | 管理員手機外出時也可以管理手機 |
+| `remote_control_login` | 開 | 擁有「控制」權限的手機也可以登入 Steam |
+| `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
+| `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
+| `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
 | `ping_keep` (4.7.2) | on | 儲存 Ping 歷史 |
 | `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
 | `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |

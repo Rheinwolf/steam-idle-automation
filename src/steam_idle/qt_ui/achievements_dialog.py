@@ -23,6 +23,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import ach_extras, ach_sets, dlc_sets, achievement_view as av, config as cfg, price_target, stats_editor as se
 from ..i18n import steam_language
 from .common import ask, in_background, mnemonic_safe, plain, show_path, tell
+from .pace_dialog import PaceDialog
 from .tables import Column, ListTable
 from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, show
 
@@ -183,7 +184,7 @@ class AchievementsPage(GamePage):
                  ("achv_select_none", self.list.table.clearSelection, False))
         self.locked = self.bar(("achv_unlock", lambda: self.change(True), True),
                                ("achv_lock", lambda: self.change(False), False), ("achv_reload", self.load, False))
-        self.bar(("xt_guide_btn", self.guide, False))
+        self.bar(("xt_guide_btn", self.guide, False), ("pace_view", self.pace, False))
         self.list.menu.connect(self.row_menu)
 
     def guide(self, row: Optional[av.AchievementRow] = None) -> None:
@@ -194,6 +195,13 @@ class AchievementsPage(GamePage):
             return
         d = self.dialog
         webbrowser.open(ach_extras.guide_url(d.appid, d.name, picked.display, ach_extras.options_from(d.s)))
+
+    def pace(self) -> None:
+        """How the app would unlock this game after a public profile (v4.9.2)."""
+        if not self.rows:
+            tell(self.win, self.t("achv_none", name=self.dialog.name), error=True)
+            return
+        show(PaceDialog(self.win, self.dialog.appid, self.dialog.name, self.rows))
 
     def row_menu(self, row: av.AchievementRow, pos: QPoint) -> None:
         menu = RoundMenu(parent=self)
