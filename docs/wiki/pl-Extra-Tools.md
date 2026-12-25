@@ -64,6 +64,12 @@ Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wyb
 - **Mody z ich własnego repozytorium GitHub:** instalowane, aktualizowane i usuwane jednym kliknięciem, jako pierwszy Buckshot Mod Menu. Instalator rusza tylko wtedy, gdy jego suma kontrolna zgadza się z podaną przez GitHub.
 - **Tylko offline:** gry sieciowe i gry z anti-cheatem pozostają zablokowane. Każdy zapis jest kopiowany przed zmianą i ponownie czytany po niej. Wartości z gier o ciężarówkach sprawdzono na prawdziwych zapisach, ale jeszcze nie w uruchomionej grze. Opcje: `cheats_*` w `config.json`, także własne opisy gier.
 
+**Zapisy gier spoza Steam, bezpieczniejszy rejestr (4.9.3):**
+- **Gry spoza Steam:** Karta zapisów znajduje teraz także zapisy gier, które dodano do Steam ręcznie, oraz gier w podanych folderach. Szuka ich w bazie Ludusavi (około 2700 gier, których nie ma na Steam, oraz te, które istnieją też gdzie indziej).
+- **Własne gry:** Dla wszystkiego, czego nie zna żadna lista, wpisz nazwę i wskaż foldery lub pliki. Tworzenie kopii i przywracanie działa jak w każdej innej grze. Całe dyski i foldery takie jak Dokumenty są odrzucane.
+- **Bezpieczne przywracanie rejestru:** Przed przywróceniem powstaje teraz także kopia obecnych kluczy rejestru, a pytanie wymienia te klucze. Zapisywane są tylko klucze, które baza przypisuje tej grze; cała reszta kopii jest pomijana. Jeśli część kopii jest uszkodzona, nic nie zostanie zmienione.
+- **Koniec z uciętymi wartościami:** Gry na silniku Unity zapisują niektóre liczby w nietypowej postaci, którą kopie dotąd ucinały w połowie. Teraz zostają zachowane bajt po bajcie. Nowe opcje: także klucze dla wszystkich użytkowników, zachowanie nowszych wartości lub dokładne przywrócenie, limit rozmiaru. Zapisy w rejestrze gier działających przez Proton w Linuksie nie są jeszcze obsługiwane.
+
 ## 💽 Miejsce na dysku i instalacje (3.2.0)
 Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg rozmiaru i ostatniej gry, *Otwórz folder*, *Odinstaluj w Steam*. **Resztki** (pamięć shaderów, pliki warsztatu, porzucone pobrania nieobecnych gier) trafiają wyłącznie do **kosza** – nigdy nie są usuwane na stałe, nigdy folder gry.
 

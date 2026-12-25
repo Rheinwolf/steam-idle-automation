@@ -64,6 +64,12 @@ Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen o
 - **Mods uit hun eigen GitHub-repository:** met één klik geïnstalleerd, bijgewerkt en verwijderd, als eerste het Buckshot Mod Menu. Een setup start alleen als de controlesom klopt met die van GitHub.
 - **Alleen offline:** onlinegames en games met anti-cheat blijven vergrendeld. Elke savegame wordt vóór een wijziging gekopieerd en daarna opnieuw gelezen. De truckwaarden zijn met echte savegames gecontroleerd, maar nog niet in de draaiende game. Opties: `cheats_*` in `config.json`, ook eigen gamebeschrijvingen.
 
+**Savegames van spellen die niet van Steam zijn, veiliger register (4.9.3):**
+- **Spellen die niet van Steam zijn:** Het tabblad met savegames vindt nu ook die van spellen die je zelf aan Steam hebt toegevoegd en van spellen in mappen die je opgeeft. Het zoekt ze op in de Ludusavi-database (ongeveer 2.700 spellen die niet op Steam staan, plus spellen die ook elders bestaan).
+- **Eigen spellen:** Voor alles wat geen enkele lijst kent, voer je een naam in en kies je de mappen of bestanden. Back-ups maken en terugzetten werkt zoals bij elk ander spel. Hele schijven en mappen zoals Documenten worden geweigerd.
+- **Register veilig terugzetten:** Vóór het terugzetten worden nu ook de huidige registersleutels geback-upt, en de vraag noemt de sleutels. Alleen sleutels die de database aan dit spel toewijst, worden geschreven; al het andere in een back-up blijft buiten. Is een deel van de back-up beschadigd, dan verandert er helemaal niets.
+- **Geen halve waarden meer:** Unity-spellen bewaren sommige getallen in een ongewone vorm die back-ups vroeger doormidden sneden. Ze blijven nu byte voor byte behouden. Nieuwe opties: ook sleutels voor alle gebruikers, nieuwere waarden houden of precies terugzetten, maximale grootte. Registersavegames van spellen die op Linux via Proton draaien, zijn nog niet inbegrepen.
+
 ## 💽 Schijfruimte en installaties (3.2.0)
 Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte en laatst gespeeld, *Map openen*, *Verwijderen in Steam*. **Restanten** (shader-cache, workshopbestanden, afgebroken downloads van verdwenen games) gaan alleen naar de **prullenbak** – nooit definitief verwijderd, nooit een gamemap.
 

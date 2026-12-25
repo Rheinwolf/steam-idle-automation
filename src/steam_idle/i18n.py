@@ -1066,7 +1066,6 @@ TEXTS = {
         "lud_kind_registry": "Registry",
         "lud_too_big": "Not backed up: {name} ({appid}) is larger than the safety brake allows ({detail}). Raise it under Advanced if this is right.",
         "lud_restore_skipped": "{n} files skipped (their place does not exist on this PC).",
-        "lud_restore_registry": "{n} registry files imported.",
         "save_dir": "Backup folder",
         "save_dir_pick": "Choose …",
         "save_keep": "Keep per game",
@@ -2656,7 +2655,6 @@ TEXTS = {
         "lud_kind_registry": "Registry",
         "lud_too_big": "Nicht gesichert: {name} ({appid}) ist größer als die Sicherheitsbremse erlaubt ({detail}). Stimmt das, unter „Erweitert“ hochsetzen.",
         "lud_restore_skipped": "{n} Dateien übersprungen (ihr Ort existiert auf diesem PC nicht).",
-        "lud_restore_registry": "{n} Registry-Dateien importiert.",
         "save_dir": "Sicherungsordner",
         "save_dir_pick": "Auswählen …",
         "save_keep": "Pro Spiel behalten",
@@ -3246,6 +3244,12 @@ from .i18n_unlock_pacing import TEXTS as _UNLOCK_PACING_TEXTS  # noqa: E402
 for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.9.2: pace templates from public profiles, also in their own file (all 17 languages)
+from .i18n_pace_templates import TEXTS as _PACE_TEMPLATE_TEXTS  # noqa: E402
+
+for _lang, _texts in _PACE_TEMPLATE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.0.9: places shared by both modes, also in their own file (all 17 languages)
 from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 
@@ -3608,6 +3612,12 @@ for _lang, _texts in _MARKET_HISTORY_TEXTS.items():
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRADE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.9.3: savegames in the registry and of games that are not from Steam, in their own file (all 17 languages)
+from .i18n_save_places import TEXTS as _SAVE_PLACES_TEXTS  # noqa: E402
+
+for _lang, _texts in _SAVE_PLACES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.8.9: internet outage, in its own file (all 17 languages)

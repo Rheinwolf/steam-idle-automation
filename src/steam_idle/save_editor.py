@@ -48,6 +48,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
+from . import reg_saves
+
 FORMATS = ("json", "ini", "xml", "plist", "sqlite", "registry", "text", "hex")
 KINDS = ("str", "int", "float", "bool", "null", "bytes", "date")
 INDENTS = ("auto", "0", "2", "4", "tab")
@@ -1017,6 +1019,8 @@ class WinRegBackend:
                     name, data, typ = self.winreg.EnumValue(h, i)
                 except OSError:
                     break
+                if typ == REG_DWORD:
+                    data = self._float(h, name, data)
                 out.append(RegValue(key, name, typ, data))
                 i += 1
             if depth > 0:
@@ -1032,7 +1036,19 @@ class WinRegBackend:
                     out.extend(self.values(key.rstrip("\\/") + "\\" + s, depth - 1))
         return out
 
+    def _float(self, handle: Any, name: str, data: int) -> Any:
+        """v4.9.3: Unity keeps floats as a DWORD of eight bytes; ``winreg`` only reads the first four."""
+        import ctypes
+        raw, size = ctypes.create_string_buffer(8), ctypes.c_ulong(8)
+        res = ctypes.windll.advapi32.RegQueryValueExW(ctypes.c_void_p(int(handle)), ctypes.c_wchar_p(name), None,
+                                                      None, raw, ctypes.byref(size))
+        return raw.raw if res == 0 and size.value == 8 else data
+
     def set(self, value: RegValue) -> None:
+        if isinstance(value.data, bytes) and value.type == REG_DWORD:
+            reg_saves.WindowsRegistry().write(value.key.replace("/", "\\"),
+                                              reg_saves.Value(value.name, value.type, value.data))
+            return
         with self._open(value.key, write=True) as h:
             self.winreg.SetValueEx(h, value.name, 0, value.type, value.data)
 
@@ -1061,6 +1077,8 @@ class RegistryDocument(Document):
 
     @staticmethod
     def _decode(v: RegValue) -> tuple[Any, str]:
+        if v.type == REG_DWORD and isinstance(v.data, bytes):
+            return struct.unpack("<d", v.data)[0], "float"
         if v.type in (REG_DWORD, REG_QWORD):
             return int(v.data), "int"
         if v.type in (REG_SZ, REG_EXPAND_SZ):
@@ -1091,13 +1109,17 @@ class RegistryDocument(Document):
 
     def _set(self, entry: Entry, value: Any, kind: str) -> None:
         key, name, typ, old = entry.ref
-        if typ == REG_DWORD:
+        if typ == REG_DWORD and isinstance(old, bytes):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise TypeMismatch("float")
+            data: Any = struct.pack("<d", float(value))
+        elif typ == REG_DWORD:
             if not isinstance(value, int) or not 0 <= value <= 0xFFFFFFFF:
                 if isinstance(value, int) and -0x80000000 <= value < 0:
                     value &= 0xFFFFFFFF
                 else:
                     raise TypeMismatch("DWORD")
-            data: Any = value
+            data = value
         elif typ == REG_QWORD:
             if not isinstance(value, int):
                 raise TypeMismatch("QWORD")
@@ -1139,7 +1161,7 @@ def export_reg(key: str, values: list[RegValue]) -> str:
         lines.append(f"[{k}]")
         for v in by_key.get(k, []):
             name = "@" if not v.name else json.dumps(v.name, ensure_ascii=False)
-            if v.type == REG_DWORD:
+            if v.type == REG_DWORD and not isinstance(v.data, bytes):
                 lines.append(f"{name}=dword:{int(v.data) & 0xFFFFFFFF:08x}")
             elif v.type in (REG_SZ,):
                 lines.append(f"{name}={json.dumps(str(v.data), ensure_ascii=False)}")
@@ -1631,11 +1653,18 @@ def prune(folder: Path, keep: int) -> list[Path]:
 
 
 def restore_backup(item: EditBackup, *, target: Optional[Path] = None) -> Path:
-    """Copy a file backup back to where it came from (registry backups: ``reg import``)."""
+    """Copy a file backup back to where it came from (registry backups: only the key they were made of)."""
     if item.kind == "registry":
-        from . import savegames
-        if not savegames._reg_import(item.path):
-            raise EditorError("reg import failed")
+        reg, parts = reg_saves.registry(), reg_saves.split_key(item.original.replace("/", "\\"))
+        if reg is None or not parts:
+            raise EditorError("no registry")
+        rules = [reg_saves.Rule(tuple(parts))]
+        try:
+            done = reg_saves.apply(reg_saves.plan([item.path.read_bytes()], rules), rules, reg)
+        except (OSError, reg_saves.BadFile) as exc:
+            raise EditorError(str(exc)) from exc
+        if done.problems:
+            raise EditorError("; ".join(done.problems))
         return item.path
     dest = Path(target or item.original)
     if not str(dest):

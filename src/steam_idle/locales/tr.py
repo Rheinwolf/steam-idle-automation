@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "Kayıt defteri",
     "lud_too_big": "Yedeklenmedi: {name} ({appid}) güvenlik freninin izin verdiğinden büyük ({detail}). Doğruysa Gelişmiş altında artırın.",
     "lud_restore_skipped": "{n} dosya atlandı (yerleri bu PC'de yok).",
-    "lud_restore_registry": "{n} kayıt defteri dosyası içe aktarıldı.",
     "save_dir": "Yedek klasörü",
     "save_dir_pick": "Seç …",
     "save_keep": "Oyun başına sakla",

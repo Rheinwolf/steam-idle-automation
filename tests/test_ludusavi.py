@@ -100,7 +100,9 @@ class FakeAnswer(io.BytesIO):
 class ParserTests(unittest.TestCase):
     def test_parse_keeps_steam_games_with_files(self):
         games = lud.parse_manifest(SAMPLE)
-        self.assertEqual(sorted(games), [111, 222, 223])
+        other = lud.own_id("Not On Steam")
+        self.assertEqual(sorted(games), [111, 222, 223, other])
+        self.assertEqual(games[other]["name"], "Not On Steam")
         plain = games[222]
         self.assertIs(games[223], plain)
         self.assertEqual(plain["name"], "Plain Game")

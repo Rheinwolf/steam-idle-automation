@@ -27,6 +27,13 @@ Für den Achievements-Modus: Reihenfolge und Pausen folgen einem echten Durchspi
 - **Oder wie im öffentlichen Profil eines Freundes:** dieselbe Reihenfolge und dieselben Pausen wie bei seinen Freischaltzeiten, auf Wunsch schneller. Achievements, die dem Freund fehlen, und Spiele, die das Profil nicht zeigt, folgen den weltweiten Quoten oder bleiben gesperrt – deine Wahl.
 - **Standardmäßig aus, jeder Wert einstellbar:** neue Gruppe *Freischalt-Tempo (wie durchgespielt)* in den Einstellungen mit zufälliger Abweichung, kürzester und längster Pause und Live-Vorschau (`ach_pace_*` in `config.json`). Die Ausschlussliste gilt weiterhin, ein gestoppter Lauf geht später weiter, und Steam zeigt wie immer das echte Freischaltdatum.
 
+## Freischalt-Tempo nach echten Profilen (4.9.2)
+
+- **Mehrere Profile:** Bis zu fünf öffentliche Profile können als Vorlage dienen. Die App nimmt das erste, das passt, oder das mit den meisten Achievements. Sie übergeht Profile, die privat sind, zu wenige Uhrzeiten haben oder die meisten Achievements im selben Moment bekamen.
+- **Passt zu deiner Zeit:** Übernimm Reihenfolge und Pausen oder nur die Reihenfolge, und strecke oder stauche die ganze Vorlage auf deine Wunschstunden. Achievements, die dem Profil fehlen, können dazwischen kommen, wo ihre weltweite Quote passt. Auf Wunsch wird nachts nichts freigeschaltet.
+- **Vorschau je Spiel:** „Tempo-Vorlage“ in den Achievements eines Spiels zeigt Reihenfolge, Pause und voraussichtliche Zeit, bevor etwas passiert. Jedes Spiel kann sein eigenes Profil haben.
+- **Wenig wird gespeichert:** Nur die Achievement-Namen und die Sekunden dazwischen, kein Name, keine SteamID, kein Datum. Ein pausiertes Spiel macht mit derselben Vorlage weiter, auch offline (30 Tage, einstellbar, auf der Cache-Seite löschbar).
+
 ## Schnellste 100 %, Anleitungssuche und Achievements im Zeitverlauf (4.0.8)
 
 - **Welches Spiel ist fast fertig?** *Schnellste 100 % …* in der Übersicht und in der Statistik sortiert deine unfertigen Spiele danach, wie viel noch im Weg steht, berechnet aus den weltweiten Freischaltquoten der Achievements, die dir noch fehlen. Der Aufwand ist eine Punktzahl zum Vergleichen, keine Stundenzahl.

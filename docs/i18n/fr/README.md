@@ -427,6 +427,9 @@ steam-idle serve playtime
 | 4.8.8 | Application Android : entièrement refaite dans le style Pixel | ✅ |
 | 4.8.9 | Panne d'internet : les jeux continuent, l'application compare ensuite avec Steam, et un panneau sur le téléphone montre le résultat | ✅ |
 | 4.9.0 | L'app Android se met à jour elle-même, juste à côté des nouveautés ; l'app iPhone signale les nouvelles versions | ✅ |
+| 4.9.1 | Moins de blocages : Free Packages, l'inventaire et les statistiques ne retiennent plus la fenêtre | ✅ |
+| 4.9.2 | Rythme de déblocage d'après de vrais profils : plusieurs profils, aperçu et profil propre par jeu, nuits calmes | ✅ |
+| 4.9.3 | Sauvegardes des jeux hors Steam, et copies plus sûres des sauvegardes dans le registre Windows | ✅ |
 | 4.9.5 | Gérer les téléphones : liste de tous les téléphones associés, droits pour chacun (lecture seule, commande, admin), déconnexion individuelle | ✅ |
 
 ## Communauté

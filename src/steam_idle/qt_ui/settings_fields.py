@@ -191,9 +191,13 @@ def pace(t: Tr, s: Settings) -> str:
     if not up.is_active(opts):
         return t("pace_preview_manual")
     if opts["ach_pace_mode"] == up.MODE_FRIEND:
-        return t("pace_err_invalid" if up.parse_friend(opts["ach_pace_friend"]) is None else "pace_preview_friend")
+        if up.parse_friend(opts["ach_pace_friend"]) is None:
+            return t("pace_err_invalid")
+        if opts["ach_pace_take"] == "both" and opts["ach_pace_stretch"] == "speed":
+            return t("pace_preview_friend") + " " + t("pace_tip")
     seconds = up.estimate_seconds(40, 40, opts, s.achievements_max)
-    return t("pace_preview_active", time=format_eta_duration(t, seconds))
+    text = t("pace_preview_active", time=format_eta_duration(t, seconds))
+    return f"{text} {t('pace_tip')}" if opts["ach_pace_mode"] == up.MODE_FRIEND else text
 
 
 def target_signature(s: Settings) -> dict:
@@ -244,6 +248,14 @@ def _pace_on(s: Settings) -> bool:
 
 def _friend(s: Settings) -> bool:
     return s.ach_pace_mode == up.MODE_FRIEND
+
+
+def _whole_template(s: Settings) -> bool:
+    return _friend(s) and s.ach_pace_take == "both"
+
+
+def _night(s: Settings) -> bool:
+    return _pace_on(s) and s.ach_pace_night
 
 
 def _manual(s: Settings) -> bool:
@@ -562,8 +574,15 @@ GROUPS: tuple[Group, ...] = (
         Section("pace_group", (
             choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
             Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
+            Field("ach_pace_more", TEXT, "pace_more", clean=str.strip, when=_friend,
+                  check=lambda x: not up.bad_profiles(x)),
             Part("pace_friend", ("pace_check",)),
-            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5, when=_friend),
+            choice("ach_pace_pick", _pairs("pace_pick_", up.PICKS), "pace_pick",
+                   when=lambda s: _friend(s) and bool(s.ach_pace_more)),
+            choice("ach_pace_take", _pairs("pace_take_", up.TAKES), "pace_take", when=_friend),
+            choice("ach_pace_stretch", _pairs("pace_stretch_", up.STRETCHES), "pace_stretch", when=_whole_template),
+            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5,
+                  when=lambda s: _whole_template(s) and s.ach_pace_stretch == "speed"),
             choice("ach_pace_missing", _pairs("pace_missing_", up.MISSING), "pace_missing", when=_friend),
             choice("ach_pace_fallback", _pairs("pace_fallback_", up.FALLBACKS), "pace_fallback", when=_friend),
             choice("ach_pace_basis", _pairs("pace_basis_", up.BASES), "pace_basis", when=_pace_on),
@@ -571,6 +590,9 @@ GROUPS: tuple[Group, ...] = (
                   when=lambda s: _pace_on(s) and s.ach_pace_basis == "game"),
             _pace("ach_pace_minutes", "pace_minutes", 1, 10_000,
                   when=lambda s: _pace_on(s) and s.ach_pace_basis != "game"),
+            switch("ach_pace_night", "pace_night", when=_pace_on),
+            _pace("ach_pace_night_from", "pp_quiet_from", 0, 23, when=_night),
+            _pace("ach_pace_night_to", "pp_quiet_to", 0, 23, when=_night),
             Note(pace),
         ), "pace_intro"),
         Section("ach_count_label", (
@@ -591,6 +613,9 @@ GROUPS: tuple[Group, ...] = (
             _pace("ach_pace_jitter", "pace_jitter", 0, 90, 5, needs=_pace_on),
             _pace("ach_pace_min_gap_seconds", "pace_min_gap", 1, 86_400, 5, needs=_pace_on),
             _pace("ach_pace_max_gap_minutes", "pace_max_gap", 0, 43_200, 15, needs=_pace_on),
+            _pace("ach_pace_night_spread", "pace_night_spread", 0, 600, 5, needs=_night),
+            _pace("ach_pace_min_cover", "pace_min_cover", 0, 100, 5, needs=_friend),
+            _pace("ach_pace_max_bulk", "pace_max_bulk", 5, 100, 5, needs=_friend),
         ), advanced=True),
         Section("xt_section_fast", (
             choice("ach_fast_sort", _pairs("xt_sort_", ax.SORTS), "xt_sort"),
@@ -1116,6 +1141,10 @@ GROUPS: tuple[Group, ...] = (
             switch("ping_keep", hint="ping_keep_hint"),
             number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
         )),
+        Section("pace_sec_cache", (
+            _pace("ach_pace_keep_days", "pace_keep_days", 0, 3650),
+            Part("pace_templates", ("pace_forget",)),
+        ), "pace_cache_hint"),
         Section("pic_title", (
             switch("pic_library", hint="qt_pic_first"),
             switch("pic_store_lists"),

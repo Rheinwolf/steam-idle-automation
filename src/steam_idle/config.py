@@ -592,6 +592,19 @@ class Settings:
     ach_pace_friend_speed: float = 1.0
     ach_pace_missing: str = "global"
     ach_pace_fallback: str = "global"
+    # v4.9.2: several profiles, what makes a good template, quiet nights
+    ach_pace_more: str = ""
+    ach_pace_pick: str = "first"              # first (that fits) | most (achievements)
+    ach_pace_take: str = "both"               # both | order (only the order)
+    ach_pace_stretch: str = "speed"           # speed | total (the whole game takes ach_pace_hours/minutes)
+    ach_pace_min_cover: int = 20
+    ach_pace_max_bulk: int = 50
+    ach_pace_keep_days: int = 30
+    ach_pace_night: bool = False
+    ach_pace_night_from: int = 23
+    ach_pace_night_to: int = 7
+    ach_pace_night_spread: int = 45
+    ach_pace_games: dict = field(default_factory=dict)      # {AppID: profile} a template of its own
     # v4.0.8 quickest 100 %, guide search and unlocks per day (ach_extras.DEFAULTS)
     ach_fast_sort: str = "effort"
     ach_fast_max_open: int = 0
@@ -825,6 +838,18 @@ class Settings:
     savegame_ludusavi_max_mb: int = 4096   # safety brake per game (MB)
     savegame_ludusavi_extra_roots: list[str] = field(default_factory=list)  # more game folders (<root>)
     savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
+    # v4.9.3 savegames in the registry (see reg_saves.py) and of games that are not from Steam (nonsteam.py)
+    savegame_registry_machine: bool = True  # also keys for all users of the PC (HKEY_LOCAL_MACHINE)
+    savegame_registry_mode: str = "merge"  # restore: merge (newer values stay) | exact (as in the backup)
+    savegame_registry_max_kb: int = 10240  # safety brake per game (KB)
+    savegame_nonsteam: bool = True         # also games that are not from Steam
+    savegame_nonsteam_shortcuts: bool = True  # games added to Steam by hand
+    savegame_nonsteam_hidden: bool = True  # also those hidden in Steam
+    savegame_nonsteam_unknown: bool = True  # list shortcuts without a known save place as well
+    savegame_nonsteam_match: str = "folder"  # find them in the database: folder (by name, else by folder) | name
+    savegame_nonsteam_steam_places: bool = False  # also places listed only for the Steam version
+    savegame_nonsteam_folders: list[str] = field(default_factory=list)  # folders with other games
+    savegame_own_games: list[dict] = field(default_factory=list)  # own entries: name, paths, folder, title, database
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
     collections_auto_rules: list = field(default_factory=list)   # v3.9.6: own rules (see collection_rules.py)
@@ -1493,6 +1518,15 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.savegame_ludusavi_max_mb = _lud.normalize_int(settings.savegame_ludusavi_max_mb, 4096, 1, 1_000_000)
         settings.savegame_ludusavi_extra_roots = _lud.normalize_roots(settings.savegame_ludusavi_extra_roots)
         url = str(settings.savegame_ludusavi_url or "").strip()
+        from . import nonsteam as _ns
+        for name in ("savegame_registry_machine", "savegame_nonsteam", "savegame_nonsteam_shortcuts",
+                     "savegame_nonsteam_hidden", "savegame_nonsteam_unknown", "savegame_nonsteam_steam_places"):
+            setattr(settings, name, bool(getattr(settings, name)))
+        settings.savegame_registry_mode = _lud.normalize_mode(settings.savegame_registry_mode)
+        settings.savegame_registry_max_kb = _lud.normalize_int(settings.savegame_registry_max_kb, 10240, 1, 1_000_000)
+        settings.savegame_nonsteam_match = _ns.normalize_match(settings.savegame_nonsteam_match)
+        settings.savegame_nonsteam_folders = _lud.normalize_roots(settings.savegame_nonsteam_folders)
+        settings.savegame_own_games = _ns.normalize_own(settings.savegame_own_games)
         settings.savegame_ludusavi_url = url if url.startswith("https://") and url != _lud.MANIFEST_URL else ""
     except Exception:  # noqa: BLE001
         pass
@@ -1620,6 +1654,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import ach_extras, unlock_pacing
     for key, value in (*unlock_pacing.options_from(settings).items(), *ach_extras.options_from(settings).items()):
         setattr(settings, key, value)
+    settings.ach_pace_games = unlock_pacing.clean_games(settings.ach_pace_games)
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)
