@@ -17,6 +17,7 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 ### Naprawiono – Błędne nagłówki w ustawieniach
 - **Wróciły właściwe nazwy:** „Sparowane telefony” nazywało się „Historia cen”, a „Logowanie do Steam przez telefon” nazywało się „Playlisty”, z niewłaściwym objaśnieniem. Dwie części aplikacji używały tej samej nazwy wewnętrznej dla różnych tekstów.
 - **To się nie powtórzy:** nowy test znajduje nazwy wewnętrzne użyte dwa razy.
+- **Tryb samozniszczenia:** po zamknięciu czerwonego ostrzeżenia jego klucz startowy od razu traci ważność. Dotąd działał, dopóki okno nie zniknęło.
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
 ## [5.0.4] – 2026-12-25

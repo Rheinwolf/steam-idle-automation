@@ -17,6 +17,7 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 ### Behoben – Falsche Überschriften in den Einstellungen
 - **Die richtigen Namen sind zurück:** „Gekoppelte Handys“ hieß „Preisverlauf“ und „Steam-Anmeldung übers Handy“ hieß „Playlists“, jeweils mit der falschen Erklärung. Zwei Teile der App hatten denselben internen Namen für verschiedene Texte benutzt.
 - **Passiert nicht noch einmal:** Ein neuer Test findet doppelt vergebene interne Namen.
+- **Selbstzerstörungsmodus:** Schließt du die rote Warnung, ist ihr Startschlüssel sofort ungültig. Bisher galt er noch, bis das Fenster ausgeblendet war.
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
 ## [5.0.4] – 2026-12-25
