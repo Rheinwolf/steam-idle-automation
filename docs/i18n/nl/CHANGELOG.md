@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Toegevoegd – Telefoonapp: het log als mini-terminal
+- **Laden als in een hackerfilm:** Open *Log* en het echte log van de pc raast regel voor regel voorbij. Elke statusregel is gemeten: de weg naar de pc, de versleuteling, hoe snel de pc antwoordde en hoeveel regels er al zijn, als getal en in procenten.
+- **Blijft live:** Nieuwe regels verschijnen vanzelf onderaan. Scrol omhoog om rustig te lezen, en één tik brengt je terug naar de nieuwste regel. Het hele log is te kopiëren. Na een herstart van het programma toont de pc ook de laatste regels van daarvoor.
+- **Niet meer ten onrechte “leeg”:** De pagina zei “Het log is leeg”, ook terwijl ze nog laadde of de pc niet antwoordde. Nu staat er wat er gebeurt en waarom. Op de iPhone vult de achtergrond bovendien weer de hele breedte.
+- **Alles instelbaar:** Snelheid (of helemaal geen show), één keer per bezoek of elke keer, groen, amber, wit of de kleur van de app, aantal regels, lettergrootte en regelafbreking.
+
 ## [4.7.9] – 2026-12-24
 
 ### Gewijzigd – Desktop-app en telefoon-app, verder niets

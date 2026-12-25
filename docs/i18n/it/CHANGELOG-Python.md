@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.8.6] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_log_feed.py`)
+
 ## [4.8.5] – 2026-12-25
 
 ### Corretto – «19 non ancora caricati» anche se c'era tutto

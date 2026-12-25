@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.3 | Achievements eines fehlenden DLCs halten den Lauf nicht mehr auf, und das Programm zeigt, in welchem DLC der Rest steckt und was es kostet | ✅ |
 | 4.8.4 | Free Packages sucht zu jedem Spiel die Gratis-DLCs und löst sie direkt danach ein | ✅ |
 | 4.8.5 | Free Packages zählt wieder richtig: keine „noch nicht geladenen“ Pakete mehr, die längst in der Liste stehen | ✅ |
+| 4.8.6 | Handy-App: das Protokoll als Mini-Terminal | ✅ |
 
 ## Community
 

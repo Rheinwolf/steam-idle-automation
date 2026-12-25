@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Adicionado – App para celular: o registro como mini terminal
+- **Carrega como em filme de hacker:** Abra *Registro* e o registro real do PC passa linha por linha. Cada linha de status é medida: o caminho até o PC, a criptografia, a rapidez da resposta do PC e quantas linhas já chegaram, em número e em porcentagem.
+- **Continua ao vivo:** As novas linhas aparecem embaixo sozinhas. Role para cima para ler com calma, e um toque leva você de volta à linha mais recente. Dá para copiar o registro inteiro. Depois de reiniciar o programa, o PC também mostra as últimas linhas de antes.
+- **Chega de “vazio” por engano:** A página dizia “O registro está vazio” mesmo enquanto carregava ou quando o PC não respondia. Agora ela diz o que está acontecendo e por quê. No iPhone, o fundo volta a ocupar toda a largura.
+- **Tudo ajustável:** Velocidade (ou sem show), uma vez por visita ou sempre, verde, âmbar, branco ou a cor do app, número de linhas, tamanho da letra e quebra de linha.
+
 ## [4.7.9] – 2026-12-24
 
 ### Alterado – App para computador e app de celular, nada mais

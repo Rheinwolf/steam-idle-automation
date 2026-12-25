@@ -69,6 +69,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Każdy ping jest zapisywany:** Komputer zapisuje każdy pomiar w swojej bazie pamięci podręcznej, a telefon wczytuje stamtąd historię: z doby, tygodnia lub całą. Nowy telefon albo ponownie zainstalowana aplikacja od razu pokazuje stare pomiary. Na komputerze można to wyłączyć lub ustawić, jak długo pingi zostają.
 - **Dwa kierunki:** Z telefonu do komputera mierzy telefon, z komputera do telefonu mierzy komputer. Oba to droga tam i z powrotem, bo pomiar w jedną stronę wymagałby dwóch zegarów zgodnych co do milisekundy.
 
+## Aplikacja na telefon: dziennik jako mini terminal (4.8.6)
+
+- **Wczytywanie jak w filmie o hakerach:** Otwórz *Dziennik*, a prawdziwy dziennik komputera przemknie wiersz po wierszu. Każdy wiersz stanu to pomiar: droga do komputera, szyfrowanie, czas odpowiedzi komputera oraz liczba wczytanych wierszy, także w procentach.
+- **Zostaje na żywo:** Nowe wiersze same pojawiają się na dole. Przewiń w górę, aby spokojnie poczytać, a jedno dotknięcie wróci do najnowszego wiersza. Cały dziennik można skopiować. Po ponownym uruchomieniu programu komputer pokazuje też ostatnie wiersze sprzed niego.
+- **Koniec z błędnym „pusty”:** Strona pisała „Dziennik jest pusty” także wtedy, gdy jeszcze wczytywała lub komputer nie odpowiadał. Teraz mówi, co się dzieje i dlaczego. Na iPhonie tło znów wypełnia całą szerokość.
+- **Wszystko do ustawienia:** Prędkość (lub bez pokazu), raz na wizytę lub za każdym razem, zieleń, bursztyn, biel lub kolor aplikacji, liczba wierszy, rozmiar tekstu i zawijanie.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.

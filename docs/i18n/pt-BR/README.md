@@ -422,6 +422,7 @@ steam-idle serve playtime
 | 4.8.3 | As conquistas de uma DLC em falta não travam mais a sessão, e o programa mostra qual DLC tem o resto e quanto custa | ✅ |
 | 4.8.4 | O Free Packages procura as DLCs grátis de cada jogo e as adiciona logo depois dele | ✅ |
 | 4.8.5 | O Free Packages voltou a contar certo: nada de pacotes “ainda não carregados” que já estão na lista | ✅ |
+| 4.8.6 | App para celular: o registro como mini terminal | ✅ |
 
 ## Comunidade
 

@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Aggiunto – App per telefono: il registro come mini terminale
+- **Caricamento da film di hacker:** Apri *Registro* e il vero registro del PC scorre riga per riga. Ogni riga di stato è misurata: la via verso il PC, la crittografia, la rapidità della risposta del PC e quante righe sono arrivate, in numero e in percentuale.
+- **Resta in diretta:** Le nuove righe compaiono in basso da sole. Scorri in su per leggere con calma e un tocco ti riporta alla riga più recente. Si può copiare tutto il registro. Dopo un riavvio del programma il PC mostra anche le ultime righe di prima.
+- **Niente più «vuoto» per errore:** La pagina diceva «Il registro è vuoto» anche mentre caricava o quando il PC non rispondeva. Ora dice che cosa succede e perché. Su iPhone lo sfondo riempie di nuovo tutta la larghezza.
+- **Tutto regolabile:** Velocità (o nessuno spettacolo), una volta per visita o sempre, verde, ambra, bianco o il colore dell'app, numero di righe, dimensione del testo e a capo automatico.
+
 ## [4.7.9] – 2026-12-24
 
 ### Modificato – App desktop e app per telefono, nient’altro

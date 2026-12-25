@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.8.6] – 2026-12-25
+
+### Eklendi – Telefon uygulaması: mini terminal olarak günlük
+- **Hacker filmi gibi yükleme:** *Günlük* sayfasını aç, bilgisayarın gerçek günlüğü satır satır akıp geçsin. Her durum satırı ölçülmüştür: bilgisayara giden yol, şifreleme, bilgisayarın ne kadar hızlı yanıt verdiği ve kaç satırın geldiği, sayı ve yüzde olarak.
+- **Canlı kalır:** Yeni satırlar altta kendiliğinden belirir. Rahatça okumak için yukarı kaydır, bir dokunuş seni en yeni satıra geri götürür. Günlüğün tamamı kopyalanabilir. Program yeniden başladıktan sonra bilgisayar önceki son satırları da gösterir.
+- **Yanlışlıkla “boş” demek yok:** Sayfa, hâlâ yüklenirken veya bilgisayar yanıt vermezken bile “Günlük boş” diyordu. Artık ne olduğunu ve nedenini söylüyor. iPhone'da arka plan da yeniden tüm genişliği dolduruyor.
+- **Her şey ayarlanabilir:** Hız (ya da hiç gösteri yok), ziyaret başına bir kez veya her seferinde, yeşil, kehribar, beyaz ya da uygulamanın rengi, satır sayısı, yazı boyutu ve satır kaydırma.
+
 ## [4.7.9] – 2026-12-24
 
 ### Değişti – Masaüstü uygulaması ve telefon uygulaması, başka bir şey yok

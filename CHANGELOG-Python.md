@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.8.6] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_log_feed.py`)
+
 ## [4.8.5] – 2026-12-25
 
 ### Fixed – “19 not loaded yet”, although everything was there
