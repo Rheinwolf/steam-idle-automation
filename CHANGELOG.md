@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.9.0] – 2026-12-25
+
+### Added – The Android app updates itself
+- **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.
+- **As you like it:** Install by itself, download and ask, only tell or off. Under “Advanced”: how often it looks, only on Wi-Fi, when it may install, only while charging.
+- **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
+- **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
+
 ## [4.8.9] – 2026-12-25
 
 ### Added – Internet outage: keep running, compare afterwards

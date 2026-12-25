@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.9.0] – 2026-12-25
+
+### Añadido – La app de Android se actualiza sola
+- **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.
+- **Como prefieras:** Instalar sola, descargar y preguntar, solo avisar o desactivado. En «Avanzado»: cada cuánto mira, solo con Wi-Fi, cuándo puede instalar, solo durante la carga.
+- **Comprobado antes de instalar:** La app compara la suma de comprobación del archivo con la de GitHub y su firma con la propia. Un archivo que no coincide se elimina.
+- **iPhone:** Apple no permite que una app instalada desde un ordenador se sustituya a sí misma. La app avisa cuando hay una versión nueva y lleva al archivo.
+
 ## [4.8.9] – 2026-12-25
 
 ### Añadido – Corte de internet: seguir y comparar después

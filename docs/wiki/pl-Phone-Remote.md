@@ -87,6 +87,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
 
+## Aplikacja na Androida aktualizuje się sama (4.9.0)
+
+- **Samodzielne aktualizacje (Android):** Aplikacja szuka nowej wersji na GitHubie, pobiera ją i instaluje. Zezwól jej raz na instalowanie aplikacji; od Androida 12 potem już nie pyta. Na starszych telefonach Android pyta za każdym razem. Przycisk, by zrobić to od razu, jest na samej górze listy zmian.
+- **Tak, jak lubisz:** Instaluj samodzielnie, pobierz i zapytaj, tylko powiadom albo wyłączone. W „Zaawansowane”: jak często sprawdza, tylko przez Wi-Fi, kiedy może instalować, tylko podczas ładowania.
+- **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
+- **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.

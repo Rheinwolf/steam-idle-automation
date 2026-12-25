@@ -87,6 +87,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
 
+## Android uygulaması kendini günceller (4.9.0)
+
+- **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.
+- **İstediğin gibi:** Kendiliğinden yükle, indir ve sor, yalnızca haber ver ya da kapalı. “Gelişmiş” altında: ne sıklıkta baktığı, yalnızca Wi-Fi, ne zaman yükleyebileceği, yalnızca şarj olurken.
+- **Yüklemeden önce denetlenir:** Uygulama dosyanın sağlama toplamını GitHub'dakiyle, imzasını da kendi imzasıyla karşılaştırır. Uymayan dosya silinir.
+- **iPhone:** Apple, bilgisayardan yüklenen bir uygulamanın kendini değiştirmesine izin vermez. Uygulama yeni sürümü haber verir ve dosyaya götürür.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.

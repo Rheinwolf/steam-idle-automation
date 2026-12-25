@@ -120,11 +120,43 @@ enum ChangeLog {
     }
 }
 
+/// A newer version with a file for the iPhone (v4.9.0). iOS does not let an app that came from a computer replace itself,
+/// so the app only says so and leads to the file.
+struct PhoneRelease: Codable, Equatable {
+    var version: String
+    var url: URL
+
+    /// Only a finished release counts, and only one that has the file already: it is added some time after the others.
+    static func newest(_ releases: [JSON], own: String) -> PhoneRelease? {
+        releases.compactMap { r -> PhoneRelease? in
+            let version = J.s(r["tag_name"]).replacing(#/^v/#, with: "")
+            guard version.wholeMatch(of: #/\d{1,9}\.\d{1,9}\.\d{1,9}/#) != nil, ChangeLog.isNewer(version, own),
+                  !J.b(r["prerelease"], false), !J.b(r["draft"], false),
+                  let file = J.ml(r["assets"]).first(where: { J.s($0["name"]) == "SteamIdleAutomation-v\(version)-iOS-unsigned.ipa" }),
+                  let url = URL(string: J.s(file["browser_download_url"])), url.scheme == "https", url.host == "github.com" else { return nil }
+            return PhoneRelease(version: version, url: url)
+        }
+        .max { ChangeLog.isNewer($1.version, $0.version) }
+    }
+
+    /// TestFlight and AltStore bring updates themselves; only an app signed with one's own Apple ID carries this file.
+    static var byHand: Bool {
+        #if targetEnvironment(simulator)
+        true
+        #else
+        Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision") != nil
+        #endif
+    }
+}
+
 /// What lies on this phone: the files by path, their ETags and which versions are not finished yet.
 struct LogCache: Codable, Equatable {
     var files: [String: String] = [:]
     var tags: [String: String] = [:]
     var unfinished: [String] = []
+    var newest: PhoneRelease?
+    /// When GitHub was asked for the releases, in seconds since 1970.
+    var looked: Double?
 
     /// The texts to show in `language`, English where there is no translation.
     func texts(_ language: String) -> (texts: [String: String], english: Bool) {
@@ -171,12 +203,31 @@ struct LogLoader {
             }
         }
         // A "pre-release" on GitHub is still being built. Without an answer the marks stay as they were.
-        if !offline, let got = try? await fetch("https://api.github.com/repos/\(Self.repo)/releases?per_page=20", ""), got.code == 200,
-           let list = (try? JSONSerialization.jsonObject(with: got.body)) as? [JSON] {
-            cache.unfinished = list.filter { J.b($0["prerelease"], false) }.map { J.s($0["tag_name"]).replacing(#/^v/#, with: "") }
-        }
-        if let file, let data = try? JSONEncoder().encode(cache) { try? data.write(to: file, options: .atomic) }
+        if !offline { await releases(&cache) }
+        keep(cache)
         return (cache, offline)
+    }
+
+    /// The newest version for this phone; asks GitHub at most every six hours.
+    func newest(now: Date = Date()) async -> PhoneRelease? {
+        var cache = stored()
+        if now.timeIntervalSince1970 - (cache.looked ?? 0) > 6 * 3600 {
+            await releases(&cache, now: now)
+            keep(cache)
+        }
+        return cache.newest.flatMap { ChangeLog.isNewer($0.version, AppInfo.version) ? $0 : nil }
+    }
+
+    private func keep(_ cache: LogCache) {
+        if let file, let data = try? JSONEncoder().encode(cache) { try? data.write(to: file, options: .atomic) }
+    }
+
+    private func releases(_ cache: inout LogCache, now: Date = Date()) async {
+        guard let got = try? await fetch("https://api.github.com/repos/\(Self.repo)/releases?per_page=20", ""), got.code == 200,
+              let list = (try? JSONSerialization.jsonObject(with: got.body)) as? [JSON] else { return }
+        cache.unfinished = list.filter { J.b($0["prerelease"], false) }.map { J.s($0["tag_name"]).replacing(#/^v/#, with: "") }
+        cache.newest = PhoneRelease.newest(list, own: AppInfo.version)
+        cache.looked = now.timeIntervalSince1970
     }
 
     private static func web(_ url: String, _ tag: String) async throws -> Answer {
