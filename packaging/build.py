@@ -3,7 +3,7 @@
 Builds native standalone packages for whichever OS it runs on:
   * **Windows:** Portable ``.exe`` + Inno Setup ``-setup.exe``
   * **macOS (Apple Silicon ARM64 / Intel):** ``SteamIdleAutomation.app`` bundle
-    (ad-hoc signed) packaged inside ``SteamIdleAutomation-v<V>-Python-Tkinter-macos-<arch>.dmg``
+    (ad-hoc signed) packaged inside ``SteamIdleAutomation-v<V>-macos-<arch>.dmg``
     + Portable ``…-macos-<arch>-Portable.zip`` (the same ``.app``, just zipped)
   * **Linux (x86_64 / ARM64):** Portable ``.AppImage`` (one file, needs
     ``appimagetool`` on PATH or in ``$APPIMAGETOOL``) + ``.tar.gz`` (with
@@ -286,7 +286,7 @@ def _use_newest_sqlite_dll() -> None:
 
 
 def build_portable(version: str) -> Path:
-    name = f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Portable"
+    name = f"SteamIdleAutomation-v{version}{windows_tag()}-Portable"
     cmd = [
         *_pyinstaller_common(version, windowed=True),
         *_version_file_args(version, name, f"{PRODUCT} (Portable)"),
@@ -337,7 +337,7 @@ def build_installer(version: str, require_iscc: bool = True) -> Path | None:
         subprocess.run([str(iscc), f"/DAppVersion={version}", *arch_define, str(ISS)], cwd=ROOT, check=True)
     finally:
         flag.unlink(missing_ok=True)
-    return DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Setup.exe"
+    return DIST / f"SteamIdleAutomation-v{version}{windows_tag()}-Setup.exe"
 
 
 # -- macOS (Apple Silicon ARM64 / Intel) -------------------------------------
@@ -376,7 +376,7 @@ def build_macos_app(version: str) -> Path:
 
 def build_macos_dmg(version: str, app_bundle: Path) -> Path:
     arch, _ = host_arch()
-    dmg_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-macos-{arch}.dmg"
+    dmg_path = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}.dmg"
     staging = BUILD / "dmg_staging"
     if staging.exists():
         shutil.rmtree(staging)
@@ -417,7 +417,7 @@ def build_macos_portable_zip(version: str, app_bundle: Path) -> Path:
     a plain ``zip`` would break.
     """
     arch, _ = host_arch()
-    name = f"SteamIdleAutomation-v{version}-Python-Tkinter-macos-{arch}-Portable"
+    name = f"SteamIdleAutomation-v{version}-macos-{arch}-Portable"
     zip_path = DIST / f"{name}.zip"
     staging = BUILD / "zip_staging" / name
     if staging.parent.exists():
@@ -468,7 +468,7 @@ def _linux_desktop_entry(exec_path: str, icon_name: str) -> str:
 
 def build_linux_tarball(version: str, onedir: Path) -> Path:
     arch, _ = host_arch()
-    pkg_name = f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{arch}"
+    pkg_name = f"SteamIdleAutomation-v{version}-linux-{arch}"
     tar_path = DIST / f"{pkg_name}.tar.gz"
     staging_root = BUILD / "linux_tar_staging"
     pkg_dir = staging_root / pkg_name
@@ -552,7 +552,7 @@ def build_linux_appimage(version: str, onedir: Path) -> Path | None:
         return None
     arch, _ = host_arch()
     appimage_arch = {"x86_64": "x86_64", "arm64": "aarch64"}.get(arch, arch)
-    out = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{arch}-Portable.AppImage"
+    out = DIST / f"SteamIdleAutomation-v{version}-linux-{arch}-Portable.AppImage"
     appdir = BUILD / "SteamIdleAutomation.AppDir"
     if appdir.exists():
         shutil.rmtree(appdir)
@@ -585,7 +585,7 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
         print("dpkg-deb not found – skipping .deb build.")
         return None
     _, deb_arch = host_arch()
-    deb_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{deb_arch}.deb"
+    deb_path = DIST / f"SteamIdleAutomation-v{version}-linux-{deb_arch}.deb"
     staging = BUILD / "linux_deb_staging"
     if staging.exists():
         shutil.rmtree(staging)
@@ -805,7 +805,7 @@ def _smoke_mcp(label: str, exe: Path, extra_env: dict[str, str] | None = None) -
 
 def _smoke_macos_zip(version: str, arch: str) -> None:
     """Unzips the portable ZIP like Finder would and runs the worker from it."""
-    zip_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-macos-{arch}-Portable.zip"
+    zip_path = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}-Portable.zip"
     if not zip_path.is_file() or zip_path.stat().st_size < 100_000:
         raise RuntimeError(f"macOS portable ZIP missing or too small: {zip_path}")
     target = BUILD / "zip_check"
@@ -827,13 +827,13 @@ def smoke_test(version: str, portable: bool = True, installer: bool = True) -> N
             # runs in Windows' x64 emulation on the ARM64 build machine
             _smoke_worker_binary("x64-helper", _X64_WORKER, mcp=False)
         if portable:
-            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Portable.exe")
+            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}{windows_tag()}-Portable.exe")
         if installer:
             _smoke_worker_binary("onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation.exe")
     elif sys.platform == "darwin":
         _smoke_worker_binary("macos-app", DIST / "SteamIdleAutomation.app" / "Contents" / "MacOS" / "SteamIdleAutomation")
         arch, _ = host_arch()
-        dmg = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-macos-{arch}.dmg"
+        dmg = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}.dmg"
         if installer:
             if not dmg.is_file() or dmg.stat().st_size < 100_000:
                 raise RuntimeError(f"macOS DMG missing or too small: {dmg}")
@@ -845,19 +845,19 @@ def smoke_test(version: str, portable: bool = True, installer: bool = True) -> N
         _smoke_worker_binary("linux-onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation")
         arch, deb_arch = host_arch()
         if portable:
-            tar_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{arch}.tar.gz"
+            tar_path = DIST / f"SteamIdleAutomation-v{version}-linux-{arch}.tar.gz"
             with tarfile.open(tar_path, "r:gz") as tf:
                 names = tf.getnames()
             if not any(n.endswith("/install.sh") for n in names) or not any(n.endswith("/SteamIdleAutomation") for n in names):
                 raise RuntimeError(f"Linux tarball missing expected files: {tar_path}")
             print(f"Smoke test OK: linux-tarball ({tar_path.name})")
-            appimage = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{arch}-Portable.AppImage"
+            appimage = DIST / f"SteamIdleAutomation-v{version}-linux-{arch}-Portable.AppImage"
             if appimage.is_file():
                 _smoke_worker_binary("linux-appimage", appimage, {"APPIMAGE_EXTRACT_AND_RUN": "1"})
             elif os.environ.get("CI"):
                 raise RuntimeError(f"Linux AppImage missing: {appimage}")
         if installer:
-            deb_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{deb_arch}.deb"
+            deb_path = DIST / f"SteamIdleAutomation-v{version}-linux-{deb_arch}.deb"
             if deb_path.is_file() and shutil.which("dpkg-deb"):
                 subprocess.run(["dpkg-deb", "--info", str(deb_path)], check=True, stdout=subprocess.DEVNULL)
                 print(f"Smoke test OK: linux-deb ({deb_path.name})")

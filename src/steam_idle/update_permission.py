@@ -160,7 +160,7 @@ def task_xml(exe: Path) -> str:
     return f"""<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Description>Installs new versions of Steam Idle Automation (Python) in this program folder. Started by the program, see its settings.</Description>
+    <Description>Installs new versions of Steam Idle Automation in this program folder. Started by the program, see its settings.</Description>
     <URI>{escape(TASK_NAME)}</URI>
     <SecurityDescriptor>{SECURITY}</SecurityDescriptor>
   </RegistrationInfo>

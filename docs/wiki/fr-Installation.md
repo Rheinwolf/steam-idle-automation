@@ -9,9 +9,9 @@ Ouvrez [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | un installateur animé pour x64 et ARM64 |
 | Linux | `…-Linux-Setup.run` | `sh <fichier>` ; indique installation ou mise à jour ; animé, choisit x86_64 ou ARM64 tout seul |
 | macOS | `…-macOS-Setup.dmg` | image disque : glissez l'app dans *Applications* |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installateur / un seul fichier, sans installation |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | installateur / un seul fichier, sans installation |
 | Windows ARM64 (p. ex. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | fenêtre native ARM64 ; la partie Steam tourne dans l'émulation x64 de Windows |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | glisser dans *Applications* / décompresser et lancer |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | glisser dans *Applications* / décompresser et lancer |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | paquet / archive avec `install.sh` / un seul fichier |
 | Linux arm64 | idem avec `arm64` | |
 | Android | `…-Android.apk` | appli mobile, voir [Télécommande mobile](fr-Phone-Remote) |

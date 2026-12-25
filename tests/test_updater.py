@@ -116,6 +116,17 @@ class UpdaterTests(unittest.TestCase):
             self.assertEqual(info.asset_for("Setup", arm64=arm), ("SteamIdleAutomation-v1.2.4-Windows-Setup.exe", "https://x/win"))
         self.assertIsNone(info.asset_for("Portable", arm64=False))
 
+    def test_update_file_with_the_old_and_the_new_name(self):
+        """v2.7.1: once no old version is around any more, "Python-Tkinter" can go from this name too."""
+        for middle in ("-Python-Tkinter", ""):
+            names = {arch: f"SteamIdleAutomation-v2.7.1{middle}-windows-{arch}-Update.zip" for arch in ("x64", "arm64")}
+            info = updater.ReleaseInfo(version="2.7.1", page_url="", assets={
+                "SteamIdleAutomation-v2.7.1-Windows-x64-Portable.zip": "https://x/p",
+                "SteamIdleAutomation-v2.7.1-Flutter-Dart-windows-x64-Update.zip": "https://x/f",
+                **{n: "https://x/u" for n in names.values()}})
+            self.assertEqual([info.asset_for("Update", arm64=a)[0] for a in (False, True)], [names["x64"], names["arm64"]])
+            self.assertIsNone(info.asset_for("Portable", arm64=False))
+
     def test_check_for_update(self):
         older = {**RELEASE, "tag_name": "v0.5.5", "prerelease": True}
         answer = [older, RELEASE, {**RELEASE, "tag_name": "v0.5.7", "draft": True}]

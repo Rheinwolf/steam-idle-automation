@@ -453,12 +453,13 @@ class _RingPainter extends CustomPainter {
   bool shouldRepaint(covariant _RingPainter old) => old.value != value || old.t != t;
 }
 
-/// A tick that draws itself, inside a glowing circle.
+/// A tick (or, with [cross], a cross) that draws itself, inside a glowing circle.
 class DrawnCheck extends StatelessWidget {
-  const DrawnCheck({super.key, this.size = 120, this.color = Sia.green});
+  const DrawnCheck({super.key, this.size = 120, this.color = Sia.green, this.cross = false});
 
   final double size;
   final Color color;
+  final bool cross;
 
   @override
   Widget build(BuildContext context) {
@@ -466,16 +467,17 @@ class DrawnCheck extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 1100),
       curve: Curves.easeOutCubic,
-      builder: (context, v, _) => CustomPaint(size: Size.square(size), painter: _CheckPainter(v, color)),
+      builder: (context, v, _) => CustomPaint(size: Size.square(size), painter: _CheckPainter(v, color, cross)),
     );
   }
 }
 
 class _CheckPainter extends CustomPainter {
-  _CheckPainter(this.v, this.color);
+  _CheckPainter(this.v, this.color, this.cross);
 
   final double v;
   final Color color;
+  final bool cross;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -497,6 +499,14 @@ class _CheckPainter extends CustomPainter {
     canvas.drawArc(Rect.fromCircle(center: c, radius: r), -math.pi / 2, circle * math.pi * 2, false, stroke);
     final tick = ((v - 0.5) / 0.5).clamp(0.0, 1.0);
     if (tick <= 0) return;
+    if (cross) {
+      final a = r * 0.36;
+      canvas.drawLine(c + Offset(-a, -a), c + Offset(-a, -a) + Offset(2 * a, 2 * a) * (tick * 2).clamp(0.0, 1.0), stroke..strokeWidth = 8);
+      if (tick > 0.5) {
+        canvas.drawLine(c + Offset(a, -a), c + Offset(a, -a) + Offset(-2 * a, 2 * a) * (tick * 2 - 1), stroke);
+      }
+      return;
+    }
     final p1 = c + Offset(-r * 0.42, r * 0.02);
     final p2 = c + Offset(-r * 0.1, r * 0.34);
     final p3 = c + Offset(r * 0.45, -r * 0.3);

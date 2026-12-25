@@ -38,6 +38,7 @@ class AppRun {
   int files = 0;
   String? logPath;
   int? exitCode;
+  String? reason;
   final List<String> recent = [];
 
   double get overall => switch (phase) {
@@ -137,6 +138,7 @@ class SetupHomeState extends State<SetupHome> {
           run.files = math.max(run.files, e.files);
           run.logPath = e.logPath ?? run.logPath;
           run.exitCode = e.exitCode ?? run.exitCode;
+          run.reason = e.reason ?? run.reason;
           if (e.file != null) {
             run.recent.insert(0, e.file!);
             if (run.recent.length > 7) run.recent.removeLast();
@@ -211,7 +213,7 @@ class SetupHomeState extends State<SetupHome> {
             _TitleBar(state: this),
             Padding(
               padding: const EdgeInsets.fromLTRB(40, 6, 40, 0),
-              child: _StepBar(page: page, s: s),
+              child: _StepBar(page: page, s: s, failed: page == 4 && runs.values.any((r) => r.phase == Phase.failed)),
             ),
             Expanded(
               child: AnimatedSwitcher(
@@ -322,14 +324,15 @@ class _WinButtonState extends State<_WinButton> {
 }
 
 class _StepBar extends StatelessWidget {
-  const _StepBar({required this.page, required this.s});
+  const _StepBar({required this.page, required this.s, this.failed = false});
 
   final int page;
+  final bool failed;
   final S s;
 
   @override
   Widget build(BuildContext context) {
-    final labels = [s.stepWelcome, s.stepChoose, s.stepSummary, s.stepInstall, s.stepDone];
+    final labels = [s.stepWelcome, s.stepChoose, s.stepSummary, s.stepInstall, failed ? s.phaseFailed : s.stepDone];
     return Row(
       children: [
         for (var i = 0; i < labels.length; i++) ...[
@@ -347,7 +350,7 @@ class _StepBar extends StatelessWidget {
                 ],
               ),
             ),
-          _StepDot(index: i, label: labels[i], state: page == i ? 1 : (page > i ? 2 : 0)),
+          _StepDot(index: i, label: labels[i], state: failed && i >= 3 ? 3 : (page == i ? 1 : (page > i ? 2 : 0))),
         ],
       ],
     );
@@ -359,7 +362,7 @@ class _StepDot extends StatelessWidget {
 
   final int index;
   final String label;
-  final int state; // 0 todo, 1 current, 2 done
+  final int state; // 0 todo, 1 current, 2 done, 3 failed
 
   @override
   Widget build(BuildContext context) {
@@ -373,14 +376,14 @@ class _StepDot extends StatelessWidget {
             height: 26,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: state > 0 ? Sia.accent : null,
-              color: state == 0 ? Colors.white.withValues(alpha: 0.06) : null,
+              gradient: state == 1 || state == 2 ? Sia.accent : null,
+              color: state == 0 ? Colors.white.withValues(alpha: 0.06) : (state == 3 ? Sia.red : null),
               border: Border.all(color: Colors.white.withValues(alpha: state == 0 ? 0.15 : 0)),
               boxShadow: state == 1 ? [BoxShadow(color: Sia.cyan.withValues(alpha: 0.6), blurRadius: 14)] : null,
             ),
             alignment: Alignment.center,
-            child: state == 2
-                ? const Icon(Icons.check_rounded, size: 15, color: Colors.white)
+            child: state >= 2
+                ? Icon(state == 2 ? Icons.check_rounded : Icons.close_rounded, size: 15, color: Colors.white)
                 : Text(
                     '${index + 1}',
                     style: TextStyle(
@@ -1247,7 +1250,7 @@ class DonePage extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    ok ? const DrawnCheck(size: 120) : const DrawnCheck(size: 120, color: Sia.red),
+                    ok ? const DrawnCheck(size: 120) : const DrawnCheck(size: 120, color: Sia.red, cross: true),
                     const SizedBox(height: 18),
                     Entrance(delay: 300, child: Text(ok ? s.doneHeadline : s.failedHeadline, style: _headline)),
                     const SizedBox(height: 10),
@@ -1256,7 +1259,7 @@ class DonePage extends StatelessWidget {
                       child: SizedBox(
                         width: 620,
                         child: Text(
-                          ok ? (state.runs.values.every((r) => r.handedOver) ? s.doneRunning : s.doneText) : s.failedText(state.runs[failed.first.kind]?.logPath ?? '-'),
+                          ok ? (state.runs.values.every((r) => r.handedOver) ? s.doneRunning : s.doneText) : s.failedText(state.runs[failed.first.kind]?.logPath ?? '-', state.runs[failed.first.kind]?.reason),
                           textAlign: TextAlign.center,
                           style: _body,
                         ),
@@ -1281,7 +1284,7 @@ class DonePage extends StatelessWidget {
             ),
             _BottomBar(
               children: [
-                GlowButton(label: s.finish, icon: Icons.check_rounded, onPressed: () => state.widget.backend.quit(0)),
+                GlowButton(label: ok ? s.finish : s.close, icon: ok ? Icons.check_rounded : Icons.close_rounded, onPressed: () => state.widget.backend.quit(0)),
               ],
             ),
           ],

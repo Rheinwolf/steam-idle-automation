@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | ein animierter Installer für x64 und ARM64 |
 | Linux | `…-Linux-Setup.run` | `sh <Datei>`; zeigt Neuinstallation oder Update; animiert, wählt x86_64 oder ARM64 selbst |
 | macOS | `…-macOS-Setup.dmg` | Disk-Image: die App nach *Programme* ziehen |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | Installer / eine Datei, ohne Installation |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | Installer / eine Datei, ohne Installation |
 | Windows ARM64 (z. B. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Fenster nativ ARM64; der Steam-Teil läuft in Windows' x64-Emulation |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | nach *Programme* ziehen / entpacken und starten |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | nach *Programme* ziehen / entpacken und starten |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | Paket / Archiv mit `install.sh` / eine Datei |
 | Linux arm64 | dasselbe mit `arm64` | |
 | Android | `…-Android.apk` | Handy-App, siehe [Handy-Fernbedienung](de-Phone-Remote) |

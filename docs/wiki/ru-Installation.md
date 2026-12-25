@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | один анимированный установщик для x64 и ARM64 |
 | Linux | `…-Linux-Setup.run` | `sh <файл>`; показывает новую установку или обновление; анимированный, сам выбирает x86_64 или ARM64 |
 | macOS | `…-macOS-Setup.dmg` | образ диска: перетащите приложение в *Программы* |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | установщик / один файл без установки |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | установщик / один файл без установки |
 | Windows ARM64 (напр. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | окно нативно ARM64; часть Steam работает в эмуляции x64 Windows |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | перетащить в *Программы* / распаковать и запустить |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | перетащить в *Программы* / распаковать и запустить |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | пакет / архив с `install.sh` / один файл |
 | Linux arm64 | то же с `arm64` | |
 | Android | `…-Android.apk` | приложение для телефона, см. [Пульт на телефоне](ru-Phone-Remote) |

@@ -46,7 +46,7 @@ def _fake_ui(tmp: Path) -> Path:
 
 
 def _fake_python_tar(tmp: Path, version: str, marker: str = "") -> Path:
-    name = f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{ARCH}"
+    name = f"SteamIdleAutomation-v{version}-linux-{ARCH}"
     pkg = tmp / "py" / name
     pkg.mkdir(parents=True)
     (pkg / "install.sh").write_text(

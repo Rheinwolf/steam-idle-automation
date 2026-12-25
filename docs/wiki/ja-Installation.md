@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | x64 と ARM64 用のアニメーション付きインストーラー 1 つ |
 | Linux | `…-Linux-Setup.run` | `sh <ファイル>`；新規インストールか更新かを表示；アニメーション付き、x86_64/ARM64 を自動選択 |
 | macOS | `…-macOS-Setup.dmg` | ディスクイメージ：アプリを*アプリケーション*へドラッグ |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
 | Windows ARM64（例: Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | ウィンドウはネイティブ ARM64、Steam 部分は Windows の x64 エミュレーションで動作 |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *アプリケーション*へドラッグ / 解凍して起動 |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *アプリケーション*へドラッグ / 解凍して起動 |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`、`…-linux-x86_64.tar.gz`、`…-linux-x86_64-Portable.AppImage` | パッケージ / `install.sh` 付きアーカイブ / 1 ファイル |
 | Linux arm64 | 同じものの `arm64` 版 | |
 | Android | `…-Android.apk` | スマホアプリ、[スマホリモコン](ja-Phone-Remote)を参照 |

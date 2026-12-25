@@ -28,8 +28,8 @@
 #define AppName "Steam Idle Automation"
 ; The one shortcut in the Start menu and the one on the desktop.
 #define ShortName AppName
-; Name of the shortcuts until v2.6.9. The program folder keeps it: the update task and the
-; taskbar know the program by its path (src/steam_idle/start_menu.py).
+; Name of the shortcuts until v2.6.9 and of the program folder until v2.7.0. Installations keep
+; that folder: the update task and the taskbar know the program by its path (src/steam_idle/start_menu.py).
 #define OldName "Steam Idle Automation (Python-Tkinter)"
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
@@ -50,14 +50,15 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
-DefaultDirName={autopf}\{#OldName}
+; Only for a new installation (v2.7.1); an update stays in its folder (UsePreviousAppDir).
+DefaultDirName={code:NewProgramDir}
 ; v2.7.0: one shortcut right in the Start menu, no folder of its own. Uninstalling: "Installed apps".
 DefaultGroupName={#ShortName}
 UsePreviousGroup=no
 DisableProgramGroupPage=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter{#ArchTag}-Setup{#DesignSuffix}
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}{#ArchTag}-Setup{#DesignSuffix}
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
@@ -117,3 +118,13 @@ Type: files; Name: "{app}\installed.flag"
 
 #include "update_mode.isi"
 #include "design.isi"
+
+[Code]
+{ v2.7.1: "Steam Idle Automation", without "Python". The Flutter program (until v2.2.8) used that
+  folder and has an .exe of the same name: where it is still installed, take another one. }
+function NewProgramDir(Param: String): String;
+begin
+  Result := ExpandConstant('{autopf}\{#ShortName}');
+  if FileExists(Result + '\{#AppExeName}') then
+    Result := Result + ' (Desktop)';
+end;
