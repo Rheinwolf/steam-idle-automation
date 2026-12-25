@@ -55,7 +55,7 @@ class LineService : Service() {
         scope.launch {
             val want = Store.of(this@LineService).prefs().liveAwake
             synchronized(this@LineService) {
-                if (want && awake == null) awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sia:line").apply { acquire() }
+                if (want && running && awake == null) awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "sia:line").apply { acquire() }
                 if (!want) { awake?.release(); awake = null }
             }
             desk.sync()
