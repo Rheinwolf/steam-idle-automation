@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.7 | Caçador de rankings: comparar só jogos pagos, horas ao vivo no iPhone | ✅ |
 | 4.8.8 | App Android: refeito do zero com o visual do Pixel | ✅ |
 | 4.8.9 | Queda da internet: os jogos continuam, depois o aplicativo compara com a Steam e um painel no celular mostra o resultado | ✅ |
+| 4.9.0 | O app Android se atualiza sozinho, bem ao lado das novidades; o app do iPhone avisa quando há uma nova versão | ✅ |
 | 4.9.1 | Menos travamentos: Free Packages, inventário e estatísticas não seguram mais a janela | ✅ |
 | 4.9.2 | Ritmo de desbloqueio conforme perfis reais: vários perfis, prévia e perfil próprio por jogo, noites tranquilas | ✅ |
 | 4.9.3 | Saves de jogos que não são da Steam e backups mais seguros dos saves no registro do Windows | ✅ |

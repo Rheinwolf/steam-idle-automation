@@ -477,6 +477,41 @@ term_wrap	長行自動換行
 back	返回
 allow	允許
 pair_again	此應用程式已全新重寫。請重新配對一次電腦：在電腦上開啟「設定 → 手機遙控」，然後掃描 QR 碼。電腦上的內容保持不變。
+upd_title	應用程式更新
+upd_auto	自動安裝（建議）
+upd_load	先下載，再詢問
+upd_tell	只通知我
+upd_off	關閉
+upd_new	新版本 %1$s 已推出
+upd_current	應用程式已是最新版本
+upd_checked	上次檢查：%1$s
+upd_look	立即檢查
+upd_looking	正在尋找新版本…
+upd_get	下載並安裝
+upd_loading	正在下載… %1$s
+upd_ready	已下載並檢查
+upd_install	立即安裝
+upd_installing	正在安裝… 應用程式會短暫關閉。
+upd_skip	略過此版本
+upd_allow	若要讓應用程式自行更新，請允許它安裝應用程式，只需一次。
+upd_silent	之後 Android 不會再詢問。
+upd_asks	這個 Android 版本仍會在每次更新前詢問。
+upd_tap	版本 %1$s 已下載。輕觸即可安裝。
+upd_done	應用程式已自行更新到版本 %1$s。
+upd_every	檢查間隔
+upd_wifi	只透過 Wi-Fi 下載
+upd_when	自動安裝時機
+upd_unused	不使用應用程式時
+upd_night	夜間 2 點到 5 點
+upd_charging	只在充電時安裝
+upd_tell_after	更新後通知我
+upd_err_net	目前無法連線到 GitHub。
+upd_err_file	下載的檔案不是正版或已損毀，已刪除。
+upd_err_space	可用儲存空間不足，無法更新。
+upd_err_install	Android 未安裝此更新。%1$s
+upd_iphone	iPhone 不允許從電腦安裝的應用程式自行更新。請在電腦上下載檔案，並像第一次那樣安裝，例如使用 Sideloadly。已配對的電腦會保留。
+upd_file	取得檔案
+upd_tell_new	有新版本時通知我
 net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
 notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
 live_update	即時進度
