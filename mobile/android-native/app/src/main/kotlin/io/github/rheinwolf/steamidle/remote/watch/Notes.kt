@@ -12,6 +12,7 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import io.github.rheinwolf.steamidle.remote.BuildConfig
 import io.github.rheinwolf.steamidle.remote.MainActivity
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Pc
@@ -36,6 +37,8 @@ object Notes {
     private const val ACTIVITY = "pc_activity"
     private const val OFFLINE = "pc_offline"
     private const val LINE = "pc_line"
+    private const val UPDATE = "app_update"
+    private const val UPDATE_NOTE = 4900
 
     /** Also gives the channels their names again after a change of the phone's language. */
     private fun channels(context: Context) = NotificationManagerCompat.from(context).createNotificationChannelsCompat(
@@ -44,11 +47,11 @@ object Notes {
             NotificationChannelCompat.Builder(OFFLINE, NotificationManagerCompat.IMPORTANCE_HIGH).setName(t("n_channel_offline")).build(),
             // the lowest that a Live Update may have: no sound, nothing jumps up
             NotificationChannelCompat.Builder(LINE, NotificationManagerCompat.IMPORTANCE_LOW).setName(t("push_line")).setShowBadge(false).build(),
-        ),
+        ) + if (BuildConfig.UPDATER) listOf(NotificationChannelCompat.Builder(UPDATE, NotificationManagerCompat.IMPORTANCE_LOW).setName(t("upd_title")).build()) else emptyList(),
     )
 
-    private fun open(context: Context) = PendingIntent.getActivity(
-        context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    private fun open(context: Context, page: String = "") = PendingIntent.getActivity(
+        context, page.hashCode(), Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(MainActivity.PAGE, page), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
     fun show(context: Context, pc: Pc, id: Int, body: String, alarm: Boolean) {
@@ -60,6 +63,16 @@ object Notes {
             NotificationManagerCompat.from(context).notify(pc.id, id, note)
         } catch (_: SecurityException) { } // not allowed: the user's choice
     }
+
+    /** About a new version of this app; a tap opens "What's new", where the button is. */
+    fun update(context: Context, text: String) {
+        channels(context)
+        try {
+            NotificationManagerCompat.from(context).notify(UPDATE_NOTE, NotificationCompat.Builder(context, UPDATE).setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(t("upd_title")).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text)).setAutoCancel(true).setContentIntent(open(context, MainActivity.CHANGES)).build())
+        } catch (_: SecurityException) { }
+    }
+    fun updateGone(context: Context) = NotificationManagerCompat.from(context).cancel(UPDATE_NOTE)
 
     /** The note Android demands for the open line. While games run it becomes a Live Update with the PC's progress. */
     fun line(context: Context, lines: List<Line>): Notification {

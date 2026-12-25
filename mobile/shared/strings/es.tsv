@@ -477,6 +477,41 @@ term_wrap	Ajustar líneas largas
 back	Atrás
 allow	Permitir
 pair_again	Esta app se ha rehecho desde cero. Vincula tu PC una vez más: en el PC abre Ajustes → Mando del móvil y escanea el código QR. En el PC todo sigue igual.
+upd_title	Actualizaciones de la app
+upd_auto	Instalar sola (recomendado)
+upd_load	Descargar y luego preguntar
+upd_tell	Solo avisarme
+upd_off	Desactivado
+upd_new	Ya está la versión %1$s
+upd_current	La app está al día
+upd_checked	Última comprobación: %1$s
+upd_look	Comprobar ahora
+upd_looking	Buscando una versión nueva…
+upd_get	Descargar e instalar
+upd_loading	Descargando… %1$s
+upd_ready	Descargada y comprobada
+upd_install	Instalar ahora
+upd_installing	Instalando… La app se cierra un momento.
+upd_skip	Omitir esta versión
+upd_allow	Para que la app pueda actualizarse sola, permítele una vez instalar aplicaciones.
+upd_silent	Después, Android ya no pregunta.
+upd_asks	Esta versión de Android pregunta igualmente antes de cada actualización.
+upd_tap	La versión %1$s está descargada. Toca para instalarla.
+upd_done	La app se ha actualizado a la versión %1$s.
+upd_every	Comprobar cada
+upd_wifi	Descargar solo con Wi-Fi
+upd_when	Instalar sola
+upd_unused	En cuanto no uses la app
+upd_night	De noche, de 2 a 5
+upd_charging	Instalar solo durante la carga
+upd_tell_after	Avisarme después de una actualización
+upd_err_net	Ahora no se puede acceder a GitHub.
+upd_err_file	El archivo descargado no es auténtico o está dañado. Se ha eliminado.
+upd_err_space	No hay suficiente espacio libre para la actualización.
+upd_err_install	Android no ha instalado la actualización. %1$s
+upd_iphone	Un iPhone no permite que una app instalada desde el ordenador se actualice sola. Descarga el archivo en tu ordenador e instálalo como la primera vez, por ejemplo con Sideloadly. Tus PC emparejados se conservan.
+upd_file	Obtener el archivo
+upd_tell_new	Avisarme de versiones nuevas
 net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
 notify_blocked	Android está bloqueando las notificaciones de esta app. Permítelas en los ajustes del móvil.
 live_update	Progreso en directo

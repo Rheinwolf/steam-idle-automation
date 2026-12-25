@@ -1,19 +1,25 @@
 package io.github.rheinwolf.steamidle.remote
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.watch.LineService
+import io.github.rheinwolf.steamidle.remote.watch.Updater
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import io.github.rheinwolf.steamidle.remote.watch.news
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels {
@@ -21,7 +27,7 @@ class MainActivity : ComponentActivity() {
         viewModelFactory {
             initializer {
                 AppModel(Store.of(app), object : Phone {
-                    override fun sync() = Watching.sync(app)
+                    override fun sync() { Watching.sync(app); Updater.sync(app) }
                     override val lineRuns get() = LineService.running
                     override suspend fun check() = news(app).checkAll()
                 })
@@ -32,9 +38,21 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) follow(intent)
+        lifecycleScope.launch(Dispatchers.IO) { Updater.sync(applicationContext) }
         setContent {
             val dark = when (model.prefs.scheme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
             AppTheme(dark, wallpaper = model.prefs.wallpaper) { App(model) }
         }
     }
+
+    // an update by itself waits until nobody looks at the app
+    override fun onStart() { super.onStart(); Updater.visible = true }
+    override fun onStop() { Updater.visible = false; super.onStop() }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); follow(intent) }
+    /** A tap on the message about a new version leads to its page. */
+    private fun follow(intent: Intent?) { if (intent?.getStringExtra(PAGE) == CHANGES) model.jump = Page.ChangeLog }
+
+    companion object { const val PAGE = "page"; const val CHANGES = "changes" }
 }

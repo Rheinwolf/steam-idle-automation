@@ -16,9 +16,13 @@ import com.materialkolor.dynamiccolor.ColorSpec
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.Update
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.Page
+import io.github.rheinwolf.steamidle.remote.watch.Step
+import io.github.rheinwolf.steamidle.remote.watch.UpdateView
+import io.github.rheinwolf.steamidle.remote.watch.Updater
 import org.junit.Assert.assertNotNull
 import org.junit.Assume.assumeNotNull
 import org.junit.Rule
@@ -53,6 +57,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
             save(Prefs(termSpeed = 0))
         }
         val m = AppModel(safe)
+        if (name.startsWith("update")) Updater.pretend(UpdateView(Update("99.0.1", "https://github.com/", 3_400_000, "0".repeat(64)), step = if (name == "update-loading") Step.Loading else Step.Rest, part = 0.42f, checked = 1_766_600_000_000))
         rule.mainClock.autoAdvance = false
         val wallpaper = Color((System.getenv("SIA_WALLPAPER") ?: "4C6FBF").toLong(16) or 0xFF000000)
         rule.setContent { AppTheme(dark, dynamicColorScheme(wallpaper, dark, specVersion = ColorSpec.SpecVersion.SPEC_2025)) { App(m, page) } }
@@ -84,5 +89,6 @@ private val pages = listOf(
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
     arrayOf("pings", Page.Pings), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),
+    arrayOf("update", Page.ChangeLog), arrayOf("update-loading", Page.ChangeLog), arrayOf("update-settings", Page.Settings),
     arrayOf("pcs", Page.Pcs), arrayOf("pair", Page.Pair), arrayOf("tripwire", Page.Tripwire), arrayOf("events", Page.Events),
 )

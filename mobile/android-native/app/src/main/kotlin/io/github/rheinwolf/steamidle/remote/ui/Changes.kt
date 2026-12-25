@@ -93,6 +93,7 @@ fun ChangeLogPage(m: AppModel, padding: PaddingValues) {
     val words = query.trim()
     val shown = remember(entries, words) { if (words.isEmpty()) entries else entries.filter { it.matches(words) } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (BuildConfig.UPDATER && words.isEmpty()) item { UpdateCard(m) }
         item {
             Column(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
                 Search(query, t("cl_search")) { query = it }

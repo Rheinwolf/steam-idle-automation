@@ -118,6 +118,9 @@ class StartAgain : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val done = goAsync()
-        CoroutineScope(Dispatchers.IO).launch { try { Watching.sync(context.applicationContext) } finally { done.finish() } }
+        CoroutineScope(Dispatchers.IO).launch { try {
+            if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) Updater.arrived(context.applicationContext)
+            Watching.sync(context.applicationContext); Updater.sync(context.applicationContext)
+        } finally { done.finish() } }
     }
 }

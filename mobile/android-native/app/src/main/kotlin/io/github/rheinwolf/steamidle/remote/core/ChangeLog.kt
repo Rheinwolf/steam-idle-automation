@@ -125,7 +125,7 @@ class LogCache(val files: MutableMap<String, String> = HashMap(), val tags: Muta
 }
 
 /** Fetches the change log from GitHub. Nothing about the user or the PC is sent along. */
-class LogLoader(folder: File, private val fetch: suspend (url: String, tag: String) -> Answer = ::web) {
+class LogLoader(folder: File, private val fetch: suspend (url: String, tag: String) -> Answer = ::github) {
     private val file = AtomicFile(File(folder, "changelog.json"))
 
     suspend fun stored(): LogCache = withContext(Dispatchers.IO) { runCatching { LogCache.of(JSONObject(String(file.readFully()))) }.getOrElse { LogCache() } }
@@ -156,6 +156,8 @@ class LogLoader(folder: File, private val fetch: suspend (url: String, tag: Stri
     }
 }
 
-private val github = OkHttpClient.Builder().callTimeout(30, TimeUnit.SECONDS).build()
-private suspend fun web(url: String, tag: String): Answer =
-    github.newCall(Request.Builder().url(url).header("User-Agent", "SteamIdleRemote").apply { if (tag.isNotEmpty()) header("If-None-Match", tag) }.build()).answer(4L * 1024 * 1024)
+private val line = OkHttpClient.Builder().callTimeout(30, TimeUnit.SECONDS).build()
+private fun ask(url: String) = Request.Builder().url(url).header("User-Agent", "SteamIdleRemote")
+internal suspend fun github(url: String, tag: String): Answer = line.newCall(ask(url).apply { if (tag.isNotEmpty()) header("If-None-Match", tag) }.build()).answer(4L * 1024 * 1024)
+/** A file may take longer than a text. */
+internal suspend fun githubFile(url: String, to: File, most: Long, progress: (Long) -> Unit) = line.newBuilder().callTimeout(15, TimeUnit.MINUTES).build().newCall(ask(url).build()).save(to, most, progress)

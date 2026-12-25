@@ -431,6 +431,7 @@ steam-idle serve playtime
 | 2.4.9 | Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie | ✅ |
 | 2.5.0 | Aplikacja na Androida: zbudowana od nowa w stylu Pixela | ✅ |
 | 2.5.1 | Awaria internetu: gry działają dalej, potem aplikacja porównuje dane ze Steam, a tablica na telefonie pokazuje wynik | ✅ |
+| 2.5.2 | Aplikacja na Androida aktualizuje się sama, tuż obok listy zmian; aplikacja na iPhone'a informuje o nowej wersji | ✅ |
 
 ## Społeczność
 
