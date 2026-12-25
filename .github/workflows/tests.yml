@@ -182,8 +182,12 @@ jobs:
         include:
           - android: 17
             image: system-images;android-37.0;google_apis;x86_64
+            device: pixel_7
+            memory: 4096
           - android: 7
             image: system-images;android-24;google_apis;x86_64
+            device: pixel
+            memory: 2048
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -211,6 +215,8 @@ jobs:
       - name: Start the emulator
         env:
           IMAGE: ${{ matrix.image }}
+          DEVICE: ${{ matrix.device }}
+          MEMORY: ${{ matrix.memory }}
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -220,17 +226,18 @@ jobs:
           mkdir -p "$ANDROID_AVD_HOME"
           yes | "$sdk/sdkmanager" --licenses > /dev/null || true
           "$sdk/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
-          echo no | "$sdk/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
+          echo no | "$sdk/avdmanager" create avd -n phone -k "$IMAGE" -d "$DEVICE"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
-            -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+            -gpu swiftshader_indirect -memory "$MEMORY" > emulator.log 2>&1 &
           emulator=$!
           adb="$ANDROID_HOME/platform-tools/adb"
-          for _ in $(seq 200); do
+          SECONDS=0
+          while [ $SECONDS -lt 480 ]; do
             kill -0 $emulator 2> /dev/null || { echo "the emulator ended"; cat emulator.log; exit 1; }
             [ "$(timeout 10 "$adb" shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && booted=1 && break
             sleep 3
           done
-          [ -n "${booted:-}" ] || { "$adb" devices; cat emulator.log; exit 1; }
+          [ -n "${booted:-}" ] || { "$adb" devices; cat emulator.log; timeout 20 "$adb" logcat -d | tail -150; exit 1; }
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Pair the app and open every page
