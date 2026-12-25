@@ -10,6 +10,21 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
+## [4.9.3] – 2026-12-25
+
+### Añadido – Partidas de juegos que no son de Steam, registro más seguro
+- **Juegos que no son de Steam:** La pestaña de partidas guardadas encuentra ahora también las de juegos que has añadido tú a Steam y las de juegos en las carpetas que indiques. Los busca en la base de datos Ludusavi (unos 2.700 juegos que no están en Steam, más los que también existen en otros sitios).
+- **Juegos propios:** Para todo lo que ninguna lista conoce, escribe un nombre y elige las carpetas o archivos. Copiar y restaurar funcionan como en cualquier otro juego. Se rechazan unidades enteras y carpetas como Documentos.
+- **Registro restaurado con seguridad:** Antes de restaurar se copian ahora también las claves actuales del registro, y la pregunta muestra las claves. Solo se escriben las que la base de datos asigna a este juego; todo lo demás de una copia queda fuera. Si una parte de la copia está dañada, no se cambia nada.
+- **Sin valores a medias:** Los juegos de Unity guardan algunos números de una forma poco común que las copias cortaban por la mitad. Ahora se conservan byte a byte. Opciones nuevas: claves de todos los usuarios, conservar valores más nuevos o restaurar con exactitud, límite de tamaño. Todavía no se incluyen las partidas en el registro de juegos que funcionan con Proton en Linux.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+## [4.9.2] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Corregido – La ventana se quedaba parada aunque solo trabajaba el segundo plano

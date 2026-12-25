@@ -10,6 +10,21 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
+## [4.9.3] – 2026-12-25
+
+### Neu – Spielstände von Nicht-Steam-Spielen, sicherere Registry-Spielstände
+- **Spiele, die nicht von Steam sind:** Der Reiter *Spielstände* findet jetzt auch Spielstände von Spielen, die du selbst in Steam eingetragen hast, und von Spielen in Ordnern, die du nennst. Er schlägt sie in der Ludusavi-Datenbank nach (rund 2.700 Spiele, die es nicht auf Steam gibt, dazu alle, die es auch anderswo gibt).
+- **Eigene Spiele:** Für alles, was keine Liste kennt, gibst du einen Namen ein und wählst die Ordner oder Dateien. Sichern und Zurückholen gehen wie bei jedem anderen Spiel. Ganze Laufwerke und Ordner wie Dokumente werden abgelehnt.
+- **Registry-Spielstände sicher zurückholen:** Vor dem Zurückholen werden jetzt auch die vorhandenen Registry-Schlüssel gesichert, und die Rückfrage nennt die Schlüssel. Geschrieben werden nur Schlüssel, die die Datenbank diesem Spiel zuordnet, alles andere in einer Sicherung bleibt draußen. Ist ein Teil der Sicherung kaputt, wird gar nichts geändert.
+- **Keine halben Werte mehr:** Unity-Spiele speichern manche Zahlen in einer ungewöhnlichen Form, die Sicherungen bisher in der Mitte abschnitten. Jetzt bleiben sie Byte für Byte erhalten. Neue Optionen: auch Schlüssel für alle Nutzer, neuere Werte behalten oder genau zurückholen, Größengrenze. Registry-Spielstände von Spielen, die unter Linux über Proton laufen, sind noch nicht dabei.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+## [4.9.2] – 2026-12-25
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Behoben – Das Fenster stand still, obwohl nur der Hintergrund arbeitete

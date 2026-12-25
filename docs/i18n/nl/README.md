@@ -426,7 +426,10 @@ steam-idle serve playtime
 | 4.8.7 | Ranglijstjager: alleen betaalde games vergelijken, uren live op de iPhone | ✅ |
 | 4.8.8 | Android-app: van de grond af opnieuw gebouwd in Pixel-stijl | ✅ |
 | 4.8.9 | Internetstoring: de spellen draaien door, daarna vergelijkt de app met Steam, en een infobord op de telefoon toont het resultaat | ✅ |
+| 4.9.0 | De Android-app werkt zichzelf bij, direct naast het wijzigingslogboek; de iPhone-app meldt nieuwe versies | ✅ |
 | 4.9.1 | Minder haperingen: Free Packages, inventaris en statistieken houden het venster niet meer op | ✅ |
+| 4.9.2 | Ontgrendeltempo volgens echte profielen: meerdere profielen, voorbeeld en eigen profiel per spel, rustige nachten | ✅ |
+| 4.9.3 | Savegames van spellen die niet van Steam zijn, en veiligere back-ups van savegames in het Windows-register | ✅ |
 | 4.9.4 | Bliksemstart: het venster opent zodra het overzicht klaar is, de andere pagina's volgen op een rustig moment | ✅ |
 
 ## Community

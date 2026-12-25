@@ -60,6 +60,8 @@ struct AppPrefs: Codable, Equatable {
     var pingJokes = true
     var logOthers = false
     var logTests = false
+    /// v4.9.0: say when there is a newer version of this app
+    var updateTell = true
     /// v4.7.2: the PC measures too; the history shows `both` · `up` · `down` of a `day` · `week` · `all`
     var pingBoth = true
     var pingDir = "both"
@@ -117,6 +119,7 @@ struct AppPrefs: Codable, Equatable {
         hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
         pingCount = v(.pingCount, d.pingCount); if ![1, 3, 5, 10].contains(pingCount) { pingCount = 1 }
         pingJokes = v(.pingJokes, d.pingJokes); logOthers = v(.logOthers, d.logOthers); logTests = v(.logTests, d.logTests)
+        updateTell = v(.updateTell, d.updateTell)
         pingBoth = v(.pingBoth, d.pingBoth)
         pingDir = v(.pingDir, d.pingDir); if !["up", "down"].contains(pingDir) { pingDir = "both" }
         pingPeriod = v(.pingPeriod, d.pingPeriod); if !["day", "all"].contains(pingPeriod) { pingPeriod = "week" }
@@ -132,10 +135,10 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
-        (pingCount, pingJokes, logOthers, logTests) = log
+        (pingCount, pingJokes, logOthers, logTests, updateTell) = log
         (pingBoth, pingDir, pingPeriod, pingId) = history
         netSeen = seen
     }

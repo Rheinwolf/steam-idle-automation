@@ -488,7 +488,8 @@ class Steamworks:
                             rng: Optional[Callable[[float, float], float]] = None,
                             planner: Optional[Callable[[list[str], list[str]], list[tuple[str, float]]]] = None,
                             on_wait: Optional[Callable[[int, int, float], None]] = None,
-                            on_start: Optional[Callable[[int, int], None]] = None) -> tuple[int, int, int]:
+                            on_start: Optional[Callable[[int, int], None]] = None,
+                            settle: Optional[Callable[[float], float]] = None) -> tuple[int, int, int]:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
 
         ``skip`` holds API names that must not be touched (protected, server-only
@@ -510,6 +511,7 @@ class Steamworks:
         Playthrough pace (v3.9.7): ``planner(locked, all_unprotected)`` returns the order and
         the seconds to wait before each achievement (see :mod:`unlock_pacing`); the delay
         arguments are not used then. ``on_wait(number, planned, seconds)`` runs before each wait.
+        ``settle(seconds)`` has the last word on a wait, e.g. to keep the night free (v4.9.2).
 
         ``on_start(already_unlocked, total)`` runs once before the first unlock (v4.6.1): the
         window counts from there, because the library may be older or newer than this run.
@@ -555,7 +557,7 @@ class Steamworks:
 
         if planner is not None:
             return self._unlock_planned(stats, set_ach, store, locked, total, max_count, should_stop, on_unlock,
-                                        planner([n.decode("utf-8", "replace") for n in locked], possible), on_wait)
+                                        planner([n.decode("utf-8", "replace") for n in locked], possible), on_wait, settle)
         if order:
             locked = natural_order(locked, order)
         batch = locked[:max_count] if max_count > 0 else locked
@@ -600,7 +602,8 @@ class Steamworks:
         return unlocked, total, max(0, len(locked) - attempted)
 
     def _unlock_planned(self, stats, set_ach, store, locked: list[bytes], total: int, max_count: int,
-                        should_stop, on_unlock, plan: list[tuple[str, float]], on_wait) -> tuple[int, int, int]:
+                        should_stop, on_unlock, plan: list[tuple[str, float]], on_wait,
+                        settle=None) -> tuple[int, int, int]:
         """Unlock one by one, waiting before each as planned; every unlock is stored at once."""
         by_name = {n.decode("utf-8", "replace"): n for n in locked}
         batch = [(by_name[name], wait) for name, wait in plan if name in by_name]
@@ -611,6 +614,8 @@ class Steamworks:
         for number, (name, wait) in enumerate(batch, 1):
             if refused:         # its pause was spent on the one before
                 wait = 0.0
+            if settle is not None:
+                wait = settle(wait)
             if wait > 0 and on_wait is not None:
                 on_wait(number, len(batch), wait)
             wait_until = time.monotonic() + wait

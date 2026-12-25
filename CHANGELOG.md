@@ -15,6 +15,22 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **The other pages follow quietly:** They are prepared one after the other while mouse and keyboard rest. A page you click is there at once. In the settings you can choose instead: only when opened (saves memory) or all before the window appears.
 - **Spring clean:** About 50 functions and values that nothing used any more are gone. Your settings, data and functions stay as they are.
 
+## [4.9.2] – 2026-12-25
+
+### Added – Unlock pace after real profiles
+- **Several profiles:** Up to five public profiles can serve as template. The app takes the first one that fits or the one with the most achievements. It passes over profiles that are private, have too few unlock times or got most achievements in the same moment.
+- **Fits your time:** Take order and pauses or only the order, and stretch or shrink the whole template to the hours you want. Achievements the profile lacks can go in between, where their worldwide rate fits. On request nothing is unlocked at night.
+- **Preview per game:** “Pace template” in the achievements of a game shows order, pause and expected time before anything happens. Every game can have its own profile.
+- **Little is kept:** Only the achievement names and the seconds between them, no name, no SteamID, no date. A paused game goes on with the same template, even offline (30 days, adjustable, deletable on the cache page).
+
+## [4.9.0] – 2026-12-25
+
+### Added – The Android app updates itself
+- **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.
+- **As you like it:** Install by itself, download and ask, only tell or off. Under “Advanced”: how often it looks, only on Wi-Fi, when it may install, only while charging.
+- **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
+- **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
+
 ## [4.8.9] – 2026-12-25
 
 ### Added – Internet outage: keep running, compare afterwards

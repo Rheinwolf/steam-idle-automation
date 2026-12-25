@@ -2,19 +2,22 @@ import SwiftUI
 
 /// The version of the app; a tap opens the change log (v4.6.8).
 struct VersionButton: View {
+    @Environment(AppModel.self) private var model
     @State private var open = false
+    @State private var newest: PhoneRelease?
     var body: some View {
         Button { open = true } label: {
             HStack(spacing: 6) {
                 Text(t("app_version", AppInfo.version))
                 Text("·")
-                Text(t("cl_title")).fontWeight(.semibold)
+                Text(newest.map { t("upd_new", $0.version) } ?? t("cl_title")).fontWeight(.semibold)
                 Image(systemName: "chevron.right").imageScale(.small)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
         .accessibilityIdentifier("changelog")
+        .task(id: model.prefs.updateTell) { newest = model.prefs.updateTell && PhoneRelease.byHand ? await LogLoader().newest() : nil }
         .sheet(isPresented: $open) {
             NavigationStack {
                 ChangeLogView().toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { open = false } } }
@@ -34,6 +37,7 @@ struct ChangeLogView: View {
     @State private var loading = true
     @State private var query = ""
     @State private var toggled: Set<String> = []
+    @State private var newest: PhoneRelease?
 
     private struct Wish: Equatable { var others: Bool, tests: Bool }
     private var wish: Wish { Wish(others: model.prefs.logOthers, tests: model.prefs.logTests) }
@@ -42,6 +46,7 @@ struct ChangeLogView: View {
         let shown = query.isEmpty ? entries : entries.filter { ChangeLog.matches($0, query) }
         ScrollView {
             LazyVStack(spacing: d.spacing) {
+                if let newest, query.isEmpty, model.prefs.updateTell, PhoneRelease.byHand { update(newest) }
                 if loading { Label { Text(t("cl_loading")) } icon: { ProgressView() }.font(.footnote).foregroundStyle(Color.soft) }
                 if offline { note(t("cl_offline"), "wifi.slash") }
                 if english { note(t("cl_english"), "globe") }
@@ -61,6 +66,7 @@ struct ChangeLogView: View {
                 Menu {
                     Toggle(t("cl_others"), isOn: pref(\.logOthers))
                     Toggle(t("cl_tests"), isOn: pref(\.logTests))
+                    if PhoneRelease.byHand { Toggle(t("upd_tell_new"), isOn: pref(\.updateTell)) }
                 } label: { Image(systemName: "line.3.horizontal.decrease.circle") }
                     .accessibilityLabel(t("ping_options"))
             }
@@ -88,6 +94,18 @@ struct ChangeLogView: View {
         guard !Task.isCancelled else { return }
         (entries, english) = got
         unfinished = Set(cache.unfinished)
+        newest = cache.newest.flatMap { ChangeLog.isNewer($0.version, AppInfo.version) ? $0 : nil }
+    }
+
+    /// iOS lets nobody but Apple's own ways replace an app, so this only leads to the file.
+    private func update(_ new: PhoneRelease) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(t("upd_new", new.version), systemImage: "arrow.down.circle.fill").font(.headline).foregroundStyle(d.accent)
+            Text(t("upd_iphone")).font(.subheadline)
+            Link(destination: new.url) { Label(t("upd_file"), systemImage: "arrow.down.doc").frame(maxWidth: .infinity) }.siaButton(d)
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .siaCard(d)
     }
 
     private func note(_ text: String, _ icon: String) -> some View {

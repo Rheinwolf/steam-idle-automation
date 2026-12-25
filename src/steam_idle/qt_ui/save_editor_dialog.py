@@ -305,7 +305,8 @@ class SaveEditorDialog(ToolDialog):
         items = [Item(f.root, f.rel, f.fmt, f.size, f.path) for f in se.list_files(save, opts)] if save else []
         found = len(items)
         if save is not None and opts.registry and save.registry and se.registry_backend() is not None:
-            items += [Item(self.t("lud_kind_registry"), k.key, "registry", -1, k.key) for k in save.registry]
+            items += [Item(self.t("lud_kind_registry"), k.key, "registry", -1, k.key) for k in save.registry
+                      if k.names is None]       # single values: the rest of the key belongs to others
         if self.file is not None and all(i.target != self.file for i in items):
             items.append(self._item(self.file))
         self.files.set_rows(items)

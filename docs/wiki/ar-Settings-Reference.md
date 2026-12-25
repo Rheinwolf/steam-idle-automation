@@ -242,8 +242,20 @@
 | `ach_pace_first_delay_minutes` | 5 | الانتظار قبل أول إنجاز (دقائق) |
 | `ach_pace_friend` | – | الصديق (SteamID64 أو رابط الملف أو الاسم المخصص) |
 | `ach_pace_friend_speed` | 1 | السرعة (2 = ضعف سرعة الصديق) |
-| `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `skip` = اتركها مقفلة |
+| `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `blend` = افتحها بين الأخرى حيث تناسب النسبة العالمية / `skip` = اتركها مقفلة |
 | `ach_pace_fallback` | `global` | عندما لا يعرض الملف شيئًا عن لعبة: `global` = استخدم النسب العالمية / `skip` = اترك اللعبة كما هي |
+| `ach_pace_more` | – | ملفات أخرى (مفصولة بفواصل) (4.9.2) |
+| `ach_pace_pick` | `first` | عند وجود عدة ملفات: `first` = استخدم أول ملف مناسب / `most` = استخدم الملف الذي فيه أكثر الإنجازات (4.9.2) |
+| `ach_pace_take` | `both` | خذ من الملف: `both` = الترتيب والفواصل / `order` = الترتيب فقط (4.9.2) |
+| `ach_pace_stretch` | `speed` | مدة اللعبة: `speed` = كما في الملف، معدّلة بالسرعة / `total` = مدّها أو قلّصها إلى الوقت المحدد أدناه (4.9.2) |
+| `ach_pace_min_cover` | 20 | الإنجازات ذات وقت الفتح التي يجب أن تكون في الملف (%، 0 = لا يهم) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | تجاوز الملف إذا فُتح أكثر من ذلك دفعة واحدة (%، 100 = أبدًا) (4.9.2) |
+| `ach_pace_keep_days` | 30 | الاحتفاظ بالقوالب (أيام، 0 = اسأل Steam كل مرة) (4.9.2) |
+| `ach_pace_night` | معطّل | لا تفتح شيئًا ليلًا (4.9.2) |
+| `ach_pace_night_from` | 23 | الهدوء من (الساعة) (4.9.2) |
+| `ach_pace_night_to` | 7 | الهدوء حتى (الساعة) (4.9.2) |
+| `ach_pace_night_spread` | 45 | المتابعة عشوائيًا بعد الليل بما يصل إلى … دقيقة (4.9.2) |
+| `ach_pace_games` | – | ملف خاص بهذه اللعبة (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | أسرع 100 %: الترتيب (`effort`، `rarest`، `open`، `progress`، `hours`)، أقصى عدد للإنجازات المتبقية، أدنى نسبة، أدنى تقدّم، الألعاب المستبعدة، وزن الإنجازات النادرة |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | مدة صلاحية النسب العالمية، عدد الألعاب المقروءة معًا، التوقف بين طلبين |
 | `ach_guide_*` | `steam` | البحث عن الأدلة: الموقع (`steam`، `google`، `duckduckgo`، `bing`، `youtube`، `custom`)، عنوان خاص، كلمات إضافية، عبارة مطابقة، الترتيب في Steam |
@@ -371,6 +383,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | ابحث عن ملفات حفظها أيضًا (موصى به) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | ألعاب أضفتها بنفسك إلى Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | بما فيها المخفية في Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | اعرضها حتى إن لم يُعرف مكان الحفظ (4.9.3) |
+| `savegame_nonsteam_match` | folder | البحث في قاعدة البيانات (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | افحص أيضًا الأماكن الخاصة بنسخة Steam فقط (4.9.3) |
+| `savegame_nonsteam_folders` | [] | مجلدات فيها ألعاب أخرى (مفصولة بـ ;) (4.9.3) |
+| `savegame_own_games` | [] | ألعابي الخاصة (4.9.3) |
+| `savegame_registry_machine` | true | أيضًا المفاتيح الخاصة بكل مستخدمي الحاسوب (استعادتها تتطلب صلاحيات المسؤول) (4.9.3) |
+| `savegame_registry_mode` | merge | عند الاستعادة (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | حد الأمان – أقصى KB لكل لعبة (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | ملفات حفظ بنص واضح وقائمة غش وتعديلات (4.0.0) |

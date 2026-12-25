@@ -64,6 +64,12 @@ Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte ode
 - **Mods aus dem eigenen GitHub-Repository:** mit einem Klick installiert, aktualisiert und entfernt, zuerst das Buckshot Mod Menu. Ein Setup startet nur, wenn seine Prüfsumme zu der von GitHub passt.
 - **Nur offline:** Online-Spiele und Spiele mit Anti-Cheat bleiben gesperrt. Jeder Spielstand wird vor einer Änderung gesichert und danach noch einmal gelesen. Die Truck-Werte sind mit echten Spielständen geprüft, aber noch nicht im laufenden Spiel. Optionen: `cheats_*` in `config.json`, auch eigene Spielbeschreibungen.
 
+**Spielstände von Nicht-Steam-Spielen, sicherere Registry-Spielstände (4.9.3):**
+- **Spiele, die nicht von Steam sind:** Der Reiter *Spielstände* findet jetzt auch Spielstände von Spielen, die du selbst in Steam eingetragen hast, und von Spielen in Ordnern, die du nennst. Er schlägt sie in der Ludusavi-Datenbank nach (rund 2.700 Spiele, die es nicht auf Steam gibt, dazu alle, die es auch anderswo gibt).
+- **Eigene Spiele:** Für alles, was keine Liste kennt, gibst du einen Namen ein und wählst die Ordner oder Dateien. Sichern und Zurückholen gehen wie bei jedem anderen Spiel. Ganze Laufwerke und Ordner wie Dokumente werden abgelehnt.
+- **Registry-Spielstände sicher zurückholen:** Vor dem Zurückholen werden jetzt auch die vorhandenen Registry-Schlüssel gesichert, und die Rückfrage nennt die Schlüssel. Geschrieben werden nur Schlüssel, die die Datenbank diesem Spiel zuordnet, alles andere in einer Sicherung bleibt draußen. Ist ein Teil der Sicherung kaputt, wird gar nichts geändert.
+- **Keine halben Werte mehr:** Unity-Spiele speichern manche Zahlen in einer ungewöhnlichen Form, die Sicherungen bisher in der Mitte abschnitten. Jetzt bleiben sie Byte für Byte erhalten. Neue Optionen: auch Schlüssel für alle Nutzer, neuere Werte behalten oder genau zurückholen, Größengrenze. Registry-Spielstände von Spielen, die unter Linux über Proton laufen, sind noch nicht dabei.
+
 ## 💽 Speicherplatz & Installationen (3.2.0)
 Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
 

@@ -5,6 +5,7 @@ import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Response
+import java.io.File
 import java.io.IOException
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
@@ -28,6 +29,32 @@ suspend fun Call.answer(most: Long = 16_000_000): Answer = suspendCancellableCor
                 }
             }
             if (go.isActive) got.fold(go::resume, go::resumeWithException)
+        }
+    })
+}
+
+/** Writes the answer into a file instead of the memory. */
+suspend fun Call.save(to: File, most: Long, progress: (Long) -> Unit): Unit = suspendCancellableCoroutine { go ->
+    go.invokeOnCancellation { cancel() }
+    enqueue(object : Callback {
+        override fun onFailure(call: Call, e: IOException) { if (go.isActive) go.resumeWithException(e) }
+        override fun onResponse(call: Call, response: Response) {
+            val done = runCatching {
+                response.use { r ->
+                    if (r.code != 200) throw IOException("HTTP ${r.code}")
+                    to.outputStream().use { out ->
+                        val piece = ByteArray(64 * 1024); var sum = 0L; val body = r.body.byteStream()
+                        while (true) {
+                            val n = body.read(piece)
+                            if (n < 0) break
+                            sum += n
+                            if (sum > most) throw IOException("too large")
+                            out.write(piece, 0, n); progress(sum)
+                        }
+                    }
+                }
+            }
+            if (go.isActive) done.fold(go::resume, go::resumeWithException)
         }
     })
 }

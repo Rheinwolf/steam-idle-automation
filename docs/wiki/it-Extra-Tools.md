@@ -64,6 +64,12 @@ Elenca ogni gioco con salvataggi Steam Cloud su questo PC. Fai il backup dei gio
 - **Mod dal proprio repository GitHub:** installate, aggiornate e rimosse con un clic, per prima il Buckshot Mod Menu. Un programma di installazione parte solo se il suo checksum corrisponde a quello di GitHub.
 - **Solo offline:** i giochi online o con anti-cheat restano bloccati. Ogni salvataggio viene copiato prima di una modifica e riletto dopo. I valori dei camion sono stati verificati con salvataggi reali, ma non ancora nel gioco in esecuzione. Opzioni: `cheats_*` in `config.json`, comprese descrizioni di giochi proprie.
 
+**Salvataggi di giochi non di Steam, registro più sicuro (4.9.3):**
+- **Giochi non di Steam:** La scheda dei salvataggi ora trova anche quelli dei giochi che hai aggiunto tu a Steam e dei giochi nelle cartelle che indichi. Li cerca nel database Ludusavi (circa 2.700 giochi che non sono su Steam, più quelli che esistono anche altrove).
+- **Giochi personali:** Per tutto ciò che nessuna lista conosce, inserisci un nome e scegli le cartelle o i file. Backup e ripristino funzionano come per ogni altro gioco. Unità intere e cartelle come Documenti vengono rifiutate.
+- **Registro ripristinato in sicurezza:** Prima di un ripristino ora viene salvato anche lo stato attuale delle chiavi di registro, e la domanda mostra le chiavi. Vengono scritte solo le chiavi che il database assegna a questo gioco; tutto il resto di un backup resta fuori. Se una parte del backup è danneggiata, non viene modificato nulla.
+- **Niente più valori a metà:** I giochi Unity salvano alcuni numeri in una forma insolita che i backup tagliavano a metà. Ora restano identici byte per byte. Nuove opzioni: chiavi per tutti gli utenti, mantenere i valori più recenti o ripristinare esattamente, limite di dimensione. I salvataggi nel registro dei giochi avviati con Proton su Linux non sono ancora inclusi.
+
 ## 💽 Spazio su disco e installazioni (3.2.0)
 Ogni cartella di libreria Steam con spazio libero, ogni gioco installato per dimensione e ultima partita, *Apri cartella*, *Disinstalla in Steam*. Gli **avanzi** (cache degli shader, file workshop, download abbandonati di giochi non più presenti) finiscono solo nel **cestino** – mai cancellati definitivamente, mai una cartella di gioco.
 

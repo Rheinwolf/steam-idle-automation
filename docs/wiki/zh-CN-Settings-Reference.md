@@ -242,8 +242,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 第一个成就之前的等待时间（分钟） |
 | `ach_pace_friend` | – | 好友（SteamID64、个人资料链接或自定义名称） |
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
-| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `skip` = 保持锁定 |
+| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `blend` = 插在中间，放到全球解锁率合适的位置 / `skip` = 保持锁定 |
 | `ach_pace_fallback` | `global` | 个人资料中没有某个游戏的数据时: `global` = 使用全球解锁率 / `skip` = 不处理该游戏 |
+| `ach_pace_more` | – | 更多个人资料（用逗号分隔） (4.9.2) |
+| `ach_pace_pick` | `first` | 有多个个人资料时：: `first` = 使用第一个合适的 / `most` = 使用成就最多的 (4.9.2) |
+| `ach_pace_take` | `both` | 从个人资料中采用：: `both` = 顺序和间隔 / `order` = 仅顺序 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 每个游戏的时长：: `speed` = 与个人资料相同，按速度调整 / `total` = 拉长或缩短到下方设置的时间 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 个人资料中至少要有解锁时间的成就（%，0 = 不限） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 同一时刻解锁的超过此比例则跳过该个人资料（%，100 = 从不） (4.9.2) |
+| `ach_pace_keep_days` | 30 | 保留模板（天，0 = 每次都询问 Steam） (4.9.2) |
+| `ach_pace_night` | 关 | 夜间不解锁 (4.9.2) |
+| `ach_pace_night_from` | 23 | 安静开始（点） (4.9.2) |
+| `ach_pace_night_to` | 7 | 安静结束（点） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜间结束后随机推迟最多 … 分钟再继续 (4.9.2) |
+| `ach_pace_games` | – | 此游戏专用的个人资料 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解锁成就上限、最低解锁率、最低进度、排除哪些游戏、稀有成就的权重 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解锁率的有效期、同时读取的游戏数、两次请求之间的间隔 |
 | `ach_guide_*` | `steam` | 指南搜索：网站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自定义地址、附加词语、精确短语、Steam 上的排序 |
@@ -371,6 +383,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隐藏的 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 即使存档位置未知也列出 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 在数据库中查找方式 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | 同时检查仅适用于 Steam 版的位置 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 其他游戏的文件夹（以 ; 分隔） (4.9.3) |
+| `savegame_own_games` | [] | 自定义游戏 (4.9.3) |
+| `savegame_registry_machine` | true | 包括适用于所有用户的键（恢复需要管理员权限） (4.9.3) |
+| `savegame_registry_mode` | merge | 恢复时 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每个游戏最多 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存档编辑器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存档 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存档、作弊菜单和模组 (4.0.0) |

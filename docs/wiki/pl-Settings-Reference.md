@@ -242,8 +242,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_pace_first_delay_minutes` | 5 | Czekanie przed pierwszym osiągnięciem (minuty) |
 | `ach_pace_friend` | – | Znajomy (SteamID64, link do profilu lub własna nazwa) |
 | `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
-| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
+| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `blend` = odblokuj pomiędzy, gdzie pasuje wskaźnik światowy / `skip` = zostaw zablokowane |
 | `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
+| `ach_pace_more` | – | Więcej profili (oddzielone przecinkami) (4.9.2) |
+| `ach_pace_pick` | `first` | Przy kilku profilach: `first` = weź pierwszy pasujący / `most` = weź ten z największą liczbą osiągnięć (4.9.2) |
+| `ach_pace_take` | `both` | Przejmij z profilu: `both` = kolejność i przerwy / `order` = tylko kolejność (4.9.2) |
+| `ach_pace_stretch` | `speed` | Długość gry: `speed` = jak w profilu, zmieniona przez tempo / `total` = rozciągnij lub skróć do czasu ustawionego niżej (4.9.2) |
+| `ach_pace_min_cover` | 20 | Osiągnięcia z godziną, które profil musi mieć (%, 0 = dowolnie) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Pomiń profil, jeśli więcej przyszło naraz (%, 100 = nigdy) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Przechowuj szablony (dni, 0 = za każdym razem pytaj Steam) (4.9.2) |
+| `ach_pace_night` | wył. | W nocy nic nie odblokowuj (4.9.2) |
+| `ach_pace_night_from` | 23 | Cisza od (godzina) (4.9.2) |
+| `ach_pace_night_to` | 7 | Cisza do (godzina) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Po nocy wznów losowo do … minut później (4.9.2) |
+| `ach_pace_games` | – | Własny profil dla tej gry (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Najszybsze 100 %: kolejność (`effort`, `rarest`, `open`, `progress`, `hours`), najwięcej brakujących osiągnięć, najniższy wskaźnik, najmniejszy postęp, pomijane gry, waga rzadkich |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Jak długo światowe wskaźniki są aktualne, liczba gier czytanych naraz, przerwa między zapytaniami |
 | `ach_guide_*` | `steam` | Szukanie poradników: strona (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), własny adres, dodatkowe słowa, dokładna fraza, kolejność na Steam |
@@ -371,6 +383,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Szukaj też ich zapisów (zalecane) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Gry dodane do Steam przez ciebie (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Także ukryte w Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Pokazuj też, gdy miejsce zapisu jest nieznane (4.9.3) |
+| `savegame_nonsteam_match` | folder | Znajdź w bazie (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Sprawdzaj też miejsca tylko dla wersji Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Foldery z innymi grami (rozdzielone ;) (4.9.3) |
+| `savegame_own_games` | [] | Własne gry (4.9.3) |
+| `savegame_registry_machine` | true | Także klucze dla wszystkich użytkowników (przywracanie wymaga uprawnień administratora) (4.9.3) |
+| `savegame_registry_mode` | merge | Przy przywracaniu (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Hamulec bezpieczeństwa – najwyżej KB na grę (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | edytor zapisów (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Zapisy gier (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Zapisy gry zwykłym językiem, menu kodów i mody (4.0.0) |

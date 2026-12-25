@@ -10,6 +10,21 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
+## [4.9.3] – 2026-12-25
+
+### Adicionado – Saves de jogos que não são da Steam, registro mais seguro
+- **Jogos que não são da Steam:** A aba de saves agora também encontra os de jogos que você mesmo adicionou à Steam e os de jogos nas pastas que você indicar. Ela os procura no banco de dados Ludusavi (cerca de 2.700 jogos que não estão na Steam, além dos que também existem em outros lugares).
+- **Jogos próprios:** Para tudo que nenhuma lista conhece, digite um nome e escolha as pastas ou arquivos. Backup e restauração funcionam como em qualquer outro jogo. Unidades inteiras e pastas como Documentos são recusadas.
+- **Registro restaurado com segurança:** Antes de restaurar, as chaves atuais do registro agora também são salvas, e a pergunta mostra as chaves. Só são gravadas as chaves que o banco de dados atribui a este jogo; todo o resto de um backup fica de fora. Se uma parte do backup estiver danificada, nada é alterado.
+- **Sem valores pela metade:** Jogos em Unity guardam alguns números em um formato incomum que os backups cortavam ao meio. Agora eles são mantidos byte a byte. Novas opções: chaves de todos os usuários, manter valores mais novos ou restaurar exatamente, limite de tamanho. Os saves no registro de jogos executados pelo Proton no Linux ainda não estão incluídos.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+## [4.9.2] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Corrigido – A janela ficava parada embora só o segundo plano estivesse trabalhando
