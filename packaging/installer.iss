@@ -116,6 +116,9 @@ Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""\Steam Idle Automatio
 Type: files; Name: "{app}\.sia-update-result.json"
 Type: files; Name: "{app}\installed.flag"
 
+#include "update_mode.isi"
+#include "design.isi"
+
 [Code]
 { v5.0.9: "Steam Idle Automation", without "Python". The Flutter program (until v4.7.0) used that
   folder and has an .exe of the same name: where it is still installed, take another one. }
@@ -125,6 +128,3 @@ begin
   if FileExists(Result + '\{#AppExeName}') then
     Result := Result + ' (Desktop)';
 end;
-
-#include "update_mode.isi"
-#include "design.isi"
