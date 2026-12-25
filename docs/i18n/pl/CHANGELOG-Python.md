@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.0.7] – 2026-12-25
+
+### Naprawiono – Tryb samozniszczenia na Macu
+- **Pamięć Maca jest widoczna:** czerwone ostrzeżenie i dziennik pokazują teraz także na Macu wolną i całkowitą pamięć oraz obciążenie procesora. Wcześniej była tam tylko kreska, a limit „Hamulec awaryjny” nigdy nie działał.
+- **Po awarii:** aplikacja także na Macu rozpoznaje, czy uruchomiono ponownie cały komputer, czy zawiesiła się tylko aplikacja.
+- **Tests:** +1 (`tests/test_self_destruct.py`)
+
 ## [5.0.6] – 2026-12-25
 
 ### Dodano – Steam Replay w podsumowaniu roku

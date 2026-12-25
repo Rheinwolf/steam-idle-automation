@@ -4,6 +4,13 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.0.7] – 2026-12-25
+
+### Opgelost – Zelfvernietigingsmodus op de Mac
+- **Het geheugen van de Mac is er:** de rode waarschuwing en het logboek tonen nu ook op een Mac het vrije en totale geheugen en de processorbelasting. Eerst stond er alleen een streepje, en de grens “Noodrem” werkte nooit.
+- **Na een crash:** de app ziet nu ook op een Mac of de hele computer opnieuw is gestart of alleen de app was gecrasht.
+- **Tests:** +1 (`tests/test_self_destruct.py`)
+
 ## [5.0.6] – 2026-12-25
 
 ### Toegevoegd – Steam Replay in het jaaroverzicht

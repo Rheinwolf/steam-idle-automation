@@ -3,6 +3,7 @@
 No Steam anywhere: the workers load tests/fake_steam/fake_steam_api.c, compiled on the spot."""
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import shutil
@@ -152,6 +153,33 @@ class BlackBoxTests(Folder):
         got = sd.Vitals().read()
         self.assertGreater(got["ram_total"], got["ram_free"])
         self.assertLess(sd.booted(), time.time())
+
+    def test_the_numbers_of_a_mac(self) -> None:
+        """v5.0.7: on a Mac the memory, the load and the start of the PC were missing."""
+        page, gb = os.sysconf("SC_PAGE_SIZE") if hasattr(os, "sysconf") else 4096, 1024 ** 3
+        ticks = [100, 50, 850, 0]
+
+        def put(address: int, kind: type, *values: int) -> int:
+            (kind * len(values)).from_address(address)[:] = values
+            return 0
+
+        class Lib:                          # what libSystem would write into the program's memory
+            mach_host_self = staticmethod(lambda: 7)
+            host_statistics = staticmethod(lambda host, what, out, size: put(out, ctypes.c_uint32, *ticks))
+            host_statistics64 = staticmethod(lambda host, what, out, size: put(
+                out, ctypes.c_uint32, 2 * gb // page, 9, 1 * gb // page, 9))
+            sysctlbyname = staticmethod(lambda name, out, size, new, length: put(
+                out, ctypes.c_int64, *((16 * gb,) if name == b"hw.memsize" else (1_700_000_000, 0))))
+
+        with mock.patch.object(sd, "_mac", return_value=sd._Mac(Lib())), mock.patch.object(sd.sys, "platform", "darwin"), \
+                mock.patch.object(sd.os, "sysconf", return_value=page, create=True):
+            vitals = sd.Vitals()
+            ticks[:] = [160, 70, 870, 0]    # 80 busy and 20 idle since then
+            self.assertEqual(vitals.read(), {"ram_free": 3 * 1024, "ram_total": 16 * 1024, "cpu": 80})
+            self.assertEqual(sd.booted(), 1_700_000_000)
+            with mock.patch.object(Lib, "sysctlbyname", staticmethod(lambda *a: -1)):
+                self.assertEqual(sd.memory(), {})
+                self.assertIsNone(sd.booted())
 
 
 class BackupTests(Folder):

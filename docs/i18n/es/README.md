@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 5.0.4 | Modo autodestrucción: toda la biblioteca a la vez | ✅ |
 | 5.0.5 | Corregido: Títulos equivocados en los ajustes | ✅ |
 | 5.0.6 | Resumen del año con una página de Steam Replay: los números de Steam junto a los de la app | ✅ |
+| 5.0.7 | Corregido: Modo autodestrucción en Mac | ✅ |
 
 ## Comunidad
 

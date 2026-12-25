@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 5.0.4 | Selbstzerstörungsmodus: die ganze Bibliothek gleichzeitig | ✅ |
 | 5.0.5 | Behoben: Falsche Überschriften in den Einstellungen | ✅ |
 | 5.0.6 | Jahresrückblick mit Seite „Steam Replay“: Steams eigene Zahlen neben denen der App | ✅ |
+| 5.0.7 | Behoben: Selbstzerstörungsmodus auf dem Mac | ✅ |
 
 ## Community
 

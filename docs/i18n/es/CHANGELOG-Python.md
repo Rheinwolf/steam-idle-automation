@@ -4,6 +4,13 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.0.7] – 2026-12-25
+
+### Corregido – Modo autodestrucción en Mac
+- **La memoria del Mac ya aparece:** la advertencia roja y el registro muestran también en Mac la memoria libre y total y la carga del procesador. Antes solo había un guion, y el límite «Freno de emergencia» nunca actuaba.
+- **Tras un fallo:** la app reconoce también en Mac si se reinició todo el equipo o si solo se cerró la app.
+- **Tests:** +1 (`tests/test_self_destruct.py`)
+
 ## [5.0.6] – 2026-12-25
 
 ### Añadido – Steam Replay en el resumen del año
