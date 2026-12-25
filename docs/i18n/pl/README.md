@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 2.6.5 | Wymiana zdublowanych kart jeden za jeden ze znajomymi | ✅ |
 | 2.6.6 | Tryb samozniszczenia: cała biblioteka naraz | ✅ |
 | 2.6.7 | Naprawiono: Błędne nagłówki w ustawieniach | ✅ |
+| 2.6.8 | Podsumowanie roku ze stroną Steam Replay: liczby Steam obok liczb aplikacji | ✅ |
 
 ## Społeczność
 

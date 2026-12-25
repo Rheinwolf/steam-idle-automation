@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 2.6.5 | Doppelte Sammelkarten eins zu eins mit Freunden tauschen | ✅ |
 | 2.6.6 | Selbstzerstörungsmodus: die ganze Bibliothek gleichzeitig | ✅ |
 | 2.6.7 | Behoben: Falsche Überschriften in den Einstellungen | ✅ |
+| 2.6.8 | Jahresrückblick mit Seite „Steam Replay“: Steams eigene Zahlen neben denen der App | ✅ |
 
 ## Community
 

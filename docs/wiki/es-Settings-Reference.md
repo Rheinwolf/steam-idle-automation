@@ -75,6 +75,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `review_humor` | sí | Resumen del año: Carta con un guiño (Python, 1.9.8) |
 | `review_animate` | sí | Resumen del año: Páginas y sello con movimiento (Python, 1.9.8) |
 | `review_remind` | sí | Resumen del año: Recordarlo en torno a Año Nuevo (Python, 1.9.8) |
+| `review_steam` | sí | Resumen del año: Página con los números de Steam Replay. Pide tu Replay a Steam cuando abres el resumen del año. No se guarda nada. (2.6.8) |
+| `review_steam_compare` | sí | Resumen del año: Mostrar al lado los números de la app (2.6.8) |
+| `review_steam_months` | sí | Resumen del año: Horas por mes, contadas por Steam (2.6.8) |
+| `review_steam_top` | 5 | Resumen del año: Juegos más jugados, contados por Steam (0–10) (2.6.8) |
+| `review_steam_open` | `browser` | Resumen del año: Abrir la página de Steam: `browser` = en el navegador, `steam` = en Steam (2.6.8) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / sí | Python: Sensación del deslizamiento: `direct` = Empieza al instante, termina suave (recomendado), `soft` = Empieza y termina suave / Mantener listas las filas dibujadas (desplazamiento más fluido, recomendado) (1.7.2) |
 | `row_numbers` | sí | Python: Numerar las filas de las listas de juegos (solo orientación al desplazarse, no ordena nada) (1.7.6) |
 | `test_appid` | 480 | juego del botón de prueba |

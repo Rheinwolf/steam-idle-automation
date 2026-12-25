@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 2.6.5 | Scambiare carte doppie una a una con gli amici | ✅ |
 | 2.6.6 | Modalità autodistruzione: tutta la libreria insieme | ✅ |
 | 2.6.7 | Corretto: Titoli sbagliati nelle impostazioni | ✅ |
+| 2.6.8 | Riepilogo dell’anno con una pagina Steam Replay: i numeri di Steam accanto a quelli dell’app | ✅ |
 
 ## Comunità
 

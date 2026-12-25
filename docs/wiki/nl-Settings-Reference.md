@@ -75,6 +75,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `review_humor` | aan | Jaaroverzicht: Getuigschrift met een knipoog (Python, 1.9.8) |
 | `review_animate` | aan | Jaaroverzicht: Bladen en stempel bewegen (Python, 1.9.8) |
 | `review_remind` | aan | Jaaroverzicht: Er rond Nieuwjaar op wijzen (Python, 1.9.8) |
+| `review_steam` | aan | Jaaroverzicht: Pagina met de cijfers van Steam Replay. Vraagt Steam om je Replay wanneer je het jaaroverzicht opent. Er wordt niets van opgeslagen. (2.6.8) |
+| `review_steam_compare` | aan | Jaaroverzicht: Eigen cijfers van de app ernaast tonen (2.6.8) |
+| `review_steam_months` | aan | Jaaroverzicht: Uren per maand, geteld door Steam (2.6.8) |
+| `review_steam_top` | 5 | Jaaroverzicht: Meest gespeeld, geteld door Steam (0–10) (2.6.8) |
+| `review_steam_open` | `browser` | Jaaroverzicht: Pagina van Steam openen: `browser` = in de browser, `steam` = in Steam (2.6.8) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / aan | Python: Gevoel bij het glijden: `direct` = Start meteen, eindigt zacht (aanbevolen), `soft` = Start en eindigt zacht / Getekende regels klaarhouden (vloeiender scrollen, aanbevolen) (1.7.2) |
 | `row_numbers` | aan | Python: Regels van de spellenlijsten nummeren (alleen houvast bij het scrollen, sorteert niets) (1.7.6) |
 | `test_appid` | 480 | game voor de testknop |

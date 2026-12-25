@@ -9,13 +9,18 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import cache_store, config as cfg, idle_review as ir, play_history as ph
+from steam_idle import cache_store, config as cfg, idle_review as ir, play_history as ph, steam_replay as sr
 from steam_idle.config import Settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
 from steam_idle.library import Game
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 ME = "76561198000000001"
+
+
+def steam_says(year, **more):
+    return sr.Replay(year, **{**dict(state=sr.READY, seconds=720000, sessions=321, games=48, new_games=12, achievements=588,
+                                     streak=61, months=[3600 * n for n in range(12)], top=[(10, 360000), (99, 180000)]), **more})
 
 
 def at(year, month, day, hour=0):
@@ -47,7 +52,8 @@ class QtReviewTest(unittest.TestCase):
 
         for patch in (mock.patch.object(qw.MainWindow, "_begin", lambda _self: None),
                       mock.patch.object(qw, "save_settings", lambda _s: None),
-                      mock.patch.object(review_dialog, "in_background", at_once)):
+                      mock.patch.object(review_dialog, "in_background", at_once),
+                      mock.patch.object(sr, "fetch", lambda _sid, year, *_a: steam_says(year))):
             patch.start()
         self.addCleanup(mock.patch.stopall)
         for year in (2025, 2026):
@@ -86,8 +92,10 @@ class QtReviewTest(unittest.TestCase):
                          pos=QPoint(round(frame.x() + middle.x() * scale), round(frame.y() + middle.y() * scale)))
         self.assertEqual(view.index, 3)
         QTest.keyClick(view, Qt.Key.Key_Right)
-        QTest.keyClick(view, Qt.Key.Key_Right)
         self.assertEqual(view.index, 4)
+        for _ in range(3):
+            QTest.keyClick(view, Qt.Key.Key_Right)
+        self.assertEqual(view.pages[view.index], "replay")
 
     def test_the_turning_sheet_and_the_stamp(self):
         view = self.dialog().view
@@ -110,6 +118,59 @@ class QtReviewTest(unittest.TestCase):
             dlg.save_one()
         self.assertTrue((self.root / "one.png").stat().st_size > 10_000)
 
+    def seen(self, review, key, **opts):
+        texts, real = [], self.rp.Artist.text
+        with mock.patch.object(self.rp.Artist, "text", lambda a, box, text, *x, **k: (texts.append(text), real(a, box, text, *x, **k))[1]):
+            self.rd.picture(Translator("en"), review, {**ir.DEFAULTS, **opts}, key)
+        return texts
+
+    def test_steam_replay_page(self):
+        review = self.dialog().view.review
+        self.assertEqual(review.replay.seconds, 720000)
+        seen = self.seen(review, "replay")
+        for text in ("200", "588", "48", "61", "Alpha & Beta", "App 99", "100 h", "This app"):
+            self.assertIn(text, seen)
+        plain = self.seen(review, "replay", review_names=False, review_steam_compare=False, review_steam_top=1,
+                          review_steam_months=False)
+        self.assertIn("Game 1", plain)
+        for text in ("Alpha & Beta", "Game 2", "This app", "Hours per month, counted by Steam"):
+            self.assertNotIn(text, plain)
+
+    def test_steam_is_asked_once_per_year_and_never_when_switched_off(self):
+        asked = []
+        with mock.patch.object(sr, "fetch", lambda _sid, year, *_a: (asked.append(year), steam_says(year))[1]):
+            dlg = self.dialog()
+            dlg.pick.setCurrentIndex(dlg.pick.count() - 1)
+            dlg.pick.setCurrentIndex(0)
+            self.assertEqual(sorted(asked), [2025, 2026])
+            asked.clear()
+            self.s.review_steam = False
+            dlg = self.dialog()
+        self.assertEqual(asked, [])
+        self.assertNotIn("replay", dlg.view.pages)
+        self.assertFalse(dlg.steam_btn.isVisible())
+        dlg.view.go(9)
+        self.assertEqual(dlg.view.pages[dlg.view.index], "letter")
+
+    def test_no_replay_says_why_and_saves_no_picture_of_it(self):
+        for state in (sr.SIGNIN, sr.NONE, sr.NETWORK, sr.CHANGED):
+            with mock.patch.object(sr, "fetch", lambda _sid, year, *_a: sr.Replay(year, state)):
+                dlg = self.dialog()
+            self.assertIn(Translator("en")("rv_rp_" + state), self.seen(dlg.view.review, "replay"))
+        with mock.patch.object(self.rd.QFileDialog, "getExistingDirectory", return_value=str(self.root)):
+            dlg.save_all()
+        self.assertEqual(list(self.root.glob("*replay.png")), [])
+
+    def test_button_opens_steams_page(self):
+        dlg = self.dialog()
+        with mock.patch.object(self.rd.webbrowser, "open") as browser, \
+                mock.patch.object(self.rd.QDesktopServices, "openUrl") as steam:
+            dlg.steam_btn.click()
+            browser.assert_called_once_with("https://store.steampowered.com/replay/2026")
+            dlg.opts["review_steam_open"] = "steam"
+            dlg.steam_btn.click()
+            self.assertTrue(steam.call_args[0][0].toString().startswith("steam://openurl/"))
+
     def test_names_can_be_hidden(self):
         t, seen = Translator("en"), []
         review = ir.build(ph.load(self.root, ME), {}, 2026, at(2026, 12, 20), ir.DEFAULTS)
@@ -125,6 +186,7 @@ class QtReviewTest(unittest.TestCase):
         full = ir.build(ph.load(self.root, ME), {10: {"a": at(2026, 3, 3)}}, 2026, at(2026, 12, 20), ir.DEFAULTS)
         empty = ir.build(ph.History(), {}, 2026, at(2026, 12, 20), ir.DEFAULTS)
         self.assertTrue(empty.empty)
+        full.replay = steam_says(2026)
         from PySide6.QtGui import QImage, QPainter
         image = QImage(300, 190, QImage.Format.Format_RGB32)
         for lang in LANGUAGE_NAMES:
@@ -134,7 +196,8 @@ class QtReviewTest(unittest.TestCase):
                     p.scale(0.25, 0.25)
                     self.rp.draw(p, Translator(lang), review, {**ir.DEFAULTS, "review_humor": review is full}, key)
                     p.end()
-        self.assertEqual(self.rd.spoken(Translator("en"), empty, ir.DEFAULTS), Translator("en")("rv_note_none"))
+        self.assertEqual(self.rd.spoken(Translator("en"), empty, {**ir.DEFAULTS, "review_steam": False}), Translator("en")("rv_note_none"))
+        self.assertIn("200 hours in 48 games", self.rd.spoken(Translator("en"), full, ir.DEFAULTS))
 
     def test_reminder_only_around_new_year(self):
         t = Translator("en")

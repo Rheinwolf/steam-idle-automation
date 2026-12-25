@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 2.6.5 | Dubbele ruilkaarten één tegen één ruilen met vrienden | ✅ |
 | 2.6.6 | Zelfvernietigingsmodus: de hele bibliotheek tegelijk | ✅ |
 | 2.6.7 | Opgelost: Verkeerde koppen in de instellingen | ✅ |
+| 2.6.8 | Jaaroverzicht met een pagina Steam Replay: de cijfers van Steam naast die van de app | ✅ |
 
 ## Community
 

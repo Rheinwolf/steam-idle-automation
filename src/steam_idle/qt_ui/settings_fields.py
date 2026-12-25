@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -875,10 +875,16 @@ GROUPS: tuple[Group, ...] = (
             switch("review_names", "rv_set_names"),
             switch("review_humor", "rv_set_humor"),
             switch("review_remind", "rv_set_remind"),
+            switch("review_steam", "rv_set_steam", hint="rv_set_steam_hint"),
         ), hint="rv_set_hint"),
         Section(items=(
             switch("review_ach_runs", "rv_set_ach"),
             switch("review_animate", "rv_set_animate"),
+            switch("review_steam_compare", "rv_set_steam_compare", when=lambda s: s.review_steam),
+            switch("review_steam_months", "rv_rp_months", when=lambda s: s.review_steam),
+            number("review_steam_top", *idle_review.STEAM_TOP_LIMITS, label="rv_rp_top", when=lambda s: s.review_steam),
+            choice("review_steam_open", _pairs("rv_set_steam_open_", steam_replay.OPEN), "rv_set_steam_open",
+                   when=lambda s: s.review_steam),
         ), advanced=True),
     )),
     Group("updates", "set_updates", "UPDATE", (

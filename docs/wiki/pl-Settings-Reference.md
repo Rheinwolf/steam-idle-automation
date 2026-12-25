@@ -75,6 +75,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `review_humor` | wł. | Podsumowanie roku: Świadectwo z przymrużeniem oka (Python, 1.9.8) |
 | `review_animate` | wł. | Podsumowanie roku: Ruchome strony i pieczątka (Python, 1.9.8) |
 | `review_remind` | wł. | Podsumowanie roku: Przypominaj w okolicach Nowego Roku (Python, 1.9.8) |
+| `review_steam` | wł. | Podsumowanie roku: Strona z liczbami ze Steam Replay. Pyta Steam o twój Replay, gdy otwierasz podsumowanie roku. Nic z tego nie jest zapisywane. (2.6.8) |
+| `review_steam_compare` | wł. | Podsumowanie roku: Pokaż obok liczby aplikacji (2.6.8) |
+| `review_steam_months` | wł. | Podsumowanie roku: Godziny na miesiąc według Steam (2.6.8) |
+| `review_steam_top` | 5 | Podsumowanie roku: Najczęściej grane według Steam (0–10) (2.6.8) |
+| `review_steam_open` | `browser` | Podsumowanie roku: Otwieraj stronę Steam: `browser` = w przeglądarce, `steam` = w Steam (2.6.8) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / wł. | Python: Odczucie płynięcia: `direct` = Rusza od razu, kończy łagodnie (zalecane), `soft` = Rusza i kończy łagodnie / Trzymaj narysowane wiersze w gotowości (płynniejsze przewijanie, zalecane) (1.7.2) |
 | `row_numbers` | wł. | Python: Numeruj wiersze list gier (tylko orientacja przy przewijaniu, niczego nie sortuje) (1.7.6) |
 | `test_appid` | 480 | gra dla przycisku testu |

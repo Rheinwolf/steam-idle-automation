@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 2.6.5 | Fazla kartları arkadaşlarla bire bir takas et | ✅ |
 | 2.6.6 | Kendini imha modu: tüm kütüphane aynı anda | ✅ |
 | 2.6.7 | Düzeltildi: Ayarlarda yanlış başlıklar | ✅ |
+| 2.6.8 | Steam Replay sayfalı yılın özeti: uygulamanın sayılarının yanında Steam’in kendi sayıları | ✅ |
 
 ## Topluluk
 

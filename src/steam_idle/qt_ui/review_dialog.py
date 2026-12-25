@@ -5,20 +5,21 @@ import contextlib
 import datetime as _dt
 import io
 import time
+import webbrowser
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QEasingCurve, QRect, QRectF, Qt, QVariantAnimation, Signal
-from PySide6.QtGui import QImage, QPainter, QPixmap
+from PySide6.QtCore import QEasingCurve, QRect, QRectF, Qt, QUrl, QVariantAnimation, Signal
+from PySide6.QtGui import QDesktopServices, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import QFileDialog, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, ComboBox
 
-from .. import config as cfg, idle_review, play_history
+from .. import config as cfg, idle_review, play_history, steam_replay
 from .common import flow_row, guard_wheel, in_background, mnemonic_safe, plain, tell
 from .extras_view import ReadBar, account
-from .review_pages import H, PAGES, SHEET, W, Artist, draw, spoken, tab_rect
+from .review_pages import H, PAGES, SHEET, W, Artist, draw, pages, spoken, tab_rect
 from .tool_dialogs import ToolDialog, show
 
 TURN_MS, STAMP_MS = 280, 260
@@ -48,6 +49,10 @@ class FileView(QWidget):
         self.press.setEasingCurve(QEasingCurve.Type.InQuad)
         self.press.valueChanged.connect(lambda _v: self.update())
 
+    @property
+    def pages(self) -> tuple[str, ...]:
+        return pages(self.opts)
+
     # -- what it shows
     def show_review(self, review: idle_review.Review, opts: dict) -> None:
         self.review, self.opts = review, opts
@@ -57,7 +62,7 @@ class FileView(QWidget):
         self.update()
 
     def go(self, index: int) -> None:
-        index = max(0, min(len(PAGES) - 1, index))
+        index = max(0, min(len(self.pages) - 1, index))
         if index == self.index or self.review is None:
             return
         self.turn.stop()
@@ -76,7 +81,7 @@ class FileView(QWidget):
         self.update()
 
     def _stamps(self) -> bool:
-        return self.review is not None and PAGES[self.index] == "letter" and bool(self.opts["review_humor"]) \
+        return self.review is not None and self.pages[self.index] == "letter" and bool(self.opts["review_humor"]) \
             and not self.review.empty
 
     # -- painting
@@ -93,7 +98,7 @@ class FileView(QWidget):
             p = QPainter(page)
             p.scale(page.width() / W, page.height() / H)
             assert self.review is not None
-            draw(p, self.t, self.review, self.opts, PAGES[index], stamp=False)
+            draw(p, self.t, self.review, self.opts, self.pages[index], stamp=False)
             p.end()
             self._drawn[index] = page
         return page
@@ -132,7 +137,7 @@ class FileView(QWidget):
         frame = self._frame()
         scale = frame.width() / W
         x, y = (pos.x() - frame.x()) / scale, (pos.y() - frame.y()) / scale
-        return next((i for i in range(len(PAGES)) if tab_rect(i).contains(x, y)), None)
+        return next((i for i in range(len(self.pages)) if tab_rect(i).contains(x, y)), None)
 
     def mouseMoveEvent(self, e) -> None:  # noqa: N802
         hand = self.tab_at(e.position()) is not None
@@ -168,6 +173,8 @@ class ReviewDialog(ToolDialog):
         self.opts = idle_review.options_from(win.settings)
         self.wanted = year
         self.data: Optional[tuple] = None
+        self.replays: dict[int, steam_replay.Replay] = {}       # asked once per year while the window is open
+        self.sid = ""
         row = flow_row()
         row.addWidget(BodyLabel(plain(t("rv_year")), self))
         self.pick = ComboBox(self)
@@ -185,13 +192,16 @@ class ReviewDialog(ToolDialog):
         self.viewLayout.addWidget(self.status)
         self.save_btn = self.button("rv_save", self.save_one, primary=True)
         self.all_btn = self.button("rv_save_all", self.save_all)
-        for btn in (self.save_btn, self.all_btn):
+        self.steam_btn = self.button("rv_rp_open", self.open_steam)
+        for btn in (self.save_btn, self.all_btn, self.steam_btn):
             btn.setEnabled(False)
+        self.steam_btn.setVisible(self.opts["review_steam"])
         self.view.setFocus()
         self.load()
 
     def load(self) -> None:
         win, sid = self.win, play_history.account_of(self.win.settings)
+        self.sid = sid
         owner = account(win.settings)
         names = {g.appid: g.name for g in win.games()}
         total = sum(g.achievements_unlocked > 0 for g in win.games())
@@ -216,7 +226,7 @@ class ReviewDialog(ToolDialog):
         self.pick.addItems(years)
         self.pick.setCurrentIndex(years.index(chosen) if chosen in years else 0)
         self.pick.blockSignals(False)
-        for btn in (self.save_btn, self.all_btn):
+        for btn in (self.save_btn, self.all_btn, self.steam_btn):
             btn.setEnabled(True)
         self._year_changed()
 
@@ -224,8 +234,40 @@ class ReviewDialog(ToolDialog):
         if self.data is None or not self.pick.currentText():
             return
         history, times, names, total = self.data
-        review = idle_review.build(history, times, int(self.pick.currentText()), time.time(), self.opts, names, total)
-        self.view.show_review(review, self.opts)
+        year = int(self.pick.currentText())
+        review = idle_review.build(history, times, year, time.time(), self.opts, names, total)
+        if self.opts["review_steam"]:
+            asked = year in self.replays
+            review.replay = self.replays.setdefault(year, steam_replay.Replay(year))
+            self.view.show_review(review, self.opts)
+            if not asked:
+                self._ask_steam(year)
+        else:
+            self.view.show_review(review, self.opts)
+
+    # -- Steam Replay
+    def _ask_steam(self, year: int) -> None:
+        s, sid = self.win.settings, self.sid
+        secure, key = s.free_steam_login_secure, s.api_key.strip()
+
+        def done(answer) -> None:
+            if self.closed:
+                return
+            found = answer if isinstance(answer, steam_replay.Replay) else steam_replay.Replay(year, steam_replay.CHANGED)
+            self.replays[year] = found
+            review = self.view.review
+            if review is not None and review.year == year:
+                review.replay = found
+                self.view.show_review(review, self.opts)
+
+        in_background(self, lambda: steam_replay.fetch(sid, year, secure, key), done)
+
+    def open_steam(self) -> None:
+        address = steam_replay.page_address(int(self.pick.currentText()), self.opts["review_steam_open"])
+        if address.startswith("steam:"):
+            QDesktopServices.openUrl(QUrl(address))
+        else:
+            webbrowser.open(address)
 
     # -- pictures
     def _name(self, key: str) -> str:
@@ -239,7 +281,7 @@ class ReviewDialog(ToolDialog):
         return False
 
     def save_one(self) -> None:
-        key = PAGES[self.view.index]
+        key = self.view.pages[self.view.index]
         path, _kind = QFileDialog.getSaveFileName(self.win, plain(self.t("rv_save")), str(Path.home() / self._name(key)),
                                                   "PNG (*.png)")
         if path:
@@ -249,7 +291,10 @@ class ReviewDialog(ToolDialog):
 
     def save_all(self) -> None:
         folder = QFileDialog.getExistingDirectory(self.win, plain(self.t("rv_save_all")), str(Path.home()))
-        if folder and all(self._write(Path(folder) / self._name(key), key) for key in PAGES):
+        review = self.view.review
+        steam = review is not None and review.replay is not None and review.replay.state == steam_replay.READY
+        wanted = [key for key in self.view.pages if key != "replay" or steam]       # no picture of "nothing there"
+        if folder and all(self._write(Path(folder) / self._name(key), key) for key in wanted):
             self.status.setText(self.t("rv_saved", path=folder))
 
     def on_close(self) -> None:

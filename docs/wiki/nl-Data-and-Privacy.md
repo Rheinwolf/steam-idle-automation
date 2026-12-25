@@ -74,6 +74,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Messenger (2.5.8): Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen. De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
 - Berichten naar Discord, Telegram, Home Assistant of een eigen adres (2.6.0, alleen als je ze instelt): het bericht gaat rechtstreeks vanaf je pc. Discord en Telegram kunnen het lezen en zien je IP-adres. Spelnamen kun je weglaten.
 - Gratis games bij Epic, GOG en Prime Gaming (2.6.4, uit te zetten): de app leest openbare pagina's van Epic, GOG en Amazon, zonder aanmelding en zonder cookies. De winkels zien je IP-adres; Epic en GOG krijgen ook de twee letters van je land.
+- Steam Replay (2.6.8, uit te schakelen): open je het jaaroverzicht, dan vraagt de app Steam om je Replay, met je Steam-aanmelding of je Web API-sleutel. De aanvraag gaat alleen naar Steam en van het antwoord wordt niets opgeslagen.
 
 ## Geheimen
 

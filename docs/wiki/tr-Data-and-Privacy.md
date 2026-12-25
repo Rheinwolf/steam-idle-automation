@@ -74,6 +74,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Mesajlaşma (2.5.8): Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir. PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
 - Discord, Telegram, Home Assistant veya kendi adresinize bildirimler (2.6.0, yalnızca siz ayarlarsanız): ileti doğrudan bilgisayarınızdan gider. Discord ve Telegram onu okuyabilir ve IP adresinizi görür. Oyun adları çıkarılabilir.
 - Epic, GOG ve Prime Gaming'deki ücretsiz oyunlar (2.6.4, kapatılabilir): uygulama Epic, GOG ve Amazon'un herkese açık sayfalarını oturum açmadan ve çerez kullanmadan okur. Mağazalar IP adresinizi görür; Epic ve GOG ayrıca ülkenizin iki harfini alır.
+- Steam Replay (2.6.8, kapatılabilir): yılın özetini açtığında uygulama, Steam oturumun veya Web API anahtarınla Replay’ini Steam’den ister. İstek yalnızca Steam’e gider ve yanıttan hiçbir şey kaydedilmez.
 
 ## Gizli bilgiler
 

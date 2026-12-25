@@ -75,6 +75,11 @@
 | `review_humor` | オン | 年間まとめ: ユーモアのある推薦状 (Python, 1.9.8) |
 | `review_animate` | オン | 年間まとめ: ページとスタンプを動かす (Python, 1.9.8) |
 | `review_remind` | オン | 年間まとめ: 年末年始にお知らせする (Python, 1.9.8) |
+| `review_steam` | オン | 年間まとめ: Steam Replay の数字のページ. 年間まとめを開いたときに、Steam から Replay を取得します。内容は保存しません。 (2.6.8) |
+| `review_steam_compare` | オン | 年間まとめ: アプリの数字を横に表示する (2.6.8) |
+| `review_steam_months` | オン | 年間まとめ: 月ごとの時間（Steam の集計） (2.6.8) |
+| `review_steam_top` | 5 | 年間まとめ: 最も遊んだゲーム（Steam の集計） (0–10) (2.6.8) |
+| `review_steam_open` | `browser` | 年間まとめ: Steam のページを開く場所: `browser` = ブラウザー, `steam` = Steam (2.6.8) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / オン | Python: スクロールの感触: `direct` = すぐ動き出し、なめらかに止まる（推奨）, `soft` = なめらかに動き出し、なめらかに止まる / 描画済みの行を保持する（スクロールがなめらか、推奨） (1.7.2) |
 | `row_numbers` | オン | Python: ゲーム一覧の行に番号を付ける（スクロール時の目安のみ、並べ替えはしない） (1.7.6) |
 | `test_appid` | 480 | テストボタン用のゲーム |
