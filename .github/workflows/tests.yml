@@ -215,13 +215,22 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          # one folder for both programs: avdmanager follows XDG_CONFIG_HOME, the emulator does not
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           yes | "$sdk/sdkmanager" --licenses > /dev/null || true
           "$sdk/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
           echo no | "$sdk/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
-          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' \
-            || { cat emulator.log; exit 1; }
+          emulator=$!
+          adb="$ANDROID_HOME/platform-tools/adb"
+          for _ in $(seq 200); do
+            kill -0 $emulator 2> /dev/null || { echo "the emulator ended"; cat emulator.log; exit 1; }
+            [ "$(timeout 10 "$adb" shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && booted=1 && break
+            sleep 3
+          done
+          [ -n "${booted:-}" ] || { "$adb" devices; cat emulator.log; exit 1; }
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Pair the app and open every page
