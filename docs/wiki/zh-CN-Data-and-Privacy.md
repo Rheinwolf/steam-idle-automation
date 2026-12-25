@@ -44,6 +44,8 @@
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
 | `steam_idle.log`（+ 分段） | 日志文件 |
+| `self_destruct_….log` (5.0.4) | 自毁模式：崩溃日志，每次运行一个 |
+| `self_destruct_backup/` (5.0.4) | 自毁模式：最近三次启动之前的设置、列表和数据库副本 |
 | `accounts/` (4.0.2) | 当前未使用的账户的列表和设置，每个账户一个文件夹，机密信息已加密；`steam_backup/` 中是 Steam 设置的备份。迁移包只包含当前使用账户的登录数据 |
 | `version_backups/`, `version_back_*.json` (4.6.3) | 降级: 降级前复制设置和列表 |
 | `screenshots/` (4.0.6) | 已删除截图的备份（`shots_backup_dir` 可更改文件夹）。创意工坊物品的名称在不使用你账户的情况下向 Steam 查询并缓存 |

@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.0.4] – 2026-12-25
+
+### Adicionado – Modo autodestruição
+- **A biblioteca inteira de uma vez, de verdade:** *Tempo de jogo → O que roda → Modo autodestruição*, ou o botão vermelho na primeira página do app do celular. Um aviso vermelho-fogo mostra quantos jogos são no seu caso, e “Iniciar” fica bloqueado por pelo menos 120 segundos, no PC e no celular. Quem mede o tempo é o próprio PC.
+- **Um registro que sobrevive à queda:** cada linha vai direto para o disco: cada jogo iniciado e, a cada segundo, memória, processador e handles. Depois de uma queda, o app mostra quanto tempo o PC aguentou, quantos jogos rodavam e qual foi o último.
+- **A rede de segurança:** antes do início, o app copia configurações, listas e bancos de dados. “Parar tudo” sempre funciona, também pelo celular. O modo nunca inicia nem continua sozinho depois de uma queda, reinício ou atualização, e não desbloqueia conquistas.
+- Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar. Sabe-se que a Steam conta 32 jogos ao mesmo tempo. Não há prova de que conte mais. Jogos excluídos, emprestados ou ainda reembolsáveis ficam de fora.
+
 ## [5.0.2] – 2026-12-25
 
 ### Adicionado – Jogos grátis de outras lojas

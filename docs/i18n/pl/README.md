@@ -440,6 +440,7 @@ steam-idle serve playtime
 | 5.0.1 | Aplikacja na iPhone'a: komunikator działa w demo i informuje, gdy pęk kluczy jest zamknięty | ✅ |
 | 5.0.2 | Pokazuje i zgłasza darmowe gry w Epic, GOG i Prime Gaming, z datą końca i linkiem do sklepu | ✅ |
 | 5.0.3 | Wymiana zdublowanych kart jeden za jeden ze znajomymi | ✅ |
+| 5.0.4 | Tryb samozniszczenia: cała biblioteka naraz | ✅ |
 
 ## Społeczność
 

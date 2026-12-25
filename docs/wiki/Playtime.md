@@ -64,6 +64,13 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
   - target from the settings
 - **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
 
+## Self-destruct mode (5.0.4)
+
+- **The whole library at once, for real:** *Playtime → What runs → Self-destruct mode*, or the red button on the first page of the phone app. A fire-red warning shows how many games it is for you, and “Start” stays locked for at least 120 seconds, on the PC and on the phone. The PC measures the time itself.
+- **A log that outlives the crash:** Every line goes straight to the disk: each game that starts, plus memory, processor and handles every second. After a crash the app shows how long your PC survived, how many games were running and which one was the last.
+- **The safety net:** Before the start the app copies settings, lists and databases. “Stop everything” always works, also from the phone. The mode never starts or carries on by itself after a crash, a restart or an update, and it unlocks no achievements.
+- This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start. Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+
 ## You start a 33rd game yourself (4.4.2)
 
 - **You start a 33rd game yourself:** Steam counts at most 32 games at once. If idling uses all of them and you start one more, a Windows notification, the phone app and the log now tell you, because your own game may get no playtime.

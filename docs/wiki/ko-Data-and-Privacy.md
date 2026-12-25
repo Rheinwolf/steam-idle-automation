@@ -44,6 +44,8 @@
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |
 | `steam_idle.log` (+ 조각) | 로그 파일 |
+| `self_destruct_….log` (5.0.4) | 자폭 모드: 다운 로그, 실행마다 하나 |
+| `self_destruct_backup/` (5.0.4) | 자폭 모드: 최근 세 번의 시작 전 설정, 목록, 데이터베이스 사본 |
 | `accounts/` (4.0.2) | 사용 중이 아닌 계정의 목록과 설정, 계정마다 폴더 하나, 비밀 정보는 암호화됨. `steam_backup/`에는 Steam 설정 백업이 있습니다. 이전 패키지에는 사용 중인 계정의 로그인 데이터만 들어 있습니다 |
 | `version_backups/`, `version_back_*.json` (4.6.3) | 이전 버전으로 되돌리기: 되돌리기 전에 설정과 목록 복사 |
 | `screenshots/` (4.0.6) | 삭제한 스크린샷의 백업(`shots_backup_dir`로 폴더 변경). 창작마당 항목 이름은 내 계정 없이 Steam에 물어보고 캐시에 저장합니다 |

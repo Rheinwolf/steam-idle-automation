@@ -64,6 +64,13 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
   - doel uit de instellingen
 - **Ook games van de uitsluitingslijst draaien:** Let op: op die lijst staan onlinegames met anti-cheat, zoals Counter-Strike 2. Ze blijven weg tenzij je het anders wilt.
 
+## Zelfvernietigingsmodus (5.0.4)
+
+- **De hele bibliotheek in één keer, en wel echt:** *Speeltijd → Wat draait → Zelfvernietigingsmodus*, of de rode knop op de eerste pagina van de telefoon-app. Een vuurrode waarschuwing toont hoeveel games dat bij jou zijn, en “Starten” blijft minstens 120 seconden vergrendeld, op de pc en op de telefoon. De pc meet de tijd zelf.
+- **Een logboek dat de crash overleeft:** elke regel gaat meteen naar de schijf: elke gestarte game, en elke seconde geheugen, processor en handles. Na een crash toont de app hoelang je pc het volhield, hoeveel games er liepen en welke de laatste was.
+- **Het vangnet:** vóór de start kopieert de app instellingen, lijsten en databases. “Alles stoppen” werkt altijd, ook vanaf de telefoon. De modus start nooit vanzelf en gaat nooit vanzelf verder na een crash, herstart of update, en ontgrendelt geen achievements.
+- Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start. Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
+
 ## Je start zelf een 33e spel (4.4.2)
 
 - **Je start zelf een 33e spel:** Steam telt hooguit 32 spellen tegelijk. Gebruikt het idlen ze allemaal en start je er nog een, dan melden een Windows-melding, de telefoon-app en het logboek dat nu, want je eigen spel krijgt misschien geen speeltijd.

@@ -44,6 +44,8 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |
 | `steam_idle.log` (+ Teile) | Log-Datei |
+| `self_destruct_….log` (5.0.4) | Selbstzerstörungsmodus: Absturz-Protokolle, eins je Lauf |
+| `self_destruct_backup/` (5.0.4) | Selbstzerstörungsmodus: Kopien von Einstellungen, Listen und Datenbanken vor den letzten drei Starts |
 | `accounts/` (4.0.2) | Listen und Einstellungen der gerade nicht benutzten Konten, ein Ordner je Konto, Geheimnisse verschlüsselt; in `steam_backup/` liegen die Sicherungen der Steam-Einstellungen. Das Umzugspaket enthält nur die Login-Daten des gerade benutzten Kontos |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Downgrade: Vor einem Downgrade Einstellungen und Listen kopieren |
 | `screenshots/` (4.0.6) | Sicherungen gelöschter Screenshots (`shots_backup_dir` ändert den Ordner). Namen von Workshop-Inhalten werden ohne dein Konto bei Steam erfragt und zwischengespeichert |

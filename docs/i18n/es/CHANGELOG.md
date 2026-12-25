@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.0.4] – 2026-12-25
+
+### Añadido – Modo autodestrucción
+- **Toda la biblioteca de golpe, y de verdad:** *Tiempo de juego → Qué se ejecuta → Modo autodestrucción*, o el botón rojo en la primera página de la app del móvil. Un aviso rojo fuego muestra cuántos juegos son en tu caso, e «Iniciar» queda bloqueado al menos 120 segundos, en el PC y en el móvil. El tiempo lo mide el propio PC.
+- **Un registro que sobrevive al fallo:** cada línea va directa al disco: cada juego que se inicia y, cada segundo, memoria, procesador y handles. Tras un fallo, la app muestra cuánto aguantó tu PC, cuántos juegos corrían y cuál fue el último.
+- **La red de seguridad:** antes de empezar, la app copia ajustes, listas y bases de datos. «Detener todo» funciona siempre, también desde el móvil. El modo nunca se inicia ni continúa solo tras un fallo, un reinicio o una actualización, y no desbloquea logros.
+- Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar. Se sabe que Steam cuenta 32 juegos a la vez. No está demostrado que cuente más. Los juegos excluidos, prestados o aún reembolsables quedan fuera.
+
 ## [5.0.2] – 2026-12-25
 
 ### Añadido – Juegos gratis de otras tiendas

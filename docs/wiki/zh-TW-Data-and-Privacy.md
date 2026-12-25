@@ -44,6 +44,8 @@
 | `keys_redeemed.json` | 已啟用的金鑰，**已打碼** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手機遙控證書 |
 | `steam_idle.log`（+ 分段） | 日誌檔案 |
+| `self_destruct_….log` (5.0.4) | 自毀模式：當機記錄，每次執行一份 |
+| `self_destruct_backup/` (5.0.4) | 自毀模式：最近三次啟動之前的設定、清單和資料庫副本 |
 | `accounts/` (4.0.2) | 目前未使用的帳戶的清單和設定，每個帳戶一個資料夾，機密資訊已加密；`steam_backup/` 中是 Steam 設定的備份。轉移套件只包含目前使用帳戶的登入資料 |
 | `version_backups/`, `version_back_*.json` (4.6.3) | 降級: 降級前複製設定和清單 |
 | `screenshots/` (4.0.6) | 已刪除螢幕擷圖的備份（`shots_backup_dir` 可變更資料夾）。工作坊物品的名稱在不使用你帳戶的情況下向 Steam 查詢並快取 |

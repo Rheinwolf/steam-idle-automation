@@ -64,6 +64,13 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
   - ayarlardaki hedef
 - **Hariç tutulan oyunları da çalıştır:** Dikkat: O listede Counter-Strike 2 gibi hile korumalı çevrimiçi oyunlar var. Siz istemedikçe dışarıda kalırlar.
 
+## Kendini imha modu (5.0.4)
+
+- **Tüm kütüphane bir seferde, hem de gerçekten:** *Oyun süresi → Ne çalışsın → Kendini imha modu* ya da telefon uygulamasının ilk sayfasındaki kırmızı düğme. Ateş kırmızısı bir uyarı sizde kaç oyun olduğunu gösterir ve “Başlat” hem bilgisayarda hem telefonda en az 120 saniye kilitli kalır. Süreyi bilgisayarın kendisi ölçer.
+- **Çökmeden sağ çıkan günlük:** her satır hemen diske yazılır: başlayan her oyun ve her saniye bellek, işlemci ve tanıtıcılar. Bir çökmeden sonra uygulama bilgisayarın ne kadar dayandığını, kaç oyunun çalıştığını ve sonuncusunun hangisi olduğunu gösterir.
+- **Güvenlik ağı:** başlamadan önce uygulama ayarları, listeleri ve veritabanlarını kopyalar. “Her şeyi durdur” telefondan da her zaman çalışır. Mod bir çökme, yeniden başlatma veya güncellemeden sonra asla kendiliğinden başlamaz ya da devam etmez ve başarım açmaz.
+- Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın. Steam'in aynı anda 32 oyun saydığı biliniyor. Daha fazlasını saydığı kanıtlanmadı. Hariç tutulan, ödünç alınan ve hâlâ iade edilebilen oyunlar dışarıda kalır.
+
 ## 33. oyunu kendin başlatıyorsun (4.4.2)
 
 - **33. oyunu kendin başlatıyorsun:** Steam aynı anda en fazla 32 oyun sayar. Bekleyen oyunlar hepsini kullanıyorken bir oyun daha başlatırsan artık bir Windows bildirimi, telefon uygulaması ve günlük bunu söyler, çünkü kendi oyunun oyun süresi almayabilir.

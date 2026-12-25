@@ -44,6 +44,8 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
 | `steam_idle.log` (+ delen) | logbestand |
+| `self_destruct_….log` (5.0.4) | Zelfvernietigingsmodus: crashlogs, één per keer |
+| `self_destruct_backup/` (5.0.4) | Zelfvernietigingsmodus: kopieën van instellingen, lijsten en databases van vóór de laatste drie starts |
 | `accounts/` (4.0.2) | lijsten en instellingen van de accounts die niet in gebruik zijn, één map per account, geheimen versleuteld; in `steam_backup/` staan de back-ups van de Steam-instellingen. Het verhuispakket bevat alleen de inloggegevens van het account in gebruik |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Terug naar een oudere versie: Instellingen en lijsten kopiëren vóór een downgrade |
 | `screenshots/` (4.0.6) | back-ups van verwijderde screenshots (`shots_backup_dir` wijzigt de map). Namen van Workshop-items worden zonder je account bij Steam opgevraagd en in de cache bewaard |

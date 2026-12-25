@@ -44,6 +44,8 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificato del telecomando |
 | `steam_idle.log` (+ parti) | file di log |
+| `self_destruct_….log` (5.0.4) | Modalità autodistruzione: registri dei crash, uno per ogni avvio |
+| `self_destruct_backup/` (5.0.4) | Modalità autodistruzione: copie di impostazioni, liste e database prima degli ultimi tre avvii |
 | `accounts/` (4.0.2) | liste e impostazioni degli account non in uso, una cartella per account, segreti cifrati; `steam_backup/` contiene i backup delle impostazioni di Steam. Il pacchetto di trasferimento contiene solo i dati di accesso dell'account in uso |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Ritorno a una versione precedente: Copia impostazioni ed elenchi prima di tornare indietro |
 | `screenshots/` (4.0.6) | backup degli screenshot eliminati (`shots_backup_dir` cambia la cartella). I nomi degli elementi del Workshop vengono chiesti a Steam senza il tuo account e messi in cache |

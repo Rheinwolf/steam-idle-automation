@@ -44,6 +44,8 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
 | `steam_idle.log` (+ części) | plik dziennika |
+| `self_destruct_….log` (5.0.4) | Tryb samozniszczenia: dzienniki awarii, jeden na uruchomienie |
+| `self_destruct_backup/` (5.0.4) | Tryb samozniszczenia: kopie ustawień, list i baz danych sprzed trzech ostatnich startów |
 | `accounts/` (4.0.2) | listy i ustawienia kont, które nie są w użyciu, jeden folder na konto, sekrety zaszyfrowane; w `steam_backup/` są kopie ustawień Steam. Pakiet przeniesienia zawiera tylko dane logowania używanego konta |
 | `version_backups/`, `version_back_*.json` (4.6.3) | Powrót do starszej wersji: Kopiuj ustawienia i listy przed powrotem do starszej wersji |
 | `screenshots/` (4.0.6) | kopie usuniętych zrzutów (`shots_backup_dir` zmienia folder). O nazwy elementów Warsztatu program pyta Steam bez twojego konta i zapisuje je w pamięci podręcznej |
