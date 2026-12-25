@@ -399,6 +399,14 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: folder.appending(path: "ab12").path))
     }
 
+    @MainActor func testTheDemoChatsWithoutAKey() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        let safe = ChatVault(folder: folder) { throw ChatVault.Shut() }
+        XCTAssertTrue(try safe.chat(Demo.id) === safe.chat(Demo.id))
+        XCTAssertThrowsError(try safe.chat("ab12"))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: folder.path))
+    }
+
     @MainActor func testTheDemoWritesBack() async throws {
         let line = ChatLine(api: API(pc: Demo.pc())), chat = ChatClient()
         _ = try await chat.sync(line)
