@@ -8,6 +8,7 @@ that the log is not empty after an update.
 from __future__ import annotations
 
 import collections
+import os
 import re
 import secrets
 import threading
@@ -22,8 +23,12 @@ _ENTRY = re.compile(r"(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)\S* \[(?:INFO|WARN|ERROR
 
 def old_lines(path: Path, limit: int = OLD_LINES) -> list[str]:
     """The end of the log file the way :class:`LogFeed` keeps lines, under a line with the day. No file = []."""
+    base = os.path.realpath(os.path.dirname(path))
+    full = os.path.realpath(os.path.join(base, os.path.basename(path)))
+    if not full.startswith(base.rstrip(os.sep) + os.sep):       # a link out of the log folder
+        return []
     try:
-        with open(path, "rb") as f:
+        with open(full, "rb") as f:
             size = f.seek(0, 2)
             f.seek(max(0, size - OLD_BYTES))
             raw = f.read(OLD_BYTES)
