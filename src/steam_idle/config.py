@@ -27,7 +27,7 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json", "rank_hunter.json", "market_watch.json")
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
@@ -1081,7 +1081,7 @@ class Settings:
     out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
     out_discord_card: bool = True          # coloured card instead of plain text
     out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning"])   # + started
+                                                              "check", "limit", "net", "morning", "price"])   # + started
     out_discord_names: bool = True      # name the games
     out_discord_silent: bool = False    # always without a sound
     out_telegram_on: bool = False
@@ -1089,7 +1089,7 @@ class Settings:
     out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
     out_telegram_topic: int = 0            # topic of a group, 0 = none
     out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning"])   # + started
+                                                              "check", "limit", "net", "morning", "price"])   # + started
     out_telegram_names: bool = True     # name the games
     out_telegram_silent: bool = False   # always without a sound
     out_home_on: bool = False
@@ -1100,7 +1100,7 @@ class Settings:
     out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
     out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
     out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning"])   # + started
+                                                              "check", "limit", "net", "morning", "price"])   # + started
     out_home_names: bool = True         # name the games
     out_home_silent: bool = False       # always without a sound
     out_web_on: bool = False
@@ -1109,7 +1109,7 @@ class Settings:
     out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
     out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
     out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
-                                                              "check", "limit", "net", "morning"])   # + started
+                                                              "check", "limit", "net", "morning", "price"])   # + started
     out_web_names: bool = True          # name the games
     out_web_silent: bool = False        # always without a sound
     out_collect_minutes: int = 5           # finished games in one message, 0-120
@@ -1304,6 +1304,29 @@ class Settings:
     mh_rest_minutes: int = 5
     mh_cap_gb: int = 10                    # stops when the file is that big
     mh_min_free_gb: int = 5                # or when the drive has less room than that
+    # v4.9.9: the watch list of the market and its price alarm, which only tells (market_watch.LIMITS, SWITCHES and CHOICES)
+    mw_on: bool = True                     # without anything on the list nobody is asked
+    mw_minutes: int = 30                   # between two looks at the same thing
+    mw_source: str = "lowest"              # lowest (cheapest offer) | median (sold for in 24 hours)
+    mw_confirm: int = 1                    # rings after so many looks in a row
+    mw_rearm: int = 3                      # percent the price has to go back before it may ring again
+    mw_more: int = 10                      # rings again after another … percent, 0 = no
+    mw_repeat_hours: int = 0               # reminds again while it lasts, 0 = no
+    mw_min_sold: int = 0                   # only if so many were sold in 24 hours
+    mw_quiet: bool = False
+    mw_quiet_from: int = 22
+    mw_quiet_to: int = 8
+    mw_quiet_do: str = "later"             # later (tell afterwards) | drop (only write it down)
+    mw_desktop: bool = True
+    mw_phone: bool = True
+    mw_new_drop: int = 10                  # what a new thing on the list starts with
+    mw_new_rise: int = 0
+    mw_new_days: int = 7                   # 0 = since it was put on the list
+    mw_new_once: bool = False
+    mw_pause: int = 8                      # seconds between two questions
+    mw_adapt: bool = True                  # slower by itself after "too many requests"
+    mw_rest_minutes: int = 5               # doubles every time
+    mw_log_most: int = 200                 # past alarms that are kept
     cart_max_items: int = 50               # into the cart with one click at most
     cart_batch: int = 10                   # sent to Steam together
     cart_pause_ms: int = 1000              # pause between two of these
@@ -1660,9 +1683,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
-        from . import bundles as _bd, cart as _cart, market_catalog as _mc, market_history as _mh, steam_packages as _sp
+        from . import bundles as _bd, cart as _cart, market_catalog as _mc, market_history as _mh, market_watch as _mw, steam_packages as _sp
         for key, value in {**_bd.options_from(settings), **_cart.options_from(settings), **_sp.options_from(settings),
-                           **_mc.options_from(settings), **_mh.options_from(settings)}.items():
+                           **_mc.options_from(settings), **_mh.options_from(settings), **_mw.options_from(settings)}.items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

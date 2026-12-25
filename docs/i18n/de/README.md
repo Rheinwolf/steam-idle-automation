@@ -439,6 +439,7 @@ steam-idle serve playtime
 | 4.9.6 | Messenger zwischen PC und Handys: Einzel- und Gruppenchats, Ende-zu-Ende verschlüsselt | ✅ |
 | 4.9.7 | Achievement-Sets mit Balken und eigenem Ziel; das Freischalten von Hand lässt Unerreichbares aus | ✅ |
 | 4.9.8 | Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse, je mit eigener Meldungsauswahl und Testknopf | ✅ |
+| 4.9.9 | Eine Merkliste für Gegenstände auf dem Steam-Markt mit Preisalarm auf PC und Handy | ✅ |
 
 ## Community
 

@@ -460,6 +460,28 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `mh_rest_minutes` | 5 | Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta) (4.8.2) |
 | `mh_cap_gb` | 10 | Dimensione massima di questo file (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Lascia sempre libero sull'unità (GB) (4.8.2) |
+| `mw_on` | on | Avviso di prezzo – Controlla i prezzi della lista osservati (consigliato) (4.9.9) |
+| `mw_minutes` | 30 | Avviso di prezzo – Controlla ogni … minuti (4.9.9) |
+| `mw_desktop` | on | Avviso di prezzo – Messaggio su questo PC (4.9.9) |
+| `mw_phone` | on | Avviso di prezzo – Messaggio sul telefono (4.9.9) |
+| `mw_quiet` | off | Avviso di prezzo – Ore di silenzio: nessun avviso in questo periodo (4.9.9) |
+| `mw_quiet_from` | 22 | Avviso di prezzo – Silenzio dalle (ora) (4.9.9) |
+| `mw_quiet_to` | 8 | Avviso di prezzo – Silenzio fino alle (ora) (4.9.9) |
+| `mw_quiet_do` | later | Avviso di prezzo – Avvisi delle ore di silenzio (4.9.9) |
+| `mw_new_drop` | 10 | Avviso di prezzo – Avvisa quando scende del … % (0 = no) (4.9.9) |
+| `mw_new_rise` | 0 | Avviso di prezzo – Avvisa quando sale del … % (0 = no) (4.9.9) |
+| `mw_new_days` | 7 | Avviso di prezzo – La variazione conta entro (4.9.9) |
+| `mw_new_once` | off | Avviso di prezzo – Avvisa una volta sola, poi disattiva (4.9.9) |
+| `mw_source` | lowest | Avviso di prezzo – Quale prezzo conta (4.9.9) |
+| `mw_confirm` | 1 | Avviso di prezzo – Avvisa solo dopo così tanti controlli di fila (4.9.9) |
+| `mw_rearm` | 3 | Avviso di prezzo – Di nuovo pronto quando il prezzo è tornato indietro del … % (4.9.9) |
+| `mw_more` | 10 | Avviso di prezzo – Avvisa ancora se il prezzo si muove di un altro … % (0 = no) (4.9.9) |
+| `mw_repeat_hours` | 0 | Avviso di prezzo – Ricorda ogni … ore finché dura (0 = no) (4.9.9) |
+| `mw_min_sold` | 0 | Avviso di prezzo – Avvisa solo se in 24 ore ne sono stati venduti almeno (4.9.9) |
+| `mw_pause` | 8 | Avviso di prezzo – Pausa tra due domande (secondi) (4.9.9) |
+| `mw_adapt` | on | Avviso di prezzo – Rallentare da solo dopo «troppe richieste» (4.9.9) |
+| `mw_rest_minutes` | 5 | Avviso di prezzo – Pausa dopo «troppe richieste» (minuti, raddoppia ogni volta) (4.9.9) |
+| `mw_log_most` | 200 | Avviso di prezzo – Quanti avvisi passati conservare (4.9.9) |
 | `cleanup_steam_leftovers` | sì | residui di Steam |
 
 ## Telecomando dal telefono
@@ -511,7 +533,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Notizie su Discord, Telegram e altro – Invia qui le notizie (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `started` = È stato avviato qualcosa |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `price` = Avviso di prezzo, `started` = È stato avviato qualcosa |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sì | Indica i nomi dei giochi |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Arrivano sempre senza suono |
 | `out_discord_url` / `out_discord_card` | – / sì | Discord: URL del webhook (tienilo segreto) / Come scheda colorata invece di testo semplice |

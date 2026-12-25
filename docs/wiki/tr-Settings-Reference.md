@@ -460,6 +460,28 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `mh_rest_minutes` | 5 | "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (4.8.2) |
 | `mh_cap_gb` | 10 | Bu dosya en fazla bu kadar büyüsün (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Sürücüde her zaman boş kalsın (GB) (4.8.2) |
+| `mw_on` | on | Fiyat alarmı – İzleme listesindeki fiyatları denetle (önerilir) (4.9.9) |
+| `mw_minutes` | 30 | Fiyat alarmı – Şu kadar dakikada bir denetle (4.9.9) |
+| `mw_desktop` | on | Fiyat alarmı – Bu bilgisayarda ileti (4.9.9) |
+| `mw_phone` | on | Fiyat alarmı – Telefonda ileti (4.9.9) |
+| `mw_quiet` | off | Fiyat alarmı – Sessiz saatler: bu sürede alarm yok (4.9.9) |
+| `mw_quiet_from` | 22 | Fiyat alarmı – Sessizlik başlangıcı (saat) (4.9.9) |
+| `mw_quiet_to` | 8 | Fiyat alarmı – Sessizlik bitişi (saat) (4.9.9) |
+| `mw_quiet_do` | later | Fiyat alarmı – Sessiz saatlerdeki alarmlar (4.9.9) |
+| `mw_new_drop` | 10 | Fiyat alarmı – Bu kadar % düşünce haber ver (0 = hayır) (4.9.9) |
+| `mw_new_rise` | 0 | Fiyat alarmı – Bu kadar % yükselince haber ver (0 = hayır) (4.9.9) |
+| `mw_new_days` | 7 | Fiyat alarmı – Değişim şu süre içinde sayılır (4.9.9) |
+| `mw_new_once` | off | Fiyat alarmı – Yalnızca bir kez haber ver, sonra kapat (4.9.9) |
+| `mw_source` | lowest | Fiyat alarmı – Hangi fiyat geçerli (4.9.9) |
+| `mw_confirm` | 1 | Fiyat alarmı – Yalnızca art arda bu kadar denetimden sonra haber ver (4.9.9) |
+| `mw_rearm` | 3 | Fiyat alarmı – Fiyat bu kadar % geri dönünce yeniden hazır (4.9.9) |
+| `mw_more` | 10 | Fiyat alarmı – Fiyat bir bu kadar % daha değişirse yeniden haber ver (0 = hayır) (4.9.9) |
+| `mw_repeat_hours` | 0 | Fiyat alarmı – Sürdükçe şu kadar saatte bir hatırlat (0 = hayır) (4.9.9) |
+| `mw_min_sold` | 0 | Fiyat alarmı – Yalnızca 24 saatte en az bu kadar satıldıysa haber ver (4.9.9) |
+| `mw_pause` | 8 | Fiyat alarmı – İki soru arasındaki ara (saniye) (4.9.9) |
+| `mw_adapt` | on | Fiyat alarmı – “Çok fazla istek” sonrasında kendiliğinden yavaşla (4.9.9) |
+| `mw_rest_minutes` | 5 | Fiyat alarmı – "Çok fazla istek" sonrası ara (dakika, her seferinde ikiye katlanır) (4.9.9) |
+| `mw_log_most` | 200 | Fiyat alarmı – Saklanacak geçmiş alarm sayısı (4.9.9) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası
@@ -511,7 +533,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `started` = Bir şey başlatıldı |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `started` = Bir şey başlatıldı |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

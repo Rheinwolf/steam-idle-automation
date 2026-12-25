@@ -25,6 +25,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `inventory_log` / `steam_cache.db` (4.7.8) | Historia ekwipunku: Ile sztuk każdego przedmiotu było i kiedy, wraz z cenami. Istnieje tylko tutaj: „Odśwież” nic nie zmienia, a usunięcie jest ostateczne. |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Rynek Steam: każdy przedmiot z rynku Steam z ceną i ofertami. Odświeżenie przechodzi rynek od nowa i niczego nie usuwa. |
 | `market_history.db` (4.8.2) | Historie cen rynku: Ile kosztował dawniej każdy przedmiot na rynku Steam, w osobnym pliku (market_history.db). Odświeżanie wczytuje dalej to, czego brakuje. |
+| `market_watch.json` (4.9.9) | Obserwowane / Alarm cenowy |
 | `own_games.json` (4.1.5) | twoje własne gry z ostatnich minut, aby następny program nie wziął ich za inne urządzenie |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
 | `window_python.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |

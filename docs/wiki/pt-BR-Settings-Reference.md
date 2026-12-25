@@ -460,6 +460,28 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `mh_rest_minutes` | 5 | Pausa após “solicitações demais” (minutos, dobra a cada vez) (4.8.2) |
 | `mh_cap_gb` | 10 | Tamanho máximo deste arquivo (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Deixar sempre livre na unidade (GB) (4.8.2) |
+| `mw_on` | on | Alarme de preço – Verificar os preços da lista de observação (recomendado) (4.9.9) |
+| `mw_minutes` | 30 | Alarme de preço – Verificar a cada … minutos (4.9.9) |
+| `mw_desktop` | on | Alarme de preço – Mensagem neste PC (4.9.9) |
+| `mw_phone` | on | Alarme de preço – Mensagem no celular (4.9.9) |
+| `mw_quiet` | off | Alarme de preço – Horas de silêncio: nenhum alarme nesse período (4.9.9) |
+| `mw_quiet_from` | 22 | Alarme de preço – Silêncio a partir de (hora) (4.9.9) |
+| `mw_quiet_to` | 8 | Alarme de preço – Silêncio até (hora) (4.9.9) |
+| `mw_quiet_do` | later | Alarme de preço – Alarmes das horas de silêncio (4.9.9) |
+| `mw_new_drop` | 10 | Alarme de preço – Avisar quando cair … % (0 = não) (4.9.9) |
+| `mw_new_rise` | 0 | Alarme de preço – Avisar quando subir … % (0 = não) (4.9.9) |
+| `mw_new_days` | 7 | Alarme de preço – A mudança conta dentro de (4.9.9) |
+| `mw_new_once` | off | Alarme de preço – Avisar só uma vez e depois desligar (4.9.9) |
+| `mw_source` | lowest | Alarme de preço – Qual preço conta (4.9.9) |
+| `mw_confirm` | 1 | Alarme de preço – Avisar só depois de tantas verificações seguidas (4.9.9) |
+| `mw_rearm` | 3 | Alarme de preço – Pronto de novo quando o preço tiver voltado … % (4.9.9) |
+| `mw_more` | 10 | Alarme de preço – Avisar de novo se o preço mudar mais … % (0 = não) (4.9.9) |
+| `mw_repeat_hours` | 0 | Alarme de preço – Lembrar a cada … horas enquanto durar (0 = não) (4.9.9) |
+| `mw_min_sold` | 0 | Alarme de preço – Avisar só se pelo menos tantos foram vendidos em 24 horas (4.9.9) |
+| `mw_pause` | 8 | Alarme de preço – Pausa entre duas perguntas (segundos) (4.9.9) |
+| `mw_adapt` | on | Alarme de preço – Ficar mais lento sozinho depois de “muitas solicitações” (4.9.9) |
+| `mw_rest_minutes` | 5 | Alarme de preço – Pausa após “solicitações demais” (minutos, dobra a cada vez) (4.9.9) |
+| `mw_log_most` | 200 | Alarme de preço – Quantos alarmes anteriores guardar (4.9.9) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular
@@ -511,7 +533,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `push_day_max` | 100 | Máximo de mensagens por dia |
 | `push_click` | sim | Tocar numa mensagem abre o nosso app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | não | Avisos no Discord, Telegram e mais – Enviar avisos para cá (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `started` = Algo foi iniciado |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `started` = Algo foi iniciado |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sim | Mencionar os nomes dos jogos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | não | Chegar sempre sem som |
 | `out_discord_url` / `out_discord_card` | – / sim | Discord: URL do webhook (mantenha em segredo) / Como cartão colorido em vez de texto simples |

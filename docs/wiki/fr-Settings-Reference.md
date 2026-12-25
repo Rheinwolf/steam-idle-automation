@@ -460,6 +460,28 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `mh_rest_minutes` | 5 | Pause après « trop de requêtes » (minutes, doublée à chaque fois) (4.8.2) |
 | `mh_cap_gb` | 10 | Taille maximale de ce fichier (Go) (4.8.2) |
 | `mh_min_free_gb` | 5 | Toujours laisser libre sur le disque (Go) (4.8.2) |
+| `mw_on` | on | Alerte de prix – Vérifier les prix de la liste de suivi (conseillé) (4.9.9) |
+| `mw_minutes` | 30 | Alerte de prix – Vérifier toutes les … minutes (4.9.9) |
+| `mw_desktop` | on | Alerte de prix – Message sur ce PC (4.9.9) |
+| `mw_phone` | on | Alerte de prix – Message sur le téléphone (4.9.9) |
+| `mw_quiet` | off | Alerte de prix – Heures calmes : aucune alerte pendant ce temps (4.9.9) |
+| `mw_quiet_from` | 22 | Alerte de prix – Calme à partir de (heure) (4.9.9) |
+| `mw_quiet_to` | 8 | Alerte de prix – Calme jusqu'à (heure) (4.9.9) |
+| `mw_quiet_do` | later | Alerte de prix – Alertes des heures calmes (4.9.9) |
+| `mw_new_drop` | 10 | Alerte de prix – Prévenir quand il baisse de … % (0 = non) (4.9.9) |
+| `mw_new_rise` | 0 | Alerte de prix – Prévenir quand il monte de … % (0 = non) (4.9.9) |
+| `mw_new_days` | 7 | Alerte de prix – La variation compte sur (4.9.9) |
+| `mw_new_once` | off | Alerte de prix – Prévenir une seule fois, puis désactiver (4.9.9) |
+| `mw_source` | lowest | Alerte de prix – Quel prix compte (4.9.9) |
+| `mw_confirm` | 1 | Alerte de prix – Prévenir seulement après autant de vérifications de suite (4.9.9) |
+| `mw_rearm` | 3 | Alerte de prix – Prête à nouveau quand le prix est revenu de … % (4.9.9) |
+| `mw_more` | 10 | Alerte de prix – Prévenir encore si le prix bouge de … % de plus (0 = non) (4.9.9) |
+| `mw_repeat_hours` | 0 | Alerte de prix – Rappeler toutes les … heures tant que cela dure (0 = non) (4.9.9) |
+| `mw_min_sold` | 0 | Alerte de prix – Prévenir seulement si au moins autant ont été vendus en 24 heures (4.9.9) |
+| `mw_pause` | 8 | Alerte de prix – Pause entre deux questions (secondes) (4.9.9) |
+| `mw_adapt` | on | Alerte de prix – Ralentir de soi-même après « trop de requêtes » (4.9.9) |
+| `mw_rest_minutes` | 5 | Alerte de prix – Pause après « trop de requêtes » (minutes, doublée à chaque fois) (4.9.9) |
+| `mw_log_most` | 200 | Alerte de prix – Nombre d’alertes passées à garder (4.9.9) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile
@@ -511,7 +533,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `push_day_max` | 100 | Nombre maximal de messages par jour |
 | `push_click` | activé | Toucher un message ouvre notre application |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | désactivé | Messages vers Discord, Telegram et plus – Envoyer les messages ici (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `started` = Quelque chose a démarré |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `event` = Événements Steam (soldes, autocollants, dates), `check` = Fil d'alerte : surveiller le temps de jeu, `limit` = Toutes les places Steam sont prises, `net` = Panne d'internet, `morning` = Rapport du matin, `price` = Alerte de prix, `started` = Quelque chose a démarré |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | activé | Mentionner le nom des jeux |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | désactivé | Toujours arriver sans son |
 | `out_discord_url` / `out_discord_card` | – / activé | Discord: URL du webhook (à garder secrète) / Sous forme de carte colorée plutôt que de texte simple |

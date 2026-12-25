@@ -435,6 +435,7 @@ steam-idle serve playtime
 | 4.9.6 | Komunikator między komputerem a telefonami: czaty prywatne i grupowe, szyfrowane end-to-end | ✅ |
 | 4.9.7 | Zestawy osiągnięć z paskami i własnym celem; ręczne odblokowywanie pomija to, co nieosiągalne | ✅ |
 | 4.9.8 | Wiadomości na Discord, Telegram, Home Assistant lub własny adres, każde miejsce z własnym wyborem wiadomości i przyciskiem testu | ✅ |
+| 4.9.9 | Lista obserwowanych przedmiotów z rynku Steam z alarmem cenowym na PC i telefonie | ✅ |
 
 ## Społeczność
 

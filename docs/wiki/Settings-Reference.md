@@ -460,6 +460,28 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `mh_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.8.2) |
 | `mh_cap_gb` | 10 | This file may grow to at most (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Always leave this much free on the drive (GB) (4.8.2) |
+| `mw_on` | on | Price alarm – Check the prices of the watch list (recommended) (4.9.9) |
+| `mw_minutes` | 30 | Price alarm – Check every … minutes (4.9.9) |
+| `mw_desktop` | on | Price alarm – Message on this PC (4.9.9) |
+| `mw_phone` | on | Price alarm – Message on the phone (4.9.9) |
+| `mw_quiet` | off | Price alarm – Quiet hours: no alarm during this time (4.9.9) |
+| `mw_quiet_from` | 22 | Price alarm – Quiet from (hour) (4.9.9) |
+| `mw_quiet_to` | 8 | Price alarm – Quiet until (hour) (4.9.9) |
+| `mw_quiet_do` | later | Price alarm – Alarms from the quiet hours (4.9.9) |
+| `mw_new_drop` | 10 | Price alarm – Tell me when it falls by … % (0 = no) (4.9.9) |
+| `mw_new_rise` | 0 | Price alarm – Tell me when it rises by … % (0 = no) (4.9.9) |
+| `mw_new_days` | 7 | Price alarm – The change counts within (4.9.9) |
+| `mw_new_once` | off | Price alarm – Ring only once, then switch off (4.9.9) |
+| `mw_source` | lowest | Price alarm – Which price counts (4.9.9) |
+| `mw_confirm` | 1 | Price alarm – Only ring after this many checks in a row (4.9.9) |
+| `mw_rearm` | 3 | Price alarm – Ready to ring again once the price has gone back by … % (4.9.9) |
+| `mw_more` | 10 | Price alarm – Ring again if the price moves another … % (0 = no) (4.9.9) |
+| `mw_repeat_hours` | 0 | Price alarm – Remind me every … hours while it lasts (0 = no) (4.9.9) |
+| `mw_min_sold` | 0 | Price alarm – Only ring if at least this many were sold in 24 hours (4.9.9) |
+| `mw_pause` | 8 | Price alarm – Pause between two questions (seconds) (4.9.9) |
+| `mw_adapt` | on | Price alarm – Go slower by itself after "too many requests" (4.9.9) |
+| `mw_rest_minutes` | 5 | Price alarm – Break after "too many requests" (minutes, doubles each time) (4.9.9) |
+| `mw_log_most` | 200 | Price alarm – How many past alarms to keep (4.9.9) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
@@ -511,7 +533,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `started` = Something was started |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `started` = Something was started |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

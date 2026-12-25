@@ -460,6 +460,28 @@
 | `mh_rest_minutes` | 5 | 「請求過多」後的休息（分鐘，每次加倍） (4.8.2) |
 | `mh_cap_gb` | 10 | 此檔案的最大大小（GB） (4.8.2) |
 | `mh_min_free_gb` | 5 | 磁碟一律保留的可用空間（GB） (4.8.2) |
+| `mw_on` | on | 價格提醒 – 檢查關注清單的價格（建議） (4.9.9) |
+| `mw_minutes` | 30 | 價格提醒 – 檢查間隔（分鐘） (4.9.9) |
+| `mw_desktop` | on | 價格提醒 – 在這台電腦上顯示訊息 (4.9.9) |
+| `mw_phone` | on | 價格提醒 – 在手機上顯示訊息 (4.9.9) |
+| `mw_quiet` | off | 價格提醒 – 安靜時段：此期間不提醒 (4.9.9) |
+| `mw_quiet_from` | 22 | 價格提醒 – 安靜開始（點） (4.9.9) |
+| `mw_quiet_to` | 8 | 價格提醒 – 安靜結束（點） (4.9.9) |
+| `mw_quiet_do` | later | 價格提醒 – 安靜時段內的提醒 (4.9.9) |
+| `mw_new_drop` | 10 | 價格提醒 – 下跌多少 % 時通知（0 = 否） (4.9.9) |
+| `mw_new_rise` | 0 | 價格提醒 – 上漲多少 % 時通知（0 = 否） (4.9.9) |
+| `mw_new_days` | 7 | 價格提醒 – 變動的計算範圍 (4.9.9) |
+| `mw_new_once` | off | 價格提醒 – 只提醒一次，然後關閉 (4.9.9) |
+| `mw_source` | lowest | 價格提醒 – 以哪個價格為準 (4.9.9) |
+| `mw_confirm` | 1 | 價格提醒 – 連續檢查到多少次才提醒 (4.9.9) |
+| `mw_rearm` | 3 | 價格提醒 – 價格回調多少 % 後重新待命 (4.9.9) |
+| `mw_more` | 10 | 價格提醒 – 價格再變動多少 % 時再次提醒（0 = 否） (4.9.9) |
+| `mw_repeat_hours` | 0 | 價格提醒 – 持續期間每隔幾小時提醒一次（0 = 否） (4.9.9) |
+| `mw_min_sold` | 0 | 價格提醒 – 僅在 24 小時內至少售出這麼多件時提醒 (4.9.9) |
+| `mw_pause` | 8 | 價格提醒 – 兩次詢問之間的間隔（秒） (4.9.9) |
+| `mw_adapt` | on | 價格提醒 – 出現「請求過多」後自動放慢 (4.9.9) |
+| `mw_rest_minutes` | 5 | 價格提醒 – 「請求過多」後的休息（分鐘，每次加倍） (4.9.9) |
+| `mw_log_most` | 200 | 價格提醒 – 保留多少筆以往提醒 (4.9.9) |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -511,7 +533,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `started` = 有工作啟動 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `started` = 有工作啟動 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

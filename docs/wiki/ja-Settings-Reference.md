@@ -460,6 +460,28 @@
 | `mh_rest_minutes` | 5 | 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍） (4.8.2) |
 | `mh_cap_gb` | 10 | このファイルの最大サイズ（GB） (4.8.2) |
 | `mh_min_free_gb` | 5 | ドライブに必ず残す空き容量（GB） (4.8.2) |
+| `mw_on` | on | 価格アラーム – ウォッチリストの価格を確認する（推奨） (4.9.9) |
+| `mw_minutes` | 30 | 価格アラーム – 確認する間隔（分） (4.9.9) |
+| `mw_desktop` | on | 価格アラーム – この PC に通知 (4.9.9) |
+| `mw_phone` | on | 価格アラーム – スマホに通知 (4.9.9) |
+| `mw_quiet` | off | 価格アラーム – おやすみ時間：この間はアラームを出さない (4.9.9) |
+| `mw_quiet_from` | 22 | 価格アラーム – 静かな時間の開始（時） (4.9.9) |
+| `mw_quiet_to` | 8 | 価格アラーム – 静かな時間の終了（時） (4.9.9) |
+| `mw_quiet_do` | later | 価格アラーム – おやすみ時間中のアラーム (4.9.9) |
+| `mw_new_drop` | 10 | 価格アラーム – 何 % 下がったら知らせるか（0 = なし） (4.9.9) |
+| `mw_new_rise` | 0 | 価格アラーム – 何 % 上がったら知らせるか（0 = なし） (4.9.9) |
+| `mw_new_days` | 7 | 価格アラーム – 変動を数える期間 (4.9.9) |
+| `mw_new_once` | off | 価格アラーム – 一度だけ知らせてオフにする (4.9.9) |
+| `mw_source` | lowest | 価格アラーム – 対象の価格 (4.9.9) |
+| `mw_confirm` | 1 | 価格アラーム – 連続で何回確認できたら知らせるか (4.9.9) |
+| `mw_rearm` | 3 | 価格アラーム – 価格が何 % 戻ったら再び知らせるか (4.9.9) |
+| `mw_more` | 10 | 価格アラーム – 価格がさらに何 % 動いたらもう一度知らせるか（0 = なし） (4.9.9) |
+| `mw_repeat_hours` | 0 | 価格アラーム – 続いている間、何時間ごとに知らせるか（0 = なし） (4.9.9) |
+| `mw_min_sold` | 0 | 価格アラーム – 24 時間にこの数以上売れた場合だけ知らせる (4.9.9) |
+| `mw_pause` | 8 | 価格アラーム – 質問と質問の間隔（秒） (4.9.9) |
+| `mw_adapt` | on | 価格アラーム – 「リクエストが多すぎます」の後は自動で遅くする (4.9.9) |
+| `mw_rest_minutes` | 5 | 価格アラーム – 「リクエストが多すぎます」の後の休憩（分、毎回 2 倍） (4.9.9) |
+| `mw_log_most` | 200 | 価格アラーム – 残しておく過去のアラームの数 (4.9.9) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン
@@ -511,7 +533,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `started` = 何かが開始された |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |
