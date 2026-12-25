@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.9.2] – 2026-12-25
+
+### Added – Unlock pace after real profiles
+- **Several profiles:** Up to five public profiles can serve as template. The app takes the first one that fits or the one with the most achievements. It passes over profiles that are private, have too few unlock times or got most achievements in the same moment.
+- **Fits your time:** Take order and pauses or only the order, and stretch or shrink the whole template to the hours you want. Achievements the profile lacks can go in between, where their worldwide rate fits. On request nothing is unlocked at night.
+- **Preview per game:** “Pace template” in the achievements of a game shows order, pause and expected time before anything happens. Every game can have its own profile.
+- **Little is kept:** Only the achievement names and the seconds between them, no name, no SteamID, no date. A paused game goes on with the same template, even offline (30 days, adjustable, deletable on the cache page).
+
 ## [4.9.0] – 2026-12-25
 
 ### Added – The Android app updates itself

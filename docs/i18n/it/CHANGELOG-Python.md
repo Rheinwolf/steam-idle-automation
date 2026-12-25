@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.9.2] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Corretto – La finestra restava ferma anche se lavorava solo lo sfondo

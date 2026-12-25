@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.9.2] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Fixed – The window stood still although only the background was busy

@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.9.2] – 2026-12-25
+
+### Toegevoegd – Ontgrendeltempo volgens echte profielen
+- **Meerdere profielen:** Tot vijf openbare profielen kunnen als sjabloon dienen. De app neemt het eerste dat past of het profiel met de meeste achievements. Profielen die privé zijn, te weinig tijdstippen hebben of de meeste achievements op hetzelfde moment kregen, slaat hij over.
+- **Past bij jouw tijd:** Neem volgorde en pauzes over of alleen de volgorde, en rek het hele sjabloon uit of kort het in tot de uren die je wilt. Achievements die het profiel mist, kunnen ertussen komen waar hun wereldwijde percentage past. Op verzoek wordt 's nachts niets ontgrendeld.
+- **Voorbeeld per spel:** “Temposjabloon” bij de achievements van een spel toont volgorde, pauze en verwachte tijd voordat er iets gebeurt. Elk spel kan een eigen profiel hebben.
+- **Weinig wordt bewaard:** Alleen de namen van achievements en de seconden ertussen, geen naam, geen SteamID, geen datum. Een gepauzeerd spel gaat verder met hetzelfde sjabloon, ook offline (30 dagen, instelbaar, te verwijderen op de cachepagina).
+
 ## [4.9.0] – 2026-12-25
 
 ### Toegevoegd – De Android-app werkt zichzelf bij

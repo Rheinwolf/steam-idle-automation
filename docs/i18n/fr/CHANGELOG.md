@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.9.2] – 2026-12-25
+
+### Ajouté – Rythme de déblocage d'après de vrais profils
+- **Plusieurs profils :** Jusqu'à cinq profils publics peuvent servir de modèle. L'application prend le premier qui convient ou celui qui a le plus de succès. Elle ignore les profils privés, ceux qui ont trop peu de succès datés et ceux qui ont reçu la plupart des succès au même moment.
+- **Adapté à votre temps :** Reprenez l'ordre et les pauses ou seulement l'ordre, et étirez ou réduisez tout le modèle aux heures voulues. Les succès absents du profil peuvent se placer entre les autres, là où leur taux mondial convient. Sur demande, rien n'est débloqué la nuit.
+- **Aperçu par jeu :** « Modèle de rythme » dans les succès d'un jeu montre l'ordre, la pause et l'heure prévue avant que quoi que ce soit n'arrive. Chaque jeu peut avoir son propre profil.
+- **Peu de données gardées :** Seulement les noms des succès et les secondes entre eux, ni nom, ni SteamID, ni date. Un jeu en pause continue avec le même modèle, même hors ligne (30 jours, réglable, effaçable sur la page du cache).
+
 ## [4.9.0] – 2026-12-25
 
 ### Ajouté – L'app Android se met à jour elle-même

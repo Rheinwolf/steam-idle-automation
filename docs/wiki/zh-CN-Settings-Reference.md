@@ -240,8 +240,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 第一个成就之前的等待时间（分钟） |
 | `ach_pace_friend` | – | 好友（SteamID64、个人资料链接或自定义名称） |
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
-| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `skip` = 保持锁定 |
+| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `blend` = 插在中间，放到全球解锁率合适的位置 / `skip` = 保持锁定 |
 | `ach_pace_fallback` | `global` | 个人资料中没有某个游戏的数据时: `global` = 使用全球解锁率 / `skip` = 不处理该游戏 |
+| `ach_pace_more` | – | 更多个人资料（用逗号分隔） (4.9.2) |
+| `ach_pace_pick` | `first` | 有多个个人资料时：: `first` = 使用第一个合适的 / `most` = 使用成就最多的 (4.9.2) |
+| `ach_pace_take` | `both` | 从个人资料中采用：: `both` = 顺序和间隔 / `order` = 仅顺序 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 每个游戏的时长：: `speed` = 与个人资料相同，按速度调整 / `total` = 拉长或缩短到下方设置的时间 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 个人资料中至少要有解锁时间的成就（%，0 = 不限） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 同一时刻解锁的超过此比例则跳过该个人资料（%，100 = 从不） (4.9.2) |
+| `ach_pace_keep_days` | 30 | 保留模板（天，0 = 每次都询问 Steam） (4.9.2) |
+| `ach_pace_night` | 关 | 夜间不解锁 (4.9.2) |
+| `ach_pace_night_from` | 23 | 安静开始（点） (4.9.2) |
+| `ach_pace_night_to` | 7 | 安静结束（点） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜间结束后随机推迟最多 … 分钟再继续 (4.9.2) |
+| `ach_pace_games` | – | 此游戏专用的个人资料 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解锁成就上限、最低解锁率、最低进度、排除哪些游戏、稀有成就的权重 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解锁率的有效期、同时读取的游戏数、两次请求之间的间隔 |
 | `ach_guide_*` | `steam` | 指南搜索：网站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自定义地址、附加词语、精确短语、Steam 上的排序 |

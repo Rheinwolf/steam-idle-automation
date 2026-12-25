@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.9.2] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Düzeltildi – Yalnızca arka plan çalışırken pencere donuyordu

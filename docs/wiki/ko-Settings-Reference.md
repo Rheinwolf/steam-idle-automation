@@ -240,8 +240,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 첫 도전 과제 전 대기 시간 (분) |
 | `ach_pace_friend` | – | 친구 (SteamID64, 프로필 링크 또는 사용자 지정 이름) |
 | `ach_pace_friend_speed` | 1 | 속도 (2 = 친구보다 두 배 빠름) |
-| `ach_pace_missing` | `global` | 친구에게 없는 도전 과제: `global` = 이후 전 세계 해제율순으로 해제 / `skip` = 잠긴 상태로 두기 |
+| `ach_pace_missing` | `global` | 친구에게 없는 도전 과제: `global` = 이후 전 세계 해제율순으로 해제 / `blend` = 전 세계 해제율이 맞는 자리에 끼워 넣어 해제 / `skip` = 잠긴 상태로 두기 |
 | `ach_pace_fallback` | `global` | 프로필에 게임 정보가 없을 때: `global` = 전 세계 해제율 사용 / `skip` = 그 게임은 건드리지 않기 |
+| `ach_pace_more` | – | 다른 프로필 (쉼표로 구분) (4.9.2) |
+| `ach_pace_pick` | `first` | 프로필이 여러 개일 때: `first` = 맞는 첫 번째 프로필 사용 / `most` = 도전 과제가 가장 많은 프로필 사용 (4.9.2) |
+| `ach_pace_take` | `both` | 프로필에서 가져올 것: `both` = 순서와 간격 / `order` = 순서만 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 게임 한 개의 길이: `speed` = 프로필과 같게, 속도로 조절 / `total` = 아래에 설정한 시간에 맞춰 늘리거나 줄이기 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 프로필에 해제 시각이 있어야 하는 도전 과제 (%, 0 = 상관없음) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 이보다 많이 한꺼번에 해제된 프로필은 건너뛰기 (%, 100 = 안 함) (4.9.2) |
+| `ach_pace_keep_days` | 30 | 템플릿 보관 (일, 0 = 매번 Steam에 묻기) (4.9.2) |
+| `ach_pace_night` | 꺼짐 | 밤에는 해제하지 않기 (4.9.2) |
+| `ach_pace_night_from` | 23 | 조용한 시간 시작(시) (4.9.2) |
+| `ach_pace_night_to` | 7 | 조용한 시간 끝(시) (4.9.2) |
+| `ach_pace_night_spread` | 45 | 밤이 끝난 뒤 무작위로 최대 …분 후에 계속 (4.9.2) |
+| `ach_pace_games` | – | 이 게임 전용 프로필 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 가장 빠른 100 %: 정렬(`effort`, `rarest`, `open`, `progress`, `hours`), 남은 도전 과제 최대 수, 최저 해제율, 최저 진행률, 제외할 게임, 희귀 과제의 비중 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 전 세계 해제율의 유효 기간, 동시에 읽는 게임 수, 요청 사이의 간격 |
 | `ach_guide_*` | `steam` | 공략 검색: 사이트(`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), 직접 정한 주소, 추가 단어, 정확한 구문, Steam 정렬 순서 |

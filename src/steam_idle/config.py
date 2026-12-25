@@ -592,6 +592,19 @@ class Settings:
     ach_pace_friend_speed: float = 1.0
     ach_pace_missing: str = "global"
     ach_pace_fallback: str = "global"
+    # v4.9.2: several profiles, what makes a good template, quiet nights
+    ach_pace_more: str = ""
+    ach_pace_pick: str = "first"              # first (that fits) | most (achievements)
+    ach_pace_take: str = "both"               # both | order (only the order)
+    ach_pace_stretch: str = "speed"           # speed | total (the whole game takes ach_pace_hours/minutes)
+    ach_pace_min_cover: int = 20
+    ach_pace_max_bulk: int = 50
+    ach_pace_keep_days: int = 30
+    ach_pace_night: bool = False
+    ach_pace_night_from: int = 23
+    ach_pace_night_to: int = 7
+    ach_pace_night_spread: int = 45
+    ach_pace_games: dict = field(default_factory=dict)      # {AppID: profile} a template of its own
     # v4.0.8 quickest 100 %, guide search and unlocks per day (ach_extras.DEFAULTS)
     ach_fast_sort: str = "effort"
     ach_fast_max_open: int = 0
@@ -1612,6 +1625,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import ach_extras, unlock_pacing
     for key, value in (*unlock_pacing.options_from(settings).items(), *ach_extras.options_from(settings).items()):
         setattr(settings, key, value)
+    settings.ach_pace_games = unlock_pacing.clean_games(settings.ach_pace_games)
     from . import pictures, slot_share, updater
     for key, value in updater.options_from(settings).items():
         setattr(settings, key, value)

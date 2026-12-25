@@ -240,8 +240,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 第一個成就之前的等待時間（分鐘） |
 | `ach_pace_friend` | – | 好友（SteamID64、個人檔案連結或自訂名稱） |
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
-| `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `skip` = 保持鎖定 |
+| `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `blend` = 插在中間，放到全球解鎖率合適的位置 / `skip` = 保持鎖定 |
 | `ach_pace_fallback` | `global` | 個人檔案中沒有某個遊戲的資料時: `global` = 使用全球解鎖率 / `skip` = 不處理該遊戲 |
+| `ach_pace_more` | – | 更多個人檔案（以逗號分隔） (4.9.2) |
+| `ach_pace_pick` | `first` | 有多個個人檔案時：: `first` = 使用第一個合適的 / `most` = 使用成就最多的 (4.9.2) |
+| `ach_pace_take` | `both` | 從個人檔案採用：: `both` = 順序和間隔 / `order` = 僅順序 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 每個遊戲的時長：: `speed` = 與個人檔案相同，依速度調整 / `total` = 拉長或縮短到下方設定的時間 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 個人檔案中至少要有解鎖時間的成就（%，0 = 不限） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 同一時刻解鎖的超過此比例則略過該個人檔案（%，100 = 從不） (4.9.2) |
+| `ach_pace_keep_days` | 30 | 保留範本（天，0 = 每次都詢問 Steam） (4.9.2) |
+| `ach_pace_night` | 關 | 夜間不解鎖 (4.9.2) |
+| `ach_pace_night_from` | 23 | 安靜開始（點） (4.9.2) |
+| `ach_pace_night_to` | 7 | 安靜結束（點） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜間結束後隨機延後最多 … 分鐘再繼續 (4.9.2) |
+| `ach_pace_games` | – | 此遊戲專用的個人檔案 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解鎖成就上限、最低解鎖率、最低進度、排除哪些遊戲、稀有成就的權重 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解鎖率的有效期、同時讀取的遊戲數、兩次請求之間的間隔 |
 | `ach_guide_*` | `steam` | 指南搜尋：網站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自訂網址、附加詞語、精確片語、Steam 上的排序 |
