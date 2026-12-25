@@ -19,7 +19,7 @@ from .. import rank_hunter as rh
 from ..rank_engine import Views
 from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from .ach_table import AchTable
-from .common import in_background, mnemonic_safe, plain
+from .common import add_tabs, in_background, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
 
@@ -180,8 +180,7 @@ class RankCard(SimpleCardWidget):
         top.addWidget(StrongBodyLabel(t("rk_title"), self))
         top.addSpacing(12)
         self.pick = SegmentedWidget(self)
-        for name in rh.VIEWS:
-            self.pick.addItem(name, plain(t("rank_view_" + name)), lambda _c=False, name=name: self.choose(name))
+        add_tabs(self.pick, ((name, plain(t("rank_view_" + name))) for name in rh.VIEWS), self.choose)
         self.pick.setCurrentItem(win.settings.rank_view)
         top.addWidget(self.pick)
         top.addStretch(1)
