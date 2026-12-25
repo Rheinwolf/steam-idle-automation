@@ -425,6 +425,28 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `mh_rest_minutes` | 5 | Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (4.8.2) |
 | `mh_cap_gb` | 10 | Tamaño máximo de este archivo (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Dejar siempre libre en la unidad (GB) (4.8.2) |
+| `mw_on` | on | Alarma de precio – Comprobar los precios de la lista de seguimiento (recomendado) (4.9.9) |
+| `mw_minutes` | 30 | Alarma de precio – Comprobar cada … minutos (4.9.9) |
+| `mw_desktop` | on | Alarma de precio – Mensaje en este PC (4.9.9) |
+| `mw_phone` | on | Alarma de precio – Mensaje en el teléfono (4.9.9) |
+| `mw_quiet` | off | Alarma de precio – Horas de silencio: sin alarmas en ese tiempo (4.9.9) |
+| `mw_quiet_from` | 22 | Alarma de precio – Silencio desde (hora) (4.9.9) |
+| `mw_quiet_to` | 8 | Alarma de precio – Silencio hasta (hora) (4.9.9) |
+| `mw_quiet_do` | later | Alarma de precio – Alarmas de las horas de silencio (4.9.9) |
+| `mw_new_drop` | 10 | Alarma de precio – Avisar cuando baje un … % (0 = no) (4.9.9) |
+| `mw_new_rise` | 0 | Alarma de precio – Avisar cuando suba un … % (0 = no) (4.9.9) |
+| `mw_new_days` | 7 | Alarma de precio – El cambio cuenta dentro de (4.9.9) |
+| `mw_new_once` | off | Alarma de precio – Avisar una sola vez y luego desactivar (4.9.9) |
+| `mw_source` | lowest | Alarma de precio – Qué precio cuenta (4.9.9) |
+| `mw_confirm` | 1 | Alarma de precio – Avisar solo tras tantas comprobaciones seguidas (4.9.9) |
+| `mw_rearm` | 3 | Alarma de precio – Lista de nuevo cuando el precio haya vuelto un … % (4.9.9) |
+| `mw_more` | 10 | Alarma de precio – Avisar otra vez si el precio se mueve otro … % (0 = no) (4.9.9) |
+| `mw_repeat_hours` | 0 | Alarma de precio – Recordar cada … horas mientras dure (0 = no) (4.9.9) |
+| `mw_min_sold` | 0 | Alarma de precio – Avisar solo si se vendieron al menos tantos en 24 horas (4.9.9) |
+| `mw_pause` | 8 | Alarma de precio – Pausa entre dos preguntas (segundos) (4.9.9) |
+| `mw_adapt` | on | Alarma de precio – Ir más despacio por sí solo tras «demasiadas solicitudes» (4.9.9) |
+| `mw_rest_minutes` | 5 | Alarma de precio – Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (4.9.9) |
+| `mw_log_most` | 200 | Alarma de precio – Cuántas alarmas anteriores guardar (4.9.9) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil

@@ -137,6 +137,7 @@ class MarketView(QWidget):
         menu = RoundMenu(parent=self)
         for icon, key, fn in (
                 (FIF.HISTORY, "ph_title", lambda: self.history(thing)),
+                (FIF.TAG, "mw_add", lambda: self.page.watch.add((x.market_key, x.name, self.game_name(x)) for x in rows)),
                 (FIF.GLOBE, "mk_open_market", lambda: [webbrowser.open(mk.market_url(x.market_key)) for x in rows[:5]]),
                 (FIF.COPY, "ss_ctx_copy_name",
                  lambda: QApplication.clipboard().setText("\n".join(x.name for x in rows)))):

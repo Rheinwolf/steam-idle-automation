@@ -32,6 +32,11 @@ Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias
 - **«Con qué frecuencia actualizar»:** tus artículos (cada día) y todo el mercado (cada 7 días, antes 30) tienen ahora su propio intervalo, de cada día a cada año o solo a mano. Antes de cargar todo el mercado cada día, el programa avisa con cifras: unos 14 GB de descarga al mes.
 - **Cargado una vez, continuado gratis:** después, cada actualización de la lista del mercado añade el precio nuevo. La vista del mercado tiene una columna de 30 días y un gráfico se abre sin volver a preguntar a Steam.
 
+### Una lista de seguimiento con alarma de precio para el mercado de Steam (4.9.9)
+- **«Lista de seguimiento» en el inventario:** añade artículos con clic derecho, desde tu inventario o todo el mercado, o con el enlace de una página del mercado. Para cada uno eliges un precio deseado mínimo y máximo, un cambio en porcentaje, el periodo y un intervalo propio.
+- **Solo avisa:** la alarma nunca compra ni vende nada y pregunta a Steam sin tu sesión. Avisa una vez, vuelve a estar lista cuando el precio ha retrocedido y llega al PC y al móvil. En las horas de silencio espera a que terminen.
+- **«Alarma de precio» en los ajustes:** cada cuánto comprueba, qué precio cuenta, cuántas comprobaciones seguidas hacen falta, recordatorios, horas de silencio y la pausa entre dos preguntas. Si es demasiado para Steam, va más despacio por sí sola.
+
 ### El inventario lo recuerda todo (4.7.6)
 - **El contenido y los precios se quedan:** la página Inventario se abre al instante con lo último que sabía, incluso sin internet o sin sesión. Los precios viejos se ven en gris en vez de desaparecer. Nunca se vende según un precio viejo; antes se vuelve a preguntar a Steam.
 - **«Historial de precios»:** el clic derecho en un artículo muestra su gráfico con las unidades vendidas; además hay una columna con la tendencia de 30 días y exportación a CSV. «Valor en el tiempo» muestra cuánto valía tu inventario día a día.

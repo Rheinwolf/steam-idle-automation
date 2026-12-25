@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.9.9] – 2026-12-25
+
+### Adicionado – Uma lista de observação com alarme de preço para o mercado da Steam
+- **“Lista de observação” no inventário:** coloque itens com o botão direito, do seu inventário ou de todo o mercado, ou pelo link de uma página do mercado. Para cada um você escolhe um preço desejado mínimo e máximo, uma mudança em porcentagem, o período e um intervalo próprio.
+- **Ele só avisa:** o alarme nunca compra nem vende nada e consulta a Steam sem o seu login. Avisa uma vez, fica pronto de novo quando o preço volta e chega ao PC e ao celular. Nas horas de silêncio, espera até elas acabarem.
+- **“Alarme de preço” nas configurações:** com que frequência verifica, qual preço conta, quantas verificações seguidas são necessárias, lembretes, horas de silêncio e a pausa entre duas perguntas. Se for demais para a Steam, ele fica mais lento sozinho.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

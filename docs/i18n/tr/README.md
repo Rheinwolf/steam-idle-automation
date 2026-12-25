@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.7 | Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler | ✅ |
 | 4.8.8 | Android uygulaması: Pixel görünümüyle sıfırdan yapıldı | ✅ |
 | 4.8.9 | İnternet kesintisi: oyunlar çalışmaya devam eder, sonra uygulama Steam ile karşılaştırır ve telefondaki bilgi panosu sonucu gösterir | ✅ |
+| 4.9.9 | Steam pazarındaki eşyalar için PC ve telefonda fiyat alarmlı bir izleme listesi | ✅ |
 
 ## Topluluk
 

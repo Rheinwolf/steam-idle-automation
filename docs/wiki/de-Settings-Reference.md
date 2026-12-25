@@ -425,6 +425,28 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `mh_rest_minutes` | 5 | Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.8.2) |
 | `mh_cap_gb` | 10 | Diese Datei darf höchstens so groß werden (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | So viel bleibt auf dem Laufwerk immer frei (GB) (4.8.2) |
+| `mw_on` | on | Preisalarm – Preise der Merkliste prüfen (empfohlen) (4.9.9) |
+| `mw_minutes` | 30 | Preisalarm – Prüfen alle … Minuten (4.9.9) |
+| `mw_desktop` | on | Preisalarm – Meldung auf diesem PC (4.9.9) |
+| `mw_phone` | on | Preisalarm – Meldung auf dem Handy (4.9.9) |
+| `mw_quiet` | off | Preisalarm – Ruhezeit: In dieser Zeit kommt kein Alarm (4.9.9) |
+| `mw_quiet_from` | 22 | Preisalarm – Ruhe ab (Uhr) (4.9.9) |
+| `mw_quiet_to` | 8 | Preisalarm – Ruhe bis (Uhr) (4.9.9) |
+| `mw_quiet_do` | later | Preisalarm – Alarme aus der Ruhezeit (4.9.9) |
+| `mw_new_drop` | 10 | Preisalarm – Melden, wenn er um … % fällt (0 = nein) (4.9.9) |
+| `mw_new_rise` | 0 | Preisalarm – Melden, wenn er um … % steigt (0 = nein) (4.9.9) |
+| `mw_new_days` | 7 | Preisalarm – Die Änderung zählt innerhalb von (4.9.9) |
+| `mw_new_once` | off | Preisalarm – Nur einmal melden, dann ausschalten (4.9.9) |
+| `mw_source` | lowest | Preisalarm – Welcher Preis zählt (4.9.9) |
+| `mw_confirm` | 1 | Preisalarm – Erst nach so vielen Prüfungen hintereinander melden (4.9.9) |
+| `mw_rearm` | 3 | Preisalarm – Wieder scharf, sobald der Preis um … % zurückgegangen ist (4.9.9) |
+| `mw_more` | 10 | Preisalarm – Noch einmal melden, wenn sich der Preis um weitere … % bewegt (0 = nein) (4.9.9) |
+| `mw_repeat_hours` | 0 | Preisalarm – Alle … Stunden erinnern, solange es so bleibt (0 = nein) (4.9.9) |
+| `mw_min_sold` | 0 | Preisalarm – Nur melden, wenn in 24 Stunden mindestens so viele verkauft wurden (4.9.9) |
+| `mw_pause` | 8 | Preisalarm – Pause zwischen zwei Fragen (Sekunden) (4.9.9) |
+| `mw_adapt` | on | Preisalarm – Nach „zu viele Anfragen“ von selbst langsamer fragen (4.9.9) |
+| `mw_rest_minutes` | 5 | Preisalarm – Pause nach „zu viele Anfragen“ (Minuten, verdoppelt sich jedes Mal) (4.9.9) |
+| `mw_log_most` | 200 | Preisalarm – So viele bisherige Alarme aufheben (4.9.9) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung

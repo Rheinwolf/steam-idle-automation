@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.7 | Cacciatore di classifiche: confrontare solo i giochi a pagamento, ore in diretta su iPhone | ✅ |
 | 4.8.8 | App Android: rifatta da zero nello stile Pixel | ✅ |
 | 4.8.9 | Internet assente: i giochi continuano, poi l'app confronta con Steam e un pannello sul telefono mostra il risultato | ✅ |
+| 4.9.9 | Una lista osservati per gli oggetti del mercato di Steam con avviso di prezzo su PC e telefono | ✅ |
 
 ## Comunità
 

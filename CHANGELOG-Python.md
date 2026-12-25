@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.9.9] – 2026-12-25
+
+### Added – A watch list with a price alarm for the Steam market
+- **“Watch list” in the inventory:** Put items on it with a right-click, from your inventory or the whole market, or by the link of a market page. For each one you choose a lowest and a highest wish price, a rise or fall in percent, the time span and its own interval.
+- **It only tells you:** The alarm never buys or sells anything and asks Steam without your login. It rings once, is ready again when the price has gone back, and comes to the PC and the phone. In the quiet hours it waits until they are over.
+- **“Price alarm” in the settings:** How often it checks, which price counts, how many checks in a row it takes, reminders, quiet hours and the pause between two questions. Under heavy load it slows down by itself.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
 ## [4.8.9] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).
