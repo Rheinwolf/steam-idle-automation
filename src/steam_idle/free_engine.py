@@ -30,7 +30,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            CLAIM_RATE_LIMITED, CLAIM_SKIPPED, PLAYTEST_GRANTED, PLAYTEST_GRANTED_TEXT,
                            PLAYTEST_REQUESTED_TEXT, RETRY_ALL_CATEGORIES, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
                            SKIP_CAT_OWNED,
-                           SORT_MOST_ACHIEVEMENTS, STATUS_TABS, ClaimedHistory, FreeItem, FreePackageCache,
+                           SORT_MOST_ACHIEVEMENTS, STATUS_TAB_CLAIMED, STATUS_TABS, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession, cached_kinds_view,
                            claim_free_license, count_status_tabs, fetch_free_achievement_counts, internet_available,
                            load_claimed, load_free_cache, no_free_sub_detail, resolve_free_subid, rewalk_free_searches,
@@ -454,7 +454,9 @@ class FreeEngine(ClaimMixin):
     def _build_view(self) -> FreeView:
         with self._lock:
             catalog_items, states = list(self.items), dict(self.states)
-            total, complete = max(self.total, len(self.items)), self.complete
+            # Only a search that is not through yet leaves something out there to load.
+            missing = 0 if self.complete else max(0, self.total - len(self.items))
+            complete = self.complete
             imported = list(self.imported)
         owned_apps, owned_subs, hist = self.owned()
         groups: dict[str, list[Entry]] = {"active": [], "open": [], "done": [], "owned": []}
@@ -474,8 +476,8 @@ class FreeEngine(ClaimMixin):
         if known:
             some = [a for a in known if a > 0]
             self._open_ach_share, self._open_avg_ach = len(some) / len(known), sum(some) / len(some) if some else 12.0
-        loaded = len(catalog_items) + len(imported)
-        grand_total = max(total + len(imported), len(entries))
+        loaded = len(entries)      # finds of the listener, free DLCs and imports are in the list as well
+        grand_total = loaded + missing
         shown = free_live.finds_first(sort_view_entries(entries, self.settings.free_sort_by, self.seed),
                                       self.front(), lambda e: e[0].key if e[1] == WAITING else "")
         return FreeView(shown, count_status_tabs(entries),
@@ -534,10 +536,12 @@ class FreeEngine(ClaimMixin):
         if self.scanning:
             self._scan_stop.set()
         else:
-            self.scan()
+            self.scan(by_hand=True)
 
-    def scan(self, fresh: bool = False) -> bool:
-        """Search the whole Store; carries on where the last search stopped, or from the start (``fresh``)."""
+    def scan(self, fresh: bool = False, by_hand: bool = False) -> bool:
+        """Search the whole Store; carries on where the last search stopped, or from the start (``fresh``).
+
+        ``by_hand``: somebody clicked, so the result is also told while the status line belongs to the claimer."""
         if self._blocked():
             return False
         if not self.has_source():
@@ -547,10 +551,10 @@ class FreeEngine(ClaimMixin):
             if self.scanning or self.closed.is_set():
                 return False
             self._set(scanning=True)
-        self._spawn("free-scan", lambda: self._scan(fresh))
+        self._spawn("free-scan", lambda: self._scan(fresh, by_hand))
         return True
 
-    def _scan(self, fresh: bool) -> None:
+    def _scan(self, fresh: bool, by_hand: bool = False) -> None:
         t, s, flt = self.t, self.settings, self.current_filter()
         generation = self._generation
         stop = self._scan_stop = threading.Event()
@@ -607,18 +611,20 @@ class FreeEngine(ClaimMixin):
             with self._lock:
                 self.items, self.complete = shown, entry.complete
                 self.total = max(entry.total, len(shown))
-            owned_apps, owned_subs, hist = self.owned()
-            owned = sum(1 for it in shown if it.appid is not None and (it.appid in owned_apps or it.appid in hist.appids)
-                        or it.subid is not None and (it.subid in owned_subs or it.subid in hist.subids))
-            numbers = {"loaded": f"{len(shown):,}", "total": f"{self.total:,}", "top": self._top(shown)}
-            line = t("free_stream_done", open=f"{len(shown) - owned:,}", owned=f"{owned:,}", **numbers) \
-                if entry.complete else t("free_cache_loaded", state=t("free_cache_partial"), **numbers)
+            view = self._build_view()      # the same numbers as on the page
+            line = t("free_stream_done" if entry.complete else "free_cache_loaded", loaded=f"{view.loaded:,}",
+                     total=f"{view.total:,}", top=self._top(shown), open=f"{view.open:,}",
+                     owned=f"{view.counts[STATUS_TAB_CLAIMED]:,}", state=t("free_cache_partial"))
             self._line(line)
             self.log(line)
+            if by_hand and self.claiming:
+                self.notice(line)
             self._load_refine_details()
         elif error:
             self._line(error)
             self.log(f"Free Packages scan error: {error}")
+            if by_hand and self.claiming:
+                self.notice(error, True)
         self._set(scanning=False)
         self._changed()
 

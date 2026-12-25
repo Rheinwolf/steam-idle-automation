@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 2.4.4 | Na życzenie historia cen każdego przedmiotu na rynku Steam oraz osobne odstępy aktualizacji dla twoich przedmiotów i całego rynku | ✅ |
 | 2.4.5 | Osiągnięcia z brakującego DLC nie wstrzymują już sesji, a program pokazuje, w którym DLC jest reszta i ile kosztuje | ✅ |
 | 2.4.6 | Free Packages szuka darmowych DLC do każdej gry i dodaje je zaraz po niej | ✅ |
+| 2.4.7 | Free Packages znów liczy poprawnie: koniec z „niewczytanymi” pakietami, które już są na liście | ✅ |
 
 ## Społeczność
 
