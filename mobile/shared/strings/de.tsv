@@ -606,6 +606,7 @@ chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
 chat_key_days	Neuer Briefschlüssel nach
 chat_keep_days	Nachrichten auf diesem Gerät löschen nach
 ch_day_1	1 Tag
+ch_shut	Der Schlüsselbund gibt den Schlüssel zu deinen Chats gerade nicht heraus. Entsperre das iPhone und öffne die App noch einmal. Verloren ist nichts.
 chat_shots	Keine Screenshots von Chats
 chat_shade	Chats in der App-Übersicht verdecken
 net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.

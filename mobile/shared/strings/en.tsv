@@ -606,6 +606,7 @@ chat_burn	New messages destroy themselves after reading
 chat_key_days	New letter key after
 chat_keep_days	Delete messages on this device after
 ch_day_1	1 day
+ch_shut	The Keychain does not hand out the key to your chats right now. Unlock the iPhone and open the app again. Nothing is lost.
 chat_shots	No screenshots of chats
 chat_shade	Cover chats in the app switcher
 net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.

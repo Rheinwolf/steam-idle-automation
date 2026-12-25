@@ -442,6 +442,7 @@ steam-idle serve playtime
 | 2.6.0 | Discord, Telegram, Home Assistant veya kendi adresinize bildirim, her biri kendi bildirim seçimi ve deneme düğmesiyle | ✅ |
 | 2.6.1 | Steam pazarındaki eşyalar için PC ve telefonda fiyat alarmlı bir izleme listesi | ✅ |
 | 2.6.2 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
+| 2.6.3 | iPhone uygulaması: mesajlaşma demoda çalışıyor ve Anahtar Zinciri kapalıysa bunu söylüyor | ✅ |
 
 ## Topluluk
 

@@ -446,6 +446,7 @@ steam-idle serve playtime
 | 2.6.0 | Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse, je mit eigener Meldungsauswahl und Testknopf | ✅ |
 | 2.6.1 | Eine Merkliste für Gegenstände auf dem Steam-Markt mit Preisalarm auf PC und Handy | ✅ |
 | 2.6.2 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
+| 2.6.3 | iPhone-App: Der Messenger geht in der Demo und sagt Bescheid, wenn der Schlüsselbund zu ist | ✅ |
 
 ## Community
 

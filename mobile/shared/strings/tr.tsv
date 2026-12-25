@@ -606,6 +606,7 @@ chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
 chat_key_days	Yeni mektup anahtarı
 chat_keep_days	Bu cihazdaki mesajları silme süresi
 ch_day_1	1 gün
+ch_shut	Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.
 chat_shots	Sohbetlerin ekran görüntüsü alınamaz
 chat_shade	Uygulama değiştiricide sohbetleri gizle
 net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.

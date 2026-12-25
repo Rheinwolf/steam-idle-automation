@@ -606,6 +606,7 @@ chat_burn	새 메시지는 읽은 뒤 자동 삭제
 chat_key_days	편지 키 교체 간격
 chat_keep_days	이 기기의 메시지 삭제 시점
 ch_day_1	1일
+ch_shut	키체인이 지금 채팅의 키를 내주지 않습니다. iPhone의 잠금을 풀고 앱을 다시 여세요. 잃어버린 것은 없습니다.
 chat_shots	채팅 스크린샷 금지
 chat_shade	앱 전환 화면에서 채팅 가리기
 net_ask	Android는 앱이 홈 네트워크의 기기에 접근하기 전에 허용 여부를 묻습니다. 이 권한이 없으면 앱이 집에 있는 PC를 찾을 수 없습니다.

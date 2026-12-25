@@ -606,6 +606,7 @@ chat_burn	Los mensajes nuevos se autodestruyen al leerlos
 chat_key_days	Nueva clave de cartas tras
 chat_keep_days	Eliminar mensajes de este dispositivo tras
 ch_day_1	1 día
+ch_shut	El llavero no entrega ahora la clave de tus chats. Desbloquea el iPhone y vuelve a abrir la app. No se ha perdido nada.
 chat_shots	Sin capturas de pantalla de los chats
 chat_shade	Ocultar los chats en el selector de apps
 net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.

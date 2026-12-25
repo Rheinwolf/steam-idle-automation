@@ -21,6 +21,12 @@ final class ChatVault {
 
     func chat(_ id: String) throws -> ChatClient {
         if let there = open[id] { return there }
+        if id == Demo.id {      // invented people: no key, no file, and the demo also works where there is no Keychain
+            let demo = ChatClient(nil)
+            tune(demo, Store.shared.loadPrefs())
+            open[id] = demo
+            return demo
+        }
         let key = try fetchKey(), file = file(id)
         var state: ChatState?
         if FileManager.default.fileExists(atPath: file.path) {

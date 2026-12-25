@@ -606,6 +606,7 @@ chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
 chat_key_days	Nuova chiave delle lettere dopo
 chat_keep_days	Elimina i messaggi su questo dispositivo dopo
 ch_day_1	1 giorno
+ch_shut	Il portachiavi al momento non consegna la chiave delle tue chat. Sblocca l'iPhone e riapri l'app. Non si è perso nulla.
 chat_shots	Niente screenshot delle chat
 chat_shade	Copri le chat nel selettore delle app
 net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.

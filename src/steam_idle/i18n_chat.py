@@ -461,6 +461,24 @@ _ROWS["ch_day_1"] = _ROWS["ch_burn_86400"]
 
 # only the phones have these switches
 _PHONE_ONLY: dict[str, tuple[str, ...]] = {
+    "ch_shut": (
+        "The Keychain does not hand out the key to your chats right now. Unlock the iPhone and open the app again. Nothing is lost.",
+        "Der Schlüsselbund gibt den Schlüssel zu deinen Chats gerade nicht heraus. Entsperre das iPhone und öffne die App noch einmal. Verloren ist nichts.",
+        "Le trousseau ne donne pas la clé de vos discussions pour le moment. Déverrouillez l'iPhone et rouvrez l'app. Rien n'est perdu.",
+        "El llavero no entrega ahora la clave de tus chats. Desbloquea el iPhone y vuelve a abrir la app. No se ha perdido nada.",
+        "Il portachiavi al momento non consegna la chiave delle tue chat. Sblocca l'iPhone e riapri l'app. Non si è perso nulla.",
+        "As Chaves não estão entregando a chave das suas conversas agora. Desbloqueie o iPhone e abra o app de novo. Nada se perdeu.",
+        "De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.",
+        "Pęk kluczy nie wydaje teraz klucza do Twoich czatów. Odblokuj iPhone'a i otwórz aplikację ponownie. Nic nie przepadło.",
+        "Связка ключей сейчас не отдаёт ключ от ваших чатов. Разблокируйте iPhone и откройте приложение снова. Ничего не потеряно.",
+        "В'язка ключів зараз не віддає ключ від ваших чатів. Розблокуйте iPhone і відкрийте застосунок знову. Нічого не втрачено.",
+        "Anahtar Zinciri şu anda sohbetlerinizin anahtarını vermiyor. iPhone'un kilidini açın ve uygulamayı yeniden açın. Hiçbir şey kaybolmadı.",
+        "キーチェーンが今、チャットの鍵を渡していません。iPhone のロックを解除して、アプリを開き直してください。何も失われていません。",
+        "钥匙串暂时没有交出你聊天的密钥。请解锁 iPhone 并重新打开应用。没有丢失任何内容。",
+        "鑰匙圈暫時沒有交出你聊天的金鑰。請解鎖 iPhone 並重新開啟應用程式。沒有遺失任何內容。",
+        "키체인이 지금 채팅의 키를 내주지 않습니다. iPhone의 잠금을 풀고 앱을 다시 여세요. 잃어버린 것은 없습니다.",
+        "سلسلة المفاتيح لا تُسلّم مفتاح محادثاتك الآن. افتح قفل iPhone ثم افتح التطبيق مرة أخرى. لم يضِع شيء.",
+        "कीचेन अभी आपकी चैट की कुंजी नहीं दे रहा। iPhone अनलॉक करें और ऐप फिर से खोलें। कुछ भी खोया नहीं है।"),
     "chat_shots": (
         "No screenshots of chats", "Keine Screenshots von Chats", "Pas de captures d'écran des discussions", "Sin capturas de pantalla de los chats",
         "Niente screenshot delle chat", "Sem capturas de tela das conversas", "Geen schermafbeeldingen van chats", "Bez zrzutów ekranu czatów",

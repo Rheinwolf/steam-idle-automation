@@ -6,6 +6,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Configurator
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
@@ -49,7 +50,13 @@ class TourTest {
 
     private fun again() { phone.executeShellCommand("am force-stop $app"); open(); see(By.text("GAMING-PC"), 60_000) }
 
-    private fun tap(text: String) = see(By.text(text)).click()
+    /** Looks a second time when the screen draws itself anew between looking and pressing. The click finds that out before it touches anything. */
+    private fun press(what: BySelector) {
+        repeat(4) { try { return see(what).click() } catch (e: StaleObjectException) { Thread.sleep(200) } }
+        see(what).click()
+    }
+
+    private fun tap(text: String) = press(By.text(text))
 
     /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
     private fun page(tile: String, name: String) {
@@ -80,7 +87,7 @@ class TourTest {
         see(By.text("Add PC"), 60_000); shoot("start")
         tap("Add PC"); see(By.text("Scan QR code")); shoot("pair")
         see(By.clazz("android.widget.EditText")).text = pc
-        see(By.text("Connect").enabled(true)).click()
+        press(By.text("Connect").enabled(true))
         // the PC was offline: its report lies over the app, once
         see(By.text("The PC was offline, but all is well"), 30_000); see(By.text("Playtime arrived at Steam")); shoot("outage")
         tap("All right")
@@ -95,18 +102,18 @@ class TourTest {
         // press the stop button of the running playtime mode: the PC follows and the button turns into "start"
         stop("start and stop") {
             repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
-            see(By.desc("Stop Playtime")).click(); see(By.desc("Start Playtime")).click(); see(By.desc("Stop Playtime"))
+            press(By.desc("Stop Playtime")); press(By.desc("Start Playtime")); see(By.desc("Stop Playtime"))
         }
         // the seal of the messenger works in the finished app too, on this Android: the pretend PC repeats every message
         stop("messenger") {
-            see(By.desc("Messenger")).click(); see(By.text("What is protected")); shoot("chats")
+            press(By.desc("Messenger")); see(By.text("What is protected")); shoot("chats")
             tap("GAMING-PC"); see(By.desc("Send"))
             see(By.clazz("android.widget.EditText")).text = "00000000"
-            see(By.desc("Send").enabled(true)).click()
+            press(By.desc("Send").enabled(true))
             assertTrue("no answer from the PC", phone.wait({ it.findObjects(By.text("00000000")).size == 2 }, 40_000)); shoot("talk")
             again()
         }
-        stop("app settings") { see(By.desc("App settings")).click(); see(By.text("App settings")); shoot("app-settings"); phone.pressBack() }
+        stop("app settings") { press(By.desc("App settings")); see(By.text("App settings")); shoot("app-settings"); phone.pressBack() }
 
         // the pairing survives a restart: it lies sealed in the phone's key store
         stop("restart") {
@@ -126,7 +133,7 @@ class TourTest {
         val old = version()
         assertTrue("$old is not older than $new", new.isNotEmpty() && old != new)
         again()
-        see(By.desc("App settings")).click(); see(By.text("App settings"))
+        press(By.desc("App settings")); see(By.text("App settings"))
         // the version is the last block of the settings
         val across = phone.displayWidth / 2
         for (i in 0..25) {
@@ -135,9 +142,9 @@ class TourTest {
             phone.swipe(across, phone.displayHeight * 7 / 10, across, phone.displayHeight * 3 / 10, 20)
         }
         shoot("update-settings")
-        see(By.textStartsWith("App version $old")).click()
+        press(By.textStartsWith("App version $old"))
         see(By.text("Version $new is here"), 30_000); shoot("update-card")
-        see(By.text("Download and install")).click()
+        press(By.text("Download and install"))
         val question = Build.VERSION.SDK_INT < 31 // older Android asks before every update
         if (question) { see(By.res(java.util.regex.Pattern.compile(".*:id/(ok_button|button1)")), 60_000); shoot("update-question") }
         val end = System.currentTimeMillis() + 120_000

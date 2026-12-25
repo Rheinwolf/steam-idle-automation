@@ -442,6 +442,7 @@ steam-idle serve playtime
 | 2.6.0 | Berichten naar Discord, Telegram, Home Assistant of een eigen adres, elk met een eigen keuze aan berichten en een testknop | ✅ |
 | 2.6.1 | Een volglijst voor voorwerpen op de Steam-markt met prijsalarm op pc en telefoon | ✅ |
 | 2.6.2 | Geen zeldzame crash meer bij het openen of sluiten van het venster | ✅ |
+| 2.6.3 | iPhone-app: de messenger werkt in de demo en meldt het als de sleutelhanger dicht is | ✅ |
 
 ## Community
 

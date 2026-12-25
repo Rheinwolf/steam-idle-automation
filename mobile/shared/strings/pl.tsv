@@ -606,6 +606,7 @@ chat_burn	Nowe wiadomości niszczą się po przeczytaniu
 chat_key_days	Nowy klucz do listów po
 chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
 ch_day_1	1 dzień
+ch_shut	Pęk kluczy nie wydaje teraz klucza do Twoich czatów. Odblokuj iPhone'a i otwórz aplikację ponownie. Nic nie przepadło.
 chat_shots	Bez zrzutów ekranu czatów
 chat_shade	Zakrywaj czaty w przełączniku aplikacji
 net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.

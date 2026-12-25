@@ -442,6 +442,7 @@ steam-idle serve playtime
 | 2.6.0 | Avisos no Discord, Telegram, Home Assistant ou em um endereço seu, cada um com sua escolha de mensagens e um botão de teste | ✅ |
 | 2.6.1 | Uma lista de observação para itens do mercado da Steam com alarme de preço no PC e no celular | ✅ |
 | 2.6.2 | Fim da falha rara ao abrir ou fechar a janela | ✅ |
+| 2.6.3 | App para iPhone: o mensageiro funciona na demonstração e avisa quando as Chaves estão fechadas | ✅ |
 
 ## Comunidade
 

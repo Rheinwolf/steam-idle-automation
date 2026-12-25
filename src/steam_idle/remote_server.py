@@ -749,6 +749,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             """v2.5.8: sealed letters. Who may write is decided by the post office (``chat_post``)."""
             length = _int(self.headers.get("Content-Length", "0"), 0) if method == "POST" else 0
             if not 0 <= length <= CHAT_MAX:
+                if 0 < length <= 4 * CHAT_MAX:
+                    self.rfile.read(length)     # else the phone may see a broken line instead of the answer (v2.6.3)
                 self.ends = True
                 self._json(413, {"error": "too large"})
             elif not server.encrypted:
