@@ -467,7 +467,7 @@ class MainWindow(FluentWindow):
     def _show_stats(self, _games=None) -> None:
         page = self.pages.made("stats")
         if page is not None and page.isVisible():
-            page.render_stats()
+            page.render_soon()
 
     # -- menu ---------------------------------------------------------------------
     def _build_menu(self) -> None:

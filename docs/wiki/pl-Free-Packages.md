@@ -47,6 +47,13 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 - **Poprawne liczenie:** Pakiety ze strumienia na żywo i darmowe DLC były na liście, ale nie w liczbie *wczytanych*. Strona domagała się więc pakietów, których żadne kliknięcie nie mogło wczytać. Teraz liczy się wszystko, co jest na liście, a czegoś brakuje tylko wtedy, gdy wyszukiwanie naprawdę się nie skończyło.
 - ***Wczytaj WSZYSTKO* odpowiada:** Podczas dodawania pakietów lub czekania na Steam kliknięcie nie pokazywało niczego. Teraz krótki komunikat podaje wynik.
 
+### Okno stało w miejscu, choć pracowało tylko tło (4.9.1)
+
+- **Free Packages:** Strona wciąż od nowa czytała długą listę pakietów Steam w samym oknie. Teraz dzieje się to w tle i tylko wtedy, gdy Steam zmienił listę.
+- **Ekwipunek i statystyki:** Ceny po opłatach są liczone raz na cenę zamiast raz na wiersz. Statystyki są liczone obok okna.
+- **Żadna gra nie ginie przy aktualizacji:** Jeśli Windows lub program czyszczący opróżnił folder tymczasowy, pojedynczych gier nie dało się przekazać nowej wersji. Teraz folder jest po prostu tworzony ponownie.
+- **Dziennik wskazuje winnego:** Jeśli okno nie odpowiada dłużej niż 1,5 sekundy, dziennik zapisuje też, która inna część programu była zajęta.
+
 ## Sprawdzenia przed odebraniem (3.0.5)
 
 Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanych, i pomija pakiety, które Steam i tak by odrzucił (DLC bez gry podstawowej, brak strony w sklepie). Oszczędza czas i aktywacje.

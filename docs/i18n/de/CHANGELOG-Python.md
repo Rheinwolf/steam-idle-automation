@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.9.1] – 2026-12-25
+
+### Behoben – Das Fenster stand still, obwohl nur der Hintergrund arbeitete
+- **Free Packages:** Die Seite las Steams lange Paketliste immer wieder im Fenster selbst. Das passiert jetzt im Hintergrund und nur, wenn Steam die Liste geändert hat.
+- **Inventar und Statistik:** Preise nach Gebühren werden einmal je Preis statt einmal je Zeile berechnet. Die Statistik wird neben dem Fenster gezählt.
+- **Kein Spiel geht beim Update verloren:** Hatte Windows oder ein Aufräumprogramm den temporären Ordner geleert, konnten einzelne Spiele nicht an die neue Version übergeben werden. Der Ordner wird jetzt einfach neu angelegt.
+- **Das Protokoll nennt den Schuldigen:** Antwortet das Fenster länger als 1,5 Sekunden nicht, steht im Protokoll auch, welcher andere Teil des Programms gerade beschäftigt war.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

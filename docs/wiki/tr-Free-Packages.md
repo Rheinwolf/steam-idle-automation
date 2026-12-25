@@ -47,6 +47,13 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 - **Doğru sayım:** Canlı akıştan gelen paketler ve ücretsiz DLC'ler listedeydi ama *yüklenen* sayısında yoktu. Sayfa bu yüzden hiçbir tıklamanın yükleyemeyeceği paketler istiyordu. Artık listedeki her şey sayılıyor; yalnızca arama gerçekten bitmemişse eksik görünüyor.
 - ***HEPSİNİ yükle* yanıt veriyor:** Paketler eklenirken veya program Steam'i beklerken tıklamak hiçbir şey göstermiyordu. Şimdi kısa bir mesaj sonucu bildiriyor.
 
+### Yalnızca arka plan çalışırken pencere donuyordu (4.9.1)
+
+- **Free Packages:** Sayfa, Steam'in uzun paket listesini pencerenin içinde tekrar tekrar okuyordu. Bu artık arka planda ve yalnızca Steam listeyi değiştirdiğinde yapılıyor.
+- **Envanter ve istatistikler:** Kesintiler sonrası fiyatlar satır başına değil, fiyat başına bir kez hesaplanıyor. İstatistikler pencerenin yanında sayılıyor.
+- **Güncellemede oyun kaybolmaz:** Windows veya bir temizlik programı geçici klasörü boşaltmışsa bazı oyunlar yeni sürüme devredilemiyordu. Klasör artık yeniden oluşturuluyor.
+- **Günlük suçluyu söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük, programın başka hangi bölümünün meşgul olduğunu da yazar.
+
 ## Almadan önce kontroller (3.0.5)
 
 Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne olduğunu sorar ve Steam'in zaten reddedeceği paketleri atlar (temel oyunsuz DLC, mağaza sayfası olmayanlar). Zaman ve aktivasyon kazandırır.
