@@ -160,6 +160,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._sync_secrets()
         self._sync_servers()
         play_history.start_for(self.settings)
+        self._safely(self._boom_look_back)
         self.free.start()
         self.rgb.options_changed()
         next_tick = 0.0
@@ -335,6 +336,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         return self.free.start_claiming()
 
     def start_cards_by_hand(self) -> str:
+        if self.boom_phase:
+            return self.t("boom_busy")
         self.by_hand("cards")
         return self.start_cards()
 
@@ -344,7 +347,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     def _check_steam(self, now: float) -> None:
         """Asking Steam starts a small helper process: only do it when a run needs the answer."""
-        if self._want or self.runners:
+        if self._want or self.runners or self._boom_plan is not None:
             super()._check_steam(now)
 
     # -- library ----------------------------------------------------------------
@@ -569,6 +572,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         t = self.t
         if self.account_busy:
             return t("acc_busy")
+        if self.boom_phase:
+            return t("boom_busy")
         game = next((g for g in self.games or [] if g.appid == appid), None)
         if game is None:
             return t("library_missing")
@@ -622,6 +627,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         """The two-minute test with the AppID from the settings."""
         if self.account_busy:
             return self.t("acc_busy")
+        if self.boom_phase:
+            return self.t("boom_busy")
         appid = self.settings.test_appid
         library = self._library_file()
         if PLAYTIME in self.runners:
@@ -768,6 +775,7 @@ class Live(QObject):
     event_note = Signal(str, str)     # title, text for the tray bubble
     desktop_note = Signal(str, str)   # the same, but always as a notification of the system
     stop_state = Signal(object)       # engine_stop.StopState
+    boom = Signal(object)             # self-destruct mode: its new phase
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -789,7 +797,7 @@ class Live(QObject):
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
-                 "stop": self.stop_state, "chat": self.chat,
+                 "stop": self.stop_state, "chat": self.chat, "boom": self.boom, "answer": self.answer,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
@@ -841,7 +849,7 @@ class Live(QObject):
     def playtime_running(self) -> bool:
         """A real playtime run (not the two-minute test) that a new target would change."""
         runner = self.engine.runners.get(PLAYTIME)
-        return runner is not None and runner.is_alive() and not runner.fixed_seconds
+        return runner is not None and runner.is_alive() and not runner.fixed_seconds and runner is not self.engine.boom
 
     # -- orders from the window -----------------------------------------------------
     def post(self, fn: Callable[[], Any]) -> None:
@@ -913,7 +921,14 @@ class Live(QObject):
 
     def start_mode(self, mode: str) -> None:
         name = "playtime_start" if mode == PLAYTIME else "achievements_start"
-        self.post(lambda: self.engine.remote_action(name, {"confirm": True}))
+
+        def work() -> None:
+            busy = self.engine.boom_phase
+            answer = self.engine.remote_action(name, {"confirm": True})
+            if busy:
+                self.answer.emit(answer["error"])
+
+        self.post(work)
 
     def stop_mode(self, mode: str) -> None:
         self.post(lambda: self.engine._stop_mode(mode))

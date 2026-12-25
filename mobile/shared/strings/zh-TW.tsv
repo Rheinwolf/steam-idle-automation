@@ -647,3 +647,19 @@ road_offline	信箱有回應，但電腦沒有。它已關機或沒有網路。
 road_key	電腦有了新的配對碼。請在家中開啟一次應用程式，或重新配對電腦。
 road_limit	您信箱的每日免費額度已用完，UTC 午夜重新開始。
 road_gone	信箱已不存在或已重新設定。在家中開啟一次應用程式，它就會認識新的信箱。
+boom_name	自毀模式
+boom_warning	警告！此模式會同時啟動您的整個收藏庫！！（您共有 %1$s 個應用程式）
+boom_text	這不是模擬。遊戲時間也許會被記錄，但電腦可能當機或出現藍色畫面。開始之前請儲存所有內容並關閉其他程式。
+boom_unproven	已知 Steam 可同時計算 32 款遊戲，能否計算更多尚無證據。已排除、借來的以及仍可退款的遊戲不會啟動。
+boom_ram	所需記憶體：約 %1$s GB。目前可用：%2$s / %3$s GB。
+boom_wait	「開始」將在 %1$s 後解鎖。請趁此時間儲存所有內容。
+boom_open	「開始」已解鎖。一切都儲存了嗎？
+boom_go	全部啟動
+boom_stop	停止自毀
+boom_live	執行中 %1$s / %2$s，失敗 %3$s，可用記憶體 %4$s GB
+boom_clearing	準備中：正在結束執行中的遊戲並備份設定…
+boom_stopping	自毀正在結束，所有遊戲正在關閉…
+boom_crash_pc	上次電腦沒能撐住。
+boom_crash_app	上次程式沒能撐住。
+boom_crash_facts	開始 %1$s，撐了 %2$s，最多執行 %3$s / %4$s 款，最後可用記憶體：%5$s，最後啟動的遊戲：%6$s。
+boom_seen	知道了

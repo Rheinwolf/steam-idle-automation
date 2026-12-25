@@ -647,3 +647,19 @@ road_offline	El buzón responde, pero el PC no. Está apagado o no tiene interne
 road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
 road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
 road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo.
+boom_name	Modo autodestrucción
+boom_warning	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones)
+boom_text	Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero el PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar.
+boom_unproven	Se sabe que Steam cuenta 32 juegos a la vez. No está demostrado que cuente más. Los juegos excluidos, prestados o aún reembolsables quedan fuera.
+boom_ram	Memoria necesaria: unos %1$s GB. Libre ahora: %2$s de %3$s GB.
+boom_wait	«Iniciar» se desbloquea en %1$s. Aprovecha para guardar todo.
+boom_open	«Iniciar» está desbloqueado. ¿Está todo guardado?
+boom_go	Iniciar todo
+boom_stop	Detener la autodestrucción
+boom_live	%1$s de %2$s en marcha, %3$s con error, %4$s GB de memoria libre
+boom_clearing	Preparando: los juegos en marcha terminan y se guardan los ajustes …
+boom_stopping	La autodestrucción termina. Todos los juegos se cierran …
+boom_crash_pc	La última vez el PC no sobrevivió.
+boom_crash_app	La última vez el programa no sobrevivió.
+boom_crash_facts	Inicio %1$s, aguantó %2$s, hasta %3$s de %4$s juegos, memoria libre al final: %5$s, último juego iniciado: %6$s.
+boom_seen	Entendido

@@ -647,3 +647,19 @@ road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem 
 road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
 road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
 road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.
+boom_name	Modo autodestruição
+boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
+boom_text	Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar.
+boom_unproven	Sabe-se que a Steam conta 32 jogos ao mesmo tempo. Não há prova de que conte mais. Jogos excluídos, emprestados ou ainda reembolsáveis ficam de fora.
+boom_ram	Memória necessária: cerca de %1$s GB. Livre agora: %2$s de %3$s GB.
+boom_wait	“Iniciar” será liberado em %1$s. Aproveite para salvar tudo.
+boom_open	“Iniciar” está liberado. Tudo salvo?
+boom_go	Iniciar tudo
+boom_stop	Encerrar autodestruição
+boom_live	%1$s de %2$s rodando, %3$s com falha, %4$s GB de memória livre
+boom_clearing	Preparando: os jogos em execução encerram e as configurações são copiadas …
+boom_stopping	A autodestruição está encerrando. Todos os jogos estão fechando …
+boom_crash_pc	Da última vez o PC não sobreviveu.
+boom_crash_app	Da última vez o programa não sobreviveu.
+boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
+boom_seen	Entendi

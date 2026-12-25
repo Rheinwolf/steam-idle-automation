@@ -647,3 +647,19 @@ road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet
 road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
 road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
 road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.
+boom_name	Modalità autodistruzione
+boom_warning	ATTENZIONE! Questa modalità avvia TUTTA LA TUA LIBRERIA CONTEMPORANEAMENTE!! (Per te: %1$s app)
+boom_text	Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare.
+boom_unproven	È noto che Steam conta 32 giochi insieme. Che ne conti di più non è dimostrato. I giochi esclusi, in prestito o ancora rimborsabili restano fuori.
+boom_ram	Memoria necessaria: circa %1$s GB. Libera adesso: %2$s di %3$s GB.
+boom_wait	«Avvia» si sblocca tra %1$s. Usa questo tempo per salvare tutto.
+boom_open	«Avvia» è sbloccato. Hai salvato tutto?
+boom_go	Avvia tutto
+boom_stop	Ferma l'autodistruzione
+boom_live	%1$s di %2$s attivi, %3$s falliti, %4$s GB di memoria liberi
+boom_clearing	Preparazione: i giochi in corso si chiudono, le impostazioni vengono salvate …
+boom_stopping	L'autodistruzione termina. Tutti i giochi si chiudono …
+boom_crash_pc	L'ultima volta il PC non è sopravvissuto.
+boom_crash_app	L'ultima volta il programma non è sopravvissuto.
+boom_crash_facts	Inizio %1$s, durata %2$s, fino a %3$s giochi su %4$s, memoria libera alla fine: %5$s, ultimo gioco avviato: %6$s.
+boom_seen	Capito

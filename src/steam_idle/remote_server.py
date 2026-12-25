@@ -46,6 +46,7 @@ CAPABILITIES = (
     "events_wait", "action:notify_test",
     "pings",
     "log_page",
+    "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
@@ -923,6 +924,8 @@ class UiThreadBridge:
         return self.inner.remote_log_page(n, after)  # type: ignore[attr-defined]    # it has its own lock
 
     def remote_action(self, action: str, body: dict) -> dict:
+        if action == "boom_stop" and hasattr(self.inner, "boom_action"):
+            return self.inner.boom_action(action, body)     # any thread: must work while the engine gasps for air
         return self._call(lambda: self.inner.remote_action(action, body))
 
     def remote_push(self, encrypted: bool) -> dict:

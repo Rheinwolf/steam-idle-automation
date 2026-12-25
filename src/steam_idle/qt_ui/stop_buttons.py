@@ -113,7 +113,7 @@ class StopButtons(QObject):
         lay.addWidget(self.bar)
         self.holder = holder
         holder.hide()
-        column = QVBoxLayout()
+        self.column = column = QVBoxLayout()        # everything above the page and the page itself
         column.setSpacing(0)
         win.widgetLayout.removeWidget(win.stackedWidget)
         column.addWidget(holder)

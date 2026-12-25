@@ -33,6 +33,7 @@ from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, 
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator, steam_language
 from .chat_desk import ChatDesk
+from .engine_boom import BoomMixin
 from .giveaway_desk import GiveawayDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, old_lines
@@ -73,7 +74,7 @@ class Options:
     overrides: dict = dataclasses.field(default_factory=dict)  # settings for this run, never saved
 
 
-class Engine(RankMixin):
+class Engine(BoomMixin, RankMixin):
     """Implements ``remote_server.RemoteBridge`` without a window."""
 
     def __init__(self, options: Optional[Options] = None, *, echo: Callable[[str], None] = print,
@@ -149,6 +150,7 @@ class Engine(RankMixin):
         self._failed_games: dict[str, set[str]] = {}
         self._turned_away: set[int] = set()     # refused once although Steam was ready: one more try
         self._error_probe = False
+        self._boom_init()
         self._remote: Optional[remote_server.RemoteServer] = None
         self._ai: Optional[ai_server.AiServer] = None
         self.control: Optional[control.ControlServer] = None
@@ -279,6 +281,7 @@ class Engine(RankMixin):
         log.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.log(f"Steam Idle Automation {__version__} – server mode, data folder {cfg.DATA_DIR}")
         play_history.start_for(self.settings)
+        self._boom_look_back()
         self._want = list(self.options.modes)
         if self.options.status_minutes > 0:
             self._next_status = time.monotonic() + self.options.status_minutes * 60
@@ -423,6 +426,7 @@ class Engine(RankMixin):
             th.start()
         for th in threads:
             th.join(timeout=self.stop_wait + 15)
+        self._boom_close()
         for server in (self._remote, self._ai):
             if server is not None:
                 server.stop()
@@ -436,6 +440,15 @@ class Engine(RankMixin):
 
     # -- every second ------------------------------------------------------------------
     def _tick(self, now: float) -> None:
+        if self.boom_phase:             # v5.0.4: nothing else matters now, but the phone must still reach us
+            self._boom_tick(now)
+            for desk in (self.phone_push, self.outlets, self.chat, self.phone_relay):
+                desk.tick(now)
+            self.phones.tick()
+            return
+        if self._boom_reload and now >= self._boom_reload and not self.loading:
+            self._boom_reload = 0.0
+            self._load_library(None, silent=True)
         self._check_steam(now)
         self._check_account(now)
         self._reap()
@@ -735,6 +748,8 @@ class Engine(RankMixin):
         """The settings as the Playtime run reads them: with the chosen playlist laid over them.
 
         ``--only`` on the command line names its games itself, so no playlist joins in."""
+        if self.boom is not None:
+            return self.boom.settings
         return self.settings if self.options.only else playlists.view(self.settings)
 
     def _playlist_changed(self) -> None:
@@ -967,7 +982,7 @@ class Engine(RankMixin):
         self._load_library(go)
 
     def _start(self, mode: str, games: list[Game]) -> None:
-        if mode in self.runners:
+        if mode in self.runners or self.boom_phase:
             return
         library = self._library_file()
         if library is None:
@@ -1023,9 +1038,15 @@ class Engine(RankMixin):
         runner.start()
         self._emit("run", (mode, "started"))
 
-    def _stop_mode(self, mode: str) -> None:
+    def _stop_mode(self, mode: str, forget: bool = True) -> None:
+        """``forget`` False: the self-destruct mode takes the place, the next autostart may still carry on with it."""
         self._want = [m for m in self._want if m != mode]
-        autostart.mark_stopped(mode)
+        if forget:
+            autostart.mark_stopped(mode)
+            if self.boom_phase and mode == PLAYTIME:
+                self.log(self.t("boom_msg_stopping"))
+                self.boom_stop("stopped")
+                return
         runner = self.runners.get(mode)
         if runner is not None:
             self.log(self.t("stopping_playtime" if mode == PLAYTIME else "stopping_ach"))
@@ -1037,6 +1058,9 @@ class Engine(RankMixin):
                 continue
             del self.runners[mode]
             self._emit("run", (mode, "ended"))
+            if runner is self.boom:
+                self._boom_over(runner)
+                continue
             stopped = runner._stop.is_set()
             snap = runner.snapshot()
             note_hours(self._session_hours, snap.completed)
@@ -1170,6 +1194,8 @@ class Engine(RankMixin):
     def _apply_pauses(self) -> None:
         other = self._other_paused()
         for mode, runner in self.runners.items():
+            if runner is self.boom:
+                continue
             want = (self._steam_down or self._detector.paused or mode in other or mode in self._schedule_paused)
             if want and not runner.is_paused:
                 runner.pause()
@@ -1389,6 +1415,7 @@ class Engine(RankMixin):
             "active": active,
             "tripwire": self.tripwire.status(),
             "net": self.net.status(),
+            "boom": self.boom_status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
                        "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
@@ -1458,6 +1485,9 @@ class Engine(RankMixin):
         pushed = self.phone_push.action(action)
         if pushed is not None:
             return pushed
+        boom = self.boom_action(action, body)
+        if boom is not None:
+            return boom
         if action == "notify_test":         # v4.7.5: arrives in the phone app itself
             if self._remote is not None:
                 self._remote.feed.emit("notice", title=t("pp_title"), text=t("pp_test_text"))

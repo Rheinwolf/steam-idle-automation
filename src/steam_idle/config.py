@@ -19,6 +19,8 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotat
 from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS
 from .stop_all import PARTS as _STOP_PARTS
 
+_BOOM_KINDS = ("game", "free", "app", "extra", "family")      # self_destruct.KINDS, which must not be imported here
+
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -737,6 +739,19 @@ class Settings:
     playlists: list = field(default_factory=list)
     playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
     playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
+    # v5.0.4: self-destruct mode, the whole library at once (self_destruct.py). That it runs is never saved.
+    boom_timer_seconds: int = 120         # wait before "Start" can be clicked, never less than 120
+    boom_kinds: list = field(default_factory=lambda: list(_BOOM_KINDS))
+    boom_excluded: bool = False           # True = also start the games of the exclusion list
+    boom_wave: int = 10                   # games that start together …
+    boom_wave_pause: float = 1.0          # … and the seconds until the next ones
+    boom_minutes: int = 0                 # ends by itself after so long, 0 = until somebody stops it
+    boom_min_free_mb: int = 0             # emergency brake: ends when less memory is free, 0 = off
+    boom_low_priority: bool = True        # the games leave the processor to the window and the log
+    boom_resume: bool = True              # what ran before carries on afterwards
+    boom_backup: bool = True              # copies of settings, lists and databases before the start
+    boom_beat_seconds: float = 1.0        # how often the crash log notes the state of the PC
+    boom_keep_logs: int = 10
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -1774,8 +1789,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
-    for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, dlc_sets, family, free_dlc, licence, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

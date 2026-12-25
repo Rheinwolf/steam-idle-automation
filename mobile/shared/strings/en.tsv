@@ -647,3 +647,19 @@ road_offline	The mailbox answers, but the PC does not. It is switched off or has
 road_key	The PC has a new pairing code. Open the app once at home or pair the PC again.
 road_limit	The free daily limit of your mailbox is used up. It starts again at midnight UTC.
 road_gone	The mailbox is gone or was set up again. Open the app once at home, then it knows the new one.
+boom_name	Self-destruct mode
+boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
+boom_text	This is not a simulation. Your playtime may be saved, but the PC can freeze or crash with a blue screen. Save everything and close all other programs BEFORE you start.
+boom_unproven	Steam is known to count 32 games at once. Whether it counts more is unproven. Games you excluded, borrowed or could still refund stay out.
+boom_ram	Memory needed: about %1$s GB. Free right now: %2$s of %3$s GB.
+boom_wait	“Start” unlocks in %1$s. Use the time to save everything.
+boom_open	“Start” is unlocked. Is everything saved?
+boom_go	Start everything
+boom_stop	End self-destruct
+boom_live	%1$s of %2$s running, %3$s failed, %4$s GB of memory free
+boom_clearing	Getting ready: running games end, settings are backed up …
+boom_stopping	Self-destruct is ending. All games are closing …
+boom_crash_pc	Last time the PC did not survive.
+boom_crash_app	Last time the program did not survive.
+boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
+boom_seen	Got it

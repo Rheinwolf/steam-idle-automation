@@ -647,3 +647,19 @@ road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen 
 road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
 road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
 road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.
+boom_name	Zelfvernietigingsmodus
+boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
+boom_text	Dit is geen simulatie. Je speeltijd wordt misschien opgeslagen, maar de pc kan vastlopen of crashen met een blauw scherm. Sla alles op en sluit alle andere programma's VOORDAT je start.
+boom_unproven	Bekend is dat Steam 32 games tegelijk telt. Of het er meer telt, is niet bewezen. Uitgesloten, geleende en nog terug te betalen games doen niet mee.
+boom_ram	Benodigd geheugen: ongeveer %1$s GB. Nu vrij: %2$s van %3$s GB.
+boom_wait	‘Starten’ komt vrij over %1$s. Gebruik de tijd om alles op te slaan.
+boom_open	‘Starten’ is vrijgegeven. Is alles opgeslagen?
+boom_go	Alles starten
+boom_stop	Zelfvernietiging stoppen
+boom_live	%1$s van %2$s draaien, %3$s mislukt, %4$s GB geheugen vrij
+boom_clearing	Voorbereiden: lopende games stoppen, instellingen worden veiliggesteld …
+boom_stopping	De zelfvernietiging stopt. Alle games sluiten …
+boom_crash_pc	De vorige keer overleefde de pc het niet.
+boom_crash_app	De vorige keer overleefde het programma het niet.
+boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
+boom_seen	Begrepen

@@ -647,3 +647,19 @@ road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein
 road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
 road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
 road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.
+boom_name	Selbstzerstörungsmodus
+boom_warning	ACHTUNG! Dieser Modus startet deine GESAMTE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
+boom_text	Das ist kein Simulator. Deine Spielzeit wird womöglich gespeichert, aber der PC kann einfrieren oder mit einem Bluescreen abstürzen. Speichere alles und schließe alle anderen Programme, BEVOR du startest.
+boom_unproven	Bekannt ist, dass Steam 32 Spiele gleichzeitig zählt. Ob es mehr zählt, ist nicht bewiesen. Ausgeschlossene, geliehene und noch erstattbare Spiele bleiben draußen.
+boom_ram	Benötigter Arbeitsspeicher: ungefähr %1$s GB. Gerade frei: %2$s von %3$s GB.
+boom_wait	„Starten“ wird in %1$s freigegeben. Nutze die Zeit und speichere alles.
+boom_open	„Starten“ ist freigegeben. Ist wirklich alles gespeichert?
+boom_go	Alles starten
+boom_stop	Selbstzerstörung beenden
+boom_live	%1$s von %2$s laufen, %3$s gescheitert, %4$s GB Arbeitsspeicher frei
+boom_clearing	Vorbereitung: Laufende Spiele enden, Einstellungen werden gesichert …
+boom_stopping	Die Selbstzerstörung endet. Alle Spiele schließen …
+boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
+boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
+boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
+boom_seen	Verstanden
