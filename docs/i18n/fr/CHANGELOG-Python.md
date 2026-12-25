@@ -4,6 +4,16 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.9.7] – 2026-12-25
+
+### Ensembles de succès avec objectifs
+- **Onglet « Ensembles » :** Clic droit sur un jeu → succès → « Ensembles ». Chaque mise à jour, DLC ou classe que Steam présente comme un ensemble a sa ligne avec une barre, ce qui reste et ce qui est hors de portée.
+- **Un objectif par ensemble :** 50%, un nombre ou 0 pour ne pas y toucher. « Débloquer jusqu'à l'objectif » débloque exactement cela, par défaut les plus courants d'abord.
+- **Le mode automatique le respecte :** Quand tous les ensembles sont à l'objectif, le jeu est coché et sa place passe au suivant. Un nouvel objectif le rouvre.
+- **À la main aussi :** Les succès d'un DLC manquant et les succès archivés portent un 🧩 et sont ignorés lors du déblocage manuel, comme le faisait déjà le mode automatique.
+- **Un résultat honnête :** Après l'enregistrement, le programme vérifie et dit combien de succès ont été ignorés, refusés ou annulés par Steam.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

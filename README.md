@@ -436,6 +436,7 @@ steam-idle serve playtime
 | 4.8.7 | Rank hunter: compare paid games only, live hours on the iPhone | ✅ |
 | 4.8.8 | Android app: rebuilt from the ground up in the Pixel look | ✅ |
 | 4.8.9 | Internet outage: the games keep running, afterwards the app compares with Steam, and an info board on the phone shows the result | ✅ |
+| 4.9.7 | Achievement sets with bars and a goal of their own; unlocking by hand skips what is out of reach | ✅ |
 
 ## For developers
 
