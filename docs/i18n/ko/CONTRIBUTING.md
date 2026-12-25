@@ -18,7 +18,7 @@
 1. 저장소를 포크하고 `main`에서 브랜치를 만드세요.
 2. 테스트를 실행하세요:
    - Python: `python -m unittest discover -s tests` (새 테스트는 `unittest.TestCase`로).
-   - 휴대폰 앱: `cd mobile && flutter test`.
+   - 휴대폰 앱: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`에 항목을 추가하세요.
 4. 풀 리퀘스트를 열고 템플릿을 채우세요.
 

@@ -82,7 +82,7 @@ enum Background {
         if let note { await notify(title: pc.name, body: note, id: "\(id)-offline") }
     }
 
-    /// The offline alarm as a pure rule (tested without a phone) – the same as the Flutter app:
+    /// The offline alarm as a pure rule (tested without a phone) – the same as in the Android app:
     /// it beeps once when the PC goes quiet, and once more when it is back.
     static func offlineStep(_ pc: PC, reachable: Bool, nowMs: Int) -> (PC, String?) {
         var next = pc

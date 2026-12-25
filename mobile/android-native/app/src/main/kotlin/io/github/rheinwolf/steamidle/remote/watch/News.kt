@@ -1,0 +1,86 @@
+package io.github.rheinwolf.steamidle.remote.watch
+
+import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.EventPage
+import io.github.rheinwolf.steamidle.remote.core.Offline
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
+import io.github.rheinwolf.steamidle.remote.core.RoadError
+import io.github.rheinwolf.steamidle.remote.core.Store
+import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.t
+import java.io.IOException
+
+/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? */
+class News(private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit) {
+
+    fun api(pc: Pc) = Api(pc, onPin = { fp -> store.update(pc.id) { it.copy(fp = fp) } }, onHost = { host -> store.update(pc.id) { it.copy(host = host) } })
+
+    /** Every PC once, like a night porter on the round. */
+    suspend fun checkAll() {
+        val prefs = store.prefs()
+        Api.roadMode = prefs.road
+        for (pc in store.pcs().filter { it.notify }) try { check(pc, prefs) } catch (_: IOException) { } // [check] has seen to the offline alarm
+    }
+
+    /** Fetches the news of one PC, shows them and keeps the offline alarm up to date. The error goes on to the caller. */
+    suspend fun check(pc: Pc, prefs: Prefs, api: Api = api(pc), wait: Int = 0): EventPage {
+        val seen = store.watch(pc.id)
+        try {
+            val page = api.events(seen.lastSeq, wait)
+            // First contact, or the PC program was restarted (lower number): remember, don't report old news.
+            if (seen.lastSeq >= 0 && page.seq >= seen.lastSeq) for (e in page.events) if (e.seq > seen.lastSeq) wording(e, prefs)?.let { show(pc, e.seq, it, false) }
+            mind(pc, seen.copy(lastSeq = page.seq), true)
+            return page
+        } catch (e: RoadError) {
+            if (e.pcOffline) mind(pc, seen, false)
+            throw e
+        } catch (e: Offline) {
+            mind(pc, seen, false)
+            throw e
+        } // wrong code, locked, …: the PC answered, so it is not offline; the app shows the reason
+    }
+
+    private fun mind(pc: Pc, seen: Watch, reachable: Boolean) {
+        val now = System.currentTimeMillis()
+        if (!reachable && !connected(pc)) { // flight mode: the clock of the alarm stands still
+            if (seen.lastOkMs > 0 && !seen.alerted) store.save(pc.id, seen.copy(lastOkMs = now))
+            return
+        }
+        val (next, note) = offlineStep(pc, seen, reachable, now)
+        if (next != seen || reachable) store.save(pc.id, next)
+        if (note != null) show(pc, OFFLINE, note, !reachable)
+    }
+
+    companion object {
+        const val OFFLINE = -1
+
+        /**
+         * The offline alarm as a pure rule: the new state and the text, or null when there is nothing to say.
+         * Like a smoke detector: it beeps once when the PC goes quiet, and once more when it is back.
+         */
+        fun offlineStep(pc: Pc, seen: Watch, reachable: Boolean, now: Long): Pair<Watch, String?> {
+            if (reachable) return seen.copy(lastOkMs = now, alerted = false) to if (seen.alerted && pc.offlineAlarm) t("n_back") else null
+            if (!pc.offlineAlarm || seen.lastOkMs <= 0 || seen.alerted) return seen to null
+            val minutes = (now - seen.lastOkMs) / 60_000
+            return if (minutes < pc.offlineMinutes) seen to null else seen.copy(alerted = true) to t("n_offline", minutes)
+        }
+
+        /** The text for one event, or null when the user does not want to hear of it. */
+        fun wording(e: RemoteEvent, p: Prefs = Prefs()): String? {
+            val k = e.kind
+            val module = when (k.substringBefore('_')) { "achievements" -> t("sec_achievements"); "free" -> t("sec_free"); else -> t("sec_playtime") }
+            return when {
+                k == "notice" -> e.text.ifEmpty { null } // worded by the PC program
+                k == "game_finished" -> if (p.notifyGameFinished) t("n_game_finished", e.name.ifEmpty { "${e.appid}" }) else null
+                k == "free_claimed" -> if (p.notifyFreeClaimed) t("n_free_claimed", e.count) else null
+                k.endsWith("_finished") -> if (p.notifyModuleFinished) t("n_finished", module) else null
+                k.endsWith("_stopped") -> if (p.notifyStopped) t("n_stopped", module) else null
+                k.endsWith("_standby") -> if (p.notifyStandby) t("n_standby", module) else null
+                k.endsWith("_started") -> if (p.notifyStarted) t("n_started", module) else null
+                else -> null
+            }
+        }
+    }
+}

@@ -1,0 +1,170 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package io.github.rheinwolf.steamidle.remote.ui
+
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
+import coil3.compose.AsyncImage
+import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.t
+import java.text.DateFormat
+import java.text.NumberFormat
+import java.util.Currency
+import java.util.Date
+import kotlin.math.ceil
+
+@Composable
+fun Sym(@DrawableRes id: Int, modifier: Modifier = Modifier, label: String? = null, tint: Color = LocalContentColor.current) =
+    Icon(painterResource(id), label, modifier, tint)
+
+/** An icon on one of Google's own shapes. */
+@Composable
+fun Badge(@DrawableRes icon: Int, shape: RoundedPolygon, color: Color, on: Color, size: Dp = 44.dp) =
+    Box(Modifier.size(size).clip(shape.toShape()).background(color), Alignment.Center) { Sym(icon, Modifier.size(size * 0.55f), tint = on) }
+
+private fun pictures(appid: Int, vararg files: String) = files.map { "https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/$it" }
+fun portrait(appid: Int) = pictures(appid, "library_600x900.jpg", "header.jpg")
+fun wide(appid: Int) = pictures(appid, "library_hero.jpg", "header.jpg")
+fun small(appid: Int) = pictures(appid, "header.jpg", "capsule_184x69.jpg")
+
+/** A picture from Steam; when it is missing the next one, at last the name. */
+@Composable
+fun Art(urls: List<String>, name: String, modifier: Modifier = Modifier, filter: ColorFilter? = null) {
+    var at by remember(urls) { mutableIntStateOf(0) }
+    Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest), Alignment.Center) {
+        if (at < urls.size) {
+            AsyncImage(urls[at], null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = filter, onError = { at++ })
+        } else {
+            Text(name, Modifier.padding(6.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+private val grey = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+
+/** The cover fills with colour from the bottom, as far as the game has come. */
+@Composable
+fun FillCover(game: Game, modifier: Modifier = Modifier) {
+    val fill by animateFloatAsState(game.progress, MaterialTheme.motionScheme.slowSpatialSpec(), label = "fill")
+    val line = MaterialTheme.colorScheme.primary
+    val urls = remember(game.appid) { portrait(game.appid) }
+    Box(modifier) {
+        Art(urls, game.name, Modifier.fillMaxSize(), grey)
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.25f)))
+        Art(urls, game.name, Modifier.fillMaxSize().drawWithContent {
+            val y = size.height * (1 - fill)
+            clipRect(top = y) { this@drawWithContent.drawContent() }
+            if (fill > 0f && fill < 1f) drawLine(line, Offset(0f, y), Offset(size.width, y), 3.dp.toPx())
+        })
+    }
+}
+
+/** A tonal card with a title. */
+@Composable
+fun Block(title: String, modifier: Modifier = Modifier, trailing: String = "", content: @Composable ColumnScope.() -> Unit) =
+    Surface(modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {
+            if (title.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                if (trailing.isNotEmpty()) Text(trailing, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            content()
+        }
+    }
+
+/** One line: what it is on the left, the value on the right. */
+@Composable
+fun Fact(label: String, value: String, color: Color = Color.Unspecified) = Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    Text(label, Modifier.weight(1f), color = LocalContentColor.current.copy(alpha = 0.78f), style = MaterialTheme.typography.bodyLarge)
+    Spacer(Modifier.width(12.dp))
+    Text(value, color = color, style = MaterialTheme.typography.titleMedium)
+}
+
+/** How many games have how many hours, as bars. */
+@Composable
+fun Bars(counts: List<Int>, modifier: Modifier, color: Color, first: Color) {
+    val most = (counts.maxOrNull() ?: 1).coerceAtLeast(1)
+    Row(modifier, Arrangement.spacedBy(5.dp), Alignment.Bottom) {
+        counts.forEachIndexed { i, n ->
+            Box(Modifier.weight(1f).fillMaxHeight((n.toFloat() / most).coerceAtLeast(0.06f)).clip(MaterialTheme.shapes.small).background(if (i == 0) first else color))
+        }
+    }
+}
+
+fun stateLabel(s: String) = when (s) {
+    "running", "queued", "done", "excluded", "waiting", "claiming", "cooldown", "claimed", "skipped" -> t("st_$s")
+    else -> s
+}
+
+fun waitText(reason: String): String = when (reason) {
+    "" -> ""
+    "own_play" -> t("d_wait_own")
+    "other_device" -> t("d_wait_device")
+    "schedule" -> t("d_wait_schedule")
+    "steam" -> t("d_wait_steam")
+    else -> t("state_standby")
+}
+
+fun number(v: Number): String = NumberFormat.getIntegerInstance(Texts.locale).format(v)
+fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.locale, "%.1f", h)
+/** Two decimals: the hours that count live. */
+fun exactHours(h: Double): String = String.format(Texts.locale, "%,.2f h", h)
+/** "3 days", or hours and minutes when it is less than one. */
+fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
+/** A time the PC names in seconds, as the phone writes dates. */
+fun moment(unix: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
+fun day(unix: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Texts.locale).format(Date(unix * 1000))
+fun percent(p: Float) = "${Math.round(p * 100)} %"
+fun money(v: Double, currency: String): String =
+    NumberFormat.getCurrencyInstance(Texts.locale).apply { runCatching { this.currency = Currency.getInstance(currency) } }.format(v)
+
+/** state, hours and achievements of a game in one line */
+fun gameLine(g: Game): String = listOfNotNull(
+    stateLabel(g.state).ifEmpty { null },
+    g.hours?.let { h -> if ((g.targetHours ?: 0.0) > 0) t("hours_of", hours(h), hours(g.targetHours!!)) else t("hours", hours(h)) },
+    if (g.achTotal > 0) t("ach_of", g.achUnlocked, g.achTotal) else null,
+    g.detail.ifEmpty { null },
+).joinToString(" · ")

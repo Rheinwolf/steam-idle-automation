@@ -18,7 +18,7 @@
 1. انسخ المستودع (Fork) وأنشئ فرعًا من `main`.
 2. شغّل الاختبارات:
    - Python: `python -m unittest discover -s tests` (اكتب الاختبارات الجديدة كـ `unittest.TestCase`).
-   - تطبيق الهاتف: `cd mobile && flutter test`.
+   - تطبيق الهاتف: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. أضف سطرًا إلى `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
 4. افتح طلب دمج واملأ القالب.
 

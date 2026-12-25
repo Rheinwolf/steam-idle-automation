@@ -1,0 +1,156 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package io.github.rheinwolf.steamidle.remote.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import io.github.rheinwolf.steamidle.remote.AppModel
+import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.num
+import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.core.text
+import org.json.JSONObject
+
+@Composable
+fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back: () -> Unit) {
+    var info by remember { mutableStateOf<JSONObject?>(null) }
+    var list by remember { mutableStateOf(emptyList<JSONObject>()) }
+    val live = m.status?.active?.firstOrNull { it.appid == page.appid && it.mode != "achievements" }
+    LaunchedEffect(page.appid, live?.state) { m.game(page.appid)?.let { info = it }; m.achievements(page.appid)?.let { list = it } }
+    val row = live ?: info?.optJSONObject("playtime")?.let(::Game) ?: Game(page.appid, page.name)
+    val c = MaterialTheme.colorScheme
+    val links = LocalUriHandler.current
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = padding.calculateBottomPadding()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Box(Modifier.fillMaxWidth().height(320.dp)) {
+                Art(wide(page.appid), "", Modifier.fillMaxSize())
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.35f), 0.3f to Color.Transparent, 0.45f to Color.Transparent, 1f to c.surface)))
+                FilledTonalIconButton(back, modifier = Modifier.statusBarsPadding().padding(12.dp).size(48.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
+                Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp)) {
+                    Text(page.name, style = MaterialTheme.typography.displaySmall)
+                    Text(stateLabel(row.state), style = MaterialTheme.typography.titleMedium, color = c.primary)
+                }
+            }
+        }
+        item {
+            Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
+                val h = ButtonDefaults.MediumContainerHeight
+                if (m.can("game_toggle")) Button(
+                    { m.act("game_toggle", mapOf("appid" to page.appid)) }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h),
+                    colors = if (row.running) ButtonDefaults.buttonColors(c.error, c.onError) else ButtonDefaults.buttonColors(),
+                ) {
+                    Sym(if (row.running) R.drawable.ic_stop else R.drawable.ic_play_arrow)
+                    Spacer(Modifier.width(8.dp))
+                    Text(t(if (row.running) "stop" else "start"), style = MaterialTheme.typography.titleMedium)
+                }
+                FilledTonalButton({ links.openUri("https://store.steampowered.com/app/${page.appid}/") }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h)) {
+                    Sym(R.drawable.ic_shopping_cart)
+                    Spacer(Modifier.width(8.dp))
+                    Text(t("d_store"), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+        item {
+            Surface(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), MaterialTheme.shapes.extraLarge, c.primaryContainer) {
+                Row(Modifier.padding(16.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
+                    FillCover(row, Modifier.width(104.dp).height(156.dp).clip(MaterialTheme.shapes.large))
+                    Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text(hours(row.hours ?: 0.0), style = figure(44))
+                            Text(" h", style = MaterialTheme.typography.titleLarge)
+                        }
+                        LinearWavyProgressIndicator({ row.progress }, Modifier.fillMaxWidth(), color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.16f))
+                        row.targetHours?.let { Fact(t("d_goal"), "${hours(it)} h") }
+                        info?.num("recent_hours")?.let { Fact(t("d_two_weeks"), "${hours(it)} h") }
+                    }
+                }
+            }
+        }
+        val p = info?.obj("price"); val cur = p?.text("currency").orEmpty().ifEmpty { "EUR" }
+        if (p != null && (p.num("regular") ?: p.num("chosen")) != null) item {
+            Block(t("d_price"), Modifier.padding(horizontal = 16.dp), p.num("per_hour")?.let { "${money(it, cur)} / h" }.orEmpty()) {
+                for ((key, label) in listOf("current" to "d_now", "regular" to "d_regular", "lowest" to "d_lowest", "own" to "d_paid"))
+                    p.num(key)?.let { Fact(t(label), money(it, cur), if (key == "current") c.primary else Color.Unspecified) }
+                p.num("target_hours")?.let { Fact(t("d_zero_at"), "${hours(it)} h") }
+            }
+        }
+        val b = info?.obj("beat")
+        if (b != null && listOf("main", "extra", "full", "own").any { b.num(it) != null }) item {
+            Block(t("d_length"), Modifier.padding(horizontal = 16.dp)) {
+                for ((key, label) in listOf("main" to "d_beat_main", "extra" to "d_beat_extra", "full" to "d_beat_full", "own" to "d_own")) b.num(key)?.let { Fact(t(label), "${hours(it)} h") }
+            }
+        }
+        val proton = info?.obj("proton"); val tier = proton?.text("tier")
+        if (tier in setOf("native", "platinum", "gold", "silver", "bronze", "borked")) item {
+            Block("ProtonDB", Modifier.padding(horizontal = 16.dp), t("d_proton_$tier")) { Note(t("d_reports", number(proton!!.optInt("reports")))) }
+        }
+        if (list.isNotEmpty()) item {
+            Block(t("sec_achievements"), Modifier.padding(horizontal = 16.dp), "${list.count { it.optBoolean("unlocked") }} / ${list.size}") {
+                LinearWavyProgressIndicator({ list.count { it.optBoolean("unlocked") }.toFloat() / list.size }, Modifier.fillMaxWidth())
+                list.forEach { key(it.text("name")) { Achievement(it) } }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Achievement(a: JSONObject) {
+    val c = MaterialTheme.colorScheme
+    val done = a.optBoolean("unlocked")
+    var seen by remember { mutableStateOf(false) }
+    val covered = a.optBoolean("hidden") && !done && !seen
+    Surface({ if (covered) seen = true }, color = Color.Transparent) {
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+            val icon = a.text(if (done) "icon" else "icon_locked").ifEmpty { a.text("icon") }
+            if (icon.startsWith("https://") && !covered) AsyncImage(icon, null, Modifier.size(44.dp).clip(MaterialTheme.shapes.medium))
+            else if (done) Badge(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, c.tertiaryContainer, c.onTertiaryContainer)
+            else Badge(R.drawable.ic_lock, MaterialShapes.Circle, c.surfaceContainerHighest, c.onSurfaceVariant)
+            Column(Modifier.weight(1f)) {
+                Text(if (covered) t("d_ach_hidden") else a.text("display").ifEmpty { a.text("name") }, style = MaterialTheme.typography.titleMedium)
+                Text(if (covered) t("d_tap_reveal") else a.text("desc"), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+            }
+            a.num("percent")?.let { Text("${hours(it)} %", color = c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge) }
+        }
+    }
+}

@@ -62,7 +62,7 @@ class NameTests(unittest.TestCase):
     def test_the_outdated_name_is_shown_nowhere(self):
         shown = [*(ROOT / "src/steam_idle/locales").glob("*.py"), *(ROOT / "src/steam_idle").glob("i18n*.py"),
                  *(ROOT / "src/steam_idle/qt_ui").glob("*.py"), *(ROOT / "mobile/shared/strings").glob("*.tsv"),
-                 *(ROOT / "mobile/lib").rglob("*.dart"), *(ROOT / "mobile/ios-native/SIARemote").rglob("*.swift"),
+                 *(ROOT / "mobile/android-native/app/src/main").rglob("*.kt"), *(ROOT / "mobile/ios-native/SIARemote").rglob("*.swift"),
                  ROOT / "src/steam_idle/remote_web/index.html", ROOT / "src/steam_idle/updater.py", ROOT / "packaging/release_notes.py"]
         self.assertGreater(len(shown), 80)
         self.assertEqual([str(p) for p in shown if OUTDATED in p.read_text(encoding="utf-8")], [])

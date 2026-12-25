@@ -18,7 +18,7 @@
 1. Зробіть форк репозиторію та створіть гілку від `main`.
 2. Запустіть тести:
    - Python: `python -m unittest discover -s tests` (нові тести як `unittest.TestCase`).
-   - Застосунок для телефона: `cd mobile && flutter test`.
+   - Застосунок для телефона: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. Додайте запис до `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
 4. Відкрийте pull request і заповніть шаблон.
 

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- The PC program speaks plain HTTP in the home network or through Tailscale (WireGuard),
-     see docs/REMOTE_API.md. The pairing code protects every request. -->
-<network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
-</network-security-config>

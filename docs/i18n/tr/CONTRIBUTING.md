@@ -18,7 +18,7 @@ Güvenlik sorunları asla herkese açık bir issue'ya yazılmaz: bkz. [SECURITY.
 1. Depoyu fork'la ve `main`'den bir dal oluştur.
 2. Testleri çalıştır:
    - Python: `python -m unittest discover -s tests` (yeni testleri `unittest.TestCase` olarak yaz).
-   - Telefon uygulaması: `cd mobile && flutter test`.
+   - Telefon uygulaması: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` dosyasına bir kayıt ekle.
 4. Bir pull request aç ve şablonu doldur.
 

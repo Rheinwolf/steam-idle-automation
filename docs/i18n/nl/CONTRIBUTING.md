@@ -18,7 +18,7 @@ Beveiligingsproblemen horen nooit in een openbare issue: zie [SECURITY.md](SECUR
 1. Fork de repository en maak een branch vanaf `main`.
 2. Draai de tests:
    - Python: `python -m unittest discover -s tests` (nieuwe tests als `unittest.TestCase`).
-   - Telefoon-app: `cd mobile && flutter test`.
+   - Telefoon-app: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. Voeg een regel toe aan `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
 4. Open een pull request en vul het sjabloon in.
 

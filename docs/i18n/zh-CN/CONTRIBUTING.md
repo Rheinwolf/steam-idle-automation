@@ -18,7 +18,7 @@
 1. Fork 仓库并从 `main` 创建分支。
 2. 运行测试：
    - Python：`python -m unittest discover -s tests`（新测试写成 `unittest.TestCase`）。
-   - 手机应用：`cd mobile && flutter test`。
+   - 手机应用：`cd mobile/android-native && ./gradlew :app:testDebugUnitTest`。
 3. 在 `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` 中添加条目。
 4. 打开拉取请求并填写模板。
 

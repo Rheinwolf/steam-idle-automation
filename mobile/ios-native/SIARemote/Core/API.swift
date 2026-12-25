@@ -53,7 +53,7 @@ private final class PinDelegate: NSObject, URLSessionDelegate, @unchecked Sendab
     }
 }
 
-/// Client for the remote API v1 of one PC (docs/REMOTE_API.md), the same rules as the Flutter app:
+/// Client for the remote API v1 of one PC (docs/REMOTE_API.md), the same rules as the Android app:
 /// certificate pinning, renewal by proof, one-time codes with clock correction, pairing-code fallback.
 final class API: @unchecked Sendable {
     static let supportedApi = 1
