@@ -21,6 +21,7 @@ from .debug_log import dlog_debug, dlog_warn
 CLIENT_FILE = "messenger.json"          # keys and chats of this PC
 OFFICE_FILE = "messenger_post.json"     # letters that wait for their reader, and the public cards
 CLEAN_EVERY = 3600.0
+NOTE_EVERY = 5.0        # one notification for everything that came in the meantime
 PC = "pc"
 
 
@@ -81,6 +82,8 @@ class ChatDesk:
         self.watched = ""               # the chat somebody is looking at right now
         self._waking = threading.Event()
         self._clean_at = 0.0
+        self._untold: list[dict] = []   # came right after the last notification
+        self._told_at = 0.0
         self._refused = ""              # "" | "library" | "key" | "busy"
 
     # -- opening ---------------------------------------------------------------------------------
@@ -194,8 +197,14 @@ class ChatDesk:
             dlog_debug("messenger", f"{len(news)} new message(s)")
         fresh = [m for m in news if m["chat"] != self.watched]
         self._changed(len(fresh))
-        if fresh:
-            self._tell(fresh)
+        self._untold += fresh
+        self._tell_soon()
+
+    def _tell_soon(self) -> None:
+        now = self._clock()
+        if self._untold and abs(now - self._told_at) >= NOTE_EVERY:
+            news, self._untold, self._told_at = self._untold, [], now
+            self._tell(news)
 
     def _tell(self, news: list[dict]) -> None:
         note, t = self.options()["chat_note"], self._tr()
@@ -203,6 +212,8 @@ class ChatDesk:
             return
         title, last = t("ch_title"), news[-1]
         with self.lock:
+            if last["chat"] not in self.client.chats:
+                return                  # deleted or destroyed meanwhile
             person = self.client.people.get(last["f"], {}).get("name", "?")
             group = self.client.title(last["chat"]) if last["chat"] != last["f"] else ""
         if len(news) > 1:
@@ -219,6 +230,7 @@ class ChatDesk:
         if not self.options()["chat_on"] or self._feed() is None and self.client is None or not self._open():
             return
         now = self._clock()
+        self._tell_soon()
         if not self._clean_at or abs(now - self._clean_at) >= CLEAN_EVERY:
             self._clean_at = now
             try:

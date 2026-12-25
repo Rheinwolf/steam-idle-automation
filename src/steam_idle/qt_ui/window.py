@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import sys
+import time
 from typing import Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QRectF, Qt, QTimer, Signal
@@ -23,6 +24,7 @@ from ..config import Settings, save_settings
 from ..library import Game
 from . import achievements_dialog, designs, scrolling
 from .background import Background
+from .chat_page import ChatPage
 from .cheat_dialog import CheatDialog
 from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom,
                      plain, tell)
@@ -366,6 +368,7 @@ class MainWindow(FluentWindow):
         room = QApplication.primaryScreen().availableSize()      # small with a large zoom of the window
         self.resize(min(1360, room.width()), min(860, room.height()))
         self.setMinimumSize(min(900, room.width()), min(600, room.height()))
+        self._beeped = -9.0          # last sound of the messenger
         self._wheel = 0.0            # part of a notch of Ctrl + wheel
         self._save_timer = QTimer(self, singleShot=True, interval=500)
         self.restyler = Restyler(self)
@@ -396,6 +399,7 @@ class MainWindow(FluentWindow):
         self.inventory = InventoryPage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
+        self.chat = ChatPage(self)
         self.look = LookSettingsPage(self)
         self.settings_page = SettingsPage(self, self.look)
         self._build_menu()
@@ -444,6 +448,7 @@ class MainWindow(FluentWindow):
         nav.addItemHeader(plain(tr("nav_insight")), middle)
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")), middle)
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")), middle)
+        self.chat_item = self.addSubInterface(self.chat, FIF.CHAT, tr("ch_title"), NavigationItemPosition.BOTTOM)
         self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
         nav.setCurrentItem(self.overview.mode)
         nav.setExpandWidth(248)
@@ -452,6 +457,7 @@ class MainWindow(FluentWindow):
         nav.displayModeChanged.connect(lambda _m: QTimer.singleShot(0, self._fit_menu))
         self.overview.mode_changed.connect(lambda _m: self._mark_page())
         self.live.snapshot.connect(self._show_running)
+        self.live.chat.connect(self._chat_news)
 
     def _menu_toggled(self) -> None:
         if self.width() >= self.NAV_WIDE:       # on a small window the menu only opens for a moment
@@ -499,6 +505,13 @@ class MainWindow(FluentWindow):
             text = self.overview.names[mode] + (f" · {state.active}" if state.on and state.active else "")
             if self.mode_items[mode].text() != text:
                 self.mode_items[mode].setText(text)
+
+    def _chat_news(self, news: int) -> None:
+        unread = self.live.engine.chat.unread()
+        self.chat_item.setText(self.t("ch_title") + (f" · {unread}" if unread else ""))
+        if news and self.settings.chat_sound and time.monotonic() - self._beeped > 2:
+            self._beeped = time.monotonic()
+            QApplication.beep()
 
     # -- zoom ---------------------------------------------------------------------
     def zoom_lists(self, step: int) -> None:
@@ -709,11 +722,13 @@ class MainWindow(FluentWindow):
             self.media.apply_look()
             self.inventory.apply_look()
             self.stats.apply_look()
+            self.chat.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()
         elif attr == "qt_list_zoom":
             self.overview.apply_look()
             self.stats.apply_look()
+            self.chat.apply_look()
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
@@ -727,6 +742,9 @@ class MainWindow(FluentWindow):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()
+        if attr.startswith("chat_") and attr != "chat_sound":
+            self.live.engine.chat.wake()
+            self.chat.refresh()
         self._changed.add(attr)
         self._save_timer.start()
 

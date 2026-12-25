@@ -53,14 +53,14 @@ jobs:
           sudo apt-get install -y python3 python3-pip gcc
           echo "PYTHON_BIN=$(command -v python3)" >> "$GITHUB_ENV"
 
-      - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id >= 44)
+      - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id, HPKE >= 47)
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             # apt ships 41 (no Argon2id); the transfer package needs >= 44.
-            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
+            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=47" qrcodegen==1.8.0
           else
-            python -m pip install "cryptography>=44" qrcodegen==1.8.0
+            python -m pip install "cryptography>=47" qrcodegen==1.8.0
           fi
 
       - name: Compile

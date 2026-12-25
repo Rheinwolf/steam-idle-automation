@@ -79,6 +79,18 @@ class Base(unittest.TestCase):
 
 
 class DeskTest(Base):
+    def test_a_flood_makes_one_notification_every_few_seconds(self) -> None:
+        phone = self.join("Pixel")
+        for i in range(20):
+            phone.chat.write("pc", str(i))
+            phone.chat.sync(phone.post)
+            self.work()
+        self.desk.tick()
+        self.assertEqual(len(self.notes), 1)
+        self.p.now += 6
+        self.desk.tick()
+        self.assertEqual(self.notes[1:], [("ch_title", "ch_note_many {'count': 19}")])
+
     def test_there_and_back_and_nothing_readable_on_the_disk(self) -> None:
         phone = self.join("Pixel")
         self.assertIn("chat", self.p.ask("", "GET", "ping")[1]["capabilities"])
@@ -118,6 +130,7 @@ class DeskTest(Base):
 
         def say(note, **how):
             self.notes.clear()
+            self.p.now += 10
             self.p.s.chat_note = note
             for text in ("psst",) * how.pop("times", 1):
                 phone.chat.write("pc", text, **how)
