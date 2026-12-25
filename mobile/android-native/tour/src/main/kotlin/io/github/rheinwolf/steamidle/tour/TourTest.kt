@@ -1,6 +1,5 @@
 package io.github.rheinwolf.steamidle.tour
 
-import android.content.Intent
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -30,9 +29,12 @@ class TourTest {
         phone.takeScreenshot(File(pictures, "%02d-%s.png".format(++number, name)))
     }
 
+    /** Like a tap on the icon. The shell does it: since Android 11 one app does not simply see the others. */
+    private fun open() = phone.executeShellCommand("am start -W -n $app/.MainActivity -a android.intent.action.MAIN -c android.intent.category.LAUNCHER")
+
     private fun see(what: BySelector, wait: Long = 15_000): UiObject2 {
         val found = phone.wait(Until.findObject(what), wait)
-        if (found == null) shoot("missing")
+        if (found == null) { shoot("missing"); phone.dumpWindowHierarchy(File(pictures, "missing.xml")) }
         assertNotNull("not on the screen: $what", found)
         return found
     }
@@ -57,12 +59,11 @@ class TourTest {
         assertTrue("SIA_TOUR_PC is the link of the pretend PC", pc.startsWith("https://"))
         if (Build.VERSION.SDK_INT >= 33) phone.executeShellCommand("pm grant $app android.permission.POST_NOTIFICATIONS")
         if (Build.VERSION.SDK_INT >= 37) phone.executeShellCommand("pm grant $app android.permission.ACCESS_LOCAL_NETWORK")
-        val context = tests.context
-        context.startActivity(context.packageManager.getLaunchIntentForPackage(app)!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        open()
 
         see(By.text("Add PC"), 60_000); shoot("start")
         tap("Add PC"); see(By.text("Scan QR code")); shoot("pair")
-        phone.findObject(By.clazz("android.widget.EditText")).text = pc
+        see(By.clazz("android.widget.EditText")).text = pc
         see(By.text("Connect").enabled(true)).click()
         see(By.text("GAMING-PC"), 30_000); see(By.desc("Stop Playtime")); shoot("home")
 
@@ -80,7 +81,7 @@ class TourTest {
 
         // the pairing survives a restart: it lies sealed in the phone's key store
         phone.executeShellCommand("am force-stop $app")
-        context.startActivity(context.packageManager.getLaunchIntentForPackage(app)!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        open()
         see(By.text("GAMING-PC"), 60_000); shoot("again")
     }
 }
