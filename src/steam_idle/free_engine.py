@@ -1185,13 +1185,6 @@ class FreeEngine(ClaimMixin):
             self._details = self._userdata = None
         self._changed()
 
-    def reread_cache(self) -> None:
-        """The cache folder has changed."""
-        self.cache = self._details = self._userdata = None
-        self.live.reread()
-        self.dlc.reread()
-        self.reload_from_cache()
-
     def save_cache(self) -> None:
         if self.cache is not None:
             try:

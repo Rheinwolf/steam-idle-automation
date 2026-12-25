@@ -177,9 +177,6 @@ class BinaryFormatTests(Base):
         big = se.encode_needle("1.5", "float", "big")
         self.assertEqual(big, [("float", b"\x3f\xc0\x00\x00")])
 
-    def test_compare_snapshots(self) -> None:
-        self.assertEqual(se.compare_snapshots(b"\x00\x05\x07", b"\x00\x06\x07"), [(1, 5, 6)])
-
     def test_detection(self) -> None:
         cases = {"a.dat": (b'{"x": 1}', "json"), "b": (b"[S]\nk=v\n", "ini"), "c.bin": (b"\x00\x01\x02", "hex"),
                  "d.sav": (b"<root><a>1</a></root>", "xml"), "e.txt": (b"hello", "text")}

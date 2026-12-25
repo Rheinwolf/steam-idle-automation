@@ -90,13 +90,10 @@ OFFLINE_POLL_MAX = 60.0
 # allows about 30 activations per 90 minutes (older tools still assume 50 per hour). Both
 # values are user settings ("free_window_limit" / "free_window_minutes"); these are the
 # defaults for new installations.
-STEAM_FREE_WINDOW_LIMIT = 30
 STEAM_FREE_WINDOW_MINUTES = 90
 # Highest value the batch / window spin boxes accept (users may still experiment upwards).
 STEAM_FREE_HOURLY_LIMIT = 50
 DEFAULT_BATCH_SIZE = 25
-DEFAULT_COOLDOWN_MINUTES = 91
-DEFAULT_COOLDOWN_PROBE_SECONDS = 60
 DEFAULT_REQUEST_DELAY = 1.5
 CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3
 DEFAULT_MAX_ITEM_REJECTIONS = 3
@@ -688,13 +685,6 @@ def count_status_tabs(entries: Iterable[tuple]) -> dict[str, int]:
     return counts
 
 
-def filter_status_tab(entries: list[tuple], tab: str) -> list[tuple]:
-    """Keep the rows of one status tab; entries are ``(FreeItem, status_code, detail)``."""
-    if tab not in STATUS_TABS or tab == STATUS_TAB_ALL:
-        return list(entries)
-    return [e for e in entries if status_tab_of(e[1]) == tab]
-
-
 def sort_view_entries(entries: list[tuple], view_sort: str, seed: int = 0) -> list[tuple]:
     """Order list rows for display. ``status`` keeps the given (status-grouped) order."""
     mode = normalize_view_sort(view_sort)
@@ -1189,73 +1179,6 @@ def fetch_free_achievement_counts(
             if cnt is not None:
                 counts[aid] = cnt
     return counts
-
-
-def collect_store_candidates(
-    flt: FreeSearchFilter,
-    *,
-    start_offset: int = 0,
-    pool_size: int = 200,
-    owned_appids: Optional[set[int]] = None,
-    history_appids: Optional[set[int]] = None,
-    api_key: str = "",
-    steam_id: str = "",
-    fetch_achievements: bool = False,
-    stop_event: Optional[threading.Event] = None,
-    search_fn: Callable[[FreeSearchFilter, int, int], tuple[int, list[FreeItem]]] = search_free_store_page,
-    ach_fn: Optional[Callable[[Iterable[int]], dict[int, int]]] = None,
-) -> tuple[int, list[FreeItem], int, bool]:
-    """Fetch up to ``pool_size`` store items, optionally enrich with achievement counts and rank descending.
-
-    Returns ``(total_store_matches, items, next_offset, exhausted)``.
-    """
-    stop = stop_event or threading.Event()
-    owned = owned_appids or set()
-    seen_hist = history_appids or set()
-    collected: list[FreeItem] = []
-    seen_apps: set[int] = set()
-    offset = max(0, start_offset)
-    total = 0
-    exhausted = False
-    page_size = min(100, max(25, pool_size))
-    max_pages = max(1, (pool_size // page_size) + 4)
-
-    for _ in range(max_pages):
-        if stop.is_set() or len(collected) >= pool_size:
-            break
-        total, page_items = search_fn(flt, offset, page_size)
-        if not page_items:
-            exhausted = True
-            break
-        offset += len(page_items)
-        for item in page_items:
-            if item.appid is not None:
-                if item.appid in seen_apps:
-                    continue
-                seen_apps.add(item.appid)
-                if flt.skip_owned and (item.appid in owned or item.appid in seen_hist):
-                    continue
-            collected.append(item)
-            if len(collected) >= pool_size:
-                break
-        if total > 0 and offset >= total:
-            exhausted = True
-            break
-
-    need_ach = fetch_achievements or flt.sort_by == SORT_MOST_ACHIEVEMENTS
-    if need_ach and collected and not stop.is_set():
-        appids = [it.appid for it in collected if it.appid is not None]
-        if ach_fn is not None:
-            counts = ach_fn(appids)
-        else:
-            counts = fetch_free_achievement_counts(appids, api_key=api_key, steam_id=steam_id, stop_event=stop)
-        for item in collected:
-            if item.appid is not None and item.appid in counts:
-                item.achievements = counts[item.appid]
-        if flt.sort_by == SORT_MOST_ACHIEVEMENTS:
-            collected.sort(key=lambda it: (-(it.achievements if it.achievements is not None else -1), it.display_name.lower()))
-
-    return total, collected, offset, exhausted
 
 
 def parse_subid_import(text: str) -> list[int]:

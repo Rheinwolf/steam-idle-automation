@@ -31,8 +31,6 @@ from .remote_server import EventFeed
 
 DEFAULT_SERVER = "https://ntfy.sh"
 STATE_FILE_NAME = "phone_push.json"
-APP_STORE = "https://apps.apple.com/us/app/ntfy/id1625396347"
-PLAY_STORE = "https://play.google.com/store/apps/details?id=io.heckel.ntfy"
 CLICK = "steamidle://open"
 ALARM_ID = "sia-offline"
 

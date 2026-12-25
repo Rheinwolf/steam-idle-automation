@@ -435,6 +435,7 @@ steam-idle serve playtime
 | 2.5.3 | Moins de blocages : Free Packages, l'inventaire et les statistiques ne retiennent plus la fenêtre | ✅ |
 | 2.5.4 | Rythme de déblocage d'après de vrais profils : plusieurs profils, aperçu et profil propre par jeu, nuits calmes | ✅ |
 | 2.5.5 | Sauvegardes des jeux hors Steam, et copies plus sûres des sauvegardes dans le registre Windows | ✅ |
+| 2.5.6 | Démarrage éclair : la fenêtre s'ouvre dès que l'aperçu est prêt, les autres pages suivent dans un moment calme | ✅ |
 
 ## Communauté
 

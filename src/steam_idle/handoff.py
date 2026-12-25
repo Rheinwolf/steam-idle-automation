@@ -149,6 +149,20 @@ def pid_created(pid: int) -> str:
         return ""
 
 
+def process_age() -> float:
+    """Seconds since this program was started, with the time before Python ran; -1.0 when unknown."""
+    stamp = pid_created(os.getpid())
+    if not stamp:
+        return -1.0
+    try:
+        if sys.platform == "win32":
+            return time.time() - (int(stamp) / 1e7 - 11644473600)       # 100 ns since 1601
+        up = float(Path("/proc/uptime").read_text(encoding="ascii").split()[0])
+        return up - int(stamp) / os.sysconf("SC_CLK_TCK")
+    except (OSError, ValueError, AttributeError):
+        return -1.0
+
+
 def same_process(pid: int, created: str) -> bool:
     """``pid`` is alive and (when a stamp was recorded) still the same process."""
     if not pid_alive(pid):

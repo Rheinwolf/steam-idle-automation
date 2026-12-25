@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.5.6] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [2.5.5] – 2026-12-25
 
 ### Added – Savegames of games that are not from Steam, safer registry saves

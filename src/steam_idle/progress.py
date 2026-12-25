@@ -97,13 +97,6 @@ def without_protected(games: Optional[list[Game]], appids: Iterable[int]) -> Opt
             for g in games]
 
 
-def filter_achievement_tab(rows: list["Row"], tab: str) -> list["Row"]:
-    """Only the rows of one status tab, in their current order."""
-    if tab not in ACH_TABS or tab == ACH_TAB_ALL:
-        return list(rows)
-    return [r for r in rows if achievement_tab_of(r.state) == tab]
-
-
 @dataclass
 class Row:
     appid: int

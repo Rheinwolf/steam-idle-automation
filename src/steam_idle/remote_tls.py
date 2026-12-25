@@ -29,11 +29,8 @@ KEY_FILE = "remote_tls_key.pem"
 META_FILE = "remote_tls.json"
 PROOF_PREFIX = "sia-cert-v1|"
 
-RENEW_NEVER = "never"
 RENEW_START = "start"
 RENEW_INTERVAL = "interval"
-RENEW_MODES = (RENEW_NEVER, RENEW_START, RENEW_INTERVAL)
-RENEW_UNITS = ("days", "weeks")
 VALID_DAYS = 3650  # the phone pins the fingerprint, expiry is not what protects you
 SAN_NAME = "steam-idle-automation.local"
 MISSING_HINT = "TLS needs the Python package 'cryptography' (pip install cryptography)"

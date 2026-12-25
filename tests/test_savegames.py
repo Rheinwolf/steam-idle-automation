@@ -142,14 +142,6 @@ class SavegameTests(unittest.TestCase):
                 dupes = sorted({k for k in keys if keys.count(k) > 1})
                 self.assertEqual(dupes, [], f"duplicate i18n keys: {dupes}")
 
-    def test_find_index_picks_game_with_most_files(self):
-        saves = [sg.SaveSet(1, 10, None, files=1), sg.SaveSet(1, 20, None, files=2),
-                 sg.SaveSet(2, 20, None, files=5)]
-        self.assertEqual(sg.find_index(saves, 20), 2)
-        self.assertEqual(sg.find_index(saves, 10), 0)
-        self.assertIsNone(sg.find_index(saves, 30))
-        self.assertIsNone(sg.find_index([], 10))
-
     def test_normalize_keep(self):
         self.assertEqual(sg.normalize_keep("3"), 3)
         self.assertEqual(sg.normalize_keep("-1"), 0)

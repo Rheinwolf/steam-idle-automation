@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.5.6] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [2.5.5] – 2026-12-25
 
 ### Toegevoegd – Savegames van spellen die niet van Steam zijn, veiliger register

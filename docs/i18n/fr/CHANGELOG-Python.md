@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.5.6] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [2.5.5] – 2026-12-25
 
 ### Ajouté – Sauvegardes des jeux hors Steam, registre plus sûr

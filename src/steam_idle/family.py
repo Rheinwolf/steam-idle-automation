@@ -23,7 +23,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections import Counter
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
@@ -598,7 +597,3 @@ def table(t: Callable[..., str]) -> list[tuple[str, ...]]:
 
 TABLE_COLUMNS = ("fam_col_name", "fam_col_role", "fam_col_owned", "fam_col_shared", "fam_col_only", "fam_col_borrowed")
 
-
-def hold_counts(games: Iterable[Game], achievements: bool = False) -> Counter:
-    """How many borrowed games may join ("") or why not."""
-    return Counter(held(g.appid, achievements) for g in games if g.kind == KIND_FAMILY)

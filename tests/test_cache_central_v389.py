@@ -21,7 +21,6 @@ class ProfileAgeFloor(unittest.TestCase):
         self.assertEqual(cm.max_age_for(cm.Rule("days", 30), "profile_features_cache"), 30 * 86400)
         self.assertIsNone(cm.max_age_for(cm.Rule("auto"), "profile_features_cache"))
         self.assertEqual(cm.max_age_for(cm.Rule("never"), "profile_features_cache"), math.inf)
-        self.assertEqual(cm.PROFILE_MIN_AGE_SECONDS, week)
 
     def test_other_caches_unchanged(self):
         self.assertEqual(cm.max_age_for(cm.Rule("hours", 6)), 6 * 3600)

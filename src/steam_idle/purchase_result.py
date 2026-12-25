@@ -294,10 +294,6 @@ def set_message_language(lang: str) -> None:
     _LANG = "de" if (lang or "").lower().startswith("de") else "en"
 
 
-def message_language() -> str:
-    return _LANG
-
-
 def steam_language_param() -> str:
     """Value for Steam's ``?l=`` parameter so Steam's own pages answer in the app's language."""
     return "german" if _LANG == "de" else "english"

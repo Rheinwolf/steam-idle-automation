@@ -38,6 +38,7 @@ class ClickAwayTest(WindowCase):
         """A new list without it fails here."""
         from steam_idle.qt_ui import settings_fields
         from steam_idle.qt_ui.click_away import ClickAway
+        self.win.pages.make_all()                     # they come later, see late_pages.py
         page = self.win.settings_page
         for key in (g.key for g in settings_fields.GROUPS if g.key != page.LOOK):
             page.group_page(key).finish()

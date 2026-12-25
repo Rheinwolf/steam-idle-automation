@@ -21,12 +21,11 @@ from ..i18n import decimal_comma
 from ..library import detect_local_steam_id, find_steam_folder
 from .common import in_background, mnemonic_safe, plain
 from .tables import Column
-from .tool_dialogs import AMBER, GREEN, GREY, RED, ToolDialog, show
+from .tool_dialogs import AMBER, GREEN, RED, ToolDialog, show
 
 POLL_MS = 500
 FRESH_SECONDS = 4.0         # how often the list is worked out again while Steam is being read
 LEVEL_COLORS = dict(zip(ax.LEVELS, (GREEN, GREEN, AMBER, RED, RED)))
-SPAN_KEYS = {n: f"xt_span_{n}" for n in ax.SPANS}
 
 
 def account(settings) -> str:

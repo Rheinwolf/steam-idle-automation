@@ -34,7 +34,6 @@ DESKTOP_FILE = "steam-idle-automation-python.desktop"  # Linux
 PLIST_LABEL = "io.github.rheinwolf.steamidle.python"  # macOS
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
-DEFAULT_DELAY = 60   # seconds after Steam is seen, so its sign-in can finish
 MAX_WAIT = 15 * 60   # give up waiting for Steam after 15 minutes
 
 

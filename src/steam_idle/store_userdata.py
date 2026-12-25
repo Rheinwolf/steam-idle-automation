@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import cache_store, safe_store
+from . import cache_store
 from .debug_log import dlog_debug
 
 USERDATA_URL = "https://store.steampowered.com/dynamicstore/userdata/"
@@ -50,7 +50,6 @@ FILTER_PERMANENT_FREE = "permanent_free"
 FILTER_DEMO = "demo"
 PRE_BASE_GAME = "base_game"
 PRE_UNAVAILABLE = "unavailable"
-PRE_PAID = "paid"
 
 _BASE_APPID_RE = re.compile(r"\(AppID (\d+)\)")
 

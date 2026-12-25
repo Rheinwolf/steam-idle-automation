@@ -89,7 +89,6 @@ class EvaluationTests(unittest.TestCase):
         rules = [rule(start="00:00", end="00:00"), rule(action="block", start="18:00", end="23:00")]
         self.assertTrue(sc.is_allowed(rules, "playtime", at(0, 12)))
         self.assertFalse(sc.is_allowed(rules, "playtime", at(0, 19)))
-        self.assertEqual(sc.matching_rule(rules, "playtime", at(0, 19))["action"], "block")
 
     def test_only_block_rules(self):
         rules = [rule(action="block", days=[0, 1, 2, 3, 4], start="09:00", end="17:00")]

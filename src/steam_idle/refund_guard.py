@@ -19,7 +19,6 @@ queues.
 from __future__ import annotations
 
 import json
-import os
 import time
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
@@ -115,10 +114,3 @@ def is_held(appid: int, now: Optional[float] = None) -> bool:
         return False
     return (time.time() if now is None else now) < until
 
-
-def held_count() -> int:
-    return len(_held)
-
-
-def held_until_for(appid: int) -> Optional[float]:
-    return _held.get(appid)
