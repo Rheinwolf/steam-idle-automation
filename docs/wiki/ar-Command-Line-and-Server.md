@@ -33,6 +33,7 @@
 | `steam-idle log` | يعرض أحدث أسطر السجل |
 | `steam-idle remote on` | يشغّل التحكم من الهاتف ويعرض العنوان والرمز ورمز QR |
 | `steam-idle relay show` | التحكم من الهاتف خارج المنزل: وكذلك `setup` و`test` و`on` و`off` و`remove` |
+| `steam-idle phones` | يعرض الهواتف المقترنة؛ ولهاتف واحد أيضًا `role` و`rename` و`remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | يسرد الإعدادات أو يغيّر أحدها |
 | `steam-idle check` | يفحص Steam وتسجيل الدخول ومجلد البيانات |
 | `steam-idle quit` | ينهي وضع الخادم ويغلق ألعابه بشكل سليم |

@@ -87,6 +87,14 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
 
+## Gestire i telefoni: ognuno con chiave e permessi propri (4.9.5)
+
+- **Ogni telefono per sé:** *Impostazioni → Telecomando dal telefono* elenca tutti i telefoni associati con nome, dispositivo, ultima visita e percorso. Ognuno si può rinominare e scollegare da solo, gli altri restano associati.
+- **Permessi:** Sola lettura, Controllo o Admin per ogni telefono. Solo un telefono admin può gestire gli altri. Il PC controlla i permessi a ogni singola richiesta; l'app nasconde soltanto ciò che non è permesso.
+- **Scollegato vuol dire fuori, anche in viaggio:** Ogni telefono ha ora una chiave propria per il PC e per la casella Cloudflare. Finora un nuovo codice non chiudeva la casella ai vecchi telefoni. Il PC chiede di configurare ancora una volta una casella più vecchia; i telefoni non se ne accorgono.
+- **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
+- **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.

@@ -87,6 +87,14 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.
 
+## Gestionar móviles: cada uno con su llave y sus permisos (4.9.5)
+
+- **Cada móvil por separado:** *Ajustes → Mando desde el móvil* muestra todos los móviles vinculados con nombre, dispositivo, cuándo se vieron por última vez y por qué vía. Cada uno se puede renombrar y desconectar solo; los demás siguen vinculados.
+- **Permisos:** Solo ver, Controlar o Admin para cada móvil. Solo un móvil admin puede gestionar los demás. El PC comprueba los permisos en cada petición; la app solo oculta lo que no está permitido.
+- **Desconectado es fuera, también de viaje:** Cada móvil tiene ahora su propia llave del PC y del buzón de Cloudflare. Hasta ahora, un código nuevo no cerraba el buzón a los móviles antiguos. El PC pide configurar una vez más un buzón anterior; los móviles no notan nada.
+- **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
+- **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.

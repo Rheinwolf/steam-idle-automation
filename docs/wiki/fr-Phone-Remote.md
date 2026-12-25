@@ -87,6 +87,14 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Panneau sur le téléphone :** À la prochaine ouverture de l'application mobile, un panneau s'affiche une fois : combien de temps le PC était absent, ce qui a continué et ce qui est arrivé. Un message indique quand le PC est revenu et comment la comparaison s'est terminée.
 
+## Gérer les téléphones : chacun avec sa clé et ses droits (4.9.5)
+
+- **Chaque téléphone à part :** *Réglages → Télécommande mobile* liste tous les téléphones associés avec leur nom, l'appareil, la dernière visite et le chemin utilisé. Chacun peut être renommé et déconnecté seul, les autres restent associés.
+- **Droits :** Lecture seule, Commande ou Admin pour chaque téléphone. Seul un téléphone admin peut gérer les autres. Le PC vérifie les droits à chaque requête ; l'application ne fait que masquer ce qui n'est pas permis.
+- **Déconnecté veut dire dehors, même en déplacement :** Chaque téléphone a désormais sa propre clé pour le PC et pour la boîte aux lettres Cloudflare. Jusqu'ici, un nouveau code ne fermait pas la boîte aux anciens téléphones. Le PC demande de réinstaller une fois une boîte plus ancienne ; les téléphones ne remarquent rien.
+- **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
+- **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.
