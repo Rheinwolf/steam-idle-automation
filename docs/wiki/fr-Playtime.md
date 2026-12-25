@@ -119,6 +119,13 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
 - **Votre vrai rythme :** le programme mesure combien d'heures par jour s'accumulent réellement au lieu de supposer 32 jeux jour et nuit. Si votre objectif de temps de jeu est atteint avant la prochaine étape, il le dit. Un titre l'accompagne, de « Nouveau venu » à « Seigneur des horloges ».
 - **Votre place sur Steam Ladder (4.5.5):** avec votre propre clé Steam Ladder, vous voyez aussi votre rang dans le monde, la région et le pays, et qui vous dépasserez ensuite et quand. Sans clé, tout le reste fonctionne de la même façon. La clé vient de votre compte sur steamladder.com, elle est enregistrée chiffrée et ne va nulle part ailleurs. De lui-même, le programme demande une fois par jour (réglable), plus souvent seulement avec le bouton, et un lien vers steamladder.com se trouve à côté des chiffres.
 
+### Comparer les jeux payants seuls, heures en direct sur l'iPhone (4.8.7)
+
+- **Deux totaux l'un sous l'autre :** Le chasseur de classement affiche un tableau avec toute la bibliothèque et avec les jeux payants seuls : heures, jeux, ce qui tourne, rythme et prochain objectif. Les deux avancent chaque seconde.
+- **Un seul sélecteur :** Le grand nombre, le compte à rebours et le tableau des objectifs passent de *Tout* à *Jeux payants uniquement*. À vous de décider si les jeux qui ne sont plus vendus comptent comme payants.
+- **Un regard juste sur Steam Ladder :** Steam Ladder compte aussi les jeux gratuits. Le tableau montre donc aussi les heures qu'il vous connaît, et c'est ce nombre qu'il faut comparer à ses joueurs.
+- **App iPhone :** Le total d'heures affiche deux décimales et avance en direct, avec le même sélecteur pour les jeux payants.
+
 ## Temps estimé (ETA)
 
 Le programme apprend sa vitesse réelle et les heures où votre PC est allumé. L'heure de fin est une vraie date. Survolez la tuile ETA pour voir le calcul.

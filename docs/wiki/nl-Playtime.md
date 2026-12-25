@@ -119,6 +119,13 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
 - **Je echte tempo:** het programma meet hoeveel uur er per dag echt bij komt in plaats van uit te gaan van 32 games dag en nacht. Is je speeltijddoel al vóór de volgende mijlpaal bereikt, dan zegt het dat. Er hoort ook een rangtitel bij, van “Nieuwkomer” tot “Heer der klokken”.
 - **Je plaats op Steam Ladder (4.5.5):** met je eigen Steam Ladder-sleutel zie je ook je plaats in de wereld, de regio en het land, en wie je als volgende inhaalt en wanneer. Zonder sleutel werkt al het andere precies zo. De sleutel komt uit je account op steamladder.com, wordt versleuteld opgeslagen en gaat nergens anders heen. Uit zichzelf vraagt het programma één keer per dag (instelbaar), vaker alleen met de knop, en naast de cijfers staat een link naar steamladder.com.
 
+### Alleen betaalde games vergelijken, uren live op de iPhone (4.8.7)
+
+- **Twee totalen onder elkaar:** De ranglijstjager toont een tabel met de hele bibliotheek en met alleen de betaalde games: uren, games, wat er nu loopt, tempo en het volgende doel. Beide tellen elke seconde mee.
+- **Eén schakelaar voor alles:** Het grote getal, de afteller en de tabel met doelen wisselen tussen *Alles* en *Alleen betaalde games*. Jij beslist of games die niet meer verkocht worden als betaald tellen.
+- **Een eerlijke blik op Steam Ladder:** Steam Ladder telt ook gratis games. Daarom toont de tabel ook de uren die het van jou kent, en dat is het getal om met de spelers daar te vergelijken.
+- **iPhone-app:** Het totaal aantal uren heeft twee decimalen en telt live mee, met dezelfde schakelaar voor betaalde games.
+
 ## Geschatte tijd (ETA)
 
 Het programma leert hoe snel het echt werkt en wanneer je pc meestal aanstaat. De eindtijd is een echte datum. Beweeg de muis over de ETA-kaart om de berekening te zien.

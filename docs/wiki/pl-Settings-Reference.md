@@ -189,6 +189,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 | `rank_card` | wł. | Pokaż łowcę rankingów na stronie statystyk (4.3.8) |
+| `rank_view` | `all` | Odliczanie i cele dla: `all` = Wszystko / `paid` = Tylko płatne gry (4.8.7) |
+| `rank_table` | wł. | Pokaż tabelę „wszystko / tylko płatne gry” (4.8.7) |
 | `rank_goal_mode` | `list` | Cele: `list` = z listy / `step` = co ileś godzin |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lista celów. Oddzielone średnikami, może być 50k. Z nazwą to rywal: Kolega = 40k. Rywale liczą się w obu trybach. |
 | `rank_step_hours` | 2000 | Cel co … godzin |
@@ -202,6 +204,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_count_free` | wł. | Licz darmowe gry |
 | `rank_count_apps` | wł. | Licz programy |
 | `rank_count_family` | wył. | Licz pożyczone gry rodzinne |
+| `rank_paid_unsold` | wył. | Licz gry, których już się nie sprzedaje, jako płatne (4.8.7) |
 | `rank_ladder` | wył. | Pytaj Steam Ladder o moje miejsce. Wysyła twój identyfikator Steam i klucz do steamladder.com, nic więcej. Wszystko powyżej działa też bez tego. (4.5.5) |
 | `ladder_key` | `""` | Klucz Steam Ladder. Pochodzi z twojego konta na steamladder.com. Jest zapisywany w postaci zaszyfrowanej. |
 | `rank_ladder_area` | `country` | Pokaż rywali: `country` = z mojego kraju / `world` = z całego świata |

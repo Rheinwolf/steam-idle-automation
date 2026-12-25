@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Added – Rank hunter: compare paid games only, live hours on the iPhone
+- **Two totals below each other:** The rank hunter now shows a table with your whole library and with the paid games only: hours, games, what is running, pace and the next goal. Both count every second.
+- **One switch for everything:** Headline, countdown and the table of goals switch between *Everything* and *Paid games only*. Whether games that are no longer sold count as paid is up to you.
+- **A fair look at Steam Ladder:** Steam Ladder counts free games too. The table therefore also shows the hours it knows of you, and that is the number to compare with its players.
+- **iPhone app:** The total hours show two decimals and count live, with the same switch for paid games.
+
 ## [4.8.6] – 2026-12-25
 
 ### Added – Phone app: the log as a mini terminal

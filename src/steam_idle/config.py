@@ -514,6 +514,9 @@ class Settings:
     slot_share_slow_max: int = 0
     # v4.3.8 rank hunter (rank_hunter.DEFAULTS explains every key)
     rank_card: bool = True
+    rank_view: str = "all"
+    rank_table: bool = True
+    rank_paid_unsold: bool = False
     rank_goal_mode: str = "list"
     rank_goals: str = "10000; 20000; 50000; 100000; 250000; 500000; 1000000"
     rank_step_hours: int = 2000

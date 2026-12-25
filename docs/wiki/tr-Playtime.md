@@ -119,6 +119,13 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 - **Gerçek tempon:** program 32 oyunun gece gündüz çalıştığını varsaymak yerine günde gerçekten kaç saat biriktiğini ölçer. Oynama süresi hedefin sonraki dönüm noktasından önce doluyorsa bunu söyler. Yanında bir unvan da var: “Çaylak” ile “Saatlerin efendisi” arasında.
 - **Steam Ladder'daki yerin (4.5.5):** kendi Steam Ladder anahtarınla dünyadaki, bölgedeki ve ülkedeki sıranı, ayrıca sırada kimi ne zaman geçeceğini de görürsün. Anahtar olmadan geri kalan her şey aynı şekilde çalışır. Anahtar steamladder.com hesabından gelir, şifreli saklanır ve başka hiçbir yere gitmez. Program kendiliğinden günde bir kez sorar (ayarlanabilir), daha sık yalnızca düğmeyle; sayıların yanında steamladder.com bağlantısı bulunur.
 
+### Yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler (4.8.7)
+
+- **Alt alta iki toplam:** Sıralama avcısı artık tüm kütüphaneyi ve yalnızca ücretli oyunları gösteren bir tablo sunuyor: saat, oyunlar, şu an çalışanlar, tempo ve sıradaki hedef. İkisi de her saniye ilerliyor.
+- **Her şey için tek anahtar:** Büyük sayı, geri sayım ve hedef tablosu *Tümü* ile *Yalnızca ücretli oyunlar* arasında geçiş yapıyor. Artık satılmayan oyunların ücretli sayılıp sayılmayacağına sen karar veriyorsun.
+- **Steam Ladder'a dürüst bakış:** Steam Ladder ücretsiz oyunları da sayıyor. Bu yüzden tablo, onun senden bildiği saatleri de gösteriyor; oradaki oyuncularla karşılaştırılacak sayı budur.
+- **iPhone uygulaması:** Toplam saat iki ondalık basamakla canlı ilerliyor, ücretli oyunlar için aynı anahtar da var.
+
 ## Tahmini süre (ETA)
 
 Program gerçekte ne kadar hızlı çalıştığını ve PC'nizin genellikle ne zaman açık olduğunu öğrenir. Bitiş zamanı gerçek bir tarihtir. Nasıl hesaplandığını görmek için imleci ETA kartının üzerine getirin.

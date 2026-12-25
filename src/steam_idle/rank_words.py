@@ -4,13 +4,18 @@ from __future__ import annotations
 from typing import Callable, Optional
 
 from . import rank_hunter as rh, stats_dashboard
+from .ach_reach import Table
 from .eta import format_eta_duration
 from .i18n import decimal_comma
+from .rank_engine import View, Views
 
 REFRESH_SECONDS = 60.0      # read again this often, count every second in between
 CLOCK_KEYS = ("rk_days", "rk_hours", "rk_minutes", "rk_seconds")
 CLOCK_PARTS = {"seconds": 4, "minutes": 3, "days": 1}
 FAR_DAYS = 365 * 500        # no calendar date beyond this, it would only be a joke
+
+
+TABLE_HEAD = ("hours", "games", "running", "pace", "goal", "time")
 
 
 def live_total(report: rh.Report, running: int, seconds: float) -> float:
@@ -77,6 +82,33 @@ class Words:
         n = rh.title_of(total)
         return self.t(f"rk_title_{n}"), (self.t("rk_next_rank", hours=self.hours(rh.TITLES[n + 1]))
                                          if n + 1 < len(rh.TITLES) else self.t("rk_top_rank"))
+
+    def number(self, n: int) -> str:
+        return f"{n:,}".replace(",", ".") if self.german else f"{n:,}"
+
+    def _view(self, name: str, v: View, seconds: float) -> tuple[str, ...]:
+        r, total = v.report, live_total(v.report, v.running, seconds)
+        left = r.seconds_to(r.next.goal, total) if r.next else None
+        return (self.t("rank_view_" + name), self.hours(total, 2 if v.running else 0), self.number(v.games),
+                self.number(v.running), self.hours(r.pace.per_day), self.hours(r.next.goal.hours) if r.next else "–",
+                format_eta_duration(self.t, left) if left is not None else "–")
+
+    def table(self, views: Views, seconds: float, when: Callable[[float], str]) -> Table:
+        """The whole library and the paid games below each other, with the total of this very second."""
+        t, prices, ladder = self.t, views.prices, views.all.report.ladder
+        rows, notes = [self._view("all", views.all, seconds)], []
+        if views.paid is None:
+            rows.append((t("rank_view_paid"), t("rk_no_prices"), *[""] * (len(TABLE_HEAD) - 1)))
+        else:
+            rows.append(self._view("paid", views.paid, seconds))
+            if prices.unasked:
+                notes.append(t("rk_note_unasked", n=self.number(prices.unasked)))
+            if prices.unsold:
+                notes.append(t("rk_note_unsold", n=self.number(prices.unsold), hours=self.hours(prices.unsold_hours)))
+        if ladder is not None:
+            rows.append((t("rk_row_ladder", when=when(ladder.at)), self.hours(ladder.hours), *["–"] * (len(TABLE_HEAD) - 1)))
+            notes.append(t("rk_note_ladder"))
+        return Table(("", *(t("rk_col_" + key) for key in TABLE_HEAD)), tuple(rows), tuple(notes))
 
     def rows(self, r: rh.Report, date: Callable[[int], str]) -> list[tuple[str, ...]]:
         """The table of goals with its heading. ``date``: the day in so many days as text."""

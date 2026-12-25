@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Adicionado – Caçador de rankings: comparar só jogos pagos, horas ao vivo no iPhone
+- **Dois totais um abaixo do outro:** O caçador de rankings mostra uma tabela com toda a biblioteca e com só os jogos pagos: horas, jogos, o que está rodando, ritmo e a próxima meta. Os dois avançam a cada segundo.
+- **Um botão para tudo:** O número grande, a contagem regressiva e a tabela de metas alternam entre *Tudo* e *Só jogos pagos*. Você decide se jogos que não são mais vendidos contam como pagos.
+- **Um olhar justo para o Steam Ladder:** O Steam Ladder também conta jogos gratuitos. Por isso a tabela mostra ainda as horas que ele conhece de você, e esse é o número para se comparar com os jogadores de lá.
+- **App para iPhone:** O total de horas tem duas casas decimais e avança ao vivo, com o mesmo botão para jogos pagos.
+
 ## [4.8.6] – 2026-12-25
 
 ### Adicionado – App para celular: o registro como mini terminal

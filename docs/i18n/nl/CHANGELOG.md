@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Toegevoegd – Ranglijstjager: alleen betaalde games vergelijken, uren live op de iPhone
+- **Twee totalen onder elkaar:** De ranglijstjager toont een tabel met de hele bibliotheek en met alleen de betaalde games: uren, games, wat er nu loopt, tempo en het volgende doel. Beide tellen elke seconde mee.
+- **Eén schakelaar voor alles:** Het grote getal, de afteller en de tabel met doelen wisselen tussen *Alles* en *Alleen betaalde games*. Jij beslist of games die niet meer verkocht worden als betaald tellen.
+- **Een eerlijke blik op Steam Ladder:** Steam Ladder telt ook gratis games. Daarom toont de tabel ook de uren die het van jou kent, en dat is het getal om met de spelers daar te vergelijken.
+- **iPhone-app:** Het totaal aantal uren heeft twee decimalen en telt live mee, met dezelfde schakelaar voor betaalde games.
+
 ## [4.8.6] – 2026-12-25
 
 ### Toegevoegd – Telefoonapp: het log als mini-terminal

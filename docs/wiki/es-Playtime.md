@@ -119,6 +119,13 @@ Una lista admite hasta 32 juegos favoritos. Un botón los inicia y funcionan has
 - **Tu ritmo real:** el programa mide cuántas horas al día se reúnen de verdad en lugar de suponer 32 juegos día y noche. Si tu objetivo de tiempo de juego se alcanza antes de la próxima meta, te lo dice. También hay un título, desde «Recién llegado» hasta «Señor de los relojes».
 - **Tu puesto en Steam Ladder (4.5.5):** con tu propia clave de Steam Ladder ves también tu puesto en el mundo, la región y el país, y a quién adelantarás después y cuándo. Sin clave, todo lo demás funciona igual. La clave viene de tu cuenta en steamladder.com, se guarda cifrada y no va a ningún otro sitio. Por sí solo el programa pregunta una vez al día (ajustable), más a menudo solo con el botón, y junto a los números hay un enlace a steamladder.com.
 
+### Comparar solo juegos de pago, horas en directo en el iPhone (4.8.7)
+
+- **Dos totales uno debajo del otro:** El cazador de rankings muestra una tabla con toda la biblioteca y con solo los juegos de pago: horas, juegos, lo que está en marcha, ritmo y la próxima meta. Ambos avanzan cada segundo.
+- **Un interruptor para todo:** El número grande, la cuenta atrás y la tabla de metas cambian entre *Todo* y *Solo juegos de pago*. Tú decides si los juegos que ya no se venden cuentan como de pago.
+- **Una mirada justa a Steam Ladder:** Steam Ladder también cuenta los juegos gratuitos. Por eso la tabla muestra además las horas que conoce de ti, y ese es el número para compararte con sus jugadores.
+- **App de iPhone:** Las horas totales tienen dos decimales y avanzan en directo, con el mismo interruptor para juegos de pago.
+
 ## Tiempo estimado (ETA)
 
 El programa aprende lo rápido que trabaja de verdad y cuándo suele estar encendido tu PC. La hora de fin es una fecha real. Pasa el ratón sobre la tarjeta ETA para ver el cálculo.

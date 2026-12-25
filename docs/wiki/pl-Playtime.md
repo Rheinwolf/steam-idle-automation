@@ -119,6 +119,13 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 - **Twoje prawdziwe tempo:** program mierzy, ile godzin dziennie naprawdę przybywa, zamiast zakładać 32 gry przez całą dobę. Jeśli twój cel czasu gry zostanie osiągnięty przed kolejnym etapem, mówi o tym. Do tego jest tytuł, od „Nowicjusz” do „Władca zegarów”.
 - **Twoje miejsce w Steam Ladder (4.5.5):** z własnym kluczem Steam Ladder widzisz też swoje miejsce na świecie, w regionie i w kraju oraz kogo i kiedy wyprzedzisz jako następnego. Bez klucza cała reszta działa tak samo. Klucz pochodzi z twojego konta na steamladder.com, jest zapisywany w postaci zaszyfrowanej i nie trafia nigdzie indziej. Sam program pyta raz dziennie (można zmienić), częściej tylko po naciśnięciu przycisku, a obok liczb jest link do steamladder.com.
 
+### Porównanie samych płatnych gier, godziny na żywo na iPhonie (4.8.7)
+
+- **Dwie sumy jedna pod drugą:** Łowca rankingów pokazuje tabelę z całą biblioteką i z samymi płatnymi grami: godziny, gry, co teraz działa, tempo i następny cel. Obie rosną co sekundę.
+- **Jeden przełącznik do wszystkiego:** Duża liczba, odliczanie i tabela celów przełączają się między *Wszystko* a *Tylko płatne gry*. Ty decydujesz, czy gry wycofane ze sprzedaży liczą się jako płatne.
+- **Uczciwe spojrzenie na Steam Ladder:** Steam Ladder liczy też darmowe gry. Dlatego tabela pokazuje również godziny, które zna on o tobie, i to tę liczbę warto porównywać z tamtejszymi graczami.
+- **Aplikacja na iPhone'a:** Suma godzin ma dwa miejsca po przecinku i rośnie na żywo, z tym samym przełącznikiem dla płatnych gier.
+
 ## Szacowany czas (ETA)
 
 Program uczy się, jak szybko naprawdę pracuje i kiedy twój komputer jest zwykle włączony. Czas zakończenia to prawdziwa data. Najedź na kafelek ETA, aby zobaczyć obliczenia.

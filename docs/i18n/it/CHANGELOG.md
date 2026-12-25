@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Aggiunto – Cacciatore di classifiche: confrontare solo i giochi a pagamento, ore in diretta su iPhone
+- **Due totali uno sotto l'altro:** Il cacciatore di classifiche mostra una tabella con tutta la libreria e con i soli giochi a pagamento: ore, giochi, cosa è in corso, ritmo e prossimo traguardo. Entrambi avanzano ogni secondo.
+- **Un solo interruttore:** Il numero grande, il conto alla rovescia e la tabella dei traguardi passano da *Tutto* a *Solo giochi a pagamento*. Decidi tu se i giochi non più in vendita contano come a pagamento.
+- **Uno sguardo onesto a Steam Ladder:** Steam Ladder conta anche i giochi gratuiti. Per questo la tabella mostra anche le ore che conosce di te, ed è il numero da confrontare con i suoi giocatori.
+- **App per iPhone:** Le ore totali hanno due decimali e avanzano in diretta, con lo stesso interruttore per i giochi a pagamento.
+
 ## [4.8.6] – 2026-12-25
 
 ### Aggiunto – App per telefono: il registro come mini terminale

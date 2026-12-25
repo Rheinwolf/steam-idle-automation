@@ -83,6 +83,28 @@ class QtRankTest(unittest.TestCase):
         self.card.refresh()
         self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "11.356 h")
 
+    def test_paid_games_only(self):
+        from steam_idle import price_target
+        self.engine.games = [*self.engine.games, Game(2, "Free", playtime_minutes=344 * 60)]
+        self.card.choose("paid")
+        self.card.refresh()
+        self.assertEqual(self.card.total.text(), "11.000 h")            # no prices yet: the whole library
+        self.assertEqual(self.card.no_prices.text(), TEXTS["de"]["rk_no_prices"])
+        price_target.save_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME, {
+            1: price_target.StorePrice(final=999, regular=999), 2: price_target.StorePrice(free=True)})
+        self.card.refresh()
+        self.assertEqual(self.card.total.text(), "10.656 h")
+        self.assertEqual(self.card.head.text(), TEXTS["de"]["rank_view_paid"])
+        self.assertFalse(self.card.no_prices.isVisible())
+        self.assertEqual([[c.text() for c in line[:3]] for line in self.card.table.cells[1:]],
+                         [["Gesamt", "11.000 h", "2"], ["Nur bezahlte Spiele", "10.656 h", "1"]])
+        self.assertEqual(self.win.stats.cards["st_hours"].value.text(), "11.000 h")
+        self.card.pick.items["all"].click()
+        self.assertEqual((self.settings.rank_view, self.card.total.text()), ("all", "11.000 h"))
+        self.settings.rank_table = False
+        self.card.refresh()
+        self.assertFalse(self.card.table.isVisible())
+
     def test_countdown_ticks_only_while_something_runs(self):
         before = self.card.clock.parts
         self.card._count(30)

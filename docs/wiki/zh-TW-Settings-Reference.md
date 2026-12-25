@@ -189,6 +189,8 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
 | `rank_card` | 開 | 在統計頁面顯示排名獵人 (4.3.8) |
+| `rank_view` | `all` | 倒數與目標對象: `all` = 全部 / `paid` = 僅付費遊戲 (4.8.7) |
+| `rank_table` | 開 | 顯示「全部 / 僅付費遊戲」表格 (4.8.7) |
 | `rank_goal_mode` | `list` | 目標: `list` = 來自清單 / `step` = 每隔若干小時 |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目標清單. 用分號分隔,也可以寫 50k。加上名字就成了對手:Friend = 40k。對手在兩種方式中都有效。 |
 | `rank_step_hours` | 2000 | 每 … 小時一個目標 |
@@ -202,6 +204,7 @@
 | `rank_count_free` | 開 | 計入免費遊戲 |
 | `rank_count_apps` | 開 | 計入軟體 |
 | `rank_count_family` | 關 | 計入從家庭借來的遊戲 |
+| `rank_paid_unsold` | 關 | 將已停售的遊戲算作付費遊戲 (4.8.7) |
 | `rank_ladder` | 關 | 向 Steam Ladder 詢問我的名次. 只把你的 Steam ID 和金鑰傳送給 steamladder.com。以上所有功能不用它也能運作。 (4.5.5) |
 | `ladder_key` | `""` | Steam Ladder 金鑰. 來自你在 steamladder.com 的帳號。加密儲存。 |
 | `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `world` = 全世界 |

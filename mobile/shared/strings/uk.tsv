@@ -259,6 +259,10 @@ d_more	Показати більше
 d_less	Показати менше
 d_per_day	близько %1$s год на день
 d_goals	Наступні цілі
+d_rank_all	Усе
+d_rank_paid	Лише платні ігри
+d_rank_now	Зараз додають години ігор: %1$d
+d_rank_ladder	Steam Ladder знає про ваші %1$s
 d_checked	Остання перевірка
 d_goal	Ціль
 d_left	Залишилося

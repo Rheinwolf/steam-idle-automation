@@ -423,6 +423,7 @@ steam-idle serve playtime
 | 4.8.4 | Free Packages her oyunun ücretsiz DLC'lerini arar ve hemen ardından ekler | ✅ |
 | 4.8.5 | Free Packages yeniden doğru sayıyor: listede zaten duran paketler artık “henüz yüklenmedi” görünmüyor | ✅ |
 | 4.8.6 | Telefon uygulaması: mini terminal olarak günlük | ✅ |
+| 4.8.7 | Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler | ✅ |
 
 ## Topluluk
 

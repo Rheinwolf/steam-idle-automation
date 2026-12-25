@@ -9,6 +9,7 @@
 * **Goals** – round numbers and named ones ("Friend = 40k") from one line of text, or a goal every
   so many hours. Named ones count either way.
 * **Countdown** – what is missing divided by the pace, so it stands still while nothing runs.
+* **Views** (v4.8.7) – everything above for the whole library or only for the games that cost money.
 * **Title** – an own rank by total hours, which needs nobody's ladder.
 * **Limit** – with a target playtime every game stops one day. The sum of what is left says how
   far the present library can get, and which target would be needed for more.
@@ -30,7 +31,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
+from typing import Any, Callable, Container, Iterable, Mapping, Optional, Sequence
 
 from . import safe_store
 
@@ -43,10 +44,14 @@ PACES = ("auto", "measured", "two_weeks", "plan")
 AREAS = ("country", "world")
 GOAL_MODES = ("list", "step")
 CLOCKS = ("seconds", "minutes", "days")
+VIEWS = ("all", "paid")
 # From how many hours each title counts.
 TITLES = (0, 1_000, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000)
 DEFAULTS: dict = {
     "rank_card": True,
+    "rank_view": "all",             # what headline, countdown and goals are about
+    "rank_table": True,             # both views below each other
+    "rank_paid_unsold": False,      # games Steam sells no more have no price: count them as paid?
     "rank_goal_mode": "list",
     "rank_goals": "10000; 20000; 50000; 100000; 250000; 500000; 1000000",
     "rank_step_hours": 2000,
@@ -65,7 +70,8 @@ DEFAULTS: dict = {
     "rank_ladder_hours": 24,        # 0 = only with the button
     "rank_ladder_rows": 5,
 }
-CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS}
+CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS,
+           "rank_view": VIEWS}
 LIMITS = {"rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
           "rank_min_hours": (1, 168), "rank_history_days": (0, 3650),
           "rank_ladder_hours": (0, 720), "rank_ladder_rows": (1, 100)}
@@ -73,6 +79,7 @@ LIMITS = {"rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_w
 MOST_PER_HOUR = 33.0        # Steam counts 32 games at once; more is not playtime but a changed library
 SLACK_HOURS = 2.0           # Steam reports in lumps
 SAMPLE_SECONDS = 3600.0
+SAMPLES = {"all": "samples", "paid": "samples_paid"}      # the yearly review reads the first one
 FINE_DAYS = 8               # older samples are thinned out to one a day
 SPEED_DAYS = 20 / 24        # two answers of the ladder have to be this far apart to tell a speed
 RETRY_SECONDS = 3600.0
@@ -383,29 +390,30 @@ class Keeper:
         return data, account
 
     @staticmethod
-    def _samples(account: Mapping) -> list[tuple[float, float]]:
+    def _samples(account: Mapping, view: str = "all") -> list[tuple[float, float]]:
         out = []
-        for key, value in _dict(account.get("samples")).items():
+        for key, value in _dict(account.get(SAMPLES[view])).items():
             try:
                 out.append((float(key), float(value)))
             except (TypeError, ValueError):
                 continue
         return sorted(out)
 
-    def samples(self, steam_id: str) -> list[tuple[float, float]]:
+    def samples(self, steam_id: str, view: str = "all") -> list[tuple[float, float]]:
         with self._lock:
-            return self._samples(self._account(steam_id)[1])
+            return self._samples(self._account(steam_id)[1], view)
 
-    def note(self, steam_id: str, total: float, keep_days: float, now: Optional[float] = None) -> bool:
-        """Remember the total, at most once an hour."""
+    def note(self, steam_id: str, total: float, keep_days: float, now: Optional[float] = None,
+             view: str = "all") -> bool:
+        """Remember the total of a view, at most once an hour."""
         if not steam_id or total <= 0:
             return False
         with self._lock:
             data, account = self._account(steam_id)
-            new = add_sample(self._samples(account), time.time() if now is None else now, total, keep_days)
+            new = add_sample(self._samples(account, view), time.time() if now is None else now, total, keep_days)
             if new is None:
                 return False
-            account["samples"] = {str(int(t)): h for t, h in new}
+            account[SAMPLES[view]] = {str(int(t)): h for t, h in new}
             safe_store.atomic_write_json(self._path(), data)
             return True
 
@@ -503,19 +511,26 @@ def report(total: float, the_pace: Pace, opts: Mapping, limit: Optional[float] =
                   ladder if opts["rank_ladder"] else None)
 
 
-def outlook(games: Iterable[Any], done: set[int], settings: Any,
-            total: float) -> tuple[Optional[float], list[float]]:
-    """(how far the queue gets or None for endless, playtime of the games a target decides about)."""
+def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,
+            only: Optional[Container[int]] = None) -> tuple[Optional[float], list[float]]:
+    """(how far the queue gets or None for endless, playtime of the games a target decides about).
+    ``only``: the games this total is about, None = all."""
     from .scheduler import SKIP_PLAYTIME, TARGET_BUFFER_HOURS, game_target, select_games
     opts = options_from(settings)
     chosen = select_games(games, done, settings)
     left = 0.0
+
+    def mine(g: Any) -> bool:
+        return counts(g.kind, opts) and (only is None or g.appid in only)
+
     for g in chosen.todo:
+        if only is not None and not mine(g):
+            continue
         target = game_target(g.appid, settings)
         hours = target - g.playtime_hours + TARGET_BUFFER_HOURS if target > 0 else float(settings.hours_per_game or 0)
         if hours <= 0:
             return None, []
-        if counts(g.kind, opts):
+        if mine(g):
             left += hours
-    pool = [g.playtime_hours for g in [*chosen.todo, *chosen.skipped[SKIP_PLAYTIME]] if counts(g.kind, opts)]
+    pool = [g.playtime_hours for g in [*chosen.todo, *chosen.skipped[SKIP_PLAYTIME]] if mine(g)]
     return total + left, pool if settings.skip_above_hours > 0 else []
