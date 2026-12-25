@@ -33,7 +33,6 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **As outras páginas vêm em silêncio:** Elas são preparadas uma após a outra enquanto o mouse e o teclado descansam. Uma página clicada aparece na hora. Nas configurações você pode escolher outra forma: só ao abrir (economiza memória) ou todas antes de a janela aparecer.
 - **Faxina geral:** Cerca de 50 funções e valores que nada mais usava foram removidos. Suas configurações, dados e funções continuam como estão.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Adicionado – Ritmo de desbloqueio conforme perfis reais

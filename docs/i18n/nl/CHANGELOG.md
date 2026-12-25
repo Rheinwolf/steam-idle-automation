@@ -33,7 +33,6 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **De andere pagina's volgen stil:** Ze worden een voor een voorbereid terwijl muis en toetsenbord rusten. Een pagina waarop je klikt is er meteen. In de instellingen kun je anders kiezen: pas bij het openen (bespaart geheugen) of allemaal voordat het venster verschijnt.
 - **Grote schoonmaak:** Ongeveer 50 functies en waarden die niets meer gebruikte zijn weg. Je instellingen, gegevens en functies blijven zoals ze zijn.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Toegevoegd – Ontgrendeltempo volgens echte profielen

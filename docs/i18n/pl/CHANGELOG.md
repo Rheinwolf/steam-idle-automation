@@ -33,7 +33,6 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Pozostałe strony dochodzą po cichu:** Są przygotowywane jedna po drugiej, gdy mysz i klawiatura odpoczywają. Kliknięta strona jest od razu. W ustawieniach można wybrać inaczej: dopiero przy otwarciu (oszczędza pamięć) albo wszystkie, zanim pojawi się okno.
 - **Wielkie porządki:** Zniknęło około 50 funkcji i wartości, których nic już nie używało. Twoje ustawienia, dane i funkcje pozostają bez zmian.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Dodano – Tempo odblokowywania według prawdziwych profili

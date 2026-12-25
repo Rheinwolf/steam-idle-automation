@@ -33,7 +33,6 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Die anderen Seiten folgen leise:** Sie werden nacheinander vorbereitet, während Maus und Tastatur ruhen. Eine angeklickte Seite ist sofort da. In den Einstellungen geht es auch anders: erst beim Öffnen (spart Arbeitsspeicher) oder alle, bevor das Fenster erscheint.
 - **Großputz:** Rund 50 Funktionen und Werte, die nichts mehr benutzte, sind weg. Deine Einstellungen, Daten und Funktionen bleiben, wie sie sind.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Neu – Freischalt-Tempo nach echten Profilen

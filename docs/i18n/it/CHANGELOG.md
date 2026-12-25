@@ -33,7 +33,6 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Le altre pagine seguono in silenzio:** Vengono preparate una dopo l'altra mentre mouse e tastiera riposano. Una pagina su cui fai clic è subito pronta. Nelle impostazioni puoi scegliere diversamente: solo quando vengono aperte (risparmia memoria) o tutte prima che appaia la finestra.
 - **Grandi pulizie:** Circa 50 funzioni e valori che nulla usava più sono spariti. Impostazioni, dati e funzioni restano come sono.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Aggiunto – Ritmo di sblocco secondo profili reali

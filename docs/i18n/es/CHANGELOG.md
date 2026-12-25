@@ -33,7 +33,6 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Las demás páginas llegan en silencio:** Se preparan una tras otra mientras el ratón y el teclado descansan. Una página en la que haces clic aparece al momento. En los ajustes puedes elegir otra cosa: solo al abrirlas (ahorra memoria) o todas antes de que aparezca la ventana.
 - **Limpieza general:** Han desaparecido unas 50 funciones y valores que ya nada usaba. Tus ajustes, datos y funciones siguen igual.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Añadido – Ritmo de desbloqueo según perfiles reales

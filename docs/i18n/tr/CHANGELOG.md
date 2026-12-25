@@ -33,7 +33,6 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Diğer sayfalar sessizce gelir:** Fare ve klavye dinlenirken birbiri ardına hazırlanırlar. Tıkladığınız sayfa hemen gelir. Ayarlarda başka türlü seçebilirsiniz: yalnızca açılınca (bellek tasarrufu) ya da pencere görünmeden önce hepsi.
 - **Büyük temizlik:** Artık hiçbir şeyin kullanmadığı yaklaşık 50 işlev ve değer kaldırıldı. Ayarlarınız, verileriniz ve işlevleriniz olduğu gibi kalır.
 
-
 ## [4.9.2] – 2026-12-25
 
 ### Eklendi – Gerçek profillere göre açma temposu
