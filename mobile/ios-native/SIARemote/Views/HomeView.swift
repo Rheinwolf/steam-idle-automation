@@ -28,6 +28,7 @@ struct HomeView: View {
         }
         .siaRehearsalScroll()
         .refreshable { await model.refresh(); await model.loadDetails() }
+        .task(id: model.openId) { await model.followDetails() }
         .alert(t("ach_confirm_title"), isPresented: $askAchievements) {
             Button(t("ach_confirm_ok"), role: .destructive) { Task { await model.action("achievements_start", ["confirm": true]) } }
             Button(t("cancel"), role: .cancel) {}
@@ -78,7 +79,7 @@ struct HomeView: View {
             } second: {
                 Tile(route: .rank, title: t("d_hours"), icon: "flag.checkered") {
                     if let r = model.details?.rank {
-                        Text("\(Int(r.total).formatted()) h").font(.figure(24)).lineLimit(1).minimumScaleFactor(0.5)
+                        LiveHours(rank: r, read: model.details?.read ?? .now).font(.figure(24))
                         if let next = r.steps.first {
                             Bar(value: r.share, color: d.accent, height: 6)
                             Text("→ \(Int(next.hours).formatted()) h").font(.footnote).foregroundStyle(Color.soft)

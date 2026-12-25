@@ -232,6 +232,10 @@ d_more	Show more
 d_less	Show less
 d_per_day	about %1$s hours a day
 d_goals	Next goals
+d_rank_all	Everything
+d_rank_paid	Paid games only
+d_rank_now	%1$d games are adding to it right now
+d_rank_ladder	Steam Ladder knows %1$s of yours
 d_checked	Last check
 d_goal	Goal
 d_left	Left

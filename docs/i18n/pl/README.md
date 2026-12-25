@@ -428,6 +428,7 @@ steam-idle serve playtime
 | 2.4.6 | Free Packages szuka darmowych DLC do każdej gry i dodaje je zaraz po niej | ✅ |
 | 2.4.7 | Free Packages znów liczy poprawnie: koniec z „niewczytanymi” pakietami, które już są na liście | ✅ |
 | 2.4.8 | Aplikacja na telefon: dziennik jako mini terminal | ✅ |
+| 2.4.9 | Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie | ✅ |
 
 ## Społeczność
 

@@ -259,6 +259,10 @@ d_more	顯示更多
 d_less	收合
 d_per_day	每天約 %1$s 小時
 d_goals	下一個目標
+d_rank_all	全部
+d_rank_paid	僅付費遊戲
+d_rank_now	%1$d 款遊戲正在累計
+d_rank_ladder	Steam Ladder 記錄的時數：%1$s
 d_checked	上次檢查
 d_goal	目標
 d_left	剩餘

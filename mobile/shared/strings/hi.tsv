@@ -259,6 +259,10 @@ d_more	और दिखाएँ
 d_less	कम दिखाएँ
 d_per_day	रोज़ करीब %1$s घंटे
 d_goals	अगले लक्ष्य
+d_rank_all	सब कुछ
+d_rank_paid	केवल पेड गेम
+d_rank_now	अभी %1$d गेम इसमें जोड़ रहे हैं
+d_rank_ladder	Steam Ladder पर आपका समय: %1$s
 d_checked	पिछली जाँच
 d_goal	लक्ष्य
 d_left	बाकी

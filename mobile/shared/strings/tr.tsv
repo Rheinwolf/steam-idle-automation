@@ -259,6 +259,10 @@ d_more	Daha fazla göster
 d_less	Daha az göster
 d_per_day	günde yaklaşık %1$s saat
 d_goals	Sıradaki hedefler
+d_rank_all	Tümü
+d_rank_paid	Yalnızca ücretli oyunlar
+d_rank_now	Şu an %1$d oyun ekliyor
+d_rank_ladder	Steam Ladder'daki süren: %1$s
 d_checked	Son denetim
 d_goal	Hedef
 d_left	Kalan

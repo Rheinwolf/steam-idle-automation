@@ -259,6 +259,10 @@ d_more	Meer tonen
 d_less	Minder tonen
 d_per_day	ongeveer %1$s uur per dag
 d_goals	Volgende doelen
+d_rank_all	Alles
+d_rank_paid	Alleen betaalde games
+d_rank_now	%1$d games tellen nu mee
+d_rank_ladder	Steam Ladder kent %1$s van jou
 d_checked	Laatste controle
 d_goal	Doel
 d_left	Nog

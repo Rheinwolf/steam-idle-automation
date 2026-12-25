@@ -611,6 +611,8 @@ GROUPS: tuple[Group, ...] = (
     Group("rank", "rk_title", "MARKET", (
         Section(items=(
             switch("rank_card"),
+            choice("rank_view", _pairs("rank_view_", rh.VIEWS)),
+            switch("rank_table"),
             switch("rank_titles"),
             choice("rank_goal_mode", _pairs("rank_goal_mode_", rh.GOAL_MODES)),
             _rank("rank_step_hours", 500, needs=_steps),
@@ -631,6 +633,7 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_free"),
             switch("rank_count_apps"),
             switch("rank_count_family"),
+            switch("rank_paid_unsold"),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),
         )),
     )),

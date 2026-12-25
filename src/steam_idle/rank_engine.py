@@ -4,9 +4,10 @@ from __future__ import annotations
 import dataclasses
 import threading
 import time
-from typing import Any, Mapping, Optional
+from dataclasses import dataclass
+from typing import Any, Container, Mapping, Optional
 
-from . import config as cfg, playlists, rank_hunter as rh, slot_share
+from . import config as cfg, playlists, price_target, rank_hunter as rh, slot_share
 from .debug_log import dlog_warn
 from .library import Game, detect_local_steam_id, find_steam_folder
 
@@ -19,8 +20,40 @@ def account_id(settings: Any) -> str:
     return steam_id if steam_id.isdigit() else detect_local_steam_id(find_steam_folder(settings.steam_path)) or ""
 
 
-def total_hours(games, opts: Mapping) -> float:
-    return sum(g.playtime_hours for g in games if rh.counts(g.kind, opts))
+@dataclass(frozen=True)
+class Paid:
+    """Which games cost money (rules: :func:`playlists.is_paid`), and what is known about the rest."""
+
+    ids: frozenset[int] = frozenset()
+    priced: bool = False            # at least one price is there, so the view can be shown
+    unasked: int = 0                # games nobody looked up a price for yet
+    unsold: int = 0                 # games Steam sells no more and that do not count
+    unsold_hours: float = 0.0
+
+
+def paid_games(games, s: Any) -> Paid:
+    """From the prices that are on this computer. Reads files: not for the thread of a window."""
+    opts = rh.options_from(s)
+    pool = [g for g in list(games or []) if rh.counts(g.kind, opts)]
+    try:
+        store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME, [g.appid for g in pool])
+        own = price_target.load_own(cfg.DATA_DIR / price_target.OWN_FILE_NAME)
+    except Exception:  # noqa: BLE001 - a broken cache file must not cost the total
+        return Paid()
+    ids = playlists.paid_ids(pool, store, own, opts["rank_paid_unsold"])
+    rest = [g for g in pool if g.appid not in ids and g.kind not in ("free", "family")]
+    unsold = [g for g in rest if g.kind == "game" and g.appid in store and not store[g.appid].free]
+    return Paid(ids, bool(store or own), sum(1 for g in rest if g.appid not in store), len(unsold),
+                sum(g.playtime_hours for g in unsold))
+
+
+def counted(games, opts: Mapping, only: Optional[Container[int]] = None) -> list[Game]:
+    """``only``: the games of a view, None = the whole library."""
+    return [g for g in list(games or []) if rh.counts(g.kind, opts) and (only is None or g.appid in only)]
+
+
+def total_hours(games, opts: Mapping, only: Optional[Container[int]] = None) -> float:
+    return sum(g.playtime_hours for g in counted(games, opts, only))
 
 
 def live_games(games, session_hours: Mapping, snapshot: Any = None) -> list[Game]:
@@ -36,32 +69,67 @@ def live_games(games, session_hours: Mapping, snapshot: Any = None) -> list[Game
             if g.appid in reached else g for g in list(games or [])]
 
 
-def running_games(games, snapshot: Any, opts: Mapping) -> int:
-    """How many games add to the total right now (hours per hour)."""
+def running_games(games, playing, opts: Mapping, only: Optional[Container[int]] = None) -> int:
+    """How many games add to the total right now (hours per hour). ``playing``: the AppIDs that run."""
     kinds = {g.appid: g.kind for g in list(games or [])}
-    return sum(1 for j in snapshot.running if rh.counts(kinds.get(j.appid, ""), opts))
+    return sum(1 for appid in playing if rh.counts(kinds.get(appid, ""), opts) and (only is None or appid in only))
 
 
-def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper) -> Optional[rh.Report]:
-    """Everything the card shows, from :func:`live_games`; ``None`` without a library.
-    Reads files: not for the thread of a window."""
+@dataclass(frozen=True)
+class View:
+    """The whole library or a part of it, with everything the card shows about it."""
+
+    report: rh.Report
+    running: int        # so many games add to it right now
+    games: int
+
+
+@dataclass(frozen=True)
+class Views:
+    all: View
+    paid: Optional[View]            # None = no prices yet
+    prices: Paid = Paid()
+
+    def pick(self, name: str) -> View:
+        return self.paid if name == "paid" and self.paid is not None else self.all
+
+
+def make_views(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper,
+               playing=()) -> Optional[Views]:
+    """Both views, from :func:`live_games`; ``None`` without a library. Reads files: not for a window's thread."""
+    if not games:
+        return None
+    opts, prices = rh.options_from(s), paid_games(games, s)
+
+    def view(name: str, only: Optional[Container[int]]) -> View:
+        report = make_report(games, done, s, keeper, name, only)
+        return View(report, running_games(games, playing, opts, only), len(counted(games, opts, only)))
+
+    return Views(view("all", None), view("paid", prices.ids) if prices.priced else None, prices)
+
+
+def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper, name: str = "all",
+                only: Optional[Container[int]] = None) -> Optional[rh.Report]:
+    """One view (its ``name`` in :data:`rh.VIEWS`, its games in ``only``)."""
     if not games:
         return None
     opts, steam_id = rh.options_from(s), account_id(s)
-    total = total_hours(games, opts)
-    recent = sum(g.recent_minutes for g in games if rh.counts(g.kind, opts)) / 60
+    total = total_hours(games, opts, only)
+    recent = sum(g.recent_minutes for g in counted(games, opts, only)) / 60
     now = time.time()
-    samples = [*keeper.samples(steam_id), (now, total)]
+    samples = [*keeper.samples(steam_id, name), (now, total)]
     the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
-    limit, open_hours = rh.outlook(games, set(done), playlists.view(s), total)
+    limit, open_hours = rh.outlook(games, set(done), playlists.view(s), total, only)
     return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id)
 
 
 def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
-    """Remember the total of :func:`live_games` for the pace (at most once an hour). Not for a window's thread."""
-    opts = rh.options_from(s)
+    """Remember the totals of :func:`live_games` for the pace (at most once an hour). Not for a window's thread."""
+    opts, prices = rh.options_from(s), paid_games(games, s)
     try:
         keeper.note(account_id(s), total_hours(games, opts), opts["rank_history_days"])
+        if prices.priced:
+            keeper.note(account_id(s), total_hours(games, opts, prices.ids), opts["rank_history_days"], view="paid")
     except OSError as exc:
         dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
 
@@ -95,14 +163,13 @@ class RankMixin:
         run = self.runners.get("playtime")
         return live_games(self.games, self._session_hours, run.snapshot() if run is not None else None)
 
-    def rank_running(self) -> int:
+    def rank_playing(self) -> frozenset[int]:
+        """The games that collect playtime right now."""
         run = self.runners.get("playtime")
-        if run is None or run.is_paused:
-            return 0
-        return running_games(self.games, run.snapshot(), rh.options_from(self.settings))
+        return frozenset() if run is None or run.is_paused else frozenset(j.appid for j in run.snapshot().running)
 
-    def rank_report(self) -> Optional[rh.Report]:
-        return make_report(self.rank_games(), self.done, self.settings, self.rank)
+    def rank_views(self) -> Optional[Views]:
+        return make_views(self.rank_games(), self.done, self.settings, self.rank, self.rank_playing())
 
     def ask_ladder(self) -> bool:
         return ask_ladder(self.rank, self.settings)

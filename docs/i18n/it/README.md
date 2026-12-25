@@ -428,6 +428,7 @@ steam-idle serve playtime
 | 2.4.6 | Free Packages cerca i DLC gratuiti di ogni gioco e li aggiunge subito dopo | ✅ |
 | 2.4.7 | Free Packages conta di nuovo bene: niente più pacchetti «non ancora caricati» che sono già nell'elenco | ✅ |
 | 2.4.8 | App per telefono: il registro come mini terminale | ✅ |
+| 2.4.9 | Cacciatore di classifiche: confrontare solo i giochi a pagamento, ore in diretta su iPhone | ✅ |
 
 ## Comunità
 

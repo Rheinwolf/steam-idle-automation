@@ -259,6 +259,10 @@ d_more	显示更多
 d_less	收起
 d_per_day	每天约 %1$s 小时
 d_goals	下一个目标
+d_rank_all	全部
+d_rank_paid	仅付费游戏
+d_rank_now	%1$d 款游戏正在累计
+d_rank_ladder	Steam Ladder 记录的时长：%1$s
 d_checked	上次检查
 d_goal	目标
 d_left	剩余

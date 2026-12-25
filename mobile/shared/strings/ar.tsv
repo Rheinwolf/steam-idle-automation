@@ -259,6 +259,10 @@ d_more	عرض المزيد
 d_less	عرض أقل
 d_per_day	نحو %1$s ساعة يوميًا
 d_goals	الأهداف التالية
+d_rank_all	الكل
+d_rank_paid	الألعاب المدفوعة فقط
+d_rank_now	عدد الألعاب التي تضيف الآن: %1$d
+d_rank_ladder	المسجّل لك في Steam Ladder: %1$s
 d_checked	آخر فحص
 d_goal	الهدف
 d_left	المتبقي

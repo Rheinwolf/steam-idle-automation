@@ -259,6 +259,10 @@ d_more	Mostrar más
 d_less	Mostrar menos
 d_per_day	unas %1$s horas al día
 d_goals	Próximas metas
+d_rank_all	Todo
+d_rank_paid	Solo juegos de pago
+d_rank_now	%1$d juegos suman ahora mismo
+d_rank_ladder	Steam Ladder te cuenta %1$s
 d_checked	Última comprobación
 d_goal	Meta
 d_left	Falta

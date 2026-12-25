@@ -259,6 +259,10 @@ d_more	もっと見る
 d_less	閉じる
 d_per_day	1日およそ %1$s 時間
 d_goals	次の目標
+d_rank_all	すべて
+d_rank_paid	有料ゲームのみ
+d_rank_now	現在 %1$d 本のゲームが加算中
+d_rank_ladder	Steam Ladder での記録：%1$s
 d_checked	前回の確認
 d_goal	目標
 d_left	残り

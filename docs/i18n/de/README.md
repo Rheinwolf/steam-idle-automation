@@ -432,6 +432,7 @@ steam-idle serve playtime
 | 2.4.6 | Free Packages sucht zu jedem Spiel die Gratis-DLCs und löst sie direkt danach ein | ✅ |
 | 2.4.7 | Free Packages zählt wieder richtig: keine „noch nicht geladenen“ Pakete mehr, die längst in der Liste stehen | ✅ |
 | 2.4.8 | Handy-App: das Protokoll als Mini-Terminal | ✅ |
+| 2.4.9 | Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone | ✅ |
 
 ## Community
 
