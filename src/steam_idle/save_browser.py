@@ -14,10 +14,13 @@ import re
 from dataclasses import dataclass
 from typing import Callable, Iterable, Optional
 
+from .ludusavi import is_own
+
 SHOW_ALL = "all"          # every game of the library (+ saves of games not in it, see ``extra``)
 SHOW_WITH = "with"        # only games with saves on this PC
 SHOW_WITHOUT = "without"  # only games without saves found
-SHOWS = (SHOW_ALL, SHOW_WITH, SHOW_WITHOUT)
+SHOW_OTHER = "nonsteam"   # only games that are not from Steam
+SHOWS = (SHOW_ALL, SHOW_WITH, SHOW_WITHOUT, SHOW_OTHER)
 
 SORTS = ("name", "modified", "size", "appid")
 DOUBLE_CLICKS = ("edit", "places", "folder", "backup")
@@ -40,6 +43,10 @@ class Row:
     in_library: bool = True
     backups: int = 0
     last_backup: float = 0.0
+
+    @property
+    def nonsteam(self) -> bool:
+        return is_own(self.appid)
 
     @property
     def has_save(self) -> bool:
@@ -106,7 +113,7 @@ def matches(row: Row, query: str) -> bool:
     words = [w for w in re.split(r"\s+", (query or "").strip().casefold()) if w]
     if not words:
         return True
-    hay = f"{row.name.casefold()} {row.appid}"
+    hay = row.name.casefold() if row.nonsteam else f"{row.name.casefold()} {row.appid}"
     return all(w in hay for w in words)
 
 
@@ -116,6 +123,7 @@ def build_rows(games: Iterable, saves: Iterable, backups: Iterable = (), *, quer
     """Rows for the tab, filtered by ``query`` and ``show`` and sorted by ``sort``.
 
     ``games`` are library games (objects with ``appid`` and ``name``); ``saves`` are save sets;
+    A game that is not from Steam may stand in ``games`` or only in ``saves``; it is always listed.
     ``backups`` are backups (``appid``, ``created``). ``names`` resolves names of games not in ``games``.
     """
     by_app = _best_saves(saves)
@@ -132,11 +140,11 @@ def build_rows(games: Iterable, saves: Iterable, backups: Iterable = (), *, quer
         if appid <= 0 or appid in seen:
             continue
         seen.add(appid)
-        rows.append(Row(appid, str(getattr(g, "name", "") or f"App {appid}"), by_app.get(appid), True,
+        rows.append(Row(appid, str(getattr(g, "name", "") or f"App {appid}"), by_app.get(appid), not is_own(appid),
                         counts.get(appid, 0), last.get(appid, 0.0)))
-    if extra:
+    if extra or any(is_own(a) for a in by_app):
         for appid, s in by_app.items():
-            if appid in seen:
+            if appid in seen or not (extra or is_own(appid)):
                 continue
             seen.add(appid)
             name = str(getattr(s, "name", "") or (names(appid) if names else "") or f"App {appid}")
@@ -146,6 +154,8 @@ def build_rows(games: Iterable, saves: Iterable, backups: Iterable = (), *, quer
         rows = [r for r in rows if r.has_save]
     elif show == SHOW_WITHOUT:
         rows = [r for r in rows if not r.has_save]
+    elif show == SHOW_OTHER:
+        rows = [r for r in rows if r.nonsteam]
     rows = [r for r in rows if matches(r, query)]
     sort = normalize_sort(sort)
     if sort == "modified":

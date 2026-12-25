@@ -18,20 +18,22 @@ move to another PC: copy the folder, pick it there, restore.
 v3.8.2: besides Steam's cloud folder a backup can hold the save locations the Ludusavi
 manifest names (see :mod:`ludusavi`): ``files/<n>/…`` per found file/folder, each recorded in
 ``backup.json`` with its *portable* path (``<winAppData>/Game``), and on Windows the game's
-registry keys as ``registry/<n>.reg`` (``reg export`` / ``reg import``).
+registry keys as ``registry/<n>.reg``.
+
+v4.9.4: the safety backup holds the registry keys as well, and only keys that the manifest gives to the
+game are read or written (see :mod:`reg_saves`). Games that are not from Steam use the same backups.
 """
 from __future__ import annotations
 
 import json
 import os
-import subprocess
-import sys
-import tempfile
 import time
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Callable, Iterable, Optional
+
+from . import reg_saves
 
 STEAMID64_BASE = 76561197960265728
 DEFAULT_KEEP = 10
@@ -74,6 +76,7 @@ class Backup:
     locations: list = field(default_factory=list)   # [{"n", "portable", "original", "kind"}]
     registry: list = field(default_factory=list)    # [{"n", "key"}]
     has_remote: bool = True
+    missed: list = field(default_factory=list)      # what could not be read while backing up
 
 
 @dataclass
@@ -83,7 +86,9 @@ class RestoreResult:
     safety_backup: Optional[Path] = None
     detail: str = ""
     skipped: int = 0              # files whose place has no meaning on this PC
-    registry: int = 0             # registry files imported
+    registry: int = 0             # registry keys written
+    registry_left: list = field(default_factory=list)     # keys that do not belong to the game (or no registry here)
+    registry_failed: list = field(default_factory=list)   # keys Windows did not let us write
 
 
 class TooBigError(OSError):
@@ -216,39 +221,21 @@ def _location_files(loc) -> Iterable[tuple[Path, str]]:
         yield p, p.relative_to(root).as_posix()
 
 
-def _reg_export(key: str, out: Path) -> bool:
-    """``reg export`` one key (Windows only). False when the key is missing or reg.exe fails."""
-    if not sys.platform.startswith("win"):
-        return False
-    try:
-        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        res = subprocess.run(["reg", "export", key.replace("/", "\\"), str(out), "/y"],
-                             capture_output=True, timeout=60, creationflags=flags)
-        return res.returncode == 0 and out.is_file()
-    except (OSError, subprocess.SubprocessError):
-        return False
-
-
-def _reg_import(path: Path) -> bool:
-    if not sys.platform.startswith("win"):
-        return False
-    try:
-        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        res = subprocess.run(["reg", "import", str(path)], capture_output=True, timeout=60, creationflags=flags)
-        return res.returncode == 0
-    except (OSError, subprocess.SubprocessError):
-        return False
-
-
 def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int = DEFAULT_KEEP,
            now: Optional[float] = None, max_files: int = 0, max_bytes: int = 0,
-           registry: bool = True) -> Backup:
-    """Pack ``save.path`` (+ its Ludusavi places) into ``dest_root/<appid>/<stamp>.zip``."""
+           registry: bool = True, max_reg_bytes: int = 0) -> Backup:
+    """Pack ``save.path`` (+ its Ludusavi places) into ``dest_root/<appid>/<stamp>.zip``.
+
+    What cannot be read is named in ``missed``; a safety backup must be whole, there it raises."""
     now = time.time() if now is None else now
     if max_files and save.files > max_files:
         raise TooBigError(f"{save.files} files > {max_files}")
     if max_bytes and save.size > max_bytes:
         raise TooBigError(f"{save.size} bytes > {max_bytes}")
+    reg_size = sum(key.size for key in save.registry) if registry else 0
+    if max_reg_bytes and reg_size > max_reg_bytes:
+        raise TooBigError(f"registry: {reg_size} bytes > {max_reg_bytes}")
+    strict, missed = tag == TAG_BEFORE_RESTORE, []
     folder = dest_root / str(save.appid)
     folder.mkdir(parents=True, exist_ok=True)
     suffix = "" if tag == TAG_MANUAL else f"-{tag}"
@@ -273,7 +260,10 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
                 for p, rel in _location_files(loc):
                     try:
                         zf.write(p, f"files/{n}/{rel}")
-                    except OSError:
+                    except OSError as exc:
+                        if strict:
+                            raise
+                        missed.append(f"{p}: {exc}")
                         continue
                     count += 1
                     files += 1
@@ -284,12 +274,17 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
                 locations.append({"n": n, "portable": loc.portable, "original": loc.path,
                                   "kind": loc.kind, "files": count})
             if registry and save.registry:
-                with tempfile.TemporaryDirectory() as td:
-                    for n, key in enumerate(save.registry):
-                        out = Path(td) / f"{n}.reg"
-                        if _reg_export(key.key, out):
-                            zf.write(out, f"registry/{n}.reg")
-                            reg_meta.append({"n": n, "key": key.key})
+                reg = reg_saves.registry()
+                for n, key in enumerate(save.registry if reg is not None else ()):
+                    try:
+                        parts = reg_saves.sections(reg, key)
+                    except OSError as exc:
+                        if strict:
+                            raise
+                        missed.append(f"{key.key}: {exc}")
+                        continue
+                    zf.writestr(f"registry/{n}.reg", reg_saves.to_reg(parts))
+                    reg_meta.append({"n": n, "key": key.key, "values": sum(len(v) for _k, v in parts)})
             meta = {"appid": save.appid, "name": save.name, "account": save.account, "created": now,
                     "files": files, "size": size, "tag": tag, "tool": "Steam Idle Automation",
                     "remote": save.path is not None}
@@ -308,7 +303,7 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
     if keep > 0:
         prune(dest_root, save.appid, keep)
     return Backup(target, save.appid, now, files, size, tag, save.name, locations, reg_meta,
-                  save.path is not None)
+                  save.path is not None, missed)
 
 
 def read_backup(path: Path) -> Optional[Backup]:
@@ -389,15 +384,35 @@ def _extract(zf: zipfile.ZipFile, m: zipfile.ZipInfo, out: Path) -> None:
         pass
 
 
+def registry_plan(item: Backup, rules: Iterable[reg_saves.Rule]) -> reg_saves.Plan:
+    """Which registry keys of a backup may be written. Raises ``OSError``, ``BadZipFile`` or ``BadFile``."""
+    with zipfile.ZipFile(item.path) as zf:
+        return reg_saves.plan([zf.read(n) for n in sorted(zf.namelist())
+                               if n.startswith("registry/") and n.endswith(".reg")], rules)
+
+
 def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: int = 0,
             now: Optional[float] = None, resolve: Optional[Callable[[dict], Optional[Path]]] = None,
-            registry: bool = True) -> RestoreResult:
+            registry: bool = True, rules: Iterable[reg_saves.Rule] = (),
+            registry_mode: str = reg_saves.MODE_MERGE) -> RestoreResult:
     """Unpack ``item`` after a safety backup of everything it will overwrite.
 
     ``target`` is the ``.../remote`` folder for Steam's cloud files. ``resolve`` turns one
     recorded Ludusavi location (``{"portable", "original", "kind"}``) into its place on this PC;
     without it the original path is used. Locations it cannot place are skipped and counted.
+    ``rules`` name the registry keys of the game; keys outside of them stay untouched. Nothing at all is
+    written while a file of the backup is broken or the safety backup is not complete.
     """
+    rules = list(rules)
+    reg = reg_saves.registry() if registry and item.registry else None
+    todo = reg_saves.Plan()
+    if registry and item.registry:
+        try:
+            todo = registry_plan(item, rules)
+        except (OSError, zipfile.BadZipFile, reg_saves.BadFile) as exc:
+            return RestoreResult(False, detail=f"registry: {exc}")
+        if reg is None:
+            todo = reg_saves.Plan(refused=[*todo.refused, *(key for key, _values in todo.parts)])
     places: dict[int, Optional[Path]] = {}
     for loc in item.locations:
         n = _loc_n(loc)
@@ -417,12 +432,14 @@ def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: i
         if place is not None and place.exists():
             current.locations.append(Location(str(place), str(loc.get("portable") or ""),
                                               "dir" if place.is_dir() else "file"))
-    if current.path is not None or current.locations:
+    if reg is not None and todo.parts:
+        current.registry = reg_saves.find(rules, reg)
+    if current.path is not None or current.locations or current.registry:
         try:
-            safety = backup(current, dest_root, tag=TAG_BEFORE_RESTORE, keep=0, now=now, registry=False).path
+            safety = backup(current, dest_root, tag=TAG_BEFORE_RESTORE, keep=0, now=now).path
         except OSError as exc:
             return RestoreResult(False, detail=f"safety backup failed: {exc}")
-    written = skipped = imported = 0
+    written = skipped = 0
     try:
         with zipfile.ZipFile(item.path) as zf:
             infos = zf.infolist()
@@ -461,15 +478,12 @@ def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: i
                     out = place if kind == "file" else place.joinpath(*rel.parts[1:])
                     _extract(zf, m, out)
                     written += 1
-                elif name.startswith("registry/") and registry and name.endswith(".reg"):
-                    with tempfile.TemporaryDirectory() as td:
-                        tmp = Path(td) / "import.reg"
-                        tmp.write_bytes(zf.read(m))
-                        if _reg_import(tmp):
-                            imported += 1
     except (OSError, zipfile.BadZipFile) as exc:
-        return RestoreResult(False, written, safety, str(exc), skipped, imported)
-    return RestoreResult(True, written, safety, "", skipped, imported)
+        return RestoreResult(False, written, safety, str(exc), skipped)
+    done = reg_saves.apply(todo, rules, reg, registry_mode) if reg is not None else reg_saves.Outcome()
+    ok = bool(written or done.written or not done.problems)
+    return RestoreResult(ok, written, safety, "; ".join(done.problems) if not ok else "", skipped, done.written,
+                         todo.refused, done.problems)
 
 
 def find_index(saves: list, appid: int) -> Optional[int]:

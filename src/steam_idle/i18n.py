@@ -1066,7 +1066,6 @@ TEXTS = {
         "lud_kind_registry": "Registry",
         "lud_too_big": "Not backed up: {name} ({appid}) is larger than the safety brake allows ({detail}). Raise it under Advanced if this is right.",
         "lud_restore_skipped": "{n} files skipped (their place does not exist on this PC).",
-        "lud_restore_registry": "{n} registry files imported.",
         "save_dir": "Backup folder",
         "save_dir_pick": "Choose …",
         "save_keep": "Keep per game",
@@ -2656,7 +2655,6 @@ TEXTS = {
         "lud_kind_registry": "Registry",
         "lud_too_big": "Nicht gesichert: {name} ({appid}) ist größer als die Sicherheitsbremse erlaubt ({detail}). Stimmt das, unter „Erweitert“ hochsetzen.",
         "lud_restore_skipped": "{n} Dateien übersprungen (ihr Ort existiert auf diesem PC nicht).",
-        "lud_restore_registry": "{n} Registry-Dateien importiert.",
         "save_dir": "Sicherungsordner",
         "save_dir_pick": "Auswählen …",
         "save_keep": "Pro Spiel behalten",
@@ -3602,6 +3600,12 @@ for _lang, _texts in _MARKET_HISTORY_TEXTS.items():
 from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 
 for _lang, _texts in _TRADE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.9.4: savegames in the registry and of games that are not from Steam, in their own file (all 17 languages)
+from .i18n_save_places import TEXTS as _SAVE_PLACES_TEXTS  # noqa: E402
+
+for _lang, _texts in _SAVE_PLACES_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.8.9: internet outage, in its own file (all 17 languages)
