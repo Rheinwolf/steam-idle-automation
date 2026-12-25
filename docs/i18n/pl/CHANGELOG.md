@@ -8,7 +8,7 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 ### Dodano – Tempo odblokowywania według prawdziwych profili
 - **Kilka profili:** Do pięciu publicznych profili może służyć jako szablon. Aplikacja bierze pierwszy pasujący albo ten z największą liczbą osiągnięć. Pomija profile prywatne, ze zbyt małą liczbą godzin odblokowania oraz takie, w których większość osiągnięć przyszła w tej samej chwili.

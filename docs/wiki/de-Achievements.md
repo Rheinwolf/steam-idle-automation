@@ -27,7 +27,7 @@ Für den Achievements-Modus: Reihenfolge und Pausen folgen einem echten Durchspi
 - **Oder wie im öffentlichen Profil eines Freundes:** dieselbe Reihenfolge und dieselben Pausen wie bei seinen Freischaltzeiten, auf Wunsch schneller. Achievements, die dem Freund fehlen, und Spiele, die das Profil nicht zeigt, folgen den weltweiten Quoten oder bleiben gesperrt – deine Wahl.
 - **Standardmäßig aus, jeder Wert einstellbar:** neue Gruppe *Freischalt-Tempo (wie durchgespielt)* in den Einstellungen mit zufälliger Abweichung, kürzester und längster Pause und Live-Vorschau (`ach_pace_*` in `config.json`). Die Ausschlussliste gilt weiterhin, ein gestoppter Lauf geht später weiter, und Steam zeigt wie immer das echte Freischaltdatum.
 
-## Freischalt-Tempo nach echten Profilen (4.9.3)
+## Freischalt-Tempo nach echten Profilen (4.9.2)
 
 - **Mehrere Profile:** Bis zu fünf öffentliche Profile können als Vorlage dienen. Die App nimmt das erste, das passt, oder das mit den meisten Achievements. Sie übergeht Profile, die privat sind, zu wenige Uhrzeiten haben oder die meisten Achievements im selben Moment bekamen.
 - **Passt zu deiner Zeit:** Übernimm Reihenfolge und Pausen oder nur die Reihenfolge, und strecke oder stauche die ganze Vorlage auf deine Wunschstunden. Achievements, die dem Profil fehlen, können dazwischen kommen, wo ihre weltweite Quote passt. Auf Wunsch wird nachts nichts freigeschaltet.

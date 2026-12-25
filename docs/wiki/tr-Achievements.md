@@ -27,7 +27,7 @@ Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçe
 - **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
 - **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
 
-## Gerçek profillere göre açma temposu (4.9.3)
+## Gerçek profillere göre açma temposu (4.9.2)
 
 - **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.
 - **Zamanına uyar:** Sırayı ve araları ya da yalnızca sırayı al, bütün şablonu istediğin saate uzat veya kısalt. Profilde olmayan başarımlar, dünya oranlarının uyduğu yerde araya girebilir. İstersen gece hiçbir şey açılmaz.

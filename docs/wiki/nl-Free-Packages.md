@@ -47,6 +47,13 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 - **Goed geteld:** Pakketten uit de livestroom en gratis DLC's stonden in de lijst, maar niet in het aantal *geladen*. De pagina vroeg dus om pakketten die geen klik kon laden. Nu telt alles wat in de lijst staat, en ontbreekt er alleen iets zolang het zoeken echt niet klaar is.
 - ***ALLES laden* antwoordt:** Terwijl er pakketten werden toegevoegd of het programma op Steam wachtte, liet een klik helemaal niets zien. Nu meldt een kort bericht het resultaat.
 
+### Het venster stond stil terwijl alleen de achtergrond bezig was (4.9.1)
+
+- **Free Packages:** De pagina las Steams lange pakketlijst steeds opnieuw in het venster zelf. Dat gebeurt nu op de achtergrond, en alleen als Steam de lijst heeft gewijzigd.
+- **Inventaris en statistieken:** Prijzen na kosten worden één keer per prijs berekend in plaats van één keer per regel. De statistieken worden naast het venster geteld.
+- **Geen spel verloren bij een update:** Had Windows of een opruimprogramma de tijdelijke map geleegd, dan konden losse spellen niet aan de nieuwe versie worden overgedragen. De map wordt nu gewoon opnieuw aangemaakt.
+- **Het logboek noemt de schuldige:** Reageert het venster langer dan 1,5 seconde niet, dan staat in het logboek ook welk ander deel van het programma bezig was.
+
 ## Controles vóór het claimen (3.0.5)
 
 Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst staat, en slaat pakketten over die Steam toch zou weigeren (DLC zonder basisgame, geen winkelpagina). Scheelt tijd en activaties.

@@ -27,7 +27,7 @@ Para o modo Conquistas: a ordem e as pausas seguem uma jogatina real em vez de u
 - **Ou como o perfil público de um amigo:** a mesma ordem e as mesmas pausas das datas de desbloqueio dele, mais rápido se quiser. Conquistas que o amigo não tem e jogos que o perfil não mostra seguem as taxas mundiais ou continuam bloqueados – você escolhe.
 - **Desligado por padrão, cada valor ajustável:** novo grupo *Ritmo de desbloqueio (como uma jogatina)* nas configurações com variação aleatória, menor e maior pausa e prévia ao vivo (`ach_pace_*` em `config.json`). A lista de exclusão continua valendo, uma execução parada continua depois e a Steam mostra como sempre a data real de desbloqueio.
 
-## Ritmo de desbloqueio conforme perfis reais (4.9.3)
+## Ritmo de desbloqueio conforme perfis reais (4.9.2)
 
 - **Vários perfis:** Até cinco perfis públicos podem servir de modelo. O aplicativo usa o primeiro que servir ou o que tiver mais conquistas. Ele ignora perfis privados, com poucos horários ou que receberam a maioria das conquistas no mesmo momento.
 - **Cabe no seu tempo:** Aproveite a ordem e as pausas ou só a ordem, e estique ou encolha o modelo inteiro para as horas que quiser. As conquistas que faltam no perfil podem entrar no meio, onde a taxa mundial delas se encaixa. Se quiser, nada é desbloqueado à noite.

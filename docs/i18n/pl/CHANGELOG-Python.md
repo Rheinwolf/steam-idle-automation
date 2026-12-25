@@ -4,11 +4,20 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
+## [4.9.1] – 2026-12-25
+
+### Naprawiono – Okno stało w miejscu, choć pracowało tylko tło
+- **Free Packages:** Strona wciąż od nowa czytała długą listę pakietów Steam w samym oknie. Teraz dzieje się to w tle i tylko wtedy, gdy Steam zmienił listę.
+- **Ekwipunek i statystyki:** Ceny po opłatach są liczone raz na cenę zamiast raz na wiersz. Statystyki są liczone obok okna.
+- **Żadna gra nie ginie przy aktualizacji:** Jeśli Windows lub program czyszczący opróżnił folder tymczasowy, pojedynczych gier nie dało się przekazać nowej wersji. Teraz folder jest po prostu tworzony ponownie.
+- **Dziennik wskazuje winnego:** Jeśli okno nie odpowiada dłużej niż 1,5 sekundy, dziennik zapisuje też, która inna część programu była zajęta.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
 ## [4.8.9] – 2026-12-25
 

@@ -592,7 +592,7 @@ class Settings:
     ach_pace_friend_speed: float = 1.0
     ach_pace_missing: str = "global"
     ach_pace_fallback: str = "global"
-    # v4.9.3: several profiles, what makes a good template, quiet nights
+    # v4.9.2: several profiles, what makes a good template, quiet nights
     ach_pace_more: str = ""
     ach_pace_pick: str = "first"              # first (that fits) | most (achievements)
     ach_pace_take: str = "both"               # both | order (only the order)

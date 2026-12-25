@@ -8,7 +8,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 ### Añadido – Ritmo de desbloqueo según perfiles reales
 - **Varios perfiles:** Hasta cinco perfiles públicos pueden servir de plantilla. La aplicación usa el primero que encaja o el que tiene más logros. Descarta perfiles privados, con muy pocos logros con hora o que recibieron la mayoría de los logros en el mismo momento.

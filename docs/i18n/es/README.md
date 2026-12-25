@@ -426,7 +426,8 @@ steam-idle serve playtime
 | 4.8.7 | Cazador de rankings: comparar solo juegos de pago, horas en directo en el iPhone | ✅ |
 | 4.8.8 | App de Android: rehecha desde cero con el aspecto Pixel | ✅ |
 | 4.8.9 | Corte de internet: los juegos siguen, después la aplicación compara con Steam y un panel en el móvil muestra el resultado | ✅ |
-| 4.9.3 | Ritmo de desbloqueo según perfiles reales: varios perfiles, vista previa y perfil propio por juego, noches tranquilas | ✅ |
+| 4.9.1 | Menos bloqueos: Free Packages, el inventario y las estadísticas ya no frenan la ventana | ✅ |
+| 4.9.2 | Ritmo de desbloqueo según perfiles reales: varios perfiles, vista previa y perfil propio por juego, noches tranquilas | ✅ |
 
 ## Comunidad
 

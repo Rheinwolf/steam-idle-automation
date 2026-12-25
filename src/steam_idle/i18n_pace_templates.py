@@ -1,4 +1,4 @@
-"""Texts of the pace templates (v4.9.3): unlock pace after public Steam profiles, all 17 languages.
+"""Texts of the pace templates (v4.9.2): unlock pace after public Steam profiles, all 17 languages.
 
 One line per text, in the order of :data:`KEYS`; merged into :data:`i18n.TEXTS`.
 """

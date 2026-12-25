@@ -10,7 +10,7 @@ This module also derives the *pauses*:
 Every pause belongs to one achievement ("time since the one before it"), so a game that is
 already half done takes about half the time, and a stopped run simply goes on later.
 
-Since v4.9.3 several profiles can be asked, a profile that does not help is recognised (see
+Since v4.9.2 several profiles can be asked, a profile that does not help is recognised (see
 :mod:`pace_templates`), the whole template can be stretched to a wanted time, and nothing is unlocked
 at night if you say so.
 
@@ -53,7 +53,7 @@ DEFAULTS = {
     "ach_pace_friend_speed": 1.0,         # 2 = twice as fast as the friend
     "ach_pace_missing": "global",
     "ach_pace_fallback": "global",
-    # v4.9.3: more about the template, quiet nights
+    # v4.9.2: more about the template, quiet nights
     "ach_pace_more": "",                  # further profiles, separated by commas
     "ach_pace_pick": "first",
     "ach_pace_take": "both",

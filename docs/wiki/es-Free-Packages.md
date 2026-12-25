@@ -47,6 +47,13 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 - **Bien contado:** Los paquetes del flujo en directo y los DLC gratuitos estaban en la lista, pero no en el número de *cargados*. La página pedía paquetes que ningún clic podía cargar. Ahora cuenta todo lo que está en la lista, y solo falta algo mientras la búsqueda de verdad no ha terminado.
 - ***Cargar TODO* responde:** Mientras se añadían paquetes o el programa esperaba a Steam, un clic no mostraba nada. Ahora un breve mensaje indica el resultado.
 
+### La ventana se quedaba parada aunque solo trabajaba el segundo plano (4.9.1)
+
+- **Free Packages:** La página leía una y otra vez la larga lista de paquetes de Steam en la propia ventana. Ahora ocurre en segundo plano y solo cuando Steam ha cambiado la lista.
+- **Inventario y estadísticas:** Los precios tras las comisiones se calculan una vez por precio en lugar de una vez por línea. Las estadísticas se cuentan al margen de la ventana.
+- **Ningún juego perdido al actualizar:** Si Windows o un programa de limpieza había vaciado la carpeta temporal, algunos juegos no podían pasarse a la nueva versión. Ahora la carpeta simplemente se vuelve a crear.
+- **El registro nombra al culpable:** Si la ventana no responde durante más de 1,5 segundos, el registro anota también qué otra parte del programa estaba ocupada.
+
 ## Comprobaciones antes de reclamar (3.0.5)
 
 El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e ignorados, y omite paquetes que Steam rechazaría igualmente (DLC sin juego base, sin página de tienda). Ahorra tiempo y activaciones.

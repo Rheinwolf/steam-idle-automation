@@ -1,4 +1,4 @@
-"""Order and pauses of a public Steam profile as a template for one game (v4.9.3).
+"""Order and pauses of a public Steam profile as a template for one game (v4.9.2).
 
 Several profiles can be asked. One that does not help is passed over: private, without this game, too few
 unlock times, or everything unlocked in the same moment. A template is kept for some days in

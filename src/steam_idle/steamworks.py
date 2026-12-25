@@ -512,7 +512,7 @@ class Steamworks:
         Playthrough pace (v3.9.7): ``planner(locked, all_unprotected)`` returns the order and
         the seconds to wait before each achievement (see :mod:`unlock_pacing`); the delay
         arguments are not used then. ``on_wait(number, planned, seconds)`` runs before each wait.
-        ``settle(seconds)`` has the last word on a wait, e.g. to keep the night free (v4.9.3).
+        ``settle(seconds)`` has the last word on a wait, e.g. to keep the night free (v4.9.2).
 
         ``on_start(already_unlocked, total)`` runs once before the first unlock (v4.6.1): the
         window counts from there, because the library may be older or newer than this run.

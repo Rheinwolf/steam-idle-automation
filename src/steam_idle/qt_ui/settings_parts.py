@@ -230,7 +230,7 @@ class PaceFriend(Part):
 
 
 class PaceTemplates(Part):
-    """Kept unlock pace templates: how many games have one, and away with them (v4.9.3)."""
+    """Kept unlock pace templates: how many games have one, and away with them (v4.9.2)."""
 
     def build(self) -> None:
         self.state = self.note()

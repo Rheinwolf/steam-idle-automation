@@ -4,11 +4,20 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
+## [4.9.1] – 2026-12-25
+
+### Opgelost – Het venster stond stil terwijl alleen de achtergrond bezig was
+- **Free Packages:** De pagina las Steams lange pakketlijst steeds opnieuw in het venster zelf. Dat gebeurt nu op de achtergrond, en alleen als Steam de lijst heeft gewijzigd.
+- **Inventaris en statistieken:** Prijzen na kosten worden één keer per prijs berekend in plaats van één keer per regel. De statistieken worden naast het venster geteld.
+- **Geen spel verloren bij een update:** Had Windows of een opruimprogramma de tijdelijke map geleegd, dan konden losse spellen niet aan de nieuwe versie worden overgedragen. De map wordt nu gewoon opnieuw aangemaakt.
+- **Het logboek noemt de schuldige:** Reageert het venster langer dan 1,5 seconde niet, dan staat in het logboek ook welk ander deel van het programma bezig was.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
 ## [4.8.9] – 2026-12-25
 
