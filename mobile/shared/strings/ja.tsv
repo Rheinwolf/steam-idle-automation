@@ -512,7 +512,7 @@ fleet_role_control	操作
 fleet_role_admin	管理者
 fleet_roles	閲覧のみ：すべて見られますが、何も変更できません。操作：この PC で開始や停止ができます。管理者：ほかのスマホの管理もできます。
 fleet_shared	ブラウザーまたは古いアプリ（共通コード）
-fleet_seen	最終確認 %1$s（%2$s）
+fleet_seen	最終確認 %1$s · %2$s
 fleet_never	まだ確認されていません
 fleet_rename	名前を変更
 fleet_name	このスマホの名前

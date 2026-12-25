@@ -512,7 +512,7 @@ fleet_role_control	Steuern
 fleet_role_admin	Admin
 fleet_roles	Nur lesen: sieht alles, ändert nichts. Steuern: startet und stoppt Dinge auf diesem PC. Admin: darf zusätzlich die anderen Handys verwalten.
 fleet_shared	Browser oder ältere App (gemeinsamer Code)
-fleet_seen	Zuletzt gesehen %1$s (%2$s)
+fleet_seen	Zuletzt gesehen %1$s · %2$s
 fleet_never	Noch nicht gesehen
 fleet_rename	Umbenennen
 fleet_name	Name dieses Handys

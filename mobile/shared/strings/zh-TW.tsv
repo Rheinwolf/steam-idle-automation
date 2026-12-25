@@ -512,7 +512,7 @@ fleet_role_control	控制
 fleet_role_admin	管理員
 fleet_roles	僅檢視：什麼都能看，什麼都不能改。控制：可以在這台電腦上啟動和停止。管理員：還可以管理其他手機。
 fleet_shared	瀏覽器或舊版應用程式（共用配對碼）
-fleet_seen	上次上線 %1$s（%2$s）
+fleet_seen	上次上線 %1$s · %2$s
 fleet_never	尚未出現
 fleet_rename	重新命名
 fleet_name	這支手機的名稱

@@ -512,7 +512,7 @@ fleet_role_control	제어
 fleet_role_admin	관리자
 fleet_roles	보기 전용: 모두 볼 수 있지만 아무것도 바꿀 수 없습니다. 제어: 이 PC에서 시작하고 중지할 수 있습니다. 관리자: 다른 휴대폰도 관리할 수 있습니다.
 fleet_shared	브라우저 또는 이전 앱(공용 코드)
-fleet_seen	마지막 접속 %1$s(%2$s)
+fleet_seen	마지막 접속 %1$s · %2$s
 fleet_never	아직 접속 없음
 fleet_rename	이름 바꾸기
 fleet_name	이 휴대폰의 이름

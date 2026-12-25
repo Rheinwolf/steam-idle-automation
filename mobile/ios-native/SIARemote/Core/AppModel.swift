@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import SwiftUI
 
-enum Conn { case connecting, online, offline, auth, locked, tooNew, cert }
+enum Conn { case connecting, online, offline, auth, locked, tooNew, cert, out }
 
 /// Everything the screens show, in one place (the "brain" behind the buttons).
 @MainActor @Observable
@@ -103,7 +103,7 @@ final class AppModel {
     var reach: Reach? {
         guard conn == .online, let pc = current, pc.id != Demo.id else { return nil }
         let roads = Roads.shared, mode = roads.mode
-        let far = pc.relay != nil && !pc.secret.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.secret)?.far == true)
+        let far = pc.relay != nil && !pc.sign.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.sign)?.far == true)
         return Reach.of(pc.host, far: far)
     }
 
@@ -117,8 +117,9 @@ final class AppModel {
     @ObservationIgnored private var pushSoon: Task<Void, Never>?
 
     private func api(_ pc: PC) -> API {
-        API(pc: pc) { [weak self] fp in
-            Task { @MainActor in self?.savePC(pc.id) { $0.fp = fp } }
+        API(pc: pc) { [weak self] work in
+            Store.shared.update(pc.id, work)
+            Task { @MainActor in self?.wakeUp() }
         }
     }
 
@@ -128,7 +129,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; status = nil; ping = nil; push = nil; details = nil; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -138,7 +139,7 @@ final class AppModel {
 
     /// Opens the built-in demo PC (Core/Demo.swift). It stays in the list until it is removed there.
     func openDemo() async {
-        if !pcs.contains(where: { $0.id == Demo.id }) { saveAll(pcs + [Demo.pc()]) }
+        if !pcs.contains(where: { $0.id == Demo.id }) { pcs = store.change { $0.append(Demo.pc()) } }
         await open(Demo.id)
     }
 
@@ -151,33 +152,73 @@ final class AppModel {
 
     private func loadPing() async {
         guard let pc = current else { return }
-        do { ping = try await api(pc).ping(); Task { await loadDetails(); await learnRoad() } } catch ApiError.tooNew { conn = .tooNew } catch {}
+        do { ping = try await api(pc).ping(); Task { await loadDetails(); await settle() } } catch ApiError.tooNew { conn = .tooNew } catch {}
     }
 
-    /// Whenever the PC answers: does it have a letter box for the road, and is it still the same?
-    private func learnRoad() async {
-        guard let pc = current, pc.encrypted, ping?.canRelay == true else { return }
+    /// The app was in the background: the check there may have learned something meanwhile.
+    func wakeUp() { if loaded { pcs = store.loadPCs() } }
+
+    /// Whenever the PC answers: does this phone have its own key, and is the way on the road still the same?
+    private func settle() async {
+        guard !settling, let pc = current, let p = ping, let s = status else { return }
+        settling = true
+        defer { settling = false }
+        do { try await api(pc).settle(p, s) } catch ApiError.signedOut { out() } catch {} // next time
+        if store.loadPCs().first(where: { $0.id == pc.id })?.relay != pc.relay { await ApplePush.sync() }
+    }
+    @ObservationIgnored private var settling = false
+
+    private func out() { status = nil; conn = .out }
+
+    // MARK: - the other phones, for an admin phone (v4.9.5)
+
+    /// nil = not loaded
+    var fleet: Fleet?
+    var fleetError = ""
+
+    func loadFleet() async {
+        guard let pc = current else { return }
         do {
-            let way = try await api(pc).road()
-            if openId == pc.id, way != current?.relay { savePC(pc.id) { $0.relay = way } }
-        } catch {} // next time
+            let got = try await api(pc).phones()
+            if openId == pc.id { fleet = got; fleetError = "" }
+        } catch {
+            guard openId == pc.id else { return }
+            fleetError = Self.reason(error)
+            if case ApiError.signedOut = error { out() }
+        }
+    }
+
+    func manage(_ what: String, _ phone: Paired, _ more: JSON = [:]) async {
+        guard let pc = current else { return }
+        do {
+            try await api(pc).manage(what, phone.id, more)
+            if what == "remove" && phone.id != "shared" { show(t("fleet_removed", phone.name)) }
+            Haptics.success(prefs)
+        } catch {
+            show(Self.reason(error)); Haptics.error(prefs)
+        }
+        await loadFleet()
     }
 
     /// One poll of `GET /status` (every few seconds while the PC is on screen).
     func refresh() async {
         guard let pc = current else { return }
+        if pc.gone { out(); return }
         do {
             let s = try await api(pc).status()
             guard openId == pc.id else { return }
             feel(s)
             status = s; conn = .online; roadError = ""; fails = 0
             Task { await LiveKeeper.news(pc, s, prefs: prefs) }
-            if ping == nil { Task { await loadPing() } }
+            if ping?.version != s.version { Task { await loadPing() } } // first contact, or the PC program was updated
+            else if pc.own, let me = s.me, me.road != pc.road { Task { await settle() } }
             if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os) {
                 savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app; $0.os = s.os }
             }
         } catch let e as ApiError {
+            guard openId == pc.id else { return }
             switch e {
+            case .signedOut: out()
             case .auth: conn = .auth
             case .locked: conn = .locked
             case .cert: conn = .cert
@@ -285,7 +326,8 @@ final class AppModel {
     /// Opens a list with a filter already set (the numbers of the cards lead there).
     func showList(_ l: GameList, _ f: String) { list = l; filter = f; query = ""; items = []; reloadList() }
 
-    func can(_ action: String) -> Bool { ping?.can(action) ?? true }
+    /// The PC offers it and this phone may do it. The PC checks that once more itself.
+    func can(_ action: String) -> Bool { status?.me?.may(action) != false && ping?.can(action) ?? true }
 
     func action(_ name: String, _ extra: JSON = [:]) async {
         guard let pc = current else { return }
@@ -296,6 +338,7 @@ final class AppModel {
         } catch let e as ApiError {
             switch e {
             case .server(_, let text): show(text); Haptics.error(prefs)
+            case .signedOut: out(); return
             case .auth: conn = .auth
             case .cert: conn = .cert
             default: show(t("err_offline")); Haptics.error(prefs)
@@ -407,7 +450,7 @@ final class AppModel {
     private func lineFacts(_ pc: PC) -> [String] {
         if pc.id == Demo.id { return [t("ios_demo_banner")] }
         let roads = Roads.shared, mode = roads.mode
-        let far = pc.relay != nil && !pc.secret.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.secret)?.far == true)
+        let far = pc.relay != nil && !pc.sign.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.sign)?.far == true)
         return [t("term_way", Reach.of(pc.host, far: far).label),
                 t("term_sealed", far ? "AES-256-GCM" : (pc.encrypted ? "TLS" : t("term_unsealed")))]
     }
@@ -415,6 +458,7 @@ final class AppModel {
     private static func reason(_ error: Error) -> String {
         switch error as? ApiError {
         case .server(_, let text): return text // e.g. switched off on the road
+        case .signedOut: return t("fleet_out_title")
         case .auth: return t("err_auth")
         case .locked: return t("err_locked")
         case .tooNew: return t("err_api")
@@ -454,16 +498,18 @@ final class AppModel {
             if !target.fp.isEmpty && secret.isEmpty { secret = (try? await api.pairingSecret()) ?? "" }
             var pc = pcs.first { $0.host == target.host && $0.port == target.port } ?? PC(id: Self.newId(), host: target.host, port: target.port, token: target.token)
             pc.token = target.token
+            if pc.gone { pc.key = "" } // signed off once: it comes back as a new phone, with a new key
+            pc.phone = ""; pc.gone = false; pc.relay = nil; pc.road = ""
             pc.name = !s.host.isEmpty ? s.host : (!p.name.isEmpty ? p.name : target.host)
             pc.app = p.app; pc.version = p.version; pc.lastSeq = -1; pc.fp = target.fp; pc.secret = secret
-            saveAll(pcs.filter { $0.id != pc.id } + [pc])
+            pcs = store.change { [pc] list in list = list.filter { $0.id != pc.id } + [pc] }
             if pc.notify { watch() }
             Haptics.success(prefs)
             await open(pc.id)
             return true
         } catch let e as ApiError {
             switch e {
-            case .auth: pairError = t("err_auth")
+            case .auth, .signedOut: pairError = t("err_auth")
             case .locked: pairError = t("err_locked")
             case .tooNew: pairError = t("err_api")
             case .cert: pairError = t("err_cert")
@@ -505,8 +551,11 @@ final class AppModel {
     }
 
     func forget(_ id: String) {
-        if let pc = pcs.first(where: { $0.id == id }) { Task { await ApplePush.tell(pc, [:]) } }
-        saveAll(pcs.filter { $0.id != id })
+        if let pc = pcs.first(where: { $0.id == id }) { Task {
+            await ApplePush.tell(pc, [:])
+            if pc.own && !pc.gone { try? await API(pc: pc).manage("leave") } // the PC need not keep a phone that is no longer there
+        } }
+        pcs = store.change { $0.removeAll { $0.id == id } }
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
@@ -532,23 +581,7 @@ final class AppModel {
         setPrefs(p)
     }
 
-    private func savePC(_ id: String, _ change: (inout PC) -> Void) {
-        var list = pcs
-        for i in list.indices where list[i].id == id { change(&list[i]) }
-        saveAll(list)
-    }
-
-    private func saveAll(_ list: [PC]) {
-        // the background check may have advanced lastSeq in the meantime: keep the newer value
-        let stored = Dictionary(store.loadPCs().map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let merged = list.map { pc -> PC in
-            var c = pc
-            if let s = stored[pc.id] { c.lastSeq = max(pc.lastSeq, s.lastSeq) }
-            return c
-        }
-        store.savePCs(merged)
-        pcs = merged
-    }
+    private func savePC(_ id: String, _ change: (inout PC) -> Void) { pcs = store.update(id, change) }
 
     static func newId() -> String {
         var g = SystemRandomNumberGenerator()

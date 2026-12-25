@@ -512,7 +512,7 @@ fleet_role_control	Commande
 fleet_role_admin	Admin
 fleet_roles	Lecture seule : voit tout, ne change rien. Commande : lance et arrête des choses sur ce PC. Admin : peut aussi gérer les autres téléphones.
 fleet_shared	Navigateur ou ancienne application (code commun)
-fleet_seen	Vu pour la dernière fois %1$s (%2$s)
+fleet_seen	Vu pour la dernière fois %1$s · %2$s
 fleet_never	Pas encore vu
 fleet_rename	Renommer
 fleet_name	Nom de ce téléphone

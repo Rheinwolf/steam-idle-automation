@@ -1224,7 +1224,7 @@ class Engine(RankMixin):
             return None
 
     def _renew_code(self) -> None:
-        """Any thread (v4.9.2): a new shared code, because somebody knows the old one who should not. The server
+        """Any thread (v4.9.5): a new shared code, because somebody knows the old one who should not. The server
         takes it at once, phones with a key of their own notice nothing."""
         token, secret = remote_server.generate_token(), remote_tls.new_pair_secret()
         if self._remote is not None:

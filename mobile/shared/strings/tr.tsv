@@ -512,7 +512,7 @@ fleet_role_control	Kumanda
 fleet_role_admin	Yönetici
 fleet_roles	Yalnızca bakma: her şeyi görür, hiçbir şeyi değiştirmez. Kumanda: bu bilgisayarda işleri başlatır ve durdurur. Yönetici: diğer telefonları da yönetebilir.
 fleet_shared	Tarayıcı veya eski uygulama (ortak kod)
-fleet_seen	Son görülme %1$s (%2$s)
+fleet_seen	Son görülme %1$s · %2$s
 fleet_never	Henüz görülmedi
 fleet_rename	Yeniden adlandır
 fleet_name	Bu telefonun adı

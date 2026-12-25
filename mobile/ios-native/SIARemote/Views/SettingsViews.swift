@@ -12,6 +12,7 @@ struct PCSettingsView: View {
     @State private var appSettings = false
     @State private var pairing = false
     @State private var testing = false
+    @State private var fleet = false
 
     var body: some View {
         if let pc = model.current {
@@ -49,7 +50,15 @@ struct PCSettingsView: View {
                 } header: { Text(t("notifications")) }
                 .listRowBackground(rowBackground)
 
-                if model.ping?.canPush == true { PushSection().listRowBackground(rowBackground) }
+                if let me = model.status?.me {
+                    Section {
+                        LabeledContent(t("fleet_mine"), value: t("fleet_role_\(me.role)"))
+                        if me.admin { Button { fleet = true } label: { Label(t("fleet_title"), systemImage: "ipad.and.iphone") } }
+                    } footer: { Text(t("fleet_roles")) }
+                    .listRowBackground(rowBackground)
+                }
+
+                if model.ping?.canPush == true, model.can("push_on") { PushSection().listRowBackground(rowBackground) }
 
                 Section(t("about")) {
                     LabeledContent(t("pc_program"), value: "\(pc.programLabel) v\(model.status?.version ?? pc.version)")
@@ -95,6 +104,7 @@ struct PCSettingsView: View {
             }
             .sheet(isPresented: $appSettings) { AppSettingsView() }
             .sheet(isPresented: $pairing) { PairView() }
+            .sheet(isPresented: $fleet) { FleetView() }
         }
     }
 

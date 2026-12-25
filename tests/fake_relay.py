@@ -28,13 +28,13 @@ class FakeRelay(ThreadingHTTPServer):
         self.pc_key, self.phone_key = access, rr.phone_access(access)
         self.line = None
         self.phones: list = []
-        self.known: dict = {}               # the list of the PC: ok, out (v4.9.2)
+        self.known: dict = {}               # the list of the PC: ok, out (v4.9.5)
         self.rings: list[str] = []
         self.lock = threading.Lock()
         self.waiting: dict[bytes, tuple[threading.Event, list[bytes]]] = {}
         self.letters: list[bytes] = []      # what Cloudflare would see
         self.wait = 5.0
-        self.version = rr.RELAY_VERSION      # 1 = the box before v4.7.5, 2 = before v4.9.2
+        self.version = rr.RELAY_VERSION      # 1 = the box before v4.7.5, 2 = before v4.9.5
         self.url = f"http://127.0.0.1:{self.server_port}"
         threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
 

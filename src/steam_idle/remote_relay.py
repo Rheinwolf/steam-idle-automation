@@ -8,7 +8,7 @@ a sealed letter there and gets the PC's sealed answer back.
 * Off until it is set up. Every user has a box of their own; there is no server of this project.
 * Cloudflare cannot read the letters: AES-256-GCM with keys that only the PC and its paired phones know.
   A new pairing code changes those keys too, so phones that were locked out stay outside.
-* From v4.9.2 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
+* From v4.9.5 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
   so one phone can be signed off: the box closes its door and tells it why, and its letters open nothing here.
 * A letter is accepted once and only for two minutes, so a copy of it is worth nothing.
 * A letter is answered by this program's own web server, asked over 127.0.0.1. So the phone sees exactly
@@ -115,8 +115,12 @@ def is_set_up(o: dict[str, Any]) -> bool:
     return all(o[key] for key in TEXTS)
 
 
+def way_name(t: Callable[..., str], way: str) -> str:
+    return {"tailscale": "Tailscale", "cloudflare": "Cloudflare"}.get(way) or t("rl_way_" + way)
+
+
 def phone_access(access: str) -> str:
-    """The key to the box all phones shared up to v4.9.1. It is made from the PC's, but does not lead back to it."""
+    """The key to the box all phones shared up to v4.9.4. It is made from the PC's, but does not lead back to it."""
     mac = hmac.new(access.encode("ascii"), b"sia-relay-phone-v1", hashlib.sha256).digest()
     return base64.urlsafe_b64encode(mac).decode("ascii").rstrip("=")
 
@@ -389,7 +393,7 @@ class RelayLine(WebSocketLine):
         self.wake()
 
     def tell_phones(self, phones: dict[str, list[str]]) -> None:
-        """v4.9.2: whom the box lets in from now on."""
+        """v4.9.5: whom the box lets in from now on."""
         self._out.append((b"phones " + json.dumps(phones, separators=(",", ":")).encode(), 0x1))
         self.wake()
 
@@ -601,12 +605,10 @@ class Relay:
             return t("rl_now_never")
         ways = sorted(seen, key=lambda way: -seen[way])
 
-        def name(way: str) -> str:
-            return {"tailscale": "Tailscale", "cloudflare": "Cloudflare"}.get(way) or t("rl_way_" + way)
-        using = [name(way) for way in ways if now - seen[way] < IN_USE]
+        using = [way_name(t, way) for way in ways if now - seen[way] < IN_USE]
         if using:
             return t("rl_now", ways=" + ".join(using))
-        return t("rl_now_last", way=name(ways[0]), time=time.strftime("%H:%M", time.localtime(seen[ways[0]])))
+        return t("rl_now_last", way=way_name(t, ways[0]), time=time.strftime("%H:%M", time.localtime(seen[ways[0]])))
 
     def needs_setup(self) -> bool:
         """Whether the steps of the setup are of use: not done yet, an old box, or it is gone or belongs to others."""

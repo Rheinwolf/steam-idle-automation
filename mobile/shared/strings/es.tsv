@@ -512,7 +512,7 @@ fleet_role_control	Controlar
 fleet_role_admin	Admin
 fleet_roles	Solo ver: lo ve todo, no cambia nada. Controlar: inicia y detiene cosas en este PC. Admin: además puede gestionar los otros móviles.
 fleet_shared	Navegador o app antigua (código común)
-fleet_seen	Visto por última vez %1$s (%2$s)
+fleet_seen	Visto por última vez %1$s · %2$s
 fleet_never	Aún no visto
 fleet_rename	Cambiar nombre
 fleet_name	Nombre de este móvil

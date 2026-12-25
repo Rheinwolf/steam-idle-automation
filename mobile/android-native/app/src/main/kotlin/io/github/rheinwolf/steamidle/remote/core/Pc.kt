@@ -15,7 +15,19 @@ data class Pc(
     val offlineAlarm: Boolean = true, val offlineMinutes: Int = 30,
     /** The way to this PC on the road, learned from it at home. */
     val relay: RelayWay? = null,
+    /** This phone's own secret for this PC; the [Store] makes it. The PC gets it once and gives the number [phone] for it (v4.9.5). */
+    val key: String = "", val phone: String = "",
+    /** The PC said that this phone was signed off: nobody asks it any more until it is paired again. */
+    val gone: Boolean = false,
+    /** What the PC said about [relay] when it was fetched; when that changes, it is fetched again. */
+    val road: String = "",
 ) {
+    /** The user wants to hear of it, and it would answer. */
+    val watched get() = notify && !gone
+    /** The PC tells this phone from the others. */
+    val own get() = phone.isNotEmpty()
+    /** Signs the calls and seals the letters: the phone's own secret, or the shared one from the pairing. */
+    val sign get() = if (own) key else secret
     val encrypted get() = fp.isNotEmpty()
     val base get() = "${if (encrypted) "https" else "http"}://${if (':' in host) "[$host]" else host}:$port"
     val program get() = if (app.isEmpty() && os.isEmpty()) "" else t("app_desktop") + if (os.isEmpty()) "" else " ($os)"
@@ -24,12 +36,14 @@ data class Pc(
         .put("id", id).put("host", host).put("port", port).put("token", token).put("name", name).put("app", app).put("os", os)
         .put("version", version).put("notify", notify).put("fp", fp).put("secret", secret)
         .put("offlineAlarm", offlineAlarm).put("offlineMinutes", offlineMinutes).putOpt("relay", relay?.json())
+        .put("key", key).put("phone", phone).put("gone", gone).put("road", road)
 
     companion object {
         fun of(j: JSONObject) = Pc(
             j.text("id"), j.text("host"), j.optInt("port", Pairing.PORT), j.text("token"), j.text("name").ifEmpty { j.text("host") },
             j.text("app"), j.text("os"), j.text("version"), j.optBoolean("notify", true), j.text("fp"), j.text("secret"),
             j.optBoolean("offlineAlarm", true), j.optInt("offlineMinutes", 30).coerceIn(15, 24 * 60), RelayWay.of(j.optJSONObject("relay")),
+            j.text("key"), j.text("phone"), j.optBoolean("gone"), j.text("road"),
         )
     }
 }

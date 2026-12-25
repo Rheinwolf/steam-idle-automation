@@ -1,6 +1,6 @@
-"""Every paired phone by itself: who it is, what it may do, and how it is signed off (v4.9.2).
+"""Every paired phone by itself: who it is, what it may do, and how it is signed off (v4.9.5).
 
-Up to v4.9.1 all phones shared one pairing code. Whoever knew it was in, and the only way to get rid of one
+Up to v4.9.4 all phones shared one pairing code. Whoever knew it was in, and the only way to get rid of one
 phone was "New code", which threw all of them out. Now the code in the QR code only opens the door:
 
 * A phone app that comes in with it makes a secret of its own (256 random bits) and leaves it here (:meth:`Phones.join`).
@@ -412,6 +412,19 @@ class Phones:
         if renew:
             self._renew()
         return out
+
+    def manage(self, do: str, ident: str, body: dict[str, Any]) -> None:
+        """What the window, the command line and an admin phone may ask for; raises :class:`PhoneError`."""
+        if do == "rename":
+            self.rename(ident, str(body.get("name") or ""))
+        elif do == "role":
+            self.set_role(ident, str(body.get("role") or ""))
+        elif do != "remove":
+            raise PhoneError("invalid")
+        elif ident == SHARED:
+            self.renew_shared()
+        elif not self.sign_off([ident]):
+            raise PhoneError("unknown", 404)
 
     # -- the way on the road
     def box_version(self, version: int) -> None:
