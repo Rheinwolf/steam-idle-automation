@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.9.6] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

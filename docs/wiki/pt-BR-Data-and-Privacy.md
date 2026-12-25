@@ -36,6 +36,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `free_live.json` (4.2.7) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |
 | `phone_push.json` (4.3.1) | mensagens push pendentes, contagem de hoje e horário do alarme offline |
 | `morning_report.json` (4.3.9) | Imagem da sua biblioteca para o relatório de bom dia e o último relatório |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Mensageiro: chaves e conversas deste PC, criptografadas, e cartas lacradas que ainda esperam o destinatário |
 | `rgb_restore.json` (4.5.2) | A iluminação antiga do PC, para poder restaurá-la; só existe enquanto o programa a controla |
 | `steam_login_profile/phone_login.json` (4.4.6) | Login na Steam pelo celular: Guardar este login criptografado e renová-lo sozinho |
 | `keys_redeemed.json` | chaves ativadas, **mascaradas** |
@@ -66,6 +67,7 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 - Controle pelo celular: celular ↔ PC direto, criptografado.
 - Controle fora de casa (4.5.9, só se você configurar): mensagens lacradas passam pela sua própria conta da Cloudflare. A Cloudflare vê endereços de internet, horário e tamanho, mas não o conteúdo.
 - Notificações – direto do app do celular (4.7.5): As notificações são opcionais. O próprio app pergunta as novidades ao seu PC. Só se você colocar uma chave push da Apple na sua própria caixa postal do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. O app separado ntfy é outro caminho, com regras próprias.
+- Mensageiro (4.9.6): Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
 
 ## Segredos
 

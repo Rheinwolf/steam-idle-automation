@@ -102,6 +102,21 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
 - **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
 
+## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
+
+- **Schrijf elkaar:** De nieuwe pagina *Messenger* stuurt berichten van de pc naar een telefoon en terug. Met meerdere telefoons zijn er losse chats en groepen, ook van telefoon naar telefoon. Thuis via wifi, onderweg via je eigen Cloudflare-postbus.
+- **End-to-end versleuteld:** Het apparaat van de afzender verzegelt elk bericht en alleen de ontvangers krijgen het open. Cloudflare kan niet meelezen en tussen twee telefoons de pc in het midden ook niet. Oude sleutels worden regelmatig weggegooid, en een afgemelde telefoon krijgt geen nieuwe berichten.
+- **Topgeheim:** Bedek berichten tot iemand erop tikt, laat ze zichzelf na het lezen vernietigen, vergelijk een veiligheidsnummer van 60 cijfers of vernietig alles met één knop.
+- **Jij beslist:** Wat een melding verraadt, of anderen zien dat je iets gelezen hebt, hoe lang berichten blijven en hoe vaak de sleutels wisselen. ‘Wat beschermd is’ zegt in de app wat veilig is en wat niet.
+
+**Wat beschermd is**
+
+- Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
+- De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+- De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
+- Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+- Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

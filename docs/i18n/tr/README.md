@@ -428,6 +428,7 @@ steam-idle serve playtime
 | 4.8.9 | İnternet kesintisi: oyunlar çalışmaya devam eder, sonra uygulama Steam ile karşılaştırır ve telefondaki bilgi panosu sonucu gösterir | ✅ |
 | 4.9.0 | Android uygulaması, değişiklik günlüğünün hemen yanında kendini günceller; iPhone uygulaması yeni sürümü haber verir | ✅ |
 | 4.9.5 | Telefonları yönet: eşleştirilmiş tüm telefonların listesi, her biri için yetkiler (yalnızca bakma, kumanda, yönetici), tek tek çıkarma | ✅ |
+| 4.9.6 | PC ile telefonlar arasında mesajlaşma: tekli ve grup sohbetleri, uçtan uca şifreli | ✅ |
 
 ## Topluluk
 

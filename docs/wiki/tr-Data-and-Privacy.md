@@ -36,6 +36,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `free_live.json` (4.2.7) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
 | `phone_push.json` (4.3.1) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |
 | `morning_report.json` (4.3.9) | Günaydın raporu için kütüphanenin görüntüsü ve son rapor |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Mesajlaşma: bu PC'nin anahtarları ve sohbetleri, şifreli, ve alıcısını bekleyen mühürlü mektuplar |
 | `rgb_restore.json` (4.5.2) | Geri gelebilmesi için eski PC aydınlatması; yalnızca program onu denetlerken bulunur |
 | `steam_login_profile/phone_login.json` (4.4.6) | Telefonla Steam girişi: Bu girişi şifreli sakla ve kendiliğinden yenile |
 | `keys_redeemed.json` | etkinleştirilen anahtarlar, **maskelenmiş** |
@@ -66,6 +67,7 @@ Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan 
 - Telefon kumandası: telefon ↔ PC doğrudan, şifreli.
 - Dışarıdayken telefon kumandası (4.5.9, yalnızca sen kurarsan): mühürlü mesajlar kendi Cloudflare hesabından geçer. Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
 - Bildirimler – doğrudan telefon uygulamasından (4.7.5): Bildirimler isteğe bağlıdır. Uygulama yenilikleri PC'nize kendisi sorar. Yalnızca kendi Cloudflare posta kutunuza bir Apple push anahtarı koyarsanız, bu kutu bu iPhone'un push adresini saklar ve Apple oyun adları içermeyen kısa, genel bir bildirim iletir. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
+- Mesajlaşma (4.9.6): Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir. PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
 
 ## Gizli bilgiler
 

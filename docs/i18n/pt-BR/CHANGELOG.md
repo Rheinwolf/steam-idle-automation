@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Adicionado – Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta
+- **Escrevam um para o outro:** A nova página *Mensageiro* envia mensagens do PC para o celular e de volta. Com vários celulares há conversas individuais e grupos, também de celular para celular. Em casa pelo Wi-Fi, na rua pela sua própria caixa postal do Cloudflare.
+- **Criptografia de ponta a ponta:** O aparelho de quem envia lacra cada mensagem, e só os destinatários conseguem abri-la. Nem o Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. Chaves antigas são jogadas fora regularmente, e um celular desconectado não recebe mensagens novas.
+- **Ultrassecreto:** Cubra as mensagens até alguém tocar nelas, faça com que se destruam depois de lidas, compare um número de segurança de 60 dígitos ou destrua tudo com um botão.
+- **Você decide:** O que uma notificação revela, se os outros veem que você leu, por quanto tempo as mensagens ficam e com que frequência as chaves mudam. “O que é protegido” diz no app o que é seguro e o que não é.
+- **Com sinceridade:** Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
+
 ## [4.9.5] – 2026-12-25
 
 ### Adicionado – Gerenciar celulares: cada um com chave e permissões próprias

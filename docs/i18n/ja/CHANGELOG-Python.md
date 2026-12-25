@@ -4,6 +4,12 @@
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [4.9.6] – 2026-12-25
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

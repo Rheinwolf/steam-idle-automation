@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Neu – Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt
+- **Schreibt euch:** Die neue Seite *Messenger* schickt Nachrichten vom PC zum Handy und zurück. Bei mehreren Handys gibt es Einzelchats und Gruppen, auch von Handy zu Handy. Zuhause übers WLAN, unterwegs über dein eigenes Cloudflare-Postfach.
+- **Ende-zu-Ende verschlüsselt:** Das Gerät des Absenders versiegelt jede Nachricht, und nur die Empfänger bekommen sie auf. Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte. Alte Schlüssel werden regelmäßig weggeworfen, und ein abgemeldetes Handy bekommt keine neuen Nachrichten.
+- **Streng geheim:** Nachrichten verdecken, bis jemand darauf tippt, sie nach dem Lesen zerstören lassen, eine 60-stellige Sicherheitsnummer vergleichen oder alles mit einem Knopf vernichten.
+- **Du entscheidest:** Was eine Meldung verrät, ob andere sehen, dass du etwas gelesen hast, wie lange Nachrichten bleiben und wie oft die Schlüssel wechseln. „Was geschützt ist“ sagt in der App, was sicher ist und was nicht.
+- **Ehrlicher Hinweis:** Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+
 ## [4.9.5] – 2026-12-25
 
 ### Neu – Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten

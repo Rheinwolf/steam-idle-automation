@@ -4,6 +4,12 @@
 
 手機 App 與電腦程式使用相同的版本號，並在每個版本中重新建置。此處缺少的版本表示 App 沒有變更。
 
+## [4.9.6] – 2026-12-25
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.9.5] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Dodano – Komunikator między komputerem a telefonami, szyfrowany end-to-end
+- **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.
+- **Szyfrowany end-to-end:** Urządzenie nadawcy pieczętuje każdą wiadomość i otworzyć ją mogą tylko odbiorcy. Nie przeczyta jej ani Cloudflare, ani – między dwoma telefonami – komputer pośrodku. Stare klucze są regularnie wyrzucane, a wylogowany telefon nie dostaje nowych wiadomości.
+- **Ściśle tajne:** Zakrywaj wiadomości, dopóki ktoś ich nie dotknie, pozwól im zniszczyć się po przeczytaniu, porównaj 60-cyfrowy numer bezpieczeństwa albo zniszcz wszystko jednym przyciskiem.
+- **Ty decydujesz:** Co zdradza powiadomienie, czy inni widzą, że coś przeczytano, jak długo zostają wiadomości i jak często zmieniają się klucze. „Co jest chronione” mówi w aplikacji, co jest bezpieczne, a co nie.
+- **Uczciwie mówiąc:** Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+
 ## [4.9.5] – 2026-12-25
 
 ### Dodano – Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami

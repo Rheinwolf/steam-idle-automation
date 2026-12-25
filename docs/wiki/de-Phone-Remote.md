@@ -102,6 +102,21 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
 - **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
 
+## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
+
+- **Schreibt euch:** Die neue Seite *Messenger* schickt Nachrichten vom PC zum Handy und zurück. Bei mehreren Handys gibt es Einzelchats und Gruppen, auch von Handy zu Handy. Zuhause übers WLAN, unterwegs über dein eigenes Cloudflare-Postfach.
+- **Ende-zu-Ende verschlüsselt:** Das Gerät des Absenders versiegelt jede Nachricht, und nur die Empfänger bekommen sie auf. Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte. Alte Schlüssel werden regelmäßig weggeworfen, und ein abgemeldetes Handy bekommt keine neuen Nachrichten.
+- **Streng geheim:** Nachrichten verdecken, bis jemand darauf tippt, sie nach dem Lesen zerstören lassen, eine 60-stellige Sicherheitsnummer vergleichen oder alles mit einem Knopf vernichten.
+- **Du entscheidest:** Was eine Meldung verrät, ob andere sehen, dass du etwas gelesen hast, wie lange Nachrichten bleiben und wie oft die Schlüssel wechseln. „Was geschützt ist“ sagt in der App, was sicher ist und was nicht.
+
+**Was geschützt ist**
+
+- Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte.
+- Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
+- Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
+- Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
+- Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

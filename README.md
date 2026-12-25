@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 4.8.9 | Internet outage: the games keep running, afterwards the app compares with Steam, and an info board on the phone shows the result | ✅ |
 | 4.9.0 | The Android app updates itself, right next to the change log; the iPhone app says when there is a new version | ✅ |
 | 4.9.5 | Manage phones: a list of all paired phones, rights for each one (look only, control, admin), signing off single phones | ✅ |
+| 4.9.6 | Messenger between the PC and the phones: single and group chats, end-to-end encrypted | ✅ |
 
 ## For developers
 

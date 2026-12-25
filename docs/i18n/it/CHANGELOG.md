@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Aggiunto – Messenger tra PC e telefoni, cifrato end-to-end
+- **Scrivetevi:** La nuova pagina *Messenger* manda messaggi dal PC al telefono e viceversa. Con più telefoni ci sono chat singole e gruppi, anche da telefono a telefono. A casa con il Wi-Fi, fuori casa con la tua casella Cloudflare.
+- **Cifrato end-to-end:** Il dispositivo del mittente sigilla ogni messaggio e solo i destinatari possono aprirlo. Non lo leggono né Cloudflare né, tra due telefoni, il PC in mezzo. Le vecchie chiavi vengono buttate regolarmente, e un telefono scollegato non riceve nuovi messaggi.
+- **Top secret:** Copri i messaggi finché qualcuno non li tocca, falli autodistruggere dopo la lettura, confronta un numero di sicurezza di 60 cifre o distruggi tutto con un pulsante.
+- **Decidi tu:** Cosa rivela una notifica, se gli altri vedono che hai letto, quanto restano i messaggi e ogni quanto cambiano le chiavi. «Cosa è protetto» dice nell'app che cosa è sicuro e che cosa no.
+- **In tutta onestà:** Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+
 ## [4.9.5] – 2026-12-25
 
 ### Aggiunto – Gestire i telefoni: ognuno con chiave e permessi propri
