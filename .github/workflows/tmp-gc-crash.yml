@@ -20,12 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -r requirements-qt.txt
+      - run: python -m pip install -r requirements-qt.txt "cryptography>=44" qrcodegen==1.8.0
       - name: Window after window, with and without the rule
         shell: bash
         run: |
-          for i in 1 2 3 4 5; do for m in plain sweep; do
-            code=0; timeout 100 python tools_tmp/crash.py $m > out.txt 2>&1 || code=$?
-            echo "RESULT $m $i exit=$code $(grep -aE '^(plain|sweep) windows' out.txt)"
-            if [ $code -ne 0 ]; then grep -avE 'Tips' out.txt | head -45; fi
-          done; done
+          for i in 1 2 3 4; do for m in plain sweep; do
+            ( code=0; timeout 200 python tools_tmp/crash2.py $m 120 > out$m$i.txt 2>&1 || code=$?; echo "exit=$code" >> out$m$i.txt ) &
+          done; wait; done
+          for f in out*.txt; do
+            echo "RESULT $f $(grep -aE '^(plain|sweep) windows|^exit=' $f | tr '\n' ' ')"
+            grep -q "exit=0" $f || grep -avE 'Tips' $f | tail -60
+          done
