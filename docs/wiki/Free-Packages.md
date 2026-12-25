@@ -42,6 +42,11 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 - **Free, but only via Steam:** Some free DLCs have no package on the web, so only Steam itself can add them. The list keeps them under *Skipped*, a right-click opens them in Steam, and on request the program does that by itself.
 - **Your choice:** Nine options in the new box *Free DLCs of your games*: which games, what goes to the front, what is added without *Start*, messages, and how often to look again.
 
+### “19 not loaded yet”, although everything was there (4.8.5)
+
+- **Counted correctly:** Packages from the live stream and free DLCs were in the list, but not in the *loaded* number. So the page asked for packages that no click could load. Now everything in the list counts, and something is only missing while the search is really unfinished.
+- ***Load ALL* answers:** While packages were being added or the program waited for Steam, a click on it showed nothing at all. Now a short message tells the result.
+
 ## Checks before claiming (3.0.5)
 
 The program asks Steam what you already own, what's on your wishlist and ignore list, and skips packages that Steam would refuse anyway (DLC without base game, no store page). Saves time and activations.

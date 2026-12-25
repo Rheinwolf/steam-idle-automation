@@ -42,6 +42,11 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 - **Darmowe, ale tylko przez Steam:** niektóre darmowe DLC nie mają pakietu w sieci i może je dodać tylko sam Steam. Zostają wśród pominiętych, prawy przycisk otwiera je w Steam, a na życzenie program robi to sam.
 - **Ty decydujesz:** dziewięć opcji w nowym polu *Darmowe DLC do twoich gier*: które gry, co idzie na początek, co dodawać bez startu, powiadomienia i jak często sprawdzać ponownie.
 
+### „19 jeszcze niewczytanych”, choć wszystko już było (4.8.5)
+
+- **Poprawne liczenie:** Pakiety ze strumienia na żywo i darmowe DLC były na liście, ale nie w liczbie *wczytanych*. Strona domagała się więc pakietów, których żadne kliknięcie nie mogło wczytać. Teraz liczy się wszystko, co jest na liście, a czegoś brakuje tylko wtedy, gdy wyszukiwanie naprawdę się nie skończyło.
+- ***Wczytaj WSZYSTKO* odpowiada:** Podczas dodawania pakietów lub czekania na Steam kliknięcie nie pokazywało niczego. Teraz krótki komunikat podaje wynik.
+
 ## Sprawdzenia przed odebraniem (3.0.5)
 
 Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanych, i pomija pakiety, które Steam i tak by odrzucił (DLC bez gry podstawowej, brak strony w sklepie). Oszczędza czas i aktywacje.

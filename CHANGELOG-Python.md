@@ -4,6 +4,13 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.8.5] – 2026-12-25
+
+### Fixed – “19 not loaded yet”, although everything was there
+- **Counted correctly:** Packages from the live stream and free DLCs were in the list, but not in the *loaded* number. So the page asked for packages that no click could load. Now everything in the list counts, and something is only missing while the search is really unfinished.
+- ***Load ALL* answers:** While packages were being added or the program waited for Steam, a click on it showed nothing at all. Now a short message tells the result.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### New – Every game brings its free DLCs along

@@ -42,6 +42,11 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 - **Gratis, pero solo desde Steam:** algunos DLC gratis no tienen paquete en la web y solo Steam puede añadirlos. Quedan entre los omitidos, un clic derecho los abre en Steam y, si quieres, el programa lo hace solo.
 - **Tú decides:** nueve opciones en el nuevo cuadro *DLC gratis de tus juegos*: qué juegos, qué va primero, qué se añade sin iniciar, avisos y cada cuánto se vuelve a mirar.
 
+### «19 sin cargar» aunque todo estaba ahí (4.8.5)
+
+- **Bien contado:** Los paquetes del flujo en directo y los DLC gratuitos estaban en la lista, pero no en el número de *cargados*. La página pedía paquetes que ningún clic podía cargar. Ahora cuenta todo lo que está en la lista, y solo falta algo mientras la búsqueda de verdad no ha terminado.
+- ***Cargar TODO* responde:** Mientras se añadían paquetes o el programa esperaba a Steam, un clic no mostraba nada. Ahora un breve mensaje indica el resultado.
+
 ## Comprobaciones antes de reclamar (3.0.5)
 
 El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e ignorados, y omite paquetes que Steam rechazaría igualmente (DLC sin juego base, sin página de tienda). Ahorra tiempo y activaciones.

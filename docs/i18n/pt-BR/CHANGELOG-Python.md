@@ -4,6 +4,13 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.8.5] – 2026-12-25
+
+### Corrigido – “19 ainda não carregados”, embora tudo estivesse lá
+- **Contagem certa:** Os pacotes do fluxo ao vivo e as DLCs gratuitas estavam na lista, mas não no número de *carregados*. A página pedia pacotes que nenhum clique conseguia carregar. Agora conta tudo o que está na lista, e só falta algo enquanto a busca realmente não terminou.
+- ***Carregar TUDO* responde:** Enquanto pacotes eram adicionados ou o programa esperava pela Steam, um clique não mostrava nada. Agora uma mensagem curta informa o resultado.
+- **Tests:** +3 (`tests/test_free_engine.py`)
+
 ## [4.8.4] – 2026-12-24
 
 ### Novo – Cada jogo traz suas DLCs grátis
