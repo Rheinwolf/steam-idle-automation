@@ -36,7 +36,15 @@ final class Demo: @unchecked Sendable {
     private var playtimeOn = true, achievementsOn = false, freeOn = false
     private var slots = 4
     private var last = Date()
-    private var lines: [String] = []
+    private lazy var lines: [String] = (0..<180).map { n in
+        let g = Demo.games[n % Demo.games.count], f = Demo.clock
+        return "\(f.string(from: Date(timeIntervalSinceNow: Double(n - 180) * 40)))  \(g.name): \(n / 60):\(String(format: "%02d", n % 60)):00"
+    }
+    private var dropped = 0
+    private static let clock: DateFormatter = {
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "HH:mm:ss"
+        return f
+    }()
     private var rows: [Row] = Demo.games.enumerated().map { i, g in
         Row(appid: Demo.firstId + i, name: g.name, hours: g.hours, target: 26, picked: true, ach: g.ach, achTotal: g.total)
     }
@@ -54,7 +62,7 @@ final class Demo: @unchecked Sendable {
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle"]]
         case "status": return status()
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
-        case "log": return ["ok": true, "lines": Array(lines.suffix(Int(q("n")) ?? 150).reversed())]
+        case "log": return log(Int(q("n")) ?? 150, after: Int(q("after")))
         case "details": return details()
         case "game": return try game(J.i(q("appid")))
         case "achievements": return try achievements(J.i(q("appid")))
@@ -63,6 +71,12 @@ final class Demo: @unchecked Sendable {
         case "action" where method == "POST": return try act(J.s(body?["action"]), body ?? [:])
         default: throw ApiError.server(code: 404, text: "not found")
         }
+    }
+
+    private func log(_ n: Int, after: Int?) -> JSON {
+        let end = dropped + lines.count, low = after.map { min(end, max(dropped, $0)) } ?? max(dropped, end - n), high = min(end, low + n)
+        return ["ok": true, "lines": Array(lines[(low - dropped)..<(high - dropped)].reversed()), "from": low, "to": high,
+                "start": dropped, "end": end, "run": "demo"]
     }
 
     /// Invented pings of the last days, and those of this visit.
@@ -228,8 +242,8 @@ final class Demo: @unchecked Sendable {
         case "library_reload": break
         default: throw ApiError.server(code: 400, text: "unknown action")
         }
-        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "HH:mm:ss"
-        lines = Array((lines + ["[\(f.string(from: Date()))] DEMO \(name)"]).suffix(300))
+        lines.append("\(Demo.clock.string(from: Date()))  DEMO \(name)")
+        if lines.count > 300 { lines.removeFirst(); dropped += 1 }
         return ["ok": true, "message": t("ios_demo_done")]
     }
 }

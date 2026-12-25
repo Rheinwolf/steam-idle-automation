@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.4.8] – 2026-12-25
+
+### Dodano – Aplikacja na telefon: dziennik jako mini terminal
+- **Wczytywanie jak w filmie o hakerach:** Otwórz *Dziennik*, a prawdziwy dziennik komputera przemknie wiersz po wierszu. Każdy wiersz stanu to pomiar: droga do komputera, szyfrowanie, czas odpowiedzi komputera oraz liczba wczytanych wierszy, także w procentach.
+- **Zostaje na żywo:** Nowe wiersze same pojawiają się na dole. Przewiń w górę, aby spokojnie poczytać, a jedno dotknięcie wróci do najnowszego wiersza. Cały dziennik można skopiować. Po ponownym uruchomieniu programu komputer pokazuje też ostatnie wiersze sprzed niego.
+- **Koniec z błędnym „pusty”:** Strona pisała „Dziennik jest pusty” także wtedy, gdy jeszcze wczytywała lub komputer nie odpowiadał. Teraz mówi, co się dzieje i dlaczego. Na iPhonie tło znów wypełnia całą szerokość.
+- **Wszystko do ustawienia:** Prędkość (lub bez pokazu), raz na wizytę lub za każdym razem, zieleń, bursztyn, biel lub kolor aplikacji, liczba wierszy, rozmiar tekstu i zawijanie.
+
 ## [2.4.1] – 2026-12-24
 
 ### Zmieniono – Aplikacja na komputer i aplikacja na telefon, nic więcej

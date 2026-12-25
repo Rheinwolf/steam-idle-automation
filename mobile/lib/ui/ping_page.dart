@@ -15,13 +15,6 @@ String pingText(double? ms) => ms == null ? '–' : '${ms.round().clamp(1, 1 << 
 /// Quick is green, slow is orange, very slow or no answer red.
 Color pingColor(double? ms) => ms == null ? Sia.bad : switch (PingLog.remark(ms)) { <= 3 => Sia.ok, <= 5 => Sia.warn, _ => Sia.bad };
 
-String reachText(Reach r) => switch (r) {
-      Reach.home => t('via_home'),
-      Reach.tailscale => 'Tailscale',
-      Reach.cloudflare => 'Cloudflare',
-      Reach.direct => t('via_direct'),
-    };
-
 String _remark(AppState s) {
   if (s.pinging != null) return t('ping_wait');
   if (s.pings.run == 0) return t('ping_hint');

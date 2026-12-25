@@ -31,7 +31,7 @@ struct RemoteView: View {
         .onChange(of: tab) { _, newTab in
             Haptics.tap(model.prefs)
             if newTab == 1 && model.items.isEmpty { model.reloadList() }
-            if newTab == 2 { Task { await model.loadLog() } }
+            if newTab == 2 { Task { await model.openLog() } }
         }
     }
 
@@ -44,6 +44,9 @@ struct RemoteView: View {
 
     /// Asks the PC every few seconds while the app is in the foreground – like the web remote.
     private func poll() async {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SIA_TAB"] == "log" { tab = 2 } // for the pictures of the simulator
+        #endif
         while !Task.isCancelled {
             if phase == .active {
                 await model.refresh()
@@ -56,6 +59,7 @@ struct RemoteView: View {
     private func page<C: View>(_ path: Binding<[Route]>, @ViewBuilder _ content: () -> C) -> some View {
         NavigationStack(path: path) {
             content()
+                .frame(maxWidth: .infinity, maxHeight: .infinity) // a narrow page would get a narrow ground
                 .navigationDestination(for: Route.self) { route in
                     RoutePage(route: route, openList: openList)
                         .siaZoomTarget(route)
@@ -187,35 +191,5 @@ struct ListsView: View {
         .searchable(text: Binding(get: { model.query }, set: { model.setQuery($0) }), prompt: t("search_hint"))
         .refreshable { model.reloadList() }
         .onAppear { if model.items.isEmpty { model.reloadList() } }
-    }
-}
-
-// MARK: - log
-
-struct LogView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(\.design) private var d
-
-    var body: some View {
-        ScrollView {
-            if model.log.isEmpty {
-                Text(t("log_empty")).foregroundStyle(.secondary).padding(.top, 80)
-            } else {
-                LazyVStack(alignment: .leading, spacing: 3) {
-                    ForEach(Array(model.log.enumerated()), id: \.offset) { _, line in
-                        let up = line.uppercased()
-                        Text(line)
-                            .font(.system(size: model.prefs.logFontSize, design: .monospaced))
-                            .foregroundStyle(up.contains("ERROR") || up.contains("FEHLER") ? Sia.bad : (up.contains("WARN") ? Sia.warn : .primary))
-                            .textSelection(.enabled)
-                    }
-                }
-                .padding(14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .siaCard(d)
-                .padding()
-            }
-        }
-        .refreshable { await model.loadLog() }
     }
 }

@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 2.4.5 | Achievements van een ontbrekende DLC houden de run niet meer op, en het programma toont welke DLC de rest bevat en wat die kost | ✅ |
 | 2.4.6 | Free Packages zoekt bij elke game de gratis DLC's en voegt ze er meteen achteraan toe | ✅ |
 | 2.4.7 | Free Packages telt weer goed: geen pakketten meer die “nog niet geladen” heten maar al in de lijst staan | ✅ |
+| 2.4.8 | Telefoonapp: het log als mini-terminal | ✅ |
 
 ## Community
 

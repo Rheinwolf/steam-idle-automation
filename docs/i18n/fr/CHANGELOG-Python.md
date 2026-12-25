@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.4.8] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_log_feed.py`)
+
 ## [2.4.7] – 2026-12-25
 
 ### Corrigé – « 19 pas encore chargés » alors que tout était là

@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.4.8] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +3 (`tests/test_log_feed.py`)
+
 ## [2.4.7] – 2026-12-25
 
 ### Düzeltildi – Her şey yerindeyken “19 henüz yüklenmedi”

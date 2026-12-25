@@ -76,7 +76,6 @@ st_skipped	已略過
 hours_of	%1$s / %2$s 小時
 hours	%1$s 小時
 ach_of	成就 %1$d / %2$d
-log_empty	記錄是空的。
 slots	同時執行的遊戲數
 notifications	通知
 notifications_text	大約每 15 分鐘檢查一次這台電腦,在工作完成或停止時通知你。
@@ -416,6 +415,33 @@ push_battery_allow	允許例外
 push_line	與電腦的連線
 push_line_on	正在接收 %1$s
 push_line_wait	無法連線：%1$s
+term_way	到電腦的路徑：%1$s
+term_sealed	加密：%1$s
+term_unsealed	無
+term_answer	電腦在 %1$s 毫秒後回應
+term_found	電腦上的行數：%1$s，正在載入 %2$s
+term_done	已載入行數：%1$s，用時 %2$s 秒
+term_failed	未載入：%1$s
+term_live	即時
+term_reload	重新載入
+term_pause	停止跟隨
+term_resume	跳到最新一行
+term_copy	複製記錄
+term_title	終端機式記錄
+term_replay	載入並捲動
+term_once	每次開啟電腦時一次
+term_always	每次開啟記錄時
+term_speed	速度
+term_slow	可閱讀
+term_normal	快速
+term_fast	Matrix
+term_instant	立即，無動畫
+term_color	顏色
+term_green	駭客綠
+term_amber	1983 年的琥珀色
+term_white	白色
+term_app	應用程式的顏色
+term_wrap	長行自動換行
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

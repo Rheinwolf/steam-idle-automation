@@ -76,7 +76,6 @@ st_skipped	пропущено
 hours_of	%1$s / %2$s ч
 hours	%1$s ч
 ach_of	%1$d / %2$d достижений
-log_empty	Журнал пуст.
 slots	Игр одновременно
 notifications	Уведомления
 notifications_text	Опрашивает этот ПК примерно каждые 15 минут и сообщает, когда что-то завершилось или остановилось.
@@ -416,6 +415,33 @@ push_battery_allow	Разрешить исключение
 push_line	Открытая линия с ПК
 push_line_on	Слушает: %1$s
 push_line_wait	Недоступен: %1$s
+term_way	Путь к ПК: %1$s
+term_sealed	Шифрование: %1$s
+term_unsealed	нет
+term_answer	ПК ответил через %1$s мс
+term_found	Строк на ПК: %1$s, загружаю %2$s
+term_done	Загружено строк: %1$s за %2$s с
+term_failed	Не загружено: %1$s
+term_live	вживую
+term_reload	Загрузить снова
+term_pause	Не следовать за новыми строками
+term_resume	К последней строке
+term_copy	Скопировать журнал
+term_title	Журнал в виде терминала
+term_replay	Загружать с прокруткой
+term_once	Один раз за посещение ПК
+term_always	При каждом открытии
+term_speed	Скорость
+term_slow	Можно читать
+term_normal	Быстро
+term_fast	Matrix
+term_instant	Сразу, без шоу
+term_color	Цвета
+term_green	Хакерский зелёный
+term_amber	Янтарный, как в 1983
+term_white	Белый
+term_app	Цвет приложения
+term_wrap	Переносить длинные строки
 road_title	Пульт вне дома (без VPN)
 road_hint	Дома приложение общается с ПК напрямую. Вне дома оно использует ящик в вашем собственном аккаунте Cloudflare; прочитать проходящее через него могут только этот телефон и ПК.
 road_auto	Выбирать самому (рекомендуется)

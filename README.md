@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 2.4.5 | Achievements of a missing DLC no longer block the run, and the program shows which DLC holds the rest and what it costs | ✅ |
 | 2.4.6 | Free Packages looks for free DLCs of every game and adds them right after it | ✅ |
 | 2.4.7 | Free Packages counts correctly again: no more packages “not loaded yet” that are already in the list | ✅ |
+| 2.4.8 | Phone app: the log as a mini terminal | ✅ |
 
 ## For developers
 

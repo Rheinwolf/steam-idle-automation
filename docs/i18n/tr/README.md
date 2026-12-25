@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 2.4.5 | Eksik bir DLC'nin başarımları artık çalışmayı durdurmuyor ve program kalanın hangi DLC'de olduğunu ve fiyatını gösteriyor | ✅ |
 | 2.4.6 | Free Packages her oyunun ücretsiz DLC'lerini arar ve hemen ardından ekler | ✅ |
 | 2.4.7 | Free Packages yeniden doğru sayıyor: listede zaten duran paketler artık “henüz yüklenmedi” görünmüyor | ✅ |
+| 2.4.8 | Telefon uygulaması: mini terminal olarak günlük | ✅ |
 
 ## Topluluk
 

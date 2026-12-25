@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
 
@@ -44,9 +45,13 @@ class FakeBridge:
         self.road = None
         self.folder = tempfile.TemporaryDirectory()
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
-        self.log = ["[12:00:01] INFO Library loaded: 15 titles (Steam Web API)",
-                    "[12:00:02] INFO Playtime started with 4 games",
-                    "[12:05:10] WARN Steam answered slowly, retrying"]
+        self.feed = LogFeed()
+        for i in range(236):
+            stamp = time.strftime("%H:%M:%S", time.localtime(self.start - (240 - i) * 45))
+            name = GAMES[i % len(GAMES)][1]
+            self.feed.append(f"{stamp}  " + ("WARN Steam answered slowly, retrying" if i % 53 == 40 else
+                             "ERROR The store did not answer (HTTP 503)" if i % 97 == 80 else
+                             f"{name}: Running for {i // 60}:{i % 60:02d}:04, {12 - i // 60}:{59 - i % 60:02d}:56 left"))
 
     def _row(self, i: int, appid: int, name: str) -> dict:
         target = 26.0
@@ -159,7 +164,10 @@ class FakeBridge:
             for i, (n, d, days, p) in enumerate(rows)]}
 
     def remote_log(self, n: int) -> list[str]:
-        return list(reversed(self.log))[:n]
+        return self.feed.newest(n)
+
+    def remote_log_page(self, n: int, after: int | None = None) -> dict:
+        return self.feed.page(n, after)
 
     def remote_push(self, encrypted: bool) -> dict:
         return {"enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",
@@ -177,7 +185,7 @@ class FakeBridge:
                 "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "text": ""}
 
     def remote_action(self, action: str, body: dict) -> dict:
-        self.log.append(f"[{time.strftime('%H:%M:%S')}] INFO remote: {action}")
+        self.feed.append(f"{time.strftime('%H:%M:%S')}  remote: {action}")
         if action == "achievements_start" and body.get("confirm") is not True:
             return {"ok": False, "error": "confirm required"}
         if action in ("playtime_start", "playtime_stop"):
