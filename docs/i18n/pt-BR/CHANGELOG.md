@@ -8,6 +8,23 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Adicionado – Gerenciar celulares: cada um com chave e permissões próprias
+- **Cada celular por si:** *Configurações → Controle pelo celular* lista todos os celulares pareados com nome, aparelho, quando foram vistos por último e por qual caminho. Cada um pode ser renomeado e desconectado sozinho; os outros continuam pareados.
+- **Permissões:** Só ver, Controlar ou Admin para cada celular. Só um celular admin pode gerenciar os outros. O PC confere as permissões em cada pedido; o app apenas esconde o que não é permitido.
+- **Desconectado é fora, também na rua:** Cada celular tem agora sua própria chave para o PC e para a caixa postal da Cloudflare. Até agora, um código novo não fechava a caixa para os celulares antigos. O PC pede para configurar uma caixa mais antiga mais uma vez; os celulares nem percebem.
+- **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
+- **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
+
+## [4.9.0] – 2026-12-25
+
+### Adicionado – O app Android se atualiza sozinho
+- **Atualizações automáticas (Android):** O app procura uma nova versão no GitHub, baixa e instala. Permita uma vez que ele instale apps; a partir do Android 12, ele não pergunta mais. Em celulares mais antigos, o Android pergunta toda vez. O botão para fazer na hora fica no topo das novidades.
+- **Do seu jeito:** Instalar sozinho, baixar e perguntar, só avisar ou desligado. Em “Avançado”: com que frequência verifica, só no Wi-Fi, quando pode instalar, só durante o carregamento.
+- **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
+- **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
+
 ## [4.8.9] – 2026-12-25
 
 ### Adicionado – Queda da internet: continuar e comparar depois

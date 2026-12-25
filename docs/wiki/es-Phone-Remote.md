@@ -87,6 +87,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **Panel en el móvil:** La próxima vez que abras la aplicación móvil aparece un panel una sola vez: cuánto tiempo estuvo fuera el PC, qué siguió en marcha y qué ha llegado. Un mensaje avisa cuando el PC ha vuelto y cómo terminó la comparación.
 
+## La app de Android se actualiza sola (4.9.0)
+
+- **Actualizaciones automáticas (Android):** La app busca una versión nueva en GitHub, la descarga y la instala. Permítele una vez instalar aplicaciones; desde Android 12 ya no pregunta después. En móviles más antiguos, Android pregunta cada vez. El botón para hacerlo al momento está arriba del todo en las novedades.
+- **Como prefieras:** Instalar sola, descargar y preguntar, solo avisar o desactivado. En «Avanzado»: cada cuánto mira, solo con Wi-Fi, cuándo puede instalar, solo durante la carga.
+- **Comprobado antes de instalar:** La app compara la suma de comprobación del archivo con la de GitHub y su firma con la propia. Un archivo que no coincide se elimina.
+- **iPhone:** Apple no permite que una app instalada desde un ordenador se sustituya a sí misma. La app avisa cuando hay una versión nueva y lleva al archivo.
+
 ## Gestionar móviles: cada uno con su llave y sus permisos (4.9.5)
 
 - **Cada móvil por separado:** *Ajustes → Mando desde el móvil* muestra todos los móviles vinculados con nombre, dispositivo, cuándo se vieron por última vez y por qué vía. Cada uno se puede renombrar y desconectar solo; los demás siguen vinculados.

@@ -4,6 +4,18 @@
 
 يحمل تطبيق الهاتف نفس رقم إصدار برامج الكمبيوتر ويُبنى من جديد مع كل إصدار. الإصدار غير المذكور هنا لا يتضمن تغييرات على التطبيق.
 
+## [4.9.5] – 2026-12-25
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.9.0] – 2026-12-25
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.8.9] – 2026-12-25
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).

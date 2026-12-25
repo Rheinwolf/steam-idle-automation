@@ -8,6 +8,23 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Ajouté – Gérer les téléphones : chacun avec sa clé et ses droits
+- **Chaque téléphone à part :** *Réglages → Télécommande mobile* liste tous les téléphones associés avec leur nom, l'appareil, la dernière visite et le chemin utilisé. Chacun peut être renommé et déconnecté seul, les autres restent associés.
+- **Droits :** Lecture seule, Commande ou Admin pour chaque téléphone. Seul un téléphone admin peut gérer les autres. Le PC vérifie les droits à chaque requête ; l'application ne fait que masquer ce qui n'est pas permis.
+- **Déconnecté veut dire dehors, même en déplacement :** Chaque téléphone a désormais sa propre clé pour le PC et pour la boîte aux lettres Cloudflare. Jusqu'ici, un nouveau code ne fermait pas la boîte aux anciens téléphones. Le PC demande de réinstaller une fois une boîte plus ancienne ; les téléphones ne remarquent rien.
+- **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
+- **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
+
+## [4.9.0] – 2026-12-25
+
+### Ajouté – L'app Android se met à jour elle-même
+- **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.
+- **Comme tu veux :** Installer toute seule, télécharger et demander, seulement prévenir ou désactivé. Sous « Avancé » : la fréquence, seulement en Wi-Fi, quand installer, seulement pendant la charge.
+- **Vérifié avant l'installation :** L'app compare la somme de contrôle du fichier avec celle de GitHub et sa signature avec la sienne. Un fichier qui ne correspond pas est supprimé.
+- **iPhone :** Apple ne permet pas à une app installée depuis un ordinateur de se remplacer elle-même. L'app signale une nouvelle version et mène au fichier.
+
 ## [4.8.9] – 2026-12-25
 
 ### Ajouté – Panne d'internet : continuer, puis comparer

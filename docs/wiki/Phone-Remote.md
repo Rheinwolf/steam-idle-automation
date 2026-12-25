@@ -87,6 +87,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.
 
+## The Android app updates itself (4.9.0)
+
+- **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.
+- **As you like it:** Install by itself, download and ask, only tell or off. Under “Advanced”: how often it looks, only on Wi-Fi, when it may install, only while charging.
+- **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
+- **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
+
 ## Manage phones: every phone with a key and rights of its own (4.9.5)
 
 - **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.

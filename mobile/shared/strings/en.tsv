@@ -477,6 +477,41 @@ term_wrap	Wrap long lines
 back	Back
 allow	Allow
 pair_again	This app was rebuilt from the ground up. Please pair your PC once more: on the PC open Settings → Phone remote and scan the QR code. Everything on the PC stays as it is.
+upd_title	App updates
+upd_auto	Install by itself (recommended)
+upd_load	Download, then ask me
+upd_tell	Only tell me
+upd_off	Off
+upd_new	Version %1$s is here
+upd_current	The app is up to date
+upd_checked	Last looked: %1$s
+upd_look	Look now
+upd_looking	Looking for a new version…
+upd_get	Download and install
+upd_loading	Downloading… %1$s
+upd_ready	Downloaded and checked
+upd_install	Install now
+upd_installing	Installing… The app closes for a moment.
+upd_skip	Skip this version
+upd_allow	So that the app can update itself, allow it once to install apps.
+upd_silent	After that, Android no longer asks.
+upd_asks	This Android version still asks before every update.
+upd_tap	Version %1$s is downloaded. Tap to install it.
+upd_done	The app updated itself to version %1$s.
+upd_every	Look every
+upd_wifi	Download only on Wi-Fi
+upd_when	Install by itself
+upd_unused	As soon as you do not use the app
+upd_night	At night, from 2 to 5 o'clock
+upd_charging	Install only while charging
+upd_tell_after	Tell me after an update
+upd_err_net	GitHub cannot be reached right now.
+upd_err_file	The downloaded file is not genuine or is damaged. It was deleted.
+upd_err_space	There is not enough free storage for the update.
+upd_err_install	Android did not install the update. %1$s
+upd_iphone	An iPhone does not allow an app from the computer to update itself. Load the file on your computer and install it the way you did the first time, for example with Sideloadly. Your paired PCs stay.
+upd_file	Get the file
+upd_tell_new	Tell me about new app versions
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
