@@ -47,6 +47,13 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 - **Conteggio corretto:** I pacchetti del flusso in diretta e i DLC gratuiti erano nell'elenco, ma non nel numero dei *caricati*. La pagina chiedeva quindi pacchetti che nessun clic poteva caricare. Ora conta tutto ciò che è nell'elenco, e manca qualcosa solo finché la ricerca non è davvero finita.
 - ***Carica TUTTO* risponde:** Mentre si aggiungevano pacchetti o il programma aspettava Steam, un clic non mostrava nulla. Ora un breve messaggio indica il risultato.
 
+### La finestra restava ferma anche se lavorava solo lo sfondo (4.9.1)
+
+- **Free Packages:** La pagina rileggeva di continuo il lungo elenco di pacchetti di Steam nella finestra stessa. Ora avviene in background e solo quando Steam ha modificato l'elenco.
+- **Inventario e statistiche:** I prezzi al netto delle commissioni vengono calcolati una volta per prezzo invece che una volta per riga. Le statistiche vengono contate accanto alla finestra.
+- **Nessun gioco perso durante un aggiornamento:** Se Windows o un programma di pulizia aveva svuotato la cartella temporanea, singoli giochi non potevano passare alla nuova versione. Ora la cartella viene semplicemente ricreata.
+- **Il registro indica il colpevole:** Se la finestra non risponde per più di 1,5 secondi, il registro annota anche quale altra parte del programma era occupata.
+
 ## Controlli prima del riscatto (3.0.5)
 
 Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.

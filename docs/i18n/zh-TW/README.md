@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | Android App：以 Pixel 風格從零重做 | ✅ |
 | 4.8.9 | 網路中斷：遊戲繼續執行，恢復後應用程式與 Steam 核對，手機上的資訊板顯示結果 | ✅ |
 | 4.9.0 | Android 應用程式可自行更新，就在更新日誌旁邊；iPhone 應用程式會提示新版本 | ✅ |
+| 4.9.1 | 減少卡頓：Free Packages、物品庫和統計不再拖住視窗 | ✅ |
 
 ## 社群
 

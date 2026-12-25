@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.9.1] – 2026-12-25
+
+### Fixed – The window stood still although only the background was busy
+- **Free Packages:** The page read Steam's long list of packages again and again in the window itself. Now this happens in the background, and only when Steam has changed the list.
+- **Inventory and statistics:** Prices after fees are calculated once per price instead of once per line. The statistics are counted beside the window.
+- **No game lost during an update:** If Windows or a cleaning tool had emptied the temporary folder, single games could not be handed over to the new version. The folder is now simply created again.
+- **The log names the culprit:** If the window does not answer for more than 1.5 seconds, the log also notes which other part of the program was busy.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).
