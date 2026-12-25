@@ -507,6 +507,27 @@ net_li_free	Free Packages waited and carries on
 net_close	All right
 net_checking	The PC was offline. Comparing with Steam …
 net_title	Internet outage
+fleet_role_read	Look only
+fleet_role_control	Control
+fleet_role_admin	Admin
+fleet_roles	Look only: sees everything, changes nothing. Control: starts and stops things on this PC. Admin: may manage the other phones as well.
+fleet_shared	Browser or older app (shared code)
+fleet_seen	Last seen %1$s (%2$s)
+fleet_never	Not seen yet
+fleet_rename	Rename
+fleet_name	Name of this phone
+fleet_remove	Sign off
+fleet_remove_ask	Sign off %1$s? It is out at once, on the road too. The other phones stay. The pairing code changes, so browsers and older apps need the new one.
+fleet_shared_ask	Renew the shared code? Browsers and older apps then need the new one. Phones with a key of their own stay.
+fleet_removed	%1$s is signed off.
+fleet_admin_ask	Make %1$s an admin? It may then sign off other phones and change their rights.
+fleet_way_home	Wi-Fi (at home)
+fleet_way_other	another network
+fleet_out_title	This phone was signed off
+fleet_out_text	%1$s no longer lets this phone in. Nothing is broken: pair it again whenever you like, or remove the PC here.
+fleet_title	Manage phones
+fleet_mine	Rights of this phone
+fleet_me	this phone
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

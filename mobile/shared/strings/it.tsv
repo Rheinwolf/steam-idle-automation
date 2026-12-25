@@ -507,6 +507,27 @@ net_li_free	Free Packages ha aspettato e continua
 net_close	Va bene
 net_checking	Il PC era offline. Confronto con Steam…
 net_title	Internet assente
+fleet_role_read	Solo lettura
+fleet_role_control	Controllo
+fleet_role_admin	Admin
+fleet_roles	Solo lettura: vede tutto, non cambia nulla. Controllo: avvia e ferma cose su questo PC. Admin: può anche gestire gli altri telefoni.
+fleet_shared	Browser o app più vecchia (codice comune)
+fleet_seen	Visto l'ultima volta %1$s (%2$s)
+fleet_never	Non ancora visto
+fleet_rename	Rinomina
+fleet_name	Nome di questo telefono
+fleet_remove	Scollega
+fleet_remove_ask	Scollegare %1$s? È fuori subito, anche fuori casa. Gli altri telefoni restano. Il codice di associazione cambia, quindi browser e app più vecchie hanno bisogno di quello nuovo.
+fleet_shared_ask	Rinnovare il codice comune? Browser e app più vecchie avranno bisogno di quello nuovo. I telefoni con una chiave propria restano.
+fleet_removed	%1$s è scollegato.
+fleet_admin_ask	Rendere %1$s admin? Potrà scollegare altri telefoni e cambiarne i diritti.
+fleet_way_home	Wi-Fi (a casa)
+fleet_way_other	un'altra rete
+fleet_out_title	Questo telefono è stato scollegato
+fleet_out_text	%1$s non fa più entrare questo telefono. Non si è rotto nulla: associalo di nuovo quando vuoi, oppure rimuovi il PC qui.
+fleet_title	Gestisci telefoni
+fleet_mine	Diritti di questo telefono
+fleet_me	questo telefono
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

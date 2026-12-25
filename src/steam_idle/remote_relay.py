@@ -8,6 +8,8 @@ a sealed letter there and gets the PC's sealed answer back.
 * Off until it is set up. Every user has a box of their own; there is no server of this project.
 * Cloudflare cannot read the letters: AES-256-GCM with keys that only the PC and its paired phones know.
   A new pairing code changes those keys too, so phones that were locked out stay outside.
+* From v4.9.2 every phone app seals with a secret of its own (:mod:`phones`) and has a key of its own to the box,
+  so one phone can be signed off: the box closes its door and tells it why, and its letters open nothing here.
 * A letter is accepted once and only for two minutes, so a copy of it is worth nothing.
 * A letter is answered by this program's own web server, asked over 127.0.0.1. So the phone sees exactly
   what it sees at home, minus what the settings hold back.
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import collections
+import dataclasses
 import hashlib
 import hmac
 import http.client
@@ -40,10 +43,11 @@ from typing import Any, Callable, Iterable, NamedTuple, Optional
 from urllib.parse import urlsplit
 
 from . import __version__, remote_tls
+from . import phones as ph
 from .steam_login import encode_ws_frame
 from .steam_stream import StreamError, WebSocketLine
 
-RELAY_VERSION = 2                       # VERSION in relay_worker.js
+RELAY_VERSION = 3                       # VERSION in relay_worker.js
 WINDOW = 120                            # seconds a letter is good for
 MAX_ANSWER = 900_000
 PING_SECONDS = 30.0
@@ -112,7 +116,7 @@ def is_set_up(o: dict[str, Any]) -> bool:
 
 
 def phone_access(access: str) -> str:
-    """The phones' key to the box. It is made from the PC's, but does not lead back to it."""
+    """The key to the box all phones shared up to v4.9.1. It is made from the PC's, but does not lead back to it."""
     mac = hmac.new(access.encode("ascii"), b"sia-relay-phone-v1", hashlib.sha256).digest()
     return base64.urlsafe_b64encode(mac).decode("ascii").rstrip("=")
 
@@ -177,13 +181,16 @@ class Home:
     port: int
     pair_secret: str
     cert_file: Path
+    phones: tuple[ph.Key, ...] = ()     # those with a secret of their own
+    who: Optional[ph.Key] = None        # the one who asks, None = somebody with the shared code
 
 
 def home_of(server: Any) -> Optional[Home]:
     """``server`` = :class:`remote_server.RemoteServer` or None."""
     if server is None or not server.running or not server.encrypted or server.tls is None or not server.pair_secret:
         return None
-    return Home(server.port, server.pair_secret, Path(server.tls.cert_file))
+    return Home(server.port, server.pair_secret, Path(server.tls.cert_file),
+                getattr(server, "phones", None).keys() if getattr(server, "phones", None) is not None else ())
 
 
 def ask_home(home: Home, method: str, path: str, body: Any = None, timeout: float = 15.0) -> tuple[int, Any]:
@@ -194,7 +201,9 @@ def ask_home(home: Home, method: str, path: str, body: Any = None, timeout: floa
     line = http.client.HTTPSConnection("127.0.0.1", home.port, timeout=timeout, context=context)
     try:
         data = json.dumps(body).encode("utf-8") if method == "POST" else None
-        headers = {"Authorization": "SIA-OTP " + remote_tls.otp_code(home.pair_secret)}
+        who = home.who              # the server looks at the rights of that phone, the same as at home
+        headers = {"Authorization": f"SIA-PHONE {who.id} {remote_tls.otp_code(who.secret)}" if who is not None
+                   else "SIA-OTP " + remote_tls.otp_code(home.pair_secret), "X-SIA-Way": "cloudflare"}
         if data is not None:
             headers["Content-Type"] = "application/json"
         line.request(method, path, body=data, headers=headers)
@@ -214,6 +223,9 @@ def refused(o: dict[str, Any], method: str, path: str, body: Any) -> str:
     action = str(body.get("action") or "") if method == "POST" and isinstance(body, dict) else ""
     if endpoint == "steam_login" or action.startswith("steam_login"):
         return "" if o["remote_relay_login"] else "login"
+    if endpoint == "phones":            # joining and leaving is about the phone itself
+        own = method == "POST" and isinstance(body, dict) and body.get("do") in ("join", "leave")
+        return "" if own or o.get("remote_relay_admin", True) else "admin"
     if method == "POST" and endpoint != "pings" and not o["remote_relay_actions"]:    # a ping changes nothing
         return "actions"
     return "log" if endpoint == "log" and not o["remote_relay_log"] else ""
@@ -227,15 +239,27 @@ class Postman:
         self._tr, self._clock, self._ask = tr, clock, ask
         self._lock = threading.Lock()
         self._seen: dict[bytes, float] = {}
-        self._cache: tuple[tuple[str, str], Optional[Keys]] = (("", ""), None)
+        self._cache: dict[tuple[str, str], Keys] = {}
         self.last = 0.0                 # when a phone was served last
 
-    def _keys(self, key: str, pair_secret: str) -> Keys:
+    def _keys(self, key: str, secret: str) -> Keys:
         with self._lock:
-            if self._cache[0] != (key, pair_secret) or self._cache[1] is None:
-                self._cache = ((key, pair_secret), make_keys(key, pair_secret))
-                self._seen.clear()
-            return self._cache[1]       # type: ignore[return-value]
+            found = self._cache.get((key, secret))
+            if found is None:
+                if len(self._cache) > 2 * (ph.MAX_PHONES + ph.MAX_OUT):
+                    self._cache.clear()
+                found = self._cache[(key, secret)] = make_keys(key, secret)
+            return found
+
+    def _open(self, letter: bytes, o: dict[str, Any], home: Home) -> Optional[tuple[Keys, dict[str, Any], Optional[ph.Key]]]:
+        """Nothing on the letter says who it is from: the key that opens it does. None = nobody's key."""
+        for who in (None, *home.phones):
+            try:
+                keys = self._keys(o["remote_relay_key"], who.secret if who else home.pair_secret)
+                return keys, unseal(keys.up, letter, ASK), who
+            except LetterError:
+                continue
+        return None
 
     def _again(self, nonce: bytes, now: float) -> bool:
         with self._lock:
@@ -250,12 +274,14 @@ class Postman:
         """The sealed answer; None = not our key."""
         if home is None:
             return None
-        try:
-            keys = self._keys(o["remote_relay_key"], home.pair_secret)
-            asked = unseal(keys.up, letter, ASK)
-        except LetterError:
+        opened = self._open(letter, o, home)
+        if opened is None:
             return None
-        status, content = self._handle(asked, letter[1:13], o, home)
+        keys, asked, who = opened
+        if who is not None and who.out:
+            status, content = 401, {"error": "signed out", "signed_out": True, "phones": True}
+        else:
+            status, content = self._handle(asked, letter[1:13], o, dataclasses.replace(home, who=who))
         out = {"v": 1, "t": int(self._clock()), "s": status, "b": content}
         return seal(keys.down, out, _reply_to(letter))
 
@@ -294,7 +320,7 @@ class RelayError(Exception):
 
 
 def _http_code(status: int) -> str:
-    return {401: "gone", 404: "gone", 409: "key", 429: "limit", 503: "offline", 504: "silent"}.get(
+    return {401: "gone", 404: "gone", 410: "gone", 409: "key", 429: "limit", 503: "offline", 504: "silent"}.get(
         status, "net" if status >= 500 else "http")
 
 
@@ -351,10 +377,18 @@ class RelayLine(WebSocketLine):
         self._out.append((frame, 0x2))
         self.wake()
 
-    def ring(self, kinds: Iterable[str] = ()) -> None:
+    def ring(self, kinds: Iterable[str] = (), to: Optional[Iterable[str]] = None) -> None:
         """There is news (v4.7.5): the box rings at the phones that listen, and at iPhones that want these kinds.
-        It learns the kinds of news, never what they say."""
-        self._out.append((" ".join(["ring", ",".join(sorted(set(kinds)))]).strip().encode(), 0x1))
+        It learns the kinds of news, never what they say. ``to`` = only at these (``phones.road_name``)."""
+        words = ["ring", ",".join(sorted(set(kinds)))]
+        if to is not None and self.version >= 3:
+            words += ["to", ",".join(sorted(set(to)))]
+        self._out.append((" ".join(words).strip().encode(), 0x1))
+        self.wake()
+
+    def tell_phones(self, phones: dict[str, list[str]]) -> None:
+        """v4.9.2: whom the box lets in from now on."""
+        self._out.append((b"phones " + json.dumps(phones, separators=(",", ":")).encode(), 0x1))
         self.wake()
 
     def wake(self) -> None:
@@ -423,7 +457,6 @@ class Relay:
         self.postman = Postman(tr)
         self._lock = threading.Lock()
         self._o = options_from({})
-        self._home: Optional[Home] = None
         self._where = ("", "")              # address and key of the running thread
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
@@ -436,13 +469,14 @@ class Relay:
         self._testing = False
         self._tested = ""                   # what the last test said
         self._rung: tuple[Any, int] = (None, 0)     # news up to here is known at the box
+        self._listed: tuple[Any, Any] = (None, None)    # the box knows this list of phones
 
     # -- from the program
     def tick(self, _now: float = 0.0) -> None:
         """Once a second."""
-        o, home = options_from(self._settings()), home_of(self._server())
+        o, home = self._options(), home_of(self._server())
         with self._lock:
-            self._o, self._home = o, home
+            self._o = o
         wanted = (o["remote_relay_url"], o["remote_relay_access"]) if o["remote_relay"] and is_set_up(o) and home else ("", "")
         if wanted != self._where:
             self._end()
@@ -451,9 +485,33 @@ class Relay:
                 self._stop = threading.Event()
                 self._thread = threading.Thread(target=self._work, args=(*wanted, self._stop), name="phone-relay", daemon=True)
                 self._thread.start()
+        self._list()
         self._ring()
         while self._notes:
             self._log(self._notes.popleft())
+
+    def _options(self) -> dict[str, Any]:
+        s = self._settings()
+        return {**options_from(s), "remote_relay_admin": ph.rights_from(s)["remote_relay_admin"]}
+
+    @property
+    def _phones(self) -> Optional[ph.Phones]:
+        return getattr(self._server(), "phones", None)
+
+    def _list(self) -> None:
+        """After every new line and every change the box learns whom to let in."""
+        with self._lock:
+            line = self._open
+        phones = self._phones
+        if line is None or phones is None or line.version < 2:
+            return
+        phones.box_version(line.version)
+        if line.version < 3:
+            return
+        names = phones.road_list()
+        if self._listed != (line, names):
+            self._listed = (line, names)
+            line.tell_phones(names)
 
     def _ring(self) -> None:
         """Once a second at most, however much happened."""
@@ -467,7 +525,15 @@ class Relay:
             return                      # without a line the phones ask by themselves once it is back
         self._rung = now
         if before[0] is feed or feed.seq:
-            line.ring(e["kind"] for e in feed.since(before[1] if before[0] is feed else 0)["events"])
+            news = feed.newer(before[1] if before[0] is feed else 0)
+            if any("to" not in e for e in news) or not news:
+                line.ring(e["kind"] for e in news if "to" not in e)
+            groups: dict[tuple[str, ...], set[str]] = {}
+            for e in news:
+                if "to" in e:
+                    groups.setdefault(tuple(e["to"]), set()).add(e["kind"])
+            for ids, kinds in groups.items():
+                line.ring(kinds, [ph.road_name(i) for i in ids])
 
     def _end(self) -> None:
         self._stop.set()
@@ -484,12 +550,23 @@ class Relay:
         if thread is not None:
             thread.join(timeout=2.0)
 
-    def answer(self, encrypted: bool) -> dict[str, Any]:
+    def access_of(self, o: dict[str, Any], phone: str = "") -> str:
+        """The key to the box for this phone, "" = everybody with the shared code."""
+        phones = self._phones
+        return phone_access(o["remote_relay_access"]) if phones is None \
+            else phones.road_access(o["remote_relay_access"], phone, phone_access)
+
+    def road(self, phone: str) -> str:
+        """A few digits that change together with :meth:`answer`, so the phone knows when to fetch it again."""
+        got = self.answer(True, phone)
+        return hashlib.sha256("|".join((got["url"], got["access"], got["key"])).encode()).hexdigest()[:12] if got["enabled"] else ""
+
+    def answer(self, encrypted: bool, phone: str = "") -> dict[str, Any]:
         """What a phone gets at home, so it knows the way on the road. Without encryption it gets nothing."""
         o = options_from(self._settings())
         on = bool(encrypted and o["remote_relay"] and is_set_up(o))
         return {"enabled": on, "encrypted": encrypted, "url": o["remote_relay_url"] if on else "",
-                "access": phone_access(o["remote_relay_access"]) if on else "", "key": o["remote_relay_key"] if on else ""}
+                "access": self.access_of(o, phone) if on else "", "key": o["remote_relay_key"] if on else ""}
 
     def state(self) -> dict[str, Any]:
         o, home = options_from(self._settings()), home_of(self._server())
@@ -564,7 +641,7 @@ class Relay:
             raise RelayError("gone")
         if home is None:
             raise RelayError("home")
-        access = phone_access(o["remote_relay_access"])
+        access = self.access_of(o)
         begin = time.monotonic()
         status, content = call_as_phone(o["remote_relay_url"], access, o["remote_relay_key"], home.pair_secret,
                                         "GET", API + "ping")
@@ -618,8 +695,9 @@ class Relay:
         def work() -> None:
             try:
                 with self._lock:
-                    o, home = self._o, self._home
-                got = self.postman.answer(data[16:], o, home)
+                    o = self._o
+                # not the one of the last tick: a phone that has just joined writes at once
+                got = self.postman.answer(data[16:], o, home_of(self._server()))
                 line.post(data[:16] + (b"\x01" if got is None else b"\x00" + got))
             finally:
                 self._busy.release()

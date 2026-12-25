@@ -25,7 +25,7 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, phones, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
                safe_store, schedule, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
@@ -155,6 +155,8 @@ class Engine(RankMixin):
             lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self._push_save, self.log,
             lambda: cfg.DATA_DIR)
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
+        self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
+        self.phones.on_new.append(self._phone_paired)
         self.phone_relay = remote_relay.Relay(lambda: self.settings, lambda: self.t, lambda: self._remote, self.log)
         self.relay_setup = relay_setup.Setup(
             lambda: self.t, lambda got: self.post(lambda: self._push_save(remote_relay=True, **got)))
@@ -227,7 +229,7 @@ class Engine(RankMixin):
         s = self.settings
         get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
                                   s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.push_topic, s.push_token,
-                                  s.ladder_key, s.remote_relay_access, s.remote_relay_key])
+                                  s.ladder_key, s.remote_relay_access, s.remote_relay_key, *phones.secrets_in(s.remote_phones)])
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:
@@ -399,6 +401,7 @@ class Engine(RankMixin):
         threads = [threading.Thread(target=r.stop, args=(self.stop_wait,), daemon=True) for r in self.runners.values()]
         threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
         threads.append(threading.Thread(target=self.phone_relay.close, daemon=True))
+        self.phones.close()
         for th in threads:
             th.start()
         for th in threads:
@@ -427,6 +430,7 @@ class Engine(RankMixin):
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
+        self.phones.tick()
         self.phone_relay.tick(now)
         self._rank_tick(now)
         self.morning.tick(now)
@@ -1211,6 +1215,33 @@ class Engine(RankMixin):
             self.log(self.t("remote_tls_failed", error=exc), LVL_WARN)
             return None
 
+    def _renew_code(self) -> None:
+        """Any thread (v4.9.2): a new shared code, because somebody knows the old one who should not. The server
+        takes it at once, phones with a key of their own notice nothing."""
+        token, secret = remote_server.generate_token(), remote_tls.new_pair_secret()
+        if self._remote is not None:
+            self._remote.renew(token, secret)
+        self.post(lambda: self._push_save(remote_token=token, remote_pair_secret=secret))
+
+    def new_code(self, secret: str = "") -> None:
+        """"New code" or an own password: every phone has to be paired again."""
+        self.phones.sign_off_all(renew=False)
+        token, secret = remote_server.generate_token(), secret or remote_tls.new_pair_secret()
+        self._push_save(remote_token=token, remote_pair_secret=secret)
+        if self._remote is not None:
+            self._remote.renew(token, secret)
+        self.phones.tick()
+
+    def _phone_paired(self, row: dict) -> None:
+        """Any thread: a phone has got a key of its own."""
+        name, role = row["name"], self.t("ph_role_" + row["role"])
+
+        def tell() -> None:
+            self.log(self.t("ph_log_new", name=name, role=role))
+            if self.settings.remote_phone_note:
+                self._emit("event_note", (self.t("ph_new_title"), self.t("ph_new_text", name=name, role=role)))
+        self.post(tell)
+
     def _sync_servers(self) -> None:
         """Start or stop phone remote and AI endpoint so they match the settings."""
         s = self.settings
@@ -1222,7 +1253,8 @@ class Engine(RankMixin):
             if not s.remote_token:
                 self._store(remote_token=remote_server.generate_token())
                 self._sync_secrets()
-            server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python")
+            server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python", phones=self.phones,
+                                                tr=lambda key, **kw: self.t(key, **kw))
             tls = self._certificate(True)
             try:
                 try:
@@ -1386,8 +1418,11 @@ class Engine(RankMixin):
     def remote_pings(self) -> ping_history.PingHistory:
         return self.ping_history
 
-    def remote_relay(self, encrypted: bool) -> dict:
-        return self.phone_relay.answer(encrypted)
+    def remote_relay(self, encrypted: bool, phone: str = "") -> dict:
+        return self.phone_relay.answer(encrypted, phone)
+
+    def remote_road(self, phone: str) -> str:
+        return self.phone_relay.road(phone)
 
     def remote_action(self, action: str, body: dict) -> dict:
         t = self.t

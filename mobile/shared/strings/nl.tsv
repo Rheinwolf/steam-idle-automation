@@ -507,6 +507,27 @@ net_li_free	Free Packages wachtte en gaat verder
 net_close	Oké
 net_checking	De pc was offline. Vergelijken met Steam…
 net_title	Internetstoring
+fleet_role_read	Alleen kijken
+fleet_role_control	Bedienen
+fleet_role_admin	Beheerder
+fleet_roles	Alleen kijken: ziet alles, verandert niets. Bedienen: start en stopt dingen op deze pc. Beheerder: mag ook de andere telefoons beheren.
+fleet_shared	Browser of oudere app (gedeelde code)
+fleet_seen	Laatst gezien %1$s (%2$s)
+fleet_never	Nog niet gezien
+fleet_rename	Naam wijzigen
+fleet_name	Naam van deze telefoon
+fleet_remove	Afmelden
+fleet_remove_ask	%1$s afmelden? Die is meteen buiten, ook onderweg. De andere telefoons blijven. De koppelcode verandert, dus browsers en oudere apps hebben de nieuwe nodig.
+fleet_shared_ask	De gedeelde code vernieuwen? Browsers en oudere apps hebben dan de nieuwe nodig. Telefoons met een eigen sleutel blijven.
+fleet_removed	%1$s is afgemeld.
+fleet_admin_ask	%1$s beheerder maken? Die mag dan andere telefoons afmelden en hun rechten wijzigen.
+fleet_way_home	wifi (thuis)
+fleet_way_other	een ander netwerk
+fleet_out_title	Deze telefoon is afgemeld
+fleet_out_text	%1$s laat deze telefoon niet meer binnen. Er is niets kapot: koppel hem opnieuw wanneer je wilt, of verwijder de pc hier.
+fleet_title	Telefoons beheren
+fleet_mine	Rechten van deze telefoon
+fleet_me	deze telefoon
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)
