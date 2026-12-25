@@ -119,6 +119,8 @@ struct Ping {
     var canNotifyTest: Bool { capabilities.contains("action:notify_test") }
     /// Every phone has a key and rights of its own (v4.9.5+).
     var canPhones: Bool { capabilities.contains("phones") }
+    /// The messenger is switched on there (v4.9.6+).
+    var canChat: Bool { capabilities.contains("chat") }
     /// The PC can be reached on the road (v4.5.9+).
     var canRelay: Bool { capabilities.contains("relay") }
     /// The PC answers `details`, `game` and `achievements` (v4.4.8+).

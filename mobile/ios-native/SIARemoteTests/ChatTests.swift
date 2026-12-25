@@ -181,6 +181,20 @@ final class ChatTests: XCTestCase {
         XCTAssertEqual(anna.state.unread, 0)
     }
 
+    func testNewNumberOfTheSamePhone() async throws {
+        try await begin()
+        anna.write("bert", "alt"); anna.setGroup("", "Bunker", ["bert"])
+        try await twice()
+        office.names["anna"] = nil; office.cards["anna"] = nil; office.names["neu"] = "iPhone" // paired once more: the PC gives out a new number
+        _ = try await anna.sync(office.of("neu"))
+        XCTAssertEqual(anna.state.me, "neu")
+        XCTAssertEqual(anna.state.chats["bert"]?.msgs.map(\.from), ["neu"], "still an own message")
+        XCTAssertEqual(anna.state.chats.filter { $0.key.hasPrefix(ChatState.group) }.map(\.value.out), [true], "the group only knows the old number")
+        XCTAssertTrue(anna.write("bert", "neu"))
+        _ = try await anna.sync(office.of("neu")); _ = try await bert.sync(office.of("bert"))
+        XCTAssertEqual(texts(bert, "neu"), ["neu"])
+    }
+
     func testKeysAreThrownAway() async throws {
         try await begin()
         let first = bert.state.keys[0]

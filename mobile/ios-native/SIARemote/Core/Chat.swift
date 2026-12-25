@@ -308,8 +308,19 @@ final class ChatClient {
         state.keys = all.enumerated().filter { i, _ in i == 0 || now - all[i - 1].t < (state.days + 1) * Self.day }.map(\.element)
     }
 
+    /// Paired once more the PC knows this phone under a new number. Own messages stay own ones; the groups only know the old number.
+    private func moved(_ id: String) {
+        let old = state.me
+        guard !old.isEmpty, old != id else { return }
+        for (room, c) in state.chats {
+            state.chats[room]?.out = c.out || room.hasPrefix(ChatState.group)
+            for i in c.msgs.indices where c.msgs[i].from == old { state.chats[room]?.msgs[i].from = id }
+        }
+    }
+
     private func learn(_ answer: [String: Any]) {
         let me = answer["me"] as? String ?? ""
+        moved(me)
         state.me = me
         state.days = min(30, max(1, answer["days"] as? Int ?? 30))
         state.mayWrite = answer["write"] as? Bool ?? true

@@ -18,6 +18,8 @@ struct RoutePage: View {
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
         case .changelog: ChangeLogView()
+        case .chats: ChatsView()
+        case .talk(let id): TalkView(id: id)
         }
     }
 }
