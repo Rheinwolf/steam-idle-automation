@@ -94,6 +94,29 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
 - **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
 
+## Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami (4.9.5)
+
+- **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
+- **Uprawnienia:** Tylko podgląd, Sterowanie lub Admin dla każdego telefonu. Tylko telefon z prawami admina może zarządzać innymi. Komputer sprawdza uprawnienia przy każdym żądaniu; aplikacja jedynie ukrywa to, co niedozwolone.
+- **Wylogowany znaczy na zewnątrz, także w drodze:** Każdy telefon ma teraz własny klucz do komputera i do skrzynki Cloudflare. Dotąd nowy kod nie zamykał skrzynki przed starymi telefonami. O ponowne ustawienie starszej skrzynki komputer poprosi raz; telefony tego nie zauważą.
+- **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
+- **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
+
+## Komunikator między komputerem a telefonami, szyfrowany end-to-end (4.9.6)
+
+- **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.
+- **Szyfrowany end-to-end:** Urządzenie nadawcy pieczętuje każdą wiadomość i otworzyć ją mogą tylko odbiorcy. Nie przeczyta jej ani Cloudflare, ani – między dwoma telefonami – komputer pośrodku. Stare klucze są regularnie wyrzucane, a wylogowany telefon nie dostaje nowych wiadomości.
+- **Ściśle tajne:** Zakrywaj wiadomości, dopóki ktoś ich nie dotknie, pozwól im zniszczyć się po przeczytaniu, porównaj 60-cyfrowy numer bezpieczeństwa albo zniszcz wszystko jednym przyciskiem.
+- **Ty decydujesz:** Co zdradza powiadomienie, czy inni widzą, że coś przeczytano, jak długo zostają wiadomości i jak często zmieniają się klucze. „Co jest chronione” mówi w aplikacji, co jest bezpieczne, a co nie.
+
+**Co jest chronione**
+
+- Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami.
+- Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
+- Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co ktoś dziś nagra, za kilka tygodni nie da się otworzyć nawet skradzionym urządzeniem.
+- Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
+- Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.

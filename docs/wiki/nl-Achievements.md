@@ -77,3 +77,11 @@ Met een API-key zie je *ontgrendeld / totaal* voor elke game direct, en games op
 Rechtsklik op een game → *Statistieken bewerken (waarden wijzigen) …* opent alle statistieken van de game: naam, huidige waarde, standaardwaarde en de grenzen die de game stelt. Tik op een rij, typ een nieuwe waarde (`1 000`, `1,5` en `1.5` werken) en druk op *Opslaan*. Voordat er iets naar Steam gaat, controleert het programma de regels van de game: onder het minimum, boven het maximum of lager dan voorheen bij een statistiek die alleen mag stijgen wordt geblokkeerd; een grotere sprong dan de game per opslag toestaat of een zeer grote wijziging geeft een waarschuwing. 🔒 markeert beschermde statistieken (alleen de server van de game mag ze wijzigen), ⌀ gemiddelden (alleen-lezen).
 
 Voor elke opslag gaan de oude waarden naar `stats_backups/<AppID>/` in de gegevensmap; *Back-up …* zet ze terug. *Alles resetten …* (eerst inschakelen in de instellingen) zet elke statistiek terug, desgewenst ook elke prestatie – Steam kan dat niet ongedaan maken. Alle opties staan onder *Instellingen → Statistieken- & prestatie-editor*; zie de [instellingenreferentie](nl-Settings-Reference).
+
+## Sets met achievements en doelen (4.9.7)
+
+- **Tabblad “Sets”:** Rechtsklik op een spel → achievements → “Sets”. Elke update, DLC of klasse die Steam als set toont, krijgt een eigen rij met een balk, wat nog ontbreekt en wat onbereikbaar is.
+- **Een doel per set:** 50%, een getal of 0 om een set dicht te laten. “Tot het doel ontgrendelen” ontgrendelt precies zoveel, standaard de meest voorkomende eerst.
+- **De automatische modus houdt zich eraan:** Zijn alle sets op hun doel, dan wordt het spel afgevinkt en gaat de plek naar het volgende. Een nieuw doel opent het weer.
+- **Ook met de hand:** Achievements van een ontbrekende DLC en gearchiveerde krijgen een 🧩 en worden overgeslagen als je zelf ontgrendelt, zoals de automatische modus al deed.
+- **Een eerlijk resultaat:** Na het opslaan kijkt het programma nog eens en zegt hoeveel Steam er oversloeg, weigerde of terugdraaide.

@@ -150,7 +150,22 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows { slider(t("slots"), st.playtime.slots.coerceIn(1, 32).toFloat(), 1f..32f, 1f, { "${it.toInt()}" }) { m.act("set_playtime_slots", mapOf("value" to it.toInt())) } }
         }
         item { Notify(m, pc) }
-        if (m.has("push")) item { Push(m) }
+        st?.me?.let { me ->
+            item {
+                Rows(t("fleet_mine")) {
+                    fact(t("fleet_mine"), t("fleet_role_${me.role}"))
+                    note(t("fleet_roles"))
+                    if (me.admin) row(t("fleet_title"), icon = R.drawable.ic_devices) { open(Page.Fleet) }
+                }
+            }
+        }
+        if (m.chatOn) item {
+            Rows(t("ch_title")) {
+                row(t("ch_title"), icon = R.drawable.ic_chat) { open(Page.Chats) }
+                row(t("tab_settings"), icon = R.drawable.ic_tune) { open(Page.ChatSettings) }
+            }
+        }
+        if (m.has("push") && m.can("push_on")) item { Push(m) }
         item {
             Rows(t("about")) {
                 row(t("pc_program"), "${pc.program} v${st?.version ?: pc.version} · ${pc.host}:${pc.port}", R.drawable.ic_computer, end = 0) { }

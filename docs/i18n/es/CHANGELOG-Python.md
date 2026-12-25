@@ -10,6 +10,28 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
+## [4.9.7] – 2026-12-25
+
+### Conjuntos de logros con objetivos
+- **Pestaña «Conjuntos»:** Clic derecho en un juego → logros → «Conjuntos». Cada actualización, DLC o clase que Steam trata como conjunto tiene su fila con una barra, lo que falta y lo que es inalcanzable.
+- **Un objetivo por conjunto:** 50%, un número o 0 para no tocarlo. «Desbloquear hasta el objetivo» desbloquea justo esa cantidad, por defecto primero los más comunes.
+- **El modo automático lo respeta:** Cuando todos los conjuntos llegan a su objetivo, el juego se marca y su sitio pasa al siguiente. Un objetivo nuevo lo vuelve a abrir.
+- **También a mano:** Los logros de un DLC que falta y los archivados llevan un 🧩 y se omiten al desbloquear a mano, como ya hacía el modo automático.
+- **Un resultado honesto:** Tras guardar, el programa vuelve a mirar y dice cuántos omitió, rechazó o revirtió Steam.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
+## [4.9.6] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
+## [4.9.5] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
 ## [4.9.4] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
@@ -25,11 +47,13 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Sin valores a medias:** Los juegos de Unity guardan algunos números de una forma poco común que las copias cortaban por la mitad. Ahora se conservan byte a byte. Opciones nuevas: claves de todos los usuarios, conservar valores más nuevos o restaurar con exactitud, límite de tamaño. Todavía no se incluyen las partidas en el registro de juegos que funcionan con Proton en Linux.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

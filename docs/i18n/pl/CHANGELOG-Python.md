@@ -10,6 +10,28 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
+## [4.9.7] – 2026-12-25
+
+### Zestawy osiągnięć z celami
+- **Karta „Zestawy”:** Kliknij grę prawym przyciskiem → osiągnięcia → „Zestawy”. Każda aktualizacja, DLC lub klasa, którą Steam podaje jako zestaw, ma własny wiersz z paskiem, tym, czego brakuje, i tym, co nieosiągalne.
+- **Cel dla zestawu:** 50%, liczba albo 0, by go nie ruszać. „Odblokuj do celu” odblokowuje dokładnie tyle, domyślnie najpierw najczęstsze.
+- **Tryb automatyczny się tego trzyma:** Gdy wszystkie zestawy są u celu, gra zostaje odhaczona, a miejsce dostaje następna. Nowy cel otwiera ją ponownie.
+- **Ręcznie też:** Osiągnięcia z brakującego DLC i zarchiwizowane mają znak 🧩 i są pomijane przy ręcznym odblokowywaniu, tak jak dotąd w trybie automatycznym.
+- **Uczciwy wynik:** Po zapisie program sprawdza jeszcze raz i podaje, ile Steam pominął, odrzucił lub cofnął.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
+## [4.9.6] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
+## [4.9.5] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
 ## [4.9.4] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
@@ -25,11 +47,13 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Koniec z uciętymi wartościami:** Gry na silniku Unity zapisują niektóre liczby w nietypowej postaci, którą kopie dotąd ucinały w połowie. Teraz zostają zachowane bajt po bajcie. Nowe opcje: także klucze dla wszystkich użytkowników, zachowanie nowszych wartości lub dokładne przywrócenie, limit rozmiaru. Zapisy w rejestrze gier działających przez Proton w Linuksie nie są jeszcze obsługiwane.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

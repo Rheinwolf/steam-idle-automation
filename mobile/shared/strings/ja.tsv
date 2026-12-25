@@ -512,12 +512,103 @@ upd_err_install	Android が更新をインストールしませんでした。%1
 upd_iphone	iPhone では、パソコンから入れたアプリが自分を更新することはできません。パソコンでファイルをダウンロードし、最初と同じ方法（Sideloadly など）でインストールしてください。ペアリングした PC はそのまま残ります。
 upd_file	ファイルを入手
 upd_tell_new	新しいバージョンを知らせる
-net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
 notify_blocked	Androidがこのアプリの通知をブロックしています。スマホの設定で許可してください。
 live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
 wallpaper	壁紙の色を使う
 scheme_system	スマホに合わせる
+fleet_role_read	閲覧のみ
+fleet_role_control	操作
+fleet_role_admin	管理者
+fleet_roles	閲覧のみ：すべて見られますが、何も変更できません。操作：この PC で開始や停止ができます。管理者：ほかのスマホの管理もできます。
+fleet_shared	ブラウザーまたは古いアプリ（共通コード）
+fleet_seen	最終確認 %1$s · %2$s
+fleet_never	まだ確認されていません
+fleet_rename	名前を変更
+fleet_name	このスマホの名前
+fleet_remove	登録解除
+fleet_remove_ask	%1$s の登録を解除しますか？外出先でもすぐに使えなくなります。ほかのスマホはそのままです。ペアリングコードが変わるため、ブラウザーと古いアプリには新しいコードが必要です。
+fleet_shared_ask	共通コードを更新しますか？ブラウザーと古いアプリには新しいコードが必要になります。自分の鍵を持つスマホはそのままです。
+fleet_removed	%1$s の登録を解除しました。
+fleet_admin_ask	%1$s を管理者にしますか？ほかのスマホの登録解除や権限の変更ができるようになります。
+fleet_way_home	Wi-Fi（自宅）
+fleet_way_other	別のネットワーク
+fleet_out_title	このスマホは登録解除されました
+fleet_out_text	%1$s はこのスマホを受け付けなくなりました。故障ではありません。いつでも再ペアリングするか、ここで PC を削除できます。
+fleet_title	スマホの管理
+fleet_mine	このスマホの権限
+fleet_me	このスマホ
+ch_title	メッセンジャー
+ch_hint	PC とスマホの間で、1 対 1 でもグループでもやり取りできます。誰にも必要ありません。それでもあります。
+ch_empty	まだ相手がいません。スマホをペアリングし、そちらで一度メッセンジャーを開いてください。
+ch_no_msgs	まだ何もありません。歴史に残る一言をどうぞ。
+ch_input	メッセージ
+ch_send	送信
+ch_secret	極秘
+ch_covered	極秘。タップして読む。
+ch_burn	自動消滅
+ch_burn_0	しない
+ch_burn_10	10 秒
+ch_burn_60	1 分
+ch_burn_3600	1 時間
+ch_burn_86400	1 日
+ch_day_7	7 日
+ch_day_14	14 日
+ch_day_30	30 日
+ch_day_90	90 日
+ch_day_365	1 年
+ch_waiting	待機中
+ch_sent	送信済み
+ch_failed	届きませんでした
+ch_read	既読
+ch_group_new	新しいグループ
+ch_group_name	グループ名
+ch_group_edit	グループを編集
+ch_group_left	もうこのグループのメンバーではありません。
+ch_group_owner	グループを変更できるのは、作成した端末だけです。
+ch_delete_chat	チャットを削除
+ch_delete_chat_ask	この端末でこのチャットを削除しますか？相手側には残ります。グループの場合は退出します。
+ch_delete_msg	メッセージを削除
+ch_delete_msg_ask	このメッセージを削除しますか？自分のものは相手側からも消えます。
+ch_copy	コピー
+ch_you	自分
+ch_gone	この端末のペアリングは解除されています。チャットはまだ読めます。
+ch_no_rights	PC がこのスマホからの送信を許可していません。
+ch_number	安全番号
+ch_number_hint	両方の端末でこの数字を見比べてください。同じなら、間に誰もいません。
+ch_number_same	番号は同じです
+ch_unchecked	暗号化済み、番号は未確認
+ch_checked	暗号化済み、番号も確認済み
+ch_key_new	%1$s の鍵が変わりました。再インストール後なら普通ですが、そうでなければ怪しいです。同意するまで何も送信されません。
+ch_key_accept	新しい鍵を受け入れる
+ch_safe	守られるもの
+ch_safe_1	メッセージは送信側の端末で封をされ、受信側でだけ開きます（X25519 と AES-256 による HPKE、Ed25519 で署名）。Cloudflare にも、スマホ同士の間にいる PC にも読めません。
+ch_safe_2	PC には、誰が誰にいつ、おおよそどれだけ書いたかが見えます。Cloudflare には何かが通ったことしか見えません。
+ch_safe_3	手紙の鍵は定期的に取り替えられ、捨てられます。今日記録されたものも、数週間後には盗まれた端末を使っても開けません。
+ch_safe_4	守られないもの：ロック解除された端末や感染した端末、スクリーンショット、肩越しにのぞく人。安全番号を見比べるまでは、最初の鍵を信用しています。将来の量子コンピューターなら、記録された手紙を開けるかもしれません。
+ch_safe_5	このメッセンジャーは外部の専門家の検証を受けていません。本物の発射コードには、引き続き赤い電話をお使いください。
+ch_off_pc	PC でメッセンジャーがオフになっています。
+ch_missing	PC がメッセンジャーに対応していません。バージョン 4.9.6 以降、暗号化された接続、設定でのメッセンジャーの有効化が必要です。
+ch_note_one	新しいメッセージ
+ch_note_from	%1$s から新しいメッセージ
+ch_note_many	新しいメッセージ: %1$s 件
+ch_wipe	すべてのメッセージを破棄
+ch_wipe_ask	この端末のすべてのメッセージを削除しますか？スパイでも元に戻せません。
+ch_earlier	以前のメッセージ
+chat_note	新着メッセージの通知
+chat_note_off	なし
+chat_note_some	届いたことだけ
+chat_note_name	送信者
+chat_note_full	本文も
+chat_receipts	既読を相手に知らせる
+chat_secret	新しいメッセージを隠す（極秘）
+chat_burn	新しいメッセージは読んだ後に消滅
+chat_key_days	手紙の鍵を取り替える間隔
+chat_keep_days	この端末のメッセージを削除するまでの期間
+ch_day_1	1 日
+chat_shots	チャットのスクリーンショットを禁止
+chat_shade	アプリ切り替え画面でチャットを隠す
+net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
 net_state_offline	%s 前からオフライン。ゲームは動いています。
 net_good	PC はオフラインでしたが、問題ありません
 net_good_sub	ゲームは気づきもしませんでした。

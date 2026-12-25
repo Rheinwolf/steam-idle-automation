@@ -8,6 +8,18 @@
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
 
+## [4.9.6] – 2026-12-25
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
+
+## [4.9.5] – 2026-12-25
+
+Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.9.2] – 2026-12-25
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).

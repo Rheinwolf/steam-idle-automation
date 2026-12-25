@@ -94,6 +94,29 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
 - **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
 
+## Gerenciar celulares: cada um com chave e permissões próprias (4.9.5)
+
+- **Cada celular por si:** *Configurações → Controle pelo celular* lista todos os celulares pareados com nome, aparelho, quando foram vistos por último e por qual caminho. Cada um pode ser renomeado e desconectado sozinho; os outros continuam pareados.
+- **Permissões:** Só ver, Controlar ou Admin para cada celular. Só um celular admin pode gerenciar os outros. O PC confere as permissões em cada pedido; o app apenas esconde o que não é permitido.
+- **Desconectado é fora, também na rua:** Cada celular tem agora sua própria chave para o PC e para a caixa postal da Cloudflare. Até agora, um código novo não fechava a caixa para os celulares antigos. O PC pede para configurar uma caixa mais antiga mais uma vez; os celulares nem percebem.
+- **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
+- **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
+
+## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (4.9.6)
+
+- **Escrevam um para o outro:** A nova página *Mensageiro* envia mensagens do PC para o celular e de volta. Com vários celulares há conversas individuais e grupos, também de celular para celular. Em casa pelo Wi-Fi, na rua pela sua própria caixa postal do Cloudflare.
+- **Criptografia de ponta a ponta:** O aparelho de quem envia lacra cada mensagem, e só os destinatários conseguem abri-la. Nem o Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. Chaves antigas são jogadas fora regularmente, e um celular desconectado não recebe mensagens novas.
+- **Ultrassecreto:** Cubra as mensagens até alguém tocar nelas, faça com que se destruam depois de lidas, compare um número de segurança de 60 dígitos ou destrua tudo com um botão.
+- **Você decide:** O que uma notificação revela, se os outros veem que você leu, por quanto tempo as mensagens ficam e com que frequência as chaves mudam. “O que é protegido” diz no app o que é seguro e o que não é.
+
+**O que é protegido**
+
+- Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler.
+- O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
+- As chaves das cartas são trocadas regularmente e jogadas fora. O que alguém gravar hoje não abre mais daqui a algumas semanas, nem com um aparelho roubado.
+- Não protegido: um aparelho desbloqueado ou infectado, capturas de tela, alguém olhando por cima do ombro. Até você comparar o número de segurança, a primeira chave vale na confiança. Futuros computadores quânticos poderiam abrir cartas gravadas.
+- Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

@@ -16,6 +16,24 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Elke plek heeft eigen regels:** welke berichten, met of zonder spelnamen, stil of niet. Rusttijden, verzamelen en een daglimiet gelden voor alle. Home Assistant en je eigen adres kunnen ook regelmatig een levensteken krijgen.
 - **Eerst testen, dan vertrouwen:** elke plek heeft een testknop en zegt duidelijk wat er mis is. De Telegram-chat vind je met één druk op de knop. Hangt een dienst, dan gaan de andere en de spellen door.
 
+## [4.9.6] – 2026-12-25
+
+### Toegevoegd – Messenger tussen pc en telefoons, end-to-end versleuteld
+- **Schrijf elkaar:** De nieuwe pagina *Messenger* stuurt berichten van de pc naar een telefoon en terug. Met meerdere telefoons zijn er losse chats en groepen, ook van telefoon naar telefoon. Thuis via wifi, onderweg via je eigen Cloudflare-postbus.
+- **End-to-end versleuteld:** Het apparaat van de afzender verzegelt elk bericht en alleen de ontvangers krijgen het open. Cloudflare kan niet meelezen en tussen twee telefoons de pc in het midden ook niet. Oude sleutels worden regelmatig weggegooid, en een afgemelde telefoon krijgt geen nieuwe berichten.
+- **Topgeheim:** Bedek berichten tot iemand erop tikt, laat ze zichzelf na het lezen vernietigen, vergelijk een veiligheidsnummer van 60 cijfers of vernietig alles met één knop.
+- **Jij beslist:** Wat een melding verraadt, of anderen zien dat je iets gelezen hebt, hoe lang berichten blijven en hoe vaak de sleutels wisselen. ‘Wat beschermd is’ zegt in de app wat veilig is en wat niet.
+- **Eerlijk gezegd:** Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+
+## [4.9.5] – 2026-12-25
+
+### Toegevoegd – Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten
+- **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
+- **Rechten:** Alleen kijken, Bedienen of Beheerder voor elke telefoon. Alleen een beheerderstelefoon mag de andere beheren. De pc controleert de rechten bij elk verzoek; de app verbergt alleen wat niet mag.
+- **Afgemeld is buiten, ook onderweg:** Elke telefoon heeft nu een eigen sleutel voor de pc en voor de Cloudflare-postbus. Tot nu toe sloot een nieuwe code de postbus niet voor oude telefoons. Een oudere postbus laat de pc één keer opnieuw instellen; de telefoons merken er niets van.
+- **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
+- **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Gewijzigd – Bliksemstart en grote schoonmaak

@@ -435,6 +435,9 @@ steam-idle serve playtime
 | 4.9.2 | Freischalt-Tempo nach echten Profilen: mehrere Profile, Vorschau je Spiel, eigenes Profil je Spiel, ruhige Nächte | ✅ |
 | 4.9.3 | Spielstände von Spielen, die nicht von Steam sind, und sicherere Sicherungen von Spielständen in der Windows-Registry | ✅ |
 | 4.9.4 | Blitzstart: Das Fenster geht auf, sobald die Übersicht steht, die anderen Seiten folgen in einem ruhigen Moment | ✅ |
+| 4.9.5 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
+| 4.9.6 | Messenger zwischen PC und Handys: Einzel- und Gruppenchats, Ende-zu-Ende verschlüsselt | ✅ |
+| 4.9.7 | Achievement-Sets mit Balken und eigenem Ziel; das Freischalten von Hand lässt Unerreichbares aus | ✅ |
 | 4.9.8 | Meldungen an Discord, Telegram, Home Assistant oder eine eigene Adresse, je mit eigener Meldungsauswahl und Testknopf | ✅ |
 
 ## Community

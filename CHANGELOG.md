@@ -16,6 +16,24 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **Every place has its own rules:** which messages, with or without names of games, silent or not. Quiet hours, collecting and a daily limit apply to all. Home Assistant and your own address can also get a regular sign of life.
 - **Test before you trust:** each place has a test button and says in plain words what is wrong. The Telegram chat is found at the press of a button. If one service hangs, the others and the games carry on.
 
+## [4.9.6] – 2026-12-25
+
+### Added – Messenger between PC and phones, end-to-end encrypted
+- **Write to each other:** The new page *Messenger* sends messages from the PC to a phone and back. With several phones there are single chats and groups, from phone to phone too. At home over Wi-Fi, on the road over your own Cloudflare mailbox.
+- **End-to-end encrypted:** The sending device seals every message, and only the receiving ones can open it. Neither Cloudflare nor, between two phones, the PC in the middle can read it. Old keys are thrown away regularly, and a phone that was signed off gets no new messages.
+- **Top secret:** Cover messages until somebody taps them, let them destroy themselves after reading, compare a 60-digit safety number, or destroy everything with one button.
+- **You decide:** What a notification gives away, whether others see that you have read something, how long messages stay and how often the keys change. In the app “What is protected” says what is safe and what is not.
+- **Honest note:** No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
+
+## [4.9.5] – 2026-12-25
+
+### Added – Manage phones: every phone with a key and rights of its own
+- **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.
+- **Rights:** Look only, Control or Admin for each phone. Only an admin phone may manage the others. The PC checks the rights at every single request; the app merely hides what is not allowed.
+- **Signed off means out, on the road too:** Every phone now has a key of its own to the PC and to the Cloudflare mailbox. Until now a new code did not close the mailbox to old phones. The PC asks you to set up an older mailbox once more; the phones notice nothing of it.
+- **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
+- **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Changed – Quick start and spring clean

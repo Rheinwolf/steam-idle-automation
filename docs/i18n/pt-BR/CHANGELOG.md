@@ -16,6 +16,24 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Cada lugar tem suas regras:** quais mensagens, com ou sem nomes de jogos, em silêncio ou não. Horário de silêncio, agrupamento e limite diário valem para todos. O Home Assistant e o seu endereço também podem receber um sinal de vida regular.
 - **Teste antes de confiar:** cada lugar tem um botão de teste e diz com clareza o que está errado. O chat do Telegram é encontrado com um clique. Se um serviço travar, os outros e os jogos continuam.
 
+## [4.9.6] – 2026-12-25
+
+### Adicionado – Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta
+- **Escrevam um para o outro:** A nova página *Mensageiro* envia mensagens do PC para o celular e de volta. Com vários celulares há conversas individuais e grupos, também de celular para celular. Em casa pelo Wi-Fi, na rua pela sua própria caixa postal do Cloudflare.
+- **Criptografia de ponta a ponta:** O aparelho de quem envia lacra cada mensagem, e só os destinatários conseguem abri-la. Nem o Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. Chaves antigas são jogadas fora regularmente, e um celular desconectado não recebe mensagens novas.
+- **Ultrassecreto:** Cubra as mensagens até alguém tocar nelas, faça com que se destruam depois de lidas, compare um número de segurança de 60 dígitos ou destrua tudo com um botão.
+- **Você decide:** O que uma notificação revela, se os outros veem que você leu, por quanto tempo as mensagens ficam e com que frequência as chaves mudam. “O que é protegido” diz no app o que é seguro e o que não é.
+- **Com sinceridade:** Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
+
+## [4.9.5] – 2026-12-25
+
+### Adicionado – Gerenciar celulares: cada um com chave e permissões próprias
+- **Cada celular por si:** *Configurações → Controle pelo celular* lista todos os celulares pareados com nome, aparelho, quando foram vistos por último e por qual caminho. Cada um pode ser renomeado e desconectado sozinho; os outros continuam pareados.
+- **Permissões:** Só ver, Controlar ou Admin para cada celular. Só um celular admin pode gerenciar os outros. O PC confere as permissões em cada pedido; o app apenas esconde o que não é permitido.
+- **Desconectado é fora, também na rua:** Cada celular tem agora sua própria chave para o PC e para a caixa postal da Cloudflare. Até agora, um código novo não fechava a caixa para os celulares antigos. O PC pede para configurar uma caixa mais antiga mais uma vez; os celulares nem percebem.
+- **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
+- **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Alterado – Início relâmpago e faxina geral

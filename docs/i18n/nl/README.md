@@ -431,6 +431,9 @@ steam-idle serve playtime
 | 4.9.2 | Ontgrendeltempo volgens echte profielen: meerdere profielen, voorbeeld en eigen profiel per spel, rustige nachten | ✅ |
 | 4.9.3 | Savegames van spellen die niet van Steam zijn, en veiligere back-ups van savegames in het Windows-register | ✅ |
 | 4.9.4 | Bliksemstart: het venster opent zodra het overzicht klaar is, de andere pagina's volgen op een rustig moment | ✅ |
+| 4.9.5 | Telefoons beheren: lijst van alle gekoppelde telefoons, rechten per telefoon (alleen kijken, bedienen, beheerder), apart afmelden | ✅ |
+| 4.9.6 | Messenger tussen de pc en de telefoons: losse chats en groepen, end-to-end versleuteld | ✅ |
+| 4.9.7 | Sets met achievements met balken en een eigen doel; ontgrendelen met de hand slaat het onbereikbare over | ✅ |
 | 4.9.8 | Berichten naar Discord, Telegram, Home Assistant of een eigen adres, elk met een eigen keuze aan berichten en een testknop | ✅ |
 
 ## Community

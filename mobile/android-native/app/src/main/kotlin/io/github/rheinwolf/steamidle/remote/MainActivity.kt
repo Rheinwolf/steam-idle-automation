@@ -15,6 +15,7 @@ import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.watch.LineService
+import io.github.rheinwolf.steamidle.remote.watch.Notes
 import io.github.rheinwolf.steamidle.remote.watch.Updater
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import io.github.rheinwolf.steamidle.remote.watch.news
@@ -30,6 +31,7 @@ class MainActivity : ComponentActivity() {
                     override fun sync() { Watching.sync(app); Updater.sync(app) }
                     override val lineRuns get() = LineService.running
                     override suspend fun check() = news(app).checkAll()
+                    override fun readChat(pc: String, chat: String) = Notes.readChat(app, pc, chat)
                 })
             }
         }
@@ -51,8 +53,11 @@ class MainActivity : ComponentActivity() {
     override fun onStop() { Updater.visible = false; super.onStop() }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); follow(intent) }
-    /** A tap on the message about a new version leads to its page. */
-    private fun follow(intent: Intent?) { if (intent?.getStringExtra(PAGE) == CHANGES) model.jump = Page.ChangeLog }
+    /** A tap on the message about a new version leads to its page, one about a letter to its chat. */
+    private fun follow(intent: Intent?) {
+        if (intent?.getStringExtra(PAGE) == CHANGES) model.jump = Page.ChangeLog
+        intent?.getStringExtra(Notes.EXTRA_PC)?.let { model.openChat(it, intent.getStringExtra(Notes.EXTRA_CHAT).orEmpty()) }
+    }
 
     companion object { const val PAGE = "page"; const val CHANGES = "changes" }
 }

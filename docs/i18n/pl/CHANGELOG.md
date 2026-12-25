@@ -16,6 +16,24 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Każde miejsce ma swoje zasady:** które wiadomości, z nazwami gier czy bez, po cichu czy nie. Cisza nocna, zbieranie i limit dzienny obowiązują wszędzie. Home Assistant i własny adres mogą też dostawać regularny znak życia.
 - **Najpierw test, potem zaufanie:** każde miejsce ma przycisk testu i jasno mówi, co jest nie tak. Czat Telegrama znajdziesz jednym przyciskiem. Gdy jedna usługa się zawiesi, inne i gry działają dalej.
 
+## [4.9.6] – 2026-12-25
+
+### Dodano – Komunikator między komputerem a telefonami, szyfrowany end-to-end
+- **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.
+- **Szyfrowany end-to-end:** Urządzenie nadawcy pieczętuje każdą wiadomość i otworzyć ją mogą tylko odbiorcy. Nie przeczyta jej ani Cloudflare, ani – między dwoma telefonami – komputer pośrodku. Stare klucze są regularnie wyrzucane, a wylogowany telefon nie dostaje nowych wiadomości.
+- **Ściśle tajne:** Zakrywaj wiadomości, dopóki ktoś ich nie dotknie, pozwól im zniszczyć się po przeczytaniu, porównaj 60-cyfrowy numer bezpieczeństwa albo zniszcz wszystko jednym przyciskiem.
+- **Ty decydujesz:** Co zdradza powiadomienie, czy inni widzą, że coś przeczytano, jak długo zostają wiadomości i jak często zmieniają się klucze. „Co jest chronione” mówi w aplikacji, co jest bezpieczne, a co nie.
+- **Uczciwie mówiąc:** Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+
+## [4.9.5] – 2026-12-25
+
+### Dodano – Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami
+- **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
+- **Uprawnienia:** Tylko podgląd, Sterowanie lub Admin dla każdego telefonu. Tylko telefon z prawami admina może zarządzać innymi. Komputer sprawdza uprawnienia przy każdym żądaniu; aplikacja jedynie ukrywa to, co niedozwolone.
+- **Wylogowany znaczy na zewnątrz, także w drodze:** Każdy telefon ma teraz własny klucz do komputera i do skrzynki Cloudflare. Dotąd nowy kod nie zamykał skrzynki przed starymi telefonami. O ponowne ustawienie starszej skrzynki komputer poprosi raz; telefony tego nie zauważą.
+- **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
+- **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
+
 ## [4.9.4] – 2026-12-25
 
 ### Zmienione – Błyskawiczny start i wielkie porządki

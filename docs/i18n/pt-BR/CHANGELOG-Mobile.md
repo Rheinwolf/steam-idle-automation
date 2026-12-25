@@ -8,6 +8,18 @@ O app de celular tem o mesmo número de versão dos programas do PC e é recompi
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
+## [4.9.6] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
+
+## [4.9.5] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.9.2] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

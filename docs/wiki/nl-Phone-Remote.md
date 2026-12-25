@@ -94,6 +94,29 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
 - **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
 
+## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (4.9.5)
+
+- **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
+- **Rechten:** Alleen kijken, Bedienen of Beheerder voor elke telefoon. Alleen een beheerderstelefoon mag de andere beheren. De pc controleert de rechten bij elk verzoek; de app verbergt alleen wat niet mag.
+- **Afgemeld is buiten, ook onderweg:** Elke telefoon heeft nu een eigen sleutel voor de pc en voor de Cloudflare-postbus. Tot nu toe sloot een nieuwe code de postbus niet voor oude telefoons. Een oudere postbus laat de pc één keer opnieuw instellen; de telefoons merken er niets van.
+- **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
+- **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
+
+## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
+
+- **Schrijf elkaar:** De nieuwe pagina *Messenger* stuurt berichten van de pc naar een telefoon en terug. Met meerdere telefoons zijn er losse chats en groepen, ook van telefoon naar telefoon. Thuis via wifi, onderweg via je eigen Cloudflare-postbus.
+- **End-to-end versleuteld:** Het apparaat van de afzender verzegelt elk bericht en alleen de ontvangers krijgen het open. Cloudflare kan niet meelezen en tussen twee telefoons de pc in het midden ook niet. Oude sleutels worden regelmatig weggegooid, en een afgemelde telefoon krijgt geen nieuwe berichten.
+- **Topgeheim:** Bedek berichten tot iemand erop tikt, laat ze zichzelf na het lezen vernietigen, vergelijk een veiligheidsnummer van 60 cijfers of vernietig alles met één knop.
+- **Jij beslist:** Wat een melding verraadt, of anderen zien dat je iets gelezen hebt, hoe lang berichten blijven en hoe vaak de sleutels wisselen. ‘Wat beschermd is’ zegt in de app wat veilig is en wat niet.
+
+**Wat beschermd is**
+
+- Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
+- De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+- De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
+- Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+- Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

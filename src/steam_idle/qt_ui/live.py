@@ -55,7 +55,9 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 
 SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
-QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds"}
+QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_read_log", "remote_relay_admin",
+              "remote_phone_note", "remote_away_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
@@ -749,6 +751,7 @@ class Live(QObject):
     events = Signal(object)           # the Steam event helper has news
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
+    chat = Signal(object)             # the messenger moved; number of new messages
     rgb = Signal(object)              # the PC lighting has another state
     login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
@@ -776,7 +779,7 @@ class Live(QObject):
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
-                 "stop": self.stop_state,
+                 "stop": self.stop_state, "chat": self.chat,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

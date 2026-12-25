@@ -77,3 +77,11 @@ Avec une clé API vous voyez *débloqués / total* pour chaque jeu immédiatemen
 Clic droit sur un jeu → *Modifier les statistiques (changer les valeurs) …* ouvre toutes les statistiques du jeu : nom, valeur actuelle, valeur par défaut et limites fixées par le jeu. Touchez une ligne, saisissez une nouvelle valeur (`1 000`, `1,5` et `1.5` fonctionnent) puis *Enregistrer*. Avant tout envoi à Steam, le programme vérifie les règles du jeu : sous le minimum, au-dessus du maximum ou plus bas qu'avant pour une statistique qui ne peut qu'augmenter est bloqué ; un saut plus grand que ce que le jeu autorise ou un très grand changement affiche un avertissement. 🔒 marque les statistiques protégées (seul le serveur du jeu peut les modifier), ⌀ les moyennes (lecture seule).
 
 Avant chaque enregistrement, les anciennes valeurs vont dans `stats_backups/<AppID>/` du dossier de données ; *Sauvegarde …* les remet. *Tout réinitialiser …* (à activer d'abord dans les réglages) remet chaque statistique à zéro, et si on le souhaite chaque succès – Steam ne peut pas l'annuler. Toutes les options sont dans *Réglages → Éditeur de statistiques et de succès* ; voir la [référence des réglages](fr-Settings-Reference).
+
+## Ensembles de succès avec objectifs (4.9.7)
+
+- **Onglet « Ensembles » :** Clic droit sur un jeu → succès → « Ensembles ». Chaque mise à jour, DLC ou classe que Steam présente comme un ensemble a sa ligne avec une barre, ce qui reste et ce qui est hors de portée.
+- **Un objectif par ensemble :** 50%, un nombre ou 0 pour ne pas y toucher. « Débloquer jusqu'à l'objectif » débloque exactement cela, par défaut les plus courants d'abord.
+- **Le mode automatique le respecte :** Quand tous les ensembles sont à l'objectif, le jeu est coché et sa place passe au suivant. Un nouvel objectif le rouvre.
+- **À la main aussi :** Les succès d'un DLC manquant et les succès archivés portent un 🧩 et sont ignorés lors du déblocage manuel, comme le faisait déjà le mode automatique.
+- **Un résultat honnête :** Après l'enregistrement, le programme vérifie et dit combien de succès ont été ignorés, refusés ou annulés par Steam.

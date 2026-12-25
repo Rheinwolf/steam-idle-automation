@@ -167,11 +167,11 @@ def _report_crashes() -> None:
 def _start_log(settings) -> None:
     """Log file, level and limits from the settings."""
     from .. import __version__
-    from .. import config as cfg, secret_box
+    from .. import config as cfg, phones, secret_box
     from ..debug_log import LOG_ALL, format_settings_summary, get_logger
 
     logger = get_logger()
-    logger.set_secrets(secret_box.values_of(settings))
+    logger.set_secrets([*secret_box.values_of(settings), *phones.secrets_in(settings.remote_phones)])
     logger.install_exception_hooks()
     level = settings.debug_log_level
     logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,

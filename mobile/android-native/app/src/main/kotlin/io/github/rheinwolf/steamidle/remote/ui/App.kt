@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -47,6 +49,8 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -64,10 +68,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.Conn
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.mayUseHome
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 sealed interface Page {
     // the four tabs of a PC
@@ -84,7 +91,12 @@ sealed interface Page {
     data object Tripwire : Page
     data object Events : Page
     data object Pings : Page
+    data object Fleet : Page
     data class GameInfo(val appid: Int, val name: String) : Page
+    data object Chats : Page
+    data class Talk(val id: String) : Page
+    data object ChatSettings : Page
+    data object ChatSafe : Page
 
     // the app itself
     data object Pcs : Page
@@ -114,6 +126,11 @@ fun App(m: AppModel, start: Page = Page.Home) {
             while (true) { m.refresh(); delay(3000) } // like the remote in the browser
         }
     }
+    LaunchedEffect(m.openId, m.chatOn, m.chat) {
+        if (m.chatOn && m.chat != null) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) { m.syncChat(); withTimeoutOrNull(30_000) { delay(if (m.reach == Reach.Cloudflare) 8000 else 3000); snapshotFlow { m.chatting }.first { it } } }
+        }
+    }
     val notes = remember { SnackbarHostState() }
     LaunchedEffect(m.message) { m.message?.let { m.message = null; notes.showSnackbar(it) } }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { if (m.loaded) key(m.openId) { Pages(m, if (m.openId == null && start !in alone) Page.Pcs else start, notes) } }
@@ -132,13 +149,21 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
     BackHandler(stack.size > 1 || away != null) { if (stack.size > 1) back() else away?.invoke() }
     LaunchedEffect(m.jump) { m.jump?.let { m.jump = null; if (page != it) open(it) } }
     LaunchedEffect(page) { if (page in fresh) while (true) { if (System.currentTimeMillis() - m.read > 20_000) m.loadDetails(); delay(60_000) } }
+    LaunchedEffect(m.wantedChat) { // from a notification
+        val id = m.wantedChat ?: return@LaunchedEffect
+        m.wantedChat = null
+        stack.clear(); stack += Page.Home; stack += Page.Chats
+        if (id.isNotEmpty()) stack += Page.Talk(id)
+    }
+    LaunchedEffect(page) { m.chatting = page == Page.Chats || page is Page.Talk }
+    val own = page is Page.GameInfo || page is Page.Talk // brings its own bar
     val kept = rememberSaveableStateHolder() // a list stays where it was while another page lies on top
 
     key(page) {
         val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
         Scaffold(
             Modifier.nestedScroll(scroll.nestedScrollConnection),
-            topBar = { if (page !is Page.GameInfo) TopBar(m, page, scroll, if (stack.size > 1) back else if (page == Page.Home && m.prefs.overview) m::close else null, open) },
+            topBar = { if (!own) TopBar(m, page, scroll, if (stack.size > 1) back else if (page == Page.Home && m.prefs.overview) m::close else null, open) },
             snackbarHost = { SnackbarHost(notes) },
             floatingActionButton = {
                 if (page == Page.Pcs) ExtendedFloatingActionButton(onClick = { open(Page.Pair) }) {
@@ -147,7 +172,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                 }
             },
             bottomBar = {
-                if (page !in alone) ShortNavigationBar {
+                if (page !in alone && page !is Page.Talk) ShortNavigationBar {
                     tabs.forEach { tab ->
                         val on = tab.page == stack.first()
                         ShortNavigationBarItem(on, { stack.clear(); stack.add(tab.page) }, { Sym(if (on) tab.chosen else tab.icon) }, { Text(t(tab.title), maxLines = 1, overflow = TextOverflow.Ellipsis) })
@@ -155,12 +180,13 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                 }
             },
         ) { inner ->
-            Column(Modifier.fillMaxSize().padding(top = if (page is Page.GameInfo) 0.dp else inner.calculateTopPadding()), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (page !in alone && page !is Page.GameInfo) Banner(m)
+            Column(Modifier.fillMaxSize().padding(top = if (own) 0.dp else inner.calculateTopPadding()), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (page !in alone && !own) Banner(m)
                 val pad = PaddingValues(top = 4.dp, bottom = inner.calculateBottomPadding() + if (page == Page.Pcs) 96.dp else 16.dp)
                 Refreshing(m, page in fresh, Modifier.widthIn(max = 840.dp).weight(1f)) {
                     kept.SaveableStateProvider("${stack.size} $page") {
-                        when (page) {
+                        if (m.conn == Conn.Out && page !in alone && page != Page.PcSettings) SignedOutPage(m, pad) { open(Page.Pair) }
+                        else when (page) {
                             Page.Home -> HomePage(m, pad, open)
                             Page.Lists -> ListsPage(m, pad, open)
                             Page.Log -> LogPage(m, pad)
@@ -173,6 +199,11 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Tripwire -> TripwirePage(m, pad)
                             Page.Events -> EventsPage(m, pad)
                             Page.Pings -> PingPage(m, pad)
+                            Page.Fleet -> FleetPage(m, pad)
+                            Page.Chats -> ChatsPage(m, pad, open)
+                            is Page.Talk -> TalkPage(m, page.id, back) { Banner(m) }
+                            Page.ChatSettings -> ChatSettingsPage(m, pad, open)
+                            Page.ChatSafe -> ChatSafePage(pad)
                             is Page.GameInfo -> GameInfoPage(m, page, pad, back)
                             Page.Pcs -> PcsPage(m, pad)
                             Page.Settings -> SettingsPage(m, pad, open)
@@ -225,9 +256,10 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title")
+                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title"); Page.Fleet -> t("fleet_title")
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
-                is Page.GameInfo -> page.name
+                Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe")
+                is Page.GameInfo -> page.name; is Page.Talk -> ""
             },
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
@@ -236,6 +268,11 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
         if (back != null) FilledTonalIconButton(back, modifier = Modifier.padding(horizontal = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
     }
     val actions: @Composable () -> Unit = {
+        if (home && m.chatOn) IconButton({ open(Page.Chats) }, shapes = IconButtonDefaults.shapes()) {
+            val unread = m.chat?.state?.collectAsState()?.value?.unread ?: 0
+            BadgedBox({ if (unread > 0) Badge { Text("$unread") } }) { Sym(R.drawable.ic_chat, label = t("ch_title")) }
+        }
+        if (page == Page.Chats) IconButton({ open(Page.ChatSettings) }, shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_tune, label = t("tab_settings")) }
         if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { UpdateDot(m) { Sym(R.drawable.ic_settings, label = t("settings_title")) } }
         if (page == Page.ChangeLog) ChangeLogMenu(m)
     }

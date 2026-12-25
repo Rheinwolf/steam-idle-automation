@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 多少天後重新檢查此類遊戲 (4.8.3) |
 | `dlc_click_minutes` | 10 | 在 Steam 中開啟 DLC 後多久重新檢查（分鐘） (4.8.3) |
 | `dlc_price_hours` | 24 | 缺少的 DLC 價格保留（小時） (4.8.3) |
+| `achs_on` | 開 | 成就視窗中的「組別」頁面 (4.9.7) |
+| `achs_run` | 開 | 自動執行遵守目標 (4.9.7) |
+| `achs_goal` | 100 | 每組目標（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | 每個 DLC 組的目標（%） (4.9.7) |
+| `achs_pick` | common | 低於 100 % 時先解鎖哪些: `common` = 先解鎖最常見的（建議）, `rare` = 先解鎖最稀有的, `order` = 依遊戲中的順序, `random` = 隨機 (4.9.7) |
+| `achs_sort` | steam | 組別的順序: `steam` = 與 Steam 相同, `name` = 依名稱, `least` = 進度最少的在前, `most` = 進度最多的在前, `size` = 最大的組在前 (4.9.7) |
+| `achs_show` | all | 開啟時顯示的組別: `all` = 所有組別, `open` = 未完成, `done` = 已達目標, `closed` = 無法達成 (4.9.7) |
+| `achs_single` | 開 | 只有一組的遊戲也顯示 (4.9.7) |
+| `achs_column` | 開 | 成就清單中的「組別」欄 (4.9.7) |
+| `achs_english` | 關 | 組別名稱使用英文 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
 | `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |
@@ -466,6 +476,26 @@
 | `remote_relay_actions` | on | 外出時也可控制（關閉：僅查看） |
 | `remote_relay_login` | on | 外出時也可登入 Steam |
 | `remote_relay_log` | on | 外出時也顯示記錄 |
+| `remote_phones` (4.9.5) | – | 已配對的手機及其鑰匙和權限，加密儲存 |
+| `remote_new_role` | `control` | 新配對手機的權限 (`read`, `control`) |
+| `remote_relay_admin` | 開 | 管理員手機外出時也可以管理手機 |
+| `remote_control_login` | 開 | 擁有「控制」權限的手機也可以登入 Steam |
+| `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
+| `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
+| `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
+| `chat_on` (4.9.6) | 開 | 此電腦與手機之間的訊息功能 |
+| `chat_between` | 開 | 手機之間可以互傳訊息 |
+| `chat_read_only` | 開 | 僅可檢視的手機也能傳訊息 |
+| `chat_road` | 開 | 外出時也可用，透過你的 Cloudflare 信箱 |
+| `chat_receipts` | 開 | 向他人顯示已讀 |
+| `chat_sound` | 開 | 新訊息提示音 |
+| `chat_secret` | 關 | 遮住新訊息（極機密） |
+| `chat_enter` | 開 | Enter 傳送，Shift + Enter 換行 |
+| `chat_note` | `name` | 新訊息通知 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 新訊息閱後即焚 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | 此裝置上的訊息保留 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 未送達訊息保留 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 信件金鑰更換間隔 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | 儲存 Ping 歷史 |
 | `ping_keep_days` | 365 | Ping 儲存天數. 0 = 永久。最多儲存最新的 4,000 次測量。 |
 | `push_enabled` (4.3.1) | 關 | 傳送訊息到手機 |
@@ -580,5 +610,6 @@
 | `stats_save_wait_seconds` | 5 | 等待 Steam 儲存完成的秒數 |
 | `stats_float_decimals` | 2 | 顯示的小數位數 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解鎖/鎖定前詢問 / 載入全球百分比 |
-| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保護的成就 |
+| `achv_allow_closed` | `false` | 也嘗試缺少的 DLC 和已封存的成就 (4.9.7) |

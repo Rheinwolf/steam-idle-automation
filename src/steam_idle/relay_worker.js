@@ -2,11 +2,13 @@
 //
 // It runs in the Cloudflare account of the user. The PC keeps one line open to it, the phone drops a sealed
 // letter, the box hands it to the PC and brings the answer back. It cannot read a letter: phone and PC
-// encrypt with a key that never comes here. Nothing is written to a log, and nothing is stored but what POST /device brings.
+// encrypt with a key that never comes here. Nothing is written to a log, and nothing is stored but what POST /device
+// brings and which phones may come in (names made of random digits, v4.9.5).
 //
 //   GET  /pc      WebSocket of the PC        message = id (16 bytes) + letter
 //                                       text "ring a,b" = there is news of these kinds (v4.7.5), never what they
-//                                       say; the box says "v2" at the start
+//                                       say; "ring a,b to n,m" = only for these phones; "phones {"ok": [names],
+//                                       "out": [names]}" = who may come in; the box says "v3" at the start
 //   GET  /phone   WebSocket of a phone      only says "ring", "pc:1" and "pc:0" (the PC's line is there or gone)
 //   POST /call    letter of a phone          PC's answer = id (16 bytes) + 1 byte (0 = letter, 1 = wrong key) + letter
 //   POST /device  an iPhone that wants Apple's push: {"id", "token", "texts": {kind: text}}, no texts = forget it
@@ -16,28 +18,49 @@
 // APNS_TEAM_ID to this Worker, by hand on Cloudflare's own page. Only the publisher of the iPhone app has them.
 //
 // Every request needs "Authorization: Bearer <access key>"; all others get an empty 404. The PC has a key of
-// its own (ACCESS_PC), so a phone that was locked out cannot take the PC's place.
+// its own (ACCESS_PC), so a phone that was locked out cannot take the PC's place. A phone's key is 8 bytes of name
+// and 24 bytes of proof that only the PC can make, so strangers are turned away without waking the box. The box then
+// asks the PC's list: a phone that was signed off gets 410. ACCESS is the one key all phones shared up to v4.9.4.
 import { DurableObject } from "cloudflare:workers";
 
-const VERSION = 2;
+const VERSION = 3;
 const MAX_CALL = 16 * 1024;          // letters of a phone are small
 const MAX_ANSWER = 1000 * 1024;
 const WAIT_MS = 20000;
 const MAX_OPEN = 32;                 // calls that wait for the PC at the same time
-const MAX_PHONES = 16;                // phones that listen; one more and the oldest has to go
+const MAX_PHONES = 32;                // phones that listen; one more and the oldest has to go
 const MAX_DEVICE = 4 * 1024;
-const MAX_DEVICES = 8;
+const MAX_DEVICES = 32;
+const MAX_LIST = 80;                 // names in one list of the PC
 const TOPIC = "io.github.rheinwolf.steamidle.remote";
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
 const say = (status, error) => Response.json({ error }, { status, headers: HEADERS });
 
-async function allowed(request, keys) {
+const utf8 = new TextEncoder();
+
+async function same(a, b) {
+  const [x, y] = await Promise.all([a, b].map((v) => crypto.subtle.digest("SHA-256", typeof v === "string" ? utf8.encode(v) : v)));
+  return crypto.subtle.timingSafeEqual(x, y);
+}
+
+// "pc", "legacy" or the 16 hex digits of a phone; "" = a stranger
+async function whoIs(request, env) {
   const given = request.headers.get("Authorization") || "";
-  if (!keys.every(Boolean) || !given.startsWith("Bearer ")) return false;
-  const text = new TextEncoder();
-  const [mine, ...good] = await Promise.all([given.slice(7), ...keys].map((v) => crypto.subtle.digest("SHA-256", text.encode(v))));
-  return good.map((g) => crypto.subtle.timingSafeEqual(mine, g)).includes(true);
+  if (!env.ACCESS_PC || !env.ACCESS || !given.startsWith("Bearer ")) return "";
+  const key = given.slice(7);
+  if (await same(key, env.ACCESS_PC)) return "pc";
+  if (await same(key, env.ACCESS)) return "legacy";
+  if (!/^[-\w]{43}$/.test(key)) return "";
+  const raw = Uint8Array.from(atob(key.replaceAll("-", "+").replaceAll("_", "/") + "="), (c) => c.charCodeAt(0));
+  const pc = await crypto.subtle.importKey("raw", utf8.encode(env.ACCESS_PC), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const start = utf8.encode("sia-relay-phone-v2|");
+  const text = new Uint8Array(start.length + 8);
+  text.set(start);
+  text.set(raw.subarray(0, 8), start.length);
+  const proof = new Uint8Array(await crypto.subtle.sign("HMAC", pc, text)).slice(0, 24);
+  if (!(await same(raw.slice(8), proof))) return "";
+  return [...raw.subarray(0, 8)].map((n) => n.toString(16).padStart(2, "0")).join("");
 }
 
 const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
@@ -47,11 +70,12 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const known = { "/pc": "GET", "/phone": "GET", "/call": "POST", "/device": "POST", "/health": "GET" }[pathname];
-    if (known !== request.method || !(await allowed(request, pathname === "/pc" ? [env.ACCESS_PC] : [env.ACCESS_PC, env.ACCESS]))) {
-      return new Response(null, { status: 404, headers: HEADERS });
-    }
+    const who = known === request.method ? await whoIs(request, env) : "";
+    if (!who || (pathname === "/pc" && who !== "pc")) return new Response(null, { status: 404, headers: HEADERS });
     if (pathname === "/call" && Number(request.headers.get("Content-Length") || 0) > MAX_CALL) return say(413, "too_large");
-    return env.BOX.get(env.BOX.idFromName("main")).fetch(request);
+    const inside = new Request(request);
+    inside.headers.set("X-Who", who);
+    return env.BOX.get(env.BOX.idFromName("main")).fetch(inside);
   },
 };
 
@@ -67,8 +91,39 @@ export class RelayBox extends DurableObject {
     return this.ctx.getWebSockets("pc").find((ws) => ws.readyState === WebSocket.OPEN);
   }
 
-  tell(word) {
+  // Before the first list of the PC everybody with a valid key is right.
+  async refuse(who) {
+    if (who === "pc") return null;
+    const list = await this.ctx.storage.get("phones");
+    if (!list || list.ok.includes(who)) return null;
+    return list.out.includes(who) ? say(410, "signed_out") : new Response(null, { status: 404, headers: HEADERS });
+  }
+
+  // {since, who} since v4.9.5, only the time before that
+  about(ws) {
+    const got = ws.deserializeAttachment();
+    return got && typeof got === "object" ? got : { since: got || 0, who: "legacy" };
+  }
+
+  async list(text) {
+    let got = null;
+    try {
+      got = JSON.parse(text);
+    } catch {}
+    const names = (part) => Array.isArray(got?.[part]) && got[part].length <= MAX_LIST
+      && got[part].every((n) => /^([0-9a-f]{16}|legacy)$/.test(n));
+    if (!names("ok") || !names("out")) return;
+    const { ok, out } = got;
+    await this.ctx.storage.put("phones", { ok, out });
+    for (const ws of this.ctx.getWebSockets("phone")) if (!ok.includes(this.about(ws).who)) ws.close(4003, "signed out");
+    for (const [name, { who }] of await this.ctx.storage.list({ prefix: "device:" })) {
+      if (!ok.includes(who || "legacy")) await this.ctx.storage.delete(name);     // Apple does not ring there any more
+    }
+  }
+
+  tell(word, to = null) {
     for (const ws of this.ctx.getWebSockets("phone")) {
+      if (to && !to.includes(this.about(ws).who)) continue;
       try {
         ws.send(word);
       } catch {}                       // it is just leaving
@@ -77,10 +132,13 @@ export class RelayBox extends DurableObject {
 
   async fetch(request) {
     const { pathname } = new URL(request.url);
+    const who = request.headers.get("X-Who");
     if (pathname === "/pc") return this.connect(request);
-    if (pathname === "/phone") return this.listen(request);
+    const no = await this.refuse(who);
+    if (no) return no;
+    if (pathname === "/phone") return this.listen(request, who);
     if (pathname === "/call") return this.call(request);
-    if (pathname === "/device") return this.device(request);
+    if (pathname === "/device") return this.device(request, who);
     return Response.json({ relay: 1, version: VERSION, pc: Boolean(this.line()), push: canPush(this.env) }, { headers: HEADERS });
   }
 
@@ -95,15 +153,15 @@ export class RelayBox extends DurableObject {
   }
 
   // A phone that listens costs nothing while nothing happens: the object sleeps, the line stays.
-  listen(request) {
+  listen(request, who) {
     if ((request.headers.get("Upgrade") || "").toLowerCase() !== "websocket") return say(426, "websocket");
     const open = this.ctx.getWebSockets("phone").filter((ws) => ws.readyState === WebSocket.OPEN);
-    const since = (ws) => ws.deserializeAttachment() || 0;
+    const since = (ws) => this.about(ws).since;
     open.sort((a, b) => since(a) - since(b));
     for (const old of open.slice(0, Math.max(0, open.length + 1 - MAX_PHONES))) old.close(4002, "too many");
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server, ["phone"]);
-    server.serializeAttachment(Date.now());
+    server.serializeAttachment({ since: Date.now(), who });
     server.send(this.line() ? "pc:1" : "pc:0");
     return new Response(null, { status: 101, webSocket: client });
   }
@@ -138,11 +196,14 @@ export class RelayBox extends DurableObject {
     }
   }
 
-  webSocketMessage(line, message) {
+  async webSocketMessage(line, message) {
     if (!this.ctx.getTags(line).includes("pc")) return;       // a phone has nothing to say here
+    if (typeof message === "string" && message.startsWith("phones ")) return this.list(message.slice(7));
     if (typeof message === "string" && /^ring( |$)/.test(message)) {
-      this.tell("ring");
-      return this.push(message.slice(5).split(","));
+      const [, kinds = "", , names] = message.split(" ");
+      const to = names === undefined ? null : names.split(",");
+      this.tell("ring", to);
+      return this.push(kinds.split(","), to);
     }
     if (typeof message === "string" || message.byteLength < 17 || message.byteLength > MAX_ANSWER) return;
     const got = new Uint8Array(message);
@@ -151,7 +212,7 @@ export class RelayBox extends DurableObject {
 
   // An iPhone sleeps and cannot listen, so Apple rings there. It says beforehand which kinds of news it wants
   // and with which words; the news themselves it fetches sealed, as always.
-  async device(request) {
+  async device(request, who) {
     if (!canPush(this.env)) return say(409, "no_push");
     const body = await request.text();
     let ask = null;
@@ -166,7 +227,7 @@ export class RelayBox extends DurableObject {
     if (words.length) {
       const all = [...(await this.ctx.storage.list({ prefix: "device:" }))].sort((a, b) => a[1].since - b[1].since);
       for (const [old] of all.slice(0, Math.max(0, all.length + 1 - MAX_DEVICES))) await this.ctx.storage.delete(old);
-      await this.ctx.storage.put(name, { id, texts: Object.fromEntries(words), since: Date.now() });
+      await this.ctx.storage.put(name, { id, texts: Object.fromEntries(words), since: Date.now(), who });
     }
     return Response.json({ ok: true }, { headers: HEADERS });
   }
@@ -180,7 +241,6 @@ export class RelayBox extends DurableObject {
     const pem = APNS_KEY.replace(/-----[^-]+-----|\s/g, "");
     const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)),
       { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
-    const utf8 = new TextEncoder();
     const head = [{ alg: "ES256", kid }, { iss, iat: now }].map((part) => base64url(utf8.encode(JSON.stringify(part)))).join(".");
     const sign = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, utf8.encode(head));
     const text = head + "." + base64url(new Uint8Array(sign));
@@ -188,11 +248,12 @@ export class RelayBox extends DurableObject {
     return text;
   }
 
-  async push(kinds) {
+  async push(kinds, to = null) {
     if (!canPush(this.env)) return;
     try {
       const devices = await this.ctx.storage.list({ prefix: "device:" });
-      const wanted = [...devices].map(([name, { id, texts }]) => [name, id, kinds.map((kind) => texts[kind]).find(Boolean)]).filter((d) => d[2]);
+      const right = [...devices].filter(([, { who }]) => !to || to.includes(who || "legacy"));
+      const wanted = right.map(([name, { id, texts }]) => [name, id, kinds.map((kind) => texts[kind]).find(Boolean)]).filter((d) => d[2]);
       const pass = wanted.length && (await this.pass());
       await Promise.all(wanted.map(async ([name, id, body]) => {
         const answer = await fetch((this.env.APNS_HOST || "https://api.push.apple.com") + "/3/device/" + name.slice(7), {

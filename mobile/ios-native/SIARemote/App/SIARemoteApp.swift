@@ -26,6 +26,7 @@ struct SIARemoteApp: App {
                 #endif
         }
         .onChange(of: phase) { _, p in
+            if p == .active { model.wakeUp() }
             if p == .background && model.pcs.contains(where: { $0.notify }) { Background.schedule() }
         }
     }
@@ -66,6 +67,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         let p = model.prefs
@@ -88,6 +90,7 @@ struct RootView: View {
                 Toast(text: toast).padding(.bottom, 96).zIndex(10)
             }
         }
+        .overlay { if phase != .active && p.chatShade && model.chatting { ChatShade() } }
         .animation(.spring(duration: 0.45), value: model.openId)
         .environment(\.design, design)
         .tint(design.accent)
@@ -111,6 +114,17 @@ enum Rehearsal {
         if let route = env["SIA_ROUTE"].flatMap(URL.init(string:)) {
             try? await Task.sleep(for: .seconds(1.5))
             model.follow(route)
+            if ["chats", "talk"].contains(route.host()) {
+                try? await Task.sleep(for: .seconds(2))
+                model.talk { chat in
+                    if route.host() == "chats" {
+                        let room = chat.setGroup("", "War Room", Array(chat.state.people.keys))
+                        chat.write(room, "Gentlemen, you can't fight in here!"); chat.write("old", "Where are you?")
+                    } else {
+                        chat.write("pc", "Is the line secure?"); chat.write("pc", "Launch code: 00000000", secret: true, burn: 60)
+                    }
+                }
+            }
             if route.host() == "ping" { // three presses, so the picture has something to show
                 for _ in 0..<3 { try? await Task.sleep(for: .seconds(1)); await model.measure() }
             }

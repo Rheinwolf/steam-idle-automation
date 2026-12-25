@@ -86,6 +86,8 @@ targets:
         buildPhase: resources
       - path: ../../tests/fixtures/shared/changelog.json
         buildPhase: resources
+      - path: ../../tests/fixtures/shared/chat_vectors.json
+        buildPhase: resources
     dependencies:
       - target: SIARemote
     settings:

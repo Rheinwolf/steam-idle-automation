@@ -3280,6 +3280,12 @@ from .i18n_dlc_sets import TEXTS as _DLC_SETS_TEXTS  # noqa: E402
 for _lang, _texts in _DLC_SETS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.9.7: achievement sets and their goals, also in their own file (all 17 languages)
+from .i18n_ach_sets import TEXTS as _ACH_SETS_TEXTS  # noqa: E402
+
+for _lang, _texts in _ACH_SETS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.1.1: game pictures and the QR package, also in their own file (all 17 languages)
 from .i18n_pictures import TEXTS as _PICTURES_TEXTS  # noqa: E402
 
@@ -3558,6 +3564,18 @@ for _lang, _texts in _OUTLETS_TEXTS.items():
 from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
 
 for _lang, _texts in _RELAY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.9.5: the list of paired phones and their rights, also in its own file (all 17 languages)
+from .i18n_phones import TEXTS as _PHONES_TEXTS  # noqa: E402
+
+for _lang, _texts in _PHONES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v4.9.6: the messenger between PC and phones, also in its own file (all 17 languages)
+from .i18n_chat import TEXTS as _CHAT_TEXTS  # noqa: E402
+
+for _lang, _texts in _CHAT_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # v4.4.6: Steam sign-in through the phone, also in its own file (all 17 languages)

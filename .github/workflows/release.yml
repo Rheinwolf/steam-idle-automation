@@ -78,8 +78,8 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q python3 python3-pip gcc
-          # v3.7.9: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip >= 44.
-          python3 -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
+          # v3.7.9: apt's python3-cryptography (41) has no Argon2id (transfer package) -> pip; the messenger needs 47 (HPKE).
+          python3 -m pip install --break-system-packages --user "cryptography>=47" qrcodegen==1.8.0
           # Same command as tests.yml (GUI tests skip themselves without a display).
           python3 -m unittest discover -s tests
 

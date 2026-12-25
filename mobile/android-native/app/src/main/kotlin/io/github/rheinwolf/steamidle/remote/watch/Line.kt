@@ -4,6 +4,7 @@ import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.RelayError
+import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadLine
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
@@ -35,6 +36,7 @@ class Line(
 
     private val pokes = Channel<Unit>(Channel.CONFLATED)
     private var road: RoadLine? = null
+    private var roadOf: RelayWay? = null
     private var mayWait = false
     private var fails = 0
 
@@ -65,7 +67,7 @@ class Line(
     private suspend fun round() {
         val prefs = store.prefs()
         val pc = store.pcs().firstOrNull { it.id == id }
-        if (pc == null || !pc.notify) return sleep(60)
+        if (pc == null || !pc.watched) return sleep(60)
         name = pc.name
         Api.roadMode = prefs.road
         val api = news.api(pc)
@@ -75,6 +77,7 @@ class Line(
             val page = news.check(pc, prefs, api, if (asked) hold else 0)
             fails = 0
             tell(true)
+            news.settle(pc, api)
             val seen = if (prefs.liveUpdate) try { api.status() } catch (_: ApiError) { status } else null
             if (seen != status) { status = seen; onChange(this) }
             if (!api.far) {
@@ -92,13 +95,14 @@ class Line(
             return sleep(300) // wrong code, locked, …: only the user can help
         }
         mayWait = false
-        val way = pc.relay
+        val way = store.pcs().firstOrNull { it.id == id }?.relay // [News.settle] may just have learned a new one
+        if (way != roadOf) hangUp()
         if (way == null || !api.far && road == null || !prefs.liveRoad) {
             hangUp()
             return sleep(if (fine) prefs.roadMinutes * 60 else pause())
         }
         try {
-            if (road?.closed != false) road = RoadLine.open(way)
+            if (road?.closed != false) { road = RoadLine.open(way); roadOf = way }
         } catch (_: RelayError) {
             return sleep(pause())
         }
@@ -134,7 +138,7 @@ class Desk(private val store: Store, private val news: News, private val scope: 
     private val lines = LinkedHashMap<String, Pair<Line, Job>>()
 
     @Synchronized fun sync() {
-        val ids = store.pcs().filter { it.notify }.map { it.id }.toSet()
+        val ids = store.pcs().filter { it.watched }.map { it.id }.toSet()
         lines.keys.minus(ids).forEach { lines.remove(it)?.second?.cancel() }
         for (id in ids) lines[id]?.first?.poke() ?: Line(store, news, id) { tell() }.let { lines[id] = it to scope.launch { it.run() } }
         tell()

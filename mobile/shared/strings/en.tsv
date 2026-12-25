@@ -512,12 +512,103 @@ upd_err_install	Android did not install the update. %1$s
 upd_iphone	An iPhone does not allow an app from the computer to update itself. Load the file on your computer and install it the way you did the first time, for example with Sideloadly. Your paired PCs stay.
 upd_file	Get the file
 upd_tell_new	Tell me about new app versions
-net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
+fleet_role_read	Look only
+fleet_role_control	Control
+fleet_role_admin	Admin
+fleet_roles	Look only: sees everything, changes nothing. Control: starts and stops things on this PC. Admin: may manage the other phones as well.
+fleet_shared	Browser or older app (shared code)
+fleet_seen	Last seen %1$s · %2$s
+fleet_never	Not seen yet
+fleet_rename	Rename
+fleet_name	Name of this phone
+fleet_remove	Sign off
+fleet_remove_ask	Sign off %1$s? It is out at once, on the road too. The other phones stay. The pairing code changes, so browsers and older apps need the new one.
+fleet_shared_ask	Renew the shared code? Browsers and older apps then need the new one. Phones with a key of their own stay.
+fleet_removed	%1$s is signed off.
+fleet_admin_ask	Make %1$s an admin? It may then sign off other phones and change their rights.
+fleet_way_home	Wi-Fi (at home)
+fleet_way_other	another network
+fleet_out_title	This phone was signed off
+fleet_out_text	%1$s no longer lets this phone in. Nothing is broken: pair it again whenever you like, or remove the PC here.
+fleet_title	Manage phones
+fleet_mine	Rights of this phone
+fleet_me	this phone
+ch_title	Messenger
+ch_hint	Write from the PC to the phones and back, one to one or as a group. Nobody needs it. It is here anyway.
+ch_empty	Nobody to write to yet. Pair a phone and open the messenger there once.
+ch_no_msgs	Nothing here yet. Say something historic.
+ch_input	Message
+ch_send	Send
+ch_secret	Top secret
+ch_covered	Top secret. Tap to read.
+ch_burn	Self-destruct
+ch_burn_0	Never
+ch_burn_10	10 seconds
+ch_burn_60	1 minute
+ch_burn_3600	1 hour
+ch_burn_86400	1 day
+ch_day_7	7 days
+ch_day_14	14 days
+ch_day_30	30 days
+ch_day_90	90 days
+ch_day_365	1 year
+ch_waiting	Waiting
+ch_sent	Sent
+ch_failed	Not delivered
+ch_read	Read
+ch_group_new	New group
+ch_group_name	Group name
+ch_group_edit	Edit group
+ch_group_left	You are no longer in this group.
+ch_group_owner	Only the device that made the group can change it.
+ch_delete_chat	Delete chat
+ch_delete_chat_ask	Delete this chat on this device? The others keep theirs. You leave a group by this.
+ch_delete_msg	Delete message
+ch_delete_msg_ask	Delete this message? One of your own goes on the other devices too.
+ch_copy	Copy
+ch_you	You
+ch_gone	This device is no longer paired. You can still read the chat.
+ch_no_rights	The PC does not let this phone write.
+ch_number	Safety number
+ch_number_hint	Compare these digits on both devices. If they are the same, nobody sits in between.
+ch_number_same	The numbers are the same
+ch_unchecked	Encrypted, number not compared yet
+ch_checked	Encrypted and compared
+ch_key_new	%1$s shows a new key. After a reinstall that is normal, otherwise it is suspicious. Nothing is sent until you agree.
+ch_key_accept	Accept new key
+ch_safe	What is protected
+ch_safe_1	Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle.
+ch_safe_2	The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
+ch_safe_3	Letter keys are replaced regularly and thrown away. What somebody records today can no longer be opened a few weeks later, not even with a stolen device.
+ch_safe_4	Not protected: an unlocked or infected device, screenshots, somebody looking over your shoulder. Until you compare the safety number, the first key is taken on trust. Future quantum computers could open recorded letters.
+ch_safe_5	No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
+ch_off_pc	The messenger is switched off on the PC.
+ch_missing	The PC does not offer the messenger. It needs version 4.9.6 or newer, an encrypted connection, and the messenger switched on in its settings.
+ch_note_one	New message
+ch_note_from	New message from %1$s
+ch_note_many	New messages: %1$s
+ch_wipe	Destroy all messages
+ch_wipe_ask	Delete all messages on this device? There is no way back, not even for spies.
+ch_earlier	Earlier messages
+chat_note	Notification for new messages
+chat_note_off	None
+chat_note_some	Only that there is one
+chat_note_name	Who wrote
+chat_note_full	The text too
+chat_receipts	Tell the others what I have read
+chat_secret	Cover new messages (top secret)
+chat_burn	New messages destroy themselves after reading
+chat_key_days	New letter key after
+chat_keep_days	Delete messages on this device after
+ch_day_1	1 day
+chat_shots	No screenshots of chats
+chat_shade	Cover chats in the app switcher
+net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
 net_state_offline	No internet for %s. The games keep running.
 net_good	The PC was offline, but all is well
 net_good_sub	The games did not even notice.

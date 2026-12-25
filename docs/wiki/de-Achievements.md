@@ -77,3 +77,11 @@ Mit API-Key siehst du *freigeschaltet / gesamt* für jedes Spiel sofort, und Spi
 Rechtsklick auf ein Spiel → *Statistiken bearbeiten (Werte ändern) …* öffnet alle Statistiken des Spiels: Name, aktueller Wert, Standardwert und die Grenzen, die das Spiel vorgibt. Zeile antippen, neuen Wert eintippen (`1 000`, `1,5` und `1.5` funktionieren) und *Speichern* drücken. Bevor etwas zu Steam geht, prüft das Programm die Regeln des Spiels: unter dem Minimum, über dem Maximum oder kleiner als vorher bei einer Statistik, die nur steigen darf, wird gesperrt; ein größerer Sprung als das Spiel pro Speichern erlaubt oder eine sehr große Änderung zeigt eine Warnung. 🔒 markiert geschützte Statistiken (nur der Server des Spiels darf sie ändern), ⌀ Durchschnittswerte (nur lesbar).
 
 Vor jedem Speichern landen die alten Werte in `stats_backups/<AppID>/` im Datenordner; *Sicherung …* holt sie zurück. *Alles zurücksetzen …* (vorher in den Einstellungen einschalten) setzt jede Statistik zurück, auf Wunsch auch jedes Achievement – das kann Steam nicht rückgängig machen. Alle Optionen stehen unter *Einstellungen → Statistik- & Achievement-Editor*; siehe die [Einstellungs-Referenz](de-Settings-Reference).
+
+## Achievement-Sets mit Zielen (4.9.7)
+
+- **Reiter „Sets“:** Rechtsklick auf ein Spiel → Achievements → „Sets“. Jedes Update, jedes DLC und jede Klasse, die Steam als Set führt, bekommt eine eigene Zeile mit Balken, dem, was noch fehlt, und dem, was unerreichbar ist.
+- **Ein Ziel je Set:** 50%, eine feste Zahl oder 0, damit ein Set zu bleibt. „Bis zum Ziel freischalten“ schaltet genau so viel frei, standardmäßig die häufigsten zuerst.
+- **Der Lauf hält sich daran:** Sind alle Sets am Ziel, wird das Spiel abgehakt und der Platz geht ans nächste. Ein neues Ziel öffnet es wieder.
+- **Auch von Hand:** Achievements fehlender DLCs und archivierte sind mit 🧩 markiert und werden beim Freischalten von Hand ausgelassen, wie es der Lauf schon tat.
+- **Ein ehrliches Ergebnis:** Nach dem Speichern sieht das Programm noch einmal nach und sagt, wie viele Steam ausgelassen, abgelehnt oder zurückgenommen hat.

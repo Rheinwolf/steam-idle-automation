@@ -187,6 +187,16 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dlc_retry_days` | 7 | Sprawdzaj takie gry ponownie po (dniach) (4.8.3) |
 | `dlc_click_minutes` | 10 | Sprawdź ponownie po otwarciu DLC w Steam (minuty) (4.8.3) |
 | `dlc_price_hours` | 24 | Przechowuj ceny brakujących DLC (godziny) (4.8.3) |
+| `achs_on` | wł. | Strona „Zestawy” w oknie osiągnięć (4.9.7) |
+| `achs_run` | wł. | Tryb automatyczny trzyma się celów (4.9.7) |
+| `achs_goal` | 100 | Cel na zestaw (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Cel na zestaw DLC (%) (4.9.7) |
+| `achs_pick` | common | Które najpierw poniżej 100 %: `common` = Najpierw najczęstsze (zalecane), `rare` = Najpierw najrzadsze, `order` = W kolejności gry, `random` = Losowo (4.9.7) |
+| `achs_sort` | steam | Kolejność zestawów: `steam` = Jak na Steamie, `name` = Według nazwy, `least` = Najpierw najmniejszy postęp, `most` = Najpierw największy postęp, `size` = Najpierw największy zestaw (4.9.7) |
+| `achs_show` | all | Zestawy pokazywane na początku: `all` = Wszystkie zestawy, `open` = Do zrobienia, `done` = U celu, `closed` = Nieosiągalne (4.9.7) |
+| `achs_single` | wł. | Także dla gier z jednym zestawem (4.9.7) |
+| `achs_column` | wł. | Kolumna „Zestaw” na liście osiągnięć (4.9.7) |
+| `achs_english` | wył. | Nazwy zestawów po angielsku (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `limit_watch` | wł. | Powiadom, gdy sam uruchamiam grę, a wszystkie miejsca Steam są zajęte (4.4.2) |
 | `limit_watch_action` | `room` | Co się wtedy dzieje: `tell` = Tylko powiadom / `room` = Powiadom, a gra w idle zwolni miejsce |
@@ -466,6 +476,26 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_relay_actions` | on | Steruj także poza domem (wyłączone: tylko podgląd) |
 | `remote_relay_login` | on | Logowanie do Steam także poza domem |
 | `remote_relay_log` | on | Pokazuj dziennik także poza domem |
+| `remote_phones` (4.9.5) | – | Sparowane telefony z kluczami i uprawnieniami, zapisane w postaci zaszyfrowanej |
+| `remote_new_role` | `control` | Uprawnienia nowo sparowanych telefonów (`read`, `control`) |
+| `remote_relay_admin` | wł. | Telefony admina mogą zarządzać telefonami także poza domem |
+| `remote_control_login` | wł. | Telefony z rolą „Sterowanie” mogą też logować się do Steam |
+| `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
+| `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
+| `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
+| `chat_on` (4.9.6) | wł. | Komunikator między tym komputerem a telefonami |
+| `chat_between` | wł. | Telefony mogą pisać do siebie |
+| `chat_read_only` | wł. | Telefony tylko do podglądu mogą pisać |
+| `chat_road` | wł. | Także poza domem, przez Twoją skrzynkę Cloudflare |
+| `chat_receipts` | wł. | Pokazuj innym, co przeczytano |
+| `chat_sound` | wł. | Dźwięk przy nowych wiadomościach |
+| `chat_secret` | wył. | Zakrywaj nowe wiadomości (ściśle tajne) |
+| `chat_enter` | wł. | Enter wysyła, Shift + Enter daje nowy wiersz |
+| `chat_note` | `name` | Powiadomienie o nowych wiadomościach (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Nowe wiadomości niszczą się po przeczytaniu (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Usuwaj wiadomości na tym urządzeniu po (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Niedostarczone wiadomości czekają (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nowy klucz do listów po (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Zapisuj historię pingów |
 | `ping_keep_days` | 365 | Przechowuj pingi (dni). 0 = na zawsze. Przechowywanych jest najwyżej 4000 najnowszych pomiarów. |
 | `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |
@@ -580,5 +610,6 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stats_save_wait_seconds` | 5 | sekundy oczekiwania, aż Steam zapisze |
 | `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | pytaj przed odblokowaniem/zablokowaniem / wczytuj globalne procenty |
-| `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | zmieniaj mimo to chronione osiągnięcia |
+| `achv_allow_closed` | `false` | Próbuj też osiągnięć z brakujących DLC i zarchiwizowanych (4.9.7) |

@@ -560,6 +560,17 @@ class Settings:
     dlc_prices: bool = True
     dlc_price_hours: int = 24
     dlc_button: bool = True
+    # v4.9.7 achievement sets and their goals (ach_sets.DEFAULTS explains all of them)
+    achs_on: bool = True
+    achs_run: bool = True
+    achs_goal: int = 100
+    achs_goal_dlc: int = 100
+    achs_pick: str = "common"
+    achs_sort: str = "steam"
+    achs_show: str = "all"
+    achs_single: bool = True
+    achs_column: bool = True
+    achs_english: bool = False
     # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
     limit_watch: bool = True
     limit_watch_action: str = "room"
@@ -738,6 +749,28 @@ class Settings:
     remote_cert_every: int = 30           # with "interval": renew after this many …
     remote_cert_unit: str = "days"        # … "days" or "weeks"
     remote_pair_secret: str = ""          # proves renewed certificates to paired phones; new with "New code"
+    # v4.9.5: every phone by itself, with rights (see phones.py)
+    remote_phones: str = ""               # the paired phones with their secrets (stored encrypted)
+    remote_new_role: str = "control"      # what a newly paired phone may do, and the shared code: "read" | "control"
+    remote_control_login: bool = True     # phones that may control may sign in to Steam as well; off = only admin phones
+    remote_read_log: bool = True          # phones that may only look see the log too
+    remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
+    remote_phone_note: bool = True        # message on this PC when a phone was paired
+    remote_away_days: int = 0             # sign off phones that did not ask for so many days, 0 = never
+    # v4.9.6 messenger between this PC and the phones, end-to-end encrypted (see chat_options.py)
+    chat_on: bool = True
+    chat_between: bool = True             # phones may write to each other
+    chat_read_only: bool = True           # phones that may only look may write
+    chat_road: bool = True                # also over the own Cloudflare mailbox
+    chat_receipts: bool = True            # tell the others what was read here
+    chat_sound: bool = True
+    chat_secret: bool = False             # new messages start covered
+    chat_enter: bool = True               # Enter sends
+    chat_note: str = "name"               # notification on this PC: off | some | name | full
+    chat_burn: int = 0                    # new messages destroy themselves so many seconds after reading: 0, 10, 60, 3600, 86400
+    chat_keep_days: int = 0               # delete older messages here: 0 = never, 1, 7, 30, 90, 365
+    chat_days: int = 14                   # so long letters wait for their reader: 1, 7, 14, 30
+    chat_key_days: int = 7                # a new letter key every 1, 7 or 30 days
     ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766
@@ -1322,6 +1355,7 @@ class Settings:
     achv_fetch_percent: bool = True
     achv_default_filter: str = "all"
     achv_allow_protected: bool = False
+    achv_allow_closed: bool = False
     steam_library: str = "steamclient"  # "steamclient" = Steam's own steamclient64.dll (default); "game" = debug: a game's steam_api64.dll
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
@@ -1654,9 +1688,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper, outlets, phone_push, remote_relay
-    for key, value in (phone_push.options_from(settings) | outlets.options_from(settings)
-                       | remote_relay.options_from(settings)).items():
+    from . import chat_options, event_helper, outlets, phone_push, phones, remote_relay
+    for key, value in (phone_push.options_from(settings) | outlets.options_from(settings) | remote_relay.options_from(settings)
+                       | phones.options_from(settings) | chat_options.options_from(settings)).items():
         setattr(settings, key, value)
     from . import ping_history
     for key, value in ping_history.options_from(settings).items():
@@ -1703,10 +1737,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
+    from . import ach_sets, dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

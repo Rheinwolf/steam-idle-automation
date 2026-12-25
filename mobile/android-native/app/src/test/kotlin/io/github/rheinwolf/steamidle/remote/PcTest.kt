@@ -2,19 +2,27 @@ package io.github.rheinwolf.steamidle.remote
 
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
+import io.github.rheinwolf.steamidle.remote.core.ChatClient
+import io.github.rheinwolf.steamidle.remote.core.ChatPost
+import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RelayError
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.RoadLine
+import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.WrongCert
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
+import io.github.rheinwolf.steamidle.remote.core.b64
+import io.github.rheinwolf.steamidle.remote.core.random
+import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.Line
 import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.Dispatchers
@@ -36,6 +44,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.json.JSONObject
+import java.io.File
 import java.util.Collections
 import java.util.Locale
 
@@ -43,6 +53,7 @@ import java.util.Locale
  * Against the REAL server of the PC program, in three versions:
  *   python mobile/tool/fake_pc.py --port 18765 --signed-in &                 SIA_FAKE_PC=127.0.0.1:18765
  *   python mobile/tool/fake_pc.py --port 18766 --tls &                       SIA_FAKE_PC_TLS=127.0.0.1:18766
+ *   python mobile/tool/fake_pc.py --port 18769 --tls --admin &               SIA_FAKE_PC_ADMIN=127.0.0.1:18769
  *   python tests/fake_relay.py --port 18767 --access AAA… (43 × A) &
  *   python mobile/tool/fake_pc.py --port 18768 --tls --relay http://127.0.0.1:18767 --relay-access AAA… &   SIA_FAKE_PC_ROAD=127.0.0.1:18768
  */
@@ -122,7 +133,7 @@ class PcTest {
     @Test fun renewedCertificateNeedsAProof() = runBlocking {
         val real = sealed("SIA_FAKE_PC_TLS"); val old = real.copy(fp = "ab".repeat(32))
         var stored = ""
-        assertTrue(Api(old, onPin = { stored = it }).status().host.isNotEmpty())
+        assertTrue(Api(old) { stored = it(old).fp }.status().host.isNotEmpty())
         assertEquals(real.fp, stored)
         refuses<WrongCert> { Api(old.copy(secret = "wrong-secret")).status() }
         refuses<WrongCert> { Api(old.copy(secret = "")).status() }
@@ -159,6 +170,131 @@ class PcTest {
             Api.forgetWays()
             assertTrue(Api(home.copy(relay = bad)).status().host.isNotEmpty()) // at home it does not matter
         }
+    }
+
+    /** Everything the PC teaches stays with this one, as in the app. */
+    private class Kept(var pc: Pc) { val api get() = Api(pc) { work -> pc = work(pc) } }
+    private suspend fun joined(env: String) = Kept(sealed(env).copy(key = random(32).b64())).apply { api.run { settle(ping(), status()) } }
+
+    @Test fun everyPhoneHasItsOwnKeyAndRights() = runBlocking {
+        val boss = joined("SIA_FAKE_PC_TLS"); val kid = joined("SIA_FAKE_PC_TLS")
+        assertTrue(boss.pc.own && kid.pc.own && boss.pc.phone != kid.pc.phone)
+        assertTrue(Regex("^SIA-PHONE [a-z0-9]{12} \\d{8}$").matches(kid.api.ticket()))
+        assertEquals("control", kid.api.status().me!!.role)
+        kid.api.run { settle(ping(), status()) } // again changes nothing
+        assertEquals(403, refuses<Refused> { kid.api.phones() }.code)
+        val again = Kept(kid.pc.copy(phone = "")).apply { api.run { settle(ping(), status()) } }
+        assertEquals(kid.pc.phone, again.pc.phone) // the same key is the same phone
+        assertEquals("127.0.0.1", Api.discover(kid.pc.key, kid.pc.port, "127.0.0.1"))
+        val moved = Kept(kid.pc.copy(fp = "ab".repeat(32)))
+        assertTrue(moved.api.status().host.isNotEmpty()) // a renewed certificate, proven with the phone's own key
+        assertEquals(kid.pc.fp, moved.pc.fp)
+        val strange = Kept(kid.pc.copy(phone = "nobody123456"))
+        assertEquals("", strange.api.status().me!!.id) // a PC that forgot it: the shared code still opens
+        assertFalse(strange.pc.own)
+        kid.api.manage("leave")
+        refuses<SignedOut> { kid.api.status() }
+        assertTrue(kid.pc.gone)
+        assertTrue(boss.api.status().me!!.id == boss.pc.phone)
+        boss.api.manage("leave")
+    }
+
+    @Test fun anAdminPhoneManagesTheOthers() = runBlocking {
+        val boss = joined("SIA_FAKE_PC_ADMIN"); val other = joined("SIA_FAKE_PC_ADMIN")
+        assertTrue(boss.api.status().me!!.admin)
+        suspend fun row() = boss.api.phones().first.single { it.id == other.pc.phone }
+        boss.api.manage("rename", other.pc.phone, "name" to "Fridge")
+        assertEquals("Fridge", row().name)
+        boss.api.manage("role", other.pc.phone, "role" to "read")
+        val me = other.api.status().me!!
+        assertFalse(me.may("playtime_start"))
+        assertEquals(403, refuses<Refused> { other.api.action("set_playtime_slots", mapOf("value" to 3)) }.code) // not only hidden: the PC says no
+        boss.api.manage("role", other.pc.phone, "role" to "control")
+        other.api.action("set_playtime_slots", mapOf("value" to 3))
+        assertEquals(403, refuses<Refused> { other.api.manage("remove", boss.pc.phone) }.code)
+        boss.api.manage("remove", other.pc.phone)
+        refuses<SignedOut> { other.api.status() }
+        assertTrue(boss.api.phones().first.none { it.id == other.pc.phone })
+        boss.api.manage("leave")
+    }
+
+    private suspend fun ChatClient.until(post: ChatPost, done: (ChatState) -> Boolean) = withTimeout(15_000) { while (!done(now)) { delay(100); sync(post) } }
+
+    /** The pretend PC repeats everything, with the same seal and the same fuse. */
+    private suspend fun talks(phone: Kept) {
+        val chat = ChatClient(JSONObject())
+        val post = phone.api.post
+        chat.sync(post)
+        assertEquals(phone.pc.phone, chat.now.me)
+        assertEquals("GAMING-PC", chat.now.title("pc"))
+        assertEquals(60, chat.number("pc").count { it.isDigit() })
+        assertTrue(chat.write("pc", "00000000", secret = true, burn = 3600))
+        chat.until(post) { s -> s.chats["pc"]!!.msgs.let { it.size == 2 && it[0].read == listOf("pc") } }
+        val answer = chat.now.chats["pc"]!!.msgs[1]
+        assertTrue(answer.text == "00000000" && answer.secret && answer.burn == 3600 && answer.from == "pc" && !answer.open)
+    }
+
+    @Test fun messengerAtHome() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_TLS")
+        assertTrue(phone.api.ping().has("chat"))
+        talks(phone)
+        phone.api.manage("leave")
+        refuses<SignedOut> { phone.api.post.box() } // signed off: not one letter more
+        Unit
+    }
+
+    @Test fun messengerOnTheRoad() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_ROAD")
+        phone.pc = phone.pc.copy(port = 1)
+        withTimeout(10_000) { while (try { phone.api.status(); false } catch (_: RoadError) { true }) delay(200) }
+        assertTrue(phone.api.far)
+        talks(phone)
+        phone.api.manage("leave")
+    }
+
+    @Test fun messageRingsWhileTheAppIsClosed() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_TLS")
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full")) }
+        val got = Collections.synchronizedList(ArrayList<Letter>())
+        val line = Line(store, News(store, ring = { _, letter -> got += letter }) { _, _, _, _ -> }, phone.pc.id)
+        val job = launch(Dispatchers.IO) { line.run() }
+        try {
+            val chat = store.chat(phone.pc.id)
+            withTimeout(15_000) { while (!chat.now.canWrite("pc")) delay(50) } // the service opens the messenger by itself
+            assertTrue(chat.write("pc", "moo"))
+            chat.sync(phone.api.post)
+            withTimeout(15_000) { while (got.isEmpty()) delay(20) }
+            assertEquals(listOf(Letter("pc", "GAMING-PC", "moo")), got.toList())
+            assertEquals(2, store(store.let { folder.root.listFiles()!!.single { f -> f.isDirectory && File(f, "chat-p").exists() } }).chat("p").now.chats["pc"]!!.msgs.size) // it is on the disk
+        } finally {
+            job.cancel()
+            phone.api.manage("leave")
+        }
+    }
+
+    @Test fun signedOffOnTheRoad() = runBlocking {
+        val one = joined("SIA_FAKE_PC_ROAD"); val two = joined("SIA_FAKE_PC_ROAD")
+        assertTrue(one.pc.relay != null && one.pc.relay != two.pc.relay && one.pc.road.length > 5)
+        for (p in listOf(one, two)) p.pc = p.pc.copy(port = 1)
+        withTimeout(10_000) { while (try { two.api.status(); false } catch (_: RoadError) { true }) delay(200) } // the box hears of it a second later
+        assertEquals(one.pc.phone, one.api.status().me!!.id)
+        val line = RoadLine.open(one.pc.relay!!)!!
+        one.api.manage("leave")
+        withTimeout(10_000) { while (!line.closed) line.next(200) }
+        refuses<SignedOut> { one.api.status() }
+        assertTrue(one.pc.gone && one.pc.relay == null)
+        assertEquals(two.pc.phone, two.api.status().me!!.id)
+    }
+
+    @Test fun theServiceSaysItOnce() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_TLS")
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) } }
+        val said = ArrayList<String>()
+        val news = News(store) { _, id, body, _ -> if (id == News.OUT) said += body }
+        phone.api.manage("leave")
+        news.checkAll(); news.checkAll()
+        assertEquals(1, said.size)
+        assertTrue(store.pcs().single().gone)
     }
 
     /** Opens the line, asks for a test message and waits for it. */

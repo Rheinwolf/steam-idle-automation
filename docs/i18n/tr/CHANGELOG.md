@@ -16,6 +16,24 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Her yerin kendi kuralları var:** hangi bildirimler, oyun adlarıyla veya adsız, sessiz veya sesli. Sessiz saatler, toplama ve günlük sınır hepsi için geçerlidir. Home Assistant ve kendi adresiniz ayrıca düzenli yaşam belirtisi alabilir.
 - **Önce dene, sonra güven:** her yerin bir deneme düğmesi vardır ve neyin yanlış olduğunu açıkça söyler. Telegram sohbeti tek düğmeyle bulunur. Bir hizmet takılırsa diğerleri ve oyunlar devam eder.
 
+## [4.9.6] – 2026-12-25
+
+### Eklendi – PC ile telefonlar arasında uçtan uca şifreli mesajlaşma
+- **Birbirinize yazın:** Yeni *Mesajlaşma* sayfası PC'den telefona ve telefondan PC'ye mesaj gönderir. Birden fazla telefon varsa tekli sohbetler ve gruplar olur, telefondan telefona da. Evde Wi-Fi ile, dışarıda kendi Cloudflare posta kutunuz üzerinden.
+- **Uçtan uca şifreli:** Gönderen cihaz her mesajı mühürler ve yalnızca alıcılar açabilir. Ne Cloudflare ne de iki telefon arasında ortadaki PC okuyabilir. Eski anahtarlar düzenli olarak atılır ve oturumu kapatılan telefon yeni mesaj almaz.
+- **Çok gizli:** Mesajları biri dokunana kadar örtün, okunduktan sonra kendilerini yok etmelerini sağlayın, 60 haneli güvenlik numarasını karşılaştırın veya her şeyi tek düğmeyle yok edin.
+- **Siz karar verirsiniz:** Bir bildirimin ne kadarını ele verdiği, okuduğunuzu başkalarının görüp görmediği, mesajların ne kadar kaldığı ve anahtarların ne sıklıkla değiştiği. Uygulamadaki “Neler korunuyor” neyin güvenli olup neyin olmadığını söyler.
+- **Dürüst olmak gerekirse:** Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
+
+## [4.9.5] – 2026-12-25
+
+### Eklendi – Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var
+- **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.
+- **Yetkiler:** Her telefon için Yalnızca bakma, Kumanda veya Yönetici. Diğerlerini yalnızca yönetici telefon yönetebilir. Bilgisayar yetkileri her istekte denetler; uygulama yalnızca izin verilmeyeni gizler.
+- **Çıkarılan dışarıdadır, yolda da:** Her telefonun artık bilgisayar ve Cloudflare posta kutusu için kendi anahtarı var. Şimdiye kadar yeni bir kod, posta kutusunu eski telefonlara kapatmıyordu. Bilgisayar eski bir posta kutusunu bir kez daha kurmanı ister; telefonlar bunu fark etmez.
+- **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
+- **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
+
 ## [4.9.4] – 2026-12-25
 
 ### Değişti – Yıldırım başlangıç ve büyük temizlik

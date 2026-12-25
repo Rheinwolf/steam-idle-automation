@@ -53,13 +53,21 @@ struct PC: Codable, Equatable, Identifiable {
     var offlineAlerted: Bool = false
     /// The way to this PC on the road, learned from it at home (v4.5.9); nil = none.
     var relay: RelayWay?
+    /// The secret only this phone knows; the PC gets it once and then lets this phone in by it (v4.9.5).
+    var key: String = ""
+    /// The number the PC gave this phone; empty = it still signs with the shared pairing secret.
+    var phone: String = ""
+    /// Somebody signed this phone off.
+    var gone: Bool = false
+    /// Which way on the road [relay] stands for, as the PC names it.
+    var road: String = ""
 
     init(id: String, host: String, port: Int, token: String, name: String? = nil) {
         self.id = id; self.host = host; self.port = port; self.token = token; self.name = name ?? host
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, host, port, token, name, app, os, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay
+        case id, host, port, token, name, app, os, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay, key, phone, gone, road
     }
 
     init(from decoder: Decoder) throws {
@@ -81,9 +89,18 @@ struct PC: Codable, Equatable, Identifiable {
         lastOkMs = (try? c.decode(Int.self, forKey: .lastOkMs)) ?? 0
         offlineAlerted = (try? c.decode(Bool.self, forKey: .offlineAlerted)) ?? false
         relay = try? c.decode(RelayWay.self, forKey: .relay)
+        key = (try? c.decode(String.self, forKey: .key)) ?? ""
+        phone = (try? c.decode(String.self, forKey: .phone)) ?? ""
+        gone = (try? c.decode(Bool.self, forKey: .gone)) ?? false
+        road = (try? c.decode(String.self, forKey: .road)) ?? ""
     }
 
     var encrypted: Bool { !fp.isEmpty }
+    /// The PC knows this phone by its own key.
+    var own: Bool { !phone.isEmpty && !key.isEmpty }
+    /// What the one-time codes and the letters are made with.
+    var sign: String { own ? key : secret }
+    var watched: Bool { notify && !gone }
     var baseURL: String { "\(encrypted ? "https" : "http")://\(host.contains(":") ? "[\(host)]" : host):\(port)" }
     var programLabel: String {
         app.isEmpty && os.isEmpty ? "" : t("app_desktop") + (os.isEmpty ? "" : " (\(os))")
@@ -100,6 +117,10 @@ struct Ping {
     var canPush: Bool { capabilities.contains("push") }
     /// The PC sends a test the way all news go (v4.7.5+).
     var canNotifyTest: Bool { capabilities.contains("action:notify_test") }
+    /// Every phone has a key and rights of its own (v4.9.5+).
+    var canPhones: Bool { capabilities.contains("phones") }
+    /// The messenger is switched on there (v4.9.6+).
+    var canChat: Bool { capabilities.contains("chat") }
     /// The PC can be reached on the road (v4.5.9+).
     var canRelay: Bool { capabilities.contains("relay") }
     /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
@@ -145,6 +166,33 @@ struct LoginInfo: Equatable {
         if link.range(of: #"\Ahttps://s\.team/q/[0-9]{1,4}/[0-9]{1,20}\z"#, options: .regularExpression) != nil { url = URL(string: link) }
     }
 }
+
+/// What this phone may do. The PC checks it at every request; this only hides what would be refused.
+struct Me: Equatable {
+    var id = "", role = "", road = "-"
+    var login = true
+
+    init(_ j: JSON) {
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true)
+        let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
+    }
+    var admin: Bool { role == "admin" }
+    func may(_ action: String) -> Bool { role != "read" && (login || !action.hasPrefix("steam_login")) }
+}
+
+/// A paired phone, as an admin phone sees it.
+struct Paired: Identifiable, Equatable {
+    var id = "", name = "", facts = "", role = "", seen = 0, way = ""
+
+    init(_ j: JSON) {
+        id = J.s(j["id"]); name = J.s(j["name"]); role = J.s(j["role"]); seen = J.i(j["seen"]); way = J.s(j["way"])
+        let model = J.s(j["model"]), app = J.s(j["app"])
+        facts = [model == name ? "" : model, J.s(j["os"]), app.isEmpty ? "" : "v\(app)"].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+}
+
+/// [shared]: everybody who comes in with the shared pairing code, nil while nobody does.
+struct Fleet: Equatable { var phones: [Paired]; var shared: Paired? }
 
 struct Library { var total = 0; var loading = false; var source = "" }
 
@@ -235,6 +283,7 @@ struct Status {
     var tripwire: Tripwire?      // PC v4.3.7+
     var events: SteamEvents?     // PC v4.0.5+, not in server mode
     var net: Net?                // PC v4.8.9+
+    var me: Me?                  // PC v4.9.5+
 
     init() {}
     init(_ j: JSON) {
@@ -255,6 +304,7 @@ struct Status {
         tripwire = (j["tripwire"] as? JSON).map(Tripwire.init)
         events = (j["steam_events"] as? JSON).map(SteamEvents.init)
         net = (j["net"] as? JSON).map(Net.init)
+        me = (j["me"] as? JSON).map(Me.init)
     }
 }
 

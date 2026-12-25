@@ -53,14 +53,14 @@ jobs:
           sudo apt-get install -y python3 python3-pip gcc
           echo "PYTHON_BIN=$(command -v python3)" >> "$GITHUB_ENV"
 
-      - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id >= 44)
+      - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id, HPKE >= 47)
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             # apt ships 41 (no Argon2id); the transfer package needs >= 44.
-            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=44" qrcodegen==1.8.0
+            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=47" qrcodegen==1.8.0
           else
-            python -m pip install "cryptography>=44" qrcodegen==1.8.0
+            python -m pip install "cryptography>=47" qrcodegen==1.8.0
           fi
 
       - name: Compile
@@ -94,7 +94,7 @@ jobs:
           git checkout -q FETCH_HEAD
 
       - name: Build
-        run: docker build -q -f packaging/server/Dockerfile -t steam-idle-server .
+        run: docker build --progress=plain -f packaging/server/Dockerfile -t steam-idle-server .
 
       - name: Start, ask, stop
         run: packaging/server/smoke.sh steam-idle-server
@@ -150,15 +150,16 @@ jobs:
 
       - name: Test against the real remote server
         run: |
-          python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y python3-cryptography
+          python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
           python3 mobile/tool/fake_pc.py --port 18765 --signed-in &
           python3 mobile/tool/fake_pc.py --port 18766 --tls &
+          python3 mobile/tool/fake_pc.py --port 18769 --tls --admin &
           box=$(printf 'A%.0s' $(seq 43))
           python3 tests/fake_relay.py --port 18767 --access "$box" &
           sleep 1
           python3 mobile/tool/fake_pc.py --port 18768 --tls --relay http://127.0.0.1:18767 --relay-access "$box" &
           sleep 2
-          export SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 SIA_FAKE_PC_ROAD=127.0.0.1:18768
+          export SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 SIA_FAKE_PC_ADMIN=127.0.0.1:18769 SIA_FAKE_PC_ROAD=127.0.0.1:18768
           cd mobile/android-native
           ./gradlew :app:testDebugUnitTest --console=plain
 
@@ -208,7 +209,7 @@ jobs:
 
       - name: Build the app and the tour
         run: |
-          python3 -c 'import cryptography' 2>/dev/null || sudo apt-get install -y python3-cryptography
+          python3 -m pip install -q --break-system-packages --user "cryptography>=47"  # the messenger needs HPKE
           cd mobile/android-native
           # v4.9.0: first a pretend newer version, then the app that updates itself to it
           github=-Psia.updates=http://10.0.2.2:18791

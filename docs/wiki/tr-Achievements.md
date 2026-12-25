@@ -77,3 +77,11 @@ API anahtarıyla her oyun için *açılan / toplam* hemen görünür ve %100'dek
 Bir oyuna sağ tık → *İstatistikleri düzenle (değerleri değiştir) …* oyunun tüm istatistiklerini açar: ad, mevcut değer, varsayılan ve oyunun koyduğu sınırlar. Bir satıra dokunun, yeni değeri yazın (`1 000`, `1,5` ve `1.5` çalışır) ve *Kaydet*'e basın. Steam'e bir şey gitmeden önce program oyunun kurallarını denetler: minimumun altı, maksimumun üstü ya da yalnızca artabilen bir istatistikte öncekinden düşük değer engellenir; oyunun kayıt başına izin verdiğinden büyük bir sıçrama veya çok büyük bir değişiklik uyarı gösterir. 🔒 korumalı istatistikleri (yalnızca oyunun sunucusu değiştirebilir), ⌀ ortalamaları (salt okunur) işaretler.
 
 Her kayıttan önce eski değerler veri klasöründeki `stats_backups/<AppID>/` içine gider; *Yedek …* onları geri getirir. *Her şeyi sıfırla …* (önce ayarlardan açın) her istatistiği, istenirse her başarımı da sıfırlar – Steam bunu geri alamaz. Tüm seçenekler *Ayarlar → İstatistik ve başarım düzenleyici* altındadır; [ayarlar başvurusuna](tr-Settings-Reference) bakın.
+
+## Hedefli başarım setleri (4.9.7)
+
+- **“Setler” sekmesi:** Oyuna sağ tık → başarımlar → “Setler”. Steam'in set olarak listelediği her güncelleme, DLC veya sınıf; çubuk, kalanlar ve ulaşılamayanlarla kendi satırını alır.
+- **Set başına hedef:** 50%, bir sayı ya da dokunmamak için 0. “Hedefe kadar aç” tam o kadarını açar, varsayılan olarak önce en yaygın olanları.
+- **Otomatik çalışma buna uyar:** Tüm setler hedefindeyse oyun işaretlenir, yeri sıradakine geçer. Yeni bir hedef oyunu yeniden açar.
+- **Elle de:** Eksik DLC'lerin başarımları ve arşivlenenler 🧩 ile işaretlenir ve elle açarken atlanır; otomatik çalışma bunu zaten yapıyordu.
+- **Dürüst sonuç:** Program kaydettikten sonra yeniden bakar ve Steam'in kaç tanesini atladığını, reddettiğini ya da geri aldığını söyler.

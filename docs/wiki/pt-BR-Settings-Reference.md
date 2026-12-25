@@ -187,6 +187,16 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `dlc_retry_days` | 7 | Verificar esses jogos de novo após (dias) (4.8.3) |
 | `dlc_click_minutes` | 10 | Verificar de novo após abrir uma DLC na Steam (minutos) (4.8.3) |
 | `dlc_price_hours` | 24 | Guardar preços das DLCs em falta (horas) (4.8.3) |
+| `achs_on` | sim | Página "Conjuntos" na janela de conquistas (4.9.7) |
+| `achs_run` | sim | O modo automático respeita as metas (4.9.7) |
+| `achs_goal` | 100 | Meta por conjunto (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Meta por conjunto de DLC (%) (4.9.7) |
+| `achs_pick` | common | Quais vêm primeiro abaixo de 100 %: `common` = Primeiro as mais comuns (recomendado), `rare` = Primeiro as mais raras, `order` = Na ordem do jogo, `random` = Aleatória (4.9.7) |
+| `achs_sort` | steam | Ordem dos conjuntos: `steam` = Como na Steam, `name` = Por nome, `least` = Primeiro os menos avançados, `most` = Primeiro os mais avançados, `size` = Primeiro o maior (4.9.7) |
+| `achs_show` | all | Conjuntos mostrados ao abrir: `all` = Todos os conjuntos, `open` = Pendentes, `done` = Na meta, `closed` = Fora de alcance (4.9.7) |
+| `achs_single` | sim | Também em jogos com um só conjunto (4.9.7) |
+| `achs_column` | sim | Coluna "Conjunto" na lista de conquistas (4.9.7) |
+| `achs_english` | não | Nomes dos conjuntos em inglês (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
 | `limit_watch` | sim | Avisar quando eu mesmo iniciar um jogo e todas as vagas do Steam estiverem ocupadas (4.4.2) |
 | `limit_watch_action` | `room` | O que acontece então: `tell` = Apenas avisar / `room` = Avisar, e um jogo em idle cede a vaga |
@@ -466,6 +476,26 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_relay_actions` | on | Controlar também fora de casa (desligado: só olhar) |
 | `remote_relay_login` | on | Login na Steam também fora de casa |
 | `remote_relay_log` | on | Mostrar o registro também fora de casa |
+| `remote_phones` (4.9.5) | – | Os celulares pareados com chaves e permissões, salvos criptografados |
+| `remote_new_role` | `control` | Permissões de celulares recém-pareados (`read`, `control`) |
+| `remote_relay_admin` | sim | Celulares admin também podem gerenciar celulares fora de casa |
+| `remote_control_login` | sim | Celulares com “Controlar” também podem entrar na Steam |
+| `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
+| `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
+| `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |
+| `chat_on` (4.9.6) | sim | Mensageiro entre este PC e os celulares |
+| `chat_between` | sim | Os celulares podem escrever entre si |
+| `chat_read_only` | sim | Celulares que só podem ver podem escrever |
+| `chat_road` | sim | Também fora de casa, pela sua caixa da Cloudflare |
+| `chat_receipts` | sim | Mostrar aos outros o que eu li |
+| `chat_sound` | sim | Som para novas mensagens |
+| `chat_secret` | não | Cobrir novas mensagens (ultrassecreto) |
+| `chat_enter` | sim | Enter envia, Shift + Enter pula uma linha |
+| `chat_note` | `name` | Aviso de novas mensagens (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Novas mensagens se autodestroem após a leitura (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Apagar mensagens deste aparelho após (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Mensagens não entregues esperam (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nova chave de cartas após (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Guardar um histórico dos pings |
 | `ping_keep_days` | 365 | Guardar os pings (dias). 0 = para sempre. São guardadas no máximo as 4.000 medições mais recentes. |
 | `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |
@@ -580,5 +610,6 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `stats_save_wait_seconds` | 5 | segundos de espera até a Steam salvar |
 | `stats_float_decimals` | 2 | casas decimais exibidas |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | perguntar antes de desbloquear/bloquear / carregar porcentagens globais |
-| `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | alterar mesmo assim conquistas protegidas |
+| `achv_allow_closed` | `false` | Tentar também conquistas de DLCs em falta e arquivadas (4.9.7) |

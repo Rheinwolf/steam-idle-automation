@@ -16,6 +16,24 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Ogni posto ha le sue regole:** quali messaggi, con o senza nomi dei giochi, silenziosi o no. Ore di silenzio, raccolta e limite giornaliero valgono per tutti. Home Assistant e il tuo indirizzo possono ricevere anche un segno di vita regolare.
 - **Prima provare, poi fidarsi:** ogni posto ha un pulsante di prova e dice chiaramente che cosa non va. La chat di Telegram si trova con un clic. Se un servizio si blocca, gli altri e i giochi continuano.
 
+## [4.9.6] – 2026-12-25
+
+### Aggiunto – Messenger tra PC e telefoni, cifrato end-to-end
+- **Scrivetevi:** La nuova pagina *Messenger* manda messaggi dal PC al telefono e viceversa. Con più telefoni ci sono chat singole e gruppi, anche da telefono a telefono. A casa con il Wi-Fi, fuori casa con la tua casella Cloudflare.
+- **Cifrato end-to-end:** Il dispositivo del mittente sigilla ogni messaggio e solo i destinatari possono aprirlo. Non lo leggono né Cloudflare né, tra due telefoni, il PC in mezzo. Le vecchie chiavi vengono buttate regolarmente, e un telefono scollegato non riceve nuovi messaggi.
+- **Top secret:** Copri i messaggi finché qualcuno non li tocca, falli autodistruggere dopo la lettura, confronta un numero di sicurezza di 60 cifre o distruggi tutto con un pulsante.
+- **Decidi tu:** Cosa rivela una notifica, se gli altri vedono che hai letto, quanto restano i messaggi e ogni quanto cambiano le chiavi. «Cosa è protetto» dice nell'app che cosa è sicuro e che cosa no.
+- **In tutta onestà:** Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+
+## [4.9.5] – 2026-12-25
+
+### Aggiunto – Gestire i telefoni: ognuno con chiave e permessi propri
+- **Ogni telefono per sé:** *Impostazioni → Telecomando dal telefono* elenca tutti i telefoni associati con nome, dispositivo, ultima visita e percorso. Ognuno si può rinominare e scollegare da solo, gli altri restano associati.
+- **Permessi:** Sola lettura, Controllo o Admin per ogni telefono. Solo un telefono admin può gestire gli altri. Il PC controlla i permessi a ogni singola richiesta; l'app nasconde soltanto ciò che non è permesso.
+- **Scollegato vuol dire fuori, anche in viaggio:** Ogni telefono ha ora una chiave propria per il PC e per la casella Cloudflare. Finora un nuovo codice non chiudeva la casella ai vecchi telefoni. Il PC chiede di configurare ancora una volta una casella più vecchia; i telefoni non se ne accorgono.
+- **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
+- **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
+
 ## [4.9.4] – 2026-12-25
 
 ### Modificato – Avvio lampo e grandi pulizie

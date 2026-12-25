@@ -3,10 +3,12 @@ package io.github.rheinwolf.steamidle.remote
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
+import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
@@ -14,6 +16,7 @@ import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
 import io.github.rheinwolf.steamidle.remote.core.NetReport
+import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
@@ -25,6 +28,7 @@ import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RoadError
+import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Term
@@ -37,16 +41,20 @@ import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import io.github.rheinwolf.steamidle.remote.watch.Letter
+import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.IOException
 
-enum class Conn { Connecting, Online, Offline, Auth, Locked, TooNew, Cert }
+enum class Conn { Connecting, Online, Offline, Auth, Locked, TooNew, Cert, Out }
 
 /** What the app asks of Android; tests leave it out. */
 interface Phone {
@@ -54,6 +62,8 @@ interface Phone {
     fun sync() {}
     val lineRuns: Boolean get() = true
     suspend fun check() {}
+    /** The user reads this chat: its notification can go. */
+    fun readChat(pc: String, chat: String) {}
     object None : Phone
 }
 
@@ -102,12 +112,14 @@ class AppModel(
 
     val current get() = pcs.firstOrNull { it.id == openId }
     val online get() = conn == Conn.Online || conn == Conn.Connecting
-    fun can(action: String) = ping?.can(action) ?: true
+    /** The PC offers it and this phone may do it. The PC checks that once more itself. */
+    fun can(action: String) = status?.me?.may(action) != false && ping?.can(action) ?: true
     fun has(what: String) = ping?.has(what) ?: false
 
     /** The app came to the front again. */
     suspend fun resume() {
-        if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
+        if (pcs.isEmpty()) return
+        pcs = withContext(disk) { phone.sync(); store.pcs() } // the service may have learned something meanwhile
     }
 
     // ---- settings of the app ----
@@ -126,10 +138,7 @@ class AppModel(
     // ---- the PCs ----
     private suspend fun change(work: (List<Pc>) -> List<Pc>) { pcs = withContext(disk) { store.change(work) } }
     private suspend fun edit(id: String, work: (Pc) -> Pc) = change { l -> l.map { if (it.id == id) work(it) else it } }
-    private fun api(pc: Pc) = Api(
-        pc, onPin = { fp -> viewModelScope.launch { edit(pc.id) { it.copy(fp = fp) } } },
-        onHost = { host -> viewModelScope.launch { edit(pc.id) { it.copy(host = host) } } }, // the router gave the PC another address
-    )
+    private fun api(pc: Pc) = Api(pc) { work -> viewModelScope.launch { edit(pc.id, work) } }
 
     fun edit(work: (Pc) -> Pc) {
         val id = openId ?: return
@@ -143,9 +152,11 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        again = null; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
         termJob?.cancel(); terminal.reset()
+        chat = null; chatError = ""; drafts.clear()
+        viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
         viewModelScope.launch { refresh(); loadDetails() }
     }
@@ -156,9 +167,12 @@ class AppModel(
     val backTo: (() -> Unit)? get() = if (prefs.overview) ::close else startPc?.takeIf { it != openId }?.let { id -> { open(id) } }
 
     fun forget(id: String) {
+        pcs.firstOrNull { it.id == id && it.own && !it.gone }?.let { pc -> // the PC need not keep a phone that is no longer there
+            viewModelScope.launch { try { Api(pc).manage("leave") } catch (_: ApiError) { } }
+        }
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
-            withContext(disk) { store.save(id, null) }
+            withContext(disk) { store.save(id, null); store.forgetChat(id) }
             set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id))
             withContext(disk) { phone.sync() }
             openId = null
@@ -174,13 +188,17 @@ class AppModel(
 
     suspend fun refresh() {
         val pc = current ?: return
+        if (pc.gone) { status = null; conn = Conn.Out; return }
         try {
             val s = api(pc).status()
             if (openId != pc.id) return
             status = s; conn = Conn.Online; roadError = ""; fails = 0
             if (s.host.isNotEmpty() && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os))
                 edit(pc.id) { it.copy(name = s.host, version = s.version, app = s.app, os = s.os) }
-            if (ping == null) loadPing(pc)
+            val fresh = ping?.version != s.version // first contact, or the PC program was updated
+            if (fresh) loadPing(pc)
+            val p = ping
+            if (p != null && (fresh || pc.own && s.me?.road != pc.road)) current?.let { settle(it, p, s) }
         } catch (e: ApiError) {
             if (openId == pc.id) failed(e)
         }
@@ -188,6 +206,7 @@ class AppModel(
 
     private fun failed(e: ApiError) {
         when (e) {
+            is SignedOut -> { status = null; conn = Conn.Out }
             is WrongCode -> conn = Conn.Auth
             is Locked -> conn = Conn.Locked
             is WrongCert -> conn = Conn.Cert
@@ -201,13 +220,36 @@ class AppModel(
             val p = api(pc).ping()
             if (openId != pc.id) return
             ping = p
-            if (p.has("relay") && pc.encrypted) { // does the PC have a mailbox for the road, and is it still the same?
-                val way = api(pc).road()
-                if (way != current?.relay && openId == pc.id) edit(pc.id) { it.copy(relay = way) }
-            }
         } catch (e: TooNew) {
             conn = Conn.TooNew
         } catch (_: ApiError) { } // again with the next poll
+    }
+
+    private suspend fun settle(pc: Pc, p: Ping, s: Status) { try { api(pc).settle(p, s) } catch (e: ApiError) { if (e is SignedOut) failed(e) } }
+
+    // ---- the other phones, for an admin phone ----
+    var fleet by mutableStateOf<Pair<List<Paired>, Paired?>?>(null); private set
+    var fleetError by mutableStateOf(""); private set
+
+    suspend fun loadFleet() {
+        val pc = current ?: return
+        try {
+            val got = api(pc).phones()
+            if (openId == pc.id) { fleet = got; fleetError = "" }
+        } catch (e: ApiError) {
+            if (openId == pc.id) { fleetError = reason(e); if (e is SignedOut) failed(e) }
+        }
+    }
+
+    suspend fun manage(what: String, phone: Paired, vararg more: Pair<String, String>) {
+        val pc = current ?: return
+        try {
+            api(pc).manage(what, phone.id, *more)
+            if (what == "remove" && phone.id != "shared") message = t("fleet_removed", phone.name)
+        } catch (e: ApiError) {
+            message = reason(e)
+        }
+        loadFleet()
     }
 
     suspend fun loadDetails() { 
@@ -230,7 +272,7 @@ class AppModel(
         } catch (e: ApiError) {
             when (e) {
                 is Refused -> message = e.message
-                is WrongCode, is WrongCert -> failed(e)
+                is WrongCode, is WrongCert, is SignedOut -> failed(e)
                 else -> message = t("err_offline")
             }
             false
@@ -370,6 +412,60 @@ class AppModel(
         ask { it.pings(PingHistory.since(period, System.currentTimeMillis())) }?.let { if (prefs.pingPeriod == period) pingHistory = it }
     }
 
+    // ---- messenger ----
+    /** The letters and keys for the open PC; the service that waits for news uses the same ones. */
+    var chat by mutableStateOf<ChatClient?>(null); private set
+    /** The PC offers it, and knows this phone by its own key. */
+    val chatOn get() = has("chat") && current?.own == true
+    /** The messenger is on the screen: look for letters often. */
+    var chatting by mutableStateOf(false)
+    var chatError by mutableStateOf(""); private set
+    /** What was typed and not sent, only in memory. */
+    val drafts = HashMap<String, String>()
+    /** A chat from a notification, until the pages have opened it; empty = the list of chats. */
+    var wantedChat by mutableStateOf<String?>(null)
+
+    fun openChat(pc: String, id: String) {
+        viewModelScope.launch {
+            snapshotFlow { loaded }.first { it }
+            if (pcs.none { it.id == pc }) return@launch
+            if (openId != pc) open(pc)
+            wantedChat = id
+        }
+    }
+
+    /** Changes something in the messenger, then the letters go out. */
+    fun talk(work: (ChatClient) -> Unit) {
+        val c = chat ?: return
+        viewModelScope.launch {
+            try { withContext(disk) { work(c) } } catch (e: IOException) { message = e.message } // no room left on the phone
+            syncChat()
+        }
+    }
+
+    suspend fun syncChat() {
+        val pc = current ?: return; val c = chat ?: return
+        if (!chatOn) return
+        try {
+            val news = withContext(Dispatchers.IO) { c.sync(api(pc).post) }
+            if (openId != pc.id) return
+            chatError = ""
+            Letter.of(c.now, news.filter { News.looking != "${pc.id}|${it.chat}" }, if (prefs.chatNote == "off") "off" else "name").lastOrNull()?.let { message = it.text }
+        } catch (e: Refused) {
+            if (openId == pc.id) chatError = e.message.orEmpty()
+        } catch (_: IOException) { } // the letters wait; the banner says why the PC does not answer
+    }
+
+    /** The fuse of a message has burnt down. */
+    fun burn(c: ChatClient) { viewModelScope.launch { try { withContext(disk) { c.tidy() } } catch (_: IOException) { } } }
+
+    /** This chat lies open in front of the user, or null when it is put away. */
+    fun look(id: String?) {
+        val pc = openId ?: return
+        News.looking = if (id == null) "" else "$pc|$id"
+        if (id != null) phone.readChat(pc, id)
+    }
+
     // ---- messages ----
     suspend fun loadPush() { ask { it.push() }?.let { push = it } }
 
@@ -422,6 +518,7 @@ class AppModel(
             val old = pcs.firstOrNull { it.host == target.host && it.port == target.port }
             val pc = (old ?: Pc(random(16).hex(), target.host, target.port)).copy(
                 token = target.token, name = s.host.ifEmpty { p.name.ifEmpty { target.host } }, app = p.app, os = s.os, version = p.version, fp = target.fp, secret = secret,
+                phone = "", key = if (old == null || old.gone) "" else old.key, gone = false, relay = null, road = "", // the same phone again, or after a sign-off a new one
             )
             change { l -> l.filter { it.id != pc.id } + pc }
             withContext(disk) { store.save(pc.id, null); phone.sync() }
@@ -444,6 +541,7 @@ class AppModel(
         /** Why the PC did not answer, in the user's words. */
         fun reason(e: Exception): String = when (e) {
             is Refused -> e.message.orEmpty() // e.g. switched off on the road
+            is SignedOut -> t("fleet_out_title")
             is WrongCode -> t("err_auth"); is Locked -> t("err_locked"); is TooNew -> t("err_api"); is WrongCert -> t("conn_cert")
             is RoadError -> road(e.code)
             else -> t("offline_banner")
