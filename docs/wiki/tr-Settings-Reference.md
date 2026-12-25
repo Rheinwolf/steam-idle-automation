@@ -187,6 +187,16 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dlc_retry_days` | 7 | Bu oyunları yeniden kontrol et (gün sonra) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam'de DLC açıldıktan sonra yeniden kontrol et (dakika) (4.8.3) |
 | `dlc_price_hours` | 24 | Eksik DLC fiyatlarını sakla (saat) (4.8.3) |
+| `achs_on` | açık | Başarımlar penceresinde "Setler" sayfası (4.9.7) |
+| `achs_run` | açık | Otomatik çalışma hedeflere uyar (4.9.7) |
+| `achs_goal` | 100 | Set başına hedef (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC seti başına hedef (%) (4.9.7) |
+| `achs_pick` | common | %100 altında hangileri önce: `common` = Önce en yaygın olanlar (önerilen), `rare` = Önce en nadir olanlar, `order` = Oyunun sırasıyla, `random` = Rastgele (4.9.7) |
+| `achs_sort` | steam | Setlerin sırası: `steam` = Steam'deki gibi, `name` = Ada göre, `least` = Önce en az ilerleyen, `most` = Önce en çok ilerleyen, `size` = Önce en büyük set (4.9.7) |
+| `achs_show` | all | İlk gösterilen setler: `all` = Tüm setler, `open` = Yapılacaklar, `done` = Hedefinde, `closed` = Ulaşılamaz (4.9.7) |
+| `achs_single` | açık | Tek setli oyunlarda da (4.9.7) |
+| `achs_column` | açık | Başarım listesinde "Set" sütunu (4.9.7) |
+| `achs_english` | kapalı | Set adları İngilizce (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
 | `limit_watch` | açık | Kendim bir oyun başlattığımda tüm Steam yerleri doluysa bildir (4.4.2) |
 | `limit_watch_action` | `room` | O zaman ne olur: `tell` = Yalnızca bildir / `room` = Bildir ve bekleyen bir oyun yer açsın |
@@ -587,5 +597,6 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
 | `stats_float_decimals` | 2 | gösterilen ondalık basamak |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
-| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |
+| `achv_allow_closed` | `false` | Eksik DLC'lerin ve arşivlenmiş başarımları da dene (4.9.7) |

@@ -4,6 +4,16 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.9.7] – 2026-12-25
+
+### Sets met achievements en doelen
+- **Tabblad “Sets”:** Rechtsklik op een spel → achievements → “Sets”. Elke update, DLC of klasse die Steam als set toont, krijgt een eigen rij met een balk, wat nog ontbreekt en wat onbereikbaar is.
+- **Een doel per set:** 50%, een getal of 0 om een set dicht te laten. “Tot het doel ontgrendelen” ontgrendelt precies zoveel, standaard de meest voorkomende eerst.
+- **De automatische modus houdt zich eraan:** Zijn alle sets op hun doel, dan wordt het spel afgevinkt en gaat de plek naar het volgende. Een nieuw doel opent het weer.
+- **Ook met de hand:** Achievements van een ontbrekende DLC en gearchiveerde krijgen een 🧩 en worden overgeslagen als je zelf ontgrendelt, zoals de automatische modus al deed.
+- **Een eerlijk resultaat:** Na het opslaan kijkt het programma nog eens en zegt hoeveel Steam er oversloeg, weigerde of terugdraaide.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

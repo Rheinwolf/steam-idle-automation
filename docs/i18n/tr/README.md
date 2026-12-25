@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 4.9.4 | Yıldırım başlangıç: genel bakış hazır olur olmaz pencere açılır, diğer sayfalar sakin bir anda gelir | ✅ |
 | 4.9.5 | Telefonları yönet: eşleştirilmiş tüm telefonların listesi, her biri için yetkiler (yalnızca bakma, kumanda, yönetici), tek tek çıkarma | ✅ |
 | 4.9.6 | PC ile telefonlar arasında mesajlaşma: tekli ve grup sohbetleri, uçtan uca şifreli | ✅ |
+| 4.9.7 | Çubuklu ve kendi hedefi olan başarım setleri; elle açma ulaşılamayanları atlar | ✅ |
 
 ## Topluluk
 

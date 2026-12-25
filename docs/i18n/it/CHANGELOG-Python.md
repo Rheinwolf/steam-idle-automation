@@ -4,6 +4,16 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.9.7] – 2026-12-25
+
+### Set di obiettivi con traguardi
+- **Scheda «Set»:** Clic destro su un gioco → obiettivi → «Set». Ogni aggiornamento, DLC o classe che Steam elenca come set ha la sua riga con una barra, ciò che manca e ciò che è irraggiungibile.
+- **Un traguardo per set:** 50%, un numero o 0 per non toccarlo. «Sblocca fino al traguardo» sblocca esattamente quella quantità, di norma prima i più comuni.
+- **La modalità automatica lo rispetta:** Quando tutti i set sono al traguardo, il gioco è spuntato e il posto passa al prossimo. Un nuovo traguardo lo riapre.
+- **Anche a mano:** Gli obiettivi di un DLC mancante e quelli archiviati hanno il segno 🧩 e vengono saltati quando sblocchi a mano, come già faceva la modalità automatica.
+- **Un risultato onesto:** Dopo il salvataggio il programma ricontrolla e dice quanti ne ha saltati, rifiutati o annullati Steam.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

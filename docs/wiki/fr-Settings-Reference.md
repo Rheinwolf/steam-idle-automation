@@ -187,6 +187,16 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `dlc_retry_days` | 7 | Revérifier ces jeux après (jours) (4.8.3) |
 | `dlc_click_minutes` | 10 | Revérifier après l'ouverture d'un DLC dans Steam (minutes) (4.8.3) |
 | `dlc_price_hours` | 24 | Conserver les prix des DLC manquants (heures) (4.8.3) |
+| `achs_on` | activé | Page « Ensembles » dans la fenêtre des succès (4.9.7) |
+| `achs_run` | activé | Le mode automatique respecte les objectifs (4.9.7) |
+| `achs_goal` | 100 | Objectif par ensemble (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Objectif par ensemble de DLC (%) (4.9.7) |
+| `achs_pick` | common | Lesquels d'abord en dessous de 100 %: `common` = Les plus courants d'abord (recommandé), `rare` = Les plus rares d'abord, `order` = Dans l'ordre du jeu, `random` = Au hasard (4.9.7) |
+| `achs_sort` | steam | Ordre des ensembles: `steam` = Comme sur Steam, `name` = Par nom, `least` = Les moins avancés d'abord, `most` = Les plus avancés d'abord, `size` = Le plus grand d'abord (4.9.7) |
+| `achs_show` | all | Ensembles affichés d'abord: `all` = Tous les ensembles, `open` = À faire, `done` = Objectif atteint, `closed` = Hors de portée (4.9.7) |
+| `achs_single` | activé | Aussi pour les jeux à un seul ensemble (4.9.7) |
+| `achs_column` | activé | Colonne « Ensemble » dans la liste des succès (4.9.7) |
+| `achs_english` | désactivé | Noms des ensembles en anglais (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | activé / vide | pause quand vous jouez |
 | `limit_watch` | activé | M'avertir quand je lance moi-même un jeu et que toutes les places Steam sont prises (4.4.2) |
 | `limit_watch_action` | `room` | Ce qui se passe alors: `tell` = Seulement m'avertir / `room` = M'avertir, et un jeu en idle laisse sa place |
@@ -587,5 +597,6 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `stats_save_wait_seconds` | 5 | secondes d'attente jusqu'à l'enregistrement par Steam |
 | `stats_float_decimals` | 2 | décimales affichées |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | demander avant de débloquer/verrouiller / charger les pourcentages globaux |
-| `achv_default_filter` | `all` | filtre à l'ouverture : `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtre à l'ouverture : `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifier quand même les succès protégés |
+| `achv_allow_closed` | `false` | Essayer aussi les succès de DLC manquants et archivés (4.9.7) |

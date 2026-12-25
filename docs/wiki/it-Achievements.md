@@ -77,3 +77,11 @@ Con una chiave API vedi *sbloccati / totali* per ogni gioco subito, e i giochi a
 Clic destro su un gioco → *Modifica statistiche (cambia valori) …* apre tutte le statistiche del gioco: nome, valore attuale, valore predefinito e i limiti fissati dal gioco. Tocca una riga, scrivi un nuovo valore (`1 000`, `1,5` e `1.5` funzionano) e premi *Salva*. Prima di inviare qualcosa a Steam il programma controlla le regole del gioco: sotto il minimo, sopra il massimo o più basso di prima per una statistica che può solo aumentare viene bloccato; un salto più grande di quanto il gioco consente o una modifica molto grande mostra un avviso. 🔒 indica le statistiche protette (solo il server del gioco può modificarle), ⌀ le medie (sola lettura).
 
 Prima di ogni salvataggio i vecchi valori finiscono in `stats_backups/<AppID>/` nella cartella dati; *Backup …* li ripristina. *Azzera tutto …* (da attivare prima nelle impostazioni) azzera ogni statistica e, se si vuole, ogni obiettivo: Steam non può annullarlo. Tutte le opzioni sono in *Impostazioni → Editor di statistiche e obiettivi*; vedi il [riferimento impostazioni](it-Settings-Reference).
+
+## Set di obiettivi con traguardi (4.9.7)
+
+- **Scheda «Set»:** Clic destro su un gioco → obiettivi → «Set». Ogni aggiornamento, DLC o classe che Steam elenca come set ha la sua riga con una barra, ciò che manca e ciò che è irraggiungibile.
+- **Un traguardo per set:** 50%, un numero o 0 per non toccarlo. «Sblocca fino al traguardo» sblocca esattamente quella quantità, di norma prima i più comuni.
+- **La modalità automatica lo rispetta:** Quando tutti i set sono al traguardo, il gioco è spuntato e il posto passa al prossimo. Un nuovo traguardo lo riapre.
+- **Anche a mano:** Gli obiettivi di un DLC mancante e quelli archiviati hanno il segno 🧩 e vengono saltati quando sblocchi a mano, come già faceva la modalità automatica.
+- **Un risultato onesto:** Dopo il salvataggio il programma ricontrolla e dice quanti ne ha saltati, rifiutati o annullati Steam.

@@ -187,6 +187,16 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dlc_retry_days` | 7 | Sprawdzaj takie gry ponownie po (dniach) (4.8.3) |
 | `dlc_click_minutes` | 10 | Sprawdź ponownie po otwarciu DLC w Steam (minuty) (4.8.3) |
 | `dlc_price_hours` | 24 | Przechowuj ceny brakujących DLC (godziny) (4.8.3) |
+| `achs_on` | wł. | Strona „Zestawy” w oknie osiągnięć (4.9.7) |
+| `achs_run` | wł. | Tryb automatyczny trzyma się celów (4.9.7) |
+| `achs_goal` | 100 | Cel na zestaw (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Cel na zestaw DLC (%) (4.9.7) |
+| `achs_pick` | common | Które najpierw poniżej 100 %: `common` = Najpierw najczęstsze (zalecane), `rare` = Najpierw najrzadsze, `order` = W kolejności gry, `random` = Losowo (4.9.7) |
+| `achs_sort` | steam | Kolejność zestawów: `steam` = Jak na Steamie, `name` = Według nazwy, `least` = Najpierw najmniejszy postęp, `most` = Najpierw największy postęp, `size` = Najpierw największy zestaw (4.9.7) |
+| `achs_show` | all | Zestawy pokazywane na początku: `all` = Wszystkie zestawy, `open` = Do zrobienia, `done` = U celu, `closed` = Nieosiągalne (4.9.7) |
+| `achs_single` | wł. | Także dla gier z jednym zestawem (4.9.7) |
+| `achs_column` | wł. | Kolumna „Zestaw” na liście osiągnięć (4.9.7) |
+| `achs_english` | wył. | Nazwy zestawów po angielsku (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `limit_watch` | wł. | Powiadom, gdy sam uruchamiam grę, a wszystkie miejsca Steam są zajęte (4.4.2) |
 | `limit_watch_action` | `room` | Co się wtedy dzieje: `tell` = Tylko powiadom / `room` = Powiadom, a gra w idle zwolni miejsce |
@@ -587,5 +597,6 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stats_save_wait_seconds` | 5 | sekundy oczekiwania, aż Steam zapisze |
 | `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | pytaj przed odblokowaniem/zablokowaniem / wczytuj globalne procenty |
-| `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | zmieniaj mimo to chronione osiągnięcia |
+| `achv_allow_closed` | `false` | Próbuj też osiągnięć z brakujących DLC i zarchiwizowanych (4.9.7) |

@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 多少天後重新檢查此類遊戲 (4.8.3) |
 | `dlc_click_minutes` | 10 | 在 Steam 中開啟 DLC 後多久重新檢查（分鐘） (4.8.3) |
 | `dlc_price_hours` | 24 | 缺少的 DLC 價格保留（小時） (4.8.3) |
+| `achs_on` | 開 | 成就視窗中的「組別」頁面 (4.9.7) |
+| `achs_run` | 開 | 自動執行遵守目標 (4.9.7) |
+| `achs_goal` | 100 | 每組目標（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | 每個 DLC 組的目標（%） (4.9.7) |
+| `achs_pick` | common | 低於 100 % 時先解鎖哪些: `common` = 先解鎖最常見的（建議）, `rare` = 先解鎖最稀有的, `order` = 依遊戲中的順序, `random` = 隨機 (4.9.7) |
+| `achs_sort` | steam | 組別的順序: `steam` = 與 Steam 相同, `name` = 依名稱, `least` = 進度最少的在前, `most` = 進度最多的在前, `size` = 最大的組在前 (4.9.7) |
+| `achs_show` | all | 開啟時顯示的組別: `all` = 所有組別, `open` = 未完成, `done` = 已達目標, `closed` = 無法達成 (4.9.7) |
+| `achs_single` | 開 | 只有一組的遊戲也顯示 (4.9.7) |
+| `achs_column` | 開 | 成就清單中的「組別」欄 (4.9.7) |
+| `achs_english` | 關 | 組別名稱使用英文 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
 | `limit_watch` | 開 | 當我自己啟動遊戲而 Steam 位置已滿時通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此時的處理: `tell` = 僅通知 / `room` = 通知，並由一個掛機遊戲讓出位置 |
@@ -587,5 +597,6 @@
 | `stats_save_wait_seconds` | 5 | 等待 Steam 儲存完成的秒數 |
 | `stats_float_decimals` | 2 | 顯示的小數位數 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解鎖/鎖定前詢問 / 載入全球百分比 |
-| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保護的成就 |
+| `achv_allow_closed` | `false` | 也嘗試缺少的 DLC 和已封存的成就 (4.9.7) |

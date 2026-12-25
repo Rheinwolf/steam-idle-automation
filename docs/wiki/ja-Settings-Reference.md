@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 再確認するまでの日数 (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam で DLC を開いてから再確認するまで（分） (4.8.3) |
 | `dlc_price_hours` | 24 | 足りない DLC の価格を保持（時間） (4.8.3) |
+| `achs_on` | オン | 実績ウィンドウに「セット」ページを表示 (4.9.7) |
+| `achs_run` | オン | 自動実行でも目標を守る (4.9.7) |
+| `achs_goal` | 100 | セットごとの目標（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC セットごとの目標（%） (4.9.7) |
+| `achs_pick` | common | 100 % 未満のときの優先順: `common` = 達成率の高い順（推奨）, `rare` = 達成率の低い順, `order` = ゲームの順番, `random` = ランダム (4.9.7) |
+| `achs_sort` | steam | セットの並び順: `steam` = Steam と同じ, `name` = 名前順, `least` = 進捗の少ない順, `most` = 進捗の多い順, `size` = 大きいセット順 (4.9.7) |
+| `achs_show` | all | 最初に表示するセット: `all` = すべてのセット, `open` = 未達成, `done` = 目標達成, `closed` = 達成不可 (4.9.7) |
+| `achs_single` | オン | 1 セットだけのゲームでも表示 (4.9.7) |
+| `achs_column` | オン | 実績一覧に「セット」列を表示 (4.9.7) |
+| `achs_english` | オフ | セット名を英語で表示 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
 | `limit_watch_action` | `room` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
@@ -587,5 +597,6 @@
 | `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
 | `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
-| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 保護された実績も変更する |
+| `achv_allow_closed` | `false` | 足りない DLC やアーカイブ済みの実績も試す (4.9.7) |
