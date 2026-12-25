@@ -477,36 +477,6 @@ term_wrap	Uzun satırları kaydır
 back	Geri
 allow	İzin ver
 pair_again	Bu uygulama baştan yazıldı. Lütfen bilgisayarını bir kez daha eşleştir: bilgisayarda Ayarlar → Telefon kumandası'nı aç ve QR kodunu tara. Bilgisayarda her şey olduğu gibi kalır.
-net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
-notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
-live_update	Canlı ilerleme
-live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
-wallpaper	Duvar kâğıdının renkleri
-scheme_system	Telefondaki gibi
-net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
-net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
-net_good_sub	Oyunlar fark etmedi bile.
-net_partly	Bilgisayar çevrimdışıydı, Steam bir şeyi kaçırdı
-net_partly_sub	Steam göz kırptı. Uygulama kırpmadı.
-net_unsure	Bilgisayar çevrimdışıydı, Steam sessiz
-net_unsure_sub	Her şey denetlenemedi.
-net_off_for	%s çevrimdışı
-net_li_games	Çalışmayı sürdüren oyun: %s
-net_li_time_ok	Oyun süresi Steam'e ulaştı
-net_li_time_wait	Steam'in henüz bildirmediği süre, oyun: %s
-net_li_time_missing	Ulaşmayan oyun süresi, dakika: %s
-net_li_time_unsure	Denetlenemeyen oyun süresi, oyun: %s
-net_li_time_short	Oyun süresini ölçmek için çok kısa
-net_li_time_nokey	Oyun süresi denetlenmedi: Steam Web API anahtarı yok
-net_li_ach_ok	Ulaşan başarım: %s
-net_li_ach_wait	Yoldaki başarım: %s
-net_li_ach_missing	Ulaşmayan başarım: %s
-net_li_ach_unsure	Denetlenemeyen başarım: %s
-net_li_catch_up	Uygulama eksikleri telafi ediyor
-net_li_free	Free Packages bekledi, devam ediyor
-net_close	Tamam
-net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
-net_title	İnternet kesintisi
 upd_title	Uygulama güncellemeleri
 upd_auto	Kendiliğinden yükle (önerilen)
 upd_load	İndir, sonra sor
@@ -542,6 +512,36 @@ upd_err_install	Android güncellemeyi yüklemedi. %1$s
 upd_iphone	iPhone, bilgisayardan yüklenen bir uygulamanın kendini güncellemesine izin vermez. Dosyayı bilgisayarında indir ve ilk seferki gibi yükle, örneğin Sideloadly ile. Eşleştirilmiş PC'lerin kalır.
 upd_file	Dosyayı al
 upd_tell_new	Yeni uygulama sürümlerini bildir
+net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
+notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
+live_update	Canlı ilerleme
+live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
+wallpaper	Duvar kâğıdının renkleri
+scheme_system	Telefondaki gibi
+net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
+net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
+net_good_sub	Oyunlar fark etmedi bile.
+net_partly	Bilgisayar çevrimdışıydı, Steam bir şeyi kaçırdı
+net_partly_sub	Steam göz kırptı. Uygulama kırpmadı.
+net_unsure	Bilgisayar çevrimdışıydı, Steam sessiz
+net_unsure_sub	Her şey denetlenemedi.
+net_off_for	%s çevrimdışı
+net_li_games	Çalışmayı sürdüren oyun: %s
+net_li_time_ok	Oyun süresi Steam'e ulaştı
+net_li_time_wait	Steam'in henüz bildirmediği süre, oyun: %s
+net_li_time_missing	Ulaşmayan oyun süresi, dakika: %s
+net_li_time_unsure	Denetlenemeyen oyun süresi, oyun: %s
+net_li_time_short	Oyun süresini ölçmek için çok kısa
+net_li_time_nokey	Oyun süresi denetlenmedi: Steam Web API anahtarı yok
+net_li_ach_ok	Ulaşan başarım: %s
+net_li_ach_wait	Yoldaki başarım: %s
+net_li_ach_missing	Ulaşmayan başarım: %s
+net_li_ach_unsure	Denetlenemeyen başarım: %s
+net_li_catch_up	Uygulama eksikleri telafi ediyor
+net_li_free	Free Packages bekledi, devam ediyor
+net_close	Tamam
+net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
+net_title	İnternet kesintisi
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

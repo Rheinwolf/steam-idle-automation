@@ -477,36 +477,6 @@ term_wrap	لفّ الأسطر الطويلة
 back	رجوع
 allow	سماح
 pair_again	أُعيد بناء هذا التطبيق من الصفر. يرجى إقران الكمبيوتر مرة أخرى: افتح على الكمبيوتر الإعدادات ← التحكم من الهاتف وامسح رمز QR. يبقى كل شيء على الكمبيوتر كما هو.
-net_ask	يسألك Android قبل أن يتمكن أي تطبيق من الوصول إلى الأجهزة في شبكتك المنزلية. من دون هذا الإذن لا يجد التطبيق الكمبيوتر في المنزل.
-notify_blocked	يحظر Android إشعارات هذا التطبيق. يرجى السماح بها في إعدادات الهاتف.
-live_update	التقدم المباشر
-live_update_hint	يعرض في شريط الحالة وعلى شاشة القفل مدى تقدم الكمبيوتر أثناء تشغيل الألعاب.
-wallpaper	ألوان من خلفية الشاشة
-scheme_system	مثل الهاتف
-net_state_offline	لا إنترنت منذ %s. الألعاب مستمرة.
-net_good	كان الحاسوب دون اتصال، لكن كل شيء بخير
-net_good_sub	الألعاب لم تلاحظ شيئًا.
-net_partly	كان الحاسوب دون اتصال وفات Steam شيء
-net_partly_sub	رمش Steam، أما التطبيق فلا.
-net_unsure	كان الحاسوب دون اتصال وSteam صامت
-net_unsure_sub	تعذّر التحقق من كل شيء.
-net_off_for	دون اتصال لمدة %s
-net_li_games	الألعاب التي استمرت: %s
-net_li_time_ok	وصل وقت اللعب إلى Steam
-net_li_time_wait	وقت لم يؤكده Steam بعد، الألعاب: %s
-net_li_time_missing	وقت لعب لم يصل، بالدقائق: %s
-net_li_time_unsure	وقت لعب لا يمكن التحقق منه، الألعاب: %s
-net_li_time_short	أقصر من أن يُقاس وقت اللعب
-net_li_time_nokey	لم يُتحقق من وقت اللعب: لا مفتاح Steam Web API
-net_li_ach_ok	الإنجازات التي وصلت: %s
-net_li_ach_wait	إنجازات في الطريق: %s
-net_li_ach_missing	إنجازات لم تصل: %s
-net_li_ach_unsure	إنجازات لا يمكن التحقق منها: %s
-net_li_catch_up	يعوّض التطبيق ما ينقص
-net_li_free	انتظر Free Packages ثم تابع
-net_close	حسنًا
-net_checking	كان الحاسوب دون اتصال. تجري المقارنة مع Steam…
-net_title	انقطاع الإنترنت
 upd_title	تحديثات التطبيق
 upd_auto	التثبيت تلقائيًا (موصى به)
 upd_load	التنزيل ثم السؤال
@@ -542,6 +512,36 @@ upd_err_install	لم يثبّت Android التحديث. %1$s
 upd_iphone	لا يسمح iPhone لتطبيق مثبّت من الكمبيوتر بتحديث نفسه. نزّل الملف على الكمبيوتر وثبّته كما فعلت أول مرة، مثلًا باستخدام Sideloadly. تبقى أجهزة الكمبيوتر المقترنة كما هي.
 upd_file	الحصول على الملف
 upd_tell_new	إبلاغي بالإصدارات الجديدة
+net_ask	يسألك Android قبل أن يتمكن أي تطبيق من الوصول إلى الأجهزة في شبكتك المنزلية. من دون هذا الإذن لا يجد التطبيق الكمبيوتر في المنزل.
+notify_blocked	يحظر Android إشعارات هذا التطبيق. يرجى السماح بها في إعدادات الهاتف.
+live_update	التقدم المباشر
+live_update_hint	يعرض في شريط الحالة وعلى شاشة القفل مدى تقدم الكمبيوتر أثناء تشغيل الألعاب.
+wallpaper	ألوان من خلفية الشاشة
+scheme_system	مثل الهاتف
+net_state_offline	لا إنترنت منذ %s. الألعاب مستمرة.
+net_good	كان الحاسوب دون اتصال، لكن كل شيء بخير
+net_good_sub	الألعاب لم تلاحظ شيئًا.
+net_partly	كان الحاسوب دون اتصال وفات Steam شيء
+net_partly_sub	رمش Steam، أما التطبيق فلا.
+net_unsure	كان الحاسوب دون اتصال وSteam صامت
+net_unsure_sub	تعذّر التحقق من كل شيء.
+net_off_for	دون اتصال لمدة %s
+net_li_games	الألعاب التي استمرت: %s
+net_li_time_ok	وصل وقت اللعب إلى Steam
+net_li_time_wait	وقت لم يؤكده Steam بعد، الألعاب: %s
+net_li_time_missing	وقت لعب لم يصل، بالدقائق: %s
+net_li_time_unsure	وقت لعب لا يمكن التحقق منه، الألعاب: %s
+net_li_time_short	أقصر من أن يُقاس وقت اللعب
+net_li_time_nokey	لم يُتحقق من وقت اللعب: لا مفتاح Steam Web API
+net_li_ach_ok	الإنجازات التي وصلت: %s
+net_li_ach_wait	إنجازات في الطريق: %s
+net_li_ach_missing	إنجازات لم تصل: %s
+net_li_ach_unsure	إنجازات لا يمكن التحقق منها: %s
+net_li_catch_up	يعوّض التطبيق ما ينقص
+net_li_free	انتظر Free Packages ثم تابع
+net_close	حسنًا
+net_checking	كان الحاسوب دون اتصال. تجري المقارنة مع Steam…
+net_title	انقطاع الإنترنت
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)

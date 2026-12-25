@@ -477,36 +477,6 @@ term_wrap	Ajustar líneas largas
 back	Atrás
 allow	Permitir
 pair_again	Esta app se ha rehecho desde cero. Vincula tu PC una vez más: en el PC abre Ajustes → Mando del móvil y escanea el código QR. En el PC todo sigue igual.
-net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
-notify_blocked	Android está bloqueando las notificaciones de esta app. Permítelas en los ajustes del móvil.
-live_update	Progreso en directo
-live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va el PC mientras hay juegos en marcha.
-wallpaper	Colores del fondo de pantalla
-scheme_system	Como el móvil
-net_state_offline	Sin internet desde hace %s. Los juegos siguen.
-net_good	El PC estuvo sin conexión, pero todo bien
-net_good_sub	Los juegos ni se enteraron.
-net_partly	El PC estuvo sin conexión y Steam se perdió algo
-net_partly_sub	Steam parpadeó. La aplicación no.
-net_unsure	El PC estuvo sin conexión y Steam no dice nada
-net_unsure_sub	No se pudo comprobar todo.
-net_off_for	Sin conexión durante %s
-net_li_games	Juegos que siguieron: %s
-net_li_time_ok	El tiempo de juego llegó a Steam
-net_li_time_wait	Tiempo que Steam aún no ha confirmado, juegos: %s
-net_li_time_missing	Tiempo de juego que no llegó, minutos: %s
-net_li_time_unsure	Tiempo de juego sin poder comprobar, juegos: %s
-net_li_time_short	Demasiado corto para medir el tiempo de juego
-net_li_time_nokey	Tiempo de juego sin comprobar: falta la clave de Steam Web API
-net_li_ach_ok	Logros que llegaron: %s
-net_li_ach_wait	Logros aún en camino: %s
-net_li_ach_missing	Logros que no llegaron: %s
-net_li_ach_unsure	Logros sin poder comprobar: %s
-net_li_catch_up	La aplicación recupera lo que falta
-net_li_free	Free Packages esperó y continúa
-net_close	Entendido
-net_checking	El PC estuvo sin conexión. Comparando con Steam…
-net_title	Corte de internet
 upd_title	Actualizaciones de la app
 upd_auto	Instalar sola (recomendado)
 upd_load	Descargar y luego preguntar
@@ -542,6 +512,36 @@ upd_err_install	Android no ha instalado la actualización. %1$s
 upd_iphone	Un iPhone no permite que una app instalada desde el ordenador se actualice sola. Descarga el archivo en tu ordenador e instálalo como la primera vez, por ejemplo con Sideloadly. Tus PC emparejados se conservan.
 upd_file	Obtener el archivo
 upd_tell_new	Avisarme de versiones nuevas
+net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
+notify_blocked	Android está bloqueando las notificaciones de esta app. Permítelas en los ajustes del móvil.
+live_update	Progreso en directo
+live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va el PC mientras hay juegos en marcha.
+wallpaper	Colores del fondo de pantalla
+scheme_system	Como el móvil
+net_state_offline	Sin internet desde hace %s. Los juegos siguen.
+net_good	El PC estuvo sin conexión, pero todo bien
+net_good_sub	Los juegos ni se enteraron.
+net_partly	El PC estuvo sin conexión y Steam se perdió algo
+net_partly_sub	Steam parpadeó. La aplicación no.
+net_unsure	El PC estuvo sin conexión y Steam no dice nada
+net_unsure_sub	No se pudo comprobar todo.
+net_off_for	Sin conexión durante %s
+net_li_games	Juegos que siguieron: %s
+net_li_time_ok	El tiempo de juego llegó a Steam
+net_li_time_wait	Tiempo que Steam aún no ha confirmado, juegos: %s
+net_li_time_missing	Tiempo de juego que no llegó, minutos: %s
+net_li_time_unsure	Tiempo de juego sin poder comprobar, juegos: %s
+net_li_time_short	Demasiado corto para medir el tiempo de juego
+net_li_time_nokey	Tiempo de juego sin comprobar: falta la clave de Steam Web API
+net_li_ach_ok	Logros que llegaron: %s
+net_li_ach_wait	Logros aún en camino: %s
+net_li_ach_missing	Logros que no llegaron: %s
+net_li_ach_unsure	Logros sin poder comprobar: %s
+net_li_catch_up	La aplicación recupera lo que falta
+net_li_free	Free Packages esperó y continúa
+net_close	Entendido
+net_checking	El PC estuvo sin conexión. Comparando con Steam…
+net_title	Corte de internet
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)
