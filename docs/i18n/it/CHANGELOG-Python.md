@@ -9,6 +9,7 @@ Una versione assente qui non contiene modifiche a questo programma.
 ### Corretto – Titoli sbagliati nelle impostazioni
 - **Tornano i nomi giusti:** «Telefoni associati» si chiamava «Storico prezzi» e «Accesso a Steam con il telefono» si chiamava «Playlist», con la spiegazione sbagliata. Due parti dell’app usavano lo stesso nome interno per testi diversi.
 - **Non succederà più:** un nuovo test trova i nomi interni usati due volte.
+- **Modalità autodistruzione:** quando chiudi l’avviso rosso, la sua chiave di avvio viene eliminata subito. Finora restava valida finché la finestra non era svanita.
 - **Tests:** +2 (`tests/test_i18n_consistency.py`)
 
 ## [5.0.4] – 2026-12-25
