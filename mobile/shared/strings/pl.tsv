@@ -76,7 +76,6 @@ st_skipped	pominięte
 hours_of	%1$s / %2$s godz.
 hours	%1$s godz.
 ach_of	%1$d / %2$d osiągnięć
-log_empty	Dziennik jest pusty.
 slots	Gier jednocześnie
 notifications	Powiadomienia
 notifications_text	Sprawdza ten komputer mniej więcej co 15 minut i daje znać, gdy coś się skończy lub zatrzyma.
@@ -416,6 +415,33 @@ push_battery_allow	Zezwól na wyjątek
 push_line	Otwarte połączenie z komputerem
 push_line_on	Nasłuchuje: %1$s
 push_line_wait	Nieosiągalny: %1$s
+term_way	Droga do komputera: %1$s
+term_sealed	Szyfrowanie: %1$s
+term_unsealed	brak
+term_answer	Komputer odpowiedział po %1$s ms
+term_found	Wiersze na komputerze: %1$s, wczytuję %2$s
+term_done	Wczytane wiersze: %1$s w %2$s s
+term_failed	Nie wczytano: %1$s
+term_live	na żywo
+term_reload	Wczytaj ponownie
+term_pause	Przestań śledzić
+term_resume	Do najnowszego wiersza
+term_copy	Kopiuj dziennik
+term_title	Dziennik jako terminal
+term_replay	Wczytaj i przewiń
+term_once	Raz na wizytę u komputera
+term_always	Przy każdym otwarciu
+term_speed	Prędkość
+term_slow	Do czytania
+term_normal	Szybko
+term_fast	Matrix
+term_instant	Od razu, bez pokazu
+term_color	Kolory
+term_green	Hakerska zieleń
+term_amber	Bursztyn jak w 1983
+term_white	Biały
+term_app	Kolor aplikacji
+term_wrap	Zawijaj długie wiersze
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

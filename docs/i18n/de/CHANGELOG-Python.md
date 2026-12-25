@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.8.6] – 2026-12-25
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_log_feed.py`)
+
 ## [4.8.5] – 2026-12-25
 
 ### Behoben – „19 noch nicht geladen“, obwohl alles da war

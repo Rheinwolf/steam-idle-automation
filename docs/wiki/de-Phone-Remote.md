@@ -69,6 +69,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Jeder Ping wird aufgehoben:** Der PC schreibt jede Messung in seine Cache-Datenbank, und das Handy lädt den Verlauf von dort, für einen Tag, eine Woche oder alles. Ein neues Handy oder eine neu installierte App zeigt die alten Messungen sofort. Am PC lässt sich das abschalten oder einstellen, wie lange Pings bleiben.
 - **Zwei Richtungen:** Handy zu PC stoppt das Handy, PC zu Handy stoppt der PC. Beides sind Hin- und Rückwege, denn für einen einzelnen Weg müssten zwei Uhren auf die Millisekunde gleich gehen.
 
+## Handy-App: das Protokoll als Mini-Terminal (4.8.6)
+
+- **Laden wie im Hackerfilm:** Öffne *Protokoll*, und das echte Protokoll des PCs rauscht Zeile für Zeile durch. Jede Statuszeile ist gemessen: der Weg zum PC, die Verschlüsselung, wie schnell der PC geantwortet hat und wie viele Zeilen schon da sind, als Zahl und in Prozent.
+- **Bleibt live:** Neue Zeilen erscheinen unten von selbst. Zum Nachlesen einfach hochscrollen, ein Tipp bringt dich zurück zur neuesten Zeile. Das ganze Protokoll lässt sich kopieren. Nach einem Neustart des Programms zeigt der PC auch die letzten Zeilen von davor.
+- **Kein falsches „leer“ mehr:** Die Seite sagte „Das Protokoll ist leer“, auch wenn sie noch lud oder der PC nicht antwortete. Jetzt steht da, was gerade passiert und woran es liegt. Auf dem iPhone füllt der Hintergrund außerdem wieder die ganze Breite.
+- **Alles einstellbar:** Tempo (oder ganz ohne Show), einmal je Besuch oder jedes Mal, Grün, Bernstein, Weiß oder die Farbe der App, Zeilenzahl, Schriftgröße und Zeilenumbruch.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.8.6] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_log_feed.py`)
+
 ## [4.8.5] – 2026-12-25
 
 ### Opgelost – “19 nog niet geladen”, terwijl alles er al was

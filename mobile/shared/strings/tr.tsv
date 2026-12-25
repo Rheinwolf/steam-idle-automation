@@ -76,7 +76,6 @@ st_skipped	atlandı
 hours_of	%1$s / %2$s sa
 hours	%1$s sa
 ach_of	%1$d / %2$d başarım
-log_empty	Günlük boş.
 slots	Aynı anda oyun
 notifications	Bildirimler
 notifications_text	Bu bilgisayarı yaklaşık 15 dakikada bir yoklar ve bir şey bittiğinde veya durduğunda haber verir.
@@ -416,6 +415,33 @@ push_battery_allow	Ayrıcalığa izin ver
 push_line	Bilgisayara açık hat
 push_line_on	Dinleniyor: %1$s
 push_line_wait	Ulaşılamıyor: %1$s
+term_way	Bilgisayara giden yol: %1$s
+term_sealed	Şifreleme: %1$s
+term_unsealed	yok
+term_answer	Bilgisayar %1$s ms sonra yanıt verdi
+term_found	Bilgisayardaki satır: %1$s, yüklenen: %2$s
+term_done	Yüklenen satır: %1$s, süre: %2$s sn
+term_failed	Yüklenmedi: %1$s
+term_live	canlı
+term_reload	Yeniden yükle
+term_pause	Takibi bırak
+term_resume	En yeni satıra
+term_copy	Günlüğü kopyala
+term_title	Terminal olarak günlük
+term_replay	Yükle ve akıt
+term_once	Her bilgisayar ziyaretinde bir kez
+term_always	Günlük her açıldığında
+term_speed	Hız
+term_slow	Okunabilir
+term_normal	Hızlı
+term_fast	Matrix
+term_instant	Hemen, gösterisiz
+term_color	Renkler
+term_green	Hacker yeşili
+term_amber	1983 gibi kehribar
+term_white	Beyaz
+term_app	Uygulamanın rengi
+term_wrap	Uzun satırları kaydır
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

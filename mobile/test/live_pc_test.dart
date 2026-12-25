@@ -24,7 +24,9 @@ void main() {
     final page = await a.games(GameList.playtime, 'all', 'portal', 0);
     expect(page.items.single.name, 'Portal 2');
     expect((await a.games(GameList.free, 'waiting', '', 0)).items, isNotEmpty);
-    expect(await a.log(5), isNotEmpty);
+    final newest = await a.logPage(1), piece = await a.logPage(5, newest.end - 5);
+    expect(newest.run, isNotEmpty);
+    expect((piece.run, piece.to, piece.lines.length, piece.lines.last), (newest.run, newest.end, 5, newest.lines.single));
     expect((await a.events(0)).seq, greaterThanOrEqualTo(0));
   }, skip: skip);
 

@@ -69,6 +69,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Chaque ping est conservé :** Le PC note chaque mesure dans sa base de cache et le téléphone charge l'historique de là, pour un jour, une semaine ou tout. Un nouveau téléphone ou une app réinstallée montre aussitôt les anciennes mesures. Sur le PC, vous pouvez le désactiver ou choisir la durée de conservation.
 - **Deux sens :** Du téléphone vers le PC, c'est le téléphone qui chronomètre ; du PC vers le téléphone, c'est le PC. Les deux sont des allers-retours, car un aller simple demanderait deux horloges d'accord à la milliseconde près.
 
+## Application mobile : le journal en mini-terminal (4.8.6)
+
+- **Un chargement digne d'un film de hackers :** Ouvrez *Journal* et le vrai journal du PC défile ligne par ligne. Chaque ligne d'état est mesurée : le chemin vers le PC, le chiffrement, la rapidité de la réponse du PC et le nombre de lignes déjà arrivées, en chiffres et en pourcentage.
+- **Toujours en direct :** Les nouvelles lignes apparaissent d'elles-mêmes en bas. Remontez pour lire tranquillement, un appui vous ramène à la dernière ligne. Tout le journal peut être copié. Après un redémarrage du programme, le PC montre aussi les dernières lignes d'avant.
+- **Plus de « vide » à tort :** La page disait « Le journal est vide » même pendant le chargement ou quand le PC ne répondait pas. Elle dit maintenant ce qui se passe et pourquoi. Sur l'iPhone, l'arrière-plan remplit de nouveau toute la largeur.
+- **Tout est réglable :** Vitesse (ou aucun spectacle), une fois par visite ou à chaque fois, vert, ambre, blanc ou la couleur de l'app, nombre de lignes, taille du texte et retour à la ligne.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.

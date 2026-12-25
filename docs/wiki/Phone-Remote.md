@@ -69,6 +69,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Every ping is kept:** The PC writes each measurement into its cache database, and the phone loads the history from there, for a day, a week or everything. A new phone or a reinstalled app shows the old measurements at once. On the PC you can switch it off or set how long pings are kept.
 - **Two directions:** Phone to PC is timed by the phone, PC to phone by the PC. Both are round trips, because a one-way time would need two clocks that agree to the millisecond.
 
+## Phone app: the log as a mini terminal (4.8.6)
+
+- **Loading like in a hacker film:** Open *Log* and the real log of the PC rushes through line by line. Every status line is measured: the way to the PC, the encryption, how fast the PC answered, and how many of the lines are there, as a number and in percent.
+- **Stays live:** New lines appear at the bottom by themselves. Scroll up to read in peace, and one tap brings you back to the newest line. The whole log can be copied. After a restart of the program the PC also shows the last lines from before.
+- **No more “empty” by mistake:** The page said “The log is empty” even while it was still loading or the PC did not answer. Now it says what is going on and why. On the iPhone the background also fills the whole width again.
+- **Everything adjustable:** Speed (or no show at all), once per visit or every time, green, amber, white or the colour of the app, number of lines, font size and line wrapping.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.

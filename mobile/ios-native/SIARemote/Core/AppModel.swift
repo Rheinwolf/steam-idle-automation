@@ -20,7 +20,7 @@ final class AppModel {
     var conn: Conn = .connecting
     /// Why the letter box did not help either (v4.5.9), "" = not asked.
     var roadError = ""
-    var log: [String] = []
+    let terminal = Terminal()
     /// Statistics and rank; loaded when a card needs them and kept while the PC is open.
     var details: Details?
     /// Where a widget, a Shortcut or a tap on the Live Activity wants to go.
@@ -113,7 +113,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        pings = PingLog(); pingHistory = nil; unsentPings = []; status = nil; ping = nil; push = nil; details = nil; log = []; conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; status = nil; ping = nil; push = nil; details = nil; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -356,9 +356,50 @@ final class AppModel {
         if token == listToken { listLoading = false }
     }
 
+    /// The log tab comes up: runs through once per visit to the PC, or every time.
+    func openLog() async {
+        if terminal.phase == .failed || prefs.termReplay == "always" { await reloadLog() } else { await loadLog() }
+    }
+
+    /// Every few seconds while the log is open.
     func loadLog() async {
         guard let pc = current else { return }
-        do { log = try await api(pc).log(prefs.logLines) } catch ApiError.server(_, let text) { log = [text] } catch {} // e.g. off on the road
+        switch terminal.phase {
+        case .idle: await reloadLog()
+        case .live:
+            let api = api(pc)
+            if await !terminal.follow(lines: prefs.logLines, fetch: { try await api.logPage($0, after: $1) }) { await reloadLog() }
+        default: break
+        }
+    }
+
+    func reloadLog() async {
+        guard let pc = current else { return }
+        let api = api(pc)
+        await terminal.load(lines: prefs.logLines, speed: UIAccessibility.isReduceMotionEnabled ? 0 : prefs.termSpeed,
+                            facts: { self.lineFacts(pc) }, reason: Self.reason, fetch: { try await api.logPage($0, after: $1) })
+    }
+
+    /// How the log comes here: the way and what seals it.
+    private func lineFacts(_ pc: PC) -> [String] {
+        if pc.id == Demo.id { return [t("ios_demo_banner")] }
+        let roads = Roads.shared, mode = roads.mode
+        let far = pc.relay != nil && !pc.secret.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.secret)?.far == true)
+        return [t("term_way", Reach.of(pc.host, far: far).label),
+                t("term_sealed", far ? "AES-256-GCM" : (pc.encrypted ? "TLS" : t("term_unsealed")))]
+    }
+
+    private static func reason(_ error: Error) -> String {
+        switch error as? ApiError {
+        case .server(_, let text): return text // e.g. switched off on the road
+        case .auth: return t("err_auth")
+        case .locked: return t("err_locked")
+        case .tooNew: return t("err_api")
+        case .cert: return t("conn_cert")
+        case .road("offline"), .road("silent"): return t("road_offline")
+        case .road(let code) where ["key", "limit", "gone"].contains(code): return t("road_\(code)")
+        default: return t("offline_banner")
+        }
     }
 
     // MARK: - pairing and PC management

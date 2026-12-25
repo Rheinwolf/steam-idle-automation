@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../api/app_prefs.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import 'change_log_page.dart';
@@ -73,6 +74,8 @@ class SettingsPage extends StatelessWidget {
                   title: Text(pc.name),
                   subtitle: Text(t(pc.relay == null ? 'road_none' : 'road_ready'), style: const TextStyle(color: Sia.muted)),
                 ),
+              const SizedBox(height: 16),
+              ..._terminal(prefs),
               if (state.pcs.length > 1 && prefs.overview) ...[
                 const SizedBox(height: 16),
                 Text(t('shown_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
@@ -102,5 +105,42 @@ class SettingsPage extends StatelessWidget {
         );
       },
     );
+  }
+
+  /// The log as a terminal (v4.8.6).
+  List<Widget> _terminal(AppPrefs prefs) {
+    Widget pick<T>(String key, T now, List<(T, String)> all, AppPrefs Function(T) change) => ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(t(key)),
+          trailing: DropdownButton<T>(
+            key: ValueKey(key),
+            value: now,
+            items: [for (final (value, text) in all) DropdownMenuItem(value: value, child: Text(t(text)))],
+            onChanged: (v) {
+              if (v != null) state.setPrefs(change(v));
+            },
+          ),
+        );
+    Widget slide(String key, double now, double from, double to, double step, String shown, AppPrefs Function(double) change) => ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text('${t(key)}: $shown'),
+          subtitle: Slider(
+              key: ValueKey(key), value: now, min: from, max: to, divisions: ((to - from) / step).round(),
+              onChanged: (v) => state.setPrefs(change(v))),
+        );
+    return [
+      Text(t('term_title'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+      pick('term_replay', prefs.termReplay, const [('once', 'term_once'), ('always', 'term_always')], (v) => prefs.copyWith(termReplay: v)),
+      pick('term_speed', prefs.termSpeed, const [(60, 'term_slow'), (150, 'term_normal'), (400, 'term_fast'), (0, 'term_instant')],
+          (v) => prefs.copyWith(termSpeed: v)),
+      pick('term_color', prefs.termColor,
+          const [('green', 'term_green'), ('amber', 'term_amber'), ('white', 'term_white'), ('app', 'term_app')], (v) => prefs.copyWith(termColor: v)),
+      slide('ios_log_lines', prefs.logLines.toDouble(), 20, 1000, 20, '${prefs.logLines}', (v) => prefs.copyWith(logLines: v.round())),
+      slide('ios_log_size', prefs.logFontSize, 8, 18, 0.5, '${prefs.logFontSize}', (v) => prefs.copyWith(logFontSize: v)),
+      SwitchListTile(
+        key: const ValueKey('term_wrap'), contentPadding: EdgeInsets.zero, value: prefs.termWrap, title: Text(t('term_wrap')),
+        onChanged: (on) => state.setPrefs(prefs.copyWith(termWrap: on)),
+      ),
+    ];
   }
 }

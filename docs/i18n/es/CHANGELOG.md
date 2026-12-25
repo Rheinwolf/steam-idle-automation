@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Añadido – App móvil: el registro como mini terminal
+- **Carga como en una película de hackers:** Abre *Registro* y el registro real del PC pasa línea a línea. Cada línea de estado está medida: el camino al PC, el cifrado, lo rápido que respondió el PC y cuántas líneas han llegado, en número y en porcentaje.
+- **Sigue en directo:** Las líneas nuevas aparecen abajo por sí solas. Sube para leer con calma y un toque te devuelve a la línea más reciente. Se puede copiar todo el registro. Tras reiniciar el programa, el PC también muestra las últimas líneas de antes.
+- **Se acabó el «vacío» por error:** La página decía «El registro está vacío» incluso mientras cargaba o cuando el PC no respondía. Ahora dice qué ocurre y por qué. En el iPhone el fondo vuelve a llenar todo el ancho.
+- **Todo ajustable:** Velocidad (o sin espectáculo), una vez por visita o siempre, verde, ámbar, blanco o el color de la app, número de líneas, tamaño de letra y ajuste de línea.
+
 ## [4.7.9] – 2026-12-24
 
 ### Cambiado – Aplicación de escritorio y aplicación móvil, nada más

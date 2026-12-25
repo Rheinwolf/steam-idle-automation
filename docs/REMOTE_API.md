@@ -44,6 +44,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
+| GET | `/api/v1/log?page=1&n=25&after=N` (4.8.6) | ✔ | the log in numbered pieces (see below) |
 | GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.5) holds the answer until there is news |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
@@ -54,6 +55,16 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, `500`.
+
+### `GET /api/v1/log?page=1`
+
+Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that only grows, so a client can load the log piece by piece, show a true percentage and later ask only for what is new.
+
+```json
+{"lines": ["02:53:50  Moto Racer 4: Running for 2:50:09", "…"], "from": 787, "to": 812, "start": 0, "end": 812, "run": "9f3ab2c1"}
+```
+
+`lines` (newest first) are the numbers `from` up to but not including `to`; `start` … `end` is what the PC still has. With `after=N` the piece begins at number `N`, without it the newest `n` lines come. Begin with `n=1` to learn `end`, then go up from `end - wanted` with `after=<to of the last piece>`. When `run` changes, the PC program was started again and the numbers began anew: load again. After a start the last lines of the run before are there too, read from the log file. An older PC ignores `page` and answers without `run`.
 
 ### `GET /api/v1/ping`
 

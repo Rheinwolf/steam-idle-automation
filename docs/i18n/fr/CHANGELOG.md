@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Ajouté – Application mobile : le journal en mini-terminal
+- **Un chargement digne d'un film de hackers :** Ouvrez *Journal* et le vrai journal du PC défile ligne par ligne. Chaque ligne d'état est mesurée : le chemin vers le PC, le chiffrement, la rapidité de la réponse du PC et le nombre de lignes déjà arrivées, en chiffres et en pourcentage.
+- **Toujours en direct :** Les nouvelles lignes apparaissent d'elles-mêmes en bas. Remontez pour lire tranquillement, un appui vous ramène à la dernière ligne. Tout le journal peut être copié. Après un redémarrage du programme, le PC montre aussi les dernières lignes d'avant.
+- **Plus de « vide » à tort :** La page disait « Le journal est vide » même pendant le chargement ou quand le PC ne répondait pas. Elle dit maintenant ce qui se passe et pourquoi. Sur l'iPhone, l'arrière-plan remplit de nouveau toute la largeur.
+- **Tout est réglable :** Vitesse (ou aucun spectacle), une fois par visite ou à chaque fois, vert, ambre, blanc ou la couleur de l'app, nombre de lignes, taille du texte et retour à la ligne.
+
 ## [4.7.9] – 2026-12-24
 
 ### Modifié – Application de bureau et application mobile, rien d’autre
