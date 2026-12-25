@@ -12,6 +12,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.RelayError
 import io.github.rheinwolf.steamidle.remote.core.RelayKeys
@@ -182,6 +183,15 @@ class CoreTest {
         assertEquals(20.0, log.result!!, 0.01)
         assertNull(log.add(PingShot(null)).result)
         assertEquals(listOf(1, 2, 3, 4, 5, 6), listOf(5.0, 30.0, 100.0, 250.0, 600.0, 1500.0).map(PingLog::grade))
+    }
+
+    @Test fun hoursCountLive() {
+        val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
+        assertEquals(100.75, r.live(0, 30_000), 1e-9)
+        assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops
+        assertEquals(0.5f, r.share(150.0), 1e-6f)
+        assertEquals("1.234,50 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5))
+        assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
     }
 
     @Test fun signInLinkOnlyFromSteam() {

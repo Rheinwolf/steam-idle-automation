@@ -114,16 +114,17 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 }
             }
         }
-        val stats = m.details?.obj("stats"); val rank = m.details?.obj("rank")
+        val stats = m.details?.obj("stats")
         item {
             Pair {
                 Tile(R.drawable.ic_library_books, MaterialShapes.Sunny, t("sec_library"), number(stats?.num("games") ?: st.libraryTotal), c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Library) }) {
                     if (stats != null) Bars(stats.list("buckets").map { it.optInt("count") }, Modifier.fillMaxWidth().height(40.dp), c.primary, c.outlineVariant)
                 }
-                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), rank?.num("total_hours")?.let { number(it.toLong()) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
-                    rank?.list("steps")?.firstOrNull()?.num("hours")?.let { goal ->
-                        LinearWavyProgressIndicator({ ((rank.num("total_hours") ?: 0.0) / goal).toFloat() }, Modifier.fillMaxWidth())
-                        Text("→ ${number(goal.toLong())} h", style = MaterialTheme.typography.bodyMedium)
+                val rank = m.rank; val total = rank?.let { live(it, m.read) }
+                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), total?.let(::exactHours) ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
+                    rank?.next?.let { goal ->
+                        LinearWavyProgressIndicator({ rank.share(total!!) }, Modifier.fillMaxWidth())
+                        Text("→ ${number(goal.hours.toLong())} h", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }

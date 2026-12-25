@@ -127,7 +127,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
     val back: () -> Unit = { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
     val away = if (m.openId == null) null else if (stack.size == 1 && page != Page.Home) ({ stack[0] = Page.Home }) else m.backTo
     BackHandler(stack.size > 1 || away != null) { if (stack.size > 1) back() else away?.invoke() }
-    LaunchedEffect(page) { if (page in fresh && page != Page.Home) m.loadDetails() }
+    LaunchedEffect(page) { if (page in fresh) while (true) { if (System.currentTimeMillis() - m.read > 20_000) m.loadDetails(); delay(60_000) } }
     val kept = rememberSaveableStateHolder() // a list stays where it was while another page lies on top
 
     key(page) {

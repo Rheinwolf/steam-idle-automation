@@ -54,6 +54,7 @@ import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Date
+import kotlin.math.ceil
 
 @Composable
 fun Sym(@DrawableRes id: Int, modifier: Modifier = Modifier, label: String? = null, tint: Color = LocalContentColor.current) =
@@ -106,7 +107,7 @@ fun FillCover(game: Game, modifier: Modifier = Modifier) {
 fun Block(title: String, modifier: Modifier = Modifier, trailing: String = "", content: @Composable ColumnScope.() -> Unit) =
     Surface(modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (title.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                 if (trailing.isNotEmpty()) Text(trailing, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             }
@@ -149,6 +150,10 @@ fun waitText(reason: String): String = when (reason) {
 
 fun number(v: Number): String = NumberFormat.getIntegerInstance(Texts.locale).format(v)
 fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.locale, "%.1f", h)
+/** Two decimals: the hours that count live. */
+fun exactHours(h: Double): String = String.format(Texts.locale, "%,.2f h", h)
+/** "3 days", or hours and minutes when it is less than one. */
+fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
 /** A time the PC names in seconds, as the phone writes dates. */
 fun moment(unix: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
 fun day(unix: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Texts.locale).format(Date(unix * 1000))

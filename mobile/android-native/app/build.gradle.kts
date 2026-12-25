@@ -3,6 +3,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val release = rootDir.resolve("../../VERSION").readText().trim()
+val (major, minor, patch) = release.split(".").map(String::toInt)
+
 android {
     namespace = "io.github.rheinwolf.steamidle.remote"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
@@ -10,10 +13,24 @@ android {
         applicationId = "io.github.rheinwolf.steamidle.remote" // the same as the app before v4.8.8, so it installs over it
         minSdk = 24
         targetSdk = 37
-        versionCode = 40808
-        versionName = "4.8.8"
+        versionCode = major * 10_000 + minor * 100 + patch
+        versionName = release
+    }
+    // The release key only exists as a secret of the release workflow. Without it: the throw-away debug key.
+    val key = System.getenv("SIA_ANDROID_KEYSTORE")?.takeIf { it.isNotEmpty() }
+    if (key != null) signingConfigs.create("release") {
+        storeFile = file(key)
+        storePassword = System.getenv("SIA_ANDROID_STORE_PASSWORD")
+        keyAlias = System.getenv("SIA_ANDROID_KEY_ALIAS")?.ifEmpty { null } ?: "steamidle"
+        keyPassword = System.getenv("SIA_ANDROID_KEY_PASSWORD")?.ifEmpty { null } ?: storePassword
     }
     buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            signingConfig = signingConfigs.getByName(if (key != null) "release" else "debug")
+        }
         debug { applicationIdSuffix = ".preview" } // a test build sits next to the installed app and leaves it alone
     }
     compileOptions {

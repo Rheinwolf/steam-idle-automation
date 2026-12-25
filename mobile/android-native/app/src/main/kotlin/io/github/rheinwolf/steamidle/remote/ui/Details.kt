@@ -13,10 +13,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -27,22 +31,26 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.num
 import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import kotlinx.coroutines.delay
 import org.json.JSONObject
-import kotlin.math.ceil
 
 private val side = Modifier.padding(horizontal = 16.dp)
 
@@ -56,7 +64,7 @@ private fun Head(part: Float, value: String, below: String, color: Color, on: Co
                 Text(percent(part), style = figure(22))
             }
             Column {
-                Text(value, style = figure(38), maxLines = 1)
+                Text(value, style = figure(38), maxLines = 1, autoSize = TextAutoSize.StepBased(16.sp, 38.sp))
                 Text(below, style = MaterialTheme.typography.bodyLarge)
             }
         }
@@ -146,24 +154,49 @@ fun FreePage(m: AppModel, padding: PaddingValues) {
     }
 }
 
+/** The hours of this very second, new every second. */
+@Composable
+fun live(rank: Rank, read: Long): Double {
+    val now by produceState(System.currentTimeMillis(), rank, read) { while (true) { value = System.currentTimeMillis(); delay(1000) } }
+    return rank.live(read, now)
+}
+
 @Composable
 fun RankPage(m: AppModel, padding: PaddingValues) {
-    val r = m.details?.obj("rank")
-    val c = MaterialTheme.colorScheme
-    val steps = r?.list("steps").orEmpty(); val total = r?.num("total_hours") ?: 0.0
+    val all = m.rank; val paid = m.paidRank; val c = MaterialTheme.colorScheme; val context = LocalContext.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (r != null) item {
-            val goal = steps.firstOrNull()?.num("hours")
-            Head(if (goal != null && goal > 0) (total / goal).toFloat().coerceIn(0f, 1f) else 1f, "${number(total.toLong())} h", t("d_per_day", number((r.num("per_day") ?: 0.0).toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
-        }
-        if (steps.isNotEmpty()) item {
-            Block(t("d_goals"), side) {
-                steps.forEach { x ->
-                    Fact(listOf(x.text("name"), "${number((x.num("hours") ?: 0.0).toLong())} h").filter { it.isNotEmpty() }.joinToString(" · "), x.num("days")?.let { t("d_days_n", number(ceil(it).toLong())) } ?: "–")
-                }
+        item { OldPc(m) }
+        if (all == null) return@LazyColumn
+        val only = m.prefs.rankPaid && paid != null
+        val r = if (only) paid else all
+        if (paid != null) item {
+            Row(side.fillMaxWidth(), Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                for ((on, label) in listOf(false to "d_rank_all", true to "d_rank_paid"))
+                    ToggleButton(only == on, { m.set(m.prefs.copy(rankPaid = on), sync = false) }, Modifier.weight(1f), shapes = if (on) ButtonGroupDefaults.connectedTrailingButtonShapes() else ButtonGroupDefaults.connectedLeadingButtonShapes()) { Text(t(label), maxLines = 1) }
             }
         }
-        item { OldPc(m) }
+        item {
+            val total = live(r, m.read)
+            Head(r.share(total), exactHours(total), t("d_per_day", number(r.perDay.toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
+        }
+        if (paid != null || r.running > 0) item {
+            Block("", side) {
+                if (paid != null) { Fact(t("d_rank_all"), exactHours(live(all, m.read))); Fact(t("d_rank_paid"), exactHours(live(paid, m.read))) }
+                if (r.running > 0) Note(t("d_rank_now", r.running))
+            }
+        }
+        if (r.steps.isNotEmpty()) item {
+            Block(t("d_goals"), side) {
+                r.steps.forEach { x -> Fact(listOf(x.name, "${number(x.hours.toLong())} h").filter { it.isNotEmpty() }.joinToString(" · "), x.days?.let(::span) ?: "–", if (x.beyond) c.error else Color.Unspecified) }
+            }
+        }
+        val known = m.details?.obj("rank")?.optJSONObject("ladder")?.num("hours")
+        if (known != null || r.steps.any { it.place > 0 }) item { // Steam Ladder asks for this link wherever its numbers show
+            Column(side.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (known != null) Note(t("d_rank_ladder", exactHours(known)))
+                TextButton({ context.go("https://steamladder.com/") }, shapes = ButtonDefaults.shapes()) { Text("steamladder.com") }
+            }
+        }
     }
 }
 
@@ -193,6 +226,7 @@ fun EventsPage(m: AppModel, padding: PaddingValues) {
             }
         }
         val all = e.list("events")
+        if (all.isEmpty()) item { Note(t("d_ev_none"), modifier = side) }
         if (all.isNotEmpty()) item {
             Block(t("d_ev_dates"), side) { all.forEach { Fact(it.text("name"), "${day(it.optLong("start"))} – ${day(it.optLong("end"))}", if (it.optBoolean("now")) c.primary else Color.Unspecified) } }
         }
@@ -244,7 +278,7 @@ fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             }
         }
         item {
-            Block(t("d_hours"), side, "${number((s.num("hours") ?: 0.0).toLong())} h") {
+            Block(t("d_hours"), side, m.rank?.let { exactHours(live(it, m.read)) } ?: "${number((s.num("hours") ?: 0.0).toLong())} h") {
                 Fact(t("d_nonstop"), t("d_days_n", number(((s.num("hours") ?: 0.0) / 24).toLong())))
                 Fact(t("d_two_weeks"), "${hours(s.num("recent_hours") ?: 0.0)} h")
                 Fact(t("d_avg"), "${hours(s.num("avg_hours") ?: 0.0)} h")

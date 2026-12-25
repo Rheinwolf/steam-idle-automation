@@ -20,6 +20,7 @@ import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.PushInfo
+import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RoadError
@@ -68,6 +69,11 @@ class AppModel(private val store: Store, private val phone: Phone = Phone.None) 
     var openId by mutableStateOf<String?>(null); private set
     var status by mutableStateOf<Status?>(null); private set
     var details by mutableStateOf<JSONObject?>(null); private set
+    /** All hours together, and only those of games that cost money (null: the PC knows no prices). */
+    var rank by mutableStateOf<Rank?>(null); private set
+    var paidRank by mutableStateOf<Rank?>(null); private set
+    /** When [details] came, in milliseconds. */
+    var read = 0L; private set
     var ping by mutableStateOf<Ping?>(null); private set
     var push by mutableStateOf<PushInfo?>(null); private set
     var conn by mutableStateOf(Conn.Connecting); private set
@@ -129,7 +135,7 @@ class AppModel(private val store: Store, private val phone: Phone = Phone.None) 
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        status = null; details = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
         termJob?.cancel(); terminal.reset()
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
@@ -196,7 +202,13 @@ class AppModel(private val store: Store, private val phone: Phone = Phone.None) 
         } catch (_: ApiError) { } // again with the next poll
     }
 
-    suspend fun loadDetails() { ask { it.details() }?.let { details = it } }
+    suspend fun loadDetails() { 
+        val got = ask { it.details() } ?: return
+        val all = got.optJSONObject("rank")
+        read = System.currentTimeMillis()
+        rank = all?.let(::Rank); paidRank = all?.optJSONObject("paid")?.let(::Rank)
+        details = got
+    }
     suspend fun game(appid: Int) = ask { it.game(appid) }
     suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
 

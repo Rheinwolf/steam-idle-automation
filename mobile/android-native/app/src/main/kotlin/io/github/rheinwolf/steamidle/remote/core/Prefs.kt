@@ -18,6 +18,8 @@ data class Prefs(
     val pingDir: String = "both", val pingPeriod: String = "week",
     /** random name of this phone in the PC's history, '' until the first ping */
     val pingId: String = "",
+    /** the page of all hours shows only the games that cost money */
+    val rankPaid: Boolean = false,
     val logOthers: Boolean = false, val logTests: Boolean = false,
     val logLines: Int = 200, val logFontSize: Float = 11.5f, val termReplay: String = "once", val termSpeed: Int = 150,
     val termColor: String = "green", val termWrap: Boolean = true,
@@ -33,7 +35,7 @@ data class Prefs(
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
         .put("pingCount", pingCount).put("pingJokes", pingJokes).put("pingBoth", pingBoth).put("pingDir", pingDir).put("pingPeriod", pingPeriod).put("pingId", pingId)
-        .put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logFontSize", logFontSize.toDouble())
+        .put("rankPaid", rankPaid).put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logFontSize", logFontSize.toDouble())
         .put("termReplay", termReplay).put("termSpeed", termSpeed).put("termColor", termColor).put("termWrap", termWrap)
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
@@ -72,7 +74,7 @@ data class Prefs(
                 pingCount = one(j.optInt("pingCount"), pingChoices, 1), pingJokes = j.optBoolean("pingJokes", true), pingBoth = j.optBoolean("pingBoth", true),
                 pingDir = one(j.text("pingDir"), setOf("up", "down"), "both"), pingPeriod = one(j.text("pingPeriod"), setOf("day", "all"), "week"),
                 pingId = j.text("pingId").takeIf { Regex("^[a-z0-9]{4,16}$").matches(it) }.orEmpty(),
-                logOthers = j.optBoolean("logOthers"), logTests = j.optBoolean("logTests"),
+                rankPaid = j.optBoolean("rankPaid"), logOthers = j.optBoolean("logOthers"), logTests = j.optBoolean("logTests"),
                 logLines = j.optInt("logLines", d.logLines).coerceIn(20, 1000), logFontSize = (j.num("logFontSize")?.toFloat() ?: d.logFontSize).coerceIn(8f, 18f),
                 termReplay = one(j.text("termReplay"), setOf("always"), "once"), termSpeed = one(j.optInt("termSpeed", -1), setOf(0, 60, 400), 150),
                 termColor = one(j.text("termColor"), setOf("amber", "white", "app"), "green"), termWrap = j.optBoolean("termWrap", true),
