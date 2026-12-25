@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 多少天后重新检查此类游戏 (4.8.3) |
 | `dlc_click_minutes` | 10 | 在 Steam 中打开 DLC 后多久重新检查（分钟） (4.8.3) |
 | `dlc_price_hours` | 24 | 缺少的 DLC 价格保留（小时） (4.8.3) |
+| `achs_on` | 开 | 成就窗口中的“组”页面 (4.9.7) |
+| `achs_run` | 开 | 自动运行遵守目标 (4.9.7) |
+| `achs_goal` | 100 | 每组目标（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | 每个 DLC 组的目标（%） (4.9.7) |
+| `achs_pick` | common | 低于 100 % 时先解锁哪些: `common` = 先解锁最常见的（推荐）, `rare` = 先解锁最稀有的, `order` = 按游戏中的顺序, `random` = 随机 (4.9.7) |
+| `achs_sort` | steam | 组的顺序: `steam` = 与 Steam 相同, `name` = 按名称, `least` = 进度最少的在前, `most` = 进度最多的在前, `size` = 最大的组在前 (4.9.7) |
+| `achs_show` | all | 打开时显示的组: `all` = 所有组, `open` = 未完成, `done` = 已达目标, `closed` = 无法达成 (4.9.7) |
+| `achs_single` | 开 | 只有一组的游戏也显示 (4.9.7) |
+| `achs_column` | 开 | 成就列表中的“组”列 (4.9.7) |
+| `achs_english` | 关 | 组名使用英文 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
 | `limit_watch` | 开 | 当我自己启动游戏而 Steam 位置已满时通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此时的处理: `tell` = 仅通知 / `room` = 通知，并由一个挂机游戏让出位置 |
@@ -500,6 +510,19 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `started` = 有任务启动 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
+| `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 你的机器人的令牌 / 聊天编号或 @频道 / 群组话题（编号，0 = 无） |
+| `out_home_way` | `panel` | Home Assistant: 送达形式: `panel` = Home Assistant 内的通知, `notify` = 发给设备的消息（notify）, `event` = 供自动化使用的事件, `webhook` = Webhook（无需令牌） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 的地址 / 长期访问令牌 / 服务，例如 mobile_app_my_phone / Webhook 的 ID（请保密） |
+| `out_web_url` / `out_web_token` | – | 自己的地址（Webhook）: 地址（https://…） / 访问令牌（可选，以 Bearer 发送） |
+| `out_web_form` | `json` | 格式: `json` = 包含全部细节的 JSON, `slack` = Slack（也适用于 Mattermost、Rocket.Chat）, `text` = 纯文本 |
+| `out_home_alive` / `out_web_alive` | 0 | 存活信号间隔（分钟，0 = 无） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 关 / 22 / 8 | 安静时段：无声送达 / 安静开始（点） / 安静结束（点） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 关 / 200 | 汇总已完成的游戏（分钟，0 = 立即通知） / 写出这台电脑的名称 / 每天最多消息数 |
 | `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
 | `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
 | `phone_login_notify` | 开 | 需要登录时通知手机 |
@@ -587,5 +610,6 @@
 | `stats_save_wait_seconds` | 5 | 等待 Steam 保存完成的秒数 |
 | `stats_float_decimals` | 2 | 显示的小数位数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解锁/锁定前询问 / 加载全球百分比 |
-| `achv_default_filter` | `all` | 打开时的筛选：`all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 打开时的筛选：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保护的成就 |
+| `achv_allow_closed` | `false` | 也尝试缺少的 DLC 和已归档的成就 (4.9.7) |

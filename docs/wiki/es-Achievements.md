@@ -77,3 +77,11 @@ Con clave API ves *desbloqueados / total* de cada juego al instante, y los juego
 Clic derecho en un juego → *Editar estadísticas (cambiar valores) …* abre todas las estadísticas del juego: nombre, valor actual, valor predeterminado y los límites que fija el juego. Toca una fila, escribe un valor nuevo (`1 000`, `1,5` y `1.5` funcionan) y pulsa *Guardar*. Antes de enviar nada a Steam, el programa comprueba las reglas del juego: por debajo del mínimo, por encima del máximo o menor que antes en una estadística que solo puede subir queda bloqueado; un salto mayor del que el juego permite o un cambio muy grande muestra un aviso. 🔒 marca las estadísticas protegidas (solo el servidor del juego puede cambiarlas), ⌀ los promedios (solo lectura).
 
 Antes de cada guardado, los valores antiguos van a `stats_backups/<AppID>/` en la carpeta de datos; *Copia de seguridad …* los recupera. *Restablecer todo …* (actívalo antes en los ajustes) restablece cada estadística y, si se quiere, cada logro: Steam no puede deshacerlo. Todas las opciones están en *Ajustes → Editor de estadísticas y logros*; consulta la [referencia de ajustes](es-Settings-Reference).
+
+## Conjuntos de logros con objetivos (4.9.7)
+
+- **Pestaña «Conjuntos»:** Clic derecho en un juego → logros → «Conjuntos». Cada actualización, DLC o clase que Steam trata como conjunto tiene su fila con una barra, lo que falta y lo que es inalcanzable.
+- **Un objetivo por conjunto:** 50%, un número o 0 para no tocarlo. «Desbloquear hasta el objetivo» desbloquea justo esa cantidad, por defecto primero los más comunes.
+- **El modo automático lo respeta:** Cuando todos los conjuntos llegan a su objetivo, el juego se marca y su sitio pasa al siguiente. Un objetivo nuevo lo vuelve a abrir.
+- **También a mano:** Los logros de un DLC que falta y los archivados llevan un 🧩 y se omiten al desbloquear a mano, como ya hacía el modo automático.
+- **Un resultado honesto:** Tras guardar, el programa vuelve a mirar y dice cuántos omitió, rechazó o revirtió Steam.

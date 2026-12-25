@@ -77,3 +77,11 @@ Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos
 Clique direito em um jogo → *Editar estatísticas (alterar valores) …* abre todas as estatísticas do jogo: nome, valor atual, valor padrão e os limites definidos pelo jogo. Toque em uma linha, digite um novo valor (`1 000`, `1,5` e `1.5` funcionam) e pressione *Salvar*. Antes de enviar algo à Steam, o programa verifica as regras do jogo: abaixo do mínimo, acima do máximo ou menor que antes em uma estatística que só pode aumentar é bloqueado; um salto maior do que o jogo permite ou uma mudança muito grande mostra um aviso. 🔒 marca estatísticas protegidas (só o servidor do jogo pode alterá-las), ⌀ médias (somente leitura).
 
 Antes de cada salvamento os valores antigos vão para `stats_backups/<AppID>/` na pasta de dados; *Backup …* os traz de volta. *Redefinir tudo …* (ative antes nas configurações) redefine cada estatística e, se desejado, cada conquista – a Steam não pode desfazer isso. Todas as opções estão em *Configurações → Editor de estatísticas e conquistas*; veja a [referência de configurações](pt-BR-Settings-Reference).
+
+## Conjuntos de conquistas com metas (4.9.7)
+
+- **Aba “Conjuntos”:** Clique direito em um jogo → conquistas → “Conjuntos”. Cada atualização, DLC ou classe que a Steam lista como conjunto ganha uma linha com barra, o que falta e o que está fora de alcance.
+- **Uma meta por conjunto:** 50%, um número ou 0 para não mexer. “Desbloquear até a meta” desbloqueia exatamente isso, por padrão as mais comuns primeiro.
+- **O modo automático respeita:** Quando todos os conjuntos atingem a meta, o jogo é marcado e a vaga passa ao próximo. Uma meta nova o reabre.
+- **À mão também:** Conquistas de uma DLC em falta e as arquivadas recebem 🧩 e são ignoradas no desbloqueio manual, como o modo automático já fazia.
+- **Um resultado honesto:** Depois de salvar, o programa confere de novo e diz quantas a Steam ignorou, recusou ou desfez.

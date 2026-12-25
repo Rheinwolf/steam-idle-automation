@@ -136,3 +136,34 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 
 ## 🔎 Her sütunda arama (3.0.2)
 Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).
+
+## Discord, Telegram ve daha fazlasına bildirim (4.9.8)
+
+Siz açana kadar her şey kapalıdır ve kendi erişimlerinizi kullanırsınız; arada ortak bir hizmet yoktur. Discord ve Telegram oraya gönderilenleri okuyabilir. Adresler ve belirteçler şifreli saklanır, günlükte asla görünmez.
+
+- **Bildirimler için dört yeni yer:** Discord, Telegram, Home Assistant ve kendi webhook'larınız (n8n, Node-RED, Slack …). Biten oyunlar, duruşlar, ücretsiz paketler, Steam etkinlikleri, internet kesintileri ve sabah raporu oraya ulaşır, telefon olmadan da.
+- **Herkes kendi erişimini kullanır:** arada ortak bir hizmet yoktur ve siz açana kadar her şey kapalıdır. Adresler ve belirteçler şifreli saklanır, günlükte karartılır.
+- **Her yerin kendi kuralları var:** hangi bildirimler, oyun adlarıyla veya adsız, sessiz veya sesli. Sessiz saatler, toplama ve günlük sınır hepsi için geçerlidir. Home Assistant ve kendi adresiniz ayrıca düzenli yaşam belirtisi alabilir.
+- **Önce dene, sonra güven:** her yerin bir deneme düğmesi vardır ve neyin yanlış olduğunu açıkça söyler. Telegram sohbeti tek düğmeyle bulunur. Bir hizmet takılırsa diğerleri ve oyunlar devam eder.
+
+### Discord
+
+1. Discord'da: kanalınıza sağ tıklayın → Kanalı Düzenle → Entegrasyonlar → Webhook'lar → Yeni Webhook.
+2. Webhook URL'sini kopyalayıp yukarıya yapıştırın.
+3. Bir deneme gönderin, sonra açın.
+
+### Telegram
+
+1. Telegram'da @BotFather'a /newbot yazın, bir ad seçin ve belirteci yukarıya yapıştırın.
+2. Yeni botunuzu açın, Başlat'a dokunun ve herhangi bir şey yazın.
+3. “Sohbetimi bul”a basın, bir deneme gönderin, sonra açın.
+
+### Home Assistant
+
+1. Home Assistant'ta profilinizi açın → Güvenlik → uzun ömürlü erişim belirteci oluşturup yukarıya yapıştırın. “Webhook” yolu belirteç istemez, yalnızca webhook tetikleyicisinin kimliğini ister.
+2. Bir deneme gönderin, sonra açın.
+Olay (steam_idle_message) veya webhook olarak otomasyonlarınız kind, title ve text alanlarına tepki verebilir.
+
+### Kendi adresiniz (webhook)
+
+Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya kendi betiğiniz. Ev ağınızın dışında adres https ile başlamalıdır.

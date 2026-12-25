@@ -136,3 +136,34 @@ Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le cata
 
 ## 🔎 Recherche dans chaque colonne (3.0.2)
 Chaque tableau a un champ de recherche par colonne : texte, `!mot` (sans), `>20`, `<5`, `5..10`, `a | b` (ou).
+
+## Messages vers Discord, Telegram et plus (4.9.8)
+
+Tout est désactivé jusqu'à ce que vous l'activiez, et vous utilisez vos propres accès ; aucun service commun ne s'interpose. Discord et Telegram peuvent lire ce qui y est envoyé. Les adresses et les jetons sont enregistrés chiffrés et n'apparaissent jamais dans le journal.
+
+- **Quatre nouveaux endroits pour les messages :** Discord, Telegram, Home Assistant et tout webhook à vous (n8n, Node-RED, Slack …). Jeux terminés, arrêts, paquets gratuits, événements Steam, pannes d'internet et rapport du matin y arrivent, même sans téléphone.
+- **Chacun utilise ses propres accès :** aucun service commun ne s'interpose, et tout est désactivé jusqu'à ce que vous l'activiez. Adresses et jetons sont enregistrés chiffrés et masqués dans le journal.
+- **Chaque endroit a ses règles :** quels messages, avec ou sans noms de jeux, silencieux ou non. Les heures de repos, le regroupement et la limite par jour valent pour tous. Home Assistant et votre propre adresse peuvent aussi recevoir un signe de vie régulier.
+- **Tester avant de faire confiance :** chaque endroit a un bouton de test et dit clairement ce qui ne va pas. Le chat Telegram se trouve d'une pression. Si un service bloque, les autres et les jeux continuent.
+
+### Discord
+
+1. Dans Discord : clic droit sur votre salon → Modifier le salon → Intégrations → Webhooks → Nouveau webhook.
+2. Copiez l'URL du webhook et collez-la ci-dessus.
+3. Envoyez un test, puis activez.
+
+### Telegram
+
+1. Dans Telegram, écrivez /newbot à @BotFather, choisissez un nom et collez le jeton ci-dessus.
+2. Ouvrez votre nouveau bot, touchez Démarrer et écrivez-lui n'importe quoi.
+3. Appuyez sur « Trouver mon chat », envoyez un test, puis activez.
+
+### Home Assistant
+
+1. Dans Home Assistant, ouvrez votre profil → Sécurité → créez un jeton d'accès longue durée et collez-le ci-dessus. La voie « webhook » n'a pas besoin de jeton, seulement de l'ID du déclencheur webhook.
+2. Envoyez un test, puis activez.
+En tant qu'événement (steam_idle_message) ou webhook, vos automatisations peuvent réagir à kind, title et text.
+
+### Votre propre adresse (webhook)
+
+Pour tout ce qui accepte un webhook, par exemple n8n, Node-RED, Slack, Mattermost ou votre propre script. En dehors de votre réseau domestique, l'adresse doit commencer par https.

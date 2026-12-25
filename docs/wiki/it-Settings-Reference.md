@@ -187,6 +187,16 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `dlc_retry_days` | 7 | Ricontrollare questi giochi dopo (giorni) (4.8.3) |
 | `dlc_click_minutes` | 10 | Ricontrollare dopo aver aperto un DLC in Steam (minuti) (4.8.3) |
 | `dlc_price_hours` | 24 | Conservare i prezzi dei DLC mancanti (ore) (4.8.3) |
+| `achs_on` | sì | Pagina "Set" nella finestra degli obiettivi (4.9.7) |
+| `achs_run` | sì | La modalità automatica rispetta i traguardi (4.9.7) |
+| `achs_goal` | 100 | Traguardo per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Traguardo per set di DLC (%) (4.9.7) |
+| `achs_pick` | common | Quali per primi sotto il 100 %: `common` = Prima i più comuni (consigliato), `rare` = Prima i più rari, `order` = Nell'ordine del gioco, `random` = A caso (4.9.7) |
+| `achs_sort` | steam | Ordine dei set: `steam` = Come su Steam, `name` = Per nome, `least` = Prima i meno avanzati, `most` = Prima i più avanzati, `size` = Prima il set più grande (4.9.7) |
+| `achs_show` | all | Set mostrati all'apertura: `all` = Tutti i set, `open` = Da fare, `done` = Al traguardo, `closed` = Irraggiungibili (4.9.7) |
+| `achs_single` | sì | Anche per i giochi con un solo set (4.9.7) |
+| `achs_column` | sì | Colonna "Set" nell'elenco degli obiettivi (4.9.7) |
+| `achs_english` | no | Nomi dei set in inglese (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
 | `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (4.4.2) |
 | `limit_watch_action` | `room` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
@@ -500,6 +510,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `push_alarm_loud` | no | L'allarme offline può suonare anche allora |
 | `push_day_max` | 100 | Numero massimo di messaggi al giorno |
 | `push_click` | sì | Toccando un messaggio si apre la nostra app |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Notizie su Discord, Telegram e altro – Invia qui le notizie (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `event` = Eventi di Steam (saldi, adesivi, date), `check` = Allarme: controlla il tempo di gioco, `limit` = Tutti i posti di Steam sono occupati, `net` = Internet assente, `morning` = Rapporto del buongiorno, `started` = È stato avviato qualcosa |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sì | Indica i nomi dei giochi |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Arrivano sempre senza suono |
+| `out_discord_url` / `out_discord_card` | – / sì | Discord: URL del webhook (tienilo segreto) / Come scheda colorata invece di testo semplice |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token del tuo bot / Numero della chat o @canale / Argomento di un gruppo (numero, 0 = nessuno) |
+| `out_home_way` | `panel` | Home Assistant: Arriva come: `panel` = Avviso in Home Assistant, `notify` = Messaggio a un dispositivo (notify), `event` = Evento per automazioni, `webhook` = Webhook (senza token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Indirizzo di Home Assistant / Token di accesso a lunga durata / Servizio, ad esempio mobile_app_mio_telefono / ID del webhook (tienilo segreto) |
+| `out_web_url` / `out_web_token` | – | Un tuo indirizzo (webhook): Indirizzo (https://…) / Token di accesso (facoltativo, inviato come Bearer) |
+| `out_web_form` | `json` | Formato: `json` = JSON con tutti i dettagli, `slack` = Slack (anche Mattermost, Rocket.Chat), `text` = Testo semplice |
+| `out_home_alive` / `out_web_alive` | 0 | Segno di vita ogni (minuti, 0 = nessuno) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | no / 22 / 8 | Ore di silenzio: arrivano senza suono / Silenzio dalle (ora) / Silenzio fino alle (ora) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / no / 200 | Raggruppa i giochi finiti per (minuti, 0 = subito) / Indica il nome di questo PC / Numero massimo di messaggi al giorno |
 | `phone_login` (4.4.6) | sì | Accesso a Steam con il telefono: Consenti l'accesso con il telefono |
 | `phone_login_keep` | sì | Conserva questo accesso cifrato e rinnovalo da solo |
 | `phone_login_notify` | sì | Avvisa il telefono quando serve un accesso |
@@ -587,5 +610,6 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
 | `stats_float_decimals` | 2 | cifre decimali mostrate |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
-| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |
+| `achv_allow_closed` | `false` | Prova anche gli obiettivi di DLC mancanti e quelli archiviati (4.9.7) |

@@ -68,6 +68,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
 - Notifications – straight from the phone app (4.7.5): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
 - Messenger (4.9.6): Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle. The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
+- News to Discord, Telegram, Home Assistant or your own address (4.9.8, only if you set it up): the message goes there directly from your PC. Discord and Telegram can read it and see your IP address. Names of games can be left out.
 
 ## Secrets
 

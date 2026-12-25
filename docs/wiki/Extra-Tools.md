@@ -136,3 +136,34 @@ Own main tab after **📊 Statistics**: searches the whole cached Steam catalog 
 
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).
+
+## News to Discord, Telegram and more (4.9.8)
+
+Everything is off until you switch it on, and you use accounts of your own; there is no shared service in between. Discord and Telegram can read what is sent there. Addresses and tokens are stored encrypted and never appear in the log.
+
+- **Four more places for the news:** Discord, Telegram, Home Assistant and any webhook of your own (n8n, Node-RED, Slack …). Finished games, stops, free packages, Steam events, internet outages and the morning report go there, also without a phone.
+- **Everybody uses their own access:** there is no shared service in between, and everything is off until you switch it on. Addresses and tokens are stored encrypted and blackened in the log.
+- **Every place has its own rules:** which messages, with or without names of games, silent or not. Quiet hours, collecting and a daily limit apply to all. Home Assistant and your own address can also get a regular sign of life.
+- **Test before you trust:** each place has a test button and says in plain words what is wrong. The Telegram chat is found at the press of a button. If one service hangs, the others and the games carry on.
+
+### Discord
+
+1. In Discord: right-click your channel → Edit Channel → Integrations → Webhooks → New Webhook.
+2. Copy the webhook URL and paste it above.
+3. Send a test, then switch it on.
+
+### Telegram
+
+1. In Telegram, write /newbot to @BotFather, pick a name and paste the token above.
+2. Open your new bot, tap Start and write it anything.
+3. Press “Find my chat”, send a test, then switch it on.
+
+### Home Assistant
+
+1. In Home Assistant, open your profile → Security → create a long-lived access token and paste it above. The way “webhook” needs no token, only the ID of the webhook trigger.
+2. Send a test, then switch it on.
+As an event (steam_idle_message) or webhook, your automations can react to kind, title and text.
+
+### Your own address (webhook)
+
+For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermost or a script of your own. Outside your home network the address has to start with https.

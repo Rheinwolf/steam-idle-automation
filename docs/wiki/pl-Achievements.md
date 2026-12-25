@@ -77,3 +77,11 @@ Z kluczem API widzisz *odblokowane / wszystkie* dla każdej gry od razu, a gry z
 Prawy klik na grze → *Edytuj statystyki (zmień wartości) …* otwiera wszystkie statystyki gry: nazwę, bieżącą wartość, wartość domyślną i limity ustalone przez grę. Stuknij wiersz, wpisz nową wartość (`1 000`, `1,5` i `1.5` działają) i naciśnij *Zapisz*. Zanim cokolwiek trafi do Steam, program sprawdza zasady gry: poniżej minimum, powyżej maksimum lub mniej niż wcześniej przy statystyce, która może tylko rosnąć, jest blokowane; skok większy, niż gra pozwala na zapis, albo bardzo duża zmiana wyświetla ostrzeżenie. 🔒 oznacza chronione statystyki (zmienić je może tylko serwer gry), ⌀ średnie (tylko do odczytu).
 
 Przed każdym zapisem stare wartości trafiają do `stats_backups/<AppID>/` w folderze danych; *Kopia zapasowa …* je przywraca. *Zresetuj wszystko …* (najpierw włącz w ustawieniach) resetuje każdą statystykę, na życzenie także każde osiągnięcie – Steam nie może tego cofnąć. Wszystkie opcje są w *Ustawienia → Edytor statystyk i osiągnięć*; zobacz [opis ustawień](pl-Settings-Reference).
+
+## Zestawy osiągnięć z celami (4.9.7)
+
+- **Karta „Zestawy”:** Kliknij grę prawym przyciskiem → osiągnięcia → „Zestawy”. Każda aktualizacja, DLC lub klasa, którą Steam podaje jako zestaw, ma własny wiersz z paskiem, tym, czego brakuje, i tym, co nieosiągalne.
+- **Cel dla zestawu:** 50%, liczba albo 0, by go nie ruszać. „Odblokuj do celu” odblokowuje dokładnie tyle, domyślnie najpierw najczęstsze.
+- **Tryb automatyczny się tego trzyma:** Gdy wszystkie zestawy są u celu, gra zostaje odhaczona, a miejsce dostaje następna. Nowy cel otwiera ją ponownie.
+- **Ręcznie też:** Osiągnięcia z brakującego DLC i zarchiwizowane mają znak 🧩 i są pomijane przy ręcznym odblokowywaniu, tak jak dotąd w trybie automatycznym.
+- **Uczciwy wynik:** Po zapisie program sprawdza jeszcze raz i podaje, ile Steam pominął, odrzucił lub cofnął.

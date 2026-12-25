@@ -136,3 +136,34 @@ Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespe
 
 ## 🔎 Suche in jeder Spalte (3.0.2)
 Jede Tabelle hat ein Suchfeld pro Spalte: Text, `!wort` (ohne), `>20`, `<5`, `5..10`, `a | b` (oder).
+
+## Meldungen an Discord, Telegram und mehr (4.9.8)
+
+Alles ist aus, bis du es einschaltest, und du nutzt deine eigenen Zugänge; dazwischen sitzt kein gemeinsamer Dienst. Discord und Telegram können lesen, was dort ankommt. Adressen und Tokens werden verschlüsselt gespeichert und stehen nie im Protokoll.
+
+- **Vier neue Orte für Meldungen:** Discord, Telegram, Home Assistant und jeder eigene Webhook (n8n, Node-RED, Slack …). Fertige Spiele, Stopps, Gratis-Pakete, Steam-Events, Internet-Ausfälle und der Guten-Morgen-Bericht kommen dort an, auch ohne Handy.
+- **Jeder nutzt seine eigenen Zugänge:** Es sitzt kein gemeinsamer Dienst dazwischen, und alles ist aus, bis du es einschaltest. Adressen und Tokens werden verschlüsselt gespeichert und im Protokoll geschwärzt.
+- **Jeder Ort hat eigene Regeln:** welche Meldungen, mit oder ohne Spielnamen, lautlos oder nicht. Ruhezeit, Sammeln und Tageslimit gelten für alle. Home Assistant und die eigene Adresse können zusätzlich regelmäßig ein Lebenszeichen bekommen.
+- **Erst testen, dann vertrauen:** Jeder Ort hat einen Testknopf und sagt in klaren Worten, was nicht stimmt. Den Telegram-Chat findet die App auf Knopfdruck. Hängt ein Dienst, laufen die anderen und die Spiele weiter.
+
+### Discord
+
+1. In Discord: Rechtsklick auf deinen Kanal → Kanal bearbeiten → Integrationen → Webhooks → Neuer Webhook.
+2. Webhook-URL kopieren und oben einfügen.
+3. Test schicken, dann einschalten.
+
+### Telegram
+
+1. In Telegram an @BotFather „/newbot“ schreiben, einen Namen aussuchen und das Token oben einfügen.
+2. Deinen neuen Bot öffnen, auf Start tippen und ihm irgendetwas schreiben.
+3. „Meinen Chat finden“ drücken, Test schicken, dann einschalten.
+
+### Home Assistant
+
+1. In Home Assistant dein Profil öffnen → Sicherheit → langlebiges Zugriffstoken erstellen und oben einfügen. Der Weg „Webhook“ braucht kein Token, nur die ID des Webhook-Auslösers.
+2. Test schicken, dann einschalten.
+Als Ereignis (steam_idle_message) oder Webhook können deine Automationen auf kind, title und text reagieren.
+
+### Eigene Adresse (Webhook)
+
+Für alles andere, was einen Webhook annimmt, zum Beispiel n8n, Node-RED, Slack, Mattermost oder ein eigenes Skript. Außerhalb deines Heimnetzes muss die Adresse mit https beginnen.

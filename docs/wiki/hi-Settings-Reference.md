@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | ऐसे गेम फिर जाँचें (दिनों बाद) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam में DLC खोलने के बाद फिर जाँचें (मिनट) (4.8.3) |
 | `dlc_price_hours` | 24 | गायब DLC की कीमतें रखें (घंटे) (4.8.3) |
+| `achs_on` | चालू | उपलब्धि विंडो में "सेट" पेज (4.9.7) |
+| `achs_run` | चालू | अपने आप चलने पर भी लक्ष्य माने जाएँ (4.9.7) |
+| `achs_goal` | 100 | प्रति सेट लक्ष्य (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | प्रति DLC सेट लक्ष्य (%) (4.9.7) |
+| `achs_pick` | common | 100 % से कम पर कौन सी पहले: `common` = सबसे आम पहले (अनुशंसित), `rare` = सबसे दुर्लभ पहले, `order` = गेम के क्रम में, `random` = यादृच्छिक (4.9.7) |
+| `achs_sort` | steam | सेट का क्रम: `steam` = Steam जैसा, `name` = नाम से, `least` = सबसे कम प्रगति पहले, `most` = सबसे ज़्यादा प्रगति पहले, `size` = सबसे बड़ा सेट पहले (4.9.7) |
+| `achs_show` | all | शुरू में दिखने वाले सेट: `all` = सभी सेट, `open` = अभी बाकी, `done` = लक्ष्य पर, `closed` = पहुँच से बाहर (4.9.7) |
+| `achs_single` | चालू | एक ही सेट वाले गेम के लिए भी (4.9.7) |
+| `achs_column` | चालू | उपलब्धि सूची में "सेट" स्तंभ (4.9.7) |
+| `achs_english` | बंद | सेट के नाम अंग्रेज़ी में (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
 | `limit_watch` | चालू | जब मैं खुद गेम शुरू करूँ और Steam की सभी जगहें भरी हों तो बताएँ (4.4.2) |
 | `limit_watch_action` | `room` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |
@@ -500,6 +510,19 @@
 | `push_alarm_loud` | बंद | ऑफ़लाइन अलार्म तब भी बज सकता है |
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `started` = कुछ शुरू हुआ |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
+| `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: आपके बॉट का टोकन / चैट का नंबर या @चैनल / समूह का विषय (नंबर, 0 = नहीं) |
+| `out_home_way` | `panel` | Home Assistant: किस रूप में पहुँचे: `panel` = Home Assistant में सूचना, `notify` = किसी डिवाइस पर संदेश (notify), `event` = ऑटोमेशन के लिए इवेंट, `webhook` = वेबहुक (बिना टोकन) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant का पता / लंबी अवधि का एक्सेस टोकन / सेवा, जैसे mobile_app_my_phone / वेबहुक की ID (गुप्त रखें) |
+| `out_web_url` / `out_web_token` | – | आपका अपना पता (वेबहुक): पता (https://…) / एक्सेस टोकन (वैकल्पिक, Bearer के रूप में) |
+| `out_web_form` | `json` | प्रारूप: `json` = सभी विवरण वाला JSON, `slack` = Slack (Mattermost, Rocket.Chat भी), `text` = सादा पाठ |
+| `out_home_alive` / `out_web_alive` | 0 | जीवित होने का संकेत हर (मिनट, 0 = नहीं) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | बंद / 22 / 8 | शांत समय: बिना आवाज़ आते हैं / शांति शुरू (बजे) / शांति समाप्त (बजे) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / बंद / 200 | पूरे हुए गेम इकट्ठा करें (मिनट, 0 = तुरंत) / इस PC का नाम बताएँ / प्रतिदिन अधिकतम संदेश |
 | `phone_login` (4.4.6) | चालू | फ़ोन से Steam साइन-इन: फ़ोन से साइन-इन की अनुमति दें |
 | `phone_login_keep` | चालू | यह साइन-इन एन्क्रिप्ट करके रखें और अपने-आप नवीनीकृत करें |
 | `phone_login_notify` | चालू | साइन-इन की ज़रूरत होने पर फ़ोन को बताएँ |
@@ -587,5 +610,6 @@
 | `stats_save_wait_seconds` | 5 | Steam के सहेजने तक प्रतीक्षा के सेकंड |
 | `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | अनलॉक/लॉक से पहले पूछें / वैश्विक प्रतिशत लोड करें |
-| `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | संरक्षित अचीवमेंट फिर भी बदलें |
+| `achv_allow_closed` | `false` | गायब DLC और संग्रहीत उपलब्धियाँ भी आज़माएँ (4.9.7) |

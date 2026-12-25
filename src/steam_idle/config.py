@@ -560,6 +560,17 @@ class Settings:
     dlc_prices: bool = True
     dlc_price_hours: int = 24
     dlc_button: bool = True
+    # v4.9.7 achievement sets and their goals (ach_sets.DEFAULTS explains all of them)
+    achs_on: bool = True
+    achs_run: bool = True
+    achs_goal: int = 100
+    achs_goal_dlc: int = 100
+    achs_pick: str = "common"
+    achs_sort: str = "steam"
+    achs_show: str = "all"
+    achs_single: bool = True
+    achs_column: bool = True
+    achs_english: bool = False
     # v4.4.2 (limit_watch.py): you start a game yourself while Steam's 32 places are full
     limit_watch: bool = True
     limit_watch_action: str = "room"
@@ -1065,6 +1076,48 @@ class Settings:
     push_alarm_loud: bool = False          # the alarm rings in the quiet hours too
     push_day_max: int = 100                # messages per day, 1-1000
     push_click: bool = True                # a tap opens the phone app of this program
+    # v4.9.8 the same news on Discord, Telegram, Home Assistant or an own address (see outlets.py)
+    out_discord_on: bool = False
+    out_discord_url: str = ""              # webhook address of the channel (stored encrypted)
+    out_discord_card: bool = True          # coloured card instead of plain text
+    out_discord_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
+                                                              "check", "limit", "net", "morning"])   # + started
+    out_discord_names: bool = True      # name the games
+    out_discord_silent: bool = False    # always without a sound
+    out_telegram_on: bool = False
+    out_telegram_token: str = ""           # of the user's own bot (stored encrypted)
+    out_telegram_chat: str = ""            # number of the chat or @channel (stored encrypted)
+    out_telegram_topic: int = 0            # topic of a group, 0 = none
+    out_telegram_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
+                                                              "check", "limit", "net", "morning"])   # + started
+    out_telegram_names: bool = True     # name the games
+    out_telegram_silent: bool = False   # always without a sound
+    out_home_on: bool = False
+    out_home_url: str = ""                 # http://homeassistant.local:8123
+    out_home_way: str = "panel"            # panel | notify | event | webhook
+    out_home_token: str = ""               # long-lived access token (stored encrypted)
+    out_home_service: str = ""             # way "notify": mobile_app_…
+    out_home_hook: str = ""                # way "webhook": its ID (stored encrypted)
+    out_home_alive: int = 0                # ways "event" and "webhook": sign of life every … minutes, 0-1440
+    out_home_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
+                                                              "check", "limit", "net", "morning"])   # + started
+    out_home_names: bool = True         # name the games
+    out_home_silent: bool = False       # always without a sound
+    out_web_on: bool = False
+    out_web_url: str = ""                  # stored encrypted, it may contain a key
+    out_web_form: str = "json"             # json | slack | text
+    out_web_token: str = ""                # sent as "Authorization: Bearer …", optional (stored encrypted)
+    out_web_alive: int = 0                 # form "json": sign of life every … minutes, 0-1440
+    out_web_tell: list[str] = field(default_factory=lambda: ["game", "finished", "stopped", "standby", "free", "event",
+                                                              "check", "limit", "net", "morning"])   # + started
+    out_web_names: bool = True          # name the games
+    out_web_silent: bool = False        # always without a sound
+    out_collect_minutes: int = 5           # finished games in one message, 0-120
+    out_quiet: bool = False                # no sound between out_quiet_from and out_quiet_to (hours, 0-23)
+    out_quiet_from: int = 22
+    out_quiet_to: int = 8
+    out_pc_name: bool = False              # name this PC
+    out_day_max: int = 200                 # messages per day and target, 1-2000
     # v4.5.9 phone remote on the road through a mailbox in the user's own Cloudflare account (see remote_relay.py)
     remote_relay: bool = False             # needs remote_enabled and remote_tls
     remote_relay_url: str = ""             # https://steam-idle-relay-….workers.dev, filled in by the setup
@@ -1302,6 +1355,7 @@ class Settings:
     achv_fetch_percent: bool = True
     achv_default_filter: str = "all"
     achv_allow_protected: bool = False
+    achv_allow_closed: bool = False
     steam_library: str = "steamclient"  # "steamclient" = Steam's own steamclient64.dll (default); "game" = debug: a game's steam_api64.dll
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
@@ -1634,9 +1688,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import chat_options, event_helper, phone_push, phones, remote_relay
-    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings) | phones.options_from(settings)
-                       | chat_options.options_from(settings)).items():
+    from . import chat_options, event_helper, outlets, phone_push, phones, remote_relay
+    for key, value in (phone_push.options_from(settings) | outlets.options_from(settings) | remote_relay.options_from(settings)
+                       | phones.options_from(settings) | chat_options.options_from(settings)).items():
         setattr(settings, key, value)
     from . import ping_history
     for key, value in ping_history.options_from(settings).items():
@@ -1683,10 +1737,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
+    from . import ach_sets, dlc_sets, family, free_dlc, licence, playlists, rank_hunter, stop_all
     for key, value in (*stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
-                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
+                       *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)

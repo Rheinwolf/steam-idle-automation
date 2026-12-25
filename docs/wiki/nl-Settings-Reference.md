@@ -187,6 +187,16 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `dlc_retry_days` | 7 | Zulke spellen opnieuw controleren na (dagen) (4.8.3) |
 | `dlc_click_minutes` | 10 | Opnieuw controleren nadat een DLC in Steam is geopend (minuten) (4.8.3) |
 | `dlc_price_hours` | 24 | Prijzen van ontbrekende DLC's bewaren (uren) (4.8.3) |
+| `achs_on` | aan | Pagina "Sets" in het achievementsvenster (4.9.7) |
+| `achs_run` | aan | De automatische modus houdt zich aan de doelen (4.9.7) |
+| `achs_goal` | 100 | Doel per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Doel per DLC-set (%) (4.9.7) |
+| `achs_pick` | common | Welke eerst onder 100 %: `common` = Meest voorkomende eerst (aanbevolen), `rare` = Zeldzaamste eerst, `order` = In de volgorde van het spel, `random` = Willekeurig (4.9.7) |
+| `achs_sort` | steam | Volgorde van de sets: `steam` = Zoals op Steam, `name` = Op naam, `least` = Minste voortgang eerst, `most` = Meeste voortgang eerst, `size` = Grootste set eerst (4.9.7) |
+| `achs_show` | all | Sets die eerst worden getoond: `all` = Alle sets, `open` = Nog te doen, `done` = Op hun doel, `closed` = Onbereikbaar (4.9.7) |
+| `achs_single` | aan | Ook bij spellen met één set (4.9.7) |
+| `achs_column` | aan | Kolom "Set" in de lijst met achievements (4.9.7) |
+| `achs_english` | uit | Namen van de sets in het Engels (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
 | `limit_watch` | aan | Melden als ik zelf een spel start en alle Steam-plekken bezet zijn (4.4.2) |
 | `limit_watch_action` | `room` | Wat er dan gebeurt: `tell` = Alleen melden / `room` = Melden, en een idle-spel maakt plaats |
@@ -500,6 +510,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `started` = Er is iets gestart |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
+| `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token van je bot / Nummer van de chat of @kanaal / Onderwerp van een groep (nummer, 0 = geen) |
+| `out_home_way` | `panel` | Home Assistant: Komt aan als: `panel` = Melding in Home Assistant, `notify` = Bericht naar een apparaat (notify), `event` = Gebeurtenis voor automatiseringen, `webhook` = Webhook (zonder token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Adres van Home Assistant / Langdurig toegangstoken / Dienst, bijvoorbeeld mobile_app_mijn_telefoon / ID van de webhook (geheim houden) |
+| `out_web_url` / `out_web_token` | – | Eigen adres (webhook): Adres (https://…) / Toegangstoken (optioneel, gaat mee als Bearer) |
+| `out_web_form` | `json` | Formaat: `json` = JSON met alle details, `slack` = Slack (ook Mattermost, Rocket.Chat), `text` = Gewone tekst |
+| `out_home_alive` / `out_web_alive` | 0 | Levensteken elke (minuten, 0 = geen) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | uit / 22 / 8 | Stille uren: komen zonder geluid aan / Stil vanaf (uur) / Stil tot (uur) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / uit / 200 | Voltooide spellen verzamelen (minuten, 0 = meteen melden) / Naam van deze pc noemen / Hoogstens zoveel berichten per dag |
 | `phone_login` (4.4.6) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
 | `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |
@@ -587,5 +610,6 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stats_save_wait_seconds` | 5 | seconden wachten tot Steam heeft opgeslagen |
 | `stats_float_decimals` | 2 | getoonde decimalen |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vragen voor ontgrendelen/vergrendelen / globale percentages laden |
-| `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | beschermde prestaties toch wijzigen |
+| `achv_allow_closed` | `false` | Ook achievements van ontbrekende DLC's en gearchiveerde proberen (4.9.7) |

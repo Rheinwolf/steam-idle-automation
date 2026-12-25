@@ -136,3 +136,34 @@ Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte 
 
 ## 🔎 Zoeken in elke kolom (3.0.2)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).
+
+## Berichten naar Discord, Telegram en meer (4.9.8)
+
+Alles staat uit totdat je het aanzet, en je gebruikt je eigen toegang; er zit geen gedeelde dienst tussen. Discord en Telegram kunnen lezen wat daar aankomt. Adressen en tokens worden versleuteld opgeslagen en staan nooit in het logboek.
+
+- **Vier nieuwe plekken voor berichten:** Discord, Telegram, Home Assistant en elke eigen webhook (n8n, Node-RED, Slack …). Voltooide spellen, stops, gratis pakketten, Steam-evenementen, internetstoringen en het ochtendrapport komen daar aan, ook zonder telefoon.
+- **Iedereen gebruikt zijn eigen toegang:** er zit geen gedeelde dienst tussen en alles staat uit totdat je het aanzet. Adressen en tokens worden versleuteld opgeslagen en in het logboek onleesbaar gemaakt.
+- **Elke plek heeft eigen regels:** welke berichten, met of zonder spelnamen, stil of niet. Rusttijden, verzamelen en een daglimiet gelden voor alle. Home Assistant en je eigen adres kunnen ook regelmatig een levensteken krijgen.
+- **Eerst testen, dan vertrouwen:** elke plek heeft een testknop en zegt duidelijk wat er mis is. De Telegram-chat vind je met één druk op de knop. Hangt een dienst, dan gaan de andere en de spellen door.
+
+### Discord
+
+1. In Discord: klik met rechts op je kanaal → Kanaal bewerken → Integraties → Webhooks → Nieuwe webhook.
+2. Kopieer de webhook-URL en plak die hierboven.
+3. Stuur een test en zet het daarna aan.
+
+### Telegram
+
+1. Schrijf in Telegram /newbot aan @BotFather, kies een naam en plak het token hierboven.
+2. Open je nieuwe bot, tik op Start en schrijf er iets aan.
+3. Druk op ‘Mijn chat zoeken’, stuur een test en zet het daarna aan.
+
+### Home Assistant
+
+1. Open in Home Assistant je profiel → Beveiliging → maak een langdurig toegangstoken en plak het hierboven. De weg ‘webhook’ heeft geen token nodig, alleen de ID van de webhook-trigger.
+2. Stuur een test en zet het daarna aan.
+Als gebeurtenis (steam_idle_message) of webhook kunnen je automatiseringen reageren op kind, title en text.
+
+### Eigen adres (webhook)
+
+Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Mattermost of een eigen script. Buiten je thuisnetwerk moet het adres met https beginnen.

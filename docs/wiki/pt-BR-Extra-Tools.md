@@ -136,3 +136,34 @@ Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catá
 
 ## 🔎 Busca em cada coluna (3.0.2)
 Toda tabela tem uma busca por coluna: texto, `!palavra` (sem), `>20`, `<5`, `5..10`, `a | b` (ou).
+
+## Avisos no Discord, Telegram e mais (4.9.8)
+
+Tudo fica desligado até você ligar, e você usa seus próprios acessos; não há nenhum serviço comum no meio. O Discord e o Telegram podem ler o que é enviado para lá. Endereços e tokens são guardados criptografados e nunca aparecem no registro.
+
+- **Quatro novos lugares para os avisos:** Discord, Telegram, Home Assistant e qualquer webhook seu (n8n, Node-RED, Slack …). Jogos concluídos, paradas, pacotes grátis, eventos da Steam, quedas da internet e o relatório da manhã chegam lá, mesmo sem celular.
+- **Cada um usa seus próprios acessos:** não há nenhum serviço comum no meio, e tudo fica desligado até você ligar. Endereços e tokens são guardados criptografados e ocultados no registro.
+- **Cada lugar tem suas regras:** quais mensagens, com ou sem nomes de jogos, em silêncio ou não. Horário de silêncio, agrupamento e limite diário valem para todos. O Home Assistant e o seu endereço também podem receber um sinal de vida regular.
+- **Teste antes de confiar:** cada lugar tem um botão de teste e diz com clareza o que está errado. O chat do Telegram é encontrado com um clique. Se um serviço travar, os outros e os jogos continuam.
+
+### Discord
+
+1. No Discord: clique com o botão direito no seu canal → Editar canal → Integrações → Webhooks → Novo webhook.
+2. Copie a URL do webhook e cole acima.
+3. Envie um teste e depois ligue.
+
+### Telegram
+
+1. No Telegram, escreva /newbot para @BotFather, escolha um nome e cole o token acima.
+2. Abra seu novo bot, toque em Iniciar e escreva qualquer coisa.
+3. Aperte “Encontrar meu chat”, envie um teste e depois ligue.
+
+### Home Assistant
+
+1. No Home Assistant, abra seu perfil → Segurança → crie um token de acesso de longa duração e cole acima. O caminho “webhook” não precisa de token, só do ID do gatilho webhook.
+2. Envie um teste e depois ligue.
+Como evento (steam_idle_message) ou webhook, suas automações podem reagir a kind, title e text.
+
+### Seu próprio endereço (webhook)
+
+Para tudo o mais que aceite um webhook, como n8n, Node-RED, Slack, Mattermost ou um script seu. Fora da sua rede doméstica, o endereço precisa começar com https.
