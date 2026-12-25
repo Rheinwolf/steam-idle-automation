@@ -1,0 +1,222 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+
+package io.github.rheinwolf.steamidle.remote.ui
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconToggleButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.RoundedPolygon
+import io.github.rheinwolf.steamidle.remote.PcModel
+import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.Status
+import io.github.rheinwolf.steamidle.remote.core.list
+import io.github.rheinwolf.steamidle.remote.core.num
+import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.core.text
+import org.json.JSONObject
+
+@Composable
+fun HomePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
+    val st = m.status ?: return Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator(Modifier.size(72.dp)) }
+    var asking by remember { mutableStateOf(false) }
+    if (asking) {
+        AlertDialog(
+            onDismissRequest = { asking = false },
+            icon = { Sym(R.drawable.ic_trophy) },
+            title = { Text(t("ach_confirm_title")) },
+            text = { Text(t("ach_confirm_text")) },
+            confirmButton = { TextButton({ asking = false; m.act("achievements_start", mapOf("confirm" to true)) }) { Text(t("ach_confirm_ok")) } },
+            dismissButton = { TextButton({ asking = false }) { Text(t("cancel")) } },
+        )
+    }
+    val c = MaterialTheme.colorScheme
+    val pt = st.playtime; val ach = st.achievements; val fr = st.free
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Running(st.active) { open(Page.GameInfo(it.appid, it.name)) } }
+        item {
+            Surface({ open(Page.Playtime) }, Modifier.padding(horizontal = 16.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLargeIncreased, color = c.primaryContainer) {
+                Row(Modifier.padding(24.dp), Arrangement.spacedBy(20.dp), Alignment.CenterVertically) {
+                    Box(contentAlignment = Alignment.Center) {
+                        CircularWavyProgressIndicator({ pt.progress }, Modifier.size(104.dp), color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.16f))
+                        Text(percent(pt.progress), style = figure(20))
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(t("sec_playtime"), style = MaterialTheme.typography.titleMedium)
+                        Text(pt.eta.ifEmpty { "–" }, style = figure(32), maxLines = 1)
+                        Text(waitText(pt.paused).ifEmpty { t("d_done_of", pt.done, pt.total) }, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Run(pt.running, t("sec_playtime"), big = true) { m.act(if (pt.running) "playtime_stop" else "playtime_start") }
+                }
+            }
+        }
+        item {
+            Pair {
+                Tile(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, t("sec_achievements"), number(ach.unlocked), c.tertiaryContainer, c.onTertiaryContainer, c.tertiary, c.onTertiary,
+                    { open(Page.Achievements) }, { Run(ach.running, t("sec_achievements")) { if (ach.running) m.act("achievements_stop") else asking = true } }) {
+                    LinearWavyProgressIndicator({ ach.progress }, Modifier.fillMaxWidth(), color = c.tertiary, trackColor = c.onTertiaryContainer.copy(alpha = 0.16f))
+                    Text(t("d_of_n", number(ach.total)), style = MaterialTheme.typography.bodyMedium)
+                }
+                Tile(R.drawable.ic_redeem, MaterialShapes.Clover4Leaf, t("sec_free"), number(fr.claimed), c.secondaryContainer, c.onSecondaryContainer, c.secondary, c.onSecondary,
+                    { open(Page.Free) }, { Run(fr.running, t("sec_free"), enabled = fr.available || fr.running) { m.act(if (fr.running) "free_stop" else "free_start") } }) {
+                    LinearWavyProgressIndicator({ if (fr.total > 0) fr.claimed.toFloat() / fr.total else 0f }, Modifier.fillMaxWidth(), color = c.secondary, trackColor = c.onSecondaryContainer.copy(alpha = 0.16f))
+                    Text("${t("k_waiting")}: ${fr.waiting}", style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        val stats = m.details?.obj("stats"); val rank = m.details?.obj("rank")
+        item {
+            Pair {
+                Tile(R.drawable.ic_library_books, MaterialShapes.Sunny, t("sec_library"), number(stats?.num("games") ?: st.libraryTotal), c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Library) }) {
+                    if (stats != null) Bars(stats.list("buckets").map { it.optInt("count") }, Modifier.fillMaxWidth().height(40.dp), c.primary, c.outlineVariant)
+                }
+                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), rank?.num("total_hours")?.let { number(it.toLong()) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Library) }) {
+                    rank?.list("steps")?.firstOrNull()?.num("hours")?.let { goal ->
+                        LinearWavyProgressIndicator({ ((rank.num("total_hours") ?: 0.0) / goal).toFloat() }, Modifier.fillMaxWidth())
+                        Text("→ ${number(goal.toLong())} h", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
+        item { Strips(st) }
+    }
+}
+
+/** The covers of the games that run right now, in Google's carousel. */
+@Composable
+private fun Running(games: List<Game>, open: (Game) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    if (games.isEmpty()) {
+        Text(t("nothing_running"), Modifier.padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return@Column
+    }
+    HorizontalMultiBrowseCarousel(rememberCarouselState { games.size }, 168.dp, Modifier.fillMaxWidth().height(224.dp), itemSpacing = 8.dp, contentPadding = PaddingValues(horizontal = 16.dp)) { i ->
+        val g = games[i]
+        Box(Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge).clickable { open(g) }.semantics { contentDescription = g.name }) {
+            FillCover(g, Modifier.fillMaxSize())
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.8f))))
+            // only the wide item has room for words
+            Column(Modifier.align(Alignment.BottomStart).padding(16.dp).graphicsLayer { alpha = ((carouselItemDrawInfo.size / carouselItemDrawInfo.maxSize - 0.7f) / 0.3f).coerceIn(0f, 1f) }) {
+                Text(g.name, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("${hours(g.hours ?: 0.0)} / ${hours(g.targetHours ?: 0.0)} h", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Start and stop: round while it waits, square while it runs. */
+@Composable
+fun Run(running: Boolean, what: String, big: Boolean = false, enabled: Boolean = true, act: () -> Unit) {
+    val label = "${t(if (running) "stop" else "start")} $what"
+    FilledIconToggleButton(
+        running, { act() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
+        shapes = IconButtonDefaults.toggleableShapes(),
+    ) { Sym(if (running) R.drawable.ic_stop else R.drawable.ic_play_arrow, Modifier.size(if (big) 32.dp else 24.dp)) }
+}
+
+@Composable
+private fun Pair(content: @Composable PairScope.() -> Unit) =
+    Row(Modifier.padding(horizontal = 16.dp).height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) { PairScope(Modifier.weight(1f).fillMaxHeight()).content() }
+
+private class PairScope(val cell: Modifier)
+
+@Composable
+private fun PairScope.Tile(
+    @DrawableRes icon: Int, shape: RoundedPolygon, title: String, value: String, color: Color, on: Color, badge: Color, onBadge: Color,
+    open: () -> Unit, button: (@Composable () -> Unit)? = null, more: @Composable ColumnScope.() -> Unit,
+) = Surface(open, cell, shape = MaterialTheme.shapes.extraLarge, color = color, contentColor = on) {
+    Column(Modifier.padding(18.dp), Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Badge(icon, shape, badge, onBadge, 48.dp)
+            Spacer(Modifier.weight(1f))
+            button?.invoke()
+        }
+        Column {
+            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(value, style = figure(28), maxLines = 1)
+        }
+        more()
+    }
+}
+
+@Composable
+private fun Strips(st: Status) {
+    val c = MaterialTheme.colorScheme
+    val rows = listOfNotNull(
+        st.tripwire?.takeIf { it.text("state") != "off" }?.let { w ->
+            val bad = w.text("state") == "bad"
+            Strip(R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)
+        },
+        st.events?.takeIf { it.text("mode") != "off" }?.let { e -> Strip(R.drawable.ic_event, MaterialShapes.Slanted, t("d_events"), events(e), c.tertiaryContainer, c.onTertiaryContainer) },
+    )
+    Column(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        rows.forEachIndexed { i, r ->
+            SegmentedListItem(
+                onClick = {}, shapes = ListItemDefaults.segmentedShapes(i, rows.size),
+                colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceContainerHigh),
+                leadingContent = { Badge(r.icon, r.shape, r.color, r.on) },
+                supportingContent = { Text(r.text) },
+                trailingContent = { Sym(R.drawable.ic_chevron_right) },
+            ) { Text(r.title, style = MaterialTheme.typography.titleMedium) }
+        }
+    }
+}
+
+private class Strip(val icon: Int, val shape: RoundedPolygon, val title: String, val text: String, val color: Color, val on: Color)
+
+private fun tripwire(w: JSONObject) = when (val s = w.text("state")) {
+    "ok" -> t("d_tw_ok", w.optInt("games"))
+    "bad", "no_key", "error", "wait", "off" -> t("d_tw_$s")
+    else -> t("d_tw_idle")
+}
+
+private fun events(e: JSONObject) =
+    if (e.optInt("items_total") > 0) t("d_ev_items", e.optInt("items_earned"), e.optInt("items_total"))
+    else e.list("events").firstOrNull { it.optBoolean("now") }?.text("name") ?: t("d_ev_none")
