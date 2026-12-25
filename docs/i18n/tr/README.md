@@ -432,6 +432,7 @@ steam-idle serve playtime
 | 4.9.3 | Steam dışı oyunların kayıtları ve Windows kayıt defterindeki kayıtlar için daha güvenli yedekler | ✅ |
 | 4.9.4 | Yıldırım başlangıç: genel bakış hazır olur olmaz pencere açılır, diğer sayfalar sakin bir anda gelir | ✅ |
 | 4.9.5 | Telefonları yönet: eşleştirilmiş tüm telefonların listesi, her biri için yetkiler (yalnızca bakma, kumanda, yönetici), tek tek çıkarma | ✅ |
+| 5.0.0 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
 
 ## Topluluk
 

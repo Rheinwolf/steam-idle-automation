@@ -436,6 +436,7 @@ steam-idle serve playtime
 | 4.9.3 | Spielstände von Spielen, die nicht von Steam sind, und sicherere Sicherungen von Spielständen in der Windows-Registry | ✅ |
 | 4.9.4 | Blitzstart: Das Fenster geht auf, sobald die Übersicht steht, die anderen Seiten folgen in einem ruhigen Moment | ✅ |
 | 4.9.5 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
+| 5.0.0 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
 
 ## Community
 

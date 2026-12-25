@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.0.0] – 2026-12-25
+
+### Behoben – Seltener Absturz, während das Fenster auf- oder zugeht
+- **Der Speicher wird immer an der richtigen Stelle aufgeräumt:** Seit 4.7.0 räumt bei offenem Fenster nur der Thread auf, der das Fenster zeichnet. Beim Starten und Beenden konnte das noch ein anderer Thread tun und dabei ein Fenster zerlegen, das ihm nicht gehört. Jetzt gilt die Regel vom ersten Fenster bis ganz zum Schluss.
+- **Warum das für Updates wichtig ist:** Während die alte Version schließt, übergibt sie an die neue. Ein Absturz in diesem Moment hätte die Übergabe verhindern können.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -4,6 +4,13 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.0.0] – 2026-12-25
+
+### Corretto – Raro arresto all'apertura o alla chiusura della finestra
+- **La memoria viene sempre ripulita nel posto giusto:** Dalla 4.7.0, a finestra aperta, solo il thread che la disegna ripulisce la memoria. All'avvio e alla chiusura poteva ancora farlo un altro thread e smontare una finestra non sua. Ora la regola vale dalla prima finestra fino alla fine.
+- **Perché conta per gli aggiornamenti:** Mentre la vecchia versione si chiude, passa il testimone alla nuova. Un arresto in quel momento avrebbe potuto impedirlo.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

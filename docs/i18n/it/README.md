@@ -432,6 +432,7 @@ steam-idle serve playtime
 | 4.9.3 | Salvataggi di giochi non di Steam e backup più sicuri dei salvataggi nel registro di Windows | ✅ |
 | 4.9.4 | Avvio lampo: la finestra si apre appena la panoramica è pronta, le altre pagine seguono in un momento tranquillo | ✅ |
 | 4.9.5 | Gestire i telefoni: elenco di tutti i telefoni associati, permessi per ognuno (sola lettura, controllo, admin), scollegarne uno solo | ✅ |
+| 5.0.0 | Niente più raro arresto all'apertura o alla chiusura della finestra | ✅ |
 
 ## Comunità
 

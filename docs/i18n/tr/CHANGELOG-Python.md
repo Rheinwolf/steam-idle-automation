@@ -4,6 +4,13 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.0] – 2026-12-25
+
+### Düzeltildi – Pencere açılırken veya kapanırken nadir çökme
+- **Bellek her zaman doğru yerde temizlenir:** 4.7.0'dan beri pencere açıkken belleği yalnızca pencereyi çizen iş parçacığı temizler. Başlangıçta ve kapanışta bunu hâlâ başka bir iş parçacığı yapabiliyor ve kendisine ait olmayan bir pencereyi sökebiliyordu. Artık kural ilk pencereden en sona kadar geçerli.
+- **Güncellemeler için neden önemli:** Eski sürüm kapanırken işi yenisine devreder. O anda bir çökme bu devri engelleyebilirdi.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

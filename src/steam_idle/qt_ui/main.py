@@ -1,6 +1,7 @@
 """Start the Qt window: ``python -m steam_idle.qt_ui`` or ``SteamIdleAutomation.exe`` (see window_choice.py)."""
 from __future__ import annotations
 
+import gc
 import os
 import sys
 
@@ -18,6 +19,7 @@ def software_only() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    gc.disable()        # for good: from the first window to the end of the process only sweep.py cleans up (v5.0.0)
     software_only()
 
     from PySide6.QtCore import Qt

@@ -2,8 +2,10 @@
 import gc
 import importlib.util
 import os
+import tempfile
 import threading
 import unittest
+from pathlib import Path
 from unittest import mock
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
@@ -74,6 +76,42 @@ class SweepTest(unittest.TestCase):
             live.stop(wait=5)
         self.assertFalse(live._sweeper.running)
         self.assertTrue(gc.isenabled())
+
+    def test_automatic_clean_up_is_off_from_the_first_window_to_the_end(self):
+        """Other threads run before the engine starts and after it has stopped; the window is there both times."""
+        from steam_idle.qt_ui import main, updates, window
+        from steam_idle.qt_ui.live import Live
+        from steam_idle.config import Settings
+        seen = {}
+
+        class Window:
+            def __init__(self, *_args):
+                seen["building"] = gc.isenabled()
+                self.live, self.stopper = Live(Settings()), mock.Mock(exit_wait=5)
+                self.updates, self.left, self.start = mock.Mock(spec=updates.Updates), mock.Mock(), self.begin
+                self.updates.finish.side_effect = lambda: seen.update(ending=gc.isenabled())
+
+            def begin(self, _argv):
+                self.live.engine.run = lambda: None
+                self.live.start()
+                seen["open"] = gc.isenabled()
+
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(window, "MainWindow", Window), \
+                mock.patch.object(type(self.app), "exec", lambda *_a: 0), \
+                mock.patch.object(main, "_start_log"), \
+                mock.patch.object(main, "_card_of_the_old_program", return_value=None), \
+                mock.patch("steam_idle.config.load_settings", return_value=Settings()), \
+                mock.patch("steam_idle.config.ensure_data_dir", return_value=[]), \
+                mock.patch("steam_idle.config.move_cache_files", return_value=[]), \
+                mock.patch("steam_idle.config.CACHE_DIR", Path(folder)), \
+                mock.patch("steam_idle.config.set_cache_dir"), mock.patch("steam_idle.config.set_log_dir"), \
+                mock.patch("steam_idle.folder_move.pending", return_value=False), \
+                mock.patch("steam_idle.version_back.come_back"), \
+                mock.patch("steam_idle.update_tools.wait_for_old_version"), \
+                mock.patch("steam_idle.cache_store.close_all"):
+            self.assertEqual(main.main(["x"]), 0)
+        self.assertEqual(seen, {"building": False, "open": False, "ending": False})
 
 
 if __name__ == "__main__":

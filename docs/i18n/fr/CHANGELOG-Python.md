@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.0.0] – 2026-12-25
+
+### Corrigé – Plantage rare à l'ouverture ou à la fermeture de la fenêtre
+- **La mémoire est toujours nettoyée au bon endroit :** Depuis la 4.7.0, tant que la fenêtre est ouverte, seul le fil qui la dessine nettoie la mémoire. Au démarrage et à la fermeture, un autre fil pouvait encore le faire et démonter une fenêtre qui n'est pas la sienne. La règle vaut maintenant de la première fenêtre jusqu'à la toute fin.
+- **Pourquoi c'est important pour les mises à jour :** Pendant que l'ancienne version se ferme, elle passe le relais à la nouvelle. Un plantage à ce moment aurait pu empêcher ce passage.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
