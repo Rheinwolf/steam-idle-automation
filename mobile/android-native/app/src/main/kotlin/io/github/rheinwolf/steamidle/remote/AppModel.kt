@@ -1,5 +1,6 @@
 package io.github.rheinwolf.steamidle.remote
 
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
+import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.GameList
@@ -269,14 +271,32 @@ class AppModel(
             val said = api(pc).action(name, extra)
             if (!quiet) message = said.ifEmpty { t("sent") }
             true
-        } catch (e: ApiError) {
-            when (e) {
-                is Refused -> message = e.message
-                is WrongCode, is WrongCert, is SignedOut -> failed(e)
-                else -> message = t("err_offline")
-            }
-            false
+        } catch (e: ApiError) { sorry(e); false }
+    }
+
+    private fun sorry(e: ApiError) {
+        when (e) {
+            is Refused -> message = e.message
+            is WrongCode, is WrongCert, is SignedOut -> failed(e)
+            else -> message = t("err_offline")
         }
+    }
+
+    /** The self-destruct mode while its timer runs: lives here, so turning the phone does not start the timer again. */
+    var armed by mutableStateOf<Armed?>(null); private set
+
+    fun arm() {
+        val pc = current ?: return
+        viewModelScope.launch {
+            try { api(pc).arm(SystemClock::elapsedRealtime).let { if (openId == pc.id) armed = it } } catch (e: ApiError) { sorry(e) }
+        }
+    }
+
+    fun disarm(go: Boolean = false) {
+        val key = armed ?: return
+        armed = null
+        if (go) act("boom_start", mapOf("token" to key.token))
+        else viewModelScope.launch { command("boom_cancel", mapOf("token" to key.token), quiet = true) }
     }
 
     fun act(name: String, extra: Map<String, Any> = emptyMap()) {

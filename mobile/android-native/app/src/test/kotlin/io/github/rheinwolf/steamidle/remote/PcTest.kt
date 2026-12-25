@@ -96,6 +96,19 @@ class PcTest {
         Unit
     }
 
+    @Test fun nobodySkipsTheTimer() = runBlocking {
+        val a = Api(pc("SIA_FAKE_PC"))
+        assertTrue(a.ping().can("boom_start"))
+        val boom = a.status().boom!!
+        assertTrue(boom.ready && !boom.on && boom.count > 32 && boom.before!!.crashed)
+        val key = a.arm { 5_000 }
+        assertEquals(listOf(120L, 600L, 5_000L, boom.count.toLong()), listOf(key.seconds, key.open, key.at, key.count.toLong()))
+        refuses<Refused> { a.action("boom_start", mapOf("token" to key.token)) } // the PC measures the 120 seconds itself
+        refuses<Refused> { a.action("boom_start") }
+        a.action("boom_cancel", mapOf("token" to key.token))
+        assertFalse(a.status().boom!!.on)
+    }
+
     @Test fun oneTimeCodes() = runBlocking {
         val pc = pc("SIA_FAKE_PC").copy(token = "WRONGCOD")
         assertTrue(Api(pc.copy(secret = secret)).status().host.isNotEmpty())

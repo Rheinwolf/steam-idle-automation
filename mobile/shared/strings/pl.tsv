@@ -634,6 +634,22 @@ net_li_free	Free Packages czekał i działa dalej
 net_close	W porządku
 net_checking	Komputer był offline. Porównywanie ze Steam…
 net_title	Awaria internetu
+boom_name	Tryb samozniszczenia
+boom_warning	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji)
+boom_text	To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz.
+boom_unproven	Wiadomo, że Steam liczy 32 gry naraz. Czy liczy więcej, nie jest dowiedzione. Gry wykluczone, pożyczone i takie, które można jeszcze zwrócić, nie biorą udziału.
+boom_ram	Potrzebna pamięć: około %1$s GB. Teraz wolne: %2$s z %3$s GB.
+boom_wait	„Start” odblokuje się za %1$s. Wykorzystaj ten czas i zapisz wszystko.
+boom_open	„Start” jest odblokowany. Wszystko zapisane?
+boom_go	Uruchom wszystko
+boom_stop	Zakończ samozniszczenie
+boom_live	Działa %1$s z %2$s, błędy: %3$s, wolna pamięć: %4$s GB
+boom_clearing	Przygotowanie: gry się zamykają, ustawienia są zabezpieczane …
+boom_stopping	Samozniszczenie się kończy. Wszystkie gry się zamykają …
+boom_crash_pc	Ostatnim razem komputer nie przeżył.
+boom_crash_app	Ostatnim razem program nie przeżył.
+boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
+boom_seen	Rozumiem
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

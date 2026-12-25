@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.6.6] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
+
 ## [2.6.5] – 2026-12-25
 
 ### Añadido – Cambiar cromos repetidos con amigos

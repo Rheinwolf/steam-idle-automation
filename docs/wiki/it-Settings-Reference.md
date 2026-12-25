@@ -485,6 +485,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (2.6.5) |
 | `swap_people` | [] | Scambia carte – Aggiungi persona (2.6.5) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (2.6.5) |
+| `boom_timer_seconds` | 120 | Modalità autodistruzione – Timer di sicurezza (secondi, almeno 120) (2.6.6) |
+| `boom_kinds` | game, free, app, extra, family | Modalità autodistruzione – Cosa parte (2.6.6) |
+| `boom_excluded` | off | Modalità autodistruzione – Avvia anche i giochi esclusi (2.6.6) |
+| `boom_wave` | 10 | Modalità autodistruzione – Giochi per ondata (2.6.6) |
+| `boom_wave_pause` | 1.0 | Modalità autodistruzione – Pausa tra due ondate (secondi) (2.6.6) |
+| `boom_minutes` | 0 | Modalità autodistruzione – Termina dopo (minuti, 0 = finché non fermo) (2.6.6) |
+| `boom_min_free_mb` | 0 | Modalità autodistruzione – Freno d'emergenza: termina sotto (MB di memoria liberi, 0 = spento) (2.6.6) |
+| `boom_low_priority` | on | Modalità autodistruzione – Lascia prima il processore a Windows e al registro (2.6.6) |
+| `boom_resume` | on | Modalità autodistruzione – Poi riprendi ciò che girava prima (2.6.6) |
+| `boom_backup` | on | Modalità autodistruzione – Salva impostazioni e database prima dell'avvio (2.6.6) |
+| `boom_beat_seconds` | 1.0 | Modalità autodistruzione – Registro: annota lo stato ogni (secondi) (2.6.6) |
+| `boom_keep_logs` | 10 | Modalità autodistruzione – Registri da conservare (2.6.6) |
 | `mw_on` | on | Avviso di prezzo – Controlla i prezzi della lista osservati (consigliato) (2.6.1) |
 | `mw_minutes` | 30 | Avviso di prezzo – Controlla ogni … minuti (2.6.1) |
 | `mw_desktop` | on | Avviso di prezzo – Messaggio su questo PC (2.6.1) |

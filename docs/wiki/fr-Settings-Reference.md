@@ -485,6 +485,18 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (2.6.5) |
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (2.6.5) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (2.6.5) |
+| `boom_timer_seconds` | 120 | Mode autodestruction – Minuteur de sécurité (secondes, au moins 120) (2.6.6) |
+| `boom_kinds` | game, free, app, extra, family | Mode autodestruction – Ce qui démarre (2.6.6) |
+| `boom_excluded` | off | Mode autodestruction – Lancer aussi les jeux exclus (2.6.6) |
+| `boom_wave` | 10 | Mode autodestruction – Jeux par vague (2.6.6) |
+| `boom_wave_pause` | 1.0 | Mode autodestruction – Pause entre deux vagues (secondes) (2.6.6) |
+| `boom_minutes` | 0 | Mode autodestruction – Terminer après (minutes, 0 = jusqu'à l'arrêt) (2.6.6) |
+| `boom_min_free_mb` | 0 | Mode autodestruction – Frein d'urgence : arrêter sous (Mo de mémoire libre, 0 = désactivé) (2.6.6) |
+| `boom_low_priority` | on | Mode autodestruction – Laisser le processeur d'abord à Windows et au journal (2.6.6) |
+| `boom_resume` | on | Mode autodestruction – Reprendre ensuite ce qui tournait avant (2.6.6) |
+| `boom_backup` | on | Mode autodestruction – Sauvegarder réglages et bases de données avant (2.6.6) |
+| `boom_beat_seconds` | 1.0 | Mode autodestruction – Journal : noter l'état toutes les (secondes) (2.6.6) |
+| `boom_keep_logs` | 10 | Mode autodestruction – Journaux à conserver (2.6.6) |
 | `mw_on` | on | Alerte de prix – Vérifier les prix de la liste de suivi (conseillé) (2.6.1) |
 | `mw_minutes` | 30 | Alerte de prix – Vérifier toutes les … minutes (2.6.1) |
 | `mw_desktop` | on | Alerte de prix – Message sur ce PC (2.6.1) |

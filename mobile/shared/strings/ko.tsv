@@ -634,6 +634,22 @@ net_li_free	Free Packages가 기다렸다가 계속합니다
 net_close	확인
 net_checking	PC가 오프라인이었습니다. Steam과 비교 중…
 net_title	인터넷 끊김
+boom_name	자폭 모드
+boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
+boom_text	이것은 시뮬레이션이 아닙니다. 플레이 시간이 저장될 수도 있지만 PC가 멈추거나 블루스크린으로 다운될 수 있습니다. 시작하기 전에 모든 것을 저장하고 다른 프로그램을 닫으세요.
+boom_unproven	Steam이 동시에 32개까지 계산한다는 것은 알려져 있습니다. 그 이상은 입증되지 않았습니다. 제외한 게임, 빌린 게임, 아직 환불 가능한 게임은 빠집니다.
+boom_ram	필요한 메모리: 약 %1$s GB. 현재 여유: %2$s / %3$s GB.
+boom_wait	%1$s 후에 “시작”이 열립니다. 그동안 모든 것을 저장하세요.
+boom_open	“시작”이 열렸습니다. 모두 저장했나요?
+boom_go	모두 시작
+boom_stop	자폭 중지
+boom_live	%2$s개 중 %1$s개 실행 중, 실패 %3$s개, 여유 메모리 %4$s GB
+boom_clearing	준비 중: 실행 중인 게임을 끝내고 설정을 백업합니다…
+boom_stopping	자폭을 끝내는 중입니다. 모든 게임이 닫힙니다…
+boom_crash_pc	지난번에는 PC가 살아남지 못했습니다.
+boom_crash_app	지난번에는 프로그램이 살아남지 못했습니다.
+boom_crash_facts	시작 %1$s, 버틴 시간 %2$s, 최대 %3$s / %4$s개 실행, 마지막 여유 메모리: %5$s, 마지막으로 시작한 게임: %6$s.
+boom_seen	알겠습니다
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

@@ -485,6 +485,18 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_hours` | 12 | Kart takası – Arkadaş kartları bu kadar saat güncel sayılır (2.6.5) |
 | `swap_people` | [] | Kart takası – Kişi ekle (2.6.5) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (2.6.5) |
+| `boom_timer_seconds` | 120 | Kendini imha modu – Güvenlik sayacı (saniye, en az 120) (2.6.6) |
+| `boom_kinds` | game, free, app, extra, family | Kendini imha modu – Neler başlar (2.6.6) |
+| `boom_excluded` | off | Kendini imha modu – Hariç tutulan oyunları da başlat (2.6.6) |
+| `boom_wave` | 10 | Kendini imha modu – Dalga başına oyun (2.6.6) |
+| `boom_wave_pause` | 1.0 | Kendini imha modu – İki dalga arası (saniye) (2.6.6) |
+| `boom_minutes` | 0 | Kendini imha modu – Şu süre sonra bitir (dakika, 0 = ben durdurana dek) (2.6.6) |
+| `boom_min_free_mb` | 0 | Kendini imha modu – Acil fren: şunun altında bitir (MB boş bellek, 0 = kapalı) (2.6.6) |
+| `boom_low_priority` | on | Kendini imha modu – İşlemciyi önce Windows'a ve kayda bırak (2.6.6) |
+| `boom_resume` | on | Kendini imha modu – Sonra önceki çalışmaya devam et (2.6.6) |
+| `boom_backup` | on | Kendini imha modu – Başlamadan önce ayarları ve veritabanlarını yedekle (2.6.6) |
+| `boom_beat_seconds` | 1.0 | Kendini imha modu – Kayıt: durumu şu aralıkla yaz (saniye) (2.6.6) |
+| `boom_keep_logs` | 10 | Kendini imha modu – Saklanacak kayıt sayısı (2.6.6) |
 | `mw_on` | on | Fiyat alarmı – İzleme listesindeki fiyatları denetle (önerilir) (2.6.1) |
 | `mw_minutes` | 30 | Fiyat alarmı – Şu kadar dakikada bir denetle (2.6.1) |
 | `mw_desktop` | on | Fiyat alarmı – Bu bilgisayarda ileti (2.6.1) |

@@ -25,7 +25,7 @@ from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
-from . import dlc_dialog, gpu_guard, playlists_dialog, scrolling
+from . import boom, dlc_dialog, gpu_guard, playlists_dialog, scrolling
 from .ach_table import AchTable
 from .achievements_dialog import ask_own_price, ask_text
 from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tell
@@ -634,6 +634,7 @@ class OverviewPage(QWidget):
         self.what.clear()
         for ident, text in playlists.choices(self.win.t, s):
             self.what.addItem(plain(text), userData=ident)
+        self.what.addItem(plain(self.win.t("boom_name")), userData=boom.MENU)     # only opens the warning
         self.what.setCurrentIndex(max(0, self.what.findData(s.playlist_active)))
         self.what.blockSignals(False)
         self._show_slots()
@@ -650,6 +651,10 @@ class OverviewPage(QWidget):
         self.slots.blockSignals(False)
 
     def _what_changed(self, _i: int) -> None:
+        if self.what.currentData() == boom.MENU:
+            self.sync_playlists()           # what was chosen stays chosen
+            self.win.boom.open()
+            return
         playlists_dialog.choose(self.win, self.what.currentData() or "")
         self.refresh()
 

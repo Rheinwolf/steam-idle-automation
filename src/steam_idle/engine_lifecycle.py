@@ -127,7 +127,7 @@ class LifecycleMixin:
         """Games of the previous version that already run although their run has not begun here."""
         return self._kept.get(mode, 0)
 
-    def _stop_mode(self, mode: str) -> None:
+    def _stop_mode(self, mode: str, forget: bool = True) -> None:
         """Stopped before the run began: the games kept so far must not run on without anybody watching."""
         if self._baton is not None:
             for job in self._baton.jobs_for(RUNNER_MODES.get(mode, "")):
@@ -137,7 +137,7 @@ class LifecycleMixin:
                     dlog_warn("update", f"[{job.appid}] could not be stopped: {exc}")
             self._baton.jobs = [j for j in self._baton.jobs if j.mode != RUNNER_MODES.get(mode)]
         self._kept.pop(mode, None)
-        super()._stop_mode(mode)
+        super()._stop_mode(mode, forget)
 
     def _run(self, mode: str, runner) -> None:
         if self._baton is not None and runner.fixed_seconds is None:

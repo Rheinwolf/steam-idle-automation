@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 2.6.3 | iPhone-app: de messenger werkt in de demo en meldt het als de sleutelhanger dicht is | ✅ |
 | 2.6.4 | Toont en meldt gratis games bij Epic, GOG en Prime Gaming, met einddatum en link naar de winkelpagina | ✅ |
 | 2.6.5 | Dubbele ruilkaarten één tegen één ruilen met vrienden | ✅ |
+| 2.6.6 | Zelfvernietigingsmodus: de hele bibliotheek tegelijk | ✅ |
 
 ## Community
 

@@ -485,6 +485,18 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (2.6.5) |
 | `swap_people` | [] | Swap cards – Add person (2.6.5) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (2.6.5) |
+| `boom_timer_seconds` | 120 | Self-destruct mode – Safety timer (seconds, at least 120) (2.6.6) |
+| `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (2.6.6) |
+| `boom_excluded` | off | Self-destruct mode – Also start excluded games (2.6.6) |
+| `boom_wave` | 10 | Self-destruct mode – Games per wave (2.6.6) |
+| `boom_wave_pause` | 1.0 | Self-destruct mode – Pause between two waves (seconds) (2.6.6) |
+| `boom_minutes` | 0 | Self-destruct mode – End after (minutes, 0 = until I stop it) (2.6.6) |
+| `boom_min_free_mb` | 0 | Self-destruct mode – Emergency brake: end below (MB of free memory, 0 = off) (2.6.6) |
+| `boom_low_priority` | on | Self-destruct mode – Leave the processor to Windows and the log first (2.6.6) |
+| `boom_resume` | on | Self-destruct mode – Afterwards carry on with what ran before (2.6.6) |
+| `boom_backup` | on | Self-destruct mode – Back up settings and databases before the start (2.6.6) |
+| `boom_beat_seconds` | 1.0 | Self-destruct mode – Crash log: note the state every (seconds) (2.6.6) |
+| `boom_keep_logs` | 10 | Self-destruct mode – Crash logs to keep (2.6.6) |
 | `mw_on` | on | Price alarm – Check the prices of the watch list (recommended) (2.6.1) |
 | `mw_minutes` | 30 | Price alarm – Check every … minutes (2.6.1) |
 | `mw_desktop` | on | Price alarm – Message on this PC (2.6.1) |

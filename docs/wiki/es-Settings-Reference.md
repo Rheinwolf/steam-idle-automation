@@ -485,6 +485,18 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_hours` | 12 | Cambiar cromos – Los cromos de amigos valen como actuales tantas horas (2.6.5) |
 | `swap_people` | [] | Cambiar cromos – Añadir persona (2.6.5) |
 | `swap_hidden` | [] | Cambiar cromos – No preguntar nunca a esta persona (2.6.5) |
+| `boom_timer_seconds` | 120 | Modo autodestrucción – Temporizador de seguridad (segundos, mínimo 120) (2.6.6) |
+| `boom_kinds` | game, free, app, extra, family | Modo autodestrucción – Qué se inicia (2.6.6) |
+| `boom_excluded` | off | Modo autodestrucción – Iniciar también los juegos excluidos (2.6.6) |
+| `boom_wave` | 10 | Modo autodestrucción – Juegos por oleada (2.6.6) |
+| `boom_wave_pause` | 1.0 | Modo autodestrucción – Pausa entre oleadas (segundos) (2.6.6) |
+| `boom_minutes` | 0 | Modo autodestrucción – Terminar tras (minutos, 0 = hasta que lo pare) (2.6.6) |
+| `boom_min_free_mb` | 0 | Modo autodestrucción – Freno de emergencia: terminar por debajo de (MB libres, 0 = desactivado) (2.6.6) |
+| `boom_low_priority` | on | Modo autodestrucción – Dejar el procesador primero a Windows y al registro (2.6.6) |
+| `boom_resume` | on | Modo autodestrucción – Después continuar con lo que funcionaba antes (2.6.6) |
+| `boom_backup` | on | Modo autodestrucción – Copiar ajustes y bases de datos antes de empezar (2.6.6) |
+| `boom_beat_seconds` | 1.0 | Modo autodestrucción – Registro: anotar el estado cada (segundos) (2.6.6) |
+| `boom_keep_logs` | 10 | Modo autodestrucción – Registros que conservar (2.6.6) |
 | `mw_on` | on | Alarma de precio – Comprobar los precios de la lista de seguimiento (recomendado) (2.6.1) |
 | `mw_minutes` | 30 | Alarma de precio – Comprobar cada … minutos (2.6.1) |
 | `mw_desktop` | on | Alarma de precio – Mensaje en este PC (2.6.1) |

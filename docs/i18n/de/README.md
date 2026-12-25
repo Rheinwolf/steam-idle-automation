@@ -449,6 +449,7 @@ steam-idle serve playtime
 | 2.6.3 | iPhone-App: Der Messenger geht in der Demo und sagt Bescheid, wenn der Schlüsselbund zu ist | ✅ |
 | 2.6.4 | Zeigt und meldet Gratis-Spiele bei Epic, GOG und Prime Gaming, mit Ablaufdatum und Link zur Laden-Seite | ✅ |
 | 2.6.5 | Doppelte Sammelkarten eins zu eins mit Freunden tauschen | ✅ |
+| 2.6.6 | Selbstzerstörungsmodus: die ganze Bibliothek gleichzeitig | ✅ |
 
 ## Community
 

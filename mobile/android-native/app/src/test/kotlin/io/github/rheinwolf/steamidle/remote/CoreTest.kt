@@ -1,6 +1,8 @@
 package io.github.rheinwolf.steamidle.remote
 
+import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.B64
+import io.github.rheinwolf.steamidle.remote.core.Boom
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Letter
@@ -29,9 +31,12 @@ import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.ui.boomLine
+import io.github.rheinwolf.steamidle.remote.ui.crashFacts
 import io.github.rheinwolf.steamidle.remote.ui.lasted
 import io.github.rheinwolf.steamidle.remote.ui.netCard
 import io.github.rheinwolf.steamidle.remote.ui.readQr
+import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
@@ -233,6 +238,20 @@ class CoreTest {
         """{"net": {"state": "online", "board": $board, "report": {"id": $id, "start": 1000, "end": 1821, "seconds": 821, "state": "$state",
             "verdict": "good", "title": "net_good", "sub": "net_good_sub", "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0]]}}}""",
     )
+
+    @Test fun selfDestruct() {
+        assertNull(Status(JSONObject()).boom) // an older PC
+        val key = Armed(JSONObject("""{"token": "k", "seconds": 5, "open": 600, "count": 900, "need_mb": 40500}"""), 1_000)
+        assertEquals(120L, key.seconds) // whatever the PC says, never shorter
+        assertEquals(listOf(120L, 120L, 1L, 0L, 0L), listOf(1_000L, 1_001L, 120_999L, 121_000L, 500_000L).map(key::left))
+        assertEquals(listOf(false, false, true), listOf(121_000L, 721_000L, 721_001L).map(key::over))
+        val b = Boom(JSONObject("""{"phase": "running", "count": 900, "running": 417, "failed": 3, "ram_free_mb": 512,
+            "before": {"crashed": true, "began": "25.12. 11:46", "seconds": 47, "peak": 417, "total": 900, "last": "Hades"}}"""))
+        assertTrue(b.on)
+        assertEquals("417 von 900 laufen, 3 gescheitert, 0,5 GB Arbeitsspeicher frei", boomLine(b))
+        assertTrue(crashFacts(b.before!!).let { "47 s" in it && "Hades" in it && "–" in it })
+        assertEquals(listOf("2:00", "0:09"), listOf(120L, 9L).map(::timer))
+    }
 
     @Test fun reportAboutAnOutage() {
         assertNull(Status(JSONObject()).net) // an older PC

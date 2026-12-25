@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 2.6.3 | App iPhone : la messagerie fonctionne dans la démo et prévient quand le trousseau est fermé | ✅ |
 | 2.6.4 | Affiche et signale les jeux gratuits chez Epic, GOG et Prime Gaming, avec date de fin et lien vers la boutique | ✅ |
 | 2.6.5 | Échanger des cartes en double une contre une avec des amis | ✅ |
+| 2.6.6 | Mode autodestruction : toute la bibliothèque en même temps | ✅ |
 
 ## Communauté
 
