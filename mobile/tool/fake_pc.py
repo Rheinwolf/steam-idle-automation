@@ -116,12 +116,16 @@ class FakeBridge:
                       "value": {"currency": "EUR", "source": "current", "priced": 1066, "regular": 18211.4, "current": 11384.2,
                                 "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
                       "closest": worth[:5], "worst": worth[-5:]},
-            "rank": {"total_hours": 18420.4, "title": 3, "per_day": 768.0, "source": "measured", "reached": 1, "limit": None,
-                     "steps": [{"hours": h, "name": "", "place": 0, "missing": m, "days": d, "beyond": False}
-                               for h, m, d in steps]},
+            "rank": {**self._rank(18420.37, steps), "paid": self._rank(16903.82, [(h, h - 16903.82, d + 2) for h, _m, d in steps]),
+                     "ladder": {"at": now - 86400, "hours": 18301.5}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
             "tripwire": self._tripwire(), "steam_events": self._events(),
         }
+
+    def _rank(self, total: float, steps) -> dict:
+        return {"total_hours": total, "running": self.slots, "games": 1284, "title": 3, "per_day": 768.0, "source": "measured",
+                "reached": 10000, "limit": None,
+                "steps": [{"hours": h, "name": "", "place": 0, "missing": m, "days": d, "beyond": False} for h, m, d in steps]}
 
     def _tripwire(self) -> dict:
         return {"state": "ok", "checked": int(time.time()) - 540, "games": self.slots, "problems": [], "learned_minutes": 4}

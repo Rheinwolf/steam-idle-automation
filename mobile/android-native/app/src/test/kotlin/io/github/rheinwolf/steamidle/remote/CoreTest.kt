@@ -1,0 +1,223 @@
+package io.github.rheinwolf.steamidle.remote
+
+import io.github.rheinwolf.steamidle.remote.core.B64
+import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
+import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
+import io.github.rheinwolf.steamidle.remote.core.Letter
+import io.github.rheinwolf.steamidle.remote.core.LogPage
+import io.github.rheinwolf.steamidle.remote.core.LogTerminal
+import io.github.rheinwolf.steamidle.remote.core.LoginInfo
+import io.github.rheinwolf.steamidle.remote.core.Pairing
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.PingLog
+import io.github.rheinwolf.steamidle.remote.core.PingShot
+import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.Rank
+import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.RelayError
+import io.github.rheinwolf.steamidle.remote.core.RelayKeys
+import io.github.rheinwolf.steamidle.remote.core.RelayWay
+import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
+import io.github.rheinwolf.steamidle.remote.core.RowKind
+import io.github.rheinwolf.steamidle.remote.core.Secret
+import io.github.rheinwolf.steamidle.remote.core.Term
+import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.hex
+import io.github.rheinwolf.steamidle.remote.core.list
+import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.ui.readQr
+import io.github.rheinwolf.steamidle.remote.watch.News
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.qrcode.QRCodeWriter
+import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+import java.util.Locale
+
+/** The rules of the app without a PC. The fixtures are the ones the PC program is tested with too. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class CoreTest {
+    @get:Rule val folder = TemporaryFolder()
+    private fun fixture(name: String) = JSONObject(File("../../../tests/fixtures/shared/$name.json").readText())
+    private fun bytes(hex: String) = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+
+    @Before fun texts() = Texts.load(RuntimeEnvironment.getApplication(), Locale.GERMAN)
+
+    @Test fun oneTimeCodes() {
+        val v = fixture("otp_vectors"); val rfc = v.obj("rfc6238_sha256")
+        for (c in v.list("codes")) assertEquals(c.text("code"), Secret.otp(v.text("secret"), c.getLong("time")))
+        for (c in rfc.list("codes")) assertEquals(c.text("code"), Secret.otp(rfc.text("key"), c.getLong("time")))
+        assertEquals(v.text("pc_id"), Secret.pcId(v.text("secret")))
+    }
+
+    @Test fun sealedLetters() {
+        val v = fixture("relay_vectors")
+        val keys = RelayKeys(v.text("key"), v.text("pair_secret"))
+        assertEquals(v.text("up") to v.text("down"), keys.up.hex() to keys.down.hex())
+        val ask = bytes(v.text("ask_letter")); val answer = bytes(v.text("answer_letter"))
+        assertEquals(v.obj("ask").toString(), Letter.open(keys.up, ask, Letter.ask).toString())
+        assertEquals("läuft", Letter.open(keys.down, answer, Letter.replyTo(ask)).obj("b").text("message"))
+        val nonce = bytes(v.text("ask_nonce"))
+        assertEquals("{}", Letter.open(keys.up, Letter.seal(keys.up, "{}", Letter.ask, nonce), Letter.ask).toString())
+        for (bad in listOf(ask.copyOf().also { it[40] = (it[40] + 1).toByte() }, ask.copyOf(20)))
+            assertEquals("key", assertThrows(RelayError::class.java) { Letter.open(keys.up, bad, Letter.ask) }.code)
+        assertThrows(RelayError::class.java) { Letter.open(keys.down, answer, Letter.replyTo(answer)) } // belongs to another letter
+    }
+
+    @Test fun mailboxAddress() {
+        assertEquals("https://a.b.workers.dev", RelayWay.clean(" a.b.workers.dev/ "))
+        for (bad in listOf("http://a.b.workers.dev", "https://a.b/path", "https://u@a.b", "")) assertEquals("", RelayWay.clean(bad))
+        val way = RelayWay("https://a.b", "A".repeat(43), "E".repeat(43))
+        assertEquals(way, RelayWay.of(way.json()))
+        assertNull(RelayWay.of(way.json().put("enabled", false)))
+        assertNull(RelayWay.of(way.copy(key = "short").json()))
+    }
+
+    @Test fun changeLog() {
+        val v = fixture("changelog"); val files = v.obj("files")
+        val texts = files.keys().asSequence().associateWith { files.text(it) }
+        for (b in v.list("build")) {
+            val got = ChangeLogs.build(texts, b.text("upto"), b.text("own"), b.getBoolean("others"), b.getBoolean("tests"))
+            val now = JSONArray(got.map { e -> JSONObject().put("version", e.version).put("date", e.date).put("parts", JSONArray(e.parts.map { JSONArray(listOf(it.first, it.second)) })) })
+            assertEquals(sorted(b.getJSONArray("entries")), sorted(now))
+        }
+    }
+    private fun sorted(a: JSONArray) = a.let { (0 until it.length()).map { i -> it.getJSONObject(i).run { Triple(text("version"), text("date"), getJSONArray("parts").toString()) } } }
+
+    @Test fun tableRules() {
+        fun yes(q: String, v: String) = assertTrue("$q | $v", ColumnFilter.matches(q, v))
+        fun no(q: String, v: String) = assertFalse("$q | $v", ColumnFilter.matches(q, v))
+        yes("life half", "Half-Life 2"); no("portal 3", "Portal 2"); no("portal !demo", "Portal Demo"); yes("!demo", "Cool Game")
+        yes(">20", "21.5h / 26h"); no(">20", "19.9h / 26h"); yes("<=45", "45 %"); yes("=1234", "1,234"); yes("5..10", "🏆 7/12"); yes("10..5", "7/12")
+        no(">5", "—"); yes("!>5", "3 h"); yes("läuft | wartet", "⏳ Wartet"); no("läuft | fertig", "⏳ Wartet")
+    }
+
+    @Test fun pairingLinks() {
+        val fp = ByteArray(32) { it.toByte() }
+        val t = Pairing.parse("https://192.168.1.5:8765/?t=abcd-efgh&fp=${B64.encode(fp)}&s=geheim")!!
+        assertEquals(listOf("192.168.1.5", 8765, "ABCDEFGH", true, fp.hex(), "geheim"), listOf(t.host, t.port, t.token, t.https, t.fp, t.secret))
+        assertEquals("0001 0203", Pairing.pretty(t.fp, 2))
+        val typed = Pairing.parse("pc.local", "k7qm-3xrp")!!
+        assertEquals(listOf("pc.local", Pairing.PORT, "K7QM3XRP", null), listOf(typed.host, typed.port, typed.token, typed.https))
+        for (bad in listOf("", "ftp://a/?t=X", "https://a:1/")) assertNull(Pairing.parse(bad))
+    }
+
+    @Test fun qrCodes() {
+        val text = "https://192.168.1.5:8765/?t=ABCDEFGH&fp=${"A".repeat(43)}&s=${"x".repeat(40)}"
+        val code = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 400, 400)
+        for (light in listOf(false, true)) { // a camera picture has more bytes in a row than pixels
+            val grey = ByteArray(512 * 400) { i -> val x = i % 512; if (x < 400 && code[x, i / 512] != light) 0 else -1 }
+            assertEquals(text, readQr(grey, 512, 400, 400))
+        }
+        assertNull(readQr(ByteArray(100 * 100), 100, 100, 100))
+    }
+
+    @Test fun offlineAlarm() {
+        val min = 60_000L; val pc = Pc("a", "192.168.1.5"); val seen = Watch(lastOkMs = 1000 * min)
+        assertEquals(Watch() to null, News.offlineStep(pc, Watch(), false, 100 * min)) // never seen online
+        assertNull(News.offlineStep(pc, seen, false, 1029 * min).second)
+        val (rung, note) = News.offlineStep(pc, seen, false, 1031 * min)
+        assertEquals("Seit 31 Minuten nicht erreichbar – läuft der PC noch?", note)
+        assertNull(News.offlineStep(pc, rung, false, 1100 * min).second)
+        assertEquals(Watch(lastOkMs = 1110 * min) to "Wieder erreichbar", News.offlineStep(pc, rung, true, 1110 * min))
+        assertNull(News.offlineStep(pc.copy(offlineAlarm = false), seen, false, 5000 * min).second)
+        assertNull(News.offlineStep(pc.copy(offlineMinutes = 120), seen, false, 1100 * min).second)
+    }
+
+    @Test fun choiceOfNews() {
+        val some = Prefs.of(Prefs().copy(live = false, roadMinutes = 60, notifyStopped = false, notifyStarted = true).json())
+        assertEquals(listOf<Any>(false, true, 60, false), listOf(some.live, some.liveRoad, some.roadMinutes, some.liveAwake))
+        fun say(kind: String, p: Prefs = Prefs()) = News.wording(RemoteEvent(1, kind), p)
+        assertNotNull(say("playtime_stopped")); assertNull(say("playtime_stopped", some))
+        assertNull(say("playtime_started")); assertNotNull(say("playtime_started", some))
+        assertEquals("Hallo", News.wording(RemoteEvent(1, "notice", text = "Hallo")))
+        assertNull(say("something_new"))
+    }
+
+    @Test fun safe() {
+        val dir = folder.newFolder()
+        val pc = Pc("a", "h", 1, "T", fp = "ff", secret = "s", offlineAlarm = false, offlineMinutes = 60, relay = RelayWay("https://a.b", "A".repeat(43), "E".repeat(43)))
+        val s = store(dir)
+        s.change { listOf(pc) }; s.save(Prefs(road = "only", hidden = setOf("a"))); s.save("a", Watch(5, 6, true))
+        val again = store(dir)
+        assertEquals(listOf(pc), again.pcs()); assertEquals(Prefs(road = "only", hidden = setOf("a")), again.prefs()); assertEquals(Watch(5, 6, true), again.watch("a"))
+        assertEquals(Prefs(), Prefs.of(JSONObject())); assertEquals(15, Prefs.of(JSONObject().put("roadMinutes", 1)).roadMinutes)
+        val old = folder.newFile()
+        assertTrue(io.github.rheinwolf.steamidle.remote.core.Store(folder.newFolder(), Plain, old).cameFromOldApp)
+        assertFalse(io.github.rheinwolf.steamidle.remote.core.Store(dir, Plain, old).cameFromOldApp)
+    }
+
+    @Test fun startPage() {
+        val ids = listOf("a", "b")
+        assertNull(Prefs().startPc(ids)); assertEquals("a", Prefs().startPc(listOf("a"))); assertEquals("b", Prefs(hidden = setOf("a")).startPc(ids))
+        assertEquals("b", Prefs(start = "last", lastOpen = "b").startPc(ids)); assertNull(Prefs(start = "overview").startPc(listOf("a")))
+        assertEquals("b", Prefs().withOverview(false, ids, "b").startPc(ids))
+    }
+
+    @Test fun ways() {
+        val all = mapOf("192.168.1.5" to Reach.Home, "100.64.1.1" to Reach.Tailscale, "8.8.8.8" to Reach.Direct, "pc" to Reach.Home, "pc.x.ts.net" to Reach.Tailscale, "[fd7a:115c:a1e0::1]" to Reach.Tailscale, "fd00::1" to Reach.Home, "a.example.org" to Reach.Direct)
+        for ((host, way) in all) assertEquals(host, way, Reach.of(host, false))
+        assertEquals(Reach.Cloudflare, Reach.of("192.168.1.5", true))
+    }
+
+    @Test fun pingNumbers() {
+        val log = PingLog().begin().add(PingShot(10.0)).add(PingShot(30.0))
+        assertEquals(20.0, log.result!!, 0.01)
+        assertNull(log.add(PingShot(null)).result)
+        assertEquals(listOf(1, 2, 3, 4, 5, 6), listOf(5.0, 30.0, 100.0, 250.0, 600.0, 1500.0).map(PingLog::grade))
+    }
+
+    @Test fun hoursCountLive() {
+        val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
+        assertEquals(100.75, r.live(0, 30_000), 1e-9)
+        assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops
+        assertEquals(0.5f, r.share(150.0), 1e-6f)
+        assertEquals("1.234,50 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5))
+        assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
+    }
+
+    @Test fun signInLinkOnlyFromSteam() {
+        fun url(u: String) = LoginInfo(JSONObject().put("state", "code").put("url", u)).url
+        assertEquals("https://s.team/q/1/1234567890", url("https://s.team/q/1/1234567890"))
+        for (bad in listOf("https://s.team.evil/q/1/1", "http://s.team/q/1/1", "https://s.team/q/1/1?x")) assertEquals("", url(bad))
+    }
+
+    @Test fun terminal() = runBlocking {
+        val lines = (1..90).map { "10:00:00  Zeile $it" }
+        var run = "r1"; var end = 90
+        val fetch: suspend (Int, Int?) -> LogPage = { n, after ->
+            val from = after ?: (end - n)
+            val to = minOf(end, from + n)
+            LogPage((from until to).map { lines.getOrElse(it) { i -> "neu $i" } }, to, 0, end, run)
+        }
+        val term = LogTerminal()
+        term.load(60, 0, { listOf("Weg") }, { "x" }, fetch)
+        assertEquals(Term.Live, term.phase); assertEquals(60, term.printed); assertEquals(100, term.percent)
+        assertEquals(lines.takeLast(60), term.text.lines())
+        end = 92
+        assertTrue(term.follow(60, fetch)); assertEquals("neu 91", term.text.lines().last()); assertTrue(term.follow(60, fetch)); assertEquals(62, term.printed)
+        run = "r2"
+        assertFalse(term.follow(60, fetch))
+        term.load(60, 0, { emptyList() }, { "weg" }) { _, _ -> throw java.io.IOException() }
+        assertEquals(Term.Failed, term.phase); assertEquals(RowKind.Failed, term.rows.last().kind)
+        assertEquals(listOf("c", "d"), LogTerminal.news(listOf("a", "b"), listOf("b", "c", "d")))
+    }
+}

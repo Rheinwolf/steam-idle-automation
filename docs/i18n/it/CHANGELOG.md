@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Modificato – App Android: rifatta da zero nello stile Pixel
+- **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
+- **C'è di nuovo tutto:** Ogni pagina, avviso e impostazione è arrivata, in più le ore totali in diretta con due decimali e un riquadro per le impostazioni rapide. Il download scende da 58 MB a meno di 4 MB.
+- **Da associare ancora una volta:** Installala sopra la vecchia app e scansiona di nuovo il codice QR del PC. L'app te lo ricorda. Sul PC non cambia nulla. Android 17 chiede inoltre se l'app può parlare con i dispositivi della rete di casa.
+- **Due app vere:** Entrambe le app sono ora scritte nel linguaggio del loro telefono, il codice Flutter comune non c'è più. Il file iPhone aggiuntivo per iOS precedenti a 17 finisce quindi con la v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Aggiunto – Cacciatore di classifiche: confrontare solo i giochi a pagamento, ore in diretta su iPhone

@@ -15,7 +15,7 @@ struct LogPage: Equatable {
 }
 
 /// The log as a terminal (v4.8.6). It loads the real log piece by piece and lets it rush through; every status
-/// line says something measured, and the percentage counts lines. Android: `mobile/lib/api/log_terminal.dart`.
+/// line says something measured, and the percentage counts lines. Android: `Terminal.kt`.
 @MainActor @Observable
 final class Terminal {
     enum Phase { case idle, loading, live, failed }

@@ -446,6 +446,43 @@ term_amber	Ambre comme en 1983
 term_white	Blanc
 term_app	Couleur de l'app
 term_wrap	Renvoi à la ligne
+term_way	Chemin vers le PC : %1$s
+term_sealed	Chiffrement : %1$s
+term_unsealed	aucun
+term_answer	Le PC a répondu après %1$s ms
+term_found	Lignes sur le PC : %1$s, chargement de %2$s
+term_done	Lignes chargées : %1$s en %2$s s
+term_failed	Non chargé : %1$s
+term_live	en direct
+term_reload	Recharger
+term_pause	Ne plus suivre
+term_resume	À la dernière ligne
+term_copy	Copier le journal
+term_title	Journal en terminal
+term_replay	Charger et faire défiler
+term_once	Une fois par visite du PC
+term_always	À chaque ouverture du journal
+term_speed	Vitesse
+term_slow	Lisible
+term_normal	Rapide
+term_fast	Matrix
+term_instant	D'un coup, sans spectacle
+term_color	Couleurs
+term_green	Vert hacker
+term_amber	Ambre comme en 1983
+term_white	Blanc
+term_app	Couleur de l'app
+term_wrap	Renvoi à la ligne
+# v4.8.8
+back	Retour
+allow	Autoriser
+pair_again	Cette application a été entièrement refaite. Associe ton PC une nouvelle fois : sur le PC, ouvre Paramètres → Télécommande mobile et scanne le code QR. Rien ne change sur le PC.
+net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
+notify_blocked	Android bloque les notifications de cette application. Autorise-les dans les paramètres du téléphone.
+live_update	Progression en direct
+live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
+wallpaper	Couleurs du fond d’écran
+scheme_system	Comme le téléphone
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

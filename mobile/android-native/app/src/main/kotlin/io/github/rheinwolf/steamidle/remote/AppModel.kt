@@ -1,0 +1,450 @@
+package io.github.rheinwolf.steamidle.remote
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.ApiError
+import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.GameList
+import io.github.rheinwolf.steamidle.remote.core.Locked
+import io.github.rheinwolf.steamidle.remote.core.LogTerminal
+import io.github.rheinwolf.steamidle.remote.core.LoginInfo
+import io.github.rheinwolf.steamidle.remote.core.PairTarget
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Ping
+import io.github.rheinwolf.steamidle.remote.core.PingHistory
+import io.github.rheinwolf.steamidle.remote.core.PingLog
+import io.github.rheinwolf.steamidle.remote.core.PingShot
+import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.PushInfo
+import io.github.rheinwolf.steamidle.remote.core.Rank
+import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Refused
+import io.github.rheinwolf.steamidle.remote.core.RoadError
+import io.github.rheinwolf.steamidle.remote.core.Status
+import io.github.rheinwolf.steamidle.remote.core.Store
+import io.github.rheinwolf.steamidle.remote.core.Term
+import io.github.rheinwolf.steamidle.remote.core.TooNew
+import io.github.rheinwolf.steamidle.remote.core.WrongCert
+import io.github.rheinwolf.steamidle.remote.core.WrongCode
+import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
+import io.github.rheinwolf.steamidle.remote.core.hex
+import io.github.rheinwolf.steamidle.remote.core.random
+import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+
+enum class Conn { Connecting, Online, Offline, Auth, Locked, TooNew, Cert }
+
+/** What the app asks of Android; tests leave it out. */
+interface Phone {
+    /** The PCs or the settings changed: start, stop or refresh what watches them. */
+    fun sync() {}
+    val lineRuns: Boolean get() = true
+    suspend fun check() {}
+    object None : Phone
+}
+
+/** Everything the pages show, in one place. */
+class AppModel(
+    private val store: Store,
+    private val phone: Phone = Phone.None,
+    private val disk: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1), // one after the other, so that the last change wins
+) : ViewModel() {
+
+    var loaded by mutableStateOf(false); private set
+    var pcs by mutableStateOf<List<Pc>>(emptyList()); private set
+    var prefs by mutableStateOf(Prefs()); private set
+    /** The app before v4.8.8 was paired; this one cannot read its safe. */
+    var oldApp by mutableStateOf(false); private set
+    var message by mutableStateOf<String?>(null)
+
+    // ---- the open PC ----
+    var openId by mutableStateOf<String?>(null); private set
+    var status by mutableStateOf<Status?>(null); private set
+    var details by mutableStateOf<JSONObject?>(null); private set
+    /** All hours together, and only those of games that cost money (null: the PC knows no prices). */
+    var rank by mutableStateOf<Rank?>(null); private set
+    var paidRank by mutableStateOf<Rank?>(null); private set
+    /** When [details] came, in milliseconds. */
+    var read = 0L; private set
+    var ping by mutableStateOf<Ping?>(null); private set
+    var push by mutableStateOf<PushInfo?>(null); private set
+    var conn by mutableStateOf(Conn.Connecting); private set
+    /** Why the mailbox did not help either, '' = not asked. */
+    var roadError by mutableStateOf(""); private set
+    val terminal = LogTerminal()
+    private var fails = 0
+
+    val current get() = pcs.firstOrNull { it.id == openId }
+    val online get() = conn == Conn.Online || conn == Conn.Connecting
+    fun can(action: String) = ping?.can(action) ?: true
+    fun has(what: String) = ping?.has(what) ?: false
+
+    /** The app came to the front again. */
+    suspend fun resume() {
+        if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
+    }
+
+    // ---- settings of the app ----
+    fun set(p: Prefs, sync: Boolean = true) {
+        if (p == prefs) return
+        if (p.road != prefs.road) Api.forgetWays()
+        Api.roadMode = p.road
+        prefs = p
+        viewModelScope.launch(disk) { store.save(p); if (sync) phone.sync() }
+    }
+    val startPc get() = prefs.startPc(pcs.map { it.id })
+    fun setOverview(on: Boolean) = set(prefs.withOverview(on, pcs.map { it.id }, openId))
+    /** The name of a PC; the same PC paired under two addresses also gets its address. */
+    fun label(pc: Pc) = if (pcs.count { it.name == pc.name } > 1) "${pc.name} (${pc.host})" else pc.name
+
+    // ---- the PCs ----
+    private suspend fun change(work: (List<Pc>) -> List<Pc>) { pcs = withContext(disk) { store.change(work) } }
+    private suspend fun edit(id: String, work: (Pc) -> Pc) = change { l -> l.map { if (it.id == id) work(it) else it } }
+    private fun api(pc: Pc) = Api(
+        pc, onPin = { fp -> viewModelScope.launch { edit(pc.id) { it.copy(fp = fp) } } },
+        onHost = { host -> viewModelScope.launch { edit(pc.id) { it.copy(host = host) } } }, // the router gave the PC another address
+    )
+
+    fun edit(work: (Pc) -> Pc) {
+        val id = openId ?: return
+        viewModelScope.launch { edit(id, work); withContext(disk) { phone.sync() } }
+    }
+
+    /** How the open PC is reached right now, null while it does not answer. */
+    val reach: Reach? get() = current?.takeIf { conn == Conn.Online }?.let { Reach.of(it.host, Api.wayOf(it) == true) }
+
+    fun open(id: String) {
+        if (pcs.none { it.id == id }) return
+        openId = id
+        if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
+        status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
+        termJob?.cancel(); terminal.reset()
+        list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
+        viewModelScope.launch { refresh(); loadDetails() }
+    }
+
+    fun close() { openId = null }
+
+    /** The back key on the first page: to the overview, or without it from another PC to the main PC. */
+    val backTo: (() -> Unit)? get() = if (prefs.overview) ::close else startPc?.takeIf { it != openId }?.let { id -> { open(id) } }
+
+    fun forget(id: String) {
+        viewModelScope.launch {
+            change { l -> l.filter { it.id != id } }
+            withContext(disk) { store.save(id, null) }
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id))
+            withContext(disk) { phone.sync() }
+            openId = null
+            if (!prefs.overview) startPc?.let(::open)
+        }
+    }
+
+    // ---- polling ----
+    private suspend fun <T> ask(what: suspend (Api) -> T): T? {
+        val pc = current ?: return null
+        return try { what(api(pc)).takeIf { openId == pc.id } } catch (_: ApiError) { null } // the page keeps what it shows
+    }
+
+    suspend fun refresh() {
+        val pc = current ?: return
+        try {
+            val s = api(pc).status()
+            if (openId != pc.id) return
+            status = s; conn = Conn.Online; roadError = ""; fails = 0
+            if (s.host.isNotEmpty() && (s.host != pc.name || s.version != pc.version || s.app != pc.app || s.os != pc.os))
+                edit(pc.id) { it.copy(name = s.host, version = s.version, app = s.app, os = s.os) }
+            if (ping == null) loadPing(pc)
+        } catch (e: ApiError) {
+            if (openId == pc.id) failed(e)
+        }
+    }
+
+    private fun failed(e: ApiError) {
+        when (e) {
+            is WrongCode -> conn = Conn.Auth
+            is Locked -> conn = Conn.Locked
+            is WrongCert -> conn = Conn.Cert
+            is TooNew -> conn = Conn.TooNew
+            else -> { roadError = (e as? RoadError)?.code.orEmpty(); if (++fails >= 2 || status == null) conn = Conn.Offline }
+        }
+    }
+
+    private suspend fun loadPing(pc: Pc) {
+        try {
+            val p = api(pc).ping()
+            if (openId != pc.id) return
+            ping = p
+            if (p.has("relay") && pc.encrypted) { // does the PC have a mailbox for the road, and is it still the same?
+                val way = api(pc).road()
+                if (way != current?.relay && openId == pc.id) edit(pc.id) { it.copy(relay = way) }
+            }
+        } catch (e: TooNew) {
+            conn = Conn.TooNew
+        } catch (_: ApiError) { } // again with the next poll
+    }
+
+    suspend fun loadDetails() { 
+        val got = ask { it.details() } ?: return
+        val all = got.optJSONObject("rank")
+        read = System.currentTimeMillis()
+        rank = all?.let(::Rank); paidRank = all?.optJSONObject("paid")?.let(::Rank)
+        details = got
+    }
+    suspend fun game(appid: Int) = ask { it.game(appid) }
+    suspend fun achievements(appid: Int) = ask { it.achievements(appid) }
+
+    // ---- commands ----
+    suspend fun command(name: String, extra: Map<String, Any> = emptyMap(), quiet: Boolean = false): Boolean {
+        val pc = current ?: return false
+        return try {
+            val said = api(pc).action(name, extra)
+            if (!quiet) message = said.ifEmpty { t("sent") }
+            true
+        } catch (e: ApiError) {
+            when (e) {
+                is Refused -> message = e.message
+                is WrongCode, is WrongCert -> failed(e)
+                else -> message = t("err_offline")
+            }
+            false
+        }
+    }
+
+    fun act(name: String, extra: Map<String, Any> = emptyMap()) {
+        viewModelScope.launch {
+            command(name, extra)
+            delay(600) // by then the PC shows it
+            refresh()
+            if (items.isNotEmpty()) load(0)
+        }
+    }
+
+    // ---- lists ----
+    var list by mutableStateOf(GameList.Playtime); private set
+    var filter by mutableStateOf("all"); private set
+    var query by mutableStateOf(""); private set
+    var total by mutableStateOf(0); private set
+    private var items by mutableStateOf<List<Game>>(emptyList())
+    private var listJob: Job? = null
+
+    /** The rules of the PC's tables (`>20`, `!demo`, `a | b`, `5..10`) are applied here, a plain word is searched by the PC itself. */
+    private val rule get() = ColumnFilter.isRule(query)
+    val games get() = if (rule) items.filter { ColumnFilter.matches(query, "${it.name} ${it.appid} ${gameLine(it)}") } else items
+    val found get() = if (rule) games.size else total
+
+    fun show(l: GameList = list, f: String = if (l == list) filter else "all", q: String = if (l == list) query else "") {
+        val typed = q != query && l == list
+        if (l != list) { items = emptyList(); total = 0 }
+        list = l; filter = f; query = q
+        load(0, if (typed) 350 else 0)
+    }
+
+    fun more() { if (!rule && items.size < total && listJob?.isActive != true) load(items.size) }
+
+    private fun load(offset: Int, wait: Long = 0) {
+        listJob?.cancel()
+        listJob = viewModelScope.launch {
+            delay(wait)
+            val (n, page) = ask { it.games(list, filter, if (rule) "" else query.trim(), offset, if (rule) 200 else 50) } ?: return@launch
+            total = n
+            items = (if (offset == 0) page else items + page).distinctBy { it.appid }
+        }
+    }
+
+    // ---- the log as a terminal ----
+    private var termJob: Job? = null
+    /** The log page was opened. [calm]: the phone is set to less movement. */
+    fun openLog(calm: Boolean) { if (terminal.phase == Term.Failed || terminal.phase == Term.Idle || prefs.termReplay == "always") reloadLog(calm) }
+
+    fun reloadLog(calm: Boolean) {
+        val pc = current ?: return
+        termJob?.cancel()
+        termJob = viewModelScope.launch {
+            terminal.load(prefs.logLines, if (calm) 0 else prefs.termSpeed, { facts(pc) }, ::reason) { n, after -> api(pc).log(n, after) }
+        }
+    }
+
+    /** Every few seconds while the log is open. */
+    suspend fun followLog(calm: Boolean) {
+        val pc = current ?: return
+        if (terminal.phase == Term.Live && !terminal.follow(prefs.logLines) { n, after -> api(pc).log(n, after) }) reloadLog(calm)
+    }
+
+    /** How the log comes here: the way and what seals it. */
+    private fun facts(pc: Pc): List<String> {
+        val far = Api.wayOf(pc) == true
+        return listOf(t("term_way", Reach.of(pc.host, far).label), t("term_sealed", if (far) "AES-256-GCM" else if (pc.encrypted) "TLS" else t("term_unsealed")))
+    }
+
+    // ---- ping ----
+    var pings by mutableStateOf(PingLog()); private set
+    /** Since when a round trip is on its way (System.nanoTime), null = none. */
+    var pinging by mutableStateOf<Long?>(null); private set
+    var pingHistory by mutableStateOf<PingHistory?>(null); private set
+    private val unsent = ArrayDeque<JSONObject>() // measurements the PC does not know yet, at most what fits into one call
+
+    /** Sends one round trip after the other and notes how long each took. */
+    fun measure() {
+        val pc = current ?: return
+        if (pinging != null) return
+        viewModelScope.launch {
+            pings = pings.begin()
+            var way: Reach? = null
+            for (n in 0 until prefs.pingCount) {
+                if (n > 0) delay(200)
+                pinging = System.nanoTime()
+                val at = System.currentTimeMillis()
+                val shot = try {
+                    val (ms, far) = api(pc).timedPing()
+                    way = Reach.of(pc.host, far)
+                    unsent.addLast(JSONObject().put("t", at).put("ms", ms))
+                    PingShot(ms, way)
+                } catch (e: RoadError) {
+                    PingShot(null, Reach.Cloudflare, e.code)
+                } catch (_: ApiError) {
+                    PingShot(null)
+                }
+                if (openId != pc.id) return@launch
+                pings = pings.add(shot)
+                if (shot.ms == null) break
+            }
+            if (pings.result != null && has("pings")) share(pc, way)
+            if (openId != pc.id) return@launch
+            pinging = null
+            loadPings()
+        }
+    }
+
+    /** Brings the measurements to the PC and lets it measure the other direction: every mark goes straight back. */
+    private suspend fun share(pc: Pc, way: Reach?) {
+        if (prefs.pingId.isEmpty()) set(prefs.copy(pingId = (1..8).map { ('a'..'z').random() }.joinToString("")), sync = false)
+        while (unsent.size > 20) unsent.removeFirst()
+        fun me() = JSONObject().put("phone", prefs.pingId).put("name", "Android").put("way", way?.api.orEmpty())
+        val rounds = if (prefs.pingBoth) prefs.pingCount else 0
+        val times = ArrayList<Double>()
+        try {
+            var got = api(pc).sendPings(me().put("shots", JSONArray(unsent)).put("next", rounds > 0))
+            if (openId != pc.id) return
+            unsent.clear()
+            for (n in 1..rounds) {
+                val mark = got.opt("mark") as? String ?: break
+                pinging = System.nanoTime()
+                got = api(pc).sendPings(me().put("mark", mark).put("next", n < rounds))
+                if (openId != pc.id) return
+                (got.opt("ms") as? Number)?.let { times += it.toDouble() }
+            }
+        } catch (_: ApiError) { } // the phone's own number is there; what the PC missed goes along next time
+        if (times.isNotEmpty()) pings = pings.copy(down = times.average())
+    }
+
+    suspend fun loadPings() {
+        if (!has("pings")) return
+        val period = prefs.pingPeriod
+        ask { it.pings(PingHistory.since(period, System.currentTimeMillis())) }?.let { if (prefs.pingPeriod == period) pingHistory = it }
+    }
+
+    // ---- messages ----
+    suspend fun loadPush() { ask { it.push() }?.let { push = it } }
+
+    /** The same news must not arrive twice, and the phone must never be left without any by accident. */
+    suspend fun pushAction(name: String) {
+        command(name)
+        loadPush()
+        val pc = current ?: return
+        if (name == "push_on" && pc.notify && push?.enabled == true) { edit { it.copy(notify = false) }; message = t("push_twice") }
+        if (name == "push_off" && !pc.notify && push?.enabled == false) { edit { it.copy(notify = true) }; message = t("push_own_on") }
+    }
+
+    /** The PC sends a test the way all news go; without the open line this app fetches it itself. */
+    suspend fun testNotify() {
+        val alone = !phone.lineRuns
+        if (alone) phone.check() // so that the test is not taken for old news
+        command("notify_test")
+        if (alone) phone.check()
+    }
+
+    // ---- Steam sign-in handed to this phone ----
+    suspend fun steamLogin(): LoginInfo? = ask { it.steamLogin() }
+
+    // ---- pairing ----
+    var pairing by mutableStateOf(false); private set
+    var pairError by mutableStateOf("")
+    /** What the camera read, until the pairing page takes it. */
+    var scanned by mutableStateOf<String?>(null)
+    /** The user typed an address: this certificate has to be compared with the PC's screen first. */
+    var compare by mutableStateOf<PairTarget?>(null)
+
+    suspend fun pair(wanted: PairTarget?): Boolean {
+        if (wanted == null) { pairError = t("err_link"); return false }
+        pairing = true; pairError = ""; compare = null
+        try {
+            var target: PairTarget = wanted
+            if (target.fp.isEmpty() && target.https != false) {
+                try {
+                    val seen = Api.probe(target.host, target.port)
+                    if (seen.isNotEmpty()) { compare = target.copy(fp = seen, https = true); return false }
+                } catch (e: ApiError) {
+                    if (target.https == true) throw e // a typed address may be an older PC program without encryption
+                }
+                target = target.copy(https = false)
+            }
+            val api = Api(target.pc())
+            val p = api.ping()
+            val s = api.status() // proves the code
+            val secret = target.secret.ifEmpty { if (target.fp.isEmpty()) "" else try { api.pairingSecret() } catch (_: ApiError) { "" } }
+            val old = pcs.firstOrNull { it.host == target.host && it.port == target.port }
+            val pc = (old ?: Pc(random(16).hex(), target.host, target.port)).copy(
+                token = target.token, name = s.host.ifEmpty { p.name.ifEmpty { target.host } }, app = p.app, os = s.os, version = p.version, fp = target.fp, secret = secret,
+            )
+            change { l -> l.filter { it.id != pc.id } + pc }
+            withContext(disk) { store.save(pc.id, null); phone.sync() }
+            oldApp = false
+            open(pc.id)
+            return true
+        } catch (e: ApiError) {
+            pairError = when (e) {
+                is Refused -> t("err_server", e.message)
+                is WrongCode -> t("err_auth"); is Locked -> t("err_locked"); is TooNew -> t("err_api"); is WrongCert -> t("err_cert")
+                else -> t("err_offline")
+            }
+            return false
+        } finally {
+            pairing = false
+        }
+    }
+
+    companion object {
+        /** Why the PC did not answer, in the user's words. */
+        fun reason(e: Exception): String = when (e) {
+            is Refused -> e.message.orEmpty() // e.g. switched off on the road
+            is WrongCode -> t("err_auth"); is Locked -> t("err_locked"); is TooNew -> t("err_api"); is WrongCert -> t("conn_cert")
+            is RoadError -> road(e.code)
+            else -> t("offline_banner")
+        }
+        fun road(code: String) = t(when (code) { "offline", "silent" -> "road_offline"; "key", "limit", "gone" -> "road_$code"; else -> "offline_banner" })
+    }
+
+    // Stays at the very end: a quick phone runs this at once, and everything it touches must exist by then.
+    init {
+        viewModelScope.launch {
+            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
+            Api.roadMode = prefs.road
+            loaded = true
+            startPc?.let { open(it) }
+            if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
+        }
+    }
+}

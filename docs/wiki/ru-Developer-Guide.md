@@ -5,7 +5,7 @@
 | Путь | Содержимое |
 |---|---|
 | `src/steam_idle/` | программа Python/Qt (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = одна игра, `library.py`, `freepackages.py`, инструменты …) |
-| `mobile/` | приложение для телефона (Flutter, Android + iOS) |
+| `mobile/` | приложение для телефона (`android-native/` Kotlin, `ios-native/` Swift) |
 | `tests/` | тесты Python (`unittest`), поддельные библиотеки Steam на C |
 | `packaging/` | скрипты PyInstaller/Inno Setup, помощники сборки |
 | `docs/` | `REMOTE_API.md`, переводы в `docs/i18n/<lang>/`, **эта вики в `docs/wiki/`** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: GUI
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI использует unittest – пишите тесты как unittest.TestCase
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 Воркер выводит `STATUS starting|achievements|running|finished|stopped|error`; коды выхода `0` завершено/остановлено, `2` проблема с библиотекой, `3` Steam init failed.
@@ -26,7 +26,7 @@ cd mobile && flutter test                :: the phone app
 ## Правила проекта
 
 - Всё на **английском**, плюс 16 переводов: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
-- Один общий номер версии в `VERSION`, `src/steam_idle/__init__.py`, `mobile/pubspec.yaml`, `kAppVersion` в `mobile/lib/version.dart`. Никогда двузначных частей (никакой 2.10.0); мелочи = шаг патча.
+- Один общий номер версии в `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Никогда двузначных частей (никакой 2.10.0); мелочи = шаг патча.
 - Каждая версия: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (и `CHANGELOG-Mobile.md`, если менялось приложение для телефона) плюс их 16 переводов.
 - Репозиторий использует **идентификаторы объектов SHA-256**: `actions/checkout` не работает, workflows используют `git init --object-format=sha256`.
 - Сохраняйте файлы данных только через **safe_store** (`src/steam_idle/safe_store.py`): уникальный временный файл, проверка, `.bak`, блокировка и слияние, когда сохраняют несколько программ (окно, режим сервера). Общие тестовые данные: `tests/fixtures/shared/`.
@@ -35,7 +35,7 @@ cd mobile && flutter test                :: the phone app
 
 Каждый push в `main` собирает один релиз `v<VERSION>`: Windows Setup/Portable, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, неподписанный iOS `.ipa`, ZIP с исходниками и Docker-пакет в GHCR. Файлы для Mac и iPhone появляются после выпуска (`mac-files.yml`).
 
-Релиз собирается только после успешного задания `verify` (`python -m unittest`, `flutter test`).
+Релиз собирается только после успешного задания `verify` (`python -m unittest`).
 
 ## SQLite (3.7.6)
 

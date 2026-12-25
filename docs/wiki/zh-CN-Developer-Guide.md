@@ -5,7 +5,7 @@
 | 路径 | 内容 |
 |---|---|
 | `src/steam_idle/` | Python/Qt 程序（`app.py` 图形界面、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 一款游戏、`library.py`、`freepackages.py`、工具 …） |
-| `mobile/` | 手机应用（Flutter，Android + iOS） |
+| `mobile/` | 手机应用（`android-native/` Kotlin, `ios-native/` Swift） |
 | `tests/` | Python 测试（`unittest`），用 C 写的假 Steam 库 |
 | `packaging/` | PyInstaller/Inno Setup 脚本、构建辅助工具 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻译、**本 Wiki 位于 `docs/wiki/`** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: 图形界面
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI 使用 unittest – 测试请写成 unittest.TestCase
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`；退出代码 `0` 完成/已停止，`2` 库问题，`3` Steam init failed。
@@ -26,7 +26,7 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 ## 项目规则
 
 - 一切用**英语**，外加 16 种翻译：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`。
-- 一个共同的版本号，位于 `VERSION`、`src/steam_idle/__init__.py`、`mobile/pubspec.yaml`、`mobile/lib/version.dart` 中的 `kAppVersion`。绝不使用两位数部分（不要 2.10.0）；小改动 = 补丁号。
+- 一个共同的版本号，位于 `VERSION`、`src/steam_idle/__init__.py`、`mobile/ios-native/project.yml`。绝不使用两位数部分（不要 2.10.0）；小改动 = 补丁号。
 - 每个版本：在 `CHANGELOG.md`、`CHANGELOG-Python.md`（手机应用有变化时还有 `CHANGELOG-Mobile.md`）中添加条目，外加它们的 16 种翻译。
 - 仓库使用 **SHA-256 对象 ID**：`actions/checkout` 不可用，工作流使用 `git init --object-format=sha256`。
 - 数据文件只能通过 **safe_store**（`src/steam_idle/safe_store.py`）保存：唯一的临时文件、校验、`.bak`、加锁，以及多个程序（窗口、服务器模式）同时保存时的合并。共用的测试数据：`tests/fixtures/shared/`。
@@ -35,7 +35,7 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 每次推送到 `main` 都会构建一个版本 `v<VERSION>`：Windows Setup/Portable、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、未签名的 iOS `.ipa`、源码 ZIP 和一个 GHCR Docker 包。Mac 和 iPhone 文件会在发布后补上 (`mac-files.yml`)。
 
-只有在 `verify` 任务(`python -m unittest`, `flutter test`)通过后才会构建发布版本。
+只有在 `verify` 任务(`python -m unittest`)通过后才会构建发布版本。
 
 ## SQLite (3.7.6)
 

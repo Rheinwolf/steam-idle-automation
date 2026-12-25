@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.8.8] – 2026-12-25
+
+### Değişti – Android uygulaması: Pixel görünümüyle sıfırdan yapıldı
+- **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.
+- **Her şey yine yerinde:** Her sayfa, bildirim ve ayar taşındı; ayrıca iki ondalıkla canlı toplam saat ve hızlı ayarlar için bir kutucuk geldi. İndirme 58 MB'tan 4 MB'ın altına iniyor.
+- **Bir kez daha eşleştir:** Eski uygulamanın üzerine kur ve bilgisayarının QR kodunu yeniden tara. Uygulama bunu hatırlatır. Bilgisayarda hiçbir şey değişmez. Android 17 ayrıca uygulamanın ev ağındaki cihazlarla konuşup konuşamayacağını sorar.
+- **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v4.8.7 ile sona eriyor.
+
 ## [4.8.7] – 2026-12-25
 
 ### Eklendi – Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler

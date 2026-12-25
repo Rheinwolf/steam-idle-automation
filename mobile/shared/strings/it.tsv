@@ -446,6 +446,43 @@ term_amber	Ambra come nel 1983
 term_white	Bianco
 term_app	Colore dell'app
 term_wrap	Vai a capo
+term_way	Via verso il PC: %1$s
+term_sealed	Crittografia: %1$s
+term_unsealed	nessuna
+term_answer	Il PC ha risposto dopo %1$s ms
+term_found	Righe sul PC: %1$s, ne carico %2$s
+term_done	Righe caricate: %1$s in %2$s s
+term_failed	Non caricato: %1$s
+term_live	in diretta
+term_reload	Ricarica
+term_pause	Non seguire più
+term_resume	Alla riga più recente
+term_copy	Copia il registro
+term_title	Registro come terminale
+term_replay	Carica e scorri
+term_once	Una volta per visita al PC
+term_always	Ogni volta che si apre
+term_speed	Velocità
+term_slow	Leggibile
+term_normal	Rapida
+term_fast	Matrix
+term_instant	Subito, senza spettacolo
+term_color	Colori
+term_green	Verde hacker
+term_amber	Ambra come nel 1983
+term_white	Bianco
+term_app	Colore dell'app
+term_wrap	Vai a capo
+# v4.8.8
+back	Indietro
+allow	Consenti
+pair_again	Questa app è stata rifatta da zero. Associa di nuovo il PC: sul PC apri Impostazioni → Telecomando del telefono e scansiona il codice QR. Sul PC non cambia nulla.
+net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.
+notify_blocked	Android blocca le notifiche di questa app. Consentile nelle impostazioni del telefono.
+live_update	Avanzamento in diretta
+live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.
+wallpaper	Colori dallo sfondo
+scheme_system	Come il telefono
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

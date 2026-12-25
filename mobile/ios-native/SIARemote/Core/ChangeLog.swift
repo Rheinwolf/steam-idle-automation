@@ -10,7 +10,7 @@ struct LogEntry: Equatable, Identifiable {
 }
 
 /// The change log inside the app (v4.6.8), in the language of the phone. The texts lie translated in the
-/// repository; they are read from there and kept on this phone. Same rules as `changelog.py` and `changelog.dart`,
+/// repository; they are read from there and kept on this phone. Same rules as `changelog.py` and `ChangeLog.kt`,
 /// checked against the same `tests/fixtures/shared/changelog.json`.
 enum ChangeLog {
     static let shared = "shared", own = "mobile"

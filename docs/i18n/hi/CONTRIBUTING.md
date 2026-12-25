@@ -18,7 +18,7 @@
 1. रिपॉज़िटरी को fork करें और `main` से एक branch बनाएँ।
 2. टेस्ट चलाएँ:
    - Python: `python -m unittest discover -s tests` (नए टेस्ट `unittest.TestCase` के रूप में)।
-   - फ़ोन ऐप: `cd mobile && flutter test`।
+   - फ़ोन ऐप: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`।
 3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` में एक प्रविष्टि जोड़ें।
 4. pull request खोलें और टेम्पलेट भरें।
 

@@ -18,7 +18,7 @@ Sicherheitsprobleme gehören nie in ein öffentliches Issue: siehe [SECURITY.md]
 1. Forke das Repository und erstelle einen Branch von `main`.
 2. Lass die Tests laufen:
    - Python: `python -m unittest discover -s tests` (neue Tests als `unittest.TestCase`).
-   - Handy-App: `cd mobile && flutter test`.
+   - Handy-App: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. Trag die Änderung in `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` ein.
 4. Öffne einen Pull Request und füll die Vorlage aus.
 

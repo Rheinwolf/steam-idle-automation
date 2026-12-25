@@ -5,7 +5,7 @@
 | المسار | المحتوى |
 |---|---|
 | `src/steam_idle/` | برنامج Python/Qt ‏(`app.py` الواجهة، `scheduler.py`، `worker.py` + `steamworks.py` / `steamclient.py` = لعبة واحدة، `library.py`، `freepackages.py`، أدوات …) |
-| `mobile/` | تطبيق الهاتف (Flutter، Android + iOS) |
+| `mobile/` | تطبيق الهاتف (`android-native/` Kotlin, `ios-native/` Swift) |
 | `tests/` | اختبارات Python ‏(`unittest`)، مكتبات Steam وهمية بلغة C |
 | `packaging/` | سكربتات PyInstaller/Inno Setup، أدوات مساعدة للبناء |
 | `docs/` | ‏`REMOTE_API.md`، الترجمات في `docs/i18n/<lang>/`، **هذا الويكي في `docs/wiki/`** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: the GUI
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI uses unittest – write tests as unittest.TestCase
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 يطبع العامل `STATUS starting|achievements|running|finished|stopped|error`؛ رموز الخروج `0` انتهى/أُوقف، `2` مشكلة مكتبة، `3` Steam init failed.
@@ -26,7 +26,7 @@ cd mobile && flutter test                :: the phone app
 ## قواعد المشروع
 
 - كل شيء **بالإنجليزية**، إضافة إلى 16 ترجمة: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
-- رقم إصدار مشترك واحد في `VERSION` و`src/steam_idle/__init__.py` و`mobile/pubspec.yaml` و`kAppVersion` في `mobile/lib/version.dart`. لا أجزاء من رقمين أبدًا (لا 2.10.0)؛ الأشياء الصغيرة = خطوة تصحيح.
+- رقم إصدار مشترك واحد في `VERSION` و`src/steam_idle/__init__.py` و`mobile/ios-native/project.yml`. لا أجزاء من رقمين أبدًا (لا 2.10.0)؛ الأشياء الصغيرة = خطوة تصحيح.
 - كل إصدار: إدخالات في `CHANGELOG.md` و`CHANGELOG-Python.md` (و`CHANGELOG-Mobile.md` إن تغيّر تطبيق الهاتف) إضافة إلى ترجماتها الـ 16.
 - يستخدم المستودع **معرّفات كائنات SHA-256**: لا يعمل `actions/checkout`، وتستخدم سير العمل `git init --object-format=sha256`.
 - احفظ ملفات البيانات عبر **safe_store** فقط (`src/steam_idle/safe_store.py`): ملف مؤقت فريد، فحص، `.bak`، قفل ودمج عندما تحفظ عدة برامج (النافذة، وضع الخادم). بيانات اختبار مشتركة: `tests/fixtures/shared/`.
@@ -35,7 +35,7 @@ cd mobile && flutter test                :: the phone app
 
 كل دفع إلى `main` يبني إصدارًا واحدًا `v<VERSION>`: ‏Windows Setup/Portable، وmacOS ‏`.dmg`/Portable، وLinux ‏`.AppImage`/`.tar.gz`/`.deb` ‏(x86_64 + arm64)، وAndroid ‏`.apk`، وiOS ‏`.ipa` غير موقّع، وZIP للمصدر وحزمة Docker على GHCR. تُضاف ملفات Mac وiPhone بعد الإصدار (`mac-files.yml`).
 
-لا يُبنى الإصدار إلا بعد نجاح مهمة `verify` (`python -m unittest`, `flutter test`).
+لا يُبنى الإصدار إلا بعد نجاح مهمة `verify` (`python -m unittest`).
 
 ## SQLite (3.7.6)
 

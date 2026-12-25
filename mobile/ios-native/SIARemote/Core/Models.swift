@@ -30,7 +30,7 @@ enum J {
     static func ml(_ v: Any?) -> [JSON] { (v as? [Any])?.compactMap { $0 as? JSON } ?? [] }
 }
 
-/// One paired PC, as stored on the phone (same JSON as the Flutter app, so pairings move over).
+/// One paired PC, as stored on the phone (same JSON as the Flutter app until 3.8.0, so its pairings move over).
 struct PC: Codable, Equatable, Identifiable {
     var id: String
     var host: String

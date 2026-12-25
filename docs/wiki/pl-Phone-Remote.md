@@ -76,11 +76,18 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Koniec z błędnym „pusty”:** Strona pisała „Dziennik jest pusty” także wtedy, gdy jeszcze wczytywała lub komputer nie odpowiadał. Teraz mówi, co się dzieje i dlaczego. Na iPhonie tło znów wypełnia całą szerokość.
 - **Wszystko do ustawienia:** Prędkość (lub bez pokazu), raz na wizytę lub za każdym razem, zieleń, bursztyn, biel lub kolor aplikacji, liczba wierszy, rozmiar tekstu i zawijanie.
 
+## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (4.8.8)
+
+- **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.
+- **Wszystko jest z powrotem:** Przeszła każda strona, powiadomienie i ustawienie, a do tego łączne godziny na żywo z dwoma miejscami po przecinku i kafelek szybkich ustawień. Pobieranie maleje z 58 MB do poniżej 4 MB.
+- **Sparuj jeszcze raz:** Zainstaluj ją na starej aplikacji i ponownie zeskanuj kod QR z komputera. Aplikacja o tym przypomni. Na komputerze nic się nie zmienia. Android 17 pyta też, czy aplikacja może rozmawiać z urządzeniami w sieci domowej.
+- **Dwie prawdziwe aplikacje:** Obie aplikacje są teraz napisane w języku swojego telefonu, wspólny kod Flutter zniknął. Dodatkowy plik na iPhone'a z iOS starszym niż 17 kończy się więc na v4.8.7.
+
 ## Aplikacja na iPhone'a z Liquid Glass (3.8.5)
 
 - Od 3.8.5 aplikacja na iPhone'a jest natywna (SwiftUI). Na **iOS 26** wygląda jak *Liquid Glass* od Apple, na iOS 17–18 jak szkło matowe. Zainstaluj `…-iOS-unsigned.ipa` przez Sideloadly jak dotąd – sparowane komputery zostają.
 - **Ustawienia → Wygląd** wybiera styl (automatycznie, Liquid Glass, szkło matowe, pełne karty), szkło przezroczyste lub zwykłe, kolor akcentu, tło (zorza, gradient, okładka gry, jednolite), ciemny/jasny i wibrację. **Zaawansowane** rozwija zaokrąglenie, odstęp, łączenie, pasek kart i stanu (iOS 26), okładki, pierścień lub pasek, odświeżanie, rozmiar dziennika i *pytaj przed zatrzymaniem*. Zalecane wartości są oznaczone.
-- Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files).
+- Ikona dopasowuje się do ekranu początkowego: jasna, ciemna, barwiona, a na iOS 26 przezroczyste lub barwione szkło. iPhone'y poniżej iOS 17 mogą używać klasycznej wersji Flutter (`…-iOS-Flutter-classic.ipa` w ZIP-ie All-Files wersji v4.8.7, ostatnia).
 
 ## Aplikacja na iPhone'a ze wszystkimi szczegółami i nowym wyglądem (4.4.8)
 

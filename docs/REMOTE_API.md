@@ -276,7 +276,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 
 ## Native app checklist
 
-The phone app in `mobile/` follows these steps (`lib/api/`, `lib/app_state.dart`, `lib/background.dart`). For development without Steam, `python mobile/tool/fake_pc.py` runs the real Python server with made-up games.
+Both phone apps in `mobile/` follow these steps (`android-native`: `core/`, `AppModel.kt`, `watch/`; `ios-native`: `Core/`). For development without Steam, `python mobile/tool/fake_pc.py` runs the real Python server with made-up games.
 
 
 1. Scan the QR code → host, port, code (and `fp`, `s`). Call `ping` over HTTPS with the pinned fingerprint, check `api == 1`.

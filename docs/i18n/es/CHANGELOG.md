@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Cambiado – App de Android: rehecha desde cero con el aspecto Pixel
+- **Las piezas de Google:** La app de Android usa ahora el diseño más nuevo de Google, Material 3 Expressive: los colores de tu fondo de pantalla, números grandes, ondas de progreso en movimiento e imágenes reales de los juegos. Se ve y se mueve como las apps de un Pixel.
+- **Todo vuelve a estar:** Han venido todas las páginas, avisos y ajustes, además del total de horas en directo con dos decimales y un botón para los ajustes rápidos. La descarga baja de 58 MB a menos de 4 MB.
+- **Emparejar una vez más:** Instálala sobre la app antigua y vuelve a escanear el código QR de tu PC. La app te lo recuerda. En el PC no cambia nada. Android 17 pregunta además si la app puede hablar con los dispositivos de tu red doméstica.
+- **Dos apps de verdad:** Las dos apps móviles están escritas ahora en el lenguaje de su teléfono, el código Flutter común ha desaparecido. Por eso el archivo adicional para iPhone con iOS anterior a 17 termina con la v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Añadido – Cazador de rankings: comparar solo juegos de pago, horas en directo en el iPhone

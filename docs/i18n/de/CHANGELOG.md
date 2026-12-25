@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.8.8] – 2026-12-25
+
+### Geändert – Android-App: von Grund auf neu im Pixel-Look
+- **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.
+- **Alles ist wieder da:** Jede Seite, Meldung und Einstellung ist mitgekommen, dazu die Gesamtstunden live mit zwei Nachkommastellen und eine Kachel für die Schnelleinstellungen. Der Download schrumpft von 58 MB auf unter 4 MB.
+- **Einmal neu koppeln:** Installiere sie über die alte App und scanne den QR-Code deines PCs noch einmal. Die App erinnert dich daran. Am PC ändert sich nichts. Android 17 fragt außerdem, ob die App mit Geräten in deinem Heimnetz sprechen darf.
+- **Zwei echte Apps:** Beide Handy-Apps sind jetzt in der Sprache ihres Handys geschrieben, der gemeinsame Flutter-Code ist weg. Die zusätzliche iPhone-Datei für iOS unter 17 endet deshalb mit v4.8.7.
+
 ## [4.8.7] – 2026-12-25
 
 ### Neu – Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone

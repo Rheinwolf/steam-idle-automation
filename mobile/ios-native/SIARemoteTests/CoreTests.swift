@@ -1,8 +1,8 @@
 import XCTest
 @testable import SIARemote
 
-/// The same rules as both PC programs and the Flutter app, checked with the shared test values
-/// (tests/fixtures/shared/otp_vectors.json) and the cases of the Flutter tests.
+/// The same rules as the PC program and the Android app, checked with the shared test values
+/// (tests/fixtures/shared/otp_vectors.json) and the cases of the Android tests.
 final class CoreTests: XCTestCase {
     private func vectors() throws -> [String: Any] {
         let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "otp_vectors", withExtension: "json"))
@@ -69,7 +69,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Status([:]).free.login, "")
     }
 
-    // v4.5.9: the same sealed letters as in both PC programs and the Flutter app
+    // v4.5.9: the same sealed letters as in the PC program and the Android app
     func testRelayLetters() throws {
         let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "relay_vectors", withExtension: "json"))
         let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
@@ -202,7 +202,7 @@ final class CoreTests: XCTestCase {
     }
 
     func testReach() throws {
-        // the same cases as mobile/test/overview_test.dart
+        // the same cases as in the Android app
         let cases: [(String, Reach)] = [
             ("192.168.1.20", .home), ("10.0.0.2", .home), ("172.31.0.1", .home), ("172.32.0.1", .direct), ("100.101.102.103", .tailscale),
             ("100.128.0.1", .direct), ("8.8.8.8", .direct), ("gaming-pc", .home), ("PC.local", .home), ("pc.tail1234.ts.net", .tailscale),
@@ -368,7 +368,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(SharedBox.groups(inProfile: Data("nothing".utf8)), [])
     }
 
-    // MARK: - v4.6.8: ping and change log (Android: mobile/test/ping_changelog_test.dart)
+    // MARK: - v4.6.8: ping and change log
 
     func testPingLog() {
         var log = PingLog()
@@ -400,7 +400,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(old.pingCount, 1); XCTAssertTrue(old.pingJokes); XCTAssertFalse(old.logOthers)
     }
 
-    // MARK: - v4.7.2: the history on the PC (Android: mobile/test/ping_history_test.dart)
+    // MARK: - v4.7.2: the history on the PC
 
     func testReadsWhatThePCWroteDown() {
         let rows: [Any] = [["t": 1_800_000_000_000, "dir": "up", "ms": 10, "way": "cloudflare", "name": "iPhone"],
@@ -486,7 +486,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Route(url: Route.changelog.url), .changelog)
     }
 
-    // MARK: - v4.8.6: the log as a terminal (Android: mobile/test/log_terminal_test.dart)
+    // MARK: - v4.8.6: the log as a terminal
 
     /// A PC with numbered lines; `run` "" = one before v4.8.6.
     @MainActor private final class LogPC {

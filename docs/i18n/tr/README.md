@@ -141,7 +141,7 @@ Programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve
 
 ### 📱 Android ve iPhone için telefon uygulaması (3.0.8 ile yeni)
 
-Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca QR tarayıcı, birden çok PC ve arka planda bildirimler. İki telefon için tek bir Flutter kodu (`mobile/`); her sürüm onu PC programıyla aynı sürüm numarasıyla getirir.
+Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca QR tarayıcı, birden çok PC ve arka planda bildirimler. Her telefonda yerel bir uygulama: Android'de Google'ın Material 3 Expressive tasarımıyla Kotlin, iPhone'da Liquid Glass ile SwiftUI (`mobile/`); her sürüm onu PC programıyla aynı sürüm numarasıyla getirir.
 
 - **Android:** sürümden `SteamIdleAutomation-vX.Y.Z-Android.apk` dosyasını indirin, açın ve bir kez *Bilinmeyen uygulamaları yükle* izni verin. Güncellemeler eski sürümün üzerine kurulur.
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages yeniden doğru sayıyor: listede zaten duran paketler artık “henüz yüklenmedi” görünmüyor | ✅ |
 | 4.8.6 | Telefon uygulaması: mini terminal olarak günlük | ✅ |
 | 4.8.7 | Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler | ✅ |
+| 4.8.8 | Android uygulaması: Pixel görünümüyle sıfırdan yapıldı | ✅ |
 
 ## Topluluk
 

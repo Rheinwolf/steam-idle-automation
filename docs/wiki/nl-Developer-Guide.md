@@ -5,7 +5,7 @@
 | Pad | Inhoud |
 |---|---|
 | `src/steam_idle/` | Python/Qt-programma (`app.py` interface, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = één game, `library.py`, `freepackages.py`, hulpmiddelen …) |
-| `mobile/` | telefoon-app (Flutter, Android + iOS) |
+| `mobile/` | telefoon-app (`android-native/` Kotlin, `ios-native/` Swift) |
 | `tests/` | Python-tests (`unittest`), nep-Steam-bibliotheken in C |
 | `packaging/` | PyInstaller/Inno Setup-scripts, bouwhulpen |
 | `docs/` | `REMOTE_API.md`, vertalingen in `docs/i18n/<lang>/`, **deze wiki in `docs/wiki/`** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: de interface
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI gebruikt unittest – schrijf tests als unittest.TestCase
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 De worker geeft `STATUS starting|achievements|running|finished|stopped|error`; exitcodes `0` klaar/gestopt, `2` bibliotheekprobleem, `3` Steam-init mislukt.
@@ -26,7 +26,7 @@ De worker geeft `STATUS starting|achievements|running|finished|stopped|error`; e
 ## Regels van het project
 
 - Alles in het **Engels**, plus 16 vertalingen: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
-- Eén gedeeld versienummer in `VERSION`, `src/steam_idle/__init__.py`, `mobile/pubspec.yaml`, `kAppVersion` in `mobile/lib/version.dart`. Nooit tweecijferige delen (geen 2.10.0); kleine dingen = patchstap.
+- Eén gedeeld versienummer in `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nooit tweecijferige delen (geen 2.10.0); kleine dingen = patchstap.
 - Elke versie: items in `CHANGELOG.md`, `CHANGELOG-Python.md` (en `CHANGELOG-Mobile.md` als de telefoon-app verandert) plus hun 16 vertalingen.
 - De repository gebruikt **SHA-256-object-ID's**: `actions/checkout` werkt niet, de workflows gebruiken `git init --object-format=sha256`.
 - Sla gegevensbestanden alleen op via **safe_store** (`src/steam_idle/safe_store.py`): uniek tijdelijk bestand, controle, `.bak`, vergrendeling en samenvoegen als meerdere programma's opslaan (venster, servermodus). Gedeelde testgegevens: `tests/fixtures/shared/`.
@@ -35,7 +35,7 @@ De worker geeft `STATUS starting|achievements|running|finished|stopped|error`; e
 
 Elke push naar `main` bouwt één release `v<VERSION>`: Windows-setup/portable, macOS `.dmg`/portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android-`.apk`, niet-ondertekende iOS-`.ipa`, broncode-ZIP en een GHCR-Docker-pakket. Bestanden voor Mac en iPhone volgen na de release (`mac-files.yml`).
 
-Een release wordt pas gebouwd als de job `verify` (`python -m unittest`, `flutter test`) geslaagd is.
+Een release wordt pas gebouwd als de job `verify` (`python -m unittest`) geslaagd is.
 
 ## SQLite (3.7.6)
 

@@ -141,7 +141,7 @@ Je krijgt het overzicht met voortgang en resterende tijd, starten/stoppen voor �
 
 ### 📱 Telefoon-app voor Android en iPhone (nieuw in 3.0.8)
 
-Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Eén Flutter-codebasis voor beide telefoons (`mobile/`); elke release levert hem met hetzelfde versienummer als het pc-programma.
+Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Een native app per telefoon: Kotlin met Googles Material 3 Expressive op Android, SwiftUI met Liquid Glass op de iPhone (`mobile/`); elke release levert hem met hetzelfde versienummer als het pc-programma.
 
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` uit de release, open hem en sta één keer *Onbekende apps installeren* toe. Updates installeren over de oude versie heen.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages telt weer goed: geen pakketten meer die “nog niet geladen” heten maar al in de lijst staan | ✅ |
 | 4.8.6 | Telefoonapp: het log als mini-terminal | ✅ |
 | 4.8.7 | Ranglijstjager: alleen betaalde games vergelijken, uren live op de iPhone | ✅ |
+| 4.8.8 | Android-app: van de grond af opnieuw gebouwd in Pixel-stijl | ✅ |
 
 ## Community
 

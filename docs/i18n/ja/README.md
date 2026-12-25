@@ -141,7 +141,7 @@ Steam Idle Automation は Windows、macOS、Linux 用の **1 つのプログラ�
 
 ### 📱 Android と iPhone 用スマホアプリ（3.0.8 の新機能）
 
-ブラウザーページの代わりに本物のアプリ – 同じ機能に加えて、QR スキャナー、複数の PC、バックグラウンド通知。両方のスマホで 1 つの Flutter コード（`mobile/`）。各リリースで PC 版と同じバージョン番号で提供されます。
+ブラウザーページの代わりに本物のアプリ – 同じ機能に加えて、QR スキャナー、複数の PC、バックグラウンド通知。スマホごとのネイティブアプリ：Android は Google の Material 3 Expressive と Kotlin、iPhone は Liquid Glass と SwiftUI（`mobile/`）。各リリースで PC 版と同じバージョン番号で提供されます。
 
 - **Android:** リリースから `SteamIdleAutomation-vX.Y.Z-Android.apk` をダウンロードして開き、*不明なアプリのインストール* を一度許可します。更新は古いバージョンの上にインストールされます。
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` をダウンロードし、[Sideloadly](https://sideloadly.io/) と自分の Apple ID（無料）でインストールします。Apple はこうしたアプリを 7 日間動かせます。Sideloadly は PC で動いている間、自動で更新します。
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages の数が正しくなりました：一覧にあるのに「未読み込み」と出るパッケージはもうありません | ✅ |
 | 4.8.6 | スマホアプリ：ログがミニターミナルに | ✅ |
 | 4.8.7 | ランキングハンター：有料ゲームだけで比較、iPhone で時間をライブ表示 | ✅ |
+| 4.8.8 | Android アプリ：Pixel のデザインで一から作り直し | ✅ |
 
 ## コミュニティ
 

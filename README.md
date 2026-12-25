@@ -151,7 +151,7 @@ You get the overview with progress and time left, start/stop for ⏱ Playtime, �
 
 ### 📱 Phone app for Android and iPhone (new in 3.0.8)
 
-A real app instead of the browser page – same features, plus a QR scanner, several PCs, and notifications in the background. One Flutter code base for both phones (`mobile/`); every release ships it with the same version number as the PC program.
+A real app instead of the browser page – same features, plus a QR scanner, several PCs, and notifications in the background. A native app on each phone: Kotlin with Google's Material 3 Expressive on Android, SwiftUI with Liquid Glass on the iPhone (`mobile/`); every release ships it with the same version number as the PC program.
 
 - **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` from the release, open it, allow *Install unknown apps* once. Updates install over the old version.
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` and install it with [Sideloadly](https://sideloadly.io/) and your own Apple ID (free). Apple lets such apps run for 7 days; Sideloadly renews them automatically while it runs on the PC.
@@ -434,6 +434,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages counts correctly again: no more packages “not loaded yet” that are already in the list | ✅ |
 | 4.8.6 | Phone app: the log as a mini terminal | ✅ |
 | 4.8.7 | Rank hunter: compare paid games only, live hours on the iPhone | ✅ |
+| 4.8.8 | Android app: rebuilt from the ground up in the Pixel look | ✅ |
 
 ## For developers
 

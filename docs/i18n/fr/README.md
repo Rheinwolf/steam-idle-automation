@@ -141,7 +141,7 @@ Vous obtenez la vue d'ensemble avec progression et temps restant, démarrer/arr�
 
 ### 📱 Application mobile pour Android et iPhone (nouveau en 3.0.8)
 
-Une vraie app au lieu de la page web – les mêmes fonctions, plus un scanner QR, plusieurs PC et des notifications en arrière-plan. Un seul code Flutter pour les deux téléphones (`mobile/`) ; chaque version la livre avec le même numéro que le programme PC.
+Une vraie app au lieu de la page web – les mêmes fonctions, plus un scanner QR, plusieurs PC et des notifications en arrière-plan. Une application native par téléphone : Kotlin avec Material 3 Expressive de Google sur Android, SwiftUI avec Liquid Glass sur l'iPhone (`mobile/`) ; chaque version la livre avec le même numéro que le programme PC.
 
 - **Android :** télécharge `SteamIdleAutomation-vX.Y.Z-Android.apk` depuis la version, ouvre-le et autorise une fois *Installer des applis inconnues*. Les mises à jour s'installent par-dessus l'ancienne version.
 - **iPhone :** télécharge `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` et installe-le avec [Sideloadly](https://sideloadly.io/) et ton propre identifiant Apple (gratuit). Apple laisse tourner ces apps 7 jours ; Sideloadly les renouvelle automatiquement tant qu'il tourne sur le PC.
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages compte de nouveau juste : plus de paquets « pas encore chargés » qui sont déjà dans la liste | ✅ |
 | 4.8.6 | Application mobile : le journal en mini-terminal | ✅ |
 | 4.8.7 | Chasseur de classement : comparer les jeux payants seuls, heures en direct sur l'iPhone | ✅ |
+| 4.8.8 | Application Android : entièrement refaite dans le style Pixel | ✅ |
 
 ## Communauté
 

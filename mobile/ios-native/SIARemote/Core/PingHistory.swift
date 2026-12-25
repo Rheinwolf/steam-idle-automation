@@ -1,6 +1,6 @@
 import Foundation
 
-/// The history the PC keeps (`GET /api/v1/pings`, PC v4.7.2+). Same rules as `ping_history.dart`.
+/// The history the PC keeps (`GET /api/v1/pings`, PC v4.7.2+). Same rules as `Pings.kt` of the Android app.
 struct PingHistory: Equatable {
     /// Best, average and slowest of one direction.
     struct Stats: Equatable {

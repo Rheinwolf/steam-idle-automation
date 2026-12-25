@@ -18,7 +18,7 @@
 1. Fork 儲存庫並從 `main` 建立分支。
 2. 執行測試：
    - Python：`python -m unittest discover -s tests`（新測試寫成 `unittest.TestCase`）。
-   - 手機 App：`cd mobile && flutter test`。
+   - 手機 App：`cd mobile/android-native && ./gradlew :app:testDebugUnitTest`。
 3. 在 `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` 中新增條目。
 4. 開啟拉取請求並填寫範本。
 

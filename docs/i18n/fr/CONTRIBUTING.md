@@ -18,7 +18,7 @@ Les problèmes de sécurité ne vont jamais dans une issue publique : voir [SECU
 1. Fais un fork du dépôt et crée une branche depuis `main`.
 2. Lance les tests :
    - Python : `python -m unittest discover -s tests` (nouveaux tests en `unittest.TestCase`).
-   - Application mobile : `cd mobile && flutter test`.
+   - Application mobile : `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. Ajoute une entrée dans `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
 4. Ouvre une pull request et remplis le modèle.
 

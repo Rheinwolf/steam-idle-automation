@@ -18,7 +18,7 @@ Problemy z bezpieczeństwem nigdy nie trafiają do publicznego issue: zobacz [SE
 1. Zrób fork repozytorium i utwórz gałąź z `main`.
 2. Uruchom testy:
    - Python: `python -m unittest discover -s tests` (nowe testy jako `unittest.TestCase`).
-   - Aplikacja na telefon: `cd mobile && flutter test`.
+   - Aplikacja na telefon: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`.
 3. Dodaj wpis do `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md`.
 4. Otwórz pull request i wypełnij szablon.
 

@@ -18,7 +18,7 @@
 1. リポジトリをフォークし、`main` からブランチを作ります。
 2. テストを実行します：
    - Python: `python -m unittest discover -s tests`（新しいテストは `unittest.TestCase` で）。
-   - スマホアプリ: `cd mobile && flutter test`。
+   - スマホアプリ: `cd mobile/android-native && ./gradlew :app:testDebugUnitTest`。
 3. `CHANGELOG.md` / `CHANGELOG-Python.md` / `CHANGELOG-Mobile.md` に記載を追加します。
 4. プルリクエストを作り、テンプレートを埋めます。
 

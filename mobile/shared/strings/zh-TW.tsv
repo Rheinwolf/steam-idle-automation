@@ -446,6 +446,43 @@ term_amber	1983 年的琥珀色
 term_white	白色
 term_app	應用程式的顏色
 term_wrap	長行自動換行
+term_way	到電腦的路徑：%1$s
+term_sealed	加密：%1$s
+term_unsealed	無
+term_answer	電腦在 %1$s 毫秒後回應
+term_found	電腦上的行數：%1$s，正在載入 %2$s
+term_done	已載入行數：%1$s，用時 %2$s 秒
+term_failed	未載入：%1$s
+term_live	即時
+term_reload	重新載入
+term_pause	停止跟隨
+term_resume	跳到最新一行
+term_copy	複製記錄
+term_title	終端機式記錄
+term_replay	載入並捲動
+term_once	每次開啟電腦時一次
+term_always	每次開啟記錄時
+term_speed	速度
+term_slow	可閱讀
+term_normal	快速
+term_fast	Matrix
+term_instant	立即，無動畫
+term_color	顏色
+term_green	駭客綠
+term_amber	1983 年的琥珀色
+term_white	白色
+term_app	應用程式的顏色
+term_wrap	長行自動換行
+# v4.8.8
+back	返回
+allow	允許
+pair_again	此應用程式已全新重寫。請重新配對一次電腦：在電腦上開啟「設定 → 手機遙控」，然後掃描 QR 碼。電腦上的內容保持不變。
+net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
+notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
+live_update	即時進度
+live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
+wallpaper	使用桌布顏色
+scheme_system	跟隨手機
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

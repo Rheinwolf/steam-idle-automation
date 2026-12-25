@@ -5,7 +5,7 @@
 | Chemin | Contenu |
 |---|---|
 | `src/steam_idle/` | programme Python/Qt (`app.py` interface, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = un jeu, `library.py`, `freepackages.py`, outils …) |
-| `mobile/` | application mobile (Flutter, Android + iOS) |
+| `mobile/` | application mobile (`android-native/` Kotlin, `ios-native/` Swift) |
 | `tests/` | tests Python (`unittest`), fausses bibliothèques Steam en C |
 | `packaging/` | scripts PyInstaller/Inno Setup, aides de compilation |
 | `docs/` | `REMOTE_API.md`, traductions dans `docs/i18n/<lang>/`, **ce wiki dans `docs/wiki/`** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: l'interface
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: la CI utilise unittest – écrire des unittest.TestCase
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 Le worker affiche `STATUS starting|achievements|running|finished|stopped|error` ; codes de sortie `0` terminé/arrêté, `2` problème de bibliothèque, `3` échec d'init Steam.
@@ -26,7 +26,7 @@ Le worker affiche `STATUS starting|achievements|running|finished|stopped|error` 
 ## Règles du projet
 
 - Tout en **anglais**, plus 16 traductions : `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
-- Un numéro de version commun dans `VERSION`, `src/steam_idle/__init__.py`, `mobile/pubspec.yaml`, `kAppVersion` dans `mobile/lib/version.dart`. Jamais de parties à deux chiffres (pas de 2.10.0) ; petites choses = pas de patch.
+- Un numéro de version commun dans `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Jamais de parties à deux chiffres (pas de 2.10.0) ; petites choses = pas de patch.
 - Chaque version : entrées dans `CHANGELOG.md`, `CHANGELOG-Python.md` (et `CHANGELOG-Mobile.md` si l'app mobile change) plus leurs 16 traductions.
 - Le dépôt utilise des **identifiants d'objet SHA-256** : `actions/checkout` ne fonctionne pas, les workflows utilisent `git init --object-format=sha256`.
 - N'enregistrer les fichiers de données que via **safe_store** (`src/steam_idle/safe_store.py`) : fichier temporaire unique, vérification, `.bak`, verrou et fusion quand plusieurs programmes enregistrent (fenêtre, mode serveur). Données de test communes : `tests/fixtures/shared/`.
@@ -35,7 +35,7 @@ Le worker affiche `STATUS starting|achievements|running|finished|stopped|error` 
 
 Chaque push sur `main` construit une version `v<VERSION>` : Setup/Portable Windows, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` Android, `.ipa` iOS non signé, ZIP des sources et un paquet Docker GHCR. Les fichiers Mac et iPhone suivent après la publication (`mac-files.yml`).
 
-Une release n'est construite qu'une fois le job `verify` (`python -m unittest`, `flutter test`) réussi.
+Une release n'est construite qu'une fois le job `verify` (`python -m unittest`) réussi.
 
 ## SQLite (3.7.6)
 

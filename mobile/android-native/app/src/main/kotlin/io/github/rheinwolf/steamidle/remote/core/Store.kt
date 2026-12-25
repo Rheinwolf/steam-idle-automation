@@ -1,0 +1,85 @@
+package io.github.rheinwolf.steamidle.remote.core
+
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.AtomicFile
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.security.KeyStore
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+/** Locks and unlocks what lies on the phone. */
+interface Lock {
+    fun seal(plain: ByteArray): ByteArray
+    fun open(sealed: ByteArray): ByteArray
+}
+
+/** AES-256-GCM with a key that never leaves the phone's security chip: a copy of the files alone is useless. */
+class ChipLock : Lock {
+    private val key: SecretKey by lazy {
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (store.getKey("sia", null) as SecretKey?) ?: KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").run {
+            init(
+                KeyGenParameterSpec.Builder("sia", KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256).build(),
+            )
+            generateKey()
+        }
+    }
+    override fun seal(plain: ByteArray): ByteArray = Cipher.getInstance("AES/GCM/NoPadding").run { init(Cipher.ENCRYPT_MODE, key); iv + doFinal(plain) }
+    override fun open(sealed: ByteArray): ByteArray = Cipher.getInstance("AES/GCM/NoPadding").run {
+        init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, sealed, 0, 12))
+        doFinal(sealed, 12, sealed.size - 12)
+    }
+}
+
+/** What the watch in the background knows about a PC: the last event, the last sign of life, and whether the alarm has rung. */
+data class Watch(val lastSeq: Int = -1, val lastOkMs: Long = 0, val alerted: Boolean = false)
+
+/** The paired PCs and the settings. App, service, widget and tile share one [Store]; every change happens in one piece. */
+class Store(private val folder: File, private val lock: Lock, private val old: File? = null) {
+    companion object {
+        @Volatile private var one: Store? = null
+        fun of(context: Context): Store = one ?: synchronized(this) {
+            one ?: context.applicationContext.let { Store(it.noBackupFilesDir, ChipLock(), File(it.applicationInfo.dataDir, "shared_prefs/FlutterSecureStorage.xml")) }.also { one = it }
+        }
+    }
+
+    /** The app before v4.8.8 kept its PCs in a safe this one cannot open: they have to be paired once more. */
+    val cameFromOldApp get() = old?.exists() == true && pcs().isEmpty()
+
+    private val known = HashMap<String, JSONObject>()
+
+    private fun read(name: String): JSONObject = known.getOrPut(name) {
+        runCatching { JSONObject(String(lock.open(AtomicFile(File(folder, name)).readFully()))) }.getOrElse { JSONObject() }
+    }
+
+    private fun write(name: String, j: JSONObject) {
+        known[name] = j
+        val file = AtomicFile(File(folder, name))
+        val out = file.startWrite()
+        try {
+            out.write(lock.seal(j.toString().toByteArray()))
+            file.finishWrite(out)
+        } catch (e: Exception) {
+            file.failWrite(out)
+            throw e
+        }
+    }
+
+    @Synchronized fun pcs(): List<Pc> = read("pcs").list("pcs").map(Pc::of)
+    @Synchronized fun change(work: (List<Pc>) -> List<Pc>): List<Pc> = work(pcs()).also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
+    fun update(id: String, work: (Pc) -> Pc): List<Pc> = change { l -> l.map { if (it.id == id) work(it) else it } }
+
+    @Synchronized fun prefs(): Prefs = Prefs.of(read("prefs"))
+    @Synchronized fun save(p: Prefs) = write("prefs", p.json())
+
+    @Synchronized fun watch(id: String): Watch = read("watch").obj(id).let { Watch(it.optInt("seq", -1), it.optLong("ok"), it.optBoolean("alerted")) }
+    @Synchronized fun save(id: String, w: Watch?) =
+        write("watch", read("watch").apply { if (w == null) remove(id) else put(id, JSONObject().put("seq", w.lastSeq).put("ok", w.lastOkMs).put("alerted", w.alerted)) })
+}

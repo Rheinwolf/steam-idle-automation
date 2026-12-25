@@ -5,7 +5,7 @@
 | पथ | सामग्री |
 |---|---|
 | `src/steam_idle/` | Python/Qt प्रोग्राम (`app.py` GUI, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = एक गेम, `library.py`, `freepackages.py`, टूल …) |
-| `mobile/` | फ़ोन ऐप (Flutter, Android + iOS) |
+| `mobile/` | फ़ोन ऐप (`android-native/` Kotlin, `ios-native/` Swift) |
 | `tests/` | Python टेस्ट (`unittest`), C में बनी नकली Steam लाइब्रेरी |
 | `packaging/` | PyInstaller/Inno Setup स्क्रिप्ट, बिल्ड सहायक |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` में अनुवाद, **यह विकी `docs/wiki/` में** |
@@ -18,7 +18,7 @@ set PYTHONPATH=src
 python -m steam_idle.app                 :: GUI
 python -m steam_idle.worker --appid 480 --minutes 2
 python -m unittest discover -s tests     :: CI unittest इस्तेमाल करता है – टेस्ट unittest.TestCase के रूप में लिखें
-cd mobile && flutter test                :: the phone app
+cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 ```
 
 वर्कर `STATUS starting|achievements|running|finished|stopped|error` छापता है; exit code `0` पूरा/रुका, `2` लाइब्रेरी समस्या, `3` Steam init failed।
@@ -26,7 +26,7 @@ cd mobile && flutter test                :: the phone app
 ## प्रोजेक्ट के नियम
 
 - सब कुछ **अंग्रेज़ी** में, साथ में 16 अनुवाद: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`।
-- एक साझा संस्करण संख्या `VERSION`, `src/steam_idle/__init__.py`, `mobile/pubspec.yaml`, `mobile/lib/version.dart` के `kAppVersion` में। कभी दो अंकों वाले हिस्से नहीं (2.10.0 नहीं); छोटी चीज़ें = पैच कदम।
+- एक साझा संस्करण संख्या `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml` में। कभी दो अंकों वाले हिस्से नहीं (2.10.0 नहीं); छोटी चीज़ें = पैच कदम।
 - हर संस्करण: `CHANGELOG.md`, `CHANGELOG-Python.md` (और फ़ोन ऐप बदला हो तो `CHANGELOG-Mobile.md`) में प्रविष्टियाँ और उनके 16 अनुवाद।
 - रिपॉज़िटरी **SHA-256 ऑब्जेक्ट ID** इस्तेमाल करती है: `actions/checkout` काम नहीं करता, वर्कफ़्लो `git init --object-format=sha256` इस्तेमाल करते हैं।
 - डेटा फ़ाइलें सिर्फ़ **safe_store** (`src/steam_idle/safe_store.py`) से सहेजें: अनोखी अस्थायी फ़ाइल, जाँच, `.bak`, लॉक और कई प्रोग्राम (विंडो, सर्वर मोड) के सहेजने पर मिलान। साझा टेस्ट डेटा: `tests/fixtures/shared/`।
@@ -35,7 +35,7 @@ cd mobile && flutter test                :: the phone app
 
 `main` पर हर push एक रिलीज़ `v<VERSION>` बनाता है: Windows Setup/Portable, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, बिना साइन iOS `.ipa`, सोर्स ZIP और एक GHCR Docker पैकेज। Mac और iPhone की फ़ाइलें रिलीज़ के बाद जोड़ी जाती हैं (`mac-files.yml`)।
 
-रिलीज़ तभी बनती है जब `verify` जॉब (`python -m unittest`, `flutter test`) पास हो जाए।
+रिलीज़ तभी बनती है जब `verify` जॉब (`python -m unittest`) पास हो जाए।
 
 ## SQLite (3.7.6)
 

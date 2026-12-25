@@ -1,6 +1,6 @@
 import Foundation
 
-/// How the phone reaches the PC (v4.6.7), shown under its name. Same rules as `mobile/lib/api/reach.dart`.
+/// How the phone reaches the PC (v4.6.7), shown under its name. Same rules as `Pc.kt` of the Android app.
 enum Reach: String, Equatable {
     case home, tailscale, cloudflare, direct
 

@@ -141,7 +141,7 @@ Steam Idle Automation 是适用于 Windows、macOS 和 Linux 的 **一个程序*
 
 ### 📱 Android 和 iPhone 手机应用（3.0.8 新增）
 
-用真正的应用代替浏览器页面——功能相同，另有二维码扫描、多台电脑和后台通知。两种手机共用一套 Flutter 代码（`mobile/`）；每个版本都会以与电脑程序相同的版本号发布它。
+用真正的应用代替浏览器页面——功能相同，另有二维码扫描、多台电脑和后台通知。每种手机都有原生应用：Android 用 Kotlin 和谷歌的 Material 3 Expressive，iPhone 用 SwiftUI 和 Liquid Glass（`mobile/`）；每个版本都会以与电脑程序相同的版本号发布它。
 
 - **Android：** 从发布页下载 `SteamIdleAutomation-vX.Y.Z-Android.apk`，打开并允许一次 *安装未知应用*。更新会直接覆盖旧版本安装。
 - **iPhone：** 下载 `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`，用 [Sideloadly](https://sideloadly.io/) 和你自己的 Apple ID（免费）安装。Apple 允许此类应用运行 7 天；只要 Sideloadly 在电脑上运行，就会自动续期。
@@ -424,6 +424,7 @@ steam-idle serve playtime
 | 4.8.5 | Free Packages 计数恢复正确：已在列表中的包不再显示为“尚未加载” | ✅ |
 | 4.8.6 | 手机应用：日志变成迷你终端 | ✅ |
 | 4.8.7 | 排行榜猎手：仅比较付费游戏，iPhone 上实时显示时长 | ✅ |
+| 4.8.8 | Android 应用：以 Pixel 风格从零重做 | ✅ |
 
 ## 社区
 
