@@ -548,6 +548,9 @@
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
+| `remote_relay_pair` (5.1.0) | オン | 新しいスマホを郵便受け経由でペアリングする |
+| `remote_invite_minutes` | 10 | どこからでもペアリング：QR コードの有効時間（分） |
+| `remote_invite_phones` | 1 | どこからでもペアリング：1 つの QR コードで入れる台数 |
 | `chat_on` (4.9.6) | オン | この PC とスマホのメッセンジャー |
 | `chat_between` | オン | スマホ同士のやり取りを許可 |
 | `chat_read_only` | オン | 閲覧専用のスマホも送信できる |

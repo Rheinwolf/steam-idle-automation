@@ -456,6 +456,7 @@ steam-idle serve playtime
 | 5.0.7 | Fixed: Self-destruct mode on a Mac | ✅ |
 | 5.0.8 | Fixed: One entry in the taskbar and Start menu of Windows | ✅ |
 | 5.0.9 | Fixed: The Setup no longer gives up because of a program that has already ended | ✅ |
+| 5.1.0 | Pair a phone from anywhere, over mobile data and with a VPN on | ✅ |
 
 ## For developers
 

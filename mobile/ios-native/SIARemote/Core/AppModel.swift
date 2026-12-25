@@ -1,3 +1,4 @@
+import CFNetwork
 import Foundation
 import Observation
 import SwiftUI
@@ -560,12 +561,68 @@ final class AppModel {
 
     // MARK: - pairing and PC management
 
+    /// The invitation tried last and the key made for it.
+    @ObservationIgnored private var invited: (way: RelayWay, key: String)?
+
+    /// Through the letter box, from anywhere (v5.1.0). The PC hands out no shared code this way: the phone has a key of its own at once.
+    private func join(_ invite: RelayWay) async throws -> PC {
+        let known = pcs.first { $0.relay?.url == invite.url && !$0.gone }
+        // when the answer gets lost, the same phone asks again and not a second one
+        let key = invited?.way == invite ? invited!.key : (known.map(\.key).flatMap { $0.isEmpty ? nil : $0 } ?? SiaCrypto.newKey())
+        invited = (invite, key)
+        let j = try await API.join(invite, key: key), at = J.m(j["pc"]), fp = J.s(at["fp"]), id = J.s(J.m(j["phone"])["id"])
+        guard !id.isEmpty, !fp.isEmpty else { throw ApiError.server(code: 200, text: t("err_server", "?")) }
+        let old = known ?? pcs.first { $0.fp == fp }, host = J.s(at["host"]), name = J.s(at["name"])
+        var pc = old ?? PC(id: Self.newId(), host: "", port: Pairing.defaultPort, token: "", name: "PC")
+        if !host.isEmpty { pc.host = host }
+        if !name.isEmpty { pc.name = name }
+        pc.port = J.i(at["port"], Pairing.defaultPort); pc.fp = fp; pc.key = key; pc.phone = id; pc.gone = false
+        pc.relay = RelayWay(J.m(at["relay"])); pc.road = J.s(at["road"])
+        return pc
+    }
+
+    private func keep(_ pc: PC) async {
+        pcs = store.change { list in list = list.filter { $0.id != pc.id } + [pc] }
+        if pc.notify { watch() }
+        Haptics.success(prefs)
+        await open(pc.id)
+    }
+
+    /// Is a VPN on? It often blocks the way to a PC in the same Wi-Fi.
+    static var vpn: Bool {
+        guard let all = CFNetworkCopySystemProxySettings()?.takeRetainedValue() as? JSON, let lines = all["__SCOPED__"] as? JSON else { return false }
+        return lines.keys.contains { line in ["tap", "tun", "ppp", "ipsec", "utun"].contains { line.hasPrefix($0) } }
+    }
+
+    /// Why pairing did not work, in the user's words.
+    static func pairProblem(_ e: ApiError, _ target: PairTarget, vpn: Bool) -> String {
+        switch e {
+        case .auth, .signedOut: return t("err_auth")
+        case .locked: return t("err_locked")
+        case .tooNew: return t("err_api")
+        case .cert: return t("err_cert")
+        case .server(410, _) where target.invite != nil: return t("err_invite")
+        case .server(_, let text): return text
+        case .road("gone"), .road("key"), .road("out"): return t("err_invite")
+        case .road("limit"): return t("road_limit")
+        case .road("offline"), .road("silent"): return t("road_offline")
+        case .offline where vpn && Reach.of(target.host, far: false) == .home: return t("err_vpn")
+        case .offline, .road: return t("err_offline")
+        }
+    }
+
     @discardableResult
     func pair(_ target: PairTarget?) async -> Bool {
         guard var target else { pairError = t("err_link"); return false }
         pairBusy = true; pairError = ""; pairConfirmFp = ""; pairConfirmTarget = nil
         defer { pairBusy = false }
         do {
+            if let invite = target.invite {
+                await keep(try await join(invite))
+                invited = nil
+                if prefs.road == "home" { var p = prefs; p.road = "auto"; setPrefs(p) } // "only directly" would lock out the way it just came in
+                return true
+            }
             if target.fp.isEmpty && target.https != false {
                 // typed address: show the PC's certificate to compare with the PC's screen first
                 do {
@@ -591,20 +648,10 @@ final class AppModel {
             pc.phone = ""; pc.gone = false; pc.relay = nil; pc.road = ""
             pc.name = !s.host.isEmpty ? s.host : (!p.name.isEmpty ? p.name : target.host)
             pc.app = p.app; pc.version = p.version; pc.lastSeq = -1; pc.fp = target.fp; pc.secret = secret
-            pcs = store.change { [pc] list in list = list.filter { $0.id != pc.id } + [pc] }
-            if pc.notify { watch() }
-            Haptics.success(prefs)
-            await open(pc.id)
+            await keep(pc)
             return true
         } catch let e as ApiError {
-            switch e {
-            case .auth, .signedOut: pairError = t("err_auth")
-            case .locked: pairError = t("err_locked")
-            case .tooNew: pairError = t("err_api")
-            case .cert: pairError = t("err_cert")
-            case .server(_, let text): pairError = text
-            case .offline, .road: pairError = t("err_offline")
-            }
+            pairError = Self.pairProblem(e, target, vpn: Self.vpn)
         } catch {
             pairError = t("err_offline")
         }

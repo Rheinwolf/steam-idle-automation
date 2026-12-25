@@ -10,6 +10,9 @@ phone was "New code", which threw all of them out. Now the code in the QR code o
 * The rights are checked here for every request, not in the app: ``read`` looks, ``control`` steers this PC,
   ``admin`` manages the other phones as well.
 * A phone that was signed off is remembered for a while with its secret, for one purpose only: to tell it so.
+* v5.1.0: a phone that cannot reach this PC in the home network (a VPN, or it is somewhere else) comes in with an
+  invitation (:meth:`Phones.invite`) through the mailbox. It is a key for joining and for nothing else, only for a few
+  minutes and a set number of phones. The shared code is not part of it.
 
 Everything is stored in one encrypted setting (``remote_phones``). Fields this version does not know are kept.
 """
@@ -36,8 +39,10 @@ OUT_SECONDS = 90 * 86400
 SAVE_SECONDS = 600.0                    # "last seen" alone is not worth a write more often than that
 JOIN_PER_MINUTE = 10
 NAME_MAX = 40
-SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_phone_note": True}
+SWITCHES = {"remote_relay_admin": True, "remote_read_log": True, "remote_control_login": True, "remote_phone_note": True,
+            "remote_relay_pair": True}
 AWAY_MAX = 3650
+NUMBERS = {"remote_away_days": (0, 0, AWAY_MAX), "remote_invite_minutes": (10, 1, 1440), "remote_invite_phones": (1, 1, MAX_PHONES)}
 _ID_LETTERS = "abcdefghijklmnopqrstuvwxyz0123456789"
 _SECRET = re.compile(r"[-_A-Za-z0-9]{42}[AEIMQUYcgkosw048]")       # 32 bytes, base64url
 
@@ -54,6 +59,19 @@ class Key(NamedTuple):
     id: str
     secret: str
     out: bool = False                   # signed off: it only gets told so
+
+
+class Invite(NamedTuple):
+    """What opens the door for a new phone on the road; ``left`` = how many more it lets in."""
+    id: str
+    key: str
+    until: int
+    left: int
+
+    @property
+    def road(self) -> str:
+        """Its name for :func:`road_name` and :func:`road_access`; no phone has such an id."""
+        return "invite|" + self.id
 
 
 class PhoneError(Exception):
@@ -78,10 +96,11 @@ def rights_from(source: Any) -> dict[str, Any]:
         value = get(key, default)
         out[key] = value if isinstance(value, bool) else default
     out["remote_new_role"] = READ if get("remote_new_role", CONTROL) == READ else CONTROL
-    try:
-        out["remote_away_days"] = max(0, min(int(get("remote_away_days", 0)), AWAY_MAX))
-    except (TypeError, ValueError, OverflowError):
-        out["remote_away_days"] = 0
+    for key, (default, low, high) in NUMBERS.items():
+        try:
+            out[key] = max(low, min(int(get(key, default)), high))
+        except (TypeError, ValueError, OverflowError):
+            out[key] = default
     return out
 
 
@@ -116,13 +135,22 @@ def road_access(access: str, ident: str) -> str:
 
 # -- storage -------------------------------------------------------------------------------------------------
 def _empty() -> dict[str, Any]:
-    return {"v": 1, "phones": [], "out": [], "salt": "", "box": 0, "shared": {}}
+    return {"v": 1, "phones": [], "out": [], "salt": "", "box": 0, "shared": {}, "invite": {}}
 
 
 def _times(raw: Any) -> dict[str, int]:
     if not isinstance(raw, dict):
         return {}
     return {way: int(raw[way]) for way in WAYS if isinstance(raw.get(way), (int, float)) and 0 < raw[way] < 1e11}
+
+
+def _invitation(raw: Any) -> dict[str, Any]:
+    """The stored invitation, {} = none or broken."""
+    if not isinstance(raw, dict) or not re.fullmatch(r"[a-z0-9]{12}", str(raw.get("id"))) or not valid_secret(raw.get("key")) \
+            or any(type(raw.get(key)) is not int or not 0 < raw[key] < 1e11 for key in ("until", "max")):
+        return {}
+    used = raw.get("used")
+    return {**raw, "used": [u for u in used if isinstance(u, str)] if isinstance(used, list) else []}
 
 
 def parse(text: Any) -> dict[str, Any]:
@@ -156,6 +184,7 @@ def parse(text: Any) -> dict[str, Any]:
     data["box"] = raw["box"] if isinstance(raw.get("box"), int) and 0 < raw["box"] < 10000 else 0
     shared = raw.get("shared")
     data["shared"] = {**shared, "seen": _times(shared.get("seen"))} if isinstance(shared, dict) else {"seen": {}}
+    data["invite"] = _invitation(raw.get("invite"))
     return data
 
 
@@ -166,7 +195,7 @@ def dump(data: dict[str, Any]) -> str:
 def secrets_in(text: Any) -> list[str]:
     """For the log, which blacks them out."""
     data = parse(text)
-    return [p["secret"] for p in data["phones"] + data["out"]]
+    return [p["secret"] for p in data["phones"] + data["out"]] + ([data["invite"]["key"]] if data["invite"] else [])
 
 
 # -- the list ------------------------------------------------------------------------------------------------
@@ -202,6 +231,9 @@ class Phones:
                 self.sign_off(late)
         self._shared_role()
         with self._lock:
+            if self._data["invite"] and self._data["invite"]["until"] <= now:
+                self._data["invite"] = {}
+                self._changed()
             text = str(getattr(self._settings(), "remote_phones", "") or "")
             if not self._dirty and text != self._text:
                 self._text, self._data, self._touched = text, parse(text), False
@@ -317,6 +349,49 @@ class Phones:
                 fn(row)
         return row
 
+    # -- joining on the road (v5.1.0)
+    def invite(self) -> Invite:
+        """A new invitation; the one before is void."""
+        o = self.options()
+        with self._lock:
+            self._data["invite"] = {"id": self._new_id(), "key": secrets.token_urlsafe(32), "max": o["remote_invite_phones"],
+                                    "until": int(self._clock()) + 60 * o["remote_invite_minutes"], "used": []}
+            self._changed()
+        found = self.invited()
+        if found is None:
+            raise PhoneError("invite", 410)
+        return found
+
+    def invited(self) -> Optional[Invite]:
+        """The invitation that is valid now. It stays until its time is over even when nobody else may come in with
+        it: the answer to a phone can get lost on the way, and then it asks again."""
+        with self._lock:
+            i = self._data["invite"]
+            if not i or not self.options()["remote_relay_pair"] or self._clock() >= i["until"]:
+                return None
+            return Invite(i["id"], i["key"], i["until"], max(0, i["max"] - len(i["used"])))
+
+    def end_invite(self) -> None:
+        with self._lock:
+            if self._data["invite"]:
+                self._data["invite"] = {}
+                self._changed()
+
+    def redeem(self, ident: str, body: dict[str, Any]) -> dict[str, Any]:
+        """:meth:`join` with an invitation. The same phone may repeat it, another one only while there is room."""
+        if not valid_secret(body.get("secret")):
+            raise PhoneError("invalid")
+        mark = hashlib.sha256(b"sia-invite|" + body["secret"].encode("ascii")).hexdigest()[:16]
+        with self._lock:
+            found, used = self.invited(), self._data["invite"].get("used", [])
+            if found is None or found.id != ident or (mark not in used and not found.left):
+                raise PhoneError("invite", 410)
+            row = self.join(body, self.shared())
+            if mark not in used:
+                used.append(mark)
+                self._changed()
+        return row
+
     def _new_id(self) -> str:
         while True:
             ident = "".join(secrets.choice(_ID_LETTERS) for _ in range(12))
@@ -394,21 +469,22 @@ class Phones:
 
     def renew_shared(self) -> None:
         """A new shared code: browsers and older apps have to be paired again, phones with a key of their own do not."""
+        self._forget_shared()
+        self._renew()
+
+    def _forget_shared(self) -> None:
         with self._lock:
             self._data["salt"] = secrets.token_hex(16)
             self._data["shared"] = {**self._data["shared"], "seen": {}}
+            self._data["invite"] = {}       # whoever has to stay outside may have seen it
             self._changed()
-        self._renew()
 
     def sign_off_all(self, *, renew: bool = True) -> list[str]:
         """"New code": everybody has to be paired again. ``renew`` False = the caller sets the new code itself."""
         with self._lock:
             ids = [p["id"] for p in self._data["phones"]]
         out = self.sign_off(ids, renew=False)
-        with self._lock:
-            self._data["salt"] = secrets.token_hex(16)
-            self._data["shared"] = {**self._data["shared"], "seen": {}}
-            self._changed()
+        self._forget_shared()
         if renew:
             self._renew()
         return out
@@ -445,7 +521,7 @@ class Phones:
     def road_list(self) -> dict[str, list[str]]:
         """Whom the mailbox lets in, and whom it tells that they were signed off."""
         with self._lock:
-            salt = self._data["salt"]
+            salt, invite = self._data["salt"], self.invited()
             return {"ok": [road_name(p["id"]) for p in self._data["phones"]]
-                    + [road_name(SHARED + "|" + salt) if salt else "legacy"],
+                    + [road_name(SHARED + "|" + salt) if salt else "legacy"] + ([road_name(invite.road)] if invite else []),
                     "out": [road_name(p["id"]) for p in self._data["out"]]}

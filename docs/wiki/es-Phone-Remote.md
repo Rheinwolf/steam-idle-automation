@@ -199,7 +199,7 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 1. Crea una cuenta gratuita en Cloudflare (o usa la que tienes).
 2. Abre la página del token. Todo está ya rellenado: «Continue to summary», después «Create Token», y cópialo.
 3. Pégalo aquí y configura. El programa usa el token una sola vez y no lo guarda.
-4. Abre la app del móvil una vez en casa. Aprende el camino por sí sola, sin un código QR nuevo.
+4. Abre la app del móvil una vez en casa. Aprende el camino por sí sola, sin un código QR nuevo. Un móvil nuevo se vincula aquí mismo con un código QR, esté donde esté.
 
 - **Tu PC al alcance desde cualquier lugar:** el móvil y el PC se encuentran en un pequeño buzón de tu propia cuenta gratuita de Cloudflare. Se configura una vez con pocos clics en los ajustes, grupo del control remoto. Las apps aprenden el camino solas la próxima vez que las abras en casa, sin nuevo código QR. En casa siguen hablando directamente con el PC.
 - **Nadie lee nada:** cada mensaje se sella con AES-256 antes de salir del PC o del móvil. Cloudflare solo transporta sobres cerrados. No se abre ningún puerto en tu router y tú decides si fuera de casa el móvil puede controlar, iniciar sesión en Steam y ver el registro, o solo mirar.
@@ -208,6 +208,13 @@ Llega a este PC desde cualquier lugar. El móvil y el PC se encuentran en un buz
 - **La dirección se queda:** el programa recuerda la dirección del código QR. Otra solo se usa cuando la confirmas. Los móviles ya vinculados no se ven afectados.
 - **¿Por dónde funciona ahora?** La tarjeta muestra si el móvil está conectado por Wi-Fi, Tailscale o Cloudflare, o cuándo lo estuvo por última vez. En las tres ventanas del PC.
 - Normalmente se deja así. Otra dirección solo hace falta para Tailscale o una segunda red, y el programa pregunta antes de cambiar. Cloudflare no está en la lista porque el móvil encuentra ese camino solo. (4.6.6)
+
+### Vincular un móvil desde cualquier lugar (5.1.0)
+
+- **Sin red doméstica:** *Ajustes → Control remoto → Vincular un móvil desde cualquier lugar* muestra un código QR. Escanéalo con la app, con datos móviles, en otra Wi-Fi o con una VPN activa. Hasta ahora el móvil tenía que estar una vez en la misma Wi-Fi.
+- **Una invitación, no una llave maestra:** el código QR deja entrar a un móvil, durante 10 minutos, y no sirve para nada más. Ambos números se pueden ajustar. El código de vinculación común no está en él. El móvil recibe enseguida su propia clave, así que puedes darle permisos y desconectarlo como a cualquier otro.
+- **La VPN se llama por su nombre:** si el PC no responde y hay una VPN activa, la app lo dice y explica qué ayuda, en lugar de solo «no accesible».
+- **Qué necesita:** el buzón en tu propia cuenta de Cloudflare. Si el tuyo es demasiado antiguo y hay que configurarlo otra vez, el PC te lo dice.
 
 ### El otro camino: Tailscale (VPN)
 

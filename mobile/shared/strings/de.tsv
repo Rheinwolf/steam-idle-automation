@@ -11,8 +11,10 @@ pair_port	Port
 pair_code	Kopplungscode
 pair_connect	Verbinden
 pair_checking	Prüfe…
-pair_tailscale	Unterwegs? Kopple zuerst zu Hause und richte dann am PC in den Einstellungen „Handy-Fernbedienung unterwegs (ohne VPN)“ ein. Oder installiere Tailscale auf beiden Geräten und nimm die 100.x-Adresse des PCs.
+pair_tailscale	Ist dieses Handy nicht im WLAN des PCs oder steht ein VPN im Weg? Öffne am PC Einstellungen → Handy-Fernbedienung → „Handy von überall koppeln“ und scanne diesen QR-Code. Dafür braucht es das Postfach in deinem Cloudflare-Konto. Mit Tailscale auf beiden Geräten geht auch die 100.x-Adresse des PCs.
 err_offline	PC nicht erreichbar. Ist er an und im selben Netz? Unterwegs braucht es das Postfach oder Tailscale.
+err_vpn	Der PC antwortet nicht, und auf diesem Handy ist ein VPN aktiv. Ein VPN versperrt oft den Weg zum PC im eigenen WLAN. Das hilft: Wähle am PC „Handy von überall koppeln“ und scanne diesen QR-Code, oder erlaube in der VPN-App Verbindungen im lokalen Netz (LAN), oder schalte das VPN zum Koppeln kurz aus. Auch ein VPN auf dem PC kann schuld sein.
+err_invite	Dieser QR-Code gilt nicht mehr. Mach am PC einen neuen.
 err_auth	Falscher Kopplungscode. Bitte den PC neu koppeln.
 err_locked	Zu viele falsche Codes. Warte eine Minute und versuch es nochmal.
 err_api	Dieser PC spricht eine neuere Fernbedienungs-Version. Bitte aktualisiere diese App.
@@ -662,4 +664,4 @@ road_relay	Über dein Postfach verbunden.
 road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein Internet.
 road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
 road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
-road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.
+road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue. Oder scanne am PC den QR-Code „Handy von überall koppeln“.

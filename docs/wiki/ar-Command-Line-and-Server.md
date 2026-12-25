@@ -33,6 +33,7 @@
 | `steam-idle log` | يعرض أحدث أسطر السجل |
 | `steam-idle remote on` | يشغّل التحكم من الهاتف ويعرض العنوان والرمز ورمز QR |
 | `steam-idle relay show` | التحكم من الهاتف خارج المنزل: وكذلك `setup` و`test` و`on` و`off` و`remove` |
+| `steam-idle relay pair` (5.1.0) | رمز QR يقرن هاتفًا من أي مكان (`--no-qr`: الرابط فقط) |
 | `steam-idle notify-test` | رسالة اختبار إلى Discord أو Telegram أو Home Assistant أو عنوانك الخاص (`discord` و`telegram` و`home` و`web`) |
 | `steam-idle phones` | يعرض الهواتف المقترنة؛ ولهاتف واحد أيضًا `role` و`rename` و`remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | يسرد الإعدادات أو يغيّر أحدها |

@@ -10,6 +10,8 @@ struct PairTarget: Equatable {
     var https: Bool?
     var fp: String = ""
     var secret: String = ""
+    /// Pair through the letter box, from anywhere (v5.1.0).
+    var invite: RelayWay?
 
     func withFp(_ fp: String) -> PairTarget { var c = self; c.fp = fp; c.https = true; return c }
     func plain() -> PairTarget { PairTarget(host: host, port: port, token: token, https: false) }
@@ -28,6 +30,7 @@ enum Pairing {
 
     /// Reads the QR code / link of the PC: `https://<ip>:<port>/?t=<CODE>&fp=<b64url>&s=<secret>`
     /// (or `http://…?t=…`). Also accepts `host:port` or a bare host with a separate [code].
+    /// `https://<letter box>/#a=<access>&i=<key>` is an invitation, which works from anywhere.
     static func parse(_ text: String, code: String = "") -> PairTarget? {
         let raw = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !raw.isEmpty else { return nil }
@@ -37,6 +40,13 @@ enum Pairing {
               var host = comps.host, !host.isEmpty else { return nil }
         if host.hasPrefix("[") && host.hasSuffix("]") { host = String(host.dropFirst().dropLast()) }
         let port = (comps.port.map { $0 > 0 && $0 <= 65535 } ?? false) ? comps.port! : defaultPort
+        if hasScheme, let hidden = comps.fragment?.split(separator: "&"), hidden.contains(where: { $0.hasPrefix("i=") }) {
+            func h(_ name: String) -> String { hidden.first { $0.hasPrefix(name + "=") }.map { String($0.dropFirst(name.count + 1)) } ?? "" }
+            guard comps.user == nil, comps.password == nil else { return nil }
+            let url = "\(scheme)://\(host.lowercased())" + (comps.port.map { ":\($0)" } ?? "")
+            guard let invite = RelayWay(["url": url, "access": h("a"), "key": h("i")]) else { return nil }
+            return PairTarget(host: host, port: port, token: "", https: true, invite: invite)
+        }
         func q(_ name: String) -> String { comps.queryItems?.first(where: { $0.name == name })?.value ?? "" }
         let token = normalizeCode(q("t").isEmpty ? code : q("t"))
         guard !token.isEmpty else { return nil }

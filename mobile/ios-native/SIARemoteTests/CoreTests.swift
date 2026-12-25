@@ -47,6 +47,28 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(Pairing.isPlausibleCode(t.token))
     }
 
+    func testParseInvitation() throws {
+        let a = String(repeating: "A", count: 43), i = String(repeating: "E", count: 43)
+        let t = try XCTUnwrap(Pairing.parse(" https://sia.example.workers.dev/#a=\(a)&i=\(i) "))
+        XCTAssertEqual(t.invite, RelayWay(url: "https://sia.example.workers.dev", access: a, key: i))
+        XCTAssertNil(Pairing.parse("https://192.168.1.5:8765/?t=K7QM3XRP")?.invite)
+        for bad in ["http://sia.example/#a=\(a)&i=\(i)", "https://me@sia.example/#a=\(a)&i=\(i)", "https://sia.example/#a=\(a)&i=short", "https://sia.example/#i=\(i)"] {
+            XCTAssertNil(Pairing.parse(bad), bad)
+        }
+    }
+
+    @MainActor func testWhyPairingFailed() throws {
+        let home = PairTarget(host: "192.168.1.5", port: 1, token: "X"), tail = PairTarget(host: "100.64.0.1", port: 1, token: "X")
+        let key = String(repeating: "A", count: 43)
+        let road = PairTarget(host: "sia.example", port: 1, token: "", invite: RelayWay(url: "https://sia.example", access: key, key: key))
+        for (error, target, vpn, text) in [(.offline(""), home, true, "err_vpn"), (.offline(""), home, false, "err_offline"), (.offline(""), tail, true, "err_offline"),
+                                           (.road("gone"), road, true, "err_invite"), (.server(code: 410, text: "x"), road, false, "err_invite"),
+                                           (.road("offline"), road, false, "road_offline"), (.road("net"), road, false, "err_offline")] as [(ApiError, PairTarget, Bool, String)] {
+            XCTAssertEqual(AppModel.pairProblem(error, target, vpn: vpn), t(text), "\(error)")
+        }
+        XCTAssertEqual(AppModel.pairProblem(.server(code: 409, text: "full"), road, vpn: false), "full")
+    }
+
     func testParseTypedAddress() throws {
         let t = try XCTUnwrap(Pairing.parse("gaming-pc", code: "K7QM 3XRP"))
         XCTAssertEqual(t.port, Pairing.defaultPort)

@@ -20,6 +20,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - `<FINGERPRINT>`: SHA-256 of the PC's certificate (DER), base64url without padding (43 characters). The app accepts only this certificate (pinning).
 - `<SECRET>`: pairing secret, 32 random bytes as base64url. It lets the phone take over a *new* certificate without scanning again (see *Certificate renewal*). Keep it secret like the code.
 - *New code* on the PC invalidates every paired phone at once (it also makes a new pairing secret).
+- Not in the home network, or is a VPN in the way? A second QR code pairs through the mailbox, see [Pairing from anywhere](#pairing-from-anywhere-510).
 - Since 4.9.5 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-495).
 
 ## Transport and security
@@ -364,7 +365,8 @@ Phones with a key of their own do not notice.
 **Signed off:** the phone gets `401` with `{"error": "signed out", "signed_out": true}`, but only if its one-time code is right;
 everybody else gets the usual `401`. It should say so kindly, stop asking and offer to pair again. **Not allowed:** `403` with
 `{"ok": false, "error": "<text>", "role": "read", "denied": "only_read"}`. Other errors carry a `code`: `invalid`, `unknown`
-(`404`), `full` (`409`, too many phones), `busy` (`429`, too many new phones in a minute).
+(`404`), `full` (`409`, too many phones), `busy` (`429`, too many new phones in a minute), `invite` (`410`, the invitation
+is used up, expired or was replaced by a new one).
 
 ## Messenger (4.9.6)
 
@@ -507,7 +509,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### The letter
 
-`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 4.9.5 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox: a phone that was not paired at home cannot make a valid letter.
+`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 4.9.5 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox. A phone that was never paired can only make a valid letter with an [invitation](#pairing-from-anywhere-510), and only to be paired.
 
 ```json
 { "v": 1, "t": 1766500000, "m": "POST", "p": "/api/v1/action", "b": { "action": "playtime_stop" } }
@@ -515,6 +517,32 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 ```
 
 `t` may differ by 120 seconds. Special statuses: `408` the clock is off (set it by the answer's `t`, send once more), `409` this letter was used before, `403` switched off on the road (`remote_relay_actions`, `_login`, `_log`).
+
+### Pairing from anywhere (5.1.0)
+
+*Settings → Phone remote → Pair a phone from anywhere*, or `steam-idle relay pair`, makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
+
+```
+https://<mailbox>/#a=<access>&i=<key>
+```
+
+`access` opens the mailbox under a name of its own (`invite|` and the invitation's ID in place of the phone ID), `key` is made only for this invitation. Both are 32 bytes in base64url. They stand behind the `#`, so a browser would not send them to anybody. Neither the pairing code nor the pairing secret nor the `key` of the other phones is in it.
+
+The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(key, salt = SHA-256(access), …)`:
+
+```jsonc
+POST /api/v1/phones
+{"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "5.1.0"}
+→ {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93"}}
+```
+
+`relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.
+
+- Any other request with an invitation gets `403`.
+- It ends after `remote_invite_minutes` (10), lets in `remote_invite_phones` (1) and is void as soon as a new one is made, *End* is pressed or the pairing code is renewed. `remote_relay_pair` switches all of this off.
+- The same secret sent again is the same phone, so a lost answer does no harm.
+- An expired invitation is unknown to the mailbox: `404`. One that is used up answers `410` with `"code": "invite"`.
 
 ### Which way a phone takes
 

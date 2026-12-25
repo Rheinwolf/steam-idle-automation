@@ -199,7 +199,7 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 1. Cloudflare'de ücretsiz bir hesap açın (ya da mevcut hesabınızı kullanın).
 2. Belirteç sayfasını açın. Her şey zaten doldurulmuştur: "Continue to summary", ardından "Create Token" ve kopyalayın.
 3. Buraya yapıştırıp kurun. Program belirteci bir kez kullanır ve saklamaz.
-4. Telefon uygulamasını evde bir kez açın. Yolu kendiliğinden öğrenir, yeni QR kodu gerekmez.
+4. Telefon uygulamasını evde bir kez açın. Yolu kendiliğinden öğrenir, yeni QR kodu gerekmez. Yeni bir telefonu nerede olursa olsun burada QR koduyla eşleştirebilirsiniz.
 
 - **Bilgisayarına her yerden ulaş:** telefon ve bilgisayar, kendi ücretsiz Cloudflare hesabındaki küçük bir posta kutusunda buluşur. Ayarlarda, telefon kumandası grubunda birkaç tıklamayla bir kez kurulur. Uygulamalar, evde bir sonraki açılışta yolu kendiliğinden öğrenir; yeni QR kodu gerekmez. Evdeyken bilgisayarla yine doğrudan konuşurlar.
 - **Kimse okuyamaz:** her mesaj, bilgisayardan veya telefondan çıkmadan önce AES-256 ile mühürlenir. Cloudflare yalnızca kapalı zarflar taşır. Yönlendiricinde port açılmaz ve dışarıdayken telefonun kumanda edip edemeyeceğine, Steam'e giriş yapıp günlüğü görüp göremeyeceğine ya da yalnızca bakacağına sen karar verirsin.
@@ -208,6 +208,13 @@ Bu bilgisayara her yerden ulaşın. Telefon ve bilgisayar, kendi ücretsiz Cloud
 - **Adres kalıcı:** program QR kodundaki adresi hatırlar. Başka bir adres ancak siz onaylayınca geçerli olur. Zaten eşleştirilmiş telefonlar etkilenmez.
 - **Şu anda hangi yol kullanılıyor?** Kart, telefonun Wi-Fi, Tailscale veya Cloudflare üzerinden bağlı olup olmadığını ya da en son ne zaman bağlandığını gösterir. Üç PC penceresinde de.
 - Normalde bunu olduğu gibi bırakırsınız. Başka bir adres yalnızca Tailscale veya ikinci bir ağ için gerekir ve program değiştirmeden önce sorar. Cloudflare listede yoktur, çünkü telefon o yolu kendiliğinden bulur. (4.6.6)
+
+### Telefonu her yerden eşleştir (5.1.0)
+
+- **Ev ağı gerekmez:** *Ayarlar → Telefon kumandası → Telefonu her yerden eşleştir* bir QR kodu gösterir. Uygulamayla tarayın: mobil veriyle, başka bir Wi-Fi ağında veya VPN açıkken. Şimdiye kadar telefonun bir kez aynı Wi-Fi ağında olması gerekiyordu.
+- **Maymuncuk değil, davetiye:** QR kodu 10 dakika boyunca bir telefonu içeri alır ve başka hiçbir işe yaramaz. İki sayı da ayarlanabilir. Ortak eşleştirme kodu içinde yoktur. Telefon hemen kendi anahtarını alır; ona diğerleri gibi yetki verebilir ve oturumunu kapatabilirsiniz.
+- **VPN adıyla söyleniyor:** bilgisayar yanıt vermiyorsa ve VPN açıksa uygulama artık yalnızca “ulaşılamıyor” demek yerine bunu söyler ve neyin işe yarayacağını açıklar.
+- **Gereken:** kendi Cloudflare hesabınızdaki posta kutusu. Sizinki çok eskiyse ve bir kez daha kurulması gerekiyorsa bilgisayar bunu söyler.
 
 ### Diğer yol: Tailscale (VPN)
 

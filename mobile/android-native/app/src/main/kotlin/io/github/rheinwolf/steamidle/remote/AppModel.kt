@@ -17,6 +17,7 @@ import io.github.rheinwolf.steamidle.remote.core.Locked
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
+import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.Pc
@@ -29,6 +30,7 @@ import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Refused
+import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Status
@@ -38,9 +40,12 @@ import io.github.rheinwolf.steamidle.remote.core.TooNew
 import io.github.rheinwolf.steamidle.remote.core.WrongCert
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
+import io.github.rheinwolf.steamidle.remote.core.b64
 import io.github.rheinwolf.steamidle.remote.core.hex
+import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
 import io.github.rheinwolf.steamidle.remote.watch.Letter
@@ -63,6 +68,8 @@ interface Phone {
     /** The PCs or the settings changed: start, stop or refresh what watches them. */
     fun sync() {}
     val lineRuns: Boolean get() = true
+    /** A VPN is on. */
+    val vpn: Boolean get() = false
     suspend fun check() {}
     /** The user reads this chat: its notification can go. */
     fun readChat(pc: String, chat: String) {}
@@ -517,11 +524,43 @@ class AppModel(
     /** The user typed an address: this certificate has to be compared with the PC's screen first. */
     var compare by mutableStateOf<PairTarget?>(null)
 
+    /** The invitation tried last and the key made for it: when the answer gets lost, the same phone asks again and not a second one. */
+    private var asked: Pair<RelayWay, String>? = null
+
+    /** Through the mailbox, from anywhere (v5.1.0). The PC never hears of the shared code, and this phone never learns it. */
+    private suspend fun join(invite: RelayWay): Pc {
+        val known = pcs.firstOrNull { it.relay?.url == invite.url && !it.gone }
+        val key = asked?.takeIf { it.first == invite }?.second ?: known?.key?.ifEmpty { null } ?: random(32).b64()
+        asked = invite to key
+        val j = Api.join(invite, key); val at = j.obj("pc"); val fp = at.text("fp"); val id = j.obj("phone").text("id")
+        if (id.isEmpty() || fp.isEmpty()) throw Refused(200, "")
+        val old = known ?: pcs.firstOrNull { it.fp == fp }
+        val name = at.text("name").ifEmpty { old?.name ?: "PC" }
+        return (old ?: Pc(random(16).hex(), "")).copy(
+            host = at.text("host").ifEmpty { old?.host.orEmpty() }, port = at.optInt("port", Pairing.PORT), name = name, fp = fp,
+            token = old?.token.orEmpty(), secret = old?.secret.orEmpty(), key = key, phone = id, gone = false,
+            relay = RelayWay.of(at.obj("relay")), road = at.text("road"),
+        )
+    }
+
+    private suspend fun keep(pc: Pc) {
+        change { l -> l.filter { it.id != pc.id } + pc }
+        withContext(disk) { store.save(pc.id, null); phone.sync() }
+        oldApp = false
+        open(pc.id)
+    }
+
     suspend fun pair(wanted: PairTarget?): Boolean {
         if (wanted == null) { pairError = t("err_link"); return false }
         pairing = true; pairError = ""; compare = null
         try {
             var target: PairTarget = wanted
+            if (target.invite != null) {
+                keep(join(target.invite))
+                asked = null
+                if (prefs.road == "home") set(prefs.copy(road = "auto")) // "only directly" would lock out the way it just came in
+                return true
+            }
             if (target.fp.isEmpty() && target.https != false) {
                 try {
                     val seen = Api.probe(target.host, target.port)
@@ -540,16 +579,14 @@ class AppModel(
                 token = target.token, name = s.host.ifEmpty { p.name.ifEmpty { target.host } }, app = p.app, os = s.os, version = p.version, fp = target.fp, secret = secret,
                 phone = "", key = if (old == null || old.gone) "" else old.key, gone = false, relay = null, road = "", // the same phone again, or after a sign-off a new one
             )
-            change { l -> l.filter { it.id != pc.id } + pc }
-            withContext(disk) { store.save(pc.id, null); phone.sync() }
-            oldApp = false
-            open(pc.id)
+            keep(pc)
             return true
         } catch (e: ApiError) {
             pairError = when (e) {
-                is Refused -> t("err_server", e.message)
+                is Refused -> if (wanted.invite != null && e.code == 410) t("err_invite") else t("err_server", e.message)
+                is RoadError -> t(when (e.code) { "gone", "key", "out" -> "err_invite"; "limit" -> "road_limit"; "offline", "silent" -> "road_offline"; else -> "err_offline" })
                 is WrongCode -> t("err_auth"); is Locked -> t("err_locked"); is TooNew -> t("err_api"); is WrongCert -> t("err_cert")
-                else -> t("err_offline")
+                else -> t(if (phone.vpn && Reach.of(wanted.host, false) == Reach.Home) "err_vpn" else "err_offline")
             }
             return false
         } finally {

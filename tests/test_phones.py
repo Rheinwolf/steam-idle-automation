@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from unittest import mock
+from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src"), str(HERE.parent / "packaging")]
@@ -109,6 +110,37 @@ class ListTest(unittest.TestCase):
         for broken in ("", None, "[]", "{", "[" * 100000, 5):
             self.assertEqual(ph.parse(broken)["phones"], [])
         self.assertEqual(ph.secrets_in(ph.dump(data)), [good["secret"]] * 2)
+
+    def test_invitations(self):
+        now, s = [1_000_000.0], cfg.Settings()
+        phones = ph.Phones(lambda: s, lambda **values: vars(s).update(values), clock=lambda: now[0])
+        self.assertIsNone(phones.invited())
+        first = phones.invite()
+        self.assertEqual((first.until, first.left), (1_000_600, 1))
+        self.assertIn(ph.road_name(first.road), phones.road_list()["ok"])
+        phones.tick()
+        self.assertIn(first.key, ph.secrets_in(s.remote_phones))
+        again = ph.Phones(lambda: s, lambda **values: vars(s).update(values), clock=lambda: now[0])
+        self.assertEqual(again.invited(), first)            # the program was started again
+        secret = rr.new_key()
+        self.assertEqual(again.redeem(first.id, {"secret": secret})["role"], "control")
+        self.assertEqual(again.invited().left, 0)
+        again.tick()
+        with self.assertRaises(ph.PhoneError):
+            ph.Phones(lambda: s, lambda **_v: None, clock=lambda: now[0]).redeem(first.id, {"secret": rr.new_key()})
+        now[0] += 600
+        self.assertIsNone(again.invited())
+        self.assertNotIn(ph.road_name(first.road), again.road_list()["ok"])
+        self.assertRaises(ph.PhoneError, again.redeem, first.id, {"secret": secret})
+        again.tick()
+        self.assertEqual(ph.parse(s.remote_phones)["invite"], {})
+        good = {"id": "a" * 12, "key": rr.new_key(), "until": 5, "max": 1, "used": []}
+        self.assertEqual(ph.parse(json.dumps({"invite": good}))["invite"], good)
+        for bad in ([], "x", {**good, "key": "x"}, {**good, "id": "!"}, {**good, "until": True}, {**good, "max": 0}, {**good, "until": 1.5}):
+            self.assertEqual(ph.parse(json.dumps({"invite": bad}))["invite"], {}, bad)
+        self.assertEqual({k: ph.rights_from({k: v})[k] for k, v in (("remote_invite_minutes", 0), ("remote_invite_phones", 99))},
+                         {"remote_invite_minutes": 1, "remote_invite_phones": 32})
+        self.assertEqual(ph.rights_from({"remote_invite_minutes": "x"})["remote_invite_minutes"], 10)
 
     def test_settings(self):
         o = ph.options_from({"remote_new_role": "admin", "remote_away_days": "1e9", "remote_read_log": "no"})
@@ -410,6 +442,83 @@ class RoadTest(unittest.TestCase):
         self.assertEqual(self.call(boss, "POST", "phones", {"do": "remove", "id": boss.id})[0], 403)
         self.assertEqual(self.call(boss, "POST", "phones", {"do": "leave"})[0], 200)
 
+    def link(self):
+        """What a phone reads out of the QR code."""
+        self.assertEqual(self.relay.can_invite(), "")
+        url = urlsplit(self.relay.invite())
+        got = {key: values[0] for key, values in parse_qs(url.fragment).items()}
+        self.assertEqual((set(got), url.path, url.query), ({"a", "i"}, "/", ""))
+        name = ph.road_name(self.p.phones.invited().road)
+        if self.box:                                        # the news takes a moment, a person with a camera takes longer
+            self.assertTrue(until(lambda: name in self.box.known.get("ok", ())))
+        else:
+            time.sleep(1)
+        return f"{url.scheme}://{url.netloc}", got["a"], got["i"]
+
+    @staticmethod
+    def knock(way, body, method="POST", path="phones"):
+        return rr.call_as_phone(way[0], way[1], way[2], way[1], method, "/api/v1/" + path, body)
+
+    def test_a_phone_is_paired_on_the_road(self):
+        self.on()
+        news = []
+        self.p.phones.on_new.append(news.append)
+        way, secret = self.link(), rr.new_key()
+        me = {"do": "join", "secret": secret, "name": "Far away", "model": "Pixel", "os": "Android", "app": "5.1.0"}
+        for method, path, body in (("GET", "status", None), ("POST", "action", {"action": "idle_start"}), ("GET", "relay", None),
+                                   ("POST", "phones", {"do": "remove", "id": ph.SHARED}), ("POST", "phones", {"do": "leave"}),
+                                   ("POST", "phones", ["join"])):
+            self.assertEqual(self.knock(way, body, method, path)[0], 403, path)     # it is a key for joining and for nothing else
+        self.assertEqual(self.knock(way, {**me, "secret": "short"})[0], 400)
+        self.assertEqual(news, [])
+        status, got = self.knock(way, me)
+        self.assertEqual((status, got["ok"], got["phone"]["role"], got["phone"]["name"]), (200, True, "control", "Far away"))
+        for hidden in (self.p.s.remote_token, self.p.s.remote_pair_secret, self.p.s.remote_relay_access, secret):
+            self.assertNotIn(hidden, json.dumps(got))
+        pc = got["pc"]
+        self.assertEqual((pc["fp"], pc["port"]), (self.p.server.tls.fingerprint, self.p.server.port))
+        road = pc["relay"]                                  # at once, without waiting for the next second
+        status, seen = rr.call_as_phone(road["url"], road["access"], road["key"], secret, "GET", "/api/v1/status")
+        self.assertEqual((status, seen["me"]["id"], seen["me"]["road"]), (200, got["phone"]["id"], pc["road"]))
+        self.assertEqual(self.p.ask("SIA-PHONE " + got["phone"]["id"] + " " + remote_tls.otp_code(secret), "GET", "status")[0], 200)
+        self.assertEqual(self.knock(way, me)[1]["phone"]["id"], got["phone"]["id"])     # the answer was lost: the same phone again
+        status, no = self.knock(way, {**me, "secret": rr.new_key()})                    # somebody else with the same picture
+        self.assertEqual((status, no["ok"], no["code"], no["error"]), (410, False, "invite", "ph_err_invite"))
+        self.assertEqual((len(news), len(self.p.phones.rows())), (1, 1))
+        self.assertEqual(self.p.phones.rows()[0]["way"], "cloudflare")
+
+    def test_an_invitation_ends(self):
+        self.on()
+        me = lambda: {"do": "join", "secret": rr.new_key(), "name": "X"}    # noqa: E731
+        first = self.link()
+        second = self.link()                                # a new one makes the one before void
+        with self.assertRaises(rr.RelayError):
+            self.knock(first, me())
+        self.p.s.remote_invite_phones = 2
+        both = self.link()
+        with self.assertRaises(rr.RelayError):
+            self.knock(second, me())
+        self.assertEqual([self.knock(both, me())[0] for _ in range(3)], [200, 200, 410])
+        for end in (self.p.phones.end_invite, self.p.phones.renew_shared, self.p.phones.sign_off_all,
+                    lambda: setattr(self.p.s, "remote_relay_pair", False)):
+            way = self.link()
+            end()
+            with self.assertRaises(rr.RelayError):
+                self.knock(way, me())
+            self.assertEqual(self.relay.invite_link(), "")
+        self.assertEqual(self.relay.can_invite(), "rl_pair_off")
+        self.assertRaises(rr.RelayError, self.relay.invite)
+        self.p.s.remote_relay_pair = True
+        self.p.s.remote_relay = False
+        self.relay.tick()
+        self.assertEqual(self.relay.can_invite(), "rl_state_off")
+
+    @unittest.skipIf(REAL, "only with the stand-in")
+    def test_an_old_box_cannot_invite(self):
+        self.box.version = 2
+        self.on(2)
+        self.assertEqual(self.relay.can_invite(), "rl_box_old")
+
     @unittest.skipIf(REAL, "only with the stand-in")
     def test_a_box_from_before(self):
         """It knows one key for all phones: they go on with it until the box is renewed, then fetch their own."""
@@ -486,6 +595,18 @@ class CommandLineTest(unittest.TestCase):
         self.assertEqual(self.run_cli("remove", "shared")[0], 0)
         self.assertNotEqual(p.s.remote_token, before)
         self.assertFalse(server.dispatch("phones", {"do": "dance"})["ok"])
+        said = io.StringIO()
+        pair = lambda: cli.main(["relay", "pair"])          # noqa: E731
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            server.relay = types.SimpleNamespace(invite=mock.Mock(side_effect=rr.RelayError("off", "not set up")))
+            self.assertEqual(pair(), cli.EXIT_FAILED)
+            self.assertIn("not set up", said.getvalue())
+            server.relay.invite = lambda: p.phones.invite() and "https://box.example/#a=1&i=2"
+            self.assertEqual(pair(), 0)
+            self.assertIn("https://box.example/#a=1&i=2", said.getvalue())
+            self.assertIn("lets in: 1", said.getvalue())
+            mock.patch.object(cli, "_client", lambda: None).start()
+            self.assertEqual(pair(), cli.EXIT_FAILED)
 
 
 @unittest.skipUnless(HAVE_QT, "needs PySide6 and QFluentWidgets")

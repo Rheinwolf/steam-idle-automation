@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Toegevoegd – Een telefoon vanaf elke plek koppelen, via mobiele data en met een VPN aan
+- **Geen thuisnetwerk nodig:** *Instellingen → Afstandsbediening → Telefoon vanaf elke plek koppelen* toont een QR-code. Scan hem met de app, via mobiele data, in een andere wifi of met een VPN aan. Tot nu toe moest een telefoon één keer in dezelfde wifi zijn.
+- **Een uitnodiging, geen loper:** de QR-code laat één telefoon binnen, 10 minuten lang, en kan verder niets. Beide getallen zijn in te stellen. De gedeelde koppelcode staat er niet in. De telefoon krijgt meteen een eigen sleutel, dus u kunt hem rechten geven en afmelden zoals elke andere.
+- **De VPN wordt bij naam genoemd:** antwoordt de pc niet en staat er een VPN aan, dan zegt de app dat nu en legt uit wat helpt, in plaats van alleen “niet bereikbaar”.
+- **Wat het nodig heeft:** de postbus in uw eigen Cloudflare-account. Is die te oud en moet hij opnieuw worden ingesteld, dan zegt de pc dat.
+
 ## [5.0.4] – 2026-12-25
 
 ### Toegevoegd – Zelfvernietigingsmodus

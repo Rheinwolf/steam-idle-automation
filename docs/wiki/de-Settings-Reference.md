@@ -548,6 +548,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
+| `remote_relay_pair` (5.1.0) | an | Neue Handys über das Postfach koppeln |
+| `remote_invite_minutes` | 10 | Koppeln von überall: Minuten, bis der QR-Code abläuft |
+| `remote_invite_phones` | 1 | Koppeln von überall: Handys, die ein QR-Code hereinlässt |
 | `chat_on` (4.9.6) | an | Messenger zwischen diesem PC und den Handys |
 | `chat_between` | an | Handys dürfen untereinander schreiben |
 | `chat_read_only` | an | Handys mit „Nur lesen“ dürfen schreiben |

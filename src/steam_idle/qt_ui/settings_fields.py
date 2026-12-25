@@ -1015,7 +1015,7 @@ GROUPS: tuple[Group, ...] = (
         ), hint="ph_hint"),
         Section("rl_part_road", items=(
             switch("remote_relay", "rl_enable"),
-            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
+            Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_pair", "rl_test", "rl_remove")),
         ), hint="rl_hint"),
         Section(items=(
             number("remote_port", 1024, 65_535),
@@ -1030,6 +1030,9 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
             switch("remote_relay_admin", "ph_relay_admin", needs=on("remote_relay")),
+            switch("remote_relay_pair", "rl_pair_allow", needs=on("remote_relay")),
+            number("remote_invite_minutes", 1, 1440, 5, "rl_pair_minutes", needs=on("remote_relay_pair")),
+            number("remote_invite_phones", 1, phones.MAX_PHONES, 1, "rl_pair_phones", needs=on("remote_relay_pair")),
             switch("remote_control_login", "ph_control_login"),
             switch("remote_read_log", "ph_read_log"),
             switch("remote_phone_note", "ph_note"),

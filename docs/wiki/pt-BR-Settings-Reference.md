@@ -548,6 +548,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
 | `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |
+| `remote_relay_pair` (5.1.0) | sim | Parear novos celulares pela caixa postal |
+| `remote_invite_minutes` | 10 | Parear de qualquer lugar: minutos até o QR code expirar |
+| `remote_invite_phones` | 1 | Parear de qualquer lugar: celulares que um QR code deixa entrar |
 | `chat_on` (4.9.6) | sim | Mensageiro entre este PC e os celulares |
 | `chat_between` | sim | Os celulares podem escrever entre si |
 | `chat_read_only` | sim | Celulares que só podem ver podem escrever |

@@ -548,6 +548,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
+| `remote_relay_pair` (5.1.0) | on | Pair new phones through the mailbox |
+| `remote_invite_minutes` | 10 | Pairing from anywhere: minutes until the QR code expires |
+| `remote_invite_phones` | 1 | Pairing from anywhere: phones one QR code lets in |
 | `chat_on` (4.9.6) | on | Messenger between this PC and the phones |
 | `chat_between` | on | Phones may write to each other |
 | `chat_read_only` | on | Phones that may only look may write |

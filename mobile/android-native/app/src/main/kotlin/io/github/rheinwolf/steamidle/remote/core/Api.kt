@@ -100,6 +100,28 @@ class Api(
             return pin.seen
         }
 
+        /** What a new phone brings to the PC: the [key] it signs with from now on, and how it is shown there. */
+        private fun joining(key: String) = JSONObject().put("do", "join").put("secret", key).put("name", ThisPhone.name)
+            .put("model", Build.MODEL.orEmpty()).put("os", "Android ${Build.VERSION.RELEASE}").put("app", BuildConfig.VERSION_NAME)
+
+        /** Pairs through the mailbox (v5.1.0): the PC lets this phone in with its own [key] and tells what it would have learned at home. */
+        suspend fun join(invite: RelayWay, key: String): JSONObject {
+            val (code, json) = try {
+                Relay.call(invite, invite.access, "POST", "/api/v1/phones", joining(key), clocks[invite.url] ?: 0) { clocks[invite.url] = it }
+            } catch (e: RelayError) {
+                throw RoadError(e.code)
+            }
+            if (code == 408) throw RoadError("key")
+            return checked(code, json)
+        }
+
+        private fun checked(code: Int, json: JSONObject): JSONObject {
+            if (code == 429) throw Locked()
+            if (code >= 400) throw Refused(code, json.text("error").ifEmpty { "HTTP $code" })
+            if (!json.optBoolean("ok", true)) throw Refused(code, json.text("error"))
+            return json
+        }
+
         /** Asks the home network which address the PC with this [secret] has now. */
         suspend fun discover(secret: String, port: Int, target: String = "255.255.255.255", patience: Int = 2000): String? = withContext(Dispatchers.IO) {
             val id = Secret.pcId(secret)
@@ -148,8 +170,7 @@ class Api(
     suspend fun settle(p: Ping, s: Status) {
         var me = s.me
         if (!pc.own && pc.encrypted && pc.key.isNotEmpty() && p.has("phones")) try {
-            val facts = mapOf("do" to "join", "secret" to pc.key, "name" to ThisPhone.name, "model" to Build.MODEL.orEmpty(), "os" to "Android ${Build.VERSION.RELEASE}", "app" to BuildConfig.VERSION_NAME)
-            val id = call("POST", "phones", body = JSONObject(facts)).obj("phone").text("id")
+            val id = call("POST", "phones", body = joining(pc.key)).obj("phone").text("id")
             if (id.isNotEmpty()) { learn { it.copy(phone = id) }; me = status().me }
         } catch (_: Refused) { } // the list is full: the shared code still works
         if (p.has("relay") && pc.encrypted && (!pc.own || me?.road != pc.road)) {
@@ -308,7 +329,8 @@ class Api(
     private suspend fun shared(e: WrongCode, go: suspend () -> JSONObject): JSONObject {
         if (e.signedOut) signedOut()
         val own = pc
-        if (!own.own || !doubted.add(own.phone)) throw e
+        // paired through the mailbox it has no shared code to fall back to
+        if (!own.own || own.token.isEmpty() && own.secret.isEmpty() || !doubted.add(own.phone)) throw e
         pc = own.copy(phone = "")
         return try { go().also { learn { it.copy(phone = "") } } } catch (x: ApiError) { pc = own; throw x }
     }
@@ -331,6 +353,7 @@ class Api(
     private suspend fun renewed(seen: String): String {
         var last = seen
         for (own in if (pc.own) listOf(true, false) else listOf(false)) { // an older program only knows the shared secret
+            if (!own && pc.secret.isEmpty()) continue // a proof made with nothing is one that everybody can make
             val pin = Pin(null)
             val j = try { once("GET", "cert", if (own) mapOf("phone" to pc.phone) else emptyMap(), auth = false, pin = pin) } catch (_: Refused) { continue }
             val proof = Secret.certProof(if (own) pc.key else pc.secret, pin.seen)
@@ -381,12 +404,5 @@ class Api(
         val json = withContext(Dispatchers.Default) { runCatching { JSONObject(String(got.body)) }.getOrElse { JSONObject() } }
         if (got.code == 401) throw WrongCode(json.num("time")?.toLong(), json.optBoolean("otp", true), json.optBoolean("signed_out"))
         return checked(got.code, json)
-    }
-
-    private fun checked(code: Int, json: JSONObject): JSONObject {
-        if (code == 429) throw Locked()
-        if (code >= 400) throw Refused(code, json.text("error").ifEmpty { "HTTP $code" })
-        if (!json.optBoolean("ok", true)) throw Refused(code, json.text("error"))
-        return json
     }
 }

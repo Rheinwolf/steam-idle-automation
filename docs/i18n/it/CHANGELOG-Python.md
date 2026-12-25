@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.1.0] – 2026-12-26
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_phones.py`)
+
 ## [5.0.9] – 2026-12-25
 
 ### Corretto – Il Setup non si arrende più per un programma già terminato

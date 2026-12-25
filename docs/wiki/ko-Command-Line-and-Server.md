@@ -33,6 +33,7 @@
 | `steam-idle log` | 최근 로그 표시 |
 | `steam-idle remote on` | 휴대폰 리모컨을 켜고 주소, 코드, QR 코드를 표시 |
 | `steam-idle relay show` | 밖에서 쓰는 휴대폰 리모컨: `setup`, `test`, `on`, `off`, `remove`도 있음 |
+| `steam-idle relay pair` (5.1.0) | 어디서나 휴대폰을 페어링하는 QR 코드(`--no-qr`: 링크만) |
 | `steam-idle notify-test` | Discord, Telegram, Home Assistant 또는 내 주소로 테스트 메시지 보내기(`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | 페어링된 휴대폰을 보여 줍니다. 한 대에는 `role`, `rename`, `remove`도 쓸 수 있습니다 |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 설정 목록을 보거나 하나를 변경 |

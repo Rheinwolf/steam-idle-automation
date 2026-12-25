@@ -71,6 +71,7 @@ class Base:
 class Engine(engine_lifecycle.LifecycleMixin, Base):
     def __init__(self, **options):
         super().__init__(**options)
+        self.phone_relay = None
         self._lifecycle_init()
 
 

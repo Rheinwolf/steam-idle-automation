@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Neu – Handy von überall koppeln, über mobile Daten und mit VPN
+- **Kein Heimnetz nötig:** *Einstellungen → Handy-Fernbedienung → Handy von überall koppeln* zeigt einen QR-Code. Scanne ihn mit der Handy-App, über mobile Daten, in einem anderen WLAN oder mit eingeschaltetem VPN. Bisher musste ein Handy einmal im selben WLAN sein.
+- **Eine Einladung, kein Generalschlüssel:** Der QR-Code lässt ein Handy herein, 10 Minuten lang, und kann sonst nichts. Beide Zahlen lassen sich einstellen. Der gemeinsame Kopplungscode steht nicht darin. Das Handy bekommt sofort einen eigenen Schlüssel, du kannst ihm also Rechte geben und es abmelden wie jedes andere.
+- **Das VPN wird beim Namen genannt:** Antwortet der PC nicht und ist ein VPN an, sagt die Handy-App das jetzt und erklärt, was hilft, statt nur „nicht erreichbar“.
+- **Was es braucht:** das Postfach in deinem eigenen Cloudflare-Konto. Ist deines zu alt und muss einmal neu eingerichtet werden, sagt es dir der PC.
+
 ## [5.0.4] – 2026-12-25
 
 ### Neu – Selbstzerstörungsmodus

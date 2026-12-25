@@ -548,6 +548,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_read_log` | activé | Les téléphones en « Lecture seule » peuvent voir le journal |
 | `remote_phone_note` | activé | Message sur ce PC quand un téléphone est associé |
 | `remote_away_days` | 0 | Déconnecter les téléphones absents depuis autant de jours (0 = jamais) |
+| `remote_relay_pair` (5.1.0) | activé | Associer de nouveaux téléphones par la boîte aux lettres |
+| `remote_invite_minutes` | 10 | Association de n'importe où : minutes avant l'expiration du QR code |
+| `remote_invite_phones` | 1 | Association de n'importe où : téléphones admis par QR code |
 | `chat_on` (4.9.6) | activé | Messagerie entre ce PC et les téléphones |
 | `chat_between` | activé | Les téléphones peuvent s'écrire entre eux |
 | `chat_read_only` | activé | Les téléphones en lecture seule peuvent écrire |

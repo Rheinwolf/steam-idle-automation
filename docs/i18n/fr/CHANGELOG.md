@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.1.0] – 2026-12-26
+
+### Ajouté – Associer un téléphone de n'importe où, avec les données mobiles et un VPN actif
+- **Pas besoin du réseau domestique :** *Réglages → Télécommande → Associer un téléphone de n'importe où* affiche un QR code. Scannez-le avec l'application, avec les données mobiles, sur un autre Wi-Fi ou avec un VPN actif. Jusqu'ici, un téléphone devait être une fois sur le même Wi-Fi.
+- **Une invitation, pas un passe-partout :** le QR code laisse entrer un téléphone, pendant 10 minutes, et ne permet rien d'autre. Les deux nombres sont réglables. Le code d'association commun n'y figure pas. Le téléphone reçoit aussitôt sa propre clé : vous pouvez lui donner des droits et le déconnecter comme tout autre.
+- **Le VPN est nommé :** si le PC ne répond pas et qu'un VPN est actif, l'application le dit et explique quoi faire, au lieu d'un simple « injoignable ».
+- **Ce qu'il faut :** la boîte aux lettres dans votre propre compte Cloudflare. Si la vôtre est trop ancienne et doit être réinstallée une fois, le PC vous le dit.
+
 ## [5.0.4] – 2026-12-25
 
 ### Ajouté – Mode autodestruction

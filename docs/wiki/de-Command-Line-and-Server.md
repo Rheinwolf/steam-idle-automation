@@ -33,6 +33,7 @@ Stell dir das Fenster als Armaturenbrett eines Autos vor. Die Kommandozeile ist 
 | `steam-idle log` | zeigt die neuesten Protokollzeilen |
 | `steam-idle remote on` | schaltet die Handy-Fernbedienung ein, zeigt Adresse, Code und QR-Code |
 | `steam-idle relay show` | Handy-Fernbedienung unterwegs: auch `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle relay pair` (5.1.0) | QR-Code, der ein Handy von überall koppelt (`--no-qr`: nur der Link) |
 | `steam-idle notify-test` | Testmeldung an Discord, Telegram, Home Assistant oder die eigene Adresse (`discord`, `telegram`, `home`, `web`) |
 | `steam-idle phones` | listet die gekoppelten Handys; für ein einzelnes auch `role`, `rename` und `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | listet Einstellungen auf oder ändert eine |
