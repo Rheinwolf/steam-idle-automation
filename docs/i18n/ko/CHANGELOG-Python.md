@@ -4,6 +4,12 @@
 
 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [5.0.2] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
+
 ## [4.9.8] – 2026-12-25
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

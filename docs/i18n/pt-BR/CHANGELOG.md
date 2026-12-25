@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Adicionado – Jogos grátis de outras lojas
+- **Uma lista para três lojas:** *Pacotes grátis → Epic, GOG, Prime* mostra o que a Epic, a GOG e o Prime Gaming estão dando agora, até quando, e o que foi anunciado. Um clique abre a página da loja.
+- **Avisa a tempo:** novos jogos grátis são avisados no PC, no celular e, se quiser, no Discord e afins. Em “Avançado” dá para incluir um lembrete antes do fim e os jogos anunciados. O que você marcar nunca mais é mencionado.
+- **Sem login, sem resgate:** o app só lê páginas públicas. Pegar o jogo é com você; ele é o amigo que grita “pizza grátis!”, mas não leva até a sua casa.
+- **Honesto com o Prime:** a Amazon só informa o dia de início, nunca o fim, por isso a lista diz “fim não informado”. Jogos do Prime exigem uma assinatura paga do Amazon Prime.
+
 ## [4.9.8] – 2026-12-25
 
 ### Adicionado – Avisos no Discord, Telegram e mais

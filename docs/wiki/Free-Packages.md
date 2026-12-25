@@ -121,3 +121,12 @@ Checks every N hours for new giveaways (`free_watch_hours`, 0 = off) and claims 
 Lists free licenses on your account with type (game, demo, DLC, software) and achievements. Remove the ones you don't want (e.g. all demos). **Games with achievements are protected** by default.
 
 **Why did Free Packages suddenly show ~29,000 entries instead of ~24,700?** Up to 3.8.7 the whole-Steam catalog added about 4,600 announced but unreleased (*Coming soon*) games that Steam calls free. No demos were added. Since 3.8.8 they stay in the cache and only show up once released.
+
+## Free games at other stores (5.0.2)
+
+Looks at what Epic, GOG and Prime Gaming are giving away and tells you. No sign-in at these stores is needed, and nothing is claimed for you: the button opens the store page, the rest is yours. Prime needs a paid Amazon Prime membership, and Amazon names no end date.
+
+- **One list for three stores:** *Free Packages → Epic, GOG, Prime* shows what Epic, GOG and Prime Gaming are giving away right now, until when, and what has been announced. One click opens the store page.
+- **Tells you in time:** New free games are reported on the PC, on the phone and, if you like, on Discord and the like. Under “Advanced” you can add a reminder before the end and announced games. What you tick off is never mentioned again.
+- **No sign-in, no claiming:** The app only reads public pages of the stores. Fetching the game stays your job; think of it as the friend who shouts “free pizza” but does not carry it home for you.
+- **Honest about Prime:** Amazon only names the day a game begins, never the end, so the list says “end not stated”. Prime games need a paid Amazon Prime membership.

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -478,6 +478,27 @@ GROUPS: tuple[Group, ...] = (
               for key in ("event_days_before", "event_last_days")),
             switch("event_desktop", "ev_desktop"),
             switch("event_phone", "ev_phone"),
+        ), advanced=True),
+    )),
+    Group("giveaways", "gw_title", "TAG", (
+        Section(items=(
+            switch("gw_on"),
+            Field("gw_stores", MULTI, choices=_pairs("gw_store_", giveaways.STORES)),
+            Part("giveaways", ("gw_look", "gw_show")),
+        ), hint="gw_hint"),
+        Section(items=(
+            number("gw_hours", *giveaways.LIMITS["gw_hours"][1:], needs=on("gw_on")),
+            switch("gw_on_time", needs=on("gw_on")),
+            Field("gw_tell", MULTI, choices=_pairs("gw_tell_", giveaways.NOTICES), needs=on("gw_on")),
+            number("gw_end_hours", *giveaways.LIMITS["gw_end_hours"][1:]),
+            switch("gw_upcoming"),
+            switch("gw_extras"),
+            switch("gw_hide_done"),
+            number("gw_prime_days", *giveaways.LIMITS["gw_prime_days"][1:], hint="gw_prime_days_hint"),
+            Field("gw_country", TEXT, "price_country", hint="hint_price_country", check=lambda x: not x.strip() or _country(x),
+                  clean=lambda x: x.strip().upper()),
+            switch("gw_desktop", "ev_desktop", needs=on("gw_on")),
+            switch("gw_phone", "ev_phone", needs=on("gw_on")),
         ), advanced=True),
     )),
     Group("morning", "mr_title", "MAIL", (
@@ -1293,7 +1314,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "giveaways", "tripwire", "net", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "cli")),

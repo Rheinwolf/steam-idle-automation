@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.2] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
+
 ## [4.9.8] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

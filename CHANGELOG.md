@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Added – Free games at other stores
+- **One list for three stores:** *Free Packages → Epic, GOG, Prime* shows what Epic, GOG and Prime Gaming are giving away right now, until when, and what has been announced. One click opens the store page.
+- **Tells you in time:** New free games are reported on the PC, on the phone and, if you like, on Discord and the like. Under “Advanced” you can add a reminder before the end and announced games. What you tick off is never mentioned again.
+- **No sign-in, no claiming:** The app only reads public pages of the stores. Fetching the game stays your job; think of it as the friend who shouts “free pizza” but does not carry it home for you.
+- **Honest about Prime:** Amazon only names the day a game begins, never the end, so the list says “end not stated”. Prime games need a paid Amazon Prime membership.
+
 ## [4.9.8] – 2026-12-25
 
 ### Added – News to Discord, Telegram and more

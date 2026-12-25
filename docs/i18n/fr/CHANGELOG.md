@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Ajouté – Jeux gratuits d'autres boutiques
+- **Une liste pour trois boutiques :** *Paquets gratuits → Epic, GOG, Prime* montre ce qu'Epic, GOG et Prime Gaming offrent en ce moment, jusqu'à quand, et ce qui est annoncé. Un clic ouvre la page de la boutique.
+- **Prévient à temps :** les nouveaux jeux gratuits sont signalés sur le PC, sur le téléphone et, si vous le souhaitez, sur Discord et autres. Sous « Avancé », ajoutez un rappel avant la fin et les jeux annoncés. Ce que vous cochez n'est plus jamais mentionné.
+- **Ni connexion ni récupération :** l'application lit seulement des pages publiques. Récupérer le jeu reste votre affaire ; c'est l'ami qui crie « pizza gratuite » sans vous la livrer.
+- **Honnête pour Prime :** Amazon n'indique que le jour de début, jamais la fin ; la liste affiche donc « fin non indiquée ». Les jeux Prime exigent un abonnement Amazon Prime payant.
+
 ## [4.9.8] – 2026-12-25
 
 ### Ajouté – Messages vers Discord, Telegram et plus

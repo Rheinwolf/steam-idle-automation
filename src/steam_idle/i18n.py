@@ -3560,6 +3560,12 @@ from .i18n_outlets import TEXTS as _OUTLETS_TEXTS  # noqa: E402
 for _lang, _texts in _OUTLETS_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v5.0.2: free games at Epic, GOG and Prime Gaming, also in their own file (all 17 languages)
+from .i18n_giveaways import TEXTS as _GIVEAWAY_TEXTS  # noqa: E402
+
+for _lang, _texts in _GIVEAWAY_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.5.9: the phone remote on the road without a VPN, also in its own file (all 17 languages)
 from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
 

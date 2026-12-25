@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.0.2] – 2026-12-25
+
+### Eklendi – Diğer mağazalardaki ücretsiz oyunlar
+- **Üç mağaza için tek liste:** *Ücretsiz paketler → Epic, GOG, Prime*, Epic, GOG ve Prime Gaming'in şu anda neleri, ne zamana kadar ücretsiz verdiğini ve nelerin duyurulduğunu gösterir. Tek tık mağaza sayfasını açar.
+- **Zamanında haber verir:** yeni ücretsiz oyunlar bilgisayarda, telefonda ve isterseniz Discord gibi yerlerde bildirilir. “Gelişmiş” altında bitişten önce hatırlatma ve duyurulan oyunlar da eklenebilir. İşaretledikleriniz bir daha anılmaz.
+- **Oturum açma yok, sizin yerinize alma yok:** uygulama yalnızca herkese açık sayfaları okur. Oyunu almak size kalır; o, “bedava pizza!” diye bağıran ama eve getirmeyen arkadaştır.
+- **Prime konusunda dürüst:** Amazon yalnızca başlangıç gününü belirtir, bitişi asla; bu yüzden listede “bitiş belirtilmemiş” yazar. Prime oyunları ücretli Amazon Prime üyeliği gerektirir.
+
 ## [4.9.8] – 2026-12-25
 
 ### Eklendi – Discord, Telegram ve daha fazlasına bildirim

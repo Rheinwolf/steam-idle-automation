@@ -435,6 +435,7 @@ steam-idle serve playtime
 | 4.9.6 | PC ile telefonlar arasında mesajlaşma: tekli ve grup sohbetleri, uçtan uca şifreli | ✅ |
 | 4.9.7 | Çubuklu ve kendi hedefi olan başarım setleri; elle açma ulaşılamayanları atlar | ✅ |
 | 4.9.8 | Discord, Telegram, Home Assistant veya kendi adresinize bildirim, her biri kendi bildirim seçimi ve deneme düğmesiyle | ✅ |
+| 5.0.2 | Epic, GOG ve Prime Gaming'deki ücretsiz oyunları bitiş tarihi ve mağaza bağlantısıyla gösterir ve bildirir | ✅ |
 
 ## Topluluk
 

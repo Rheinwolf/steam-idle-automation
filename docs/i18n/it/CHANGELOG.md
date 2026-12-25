@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Aggiunto – Giochi gratis di altri negozi
+- **Un elenco per tre negozi:** *Pacchetti gratuiti → Epic, GOG, Prime* mostra cosa regalano ora Epic, GOG e Prime Gaming, fino a quando, e cosa è stato annunciato. Un clic apre la pagina del negozio.
+- **Avvisa in tempo:** i nuovi giochi gratis vengono segnalati sul PC, sul telefono e, se vuoi, su Discord e simili. In «Avanzate» puoi aggiungere un promemoria prima della fine e i giochi annunciati. Ciò che spunti non viene più nominato.
+- **Nessun accesso, nessun riscatto:** l'app legge solo pagine pubbliche. Prendere il gioco tocca a te; è l'amico che urla «pizza gratis!», ma non te la porta a casa.
+- **Sincera su Prime:** Amazon indica solo il giorno di inizio, mai la fine, perciò l'elenco dice «fine non indicata». I giochi Prime richiedono un abbonamento Amazon Prime a pagamento.
+
 ## [4.9.8] – 2026-12-25
 
 ### Aggiunto – Notizie su Discord, Telegram e altro

@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Dodano – Darmowe gry w innych sklepach
+- **Jedna lista dla trzech sklepów:** *Darmowe pakiety → Epic, GOG, Prime* pokazuje, co teraz rozdają Epic, GOG i Prime Gaming, do kiedy, i co zapowiedziano. Jedno kliknięcie otwiera stronę sklepu.
+- **Daje znać na czas:** nowe darmowe gry są zgłaszane na komputerze, na telefonie, a jeśli chcesz, także na Discordzie i podobnych. W „Zaawansowane” można dodać przypomnienie przed końcem i zapowiedziane gry. To, co odhaczysz, nie wróci w żadnej wiadomości.
+- **Bez logowania i bez odbierania:** aplikacja czyta tylko publiczne strony. Grę odbierasz samodzielnie; to kumpel, który krzyczy „darmowa pizza!”, ale nie przyniesie jej do domu.
+- **Uczciwie o Prime:** Amazon podaje tylko dzień rozpoczęcia, nigdy końca, dlatego na liście widnieje „koniec nie podany”. Gry Prime wymagają płatnego członkostwa Amazon Prime.
+
 ## [4.9.8] – 2026-12-25
 
 ### Dodano – Wiadomości na Discord, Telegram i inne

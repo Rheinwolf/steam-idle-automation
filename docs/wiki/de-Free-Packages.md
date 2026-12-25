@@ -121,3 +121,12 @@ Prüft alle N Stunden auf neue Verschenk-Aktionen (`free_watch_hours`, 0 = aus) 
 Listet die Gratis-Lizenzen deines Kontos mit Art (Spiel, Demo, DLC, Software) und Achievements. Entferne, was du nicht willst (z. B. alle Demos). **Spiele mit Achievements sind standardmäßig geschützt.**
 
 **Warum zeigte Free Packages plötzlich ~29.000 statt ~24.700 Einträge?** Bis 3.8.7 übernahm der Gesamt-Steam-Katalog rund 4.600 angekündigte, aber unveröffentlichte (*Demnächst verfügbar*) Spiele, die Steam kostenlos nennt. Demos waren nicht dabei. Seit 3.8.8 bleiben sie im Cache und erscheinen erst, wenn sie veröffentlicht sind.
+
+## Gratis-Spiele anderer Läden (5.0.2)
+
+Schaut nach, was Epic, GOG und Prime Gaming gerade verschenken, und sagt es dir. Dafür ist keine Anmeldung bei diesen Läden nötig, und es wird nichts für dich abgeholt: Der Knopf öffnet die Laden-Seite, den Rest machst du. Prime braucht eine bezahlte Amazon-Prime-Mitgliedschaft, und Amazon nennt kein Ablaufdatum.
+
+- **Eine Liste für drei Läden:** *Free Packages → Epic, GOG, Prime* zeigt, was Epic, GOG und Prime Gaming gerade verschenken, bis wann, und was angekündigt ist. Ein Klick öffnet die Laden-Seite.
+- **Sagt rechtzeitig Bescheid:** Neue Gratis-Spiele werden am PC, auf dem Handy und auf Wunsch bei Discord und Co. gemeldet. Unter „Erweitert“ gibt es dazu eine Erinnerung vor dem Ende und angekündigte Spiele. Was du abhakst, wird nie wieder erwähnt.
+- **Keine Anmeldung, kein Abholen:** Die App liest nur öffentliche Seiten der Läden. Das Spiel holst du selbst; sie ist der Kumpel, der „Gratis-Pizza!“ ruft, sie dir aber nicht nach Hause trägt.
+- **Ehrlich bei Prime:** Amazon nennt nur den Tag, an dem ein Spiel beginnt, nie das Ende. Deshalb steht dort „Ende nicht genannt“. Prime-Spiele brauchen eine bezahlte Amazon-Prime-Mitgliedschaft.

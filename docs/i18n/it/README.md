@@ -435,6 +435,7 @@ steam-idle serve playtime
 | 4.9.6 | Messenger tra il PC e i telefoni: chat singole e di gruppo, cifrate end-to-end | ✅ |
 | 4.9.7 | Set di obiettivi con barre e traguardo proprio; lo sblocco a mano salta ciò che è irraggiungibile | ✅ |
 | 4.9.8 | Notizie su Discord, Telegram, Home Assistant o un tuo indirizzo, ognuno con la propria scelta di messaggi e un pulsante di prova | ✅ |
+| 5.0.2 | Mostra e segnala i giochi gratis su Epic, GOG e Prime Gaming, con data di fine e link al negozio | ✅ |
 
 ## Comunità
 

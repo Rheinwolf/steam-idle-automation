@@ -4,6 +4,12 @@
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [5.0.2] – 2026-12-25
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
+
 ## [4.9.8] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

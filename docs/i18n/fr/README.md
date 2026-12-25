@@ -435,6 +435,7 @@ steam-idle serve playtime
 | 4.9.6 | Messagerie entre le PC et les téléphones : discussions à deux et en groupe, chiffrées de bout en bout | ✅ |
 | 4.9.7 | Ensembles de succès avec barres et objectif propre ; le déblocage à la main ignore ce qui est hors de portée | ✅ |
 | 4.9.8 | Messages vers Discord, Telegram, Home Assistant ou votre propre adresse, chacun avec son choix de messages et un bouton de test | ✅ |
+| 5.0.2 | Affiche et signale les jeux gratuits chez Epic, GOG et Prime Gaming, avec date de fin et lien vers la boutique | ✅ |
 
 ## Communauté
 

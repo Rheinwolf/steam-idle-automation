@@ -121,3 +121,12 @@ Kijkt elke N uur naar nieuwe weggeefacties (`free_watch_hours`, 0 = uit) en clai
 Toont de gratis licenties op je account met soort (game, demo, DLC, software) en prestaties. Verwijder wat je niet wilt (bijv. alle demo's). **Games met prestaties zijn standaard beschermd.**
 
 **Waarom toonde Free Packages ineens ~29.000 regels in plaats van ~24.700?** Tot 3.8.7 voegde de complete Steam-catalogus zo'n 4.600 aangekondigde maar niet uitgebrachte (*Binnenkort beschikbaar*) games toe die Steam gratis noemt. Geen demo's. Sinds 3.8.8 blijven ze in de cache en verschijnen pas als ze uit zijn.
+
+## Gratis games bij andere winkels (5.0.2)
+
+Kijkt wat Epic, GOG en Prime Gaming weggeven en laat het je weten. Aanmelden bij deze winkels is niet nodig en er wordt niets voor je opgehaald: de knop opent de winkelpagina, de rest doe je zelf. Voor Prime is een betaald Amazon Prime-lidmaatschap nodig, en Amazon noemt geen einddatum.
+
+- **Eén lijst voor drie winkels:** *Gratis pakketten → Epic, GOG, Prime* toont wat Epic, GOG en Prime Gaming nu weggeven, tot wanneer, en wat is aangekondigd. Eén klik opent de winkelpagina.
+- **Meldt het op tijd:** nieuwe gratis games worden gemeld op de pc, op de telefoon en desgewenst op Discord en dergelijke. Onder ‘Geavanceerd’ kun je een herinnering voor het einde en aangekondigde games toevoegen. Wat je afvinkt, wordt nooit meer genoemd.
+- **Geen aanmelding, niets ophalen:** de app leest alleen openbare pagina's. De game haal je zelf; de app is de vriend die ‘gratis pizza!’ roept, maar hem niet thuisbezorgt.
+- **Eerlijk over Prime:** Amazon noemt alleen de begindag, nooit het einde, dus staat er ‘einde niet genoemd’. Voor Prime-games is een betaald Amazon Prime-lidmaatschap nodig.

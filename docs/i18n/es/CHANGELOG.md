@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Añadido – Juegos gratis de otras tiendas
+- **Una lista para tres tiendas:** *Paquetes gratis → Epic, GOG, Prime* muestra qué regalan ahora Epic, GOG y Prime Gaming, hasta cuándo, y qué está anunciado. Un clic abre la página de la tienda.
+- **Avisa a tiempo:** los nuevos juegos gratis se anuncian en el PC, en el móvil y, si quieres, en Discord y similares. En «Avanzado» puedes añadir un recordatorio antes del final y los juegos anunciados. Lo que marques no se vuelve a mencionar.
+- **Sin iniciar sesión y sin reclamar:** la aplicación solo lee páginas públicas. Conseguir el juego es cosa tuya; es el amigo que grita «¡pizza gratis!», pero no te la lleva a casa.
+- **Sincera con Prime:** Amazon solo indica el día de inicio, nunca el final, así que la lista dice «sin fecha de fin». Los juegos de Prime requieren una suscripción de pago a Amazon Prime.
+
 ## [4.9.8] – 2026-12-25
 
 ### Añadido – Avisos a Discord, Telegram y más

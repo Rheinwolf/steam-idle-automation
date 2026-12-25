@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 4.9.6 | Messenger between the PC and the phones: single and group chats, end-to-end encrypted | ✅ |
 | 4.9.7 | Achievement sets with bars and a goal of their own; unlocking by hand skips what is out of reach | ✅ |
 | 4.9.8 | News to Discord, Telegram, Home Assistant or an address of your own, each with its own choice of messages and a test button | ✅ |
+| 5.0.2 | Shows and reports free games at Epic, GOG and Prime Gaming, with end date and link to the store page | ✅ |
 
 ## For developers
 

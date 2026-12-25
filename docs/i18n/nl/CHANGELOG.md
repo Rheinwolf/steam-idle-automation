@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Toegevoegd – Gratis games bij andere winkels
+- **Eén lijst voor drie winkels:** *Gratis pakketten → Epic, GOG, Prime* toont wat Epic, GOG en Prime Gaming nu weggeven, tot wanneer, en wat is aangekondigd. Eén klik opent de winkelpagina.
+- **Meldt het op tijd:** nieuwe gratis games worden gemeld op de pc, op de telefoon en desgewenst op Discord en dergelijke. Onder ‘Geavanceerd’ kun je een herinnering voor het einde en aangekondigde games toevoegen. Wat je afvinkt, wordt nooit meer genoemd.
+- **Geen aanmelding, niets ophalen:** de app leest alleen openbare pagina's. De game haal je zelf; de app is de vriend die ‘gratis pizza!’ roept, maar hem niet thuisbezorgt.
+- **Eerlijk over Prime:** Amazon noemt alleen de begindag, nooit het einde, dus staat er ‘einde niet genoemd’. Voor Prime-games is een betaald Amazon Prime-lidmaatschap nodig.
+
 ## [4.9.8] – 2026-12-25
 
 ### Toegevoegd – Berichten naar Discord, Telegram en meer

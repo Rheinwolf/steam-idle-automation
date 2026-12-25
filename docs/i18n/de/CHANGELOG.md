@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.0.2] – 2026-12-25
+
+### Neu – Gratis-Spiele anderer Läden
+- **Eine Liste für drei Läden:** *Free Packages → Epic, GOG, Prime* zeigt, was Epic, GOG und Prime Gaming gerade verschenken, bis wann, und was angekündigt ist. Ein Klick öffnet die Laden-Seite.
+- **Sagt rechtzeitig Bescheid:** Neue Gratis-Spiele werden am PC, auf dem Handy und auf Wunsch bei Discord und Co. gemeldet. Unter „Erweitert“ gibt es dazu eine Erinnerung vor dem Ende und angekündigte Spiele. Was du abhakst, wird nie wieder erwähnt.
+- **Keine Anmeldung, kein Abholen:** Die App liest nur öffentliche Seiten der Läden. Das Spiel holst du selbst; sie ist der Kumpel, der „Gratis-Pizza!“ ruft, sie dir aber nicht nach Hause trägt.
+- **Ehrlich bei Prime:** Amazon nennt nur den Tag, an dem ein Spiel beginnt, nie das Ende. Deshalb steht dort „Ende nicht genannt“. Prime-Spiele brauchen eine bezahlte Amazon-Prime-Mitgliedschaft.
+
 ## [4.9.8] – 2026-12-25
 
 ### Neu – Meldungen an Discord, Telegram und mehr
