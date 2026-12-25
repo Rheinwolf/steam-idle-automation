@@ -80,19 +80,20 @@ class SweepTest(unittest.TestCase):
     def test_automatic_clean_up_is_off_from_the_first_window_to_the_end(self):
         """Other threads run before the engine starts and after it has stopped; the window is there both times."""
         from steam_idle.qt_ui import main, updates, window
-        from steam_idle.qt_ui.live import Live
+        from steam_idle.qt_ui.sweep import Sweeper
         from steam_idle.config import Settings
         seen = {}
 
         class Window:
             def __init__(self, *_args):
                 seen["building"] = gc.isenabled()
-                self.live, self.stopper = Live(Settings()), mock.Mock(exit_wait=5)
+                sweeper = Sweeper()         # as in Live, whose engine would leave files open
+                self.live, self.stopper = mock.Mock(start=sweeper.start), mock.Mock(exit_wait=5)
+                self.live.stop.side_effect = lambda wait: sweeper.stop()
                 self.updates, self.left, self.start = mock.Mock(spec=updates.Updates), mock.Mock(), self.begin
                 self.updates.finish.side_effect = lambda: seen.update(ending=gc.isenabled())
 
             def begin(self, _argv):
-                self.live.engine.run = lambda: None
                 self.live.start()
                 seen["open"] = gc.isenabled()
 
@@ -108,8 +109,7 @@ class SweepTest(unittest.TestCase):
                 mock.patch("steam_idle.config.set_cache_dir"), mock.patch("steam_idle.config.set_log_dir"), \
                 mock.patch("steam_idle.folder_move.pending", return_value=False), \
                 mock.patch("steam_idle.version_back.come_back"), \
-                mock.patch("steam_idle.update_tools.wait_for_old_version"), \
-                mock.patch("steam_idle.cache_store.close_all"):
+                mock.patch("steam_idle.update_tools.wait_for_old_version"):
             self.assertEqual(main.main(["x"]), 0)
         self.assertEqual(seen, {"building": False, "open": False, "ending": False})
 
