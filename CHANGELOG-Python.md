@@ -12,6 +12,16 @@ A version that is missing here contains no changes to this program.
 - **“Swap cards” in the settings:** What each of you may get, how many copies stay, foil cards, finished badges, price limit, skipped games and the pause between two inventories. In a narrow window the inventory now shows a list instead of cut-off tabs.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
+## [4.9.7] – 2026-12-25
+
+### Achievement sets with goals
+- **Tab “Sets”:** Right-click a game → achievements → “Sets”. Every update, DLC or class that Steam lists as a set gets its own row with a bar, what is still to go and what is out of reach.
+- **A goal per set:** 50%, a plain number or 0 to leave a set alone. “Unlock up to the goal” unlocks exactly that much, by default the most common ones first.
+- **The run keeps to it:** Once every set is at its goal, the game is checked off and its place goes to the next one. A new goal opens it again.
+- **By hand too:** Achievements of a missing DLC and archived ones are marked 🧩 and left out when you unlock them yourself, as the run already did.
+- **An honest result:** The program looks again after saving and says how many Steam left out, refused or took back.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

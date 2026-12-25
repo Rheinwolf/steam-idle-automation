@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -580,6 +580,18 @@ GROUPS: tuple[Group, ...] = (
             number("dlc_retry_days", *dlc_sets.LIMITS["dlc_retry_days"], needs=on("dlc_check")),
             number("dlc_click_minutes", *dlc_sets.LIMITS["dlc_click_minutes"], needs=on("dlc_check")),
         )),
+        Section("achs_title", (
+            switch("achs_on"),
+            switch("achs_run", hint="achs_run_hint"),
+            number("achs_goal", 0, 100, 5, hint="achs_goal_hint"),
+            number("achs_goal_dlc", 0, 100, 5),
+            choice("achs_pick", _pairs("achs_pick_", ach_sets.PICKS)),
+            choice("achs_sort", _pairs("achs_sort_", ach_sets.SORTS), needs=on("achs_on")),
+            choice("achs_show", _pairs("achs_show_", ach_sets.SHOWS), needs=on("achs_on")),
+            switch("achs_single", needs=on("achs_on")),
+            switch("achs_column"),
+            switch("achs_english"),
+        ), "achs_hint"),
         Section("pace_group", (
             choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
             Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
@@ -1026,6 +1038,7 @@ GROUPS: tuple[Group, ...] = (
             switch("achv_confirm"),
             switch("achv_fetch_percent"),
             switch("achv_allow_protected"),
+            switch("achv_allow_closed", hint="achv_allow_closed_hint"),
             choice("achv_default_filter", _pairs("achv_show_", stats_editor.ACHV_FILTERS)),
         )),
         Section("editor_section_safety", (

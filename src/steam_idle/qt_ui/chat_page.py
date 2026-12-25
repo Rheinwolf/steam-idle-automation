@@ -139,6 +139,9 @@ class ChatPage(QWidget):
     def s(self):
         return self.win.settings
 
+    def delegates(self) -> tuple:
+        return self.list.scrollDelegate, self.area.delegate
+
     # -- layout ------------------------------------------------------------------------------------
     def _tool(self, icon, key: str, fn) -> TransparentToolButton:
         b = TransparentToolButton(icon, self)

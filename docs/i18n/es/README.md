@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 4.9.4 | Inicio relámpago: la ventana se abre en cuanto está listo el resumen, las demás páginas llegan en un momento tranquilo | ✅ |
 | 4.9.5 | Gestionar móviles: lista de todos los móviles vinculados, permisos para cada uno (solo ver, controlar, admin), desconectar uno solo | ✅ |
 | 4.9.6 | Mensajería entre el PC y los móviles: chats individuales y de grupo, cifrados de extremo a extremo | ✅ |
+| 4.9.7 | Conjuntos de logros con barras y objetivo propio; el desbloqueo manual omite lo inalcanzable | ✅ |
 | 5.0.3 | Cambiar cromos repetidos uno por uno con amigos | ✅ |
 
 ## Comunidad

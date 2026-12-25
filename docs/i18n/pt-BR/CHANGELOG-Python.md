@@ -12,6 +12,16 @@ Uma versão que não aparece aqui não traz mudanças para este programa.
 - **“Trocar cartas” nas configurações:** o que cada um pode receber, quantas cópias ficam, cartas brilhantes, insígnias prontas, limite de preço, jogos pulados e a pausa entre dois inventários. Em uma janela estreita o inventário agora mostra uma lista em vez de abas cortadas.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
+## [4.9.7] – 2026-12-25
+
+### Conjuntos de conquistas com metas
+- **Aba “Conjuntos”:** Clique direito em um jogo → conquistas → “Conjuntos”. Cada atualização, DLC ou classe que a Steam lista como conjunto ganha uma linha com barra, o que falta e o que está fora de alcance.
+- **Uma meta por conjunto:** 50%, um número ou 0 para não mexer. “Desbloquear até a meta” desbloqueia exatamente isso, por padrão as mais comuns primeiro.
+- **O modo automático respeita:** Quando todos os conjuntos atingem a meta, o jogo é marcado e a vaga passa ao próximo. Uma meta nova o reabre.
+- **À mão também:** Conquistas de uma DLC em falta e as arquivadas recebem 🧩 e são ignoradas no desbloqueio manual, como o modo automático já fazia.
+- **Um resultado honesto:** Depois de salvar, o programa confere de novo e diz quantas a Steam ignorou, recusou ou desfez.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

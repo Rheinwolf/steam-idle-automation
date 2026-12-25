@@ -12,6 +12,16 @@ Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 - **„Karten tauschen“ in den Einstellungen:** Was jeder bekommen darf, wie viele Stück bleiben, Glanzkarten, fertige Abzeichen, Preisgrenze, ausgelassene Spiele und die Pause zwischen zwei Inventaren. In einem schmalen Fenster zeigt das Inventar jetzt eine Auswahlliste statt abgeschnittener Reiter.
 - **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
 
+## [4.9.7] – 2026-12-25
+
+### Achievement-Sets mit Zielen
+- **Reiter „Sets“:** Rechtsklick auf ein Spiel → Achievements → „Sets“. Jedes Update, jedes DLC und jede Klasse, die Steam als Set führt, bekommt eine eigene Zeile mit Balken, dem, was noch fehlt, und dem, was unerreichbar ist.
+- **Ein Ziel je Set:** 50%, eine feste Zahl oder 0, damit ein Set zu bleibt. „Bis zum Ziel freischalten“ schaltet genau so viel frei, standardmäßig die häufigsten zuerst.
+- **Der Lauf hält sich daran:** Sind alle Sets am Ziel, wird das Spiel abgehakt und der Platz geht ans nächste. Ein neues Ziel öffnet es wieder.
+- **Auch von Hand:** Achievements fehlender DLCs und archivierte sind mit 🧩 markiert und werden beim Freischalten von Hand ausgelassen, wie es der Lauf schon tat.
+- **Ein ehrliches Ergebnis:** Nach dem Speichern sieht das Programm noch einmal nach und sagt, wie viele Steam ausgelassen, abgelehnt oder zurückgenommen hat.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 4.9.4 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
 | 4.9.5 | Manage phones: a list of all paired phones, rights for each one (look only, control, admin), signing off single phones | ✅ |
 | 4.9.6 | Messenger between the PC and the phones: single and group chats, end-to-end encrypted | ✅ |
+| 4.9.7 | Achievement sets with bars and a goal of their own; unlocking by hand skips what is out of reach | ✅ |
 | 5.0.3 | Swap spare trading cards one for one with friends | ✅ |
 
 ## For developers
