@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.9.5] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [4.9.1] – 2026-12-25
 
 ### Corrigé – La fenêtre se figeait alors que seul l'arrière-plan travaillait

@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Modificato – Avvio lampo e grandi pulizie
+- **La finestra si apre molto prima:** Prima costruiva tutte e nove le pagine prima di mostrare la prima. Ora si apre con la panoramica. Nel nostro ambiente di prova ci sono voluti 0,9 secondi invece di circa 3; sul tuo PC dipende dal PC.
+- **Le altre pagine seguono in silenzio:** Vengono preparate una dopo l'altra mentre mouse e tastiera riposano. Una pagina su cui fai clic è subito pronta. Nelle impostazioni puoi scegliere diversamente: solo quando vengono aperte (risparmia memoria) o tutte prima che appaia la finestra.
+- **Grandi pulizie:** Circa 50 funzioni e valori che nulla usava più sono spariti. Impostazioni, dati e funzioni restano come sono.
+
 ## [4.8.9] – 2026-12-25
 
 ### Aggiunto – Internet assente: continuare, poi confrontare

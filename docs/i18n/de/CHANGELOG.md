@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.9.5] – 2026-12-25
+
+### Geändert – Blitzstart und Großputz
+- **Das Fenster geht viel früher auf:** Bisher baute es alle neun Seiten, bevor es die erste zeigte. Jetzt öffnet es sich mit der Übersicht. In unserer Testumgebung dauerte das 0,9 statt rund 3 Sekunden; wie viel es auf deinem PC ist, hängt vom PC ab.
+- **Die anderen Seiten folgen leise:** Sie werden nacheinander vorbereitet, während Maus und Tastatur ruhen. Eine angeklickte Seite ist sofort da. In den Einstellungen geht es auch anders: erst beim Öffnen (spart Arbeitsspeicher) oder alle, bevor das Fenster erscheint.
+- **Großputz:** Rund 50 Funktionen und Werte, die nichts mehr benutzte, sind weg. Deine Einstellungen, Daten und Funktionen bleiben, wie sie sind.
+
 ## [4.8.9] – 2026-12-25
 
 ### Neu – Internet-Ausfall: weiterlaufen, danach vergleichen

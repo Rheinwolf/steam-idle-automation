@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | App Android: rifatta da zero nello stile Pixel | ✅ |
 | 4.8.9 | Internet assente: i giochi continuano, poi l'app confronta con Steam e un pannello sul telefono mostra il risultato | ✅ |
 | 4.9.1 | Meno blocchi: Free Packages, inventario e statistiche non fermano più la finestra | ✅ |
+| 4.9.5 | Avvio lampo: la finestra si apre appena la panoramica è pronta, le altre pagine seguono in un momento tranquillo | ✅ |
 
 ## Comunità
 
