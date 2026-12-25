@@ -467,6 +467,24 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `mh_rest_minutes` | 5 | Break after "too many requests" (minutes, doubles each time) (4.8.2) |
 | `mh_cap_gb` | 10 | This file may grow to at most (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Always leave this much free on the drive (GB) (4.8.2) |
+| `swap_need` | missing | Swap cards – You get (5.0.3) |
+| `swap_fair` | missing | Swap cards – The other person gets (5.0.3) |
+| `swap_keep` | 1 | Swap cards – How many of each card you keep (5.0.3) |
+| `swap_max` | 20 | Swap cards – At most this many swaps per offer (0 = all) (5.0.3) |
+| `swap_foil` | on | Swap cards – Swap foil cards too (foil only for foil) (5.0.3) |
+| `swap_skip_full` | on | Swap cards – Leave out badges that are already at the highest level (5.0.3) |
+| `swap_keep_theirs` | 1 | Swap cards – How many of each card the other person keeps (5.0.3) |
+| `swap_max_loss` | 0.0 | Swap cards – Your card may be worth at most this much more (0 = any amount) (5.0.3) |
+| `swap_skip_games` | – | Swap cards – Skip these games (AppIDs) (5.0.3) |
+| `swap_remember_days` | 3 | Swap cards – Set the cards of an opened offer aside for so many days (0 = no) (5.0.3) |
+| `swap_most` | 50 | Swap cards – At most this many people per search (0 = all) (5.0.3) |
+| `swap_pause` | 8 | Swap cards – Pause between two questions (seconds) (5.0.3) |
+| `swap_login` | off | Swap cards – Read with your own login (also shows inventories open to friends only) (5.0.3) |
+| `swap_fill` | on | Swap cards – Name the cards in the link to the trade page (5.0.3) |
+| `swap_only` | off | Swap cards – Only list people with matching swaps (5.0.3) |
+| `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (5.0.3) |
+| `swap_people` | [] | Swap cards – Add person (5.0.3) |
+| `swap_hidden` | [] | Swap cards – Never ask this person (5.0.3) |
 | `mw_on` | on | Price alarm – Check the prices of the watch list (recommended) (4.9.9) |
 | `mw_minutes` | 30 | Price alarm – Check every … minutes (4.9.9) |
 | `mw_desktop` | on | Price alarm – Message on this PC (4.9.9) |

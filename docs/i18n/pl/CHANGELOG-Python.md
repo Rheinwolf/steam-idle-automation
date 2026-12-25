@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.0.3] – 2026-12-25
+
+### Dodano – Wymiana zdublowanych kart ze znajomymi
+- **„Wymiana kart” w ekwipunku:** program porównuje twoje zdublowane karty z publicznymi ekwipunkami znajomych i pokazuje wymiany jeden za jeden, zawsze ta sama gra i ten sam rodzaj. Inne osoby dodasz ich linkiem wymiany.
+- **Tylko patrzy:** program nigdy nie wysyła, nie przyjmuje ani nie potwierdza oferty. Pokazuje dokładną listę i otwiera stronę wymiany Steam w przeglądarce; ofertę składasz, wysyłasz i potwierdzasz samodzielnie. Wiadomość na czat jest gotowa do skopiowania.
+- **„Wymiana kart” w ustawieniach:** co każdy może dostać, ile sztuk zostaje, karty foliowane, ukończone odznaki, limit ceny, pomijane gry i przerwa między ekwipunkami. W wąskim oknie ekwipunek pokazuje teraz listę zamiast uciętych kart.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [5.0.2] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

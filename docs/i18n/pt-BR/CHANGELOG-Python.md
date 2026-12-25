@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.0.3] – 2026-12-25
+
+### Adicionado – Trocar cartas repetidas com amigos
+- **“Troca de cartas” no inventário:** o programa compara suas cartas repetidas com os inventários públicos dos seus amigos e lista trocas uma por uma, sempre do mesmo jogo e tipo. Você pode adicionar outras pessoas com o link de troca delas.
+- **Ele só olha:** o programa nunca envia, aceita ou confirma uma oferta. Ele mostra a lista exata e abre a página de troca da Steam no navegador; você monta a oferta, envia e confirma. Uma mensagem para o chat fica pronta para copiar.
+- **“Trocar cartas” nas configurações:** o que cada um pode receber, quantas cópias ficam, cartas brilhantes, insígnias prontas, limite de preço, jogos pulados e a pausa entre dois inventários. Em uma janela estreita o inventário agora mostra uma lista em vez de abas cortadas.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [5.0.2] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

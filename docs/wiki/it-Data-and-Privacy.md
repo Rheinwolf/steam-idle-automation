@@ -25,6 +25,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `inventory_log` / `steam_cache.db` (4.7.8) | Cronologia dell'inventario: Quanti ne avevi di ogni oggetto e quando, con i prezzi. Esiste solo qui: «Aggiorna» non cambia nulla e l'eliminazione è definitiva. |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Mercato di Steam: ogni oggetto del mercato di Steam con prezzo e offerte. Aggiorna ripercorre il mercato e non elimina nulla. |
 | `market_history.db` (4.8.2) | Andamenti dei prezzi del mercato: Quanto costava prima ogni oggetto del mercato di Steam, in un file a parte (market_history.db). Aggiornare continua a caricare ciò che manca. |
+| `card_swaps` / `steam_cache.db` (5.0.3) | La tua lista amici e le carte delle persone con cui hai confrontato. |
 | `market_watch.json` (4.9.9) | Lista osservati / Avviso di prezzo |
 | `own_games.json` (4.1.5) | i tuoi giochi degli ultimi minuti, così il programma successivo non li scambia per un altro dispositivo |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |

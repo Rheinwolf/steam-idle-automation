@@ -443,6 +443,7 @@ steam-idle serve playtime
 | 5.0.0 | Kein seltener Absturz mehr, während das Fenster auf- oder zugeht | ✅ |
 | 5.0.1 | iPhone-App: Der Messenger geht in der Demo und sagt Bescheid, wenn der Schlüsselbund zu ist | ✅ |
 | 5.0.2 | Zeigt und meldet Gratis-Spiele bei Epic, GOG und Prime Gaming, mit Ablaufdatum und Link zur Laden-Seite | ✅ |
+| 5.0.3 | Doppelte Sammelkarten eins zu eins mit Freunden tauschen | ✅ |
 
 ## Community
 

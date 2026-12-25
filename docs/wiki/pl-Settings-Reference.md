@@ -467,6 +467,24 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `mh_rest_minutes` | 5 | Przerwa po „zbyt wielu żądaniach” (minuty, za każdym razem podwójna) (4.8.2) |
 | `mh_cap_gb` | 10 | Największy rozmiar tego pliku (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Zawsze zostaw wolne na dysku (GB) (4.8.2) |
+| `swap_need` | missing | Wymiana kart – Dostajesz (5.0.3) |
+| `swap_fair` | missing | Wymiana kart – Druga osoba dostaje (5.0.3) |
+| `swap_keep` | 1 | Wymiana kart – Ile sztuk każdej karty zatrzymujesz (5.0.3) |
+| `swap_max` | 20 | Wymiana kart – Najwyżej tyle wymian w ofercie (0 = wszystkie) (5.0.3) |
+| `swap_foil` | on | Wymiana kart – Wymieniaj też karty foliowane (tylko foliowana za foliowaną) (5.0.3) |
+| `swap_skip_full` | on | Wymiana kart – Pomijaj odznaki, które mają już najwyższy poziom (5.0.3) |
+| `swap_keep_theirs` | 1 | Wymiana kart – Ile sztuk każdej karty zatrzymuje druga osoba (5.0.3) |
+| `swap_max_loss` | 0.0 | Wymiana kart – Twoja karta może być warta najwyżej tyle więcej (0 = bez znaczenia) (5.0.3) |
+| `swap_skip_games` | – | Wymiana kart – Pomijaj te gry (AppID) (5.0.3) |
+| `swap_remember_days` | 3 | Wymiana kart – Rezerwuj karty z otwartej oferty na tyle dni (0 = nie) (5.0.3) |
+| `swap_most` | 50 | Wymiana kart – Najwyżej tyle osób na wyszukiwanie (0 = wszystkie) (5.0.3) |
+| `swap_pause` | 8 | Wymiana kart – Przerwa między pytaniami (sekundy) (5.0.3) |
+| `swap_login` | off | Wymiana kart – Czytaj z własnym logowaniem (pokazuje też ekwipunki tylko dla znajomych) (5.0.3) |
+| `swap_fill` | on | Wymiana kart – Podawaj karty w linku do strony wymiany (5.0.3) |
+| `swap_only` | off | Wymiana kart – Pokazuj tylko osoby z pasującymi wymianami (5.0.3) |
+| `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (5.0.3) |
+| `swap_people` | [] | Wymiana kart – Dodaj osobę (5.0.3) |
+| `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (5.0.3) |
 | `mw_on` | on | Alarm cenowy – Sprawdzaj ceny obserwowanych przedmiotów (zalecane) (4.9.9) |
 | `mw_minutes` | 30 | Alarm cenowy – Sprawdzaj co … minut (4.9.9) |
 | `mw_desktop` | on | Alarm cenowy – Wiadomość na tym komputerze (4.9.9) |
