@@ -477,12 +477,33 @@ term_wrap	長行自動換行
 back	返回
 allow	允許
 pair_again	此應用程式已全新重寫。請重新配對一次電腦：在電腦上開啟「設定 → 手機遙控」，然後掃描 QR 碼。電腦上的內容保持不變。
-net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
 notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
 live_update	即時進度
 live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
 wallpaper	使用桌布顏色
 scheme_system	跟隨手機
+fleet_role_read	僅檢視
+fleet_role_control	控制
+fleet_role_admin	管理員
+fleet_roles	僅檢視：什麼都能看，什麼都不能改。控制：可以在這台電腦上啟動和停止。管理員：還可以管理其他手機。
+fleet_shared	瀏覽器或舊版應用程式（共用配對碼）
+fleet_seen	上次上線 %1$s · %2$s
+fleet_never	尚未出現
+fleet_rename	重新命名
+fleet_name	這支手機的名稱
+fleet_remove	登出
+fleet_remove_ask	要登出 %1$s 嗎？它會立即失去存取權，外出時也一樣。其他手機不受影響。配對碼會更換，因此瀏覽器和舊版應用程式需要新的配對碼。
+fleet_shared_ask	要更換共用配對碼嗎？瀏覽器和舊版應用程式將需要新的配對碼。擁有自己鑰匙的手機不受影響。
+fleet_removed	%1$s 已登出。
+fleet_admin_ask	要將 %1$s 設為管理員嗎？它將可以登出其他手機並變更其權限。
+fleet_way_home	Wi-Fi（在家）
+fleet_way_other	其他網路
+fleet_out_title	這支手機已被登出
+fleet_out_text	%1$s 不再允許這支手機連線。並沒有故障：您可以隨時重新配對，或在此移除這台電腦。
+fleet_title	管理手機
+fleet_mine	這支手機的權限
+fleet_me	這支手機
+net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
 net_state_offline	已斷網 %s，遊戲繼續執行。
 net_good	電腦斷過網，但一切正常
 net_good_sub	遊戲甚至都沒察覺。
@@ -507,27 +528,6 @@ net_li_free	Free Packages 已等待並繼續
 net_close	知道了
 net_checking	電腦斷過網，正在與 Steam 核對…
 net_title	網路中斷
-fleet_role_read	僅檢視
-fleet_role_control	控制
-fleet_role_admin	管理員
-fleet_roles	僅檢視：什麼都能看，什麼都不能改。控制：可以在這台電腦上啟動和停止。管理員：還可以管理其他手機。
-fleet_shared	瀏覽器或舊版應用程式（共用配對碼）
-fleet_seen	上次上線 %1$s · %2$s
-fleet_never	尚未出現
-fleet_rename	重新命名
-fleet_name	這支手機的名稱
-fleet_remove	登出
-fleet_remove_ask	要登出 %1$s 嗎？它會立即失去存取權，外出時也一樣。其他手機不受影響。配對碼會更換，因此瀏覽器和舊版應用程式需要新的配對碼。
-fleet_shared_ask	要更換共用配對碼嗎？瀏覽器和舊版應用程式將需要新的配對碼。擁有自己鑰匙的手機不受影響。
-fleet_removed	%1$s 已登出。
-fleet_admin_ask	要將 %1$s 設為管理員嗎？它將可以登出其他手機並變更其權限。
-fleet_way_home	Wi-Fi（在家）
-fleet_way_other	其他網路
-fleet_out_title	這支手機已被登出
-fleet_out_text	%1$s 不再允許這支手機連線。並沒有故障：您可以隨時重新配對，或在此移除這台電腦。
-fleet_title	管理手機
-fleet_mine	這支手機的權限
-fleet_me	這支手機
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

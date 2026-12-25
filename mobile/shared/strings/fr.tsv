@@ -477,12 +477,33 @@ term_wrap	Renvoi à la ligne
 back	Retour
 allow	Autoriser
 pair_again	Cette application a été entièrement refaite. Associe ton PC une nouvelle fois : sur le PC, ouvre Paramètres → Télécommande mobile et scanne le code QR. Rien ne change sur le PC.
-net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
 notify_blocked	Android bloque les notifications de cette application. Autorise-les dans les paramètres du téléphone.
 live_update	Progression en direct
 live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
 wallpaper	Couleurs du fond d’écran
 scheme_system	Comme le téléphone
+fleet_role_read	Lecture seule
+fleet_role_control	Commande
+fleet_role_admin	Admin
+fleet_roles	Lecture seule : voit tout, ne change rien. Commande : lance et arrête des choses sur ce PC. Admin : peut aussi gérer les autres téléphones.
+fleet_shared	Navigateur ou ancienne application (code commun)
+fleet_seen	Vu pour la dernière fois %1$s · %2$s
+fleet_never	Pas encore vu
+fleet_rename	Renommer
+fleet_name	Nom de ce téléphone
+fleet_remove	Déconnecter
+fleet_remove_ask	Déconnecter %1$s ? Il est exclu immédiatement, en déplacement aussi. Les autres téléphones restent. Le code d'association change : navigateurs et anciennes applications ont besoin du nouveau.
+fleet_shared_ask	Renouveler le code commun ? Les navigateurs et les anciennes applications auront besoin du nouveau. Les téléphones avec leur propre clé restent.
+fleet_removed	%1$s est déconnecté.
+fleet_admin_ask	Faire de %1$s un admin ? Il pourra alors déconnecter d'autres téléphones et modifier leurs droits.
+fleet_way_home	Wi-Fi (à la maison)
+fleet_way_other	un autre réseau
+fleet_out_title	Ce téléphone a été déconnecté
+fleet_out_text	%1$s ne laisse plus entrer ce téléphone. Rien n'est cassé : associez-le de nouveau quand vous voulez, ou retirez le PC ici.
+fleet_title	Gérer les téléphones
+fleet_mine	Droits de ce téléphone
+fleet_me	ce téléphone
+net_ask	Android demande ton accord avant qu’une application puisse joindre les appareils de ton réseau domestique. Sans cette autorisation, l’application ne trouve pas ton PC à la maison.
 net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
 net_good	Le PC était hors ligne, mais tout va bien
 net_good_sub	Les jeux n'ont rien remarqué.
@@ -507,27 +528,6 @@ net_li_free	Free Packages a attendu et continue
 net_close	D'accord
 net_checking	Le PC était hors ligne. Comparaison avec Steam…
 net_title	Panne d'internet
-fleet_role_read	Lecture seule
-fleet_role_control	Commande
-fleet_role_admin	Admin
-fleet_roles	Lecture seule : voit tout, ne change rien. Commande : lance et arrête des choses sur ce PC. Admin : peut aussi gérer les autres téléphones.
-fleet_shared	Navigateur ou ancienne application (code commun)
-fleet_seen	Vu pour la dernière fois %1$s · %2$s
-fleet_never	Pas encore vu
-fleet_rename	Renommer
-fleet_name	Nom de ce téléphone
-fleet_remove	Déconnecter
-fleet_remove_ask	Déconnecter %1$s ? Il est exclu immédiatement, en déplacement aussi. Les autres téléphones restent. Le code d'association change : navigateurs et anciennes applications ont besoin du nouveau.
-fleet_shared_ask	Renouveler le code commun ? Les navigateurs et les anciennes applications auront besoin du nouveau. Les téléphones avec leur propre clé restent.
-fleet_removed	%1$s est déconnecté.
-fleet_admin_ask	Faire de %1$s un admin ? Il pourra alors déconnecter d'autres téléphones et modifier leurs droits.
-fleet_way_home	Wi-Fi (à la maison)
-fleet_way_other	un autre réseau
-fleet_out_title	Ce téléphone a été déconnecté
-fleet_out_text	%1$s ne laisse plus entrer ce téléphone. Rien n'est cassé : associez-le de nouveau quand vous voulez, ou retirez le PC ici.
-fleet_title	Gérer les téléphones
-fleet_mine	Droits de ce téléphone
-fleet_me	ce téléphone
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)
