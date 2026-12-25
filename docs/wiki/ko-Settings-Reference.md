@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
 | `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
 | `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
+| `start_pages` | `quiet` | 개요 뒤의 페이지: `quiet` = 시작 후 한가할 때 준비(권장) · `needed` = 열 때만(메모리 절약) · `together` = 창이 나타나기 전에 모두 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 다음 페이지 전 마우스 정지 시간(초) (0–30) (4.9.4) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |

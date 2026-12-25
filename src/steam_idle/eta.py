@@ -11,7 +11,6 @@ from __future__ import annotations
 import heapq
 import json
 import math
-import os
 import time
 from collections import deque
 from dataclasses import dataclass, field, replace
@@ -739,7 +738,6 @@ TOTAL_POOL_DEFAULT = 32
 TOTAL_MAX_ARRIVAL_EVENTS = 4000
 # Safety net: never simulate more than this many jobs (beyond: jobs are batched).
 TOTAL_MAX_JOBS = 60000
-TOTAL_STAGES = ("free", "achievements", "playtime")
 
 
 @dataclass

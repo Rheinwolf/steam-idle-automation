@@ -39,6 +39,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `start_wait_seconds` | `3` | `staged`: genel bakış geldikten sonra beklenecek saniye (0–120) |
 | `start_pause_seconds` | `2` | `staged`: iki bölüm arasındaki saniye (0–60) |
 | `start_limit_seconds` | `90` | `staged`: bu kadar saniye sonra genel bakış olmadan devam et (10–600) |
+| `start_pages` | `quiet` | Genel bakışın ardındaki sayfalar: `quiet` = Başlangıçtan sonra sakin bir anda hazırla (önerilir) · `needed` = Yalnızca ben açınca (bellek tasarrufu) · `together` = Hepsi pencere görünmeden önce (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Sonraki sayfadan önce farenin durma süresi (saniye) (0–30) (4.9.4) |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |

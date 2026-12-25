@@ -10,6 +10,12 @@
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.4] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [4.9.3] – 2026-12-25
 
 ### 추가 – Steam 외 게임의 세이브, 더 안전한 레지스트리

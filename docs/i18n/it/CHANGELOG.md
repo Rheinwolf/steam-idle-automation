@@ -17,6 +17,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
 - **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
 
+## [4.9.4] – 2026-12-25
+
+### Modificato – Avvio lampo e grandi pulizie
+- **La finestra si apre molto prima:** Prima costruiva tutte e nove le pagine prima di mostrare la prima. Ora si apre con la panoramica. Nel nostro ambiente di prova ci sono voluti 0,9 secondi invece di circa 3; sul tuo PC dipende dal PC.
+- **Le altre pagine seguono in silenzio:** Vengono preparate una dopo l'altra mentre mouse e tastiera riposano. Una pagina su cui fai clic è subito pronta. Nelle impostazioni puoi scegliere diversamente: solo quando vengono aperte (risparmia memoria) o tutte prima che appaia la finestra.
+- **Grandi pulizie:** Circa 50 funzioni e valori che nulla usava più sono spariti. Impostazioni, dati e funzioni restano come sono.
+
 ## [4.9.2] – 2026-12-25
 
 ### Aggiunto – Ritmo di sblocco secondo profili reali

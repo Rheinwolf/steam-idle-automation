@@ -39,6 +39,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `start_wait_seconds` | `3` | `staged`: seconden wachten zodra het overzicht er is (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconden tussen twee onderdelen (0–60) |
 | `start_limit_seconds` | `90` | `staged`: na zoveel seconden ook zonder overzicht doorgaan (10–600) |
+| `start_pages` | `quiet` | Pagina's achter het overzicht: `quiet` = Opbouwen op een rustig moment na de start (aanbevolen) · `needed` = Pas als ik ze open (bespaart geheugen) · `together` = Allemaal voordat het venster verschijnt (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Rust van de muis vóór de volgende pagina (seconden) (0–30) (4.9.4) |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |

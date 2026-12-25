@@ -39,6 +39,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `start_wait_seconds` | `3` | `staged`: segundos de espera cuando ya está el resumen (0–120) |
 | `start_pause_seconds` | `2` | `staged`: segundos entre dos partes (0–60) |
 | `start_limit_seconds` | `90` | `staged`: seguir sin el resumen tras estos segundos (10–600) |
+| `start_pages` | `quiet` | Páginas detrás del resumen: `quiet` = Prepararlas en un momento tranquilo tras el inicio (recomendado) · `needed` = Solo cuando las abro (ahorra memoria) · `together` = Todas antes de que aparezca la ventana (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Reposo del ratón antes de la página siguiente (segundos) (0–30) (4.9.4) |
 | `close_action` | preguntar | qué hace la X de la ventana: `ask` (preguntar), `tray` (seguir junto al reloj) o `quit` (salir) |
 | `minimize_to_tray` | desactivado | el botón Minimizar también oculta la ventana junto al reloj |
 | `tray_always` | sí | Mostrar siempre el icono junto al reloj mientras el programa esté abierto (4.3.0) |

@@ -17,6 +17,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
 - **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
 
+## [4.9.4] – 2026-12-25
+
+### Changed – Quick start and spring clean
+- **The window opens much sooner:** It used to build all nine pages before it showed the first one. Now it opens with the overview. In our test environment that took 0.9 instead of about 3 seconds; how much it is on your PC depends on the PC.
+- **The other pages follow quietly:** They are prepared one after the other while mouse and keyboard rest. A page you click is there at once. In the settings you can choose instead: only when opened (saves memory) or all before the window appears.
+- **Spring clean:** About 50 functions and values that nothing used any more are gone. Your settings, data and functions stay as they are.
+
 ## [4.9.2] – 2026-12-25
 
 ### Added – Unlock pace after real profiles

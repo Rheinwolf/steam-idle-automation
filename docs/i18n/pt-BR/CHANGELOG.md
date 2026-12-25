@@ -17,6 +17,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
 - **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
 
+## [4.9.4] – 2026-12-25
+
+### Alterado – Início relâmpago e faxina geral
+- **A janela abre muito antes:** Antes ela montava as nove páginas antes de mostrar a primeira. Agora abre com a visão geral. No nosso ambiente de teste isso levou 0,9 segundo em vez de cerca de 3; no seu PC depende do PC.
+- **As outras páginas vêm em silêncio:** Elas são preparadas uma após a outra enquanto o mouse e o teclado descansam. Uma página clicada aparece na hora. Nas configurações você pode escolher outra forma: só ao abrir (economiza memória) ou todas antes de a janela aparecer.
+- **Faxina geral:** Cerca de 50 funções e valores que nada mais usava foram removidos. Suas configurações, dados e funções continuam como estão.
+
 ## [4.9.2] – 2026-12-25
 
 ### Adicionado – Ritmo de desbloqueio conforme perfis reais

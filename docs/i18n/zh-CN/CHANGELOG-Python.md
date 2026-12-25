@@ -10,6 +10,12 @@
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.4] – 2026-12-25
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [4.9.3] – 2026-12-25
 
 ### 新增 – 非 Steam 游戏的存档，更安全的注册表存档

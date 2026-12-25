@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：概览显示后等待的秒数 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：两部分之间的秒数 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：超过此秒数后没有概览也继续 (10–600) |
+| `start_pages` | `quiet` | 概览之外的页面: `quiet` = 启动后在空闲时准备（推荐） · `needed` = 仅在我打开时（节省内存） · `together` = 在窗口出现之前全部准备 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 准备下一页前鼠标需静止（秒） (0–30) (4.9.4) |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |

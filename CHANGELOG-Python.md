@@ -10,6 +10,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.4] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
 ## [4.9.3] – 2026-12-25
 
 ### Added – Savegames of games that are not from Steam, safer registry saves

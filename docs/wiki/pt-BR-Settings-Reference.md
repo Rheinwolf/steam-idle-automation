@@ -39,6 +39,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `start_wait_seconds` | `3` | `staged`: segundos de espera depois da visão geral (0–120) |
 | `start_pause_seconds` | `2` | `staged`: segundos entre duas partes (0–60) |
 | `start_limit_seconds` | `90` | `staged`: continuar sem a visão geral após estes segundos (10–600) |
+| `start_pages` | `quiet` | Páginas por trás da visão geral: `quiet` = Prepará-las num momento calmo após o início (recomendado) · `needed` = Só quando eu as abrir (poupa memória) · `together` = Todas antes de a janela aparecer (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Repouso do rato antes da página seguinte (segundos) (0–30) (4.9.4) |
 | `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
 | `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |
