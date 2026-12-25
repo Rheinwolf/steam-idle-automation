@@ -36,6 +36,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla wszystkich 
 | `free_live.json` (4.2.7) | znaleziska na żywo i darmowe pakiety przed premierą (lista zmian Steam) |
 | `phone_push.json` (4.3.1) | oczekujące wiadomości push, dzisiejszy licznik i godzina alarmu offline |
 | `morning_report.json` (4.3.9) | Zdjęcie twojej biblioteki do porannego raportu i ostatni raport |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Komunikator: klucze i czaty tego komputera, zaszyfrowane, oraz zapieczętowane listy czekające na odbiorcę |
 | `rgb_restore.json` (4.5.2) | Poprzednie podświetlenie komputera, aby mogło wrócić; istnieje tylko, gdy program nim steruje |
 | `steam_login_profile/phone_login.json` (4.4.6) | Logowanie do Steam przez telefon: Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
@@ -66,6 +67,7 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 - Pilot w telefonie: telefon ↔ komputer bezpośrednio, szyfrowane.
 - Pilot poza domem (4.5.9, tylko jeśli go skonfigurujesz): zapieczętowane wiadomości idą przez twoje własne konto Cloudflare. Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
 - Powiadomienia – prosto z aplikacji w telefonie (4.7.5): Powiadomienia są dobrowolne. Aplikacja sama pyta twój komputer o nowości. Tylko jeśli umieścisz klucz push od Apple we własnej skrzynce Cloudflare, skrzynka ta zapamiętuje adres push tego iPhone'a, a Apple dostarcza krótką ogólną wiadomość bez nazw gier. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
+- Komunikator (4.9.6): Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami. Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
 
 ## Sekrety
 

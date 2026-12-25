@@ -102,6 +102,21 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
 - **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
 
+## Mensajería entre el PC y los móviles, cifrada de extremo a extremo (4.9.6)
+
+- **Escribíos:** La nueva página *Mensajería* envía mensajes del PC al móvil y de vuelta. Con varios móviles hay chats individuales y grupos, también de móvil a móvil. En casa por wifi, fuera por tu propio buzón de Cloudflare.
+- **Cifrada de extremo a extremo:** El dispositivo que envía sella cada mensaje y solo los destinatarios pueden abrirlo. Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo. Las claves viejas se tiran con regularidad, y un móvil desvinculado no recibe mensajes nuevos.
+- **Alto secreto:** Cubre los mensajes hasta que alguien los toque, haz que se destruyan tras leerlos, compara un número de seguridad de 60 cifras o destrúyelo todo con un botón.
+- **Tú decides:** Qué revela un aviso, si los demás ven que has leído algo, cuánto tiempo se quedan los mensajes y cada cuánto cambian las claves. «Qué está protegido» dice en la app qué es seguro y qué no.
+
+**Qué está protegido**
+
+- Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo.
+- El PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
+- Las claves de las cartas se cambian con regularidad y se tiran. Lo que alguien grabe hoy ya no se podrá abrir en unas semanas, ni siquiera con un dispositivo robado.
+- No está protegido: un dispositivo desbloqueado o infectado, las capturas de pantalla, quien mire por encima de tu hombro. Hasta comparar el número de seguridad, la primera clave se acepta por confianza. Futuros ordenadores cuánticos podrían abrir cartas grabadas.
+- Ningún experto externo ha revisado esta mensajería. Para códigos nucleares de verdad, sigue usando el teléfono rojo.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.

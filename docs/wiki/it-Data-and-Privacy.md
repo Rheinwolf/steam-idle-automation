@@ -36,6 +36,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `free_live.json` (4.2.7) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |
 | `phone_push.json` (4.3.1) | messaggi push in attesa, conteggio di oggi e ora dell'allarme offline |
 | `morning_report.json` (4.3.9) | Immagine della tua libreria per il rapporto del buongiorno e l'ultimo rapporto |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Messenger: chiavi e chat di questo PC, cifrate, e lettere sigillate che aspettano ancora il destinatario |
 | `rgb_restore.json` (4.5.2) | La precedente illuminazione del PC, per poterla ripristinare; presente solo finché il programma la controlla |
 | `steam_login_profile/phone_login.json` (4.4.6) | Accesso a Steam con il telefono: Conserva questo accesso cifrato e rinnovalo da solo |
 | `keys_redeemed.json` | chiavi riscattate, **mascherate** |
@@ -66,6 +67,7 @@ Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A
 - Telecomando: telefono ↔ PC direttamente, cifrato.
 - Telecomando fuori casa (4.5.9, solo se lo configuri): i messaggi sigillati passano dal tuo account Cloudflare. Cloudflare vede indirizzi internet, ora e dimensione, ma non il contenuto.
 - Notifiche – direttamente dall'app del telefono (4.7.5): Le notifiche sono facoltative. L'app chiede da sola le novità al tuo PC. Solo se metti una chiave push di Apple nella tua casella Cloudflare, quella casella conserva l'indirizzo push di questo iPhone e Apple consegna un breve messaggio generico, senza nomi di giochi. L'app separata ntfy è un'altra via, con le sue regole.
+- Messenger (4.9.6): Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo. Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
 
 ## Segreti
 

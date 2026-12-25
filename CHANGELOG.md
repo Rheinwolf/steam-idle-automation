@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Added – Messenger between PC and phones, end-to-end encrypted
+- **Write to each other:** The new page *Messenger* sends messages from the PC to a phone and back. With several phones there are single chats and groups, from phone to phone too. At home over Wi-Fi, on the road over your own Cloudflare mailbox.
+- **End-to-end encrypted:** The sending device seals every message, and only the receiving ones can open it. Neither Cloudflare nor, between two phones, the PC in the middle can read it. Old keys are thrown away regularly, and a phone that was signed off gets no new messages.
+- **Top secret:** Cover messages until somebody taps them, let them destroy themselves after reading, compare a 60-digit safety number, or destroy everything with one button.
+- **You decide:** What a notification gives away, whether others see that you have read something, how long messages stay and how often the keys change. In the app “What is protected” says what is safe and what is not.
+- **Honest note:** No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
+
 ## [4.9.5] – 2026-12-25
 
 ### Added – Manage phones: every phone with a key and rights of its own

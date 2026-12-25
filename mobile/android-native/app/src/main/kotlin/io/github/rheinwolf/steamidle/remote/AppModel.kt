@@ -3,10 +3,12 @@ package io.github.rheinwolf.steamidle.remote
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
+import io.github.rheinwolf.steamidle.remote.core.ChatClient
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
@@ -39,14 +41,18 @@ import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import io.github.rheinwolf.steamidle.remote.watch.Letter
+import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.IOException
 
 enum class Conn { Connecting, Online, Offline, Auth, Locked, TooNew, Cert, Out }
 
@@ -56,6 +62,8 @@ interface Phone {
     fun sync() {}
     val lineRuns: Boolean get() = true
     suspend fun check() {}
+    /** The user reads this chat: its notification can go. */
+    fun readChat(pc: String, chat: String) {}
     object None : Phone
 }
 
@@ -147,6 +155,8 @@ class AppModel(
         again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
         termJob?.cancel(); terminal.reset()
+        chat = null; chatError = ""; drafts.clear()
+        viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
         viewModelScope.launch { refresh(); loadDetails() }
     }
@@ -162,7 +172,7 @@ class AppModel(
         }
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
-            withContext(disk) { store.save(id, null) }
+            withContext(disk) { store.save(id, null); store.forgetChat(id) }
             set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id))
             withContext(disk) { phone.sync() }
             openId = null
@@ -400,6 +410,60 @@ class AppModel(
         if (!has("pings")) return
         val period = prefs.pingPeriod
         ask { it.pings(PingHistory.since(period, System.currentTimeMillis())) }?.let { if (prefs.pingPeriod == period) pingHistory = it }
+    }
+
+    // ---- messenger ----
+    /** The letters and keys for the open PC; the service that waits for news uses the same ones. */
+    var chat by mutableStateOf<ChatClient?>(null); private set
+    /** The PC offers it, and knows this phone by its own key. */
+    val chatOn get() = has("chat") && current?.own == true
+    /** The messenger is on the screen: look for letters often. */
+    var chatting by mutableStateOf(false)
+    var chatError by mutableStateOf(""); private set
+    /** What was typed and not sent, only in memory. */
+    val drafts = HashMap<String, String>()
+    /** A chat from a notification, until the pages have opened it; empty = the list of chats. */
+    var wantedChat by mutableStateOf<String?>(null)
+
+    fun openChat(pc: String, id: String) {
+        viewModelScope.launch {
+            snapshotFlow { loaded }.first { it }
+            if (pcs.none { it.id == pc }) return@launch
+            if (openId != pc) open(pc)
+            wantedChat = id
+        }
+    }
+
+    /** Changes something in the messenger, then the letters go out. */
+    fun talk(work: (ChatClient) -> Unit) {
+        val c = chat ?: return
+        viewModelScope.launch {
+            try { withContext(disk) { work(c) } } catch (e: IOException) { message = e.message } // no room left on the phone
+            syncChat()
+        }
+    }
+
+    suspend fun syncChat() {
+        val pc = current ?: return; val c = chat ?: return
+        if (!chatOn) return
+        try {
+            val news = withContext(Dispatchers.IO) { c.sync(api(pc).post) }
+            if (openId != pc.id) return
+            chatError = ""
+            Letter.of(c.now, news.filter { News.looking != "${pc.id}|${it.chat}" }, if (prefs.chatNote == "off") "off" else "name").lastOrNull()?.let { message = it.text }
+        } catch (e: Refused) {
+            if (openId == pc.id) chatError = e.message.orEmpty()
+        } catch (_: IOException) { } // the letters wait; the banner says why the PC does not answer
+    }
+
+    /** The fuse of a message has burnt down. */
+    fun burn(c: ChatClient) { viewModelScope.launch { try { withContext(disk) { c.tidy() } } catch (_: IOException) { } } }
+
+    /** This chat lies open in front of the user, or null when it is put away. */
+    fun look(id: String?) {
+        val pc = openId ?: return
+        News.looking = if (id == null) "" else "$pc|$id"
+        if (id != null) phone.readChat(pc, id)
     }
 
     // ---- messages ----

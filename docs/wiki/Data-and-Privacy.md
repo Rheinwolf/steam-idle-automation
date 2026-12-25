@@ -36,6 +36,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `free_live.json` (4.2.7) | live finds and free packages that are not out yet (Steam's list of changes) |
 | `phone_push.json` (4.3.1) | push messages still waiting, today's count and the time of the offline alarm |
 | `morning_report.json` (4.3.9) | Picture of your library for the good-morning report, and the last report |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Messenger: keys and chats of this PC, encrypted, and sealed letters still waiting for their reader |
 | `rgb_restore.json` (4.5.2) | The old PC lighting, so that it can come back; only there while the program controls it |
 | `steam_login_profile/phone_login.json` (4.4.6) | Steam sign-in with the phone: Keep this sign-in encrypted and renew it by itself |
 | `keys_redeemed.json` | redeemed keys, **masked** |
@@ -66,6 +67,7 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 - Phone remote: phone ↔ PC directly, encrypted.
 - Phone remote on the road (4.5.9, only if you set it up): sealed messages pass through your own Cloudflare account. Cloudflare sees internet addresses, time and size, but not the content.
 - Notifications – straight from the phone app (4.7.5): Notifications are optional. The app asks your PC for news by itself. Only if you put an Apple push key into your own Cloudflare mailbox, that mailbox keeps this iPhone's push address and Apple delivers a short general message; names of games are not in it. The separate app ntfy is another way, with its own rules.
+- Messenger (4.9.6): Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle. The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
 
 ## Secrets
 

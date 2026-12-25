@@ -23,7 +23,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library rank tripwire events ping changelog game/1245620 game/1245620+ start demo demo/library demo/game/900000001; do
+  for page in log outage home main home+ playtime achievements free library rank tripwire events ping changelog game/1245620 game/1245620+ start demo demo/library demo/game/900000001 demo/chats demo/talk/pc; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -40,12 +40,13 @@ for lang in $langs; do
     esac
     video=""
     if [ "$page" = log ]; then
-      xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/$lang-log.mp4" & video=$!
-      sleep 2
+      xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/$lang-log.mp4" 2> "$out/video.log" & video=$!
+      # a slow Mac needs many seconds; stopped before it records, simctl never ends (v4.9.6)
+      for _ in $(seq 60); do ! grep -q "Recording started" "$out/video.log" || break; sleep 1; done
     fi
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
-    [ -z "$video" ] || { kill -INT "$video"; wait "$video" || true; }
+    [ -z "$video" ] || { kill -INT "$video"; (sleep 60; kill -9 "$video" 2>/dev/null) & wait "$video" || true; }
     xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island

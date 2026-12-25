@@ -14,6 +14,12 @@
 - **정직한 결과:** 저장 후 다시 확인해 Steam이 제외, 거부, 취소한 개수를 알려 줍니다.
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
+## [4.9.6] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
@@ -35,11 +41,13 @@
 - **잘린 값 없음:** Unity 게임은 일부 숫자를 특이한 형태로 저장하는데, 예전 백업은 이를 절반으로 잘랐습니다. 이제 바이트 그대로 보존됩니다. 새 옵션: 모든 사용자용 키, 새 값 유지 또는 정확히 복원, 크기 제한. Linux에서 Proton으로 실행하는 게임의 레지스트리 세이브는 아직 지원하지 않습니다.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

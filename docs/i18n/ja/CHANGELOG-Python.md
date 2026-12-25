@@ -14,6 +14,12 @@
 - **正直な結果：** 保存後にもう一度確認し、Steam で対象外、拒否、取り消しになった件数を知らせます。
 - **Tests:** +27 (`tests/test_ach_sets.py`)
 
+## [4.9.6] – 2026-12-25
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
@@ -35,11 +41,13 @@
 - **値が途中で切れない：** Unity のゲームは一部の数値を特殊な形で保存し、これまでのバックアップでは半分に切れていました。今後は 1 バイトも変えずに保存します。新しい設定：全ユーザー共通のキー、新しい値を残すか完全に戻すか、サイズの上限。Linux の Proton で動くゲームのレジストリのセーブにはまだ対応していません。
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

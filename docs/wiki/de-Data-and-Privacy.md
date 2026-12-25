@@ -36,6 +36,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `free_live.json` (4.2.7) | Live-Funde und noch nicht erschienene Gratis-Pakete (Steams Änderungsliste) |
 | `phone_push.json` (4.3.1) | wartende Push-Meldungen, Zähler für heute und Zeitpunkt des Offline-Alarms |
 | `morning_report.json` (4.3.9) | Foto deiner Bibliothek für den Guten-Morgen-Bericht und der letzte Bericht |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Messenger: Schlüssel und Chats dieses PCs, verschlüsselt, und versiegelte Briefe, die noch auf ihren Empfänger warten |
 | `rgb_restore.json` (4.5.2) | Die alte PC-Beleuchtung, damit sie zurückkommen kann; nur da, solange das Programm sie steuert |
 | `steam_login_profile/phone_login.json` (4.4.6) | Steam-Anmeldung übers Handy: Diese Anmeldung verschlüsselt merken und selbst erneuern |
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
@@ -66,6 +67,7 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 - Handy-Fernbedienung: Handy ↔ PC direkt, verschlüsselt.
 - Handy-Fernbedienung unterwegs (4.5.9, nur wenn du sie einrichtest): Versiegelte Nachrichten laufen über dein eigenes Cloudflare-Konto. Cloudflare sieht Internetadressen, Zeit und Größe, aber nicht den Inhalt.
 - Benachrichtigungen – direkt aus der Handy-App (4.7.5): Benachrichtigungen sind freiwillig. Die App fragt deinen PC selbst nach Neuigkeiten. Nur wenn du einen Push-Schlüssel von Apple in dein eigenes Cloudflare-Postfach legst, merkt sich dieses Postfach die Push-Adresse dieses iPhones, und Apple stellt eine kurze allgemeine Meldung zu; Spielnamen stehen nicht darin. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
+- Messenger (4.9.6): Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte. Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
 
 ## Geheimnisse
 

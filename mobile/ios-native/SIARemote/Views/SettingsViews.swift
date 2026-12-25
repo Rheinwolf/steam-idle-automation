@@ -13,6 +13,7 @@ struct PCSettingsView: View {
     @State private var pairing = false
     @State private var testing = false
     @State private var fleet = false
+    @State private var chat = false
 
     var body: some View {
         if let pc = model.current {
@@ -56,6 +57,10 @@ struct PCSettingsView: View {
                         if me.admin { Button { fleet = true } label: { Label(t("fleet_title"), systemImage: "ipad.and.iphone") } }
                     } footer: { Text(t("fleet_roles")) }
                     .listRowBackground(rowBackground)
+                }
+
+                if model.chatOn {
+                    Section { Button { chat = true } label: { Label(t("ch_title"), systemImage: "message") } }.listRowBackground(rowBackground)
                 }
 
                 if model.ping?.canPush == true, model.can("push_on") { PushSection().listRowBackground(rowBackground) }
@@ -105,6 +110,9 @@ struct PCSettingsView: View {
             .sheet(isPresented: $appSettings) { AppSettingsView() }
             .sheet(isPresented: $pairing) { PairView() }
             .sheet(isPresented: $fleet) { FleetView() }
+            .sheet(isPresented: $chat) {
+                NavigationStack { ChatSettingsView().toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { chat = false } } } }
+            }
         }
     }
 

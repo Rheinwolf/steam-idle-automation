@@ -102,6 +102,21 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
 - **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
 
+## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)
+
+- **Écrivez-vous :** La nouvelle page *Messagerie* envoie des messages du PC au téléphone et inversement. Avec plusieurs téléphones, il y a des discussions à deux et des groupes, aussi de téléphone à téléphone. À la maison par le Wi-Fi, en déplacement par votre propre boîte aux lettres Cloudflare.
+- **Chiffrée de bout en bout :** L'appareil de l'expéditeur scelle chaque message et seuls les destinataires peuvent l'ouvrir. Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Les anciennes clés sont jetées régulièrement, et un téléphone déconnecté ne reçoit plus de nouveaux messages.
+- **Top secret :** Masquez les messages jusqu'à ce qu'on les touche, laissez-les se détruire après lecture, comparez un numéro de sécurité à 60 chiffres ou détruisez tout d'un seul bouton.
+- **Vous décidez :** Ce qu'une notification révèle, si les autres voient que vous avez lu, combien de temps les messages restent et à quelle fréquence les clés changent. « Ce qui est protégé » dit dans l'app ce qui est sûr et ce qui ne l'est pas.
+
+**Ce qui est protégé**
+
+- Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire.
+- Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
+- Les clés des lettres sont remplacées régulièrement puis jetées. Ce que quelqu'un enregistre aujourd'hui ne s'ouvre plus quelques semaines plus tard, même avec un appareil volé.
+- Non protégé : un appareil déverrouillé ou infecté, les captures d'écran, quelqu'un qui regarde par-dessus votre épaule. Tant que le numéro de sécurité n'est pas comparé, la première clé est crue sur parole. De futurs ordinateurs quantiques pourraient ouvrir des lettres enregistrées.
+- Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.

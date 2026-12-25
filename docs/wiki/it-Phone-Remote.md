@@ -102,6 +102,21 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
 - **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
 
+## Messenger tra PC e telefoni, cifrato end-to-end (4.9.6)
+
+- **Scrivetevi:** La nuova pagina *Messenger* manda messaggi dal PC al telefono e viceversa. Con più telefoni ci sono chat singole e gruppi, anche da telefono a telefono. A casa con il Wi-Fi, fuori casa con la tua casella Cloudflare.
+- **Cifrato end-to-end:** Il dispositivo del mittente sigilla ogni messaggio e solo i destinatari possono aprirlo. Non lo leggono né Cloudflare né, tra due telefoni, il PC in mezzo. Le vecchie chiavi vengono buttate regolarmente, e un telefono scollegato non riceve nuovi messaggi.
+- **Top secret:** Copri i messaggi finché qualcuno non li tocca, falli autodistruggere dopo la lettura, confronta un numero di sicurezza di 60 cifre o distruggi tutto con un pulsante.
+- **Decidi tu:** Cosa rivela una notifica, se gli altri vedono che hai letto, quanto restano i messaggi e ogni quanto cambiano le chiavi. «Cosa è protetto» dice nell'app che cosa è sicuro e che cosa no.
+
+**Cosa è protetto**
+
+- Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo.
+- Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
+- Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ciò che qualcuno registra oggi fra qualche settimana non si apre più, nemmeno con un dispositivo rubato.
+- Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
+- Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.

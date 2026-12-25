@@ -1,3 +1,4 @@
+import CryptoKit
 import XCTest
 @testable import SIARemote
 
@@ -359,9 +360,60 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).paidRank)     // an older PC
     }
 
+    // MARK: - messenger (v4.9.6)
+
+    @MainActor func testNotesOfTheMessenger() {
+        L10n.setUp(preferred: ["en"])
+        var s = ChatState(now: 1)
+        s.me = "me"
+        let card = ChatCard(s: "", k: "", t: 1, g: "")
+        s.people = ["a": ChatPerson(name: "Pixel", kind: "phone", card: card)]
+        let secret = ChatMsg(id: "1", from: "a", t: 1, text: "00000000", secret: true), open = ChatMsg(id: "2", from: "a", t: 2, text: "Cow saved")
+        s.chats = ["a": ChatTalk(msgs: [secret, open])]
+        func words(_ note: String, _ news: [ChatMsg]) -> String { ChatNote.of(s, news.map { NewMsg(chat: "a", msg: $0) }, note).map { "\($0.chat)|\($0.title)|\($0.text)" }.joined() }
+        XCTAssertEqual(words("off", [open]), "")
+        XCTAssertFalse(words("some", [open]).contains("Pixel"))
+        XCTAssertTrue(words("name", [open]).contains("Pixel")); XCTAssertFalse(words("name", [open]).contains("Cow"))
+        XCTAssertTrue(words("full", [open]).contains("Cow saved")); XCTAssertFalse(words("full", [secret]).contains("00000000"))
+        var p = AppPrefs()
+        XCTAssertEqual(ApplePush.words(p)["chat"], t("ch_note_one"))
+        p.chatNote = "off"
+        XCTAssertNil(ApplePush.words(p)["chat"])
+        p.resetDesign()
+        XCTAssertEqual(p.chatNote, "off") // nobody expects the look of the app to change this
+    }
+
+    @MainActor func testChatsLieSealedOnThePhone() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString), key = SymmetricKey(size: .bits256)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let safe = ChatVault(folder: folder) { key }, first = try safe.chat("ab12")
+        _ = try await first.sync(ChatLine(api: API(pc: Demo.pc())))
+        withExtendedLifetime(safe) { XCTAssertTrue(first.write("pc", "00000000")) } // without its vault a chat is not saved
+        let raw = try Data(contentsOf: folder.appending(path: "ab12"))
+        XCTAssertNil(raw.range(of: Data("00000000".utf8))); XCTAssertNil(raw.range(of: Data("seed".utf8)))
+        XCTAssertEqual(try ChatVault(folder: folder) { key }.chat("ab12").state, first.state)
+        XCTAssertNotEqual(try ChatVault(folder: folder) { SymmetricKey(size: .bits256) }.chat("ab12").state.seed, first.state.seed)
+        XCTAssertThrowsError(try ChatVault(folder: folder) { throw ChatVault.Shut() }.chat("ab12"))
+        let vault = ChatVault(folder: folder) { key }, old = try vault.chat("ab12")
+        vault.forget("ab12"); old.wipe()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: folder.appending(path: "ab12").path))
+    }
+
+    @MainActor func testTheDemoWritesBack() async throws {
+        let line = ChatLine(api: API(pc: Demo.pc())), chat = ChatClient()
+        _ = try await chat.sync(line)
+        XCTAssertEqual(chat.state.people.filter { $0.value.canGet }.count, chat.state.people.count)
+        XCTAssertTrue(chat.write("pc", "00000000", secret: true, burn: 60))
+        _ = try await chat.sync(line)
+        let news = try await chat.sync(line)
+        XCTAssertEqual(news.map(\.chat), ["pc"]); XCTAssertEqual(news.first?.msg.secret, true); XCTAssertEqual(news.first?.msg.burn, 60)
+        XCTAssertEqual(chat.state.chats["pc"]?.msgs.first?.read, ["pc"])
+    }
+
     // MARK: - v4.4.8
 
     func testRoutes() {
+        for route in [Route.chats, .talk(id: "pc"), .talk(id: "g:0123456789abcdef")] { XCTAssertEqual(Route(url: route.url), route) }
         XCTAssertEqual(Route(url: URL(string: "steamidle://game/440")!), .game(appid: 440, name: ""))
         XCTAssertEqual(Route(url: URL(string: "steamidle://rank")!), .rank)
         XCTAssertNil(Route(url: URL(string: "steamidle://game/none")!))

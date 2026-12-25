@@ -538,6 +538,76 @@ fleet_out_text	%1$s 不再允許這支手機連線。並沒有故障：您可以
 fleet_title	管理手機
 fleet_mine	這支手機的權限
 fleet_me	這支手機
+ch_title	訊息
+ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
+ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。
+ch_no_msgs	還沒有訊息。說句載入史冊的話吧。
+ch_input	訊息
+ch_send	傳送
+ch_secret	極機密
+ch_covered	極機密。點一下閱讀。
+ch_burn	閱後即焚
+ch_burn_0	永不
+ch_burn_10	10 秒
+ch_burn_60	1 分鐘
+ch_burn_3600	1 小時
+ch_burn_86400	1 天
+ch_day_7	7 天
+ch_day_14	14 天
+ch_day_30	30 天
+ch_day_90	90 天
+ch_day_365	1 年
+ch_waiting	等待中
+ch_sent	已傳送
+ch_failed	未送達
+ch_read	已讀
+ch_group_new	新增群組
+ch_group_name	群組名稱
+ch_group_edit	編輯群組
+ch_group_left	你已不在此群組中。
+ch_group_owner	只有建立群組的裝置才能更改它。
+ch_delete_chat	刪除聊天
+ch_delete_chat_ask	要在此裝置上刪除這個聊天嗎？其他人的會保留。如果是群組，你會退出。
+ch_delete_msg	刪除訊息
+ch_delete_msg_ask	要刪除這則訊息嗎？如果是你傳的，其他裝置上也會消失。
+ch_copy	複製
+ch_you	你
+ch_gone	此裝置已取消配對。你仍可閱讀聊天內容。
+ch_no_rights	電腦不允許這支手機傳送訊息。
+ch_number	安全碼
+ch_number_hint	請在兩台裝置上核對這些數字。如果相同，就沒有人夾在中間。
+ch_number_same	號碼一致
+ch_unchecked	已加密，尚未核對號碼
+ch_checked	已加密並核對
+ch_key_new	%1$s 出示了新金鑰。重新安裝後屬正常，否則可疑。在你同意之前不會傳送任何內容。
+ch_key_accept	接受新金鑰
+ch_safe	受保護的內容
+ch_safe_1	每則訊息都在傳送裝置上加封，只能在接收裝置上開啟（採用 X25519 和 AES-256 的 HPKE，並以 Ed25519 簽章）。Cloudflare 無法讀取，兩支手機之間的電腦也無法讀取。
+ch_safe_2	電腦能看到誰在何時傳訊息給誰以及大致的長度。Cloudflare 只能看到有東西經過。
+ch_safe_3	信件金鑰會定期更換並丟棄。今天被截獲的內容，幾週後即使有被偷的裝置也無法開啟。
+ch_safe_4	不受保護的情況：已解鎖或中毒的裝置、螢幕截圖、在你背後偷看的人。在核對安全碼之前，首個金鑰只是憑信任接受。未來的量子電腦也許能開啟被截獲的信件。
+ch_safe_5	沒有外部專家審查過這個訊息功能。真正的核密碼請繼續使用紅色電話。
+ch_off_pc	電腦上的訊息功能已關閉。
+ch_missing	電腦未提供訊息功能。需要 4.9.6 或更新的版本、加密連線，並在設定中開啟訊息功能。
+ch_note_one	新訊息
+ch_note_from	來自 %1$s 的新訊息
+ch_note_many	新訊息：%1$s 則
+ch_wipe	銷毀所有訊息
+ch_wipe_ask	要刪除此裝置上的所有訊息嗎？無法復原，間諜也不行。
+ch_earlier	更早的訊息
+chat_note	新訊息通知
+chat_note_off	無
+chat_note_some	僅提示有訊息
+chat_note_name	誰傳的
+chat_note_full	也顯示內容
+chat_receipts	向他人顯示已讀
+chat_secret	遮住新訊息（極機密）
+chat_burn	新訊息閱後即焚
+chat_key_days	信件金鑰更換間隔
+chat_keep_days	此裝置上的訊息保留
+ch_day_1	1 天
+chat_shots	禁止對聊天截圖
+chat_shade	在 App 切換器中遮住聊天
 net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
 net_state_offline	已斷網 %s，遊戲繼續執行。
 net_good	電腦斷過網，但一切正常

@@ -1,21 +1,46 @@
 package io.github.rheinwolf.steamidle.remote.watch
 
 import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.EventPage
+import io.github.rheinwolf.steamidle.remote.core.NewMsg
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
 import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.t
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 
+/** The notification about one chat; [chat] is empty when it does not say which. */
+data class Letter(val chat: String, val title: String, val text: String) {
+    companion object {
+        /** As much as the user wants to have on the lock screen. A secret message never shows its text. */
+        fun of(s: ChatState, news: List<NewMsg>, note: String): List<Letter> = when {
+            news.isEmpty() || note == "off" -> emptyList()
+            note == "some" -> listOf(Letter("", t("ch_title"), if (news.size > 1) t("ch_note_many", news.size) else t("ch_note_one")))
+            else -> news.groupBy { it.chat }.filterKeys { it in s.chats }.map { (chat, all) ->
+                val msg = all.last().msg
+                val from = listOf(s.title(msg.from), if (chat == msg.from) "" else s.title(chat)).filter { it.isNotEmpty() }.joinToString(" · ")
+                if (note == "full" && !msg.secret) Letter(chat, from, msg.text.take(200))
+                else Letter(chat, t("ch_title"), if (all.size > 1) "$from: ${t("ch_note_many", all.size)}" else t("ch_note_from", from))
+            }
+        }
+    }
+}
+
 /** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? */
-class News(private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit) {
+class News(
+    private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val ring: (pc: Pc, letter: Letter) -> Unit = { _, _ -> },
+    private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
+) {
 
     fun api(pc: Pc) = Api(pc) { work -> store.update(pc.id, work) }
 
@@ -33,7 +58,9 @@ class News(private val store: Store, private val connected: (Pc) -> Boolean = { 
             val page = api.events(seen.lastSeq, wait)
             // First contact, or the PC program was restarted (lower number): remember, don't report old news.
             if (seen.lastSeq >= 0 && page.seq >= seen.lastSeq) for (e in page.events) if (e.seq > seen.lastSeq) wording(e, prefs)?.let { show(pc, e.seq, it, false) }
+            if (seen.lastSeq < 0 || page.seq < seen.lastSeq || page.events.any { it.kind == "chat" && it.seq > seen.lastSeq }) unread += pc.id
             mind(pc, seen.copy(lastSeq = page.seq), true)
+            if (pc.own) letters(pc, prefs, api)
             return page
         } catch (e: SignedOut) {
             show(pc, OUT, t("fleet_out_text", pc.name), true)
@@ -47,12 +74,30 @@ class News(private val store: Store, private val connected: (Pc) -> Boolean = { 
         } // wrong code, locked, …: the PC answered, so it is not offline; the app shows the reason
     }
 
+    /** Fetches the letters of the messenger when the PC rang, and brings what still waits here. Not fetched now, it is tried again next time. */
+    private suspend fun letters(pc: Pc, prefs: Prefs, api: Api) {
+        try {
+            val chat = withContext(Dispatchers.IO) { store.chat(pc.id).apply { tidy() } }
+            if (pc.id in unread || chat.now.out.isNotEmpty()) {
+                val news = chat.sync(api.post)
+                unread -= pc.id
+                Letter.of(chat.now, news.filter { looking != "${pc.id}|${it.chat}" }, prefs.chatNote).forEach { ring(pc, it) }
+            }
+        } catch (_: Refused) {
+            unread -= pc.id // an older PC program, or the messenger is switched off there
+        } catch (_: IOException) { }
+    }
+
     /** Also a phone whose app is never opened gets its own key and keeps the way on the road up to date. */
     suspend fun settle(pc: Pc, api: Api) {
         val now = System.currentTimeMillis()
         if (now - (settled[pc.id] ?: 0) < SETTLE) return
         settled[pc.id] = now
-        try { api.settle(api.ping(), api.status()) } catch (_: IOException) { }
+        try {
+            val ping = api.ping()
+            api.settle(ping, api.status())
+            if (ping.has("chat")) unread += pc.id // new letter keys, and the others learn that this phone can be written to
+        } catch (_: IOException) { }
     }
 
     private fun mind(pc: Pc, seen: Watch, reachable: Boolean) {
@@ -69,6 +114,9 @@ class News(private val store: Store, private val connected: (Pc) -> Boolean = { 
     companion object {
         const val OFFLINE = -1
         const val OUT = -2
+        private val unread = ConcurrentHashMap.newKeySet<String>()
+        /** PC and chat that lie open in front of the user: no notification for those. */
+        @Volatile var looking = ""
         private const val SETTLE = 6 * 3_600_000L
         private val settled = ConcurrentHashMap<String, Long>()
 

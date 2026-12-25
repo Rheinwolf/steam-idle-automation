@@ -39,6 +39,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -130,7 +131,7 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 }
             }
         }
-        item { Strips(st, open) }
+        item { Strips(m, st, open) }
         item { PingCard(m) { open(Page.Pings) } }
     }
 }
@@ -194,9 +195,12 @@ private fun PairScope.Tile(
 }
 
 @Composable
-private fun Strips(st: Status, open: (Page) -> Unit) {
+private fun Strips(m: AppModel, st: Status, open: (Page) -> Unit) {
     val c = MaterialTheme.colorScheme
+    val talks = m.chat?.state?.collectAsState()?.value
     val rows = listOfNotNull(
+        if (!m.chatOn && talks?.chats.isNullOrEmpty()) null else Strip(Page.Chats, R.drawable.ic_chat, MaterialShapes.Cookie4Sided, t("ch_title"),
+            (talks?.unread ?: 0).let { if (it > 1) t("ch_note_many", it) else if (it == 1) t("ch_note_one") else t("ch_hint") }, c.secondaryContainer, c.onSecondaryContainer),
         st.tripwire?.takeIf { it.text("state") != "off" }?.let { w ->
             val bad = w.text("state") == "bad"
             Strip(Page.Tripwire, R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)
