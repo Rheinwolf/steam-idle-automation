@@ -4,6 +4,13 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.0.5] – 2026-12-25
+
+### Corrigido – Títulos errados nas configurações
+- **Os nomes certos voltaram:** “Celulares pareados” se chamava “Histórico de preços” e “Login na Steam pelo celular” se chamava “Playlists”, com a explicação errada. Duas partes do app usavam o mesmo nome interno para textos diferentes.
+- **Não acontece de novo:** um novo teste encontra nomes internos usados duas vezes.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

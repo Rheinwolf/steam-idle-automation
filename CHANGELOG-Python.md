@@ -4,6 +4,13 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.5] – 2026-12-25
+
+### Fixed – Wrong headings in the settings
+- **The right names are back:** “Paired phones” was called “Price history”, and “Steam sign-in with the phone” was called “Playlists”, each with the wrong explanation. Two parts of the app had used the same internal name for different texts.
+- **Cannot happen again:** a new test finds internal names that are used twice.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

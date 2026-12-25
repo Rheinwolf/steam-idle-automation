@@ -4,6 +4,13 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.5] – 2026-12-25
+
+### Düzeltildi – Ayarlarda yanlış başlıklar
+- **Doğru adlar geri döndü:** “Eşleştirilmiş telefonlar” bölümü “Fiyat geçmişi”, “Telefonla Steam girişi” bölümü “Oynatma listeleri” adını taşıyordu, üstelik yanlış açıklamayla. Uygulamanın iki parçası farklı metinler için aynı iç adı kullanmıştı.
+- **Bir daha olmaz:** yeni bir test iki kez kullanılan iç adları bulur.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

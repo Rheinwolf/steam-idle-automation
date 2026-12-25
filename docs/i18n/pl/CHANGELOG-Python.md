@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.0.5] – 2026-12-25
+
+### Naprawiono – Błędne nagłówki w ustawieniach
+- **Wróciły właściwe nazwy:** „Sparowane telefony” nazywało się „Historia cen”, a „Logowanie do Steam przez telefon” nazywało się „Playlisty”, z niewłaściwym objaśnieniem. Dwie części aplikacji używały tej samej nazwy wewnętrznej dla różnych tekstów.
+- **To się nie powtórzy:** nowy test znajduje nazwy wewnętrzne użyte dwa razy.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

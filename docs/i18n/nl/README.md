@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 5.0.2 | Toont en meldt gratis games bij Epic, GOG en Prime Gaming, met einddatum en link naar de winkelpagina | ✅ |
 | 5.0.3 | Dubbele ruilkaarten één tegen één ruilen met vrienden | ✅ |
 | 5.0.4 | Zelfvernietigingsmodus: de hele bibliotheek tegelijk | ✅ |
+| 5.0.5 | Opgelost: Verkeerde koppen in de instellingen | ✅ |
 
 ## Community
 

@@ -4,9 +4,12 @@ A missing key falls back silently to English, and a placeholder that is
 missing or misspelled in one language raises KeyError at runtime – only for
 users of that language. This test catches both before a release.
 """
+import ast
+import importlib
 import re
 import string
 import unittest
+from pathlib import Path
 
 from steam_idle import i18n
 
@@ -19,7 +22,31 @@ def _fields(text: str) -> set[str]:
     return names
 
 
+# on purpose: the second file adds lines to the text of the first one
+EXTENDED = {"ss_help"}
+
+
 class I18nConsistencyTest(unittest.TestCase):
+    def test_no_two_files_use_the_same_key(self):
+        """v5.0.5: the last file wins, and the other text is gone without a sound. So "Paired phones" was
+        called "Price history" for a while, and the Steam sign-in with the phone "Playlists"."""
+        owner, twice = {}, []
+        for path in sorted(Path(i18n.__file__).parent.glob("i18n_*.py")):
+            texts = getattr(importlib.import_module(f"steam_idle.{path.stem}"), "TEXTS", None)
+            for key, text in (texts or {}).get("en", {}).items():
+                first, known = owner.setdefault(key, (path.stem, text))
+                if known != text and key not in EXTENDED:       # the same text = one file hands on the other's table
+                    twice.append(f"{key}: {first} and {path.stem}")
+        self.assertGreater(len(owner), 1000)
+        self.assertEqual(twice, [])
+
+    def test_no_key_twice_in_one_table(self):
+        for path in sorted(Path(i18n.__file__).parent.glob("i18n*.py")):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if isinstance(node, ast.Dict):
+                    keys = [k.value for k in node.keys if isinstance(k, ast.Constant)]
+                    self.assertEqual(sorted({k for k in keys if keys.count(k) > 1}, key=str), [], f"{path.name}:{node.lineno}")
+
     def test_languages_listed_have_texts(self):
         for lang in i18n.LANGUAGE_NAMES:
             self.assertIn(lang, i18n.TEXTS, lang)

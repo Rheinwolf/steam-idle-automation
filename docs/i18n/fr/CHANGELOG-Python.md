@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.0.5] – 2026-12-25
+
+### Corrigé – Titres erronés dans les réglages
+- **Les bons noms sont de retour :** « Téléphones associés » s’appelait « Historique des prix » et « Connexion à Steam avec le téléphone » s’appelait « Playlists », avec la mauvaise explication. Deux parties de l’application utilisaient le même nom interne pour des textes différents.
+- **Cela n’arrivera plus :** un nouveau test trouve les noms internes utilisés deux fois.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

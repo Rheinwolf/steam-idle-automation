@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 5.0.2 | Mostra e segnala i giochi gratis su Epic, GOG e Prime Gaming, con data di fine e link al negozio | ✅ |
 | 5.0.3 | Scambiare carte doppie una a una con gli amici | ✅ |
 | 5.0.4 | Modalità autodistruzione: tutta la libreria insieme | ✅ |
+| 5.0.5 | Corretto: Titoli sbagliati nelle impostazioni | ✅ |
 
 ## Comunità
 

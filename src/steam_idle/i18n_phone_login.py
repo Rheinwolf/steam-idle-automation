@@ -8,12 +8,12 @@ from __future__ import annotations
 LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 _ROWS: dict[str, tuple[str, ...]] = {
-    "pl_title": (
+    "pln_title": (
         "Steam sign-in with the phone", "Steam-Anmeldung übers Handy", "Connexion à Steam avec le téléphone", "Inicio de sesión en Steam con el móvil",
         "Accesso a Steam con il telefono", "Login na Steam pelo celular", "Bij Steam aanmelden met de telefoon", "Logowanie do Steam przez telefon",
         "Вход в Steam через телефон", "Вхід у Steam через телефон", "Telefonla Steam girişi", "スマホで Steam にサインイン", "用手机登录 Steam", "用手機登入 Steam",
         "휴대폰으로 Steam 로그인", "تسجيل الدخول إلى Steam بالهاتف", "फ़ोन से Steam साइन-इन"),
-    "pl_hint": (
+    "pln_hint": (
         "When Free Packages needs a new sign-in, one tap in the phone app opens the official Steam app and you approve there. No password passes through this program. Needs the encrypted phone remote.",
         "Braucht Free Packages eine neue Anmeldung, öffnet ein Tipp in der Handy-App die offizielle Steam-App und du bestätigst dort. Kein Passwort läuft durch dieses Programm. Braucht die verschlüsselte Handy-Fernbedienung.",
         "Quand Free Packages a besoin d'une nouvelle connexion, un appui dans l'application du téléphone ouvre l'application officielle Steam, où vous confirmez. Aucun mot de passe ne passe par ce programme. Nécessite la télécommande chiffrée.",
@@ -65,7 +65,7 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "Free Packages wacht. Open de telefoonapp en meld je daar aan.", "Free Packages czeka. Otwórz aplikację na telefonie i tam się zaloguj.", "Free Packages ждёт. Откройте приложение на телефоне и выполните вход там.",
         "Free Packages чекає. Відкрийте застосунок на телефоні й увійдіть там.", "Free Packages bekliyor. Telefon uygulamasını açıp girişi oradan yapın.", "Free Packages が待機中です。スマホアプリを開いてサインインしてください。", "Free Packages 正在等待。请打开手机应用完成登录。",
         "Free Packages 正在等待。請開啟手機應用程式完成登入。", "Free Packages가 기다리고 있습니다. 휴대폰 앱을 열어 로그인하세요.", "ينتظر Free Packages. افتح تطبيق الهاتف وأتمم تسجيل الدخول هناك.", "Free Packages प्रतीक्षा में है। फ़ोन ऐप खोलें और वहीं साइन-इन पूरा करें।"),
-    "pl_started": (
+    "pln_started": (
         "The phone started a Steam sign-in.", "Das Handy hat eine Steam-Anmeldung gestartet.", "Le téléphone a lancé une connexion à Steam.", "El móvil ha iniciado un inicio de sesión en Steam.", "Il telefono ha avviato un accesso a Steam.",
         "O celular iniciou um login na Steam.", "De telefoon is een Steam-aanmelding gestart.", "Telefon rozpoczął logowanie do Steam.", "Телефон начал вход в Steam.", "Телефон почав вхід у Steam.", "Telefon bir Steam girişi başlattı.",
         "スマホが Steam へのサインインを開始しました。", "手机已开始登录 Steam。", "手機已開始登入 Steam。", "휴대폰이 Steam 로그인을 시작했습니다.", "بدأ الهاتف تسجيل دخول إلى Steam.", "फ़ोन ने Steam साइन-इन शुरू किया।"),
@@ -184,7 +184,7 @@ _PHONE: dict[str, tuple[str, ...]] = {
 
 TEXTS = {lang: {key: row[i] for key, row in _ROWS.items()} for i, lang in enumerate(LANGS)}
 KEYS = tuple(_ROWS)
-PHONE_KEYS = {"login_title": "pl_title", "login_plain": "pl_plain", **{key: key for key in _PHONE}}
+PHONE_KEYS = {"login_title": "pln_title", "login_plain": "pl_plain", **{key: key for key in _PHONE}}
 PHONE_TEXTS = {lang: {name: (_ROWS.get(key) or _PHONE[key])[i] for name, key in PHONE_KEYS.items()}
                for i, lang in enumerate(LANGS)}
 assert all(len(row) == len(LANGS) for row in (*_ROWS.values(), *_PHONE.values()))

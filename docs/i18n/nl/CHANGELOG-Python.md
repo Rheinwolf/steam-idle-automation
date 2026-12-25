@@ -4,6 +4,13 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.0.5] – 2026-12-25
+
+### Opgelost – Verkeerde koppen in de instellingen
+- **De juiste namen zijn terug:** “Gekoppelde telefoons” heette “Prijsverloop” en “Bij Steam aanmelden met de telefoon” heette “Playlists”, met de verkeerde uitleg. Twee delen van de app gebruikten dezelfde interne naam voor verschillende teksten.
+- **Gebeurt niet nog eens:** een nieuwe test vindt interne namen die dubbel gebruikt zijn.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

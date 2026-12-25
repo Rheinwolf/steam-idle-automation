@@ -43,7 +43,7 @@ class PhonesPart(Part):
         self.grid.setVerticalSpacing(10)
         self.grid.setColumnStretch(0, 1)
         self.lay.addWidget(self.place)
-        self.none = self.note(self.t("ph_none"))
+        self.none = self.note(self.t("ph_nobody"))
         self.note(self.t("ph_roles"))
         self.ntfy = self.note(self.t("ph_ntfy"))
         self.lines: dict[str, CaptionLabel] = {}

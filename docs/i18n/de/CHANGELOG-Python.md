@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [5.0.5] – 2026-12-25
+
+### Behoben – Falsche Überschriften in den Einstellungen
+- **Die richtigen Namen sind zurück:** „Gekoppelte Handys“ hieß „Preisverlauf“ und „Steam-Anmeldung übers Handy“ hieß „Playlists“, jeweils mit der falschen Erklärung. Zwei Teile der App hatten denselben internen Namen für verschiedene Texte benutzt.
+- **Passiert nicht noch einmal:** Ein neuer Test findet doppelt vergebene interne Namen.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

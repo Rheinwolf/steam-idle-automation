@@ -8,7 +8,7 @@ from __future__ import annotations
 from .i18n_relay import LANGS, TEXTS as _RELAY
 
 _ROWS: dict[str, tuple[str, ...]] = {
-    "ph_title": (
+    "ph_paired": (
         "Paired phones",
         "Gekoppelte Handys",
         "Téléphones associés",
@@ -122,7 +122,7 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "عرض فقط: يرى كل شيء ولا يغيّر شيئًا. تحكم: يشغّل ويوقف الأشياء على هذا الحاسوب. مشرف: يمكنه أيضًا إدارة الهواتف الأخرى.",
         "केवल देखना: सब देखता है, कुछ नहीं बदलता। नियंत्रण: इस PC पर चीज़ें शुरू और बंद करता है। एडमिन: दूसरे फ़ोन भी प्रबंधित कर सकता है।",
     ),
-    "ph_none": (
+    "ph_nobody": (
         "No phone has a key of its own yet. A phone app from v4.9.5 on gets one by itself as soon as it connects.",
         "Noch hat kein Handy einen eigenen Schlüssel. Eine Handy-App ab v4.9.5 holt ihn sich von selbst, sobald sie sich verbindet.",
         "Aucun téléphone n'a encore sa propre clé. Une application à partir de la v4.9.5 l'obtient d'elle-même dès qu'elle se connecte.",

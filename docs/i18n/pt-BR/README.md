@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 5.0.2 | Mostra e avisa sobre jogos grátis na Epic, GOG e Prime Gaming, com data de término e link para a loja | ✅ |
 | 5.0.3 | Trocar cartas repetidas uma por uma com amigos | ✅ |
 | 5.0.4 | Modo autodestruição: a biblioteca inteira ao mesmo tempo | ✅ |
+| 5.0.5 | Corrigido: Títulos errados nas configurações | ✅ |
 
 ## Comunidade
 
