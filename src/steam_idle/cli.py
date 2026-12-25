@@ -355,7 +355,7 @@ def cmd_phones(args) -> int:
     for p in got["phones"]:
         out(f"{p['id']}  {p['role']:<8}  {p['name'][:32]:<32}  last seen {seen(p)}")
     if not got["phones"]:
-        out(t("ph_none"))
+        out(t("ph_nobody"))
     out(f"{SHARED:<12}  {got['shared']['role']:<8}  {'browsers and older apps':<32}  last seen {seen(got['shared'])}")
     return EXIT_OK
 

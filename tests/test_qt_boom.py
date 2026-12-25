@@ -157,8 +157,9 @@ class QtBoomTests(unittest.TestCase):
             self.pump(0.6)
             win.grab().save(os.environ["BOOM_SHOTS"] + "/armed.png")
         token = dialog.token
-        dialog.done(0)
-        self.pump(0.3)
+        dialog.done(0)          # at once, not only when the window has faded away
+        self.assertFalse(dialog.go.isEnabled())
+        self.assertIsNone(self.engine.boom_gate.left(token))
         self.now += 121
         self.assertFalse(self.order("boom_start", token=token)["ok"])
         self.assertEqual(self.engine.boom_phase, "")

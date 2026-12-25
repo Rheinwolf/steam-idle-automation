@@ -1001,7 +1001,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_enabled", "remote_enable"),
             Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
         ), hint="rl_intro"),
-        Section("ph_title", items=(
+        Section("ph_paired", items=(
             Part("phones", ("ph_rename", "ph_remove", "ph_shared", "ph_role_read", "ph_role_control", "ph_role_admin")),
             choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
         ), hint="ph_hint"),
@@ -1117,12 +1117,12 @@ GROUPS: tuple[Group, ...] = (
             number("out_day_max", *outlets.LIMITS["out_day_max"][1:], 10, "pp_day_max", needs=_outlet_on),
         ), advanced=True),
     )),
-    Group("phone_login", "pl_title", "VPN", (
+    Group("phone_login", "pln_title", "VPN", (
         Section(items=(
             switch("phone_login", "pl_enable"),
             switch("phone_login_keep", "pl_keep", needs=on("phone_login")),
             switch("phone_login_notify", "pl_notify", needs=on("phone_login")),
-        ), hint="pl_hint"),
+        ), hint="pln_hint"),
         Section(items=(
             number("phone_login_minutes", *phone_login.MINUTES[1:], 1, "pl_minutes", needs=on("phone_login")),
             Field("phone_login_name", TEXT, "pl_name", clean=phone_login.clean_name, needs=on("phone_login")),

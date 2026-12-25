@@ -117,7 +117,7 @@ class PhoneLogin:
             minutes = qr_login.clamp_timeout(s.phone_login_minutes)
             self._phase, self._url, self._text = STARTING, "", ""
             self._name, self._until = qr_login.device_name(s.phone_login_name), self._clock() + minutes * 60
-        self._log(self._tr()("pl_started"))
+        self._log(self._tr()("pln_started"))
         self.thread = threading.Thread(target=self._work, args=(run, stop, self._name, minutes), name="phone-login",
                                        daemon=True)
         self.thread.start()

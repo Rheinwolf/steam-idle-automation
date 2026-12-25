@@ -89,6 +89,13 @@ class BoomDialog(ToolDialog):
         self._timer.start()
         self.refresh()
 
+    def done(self, code: int) -> None:
+        """The key goes at once, not only when the window has faded away: on a busy PC that takes a while."""
+        self.closed = True
+        self.on_close()
+        self.go.setEnabled(False)
+        super().done(code)
+
     def on_close(self) -> None:
         self._timer.stop()
         if self.token:

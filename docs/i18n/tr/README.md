@@ -446,6 +446,7 @@ steam-idle serve playtime
 | 2.6.4 | Epic, GOG ve Prime Gaming'deki ücretsiz oyunları bitiş tarihi ve mağaza bağlantısıyla gösterir ve bildirir | ✅ |
 | 2.6.5 | Fazla kartları arkadaşlarla bire bir takas et | ✅ |
 | 2.6.6 | Kendini imha modu: tüm kütüphane aynı anda | ✅ |
+| 2.6.7 | Düzeltildi: Ayarlarda yanlış başlıklar | ✅ |
 
 ## Topluluk
 
