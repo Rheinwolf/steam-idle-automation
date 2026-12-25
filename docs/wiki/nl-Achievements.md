@@ -27,6 +27,13 @@ Voor de Achievements-modus: volgorde en pauzes volgen een echte speelbeurt in pl
 - **Of zoals het openbare profiel van een vriend:** dezelfde volgorde en pauzes als bij diens ontgrendeltijden, sneller als je wilt. Achievements die de vriend niet heeft en games die het profiel niet toont, volgen de wereldwijde percentages of blijven vergrendeld – jouw keuze.
 - **Standaard uit, elke waarde instelbaar:** nieuwe groep *Ontgrendeltempo (als een speelbeurt)* in de instellingen met willekeurige afwijking, kortste en langste pauze en live voorbeeld (`ach_pace_*` in `config.json`). De uitsluitingslijst blijft gelden, een gestopte run gaat later verder en Steam toont zoals altijd de echte ontgrendeldatum.
 
+## Ontgrendeltempo volgens echte profielen (4.9.2)
+
+- **Meerdere profielen:** Tot vijf openbare profielen kunnen als sjabloon dienen. De app neemt het eerste dat past of het profiel met de meeste achievements. Profielen die privé zijn, te weinig tijdstippen hebben of de meeste achievements op hetzelfde moment kregen, slaat hij over.
+- **Past bij jouw tijd:** Neem volgorde en pauzes over of alleen de volgorde, en rek het hele sjabloon uit of kort het in tot de uren die je wilt. Achievements die het profiel mist, kunnen ertussen komen waar hun wereldwijde percentage past. Op verzoek wordt 's nachts niets ontgrendeld.
+- **Voorbeeld per spel:** “Temposjabloon” bij de achievements van een spel toont volgorde, pauze en verwachte tijd voordat er iets gebeurt. Elk spel kan een eigen profiel hebben.
+- **Weinig wordt bewaard:** Alleen de namen van achievements en de seconden ertussen, geen naam, geen SteamID, geen datum. Een gepauzeerd spel gaat verder met hetzelfde sjabloon, ook offline (30 dagen, instelbaar, te verwijderen op de cachepagina).
+
 ## Snelste 100 %, gidsen zoeken en achievements door de tijd (4.0.8)
 
 - **Welke game is bijna klaar?** *Snelste 100 % …* in het overzicht en in de statistieken sorteert je onafgemaakte games op wat er nog in de weg staat, op basis van de wereldwijde ontgrendelpercentages van de achievements die je nog mist. Inspanning is een puntenaantal om games te vergelijken, geen aantal uren.

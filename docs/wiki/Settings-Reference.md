@@ -240,8 +240,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_pace_first_delay_minutes` | 5 | Wait before the first achievement (minutes) |
 | `ach_pace_friend` | – | Friend (SteamID64, profile link or custom name) |
 | `ach_pace_friend_speed` | 1 | Speed (2 = twice as fast as the friend) |
-| `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `skip` = leave them locked |
+| `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `blend` = unlock in between, where the worldwide rate fits / `skip` = leave them locked |
 | `ach_pace_fallback` | `global` | When the profile shows nothing for a game: `global` = use the worldwide unlock rates / `skip` = leave the game alone |
+| `ach_pace_more` | – | More profiles (separated by commas) (4.9.2) |
+| `ach_pace_pick` | `first` | With several profiles: `first` = take the first one that fits / `most` = take the one with the most achievements (4.9.2) |
+| `ach_pace_take` | `both` | Take from the profile: `both` = order and pauses / `order` = only the order (4.9.2) |
+| `ach_pace_stretch` | `speed` | Length of a game: `speed` = as in the profile, changed by the speed / `total` = stretch or shrink to the time set below (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievements with an unlock time the profile must have (%, 0 = any) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Pass over a profile if more came in one moment (%, 100 = never) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Keep templates (days, 0 = ask Steam every time) (4.9.2) |
+| `ach_pace_night` | off | Unlock nothing at night (4.9.2) |
+| `ach_pace_night_from` | 23 | Quiet from (hour) (4.9.2) |
+| `ach_pace_night_to` | 7 | Quiet until (hour) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Go on at random up to … minutes after the night (4.9.2) |
+| `ach_pace_games` | – | Own profile for this game (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Quickest 100 %: order (`effort`, `rarest`, `open`, `progress`, `hours`), most open achievements, lowest rate, lowest progress, which games are left out, weight of rare ones |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | How long worldwide rates stay fresh, games read at the same time, pause between two requests |
 | `ach_guide_*` | `steam` | Guide search: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), own address, extra words, exact phrase, order on Steam |

@@ -16,6 +16,10 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
+## [4.9.2] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [4.9.0] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -26,6 +26,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
 - **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
 
+## [4.9.2] – 2026-12-25
+
+### Añadido – Ritmo de desbloqueo según perfiles reales
+- **Varios perfiles:** Hasta cinco perfiles públicos pueden servir de plantilla. La aplicación usa el primero que encaja o el que tiene más logros. Descarta perfiles privados, con muy pocos logros con hora o que recibieron la mayoría de los logros en el mismo momento.
+- **Se adapta a tu tiempo:** Toma el orden y las pausas o solo el orden, y estira o encoge toda la plantilla a las horas que quieras. Los logros que le faltan al perfil pueden ir en medio, donde encaje su porcentaje mundial. Si quieres, de noche no se desbloquea nada.
+- **Vista previa por juego:** «Plantilla de ritmo» en los logros de un juego muestra el orden, la pausa y la hora prevista antes de que pase nada. Cada juego puede tener su propio perfil.
+- **Se guarda poco:** Solo los nombres de los logros y los segundos entre ellos, ni nombre, ni SteamID, ni fecha. Un juego en pausa sigue con la misma plantilla, también sin conexión (30 días, ajustable, se borra en la página de caché).
+
+
 ## [4.9.0] – 2026-12-25
 
 ### Añadido – La app de Android se actualiza sola

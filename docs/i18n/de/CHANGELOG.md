@@ -26,6 +26,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
 - **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
 
+## [4.9.2] – 2026-12-25
+
+### Neu – Freischalt-Tempo nach echten Profilen
+- **Mehrere Profile:** Bis zu fünf öffentliche Profile können als Vorlage dienen. Die App nimmt das erste, das passt, oder das mit den meisten Achievements. Sie übergeht Profile, die privat sind, zu wenige Uhrzeiten haben oder die meisten Achievements im selben Moment bekamen.
+- **Passt zu deiner Zeit:** Übernimm Reihenfolge und Pausen oder nur die Reihenfolge, und strecke oder stauche die ganze Vorlage auf deine Wunschstunden. Achievements, die dem Profil fehlen, können dazwischen kommen, wo ihre weltweite Quote passt. Auf Wunsch wird nachts nichts freigeschaltet.
+- **Vorschau je Spiel:** „Tempo-Vorlage“ in den Achievements eines Spiels zeigt Reihenfolge, Pause und voraussichtliche Zeit, bevor etwas passiert. Jedes Spiel kann sein eigenes Profil haben.
+- **Wenig wird gespeichert:** Nur die Achievement-Namen und die Sekunden dazwischen, kein Name, keine SteamID, kein Datum. Ein pausiertes Spiel macht mit derselben Vorlage weiter, auch offline (30 Tage, einstellbar, auf der Cache-Seite löschbar).
+
+
 ## [4.9.0] – 2026-12-25
 
 ### Neu – Die Android-App aktualisiert sich selbst

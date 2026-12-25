@@ -16,6 +16,13 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.2] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
+
 ## [4.9.1] – 2026-12-25
 
 ### Corrigido – A janela ficava parada embora só o segundo plano estivesse trabalhando

@@ -240,8 +240,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_pace_first_delay_minutes` | 5 | Czekanie przed pierwszym osiągnięciem (minuty) |
 | `ach_pace_friend` | – | Znajomy (SteamID64, link do profilu lub własna nazwa) |
 | `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
-| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
+| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `blend` = odblokuj pomiędzy, gdzie pasuje wskaźnik światowy / `skip` = zostaw zablokowane |
 | `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
+| `ach_pace_more` | – | Więcej profili (oddzielone przecinkami) (4.9.2) |
+| `ach_pace_pick` | `first` | Przy kilku profilach: `first` = weź pierwszy pasujący / `most` = weź ten z największą liczbą osiągnięć (4.9.2) |
+| `ach_pace_take` | `both` | Przejmij z profilu: `both` = kolejność i przerwy / `order` = tylko kolejność (4.9.2) |
+| `ach_pace_stretch` | `speed` | Długość gry: `speed` = jak w profilu, zmieniona przez tempo / `total` = rozciągnij lub skróć do czasu ustawionego niżej (4.9.2) |
+| `ach_pace_min_cover` | 20 | Osiągnięcia z godziną, które profil musi mieć (%, 0 = dowolnie) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Pomiń profil, jeśli więcej przyszło naraz (%, 100 = nigdy) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Przechowuj szablony (dni, 0 = za każdym razem pytaj Steam) (4.9.2) |
+| `ach_pace_night` | wył. | W nocy nic nie odblokowuj (4.9.2) |
+| `ach_pace_night_from` | 23 | Cisza od (godzina) (4.9.2) |
+| `ach_pace_night_to` | 7 | Cisza do (godzina) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Po nocy wznów losowo do … minut później (4.9.2) |
+| `ach_pace_games` | – | Własny profil dla tej gry (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Najszybsze 100 %: kolejność (`effort`, `rarest`, `open`, `progress`, `hours`), najwięcej brakujących osiągnięć, najniższy wskaźnik, najmniejszy postęp, pomijane gry, waga rzadkich |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Jak długo światowe wskaźniki są aktualne, liczba gier czytanych naraz, przerwa między zapytaniami |
 | `ach_guide_*` | `steam` | Szukanie poradników: strona (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), własny adres, dodatkowe słowa, dokładna fraza, kolejność na Steam |

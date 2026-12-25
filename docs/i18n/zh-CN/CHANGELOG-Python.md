@@ -16,6 +16,13 @@
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.2] – 2026-12-25
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
+
 ## [4.9.1] – 2026-12-25
 
 ### 修复 – 只有后台在忙，窗口却停住不动

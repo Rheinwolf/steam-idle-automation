@@ -26,6 +26,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
 - **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
 
+## [4.9.2] – 2026-12-25
+
+### Aggiunto – Ritmo di sblocco secondo profili reali
+- **Più profili:** Fino a cinque profili pubblici possono fare da modello. L'app usa il primo adatto o quello con più achievement. Scarta i profili privati, quelli con troppo pochi orari e quelli che hanno ricevuto la maggior parte degli achievement nello stesso momento.
+- **Adatto al tuo tempo:** Prendi ordine e pause o solo l'ordine, e allunga o accorcia tutto il modello alle ore che vuoi. Gli achievement che mancano al profilo possono andare in mezzo, dove si adatta la loro percentuale mondiale. A richiesta di notte non si sblocca nulla.
+- **Anteprima per gioco:** «Modello di ritmo» negli achievement di un gioco mostra ordine, pausa e ora prevista prima che succeda qualcosa. Ogni gioco può avere il proprio profilo.
+- **Si conserva poco:** Solo i nomi degli achievement e i secondi tra l'uno e l'altro, nessun nome, nessuno SteamID, nessuna data. Un gioco in pausa continua con lo stesso modello, anche offline (30 giorni, regolabile, eliminabile nella pagina della cache).
+
+
 ## [4.9.0] – 2026-12-25
 
 ### Aggiunto – L'app Android si aggiorna da sola

@@ -428,6 +428,7 @@ steam-idle serve playtime
 | 4.8.9 | Queda da internet: os jogos continuam, depois o aplicativo compara com a Steam e um painel no celular mostra o resultado | ✅ |
 | 4.9.0 | O app Android se atualiza sozinho, bem ao lado das novidades; o app do iPhone avisa quando há uma nova versão | ✅ |
 | 4.9.1 | Menos travamentos: Free Packages, inventário e estatísticas não seguram mais a janela | ✅ |
+| 4.9.2 | Ritmo de desbloqueio conforme perfis reais: vários perfis, prévia e perfil próprio por jogo, noites tranquilas | ✅ |
 | 4.9.5 | Gerenciar celulares: lista de todos os celulares pareados, permissões para cada um (só ver, controlar, admin), desconectar um só | ✅ |
 | 4.9.6 | Mensageiro entre o PC e os celulares: conversas individuais e em grupo, com criptografia de ponta a ponta | ✅ |
 

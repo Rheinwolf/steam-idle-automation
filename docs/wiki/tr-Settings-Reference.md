@@ -240,8 +240,20 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_pace_first_delay_minutes` | 5 | İlk başarımdan önce bekleme (dakika) |
 | `ach_pace_friend` | – | Arkadaş (SteamID64, profil bağlantısı veya özel ad) |
 | `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
-| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
+| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `blend` = araya, dünya oranının uyduğu yere koy / `skip` = kilitli bırak |
 | `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
+| `ach_pace_more` | – | Başka profiller (virgülle ayrılmış) (4.9.2) |
+| `ach_pace_pick` | `first` | Birden çok profil varsa: `first` = uyan ilk profili al / `most` = en çok başarımı olan profili al (4.9.2) |
+| `ach_pace_take` | `both` | Profilden al: `both` = sıra ve aralar / `order` = yalnızca sıra (4.9.2) |
+| `ach_pace_stretch` | `speed` | Bir oyunun süresi: `speed` = profildeki gibi, hıza göre değişir / `total` = aşağıda ayarlanan süreye uzat veya kısalt (4.9.2) |
+| `ach_pace_min_cover` | 20 | Profilde saati belli olması gereken başarımlar (%, 0 = fark etmez) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Daha fazlası bir anda geldiyse profili atla (%, 100 = asla) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Şablonları sakla (gün, 0 = her seferinde Steam'e sor) (4.9.2) |
+| `ach_pace_night` | kapalı | Gece hiçbir şey açma (4.9.2) |
+| `ach_pace_night_from` | 23 | Sessizlik başlangıcı (saat) (4.9.2) |
+| `ach_pace_night_to` | 7 | Sessizlik bitişi (saat) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Geceden sonra rastgele en çok … dakika sonra devam et (4.9.2) |
+| `ach_pace_games` | – | Bu oyun için ayrı profil (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | En hızlı %100: sıralama (`effort`, `rarest`, `open`, `progress`, `hours`), en fazla açık kalan başarım, en düşük oran, en düşük ilerleme, dışarıda kalan oyunlar, nadir olanların ağırlığı |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Dünya geneli oranların ne kadar geçerli kaldığı, aynı anda okunan oyunlar, iki istek arasındaki ara |
 | `ach_guide_*` | `steam` | Rehber arama: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), kendi adresin, ek kelimeler, tam ifade, Steam'deki sıralama |

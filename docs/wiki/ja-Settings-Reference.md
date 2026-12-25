@@ -240,8 +240,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 最初の実績までの待ち時間（分） |
 | `ach_pace_friend` | – | フレンド（SteamID64、プロフィールのリンク、カスタム名） |
 | `ach_pace_friend_speed` | 1 | 速さ（2 = フレンドの2倍） |
-| `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `skip` = ロックしたままにする |
+| `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `blend` = 世界の解除率が合う位置に挟んで解除 / `skip` = ロックしたままにする |
 | `ach_pace_fallback` | `global` | プロフィールにそのゲームの情報がない場合: `global` = 世界の解除率を使う / `skip` = そのゲームには触れない |
+| `ach_pace_more` | – | ほかのプロフィール（カンマ区切り） (4.9.2) |
+| `ach_pace_pick` | `first` | プロフィールが複数ある場合：: `first` = 最初に合うものを使う / `most` = 実績が最も多いものを使う (4.9.2) |
+| `ach_pace_take` | `both` | プロフィールから取り入れる内容：: `both` = 順番と間隔 / `order` = 順番だけ (4.9.2) |
+| `ach_pace_stretch` | `speed` | 1ゲームの長さ：: `speed` = プロフィールどおり（速度で調整） / `total` = 下で設定した時間に合わせて伸縮する (4.9.2) |
+| `ach_pace_min_cover` | 20 | プロフィールに必要な解除時刻つき実績の割合（%、0 = 問わない） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | これより多くが一度に解除されたプロフィールは使わない（%、100 = 常に使う） (4.9.2) |
+| `ach_pace_keep_days` | 30 | テンプレートの保存期間（日、0 = 毎回 Steam に問い合わせる） (4.9.2) |
+| `ach_pace_night` | オフ | 夜間は解除しない (4.9.2) |
+| `ach_pace_night_from` | 23 | 静かな時間の開始（時） (4.9.2) |
+| `ach_pace_night_to` | 7 | 静かな時間の終了（時） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜が明けてから最大…分ランダムに遅らせて再開 (4.9.2) |
+| `ach_pace_games` | – | このゲーム専用のプロフィール (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最短で100 %: 並び順（`effort`、`rarest`、`open`、`progress`、`hours`）、未解除数の上限、最低解除率、最低進捗、除外するゲーム、珍しい実績の重み |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 世界の解除率を有効とする日数、同時に読み込むゲーム数、リクエスト間の休止 |
 | `ach_guide_*` | `steam` | ガイド検索: サイト（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、独自アドレス、追加の語、完全一致、Steam での並び順 |

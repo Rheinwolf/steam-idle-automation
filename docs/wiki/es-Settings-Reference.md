@@ -240,8 +240,20 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ach_pace_first_delay_minutes` | 5 | Espera antes del primer logro (minutos) |
 | `ach_pace_friend` | – | Amigo (SteamID64, enlace del perfil o nombre personalizado) |
 | `ach_pace_friend_speed` | 1 | Velocidad (2 = el doble de rápido que el amigo) |
-| `ach_pace_missing` | `global` | Logros que el amigo no tiene: `global` = desbloquear después según el porcentaje mundial / `skip` = dejarlos bloqueados |
+| `ach_pace_missing` | `global` | Logros que el amigo no tiene: `global` = desbloquear después según el porcentaje mundial / `blend` = desbloquear en medio, donde encaje el porcentaje mundial / `skip` = dejarlos bloqueados |
 | `ach_pace_fallback` | `global` | Si el perfil no muestra nada de un juego: `global` = usar los porcentajes mundiales / `skip` = no tocar el juego |
+| `ach_pace_more` | – | Más perfiles (separados por comas) (4.9.2) |
+| `ach_pace_pick` | `first` | Con varios perfiles: `first` = usar el primero que encaje / `most` = usar el que tenga más logros (4.9.2) |
+| `ach_pace_take` | `both` | Tomar del perfil: `both` = orden y pausas / `order` = solo el orden (4.9.2) |
+| `ach_pace_stretch` | `speed` | Duración de un juego: `speed` = como en el perfil, cambiada por la velocidad / `total` = estirar o encoger al tiempo indicado abajo (4.9.2) |
+| `ach_pace_min_cover` | 20 | Logros con hora que debe tener el perfil (%, 0 = da igual) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Descartar un perfil si llegaron más de golpe (%, 100 = nunca) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Guardar plantillas (días, 0 = preguntar a Steam cada vez) (4.9.2) |
+| `ach_pace_night` | no | No desbloquear nada de noche (4.9.2) |
+| `ach_pace_night_from` | 23 | Silencio desde (hora) (4.9.2) |
+| `ach_pace_night_to` | 7 | Silencio hasta (hora) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Seguir al azar hasta … minutos después de la noche (4.9.2) |
+| `ach_pace_games` | – | Perfil propio para este juego (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % más rápidos: orden (`effort`, `rarest`, `open`, `progress`, `hours`), máximo de logros pendientes, porcentaje mínimo, progreso mínimo, juegos que se omiten, peso de los raros |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Cuánto tiempo valen los porcentajes mundiales, juegos leídos a la vez, pausa entre dos consultas |
 | `ach_guide_*` | `steam` | Búsqueda de guías: sitio (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), dirección propia, palabras extra, frase exacta, orden en Steam |

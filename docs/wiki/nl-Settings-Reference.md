@@ -240,8 +240,20 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_pace_first_delay_minutes` | 5 | Wachttijd voor de eerste achievement (minuten) |
 | `ach_pace_friend` | – | Vriend (SteamID64, profiellink of eigen naam) |
 | `ach_pace_friend_speed` | 1 | Snelheid (2 = twee keer zo snel als de vriend) |
-| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `skip` = vergrendeld laten |
+| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `blend` = ertussen ontgrendelen, waar het wereldwijde percentage past / `skip` = vergrendeld laten |
 | `ach_pace_fallback` | `global` | Als het profiel niets toont voor een spel: `global` = de wereldwijde percentages gebruiken / `skip` = het spel met rust laten |
+| `ach_pace_more` | – | Meer profielen (gescheiden door komma's) (4.9.2) |
+| `ach_pace_pick` | `first` | Bij meerdere profielen: `first` = het eerste nemen dat past / `most` = het profiel met de meeste achievements nemen (4.9.2) |
+| `ach_pace_take` | `both` | Uit het profiel overnemen: `both` = volgorde en pauzes / `order` = alleen de volgorde (4.9.2) |
+| `ach_pace_stretch` | `speed` | Lengte van een spel: `speed` = zoals in het profiel, aangepast door de snelheid / `total` = uitrekken of inkorten tot de tijd hieronder (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievements met tijdstip die het profiel moet hebben (%, 0 = maakt niet uit) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Profiel overslaan als er meer tegelijk kwamen (%, 100 = nooit) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Sjablonen bewaren (dagen, 0 = Steam elke keer vragen) (4.9.2) |
+| `ach_pace_night` | uit | 's Nachts niets ontgrendelen (4.9.2) |
+| `ach_pace_night_from` | 23 | Stil vanaf (uur) (4.9.2) |
+| `ach_pace_night_to` | 7 | Stil tot (uur) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Na de nacht willekeurig tot … minuten later doorgaan (4.9.2) |
+| `ach_pace_games` | – | Eigen profiel voor dit spel (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Snelste 100 %: volgorde (`effort`, `rarest`, `open`, `progress`, `hours`), hoogste aantal open achievements, laagste percentage, laagste voortgang, welke games wegblijven, gewicht van zeldzame |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Hoe lang wereldwijde percentages geldig blijven, tegelijk gelezen games, pauze tussen twee verzoeken |
 | `ach_guide_*` | `steam` | Gidsen zoeken: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigen adres, extra woorden, exacte woordgroep, volgorde op Steam |

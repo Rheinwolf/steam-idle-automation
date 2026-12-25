@@ -240,8 +240,20 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `ach_pace_first_delay_minutes` | 5 | Espera antes da primeira conquista (minutos) |
 | `ach_pace_friend` | – | Amigo (SteamID64, link do perfil ou nome personalizado) |
 | `ach_pace_friend_speed` | 1 | Velocidade (2 = duas vezes mais rápido que o amigo) |
-| `ach_pace_missing` | `global` | Conquistas que o amigo não tem: `global` = desbloquear depois pela taxa mundial / `skip` = deixar bloqueadas |
+| `ach_pace_missing` | `global` | Conquistas que o amigo não tem: `global` = desbloquear depois pela taxa mundial / `blend` = desbloquear no meio, onde a taxa mundial se encaixa / `skip` = deixar bloqueadas |
 | `ach_pace_fallback` | `global` | Quando o perfil não mostra nada de um jogo: `global` = usar as taxas mundiais / `skip` = não mexer no jogo |
+| `ach_pace_more` | – | Mais perfis (separados por vírgulas) (4.9.2) |
+| `ach_pace_pick` | `first` | Com vários perfis: `first` = usar o primeiro que servir / `most` = usar o que tiver mais conquistas (4.9.2) |
+| `ach_pace_take` | `both` | Aproveitar do perfil: `both` = ordem e pausas / `order` = só a ordem (4.9.2) |
+| `ach_pace_stretch` | `speed` | Duração de um jogo: `speed` = como no perfil, alterada pela velocidade / `total` = esticar ou encolher para o tempo definido abaixo (4.9.2) |
+| `ach_pace_min_cover` | 20 | Conquistas com horário que o perfil precisa ter (%, 0 = tanto faz) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Ignorar um perfil se mais vieram de uma vez (%, 100 = nunca) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Guardar modelos (dias, 0 = perguntar à Steam toda vez) (4.9.2) |
+| `ach_pace_night` | não | Não desbloquear nada à noite (4.9.2) |
+| `ach_pace_night_from` | 23 | Silêncio a partir de (hora) (4.9.2) |
+| `ach_pace_night_to` | 7 | Silêncio até (hora) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Continuar ao acaso até … minutos depois da noite (4.9.2) |
+| `ach_pace_games` | – | Perfil próprio para este jogo (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % mais rápidos: ordem (`effort`, `rarest`, `open`, `progress`, `hours`), máximo de conquistas em aberto, taxa mínima, progresso mínimo, jogos que ficam de fora, peso das raras |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Por quanto tempo as taxas mundiais valem, jogos lidos ao mesmo tempo, pausa entre duas consultas |
 | `ach_guide_*` | `steam` | Busca de guias: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), endereço próprio, palavras extras, frase exata, ordem no Steam |

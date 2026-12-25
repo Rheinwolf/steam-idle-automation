@@ -240,8 +240,20 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_pace_first_delay_minutes` | 5 | Attesa prima del primo achievement (minuti) |
 | `ach_pace_friend` | – | Amico (SteamID64, link del profilo o nome personalizzato) |
 | `ach_pace_friend_speed` | 1 | Velocità (2 = il doppio dell'amico) |
-| `ach_pace_missing` | `global` | Achievement che l'amico non ha: `global` = sbloccare dopo in base alla percentuale mondiale / `skip` = lasciarli bloccati |
+| `ach_pace_missing` | `global` | Achievement che l'amico non ha: `global` = sbloccare dopo in base alla percentuale mondiale / `blend` = sbloccare in mezzo, dove si adatta la percentuale mondiale / `skip` = lasciarli bloccati |
 | `ach_pace_fallback` | `global` | Se il profilo non mostra nulla per un gioco: `global` = usare le percentuali mondiali / `skip` = non toccare il gioco |
+| `ach_pace_more` | – | Altri profili (separati da virgole) (4.9.2) |
+| `ach_pace_pick` | `first` | Con più profili: `first` = usare il primo adatto / `most` = usare quello con più achievement (4.9.2) |
+| `ach_pace_take` | `both` | Prendere dal profilo: `both` = ordine e pause / `order` = solo l'ordine (4.9.2) |
+| `ach_pace_stretch` | `speed` | Durata di un gioco: `speed` = come nel profilo, modificata dalla velocità / `total` = allungare o accorciare al tempo impostato sotto (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievement con orario che il profilo deve avere (%, 0 = indifferente) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Scartare un profilo se ne sono arrivati di più in una volta (%, 100 = mai) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Conservare i modelli (giorni, 0 = chiedere a Steam ogni volta) (4.9.2) |
+| `ach_pace_night` | no | Non sbloccare nulla di notte (4.9.2) |
+| `ach_pace_night_from` | 23 | Silenzio dalle (ora) (4.9.2) |
+| `ach_pace_night_to` | 7 | Silenzio fino alle (ora) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Riprendere a caso fino a … minuti dopo la notte (4.9.2) |
+| `ach_pace_games` | – | Profilo proprio per questo gioco (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % più rapidi: ordine (`effort`, `rarest`, `open`, `progress`, `hours`), massimo di achievement mancanti, percentuale minima, progresso minimo, giochi da escludere, peso di quelli rari |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Quanto restano valide le percentuali mondiali, giochi letti insieme, pausa tra due richieste |
 | `ach_guide_*` | `steam` | Ricerca di guide: sito (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), indirizzo proprio, parole extra, frase esatta, ordine su Steam |

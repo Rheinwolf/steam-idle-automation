@@ -26,6 +26,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
 - **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
 
+## [4.9.2] – 2026-12-25
+
+### Dodano – Tempo odblokowywania według prawdziwych profili
+- **Kilka profili:** Do pięciu publicznych profili może służyć jako szablon. Aplikacja bierze pierwszy pasujący albo ten z największą liczbą osiągnięć. Pomija profile prywatne, ze zbyt małą liczbą godzin odblokowania oraz takie, w których większość osiągnięć przyszła w tej samej chwili.
+- **Pasuje do twojego czasu:** Przejmij kolejność i przerwy albo tylko kolejność, a cały szablon rozciągnij lub skróć do wybranych godzin. Osiągnięcia, których profil nie ma, mogą wejść pomiędzy, gdzie pasuje ich wskaźnik światowy. Na życzenie w nocy nic się nie odblokowuje.
+- **Podgląd dla gry:** „Szablon tempa” w osiągnięciach gry pokazuje kolejność, przerwę i przewidywany czas, zanim cokolwiek się stanie. Każda gra może mieć własny profil.
+- **Zapisuje się niewiele:** Tylko nazwy osiągnięć i sekundy między nimi, bez nazwy, bez SteamID, bez daty. Wstrzymana gra idzie dalej z tym samym szablonem, także offline (30 dni, do ustawienia, do usunięcia na stronie pamięci podręcznej).
+
+
 ## [4.9.0] – 2026-12-25
 
 ### Dodano – Aplikacja na Androida aktualizuje się sama

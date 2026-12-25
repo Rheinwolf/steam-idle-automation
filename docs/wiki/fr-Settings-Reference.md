@@ -240,8 +240,20 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ach_pace_first_delay_minutes` | 5 | Attente avant le premier succès (minutes) |
 | `ach_pace_friend` | – | Ami (SteamID64, lien du profil ou nom personnalisé) |
 | `ach_pace_friend_speed` | 1 | Vitesse (2 = deux fois plus vite que l'ami) |
-| `ach_pace_missing` | `global` | Succès que l'ami n'a pas: `global` = débloquer ensuite selon le taux mondial / `skip` = les laisser verrouillés |
+| `ach_pace_missing` | `global` | Succès que l'ami n'a pas: `global` = débloquer ensuite selon le taux mondial / `blend` = débloquer entre les autres, là où le taux mondial convient / `skip` = les laisser verrouillés |
 | `ach_pace_fallback` | `global` | Si le profil ne montre rien pour un jeu: `global` = utiliser les taux mondiaux / `skip` = ne pas toucher au jeu |
+| `ach_pace_more` | – | Autres profils (séparés par des virgules) (4.9.2) |
+| `ach_pace_pick` | `first` | Avec plusieurs profils: `first` = prendre le premier qui convient / `most` = prendre celui qui a le plus de succès (4.9.2) |
+| `ach_pace_take` | `both` | Reprendre du profil: `both` = l'ordre et les pauses / `order` = seulement l'ordre (4.9.2) |
+| `ach_pace_stretch` | `speed` | Durée d'un jeu: `speed` = comme dans le profil, modifiée par la vitesse / `total` = étirer ou réduire à la durée réglée ci-dessous (4.9.2) |
+| `ach_pace_min_cover` | 20 | Succès datés que le profil doit avoir (%, 0 = peu importe) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Ignorer un profil si davantage sont arrivés d'un coup (%, 100 = jamais) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Garder les modèles (jours, 0 = demander à Steam à chaque fois) (4.9.2) |
+| `ach_pace_night` | désactivé | Ne rien débloquer la nuit (4.9.2) |
+| `ach_pace_night_from` | 23 | Calme à partir de (heure) (4.9.2) |
+| `ach_pace_night_to` | 7 | Calme jusqu'à (heure) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Reprendre au hasard jusqu'à … minutes après la nuit (4.9.2) |
+| `ach_pace_games` | – | Profil propre à ce jeu (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % les plus rapides : ordre (`effort`, `rarest`, `open`, `progress`, `hours`), nombre maximal de succès ouverts, taux minimal, progression minimale, jeux à écarter, poids des succès rares |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Durée de validité des taux mondiaux, jeux lus en même temps, pause entre deux requêtes |
 | `ach_guide_*` | `steam` | Recherche de guides : site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), adresse personnelle, mots en plus, expression exacte, ordre sur Steam |

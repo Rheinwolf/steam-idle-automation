@@ -31,10 +31,10 @@ final class ChatVault {
             }
         }
         weak var who: ChatClient?
-        let made = ChatClient(state) { [weak self] state in
+        let made = ChatClient(state, keep: { [weak self] state in
             guard let self, let who, self.open[id] === who else { return } // forgotten meanwhile
             try self.save(id, state, key)
-        }
+        })
         who = made
         tune(made, Store.shared.loadPrefs())
         open[id] = made
