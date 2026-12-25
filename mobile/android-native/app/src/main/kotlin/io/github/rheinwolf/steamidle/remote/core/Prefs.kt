@@ -1,0 +1,88 @@
+package io.github.rheinwolf.steamidle.remote.core
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Settings of this app. A value nobody knows falls back to the recommended one. */
+data class Prefs(
+    /** `auto` (the only PC directly, else the overview), `overview`, `last` or the id of a PC */
+    val start: String = "auto",
+    /** off = no list of PCs and no arrow to it, the app always shows a PC */
+    val overview: Boolean = true,
+    /** left out of the overview, still paired and still reporting */
+    val hidden: Set<String> = emptySet(),
+    val lastOpen: String = "",
+    /** how the PCs are reached: `auto`, `home` or `only` */
+    val road: String = "auto",
+    val pingCount: Int = 1, val pingJokes: Boolean = true, val pingBoth: Boolean = true,
+    val pingDir: String = "both", val pingPeriod: String = "week",
+    /** random name of this phone in the PC's history, '' until the first ping */
+    val pingId: String = "",
+    val logOthers: Boolean = false, val logTests: Boolean = false,
+    val logLines: Int = 200, val logFontSize: Float = 11.5f, val termReplay: String = "once", val termSpeed: Int = 150,
+    val termColor: String = "green", val termWrap: Boolean = true,
+    /** keep a line open and hear news at once; [liveRoad] through the mailbox too, else look every [roadMinutes] */
+    val live: Boolean = true, val liveRoad: Boolean = true, val roadMinutes: Int = 15, val liveAwake: Boolean = false,
+    val notifyGameFinished: Boolean = true, val notifyModuleFinished: Boolean = true, val notifyStopped: Boolean = true,
+    val notifyStandby: Boolean = true, val notifyFreeClaimed: Boolean = true, val notifyStarted: Boolean = false,
+    /** how far the PC is, in the notification and as a chip in the status bar (Android 16+) */
+    val liveUpdate: Boolean = true,
+    /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
+    val scheme: String = "system", val wallpaper: Boolean = true,
+) {
+    fun json(): JSONObject = JSONObject()
+        .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
+        .put("pingCount", pingCount).put("pingJokes", pingJokes).put("pingBoth", pingBoth).put("pingDir", pingDir).put("pingPeriod", pingPeriod).put("pingId", pingId)
+        .put("logOthers", logOthers).put("logTests", logTests).put("logLines", logLines).put("logFontSize", logFontSize.toDouble())
+        .put("termReplay", termReplay).put("termSpeed", termSpeed).put("termColor", termColor).put("termWrap", termWrap)
+        .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
+        .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
+        .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted)
+        .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
+
+    /** The PC to open when the app starts, null = the overview. [ids] are all paired PCs in their order. */
+    fun startPc(ids: List<String>): String? {
+        val shown = ids.filter { it !in hidden }
+        if (!overview) return start.takeIf { it in ids } ?: lastOpen.takeIf { it in ids } ?: shown.firstOrNull() ?: ids.firstOrNull()
+        return when (start) {
+            "overview" -> null
+            "last" -> lastOpen.takeIf { it in ids } ?: shown.singleOrNull()
+            "auto" -> shown.singleOrNull() ?: ids.singleOrNull()
+            else -> start.takeIf { it in ids } ?: shown.singleOrNull()
+        }
+    }
+
+    /** Switches the overview. Without it there has to be a main PC: the one chosen before, else the [open] one. */
+    fun withOverview(on: Boolean, ids: List<String>, open: String?): Prefs {
+        val p = copy(overview = on)
+        return if (on || start == "last" || start in ids) p else p.copy(start = open ?: p.startPc(ids) ?: "last")
+    }
+
+    companion object {
+        val roadChoices = listOf(5, 15, 30, 60)
+        val pingChoices = listOf(1, 3, 5, 10)
+
+        fun of(j: JSONObject): Prefs {
+            val d = Prefs()
+            fun <T> one(value: T, of: Collection<T>, other: T) = if (value in of) value else other
+            return Prefs(
+                start = j.text("start").ifEmpty { "auto" }, overview = j.optBoolean("overview", true),
+                hidden = j.optJSONArray("hidden")?.let { a -> (0 until a.length()).mapTo(HashSet()) { a.optString(it) } }.orEmpty(),
+                lastOpen = j.text("lastOpen"), road = one(j.text("road"), setOf("home", "only"), "auto"),
+                pingCount = one(j.optInt("pingCount"), pingChoices, 1), pingJokes = j.optBoolean("pingJokes", true), pingBoth = j.optBoolean("pingBoth", true),
+                pingDir = one(j.text("pingDir"), setOf("up", "down"), "both"), pingPeriod = one(j.text("pingPeriod"), setOf("day", "all"), "week"),
+                pingId = j.text("pingId").takeIf { Regex("^[a-z0-9]{4,16}$").matches(it) }.orEmpty(),
+                logOthers = j.optBoolean("logOthers"), logTests = j.optBoolean("logTests"),
+                logLines = j.optInt("logLines", d.logLines).coerceIn(20, 1000), logFontSize = (j.num("logFontSize")?.toFloat() ?: d.logFontSize).coerceIn(8f, 18f),
+                termReplay = one(j.text("termReplay"), setOf("always"), "once"), termSpeed = one(j.optInt("termSpeed", -1), setOf(0, 60, 400), 150),
+                termColor = one(j.text("termColor"), setOf("amber", "white", "app"), "green"), termWrap = j.optBoolean("termWrap", true),
+                live = j.optBoolean("live", true), liveRoad = j.optBoolean("liveRoad", true), roadMinutes = one(j.optInt("roadMinutes"), roadChoices, 15),
+                liveAwake = j.optBoolean("liveAwake"),
+                notifyGameFinished = j.optBoolean("notifyGameFinished", true), notifyModuleFinished = j.optBoolean("notifyModuleFinished", true),
+                notifyStopped = j.optBoolean("notifyStopped", true), notifyStandby = j.optBoolean("notifyStandby", true),
+                notifyFreeClaimed = j.optBoolean("notifyFreeClaimed", true), notifyStarted = j.optBoolean("notifyStarted"),
+                liveUpdate = j.optBoolean("liveUpdate", true), scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true),
+            )
+        }
+    }
+}

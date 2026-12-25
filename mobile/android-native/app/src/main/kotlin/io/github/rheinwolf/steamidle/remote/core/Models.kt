@@ -11,6 +11,39 @@ fun JSONObject.text(key: String): String = if (isNull(key)) "" else optString(ke
 fun JSONArray?.objects(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
 fun JSONObject.list(key: String): List<JSONObject> = optJSONArray(key).objects()
 
+data class Ping(val app: String, val version: String, val api: Int, val name: String, val capabilities: Set<String>) {
+    constructor(j: JSONObject) : this(
+        j.text("app"), j.text("version"), j.optInt("api", 1), j.text("name"),
+        j.optJSONArray("capabilities")?.let { a -> (0 until a.length()).mapTo(HashSet()) { a.optString(it) } }.orEmpty(),
+    )
+    /** Buttons are shown only for what the PC announces (nothing announced = old PC, show all). */
+    fun can(action: String) = capabilities.isEmpty() || "action:$action" in capabilities
+    fun has(what: String) = what in capabilities
+}
+
+/** State and channel of the messages through ntfy. [topic] is empty when the line is not encrypted. */
+data class PushInfo(val enabled: Boolean, val topic: String, val server: String, val subscribe: String, val state: String, val error: String) {
+    constructor(j: JSONObject) : this(j.optBoolean("enabled"), j.text("topic"), j.text("server"), j.text("subscribe"), j.text("state"), j.text("error"))
+}
+
+/** The Steam sign-in the PC hands to this phone. [url] is empty until Steam has answered. */
+data class LoginInfo(val state: String = "idle", val url: String = "", val device: String = "", val text: String = "") {
+    constructor(j: JSONObject) : this(
+        j.text("state").ifEmpty { "idle" }, j.text("url").takeIf { steam.matches(it) }.orEmpty(), j.text("device"), j.text("text"),
+    )
+    val busy get() = state !in setOf("idle", "done", "failed")
+    private companion object { val steam = Regex("^https://s\\.team/q/\\d{1,4}/\\d{1,20}$") } // only ever Steam's own sign-in
+}
+
+data class RemoteEvent(val seq: Int, val kind: String, val appid: Int = 0, val name: String = "", val text: String = "", val count: Int = 0) {
+    constructor(j: JSONObject) : this(j.optInt("seq"), j.text("kind"), j.optInt("appid"), j.text("name"), j.text("text"), j.optInt("count"))
+}
+
+/** [wait]: seconds the PC was ready to wait for news, 0 = it answered at once. */
+data class EventPage(val seq: Int, val events: List<RemoteEvent>, val wait: Int) {
+    constructor(j: JSONObject) : this(j.optInt("seq"), j.list("events").map(::RemoteEvent), j.optInt("wait"))
+}
+
 data class Game(
     val appid: Int, val name: String, val mode: String = "", val state: String = "", val hours: Double? = null,
     val targetHours: Double? = null, val progress: Float = 0f, val achUnlocked: Int = 0, val achTotal: Int = -1, val detail: String = "",
@@ -24,31 +57,43 @@ data class Game(
 
 data class Playtime(
     val running: Boolean, val standby: Boolean, val slots: Int, val active: Int, val open: Int, val done: Int, val total: Int,
-    val progress: Float, val eta: String, val paused: String,
+    val progress: Float, val eta: String, val etaSub: String, val paused: String,
 ) {
     constructor(j: JSONObject) : this(
         j.optBoolean("running"), j.optBoolean("standby"), j.optInt("slots"), j.optInt("active"), j.optInt("open"), j.optInt("done"),
-        j.optInt("total"), (j.num("progress") ?: 0.0).toFloat().coerceIn(0f, 1f), j.text("eta"), j.text("paused"),
+        j.optInt("total"), (j.num("progress") ?: 0.0).toFloat().coerceIn(0f, 1f), j.text("eta"), j.text("eta_sub"), j.text("paused"),
     )
 }
 
-data class Achievements(val running: Boolean, val standby: Boolean, val open: Int, val unlocked: Int, val total: Int) {
-    constructor(j: JSONObject) : this(j.optBoolean("running"), j.optBoolean("standby"), j.optInt("open_games"), j.optInt("unlocked"), j.optInt("total"))
+data class Achievements(
+    val running: Boolean, val standby: Boolean, val slots: Int, val active: Int, val open: Int, val unlocked: Int, val total: Int, val eta: String, val paused: String,
+) {
+    constructor(j: JSONObject) : this(
+        j.optBoolean("running"), j.optBoolean("standby"), j.optInt("slots"), j.optInt("active"), j.optInt("open_games"), j.optInt("unlocked"),
+        j.optInt("total"), j.text("eta"), j.text("paused"),
+    )
     val progress get() = if (total > 0) unlocked.toFloat() / total else 0f
 }
 
-data class Free(val running: Boolean, val available: Boolean, val waiting: Int, val claimed: Int, val total: Int, val pause: String) {
+/** [login]: '' (older PC), off, ok, none, needed or running */
+data class Free(
+    val running: Boolean, val available: Boolean, val waiting: Int, val claimed: Int, val skipped: Int, val total: Int, val session: Int,
+    val pause: String, val pauseUntil: Long, val login: String,
+) {
     constructor(j: JSONObject) : this(
-        j.optBoolean("running"), j.optBoolean("available", true), j.optInt("waiting"), j.optInt("claimed"), j.optInt("total"), j.text("pause_reason"),
+        j.optBoolean("running"), j.optBoolean("available", true), j.optInt("waiting"), j.optInt("claimed"), j.optInt("skipped"),
+        j.optInt("total"), j.optInt("claimed_session"), j.text("pause_reason"), j.optLong("pause_until"), j.text("login"),
     )
 }
 
 data class Status(
-    val app: String, val version: String, val host: String, val libraryTotal: Int, val playtime: Playtime, val achievements: Achievements,
+    val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
+    val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
 ) {
     constructor(j: JSONObject) : this(
-        j.text("app"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), Playtime(j.obj("playtime")),
+        j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
+        j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
     )
 }
