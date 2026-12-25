@@ -32,6 +32,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import family, licence, refund_guard
 from .debug_log import dlog_error, dlog_warn
 from .library import Game
+from .safe_store import inside
 from .scheduler import MODE_IDLE, Job, Scheduler, Snapshot, SteamSlotPool
 
 MIN_TIMER = 120                 # seconds nobody can get around
@@ -222,8 +223,8 @@ class BlackBox:
     Any thread. Never raises after it is open: a full disk must not stop the recorder, it tries the next line."""
 
     def __init__(self, folder: Path, keep: int = 10) -> None:
-        folder = Path(folder)
-        folder.mkdir(parents=True, exist_ok=True)
+        folder = Path(os.path.dirname(inside(folder, PREFIX + SUFFIX)))
+        os.makedirs(folder, exist_ok=True)
         stamp = time.strftime("%Y-%m-%d_%H-%M-%S")
         for old in files(folder)[max(0, int(keep) - 1):]:
             try:
@@ -232,12 +233,13 @@ class BlackBox:
                 pass
         n = 0
         while True:
-            self.path = folder / f"{PREFIX}{stamp}{f'_{n}' if n else ''}{SUFFIX}"
+            path = inside(folder, f"{PREFIX}{stamp}{f'_{n}' if n else ''}{SUFFIX}")
             try:
-                self._fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_APPEND | getattr(os, "O_BINARY", 0), 0o600)
+                self._fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_APPEND | getattr(os, "O_BINARY", 0), 0o600)
                 break
             except FileExistsError:
                 n += 1
+        self.path = Path(path)
         self._lock, self._began = threading.Lock(), time.monotonic()
         self._spare: Optional[bytearray] = bytearray(4 * 1024 * 1024)      # given back when memory runs out
         self.lost = 0
