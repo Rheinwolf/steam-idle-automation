@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 2.4.8 | Telefon uygulaması: mini terminal olarak günlük | ✅ |
 | 2.4.9 | Sıralama avcısı: yalnızca ücretli oyunları karşılaştır, iPhone'da canlı saatler | ✅ |
 | 2.5.0 | Android uygulaması: Pixel görünümüyle sıfırdan yapıldı | ✅ |
+| 2.5.1 | İnternet kesintisi: oyunlar çalışmaya devam eder, sonra uygulama Steam ile karşılaştırır ve telefondaki bilgi panosu sonucu gösterir | ✅ |
 
 ## Topluluk
 

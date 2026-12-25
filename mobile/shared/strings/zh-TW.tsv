@@ -483,6 +483,30 @@ live_update	即時進度
 live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
 wallpaper	使用桌布顏色
 scheme_system	跟隨手機
+net_state_offline	已斷網 %s，遊戲繼續執行。
+net_good	電腦斷過網，但一切正常
+net_good_sub	遊戲甚至都沒察覺。
+net_partly	電腦斷過網，Steam 漏掉了一些
+net_partly_sub	Steam 眨了下眼，應用程式沒有。
+net_unsure	電腦斷過網，Steam 沒有給出答覆
+net_unsure_sub	有些內容無法核對。
+net_off_for	離線 %s
+net_li_games	繼續執行的遊戲：%s
+net_li_time_ok	遊戲時間已送達 Steam
+net_li_time_wait	Steam 尚未更新時間的遊戲：%s
+net_li_time_missing	未送達的遊戲時間（分鐘）：%s
+net_li_time_unsure	無法核對時間的遊戲：%s
+net_li_time_short	時間太短，無法測量遊戲時間
+net_li_time_nokey	未核對遊戲時間：沒有 Steam Web API 金鑰
+net_li_ach_ok	已送達的成就：%s
+net_li_ach_wait	仍在途中的成就：%s
+net_li_ach_missing	未送達的成就：%s
+net_li_ach_unsure	無法核對的成就：%s
+net_li_catch_up	應用程式會補上缺少的部分
+net_li_free	Free Packages 已等待並繼續
+net_close	知道了
+net_checking	電腦斷過網，正在與 Steam 核對…
+net_title	網路中斷
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 2.4.8 | App per telefono: il registro come mini terminale | ✅ |
 | 2.4.9 | Cacciatore di classifiche: confrontare solo i giochi a pagamento, ore in diretta su iPhone | ✅ |
 | 2.5.0 | App Android: rifatta da zero nello stile Pixel | ✅ |
+| 2.5.1 | Internet assente: i giochi continuano, poi l'app confronta con Steam e un pannello sul telefono mostra il risultato | ✅ |
 
 ## Comunità
 

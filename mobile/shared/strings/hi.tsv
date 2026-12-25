@@ -483,6 +483,30 @@ live_update	लाइव प्रगति
 live_update_hint	गेम चलते समय स्टेटस बार और लॉक स्क्रीन पर दिखाता है कि PC कहाँ तक पहुँचा है।
 wallpaper	वॉलपेपर के रंग
 scheme_system	फ़ोन के अनुसार
+net_state_offline	%s से इंटरनेट नहीं। गेम चल रहे हैं।
+net_good	पीसी ऑफ़लाइन था, पर सब ठीक है
+net_good_sub	गेम को पता भी नहीं चला।
+net_partly	पीसी ऑफ़लाइन था और Steam से कुछ छूट गया
+net_partly_sub	Steam की पलक झपकी, ऐप की नहीं।
+net_unsure	पीसी ऑफ़लाइन था और Steam चुप है
+net_unsure_sub	सब कुछ जाँचा नहीं जा सका।
+net_off_for	%s ऑफ़लाइन
+net_li_games	चलते रहे गेम: %s
+net_li_time_ok	खेल समय Steam तक पहुँचा
+net_li_time_wait	जिनका समय Steam ने अभी नहीं बताया, गेम: %s
+net_li_time_missing	नहीं पहुँचा खेल समय, मिनट: %s
+net_li_time_unsure	जिनका समय जाँचा नहीं जा सकता, गेम: %s
+net_li_time_short	खेल समय मापने के लिए बहुत कम
+net_li_time_nokey	खेल समय नहीं जाँचा: Steam Web API कुंजी नहीं है
+net_li_ach_ok	पहुँची उपलब्धियाँ: %s
+net_li_ach_wait	रास्ते में उपलब्धियाँ: %s
+net_li_ach_missing	नहीं पहुँची उपलब्धियाँ: %s
+net_li_ach_unsure	जाँची न जा सकी उपलब्धियाँ: %s
+net_li_catch_up	जो छूटा उसे ऐप पूरा करता है
+net_li_free	Free Packages रुका और अब जारी है
+net_close	ठीक है
+net_checking	पीसी ऑफ़लाइन था। Steam से मिलान जारी…
+net_title	इंटरनेट बंद होना
 road_title	घर से बाहर फ़ोन रिमोट (बिना VPN)
 road_hint	घर पर ऐप सीधे PC से बात करता है। बाहर वह आपके अपने Cloudflare खाते की डाक पेटी इस्तेमाल करता है; वहाँ से गुज़रने वाली बातें केवल यह फ़ोन और PC पढ़ सकते हैं।
 road_auto	खुद चुने (अनुशंसित)

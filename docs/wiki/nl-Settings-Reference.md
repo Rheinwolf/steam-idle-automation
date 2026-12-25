@@ -103,6 +103,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
 | `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
 | `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
+| `net_watch` | aan | Internetstoring – Merken wanneer het internet weg is (aanbevolen) (2.5.1) |
+| `net_check_minutes` | 1 | Internetstoring – Elke … minuten controleren of er internet is (1–60, aanbevolen 1) (2.5.1) |
+| `net_compare` | aan | Internetstoring – Daarna met Steam vergelijken (aanbevolen) (2.5.1) |
+| `net_compare_minutes` | 120 | Internetstoring – Zoveel minuten krijgt Steam om te melden (30–720, aanbevolen 120) (2.5.1) |
+| `net_catch_up` | aan | Internetstoring – Ontbrekende speeltijd en prestaties inhalen (aanbevolen) (2.5.1) |
+| `net_min_minutes` | 2 | Internetstoring – Storingen pas melden vanaf zoveel minuten (0–120, aanbevolen 2) (2.5.1) |
+| `net_note_back` | aan | Internetstoring – Melden als het internet terug is (aanbevolen) (2.5.1) |
+| `net_note_result` | aan | Internetstoring – Uitkomst van de vergelijking melden (aanbevolen) (2.5.1) |
+| `net_board` | aan | Internetstoring – Uitkomst eenmaal als bord in de telefoonapp tonen (aanbevolen) (2.5.1) |
+| `net_desktop` | aan | Internetstoring – Melding op deze pc (2.5.1) |
+| `net_phone` | aan | Internetstoring – Melding op de telefoon (2.5.1) |
 
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |

@@ -38,7 +38,7 @@ ALARM_ID = "sia-offline"
 
 TELL = ("game", "finished", "stopped", "standby", "free", "notice", "offline", "started")
 DEFAULT_TELL = TELL[:-1]
-OWN_SWITCH = ("morning",)       # switched on and off in their own settings, not in "push_tell"
+OWN_SWITCH = ("morning", "net")       # switched on and off in their own settings, not in "push_tell"
 SWITCHES = {"push_enabled": False, "push_offline_running": True, "push_names": True, "push_pc_name": False,
             "push_quiet": False, "push_alarm_loud": False, "push_click": True}
 # key: (default, lowest, highest)
@@ -47,7 +47,7 @@ LIMITS = {"push_offline_minutes": (30, 20, 1440), "push_collect_minutes": (5, 0,
 MODES = ("playtime", "achievements", "free")
 TAGS = {"game": "video_game", "finished": "white_check_mark", "stopped": "warning", "standby": "hourglass",
         "free": "gift", "notice": "bell", "started": "arrow_forward", "morning": "sunrise", "offline": "rotating_light",
-        "back": "satellite", "test": "tada"}
+        "back": "satellite", "net": "satellite", "test": "tada"}
 
 LOOK_SECONDS = 10.0         # how often the state of the runs is compared
 GRACE_SECONDS = 180.0       # after a start the runs may still be coming back: keep an old alarm that long

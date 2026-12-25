@@ -31,6 +31,8 @@ data class Prefs(
     val liveUpdate: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
     val scheme: String = "system", val wallpaper: Boolean = true,
+    /** the last outage of each PC (its id) whose report was seen here */
+    val netSeen: Map<String, Long> = emptyMap(),
 ) {
     fun json(): JSONObject = JSONObject()
         .put("start", start).put("overview", overview).put("hidden", JSONArray(hidden.sorted())).put("lastOpen", lastOpen).put("road", road)
@@ -40,7 +42,7 @@ data class Prefs(
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted)
-        .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper)
+        .put("liveUpdate", liveUpdate).put("scheme", scheme).put("wallpaper", wallpaper).put("netSeen", JSONObject(netSeen))
 
     /** The PC to open when the app starts, null = the overview. [ids] are all paired PCs in their order. */
     fun startPc(ids: List<String>): String? {
@@ -84,6 +86,7 @@ data class Prefs(
                 notifyStopped = j.optBoolean("notifyStopped", true), notifyStandby = j.optBoolean("notifyStandby", true),
                 notifyFreeClaimed = j.optBoolean("notifyFreeClaimed", true), notifyStarted = j.optBoolean("notifyStarted"),
                 liveUpdate = j.optBoolean("liveUpdate", true), scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true),
+                netSeen = j.optJSONObject("netSeen")?.let { o -> o.keys().asSequence().associateWith { o.optLong(it) } }.orEmpty(),
             )
         }
     }

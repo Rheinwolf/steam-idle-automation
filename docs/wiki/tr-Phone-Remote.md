@@ -83,6 +83,10 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Bir kez daha eşleştir:** Eski uygulamanın üzerine kur ve bilgisayarının QR kodunu yeniden tara. Uygulama bunu hatırlatır. Bilgisayarda hiçbir şey değişmez. Android 17 ayrıca uygulamanın ev ağındaki cihazlarla konuşup konuşamayacağını sorar.
 - **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v2.4.9 ile sona eriyor.
 
+## İnternet kesintisinden sonra bilgi panosu (2.5.1)
+
+- **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
+
 ## Liquid Glass'lı iPhone uygulaması (1.4.2)
 
 - 1.4.2'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.

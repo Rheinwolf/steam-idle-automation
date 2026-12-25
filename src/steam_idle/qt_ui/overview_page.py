@@ -21,6 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, licence, playlists, slot_share
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
+from ..eta import format_eta_duration
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
@@ -431,6 +432,9 @@ class OverviewPage(QWidget):
             return t("takeover_row", count=state.takeover)
         if snap.waiting_for_steam:
             return t("qt_wait_steam")
+        net = self.win.live.engine.net
+        if net.offline:
+            return "📡 " + t("net_state_offline", clock=format_eta_duration(t, net.seconds()))
         if state.starting:
             return t("qt_starting")
         if snap.own_play:

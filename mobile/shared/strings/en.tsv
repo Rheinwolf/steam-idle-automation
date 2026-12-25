@@ -483,6 +483,30 @@ live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
 wallpaper	Colours from the wallpaper
 scheme_system	Like the phone
+net_state_offline	No internet for %s. The games keep running.
+net_good	The PC was offline, but all is well
+net_good_sub	The games did not even notice.
+net_partly	The PC was offline, and Steam missed something
+net_partly_sub	Steam blinked. The app did not.
+net_unsure	The PC was offline, and Steam keeps quiet about it
+net_unsure_sub	Not everything could be checked.
+net_off_for	Offline for %s
+net_li_games	Games that kept running: %s
+net_li_time_ok	Playtime arrived at Steam
+net_li_time_wait	Playtime Steam has not reported yet, games: %s
+net_li_time_missing	Playtime that did not arrive, minutes: %s
+net_li_time_unsure	Playtime that cannot be checked, games: %s
+net_li_time_short	Too short to measure the playtime
+net_li_time_nokey	Playtime not checked: no Steam Web API key
+net_li_ach_ok	Achievements that arrived: %s
+net_li_ach_wait	Achievements still on their way: %s
+net_li_ach_missing	Achievements that did not arrive: %s
+net_li_ach_unsure	Achievements that cannot be checked: %s
+net_li_catch_up	The app catches up on what is missing
+net_li_free	Free Packages waited and carries on
+net_close	All right
+net_checking	The PC was offline. Comparing with Steam …
+net_title	Internet outage
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

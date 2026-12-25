@@ -430,6 +430,7 @@ steam-idle serve playtime
 | 2.4.8 | Aplikacja na telefon: dziennik jako mini terminal | ✅ |
 | 2.4.9 | Łowca rankingów: porównanie samych płatnych gier, godziny na żywo na iPhonie | ✅ |
 | 2.5.0 | Aplikacja na Androida: zbudowana od nowa w stylu Pixela | ✅ |
+| 2.5.1 | Awaria internetu: gry działają dalej, potem aplikacja porównuje dane ze Steam, a tablica na telefonie pokazuje wynik | ✅ |
 
 ## Społeczność
 

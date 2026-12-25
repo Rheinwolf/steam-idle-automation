@@ -134,6 +134,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             take_apps=lambda items: self.post(lambda: self.take_live_apps(items)),
             login_needed=lambda: self.post(self.phone_login.needed),
             take_packages=lambda *news: self.packages.take(*news), open_link=webbrowser.open)
+        self.free.net_gone = lambda: self.net.offline
         self._extras_init()
         self._pictures_init()
         self._packages_init()
@@ -210,6 +211,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.market.close()
         super()._shutdown()
 
+    def _net_waiting(self) -> bool:
+        return self.free.claiming or (self.settings.free_watch_hours > 0 and not self.free.held)
+
     def _tick(self, now: float) -> None:
         self._stop_tick(now)
         if self.account_busy:       # everything ends, nothing begins
@@ -224,13 +228,14 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._lifecycle_tick(now)
         self._reap_cards()
         self._extras_tick(now)
-        if not self._holds("events"):
-            self.steam_events.tick(now)
-        self._catalog_tick(now)
-        self._pictures_tick(now)
-        self._packages_tick(now)
-        self._market_tick(now)
-        self._history_tick(now)
+        if not self.net.offline:        # all of this only reads from the internet
+            if not self._holds("events"):
+                self.steam_events.tick(now)
+            self._catalog_tick(now)
+            self._pictures_tick(now)
+            self._packages_tick(now)
+            self._market_tick(now)
+            self._history_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
             if self._active_since is not None:
@@ -405,6 +410,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
             self.tripwire.options_changed()
+        if any(k.startswith("net_") for k in keys):
+            self.net.options_changed()
         if any(k.startswith("rgb_") for k in keys):
             self.rgb.options_changed()
         if any(k.startswith("morning_") for k in keys):
@@ -737,6 +744,7 @@ class Live(QObject):
     market_history = Signal(object)   # market_history.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
+    net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
     rgb = Signal(object)              # the PC lighting has another state
     login_wanted = Signal(object)     # the start has come to the sign-in
@@ -764,7 +772,7 @@ class Live(QObject):
                  "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
-                 "tripwire": self.tripwire, "morning": self.morning, "rgb": self.rgb,
+                 "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
                  "stop": self.stop_state,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone

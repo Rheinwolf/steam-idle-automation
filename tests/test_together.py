@@ -91,6 +91,7 @@ class FailedGamesTests(unittest.TestCase):
         self.engine.games = [Game(1, "One"), Game(2, "Two")]
         self.engine._seen_history, self.engine._failed_games, self.engine._error_probe = {}, {}, False
         self.engine._steam_down, self.engine._apply_pauses = False, lambda: None
+        self.engine._net_failed = {}
 
         def probe(_path):
             self.go.wait(5)

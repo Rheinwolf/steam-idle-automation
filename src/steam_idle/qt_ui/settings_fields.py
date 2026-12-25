@@ -10,7 +10,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -401,6 +401,24 @@ GROUPS: tuple[Group, ...] = (
             switch("tripwire_phone", "ev_phone", needs=on("tripwire")),
         )),
     ), hint="tw_hint"),
+    Group("net", "net_title", "WIFI", (
+        Section(items=(
+            switch("net_watch"),
+            number("net_check_minutes", *net_watch.LIMITS["net_check_minutes"][1:], 1, needs=on("net_watch")),
+            switch("net_compare", needs=on("net_watch")),
+            Part("net", ("net_check",)),
+        )),
+        Section(advanced=True, items=(
+            number("net_compare_minutes", *net_watch.LIMITS["net_compare_minutes"][1:], 10, needs=on("net_compare")),
+            switch("net_catch_up", needs=on("net_compare")),
+            number("net_min_minutes", *net_watch.LIMITS["net_min_minutes"][1:], 1, needs=on("net_watch")),
+            switch("net_note_back", needs=on("net_watch")),
+            switch("net_note_result", needs=on("net_compare")),
+            switch("net_board", needs=on("net_compare")),
+            switch("net_desktop", "ev_desktop", needs=on("net_watch")),
+            switch("net_phone", "ev_phone", needs=on("net_watch")),
+        )),
+    ), hint="net_hint"),
     Group("events", "ev_title", "CALENDAR", (
         Section(items=(
             choice("event_mode", _pairs("ev_mode_", event_helper.MODES), "ev_mode"),
@@ -1136,7 +1154,7 @@ GROUPS: tuple[Group, ...] = (
 # The menu of the settings page: heading and what stands below it. "look" is the page for designs and zoom.
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
-    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "morning")),
+    ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),

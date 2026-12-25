@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import coil3.ImageLoader
@@ -58,11 +59,12 @@ abstract class Pictures(private val name: String, private val page: Page, privat
         repeat(60) { // the network and the pictures need real time, the animations the test clock
             Thread.sleep(60)
             ShadowLooper.idleMainLooper()
+            if (name != "outage") m.closeBoard()
             rule.mainClock.advanceTimeBy(80)
         }
         if (m.pcs.isNotEmpty()) assertNotNull(m.status)
         val file = File(folder, "$name-${if (dark) "dark" else "light"}.png").apply { parentFile!!.mkdirs() }
-        file.outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+        file.outputStream().use { (if (m.board != null) rule.onNode(isDialog()) else rule.onRoot()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }
 
@@ -78,7 +80,7 @@ class LightPicturesTest(name: String, page: Page) : Pictures(name, page, false) 
 }
 
 private val pages = listOf(
-    arrayOf<Any>("home", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
+    arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
     arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library),
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank),
     arrayOf("pings", Page.Pings), arrayOf("pcsettings", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),

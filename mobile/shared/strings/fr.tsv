@@ -483,6 +483,30 @@ live_update	Progression en direct
 live_update_hint	Indique dans la barre d’état et sur l’écran de verrouillage où en est le PC tant que des jeux tournent.
 wallpaper	Couleurs du fond d’écran
 scheme_system	Comme le téléphone
+net_state_offline	Pas d'internet depuis %s. Les jeux continuent.
+net_good	Le PC était hors ligne, mais tout va bien
+net_good_sub	Les jeux n'ont rien remarqué.
+net_partly	Le PC était hors ligne et Steam a raté quelque chose
+net_partly_sub	Steam a cligné des yeux. Pas l'application.
+net_unsure	Le PC était hors ligne et Steam reste muet
+net_unsure_sub	Tout n'a pas pu être vérifié.
+net_off_for	Hors ligne pendant %s
+net_li_games	Jeux restés actifs : %s
+net_li_time_ok	Temps de jeu arrivé chez Steam
+net_li_time_wait	Temps de jeu pas encore confirmé par Steam, jeux : %s
+net_li_time_missing	Temps de jeu non arrivé, minutes : %s
+net_li_time_unsure	Temps de jeu non vérifiable, jeux : %s
+net_li_time_short	Trop court pour mesurer le temps de jeu
+net_li_time_nokey	Temps de jeu non vérifié : pas de clé Steam Web API
+net_li_ach_ok	Succès arrivés : %s
+net_li_ach_wait	Succès encore en route : %s
+net_li_ach_missing	Succès non arrivés : %s
+net_li_ach_unsure	Succès non vérifiables : %s
+net_li_catch_up	L'application rattrape ce qui manque
+net_li_free	Free Packages a attendu et continue
+net_close	D'accord
+net_checking	Le PC était hors ligne. Comparaison avec Steam…
+net_title	Panne d'internet
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

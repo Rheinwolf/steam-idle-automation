@@ -483,6 +483,30 @@ live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
 wallpaper	壁紙の色を使う
 scheme_system	スマホに合わせる
+net_state_offline	%s 前からオフライン。ゲームは動いています。
+net_good	PC はオフラインでしたが、問題ありません
+net_good_sub	ゲームは気づきもしませんでした。
+net_partly	PC のオフライン中に Steam が一部を取りこぼしました
+net_partly_sub	Steam は見逃しましたが、アプリは見ていました。
+net_unsure	PC のオフライン中について Steam から返答がありません
+net_unsure_sub	すべては確認できませんでした。
+net_off_for	オフライン %s
+net_li_games	動き続けたゲーム：%s
+net_li_time_ok	プレイ時間は Steam に届きました
+net_li_time_wait	Steam がまだ反映していないゲーム：%s
+net_li_time_missing	届かなかったプレイ時間（分）：%s
+net_li_time_unsure	プレイ時間を確認できないゲーム：%s
+net_li_time_short	短すぎてプレイ時間は測れません
+net_li_time_nokey	プレイ時間は未確認：Steam Web API キーがありません
+net_li_ach_ok	届いた実績：%s
+net_li_ach_wait	まだ届いていない実績：%s
+net_li_ach_missing	届かなかった実績：%s
+net_li_ach_unsure	確認できない実績：%s
+net_li_catch_up	足りない分はアプリが取り戻します
+net_li_free	Free Packages は待機後に再開しました
+net_close	了解
+net_checking	PC はオフラインでした。Steam と照合中…
+net_title	インターネットの切断
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

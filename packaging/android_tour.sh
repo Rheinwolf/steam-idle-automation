@@ -12,7 +12,7 @@ tour=io.github.rheinwolf.steamidle.tour
 apks="$root/mobile/android-native"
 [[ "$(adb get-serialno)" == emulator-* ]] || { echo "only for an emulator"; exit 1; }
 
-python3 -u "$root/mobile/tool/fake_pc.py" --port 18790 --tls --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
+python3 -u "$root/mobile/tool/fake_pc.py" --port 18790 --tls --signed-in --outage good > "$out/fake_pc.log" 2>&1 & pc=$!
 trap 'kill $pc 2>/dev/null || true' EXIT
 for _ in $(seq 40); do grep -q fingerprint "$out/fake_pc.log" && break; sleep 0.5; done
 # the link carries the fingerprint the way the QR code does: base64url

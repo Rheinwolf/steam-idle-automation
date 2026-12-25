@@ -483,6 +483,30 @@ live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
+net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
+net_good	Der PC war offline, aber alles gut
+net_good_sub	Die Spiele haben nicht mal was gemerkt.
+net_partly	Der PC war offline, und Steam hat was verpasst
+net_partly_sub	Steam hat geblinzelt. Die App nicht.
+net_unsure	Der PC war offline, und Steam schweigt dazu
+net_unsure_sub	Nicht alles ließ sich nachprüfen.
+net_off_for	%s offline
+net_li_games	Spiele liefen weiter: %s
+net_li_time_ok	Spielzeit ist bei Steam angekommen
+net_li_time_wait	Spielzeit, die Steam noch nicht gemeldet hat, Spiele: %s
+net_li_time_missing	Spielzeit, die nicht angekommen ist, Minuten: %s
+net_li_time_unsure	Spielzeit nicht nachprüfbar, Spiele: %s
+net_li_time_short	Zu kurz, um die Spielzeit nachzumessen
+net_li_time_nokey	Spielzeit nicht geprüft: kein Steam-Web-API-Schlüssel
+net_li_ach_ok	Achievements angekommen: %s
+net_li_ach_wait	Achievements noch unterwegs: %s
+net_li_ach_missing	Achievements nicht angekommen: %s
+net_li_ach_unsure	Achievements nicht nachprüfbar: %s
+net_li_catch_up	Was fehlt, holt die App nach
+net_li_free	Free Packages hat gewartet und macht weiter
+net_close	Alles klar
+net_checking	Der PC war offline. Vergleich mit Steam läuft …
+net_title	Internet-Ausfall
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

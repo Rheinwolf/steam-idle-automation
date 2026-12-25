@@ -86,15 +86,33 @@ data class Free(
     )
 }
 
+/** One line of the check list after an outage: [mark] is ok, waiting, missing, unsure or info, [key] the name of its text. */
+data class NetLine(val mark: String, val key: String, val count: Int)
+
+/** What came of an outage of the PC's internet: how long it was gone and what arrived at Steam. The PC words it, the phone translates. */
+data class NetReport(val id: Long, val start: Long, val end: Long, val seconds: Long, val done: Boolean, val verdict: String, val title: String, val sub: String, val lines: List<NetLine>) {
+    constructor(j: JSONObject) : this(
+        j.optLong("id"), j.optLong("start"), j.optLong("end"), j.optLong("seconds"), j.text("state") == "done", j.text("verdict"), j.text("title"), j.text("sub"),
+        j.optJSONArray("lines")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONArray(it) } }.orEmpty().map { NetLine(it.optString(0), it.optString(1), it.optInt(2)) },
+    )
+}
+
+/** [state]: off, online, offline or checking. [board]: the user wants to see the report over the app once. */
+data class Net(val state: String, val seconds: Long, val board: Boolean, val report: NetReport?) {
+    constructor(j: JSONObject) : this(j.text("state"), j.optLong("seconds"), j.optBoolean("board", true), j.optJSONObject("report")?.let(::NetReport))
+}
+
 data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
+    val net: Net?,
 ) {
     constructor(j: JSONObject) : this(
         j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
         j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
+        j.optJSONObject("net")?.let(::Net),
     )
 }
 

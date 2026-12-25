@@ -83,6 +83,7 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val c = MaterialTheme.colorScheme
     val pt = st.playtime; val ach = st.achievements; val fr = st.free
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        st.net?.let { net -> netCard(net)?.let { shown -> item { NetCard(net, shown, m::showBoard) } } }
         item { Running(st.active) { open(Page.GameInfo(it.appid, it.name)) } }
         item {
             Surface({ open(Page.Playtime) }, Modifier.padding(horizontal = 16.dp).fillMaxWidth(), shape = MaterialTheme.shapes.extraLargeIncreased, color = c.primaryContainer) {

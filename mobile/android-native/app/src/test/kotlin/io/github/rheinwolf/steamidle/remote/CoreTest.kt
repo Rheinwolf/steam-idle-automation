@@ -20,13 +20,17 @@ import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
 import io.github.rheinwolf.steamidle.remote.core.RowKind
 import io.github.rheinwolf.steamidle.remote.core.Secret
+import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.obj
+import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.ui.lasted
+import io.github.rheinwolf.steamidle.remote.ui.netCard
 import io.github.rheinwolf.steamidle.remote.ui.readQr
 import io.github.rheinwolf.steamidle.remote.watch.News
 import com.google.zxing.BarcodeFormat
@@ -219,5 +223,22 @@ class CoreTest {
         term.load(60, 0, { emptyList() }, { "weg" }) { _, _ -> throw java.io.IOException() }
         assertEquals(Term.Failed, term.phase); assertEquals(RowKind.Failed, term.rows.last().kind)
         assertEquals(listOf("c", "d"), LogTerminal.news(listOf("a", "b"), listOf("b", "c", "d")))
+    }
+
+    private fun outage(id: Long, state: String = "done", board: Boolean = true) = JSONObject(
+        """{"net": {"state": "online", "board": $board, "report": {"id": $id, "start": 1000, "end": 1821, "seconds": 821, "state": "$state",
+            "verdict": "good", "title": "net_good", "sub": "net_good_sub", "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0]]}}}""",
+    )
+
+    @Test fun reportAboutAnOutage() {
+        assertNull(Status(JSONObject()).net) // an older PC
+        val n = Status(outage(7)).net!!; val r = n.report!!
+        assertTrue(r.done && n.board)
+        assertEquals("13 min", lasted(r.seconds))
+        assertEquals(listOf("Spiele liefen weiter: 32", "Spielzeit ist bei Steam angekommen"), r.lines.map { t(it.key, it.count) })
+        assertEquals("Der PC war offline, aber alles gut", netCard(n, 1900))
+        assertNull(netCard(n, 1821 + 86_400)) // after a day the first page is quiet again
+        assertEquals("Seit 2 h 5 min kein Internet. Die Spiele laufen weiter.", netCard(n.copy(state = "offline", seconds = 7530)))
+        assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netSeen = mapOf("a" to 7L)).json()).netSeen)
     }
 }

@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [2.5.1] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_net_watch.py`)
+
 ## [2.4.9] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).
