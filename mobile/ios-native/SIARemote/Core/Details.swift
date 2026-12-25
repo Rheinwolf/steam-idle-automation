@@ -208,6 +208,8 @@ struct AchievementList: Equatable { var items: [AchievementItem] = []; var error
 enum Route: Hashable {
     case playtime, achievements, free, library, rank, tripwire, events, ping, changelog
     case game(appid: Int, name: String)
+    /// The messenger (v4.9.6): all chats, and one of them.
+    case chats, talk(id: String)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -222,6 +224,11 @@ enum Route: Hashable {
         case "events": self = .events
         case "ping": self = .ping
         case "changelog": self = .changelog
+        case "chats": self = .chats
+        case "talk":
+            let id = url.lastPathComponent
+            guard !id.isEmpty, id != "/" else { return nil }
+            self = .talk(id: id)
         case "game":
             guard let id = Int(url.lastPathComponent), id > 0 else { return nil }
             self = .game(appid: id, name: "")
@@ -232,6 +239,7 @@ enum Route: Hashable {
     var url: URL {
         switch self {
         case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
+        case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         default: return URL(string: "steamidle://\(self)")!
         }
     }

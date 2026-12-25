@@ -54,6 +54,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
 | GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
+| GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
 | POST | `/api/v1/action` | ✔ | run a command |
 
 Errors: `{"error": "…"}` with `400`, `401` (wrong code, or `"signed_out": true`), `403` (this phone's rights are not enough), `404`, `413`, `429`, `500`.
@@ -345,6 +346,43 @@ Phones with a key of their own do not notice.
 everybody else gets the usual `401`. It should say so kindly, stop asking and offer to pair again. **Not allowed:** `403` with
 `{"ok": false, "error": "<text>", "role": "read", "denied": "only_read"}`. Other errors carry a `code`: `invalid`, `unknown`
 (`404`), `full` (`409`, too many phones), `busy` (`429`, too many new phones in a minute).
+
+## Messenger (4.9.6)
+
+The PC is the post office: it hands sealed letters on and cannot open those between two phones. Announced as `chat` in
+`capabilities`, only on an encrypted line and while the messenger is switched on. Every device is one member: the PC has the ID
+`pc`, a phone its ID from [Phones and rights](#phones-and-rights-495). A client with the shared code cannot take part (`403`).
+
+| Call | Body | Answer |
+| --- | --- | --- |
+| `GET /api/v1/chat/people` | – | `{"me": "k3v9…", "days": 14, "write": true, "card": {…}, "people": [{"id", "name", "kind": "pc"/"phone", "card"}]}` |
+| `POST /api/v1/chat/hello` | `{"card": {…}}` | shows the own card, answers like `people` |
+| `POST /api/v1/chat/send` | `{"to", "n", "l", "quiet"}` | `{"ok": true, "refused": ""}` |
+| `GET /api/v1/chat/box` | – | `{"letters": [{"q": 7, "from": "pc", "l": "…"}]}`, at most 40, oldest first |
+| `POST /api/v1/chat/got` | `{"q": [7]}` | removes letters that are safely stored |
+
+`n` is a random number of the letter: sent twice it arrives once. `quiet` letters (read receipts and the like) ring nobody.
+`refused` is `rights`, `unknown`, `letter` or `full`: such a letter need not be sent again. Any other failure means: keep it and
+try later. `403` with `"denied": "chat"`: switched off, or not over this way. New letters show up as the event `chat`, without any
+content; `to` holds the IDs it concerns.
+
+**Card.** `{"s", "k", "t", "g"}`: public signing key (Ed25519), public letter key (X25519), Unix time of the letter key, and the signature
+over `"sia-chat-v1|key|"` + letter key (bytes) + `t` (as decimal text). All binary values are base64url without padding.
+The first signing key of a device is trusted. A changed one must be accepted by the user, and until then nothing is sent to that device.
+The safety number (60 digits) lets people compare the signing keys of two devices.
+
+**Letter.** `base64url(0x01 | SHA-256(letter key)[:8] | enc (32) | ciphertext)`, sealed with HPKE (RFC 9180, base mode, DHKEM X25519 with
+HKDF-SHA256, AES-256-GCM) for exactly one device, `info` = `"sia-chat-v1|letter|"` + signing key of the sender + signing key of the reader,
+at most 9000 bytes. Inside: an Ed25519 signature that covers both devices and the letter
+key, then the content as JSON, padded to 256 bytes. The letter key is replaced every 1, 7 or 30 days; old ones are thrown away as soon as no
+letter can be waiting for them. Exact bytes: `src/steam_idle/chat_letters.py` and the test cases in `tests/fixtures/shared/chat_vectors.json`.
+
+**Content** (`k`): `text` with ID `i`, text `x` (up to 4000 bytes), `sec` (covered), `burn` (seconds after reading) and time `t`;
+`read` and `del` with `ids`; `group` with `name`, members `m` and number `rev` (only from the founder); `leave`. `c` names the chat: empty for
+two, `g:` and 16 hex digits for a group. A group letter is sealed once for every member.
+
+**What the PC still learns:** who writes to whom, when, and roughly how much. It also hands out the cards, so a manipulated PC could
+slip in a wrong first key. Comparing the safety number uncovers that.
 
 ## Native app checklist
 

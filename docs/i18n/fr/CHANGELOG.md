@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Ajouté – Messagerie entre le PC et les téléphones, chiffrée de bout en bout
+- **Écrivez-vous :** La nouvelle page *Messagerie* envoie des messages du PC au téléphone et inversement. Avec plusieurs téléphones, il y a des discussions à deux et des groupes, aussi de téléphone à téléphone. À la maison par le Wi-Fi, en déplacement par votre propre boîte aux lettres Cloudflare.
+- **Chiffrée de bout en bout :** L'appareil de l'expéditeur scelle chaque message et seuls les destinataires peuvent l'ouvrir. Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Les anciennes clés sont jetées régulièrement, et un téléphone déconnecté ne reçoit plus de nouveaux messages.
+- **Top secret :** Masquez les messages jusqu'à ce qu'on les touche, laissez-les se détruire après lecture, comparez un numéro de sécurité à 60 chiffres ou détruisez tout d'un seul bouton.
+- **Vous décidez :** Ce qu'une notification révèle, si les autres voient que vous avez lu, combien de temps les messages restent et à quelle fréquence les clés changent. « Ce qui est protégé » dit dans l'app ce qui est sûr et ce qui ne l'est pas.
+- **En toute honnêteté :** Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
+
 ## [4.9.5] – 2026-12-25
 
 ### Ajouté – Gérer les téléphones : chacun avec sa clé et ses droits

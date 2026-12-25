@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.9.6] – 2026-12-25
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
@@ -25,11 +31,13 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Sem valores pela metade:** Jogos em Unity guardam alguns números em um formato incomum que os backups cortavam ao meio. Agora eles são mantidos byte a byte. Novas opções: chaves de todos os usuários, manter valores mais novos ou restaurar exatamente, limite de tamanho. Os saves no registro de jogos executados pelo Proton no Linux ainda não estão incluídos.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

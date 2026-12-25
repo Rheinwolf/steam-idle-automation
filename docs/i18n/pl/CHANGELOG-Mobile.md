@@ -4,6 +4,12 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [4.9.6] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.9.5] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

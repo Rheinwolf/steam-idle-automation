@@ -473,6 +473,19 @@
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
+| `chat_on` (4.9.6) | 켜짐 | 이 PC와 휴대폰 사이의 메신저 |
+| `chat_between` | 켜짐 | 휴대폰끼리 주고받기 허용 |
+| `chat_read_only` | 켜짐 | 보기 전용 휴대폰도 쓸 수 있음 |
+| `chat_road` | 켜짐 | 밖에서도 내 Cloudflare 우편함으로 |
+| `chat_receipts` | 켜짐 | 읽음 표시 보내기 |
+| `chat_sound` | 켜짐 | 새 메시지 소리 |
+| `chat_secret` | 꺼짐 | 새 메시지 가리기(일급비밀) |
+| `chat_enter` | 켜짐 | Enter로 보내기, Shift + Enter로 줄 바꿈 |
+| `chat_note` | `name` | 새 메시지 알림 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 새 메시지는 읽은 뒤 자동 삭제 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | 이 기기의 메시지 삭제 시점 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 전달 안 된 메시지 보관 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 편지 키 교체 간격 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | 핑 기록 저장 |
 | `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |

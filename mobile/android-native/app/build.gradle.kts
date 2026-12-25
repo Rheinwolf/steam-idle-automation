@@ -78,6 +78,7 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.7.0")
     implementation("androidx.camera:camera-compose:1.7.0")
     implementation("com.google.zxing:core:3.6.0") // reads the QR code, on the phone and without Google's services
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87") // HPKE and Ed25519 for the messenger; Android has neither before version 13 and 15
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("io.coil-kt.coil3:coil-compose:3.6.3")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.3")

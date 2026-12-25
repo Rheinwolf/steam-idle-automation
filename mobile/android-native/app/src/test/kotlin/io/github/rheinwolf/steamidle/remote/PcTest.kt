@@ -2,9 +2,13 @@ package io.github.rheinwolf.steamidle.remote
 
 import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
+import io.github.rheinwolf.steamidle.remote.core.ChatClient
+import io.github.rheinwolf.steamidle.remote.core.ChatPost
+import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Offline
 import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.RelayError
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
@@ -18,6 +22,7 @@ import io.github.rheinwolf.steamidle.remote.core.WrongCode
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.b64
 import io.github.rheinwolf.steamidle.remote.core.random
+import io.github.rheinwolf.steamidle.remote.watch.Letter
 import io.github.rheinwolf.steamidle.remote.watch.Line
 import io.github.rheinwolf.steamidle.remote.watch.News
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +44,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.json.JSONObject
+import java.io.File
 import java.util.Collections
 import java.util.Locale
 
@@ -209,6 +216,60 @@ class PcTest {
         refuses<SignedOut> { other.api.status() }
         assertTrue(boss.api.phones().first.none { it.id == other.pc.phone })
         boss.api.manage("leave")
+    }
+
+    private suspend fun ChatClient.until(post: ChatPost, done: (ChatState) -> Boolean) = withTimeout(15_000) { while (!done(now)) { delay(100); sync(post) } }
+
+    /** The pretend PC repeats everything, with the same seal and the same fuse. */
+    private suspend fun talks(phone: Kept) {
+        val chat = ChatClient(JSONObject())
+        val post = phone.api.post
+        chat.sync(post)
+        assertEquals(phone.pc.phone, chat.now.me)
+        assertEquals("GAMING-PC", chat.now.title("pc"))
+        assertEquals(60, chat.number("pc").count { it.isDigit() })
+        assertTrue(chat.write("pc", "00000000", secret = true, burn = 3600))
+        chat.until(post) { s -> s.chats["pc"]!!.msgs.let { it.size == 2 && it[0].read == listOf("pc") } }
+        val answer = chat.now.chats["pc"]!!.msgs[1]
+        assertTrue(answer.text == "00000000" && answer.secret && answer.burn == 3600 && answer.from == "pc" && !answer.open)
+    }
+
+    @Test fun messengerAtHome() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_TLS")
+        assertTrue(phone.api.ping().has("chat"))
+        talks(phone)
+        phone.api.manage("leave")
+        refuses<SignedOut> { phone.api.post.box() } // signed off: not one letter more
+        Unit
+    }
+
+    @Test fun messengerOnTheRoad() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_ROAD")
+        phone.pc = phone.pc.copy(port = 1)
+        withTimeout(10_000) { while (try { phone.api.status(); false } catch (_: RoadError) { true }) delay(200) }
+        assertTrue(phone.api.far)
+        talks(phone)
+        phone.api.manage("leave")
+    }
+
+    @Test fun messageRingsWhileTheAppIsClosed() = runBlocking {
+        val phone = joined("SIA_FAKE_PC_TLS")
+        val store = store(folder.newFolder()).apply { change { listOf(phone.pc) }; save(Prefs(chatNote = "full")) }
+        val got = Collections.synchronizedList(ArrayList<Letter>())
+        val line = Line(store, News(store, ring = { _, letter -> got += letter }) { _, _, _, _ -> }, phone.pc.id)
+        val job = launch(Dispatchers.IO) { line.run() }
+        try {
+            val chat = store.chat(phone.pc.id)
+            withTimeout(15_000) { while (!chat.now.canWrite("pc")) delay(50) } // the service opens the messenger by itself
+            assertTrue(chat.write("pc", "moo"))
+            chat.sync(phone.api.post)
+            withTimeout(15_000) { while (got.isEmpty()) delay(20) }
+            assertEquals(listOf(Letter("pc", "GAMING-PC", "moo")), got.toList())
+            assertEquals(2, store(store.let { folder.root.listFiles()!!.single { f -> f.isDirectory && File(f, "chat-p").exists() } }).chat("p").now.chats["pc"]!!.msgs.size) // it is on the disk
+        } finally {
+            job.cancel()
+            phone.api.manage("leave")
+        }
     }
 
     @Test fun signedOffOnTheRoad() = runBlocking {

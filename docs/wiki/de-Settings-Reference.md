@@ -473,6 +473,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
+| `chat_on` (4.9.6) | an | Messenger zwischen diesem PC und den Handys |
+| `chat_between` | an | Handys dürfen untereinander schreiben |
+| `chat_read_only` | an | Handys mit „Nur lesen“ dürfen schreiben |
+| `chat_road` | an | Auch unterwegs, über dein Cloudflare-Postfach |
+| `chat_receipts` | an | Den anderen zeigen, was ich gelesen habe |
+| `chat_sound` | an | Ton bei neuen Nachrichten |
+| `chat_secret` | aus | Neue Nachrichten verdecken (streng geheim) |
+| `chat_enter` | an | Enter sendet, Umschalt + Enter macht eine neue Zeile |
+| `chat_note` | `name` | Meldung bei neuen Nachrichten (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Neue Nachrichten zerstören sich nach dem Lesen (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Nachrichten auf diesem Gerät löschen nach (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Nicht abgeholte Nachrichten warten (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Neuer Briefschlüssel nach (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping-Verlauf speichern |
 | `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |

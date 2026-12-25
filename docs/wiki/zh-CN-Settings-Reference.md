@@ -473,6 +473,19 @@
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
+| `chat_on` (4.9.6) | 开 | 此电脑与手机之间的消息功能 |
+| `chat_between` | 开 | 手机之间可以互发消息 |
+| `chat_read_only` | 开 | 仅可查看的手机也能发消息 |
+| `chat_road` | 开 | 外出时也可用，通过你的 Cloudflare 信箱 |
+| `chat_receipts` | 开 | 向他人显示已读 |
+| `chat_sound` | 开 | 新消息提示音 |
+| `chat_secret` | 关 | 遮住新消息（绝密） |
+| `chat_enter` | 开 | Enter 发送，Shift + Enter 换行 |
+| `chat_note` | `name` | 新消息通知 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 新消息阅后即焚 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | 此设备上的消息保留 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 未送达消息保留 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 信件密钥更换间隔 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | 保存 Ping 历史 |
 | `ping_keep_days` | 365 | Ping 保存天数. 0 = 永久。最多保存最新的 4,000 次测量。 |
 | `push_enabled` (4.3.1) | 关 | 向手机发送消息 |

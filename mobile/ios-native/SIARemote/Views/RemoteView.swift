@@ -14,6 +14,7 @@ struct RemoteView: View {
         TabView(selection: $tab) {
             page($home) { HomeView(openList: openList) }
                 .tabItem { Label(t("tab_home"), systemImage: "gauge.with.dots.needle.67percent") }.tag(0)
+                .badge(model.chat?.state.unread ?? 0)
             page($lists) { ListsView() }
                 .tabItem { Label(t("tab_lists"), systemImage: "list.bullet.rectangle") }.tag(1)
             page(.constant([])) { LogView() }
@@ -25,9 +26,18 @@ struct RemoteView: View {
         .siaBottomAccessory(model.prefs.statusAccessory && model.status != nil) { StatusAccessory() }
         .sheet(item: Binding(get: { model.board }, set: { if $0 == nil { model.closeBoard() } })) { NetBoard(report: $0) }
         .task(id: model.openId) { await poll() }
+        .task(id: model.openId) { await model.followChat() }
+        .onChange(of: Front(tab: tab, page: home.last), initial: true) { _, now in
+            var talk: String?
+            if now.tab == 0, case .talk(let id) = now.page { talk = id }
+            model.chatting = talk != nil || now.tab == 0 && now.page == .chats
+            model.look(talk)
+        }
+        .onDisappear { model.chatting = false; model.look(nil) }
         .onChange(of: model.wanted, initial: true) { _, route in
             guard let route else { return }
-            tab = 0; home = [route]; model.wanted = nil
+            tab = 0; model.wanted = nil
+            if case .talk = route { home = [.chats, route] } else { home = [route] }
         }
         .onChange(of: tab) { _, newTab in
             Haptics.tap(model.prefs)
@@ -35,6 +45,9 @@ struct RemoteView: View {
             if newTab == 2 { Task { await model.openLog() } }
         }
     }
+
+    /// What the user has in front of the eyes.
+    private struct Front: Equatable { var tab: Int, page: Route? }
 
     /// A number on a card leads to the list with that filter.
     private func openList(_ list: GameList, _ filter: String) {

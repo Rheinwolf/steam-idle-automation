@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.9.6] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).
@@ -25,11 +31,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 - **No more half values:** Unity games store some numbers in an unusual form that backups used to cut in half. They are now kept byte for byte. New options: also keys for all users, keep newer values or restore exactly, size limit. Registry saves of games running through Proton on Linux are not covered yet.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

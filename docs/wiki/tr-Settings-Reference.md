@@ -473,6 +473,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
+| `chat_on` (4.9.6) | açık | Bu PC ile telefonlar arasında mesajlaşma |
+| `chat_between` | açık | Telefonlar birbirine yazabilir |
+| `chat_read_only` | açık | Yalnızca bakabilen telefonlar yazabilir |
+| `chat_road` | açık | Dışarıda da, Cloudflare posta kutunuz üzerinden |
+| `chat_receipts` | açık | Okuduklarımı diğerlerine göster |
+| `chat_sound` | açık | Yeni mesajda ses |
+| `chat_secret` | kapalı | Yeni mesajları ört (çok gizli) |
+| `chat_enter` | açık | Enter gönderir, Shift + Enter yeni satır açar |
+| `chat_note` | `name` | Yeni mesaj bildirimi (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Yeni mesajlar okunduktan sonra kendini imha eder (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Bu cihazdaki mesajları silme süresi (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Teslim edilmeyen mesajlar bekler (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Yeni mektup anahtarı (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
 | `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |

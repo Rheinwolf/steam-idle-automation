@@ -42,7 +42,7 @@ jobs:
       - name: Install PySide6, QFluentWidgets and PyInstaller (own bootloader)
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel "cryptography>=44" qrcodegen==1.8.0
+          python -m pip install --upgrade pip wheel "cryptography>=47" qrcodegen==1.8.0
           python -m pip install -r requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
@@ -107,7 +107,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
-          python -m pip install -r requirements-qt.txt qrcodegen==1.8.0 "cryptography>=44"
+          python -m pip install -r requirements-qt.txt qrcodegen==1.8.0 "cryptography>=47"
 
       - name: Qt tests
         env:

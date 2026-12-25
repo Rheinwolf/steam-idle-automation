@@ -473,6 +473,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |
+| `chat_on` (4.9.6) | sì | Messenger tra questo PC e i telefoni |
+| `chat_between` | sì | I telefoni possono scriversi tra loro |
+| `chat_read_only` | sì | I telefoni in sola lettura possono scrivere |
+| `chat_road` | sì | Anche fuori casa, tramite la tua casella Cloudflare |
+| `chat_receipts` | sì | Mostra agli altri cosa ho letto |
+| `chat_sound` | sì | Suono per i nuovi messaggi |
+| `chat_secret` | no | Copri i nuovi messaggi (top secret) |
+| `chat_enter` | sì | Invio spedisce, Maiusc + Invio va a capo |
+| `chat_note` | `name` | Notifica per i nuovi messaggi (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | I nuovi messaggi si autodistruggono dopo la lettura (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Elimina i messaggi su questo dispositivo dopo (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | I messaggi non consegnati attendono (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nuova chiave delle lettere dopo (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Conserva una cronologia dei ping |
 | `ping_keep_days` | 365 | Conserva i ping (giorni). 0 = per sempre. Si conservano al massimo le 4.000 misurazioni più recenti. |
 | `push_enabled` (4.3.1) | no | Invia messaggi al telefono |

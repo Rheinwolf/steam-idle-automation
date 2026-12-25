@@ -473,6 +473,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_read_log` | activé | Les téléphones en « Lecture seule » peuvent voir le journal |
 | `remote_phone_note` | activé | Message sur ce PC quand un téléphone est associé |
 | `remote_away_days` | 0 | Déconnecter les téléphones absents depuis autant de jours (0 = jamais) |
+| `chat_on` (4.9.6) | activé | Messagerie entre ce PC et les téléphones |
+| `chat_between` | activé | Les téléphones peuvent s'écrire entre eux |
+| `chat_read_only` | activé | Les téléphones en lecture seule peuvent écrire |
+| `chat_road` | activé | Aussi en déplacement, via votre boîte Cloudflare |
+| `chat_receipts` | activé | Montrer aux autres ce que j'ai lu |
+| `chat_sound` | activé | Son pour les nouveaux messages |
+| `chat_secret` | désactivé | Masquer les nouveaux messages (top secret) |
+| `chat_enter` | activé | Entrée envoie, Maj + Entrée passe à la ligne |
+| `chat_note` | `name` | Notification des nouveaux messages (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Les nouveaux messages s'autodétruisent après lecture (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Supprimer les messages de cet appareil après (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Les messages non distribués attendent (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nouvelle clé de lettre après (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Garder un historique des pings |
 | `ping_keep_days` | 365 | Garder les pings (jours). 0 = pour toujours. Au plus, les 4 000 mesures les plus récentes sont gardées. |
 | `push_enabled` (4.3.1) | désactivé | Envoyer des messages au téléphone |

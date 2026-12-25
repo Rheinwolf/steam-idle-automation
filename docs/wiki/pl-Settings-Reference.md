@@ -473,6 +473,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
 | `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
+| `chat_on` (4.9.6) | wł. | Komunikator między tym komputerem a telefonami |
+| `chat_between` | wł. | Telefony mogą pisać do siebie |
+| `chat_read_only` | wł. | Telefony tylko do podglądu mogą pisać |
+| `chat_road` | wł. | Także poza domem, przez Twoją skrzynkę Cloudflare |
+| `chat_receipts` | wł. | Pokazuj innym, co przeczytano |
+| `chat_sound` | wł. | Dźwięk przy nowych wiadomościach |
+| `chat_secret` | wył. | Zakrywaj nowe wiadomości (ściśle tajne) |
+| `chat_enter` | wł. | Enter wysyła, Shift + Enter daje nowy wiersz |
+| `chat_note` | `name` | Powiadomienie o nowych wiadomościach (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Nowe wiadomości niszczą się po przeczytaniu (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Usuwaj wiadomości na tym urządzeniu po (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Niedostarczone wiadomości czekają (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nowy klucz do listów po (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Zapisuj historię pingów |
 | `ping_keep_days` | 365 | Przechowuj pingi (dni). 0 = na zawsze. Przechowywanych jest najwyżej 4000 najnowszych pomiarów. |
 | `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |

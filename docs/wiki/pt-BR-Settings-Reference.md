@@ -473,6 +473,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |
 | `remote_away_days` | 0 | Desconectar celulares ausentes por tantos dias (0 = nunca) |
+| `chat_on` (4.9.6) | sim | Mensageiro entre este PC e os celulares |
+| `chat_between` | sim | Os celulares podem escrever entre si |
+| `chat_read_only` | sim | Celulares que só podem ver podem escrever |
+| `chat_road` | sim | Também fora de casa, pela sua caixa da Cloudflare |
+| `chat_receipts` | sim | Mostrar aos outros o que eu li |
+| `chat_sound` | sim | Som para novas mensagens |
+| `chat_secret` | não | Cobrir novas mensagens (ultrassecreto) |
+| `chat_enter` | sim | Enter envia, Shift + Enter pula uma linha |
+| `chat_note` | `name` | Aviso de novas mensagens (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Novas mensagens se autodestroem após a leitura (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Apagar mensagens deste aparelho após (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Mensagens não entregues esperam (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nova chave de cartas após (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Guardar um histórico dos pings |
 | `ping_keep_days` | 365 | Guardar os pings (dias). 0 = para sempre. São guardadas no máximo as 4.000 medições mais recentes. |
 | `push_enabled` (4.3.1) | não | Enviar mensagens para o celular |

@@ -473,6 +473,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_read_log` | sí | Los móviles con «Solo ver» pueden ver el registro |
 | `remote_phone_note` | sí | Mensaje en este PC cuando se vincula un móvil |
 | `remote_away_days` | 0 | Desvincular móviles sin aparecer tantos días (0 = nunca) |
+| `chat_on` (4.9.6) | sí | Mensajería entre este PC y los móviles |
+| `chat_between` | sí | Los móviles pueden escribirse entre sí |
+| `chat_read_only` | sí | Los móviles que solo pueden ver pueden escribir |
+| `chat_road` | sí | También fuera de casa, por tu buzón de Cloudflare |
+| `chat_receipts` | sí | Mostrar a los demás lo que he leído |
+| `chat_sound` | sí | Sonido con mensajes nuevos |
+| `chat_secret` | no | Cubrir los mensajes nuevos (alto secreto) |
+| `chat_enter` | sí | Intro envía, Mayús + Intro hace una línea nueva |
+| `chat_note` | `name` | Aviso de mensajes nuevos (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Los mensajes nuevos se autodestruyen al leerlos (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Eliminar mensajes de este dispositivo tras (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Los mensajes sin entregar esperan (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nueva clave de cartas tras (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Guardar un historial de los pings |
 | `ping_keep_days` | 365 | Conservar los pings (días). 0 = para siempre. Se guardan como máximo las 4.000 mediciones más recientes. |
 | `push_enabled` (4.3.1) | no | Enviar mensajes al móvil |

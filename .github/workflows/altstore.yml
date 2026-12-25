@@ -52,7 +52,7 @@ jobs:
           APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
           APPLE_DEVELOPER_NAME: ${{ vars.APPLE_DEVELOPER_NAME }}
         run: |
-          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q "cryptography>=44"
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q "cryptography>=47"
           py="$RUNNER_TEMP/venv/bin/python"
           case "$STEP" in
             look) "$py" packaging/apple_connect.py look ;;

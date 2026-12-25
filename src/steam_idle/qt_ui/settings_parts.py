@@ -37,6 +37,7 @@ from .part_market_history import MarketHistoryPart
 from .part_packages import PackagesPart
 from .part_store_pictures import StorePicturesPart
 from .part_cache import CachePlace, CacheTable
+from .part_chat import ChatPart
 from .part_catalog import CatalogPart, CatalogStatistics, ProfileCheck
 from .part_events import SteamEvents
 from .part_morning import MorningReport
@@ -772,5 +773,5 @@ PARTS: dict[str, type[Part]] = {
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "net": Net, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
-    "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "relay": RelayPart, "tailscale": TailscalePart,
+    "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "chat": ChatPart, "relay": RelayPart, "tailscale": TailscalePart,
 }

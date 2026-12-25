@@ -4,6 +4,12 @@
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [4.9.6] – 2026-12-25
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
@@ -25,11 +31,13 @@
 - **不再截斷數值：** Unity 遊戲以一種特殊形式儲存某些數字，過去的備份會把它們截掉一半。現在會逐位元組完整保留。新選項：適用於所有使用者的機碼、保留較新的值或完全還原、大小上限。在 Linux 上透過 Proton 執行的遊戲，其登錄檔存檔暫不支援。
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

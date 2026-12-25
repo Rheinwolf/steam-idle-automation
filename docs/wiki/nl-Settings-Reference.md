@@ -473,6 +473,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
 | `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
 | `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
+| `chat_on` (4.9.6) | aan | Messenger tussen deze pc en de telefoons |
+| `chat_between` | aan | Telefoons mogen elkaar schrijven |
+| `chat_read_only` | aan | Telefoons die alleen mogen kijken, mogen schrijven |
+| `chat_road` | aan | Ook onderweg, via je Cloudflare-postvak |
+| `chat_receipts` | aan | Anderen tonen wat ik heb gelezen |
+| `chat_sound` | aan | Geluid bij nieuwe berichten |
+| `chat_secret` | uit | Nieuwe berichten afdekken (topgeheim) |
+| `chat_enter` | aan | Enter verstuurt, Shift + Enter geeft een nieuwe regel |
+| `chat_note` | `name` | Melding bij nieuwe berichten (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Nieuwe berichten vernietigen zichzelf na het lezen (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Berichten op dit apparaat verwijderen na (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Niet-bezorgde berichten wachten (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nieuwe briefsleutel na (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
 | `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |

@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import sys
+import time
 from typing import Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QRectF, Qt, QTimer, Signal
@@ -356,6 +357,7 @@ class MainWindow(FluentWindow):
     media = property(lambda self: self.pages.get("media"))
     inventory = property(lambda self: self.pages.get("inventory"))
     stats = property(lambda self: self.pages.get("stats"))
+    chat = property(lambda self: self.pages.get("chat"))
     settings_page = property(lambda self: self.pages.get("settings"))
     look = property(lambda self: self.settings_page.look)
 
@@ -373,6 +375,7 @@ class MainWindow(FluentWindow):
         room = QApplication.primaryScreen().availableSize()      # small with a large zoom of the window
         self.resize(min(1360, room.width()), min(860, room.height()))
         self.setMinimumSize(min(900, room.width()), min(600, room.height()))
+        self._beeped = -9.0          # last sound of the messenger
         self._wheel = 0.0            # part of a notch of Ctrl + wheel
         self._save_timer = QTimer(self, singleShot=True, interval=500)
         self.restyler = Restyler(self)
@@ -402,7 +405,7 @@ class MainWindow(FluentWindow):
         self.pages = LatePages(self, {
             "settings": self._make_settings, "free": self._make_free, "store": self._make_store,
             "inventory": self._make_inventory, "saves": self._make_saves, "media": self._make_media,
-            "stats": self._make_stats}, always=("inventory",))      # its logbook is kept on every page
+            "stats": self._make_stats, "chat": self._make_chat}, always=("inventory",))      # its logbook is kept on every page
         self._build_menu()
         self.stopper = StopButtons(self)
         self.title_buttons = TitleButtons(self)
@@ -455,6 +458,10 @@ class MainWindow(FluentWindow):
         from .stats_page import StatsPage
         return StatsPage(self)
 
+    def _make_chat(self) -> QWidget:
+        from .chat_page import ChatPage
+        return ChatPage(self)
+
     def _make_settings(self) -> QWidget:
         from .settings_page import SettingsPage
         return SettingsPage(self, LookSettingsPage(self))
@@ -493,6 +500,7 @@ class MainWindow(FluentWindow):
         nav.addItemHeader(plain(tr("nav_insight")), middle)
         self.addSubInterface(self.pages.slot("stats"), FIF.PIE_SINGLE, plain(tr("tab_stats")), middle)
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")), middle)
+        self.chat_item = self.addSubInterface(self.pages.slot("chat"), FIF.CHAT, tr("ch_title"), NavigationItemPosition.BOTTOM)
         self.addSubInterface(self.pages.slot("settings"), FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
         nav.setCurrentItem(self.overview.mode)
         nav.setExpandWidth(248)
@@ -501,6 +509,7 @@ class MainWindow(FluentWindow):
         nav.displayModeChanged.connect(lambda _m: QTimer.singleShot(0, self._fit_menu))
         self.overview.mode_changed.connect(lambda _m: self._mark_page())
         self.live.snapshot.connect(self._show_running)
+        self.live.chat.connect(self._chat_news)
 
     def _menu_toggled(self) -> None:
         if self.width() >= self.NAV_WIDE:       # on a small window the menu only opens for a moment
@@ -548,6 +557,13 @@ class MainWindow(FluentWindow):
             text = self.overview.names[mode] + (f" · {state.active}" if state.on and state.active else "")
             if self.mode_items[mode].text() != text:
                 self.mode_items[mode].setText(text)
+
+    def _chat_news(self, news: int) -> None:
+        unread = self.live.engine.chat.unread()
+        self.chat_item.setText(self.t("ch_title") + (f" · {unread}" if unread else ""))
+        if news and self.settings.chat_sound and time.monotonic() - self._beeped > 2:
+            self._beeped = time.monotonic()
+            QApplication.beep()
 
     # -- zoom ---------------------------------------------------------------------
     def zoom_lists(self, step: int) -> None:
@@ -771,8 +787,9 @@ class MainWindow(FluentWindow):
                 apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
         elif attr == "qt_list_zoom":
             self.overview.apply_look()
-            if self.pages.made("stats") is not None:
-                self.stats.apply_look()
+            for name in ("stats", "chat"):
+                if self.pages.made(name) is not None:
+                    self.pages.get(name).apply_look()
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))
@@ -786,6 +803,10 @@ class MainWindow(FluentWindow):
             self.background.sync()
         if attr.startswith(("pic_", "qt_pic_")) or attr == "sgdb_key":
             self.pictures.configure()
+        if attr.startswith("chat_") and attr != "chat_sound":
+            self.live.engine.chat.wake()
+            if self.pages.made("chat") is not None:
+                self.chat.refresh()
         self._changed.add(attr)
         self._save_timer.start()
 

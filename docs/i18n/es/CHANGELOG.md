@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.9.6] – 2026-12-25
+
+### Añadido – Mensajería entre el PC y los móviles, cifrada de extremo a extremo
+- **Escribíos:** La nueva página *Mensajería* envía mensajes del PC al móvil y de vuelta. Con varios móviles hay chats individuales y grupos, también de móvil a móvil. En casa por wifi, fuera por tu propio buzón de Cloudflare.
+- **Cifrada de extremo a extremo:** El dispositivo que envía sella cada mensaje y solo los destinatarios pueden abrirlo. Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo. Las claves viejas se tiran con regularidad, y un móvil desvinculado no recibe mensajes nuevos.
+- **Alto secreto:** Cubre los mensajes hasta que alguien los toque, haz que se destruyan tras leerlos, compara un número de seguridad de 60 cifras o destrúyelo todo con un botón.
+- **Tú decides:** Qué revela un aviso, si los demás ven que has leído algo, cuánto tiempo se quedan los mensajes y cada cuánto cambian las claves. «Qué está protegido» dice en la app qué es seguro y qué no.
+- **Con sinceridad:** Ningún experto externo ha revisado esta mensajería. Para códigos nucleares de verdad, sigue usando el teléfono rojo.
+
 ## [4.9.5] – 2026-12-25
 
 ### Añadido – Gestionar móviles: cada uno con su llave y sus permisos

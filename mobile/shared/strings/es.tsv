@@ -538,6 +538,76 @@ fleet_out_text	%1$s ya no deja entrar a este móvil. No se ha roto nada: vincúl
 fleet_title	Gestionar móviles
 fleet_mine	Permisos de este móvil
 fleet_me	este móvil
+ch_title	Mensajería
+ch_hint	Escribir del PC a los móviles y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
+ch_empty	Aún no hay nadie. Vincula un móvil y abre allí una vez la mensajería.
+ch_no_msgs	Nada todavía. Di algo histórico.
+ch_input	Mensaje
+ch_send	Enviar
+ch_secret	Alto secreto
+ch_covered	Alto secreto. Toca para leer.
+ch_burn	Autodestrucción
+ch_burn_0	Nunca
+ch_burn_10	10 segundos
+ch_burn_60	1 minuto
+ch_burn_3600	1 hora
+ch_burn_86400	1 día
+ch_day_7	7 días
+ch_day_14	14 días
+ch_day_30	30 días
+ch_day_90	90 días
+ch_day_365	1 año
+ch_waiting	En espera
+ch_sent	Enviado
+ch_failed	No entregado
+ch_read	Leído
+ch_group_new	Nuevo grupo
+ch_group_name	Nombre del grupo
+ch_group_edit	Editar grupo
+ch_group_left	Ya no estás en este grupo.
+ch_group_owner	Solo el dispositivo que creó el grupo puede cambiarlo.
+ch_delete_chat	Eliminar chat
+ch_delete_chat_ask	¿Eliminar este chat en este dispositivo? Los demás conservan el suyo. Así sales de un grupo.
+ch_delete_msg	Eliminar mensaje
+ch_delete_msg_ask	¿Eliminar este mensaje? Si es tuyo, desaparece también en los demás.
+ch_copy	Copiar
+ch_you	Tú
+ch_gone	Este dispositivo ya no está vinculado. Aún puedes leer el chat.
+ch_no_rights	El PC no deja escribir a este móvil.
+ch_number	Número de seguridad
+ch_number_hint	Compara estas cifras en ambos dispositivos. Si son iguales, no hay nadie en medio.
+ch_number_same	Los números son iguales
+ch_unchecked	Cifrado, número aún sin comparar
+ch_checked	Cifrado y comparado
+ch_key_new	%1$s muestra una clave nueva. Tras reinstalar es normal, si no, sospechoso. No se envía nada hasta que aceptes.
+ch_key_accept	Aceptar la clave nueva
+ch_safe	Qué está protegido
+ch_safe_1	Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo.
+ch_safe_2	El PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
+ch_safe_3	Las claves de las cartas se cambian con regularidad y se tiran. Lo que alguien grabe hoy ya no se podrá abrir en unas semanas, ni siquiera con un dispositivo robado.
+ch_safe_4	No está protegido: un dispositivo desbloqueado o infectado, las capturas de pantalla, quien mire por encima de tu hombro. Hasta comparar el número de seguridad, la primera clave se acepta por confianza. Futuros ordenadores cuánticos podrían abrir cartas grabadas.
+ch_safe_5	Ningún experto externo ha revisado esta mensajería. Para códigos nucleares de verdad, sigue usando el teléfono rojo.
+ch_off_pc	La mensajería está desactivada en el PC.
+ch_missing	El PC no ofrece la mensajería. Necesita la versión 4.9.6 o posterior, una conexión cifrada y la mensajería activada en sus ajustes.
+ch_note_one	Mensaje nuevo
+ch_note_from	Mensaje nuevo de %1$s
+ch_note_many	Mensajes nuevos: %1$s
+ch_wipe	Destruir todos los mensajes
+ch_wipe_ask	¿Eliminar todos los mensajes de este dispositivo? No hay vuelta atrás, ni para espías.
+ch_earlier	Mensajes anteriores
+chat_note	Aviso de mensajes nuevos
+chat_note_off	Ninguno
+chat_note_some	Solo que hay uno
+chat_note_name	Quién escribe
+chat_note_full	También el texto
+chat_receipts	Mostrar a los demás lo que he leído
+chat_secret	Cubrir los mensajes nuevos (alto secreto)
+chat_burn	Los mensajes nuevos se autodestruyen al leerlos
+chat_key_days	Nueva clave de cartas tras
+chat_keep_days	Eliminar mensajes de este dispositivo tras
+ch_day_1	1 día
+chat_shots	Sin capturas de pantalla de los chats
+chat_shade	Ocultar los chats en el selector de apps
 net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
 net_state_offline	Sin internet desde hace %s. Los juegos siguen.
 net_good	El PC estuvo sin conexión, pero todo bien

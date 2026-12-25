@@ -32,6 +32,7 @@ from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator, steam_language
+from .chat_desk import ChatDesk
 from .net_desk import NetDesk
 from .log_feed import LogFeed, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
@@ -157,6 +158,11 @@ class Engine(RankMixin):
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
         self.phones = phones.Phones(lambda: self.settings, self._push_save, self._renew_code)
         self.phones.on_new.append(self._phone_paired)
+        self.chat = ChatDesk(
+            lambda: self.settings, lambda: self.t, rows=self.phones.rows, folder=lambda: cfg.DATA_DIR, post=self.post,
+            feed=lambda: self._remote.feed if self._remote is not None else None,
+            changed=lambda news: self._emit("chat", news), desktop=lambda *note: self._emit("event_note", note))
+        self.phones.on_out.append(self.chat.signed_out)
         self.phone_relay = remote_relay.Relay(lambda: self.settings, lambda: self.t, lambda: self._remote, self.log)
         self.relay_setup = relay_setup.Setup(
             lambda: self.t, lambda got: self.post(lambda: self._push_save(remote_relay=True, **got)))
@@ -402,6 +408,7 @@ class Engine(RankMixin):
         threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
         threads.append(threading.Thread(target=self.phone_relay.close, daemon=True))
         self.phones.close()
+        self.chat.close()
         for th in threads:
             th.start()
         for th in threads:
@@ -431,6 +438,7 @@ class Engine(RankMixin):
         self._check_other_device(now)
         self.phone_push.tick(now)
         self.phones.tick()
+        self.chat.tick(now)
         self.phone_relay.tick(now)
         self._rank_tick(now)
         self.morning.tick(now)
@@ -1420,6 +1428,12 @@ class Engine(RankMixin):
 
     def remote_relay(self, encrypted: bool, phone: str = "") -> dict:
         return self.phone_relay.answer(encrypted, phone)
+
+    def remote_chat_on(self) -> bool:
+        return self.chat.on()
+
+    def remote_chat(self, phone: str, method: str, what: str, body: dict) -> tuple[int, dict]:
+        return self.chat.answer(phone, method, what, body)
 
     def remote_road(self, phone: str) -> str:
         return self.phone_relay.road(phone)

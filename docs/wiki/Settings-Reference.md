@@ -473,6 +473,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
+| `chat_on` (4.9.6) | on | Messenger between this PC and the phones |
+| `chat_between` | on | Phones may write to each other |
+| `chat_read_only` | on | Phones that may only look may write |
+| `chat_road` | on | Also on the road, over your Cloudflare mailbox |
+| `chat_receipts` | on | Tell the others what I have read |
+| `chat_sound` | on | Sound for new messages |
+| `chat_secret` | off | Cover new messages (top secret) |
+| `chat_enter` | on | Enter sends, Shift + Enter makes a new line |
+| `chat_note` | `name` | Notification for new messages (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | New messages destroy themselves after reading (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Delete messages on this device after (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Undelivered messages wait for (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | New letter key after (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |
