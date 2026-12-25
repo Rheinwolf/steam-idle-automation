@@ -1,0 +1,4 @@
+<!-- The PC program may speak plain HTTP in the home network (docs/REMOTE_API.md). Pairing by QR code uses TLS with the PC's own certificate, checked in Http.kt. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -7,46 +7,89 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.rheinwolf.steamidle.remote.PcModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import io.github.rheinwolf.steamidle.remote.AppModel
+import io.github.rheinwolf.steamidle.remote.Conn
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.watch.mayUseHome
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 sealed interface Page {
+    // the four tabs of a PC
     data object Home : Page
     data object Lists : Page
+    data object Log : Page
+    data object PcSettings : Page
+
     data object Playtime : Page
     data object Achievements : Page
     data object Free : Page
     data object Library : Page
+    data object Rank : Page
+    data object Tripwire : Page
+    data object Events : Page
+    data object Pings : Page
     data class GameInfo(val appid: Int, val name: String) : Page
+
+    // the app itself
+    data object Pcs : Page
+    data object Settings : Page
+    data object ChangeLog : Page
+    data object Pair : Page
+    data object Scan : Page
 }
 
 private class Tab(val page: Page, val title: String, @param:DrawableRes val icon: Int, @param:DrawableRes val chosen: Int)
@@ -54,75 +97,149 @@ private class Tab(val page: Page, val title: String, @param:DrawableRes val icon
 private val tabs = listOf(
     Tab(Page.Home, "tab_home", R.drawable.ic_dashboard_line, R.drawable.ic_dashboard),
     Tab(Page.Lists, "tab_lists", R.drawable.ic_view_list_line, R.drawable.ic_view_list),
-    Tab(Page.Home, "tab_log", R.drawable.ic_terminal_line, R.drawable.ic_terminal),
-    Tab(Page.Home, "tab_settings", R.drawable.ic_tune_line, R.drawable.ic_tune),
+    Tab(Page.Log, "tab_log", R.drawable.ic_terminal_line, R.drawable.ic_terminal),
+    Tab(Page.PcSettings, "tab_settings", R.drawable.ic_tune_line, R.drawable.ic_tune),
 )
+private val alone = setOf(Page.Pcs, Page.Settings, Page.ChangeLog, Page.Pair, Page.Scan) // no tabs of a PC below
+private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Tripwire, Page.Events) // pull down for new numbers
 
 @Composable
-fun App(m: PcModel, start: Page = Page.Home) {
+fun App(m: AppModel, start: Page = Page.Home) {
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(m.loaded) {
+        if (m.loaded) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            m.resume()
+            while (true) { m.refresh(); delay(3000) } // like the remote in the browser
+        }
+    }
+    val notes = remember { SnackbarHostState() }
+    LaunchedEffect(m.message) { m.message?.let { m.message = null; notes.showSnackbar(it) } }
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { if (m.loaded) key(m.openId) { Pages(m, if (m.openId == null && start !in alone) Page.Pcs else start, notes) } }
+    val scope = rememberCoroutineScope()
+    AskForNotifications(m.pcs.any { it.notify }) { scope.launch { m.resume() } }
+}
+
+@Composable
+private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
     val stack = remember { mutableStateListOf(start) }
     val page = stack.last()
     val open: (Page) -> Unit = { stack.add(it) }
     val back: () -> Unit = { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
-    val notes = remember { SnackbarHostState() }
-    BackHandler(stack.size > 1, back)
-    LaunchedEffect(Unit) {
-        m.refresh(); m.loadDetails()
-        while (true) { delay(3000); m.refresh() }
-    }
-    LaunchedEffect(m.message) { m.message?.let { m.message = null; notes.showSnackbar(it) } }
+    val away = if (m.openId == null) null else if (stack.size == 1 && page != Page.Home) ({ stack[0] = Page.Home }) else m.backTo
+    BackHandler(stack.size > 1 || away != null) { if (stack.size > 1) back() else away?.invoke() }
+    LaunchedEffect(page) { if (page in fresh && page != Page.Home) m.loadDetails() }
+    val kept = rememberSaveableStateHolder() // a list stays where it was while another page lies on top
 
     key(page) {
         val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
         Scaffold(
             Modifier.nestedScroll(scroll.nestedScrollConnection),
-            topBar = { if (page !is Page.GameInfo) TopBar(m, page, scroll, back) },
+            topBar = { if (page !is Page.GameInfo) TopBar(m, page, scroll, if (stack.size > 1) back else if (page == Page.Home && m.prefs.overview) m::close else null, open) },
             snackbarHost = { SnackbarHost(notes) },
+            floatingActionButton = {
+                if (page == Page.Pcs) ExtendedFloatingActionButton(text = { Text(t("add_pc")) }, icon = { Sym(R.drawable.ic_add) }, onClick = { open(Page.Pair) })
+            },
             bottomBar = {
-                ShortNavigationBar {
-                    val root = stack.first()
-                    tabs.forEachIndexed { i, tab ->
-                        val on = tab.page == root && i < 2
-                        ShortNavigationBarItem(on, { if (i < 2) { stack.clear(); stack.add(tab.page) } }, { Sym(if (on) tab.chosen else tab.icon) }, { Text(t(tab.title)) })
+                if (page !in alone) ShortNavigationBar {
+                    tabs.forEach { tab ->
+                        val on = tab.page == stack.first()
+                        ShortNavigationBarItem(on, { stack.clear(); stack.add(tab.page) }, { Sym(if (on) tab.chosen else tab.icon) }, { Text(t(tab.title), maxLines = 1, overflow = TextOverflow.Ellipsis) })
                     }
                 }
             },
         ) { inner ->
-            val pad = PaddingValues(top = inner.calculateTopPadding() + 4.dp, bottom = inner.calculateBottomPadding() + 16.dp)
-            when (page) {
-                Page.Home -> HomePage(m, pad, open)
-                Page.Lists -> ListsPage(m, pad, open)
-                Page.Playtime, Page.Achievements, Page.Free -> PlaytimePage(m, pad, open)
-                Page.Library -> LibraryPage(m, pad, open)
-                is Page.GameInfo -> GameInfoPage(m, page, pad, back)
+            Column(Modifier.fillMaxSize().padding(top = if (page is Page.GameInfo) 0.dp else inner.calculateTopPadding()), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (page !in alone && page !is Page.GameInfo) Banner(m)
+                val pad = PaddingValues(top = 4.dp, bottom = inner.calculateBottomPadding() + if (page == Page.Pcs) 96.dp else 16.dp)
+                Refreshing(m, page in fresh, Modifier.widthIn(max = 840.dp).weight(1f)) {
+                    kept.SaveableStateProvider("${stack.size} $page") {
+                        when (page) {
+                            Page.Home -> HomePage(m, pad, open)
+                            Page.Lists -> ListsPage(m, pad, open)
+                            Page.Log -> LogPage(m, pad)
+                            Page.PcSettings -> PcSettingsPage(m, pad, open)
+                            Page.Playtime -> PlaytimePage(m, pad, open)
+                            Page.Achievements -> AchievementsPage(m, pad, open)
+                            Page.Free -> FreePage(m, pad)
+                            Page.Library -> LibraryPage(m, pad, open)
+                            Page.Rank -> RankPage(m, pad)
+                            Page.Tripwire -> TripwirePage(m, pad)
+                            Page.Events -> EventsPage(m, pad)
+                            Page.Pings -> PingPage(m, pad)
+                            is Page.GameInfo -> GameInfoPage(m, page, pad, back)
+                            Page.Pcs -> PcsPage(m, pad)
+                            Page.Settings -> SettingsPage(m, pad, open)
+                            Page.ChangeLog -> ChangeLogPage(m, pad)
+                            Page.Pair -> PairPage(m, pad, { open(Page.Scan) }) { stack.clear(); stack.add(if (m.openId == null) Page.Pcs else Page.Home) }
+                            Page.Scan -> ScanPage { m.scanned = it; back() }
+                        }
+                    }
+                }
             }
         }
     }
 }
 
+/** Pull down for new numbers, with Google's morphing shapes. */
 @Composable
-private fun TopBar(m: PcModel, page: Page, scroll: androidx.compose.material3.TopAppBarScrollBehavior, back: () -> Unit) {
-    val st = m.status
-    val home = page == Page.Home
-    MediumFlexibleTopAppBar(
-        title = {
-            Text(when (page) {
-                Page.Home -> st?.host ?: "…"
-                Page.Lists -> t("tab_lists")
-                Page.Playtime -> t("sec_playtime")
-                Page.Achievements -> t("sec_achievements")
-                Page.Free -> t("sec_free")
-                Page.Library -> t("sec_library")
+private fun Refreshing(m: AppModel, on: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+    if (!on) return Box(modifier.fillMaxWidth()) { content() }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope(); val state = rememberPullToRefreshState()
+    PullToRefreshBox(
+        busy, { scope.launch { busy = true; m.refresh(); m.loadDetails(); busy = false } }, modifier.fillMaxWidth(), state,
+        indicator = { PullToRefreshDefaults.LoadingIndicator(state, busy, Modifier.align(Alignment.TopCenter)) },
+    ) { content() }
+}
+
+/** Says why the PC does not answer, and what helps. */
+@Composable
+private fun Banner(m: AppModel) {
+    val text = when (m.conn) {
+        Conn.Offline -> AppModel.road(m.roadError)
+        Conn.Auth -> t("err_auth"); Conn.Locked -> t("err_locked"); Conn.TooNew -> t("err_api"); Conn.Cert -> t("conn_cert")
+        else -> return
+    }
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), Arrangement.spacedBy(8.dp)) {
+        if (m.conn == Conn.Offline && !LocalContext.current.mayUseHome) HomeNetworkCard()
+        else Surface(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, MaterialTheme.shapes.large, c.errorContainer) {
+            Row(Modifier.padding(14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Sym(R.drawable.ic_warning); Text(text) }
+        }
+    }
+}
+
+@Composable
+private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, back: (() -> Unit)?, open: (Page) -> Unit) {
+    val st = m.status; val home = page == Page.Home
+    val title: @Composable () -> Unit = {
+        Text(
+            when (page) {
+                Page.Home -> m.current?.name ?: "…"
+                Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
+                Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
+                Page.Rank -> t("d_hours"); Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Pings -> t("ping_title")
+                Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 is Page.GameInfo -> page.name
-            })
-        },
+            },
+            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+    }
+    val arrow: @Composable () -> Unit = {
+        if (back != null) FilledTonalIconButton(back, modifier = Modifier.padding(horizontal = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
+    }
+    val actions: @Composable () -> Unit = {
+        if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_settings, label = t("settings_title")) }
+        if (page == Page.ChangeLog) ChangeLogMenu(m)
+    }
+    if (page == Page.Log || page == Page.Scan) TopAppBar(title, navigationIcon = arrow) // these pages need the height
+    else MediumFlexibleTopAppBar(
+        title, navigationIcon = arrow, actions = { actions() }, scrollBehavior = scroll,
         subtitle = if (!home || st == null) null else ({
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.size(10.dp).background(if (m.online) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, CircleShape))
-                Text(if (m.online) t("d_rate", st.playtime.active) else t("offline_banner"))
+                Text(listOfNotNull(t("d_rate", st.playtime.active), m.reach?.label).joinToString(" · "), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }),
-        navigationIcon = { if (!home && page != Page.Lists) FilledTonalIconButton(back, modifier = Modifier.padding(start = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("cancel")) } },
-        scrollBehavior = scroll,
     )
 }

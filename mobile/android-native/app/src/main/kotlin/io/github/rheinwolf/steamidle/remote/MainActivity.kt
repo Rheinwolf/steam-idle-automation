@@ -5,21 +5,36 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import io.github.rheinwolf.steamidle.remote.core.Api
-import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.watch.LineService
+import io.github.rheinwolf.steamidle.remote.watch.Watching
+import io.github.rheinwolf.steamidle.remote.watch.news
 
 class MainActivity : ComponentActivity() {
-    // Preview of the new look: talks to mobile/tool/fake_pc.py; pairing moves over from the Flutter app next.
-    private val model: PcModel by viewModels { viewModelFactory { initializer { PcModel(Api("http://10.0.2.2:8765", "TESTTEST")) } } }
+    private val model: AppModel by viewModels {
+        val app = application
+        viewModelFactory {
+            initializer {
+                AppModel(Store.of(app), object : Phone {
+                    override fun sync() = Watching.sync(app)
+                    override val lineRuns get() = LineService.running
+                    override suspend fun check() = news(app).checkAll()
+                })
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        Texts.load(this)
-        setContent { AppTheme { App(model) } }
+        setContent {
+            val dark = when (model.prefs.scheme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
+            AppTheme(dark, wallpaper = model.prefs.wallpaper) { App(model) }
+        }
     }
 }

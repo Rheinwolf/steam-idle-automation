@@ -13,9 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -31,12 +34,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import io.github.rheinwolf.steamidle.remote.PcModel
+import io.github.rheinwolf.steamidle.remote.AppModel
+import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.num
 import io.github.rheinwolf.steamidle.remote.core.obj
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import org.json.JSONObject
+import kotlin.math.ceil
 
 private val side = Modifier.padding(horizontal = 16.dp)
 
@@ -57,13 +63,13 @@ private fun Head(part: Float, value: String, below: String, color: Color, on: Co
     }
 
 @Composable
-fun PlaytimePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
+fun PlaytimePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val p = m.status?.playtime ?: return
     val c = MaterialTheme.colorScheme
     var slots by remember(p.slots) { mutableStateOf(p.slots.toFloat()) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Head(p.progress, p.eta.ifEmpty { "–" }, waitText(p.paused).ifEmpty { t("k_eta") }, c.primaryContainer, c.onPrimaryContainer, c.primary) }
-        item {
+        item { Head(p.progress, p.eta.ifEmpty { "–" }, waitText(p.paused).ifEmpty { p.etaSub.ifEmpty { t("k_eta") } }, c.primaryContainer, c.onPrimaryContainer, c.primary) }
+        if (m.can("set_playtime_slots")) item {
             Block(t("slots"), side, "${slots.toInt()}") {
                 Slider(slots, { slots = it }, valueRange = 1f..32f, onValueChangeFinished = { m.act("set_playtime_slots", mapOf("value" to slots.toInt())) })
             }
@@ -73,22 +79,153 @@ fun PlaytimePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
                 Fact(t("k_active"), "${p.active} / ${p.slots}"); Fact(t("k_open"), number(p.open)); Fact(t("f_done"), "${number(p.done)} / ${number(p.total)}")
             }
         }
-        val games = m.status?.active.orEmpty().filter { it.mode != "achievements" }
+        item { Schedule(m, "playtime") }
+        item { Active(m.status?.active.orEmpty().filter { it.mode != "achievements" }, open) }
+        item { OldPc(m) }
+    }
+}
+
+/** The games that run right now. */
+@Composable
+private fun Active(games: List<Game>, open: (Page) -> Unit) {
+    if (games.isNotEmpty()) Column(side, Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        Text(t("active_title"), Modifier.padding(8.dp), style = MaterialTheme.typography.titleLarge)
+        games.forEachIndexed { i, g -> GameRow(g, i, games.size) { open(Page.GameInfo(g.appid, g.name)) } }
+    }
+}
+
+/** When the PC's timetable switches this part on or off next. */
+@Composable
+private fun Schedule(m: AppModel, mode: String) {
+    val s = m.details?.obj("schedule")?.obj("modes")?.optJSONObject(mode) ?: return
+    val on = s.optBoolean("allowed", true)
+    Block(t("d_schedule"), side) { Fact(t(if (on) "d_sched_on" else "d_sched_off"), s.optLong("next").takeIf { it > 0 }?.let(::moment) ?: "–", if (on) Color.Unspecified else MaterialTheme.colorScheme.error) }
+}
+
+/** An old PC program does not send the details. */
+@Composable
+private fun OldPc(m: AppModel) { if (m.ping != null && !m.has("details")) Note(t("d_old_pc", m.status?.version.orEmpty()), modifier = side) }
+
+@Composable
+fun AchievementsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
+    val a = m.status?.achievements ?: return
+    val c = MaterialTheme.colorScheme
+    val x = m.details?.obj("stats")?.obj("achievements")
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Head(a.progress, number(a.unlocked), waitText(a.paused).ifEmpty { t("ach_progress", number(a.unlocked), number(a.total)) }, c.tertiaryContainer, c.onTertiaryContainer, c.tertiary) }
+        item { Block(t("d_games"), side) { Fact(t("k_active"), "${a.active} / ${a.slots}"); Fact(t("k_open"), number(a.open)); Fact(t("k_eta"), a.eta.ifEmpty { "–" }) } }
+        if (x != null && x.optInt("games") > 0) item {
+            Block(t("d_stats"), side) {
+                Fact(t("d_perfect"), "${number(x.optInt("perfect"))} / ${number(x.optInt("games"))}")
+                Fact(t("d_started"), number(x.optInt("started")))
+                Fact(t("d_ach_avg"), "${hours(x.num("percent") ?: 0.0)} %")
+            }
+        }
+        item { Schedule(m, "achievements") }
+        item { Active(m.status?.active.orEmpty().filter { it.mode == "achievements" }, open) }
+        item { OldPc(m) }
+    }
+}
+
+@Composable
+fun FreePage(m: AppModel, padding: PaddingValues) {
+    val f = m.status?.free ?: return
+    val c = MaterialTheme.colorScheme
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Head(if (f.total > 0) f.claimed.toFloat() / f.total else 0f, number(f.claimed), t("k_claimed"), c.secondaryContainer, c.onSecondaryContainer, c.secondary) }
+        item { SteamLogin(m, side) }
         item {
-            Column(side, Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
-                Text(t("active_title"), Modifier.padding(8.dp), style = MaterialTheme.typography.titleLarge)
-                games.forEachIndexed { i, g -> GameRow(g, i, games.size) { open(Page.GameInfo(g.appid, g.name)) } }
+            Block(t("sec_free"), side) {
+                Fact(t("k_waiting"), number(f.waiting)); Fact(t("f_skipped"), number(f.skipped)); Fact(t("k_session"), number(f.session))
+                if (!f.available) Note(t("free_no_session"), warn = true)
+                if (f.pause.isNotEmpty()) Note(listOfNotNull(f.pause, f.pauseUntil.takeIf { it > 0 }?.let { t("free_pause_until", moment(it)) }).joinToString(" · "), warn = true)
+            }
+        }
+        item { Schedule(m, "free") }
+        item { OldPc(m) }
+    }
+}
+
+@Composable
+fun RankPage(m: AppModel, padding: PaddingValues) {
+    val r = m.details?.obj("rank")
+    val c = MaterialTheme.colorScheme
+    val steps = r?.list("steps").orEmpty(); val total = r?.num("total_hours") ?: 0.0
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (r != null) item {
+            val goal = steps.firstOrNull()?.num("hours")
+            Head(if (goal != null && goal > 0) (total / goal).toFloat().coerceIn(0f, 1f) else 1f, "${number(total.toLong())} h", t("d_per_day", number((r.num("per_day") ?: 0.0).toLong())), c.primaryContainer, c.onPrimaryContainer, c.primary)
+        }
+        if (steps.isNotEmpty()) item {
+            Block(t("d_goals"), side) {
+                steps.forEach { x ->
+                    Fact(listOf(x.text("name"), "${number((x.num("hours") ?: 0.0).toLong())} h").filter { it.isNotEmpty() }.joinToString(" · "), x.num("days")?.let { t("d_days_n", number(ceil(it).toLong())) } ?: "–")
+                }
+            }
+        }
+        item { OldPc(m) }
+    }
+}
+
+@Composable
+fun TripwirePage(m: AppModel, padding: PaddingValues) {
+    val w = m.status?.tripwire ?: return
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Block(tripwire(w), side) {
+                Note(t("d_tw_hint"))
+                w.optLong("checked").takeIf { it > 0 }?.let { Fact(t("d_checked"), moment(it)) }
             }
         }
     }
 }
 
 @Composable
-fun LibraryPage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
-    val s = m.details?.obj("stats") ?: return
+fun EventsPage(m: AppModel, padding: PaddingValues) {
+    val e = m.status?.events ?: return
     val c = MaterialTheme.colorScheme
-    val v = s.obj("value"); val cur = v.text("currency").ifEmpty { "EUR" }
+    val total = e.optInt("items_total")
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Block(events(e), side) {
+                if (total > 0) LinearWavyProgressIndicator({ e.optInt("items_earned").toFloat() / total }, Modifier.fillMaxWidth())
+                e.optLong("ends").takeIf { it > 0 }?.let { Note(t("free_pause_until", moment(it))) }
+            }
+        }
+        val all = e.list("events")
+        if (all.isNotEmpty()) item {
+            Block(t("d_ev_dates"), side) { all.forEach { Fact(it.text("name"), "${day(it.optLong("start"))} – ${day(it.optLong("end"))}", if (it.optBoolean("now")) c.primary else Color.Unspecified) } }
+        }
+    }
+}
+
+/** A top ten; a tap opens the game. */
+@Composable
+private fun Ranked(title: String, games: List<JSONObject>, open: (Page) -> Unit, value: (JSONObject) -> String) {
+    if (games.isNotEmpty()) Rows(title) {
+        games.take(10).forEach { g ->
+            row(g.text("name"), value(g)) { open(Page.GameInfo(g.optInt("appid"), g.text("name"))) }
+        }
+    }
+}
+
+@Composable
+fun LibraryPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
+    val lib = m.status ?: return
+    val s = m.details?.obj("stats")?.takeIf { it.length() > 0 }
+    val c = MaterialTheme.colorScheme
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val source: LazyListScope.() -> Unit = {
+            item {
+                Block(t("lib_titles", number(lib.libraryTotal)), side) {
+                    Note(t("lib_source", lib.librarySource.ifEmpty { "–" }))
+                    if (m.can("library_reload")) FilledTonalButton({ m.act("library_reload") }, enabled = !lib.libraryLoading, shapes = ButtonDefaults.shapes()) { Text(t(if (lib.libraryLoading) "lib_loading" else "reload_library")) }
+                }
+            }
+            item { OldPc(m) }
+        }
+        if (s == null) return@LazyColumn source()
+        val v = s.obj("value"); val cur = v.text("currency").ifEmpty { "EUR" }
         item {
             val games = s.optInt("games"); val played = s.optInt("played")
             Head(if (games > 0) played.toFloat() / games else 0f, number(games), t("d_played_sub", number(played), number(s.optInt("unplayed"))), c.tertiaryContainer, c.onTertiaryContainer, c.tertiary)
@@ -113,11 +250,16 @@ fun LibraryPage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
                 Fact(t("d_avg"), "${hours(s.num("avg_hours") ?: 0.0)} h")
             }
         }
-        item {
+        if (v.optInt("priced") > 0) item {
             Block(t("d_value"), side, v.num("chosen")?.let { money(it, cur) }.orEmpty()) {
-                for ((key, label) in listOf("regular" to "d_regular", "lowest" to "d_lowest", "unplayed" to "d_shame", "per_hour" to "d_per_hour"))
+                for ((key, label) in listOf("regular" to "d_regular", "current" to "d_now", "lowest" to "d_lowest", "unplayed" to "d_shame", "per_hour" to "d_per_hour"))
                     v.num(key)?.let { Fact(t(label), money(it, cur)) }
+                Fact(t("d_at_goal"), number(v.optInt("at_goal")))
             }
         }
+        item { Ranked(t("d_top"), s.list("top"), open) { "${hours(it.num("hours") ?: 0.0)} h" } }
+        item { Ranked(t("d_closest"), s.list("closest"), open) { "${money(it.num("per_hour") ?: 0.0, cur)} / h" } }
+        item { Ranked(t("d_worst"), s.list("worst"), open) { "${money(it.num("per_hour") ?: 0.0, cur)} / h" } }
+        source()
     }
 }

@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -41,7 +42,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import io.github.rheinwolf.steamidle.remote.PcModel
+import coil3.compose.AsyncImage
+import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.num
@@ -51,11 +53,11 @@ import io.github.rheinwolf.steamidle.remote.core.text
 import org.json.JSONObject
 
 @Composable
-fun GameInfoPage(m: PcModel, page: Page.GameInfo, padding: PaddingValues, back: () -> Unit) {
+fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back: () -> Unit) {
     var info by remember { mutableStateOf<JSONObject?>(null) }
     var list by remember { mutableStateOf(emptyList<JSONObject>()) }
     val live = m.status?.active?.firstOrNull { it.appid == page.appid && it.mode != "achievements" }
-    LaunchedEffect(page.appid, live?.state) { info = m.game(page.appid); list = m.achievements(page.appid) }
+    LaunchedEffect(page.appid, live?.state) { m.game(page.appid)?.let { info = it }; m.achievements(page.appid)?.let { list = it } }
     val row = live ?: info?.optJSONObject("playtime")?.let(::Game) ?: Game(page.appid, page.name)
     val c = MaterialTheme.colorScheme
     val links = LocalUriHandler.current
@@ -64,7 +66,7 @@ fun GameInfoPage(m: PcModel, page: Page.GameInfo, padding: PaddingValues, back: 
             Box(Modifier.fillMaxWidth().height(320.dp)) {
                 Art(wide(page.appid), "", Modifier.fillMaxSize())
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.35f), 0.3f to Color.Transparent, 0.45f to Color.Transparent, 1f to c.surface)))
-                FilledTonalIconButton(back, modifier = Modifier.statusBarsPadding().padding(12.dp).size(48.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("cancel")) }
+                FilledTonalIconButton(back, modifier = Modifier.statusBarsPadding().padding(12.dp).size(48.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
                 Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 20.dp)) {
                     Text(page.name, style = MaterialTheme.typography.displaySmall)
                     Text(stateLabel(row.state), style = MaterialTheme.typography.titleMedium, color = c.primary)
@@ -74,7 +76,7 @@ fun GameInfoPage(m: PcModel, page: Page.GameInfo, padding: PaddingValues, back: 
         item {
             Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
                 val h = ButtonDefaults.MediumContainerHeight
-                Button(
+                if (m.can("game_toggle")) Button(
                     { m.act("game_toggle", mapOf("appid" to page.appid)) }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h),
                     colors = if (row.running) ButtonDefaults.buttonColors(c.error, c.onError) else ButtonDefaults.buttonColors(),
                 ) {
@@ -106,7 +108,7 @@ fun GameInfoPage(m: PcModel, page: Page.GameInfo, padding: PaddingValues, back: 
             }
         }
         val p = info?.obj("price"); val cur = p?.text("currency").orEmpty().ifEmpty { "EUR" }
-        if (p?.num("regular") != null) item {
+        if (p != null && (p.num("regular") ?: p.num("chosen")) != null) item {
             Block(t("d_price"), Modifier.padding(horizontal = 16.dp), p.num("per_hour")?.let { "${money(it, cur)} / h" }.orEmpty()) {
                 for ((key, label) in listOf("current" to "d_now", "regular" to "d_regular", "lowest" to "d_lowest", "own" to "d_paid"))
                     p.num(key)?.let { Fact(t(label), money(it, cur), if (key == "current") c.primary else Color.Unspecified) }
@@ -114,14 +116,19 @@ fun GameInfoPage(m: PcModel, page: Page.GameInfo, padding: PaddingValues, back: 
             }
         }
         val b = info?.obj("beat")
-        if (b?.num("main") != null) item {
+        if (b != null && listOf("main", "extra", "full", "own").any { b.num(it) != null }) item {
             Block(t("d_length"), Modifier.padding(horizontal = 16.dp)) {
-                for ((key, label) in listOf("main" to "d_beat_main", "extra" to "d_beat_extra", "full" to "d_beat_full")) b.num(key)?.let { Fact(t(label), "${hours(it)} h") }
+                for ((key, label) in listOf("main" to "d_beat_main", "extra" to "d_beat_extra", "full" to "d_beat_full", "own" to "d_own")) b.num(key)?.let { Fact(t(label), "${hours(it)} h") }
             }
+        }
+        val proton = info?.obj("proton"); val tier = proton?.text("tier")
+        if (tier in setOf("native", "platinum", "gold", "silver", "bronze", "borked")) item {
+            Block("ProtonDB", Modifier.padding(horizontal = 16.dp), t("d_proton_$tier")) { Note(t("d_reports", number(proton!!.optInt("reports")))) }
         }
         if (list.isNotEmpty()) item {
             Block(t("sec_achievements"), Modifier.padding(horizontal = 16.dp), "${list.count { it.optBoolean("unlocked") }} / ${list.size}") {
-                list.forEach { Achievement(it) }
+                LinearWavyProgressIndicator({ list.count { it.optBoolean("unlocked") }.toFloat() / list.size }, Modifier.fillMaxWidth())
+                list.forEach { key(it.text("name")) { Achievement(it) } }
             }
         }
     }
@@ -135,10 +142,12 @@ private fun Achievement(a: JSONObject) {
     val covered = a.optBoolean("hidden") && !done && !seen
     Surface({ if (covered) seen = true }, color = Color.Transparent) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-            if (done) Badge(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, c.tertiaryContainer, c.onTertiaryContainer)
+            val icon = a.text(if (done) "icon" else "icon_locked").ifEmpty { a.text("icon") }
+            if (icon.startsWith("https://") && !covered) AsyncImage(icon, null, Modifier.size(44.dp).clip(MaterialTheme.shapes.medium))
+            else if (done) Badge(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, c.tertiaryContainer, c.onTertiaryContainer)
             else Badge(R.drawable.ic_lock, MaterialShapes.Circle, c.surfaceContainerHighest, c.onSurfaceVariant)
             Column(Modifier.weight(1f)) {
-                Text(if (covered) t("d_ach_hidden") else a.text("display"), style = MaterialTheme.typography.titleMedium)
+                Text(if (covered) t("d_ach_hidden") else a.text("display").ifEmpty { a.text("name") }, style = MaterialTheme.typography.titleMedium)
                 Text(if (covered) t("d_tap_reveal") else a.text("desc"), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
             }
             a.num("percent")?.let { Text("${hours(it)} %", color = c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge) }

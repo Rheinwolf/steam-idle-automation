@@ -50,8 +50,10 @@ import coil3.compose.AsyncImage
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.t
+import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Currency
+import java.util.Date
 
 @Composable
 fun Sym(@DrawableRes id: Int, modifier: Modifier = Modifier, label: String? = null, tint: Color = LocalContentColor.current) =
@@ -147,6 +149,9 @@ fun waitText(reason: String): String = when (reason) {
 
 fun number(v: Number): String = NumberFormat.getIntegerInstance(Texts.locale).format(v)
 fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.locale, "%.1f", h)
+/** A time the PC names in seconds, as the phone writes dates. */
+fun moment(unix: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
+fun day(unix: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Texts.locale).format(Date(unix * 1000))
 fun percent(p: Float) = "${Math.round(p * 100)} %"
 fun money(v: Double, currency: String): String =
     NumberFormat.getCurrencyInstance(Texts.locale).apply { runCatching { this.currency = Currency.getInstance(currency) } }.format(v)

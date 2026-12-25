@@ -76,7 +76,6 @@ st_skipped	skipped
 hours_of	%1$s / %2$s h
 hours	%1$s h
 ach_of	%1$d / %2$d achievements
-log_empty	The log is empty.
 slots	Games at the same time
 notifications	Notifications
 notifications_text	Checks this PC about every 15 minutes and tells you when something finishes or stops.
@@ -429,3 +428,40 @@ road_offline	The mailbox answers, but the PC does not. It is switched off or has
 road_key	The PC has a new pairing code. Open the app once at home or pair the PC again.
 road_limit	The free daily limit of your mailbox is used up. It starts again at midnight UTC.
 road_gone	The mailbox is gone or was set up again. Open the app once at home, then it knows the new one.
+term_way	Way to the PC: %1$s
+term_sealed	Encryption: %1$s
+term_unsealed	none
+term_answer	The PC answered after %1$s ms
+term_found	Lines on the PC: %1$s, loading %2$s
+term_done	Lines loaded: %1$s in %2$s s
+term_failed	Not loaded: %1$s
+term_live	live
+term_reload	Load again
+term_pause	Stop following
+term_resume	To the newest line
+term_copy	Copy the log
+term_title	Log as a terminal
+term_replay	Load and rush through
+term_once	Once per visit to the PC
+term_always	Every time the log opens
+term_speed	Speed
+term_slow	Readable
+term_normal	Rushing
+term_fast	Matrix
+term_instant	At once, no show
+term_color	Colours
+term_green	Hacker green
+term_amber	Amber like in 1983
+term_white	White
+term_app	Colour of the app
+term_wrap	Wrap long lines
+# v4.8.8
+back	Back
+allow	Allow
+pair_again	This app was rebuilt from the ground up. Please pair your PC once more: on the PC open Settings → Phone remote and scan the QR code. Everything on the PC stays as it is.
+net_ask	Android asks before an app may reach devices in your home network. Without this permission the app cannot find your PC at home.
+notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
+live_update	Live progress
+live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
+wallpaper	Colours from the wallpaper
+scheme_system	Like the phone

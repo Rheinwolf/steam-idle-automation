@@ -1,0 +1,237 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package io.github.rheinwolf.steamidle.remote.ui
+
+import android.os.Build
+import android.provider.Settings
+import android.content.Intent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.rheinwolf.steamidle.remote.AppModel
+import io.github.rheinwolf.steamidle.remote.BuildConfig
+import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Pairing
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.watch.Watching
+import io.github.rheinwolf.steamidle.remote.watch.mayNotify
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private val side = Modifier.padding(horizontal = 16.dp)
+private val gap = Arrangement.spacedBy(16.dp)
+
+/** All paired PCs. */
+@Composable
+fun PcsPage(m: AppModel, padding: PaddingValues) {
+    var all by remember { mutableStateOf(false) }
+    val (hidden, shown) = m.pcs.partition { it.id in m.prefs.hidden }
+    if (m.pcs.isEmpty()) return Box(Modifier.fillMaxSize().padding(padding).padding(32.dp), Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            val c = MaterialTheme.colorScheme
+            Badge(R.drawable.ic_computer, MaterialShapes.Cookie12Sided, c.primaryContainer, c.onPrimaryContainer, 160.dp)
+            Text(t(if (m.oldApp) "pair_again" else "pcs_empty"), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
+        item {
+            Rows {
+                for (pc in shown + if (all) hidden else emptyList())
+                    row(pc.name, listOf("${pc.program} v${pc.version}".trim(), "${pc.host}:${pc.port}").joinToString(" · "), R.drawable.ic_computer) { m.open(pc.id) }
+            }
+        }
+        if (hidden.isNotEmpty()) item {
+            TextButton({ all = !all }, modifier = side, shapes = ButtonDefaults.shapes()) {
+                Sym(if (all) R.drawable.ic_visibility_off else R.drawable.ic_visibility)
+                Text(if (all) t("hidden_hide") else t("hidden_show", hidden.size), Modifier.padding(start = 8.dp))
+            }
+        }
+    }
+}
+
+/** Settings of the app itself. */
+@Composable
+fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
+    val p = m.prefs
+    fun put(new: Prefs) = m.set(new)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
+        item {
+            Rows(t("ios_look")) {
+                choice(t("ios_scheme"), p.scheme, listOf("system" to t("scheme_system"), "light" to t("ios_scheme_light"), "dark" to t("ios_scheme_dark"))) { put(p.copy(scheme = it)) }
+                if (Build.VERSION.SDK_INT >= 31) switch(t("wallpaper"), p.wallpaper) { put(p.copy(wallpaper = it)) }
+            }
+        }
+        item {
+            Rows(t("start_title")) {
+                switch(t("ov_show"), p.overview, t("ov_hint"), m::setOverview)
+                note(t(if (p.overview) "start_hint" else "main_pc"))
+                val pcs = m.pcs.map { it.id to if (p.overview) t("start_pc", m.label(it)) else m.label(it) }
+                val all = if (p.overview) listOf("auto" to t("start_auto"), "overview" to t("start_overview"), "last" to t("start_last")) + pcs else pcs + ("last" to t("start_last"))
+                val now = p.start.takeIf { s -> all.any { it.first == s } } ?: if (p.overview) "auto" else "last"
+                all.forEach { (id, label) -> radio(label, id == now) { put(p.copy(start = id)) } }
+            }
+        }
+        item {
+            Rows(t("road_title")) {
+                note(t("road_hint"))
+                for (way in listOf("auto", "home", "only")) radio(t("road_$way"), p.road == way) { put(p.copy(road = way)) }
+                m.pcs.forEach { fact(it.name, t(if (it.relay == null) "road_none" else "road_ready")) }
+            }
+        }
+        item {
+            Rows(t("term_title")) {
+                choice(t("term_replay"), p.termReplay, listOf("once" to t("term_once"), "always" to t("term_always"))) { put(p.copy(termReplay = it)) }
+                choice(t("term_speed"), p.termSpeed, listOf(60 to t("term_slow"), 150 to t("term_normal"), 400 to t("term_fast"), 0 to t("term_instant"))) { put(p.copy(termSpeed = it)) }
+                choice(t("term_color"), p.termColor, listOf("green", "amber", "white", "app").map { it to t("term_$it") }) { put(p.copy(termColor = it)) }
+                slider(t("ios_log_lines"), p.logLines.toFloat(), 20f..1000f, 20f, { "${it.toInt()}" }) { put(p.copy(logLines = it.toInt())) }
+                slider(t("ios_log_size"), p.logFontSize, 8f..18f, 0.5f, { hours(it.toDouble()) }) { put(p.copy(logFontSize = it)) }
+                switch(t("term_wrap"), p.termWrap) { put(p.copy(termWrap = it)) }
+            }
+        }
+        if (m.pcs.size > 1 && p.overview) item {
+            Rows(t("shown_title")) {
+                note(t("shown_hint"))
+                m.pcs.forEach { pc -> switch(pc.name, pc.id !in p.hidden, "${pc.host}:${pc.port}") { on -> put(p.copy(hidden = if (on) p.hidden - pc.id else p.hidden + pc.id)) } }
+            }
+        }
+        item { Rows { version(open) } }
+    }
+}
+
+private fun RowsScope.version(open: (Page) -> Unit) = row(t("app_version", BuildConfig.VERSION_NAME), t("cl_title"), R.drawable.ic_history) { open(Page.ChangeLog) }
+
+/** What belongs to the open PC. */
+@Composable
+fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
+    val pc = m.current ?: return
+    val st = m.status
+    var forget by remember { mutableStateOf(false) }
+    if (forget) AlertDialog(
+        onDismissRequest = { forget = false }, icon = { Sym(R.drawable.ic_delete) }, title = { Text(t("forget_pc")) }, text = { Text(t("forget_confirm", pc.name)) },
+        confirmButton = { TextButton({ forget = false; m.forget(pc.id) }) { Text(t("remove"), color = MaterialTheme.colorScheme.error) } },
+        dismissButton = { TextButton({ forget = false }) { Text(t("cancel")) } },
+    )
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = gap) {
+        if (st != null && m.can("set_playtime_slots")) item {
+            Rows { slider(t("slots"), st.playtime.slots.coerceIn(1, 32).toFloat(), 1f..32f, 1f, { "${it.toInt()}" }) { m.act("set_playtime_slots", mapOf("value" to it.toInt())) } }
+        }
+        item { Notify(m, pc) }
+        if (m.has("push")) item { Push(m) }
+        item {
+            Rows(t("about")) {
+                row(t("pc_program"), "${pc.program} v${st?.version ?: pc.version} · ${pc.host}:${pc.port}", R.drawable.ic_computer, end = 0) { }
+                m.reach?.let { note(t("via_now", it.label)) }
+                if (pc.encrypted) note("🔒 ${t("enc_on")} · ${Pairing.pretty(pc.fp, 4)}") else note(t("enc_off"), warn = true)
+                version(open)
+            }
+        }
+        if (!m.prefs.overview) item { // the overview is switched off: its list lives here
+            Rows(t("pcs_title")) {
+                m.pcs.forEach { row(it.name, "${it.host}:${it.port}", R.drawable.ic_computer, end = if (it.id == pc.id) R.drawable.ic_check else 0) { if (it.id != pc.id) m.open(it.id) } }
+                row(t("add_pc"), icon = R.drawable.ic_add, end = 0) { open(Page.Pair) }
+            }
+        }
+        item { Rows { row(t("forget_pc"), icon = R.drawable.ic_delete, warn = true, end = 0) { forget = true } } }
+    }
+}
+
+/** The notifications of this app itself: they arrive at once, over a line the app keeps open. */
+@Composable
+private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val p = m.prefs; val context = LocalContext.current; val scope = rememberCoroutineScope()
+    var spared by remember { mutableStateOf(true) }
+    var allowed by remember { mutableStateOf(true) }
+    var busy by remember { mutableStateOf(false) }
+    var more by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) { spared = Watching.spared(context); allowed = context.mayNotify; onPauseOrDispose { } } // back from Android's own page
+    fun put(new: Prefs) = m.set(new)
+    fun minutes(all: List<Int>) = all.map { it to t("minutes_n", it) }
+    if (pc.notify && !allowed) Hint(t("notify_blocked"), t("allow"), side) {
+        if (Build.VERSION.SDK_INT >= 26) context.go(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) else context.openAppSettings()
+    }
+    if (pc.notify && p.live && !spared) Hint(t("push_battery"), t("push_battery_allow"), side) { Watching.askToSpare(context) }
+    Rows(t("notifications")) {
+        switch(t("notifications"), pc.notify, t("push_own_text")) { on -> m.edit { it.copy(notify = on) } }
+        if (!pc.notify) return@Rows
+        if (m.push?.enabled == true) note(t("push_double"), warn = true)
+        if (Build.VERSION.SDK_INT >= 36) switch(t("live_update"), p.liveUpdate, t("live_update_hint")) { put(p.copy(liveUpdate = it)) }
+        switch(t("offline_alarm_text"), pc.offlineAlarm) { on -> m.edit { it.copy(offlineAlarm = on) } }
+        if (pc.offlineAlarm) choice(t("offline_after"), pc.offlineMinutes, minutes(listOf(15, 30, 60, 120, 240))) { n -> m.edit { it.copy(offlineMinutes = n) } }
+        if (m.can("notify_test")) row(t("push_test"), icon = R.drawable.ic_notifications, end = 0) { if (!busy) scope.launch { busy = true; m.testNotify(); busy = false } }
+        row(t("ios_advanced"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }
+        if (!more) return@Rows
+        switch(t("push_live"), p.live, t("push_live_hint")) { put(p.copy(live = it)) }
+        if (p.live) {
+            switch(t("push_live_road"), p.liveRoad) { put(p.copy(liveRoad = it)) }
+            choice(t("push_live_every"), p.roadMinutes, minutes(Prefs.roadChoices)) { put(p.copy(roadMinutes = it)) }
+            switch(t("push_live_awake"), p.liveAwake) { put(p.copy(liveAwake = it)) }
+        }
+        note(t("ios_notify_kinds"))
+        switch(t("n_game_finished", "…"), p.notifyGameFinished) { put(p.copy(notifyGameFinished = it)) }
+        switch(t("n_finished", "…"), p.notifyModuleFinished) { put(p.copy(notifyModuleFinished = it)) }
+        switch(t("n_stopped", "…"), p.notifyStopped) { put(p.copy(notifyStopped = it)) }
+        switch(t("n_standby", "…"), p.notifyStandby) { put(p.copy(notifyStandby = it)) }
+        switch(t("n_free_claimed", "…"), p.notifyFreeClaimed) { put(p.copy(notifyFreeClaimed = it)) }
+        switch(t("n_started", "…"), p.notifyStarted) { put(p.copy(notifyStarted = it)) }
+    }
+}
+
+/** The second way: the PC sends messages through the free app "ntfy". */
+@Composable
+private fun Push(m: AppModel) {
+    val context = LocalContext.current; val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(m.openId) { m.loadPush() }
+    val p = m.push
+    fun act(name: String) { if (!busy) scope.launch { busy = true; m.pushAction(name); busy = false; delay(3000); m.loadPush() } }
+    Rows(t("push_title")) {
+        if (p == null) return@Rows note("…")
+        switch(t("push_enable"), p.enabled, t("push_hint")) { act(if (it) "push_on" else "push_off") }
+        if (!p.enabled) return@Rows
+        free {
+            for (i in 1..3) Note(t("push_step$i"))
+            if (p.topic.isEmpty()) Note(t("push_plain"), warn = true) else {
+                Note(t("push_topic"))
+                SelectionContainer { Text(listOfNotNull(p.topic, p.server.takeIf { it != "https://ntfy.sh" }).joinToString("\n"), style = MaterialTheme.typography.titleMedium) }
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ context.go("https://play.google.com/store/apps/details?id=io.heckel.ntfy") }, shapes = ButtonDefaults.shapes()) { Text(t("push_get")) }
+                if (p.topic.isNotEmpty()) OutlinedButton({ context.copy(p.topic); if (Build.VERSION.SDK_INT < 33) m.message = t("push_copied") }, shapes = ButtonDefaults.shapes()) { Text(t("push_copy")) }
+                if (p.subscribe.startsWith("ntfy://")) OutlinedButton({ if (!context.go(p.subscribe)) m.message = t("push_get") }, shapes = ButtonDefaults.shapes()) { Text(t("push_open")) }
+                Button({ act("push_test") }, enabled = !busy, shapes = ButtonDefaults.shapes()) { Text(t("push_test")) }
+            }
+            if (p.state.isNotEmpty()) Row { Note(p.state, warn = p.error.isNotEmpty()) }
+        }
+    }
+}

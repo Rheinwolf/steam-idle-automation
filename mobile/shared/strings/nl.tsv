@@ -76,7 +76,6 @@ st_skipped	overgeslagen
 hours_of	%1$s / %2$s u
 hours	%1$s u
 ach_of	%1$d / %2$d prestaties
-log_empty	Het logboek is leeg.
 slots	Spellen tegelijk
 notifications	Meldingen
 notifications_text	Vraagt deze pc ongeveer elk kwartier op en meldt wanneer iets klaar is of stopt.
@@ -429,3 +428,40 @@ road_offline	De postbus antwoordt, maar de pc niet. Die staat uit of heeft geen 
 road_key	De pc heeft een nieuwe koppelcode. Open de app één keer thuis of koppel de pc opnieuw.
 road_limit	De gratis daglimiet van je postbus is op. Om middernacht UTC begint die opnieuw.
 road_gone	De postbus is weg of opnieuw ingesteld. Open de app één keer thuis, dan kent ze de nieuwe.
+term_way	Weg naar de pc: %1$s
+term_sealed	Versleuteling: %1$s
+term_unsealed	geen
+term_answer	De pc antwoordde na %1$s ms
+term_found	Regels op de pc: %1$s, %2$s worden geladen
+term_done	Regels geladen: %1$s in %2$s s
+term_failed	Niet geladen: %1$s
+term_live	live
+term_reload	Opnieuw laden
+term_pause	Niet meer volgen
+term_resume	Naar de nieuwste regel
+term_copy	Log kopiëren
+term_title	Log als terminal
+term_replay	Laden en doorrazen
+term_once	Eén keer per bezoek aan de pc
+term_always	Elke keer bij het openen
+term_speed	Snelheid
+term_slow	Meeleesbaar
+term_normal	Vlot
+term_fast	Matrix
+term_instant	Meteen, zonder show
+term_color	Kleuren
+term_green	Hackergroen
+term_amber	Amber zoals in 1983
+term_white	Wit
+term_app	Kleur van de app
+term_wrap	Lange regels afbreken
+# v4.8.8
+back	Terug
+allow	Toestaan
+pair_again	Deze app is helemaal opnieuw gebouwd. Koppel je pc nog één keer: open op de pc Instellingen → Telefoonbediening en scan de QR-code. Op de pc blijft alles zoals het is.
+net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
+notify_blocked	Android blokkeert de meldingen van deze app. Sta ze toe in de instellingen van de telefoon.
+live_update	Voortgang live
+live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
+wallpaper	Kleuren van de achtergrond
+scheme_system	Zoals de telefoon

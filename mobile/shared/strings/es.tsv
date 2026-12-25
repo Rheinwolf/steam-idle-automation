@@ -76,7 +76,6 @@ st_skipped	omitido
 hours_of	%1$s / %2$s h
 hours	%1$s h
 ach_of	%1$d / %2$d logros
-log_empty	El registro está vacío.
 slots	Juegos a la vez
 notifications	Notificaciones
 notifications_text	Consulta este PC cada 15 minutos aprox. y te avisa cuando algo termina o se detiene.
@@ -429,3 +428,40 @@ road_offline	El buzón responde, pero el PC no. Está apagado o no tiene interne
 road_key	El PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula el PC de nuevo.
 road_limit	Se ha agotado el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
 road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo.
+term_way	Camino al PC: %1$s
+term_sealed	Cifrado: %1$s
+term_unsealed	ninguno
+term_answer	El PC respondió tras %1$s ms
+term_found	Líneas en el PC: %1$s, cargando %2$s
+term_done	Líneas cargadas: %1$s en %2$s s
+term_failed	No cargado: %1$s
+term_live	en directo
+term_reload	Volver a cargar
+term_pause	Dejar de seguir
+term_resume	A la línea más reciente
+term_copy	Copiar el registro
+term_title	Registro como terminal
+term_replay	Cargar y desfilar
+term_once	Una vez por visita al PC
+term_always	Cada vez que se abre
+term_speed	Velocidad
+term_slow	Legible
+term_normal	Rápido
+term_fast	Matrix
+term_instant	Al instante, sin espectáculo
+term_color	Colores
+term_green	Verde hacker
+term_amber	Ámbar como en 1983
+term_white	Blanco
+term_app	Color de la app
+term_wrap	Ajustar líneas largas
+# v4.8.8
+back	Atrás
+allow	Permitir
+pair_again	Esta app se ha rehecho desde cero. Vincula tu PC una vez más: en el PC abre Ajustes → Mando del móvil y escanea el código QR. En el PC todo sigue igual.
+net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
+notify_blocked	Android está bloqueando las notificaciones de esta app. Permítelas en los ajustes del móvil.
+live_update	Progreso en directo
+live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va el PC mientras hay juegos en marcha.
+wallpaper	Colores del fondo de pantalla
+scheme_system	Como el móvil

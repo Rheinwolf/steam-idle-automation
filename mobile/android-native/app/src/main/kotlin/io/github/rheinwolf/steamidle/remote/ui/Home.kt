@@ -48,12 +48,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
-import io.github.rheinwolf.steamidle.remote.PcModel
+import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Status
@@ -65,7 +67,7 @@ import io.github.rheinwolf.steamidle.remote.core.text
 import org.json.JSONObject
 
 @Composable
-fun HomePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
+fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val st = m.status ?: return Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator(Modifier.size(72.dp)) }
     var asking by remember { mutableStateOf(false) }
     if (asking) {
@@ -94,21 +96,21 @@ fun HomePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
                         Text(pt.eta.ifEmpty { "–" }, style = figure(32), maxLines = 1)
                         Text(waitText(pt.paused).ifEmpty { t("d_done_of", pt.done, pt.total) }, style = MaterialTheme.typography.bodyMedium)
                     }
-                    Run(pt.running, t("sec_playtime"), big = true) { m.act(if (pt.running) "playtime_stop" else "playtime_start") }
+                    Run(pt.running, t("sec_playtime"), big = true, can = m.can(if (pt.running) "playtime_stop" else "playtime_start")) { m.act(if (pt.running) "playtime_stop" else "playtime_start") }
                 }
             }
         }
         item {
             Pair {
                 Tile(R.drawable.ic_trophy, MaterialShapes.Cookie9Sided, t("sec_achievements"), number(ach.unlocked), c.tertiaryContainer, c.onTertiaryContainer, c.tertiary, c.onTertiary,
-                    { open(Page.Achievements) }, { Run(ach.running, t("sec_achievements")) { if (ach.running) m.act("achievements_stop") else asking = true } }) {
+                    { open(Page.Achievements) }, { Run(ach.running, t("sec_achievements"), can = m.can(if (ach.running) "achievements_stop" else "achievements_start")) { if (ach.running) m.act("achievements_stop") else asking = true } }) {
                     LinearWavyProgressIndicator({ ach.progress }, Modifier.fillMaxWidth(), color = c.tertiary, trackColor = c.onTertiaryContainer.copy(alpha = 0.16f))
                     Text(t("d_of_n", number(ach.total)), style = MaterialTheme.typography.bodyMedium)
                 }
                 Tile(R.drawable.ic_redeem, MaterialShapes.Clover4Leaf, t("sec_free"), number(fr.claimed), c.secondaryContainer, c.onSecondaryContainer, c.secondary, c.onSecondary,
-                    { open(Page.Free) }, { Run(fr.running, t("sec_free"), enabled = fr.available || fr.running) { m.act(if (fr.running) "free_stop" else "free_start") } }) {
+                    { open(Page.Free) }, { Run(fr.running, t("sec_free"), can = m.can(if (fr.running) "free_stop" else "free_start"), enabled = fr.available || fr.running) { m.act(if (fr.running) "free_stop" else "free_start") } }) {
                     LinearWavyProgressIndicator({ if (fr.total > 0) fr.claimed.toFloat() / fr.total else 0f }, Modifier.fillMaxWidth(), color = c.secondary, trackColor = c.onSecondaryContainer.copy(alpha = 0.16f))
-                    Text("${t("k_waiting")}: ${fr.waiting}", style = MaterialTheme.typography.bodyMedium)
+                    Text(if (!fr.available) t("free_no_session") else "${t("k_waiting")}: ${fr.waiting}", style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
@@ -118,7 +120,7 @@ fun HomePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
                 Tile(R.drawable.ic_library_books, MaterialShapes.Sunny, t("sec_library"), number(stats?.num("games") ?: st.libraryTotal), c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Library) }) {
                     if (stats != null) Bars(stats.list("buckets").map { it.optInt("count") }, Modifier.fillMaxWidth().height(40.dp), c.primary, c.outlineVariant)
                 }
-                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), rank?.num("total_hours")?.let { number(it.toLong()) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Library) }) {
+                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), rank?.num("total_hours")?.let { number(it.toLong()) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
                     rank?.list("steps")?.firstOrNull()?.num("hours")?.let { goal ->
                         LinearWavyProgressIndicator({ ((rank.num("total_hours") ?: 0.0) / goal).toFloat() }, Modifier.fillMaxWidth())
                         Text("→ ${number(goal.toLong())} h", style = MaterialTheme.typography.bodyMedium)
@@ -126,7 +128,8 @@ fun HomePage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
                 }
             }
         }
-        item { Strips(st) }
+        item { Strips(st, open) }
+        item { PingCard(m) { open(Page.Pings) } }
     }
 }
 
@@ -153,10 +156,12 @@ private fun Running(games: List<Game>, open: (Game) -> Unit) = Column(verticalAr
 
 /** Start and stop: round while it waits, square while it runs. */
 @Composable
-fun Run(running: Boolean, what: String, big: Boolean = false, enabled: Boolean = true, act: () -> Unit) {
+fun Run(running: Boolean, what: String, big: Boolean = false, can: Boolean = true, enabled: Boolean = true, act: () -> Unit) {
+    if (!can) return // the PC does not offer it
+    val feel = LocalHapticFeedback.current
     val label = "${t(if (running) "stop" else "start")} $what"
     FilledIconToggleButton(
-        running, { act() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
+        running, { feel.performHapticFeedback(if (running) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn); act() }, modifier = Modifier.size(if (big) 64.dp else 48.dp).semantics { contentDescription = label }, enabled = enabled,
         shapes = IconButtonDefaults.toggleableShapes(),
     ) { Sym(if (running) R.drawable.ic_stop else R.drawable.ic_play_arrow, Modifier.size(if (big) 32.dp else 24.dp)) }
 }
@@ -187,19 +192,19 @@ private fun PairScope.Tile(
 }
 
 @Composable
-private fun Strips(st: Status) {
+private fun Strips(st: Status, open: (Page) -> Unit) {
     val c = MaterialTheme.colorScheme
     val rows = listOfNotNull(
         st.tripwire?.takeIf { it.text("state") != "off" }?.let { w ->
             val bad = w.text("state") == "bad"
-            Strip(R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)
+            Strip(Page.Tripwire, R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)
         },
-        st.events?.takeIf { it.text("mode") != "off" }?.let { e -> Strip(R.drawable.ic_event, MaterialShapes.Slanted, t("d_events"), events(e), c.tertiaryContainer, c.onTertiaryContainer) },
+        st.events?.takeIf { it.text("mode") != "off" }?.let { e -> Strip(Page.Events, R.drawable.ic_event, MaterialShapes.Slanted, t("d_events"), events(e), c.tertiaryContainer, c.onTertiaryContainer) },
     )
-    Column(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+    if (rows.isNotEmpty()) Column(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         rows.forEachIndexed { i, r ->
             SegmentedListItem(
-                onClick = {}, shapes = ListItemDefaults.segmentedShapes(i, rows.size),
+                onClick = { open(r.page) }, shapes = ListItemDefaults.segmentedShapes(i, rows.size),
                 colors = ListItemDefaults.segmentedColors(containerColor = c.surfaceContainerHigh),
                 leadingContent = { Badge(r.icon, r.shape, r.color, r.on) },
                 supportingContent = { Text(r.text) },
@@ -209,14 +214,14 @@ private fun Strips(st: Status) {
     }
 }
 
-private class Strip(val icon: Int, val shape: RoundedPolygon, val title: String, val text: String, val color: Color, val on: Color)
+private class Strip(val page: Page, val icon: Int, val shape: RoundedPolygon, val title: String, val text: String, val color: Color, val on: Color)
 
-private fun tripwire(w: JSONObject) = when (val s = w.text("state")) {
+fun tripwire(w: JSONObject) = when (val s = w.text("state")) {
     "ok" -> t("d_tw_ok", w.optInt("games"))
     "bad", "no_key", "error", "wait", "off" -> t("d_tw_$s")
     else -> t("d_tw_idle")
 }
 
-private fun events(e: JSONObject) =
+fun events(e: JSONObject) =
     if (e.optInt("items_total") > 0) t("d_ev_items", e.optInt("items_earned"), e.optInt("items_total"))
     else e.list("events").firstOrNull { it.optBoolean("now") }?.text("name") ?: t("d_ev_none")

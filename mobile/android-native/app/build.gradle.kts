@@ -7,11 +7,11 @@ android {
     namespace = "io.github.rheinwolf.steamidle.remote"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
-        applicationId = "io.github.rheinwolf.steamidle.remote" // the same as the Flutter app: an update keeps the paired PCs
+        applicationId = "io.github.rheinwolf.steamidle.remote" // the same as the app before v4.8.8, so it installs over it
         minSdk = 24
         targetSdk = 37
-        versionCode = 40807
-        versionName = "4.8.7"
+        versionCode = 40808
+        versionName = "4.8.8"
     }
     buildTypes {
         debug { applicationIdSuffix = ".preview" } // a test build sits next to the installed app and leaves it alone
@@ -20,7 +20,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     // one set of texts for the iPhone and the Android app
     sourceSets["main"].assets.directories.add("../../shared")
     testOptions.unitTests {
@@ -42,7 +45,12 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.work:work-runtime:2.12.0")
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-compose:1.7.0")
+    implementation("com.google.zxing:core:3.6.0") // reads the QR code, on the phone and without Google's services
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("io.coil-kt.coil3:coil-compose:3.6.3")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.3")

@@ -6,6 +6,8 @@ import java.util.Locale
 /** The texts of mobile/shared/strings, the same files the iPhone app reads. English fills gaps. */
 object Texts {
     var locale: Locale = Locale.getDefault(); private set
+    /** The language of the texts, e.g. `pt-BR` or `zh-CN`. */
+    var language = "en"; private set
     private var own = emptyMap<String, String>()
     private var english = emptyMap<String, String>()
     private val slot = Regex("%(?:(\\d+)\\$)?([sd%])")
@@ -22,7 +24,8 @@ object Texts {
             else -> locale.language
         }
         english = read("en")
-        own = if (tag in known) read(tag) else english
+        language = if (tag in known) tag else "en"
+        own = if (language == "en") english else read(language)
     }
 
     fun get(key: String, args: Array<out Any?>): String {

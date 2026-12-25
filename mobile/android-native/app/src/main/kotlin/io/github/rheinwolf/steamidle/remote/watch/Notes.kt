@@ -1,0 +1,80 @@
+package io.github.rheinwolf.steamidle.remote.watch
+
+import android.Manifest
+import android.app.Notification
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.os.Build
+import androidx.core.app.NotificationChannelCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import io.github.rheinwolf.steamidle.remote.MainActivity
+import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Pc
+import io.github.rheinwolf.steamidle.remote.core.Reach
+import io.github.rheinwolf.steamidle.remote.core.Status
+import io.github.rheinwolf.steamidle.remote.core.Store
+import io.github.rheinwolf.steamidle.remote.core.t
+
+fun Context.allowed(permission: String) = ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+
+/** Android 17 lets an app into the home network only when the user agrees. */
+val Context.mayUseHome get() = Build.VERSION.SDK_INT < 37 || allowed(Manifest.permission.ACCESS_LOCAL_NETWORK)
+val Context.mayNotify get() = NotificationManagerCompat.from(this).areNotificationsEnabled()
+
+fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
+
+/** Without a network, or without the permission for the home network, nothing can be said about the PC. */
+private fun Context.canReach(pc: Pc): Boolean =
+    getSystemService(ConnectivityManager::class.java).activeNetwork != null && (pc.relay != null || mayUseHome || Reach.of(pc.host, false) != Reach.Home)
+
+object Notes {
+    private const val ACTIVITY = "pc_activity"
+    private const val OFFLINE = "pc_offline"
+    private const val LINE = "pc_line"
+
+    /** Also gives the channels their names again after a change of the phone's language. */
+    private fun channels(context: Context) = NotificationManagerCompat.from(context).createNotificationChannelsCompat(
+        listOf(
+            NotificationChannelCompat.Builder(ACTIVITY, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName(t("n_channel")).build(),
+            NotificationChannelCompat.Builder(OFFLINE, NotificationManagerCompat.IMPORTANCE_HIGH).setName(t("n_channel_offline")).build(),
+            // the lowest that a Live Update may have: no sound, nothing jumps up
+            NotificationChannelCompat.Builder(LINE, NotificationManagerCompat.IMPORTANCE_LOW).setName(t("push_line")).setShowBadge(false).build(),
+        ),
+    )
+
+    private fun open(context: Context) = PendingIntent.getActivity(
+        context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    fun show(context: Context, pc: Pc, id: Int, body: String, alarm: Boolean) {
+        channels(context)
+        val note = NotificationCompat.Builder(context, if (id == News.OFFLINE) OFFLINE else ACTIVITY)
+            .setSmallIcon(R.drawable.ic_notification).setContentTitle(pc.name).setContentText(body).setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setAutoCancel(true).setContentIntent(open(context)).setSilent(id == News.OFFLINE && !alarm).build()
+        try {
+            NotificationManagerCompat.from(context).notify(pc.id, id, note)
+        } catch (_: SecurityException) { } // not allowed: the user's choice
+    }
+
+    /** The note Android demands for the open line. While games run it becomes a Live Update with the PC's progress. */
+    fun line(context: Context, lines: List<Line>): Notification {
+        channels(context)
+        val names = { ok: Boolean -> lines.filter { it.ok == ok && it.name.isNotEmpty() }.joinToString { it.name } }
+        val text = listOfNotNull(names(true).ifEmpty { null }?.let { t("push_line_on", it) }, names(false).ifEmpty { null }?.let { t("push_line_wait", it) }).joinToString("\n").ifEmpty { "…" }
+        val b = NotificationCompat.Builder(context, LINE).setSmallIcon(R.drawable.ic_notification).setContentIntent(open(context))
+            .setOngoing(true).setOnlyAlertOnce(true).setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
+        val busy = lines.firstOrNull { it.status?.playtime?.running == true }
+        val st: Status = busy?.status ?: return b.setContentTitle(t("push_line")).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text)).build()
+        val p = st.playtime
+        val part = Math.round(p.progress * 100)
+        return b.setContentTitle("${busy.name} · ${t("d_rate", p.active)}")
+            .setContentText(listOf(t("d_done_of", p.done, p.total), p.eta).filter { it.isNotEmpty() }.joinToString(" · "))
+            .setStyle(NotificationCompat.ProgressStyle().setProgress(part).setProgressSegments(listOf(NotificationCompat.ProgressStyle.Segment(100))))
+            .setShortCriticalText("$part %").setRequestPromotedOngoing(true).build()
+    }
+}

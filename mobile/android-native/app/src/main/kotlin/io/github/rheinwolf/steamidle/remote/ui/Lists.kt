@@ -37,26 +37,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.rheinwolf.steamidle.remote.PcModel
+import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.t
 
 @Composable
-fun ListsPage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
+fun ListsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     LaunchedEffect(Unit) { m.show() }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         item {
             Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp), Arrangement.spacedBy(8.dp)) {
-                TextField(
-                    m.query, { m.show(q = it) }, Modifier.fillMaxWidth(), singleLine = true, shape = MaterialTheme.shapes.extraLarge,
-                    leadingIcon = { Sym(R.drawable.ic_search) }, placeholder = { Text(t("search_hint")) },
-                    colors = TextFieldDefaults.colors(
-                        focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    ),
-                )
+                Search(m.query, t("search_hint")) { m.show(q = it) }
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                     GameList.entries.forEachIndexed { i, l ->
                         ToggleButton(
@@ -72,14 +65,25 @@ fun ListsPage(m: PcModel, padding: PaddingValues, open: (Page) -> Unit) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                     m.list.filters.forEach { f -> FilterChip(m.filter == f, { m.show(f = f) }, { Text(t("f_$f")) }) }
                 }
-                Text(t("list_count", m.total), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                Text(t("list_count", m.found), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
             }
         }
-        itemsIndexed(m.items, key = { _, g -> "${g.appid}-${g.mode}" }) { i, g ->
-            GameRow(g, i, m.items.size, Modifier.padding(horizontal = 16.dp).animateItem()) { open(Page.GameInfo(g.appid, g.name)) }
+        itemsIndexed(m.games, key = { _, g -> "${g.appid}-${g.mode}" }) { i, g ->
+            GameRow(g, i, m.games.size, Modifier.padding(horizontal = 16.dp).animateItem()) { open(Page.GameInfo(g.appid, g.name)) }
+            if (i >= m.games.size - 5) LaunchedEffect(m.games.size) { m.more() } // the next page comes before the end is reached
         }
     }
 }
+
+/** Google's round search field. */
+@Composable
+fun Search(value: String, hint: String, change: (String) -> Unit) = TextField(
+    value, change, Modifier.fillMaxWidth(), singleLine = true, shape = MaterialTheme.shapes.extraLarge, leadingIcon = { Sym(R.drawable.ic_search) }, placeholder = { Text(hint) },
+    colors = TextFieldDefaults.colors(
+        focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ),
+)
 
 /** A game as one part of a segmented list; the ring shows how far it is. */
 @Composable

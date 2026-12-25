@@ -40,10 +40,10 @@ data class PingLog(val shots: List<PingShot> = emptyList(), val run: Int = 0, va
     fun add(s: PingShot) = copy(shots = (shots + s).takeLast(30), run = run + 1)
 
     /** The average of the last press, null when the PC did not answer. */
-    val result get() = if (run == 0 || shots.last().ms == null) null else mean(shots.takeLast(run))
+    val result: Double? get() = if (run == 0 || shots.last().ms == null) null else mean(shots.takeLast(run))
     val best get() = shots.mapNotNull { it.ms }.minOrNull()
     val slowest get() = shots.mapNotNull { it.ms }.maxOrNull()
-    val average get() = mean(shots)
+    val average: Double? get() = mean(shots)
     private fun mean(l: List<PingShot>) = l.mapNotNull { it.ms }.takeIf { it.isNotEmpty() }?.average()
 
     companion object {

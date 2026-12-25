@@ -76,7 +76,6 @@ st_skipped	pominięte
 hours_of	%1$s / %2$s godz.
 hours	%1$s godz.
 ach_of	%1$d / %2$d osiągnięć
-log_empty	Dziennik jest pusty.
 slots	Gier jednocześnie
 notifications	Powiadomienia
 notifications_text	Sprawdza ten komputer mniej więcej co 15 minut i daje znać, gdy coś się skończy lub zatrzyma.
@@ -429,3 +428,40 @@ road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma 
 road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
 road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
 road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.
+term_way	Droga do komputera: %1$s
+term_sealed	Szyfrowanie: %1$s
+term_unsealed	brak
+term_answer	Komputer odpowiedział po %1$s ms
+term_found	Wiersze na komputerze: %1$s, wczytuję %2$s
+term_done	Wczytane wiersze: %1$s w %2$s s
+term_failed	Nie wczytano: %1$s
+term_live	na żywo
+term_reload	Wczytaj ponownie
+term_pause	Przestań śledzić
+term_resume	Do najnowszego wiersza
+term_copy	Kopiuj dziennik
+term_title	Dziennik jako terminal
+term_replay	Wczytaj i przewiń
+term_once	Raz na wizytę u komputera
+term_always	Przy każdym otwarciu
+term_speed	Prędkość
+term_slow	Do czytania
+term_normal	Szybko
+term_fast	Matrix
+term_instant	Od razu, bez pokazu
+term_color	Kolory
+term_green	Hakerska zieleń
+term_amber	Bursztyn jak w 1983
+term_white	Biały
+term_app	Kolor aplikacji
+term_wrap	Zawijaj długie wiersze
+# v4.8.8
+back	Wstecz
+allow	Zezwól
+pair_again	Ta aplikacja powstała od nowa. Sparuj komputer jeszcze raz: na komputerze otwórz Ustawienia → Pilot w telefonie i zeskanuj kod QR. Na komputerze nic się nie zmienia.
+net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
+notify_blocked	Android blokuje powiadomienia tej aplikacji. Zezwól na nie w ustawieniach telefonu.
+live_update	Postęp na żywo
+live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
+wallpaper	Kolory z tapety
+scheme_system	Tak jak telefon

@@ -76,7 +76,6 @@ st_skipped	übersprungen
 hours_of	%1$s / %2$s Std.
 hours	%1$s Std.
 ach_of	%1$d / %2$d Erfolge
-log_empty	Das Protokoll ist leer.
 slots	Spiele gleichzeitig
 notifications	Benachrichtigungen
 notifications_text	Fragt diesen PC etwa alle 15 Minuten ab und meldet, wenn etwas fertig wird oder stoppt.
@@ -429,3 +428,40 @@ road_offline	Das Postfach antwortet, der PC aber nicht. Er ist aus oder hat kein
 road_key	Der PC hat einen neuen Kopplungscode. Öffne die App einmal zu Hause oder kopple den PC neu.
 road_limit	Das kostenlose Tageslimit deines Postfachs ist aufgebraucht. Um Mitternacht (UTC) geht es weiter.
 road_gone	Das Postfach ist weg oder wurde neu eingerichtet. Öffne die App einmal zu Hause, dann kennt sie das neue.
+term_way	Weg zum PC: %1$s
+term_sealed	Verschlüsselung: %1$s
+term_unsealed	keine
+term_answer	Der PC hat nach %1$s ms geantwortet
+term_found	Zeilen auf dem PC: %1$s, lade %2$s
+term_done	Zeilen geladen: %1$s in %2$s s
+term_failed	Nicht geladen: %1$s
+term_live	live
+term_reload	Neu laden
+term_pause	Nicht mehr mitlaufen
+term_resume	Zur neuesten Zeile
+term_copy	Protokoll kopieren
+term_title	Protokoll als Terminal
+term_replay	Laden und durchrauschen
+term_once	Einmal je Besuch beim PC
+term_always	Jedes Mal beim Öffnen
+term_speed	Tempo
+term_slow	Zum Mitlesen
+term_normal	Rauschend
+term_fast	Matrix
+term_instant	Sofort, ohne Show
+term_color	Farben
+term_green	Hacker-Grün
+term_amber	Bernstein wie 1983
+term_white	Weiß
+term_app	Farbe der App
+term_wrap	Lange Zeilen umbrechen
+# v4.8.8
+back	Zurück
+allow	Erlauben
+pair_again	Diese App wurde von Grund auf neu gebaut. Bitte kopple deinen PC einmal neu: Öffne am PC Einstellungen → Handy-Fernbedienung und scanne den QR-Code. Am PC bleibt alles, wie es ist.
+net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
+notify_blocked	Android blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen des Handys.
+live_update	Fortschritt live
+live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
+wallpaper	Farben vom Hintergrundbild
+scheme_system	Wie das Handy

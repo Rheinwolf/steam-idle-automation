@@ -50,10 +50,10 @@ private val type = Typography().run {
 
 /** Colours come from the phone's wallpaper (Android 12+), light or dark as the phone is set. */
 @Composable
-fun AppTheme(dark: Boolean = isSystemInDarkTheme(), palette: ColorScheme? = null, content: @Composable () -> Unit) {
+fun AppTheme(dark: Boolean = isSystemInDarkTheme(), palette: ColorScheme? = null, wallpaper: Boolean = true, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colors = palette ?: when {
-        Build.VERSION.SDK_INT >= 31 -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        wallpaper && Build.VERSION.SDK_INT >= 31 -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> darkColorScheme()
         else -> expressiveLightColorScheme()
     }
