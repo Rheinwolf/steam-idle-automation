@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.8] – 2026-12-25
+
+### Düzeltildi – Windows görev çubuğunda ve Başlat menüsünde tek kayıt
+- **Görev çubuğu ayarlarında artık kalıntı yok:** “SteamIdleAutomation.exe.sia-old7” gibi kayıtlar kaldırılır. Bunlar eski pencerenin güncellemelerinden kalmıştı. Diğer programların kayıtlarına dokunulmaz.
+- **Simge açık kalır:** görev çubuğu ayarlarında açtıysanız ve Windows bunu unutursa program yeniden açar. Siz kapatırsanız kapalı kalır. Yeni ayar: “Simgeyi görev çubuğu ayarlarında açık tut”.
+- **“Steam Idle Automation” adlı tek kısayol:** Başlat menüsünde, masaüstünde ve “Yüklü uygulamalar”da artık “Python/Tkinter” yazmaz. Yüklü kopyalar adlarını kendileri değiştirir. Kaldırma “Yüklü uygulamalar” üzerinden yapılır.
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### Düzeltildi – Mac’te kendini imha modu

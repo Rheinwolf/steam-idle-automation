@@ -435,6 +435,7 @@ procedure ComboCurPageChanged(CurPageID: Integer);
 begin
   if (CurPageID <> wpSelectTasks) or ComboTasksPrepared or WizardSilent then exit;
   ComboTasksPrepared := True;
-  if ShortcutOnDesktop('Steam Idle Automation (Python-Tkinter)') then
+  { the second name: until v5.0.7 }
+  if ShortcutOnDesktop('Steam Idle Automation') or ShortcutOnDesktop('Steam Idle Automation (Python-Tkinter)') then
     WizardSelectTasks('desktopicon');
 end;

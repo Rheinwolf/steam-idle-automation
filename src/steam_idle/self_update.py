@@ -42,6 +42,8 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Callable, Optional
 
+from . import start_menu
+
 OLD_SUFFIX = ".sia-old"
 STAGE_DIR_NAME = ".sia-update"
 FOLDER_NAME = "Steam Idle Automation (Python)"   # program folder made from a one-file Portable
@@ -423,6 +425,7 @@ def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
             pass
     _delete_leftovers_at_restart(folder)
     _register_version(folder, version)
+    start_menu.tidy(folder)     # v5.0.8
     return HELPER_OK
 
 

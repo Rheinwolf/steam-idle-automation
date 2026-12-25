@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 5.0.5 | Opgelost: Verkeerde koppen in de instellingen | ✅ |
 | 5.0.6 | Jaaroverzicht met een pagina Steam Replay: de cijfers van Steam naast die van de app | ✅ |
 | 5.0.7 | Opgelost: Zelfvernietigingsmodus op de Mac | ✅ |
+| 5.0.8 | Opgelost: Eén vermelding in de taakbalk en het Startmenu van Windows | ✅ |
 
 ## Community
 

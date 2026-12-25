@@ -44,6 +44,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
 | `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
 | `tray_always` | sim | Mostrar sempre o ícone ao lado do relógio enquanto o programa estiver aberto (4.3.0) |
+| `tray_keep_shown` | sim | Manter o ícone ativado nas configurações da barra de tarefas (5.0.8) |
 | `remember_window` | ligado | reabrir no mesmo monitor, lugar e tamanho, maximizada/tela cheia como da última vez |
 | `stop_all_buttons` | `both` | Botões na janela (4.4.0): `both` = Ambos (recomendado) / `stop` = Só "Parar tudo" / `quit` = Só "Parar tudo e sair" / `none` = Nenhum (continuam no menu ao lado do relógio) |
 | `stop_all_hold` | `manual` | Inícios automáticos depois: `manual` = Suspensos até eu iniciar algo (recomendado) / `minutes` = Suspensos por um tempo fixo / `none` = Permitidos na hora (uma agenda pode reiniciar) |

@@ -5,6 +5,7 @@ control for it. A new option therefore needs one line here, not a new piece of w
 """
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
@@ -832,6 +833,7 @@ GROUPS: tuple[Group, ...] = (
             switch("remember_window"),
             switch("tray_always", hint="tray_always_hint"),
             Part("tray_icon", ("tray_taskbar_btn",)),
+            switch("tray_keep_shown", hint="tray_keep_shown_hint", needs=lambda s: sys.platform == "win32"),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),

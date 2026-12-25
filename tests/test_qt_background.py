@@ -313,6 +313,27 @@ class WindowTest(unittest.TestCase):
         self.win.set_option("tray_always", False)
         self.assertIsNone(b.icon)
 
+    def test_the_place_in_the_taskbar_is_kept(self):
+        """v5.0.8: the switch in the taskbar settings is remembered and put back, a renamed file stays silent."""
+        from steam_idle import tray_places
+        with mock.patch.object(tray_places, "tidy", return_value=(True, False)) as tidy:
+            b = self.win.background
+            b.sync()
+            tidy.assert_called_with(False, True)
+            self.assertTrue(self.s.tray_shown and b._place.isActive())
+            tidy.return_value = (True, True)
+            with mock.patch.object(b.icon, "hide") as hide, mock.patch.object(b.icon, "show") as show:
+                b.check_place()
+            self.assertEqual((hide.call_count, show.call_count), (1, 1))
+            tidy.return_value = (None, False)
+            b.check_place()
+            self.assertTrue(self.s.tray_shown)
+            tidy.return_value = (False, False)          # switched off by hand
+            b.check_place()
+            self.assertFalse(self.s.tray_shown)
+            b.remove_icon()
+            self.assertFalse(b._place.isActive())
+
     def test_x_hides_next_to_the_clock_and_comes_back(self):
         self.s.tray_always = False
         b, gone = self.win.background, []

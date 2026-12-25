@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.0.8] – 2026-12-25
+
+### Opgelost – Eén vermelding in de taakbalk en het Startmenu van Windows
+- **Geen restanten meer in de taakbalkinstellingen:** vermeldingen zoals “SteamIdleAutomation.exe.sia-old7” worden verwijderd. Ze kwamen van updates van het oude venster. Vermeldingen van andere programma’s blijven onaangeroerd.
+- **Het pictogram blijft ingeschakeld:** heb je het in de taakbalkinstellingen ingeschakeld en vergeet Windows dat, dan schakelt het programma het weer in. Schakel je het uit, dan blijft het uit. Nieuwe instelling: “Pictogram ingeschakeld houden in de taakbalkinstellingen”.
+- **Eén snelkoppeling, “Steam Idle Automation”:** geen “Python/Tkinter” meer in het Startmenu, op het bureaublad en bij “Geïnstalleerde apps”. Geïnstalleerde kopieën hernoemen zichzelf. Verwijderen doe je via “Geïnstalleerde apps”.
+- **Tests:** +16 (`tests/test_tray_places.py`, `tests/test_start_menu.py`, `tests/test_qt_background.py`, `tests/test_app_names.py`)
+
 ## [5.0.7] – 2026-12-25
 
 ### Opgelost – Zelfvernietigingsmodus op de Mac

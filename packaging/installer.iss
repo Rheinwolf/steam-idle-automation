@@ -25,9 +25,12 @@
 #endif
 
 ; Shown in "Apps & Features" and in the setup wizard.
-#define AppName "Steam Idle Automation (Python/Tkinter)"
-; Windows does not allow "/" in file names: shortcuts and the Start menu folder use "-".
-#define ShortName "Steam Idle Automation (Python-Tkinter)"
+#define AppName "Steam Idle Automation"
+; The one shortcut in the Start menu and the one on the desktop.
+#define ShortName AppName
+; Name of the shortcuts until v5.0.7. The program folder keeps it: the update task and the
+; taskbar know the program by its path (src/steam_idle/start_menu.py).
+#define OldName "Steam Idle Automation (Python-Tkinter)"
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
 ; Closed before an update when they run from the installed folder (close_running.isi).
@@ -47,11 +50,11 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
-DefaultDirName={autopf}\{#ShortName}
+DefaultDirName={autopf}\{#OldName}
+; v5.0.8: one shortcut right in the Start menu, no folder of its own. Uninstalling: "Installed apps".
 DefaultGroupName={#ShortName}
-; Put the shortcuts under the new name even when updating an older installation.
 UsePreviousGroup=no
-AllowNoIcons=yes
+DisableProgramGroupPage=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
 OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter{#ArchTag}-Setup{#DesignSuffix}
@@ -87,6 +90,10 @@ Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion{#Design
 ; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Python)".
 Type: filesandordirs; Name: "{autoprograms}\Steam Idle Automation (Python)"
 Type: files; Name: "{autodesktop}\Steam Idle Automation (Python).lnk"
+; v2.7.3 to v5.0.7: a Start menu folder with two entries.
+Type: files; Name: "{autoprograms}\{#OldName}\*{#OldName}*.lnk"
+Type: dirifempty; Name: "{autoprograms}\{#OldName}"
+Type: files; Name: "{autodesktop}\{#OldName}.lnk"
 
 ; Tk of the classic window (until v4.6.9), nothing loads it any more.
 Type: filesandordirs; Name: "{app}\_internal\_tcl_data"
@@ -94,8 +101,7 @@ Type: filesandordirs; Name: "{app}\_internal\_tk_data"
 Type: files; Name: "{app}\_internal\_tkinter.pyd"
 
 [Icons]
-Name: "{group}\{#ShortName}"; Filename: "{app}\{#AppExeName}"
-Name: "{group}\{cm:UninstallProgram,{#ShortName}}"; Filename: "{uninstallexe}"
+Name: "{autoprograms}\{#ShortName}"; Filename: "{app}\{#AppExeName}"
 Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Run]

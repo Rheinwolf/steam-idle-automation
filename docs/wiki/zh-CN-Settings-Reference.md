@@ -44,6 +44,7 @@
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
+| `tray_keep_shown` | 开 | 让图标在任务栏设置中保持开启 (5.0.8) |
 | `remember_window` | 开 | 像上次一样在同一显示器、同一位置和大小打开，最大化/全屏 |
 | `stop_all_buttons` | `both` | 窗口中的按钮 (4.4.0): `both` = 两个都显示（推荐） / `stop` = 仅“全部停止” / `quit` = 仅“全部停止并退出” / `none` = 都不显示（时钟旁的菜单中仍有） |
 | `stop_all_hold` | `manual` | 之后的自动启动: `manual` = 暂停，直到我手动启动（推荐） / `minutes` = 暂停固定时间 / `none` = 立即允许（计划可能再次启动） |

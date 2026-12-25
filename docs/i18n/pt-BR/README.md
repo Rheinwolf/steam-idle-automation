@@ -444,6 +444,7 @@ steam-idle serve playtime
 | 5.0.5 | Corrigido: Títulos errados nas configurações | ✅ |
 | 5.0.6 | Retrospectiva do ano com uma página Steam Replay: os números da Steam ao lado dos do app | ✅ |
 | 5.0.7 | Corrigido: Modo autodestruição no Mac | ✅ |
+| 5.0.8 | Corrigido: Uma só entrada na barra de tarefas e no menu Iniciar do Windows | ✅ |
 
 ## Comunidade
 

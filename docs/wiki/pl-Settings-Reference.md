@@ -44,6 +44,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
+| `tray_keep_shown` | wł. | Utrzymuj ikonę włączoną w ustawieniach paska zadań (5.0.8) |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `stop_all_buttons` | `both` | Przyciski w oknie (4.4.0): `both` = Oba (zalecane) / `stop` = Tylko „Zatrzymaj wszystko” / `quit` = Tylko „Zatrzymaj wszystko i zakończ” / `none` = Żadne (zostają w menu obok zegara) |
 | `stop_all_hold` | `manual` | Automatyczne starty potem: `manual` = Wstrzymane, aż coś uruchomię (zalecane) / `minutes` = Wstrzymane na określony czas / `none` = Od razu dozwolone (harmonogram może znów ruszyć) |

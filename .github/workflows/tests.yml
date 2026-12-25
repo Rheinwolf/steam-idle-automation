@@ -305,19 +305,34 @@ jobs:
           $loc = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
           if (-not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the program is not installed" }
           if (Test-Path "$root\{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}_is1") { throw "the Windows Setup registered an uninstaller" }
+          # v5.0.8: the names until v5.0.7 have to go, a file that is not ours stays.
+          $menu = [Environment]::GetFolderPath("Programs")
+          $desk = [Environment]::GetFolderPath("Desktop")
+          $old = "Steam Idle Automation (Python-Tkinter)"
+          $lnk = Join-Path $menu "Steam Idle Automation.lnk"
+          if (-not (Test-Path $lnk)) { throw "no shortcut in the Start menu" }
+          if (@(Get-ChildItem $menu -Recurse -Filter "*Steam Idle*").Count -ne 1) { throw "more than one Start menu entry" }
+          New-Item -ItemType Directory (Join-Path $menu $old) | Out-Null
+          Copy-Item $lnk (Join-Path $menu "$old\$old.lnk")
+          Copy-Item $lnk (Join-Path $menu "$old\Uninstall $old.lnk")
+          Copy-Item $lnk (Join-Path $desk "$old.lnk")
           # The program's own Setup is the updater too: run it over the existing install.
           $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
           if ($p.ExitCode) { throw "Setup (update) exit code $($p.ExitCode)" }
           $again = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
           if ($again -ne $loc -or -not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the update did not stay in its folder" }
-          Write-Host "OK: installed once, updated in place."
+          if (@(Get-ChildItem $menu, $desk -Recurse -Filter "*Python-Tkinter*").Count) { throw "an old shortcut is left" }
+          if (-not (Test-Path $lnk)) { throw "the Start menu entry is gone after the update" }
+          $title = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").DisplayName
+          if ($title -match "Python") { throw "Installed apps shows '$title'" }
+          Write-Host "OK: installed once, updated in place, one shortcut with the short name."
 
       - name: Update closes the running program and keeps/removes the desktop shortcut
         shell: pwsh
         run: |
           $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
           $desk = [Environment]::GetFolderPath("Desktop")
-          $pyLnk = Join-Path $desk "Steam Idle Automation (Python-Tkinter).lnk"
+          $pyLnk = Join-Path $desk "Steam Idle Automation.lnk"
           if (-not (Test-Path $pyLnk)) { throw "the Windows Setup did not create the desktop shortcut" }
           # 1) A "running program" in its folder: a copy of ping.exe
           #    under the program's name, busy for ten minutes.
