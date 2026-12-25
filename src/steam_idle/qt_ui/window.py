@@ -18,32 +18,28 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 qrouter, setTheme, themeColor)
     from qfluentwidgets.common.style_sheet import styleSheetManager
 
-from .. import __version__, autostart, control, folder_desk, update_tools, updater, window_choice
+from .. import __version__, autostart, control, folder_desk, handoff, start_order, update_tools, updater, window_choice
 from ..config import Settings, save_settings
+from ..debug_log import dlog_debug
 from ..library import Game
-from . import achievements_dialog, designs, scrolling
+from . import achievements_dialog, designs, quick_styles, scrolling
 from .background import Background
-from .cheat_dialog import CheatDialog
 from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom,
                      plain, tell)
-from .free_page import FreePage
 from .glow import GlowOverlay
-from .inventory_page import InventoryPage
+from .late_pages import LatePages, Slot
 from .list_pictures import Pictures
 from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
-from .media_page import MediaPage
 from .overview_page import OverviewPage
 from .restyle import Restyler
-from .saves_page import SavesPage
-from .settings_page import SettingsPage
-from .stats_page import StatsPage
 from .steam_login import SteamLogin
 from .stop_buttons import StopButtons, end_server
-from .store_page import StorePage
 from .tables import ListTable
 from .title_buttons import TitleButtons
 from .updates import Updates
+
+quick_styles.install()
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
 
@@ -351,6 +347,17 @@ class MainWindow(FluentWindow):
     left = Signal()     # closed for good; hidden next to the clock does not count
     list_zoomed = Signal(int)
     NAV_WIDE = 1100     # from this width on the menu shows its names
+    LISTS = ("free", "store", "saves", "media", "inventory")        # pages with a list and a panel beside it
+
+    # Made by the first who asks for them, see late_pages.py. ``pages.made(name)`` asks without making one.
+    free = property(lambda self: self.pages.get("free"))
+    store = property(lambda self: self.pages.get("store"))
+    saves = property(lambda self: self.pages.get("saves"))
+    media = property(lambda self: self.pages.get("media"))
+    inventory = property(lambda self: self.pages.get("inventory"))
+    stats = property(lambda self: self.pages.get("stats"))
+    settings_page = property(lambda self: self.pages.get("settings"))
+    look = property(lambda self: self.settings_page.look)
 
     def __init__(self, settings: Settings, tr) -> None:
         super().__init__()
@@ -389,15 +396,13 @@ class MainWindow(FluentWindow):
         self.live.login_wanted.connect(lambda _x: self.steam_login.restore())
 
         self.overview = OverviewPage(self)
-        self.free = FreePage(self)
-        self.store = StorePage(self)
-        self.saves = SavesPage(self)
-        self.media = MediaPage(self)
-        self.inventory = InventoryPage(self)
-        self.stats = StatsPage(self)
-        self.log = LogPage(self)
-        self.look = LookSettingsPage(self)
-        self.settings_page = SettingsPage(self, self.look)
+        self.log = LogPage(self)            # collects the lines from the start on
+        self._catalog_news = None
+        self.live.catalog.connect(lambda status: setattr(self, "_catalog_news", status))
+        self.pages = LatePages(self, {
+            "settings": self._make_settings, "free": self._make_free, "store": self._make_store,
+            "inventory": self._make_inventory, "saves": self._make_saves, "media": self._make_media,
+            "stats": self._make_stats}, always=("inventory",))      # its logbook is kept on every page
         self._build_menu()
         self.stopper = StopButtons(self)
         self.title_buttons = TitleButtons(self)
@@ -410,15 +415,59 @@ class MainWindow(FluentWindow):
         QApplication.instance().applicationStateChanged.connect(
             lambda state: setattr(rgb, "front", state == Qt.ApplicationState.ApplicationActive))
         self.live.line.connect(lambda line: self.log.ui_line(line[10:]))   # without its own time stamp
-        self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
+        self.live.library.connect(self._show_stats)
         self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))
         for keys, step in ((("Ctrl++", "Ctrl+="), 1), (("Ctrl+-",), -1), (("Ctrl+0",), 0)):
             for key in keys:
                 QShortcut(QKeySequence(key), self).activated.connect(lambda n=step: self.zoom_lists(n))
+        if settings.start_pages == start_order.PAGES_TOGETHER:
+            self.pages.make_all()
         QTimer.singleShot(50, self._begin)
 
     def _updateStackedBackground(self) -> None:  # noqa: N802 (name of QFluentWidgets)
         """Every page has the same card behind it; the original sets a new style after every change of the page."""
+
+    # -- pages that come later ------------------------------------------------------
+    def _make_free(self) -> QWidget:
+        from .free_page import FreePage
+        return FreePage(self)
+
+    def _make_store(self) -> QWidget:
+        from .store_page import StorePage
+        page = StorePage(self)
+        if self._catalog_news is not None:
+            page.on_catalog(self._catalog_news)
+        return page
+
+    def _make_saves(self) -> QWidget:
+        from .saves_page import SavesPage
+        return SavesPage(self)
+
+    def _make_media(self) -> QWidget:
+        from .media_page import MediaPage
+        return MediaPage(self)
+
+    def _make_inventory(self) -> QWidget:
+        from .inventory_page import InventoryPage
+        return InventoryPage(self)
+
+    def _make_stats(self) -> QWidget:
+        from .stats_page import StatsPage
+        return StatsPage(self)
+
+    def _make_settings(self) -> QWidget:
+        from .settings_page import SettingsPage
+        return SettingsPage(self, LookSettingsPage(self))
+
+    def switchTo(self, interface: QWidget) -> None:  # noqa: N802 (name of QFluentWidgets)
+        """The menu still knows the empty place of a page, so it is looked up by its name."""
+        name = interface.name if isinstance(interface, Slot) else ""
+        super().switchTo(self.pages.get(name) if name else interface)
+
+    def _show_stats(self, _games=None) -> None:
+        page = self.pages.made("stats")
+        if page is not None and page.isVisible():
+            page.render_stats()
 
     # -- menu ---------------------------------------------------------------------
     def _build_menu(self) -> None:
@@ -435,16 +484,16 @@ class MainWindow(FluentWindow):
             name = self.overview.names[mode]
             self.mode_items[mode] = nav.addItem(mode, icon, name, lambda *_a, m=mode: self.show_mode(m),
                                                 position=middle, tooltip=name)
-        self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")), middle)
+        self.addSubInterface(self.pages.slot("free"), FIF.TAG, plain(tr("view_free")), middle)
         nav.addItemHeader(plain(tr("nav_games")), middle)
-        self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")), middle)
-        self.addSubInterface(self.inventory, FIF.LIBRARY, plain(tr("mk_tab_items")), middle)
-        self.addSubInterface(self.saves, FIF.SAVE, plain(tr("svt_tab")), middle)
-        self.addSubInterface(self.media, FIF.PHOTO, plain(tr("med_title")), middle)
+        self.addSubInterface(self.pages.slot("store"), FIF.SHOPPING_CART, plain(tr("ss_tab")), middle)
+        self.addSubInterface(self.pages.slot("inventory"), FIF.LIBRARY, plain(tr("mk_tab_items")), middle)
+        self.addSubInterface(self.pages.slot("saves"), FIF.SAVE, plain(tr("svt_tab")), middle)
+        self.addSubInterface(self.pages.slot("media"), FIF.PHOTO, plain(tr("med_title")), middle)
         nav.addItemHeader(plain(tr("nav_insight")), middle)
-        self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")), middle)
+        self.addSubInterface(self.pages.slot("stats"), FIF.PIE_SINGLE, plain(tr("tab_stats")), middle)
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")), middle)
-        self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
+        self.addSubInterface(self.pages.slot("settings"), FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
         nav.setCurrentItem(self.overview.mode)
         nav.setExpandWidth(248)
         nav.setMinimumExpandWidth(self.NAV_WIDE)
@@ -532,11 +581,13 @@ class MainWindow(FluentWindow):
             tell(self, text, title=title)
 
     def _begin(self) -> None:
+        dlog_debug("start", f"window there after {handoff.process_age():.1f} s")
         self.live.start()
         self.overview.refresh()
         self.overview.load()
         self.background.sync()
         self.updates.begin()
+        self.pages.begin()
         in_background(self, control.find_running, self._other_program)
 
     def _other_program(self, client) -> None:
@@ -584,12 +635,14 @@ class MainWindow(FluentWindow):
         if news.changed:
             self.last_wishlist = None
             self.overview.reread()
-            self.free.sync()
-            self.media.forget()
-            self.inventory.forget()
+            for name, again in (("free", "sync"), ("media", "forget"), ("inventory", "forget")):
+                page = self.pages.made(name)
+                if page is not None:
+                    getattr(page, again)()
             QTimer.singleShot(1500, self.steam_login.restore)
         if news.done:
-            self.settings_page.sync()
+            if self.pages.made("settings") is not None:
+                self.settings_page.sync()
             self.overview.refresh()
 
     def _wishlist_checked(self, res) -> None:
@@ -608,6 +661,7 @@ class MainWindow(FluentWindow):
         self.saves.focus(appid, edit)
 
     def open_cheats(self, appid: int = 0) -> None:
+        from .cheat_dialog import CheatDialog
         CheatDialog(self, appid).exec()
 
     def open_achievements(self, appid: int, name: str) -> None:
@@ -662,8 +716,8 @@ class MainWindow(FluentWindow):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
         page = self.stackedWidget.currentWidget()
-        if page in (self.overview, self.free, self.store, self.saves, self.media,
-                    self.inventory) and page.isVisible():
+        if page is not None and page.objectName() in (self.overview.objectName(), *self.LISTS) \
+                and not isinstance(page, Slot) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
@@ -673,11 +727,18 @@ class MainWindow(FluentWindow):
         return out
 
     def _scrolling(self) -> bool:
-        return any(scrolling.is_moving(d) for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
-                             self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
-                             self.store.panel.scrollDelagate, self.saves.table.scrollDelagate,
-                             self.saves.panel.scrollDelagate, *self.media.delegates(), *self.inventory.delegates(),
-                             self.stats.scrollDelagate, *self.settings_page.delegates()))
+        page = self.stackedWidget.currentWidget()       # the others cannot move
+        if page is self.overview:
+            moving = [page.table.scrollDelagate]
+        elif isinstance(page, Slot) or page is self.log or page is None:
+            moving = []
+        elif hasattr(page, "delegates"):
+            moving = page.delegates()
+        elif hasattr(page, "table"):
+            moving = [page.table.scrollDelagate, page.panel.scrollDelagate]
+        else:
+            moving = [page.scrollDelagate]
+        return any(scrolling.is_moving(d) for d in moving)
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -697,23 +758,21 @@ class MainWindow(FluentWindow):
             apply_font_scale(QApplication.instance(), value)
         if attr.startswith("qt_glow") or attr in ("qt_design", "qt_accent"):
             self.glow.configure(self.settings)
-        for tile in self.look.tiles:
-            tile.update()
+        if self.pages.made("settings") is not None:
+            for tile in self.look.tiles:
+                tile.update()
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache",
                     "row_numbers"):
             self.overview.apply_look()
-            self.free.apply_look()
-            self.store.apply_look()
-            self.saves.apply_look()
-            self.media.apply_look()
-            self.inventory.apply_look()
-            self.stats.apply_look()
-            apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
-            self.settings_page.apply_look()
+            for page in self.pages.all_made():
+                page.apply_look()
+            if self.pages.made("settings") is not None:
+                apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
         elif attr == "qt_list_zoom":
             self.overview.apply_look()
-            self.stats.apply_look()
+            if self.pages.made("stats") is not None:
+                self.stats.apply_look()
             for made in self.findChildren(ListTable):       # those in open windows as well
                 made.apply_look(self.settings)
             self.list_zoomed.emit(list_zoom(self.settings))

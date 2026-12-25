@@ -15,12 +15,20 @@ from .debug_log import dlog_debug, dlog_warn
 
 STAGED, TOGETHER = "staged", "together"
 MODES = (STAGED, TOGETHER)
-LIMITS = {"start_wait_seconds": (0, 120, 3), "start_pause_seconds": (0, 60, 2), "start_limit_seconds": (10, 600, 90)}
+# v4.9.5: when the pages behind the overview are made: in a quiet moment, when they are opened, before the window shows
+PAGES_QUIET, PAGES_NEEDED, PAGES_TOGETHER = "quiet", "needed", "together"
+PAGES = (PAGES_QUIET, PAGES_NEEDED, PAGES_TOGETHER)
+LIMITS = {"start_wait_seconds": (0, 120, 3), "start_pause_seconds": (0, 60, 2), "start_limit_seconds": (10, 600, 90),
+          "start_pages_seconds": (0, 30, 1)}
 STEP_MAX_SECONDS = 60.0      # a step that hangs must not keep the others back for ever
 
 
 def normalize_mode(value: Any) -> str:
     return value if value in MODES else STAGED
+
+
+def normalize_pages(value: Any) -> str:
+    return value if value in PAGES else PAGES_QUIET
 
 
 def clamp(key: str, value: Any) -> int:
