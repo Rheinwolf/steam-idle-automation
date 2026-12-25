@@ -121,3 +121,12 @@ Co N godzin sprawdza nowe rozdawnictwa (`free_watch_hours`, 0 = wył.) i je odbi
 Pokazuje darmowe licencje konta z rodzajem (gra, demo, DLC, oprogramowanie) i osiągnięciami. Usuń, czego nie chcesz (np. wszystkie dema). **Gry z osiągnięciami są domyślnie chronione.**
 
 **Dlaczego Free Packages nagle pokazywało ~29 000 pozycji zamiast ~24 700?** Do 3.8.7 pełny katalog Steam dodawał około 4600 zapowiedzianych, ale niewydanych (*Wkrótce*) gier, które Steam nazywa darmowymi. Dem nie było. Od 3.8.8 zostają w pamięci podręcznej i pojawiają się dopiero po wydaniu.
+
+## Darmowe gry w innych sklepach (5.0.2)
+
+Sprawdza, co rozdają Epic, GOG i Prime Gaming, i daje ci znać. Nie trzeba logować się w tych sklepach i nic nie jest odbierane za ciebie: przycisk otwiera stronę sklepu, reszta należy do ciebie. Prime wymaga płatnego członkostwa Amazon Prime, a Amazon nie podaje daty końca.
+
+- **Jedna lista dla trzech sklepów:** *Darmowe pakiety → Epic, GOG, Prime* pokazuje, co teraz rozdają Epic, GOG i Prime Gaming, do kiedy, i co zapowiedziano. Jedno kliknięcie otwiera stronę sklepu.
+- **Daje znać na czas:** nowe darmowe gry są zgłaszane na komputerze, na telefonie, a jeśli chcesz, także na Discordzie i podobnych. W „Zaawansowane” można dodać przypomnienie przed końcem i zapowiedziane gry. To, co odhaczysz, nie wróci w żadnej wiadomości.
+- **Bez logowania i bez odbierania:** aplikacja czyta tylko publiczne strony. Grę odbierasz samodzielnie; to kumpel, który krzyczy „darmowa pizza!”, ale nie przyniesie jej do domu.
+- **Uczciwie o Prime:** Amazon podaje tylko dzień rozpoczęcia, nigdy końca, dlatego na liście widnieje „koniec nie podany”. Gry Prime wymagają płatnego członkostwa Amazon Prime.

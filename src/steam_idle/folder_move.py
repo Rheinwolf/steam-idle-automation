@@ -69,7 +69,7 @@ E_NOTHING, E_NEWER = "nothing", "newer"                  # connecting: no folder
 # -- which files are ours --------------------------------------------------------------------------
 _DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live", "free_dlc",
               "eta_stats", "first_seen",
-              "event_helper", "own_games", "own_prices", "tripwire", "net_watch", "market_watch", "own_times", "rank_hunter", "keys_redeemed",
+              "event_helper", "own_games", "own_prices", "tripwire", "net_watch", "market_watch", "giveaways", "own_times", "rank_hunter", "keys_redeemed",
               "licence", "dlc_sets", "ach_sets", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "phone_push", "messenger", "messenger_post", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",
               "update_handoff_python", "update_handoff_flutter", "update_leftovers_python",

@@ -213,6 +213,15 @@ def _tripwire(theirs: dict, ours: dict, newer: bool) -> dict:
     return out
 
 
+def _giveaways(theirs: dict, ours: dict, newer: bool) -> dict:
+    """The lists come whole from the newer side; what the person ticked off or already heard stays from both."""
+    out = {**theirs, **ours} if newer else {**ours, **theirs}
+    a, b = _dict(theirs.get("done")), _dict(ours.get("done"))
+    out["done"] = {k: max(_number(a.get(k)), _number(b.get(k))) for k in {**a, **b}}
+    out["told"] = deep(_dict(theirs.get("told")), _dict(ours.get("told")), newer)
+    return out
+
+
 def _watch_list(theirs: dict, ours: dict, newer: bool) -> dict:
     """Everything that is on one of the two lists; what is on both comes from the newer file."""
     first, second = (theirs, ours) if newer else (ours, theirs)
@@ -239,6 +248,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "tripwire.json": _tripwire,
     "market_watch.json": _watch_list,
     "net_watch.json": lambda a, b, newer: b if newer else a,     # one outage, never half of two
+    "giveaways.json": _giveaways,
     "messenger.json": lambda a, b, newer: b if newer else a,     # sealed as a whole
     "messenger_post.json": lambda a, b, newer: b if newer else a,
 }

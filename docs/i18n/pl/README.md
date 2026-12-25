@@ -438,6 +438,7 @@ steam-idle serve playtime
 | 4.9.9 | Lista obserwowanych przedmiotów z rynku Steam z alarmem cenowym na PC i telefonie | ✅ |
 | 5.0.0 | Koniec z rzadką awarią przy otwieraniu lub zamykaniu okna | ✅ |
 | 5.0.1 | Aplikacja na iPhone'a: komunikator działa w demo i informuje, gdy pęk kluczy jest zamknięty | ✅ |
+| 5.0.2 | Pokazuje i zgłasza darmowe gry w Epic, GOG i Prime Gaming, z datą końca i linkiem do sklepu | ✅ |
 | 5.0.3 | Wymiana zdublowanych kart jeden za jeden ze znajomymi | ✅ |
 
 ## Społeczność

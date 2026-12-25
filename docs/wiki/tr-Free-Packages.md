@@ -121,3 +121,12 @@ Her N saatte yeni çekilişleri kontrol eder (`free_watch_hours`, 0 = kapalı) v
 Hesabınızdaki ücretsiz lisansları tür (oyun, demo, DLC, yazılım) ve başarımlarla listeler. İstemediklerinizi kaldırın (ör. tüm demolar). **Başarımlı oyunlar** varsayılan olarak **korunur**.
 
 **Free Packages neden birden ~24.700 yerine ~29.000 kayıt gösterdi?** 3.8.7'ye kadar tüm Steam kataloğu, Steam'in ücretsiz dediği yaklaşık 4.600 duyurulmuş ama çıkmamış (*Çok yakında*) oyunu ekliyordu. Demo yoktu. 3.8.8'den beri önbellekte kalırlar ve ancak çıktıklarında görünürler.
+
+## Diğer mağazalardaki ücretsiz oyunlar (5.0.2)
+
+Epic, GOG ve Prime Gaming'in neleri ücretsiz verdiğine bakar ve size haber verir. Bu mağazalarda oturum açmak gerekmez ve sizin yerinize hiçbir şey alınmaz: düğme mağaza sayfasını açar, gerisi sizde. Prime için ücretli Amazon Prime üyeliği gerekir ve Amazon bitiş tarihi belirtmez.
+
+- **Üç mağaza için tek liste:** *Ücretsiz paketler → Epic, GOG, Prime*, Epic, GOG ve Prime Gaming'in şu anda neleri, ne zamana kadar ücretsiz verdiğini ve nelerin duyurulduğunu gösterir. Tek tık mağaza sayfasını açar.
+- **Zamanında haber verir:** yeni ücretsiz oyunlar bilgisayarda, telefonda ve isterseniz Discord gibi yerlerde bildirilir. “Gelişmiş” altında bitişten önce hatırlatma ve duyurulan oyunlar da eklenebilir. İşaretledikleriniz bir daha anılmaz.
+- **Oturum açma yok, sizin yerinize alma yok:** uygulama yalnızca herkese açık sayfaları okur. Oyunu almak size kalır; o, “bedava pizza!” diye bağıran ama eve getirmeyen arkadaştır.
+- **Prime konusunda dürüst:** Amazon yalnızca başlangıç gününü belirtir, bitişi asla; bu yüzden listede “bitiş belirtilmemiş” yazar. Prime oyunları ücretli Amazon Prime üyeliği gerektirir.
