@@ -121,14 +121,36 @@ data class Status(
     val app: String, val os: String, val version: String, val host: String, val libraryTotal: Int, val libraryLoading: Boolean, val librarySource: String,
     val playtime: Playtime, val achievements: Achievements,
     val free: Free, val active: List<Game>, val tripwire: JSONObject?, val events: JSONObject?,
-    val net: Net?, val me: Me?,
+    val net: Net?, val me: Me?, val boom: Boom?,
 ) {
     constructor(j: JSONObject) : this(
         j.text("app"), j.text("os"), j.text("version"), j.text("host"), j.obj("library").optInt("total"), j.obj("library").optBoolean("loading"),
         j.obj("library").text("source"), Playtime(j.obj("playtime")),
         Achievements(j.obj("achievements")), Free(j.obj("free")), j.list("active").map(::Game), j.optJSONObject("tripwire"), j.optJSONObject("steam_events"),
         j.optJSONObject("net")?.let(::Net), j.optJSONObject("me")?.let(::Me),
+        j.optJSONObject("boom")?.let(::Boom),
     )
+}
+
+/** v5.0.4: the self-destruct mode of the PC. [phase] is "", clearing, running or stopping. */
+data class Boom(val phase: String, val ready: Boolean, val count: Int, val running: Int, val failed: Int, val freeMb: Long, val before: Crash?) {
+    constructor(j: JSONObject) : this(j.text("phase"), j.optBoolean("ready"), j.optInt("count"), j.optInt("running"), j.optInt("failed"), j.optLong("ram_free_mb", -1), j.optJSONObject("before")?.let(::Crash))
+    val on get() = phase.isNotEmpty()
+}
+
+/** What the PC's crash log still knows about the last time. */
+data class Crash(val crashed: Boolean, val rebooted: Boolean, val began: String, val seconds: Long, val peak: Int, val total: Int, val last: String, val freeMb: Long) {
+    constructor(j: JSONObject) : this(j.optBoolean("crashed"), j.optBoolean("rebooted"), j.text("began"), j.optLong("seconds"), j.optInt("peak"), j.optInt("total"), j.text("last"), j.optLong("ram_free_mb", -1))
+}
+
+/** The PC's answer to "arm": a key that works only after [seconds] and is forgotten [open] seconds later. [at] = this phone's own clock in ms. */
+data class Armed(val token: String, val seconds: Long, val open: Long, val count: Int, val needMb: Long, val freeMb: Long, val totalMb: Long, val at: Long) {
+    constructor(j: JSONObject, at: Long) : this(
+        j.text("token"), j.optLong("seconds", 120).coerceAtLeast(120), j.optLong("open", 600), j.optInt("count"), j.optLong("need_mb"), j.optLong("ram_free_mb", -1), j.optLong("ram_total_mb", -1), at,
+    )
+    /** Seconds until "Start" works, rounded up. */
+    fun left(now: Long) = ((at + seconds * 1000 - now + 999) / 1000).coerceIn(0, seconds)
+    fun over(now: Long) = now - at > (seconds + open) * 1000
 }
 
 enum class GameList(val api: String, val title: String, val filters: List<String>) {

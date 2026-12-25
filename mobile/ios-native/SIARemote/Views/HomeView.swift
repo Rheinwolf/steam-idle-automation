@@ -14,6 +14,7 @@ struct HomeView: View {
                 ConnBanner(conn: model.conn, road: model.roadError)
                 if let st = model.status {
                     if let net = st.net, let text = net.card() { NetCard(net: net, text: text) }
+                    if let b = st.boom { BoomNews(boom: b) }
                     Hero(status: st)
                     // v4.4.6: only while the PC is signed out; else it waits on the page of Free Packages
                     if st.free.login == "needed" || st.free.login == "running" { DetailCard(title: "") { SteamLoginView().id(model.openId) } }
@@ -103,6 +104,7 @@ struct HomeView: View {
                       text: unread > 1 ? t("ch_note_many", unread) : t(unread == 1 ? "ch_note_one" : "ch_hint"))
             }
             PingCard()
+            if let b = st.boom { BoomDoor(boom: b) }
         }
     }
 }

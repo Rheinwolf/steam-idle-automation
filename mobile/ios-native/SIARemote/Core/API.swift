@@ -152,6 +152,9 @@ final class API: @unchecked Sendable {
         return J.s(try await call("POST", "action", body: body)["message"])
     }
 
+    /// Asks the PC for a key of the self-destruct mode; its timer starts there, right now (v5.0.4).
+    func arm() async throws -> Armed { Armed(try await call("POST", "action", body: ["action": "boom_arm"])) }
+
     /// The letter box of the PC, nil = none (v4.5.9).
     func road() async throws -> RelayWay? { RelayWay(try await call("GET", "relay")) }
 

@@ -36,6 +36,7 @@ final class Demo: @unchecked Sendable {
     private let lock = NSLock()
     private var playtimeOn = true, achievementsOn = false, freeOn = false
     private var slots = 4
+    private var boomKey: (token: String, since: Date)?, boomSince: Date?
     private var last = Date()
     private lazy var lines: [String] = (0..<180).map { n in
         let g = Demo.games[n % Demo.games.count], f = Demo.clock
@@ -60,7 +61,8 @@ final class Demo: @unchecked Sendable {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "pings", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
-                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle"]]
+                                     "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle",
+                                     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen"]]
         case "status": return status()
         case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones]
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
@@ -167,7 +169,17 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")]]
+                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")], "boom": boom()]
+    }
+
+    /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
+    private func boom() -> JSON {
+        var out: JSON = ["phase": boomSince == nil ? "" : "running", "ready": true, "count": rows.count, "need_mb": rows.count * 45, "ram_free_mb": 9_200, "ram_total_mb": 16_384]
+        if let since = boomSince {
+            let on = min(rows.count, Int(Date().timeIntervalSince(since) * 2))
+            out["running"] = on; out["failed"] = 0; out["ram_free_mb"] = 9_200 - on * 45
+        }
+        return out
     }
 
     private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {
@@ -267,6 +279,17 @@ final class Demo: @unchecked Sendable {
         case "game_toggle":
             for i in rows.indices where rows[i].appid == J.i(body["appid"]) { rows[i].picked.toggle() }
         case "library_reload": break
+        case "boom_arm":
+            let token = UUID().uuidString
+            boomKey = (token, Date())
+            return ["ok": true, "token": token, "seconds": 120, "open": 600, "count": rows.count, "need_mb": rows.count * 45, "ram_free_mb": 9_200, "ram_total_mb": 16_384]
+        case "boom_start":
+            // the same rule as on a real PC: only with the key, and only after the timer
+            guard let key = boomKey, key.token == J.s(body["token"]), Date().timeIntervalSince(key.since) >= 120 else { throw ApiError.server(code: 409, text: t("boom_wait", "2:00")) }
+            boomKey = nil; boomSince = Date()
+        case "boom_cancel": boomKey = nil
+        case "boom_stop": boomSince = nil
+        case "boom_seen": break
         default: throw ApiError.server(code: 400, text: "unknown action")
         }
         lines.append("\(Demo.clock.string(from: Date()))  DEMO \(name)")

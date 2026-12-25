@@ -146,6 +146,25 @@ final class CoreTests: XCTestCase {
         do { try await api.manage("remove", "me"); XCTFail("the demo keeps this phone") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 400) }
     }
 
+    func testSelfDestruct() async throws {
+        XCTAssertNil(Status([:]).boom) // an older PC
+        let at = ContinuousClock.now, key = Armed(["token": "k", "seconds": 5, "count": 900], at: at)
+        XCTAssertEqual(key.seconds, 120) // whatever the PC says, never shorter
+        XCTAssertEqual([0.0, 119.5, 120, 400].map { key.left(at + .seconds($0)) }, [120, 1, 0, 0])
+        XCTAssertEqual([720.0, 721].map { key.over(at + .seconds($0)) }, [false, true])
+        let b = Boom(["phase": "running", "count": 900, "running": 417, "before": ["crashed": true, "seconds": 47, "peak": 417, "last": "Hades"] as JSON])
+        XCTAssertTrue(b.on)
+        XCTAssertTrue(b.before?.facts.contains("47 s") == true)
+        XCTAssertEqual([120, 9].map(fmtTimer), ["2:00", "0:09"])
+
+        let api = API(pc: Demo.pc()), mine = try await api.arm()
+        XCTAssertGreaterThan(mine.count, 0)
+        do { try await api.action("boom_start", ["token": mine.token]); XCTFail("nobody skips the timer") } catch ApiError.server(let code, _) { XCTAssertEqual(code, 409) }
+        try await api.action("boom_cancel", ["token": mine.token])
+        let status = try await api.status()
+        XCTAssertEqual(status.boom?.on, false)
+    }
+
     func testPushInfoAndCapability() {
         XCTAssertFalse(Ping([:]).canPush)
         XCTAssertTrue(Ping(["capabilities": ["status", "push"]]).canPush)

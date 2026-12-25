@@ -166,6 +166,9 @@ class Api(
     suspend fun action(name: String, extra: Map<String, Any> = emptyMap()): String =
         call("POST", "action", body = JSONObject(extra).put("action", name)).text("message")
 
+    /** Asks the PC for a key of the self-destruct mode; its timer starts there, right now (v5.0.4). [clock] is read after the answer. */
+    suspend fun arm(clock: () -> Long): Armed = call("POST", "action", body = JSONObject().put("action", "boom_arm")).let { Armed(it, clock()) }
+
     /** The messenger: the PC is the post office and only sees sealed letters. */
     val post = object : ChatPost {
         override suspend fun hello(card: JSONObject) = call("POST", "chat/hello", body = JSONObject().put("card", card))
