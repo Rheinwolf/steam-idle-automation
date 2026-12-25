@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -276,6 +276,28 @@ def _measured(s: Settings) -> bool:
 
 def on(key: str) -> Callable[[Settings], bool]:
     return lambda s: bool(getattr(s, key))
+
+
+def _empty_or(clean: Callable[[str], str]) -> Callable[[str], bool]:
+    return lambda text: not text.strip() or bool(clean(text))
+
+
+def _outlet_on(s: Settings) -> bool:
+    return any(getattr(s, f"out_{target}_on") for target in outlets.TARGETS)
+
+
+def _outlet(target: str, access: tuple, more: tuple = ()) -> Section:
+    """One place that gets the news: its access, a test, what it is told and how (v4.9.8)."""
+    key, wanted = "out_" + target, on(f"out_{target}_on")
+    return Section(key, items=(
+        *access,
+        Part(key, (key + "_steps", "pp_test")),
+        switch(key + "_on", "out_on"),
+        Field(key + "_tell", MULTI, "pp_tell", choices=tuple(outlets.KINDS.items()), needs=wanted),
+        switch(key + "_names", "pp_names", needs=wanted),
+        switch(key + "_silent", "out_silent", needs=wanted),
+        *more,
+    ))
 
 
 def _country(text: str) -> bool:
@@ -909,6 +931,43 @@ GROUPS: tuple[Group, ...] = (
             Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
         ), advanced=True),
     )),
+    Group("outlets", "out_title", "SEND", (
+        Section(items=(
+            switch("out_quiet", "pp_quiet", needs=_outlet_on),
+            *(number(key, 0, 23, 1, key.replace("out_", "pp_"), when=on("out_quiet"), needs=_outlet_on)
+              for key in ("out_quiet_from", "out_quiet_to")),
+        ), hint="out_hint"),
+        _outlet("discord", (
+            Field("out_discord_url", SECRET, "out_discord_url", clean=outlets.clean_discord, check=_empty_or(outlets.clean_discord)),
+        ), (switch("out_discord_card", "out_discord_card", needs=on("out_discord_on")),)),
+        _outlet("telegram", (
+            Field("out_telegram_token", SECRET, "out_telegram_token", clean=outlets.clean_bot, check=_empty_or(outlets.clean_bot)),
+            Field("out_telegram_chat", SECRET, "out_telegram_chat", clean=outlets.clean_chat, check=_empty_or(outlets.clean_chat)),
+        ), (number("out_telegram_topic", *outlets.LIMITS["out_telegram_topic"][1:], 1, "out_telegram_topic",
+                   needs=on("out_telegram_on")),)),
+        _outlet("home", (
+            choice("out_home_way", _pairs("out_home_way_", outlets.HOME_WAYS), "out_home_way"),
+            Field("out_home_url", TEXT, "out_home_url", clean=outlets.clean_home, check=_empty_or(outlets.clean_home)),
+            Field("out_home_token", SECRET, "out_home_token", clean=outlets.clean_token, check=_empty_or(outlets.clean_token),
+                  when=lambda s: s.out_home_way != "webhook"),
+            Field("out_home_service", TEXT, "out_home_service", clean=outlets.clean_service, check=_empty_or(outlets.clean_service),
+                  when=lambda s: s.out_home_way == "notify"),
+            Field("out_home_hook", SECRET, "out_home_hook", clean=outlets.clean_hook, check=_empty_or(outlets.clean_hook),
+                  when=lambda s: s.out_home_way == "webhook"),
+        ), (number("out_home_alive", *outlets.LIMITS["out_home_alive"][1:], 1, "out_alive", needs=on("out_home_on"),
+                   when=lambda s: s.out_home_way in ("event", "webhook")),)),
+        _outlet("web", (
+            choice("out_web_form", _pairs("out_web_form_", outlets.WEB_FORMS), "out_web_form"),
+            Field("out_web_url", SECRET, "out_web_url", clean=outlets.clean_web, check=_empty_or(outlets.clean_web)),
+            Field("out_web_token", SECRET, "out_web_token", clean=outlets.clean_token, check=_empty_or(outlets.clean_token)),
+        ), (number("out_web_alive", *outlets.LIMITS["out_web_alive"][1:], 1, "out_alive", needs=on("out_web_on"),
+                   when=lambda s: s.out_web_form == "json"),)),
+        Section(items=(
+            number("out_collect_minutes", *outlets.LIMITS["out_collect_minutes"][1:], 1, "pp_collect", needs=_outlet_on),
+            switch("out_pc_name", "pp_pc_name", needs=_outlet_on),
+            number("out_day_max", *outlets.LIMITS["out_day_max"][1:], 10, "pp_day_max", needs=_outlet_on),
+        ), advanced=True),
+    )),
     Group("phone_login", "pl_title", "VPN", (
         Section(items=(
             switch("phone_login", "pl_enable"),
@@ -1157,7 +1216,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
+    ("set_area_access", ("remote", "push", "outlets", "phone_login", "ai", "cli")),
 )
 
 

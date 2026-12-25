@@ -43,11 +43,13 @@ class TripwireDesk:
                  restart: Callable[[list[int]], int], changed: Callable[[], None] = lambda: None,
                  desktop: Callable[[str, str], None] = lambda _t, _x: None,
                  phone: Callable[[str, str], None] = lambda _t, _x: None,
+                 out: Callable[[str, str], None] = lambda _t, _x: None,
                  blocked: Callable[[], bool] = lambda: False, paused: Callable[[], bool] = lambda: False,
                  ask: Callable[[cfg.Settings], Answer] = ask_steam, clock: Callable[[], float] = time.time) -> None:
         self._settings, self._tr, self.log, self.post = settings, tr, log, post
         self._running, self._shown, self._restart, self.changed = running, shown, restart, changed
         self.desktop, self.phone, self.blocked, self._ask, self.clock = desktop, phone, blocked, ask, clock
+        self.out = out              # Discord and the others (v4.9.8), with a switch of their own
         self.paused = paused                # v4.8.9: an outage explains late numbers, net_desk.py looks after them
         self.watch: Optional[tw.Watch] = None
         self.state = "idle"                 # off | idle | wait | no_key | error | ok | bad
@@ -193,6 +195,7 @@ class TripwireDesk:
                 self.desktop(t("tw_title"), "\n".join(texts))
             if opts["tripwire_phone"]:
                 self.phone(t("tw_title"), "\n".join(texts))
+            self.out(t("tw_title"), "\n".join(texts))
 
     # -- tripwire.json -----------------------------------------------------------------------
     def _load(self) -> tw.Watch:

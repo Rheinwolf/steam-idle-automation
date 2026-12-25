@@ -25,8 +25,8 @@ from typing import Any, Callable, Optional
 
 from . import (__version__, account_switch, ai_server, autostart, beat_times, cache_manager, cache_store, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
-               safe_store, schedule, slot_share, steam_state)
+               control, dlc_sets, family, kept, licence, limit_watch, morning_desk, morning_report, other_device, outlets, phone_push, ping_history, play_detect, playlists, price_target, problems, refund_guard, relay_setup, remote_details, remote_relay, remote_server, remote_tls, play_history,
+               safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
@@ -125,7 +125,7 @@ class Engine(RankMixin):
             settings=lambda: self.settings, tr=lambda: self.t, pool=self.slot_pool,
             runners=lambda: [self.runners[m] for m in (PLAYTIME, ACHIEVEMENTS) if m in self.runners],
             name=self._game_name, log=self.log, desktop=lambda *note: self._emit("desktop_note", note),
-            phone=self._phone_note)
+            phone=self._phone_note, out=lambda title, text: self.outlets.send("limit", title, text, ""))
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(
             community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open,
@@ -154,6 +154,7 @@ class Engine(RankMixin):
         self.phone_push = phone_push.PhonePush(
             lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self._push_save, self.log,
             lambda: cfg.DATA_DIR)
+        self.outlets = outlets.Outlets(lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self.log)
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
         self.phone_relay = remote_relay.Relay(lambda: self.settings, lambda: self.t, lambda: self._remote, self.log)
         self.relay_setup = relay_setup.Setup(
@@ -164,12 +165,14 @@ class Engine(RankMixin):
             shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
             restart=self._tripwire_restart, changed=lambda: self._emit("tripwire", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
+            out=lambda title, text: self.outlets.send("check", title, text, ""),
             blocked=lambda: getattr(self, "account_busy", False), paused=lambda: self.net.watching)
         self.net = NetDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._net_running,
             unlocks=self._net_unlocks, waiting=self._net_waiting, gone=self._net_gone, back=self._net_back,
             again=self._net_again, changed=lambda: self._emit("net", self.net.offline),
             desktop=lambda *note: self._emit("event_note", note), phone=self._net_phone,
+            out=lambda title, text: self.outlets.send("net", title, text),
             blocked=lambda: getattr(self, "account_busy", False))
         self._net_failed: dict[str, set[str]] = {}      # could not start while Steam had no connection
         self._net_due = False                           # the line is back, Steam not yet
@@ -180,7 +183,7 @@ class Engine(RankMixin):
         self.morning = morning_desk.MorningDesk(
             lambda: self.settings, lambda: self.t, measure=self._morning_now, log=self.log, busy=lambda: self.loading,
             changed=lambda: self._emit("morning", None), desktop=lambda *note: self._emit("event_note", note),
-            phone=self._morning_phone)
+            phone=self._morning_phone, out=lambda *note: self.outlets.send("morning", *note))
 
     # -- settings --------------------------------------------------------------
     def _apply_overrides(self) -> None:
@@ -206,6 +209,7 @@ class Engine(RankMixin):
         self.net.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
+        self.outlets.options_changed()
 
     def _store(self, **values: Any) -> None:
         """Save single settings without writing this run's overrides into config.json."""
@@ -224,10 +228,7 @@ class Engine(RankMixin):
         self._sync_secrets()
 
     def _sync_secrets(self) -> None:
-        s = self.settings
-        get_logger().set_secrets([s.api_key, s.itad_key, s.igdb_client_secret, s.remote_token, s.remote_pair_secret, s.ai_key,
-                                  s.free_sessionid, s.free_steam_login_secure, s.sgdb_key, s.push_topic, s.push_token,
-                                  s.ladder_key, s.remote_relay_access, s.remote_relay_key])
+        get_logger().set_secrets(secret_box.values_of(self.settings))
 
     # -- log ---------------------------------------------------------------------
     def log(self, message: str, level: str = LVL_INFO) -> None:
@@ -398,6 +399,7 @@ class Engine(RankMixin):
         # The game stop can take some seconds; do both runs at the same time.
         threads = [threading.Thread(target=r.stop, args=(self.stop_wait,), daemon=True) for r in self.runners.values()]
         threads.append(threading.Thread(target=self.phone_push.close, kwargs={"update": self._handing_over}, daemon=True))
+        threads.append(threading.Thread(target=self.outlets.close, daemon=True))
         threads.append(threading.Thread(target=self.phone_relay.close, daemon=True))
         for th in threads:
             th.start()
@@ -427,6 +429,7 @@ class Engine(RankMixin):
         self._check_own_play(now)
         self._check_other_device(now)
         self.phone_push.tick(now)
+        self.outlets.tick(now)
         self.phone_relay.tick(now)
         self._rank_tick(now)
         self.morning.tick(now)

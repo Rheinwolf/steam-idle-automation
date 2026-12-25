@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Aggiunto – Notizie su Discord, Telegram e altro
+- **Quattro nuovi posti per le notizie:** Discord, Telegram, Home Assistant e qualsiasi tuo webhook (n8n, Node-RED, Slack …). Giochi finiti, arresti, pacchetti gratuiti, eventi Steam, interruzioni di internet e il rapporto del mattino arrivano lì, anche senza telefono.
+- **Ognuno usa i propri accessi:** non c'è alcun servizio comune in mezzo e tutto è spento finché non lo attivi. Indirizzi e token sono salvati cifrati e oscurati nel registro.
+- **Ogni posto ha le sue regole:** quali messaggi, con o senza nomi dei giochi, silenziosi o no. Ore di silenzio, raccolta e limite giornaliero valgono per tutti. Home Assistant e il tuo indirizzo possono ricevere anche un segno di vita regolare.
+- **Prima provare, poi fidarsi:** ogni posto ha un pulsante di prova e dice chiaramente che cosa non va. La chat di Telegram si trova con un clic. Se un servizio si blocca, gli altri e i giochi continuano.
+
 ## [4.8.9] – 2026-12-25
 
 ### Aggiunto – Internet assente: continuare, poi confrontare

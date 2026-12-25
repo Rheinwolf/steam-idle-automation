@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Añadido – Avisos a Discord, Telegram y más
+- **Cuatro lugares nuevos para los avisos:** Discord, Telegram, Home Assistant y cualquier webhook propio (n8n, Node-RED, Slack …). Allí llegan juegos terminados, paradas, paquetes gratis, eventos de Steam, cortes de internet y el informe de la mañana, también sin móvil.
+- **Cada uno usa sus propios accesos:** no hay ningún servicio común de por medio y todo está desactivado hasta que lo actives. Las direcciones y los tokens se guardan cifrados y se tachan en el registro.
+- **Cada lugar tiene sus reglas:** qué mensajes, con o sin nombres de juegos, en silencio o no. Las horas de silencio, la agrupación y el límite diario valen para todos. Home Assistant y tu propia dirección también pueden recibir una señal de vida periódica.
+- **Probar antes de confiar:** cada lugar tiene un botón de prueba y dice con claridad qué falla. El chat de Telegram se encuentra con un clic. Si un servicio se cuelga, los demás y los juegos siguen.
+
 ## [4.8.9] – 2026-12-25
 
 ### Añadido – Corte de internet: seguir y comparar después

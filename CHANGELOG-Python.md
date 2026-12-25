@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.9.8] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [4.8.9] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

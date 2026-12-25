@@ -33,6 +33,7 @@
 | `steam-idle log` | 최근 로그 표시 |
 | `steam-idle remote on` | 휴대폰 리모컨을 켜고 주소, 코드, QR 코드를 표시 |
 | `steam-idle relay show` | 밖에서 쓰는 휴대폰 리모컨: `setup`, `test`, `on`, `off`, `remove`도 있음 |
+| `steam-idle notify-test` | Discord, Telegram, Home Assistant 또는 내 주소로 테스트 메시지 보내기(`discord`, `telegram`, `home`, `web`) |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | 설정 목록을 보거나 하나를 변경 |
 | `steam-idle check` | Steam, 로그인, 데이터 폴더 확인 |
 | `steam-idle quit` | 서버 모드를 끝내고 게임을 깔끔하게 종료 |

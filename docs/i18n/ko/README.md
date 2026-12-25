@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.7 | 랭킹 헌터: 유료 게임만 비교, iPhone에서 실시간 시간 표시 | ✅ |
 | 4.8.8 | Android 앱: Pixel 스타일로 처음부터 새로 제작 | ✅ |
 | 4.8.9 | 인터넷 끊김: 게임은 계속 실행되고, 이후 앱이 Steam과 비교하며, 휴대폰의 안내판이 결과를 보여 줍니다 | ✅ |
+| 4.9.8 | Discord, Telegram, Home Assistant 또는 내 주소로 알림, 각각 알림 종류 선택과 테스트 버튼 제공 | ✅ |
 
 ## 커뮤니티
 

@@ -66,6 +66,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 - Télécommande en déplacement (4.5.9, seulement si vous la configurez) : des messages scellés passent par votre propre compte Cloudflare. Cloudflare voit les adresses internet, l'heure et la taille, mais pas le contenu.
 - Notifications – directement depuis l'application du téléphone (4.7.5): Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
+- Messages vers Discord, Telegram, Home Assistant ou votre propre adresse (4.9.8, seulement si vous les configurez) : le message part directement de votre PC. Discord et Telegram peuvent le lire et voient votre adresse IP. Les noms de jeux peuvent être omis.
 
 ## Secrets
 

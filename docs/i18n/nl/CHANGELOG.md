@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Toegevoegd – Berichten naar Discord, Telegram en meer
+- **Vier nieuwe plekken voor berichten:** Discord, Telegram, Home Assistant en elke eigen webhook (n8n, Node-RED, Slack …). Voltooide spellen, stops, gratis pakketten, Steam-evenementen, internetstoringen en het ochtendrapport komen daar aan, ook zonder telefoon.
+- **Iedereen gebruikt zijn eigen toegang:** er zit geen gedeelde dienst tussen en alles staat uit totdat je het aanzet. Adressen en tokens worden versleuteld opgeslagen en in het logboek onleesbaar gemaakt.
+- **Elke plek heeft eigen regels:** welke berichten, met of zonder spelnamen, stil of niet. Rusttijden, verzamelen en een daglimiet gelden voor alle. Home Assistant en je eigen adres kunnen ook regelmatig een levensteken krijgen.
+- **Eerst testen, dan vertrouwen:** elke plek heeft een testknop en zegt duidelijk wat er mis is. De Telegram-chat vind je met één druk op de knop. Hangt een dienst, dan gaan de andere en de spellen door.
+
 ## [4.8.9] – 2026-12-25
 
 ### Toegevoegd – Internetstoring: doordraaien, daarna vergelijken

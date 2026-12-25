@@ -125,9 +125,11 @@ class Desk:
 
     def __init__(self, *, settings: Callable[[], object], tr: Callable[[], Callable], pool,
                  runners: Callable[[], list], name: Callable[[int], str], log: Callable[[str], None],
-                 desktop: Callable[[str, str], None], phone: Callable[[str, str], None]) -> None:
+                 desktop: Callable[[str, str], None], phone: Callable[[str, str], None],
+                 out: Callable[[str, str], None] = lambda _t, _x: None) -> None:
         self._settings, self._tr, self._pool, self._runners = settings, tr, pool, runners
         self._name, self._log, self._desktop, self._phone = name, log, desktop, phone
+        self._out = out
         self.detector = play_detect.PlayDetector()
         self.watch = Watch()
         self._next = 0.0
@@ -168,6 +170,7 @@ class Desk:
                 self._desktop(t("lw_title"), text)
             if opts["limit_watch_phone"]:
                 self._phone(t("lw_title"), text)
+            self._out(t("lw_title"), text)
         self._pool.max_slots = seen.places
         if seen.places < STEAM_LIMIT:
             for runner in self._runners():

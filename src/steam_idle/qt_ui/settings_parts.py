@@ -43,6 +43,7 @@ from .part_morning import MorningReport
 from .part_rgb import RgbDevices
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
+from .part_outlets import OUTLET_PARTS
 from .part_push import OwnPushPart, PhonePushPart
 from .part_relay import RelayPart, TailscalePart
 from .part_net import Net
@@ -748,4 +749,5 @@ PARTS: dict[str, type[Part]] = {
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "net": Net, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
     "push": PhonePushPart, "push_own": OwnPushPart, "relay": RelayPart, "tailscale": TailscalePart,
+    **OUTLET_PARTS,
 }

@@ -146,7 +146,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.steam_events = EventDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
-            phone=self._phone_note, blocked=lambda: self.account_busy)
+            phone=self._phone_note, out=lambda title, text: self.outlets.send("event", title, text),
+            blocked=lambda: self.account_busy)
         self._stop_init()
 
     # The window has already opened the log file, so this is Engine.run() without that part.
@@ -406,6 +407,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
+        if any(k.startswith("out_") for k in keys):
+            self.outlets.options_changed()
         if any(k.startswith("phone_login") for k in keys):
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):

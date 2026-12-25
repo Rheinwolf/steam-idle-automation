@@ -3544,6 +3544,12 @@ from .i18n_push import TEXTS as _PUSH_TEXTS  # noqa: E402
 for _lang, _texts in _PUSH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.9.8: the news on Discord, Telegram, Home Assistant or an own address, also in its own file (all 17 languages)
+from .i18n_outlets import TEXTS as _OUTLETS_TEXTS  # noqa: E402
+
+for _lang, _texts in _OUTLETS_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.5.9: the phone remote on the road without a VPN, also in its own file (all 17 languages)
 from .i18n_relay import TEXTS as _RELAY_TEXTS  # noqa: E402
 

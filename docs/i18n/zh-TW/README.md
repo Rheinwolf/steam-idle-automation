@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.7 | 排行榜獵手：僅比較付費遊戲，iPhone 上即時顯示時數 | ✅ |
 | 4.8.8 | Android App：以 Pixel 風格從零重做 | ✅ |
 | 4.8.9 | 網路中斷：遊戲繼續執行，恢復後應用程式與 Steam 核對，手機上的資訊板顯示結果 | ✅ |
+| 4.9.8 | 將訊息傳送到 Discord、Telegram、Home Assistant 或自己的位址，各自選擇訊息類型並附測試按鈕 | ✅ |
 
 ## 社群
 

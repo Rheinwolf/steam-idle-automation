@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.9.8] – 2026-12-25
+
+### Eklendi – Discord, Telegram ve daha fazlasına bildirim
+- **Bildirimler için dört yeni yer:** Discord, Telegram, Home Assistant ve kendi webhook'larınız (n8n, Node-RED, Slack …). Biten oyunlar, duruşlar, ücretsiz paketler, Steam etkinlikleri, internet kesintileri ve sabah raporu oraya ulaşır, telefon olmadan da.
+- **Herkes kendi erişimini kullanır:** arada ortak bir hizmet yoktur ve siz açana kadar her şey kapalıdır. Adresler ve belirteçler şifreli saklanır, günlükte karartılır.
+- **Her yerin kendi kuralları var:** hangi bildirimler, oyun adlarıyla veya adsız, sessiz veya sesli. Sessiz saatler, toplama ve günlük sınır hepsi için geçerlidir. Home Assistant ve kendi adresiniz ayrıca düzenli yaşam belirtisi alabilir.
+- **Önce dene, sonra güven:** her yerin bir deneme düğmesi vardır ve neyin yanlış olduğunu açıkça söyler. Telegram sohbeti tek düğmeyle bulunur. Bir hizmet takılırsa diğerleri ve oyunlar devam eder.
+
 ## [4.8.9] – 2026-12-25
 
 ### Eklendi – İnternet kesintisi: çalışmaya devam et, sonra karşılaştır
