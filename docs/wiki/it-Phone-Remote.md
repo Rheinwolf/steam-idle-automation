@@ -87,6 +87,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.
 
+## L'app Android si aggiorna da sola (4.9.0)
+
+- **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.
+- **Come preferisci:** Installa da sola, scarica e chiedi, solo avvisa oppure disattivato. In «Avanzate»: ogni quanto controlla, solo con il Wi-Fi, quando può installare, solo durante la ricarica.
+- **Controllato prima di installare:** L'app confronta la somma di controllo del file con quella di GitHub e la firma con la propria. Un file che non corrisponde viene eliminato.
+- **iPhone:** Apple non permette a un'app installata da un computer di sostituirsi da sola. L'app avvisa quando c'è una nuova versione e porta al file.
+
 ## App iPhone con Liquid Glass (3.8.5)
 
 - Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.

@@ -87,6 +87,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Infobord op de telefoon:** De volgende keer dat je de telefoon-app opent, ligt er één keer een bord overheen: hoe lang de pc weg was, wat doorliep en wat is aangekomen. Een melding vertelt wanneer de pc terug is en hoe de vergelijking afliep.
 
+## De Android-app werkt zichzelf bij (4.9.0)
+
+- **Updates vanzelf (Android):** De app zoekt op GitHub naar een nieuwe versie, downloadt en installeert die. Sta hem één keer toe om apps te installeren; vanaf Android 12 vraagt hij daarna niets meer. Op oudere telefoons vraagt Android het elke keer. De knop om het meteen te doen staat bovenaan bij het nieuws.
+- **Zoals jij wilt:** Vanzelf installeren, downloaden en vragen, alleen melden of uit. Onder "Geavanceerd": hoe vaak hij kijkt, alleen via wifi, wanneer hij mag installeren, alleen tijdens het opladen.
+- **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
+- **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.9.0] – 2026-12-25
+
+### Ajouté – L'app Android se met à jour elle-même
+- **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.
+- **Comme tu veux :** Installer toute seule, télécharger et demander, seulement prévenir ou désactivé. Sous « Avancé » : la fréquence, seulement en Wi-Fi, quand installer, seulement pendant la charge.
+- **Vérifié avant l'installation :** L'app compare la somme de contrôle du fichier avec celle de GitHub et sa signature avec la sienne. Un fichier qui ne correspond pas est supprimé.
+- **iPhone :** Apple ne permet pas à une app installée depuis un ordinateur de se remplacer elle-même. L'app signale une nouvelle version et mène au fichier.
+
 ## [4.8.9] – 2026-12-25
 
 ### Ajouté – Panne d'internet : continuer, puis comparer
