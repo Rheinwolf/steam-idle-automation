@@ -43,6 +43,7 @@ from .part_morning import MorningReport
 from .part_rgb import RgbDevices
 from .part_family import SteamFamily
 from .part_folders import FoldersPart
+from .part_phones import PhonesPart
 from .part_push import OwnPushPart, PhonePushPart
 from .part_relay import RelayPart, TailscalePart
 from .part_net import Net
@@ -619,15 +620,13 @@ class Remote(Part):
 
     def _new_code(self) -> None:
         if ask(self.win, self.t("remote_new_code_confirm")):
-            # a new secret too: phones paired before cannot take over later certificates any more
-            self.win.set_option("remote_pair_secret", remote_tls.new_pair_secret())
-            self.win.set_option("remote_token", remote_server.generate_token())
+            self.win.live.engine.new_code()
 
     def _password(self) -> None:
         dialog = SecretDialog(self.win)
         if dialog.exec() and not remote_tls.secret_problem(dialog.edit.text()) \
                 and ask(self.win, self.t("remote_otp_confirm")):
-            self.win.set_option("remote_pair_secret", dialog.edit.text())
+            self.win.live.engine.new_code(dialog.edit.text())
 
 
 class CommandLine(Part):
@@ -773,5 +772,5 @@ PARTS: dict[str, type[Part]] = {
     "remote": Remote, "ai": Ai, "ai_rules": AiRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "tripwire": Tripwire, "net": Net, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,
-    "push": PhonePushPart, "push_own": OwnPushPart, "relay": RelayPart, "tailscale": TailscalePart,
+    "push": PhonePushPart, "push_own": OwnPushPart, "phones": PhonesPart, "relay": RelayPart, "tailscale": TailscalePart,
 }

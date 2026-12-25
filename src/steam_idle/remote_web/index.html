@@ -95,6 +95,7 @@ nav.tabs button.on .ico { filter: none; }
   background: var(--card2); border: 1px solid var(--border); padding: 10px 16px; border-radius: 12px; font-size: 14px; transition: .25s; z-index: 20; max-width: 90vw; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .offline { background: rgba(255,107,107,.12); border: 1px solid rgba(255,107,107,.4); color: #ffb3b3; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; display: none; }
+  .look-only #v-home button, .look-only .item > button { display: none; }
 </style>
 </head>
 <body>
@@ -374,6 +375,7 @@ nav.tabs button.on .ico { filter: none; }
   var last = null;
   function render(s) {
     last = s;
+    document.body.classList.toggle('look-only', !!s.me && s.me.role === 'read');   // the PC refuses anyway
     $('hdrSub').textContent = t('app') + (s.os ? ' (' + s.os + ')' : '') + ' v' + s.version + ' · ' + (s.host || '');
     var pt = s.playtime || {}, ach = s.achievements || {}, fr = s.free || {}, lib = s.library || {};
     tag('ptTag', pt.running, pt.standby);

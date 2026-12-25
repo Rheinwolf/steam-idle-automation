@@ -33,6 +33,7 @@
 | `steam-idle log` | लॉग की नई लाइनें दिखाता है |
 | `steam-idle remote on` | फ़ोन रिमोट चालू करता है; पता, कोड और QR कोड दिखाता है |
 | `steam-idle relay show` | घर से बाहर फ़ोन रिमोट: `setup`, `test`, `on`, `off`, `remove` भी |
+| `steam-idle phones` | जुड़े फ़ोन दिखाता है; एक फ़ोन के लिए `role`, `rename` और `remove` भी |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | सेटिंग्स की सूची दिखाता है या एक बदलता है |
 | `steam-idle check` | Steam, लॉगिन और डेटा फ़ोल्डर जाँचता है |
 | `steam-idle quit` | सर्वर मोड ख़त्म करता है और उसके गेम ठीक से बंद करता है |

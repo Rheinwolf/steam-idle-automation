@@ -33,6 +33,7 @@
 | `steam-idle log` | показує останні рядки журналу |
 | `steam-idle remote on` | вмикає пульт на телефоні, показує адресу, код і QR-код |
 | `steam-idle relay show` | пульт поза домом: також `setup`, `test`, `on`, `off`, `remove` |
+| `steam-idle phones` | показує спарені телефони; для одного також `role`, `rename` і `remove` |
 | `steam-idle config list` · `steam-idle config set KEY VALUE` | показує налаштування або змінює одне |
 | `steam-idle check` | перевіряє Steam, вхід і папку даних |
 | `steam-idle quit` | завершує режим сервера й акуратно закриває його ігри |

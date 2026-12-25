@@ -512,12 +512,33 @@ upd_err_install	Android no ha instalado la actualización. %1$s
 upd_iphone	Un iPhone no permite que una app instalada desde el ordenador se actualice sola. Descarga el archivo en tu ordenador e instálalo como la primera vez, por ejemplo con Sideloadly. Tus PC emparejados se conservan.
 upd_file	Obtener el archivo
 upd_tell_new	Avisarme de versiones nuevas
-net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
 notify_blocked	Android está bloqueando las notificaciones de esta app. Permítelas en los ajustes del móvil.
 live_update	Progreso en directo
 live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va el PC mientras hay juegos en marcha.
 wallpaper	Colores del fondo de pantalla
 scheme_system	Como el móvil
+fleet_role_read	Solo ver
+fleet_role_control	Controlar
+fleet_role_admin	Admin
+fleet_roles	Solo ver: lo ve todo, no cambia nada. Controlar: inicia y detiene cosas en este PC. Admin: además puede gestionar los otros móviles.
+fleet_shared	Navegador o app antigua (código común)
+fleet_seen	Visto por última vez %1$s · %2$s
+fleet_never	Aún no visto
+fleet_rename	Cambiar nombre
+fleet_name	Nombre de este móvil
+fleet_remove	Desvincular
+fleet_remove_ask	¿Desvincular %1$s? Queda fuera al instante, también fuera de casa. Los demás móviles siguen. El código de vinculación cambia, así que los navegadores y las apps antiguas necesitan el nuevo.
+fleet_shared_ask	¿Renovar el código común? Los navegadores y las apps antiguas necesitarán el nuevo. Los móviles con llave propia siguen.
+fleet_removed	%1$s está desvinculado.
+fleet_admin_ask	¿Hacer admin a %1$s? Podrá desvincular otros móviles y cambiar sus permisos.
+fleet_way_home	Wi-Fi (en casa)
+fleet_way_other	otra red
+fleet_out_title	Este móvil fue desvinculado
+fleet_out_text	%1$s ya no deja entrar a este móvil. No se ha roto nada: vincúlalo de nuevo cuando quieras o quita el PC aquí.
+fleet_title	Gestionar móviles
+fleet_mine	Permisos de este móvil
+fleet_me	este móvil
+net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
 net_state_offline	Sin internet desde hace %s. Los juegos siguen.
 net_good	El PC estuvo sin conexión, pero todo bien
 net_good_sub	Los juegos ni se enteraron.

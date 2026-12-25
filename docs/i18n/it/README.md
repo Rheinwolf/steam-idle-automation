@@ -436,6 +436,7 @@ steam-idle serve playtime
 | 2.5.4 | Ritmo di sblocco secondo profili reali: più profili, anteprima e profilo proprio per gioco, notti tranquille | ✅ |
 | 2.5.5 | Salvataggi di giochi non di Steam e backup più sicuri dei salvataggi nel registro di Windows | ✅ |
 | 2.5.6 | Avvio lampo: la finestra si apre appena la panoramica è pronta, le altre pagine seguono in un momento tranquillo | ✅ |
+| 2.5.7 | Gestire i telefoni: elenco di tutti i telefoni associati, permessi per ognuno (sola lettura, controllo, admin), scollegarne uno solo | ✅ |
 
 ## Comunità
 

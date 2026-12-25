@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.5.7] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
 ## [2.5.6] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

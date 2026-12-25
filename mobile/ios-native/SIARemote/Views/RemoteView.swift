@@ -18,7 +18,7 @@ struct RemoteView: View {
                 .tabItem { Label(t("tab_lists"), systemImage: "list.bullet.rectangle") }.tag(1)
             page(.constant([])) { LogView() }
                 .tabItem { Label(t("tab_log"), systemImage: "terminal") }.tag(2)
-            page(.constant([])) { PCSettingsView() }
+            page(.constant([]), always: true) { PCSettingsView() }
                 .tabItem { Label(t("tab_settings"), systemImage: "slider.horizontal.3") }.tag(3)
         }
         .siaTabBarMinimize(model.prefs.tabBarMinimize)
@@ -57,9 +57,9 @@ struct RemoteView: View {
         }
     }
 
-    private func page<C: View>(_ path: Binding<[Route]>, @ViewBuilder _ content: () -> C) -> some View {
+    private func page<C: View>(_ path: Binding<[Route]>, always: Bool = false, @ViewBuilder _ content: () -> C) -> some View {
         NavigationStack(path: path) {
-            content()
+            Group { if model.conn == .out && !always { SignedOutView() } else { content() } }
                 .frame(maxWidth: .infinity, maxHeight: .infinity) // a narrow page would get a narrow ground
                 .navigationDestination(for: Route.self) { route in
                     RoutePage(route: route, openList: openList)

@@ -1,5 +1,6 @@
 """Icon next to the clock, closing, window memory, autostart and updates of the Qt window."""
 import atexit
+import gc
 import json
 import os
 import shutil
@@ -54,6 +55,7 @@ class Base:
         self.settings, self.t = Settings(language="en", **options), Translator("en")
         self.runners, self._want, self.lines, self.control, self.stopped = {}, [], [], None, False
         self.slot_pool = SteamSlotPool()
+        self.phones = None
         self.free = SimpleNamespace(baton=lambda: None, carry_on=mock.Mock(return_value=""))
         folder = tempfile.mkdtemp(prefix="steam_idle_")
         atexit.register(shutil.rmtree, folder, True)
@@ -286,6 +288,8 @@ class WindowTest(unittest.TestCase):
             win.close()
             win.deleteLater()
         self.spin()
+        self.windows, self.win = [], None
+        gc.collect()        # here, in Qt's thread: collected by a background thread, a dead window crashes Windows
 
     def spin(self, seconds=0.05):
         end = time.monotonic() + seconds

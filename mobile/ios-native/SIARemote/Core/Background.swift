@@ -46,9 +46,10 @@ enum Background {
     private static func check(pushed: String?) async {
         let store = Store.shared
         let prefs = store.loadPrefs()
+        let watched = store.loadPCs().filter(\.watched)
         _ = try? await Remote.status() // also refreshes the Live Activity and the widgets
-        for pc in store.loadPCs() where pc.notify {
-            let api = API(pc: pc) { fp in store.update(pc.id) { $0.fp = fp } }
+        for pc in watched {
+            let api = API(pc: pc) { store.update(pc.id, $0) }
             do {
                 let ev = try await api.events(since: pc.lastSeq)
                 // first contact, or the PC program was restarted (lower seq): remember, don't report old news
@@ -64,6 +65,9 @@ enum Background {
                     store.update(pc.id) { $0.lastSeq = max($0.lastSeq, ev.seq) }
                 }
                 await offline(pc.id, reachable: true)
+                await settle(pc, api)
+            } catch ApiError.signedOut {
+                await notify(title: pc.name, body: t("fleet_out_text", pc.name), id: "\(pc.id)-out")
             } catch ApiError.road(let code) {
                 // the others say something about the letter box, not about the PC
                 if ["offline", "silent", "net"].contains(code) { await offline(pc.id, reachable: false) }
@@ -73,6 +77,16 @@ enum Background {
                 // wrong code, locked, … – the PC answered, so it is not offline; the app shows the reason
             }
         }
+    }
+
+    /// Also a phone whose app is never opened gets its own key and keeps the way on the road up to date.
+    private static func settle(_ pc: PC, _ api: API) async {
+        let key = "settled_\(pc.id)", now = Date().timeIntervalSince1970
+        guard now - UserDefaults.standard.double(forKey: key) > 6 * 3600 else { return }
+        UserDefaults.standard.set(now, forKey: key)
+        guard let p = try? await api.ping(), let s = try? await api.status() else { return }
+        try? await api.settle(p, s)
+        if Store.shared.loadPCs().first(where: { $0.id == pc.id })?.relay != pc.relay { await ApplePush.sync() }
     }
 
     private static func offline(_ id: String, reachable: Bool) async {

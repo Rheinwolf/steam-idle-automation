@@ -512,12 +512,33 @@ upd_err_install	Android が更新をインストールしませんでした。%1
 upd_iphone	iPhone では、パソコンから入れたアプリが自分を更新することはできません。パソコンでファイルをダウンロードし、最初と同じ方法（Sideloadly など）でインストールしてください。ペアリングした PC はそのまま残ります。
 upd_file	ファイルを入手
 upd_tell_new	新しいバージョンを知らせる
-net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
 notify_blocked	Androidがこのアプリの通知をブロックしています。スマホの設定で許可してください。
 live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
 wallpaper	壁紙の色を使う
 scheme_system	スマホに合わせる
+fleet_role_read	閲覧のみ
+fleet_role_control	操作
+fleet_role_admin	管理者
+fleet_roles	閲覧のみ：すべて見られますが、何も変更できません。操作：この PC で開始や停止ができます。管理者：ほかのスマホの管理もできます。
+fleet_shared	ブラウザーまたは古いアプリ（共通コード）
+fleet_seen	最終確認 %1$s · %2$s
+fleet_never	まだ確認されていません
+fleet_rename	名前を変更
+fleet_name	このスマホの名前
+fleet_remove	登録解除
+fleet_remove_ask	%1$s の登録を解除しますか？外出先でもすぐに使えなくなります。ほかのスマホはそのままです。ペアリングコードが変わるため、ブラウザーと古いアプリには新しいコードが必要です。
+fleet_shared_ask	共通コードを更新しますか？ブラウザーと古いアプリには新しいコードが必要になります。自分の鍵を持つスマホはそのままです。
+fleet_removed	%1$s の登録を解除しました。
+fleet_admin_ask	%1$s を管理者にしますか？ほかのスマホの登録解除や権限の変更ができるようになります。
+fleet_way_home	Wi-Fi（自宅）
+fleet_way_other	別のネットワーク
+fleet_out_title	このスマホは登録解除されました
+fleet_out_text	%1$s はこのスマホを受け付けなくなりました。故障ではありません。いつでも再ペアリングするか、ここで PC を削除できます。
+fleet_title	スマホの管理
+fleet_mine	このスマホの権限
+fleet_me	このスマホ
+net_ask	Androidでは、アプリが家のネットワーク内の機器に接続する前に許可が必要です。許可がないと、家にあるPCを見つけられません。
 net_state_offline	%s 前からオフライン。ゲームは動いています。
 net_good	PC はオフラインでしたが、問題ありません
 net_good_sub	ゲームは気づきもしませんでした。

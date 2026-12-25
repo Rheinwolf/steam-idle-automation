@@ -58,7 +58,7 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 _SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
                                  "itad_key", "igdb_client_secret", "ai_key", "remote_token",
                                  "remote_pair_secret", "sgdb_key", "push_topic", "push_token", "ladder_key",
-                                 "remote_relay_access", "remote_relay_key"})
+                                 "remote_relay_access", "remote_relay_key", "remote_phones"})
 
 
 def normalize_log_level(value: Any) -> str:

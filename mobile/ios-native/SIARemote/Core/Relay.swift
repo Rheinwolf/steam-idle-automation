@@ -62,7 +62,7 @@ enum Letter {
     }
 }
 
-/// The way that worked last, per pairing secret, for all calls of the app.
+/// The way that worked last, per secret of the phone, for all calls of the app.
 final class Roads: @unchecked Sendable {
     static let shared = Roads()
     static let good: TimeInterval = 60
@@ -156,6 +156,7 @@ extension RelayWay {
         switch code {
         case 401, 404: return "gone"
         case 409: return "key"
+        case 410: return "out"
         case 429: return "limit"
         case 503: return "offline"
         case 504: return "silent"

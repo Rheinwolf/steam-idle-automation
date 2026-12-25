@@ -19,7 +19,7 @@ import javax.crypto.spec.SecretKeySpec
 private const val INFO = "sia-relay-v1|"
 private const val MAX_ANSWER = 1_100_000L
 
-/** code: net | gone | limit | offline | silent | key | http */
+/** code: net | gone | out (this phone was signed off) | limit | offline | silent | key | http */
 class RelayError(val code: String) : IOException(code)
 
 /** The way to a PC, as `GET /api/v1/relay` tells it at home. */
@@ -88,6 +88,7 @@ object Relay {
     private fun problem(status: Int) = when (status) {
         401, 404 -> "gone"
         409 -> "key"
+        410 -> "out"
         429 -> "limit"
         503 -> "offline"
         504 -> "silent"

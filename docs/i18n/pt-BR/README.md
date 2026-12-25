@@ -436,6 +436,7 @@ steam-idle serve playtime
 | 2.5.4 | Ritmo de desbloqueio conforme perfis reais: vários perfis, prévia e perfil próprio por jogo, noites tranquilas | ✅ |
 | 2.5.5 | Saves de jogos que não são da Steam e backups mais seguros dos saves no registro do Windows | ✅ |
 | 2.5.6 | Início relâmpago: a janela abre assim que a visão geral está pronta, as outras páginas vêm num momento calmo | ✅ |
+| 2.5.7 | Gerenciar celulares: lista de todos os celulares pareados, permissões para cada um (só ver, controlar, admin), desconectar um só | ✅ |
 
 ## Comunidade
 

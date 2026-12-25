@@ -446,6 +446,7 @@ steam-idle serve playtime
 | 2.5.4 | Unlock pace after real profiles: several profiles, preview per game, own profile per game, quiet nights | ✅ |
 | 2.5.5 | Savegames of games that are not from Steam, and safer backups of saves in the Windows registry | ✅ |
 | 2.5.6 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
+| 2.5.7 | Manage phones: a list of all paired phones, rights for each one (look only, control, admin), signing off single phones | ✅ |
 
 ## For developers
 

@@ -72,8 +72,10 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
         }
     }
 
-    @Synchronized fun pcs(): List<Pc> = read("pcs").list("pcs").map(Pc::of)
-    @Synchronized fun change(work: (List<Pc>) -> List<Pc>): List<Pc> = work(pcs()).also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
+    /** Every PC gets a secret of this phone's own right here, so that app and service can never make two. */
+    @Synchronized fun pcs(): List<Pc> = read("pcs").list("pcs").map(Pc::of).let { l -> if (l.any { it.key.isEmpty() }) write(l) else l }
+    @Synchronized fun change(work: (List<Pc>) -> List<Pc>): List<Pc> = write(work(pcs()))
+    private fun write(pcs: List<Pc>) = pcs.map { if (it.key.isEmpty()) it.copy(key = random(32).b64()) else it }.also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
     fun update(id: String, work: (Pc) -> Pc): List<Pc> = change { l -> l.map { if (it.id == id) work(it) else it } }
 
     @Synchronized fun prefs(): Prefs = Prefs.of(read("prefs"))

@@ -194,9 +194,12 @@ class FakeBridge:
                 "subscribe": "ntfy://ntfy.sh/sia-fake-pc" if encrypted else "", "encrypted": encrypted,
                 "state": "ready" if self.push else "off", "error": ""}
 
-    def remote_relay(self, encrypted: bool) -> dict:
-        return self.road.answer(encrypted) if self.road else {"enabled": False, "encrypted": encrypted,
+    def remote_relay(self, encrypted: bool, phone: str = "") -> dict:
+        return self.road.answer(encrypted, phone) if self.road else {"enabled": False, "encrypted": encrypted,
                                                               "url": "", "access": "", "key": ""}
+
+    def remote_road(self, phone: str = "") -> str:
+        return self.road.road(phone) if self.road else ""
 
     def remote_steam_login(self, encrypted: bool) -> dict:
         busy = self.login == "code"
@@ -242,12 +245,26 @@ def main() -> None:
     ap.add_argument("--secret", default="test-pair-secret", help="pairing secret for certificate renewals")
     ap.add_argument("--signed-in", action="store_true", help="the PC is signed in to Steam")
     ap.add_argument("--outage", choices=("none", "now", "good", "partly"), default="none", help="the PC was offline, and how that ended")
+    ap.add_argument("--admin", action="store_true", help="every new phone is an admin, and there are made-up phones to manage")
     ap.add_argument("--relay", default="", help="address of a letter box (tests/fake_relay.py) for the way on the road")
     ap.add_argument("--relay-access", default="", help="the PC's key to that letter box")
     a = ap.parse_args()
     bridge = FakeBridge()
     bridge.signed_in, bridge.outage = a.signed_in, a.outage
-    srv = bridge.server = RemoteServer(bridge, version=VERSION)
+    from types import SimpleNamespace
+    from steam_idle.phones import Phones
+    options = SimpleNamespace(remote_phones="", remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
+                              remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True, remote_relay_log=False)
+    # a new shared code stays the old one here, so that one test cannot lock the others out
+    phones = Phones(lambda: options, lambda **values: vars(options).update(values))
+    if a.admin:
+        for n, (name, model, system, role) in enumerate((("Kitchen tablet", "Pixel Tablet", "Android 16", "read"),
+                                                         ("Phone in the sofa", "Pixel 7 Pro", "Android 13", "control"))):
+            row = phones.join({"secret": "ab"[n] * 42 + "A", "name": name, "model": model, "os": system, "app": VERSION}, phones.shared())
+            phones.set_role(row["id"], role)
+            phones.touch(row["id"], ("home", "cloudflare")[n])
+        phones.on_new.append(lambda row: phones.set_role(row["id"], "admin"))
+    srv = bridge.server = RemoteServer(bridge, version=VERSION, phones=phones)
     cert = None
     if a.tls:
         import tempfile
@@ -257,16 +274,13 @@ def main() -> None:
     print(f"fake PC on port {srv.port}, code {a.token}" + (f", fingerprint {cert.fingerprint}" if cert else ""),
           flush=True)
     if a.relay:
-        from types import SimpleNamespace
         from steam_idle.remote_relay import Relay
-        options = SimpleNamespace(remote_relay=True, remote_relay_url=a.relay, remote_relay_access=a.relay_access,
-                                  remote_relay_key="E" * 43, remote_relay_actions=True, remote_relay_login=True,
-                                  remote_relay_log=False)
         bridge.road = Relay(lambda: options, lambda: lambda key, **_: key, lambda: srv, print)
         bridge.road.tick()
     try:
         while True:
             time.sleep(1)
+            phones.tick()
             if bridge.road:
                 bridge.road.tick()
     except KeyboardInterrupt:

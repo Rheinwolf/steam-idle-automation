@@ -37,8 +37,8 @@ class PlayTile : TileService() {
     private suspend fun look() {
         val (pc, api) = api() ?: return paint(null, t("add_pc"))
         try {
-            val p = api.status().playtime
-            paint(p.running, "${pc.name} · ${Math.round(p.progress * 100)} %")
+            val s = api.status(); val p = s.playtime
+            paint(p.running.takeIf { s.me?.may("playtime_start") != false }, "${pc.name} · ${Math.round(p.progress * 100)} %")
         } catch (_: IOException) {
             paint(null, pc.name)
         }

@@ -55,7 +55,9 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 
 SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
-QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds"}
+QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_read_log", "remote_relay_admin",
+              "remote_phone_note", "remote_away_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}

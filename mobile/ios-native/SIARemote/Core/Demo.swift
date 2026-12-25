@@ -58,9 +58,10 @@ final class Demo: @unchecked Sendable {
         switch url?.path ?? "" {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
-                    "capabilities": ["details", "pings", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                    "capabilities": ["details", "pings", "phones", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle"]]
         case "status": return status()
+        case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones]
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
         case "log": return log(Int(q("n")) ?? 150, after: Int(q("after")))
         case "details": return details()
@@ -71,6 +72,24 @@ final class Demo: @unchecked Sendable {
         case "action" where method == "POST": return try act(J.s(body?["action"]), body ?? [:])
         default: throw ApiError.server(code: 404, text: "not found")
         }
+    }
+
+    /// Invented phones, so that the page for managing them can be tried as well.
+    private lazy var phones: [JSON] = [
+        ["id": "me", "name": "iPhone", "os": "iOS", "app": AppInfo.version, "role": "admin", "seen": Int(Date().timeIntervalSince1970), "way": "home"],
+        ["id": "tablet", "name": "Kitchen tablet", "os": "Android 16", "app": AppInfo.version, "role": "read", "seen": Int(Date().timeIntervalSince1970) - 5400, "way": "home"],
+        ["id": "old", "name": "Phone in the sofa", "os": "Android 13", "app": AppInfo.version, "role": "control", "seen": Int(Date().timeIntervalSince1970) - 900_000, "way": "cloudflare"],
+    ]
+
+    private func managed(_ body: JSON) throws -> JSON {
+        guard let i = phones.firstIndex(where: { J.s($0["id"]) == J.s(body["id"]) }) else { throw ApiError.server(code: 404, text: "not found") }
+        switch J.s(body["do"]) {
+        case "rename": phones[i]["name"] = J.s(body["name"])
+        case "role" where i > 0: phones[i]["role"] = J.s(body["role"])
+        case "remove" where i > 0: phones.remove(at: i)
+        default: throw ApiError.server(code: 400, text: t("ios_demo_banner")) // the demo keeps this phone
+        }
+        return ["ok": true]
     }
 
     private func log(_ n: Int, after: Int?) -> JSON {
@@ -144,7 +163,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.map { json($0, set) }]
+                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")]]
     }
 
     private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {

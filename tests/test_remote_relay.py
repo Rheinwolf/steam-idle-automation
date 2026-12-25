@@ -131,7 +131,7 @@ class LineTest(unittest.TestCase):
         self.s = types.SimpleNamespace(remote_relay=True, remote_relay_url=REAL or self.box.url, remote_relay_access=access,
                                        remote_relay_key=rr.new_key(), remote_relay_actions=True, remote_relay_login=True,
                                        remote_relay_log=True)
-        self.bridge.remote_relay = lambda encrypted: self.relay.answer(encrypted)
+        self.bridge.remote_relay = lambda encrypted, phone="": self.relay.answer(encrypted, phone)
         self.lines: list[str] = []
         self.relay = self.new_relay(self.lines)
 
@@ -216,7 +216,7 @@ class LineTest(unittest.TestCase):
             self.relay.tick()                                           # the old box ignores the bell
             self.assertGreater(self.relay.check(), 0)
             self.relay.close()
-            self.box.version = 2
+            self.box.version = rr.RELAY_VERSION
             self.on()
             self.assertTrue(until(lambda: not self.relay.state()["old_box"]))
         self.assertEqual(self.relay.keys_to_keep(), ("", ""))

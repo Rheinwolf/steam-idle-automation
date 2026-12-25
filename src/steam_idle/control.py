@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from . import __version__, config as cfg, key_vault
+from .phones import PhoneError
 
 KIND_WINDOW = "window"
 KIND_SERVER = "server"
@@ -69,12 +70,13 @@ class ControlServer:
 
     def __init__(self, bridge: Any, *, kind: str, on_quit: Optional[Callable[[], None]] = None,
                  on_reload: Optional[Callable[[], None]] = None, file: Optional[Path] = None,
-                 allow_achievements: Callable[[], bool] = lambda: True) -> None:
+                 allow_achievements: Callable[[], bool] = lambda: True, phones: Any = None) -> None:
         self.bridge = bridge
         self.kind = kind
         self.on_quit = on_quit
         self.on_reload = on_reload
         self.allow_achievements = allow_achievements
+        self.phones = phones
         self.token = ""
         self.started = time.time()
         self._file = file
@@ -141,6 +143,13 @@ class ControlServer:
                                               "(setting cli_achievements)"}
             args = body.get("args")
             return self.bridge.remote_action(action, args if isinstance(args, dict) else {})
+        if cmd == "phones" and self.phones is not None:
+            if body.get("do"):
+                try:
+                    self.phones.manage(str(body["do"]), str(body.get("id") or ""), body)
+                except PhoneError as exc:
+                    return {"ok": False, "error": exc.code}
+            return {"ok": True, "phones": self.phones.rows(), "shared": self.phones.shared_row()}
         if cmd == "reload":
             if self.on_reload is None:
                 return {"ok": False, "error": "the window reads its settings only when it starts"}
