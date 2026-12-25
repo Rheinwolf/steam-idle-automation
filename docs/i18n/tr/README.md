@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | Android uygulaması: Pixel görünümüyle sıfırdan yapıldı | ✅ |
 | 4.8.9 | İnternet kesintisi: oyunlar çalışmaya devam eder, sonra uygulama Steam ile karşılaştırır ve telefondaki bilgi panosu sonucu gösterir | ✅ |
 | 4.9.3 | Gerçek profillere göre açma temposu: birden çok profil, oyuna özel önizleme ve profil, sakin geceler | ✅ |
+| 4.9.4 | Steam dışı oyunların kayıtları ve Windows kayıt defterindeki kayıtlar için daha güvenli yedekler | ✅ |
 
 ## Topluluk
 

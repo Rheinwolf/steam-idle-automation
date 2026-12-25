@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.9.4] – 2026-12-25
+
+### Eklendi – Steam dışı oyunların kayıtları, daha güvenli kayıt defteri
+- **Steam dışı oyunlar:** Kayıtlar sekmesi artık Steam'e kendi eklediğin oyunların ve belirttiğin klasörlerdeki oyunların kayıtlarını da bulur. Onları Ludusavi veritabanında arar (Steam'de olmayan yaklaşık 2.700 oyun ve başka yerlerde de bulunanlar).
+- **Kendi oyunların:** Hiçbir listenin bilmediği her şey için bir ad gir ve klasörleri ya da dosyaları seç. Yedekleme ve geri yükleme diğer oyunlardaki gibi çalışır. Tüm sürücüler ve Belgeler gibi klasörler kabul edilmez.
+- **Kayıt defteri güvenle geri yüklenir:** Geri yüklemeden önce artık mevcut kayıt defteri anahtarları da yedeklenir ve soru bu anahtarları gösterir. Yalnızca veritabanının bu oyuna verdiği anahtarlar yazılır; yedekteki diğer her şey dışarıda kalır. Yedeğin bir parçası bozuksa hiçbir şey değiştirilmez.
+- **Yarım değer yok:** Unity oyunları bazı sayıları, yedeklerin eskiden ortadan kestiği alışılmadık bir biçimde saklar. Artık bayt bayt korunurlar. Yeni seçenekler: tüm kullanıcıların anahtarları, yeni değerleri koruma ya da tam geri yükleme, boyut sınırı. Linux'ta Proton ile çalışan oyunların kayıt defterindeki kayıtları henüz kapsanmıyor.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
 ## [4.9.3] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

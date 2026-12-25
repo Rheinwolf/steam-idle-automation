@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 4.8.8 | Android app: rebuilt from the ground up in the Pixel look | ✅ |
 | 4.8.9 | Internet outage: the games keep running, afterwards the app compares with Steam, and an info board on the phone shows the result | ✅ |
 | 4.9.3 | Unlock pace after real profiles: several profiles, preview per game, own profile per game, quiet nights | ✅ |
+| 4.9.4 | Savegames of games that are not from Steam, and safer backups of saves in the Windows registry | ✅ |
 
 ## For developers
 

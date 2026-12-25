@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | App de Android: rehecha desde cero con el aspecto Pixel | ✅ |
 | 4.8.9 | Corte de internet: los juegos siguen, después la aplicación compara con Steam y un panel en el móvil muestra el resultado | ✅ |
 | 4.9.3 | Ritmo de desbloqueo según perfiles reales: varios perfiles, vista previa y perfil propio por juego, noches tranquilas | ✅ |
+| 4.9.4 | Partidas de juegos que no son de Steam y copias más seguras de las partidas en el registro de Windows | ✅ |
 
 ## Comunidad
 
