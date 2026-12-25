@@ -71,17 +71,17 @@ Steam Idle Automation – це **одна програма** для Windows, mac
 
 | | 🐍 **Steam Idle Automation** |
 |---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Windows | `…-Setup.exe` / `…-Portable.exe` |
+| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
 | Журнал змін | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-У назвах файлів досі є «Python-Tkinter», щоб старіші версії знаходили своє оновлення. Самого Tkinter немає з версії 4.7.0.
+Лише два файли оновлення `…-Python-Tkinter-…-Update.zip` зберігають стару назву, щоб версії до 5.0.8 включно знаходили своє оновлення. Самого Tkinter немає з версії 4.7.0.
 
 **🧩 Один інсталятор на систему:** Windows `…-Windows-Setup.exe` (анімований, сам вибирає x64 або ARM64), Linux `…-Linux-Setup.run` (анімований, сам вибирає x86_64 або ARM64, запуск через `sh <файл>`) і macOS `…-macOS-Setup.dmg`. Усі окремі файли з таблиці вище (інсталятори, Portable, пакети) лежать у `…-All-Files.zip` на сторінці релізу.
 
-**🎒 Портативно на Linux і Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (або `-arm64-`) — це ОДИН файл: зробіть його виконуваним (`chmod +x` або *Властивості → Дозволити запуск*) і запустіть подвійним клацанням, нічого встановлювати не треба. На Mac розпакуйте `…-Python-Tkinter-macos-arm64-Portable.zip` і запустіть `SteamIdleAutomation.app` (уперше: правий клік → **Відкрити**, бо застосунок не підписаний Apple).
+**🎒 Портативно на Linux і Mac:** `…-linux-x86_64-Portable.AppImage` (або `-arm64-`) — це ОДИН файл: зробіть його виконуваним (`chmod +x` або *Властивості → Дозволити запуск*) і запустіть подвійним клацанням, нічого встановлювати не треба. На Mac розпакуйте `…-macos-arm64-Portable.zip` і запустіть `SteamIdleAutomation.app` (уперше: правий клік → **Відкрити**, бо застосунок не підписаний Apple).
 
 Програма сама шукає оновлення. З версії 3.6.8 вона оновлюється за секунди без інсталятора: завантажує `…-Update.zip` у фоні, а **⟳ Update now** замінює файли, поки ігри працюють далі.
 
@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 5.0.6 | Підсумки року зі сторінкою Steam Replay: числа Steam поруч із числами застосунку | ✅ |
 | 5.0.7 | Виправлено: Режим самознищення на Mac | ✅ |
 | 5.0.8 | Виправлено: Один запис на панелі завдань і в меню «Пуск» Windows | ✅ |
+| 5.0.9 | Виправлено: Setup більше не здається через програму, яка давно завершена | ✅ |
 
 ## Спільнота
 

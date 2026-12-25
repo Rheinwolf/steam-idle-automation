@@ -4,6 +4,15 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.0.9] – 2026-12-25
+
+### Corretto – Il Setup non si arrende più per un programma già terminato
+- **I residui non fermano più il Setup:** a volte Windows tiene un programma terminato nel suo elenco fino al riavvio successivo. Il Setup provava a chiuderlo, non ci riusciva e si fermava senza cambiare nulla. Ora si accorge che il programma è terminato e prosegue.
+- **Un errore si vede:** l'ultima pagina mostra una croce, dice «Non riuscito» invece di «Fatto» e indica il motivo e cosa fare.
+- **Nomi di file più corti:** i download non hanno più «Python-Tkinter» nel nome. Lo tengono solo i due file di aggiornamento, perché le versioni più vecchie lo cercano. La pagina della versione li mostra senza.
+- **Le nuove installazioni** vanno nella cartella «Steam Idle Automation». Quelle esistenti restano dove sono.
+- **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
+
 ## [5.0.8] – 2026-12-25
 
 ### Corretto – Una sola voce nella barra delle applicazioni e nel menu Start di Windows

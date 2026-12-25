@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | x64 और ARM64 के लिए एक एनिमेटेड इंस्टॉलर |
 | Linux | `…-Linux-Setup.run` | `sh <फ़ाइल>`; नया इंस्टॉल या अपडेट दिखाता है; एनिमेटेड, x86_64 या ARM64 खुद चुनता है |
 | macOS | `…-macOS-Setup.dmg` | डिस्क इमेज: ऐप को *Applications* में खींचें |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
 | Windows ARM64 (जैसे Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | विंडो नेटिव ARM64; Steam वाला हिस्सा Windows के x64 इम्यूलेशन में चलता है |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Applications* में खींचें / अनज़िप करके चलाएँ |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Applications* में खींचें / अनज़िप करके चलाएँ |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | पैकेज / `install.sh` वाला आर्काइव / एक फ़ाइल |
 | Linux arm64 | वही, `arm64` के साथ | |
 | Android | `…-Android.apk` | फ़ोन ऐप, देखें [फ़ोन रिमोट](hi-Phone-Remote) |

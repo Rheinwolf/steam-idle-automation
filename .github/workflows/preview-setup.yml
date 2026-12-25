@@ -71,7 +71,7 @@ jobs:
         with:
           name: preview-python-x64
           path: |
-            dist/*-Python-Tkinter-Setup.exe
+            dist/*-Setup.exe
             dist/*-Python-Tkinter-windows-x64-Update.zip
           if-no-files-found: error
           retention-days: 1
@@ -80,7 +80,7 @@ jobs:
         shell: pwsh
         run: |
           $ver = (Get-Content VERSION -Raw).Trim()
-          ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Python-Tkinter-Setup.exe" `
+          ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Setup.exe" `
             -Zip "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-x64-Update.zip" -Exe "SteamIdleAutomation.exe" `
             -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}" -AiBridge
 
@@ -88,7 +88,7 @@ jobs:
         shell: pwsh
         run: |
           $ver = (Get-Content VERSION -Raw).Trim()
-          ./packaging/ci_live_setup.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Python-Tkinter-Setup.exe" -Exe "SteamIdleAutomation.exe" `
+          ./packaging/ci_live_setup.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Setup.exe" -Exe "SteamIdleAutomation.exe" `
             -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}"
 
   windows-setup:

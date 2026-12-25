@@ -6,6 +6,7 @@ Future<SetupBackend> createBackend(List<String> args) async {
   final de = Uri.base.queryParameters['lang'] != 'en';
   return DemoBackend(
     info: SetupInfo(version: '3.6.7', arch: 'arm64', osName: 'Windows 11 Pro', german: de),
+    fails: Uri.base.queryParameters['fails'], // ?page=4&fails=reason
   );
 }
 

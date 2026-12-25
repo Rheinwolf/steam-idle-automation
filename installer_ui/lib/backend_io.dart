@@ -121,6 +121,38 @@ bool showsLiveSign(int pid) {
   }
 }
 
+/// v5.0.9: has this process ended although Windows still lists it? (`SiaEnded` in
+/// packaging/close_running.isi.) In doubt: no.
+bool hasEnded(int pid) {
+  if (!Platform.isWindows) return false;
+  try {
+    final k32 = DynamicLibrary.open('kernel32.dll');
+    final heap = k32.lookupFunction<Pointer<Void> Function(), Pointer<Void> Function()>('GetProcessHeap')();
+    final alloc = k32
+        .lookupFunction<Pointer<Uint32> Function(Pointer<Void>, Uint32, IntPtr), Pointer<Uint32> Function(Pointer<Void>, int, int)>(
+          'HeapAlloc',
+        );
+    final open = k32
+        .lookupFunction<Pointer<Void> Function(Uint32, Int32, Uint32), Pointer<Void> Function(int, int, int)>('OpenProcess');
+    final exitCode = k32
+        .lookupFunction<Int32 Function(Pointer<Void>, Pointer<Uint32>), int Function(Pointer<Void>, Pointer<Uint32>)>(
+          'GetExitCodeProcess',
+        );
+    final close = k32.lookupFunction<Int32 Function(Pointer<Void>), int Function(Pointer<Void>)>('CloseHandle');
+    final handle = open(0x1000 /* PROCESS_QUERY_LIMITED_INFORMATION */, 0, pid);
+    if (handle == nullptr) return false;
+    final code = alloc(heap, 0x08, 4); // a few bytes, once per process
+    final ended = exitCode(handle, code) != 0 && code.value != 259; // STILL_ACTIVE
+    close(handle);
+    return ended;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// v5.0.9: why the program's Setup stopped before it changed anything, from its log, or null.
+String? stopReason(String line) => RegExp(r'PrepareToInstall failed: (.+)$').firstMatch(line.trimRight())?.group(1)?.trim();
+
 class WindowsBackend extends SetupBackend {
   WindowsBackend(this.info, {this.pyFiles = 0});
 
@@ -180,13 +212,13 @@ class WindowsBackend extends SetupBackend {
     return lines.isNotEmpty && lines.every((l) => l.contains(' --mcp'));
   }
 
-  Future<bool> _onlyBridgesRun(String exeName) async {
+  Future<bool> _onlyBridgesRun(List<int> pids) async {
     try {
       final r = await Process.run('powershell', [
         '-NoProfile',
         '-NonInteractive',
         '-Command',
-        "Get-CimInstance Win32_Process -Filter \"Name='$exeName'\" | ForEach-Object { \"> \$(\$_.CommandLine)\" }",
+        "Get-CimInstance Win32_Process -Filter \"${pids.map((p) => 'ProcessId=$p').join(' OR ')}\" | ForEach-Object { \"> \$(\$_.CommandLine)\" }",
       ]).timeout(const Duration(seconds: 10));
       return onlyBridges(r.stdout.toString());
     } catch (_) {
@@ -210,7 +242,7 @@ class WindowsBackend extends SetupBackend {
     final setup = File('${info.payload}\\$setupFile');
     final found = await _findInstall();
     const exeName = 'SteamIdleAutomation.exe';
-    final pids = running[exeName.toLowerCase()] ?? const <int>[];
+    final pids = (running[exeName.toLowerCase()] ?? const <int>[]).where((p) => !hasEnded(p)).toList();
     return [
       AppState(
         kind: AppKind.python,
@@ -219,7 +251,7 @@ class WindowsBackend extends SetupBackend {
         adminInstall: found?.$3 ?? false,
         installedArch: found == null ? null : peArch('${found.$1}\\$exeName'),
         live: pids.where(showsLiveSign).length == 1,
-        running: pids.isNotEmpty && !await _onlyBridgesRun(exeName),
+        running: pids.isNotEmpty && !await _onlyBridgesRun(pids),
         desktopShortcut: _shortcutOnDesktop(),
         setupBytes: setup.existsSync() ? setup.lengthSync() : 0,
         expectedFiles: pyFiles,
@@ -364,6 +396,7 @@ class WindowsBackend extends SetupBackend {
       var carry = '';
       var utf16 = false;
       var entry = '';
+      String? reason;
       if (app.running && !(app.live && keepGames)) {
         phase = Phase.close;
         ctl.add(InstallEvent(phase, logPath: log.path));
@@ -387,6 +420,7 @@ class WindowsBackend extends SetupBackend {
               carry = lines.removeLast();
               String? last;
               for (final raw in lines) {
+                reason ??= stopReason(raw);
                 // v4.1.6: written by packaging/close_running.isi
                 if (raw.contains('SIA-LIVE: ready')) {
                   phase = Phase.handover;
@@ -443,6 +477,7 @@ class WindowsBackend extends SetupBackend {
           files: files,
           logPath: log.path,
           exitCode: exit,
+          reason: reason,
         ),
       );
       await ctl.close();

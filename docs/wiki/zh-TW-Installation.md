@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 適用於 x64 與 ARM64 的一個動畫安裝程式 |
 | Linux | `…-Linux-Setup.run` | `sh <檔案>`；顯示全新安裝或更新；有動畫，自動選擇 x86_64 或 ARM64 |
 | macOS | `…-macOS-Setup.dmg` | 磁碟映像：把 App 拖到*應用程式* |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
 | Windows ARM64（如 Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 視窗為原生 ARM64；Steam 部分在 Windows 的 x64 模擬中執行 |
-| macOS（Apple Silicon） | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | 拖到*應用程式* / 解壓後啟動 |
+| macOS（Apple Silicon） | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | 拖到*應用程式* / 解壓後啟動 |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`、`…-linux-x86_64.tar.gz`、`…-linux-x86_64-Portable.AppImage` | 軟體包 / 帶 `install.sh` 的壓縮包 / 單檔案 |
 | Linux arm64 | 同上，帶 `arm64` | |
 | Android | `…-Android.apk` | 手機應用，見[手機遙控](zh-TW-Phone-Remote) |

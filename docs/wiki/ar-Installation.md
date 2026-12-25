@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | مثبّت متحرك واحد لمعماريتي x64 وARM64 |
 | Linux | `…-Linux-Setup.run` | `sh <الملف>`؛ يعرض التثبيت الجديد أو التحديث؛ متحرك، يختار x86_64 أو ARM64 بنفسه |
 | macOS | `…-macOS-Setup.dmg` | صورة قرص: اسحب التطبيق إلى *التطبيقات* |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | مثبّت / ملف واحد بلا تثبيت |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | مثبّت / ملف واحد بلا تثبيت |
 | Windows ARM64 (مثل Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | نافذة أصلية ARM64؛ جزء Steam يعمل في محاكاة x64 في Windows |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | اسحبه إلى *التطبيقات* / فك الضغط وشغّل |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | اسحبه إلى *التطبيقات* / فك الضغط وشغّل |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb` و`…-linux-x86_64.tar.gz` و`…-linux-x86_64-Portable.AppImage` | حزمة / أرشيف مع `install.sh` / ملف واحد |
 | Linux arm64 | نفسها مع `arm64` | |
 | Android | `…-Android.apk` | تطبيق الهاتف، انظر [التحكم من الهاتف](ar-Phone-Remote) |

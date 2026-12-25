@@ -69,17 +69,17 @@ Steam Idle Automation is **one program** for Windows, macOS and Linux, with the 
 
 | | 🐍 **Steam Idle Automation** |
 |---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Windows | `…-Setup.exe` / `…-Portable.exe` |
+| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
 | Change log | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-The files still have “Python-Tkinter” in their names so that older versions find their update. Tkinter itself has been gone since 4.7.0.
+Only the two update files `…-Python-Tkinter-…-Update.zip` still have the old name inside, so that versions up to 5.0.8 find their update. Tkinter itself has been gone since 4.7.0.
 
 **🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-Setup.run` (animated, picks x86_64 or ARM64 by itself, start with `sh <file>`) and macOS `…-macOS-Setup.dmg`. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
 
-**🎒 Portable on Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-Python-Tkinter-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
+**🎒 Portable on Linux & Mac:** `…-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
 
 The program looks for updates by itself. Since 3.6.8 it updates itself in seconds without a Setup: it downloads `…-Update.zip` in the background, and **⟳ Update now** swaps it in while running games keep going.
 
@@ -122,11 +122,11 @@ The program looks for updates by itself. Since 3.6.8 it updates itself in second
 
 | Platform | Ready-to-use Downloads | Notes |
 |---|---|---|
-| **Windows (x64)** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Installer, or one file without installation |
-| **Windows ARM64 (e.g. Snapdragon X)** | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Native ARM64 window. The per-game Steam worker stays x64 (Valve ships `steam_api64.dll` for x64 only) and runs in Windows' x64 emulation, like Steam itself. |
-| **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-Python-Tkinter-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
-| **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-amd64.deb` or `…-Python-Tkinter-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
-| **Linux (`arm64`)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-arm64.deb` or `…-Python-Tkinter-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
+| **Windows (x64)** | `SteamIdleAutomation-v…-Setup.exe` *(Installer)* or `…-Portable.exe` *(single file)* | Installer, or one file without installation |
+| **Windows ARM64 (e.g. Snapdragon X)** | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Native ARM64 window. The per-game Steam worker stays x64 (Valve ships `steam_api64.dll` for x64 only) and runs in Windows' x64 emulation, like Steam itself. |
+| **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
+| **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-linux-amd64.deb` or `…-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
+| **Linux (`arm64`)** | `SteamIdleAutomation-v…-linux-arm64.deb` or `…-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
 | **Source (all OS)** | `steam-idle-automation-….zip` | Extract and run `start.bat` (Windows) or `./start.sh` (macOS / Linux) |
 
    *(By default all variants share `Documents/Steam Idle Automation` for settings and progress – you can switch to a local portable folder, OS AppData/Application Support/`~/.config`, or a custom folder under **Settings**.)*
@@ -455,6 +455,7 @@ steam-idle serve playtime
 | 5.0.6 | Year in review with a Steam Replay page: Steam's own numbers next to those of the app | ✅ |
 | 5.0.7 | Fixed: Self-destruct mode on a Mac | ✅ |
 | 5.0.8 | Fixed: One entry in the taskbar and Start menu of Windows | ✅ |
+| 5.0.9 | Fixed: The Setup no longer gives up because of a program that has already ended | ✅ |
 
 ## For developers
 

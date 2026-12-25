@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.9] – 2026-12-25
+
+### Düzeltildi – Setup, çoktan sona ermiş bir program yüzünden artık pes etmiyor
+- **Kalıntılar Setup’ı artık durdurmuyor:** Windows bazen sona ermiş bir programı sonraki yeniden başlatmaya kadar listesinde tutar. Setup onu kapatmaya çalışıyor, başaramıyor ve hiçbir şeyi değiştirmeden duruyordu. Artık programın sona erdiğini fark edip devam ediyor.
+- **Hata, hata gibi görünüyor:** son sayfa artık bir çarpı gösteriyor, “Bitti” yerine “Başarısız” diyor, nedenini ve ne yapılacağını söylüyor.
+- **Daha kısa dosya adları:** indirmelerin adında artık “Python-Tkinter” yok. Yalnızca iki güncelleme dosyası bunu koruyor, çünkü eski sürümler onu arıyor. Sürüm sayfası onları bu ek olmadan gösterir.
+- **Yeni kurulumlar** “Steam Idle Automation” klasörüne gider. Var olanlar yerinde kalır.
+- **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
+
 ## [5.0.8] – 2026-12-25
 
 ### Düzeltildi – Windows görev çubuğunda ve Başlat menüsünde tek kayıt

@@ -26,6 +26,11 @@
 ; as before. The other side: src/steam_idle/setup_live.py
 ; (same names!).
 ;
+; v5.0.9: a program that has ended can stay in the list of Windows, when a driver never lets
+; go of its last thread. Nobody can close it, only a restart of Windows removes it. Windows
+; knows its exit code already (SiaEnded): it does not count as running, and files it still
+; holds are set aside like those of an AI bridge.
+;
 ; Provides (no event functions of its own):
 ;   SiaInstallDir(UninstallKey)          folder of an existing installation or ''
 ;   SiaAskAndClose(Name, Dirs, Exes, Ask) True when nothing is running (any more)
@@ -54,11 +59,14 @@ const
   SiaRequestName = '.sia-setup-request.json';
   SiaHeardWaitMs = 15000;
   SiaReadyWaitMs = 90000;
+  SiaEndedWaitMs = 5000;            { a program that ends normally is gone much sooner }
 
 var
   SiaBridgePids: String;            { AI bridges found by the last check }
   SiaAsideFrom, SiaAsideTo: TArrayOfString;
   SiaWindowPids, SiaWorkerPids, SiaOtherPids: String;  { what the last check found, by kind }
+  SiaEndedPids: String;             { ended, but still in the list of Windows }
+  SiaEndedKnown: String;            { those we have already waited for }
   SiaKeepPids: String;              { handed over: this Setup leaves them alone }
   SiaLiveRequest: String;           { our request file, '' when there is none }
 
@@ -69,6 +77,28 @@ function SiaMoveFileEx(Existing, NewName: String; Flags: Cardinal): BOOL;
   external 'MoveFileExW@kernel32.dll stdcall';
 function SiaDeleteAtRestart(Existing: String; NewName: Integer; Flags: Cardinal): BOOL;
   external 'MoveFileExW@kernel32.dll stdcall';
+
+function SiaOpenProcess(Access: Cardinal; Inherit: BOOL; Pid: Cardinal): THandle;
+  external 'OpenProcess@kernel32.dll stdcall';
+function SiaExitCodeOf(Process: THandle; var Code: Cardinal): BOOL;
+  external 'GetExitCodeProcess@kernel32.dll stdcall';
+function SiaCloseHandle(Handle: THandle): BOOL;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+{ v5.0.9: has this process ended, although Windows still lists it? In doubt: no. }
+function SiaEnded(const Id: String): Boolean;
+var
+  Process: THandle;
+  Code: Cardinal;
+begin
+  Result := False;
+  Process := SiaOpenProcess($1000 { PROCESS_QUERY_LIMITED_INFORMATION }, False, StrToInt64Def(Id, 0));
+  if Process = 0 then exit;
+  Code := 259;
+  if SiaExitCodeOf(Process, Code) then
+    Result := Code <> 259;  { STILL_ACTIVE }
+  SiaCloseHandle(Process);
+end;
 
 { Folder of an existing installation (all users or current user), '' if none. }
 function SiaInstallDir(const UninstallKey: String): String;
@@ -135,6 +165,7 @@ begin
   SiaWindowPids := ' ';
   SiaWorkerPids := ' ';
   SiaOtherPids := ' ';
+  SiaEndedPids := ' ';
   Ok := False;
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
@@ -147,7 +178,9 @@ begin
         if VarIsNull(Item.CommandLine) then CommandLine := '' else CommandLine := Item.CommandLine;
         Id := IntToStr(Item.ProcessId);
         if SiaInDirs(Path, Dirs) then
-          if Pos(' --mcp', CommandLine) > 0 then
+          if SiaEnded(Id) then
+            SiaEndedPids := SiaEndedPids + Id + ' '
+          else if Pos(' --mcp', CommandLine) > 0 then
             SiaBridgePids := SiaBridgePids + Id + ' '
           else if Pos(' ' + Id + ' ', SiaKeepPids) = 0 then begin
             Result := Result + Id + ' ';
@@ -259,9 +292,28 @@ begin
   end;
 end;
 
+{ v5.0.9: a program that has just ended needs a moment to disappear. One that stays
+  does not stop the Setup: SiaSetAside takes care of its files. }
+procedure SiaWaitEnded(const Dirs, Exes: TArrayOfString);
+var
+  Waited: Integer;
+  Ok: Boolean;
+begin
+  Waited := 0;
+  SiaFindPids(Dirs, Exes, Ok);
+  while Ok and (Trim(SiaEndedPids) <> '') and (SiaEndedPids <> SiaEndedKnown) and (Waited < SiaEndedWaitMs) do begin
+    Sleep(250);
+    Waited := Waited + 250;
+    SiaFindPids(Dirs, Exes, Ok);
+  end;
+  if Ok and (Trim(SiaEndedPids) <> '') and (SiaEndedPids <> SiaEndedKnown) then
+    Log('Running-program check: ended, but still listed by Windows (' + Trim(SiaEndedPids) + '), going on without it');
+  SiaEndedKnown := SiaEndedPids;
+end;
+
 { Polite first (WM_CLOSE: the program stops its workers and saves), firm
   after SiaPoliteWaitMs (whole process tree). True when nothing is left. }
-function SiaCloseNow(const Dirs, Exes: TArrayOfString): Boolean;
+function SiaCloseRunning(const Dirs, Exes: TArrayOfString): Boolean;
 var
   Pids: String;
   ByName: Boolean;
@@ -273,6 +325,12 @@ begin
   if SiaRunning(Dirs, Exes, Pids, ByName) then
     SiaKill(Dirs, Exes, Pids, ByName, True);
   Result := SiaWaitGone(Dirs, Exes, SiaFirmWaitMs);
+end;
+
+function SiaCloseNow(const Dirs, Exes: TArrayOfString): Boolean;
+begin
+  Result := SiaCloseRunning(Dirs, Exes);
+  if Result then SiaWaitEnded(Dirs, Exes);
 end;
 
 function SiaInUse(const FileName: String): Boolean;
@@ -323,7 +381,7 @@ var
   Target: String;
   I, N: Integer;
 begin
-  if (Dir = '') or (Trim(SiaBridgePids + SiaKeepPids) = '') then exit;
+  if (Dir = '') or (Trim(SiaBridgePids + SiaKeepPids + SiaEndedPids) = '') then exit;
   if Trim(SiaBridgePids) <> '' then
     Log('Running-program check: AI bridge (' + Trim(SiaBridgePids) + ') stays alive, making room for the new files');
   SetArrayLength(Found, 0);

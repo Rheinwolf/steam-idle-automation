@@ -95,6 +95,6 @@ jobs:
         with:
           name: python-setups
           path: |
-            dist/*-Python-Tkinter-Setup.exe
-            dist/*-Python-Tkinter-Setup-Design-Alpha.exe
+            dist/*-Setup.exe
+            dist/*-Setup-Design-Alpha.exe
           retention-days: 14

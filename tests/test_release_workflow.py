@@ -215,6 +215,18 @@ esac
     def test_update_zips_for_the_built_in_updater(self):
         for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip"):
             self.assertEqual(self.text.count(name), 2, name)  # built once, uploaded once
+            # v5.0.9: older programs need the old name, people see the short one (gh: file#label)
+            shown = name.replace("-Python-Tkinter", "")
+            self.assertEqual(len(re.findall(re.escape(name) + r"#SteamIdleAutomation-v[^\n]*" + re.escape(shown) + '"', self.text)), 1)
+
+    def test_no_other_file_is_called_python_tkinter(self):
+        """v5.0.9: only the two update files, for the programs up to v5.0.8."""
+        root = WORKFLOW.parents[2]
+        for path in (root / ".github/workflows/release.yml", root / ".github/workflows/mac-files.yml",
+                     root / "packaging/build.py", root / "packaging/pack_portables.sh", root / "packaging/installer.iss"):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if "-Python-Tkinter" in line and not line.lstrip().startswith("#"):
+                    self.assertRegex(line, r"-Update\.zip|Count '", path.name)
 
     def test_manual_deployment_workflow(self):
         text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")
