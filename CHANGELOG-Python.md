@@ -4,6 +4,13 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.0] – 2026-12-25
+
+### Fixed – Rare crash while the window opens or closes
+- **Memory is tidied up in the right place, always:** Since 4.7.0 only the thread that draws the window tidies up memory while the window is open. During the start and the closing, another thread could still do it and take a window apart that is not its own. Now the rule holds from the first window to the very end.
+- **Why it matters for updates:** While the old version closes, it hands over to the new one. A crash at that moment could have stopped the handover.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.9] – 2026-12-25
 
 ### Added – A watch list with a price alarm for the Steam market

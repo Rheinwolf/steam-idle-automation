@@ -436,6 +436,7 @@ steam-idle serve playtime
 | 4.9.7 | Ensembles de succès avec barres et objectif propre ; le déblocage à la main ignore ce qui est hors de portée | ✅ |
 | 4.9.8 | Messages vers Discord, Telegram, Home Assistant ou votre propre adresse, chacun avec son choix de messages et un bouton de test | ✅ |
 | 4.9.9 | Une liste de suivi pour les objets du marché Steam, avec alerte de prix sur le PC et le téléphone | ✅ |
+| 5.0.0 | Plus de plantage rare à l'ouverture ou à la fermeture de la fenêtre | ✅ |
 
 ## Communauté
 

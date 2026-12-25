@@ -4,8 +4,9 @@ By itself Python cleans up in whichever thread happens to create the next object
 while the window was just building something, it could take a half-made Qt object apart: Qt objects belong to
 the window's thread, and now and then the program crashed right after the start (segmentation fault).
 
-So the automatic clean-up is off while the window is open, and a timer in the window's thread does it instead: the
-new objects often (a millisecond or so), everything only while nobody is using the window.
+So ``main()`` switches the automatic clean-up off before the first window, and a timer in the window's thread does it
+instead: the new objects often (a millisecond or so), everything only while nobody is using the window. It stays off
+until the process has ended (v5.0.0): while the program closes, other threads are still at work next to dead windows.
 
 Analogy: the cleaner no longer walks in whenever somebody drops a sheet of paper, but comes round between two scenes.
 """

@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [5.0.0] – 2026-12-25
+
+### Naprawiono – Rzadka awaria przy otwieraniu lub zamykaniu okna
+- **Pamięć jest zawsze sprzątana we właściwym miejscu:** Od 4.7.0 przy otwartym oknie sprząta tylko wątek, który je rysuje. Przy starcie i zamykaniu mógł to jeszcze zrobić inny wątek i rozebrać okno, które do niego nie należy. Teraz zasada obowiązuje od pierwszego okna do samego końca.
+- **Dlaczego to ważne przy aktualizacjach:** Gdy stara wersja się zamyka, przekazuje pracę nowej. Awaria w tej chwili mogłaby to przekazanie uniemożliwić.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.9] – 2026-12-25
 
 ### Dodano – Lista obserwowanych z alarmem cenowym dla rynku Steam

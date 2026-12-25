@@ -446,6 +446,7 @@ steam-idle serve playtime
 | 4.9.7 | Achievement sets with bars and a goal of their own; unlocking by hand skips what is out of reach | ✅ |
 | 4.9.8 | News to Discord, Telegram, Home Assistant or an address of your own, each with its own choice of messages and a test button | ✅ |
 | 4.9.9 | A watch list for items on the Steam market with a price alarm on PC and phone | ✅ |
+| 5.0.0 | No more rare crash while the window opens or closes | ✅ |
 
 ## For developers
 

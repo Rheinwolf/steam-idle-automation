@@ -4,6 +4,13 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.0.0] – 2026-12-25
+
+### Opgelost – Zeldzame crash bij het openen of sluiten van het venster
+- **Het geheugen wordt altijd op de juiste plek opgeruimd:** Sinds 4.7.0 ruimt bij een open venster alleen de thread op die het venster tekent. Bij het starten en afsluiten kon een andere thread dat nog doen en een venster afbreken dat niet van hem is. Nu geldt de regel van het eerste venster tot het allerlaatst.
+- **Waarom dat voor updates telt:** Terwijl de oude versie sluit, draagt ze over aan de nieuwe. Een crash op dat moment had de overdracht kunnen verhinderen.
+- **Tests:** +1 (`tests/test_qt_sweep.py`)
+
 ## [4.9.9] – 2026-12-25
 
 ### Toegevoegd – Een volglijst met prijsalarm voor de Steam-markt
