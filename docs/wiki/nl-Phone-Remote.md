@@ -69,6 +69,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Elke ping wordt bewaard:** De pc schrijft elke meting in zijn cachedatabase en de telefoon laadt de geschiedenis daarvandaan, voor een dag, een week of alles. Een nieuwe telefoon of een opnieuw geïnstalleerde app toont de oude metingen meteen. Op de pc kun je dit uitzetten of instellen hoelang pings blijven.
 - **Twee richtingen:** Van telefoon naar pc klokt de telefoon, van pc naar telefoon de pc. Beide zijn heen- en terugreizen, want voor alleen de heenweg moeten twee klokken op de milliseconde gelijklopen.
 
+## Telefoonapp: het log als mini-terminal (4.8.6)
+
+- **Laden als in een hackerfilm:** Open *Log* en het echte log van de pc raast regel voor regel voorbij. Elke statusregel is gemeten: de weg naar de pc, de versleuteling, hoe snel de pc antwoordde en hoeveel regels er al zijn, als getal en in procenten.
+- **Blijft live:** Nieuwe regels verschijnen vanzelf onderaan. Scrol omhoog om rustig te lezen, en één tik brengt je terug naar de nieuwste regel. Het hele log is te kopiëren. Na een herstart van het programma toont de pc ook de laatste regels van daarvoor.
+- **Niet meer ten onrechte “leeg”:** De pagina zei “Het log is leeg”, ook terwijl ze nog laadde of de pc niet antwoordde. Nu staat er wat er gebeurt en waarom. Op de iPhone vult de achtergrond bovendien weer de hele breedte.
+- **Alles instelbaar:** Snelheid (of helemaal geen show), één keer per bezoek of elke keer, groen, amber, wit of de kleur van de app, aantal regels, lettergrootte en regelafbreking.
+
 ## iPhone-app met Liquid Glass (3.8.5)
 
 - Sinds 3.8.5 is de iPhone-app native (SwiftUI). Op **iOS 26** verschijnt ze in Apples *Liquid Glass*, op iOS 17–18 in matglas. Installeer `…-iOS-unsigned.ipa` zoals altijd met Sideloadly – je gekoppelde pc's blijven.

@@ -79,7 +79,7 @@ void main() {
     expect(await far.action('set_playtime_slots', {'value': 7}), contains('set_playtime_slots'));
     expect((await far.status()).playtime.slots, 7);
     await expectLater(far.action('achievements_start'), throwsA(isA<ServerError>()));
-    await expectLater(far.log(), throwsA(isA<ServerError>().having((e) => e.code, 'code', 403))); // held back on the PC
+    await expectLater(far.logPage(5), throwsA(isA<ServerError>().having((e) => e.code, 'code', 403))); // held back on the PC
     expect(await far.road(), got);
 
     // v4.6.8: the ping says how long it took and which way it went

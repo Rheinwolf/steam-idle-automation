@@ -11,6 +11,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:steam_idle_remote/api/change_log.dart';
+import 'package:steam_idle_remote/api/log_terminal.dart';
 import 'package:steam_idle_remote/api/pairing.dart';
 import 'package:steam_idle_remote/app_state.dart';
 import 'package:steam_idle_remote/l10n/l10n.dart';
@@ -36,6 +37,8 @@ void main() {
     await tester.runAsync(() async {
       await _font('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf']);
       await _font('MaterialIcons', ['MaterialIcons-Regular.otf']);
+      final mono = File('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'); // for the terminal, else it shows boxes
+      if (mono.existsSync()) await (FontLoader('monospace')..addFont(mono.readAsBytes().then((b) => ByteData.view(b.buffer)))).load();
     });
     L10n.init(Locale(lang));
     tester.view.physicalSize = const Size(412 * 2.5, 892 * 2.5);
@@ -46,11 +49,11 @@ void main() {
     await tester.runAsync(state.init);
     await tester.pumpAndSettle();
 
-    Future<void> shot(String name) async {
-      await tester.runAsync(() async {
-        await Future<void>.delayed(const Duration(milliseconds: 1200));
-      });
-      await tester.pump(const Duration(milliseconds: 500));
+    Future<void> shot(String name, {bool wait = true}) async {
+      if (wait) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1200)));
+        await tester.pump(const Duration(milliseconds: 500));
+      }
       await tester.runAsync(() async {
         final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final img = await boundary.toImage(pixelRatio: 2.5);
@@ -77,6 +80,19 @@ void main() {
     await tester.tap(find.byIcon(Icons.settings_outlined).last);
     await tester.pump();
     await shot('5-settings');
+
+    // v4.8.6: the log as a terminal, on its way and when it is there
+    await tester.tap(find.byIcon(Icons.terminal));
+    for (var i = 0; i < 40 && (state.terminal.percent ?? 0) < 45; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      await tester.pump(const Duration(milliseconds: 34));
+    }
+    await shot('9-log-loading', wait: false);
+    for (var i = 0; i < 200 && state.terminal.phase != TermPhase.live; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+      await tester.pump(const Duration(milliseconds: 34));
+    }
+    await shot('9-log');
 
     // v4.6.8: a few presses of the ping button, then the change log as it lies in this folder
     final nav = Navigator.of(tester.element(find.byType(Scaffold).first));

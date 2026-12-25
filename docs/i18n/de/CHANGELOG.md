@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Neu – Handy-App: das Protokoll als Mini-Terminal
+- **Laden wie im Hackerfilm:** Öffne *Protokoll*, und das echte Protokoll des PCs rauscht Zeile für Zeile durch. Jede Statuszeile ist gemessen: der Weg zum PC, die Verschlüsselung, wie schnell der PC geantwortet hat und wie viele Zeilen schon da sind, als Zahl und in Prozent.
+- **Bleibt live:** Neue Zeilen erscheinen unten von selbst. Zum Nachlesen einfach hochscrollen, ein Tipp bringt dich zurück zur neuesten Zeile. Das ganze Protokoll lässt sich kopieren. Nach einem Neustart des Programms zeigt der PC auch die letzten Zeilen von davor.
+- **Kein falsches „leer“ mehr:** Die Seite sagte „Das Protokoll ist leer“, auch wenn sie noch lud oder der PC nicht antwortete. Jetzt steht da, was gerade passiert und woran es liegt. Auf dem iPhone füllt der Hintergrund außerdem wieder die ganze Breite.
+- **Alles einstellbar:** Tempo (oder ganz ohne Show), einmal je Besuch oder jedes Mal, Grün, Bernstein, Weiß oder die Farbe der App, Zeilenzahl, Schriftgröße und Zeilenumbruch.
+
 ## [4.7.9] – 2026-12-24
 
 ### Geändert – Desktop-App und Handy-App, sonst nichts

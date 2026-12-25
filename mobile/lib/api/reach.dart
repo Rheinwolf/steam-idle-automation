@@ -1,3 +1,5 @@
+import '../l10n/l10n.dart';
+
 /// How the phone reaches the PC (v4.6.7), shown under its name. Same rules as `Reach.swift` of the iPhone app.
 enum Reach {
   home,
@@ -27,3 +29,10 @@ enum Reach {
     return parts.length == 1 || local.any(h.endsWith) ? home : direct;
   }
 }
+
+String reachText(Reach r) => switch (r) {
+      Reach.home => t('via_home'),
+      Reach.tailscale => 'Tailscale',
+      Reach.cloudflare => 'Cloudflare',
+      Reach.direct => t('via_direct'),
+    };

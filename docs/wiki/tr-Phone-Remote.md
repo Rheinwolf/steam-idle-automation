@@ -69,6 +69,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Her ping saklanır:** PC her ölçümü önbellek veritabanına yazar, telefon da geçmişi oradan yükler: bir gün, bir hafta ya da tümü. Yeni bir telefon veya yeniden kurulan uygulama eski ölçümleri hemen gösterir. PC'de bunu kapatabilir veya ping'lerin ne kadar kalacağını ayarlayabilirsiniz.
 - **İki yön:** Telefondan PC'ye olanı telefon, PC'den telefona olanı PC ölçer. İkisi de gidiş dönüştür, çünkü tek yön için milisaniyesine kadar aynı iki saat gerekir.
 
+## Telefon uygulaması: mini terminal olarak günlük (4.8.6)
+
+- **Hacker filmi gibi yükleme:** *Günlük* sayfasını aç, bilgisayarın gerçek günlüğü satır satır akıp geçsin. Her durum satırı ölçülmüştür: bilgisayara giden yol, şifreleme, bilgisayarın ne kadar hızlı yanıt verdiği ve kaç satırın geldiği, sayı ve yüzde olarak.
+- **Canlı kalır:** Yeni satırlar altta kendiliğinden belirir. Rahatça okumak için yukarı kaydır, bir dokunuş seni en yeni satıra geri götürür. Günlüğün tamamı kopyalanabilir. Program yeniden başladıktan sonra bilgisayar önceki son satırları da gösterir.
+- **Yanlışlıkla “boş” demek yok:** Sayfa, hâlâ yüklenirken veya bilgisayar yanıt vermezken bile “Günlük boş” diyordu. Artık ne olduğunu ve nedenini söylüyor. iPhone'da arka plan da yeniden tüm genişliği dolduruyor.
+- **Her şey ayarlanabilir:** Hız (ya da hiç gösteri yok), ziyaret başına bir kez veya her seferinde, yeşil, kehribar, beyaz ya da uygulamanın rengi, satır sayısı, yazı boyutu ve satır kaydırma.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.

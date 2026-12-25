@@ -10,9 +10,11 @@ import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
 import 'api/ping_history.dart';
+import 'api/log_terminal.dart';
 import 'api/ping_log.dart';
 import 'api/reach.dart';
 import 'background.dart';
+import 'l10n/l10n.dart';
 import 'live.dart';
 
 /// True when the search box uses the PC's column-filter rules instead of a plain word.
@@ -77,7 +79,7 @@ class AppState extends ChangeNotifier {
   /// Why the letter box did not help either (v4.5.9), '' = not asked. A `road_…` text exists for some.
   String roadError = '';
   ListState lists = const ListState();
-  List<String> log = [];
+  final terminal = LogTerminal();
   int _fails = 0;
   int _listToken = 0;
   Timer? _debounce;
@@ -238,7 +240,7 @@ class AppState extends ChangeNotifier {
     _unsent.clear();
     push = null;
     details = null;
-    log = [];
+    terminal.reset();
     conn = Conn.connecting;
     roadError = '';
     _fails = 0;
@@ -452,19 +454,46 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> loadLog() async {
+  /// The log page was opened. [calm]: the phone is set to less movement.
+  Future<void> openLog({bool calm = false}) =>
+      terminal.phase == TermPhase.failed || prefs.termReplay == 'always' ? reloadLog(calm: calm) : loadLog(calm: calm);
+
+  /// Every few seconds while the log is open.
+  Future<void> loadLog({bool calm = false}) async {
     final pc = current;
     if (pc == null) return;
-    try {
-      log = await _api(pc).log(200);
-      notifyListeners();
-    } on ServerError catch (e) {
-      log = [e.text]; // e.g. switched off on the road
-      notifyListeners();
-    } on ApiError {
-      // keep the old lines
+    if (terminal.phase == TermPhase.idle) return reloadLog(calm: calm);
+    if (terminal.phase == TermPhase.live && !await terminal.follow(lines: prefs.logLines, fetch: _api(pc).logPage)) {
+      await reloadLog(calm: calm);
     }
   }
+
+  Future<void> reloadLog({bool calm = false}) async {
+    final pc = current;
+    if (pc == null) return;
+    await terminal.load(lines: prefs.logLines, speed: calm ? 0 : prefs.termSpeed,
+        facts: () => _lineFacts(pc), reason: _logReason, fetch: _api(pc).logPage);
+  }
+
+  /// How the log comes here: the way and what seals it.
+  static List<String> _lineFacts(Pc pc) {
+    final only = Api.roadMode == 'only' && pc.relay != null && pc.secret.isNotEmpty, far = only || Api.wayOf(pc) == true;
+    return [
+      t('term_way', [reachText(Reach.of(pc.host, far: far))]),
+      t('term_sealed', [far ? 'AES-256-GCM' : (pc.fp.isNotEmpty ? 'TLS' : t('term_unsealed'))]),
+    ];
+  }
+
+  static String _logReason(Object error) => switch (error) {
+        ServerError(:final text) => text, // e.g. switched off on the road
+        AuthError() => t('err_auth'),
+        LockedError() => t('err_locked'),
+        TooNewError() => t('err_api'),
+        CertError() => t('conn_cert'),
+        RoadError(code: 'offline' || 'silent') => t('road_offline'),
+        RoadError(code: final code && ('key' || 'limit' || 'gone')) => t('road_$code'),
+        _ => t('offline_banner'),
+      };
 
   // ---- pairing and PC management ----
   Future<bool> pair(PairTarget? target) async {

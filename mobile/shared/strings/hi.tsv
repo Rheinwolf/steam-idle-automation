@@ -415,6 +415,33 @@ push_battery_allow	छूट दें
 push_line	PC से खुली लाइन
 push_line_on	%1$s को सुन रहा है
 push_line_wait	पहुँच से बाहर: %1$s
+term_way	PC तक का रास्ता: %1$s
+term_sealed	एन्क्रिप्शन: %1$s
+term_unsealed	कोई नहीं
+term_answer	PC ने %1$s ms बाद जवाब दिया
+term_found	PC पर पंक्तियाँ: %1$s, लोड हो रही हैं: %2$s
+term_done	लोड हुई पंक्तियाँ: %1$s, %2$s से. में
+term_failed	लोड नहीं हुआ: %1$s
+term_live	लाइव
+term_reload	फिर से लोड करें
+term_pause	साथ चलना बंद करें
+term_resume	नवीनतम पंक्ति पर
+term_copy	लॉग कॉपी करें
+term_title	टर्मिनल जैसा लॉग
+term_replay	लोड करके दौड़ाएँ
+term_once	PC खोलने पर एक बार
+term_always	लॉग हर बार खुलने पर
+term_speed	गति
+term_slow	पढ़ने लायक
+term_normal	तेज़
+term_fast	Matrix
+term_instant	तुरंत, बिना शो
+term_color	रंग
+term_green	हैकर हरा
+term_amber	1983 जैसा एम्बर
+term_white	सफ़ेद
+term_app	ऐप का रंग
+term_wrap	लंबी पंक्तियाँ मोड़ें
 road_title	घर से बाहर फ़ोन रिमोट (बिना VPN)
 road_hint	घर पर ऐप सीधे PC से बात करता है। बाहर वह आपके अपने Cloudflare खाते की डाक पेटी इस्तेमाल करता है; वहाँ से गुज़रने वाली बातें केवल यह फ़ोन और PC पढ़ सकते हैं।
 road_auto	खुद चुने (अनुशंसित)

@@ -415,6 +415,33 @@ push_battery_allow	Permitir excepción
 push_line	Línea abierta con el PC
 push_line_on	Escuchando a %1$s
 push_line_wait	No disponible: %1$s
+term_way	Camino al PC: %1$s
+term_sealed	Cifrado: %1$s
+term_unsealed	ninguno
+term_answer	El PC respondió tras %1$s ms
+term_found	Líneas en el PC: %1$s, cargando %2$s
+term_done	Líneas cargadas: %1$s en %2$s s
+term_failed	No cargado: %1$s
+term_live	en directo
+term_reload	Volver a cargar
+term_pause	Dejar de seguir
+term_resume	A la línea más reciente
+term_copy	Copiar el registro
+term_title	Registro como terminal
+term_replay	Cargar y desfilar
+term_once	Una vez por visita al PC
+term_always	Cada vez que se abre
+term_speed	Velocidad
+term_slow	Legible
+term_normal	Rápido
+term_fast	Matrix
+term_instant	Al instante, sin espectáculo
+term_color	Colores
+term_green	Verde hacker
+term_amber	Ámbar como en 1983
+term_white	Blanco
+term_app	Color de la app
+term_wrap	Ajustar líneas largas
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

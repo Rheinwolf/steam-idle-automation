@@ -415,6 +415,33 @@ push_battery_allow	允许例外
 push_line	与电脑的连接
 push_line_on	正在接收 %1$s
 push_line_wait	无法连接：%1$s
+term_way	到电脑的路径：%1$s
+term_sealed	加密：%1$s
+term_unsealed	无
+term_answer	电脑在 %1$s 毫秒后响应
+term_found	电脑上的行数：%1$s，正在加载 %2$s
+term_done	已加载行数：%1$s，用时 %2$s 秒
+term_failed	未加载：%1$s
+term_live	实时
+term_reload	重新加载
+term_pause	停止跟随
+term_resume	跳到最新一行
+term_copy	复制日志
+term_title	终端式日志
+term_replay	加载并滚动
+term_once	每次打开电脑时一次
+term_always	每次打开日志时
+term_speed	速度
+term_slow	可阅读
+term_normal	快速
+term_fast	Matrix
+term_instant	立即，无动画
+term_color	颜色
+term_green	黑客绿
+term_amber	1983 年的琥珀色
+term_white	白色
+term_app	应用的颜色
+term_wrap	长行自动换行
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

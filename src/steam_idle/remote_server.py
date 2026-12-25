@@ -42,6 +42,7 @@ CAPABILITIES = (
     "relay",
     "events_wait", "action:notify_test",
     "pings",
+    "log_page",
 )
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
@@ -673,6 +674,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(200, {**server.feed.since(since), "wait": wait if waited else 0})
             elif method == "GET" and endpoint == "log":
                 n = min(1000, max(1, _int(q("n"), 100)))
+                if q("page") == "1" and hasattr(bridge, "remote_log_page"):
+                    # v4.8.6: numbered, so a phone can load it in pieces and then only ask for what is new
+                    self._json(200, bridge.remote_log_page(n, max(0, _int(q("after"), 0)) if q("after") else None))
+                    return
                 self._json(200, {"lines": bridge.remote_log(n)})
             elif endpoint == "pings" and method in ("GET", "POST") and hasattr(bridge, "remote_pings"):
                 # v4.7.2: straight to the history, the window's thread would only add its own waiting time
@@ -750,6 +755,9 @@ class UiThreadBridge:
 
     def remote_log(self, n: int) -> list[str]:
         return self._call(lambda: self.inner.remote_log(n))
+
+    def remote_log_page(self, n: int, after: Optional[int] = None) -> dict:
+        return self.inner.remote_log_page(n, after)  # type: ignore[attr-defined]    # it has its own lock
 
     def remote_action(self, action: str, body: dict) -> dict:
         return self._call(lambda: self.inner.remote_action(action, body))

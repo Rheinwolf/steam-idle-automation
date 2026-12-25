@@ -13,7 +13,6 @@ the window captures with a browser.
 """
 from __future__ import annotations
 
-import collections
 import dataclasses
 import datetime as _dt
 import queue
@@ -33,6 +32,7 @@ from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator, steam_language
+from .log_feed import LogFeed, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
                       fetch_achievement_progress, fetch_library, find_steam_folder, with_achievement_count)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
@@ -89,7 +89,10 @@ class Engine(RankMixin):
         self.runners: dict[str, Scheduler] = {}
         self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
         self.events: "queue.Queue[Callable[[], None]]" = queue.Queue()
-        self.lines: "collections.deque[str]" = collections.deque(maxlen=1000)
+        self.log_feed = LogFeed()
+        for line in old_lines(cfg.LOG_FILE):    # v4.8.6: the end of the run before
+            self.log_feed.append(get_logger().redact(line))
+        self.lines = self.log_feed.lines
         # Other front ends may listen: fn("log", line) from any thread, fn("library", games),
         # fn("run", (mode, "started"|"ended")) and fn("steam", state) from the engine thread.
         self.listeners: list[Callable[[str, Any], None]] = []
@@ -220,7 +223,7 @@ class Engine(RankMixin):
     def _show(self, message: str) -> None:
         """Any thread: one line for the console and the log view."""
         line = f"{time.strftime('%H:%M:%S')}  {get_logger().redact(message)}"
-        self.lines.append(line)
+        self.log_feed.append(line)
         self.echo(line)
         self._emit("log", line)
 
@@ -1260,7 +1263,10 @@ class Engine(RankMixin):
         return remote_server.page(rows, offset, limit)
 
     def remote_log(self, n: int) -> list[str]:
-        return list(reversed(list(self.lines)[-n:]))
+        return self.log_feed.newest(n)
+
+    def remote_log_page(self, n: int, after: Optional[int] = None) -> dict:
+        return self.log_feed.page(n, after)
 
     def remote_push(self, encrypted: bool) -> dict:
         return self.phone_push.answer(encrypted)

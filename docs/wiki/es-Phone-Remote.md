@@ -69,6 +69,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Se guarda cada ping:** El PC anota cada medición en su base de datos de caché y el móvil carga el historial desde allí, de un día, una semana o todo. Un móvil nuevo o una app reinstalada muestra enseguida las mediciones antiguas. En el PC puedes desactivarlo o elegir cuánto tiempo se guardan.
 - **Dos direcciones:** Del móvil al PC cronometra el móvil; del PC al móvil, el PC. Ambas son viajes de ida y vuelta, porque para medir solo la ida harían falta dos relojes iguales al milisegundo.
 
+## App móvil: el registro como mini terminal (4.8.6)
+
+- **Carga como en una película de hackers:** Abre *Registro* y el registro real del PC pasa línea a línea. Cada línea de estado está medida: el camino al PC, el cifrado, lo rápido que respondió el PC y cuántas líneas han llegado, en número y en porcentaje.
+- **Sigue en directo:** Las líneas nuevas aparecen abajo por sí solas. Sube para leer con calma y un toque te devuelve a la línea más reciente. Se puede copiar todo el registro. Tras reiniciar el programa, el PC también muestra las últimas líneas de antes.
+- **Se acabó el «vacío» por error:** La página decía «El registro está vacío» incluso mientras cargaba o cuando el PC no respondía. Ahora dice qué ocurre y por qué. En el iPhone el fondo vuelve a llenar todo el ancho.
+- **Todo ajustable:** Velocidad (o sin espectáculo), una vez por visita o siempre, verde, ámbar, blanco o el color de la app, número de líneas, tamaño de letra y ajuste de línea.
+
 ## App de iPhone con Liquid Glass (3.8.5)
 
 - Desde la 3.8.5 la app de iPhone es nativa (SwiftUI). En **iOS 26** se ve en el *Liquid Glass* de Apple; en iOS 17–18, en vidrio esmerilado. Instala `…-iOS-unsigned.ipa` con Sideloadly como siempre: tus PC emparejados se conservan.

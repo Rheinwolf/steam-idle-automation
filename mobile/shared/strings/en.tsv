@@ -415,6 +415,33 @@ push_battery_allow	Allow exception
 push_line	Open line to the PC
 push_line_on	Listening to %1$s
 push_line_wait	Not reachable: %1$s
+term_way	Way to the PC: %1$s
+term_sealed	Encryption: %1$s
+term_unsealed	none
+term_answer	The PC answered after %1$s ms
+term_found	Lines on the PC: %1$s, loading %2$s
+term_done	Lines loaded: %1$s in %2$s s
+term_failed	Not loaded: %1$s
+term_live	live
+term_reload	Load again
+term_pause	Stop following
+term_resume	To the newest line
+term_copy	Copy the log
+term_title	Log as a terminal
+term_replay	Load and rush through
+term_once	Once per visit to the PC
+term_always	Every time the log opens
+term_speed	Speed
+term_slow	Readable
+term_normal	Rushing
+term_fast	Matrix
+term_instant	At once, no show
+term_color	Colours
+term_green	Hacker green
+term_amber	Amber like in 1983
+term_white	White
+term_app	Colour of the app
+term_wrap	Wrap long lines
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

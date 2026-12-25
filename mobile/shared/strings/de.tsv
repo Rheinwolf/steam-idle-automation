@@ -415,6 +415,33 @@ push_battery_allow	Ausnahme erlauben
 push_line	Offene Leitung zum PC
 push_line_on	Hört zu: %1$s
 push_line_wait	Nicht erreichbar: %1$s
+term_way	Weg zum PC: %1$s
+term_sealed	Verschlüsselung: %1$s
+term_unsealed	keine
+term_answer	Der PC hat nach %1$s ms geantwortet
+term_found	Zeilen auf dem PC: %1$s, lade %2$s
+term_done	Zeilen geladen: %1$s in %2$s s
+term_failed	Nicht geladen: %1$s
+term_live	live
+term_reload	Neu laden
+term_pause	Nicht mehr mitlaufen
+term_resume	Zur neuesten Zeile
+term_copy	Protokoll kopieren
+term_title	Protokoll als Terminal
+term_replay	Laden und durchrauschen
+term_once	Einmal je Besuch beim PC
+term_always	Jedes Mal beim Öffnen
+term_speed	Tempo
+term_slow	Zum Mitlesen
+term_normal	Rauschend
+term_fast	Matrix
+term_instant	Sofort, ohne Show
+term_color	Farben
+term_green	Hacker-Grün
+term_amber	Bernstein wie 1983
+term_white	Weiß
+term_app	Farbe der App
+term_wrap	Lange Zeilen umbrechen
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

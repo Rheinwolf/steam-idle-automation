@@ -415,6 +415,33 @@ push_battery_allow	Consenti eccezione
 push_line	Linea aperta con il PC
 push_line_on	In ascolto di %1$s
 push_line_wait	Non raggiungibile: %1$s
+term_way	Via verso il PC: %1$s
+term_sealed	Crittografia: %1$s
+term_unsealed	nessuna
+term_answer	Il PC ha risposto dopo %1$s ms
+term_found	Righe sul PC: %1$s, ne carico %2$s
+term_done	Righe caricate: %1$s in %2$s s
+term_failed	Non caricato: %1$s
+term_live	in diretta
+term_reload	Ricarica
+term_pause	Non seguire più
+term_resume	Alla riga più recente
+term_copy	Copia il registro
+term_title	Registro come terminale
+term_replay	Carica e scorri
+term_once	Una volta per visita al PC
+term_always	Ogni volta che si apre
+term_speed	Velocità
+term_slow	Leggibile
+term_normal	Rapida
+term_fast	Matrix
+term_instant	Subito, senza spettacolo
+term_color	Colori
+term_green	Verde hacker
+term_amber	Ambra come nel 1983
+term_white	Bianco
+term_app	Colore dell'app
+term_wrap	Vai a capo
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

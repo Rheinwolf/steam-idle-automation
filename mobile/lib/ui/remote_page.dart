@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api/models.dart';
 import '../api/pairing.dart';
+import '../api/reach.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import '../live.dart';
 import '../shared/column_filter.dart';
 import 'change_log_page.dart';
 import 'detail_page.dart';
+import 'log_terminal_view.dart';
 import 'pair_page.dart';
 import 'ping_page.dart';
 import 'notify_section.dart';
@@ -53,7 +55,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 3), (_) {
       s.refresh();
-      if (tab == _Tab.log) s.loadLog();
+      if (tab == _Tab.log) s.loadLog(calm: MediaQuery.disableAnimationsOf(context));
     });
   }
 
@@ -80,7 +82,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
   void _select(_Tab t) {
     setState(() => tab = t);
     if (t == _Tab.lists) s.reloadList();
-    if (t == _Tab.log) s.loadLog();
+    if (t == _Tab.log) s.openLog(calm: MediaQuery.disableAnimationsOf(context));
   }
 
   @override
@@ -140,7 +142,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                 child: switch (tab) {
                   _Tab.home => _Overview(s),
                   _Tab.lists => _Lists(s),
-                  _Tab.log => _Log(s),
+                  _Tab.log => LogTerminalView(s),
                   _Tab.settings => _Settings(s),
                 },
               ),
@@ -398,30 +400,6 @@ class _ListsState extends State<_Lists> {
         ),
       ),
     ]);
-  }
-}
-
-// ------------------------------------------------------------------ log
-
-class _Log extends StatelessWidget {
-  const _Log(this.s);
-  final AppState s;
-  @override
-  Widget build(BuildContext context) {
-    if (s.log.isEmpty) return Center(child: Text(t('log_empty'), style: const TextStyle(color: Sia.muted)));
-    return ListView.builder(
-      padding: const EdgeInsets.all(12),
-      itemCount: s.log.length,
-      itemBuilder: (_, i) {
-        final line = s.log[i];
-        final up = line.toUpperCase();
-        final color = up.contains('ERROR') || up.contains('FEHLER') ? Sia.bad : (up.contains('WARN') ? Sia.warn : Sia.text);
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Text(line, style: TextStyle(fontFamily: 'monospace', fontSize: 11.5, color: color)),
-        );
-      },
-    );
   }
 }
 

@@ -415,6 +415,33 @@ push_battery_allow	السماح بالاستثناء
 push_line	خط مفتوح مع الحاسوب
 push_line_on	يستمع إلى %1$s
 push_line_wait	لا يمكن الوصول: %1$s
+term_way	الطريق إلى الحاسوب: %1$s
+term_sealed	التشفير: %1$s
+term_unsealed	لا يوجد
+term_answer	أجاب الحاسوب بعد %1$s مللي ثانية
+term_found	الأسطر على الحاسوب: %1$s، يجري تحميل %2$s
+term_done	الأسطر المحمّلة: %1$s خلال %2$s ث
+term_failed	لم يُحمّل: %1$s
+term_live	مباشر
+term_reload	إعادة التحميل
+term_pause	إيقاف المتابعة
+term_resume	إلى أحدث سطر
+term_copy	نسخ السجل
+term_title	السجل كطرفية
+term_replay	التحميل مع التمرير
+term_once	مرة واحدة لكل زيارة للحاسوب
+term_always	كلما فُتح السجل
+term_speed	السرعة
+term_slow	قابل للقراءة
+term_normal	سريع
+term_fast	Matrix
+term_instant	فورًا بلا عرض
+term_color	الألوان
+term_green	أخضر الهاكر
+term_amber	كهرماني كما في 1983
+term_white	أبيض
+term_app	لون التطبيق
+term_wrap	لفّ الأسطر الطويلة
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)

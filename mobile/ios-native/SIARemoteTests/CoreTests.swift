@@ -275,7 +275,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(ach.items.filter { $0.unlocked == true }.count, first.achUnlocked)
         let events = try await api.events(since: 0)
         XCTAssertTrue(events.events.isEmpty)
-        _ = try await api.log()
+        _ = try await api.logPage()
     }
 
     func testDemoObeysAndAsksBeforeUnlocking() async throws {
@@ -469,5 +469,54 @@ final class CoreTests: XCTestCase {
     func testRoutesToPingAndChangeLog() {
         XCTAssertEqual(Route(url: URL(string: "steamidle://ping")!), .ping)
         XCTAssertEqual(Route(url: Route.changelog.url), .changelog)
+    }
+
+    // MARK: - v4.8.6: the log as a terminal (Android: mobile/test/log_terminal_test.dart)
+
+    /// A PC with numbered lines; `run` "" = one before v4.8.6.
+    @MainActor private final class LogPC {
+        var lines = (0..<250).map { "l\($0)" }
+        var run = "a"
+        var asked = 0
+        func fetch(_ n: Int, _ after: Int?) async throws -> LogPage {
+            asked += 1
+            let end = lines.count, low = run.isEmpty ? max(0, end - n) : after.map { min(end, $0) } ?? max(0, end - n), high = min(end, low + n)
+            let sent: JSON = ["lines": Array(lines[low..<high].reversed())]
+            return LogPage(run.isEmpty ? sent : sent.merging(["from": low, "to": high, "start": 0, "end": end, "run": run]) { $1 })
+        }
+    }
+
+    @MainActor func testTheLogRushesThroughAndStaysLive() async {
+        for run in ["a", ""] {
+            let pc = LogPC(), term = Terminal()
+            pc.run = run
+            await term.load(lines: 100, speed: 0, facts: { ["way"] }, reason: { _ in "" }, fetch: pc.fetch)
+            XCTAssertEqual(term.phase, .live); XCTAssertEqual(term.percent, 100)
+            XCTAssertEqual(term.text.split(separator: "\n").map(String.init), (150..<250).map { "l\($0)" })
+            XCTAssertEqual(term.rows.first?.kind, .command); XCTAssertEqual(term.rows.last?.kind, .ok)
+            pc.lines += ["new", "new"]
+            var same = await term.follow(lines: 100, fetch: pc.fetch)
+            XCTAssertTrue(same); XCTAssertTrue(term.text.hasSuffix("l249\nnew\nnew")); XCTAssertEqual(term.printed, 102)
+            same = await term.follow(lines: 100, fetch: pc.fetch)
+            XCTAssertTrue(same); XCTAssertEqual(term.printed, 102)
+            XCTAssertEqual(Set(term.rows.map(\.id)).count, term.rows.count)
+        }
+        let pc = LogPC(), term = Terminal()
+        await term.load(lines: 100, speed: 3000, facts: { [] }, reason: { _ in "" }, fetch: pc.fetch)
+        XCTAssertEqual(term.printed, 100); XCTAssertEqual(pc.asked, 5) // four pieces after the first question
+        pc.run = "b" // the PC program was started again
+        let same = await term.follow(lines: 100, fetch: pc.fetch)
+        XCTAssertFalse(same)
+    }
+
+    @MainActor func testTheLogSaysWhyItIsMissing() async throws {
+        let term = Terminal()
+        await term.load(lines: 100, speed: 0, facts: { [] }, reason: { _ in "why" }, fetch: { _, _ in throw ApiError.offline("") })
+        XCTAssertEqual(term.phase, .failed); XCTAssertEqual(term.rows.last?.kind, .failed); XCTAssertNil(term.percent)
+        XCTAssertTrue(try XCTUnwrap(term.rows.last?.text).contains("why"))
+        XCTAssertEqual(Terminal.news(["a", "b", "b"], ["b", "b", "c"]), ["c"])
+        XCTAssertEqual(Terminal.news(["a"], ["x", "y"]), ["x", "y"])
+        let p = try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"termSpeed":7,"termColor":"pink","termReplay":"always"}"#.utf8))
+        XCTAssertEqual(p.termSpeed, 150); XCTAssertEqual(p.termColor, "green"); XCTAssertEqual(p.termReplay, "always"); XCTAssertTrue(p.termWrap)
     }
 }

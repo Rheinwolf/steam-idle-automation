@@ -415,6 +415,33 @@ push_battery_allow	Uitzondering toestaan
 push_line	Open lijn naar de pc
 push_line_on	Luistert naar %1$s
 push_line_wait	Niet bereikbaar: %1$s
+term_way	Weg naar de pc: %1$s
+term_sealed	Versleuteling: %1$s
+term_unsealed	geen
+term_answer	De pc antwoordde na %1$s ms
+term_found	Regels op de pc: %1$s, %2$s worden geladen
+term_done	Regels geladen: %1$s in %2$s s
+term_failed	Niet geladen: %1$s
+term_live	live
+term_reload	Opnieuw laden
+term_pause	Niet meer volgen
+term_resume	Naar de nieuwste regel
+term_copy	Log kopiëren
+term_title	Log als terminal
+term_replay	Laden en doorrazen
+term_once	Eén keer per bezoek aan de pc
+term_always	Elke keer bij het openen
+term_speed	Snelheid
+term_slow	Meeleesbaar
+term_normal	Vlot
+term_fast	Matrix
+term_instant	Meteen, zonder show
+term_color	Kleuren
+term_green	Hackergroen
+term_amber	Amber zoals in 1983
+term_white	Wit
+term_app	Kleur van de app
+term_wrap	Lange regels afbreken
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

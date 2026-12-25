@@ -22,21 +22,28 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in home main home+ playtime achievements free library rank tripwire events ping changelog game/1245620 game/1245620+ start demo demo/library demo/game/900000001; do
+  for page in log home main home+ playtime achievements free library rank tripwire events ping changelog game/1245620 game/1245620+ start demo demo/library demo/game/900000001; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
-    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM SIMCTL_CHILD_SIA_MAIN
+    unset SIMCTL_CHILD_SIA_PAIR SIMCTL_CHILD_SIA_DEMO SIMCTL_CHILD_SIA_ROUTE SIMCTL_CHILD_SIA_BOTTOM SIMCTL_CHILD_SIA_MAIN SIMCTL_CHILD_SIA_TAB
     [ "${page%+}" = "$page" ] || export SIMCTL_CHILD_SIA_BOTTOM=1
     case "$page" in
       start) ;;
+      log) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=log ;; # v4.8.6: also as a video
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v4.6.7: no arrow to the overview
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;
       *) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;;
     esac
+    video=""
+    if [ "$page" = log ]; then
+      xcrun simctl io "$udid" recordVideo --codec h264 --force "$out/$lang-log.mp4" & video=$!
+      sleep 2
+    fi
     xcrun simctl launch "$udid" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
     sleep 9
+    [ -z "$video" ] || { kill -INT "$video"; wait "$video" || true; }
     xcrun simctl io "$udid" screenshot "$out/$lang-$(echo "$page" | tr / - | sed "s/+$/-end/").png"
   done
   # another app in front: now the Live Activity sits in the Dynamic Island

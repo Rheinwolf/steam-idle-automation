@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.8.6] – 2026-12-25
+
+### Added – Phone app: the log as a mini terminal
+- **Loading like in a hacker film:** Open *Log* and the real log of the PC rushes through line by line. Every status line is measured: the way to the PC, the encryption, how fast the PC answered, and how many of the lines are there, as a number and in percent.
+- **Stays live:** New lines appear at the bottom by themselves. Scroll up to read in peace, and one tap brings you back to the newest line. The whole log can be copied. After a restart of the program the PC also shows the last lines from before.
+- **No more “empty” by mistake:** The page said “The log is empty” even while it was still loading or the PC did not answer. Now it says what is going on and why. On the iPhone the background also fills the whole width again.
+- **Everything adjustable:** Speed (or no show at all), once per visit or every time, green, amber, white or the colour of the app, number of lines, font size and line wrapping.
+
 ## [4.7.9] – 2026-12-24
 
 ### Changed – Desktop app and phone app, nothing else

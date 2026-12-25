@@ -69,6 +69,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Cada ping é guardado:** O PC anota cada medição no banco de cache, e o celular carrega o histórico de lá, de um dia, uma semana ou tudo. Um celular novo ou um app reinstalado mostra as medições antigas na hora. No PC você pode desativar isso ou definir por quanto tempo os pings ficam.
 - **Duas direções:** Do celular para o PC quem cronometra é o celular; do PC para o celular, o PC. As duas são viagens de ida e volta, pois medir só a ida exigiria dois relógios iguais no milissegundo.
 
+## App para celular: o registro como mini terminal (4.8.6)
+
+- **Carrega como em filme de hacker:** Abra *Registro* e o registro real do PC passa linha por linha. Cada linha de status é medida: o caminho até o PC, a criptografia, a rapidez da resposta do PC e quantas linhas já chegaram, em número e em porcentagem.
+- **Continua ao vivo:** As novas linhas aparecem embaixo sozinhas. Role para cima para ler com calma, e um toque leva você de volta à linha mais recente. Dá para copiar o registro inteiro. Depois de reiniciar o programa, o PC também mostra as últimas linhas de antes.
+- **Chega de “vazio” por engano:** A página dizia “O registro está vazio” mesmo enquanto carregava ou quando o PC não respondia. Agora ela diz o que está acontecendo e por quê. No iPhone, o fundo volta a ocupar toda a largura.
+- **Tudo ajustável:** Velocidade (ou sem show), uma vez por visita ou sempre, verde, âmbar, branco ou a cor do app, número de linhas, tamanho da letra e quebra de linha.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.
