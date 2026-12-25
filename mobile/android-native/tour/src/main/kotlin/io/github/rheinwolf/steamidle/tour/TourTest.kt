@@ -43,7 +43,7 @@ class TourTest {
 
     /** One stop of the tour. When it fails the tour goes on with a fresh start of the app, so one run shows every problem. */
     private fun stop(name: String, visit: () -> Unit) = try { visit() } catch (e: Throwable) {
-        missed += "$name: $e at ${e.stackTrace.firstOrNull { it.methodName == "everyPage" || it.methodName == "page" }}"
+        missed += "$name: $e at ${e.stackTrace.firstOrNull { it.className == javaClass.name && it.methodName != "see" }}"
         again()
     }
 
@@ -51,14 +51,20 @@ class TourTest {
 
     private fun tap(text: String) = see(By.text(text)).click()
 
-    private fun page(tile: String, name: String, proof: BySelector) {
-        val down = phone.displayWidth / 2
-        for (i in 0..6) {
-            if (phone.wait(Until.hasObject(By.text(tile)), 1500)) break
-            phone.swipe(down, phone.displayHeight * 2 / 3, down, phone.displayHeight / 3, 25)
+    /** Opens a page through its tile on the start page of the PC, takes a picture and goes back. */
+    private fun page(tile: String, name: String) {
+        val across = phone.displayWidth / 2
+        for (i in 0..8) {
+            // only a tile in the upper part of the screen is safe from the bar at the bottom
+            val there = phone.wait(Until.findObject(By.text(tile)), 1500)
+            if (there != null && there.visibleCenter.y in phone.displayHeight / 6..phone.displayHeight * 7 / 10) break
+            phone.swipe(across, phone.displayHeight * 6 / 10, across, phone.displayHeight * 4 / 10, 40)
+            Thread.sleep(800) // the list rolls out
         }
-        tap(tile); see(proof); shoot(name)
-        phone.pressBack(); see(By.text("Lists"))
+        tap(tile)
+        assertTrue("$tile did not open", phone.wait(Until.gone(By.text("GAMING-PC")), 15_000))
+        see(By.text(tile)); shoot(name)
+        phone.pressBack(); see(By.text("GAMING-PC")); see(By.text("Lists"))
     }
 
     @Test
@@ -81,7 +87,7 @@ class TourTest {
         stop("log") { tap("Log"); shoot("log") }
         stop("settings of the PC") { tap("Settings"); shoot("pc-settings"); tap("Overview"); see(By.text("GAMING-PC")) }
         for ((tile, name) in listOf("Playtime" to "playtime", "Achievements" to "achievements", "Free packages" to "free", "Library" to "library"))
-            stop(name) { page(tile, name, By.desc("Back")) }
+            stop(name) { page(tile, name) }
 
         // press the stop button of the running playtime mode: the PC follows and the button turns into "start"
         stop("start and stop") {
