@@ -18,7 +18,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT / "packaging")]
 
 import net_l10n  # noqa: E402
 from steam_idle import (config as cfg, folder_merge, folder_move, i18n_net, licence, net_desk as nd, net_watch as nw,  # noqa: E402
-                        problems, scheduler as sch, steam_state)
+                        problems, safe_store, scheduler as sch, steam_state)
 from steam_idle.headless import Engine, Options  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
@@ -193,7 +193,9 @@ class DeskTests(Folder):
         self.assertIn(["unsure", "net_li_time_nokey", 0], report["lines"])
         # with a key, but the games had just been started: no number from before
         self.pending = {10: 0, 20: 0}
-        cfg.set_data_dir(Path(tempfile.mkdtemp(dir=cfg.DATA_DIR)))
+        fresh = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(fresh.cleanup)
+        cfg.set_data_dir(Path(fresh.name))
         desk = self.desk()
         self.minutes(desk, 4)
         self.outage(desk, 20)
@@ -240,7 +242,7 @@ class DeskTests(Folder):
         desk = self.desk()
         self.minutes(desk, 1)
         self.assertEqual(desk.status()["state"], "checking")
-        (cfg.DATA_DIR / nd.STATE_FILE).write_text('{"report": {"id": "x", "games": 3}, "meter": 5}', "utf-8")
+        safe_store.atomic_write_json(cfg.DATA_DIR / nd.STATE_FILE, {"report": {"id": "x", "games": 3}, "meter": 5})
         desk = self.desk()
         self.minutes(desk, 1)
         self.assertEqual(desk.status()["report"], None)
