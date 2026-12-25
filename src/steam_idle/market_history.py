@@ -52,6 +52,7 @@ CHOICES = {"mh_scope": mc.SCOPES + ("own",), "mh_order": ORDERS, "mh_days": EVER
 
 OFF, IDLE, RUNNING, PAUSED, RESTING, WAITING = mc.OFF, mc.IDLE, mc.RUNNING, mc.PAUSED, mc.RESTING, mc.WAITING
 LISTING, BUSY_INVENTORY, BUSY_MARKET, NO_LIST, FULL, NO_ROOM = "listing", "inventory", "market", "no_list", "full", "no_room"
+BUSY_WATCH = "watch"            # v4.9.9: the price alarm looks at its list
 
 
 def options_from(settings: Any) -> dict[str, Any]:

@@ -460,6 +460,28 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `mh_rest_minutes` | 5 | Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.8.2) |
 | `mh_cap_gb` | 10 | Dit bestand mag hoogstens zo groot worden (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Altijd vrij laten op de schijf (GB) (4.8.2) |
+| `mw_on` | on | Prijsalarm – Prijzen van de volglijst controleren (aanbevolen) (4.9.9) |
+| `mw_minutes` | 30 | Prijsalarm – Controleren elke … minuten (4.9.9) |
+| `mw_desktop` | on | Prijsalarm – Melding op deze pc (4.9.9) |
+| `mw_phone` | on | Prijsalarm – Melding op de telefoon (4.9.9) |
+| `mw_quiet` | off | Prijsalarm – Stille uren: in deze tijd geen alarm (4.9.9) |
+| `mw_quiet_from` | 22 | Prijsalarm – Stil vanaf (uur) (4.9.9) |
+| `mw_quiet_to` | 8 | Prijsalarm – Stil tot (uur) (4.9.9) |
+| `mw_quiet_do` | later | Prijsalarm – Alarmen uit de stille uren (4.9.9) |
+| `mw_new_drop` | 10 | Prijsalarm – Melden als het … % daalt (0 = nee) (4.9.9) |
+| `mw_new_rise` | 0 | Prijsalarm – Melden als het … % stijgt (0 = nee) (4.9.9) |
+| `mw_new_days` | 7 | Prijsalarm – De verandering telt binnen (4.9.9) |
+| `mw_new_once` | off | Prijsalarm – Maar één keer melden, dan uitschakelen (4.9.9) |
+| `mw_source` | lowest | Prijsalarm – Welke prijs telt (4.9.9) |
+| `mw_confirm` | 1 | Prijsalarm – Pas melden na zoveel controles achter elkaar (4.9.9) |
+| `mw_rearm` | 3 | Prijsalarm – Weer klaar zodra de prijs … % is teruggegaan (4.9.9) |
+| `mw_more` | 10 | Prijsalarm – Opnieuw melden als de prijs nog eens … % verandert (0 = nee) (4.9.9) |
+| `mw_repeat_hours` | 0 | Prijsalarm – Elke … uur herinneren zolang het duurt (0 = nee) (4.9.9) |
+| `mw_min_sold` | 0 | Prijsalarm – Alleen melden als er in 24 uur minstens zoveel zijn verkocht (4.9.9) |
+| `mw_pause` | 8 | Prijsalarm – Pauze tussen twee vragen (seconden) (4.9.9) |
+| `mw_adapt` | on | Prijsalarm – Na ‘te veel verzoeken’ vanzelf langzamer vragen (4.9.9) |
+| `mw_rest_minutes` | 5 | Prijsalarm – Pauze na "te veel verzoeken" (minuten, verdubbelt telkens) (4.9.9) |
+| `mw_log_most` | 200 | Prijsalarm – Zoveel eerdere alarmen bewaren (4.9.9) |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
 ## Telefoonbediening
@@ -510,6 +532,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `started` = Er is iets gestart |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
+| `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token van je bot / Nummer van de chat of @kanaal / Onderwerp van een groep (nummer, 0 = geen) |
+| `out_home_way` | `panel` | Home Assistant: Komt aan als: `panel` = Melding in Home Assistant, `notify` = Bericht naar een apparaat (notify), `event` = Gebeurtenis voor automatiseringen, `webhook` = Webhook (zonder token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Adres van Home Assistant / Langdurig toegangstoken / Dienst, bijvoorbeeld mobile_app_mijn_telefoon / ID van de webhook (geheim houden) |
+| `out_web_url` / `out_web_token` | – | Eigen adres (webhook): Adres (https://…) / Toegangstoken (optioneel, gaat mee als Bearer) |
+| `out_web_form` | `json` | Formaat: `json` = JSON met alle details, `slack` = Slack (ook Mattermost, Rocket.Chat), `text` = Gewone tekst |
+| `out_home_alive` / `out_web_alive` | 0 | Levensteken elke (minuten, 0 = geen) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | uit / 22 / 8 | Stille uren: komen zonder geluid aan / Stil vanaf (uur) / Stil tot (uur) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / uit / 200 | Voltooide spellen verzamelen (minuten, 0 = meteen melden) / Naam van deze pc noemen / Hoogstens zoveel berichten per dag |
 | `phone_login` (4.4.6) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
 | `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |

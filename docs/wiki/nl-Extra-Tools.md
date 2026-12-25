@@ -32,6 +32,11 @@ Idlet games die nog kaarten laten vallen en controleert je badgepagina elke 20 m
 - **‘Hoe vaak bijwerken’:** je eigen voorwerpen (elke dag) en de hele markt (elke 7 dagen, eerst 30) hebben nu elk een eigen interval, van dagelijks tot jaarlijks of alleen met de hand. Voordat de hele markt elke dag wordt geladen, waarschuwt het programma met cijfers: ongeveer 14 GB download per maand.
 - **Eén keer geladen, gratis aangevuld:** daarna voegt elke update van de marktlijst de nieuwe prijs toe. De marktweergave heeft een kolom van 30 dagen, en een grafiek opent zonder Steam opnieuw te vragen.
 
+### Een volglijst met prijsalarm voor de Steam-markt (4.9.9)
+- **“Volglijst” in de inventaris:** zet er voorwerpen op met een rechtermuisklik, uit je inventaris of de hele markt, of met de link van een marktpagina. Per voorwerp kies je een laagste en hoogste gewenste prijs, een verandering in procenten, de periode en een eigen interval.
+- **Het meldt alleen:** het alarm koopt en verkoopt nooit iets en vraagt Steam zonder je aanmelding. Het meldt zich één keer, is weer klaar als de prijs is teruggegaan en komt op de pc en de telefoon. In de stille uren wacht het tot die voorbij zijn.
+- **“Prijsalarm” in de instellingen:** hoe vaak het controleert, welke prijs telt, hoeveel controles achter elkaar nodig zijn, herinneringen, stille uren en de pauze tussen twee vragen. Wordt het Steam te veel, dan gaat het vanzelf langzamer.
+
 ### De inventaris onthoudt alles (4.7.6)
 - **Inhoud en prijzen blijven:** de pagina Inventaris opent meteen met de laatst bekende stand, ook zonder internet of aanmelding. Oude prijzen worden grijs in plaats van te verdwijnen. Er wordt nooit op basis van een oude prijs verkocht; eerst wordt Steam opnieuw gevraagd.
 - **‘Prijsverloop’:** rechtsklikken op een voorwerp toont de grafiek met verkochte aantallen; daarnaast zijn er een kolom met de trend over 30 dagen en export als CSV. ‘Waardeverloop’ laat zien wat je inventaris van dag tot dag waard was.
@@ -136,3 +141,34 @@ Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte 
 
 ## 🔎 Zoeken in elke kolom (3.0.2)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).
+
+## Berichten naar Discord, Telegram en meer (4.9.8)
+
+Alles staat uit totdat je het aanzet, en je gebruikt je eigen toegang; er zit geen gedeelde dienst tussen. Discord en Telegram kunnen lezen wat daar aankomt. Adressen en tokens worden versleuteld opgeslagen en staan nooit in het logboek.
+
+- **Vier nieuwe plekken voor berichten:** Discord, Telegram, Home Assistant en elke eigen webhook (n8n, Node-RED, Slack …). Voltooide spellen, stops, gratis pakketten, Steam-evenementen, internetstoringen en het ochtendrapport komen daar aan, ook zonder telefoon.
+- **Iedereen gebruikt zijn eigen toegang:** er zit geen gedeelde dienst tussen en alles staat uit totdat je het aanzet. Adressen en tokens worden versleuteld opgeslagen en in het logboek onleesbaar gemaakt.
+- **Elke plek heeft eigen regels:** welke berichten, met of zonder spelnamen, stil of niet. Rusttijden, verzamelen en een daglimiet gelden voor alle. Home Assistant en je eigen adres kunnen ook regelmatig een levensteken krijgen.
+- **Eerst testen, dan vertrouwen:** elke plek heeft een testknop en zegt duidelijk wat er mis is. De Telegram-chat vind je met één druk op de knop. Hangt een dienst, dan gaan de andere en de spellen door.
+
+### Discord
+
+1. In Discord: klik met rechts op je kanaal → Kanaal bewerken → Integraties → Webhooks → Nieuwe webhook.
+2. Kopieer de webhook-URL en plak die hierboven.
+3. Stuur een test en zet het daarna aan.
+
+### Telegram
+
+1. Schrijf in Telegram /newbot aan @BotFather, kies een naam en plak het token hierboven.
+2. Open je nieuwe bot, tik op Start en schrijf er iets aan.
+3. Druk op ‘Mijn chat zoeken’, stuur een test en zet het daarna aan.
+
+### Home Assistant
+
+1. Open in Home Assistant je profiel → Beveiliging → maak een langdurig toegangstoken en plak het hierboven. De weg ‘webhook’ heeft geen token nodig, alleen de ID van de webhook-trigger.
+2. Stuur een test en zet het daarna aan.
+Als gebeurtenis (steam_idle_message) of webhook kunnen je automatiseringen reageren op kind, title en text.
+
+### Eigen adres (webhook)
+
+Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Mattermost of een eigen script. Buiten je thuisnetwerk moet het adres met https beginnen.

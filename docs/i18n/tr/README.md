@@ -434,6 +434,8 @@ steam-idle serve playtime
 | 4.9.5 | Telefonları yönet: eşleştirilmiş tüm telefonların listesi, her biri için yetkiler (yalnızca bakma, kumanda, yönetici), tek tek çıkarma | ✅ |
 | 4.9.6 | PC ile telefonlar arasında mesajlaşma: tekli ve grup sohbetleri, uçtan uca şifreli | ✅ |
 | 4.9.7 | Çubuklu ve kendi hedefi olan başarım setleri; elle açma ulaşılamayanları atlar | ✅ |
+| 4.9.8 | Discord, Telegram, Home Assistant veya kendi adresinize bildirim, her biri kendi bildirim seçimi ve deneme düğmesiyle | ✅ |
+| 4.9.9 | Steam pazarındaki eşyalar için PC ve telefonda fiyat alarmlı bir izleme listesi | ✅ |
 | 5.0.0 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
 
 ## Topluluk

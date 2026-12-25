@@ -36,7 +36,7 @@ ALARM_ID = "sia-offline"
 
 TELL = ("game", "finished", "stopped", "standby", "free", "notice", "offline", "started")
 DEFAULT_TELL = TELL[:-1]
-OWN_SWITCH = ("morning", "net")       # switched on and off in their own settings, not in "push_tell"
+OWN_SWITCH = ("morning", "net", "price")       # switched on and off in their own settings, not in "push_tell"
 SWITCHES = {"push_enabled": False, "push_offline_running": True, "push_names": True, "push_pc_name": False,
             "push_quiet": False, "push_alarm_loud": False, "push_click": True}
 # key: (default, lowest, highest)
@@ -45,7 +45,7 @@ LIMITS = {"push_offline_minutes": (30, 20, 1440), "push_collect_minutes": (5, 0,
 MODES = ("playtime", "achievements", "free")
 TAGS = {"game": "video_game", "finished": "white_check_mark", "stopped": "warning", "standby": "hourglass",
         "free": "gift", "notice": "bell", "started": "arrow_forward", "morning": "sunrise", "offline": "rotating_light",
-        "back": "satellite", "net": "satellite", "test": "tada"}
+        "back": "satellite", "net": "satellite", "price": "moneybag", "test": "tada"}
 
 LOOK_SECONDS = 10.0         # how often the state of the runs is compared
 GRACE_SECONDS = 180.0       # after a start the runs may still be coming back: keep an old alarm that long
@@ -204,6 +204,67 @@ class Message:
     done: Optional[Callable[[bool], None]] = None
 
 
+class News:
+    """Turns successive states of the runs into sentences; finished games wait a little and come together.
+
+    ``put(kind, text)`` takes them. Used by :class:`PhonePush` and by every target of :mod:`outlets`."""
+
+    MODES = MODES
+
+    def __init__(self, tr: Callable[[], Callable[..., str]], clock: Callable[[], float],
+                 put: Callable[[str, str], None]) -> None:
+        self._tr, self._clock, self._put = tr, clock, put
+        self.reset()
+
+    def reset(self) -> None:
+        self._feed = EventFeed(maxlen=1)
+        self._games: list[str] = []         # finished games that wait to be told together
+        self._free = 0
+        self._flush_at = 0.0
+
+    def look(self, status: dict, tell: list[str], collect_minutes: int, names: bool) -> None:
+        single = ("game_finished", "free_claimed")      # the last game belongs before "all done"
+        for event in sorted(self._feed.observe(status), key=lambda e: e["kind"] not in single):
+            self._event(event, tell, collect_minutes, names)
+
+    def tick(self, names: bool) -> None:
+        if self._flush_at and self._clock() >= self._flush_at:
+            self.flush(names)
+
+    def _event(self, event: dict, tell: list[str], collect_minutes: int, names: bool) -> None:
+        t, kind = self._tr(), event["kind"]
+        if kind == "game_finished":
+            if "game" in tell:
+                self._games.append(str(event.get("name") or event.get("appid") or ""))
+                self._flush_at = self._flush_at or self._clock() + collect_minutes * 60
+            return
+        if kind == "free_claimed":
+            if "free" in tell:
+                self._free += int(event.get("count") or 0)
+                self._flush_at = self._flush_at or self._clock() + collect_minutes * 60
+            return
+        mode, _sep, what = kind.partition("_")
+        if mode in MODES and what in tell:
+            self.flush(names)       # first the last games, then "all done"
+            name = t("view_free") if mode == "free" else t("autostart_mode_" + mode)
+            self._put(what, t("pp_msg_" + what, mode=re.sub(r"^\W+", "", name)))
+
+    def flush(self, names: bool) -> None:
+        games, free, self._games, self._free, self._flush_at = self._games, self._free, [], 0, 0.0
+        t = self._tr()
+        if games:
+            if not names:
+                text = t("pp_msg_count", count=len(games))
+            elif len(games) == 1:
+                text = t("pp_msg_game", name=games[0])
+            else:
+                listed = ", ".join(games[:8]) + (" …" if len(games) > 8 else "")
+                text = t("pp_msg_games", count=len(games), names=listed)
+            self._put("game", text)
+        if free:
+            self._put("free", t("pp_msg_free", count=free))
+
+
 # -- the part the programs use ----------------------------------------------------------------------
 class PhonePush:
     """``settings()``/``tr()`` = current settings and translator, ``status()`` = ``remote_status`` of the
@@ -215,11 +276,8 @@ class PhonePush:
                  clock: Callable[[], float] = time.time) -> None:
         self._settings, self._tr, self._status, self._save, self._log = settings, tr, status, save, log
         self._folder, self._opener, self._clock = folder, opener, clock
-        self._feed = EventFeed(maxlen=1)
+        self._news = News(tr, clock, lambda kind, text: self._put(Message(kind, text)))
         self._next_look = 0.0
-        self._games: list[str] = []         # finished games that wait to be told together
-        self._free = 0
-        self._flush_at = 0.0
         self._running = False
         self._started = clock()
         self._cond = threading.Condition()
@@ -251,14 +309,13 @@ class PhonePush:
         while self._notes:
             self._log(self._notes.popleft())
         if not o["push_enabled"]:
-            self._feed = EventFeed(maxlen=1)
+            self._news.reset()
             return
         if now >= self._next_look:
             begin = time.monotonic()
             self._look(o)
             self._next_look = now + max(LOOK_SECONDS, 50 * (time.monotonic() - begin))
-        if self._flush_at and self._clock() >= self._flush_at:
-            self._flush()
+        self._news.tick(o["push_names"])
 
     def options_changed(self) -> None:
         self._take(options_from(self._settings()))
@@ -297,7 +354,9 @@ class PhonePush:
 
     def close(self, *, update: bool = False, wait: float = CLOSE_SECONDS) -> None:
         """The program ends. For an update the alarm stays: it rings when the new version never comes up."""
-        self._flush()
+        o = options_from(self._settings())
+        if o["push_enabled"]:
+            self._news.flush(o["push_names"])
         with self._cond:
             self._closing = True
             self._alarm_want = None if update or not self._alarm_at else False
@@ -360,9 +419,7 @@ class PhonePush:
     def _look(self, o: dict[str, Any]) -> None:
         status = self._status()
         self._running = any(bool((status.get(m) or {}).get("running")) for m in MODES)
-        single = ("game_finished", "free_claimed")      # the last game belongs before "all done"
-        for event in sorted(self._feed.observe(status), key=lambda e: e["kind"] not in single):
-            self._event(event, o)
+        self._news.look(status, o["push_tell"], o["push_collect_minutes"], o["push_names"])
         want = "offline" in o["push_tell"] and (self._running or not o["push_offline_running"])
         with self._cond:
             if want:
@@ -371,41 +428,6 @@ class PhonePush:
                 self._alarm_want = False if self._alarm_at else None
             if self._alarm_want is not None:
                 self._begin()
-
-    def _event(self, event: dict, o: dict[str, Any]) -> None:
-        t, kind, tell = self._tr(), event["kind"], o["push_tell"]
-        if kind == "game_finished":
-            if "game" in tell:
-                self._games.append(str(event.get("name") or event.get("appid") or ""))
-                self._flush_at = self._flush_at or self._clock() + o["push_collect_minutes"] * 60
-            return
-        if kind == "free_claimed":
-            if "free" in tell:
-                self._free += int(event.get("count") or 0)
-                self._flush_at = self._flush_at or self._clock() + o["push_collect_minutes"] * 60
-            return
-        mode, _sep, what = kind.partition("_")
-        if mode in MODES and what in tell:
-            self._flush()           # first the last games, then "all done"
-            name = t("view_free") if mode == "free" else t("autostart_mode_" + mode)
-            self._put(Message(what, t("pp_msg_" + what, mode=re.sub(r"^\W+", "", name))))
-
-    def _flush(self) -> None:
-        games, free, self._games, self._free, self._flush_at = self._games, self._free, [], 0, 0.0
-        o, t = options_from(self._settings()), self._tr()
-        if not o["push_enabled"]:
-            return
-        if games:
-            if not o["push_names"]:
-                text = t("pp_msg_count", count=len(games))
-            elif len(games) == 1:
-                text = t("pp_msg_game", name=games[0])
-            else:
-                names = ", ".join(games[:8]) + (" …" if len(games) > 8 else "")
-                text = t("pp_msg_games", count=len(games), names=names)
-            self._put(Message("game", text))
-        if free:
-            self._put(Message("free", t("pp_msg_free", count=free)))
 
     def _put(self, message: Message) -> None:
         message.at = self._clock()

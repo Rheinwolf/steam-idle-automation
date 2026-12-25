@@ -32,6 +32,11 @@ Idles games that still have card drops and checks your badges page every 20 minu
 - **“How often to update”:** Your own items (daily) and the whole market (every 7 days, was 30) now have an interval each, from daily to yearly or only by hand. Before the whole market is loaded every day, the program warns you with numbers: about 14 GB of download a month.
 - **Loaded once, continued for free:** After that, every update of the market list adds the new price. The market view has a 30-day column, and a chart opens without asking Steam again.
 
+### A watch list with a price alarm for the Steam market (4.9.9)
+- **“Watch list” in the inventory:** Put items on it with a right-click, from your inventory or the whole market, or by the link of a market page. For each one you choose a lowest and a highest wish price, a rise or fall in percent, the time span and its own interval.
+- **It only tells you:** The alarm never buys or sells anything and asks Steam without your login. It rings once, is ready again when the price has gone back, and comes to the PC and the phone. In the quiet hours it waits until they are over.
+- **“Price alarm” in the settings:** How often it checks, which price counts, how many checks in a row it takes, reminders, quiet hours and the pause between two questions. Under heavy load it slows down by itself.
+
 ### The inventory remembers everything (4.7.6)
 - **Contents and prices stay:** The Inventory page opens at once with what it knew last, even offline or without a sign-in. Old prices turn grey instead of disappearing. Nothing is ever sold by an old price; Steam is asked again first.
 - **“Price history”:** Right-click an item for its chart with pieces sold, a 30-day trend column, and export as CSV. “Worth over time” shows what your inventory was worth day by day.
@@ -136,3 +141,34 @@ Own main tab after **📊 Statistics**: searches the whole cached Steam catalog 
 
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).
+
+## News to Discord, Telegram and more (4.9.8)
+
+Everything is off until you switch it on, and you use accounts of your own; there is no shared service in between. Discord and Telegram can read what is sent there. Addresses and tokens are stored encrypted and never appear in the log.
+
+- **Four more places for the news:** Discord, Telegram, Home Assistant and any webhook of your own (n8n, Node-RED, Slack …). Finished games, stops, free packages, Steam events, internet outages and the morning report go there, also without a phone.
+- **Everybody uses their own access:** there is no shared service in between, and everything is off until you switch it on. Addresses and tokens are stored encrypted and blackened in the log.
+- **Every place has its own rules:** which messages, with or without names of games, silent or not. Quiet hours, collecting and a daily limit apply to all. Home Assistant and your own address can also get a regular sign of life.
+- **Test before you trust:** each place has a test button and says in plain words what is wrong. The Telegram chat is found at the press of a button. If one service hangs, the others and the games carry on.
+
+### Discord
+
+1. In Discord: right-click your channel → Edit Channel → Integrations → Webhooks → New Webhook.
+2. Copy the webhook URL and paste it above.
+3. Send a test, then switch it on.
+
+### Telegram
+
+1. In Telegram, write /newbot to @BotFather, pick a name and paste the token above.
+2. Open your new bot, tap Start and write it anything.
+3. Press “Find my chat”, send a test, then switch it on.
+
+### Home Assistant
+
+1. In Home Assistant, open your profile → Security → create a long-lived access token and paste it above. The way “webhook” needs no token, only the ID of the webhook trigger.
+2. Send a test, then switch it on.
+As an event (steam_idle_message) or webhook, your automations can react to kind, title and text.
+
+### Your own address (webhook)
+
+For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermost or a script of your own. Outside your home network the address has to start with https.

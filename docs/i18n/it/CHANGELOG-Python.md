@@ -11,6 +11,20 @@ Una versione assente qui non contiene modifiche a questo programma.
 - **Perché conta per gli aggiornamenti:** Mentre la vecchia versione si chiude, passa il testimone alla nuova. Un arresto in quel momento avrebbe potuto impedirlo.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.9] – 2026-12-25
+
+### Aggiunto – Una lista osservati con avviso di prezzo per il mercato di Steam
+- **«Lista osservati» nell’inventario:** aggiungi oggetti con il clic destro, dal tuo inventario o da tutto il mercato, oppure con il link di una pagina del mercato. Per ognuno scegli un prezzo desiderato minimo e massimo, una variazione in percentuale, il periodo e un intervallo proprio.
+- **Avvisa soltanto:** l’avviso non compra e non vende mai nulla e interroga Steam senza il tuo accesso. Si fa sentire una volta, è di nuovo pronto quando il prezzo è tornato indietro e arriva su PC e telefono. Nelle ore di silenzio aspetta che finiscano.
+- **«Avviso di prezzo» nelle impostazioni:** ogni quanto controlla, quale prezzo conta, quanti controlli di fila servono, promemoria, ore di silenzio e la pausa tra due domande. Se è troppo per Steam, rallenta da solo.
+- **Tests:** +27 (`tests/test_market_watch.py`)
+
+## [4.9.8] – 2026-12-25
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
 ## [4.9.7] – 2026-12-25
 
 ### Set di obiettivi con traguardi

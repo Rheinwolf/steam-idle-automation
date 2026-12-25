@@ -460,6 +460,28 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `mh_rest_minutes` | 5 | Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (4.8.2) |
 | `mh_cap_gb` | 10 | Tamaño máximo de este archivo (GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | Dejar siempre libre en la unidad (GB) (4.8.2) |
+| `mw_on` | on | Alarma de precio – Comprobar los precios de la lista de seguimiento (recomendado) (4.9.9) |
+| `mw_minutes` | 30 | Alarma de precio – Comprobar cada … minutos (4.9.9) |
+| `mw_desktop` | on | Alarma de precio – Mensaje en este PC (4.9.9) |
+| `mw_phone` | on | Alarma de precio – Mensaje en el teléfono (4.9.9) |
+| `mw_quiet` | off | Alarma de precio – Horas de silencio: sin alarmas en ese tiempo (4.9.9) |
+| `mw_quiet_from` | 22 | Alarma de precio – Silencio desde (hora) (4.9.9) |
+| `mw_quiet_to` | 8 | Alarma de precio – Silencio hasta (hora) (4.9.9) |
+| `mw_quiet_do` | later | Alarma de precio – Alarmas de las horas de silencio (4.9.9) |
+| `mw_new_drop` | 10 | Alarma de precio – Avisar cuando baje un … % (0 = no) (4.9.9) |
+| `mw_new_rise` | 0 | Alarma de precio – Avisar cuando suba un … % (0 = no) (4.9.9) |
+| `mw_new_days` | 7 | Alarma de precio – El cambio cuenta dentro de (4.9.9) |
+| `mw_new_once` | off | Alarma de precio – Avisar una sola vez y luego desactivar (4.9.9) |
+| `mw_source` | lowest | Alarma de precio – Qué precio cuenta (4.9.9) |
+| `mw_confirm` | 1 | Alarma de precio – Avisar solo tras tantas comprobaciones seguidas (4.9.9) |
+| `mw_rearm` | 3 | Alarma de precio – Lista de nuevo cuando el precio haya vuelto un … % (4.9.9) |
+| `mw_more` | 10 | Alarma de precio – Avisar otra vez si el precio se mueve otro … % (0 = no) (4.9.9) |
+| `mw_repeat_hours` | 0 | Alarma de precio – Recordar cada … horas mientras dure (0 = no) (4.9.9) |
+| `mw_min_sold` | 0 | Alarma de precio – Avisar solo si se vendieron al menos tantos en 24 horas (4.9.9) |
+| `mw_pause` | 8 | Alarma de precio – Pausa entre dos preguntas (segundos) (4.9.9) |
+| `mw_adapt` | on | Alarma de precio – Ir más despacio por sí solo tras «demasiadas solicitudes» (4.9.9) |
+| `mw_rest_minutes` | 5 | Alarma de precio – Pausa tras «demasiadas solicitudes» (minutos, se duplica cada vez) (4.9.9) |
+| `mw_log_most` | 200 | Alarma de precio – Cuántas alarmas anteriores guardar (4.9.9) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil
@@ -510,6 +532,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `push_alarm_loud` | no | La alarma de desconexión puede sonar incluso entonces |
 | `push_day_max` | 100 | Máximo de mensajes al día |
 | `push_click` | sí | Al tocar un mensaje se abre nuestra app |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | no | Avisos a Discord, Telegram y más – Enviar avisos aquí (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Qué se avisa: `game` = Un juego ha alcanzado su meta, `finished` = Todo terminado, `stopped` = Detenido con trabajo pendiente, `standby` = Esperando juegos nuevos, `free` = Paquetes gratuitos nuevos añadidos, `event` = Eventos de Steam (ofertas, pegatinas, fechas), `check` = Alarma: vigilar el tiempo de juego, `limit` = Todas las plazas de Steam están ocupadas, `net` = Corte de internet, `morning` = Informe de buenos días, `price` = Alarma de precio, `started` = Algo se ha iniciado |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sí | Mencionar los nombres de los juegos |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | no | Llegar siempre sin sonido |
+| `out_discord_url` / `out_discord_card` | – / sí | Discord: URL del webhook (mantenla en secreto) / Como tarjeta de color en vez de texto simple |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token de tu bot / Número del chat o @canal / Tema de un grupo (número, 0 = ninguno) |
+| `out_home_way` | `panel` | Home Assistant: Llega como: `panel` = Aviso en Home Assistant, `notify` = Mensaje a un dispositivo (notify), `event` = Evento para automatizaciones, `webhook` = Webhook (sin token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Dirección de Home Assistant / Token de acceso de larga duración / Servicio, por ejemplo mobile_app_mi_movil / ID del webhook (mantenlo en secreto) |
+| `out_web_url` / `out_web_token` | – | Tu propia dirección (webhook): Dirección (https://…) / Token de acceso (opcional, se envía como Bearer) |
+| `out_web_form` | `json` | Formato: `json` = JSON con todos los detalles, `slack` = Slack (también Mattermost, Rocket.Chat), `text` = Texto simple |
+| `out_home_alive` / `out_web_alive` | 0 | Señal de vida cada (minutos, 0 = ninguna) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | no / 22 / 8 | Horas de silencio: llegan sin sonido / Silencio desde (hora) / Silencio hasta (hora) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / no / 200 | Agrupar juegos terminados durante (minutos, 0 = al momento) / Mencionar el nombre de este PC / Máximo de mensajes al día |
 | `phone_login` (4.4.6) | sí | Inicio de sesión en Steam con el móvil: Permitir iniciar sesión con el móvil |
 | `phone_login_keep` | sí | Guardar este inicio de sesión cifrado y renovarlo solo |
 | `phone_login_notify` | sí | Avisar al móvil cuando haga falta iniciar sesión |

@@ -434,6 +434,8 @@ steam-idle serve playtime
 | 4.9.5 | Gestire i telefoni: elenco di tutti i telefoni associati, permessi per ognuno (sola lettura, controllo, admin), scollegarne uno solo | ✅ |
 | 4.9.6 | Messenger tra il PC e i telefoni: chat singole e di gruppo, cifrate end-to-end | ✅ |
 | 4.9.7 | Set di obiettivi con barre e traguardo proprio; lo sblocco a mano salta ciò che è irraggiungibile | ✅ |
+| 4.9.8 | Notizie su Discord, Telegram, Home Assistant o un tuo indirizzo, ognuno con la propria scelta di messaggi e un pulsante di prova | ✅ |
+| 4.9.9 | Una lista osservati per gli oggetti del mercato di Steam con avviso di prezzo su PC e telefono | ✅ |
 | 5.0.0 | Niente più raro arresto all'apertura o alla chiusura della finestra | ✅ |
 
 ## Comunità

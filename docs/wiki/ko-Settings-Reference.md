@@ -460,6 +460,28 @@
 | `mh_rest_minutes` | 5 | "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (4.8.2) |
 | `mh_cap_gb` | 10 | 이 파일의 최대 크기(GB) (4.8.2) |
 | `mh_min_free_gb` | 5 | 드라이브에 항상 남겨 둘 공간(GB) (4.8.2) |
+| `mw_on` | on | 가격 알림 – 관심 목록의 가격 확인 (권장) (4.9.9) |
+| `mw_minutes` | 30 | 가격 알림 – 확인 간격(분) (4.9.9) |
+| `mw_desktop` | on | 가격 알림 – 이 PC에 메시지 표시 (4.9.9) |
+| `mw_phone` | on | 가격 알림 – 휴대폰에 메시지 표시 (4.9.9) |
+| `mw_quiet` | off | 가격 알림 – 방해 금지 시간: 이 시간에는 알림 없음 (4.9.9) |
+| `mw_quiet_from` | 22 | 가격 알림 – 조용한 시간 시작(시) (4.9.9) |
+| `mw_quiet_to` | 8 | 가격 알림 – 조용한 시간 끝(시) (4.9.9) |
+| `mw_quiet_do` | later | 가격 알림 – 방해 금지 시간의 알림 (4.9.9) |
+| `mw_new_drop` | 10 | 가격 알림 – 이만큼(%) 내리면 알림 (0 = 안 함) (4.9.9) |
+| `mw_new_rise` | 0 | 가격 알림 – 이만큼(%) 오르면 알림 (0 = 안 함) (4.9.9) |
+| `mw_new_days` | 7 | 가격 알림 – 변동을 계산하는 기간 (4.9.9) |
+| `mw_new_once` | off | 가격 알림 – 한 번만 알리고 끄기 (4.9.9) |
+| `mw_source` | lowest | 가격 알림 – 기준 가격 (4.9.9) |
+| `mw_confirm` | 1 | 가격 알림 – 연속으로 이만큼 확인된 뒤에만 알림 (4.9.9) |
+| `mw_rearm` | 3 | 가격 알림 – 가격이 이만큼(%) 되돌아오면 다시 준비 (4.9.9) |
+| `mw_more` | 10 | 가격 알림 – 가격이 이만큼(%) 더 움직이면 다시 알림 (0 = 안 함) (4.9.9) |
+| `mw_repeat_hours` | 0 | 가격 알림 – 계속되는 동안 이 시간마다 다시 알림 (0 = 안 함) (4.9.9) |
+| `mw_min_sold` | 0 | 가격 알림 – 24시간 동안 최소 이만큼 팔렸을 때만 알림 (4.9.9) |
+| `mw_pause` | 8 | 가격 알림 – 질문 사이 간격(초) (4.9.9) |
+| `mw_adapt` | on | 가격 알림 – “요청이 너무 많음” 이후 자동으로 느리게 (4.9.9) |
+| `mw_rest_minutes` | 5 | 가격 알림 – "요청이 너무 많음" 이후 휴식(분, 매번 두 배) (4.9.9) |
+| `mw_log_most` | 200 | 가격 알림 – 보관할 지난 알림 수 (4.9.9) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨
@@ -510,6 +532,19 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `started` = 무언가 시작됨 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
+| `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 봇 토큰 / 채팅 번호 또는 @채널 / 그룹 주제(번호, 0 = 없음) |
+| `out_home_way` | `panel` | Home Assistant: 도착 형태: `panel` = Home Assistant 안의 알림, `notify` = 기기로 보내는 메시지(notify), `event` = 자동화용 이벤트, `webhook` = 웹훅(토큰 없음) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 주소 / 장기 액세스 토큰 / 서비스, 예: mobile_app_my_phone / 웹훅 ID(비밀로 유지) |
+| `out_web_url` / `out_web_token` | – | 내 주소(웹훅): 주소(https://…) / 액세스 토큰(선택, Bearer로 전송) |
+| `out_web_form` | `json` | 형식: `json` = 모든 세부 정보가 담긴 JSON, `slack` = Slack(Mattermost, Rocket.Chat 포함), `text` = 일반 텍스트 |
+| `out_home_alive` / `out_web_alive` | 0 | 생존 신호 간격(분, 0 = 없음) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 꺼짐 / 22 / 8 | 조용한 시간: 소리 없이 도착 / 조용한 시간 시작(시) / 조용한 시간 끝(시) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 꺼짐 / 200 | 완료된 게임 모으기(분, 0 = 바로 알림) / 이 PC의 이름 표시 / 하루 최대 메시지 수 |
 | `phone_login` (4.4.6) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
 | `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
 | `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |

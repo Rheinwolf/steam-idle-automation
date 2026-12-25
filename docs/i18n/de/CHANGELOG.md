@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Neu – Meldungen an Discord, Telegram und mehr
+- **Vier neue Orte für Meldungen:** Discord, Telegram, Home Assistant und jeder eigene Webhook (n8n, Node-RED, Slack …). Fertige Spiele, Stopps, Gratis-Pakete, Steam-Events, Internet-Ausfälle und der Guten-Morgen-Bericht kommen dort an, auch ohne Handy.
+- **Jeder nutzt seine eigenen Zugänge:** Es sitzt kein gemeinsamer Dienst dazwischen, und alles ist aus, bis du es einschaltest. Adressen und Tokens werden verschlüsselt gespeichert und im Protokoll geschwärzt.
+- **Jeder Ort hat eigene Regeln:** welche Meldungen, mit oder ohne Spielnamen, lautlos oder nicht. Ruhezeit, Sammeln und Tageslimit gelten für alle. Home Assistant und die eigene Adresse können zusätzlich regelmäßig ein Lebenszeichen bekommen.
+- **Erst testen, dann vertrauen:** Jeder Ort hat einen Testknopf und sagt in klaren Worten, was nicht stimmt. Den Telegram-Chat findet die App auf Knopfdruck. Hängt ein Dienst, laufen die anderen und die Spiele weiter.
+
 ## [4.9.6] – 2026-12-25
 
 ### Neu – Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt

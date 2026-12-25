@@ -47,10 +47,12 @@ class MorningDesk:
                  changed: Callable[[], None] = lambda: None,
                  desktop: Callable[[str, str], None] = lambda _t, _x: None,
                  phone: Callable[[str, str, str], None] = lambda _t, _x, _s: None,
+                 out: Callable[[str, str, str], None] = lambda _t, _x, _s: None,
                  diary: Optional[mr.Diary] = None,
                  claimed: Callable[[], frozenset[str]] = lambda: claimed_now(cfg.CLAIMED_FREE_FILE)) -> None:
         self._settings, self._tr, self.measure, self.log = settings, tr, measure, log
         self.busy, self.blocked, self.changed, self.desktop, self.phone = busy, blocked, changed, desktop, phone
+        self.out = out          # Discord and the others (v4.9.8); its third text never names a game
         self.diary = diary or mr.Diary(lambda: cfg.DATA_DIR / mr.STATE_FILE)
         self.claimed = claimed
         self._next = self._follow_at = 0.0
@@ -148,6 +150,7 @@ class MorningDesk:
             self.desktop(title, text)
         if opts["morning_phone"]:
             self.phone(title, text, "\n".join(self.lines(report, names=opts["morning_push_names"])))
+        self.out(title, text, "\n".join(self.lines(report, names=False)))
 
     def preview(self) -> str:
         """The report as it would look right now; the next real one is not touched by it."""
