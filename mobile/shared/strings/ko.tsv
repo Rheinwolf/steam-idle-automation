@@ -76,7 +76,6 @@ st_skipped	건너뜀
 hours_of	%1$s / %2$s시간
 hours	%1$s시간
 ach_of	도전 과제 %1$d / %2$d
-log_empty	로그가 비어 있습니다.
 slots	동시에 실행할 게임 수
 notifications	알림
 notifications_text	약 15분마다 이 PC를 확인하고 작업이 끝나거나 멈추면 알려 줍니다.
@@ -429,3 +428,30 @@ road_offline	우편함은 응답하지만 PC는 응답하지 않습니다. 꺼�
 road_key	PC의 페어링 코드가 바뀌었습니다. 집에서 앱을 한 번 열거나 PC를 다시 페어링하세요.
 road_limit	우편함의 하루 무료 한도를 모두 썼습니다. UTC 자정에 다시 시작됩니다.
 road_gone	우편함이 없어졌거나 다시 설정되었습니다. 집에서 앱을 한 번 열면 새 우편함을 익힙니다.
+term_way	PC까지의 경로: %1$s
+term_sealed	암호화: %1$s
+term_unsealed	없음
+term_answer	PC가 %1$s ms 후에 응답함
+term_found	PC의 줄 수: %1$s, 불러오는 중: %2$s
+term_done	불러온 줄: %1$s (%2$s초)
+term_failed	불러오지 못함: %1$s
+term_live	실시간
+term_reload	다시 불러오기
+term_pause	따라가기 중지
+term_resume	최신 줄로
+term_copy	로그 복사
+term_title	터미널 로그
+term_replay	불러오며 흘려보내기
+term_once	PC를 열 때마다 한 번
+term_always	로그를 열 때마다
+term_speed	속도
+term_slow	읽을 수 있게
+term_normal	빠르게
+term_fast	Matrix
+term_instant	즉시, 연출 없이
+term_color	색상
+term_green	해커 그린
+term_amber	1983년풍 호박색
+term_white	흰색
+term_app	앱 색상
+term_wrap	긴 줄 바꿈

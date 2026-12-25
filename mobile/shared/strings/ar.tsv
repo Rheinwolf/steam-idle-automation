@@ -76,7 +76,6 @@ st_skipped	تم التخطي
 hours_of	%1$s / %2$s ساعة
 hours	%1$s ساعة
 ach_of	%1$d / %2$d إنجازًا
-log_empty	السجل فارغ.
 slots	الألعاب في الوقت نفسه
 notifications	الإشعارات
 notifications_text	يتحقق من هذا الكمبيوتر كل 15 دقيقة تقريبًا ويخبرك عندما ينتهي شيء أو يتوقف.
@@ -429,3 +428,30 @@ road_offline	يرد صندوق البريد لكن الحاسوب لا يرد. �
 road_key	للحاسوب رمز اقتران جديد. افتح التطبيق مرة واحدة في المنزل أو اقرن الحاسوب من جديد.
 road_limit	نفد الحد اليومي المجاني لصندوق بريدك. يبدأ من جديد عند منتصف الليل بتوقيت UTC.
 road_gone	اختفى صندوق البريد أو أُعيد إعداده. افتح التطبيق مرة واحدة في المنزل، وسيعرف الجديد.
+term_way	الطريق إلى الحاسوب: %1$s
+term_sealed	التشفير: %1$s
+term_unsealed	لا يوجد
+term_answer	أجاب الحاسوب بعد %1$s مللي ثانية
+term_found	الأسطر على الحاسوب: %1$s، يجري تحميل %2$s
+term_done	الأسطر المحمّلة: %1$s خلال %2$s ث
+term_failed	لم يُحمّل: %1$s
+term_live	مباشر
+term_reload	إعادة التحميل
+term_pause	إيقاف المتابعة
+term_resume	إلى أحدث سطر
+term_copy	نسخ السجل
+term_title	السجل كطرفية
+term_replay	التحميل مع التمرير
+term_once	مرة واحدة لكل زيارة للحاسوب
+term_always	كلما فُتح السجل
+term_speed	السرعة
+term_slow	قابل للقراءة
+term_normal	سريع
+term_fast	Matrix
+term_instant	فورًا بلا عرض
+term_color	الألوان
+term_green	أخضر الهاكر
+term_amber	كهرماني كما في 1983
+term_white	أبيض
+term_app	لون التطبيق
+term_wrap	لفّ الأسطر الطويلة

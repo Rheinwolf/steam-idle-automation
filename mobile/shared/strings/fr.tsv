@@ -76,7 +76,6 @@ st_skipped	ignoré
 hours_of	%1$s / %2$s h
 hours	%1$s h
 ach_of	%1$d / %2$d succès
-log_empty	Le journal est vide.
 slots	Jeux en même temps
 notifications	Notifications
 notifications_text	Interroge ce PC environ toutes les 15 minutes et te prévient quand quelque chose se termine ou s'arrête.
@@ -429,3 +428,30 @@ road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'
 road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
 road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
 road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle.
+term_way	Chemin vers le PC : %1$s
+term_sealed	Chiffrement : %1$s
+term_unsealed	aucun
+term_answer	Le PC a répondu après %1$s ms
+term_found	Lignes sur le PC : %1$s, chargement de %2$s
+term_done	Lignes chargées : %1$s en %2$s s
+term_failed	Non chargé : %1$s
+term_live	en direct
+term_reload	Recharger
+term_pause	Ne plus suivre
+term_resume	À la dernière ligne
+term_copy	Copier le journal
+term_title	Journal en terminal
+term_replay	Charger et faire défiler
+term_once	Une fois par visite du PC
+term_always	À chaque ouverture du journal
+term_speed	Vitesse
+term_slow	Lisible
+term_normal	Rapide
+term_fast	Matrix
+term_instant	D'un coup, sans spectacle
+term_color	Couleurs
+term_green	Vert hacker
+term_amber	Ambre comme en 1983
+term_white	Blanc
+term_app	Couleur de l'app
+term_wrap	Renvoi à la ligne

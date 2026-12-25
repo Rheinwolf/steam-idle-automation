@@ -216,13 +216,23 @@ struct AppSettingsView: View {
                         toggle(t("ios_covers"), \.showCovers)
                         picker(t("ios_progress"), \.progressStyle, [("ring", t("ios_progress_ring")), ("bar", t("ios_progress_bar"))], r.progressStyle)
                         stepper(t("ios_refresh"), \.refreshSeconds, 1...60, r.refreshSeconds) { t("ios_seconds_n", $0) }
-                        stepper(t("ios_log_lines"), \.logLines, 20...1000, r.logLines, step: 20) { "\($0)" }
-                        slider(t("ios_log_size"), \.logFontSize, 8...18, 0.5, r.logFontSize, "%.1f pt")
                         toggle(t("ios_confirm_stop"), \.confirmStop)
                         Button(t("ios_reset_design"), role: .destructive) {
                             var p = model.prefs; p.resetDesign(); model.setPrefs(p)
                         }
                     }
+                }
+                .listRowBackground(RowBackground())
+
+                Section(t("term_title")) {
+                    picker(t("term_replay"), \.termReplay, [("once", t("term_once")), ("always", t("term_always"))], r.termReplay)
+                    picker(t("term_speed"), \.termSpeed, [(60, t("term_slow")), (150, t("term_normal")), (400, t("term_fast")),
+                                                          (0, t("term_instant"))], r.termSpeed)
+                    picker(t("term_color"), \.termColor, [("green", t("term_green")), ("amber", t("term_amber")),
+                                                          ("white", t("term_white")), ("app", t("term_app"))], r.termColor)
+                    stepper(t("ios_log_lines"), \.logLines, 20...1000, r.logLines, step: 20) { "\($0)" }
+                    slider(t("ios_log_size"), \.logFontSize, 8...18, 0.5, r.logFontSize, "%.1f pt")
+                    toggle(t("term_wrap"), \.termWrap)
                 }
                 .listRowBackground(RowBackground())
 
@@ -298,7 +308,7 @@ struct AppSettingsView: View {
         Toggle(rec(title, AppPrefs.recommended[keyPath: key]), isOn: binding(key))
     }
 
-    private func picker(_ title: String, _ key: WritableKeyPath<AppPrefs, String>, _ options: [(String, String)], _ def: String) -> some View {
+    private func picker<V: Hashable>(_ title: String, _ key: WritableKeyPath<AppPrefs, V>, _ options: [(V, String)], _ def: V) -> some View {
         Picker(title, selection: binding(key)) {
             ForEach(options, id: \.0) { Text(rec($0.1, $0.0 == def)).tag($0.0) }
         }

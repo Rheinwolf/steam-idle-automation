@@ -76,7 +76,6 @@ st_skipped	pulado
 hours_of	%1$s / %2$s h
 hours	%1$s h
 ach_of	%1$d / %2$d conquistas
-log_empty	O registro está vazio.
 slots	Jogos ao mesmo tempo
 notifications	Notificações
 notifications_text	Consulta este PC a cada 15 minutos aprox. e avisa quando algo termina ou para.
@@ -429,3 +428,30 @@ road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem 
 road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
 road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
 road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.
+term_way	Caminho até o PC: %1$s
+term_sealed	Criptografia: %1$s
+term_unsealed	nenhuma
+term_answer	O PC respondeu após %1$s ms
+term_found	Linhas no PC: %1$s, carregando %2$s
+term_done	Linhas carregadas: %1$s em %2$s s
+term_failed	Não carregado: %1$s
+term_live	ao vivo
+term_reload	Carregar de novo
+term_pause	Parar de acompanhar
+term_resume	Para a linha mais recente
+term_copy	Copiar o registro
+term_title	Registro como terminal
+term_replay	Carregar e rolar
+term_once	Uma vez por visita ao PC
+term_always	Sempre que abrir
+term_speed	Velocidade
+term_slow	Legível
+term_normal	Rápida
+term_fast	Matrix
+term_instant	Na hora, sem show
+term_color	Cores
+term_green	Verde hacker
+term_amber	Âmbar como em 1983
+term_white	Branco
+term_app	Cor do app
+term_wrap	Quebrar linhas longas

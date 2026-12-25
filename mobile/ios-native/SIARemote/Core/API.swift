@@ -115,8 +115,9 @@ final class API: @unchecked Sendable {
         return GamePage(total: J.i(j["total"]), offset: J.i(j["offset"]), items: J.ml(j["items"]).map(Game.init))
     }
 
-    func log(_ n: Int = 150) async throws -> [String] {
-        ((try await call("GET", "log?n=\(n)"))["lines"] as? [Any] ?? []).map { "\($0)" }
+    /// From line number [after] on, or the newest. A PC before v4.8.6 always sends the newest.
+    func logPage(_ n: Int = 150, after: Int? = nil) async throws -> LogPage {
+        LogPage(try await call("GET", "log?page=1&n=\(n)" + (after.map { "&after=\($0)" } ?? "")))
     }
 
     /// State and channel of the push messages (PC v4.3.1+).

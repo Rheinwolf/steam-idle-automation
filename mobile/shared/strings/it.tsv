@@ -76,7 +76,6 @@ st_skipped	saltato
 hours_of	%1$s / %2$s h
 hours	%1$s h
 ach_of	%1$d / %2$d obiettivi
-log_empty	Il registro è vuoto.
 slots	Giochi contemporanei
 notifications	Notifiche
 notifications_text	Controlla questo PC circa ogni 15 minuti e ti avvisa quando qualcosa finisce o si ferma.
@@ -429,3 +428,30 @@ road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet
 road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
 road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
 road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.
+term_way	Via verso il PC: %1$s
+term_sealed	Crittografia: %1$s
+term_unsealed	nessuna
+term_answer	Il PC ha risposto dopo %1$s ms
+term_found	Righe sul PC: %1$s, ne carico %2$s
+term_done	Righe caricate: %1$s in %2$s s
+term_failed	Non caricato: %1$s
+term_live	in diretta
+term_reload	Ricarica
+term_pause	Non seguire più
+term_resume	Alla riga più recente
+term_copy	Copia il registro
+term_title	Registro come terminale
+term_replay	Carica e scorri
+term_once	Una volta per visita al PC
+term_always	Ogni volta che si apre
+term_speed	Velocità
+term_slow	Leggibile
+term_normal	Rapida
+term_fast	Matrix
+term_instant	Subito, senza spettacolo
+term_color	Colori
+term_green	Verde hacker
+term_amber	Ambra come nel 1983
+term_white	Bianco
+term_app	Colore dell'app
+term_wrap	Vai a capo

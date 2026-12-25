@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 
 import '../shared/pc_protocol.dart';
 import '../shared/relay_letter.dart';
+import 'log_terminal.dart';
 import 'models.dart';
 import 'pairing.dart';
 import 'ping_history.dart';
@@ -162,10 +163,9 @@ class Api {
       GamePage.fromJson(await _call('GET',
           'games?list=${list.api}&filter=${Uri.encodeQueryComponent(filter)}&q=${Uri.encodeQueryComponent(query)}&offset=$offset&limit=$limit'));
 
-  Future<List<String>> log([int n = 150]) async {
-    final j = await _call('GET', 'log?n=$n');
-    return (j['lines'] is List ? j['lines'] as List : const []).map((e) => '$e').toList();
-  }
+  /// A piece of the log: [n] lines after number [after], without it the newest ones. A PC before v4.8.6 sends no numbers.
+  Future<LogPage> logPage(int n, [int? after]) async =>
+      LogPage.fromJson(await _call('GET', 'log?page=1&n=$n${after == null ? '' : '&after=$after'}'));
 
   /// Statistics, rank and schedules, one game, its achievements (PC v4.4.8+).
   Future<Map<String, dynamic>> details() => _call('GET', 'details');

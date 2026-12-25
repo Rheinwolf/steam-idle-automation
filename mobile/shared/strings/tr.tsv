@@ -76,7 +76,6 @@ st_skipped	atlandı
 hours_of	%1$s / %2$s sa
 hours	%1$s sa
 ach_of	%1$d / %2$d başarım
-log_empty	Günlük boş.
 slots	Aynı anda oyun
 notifications	Bildirimler
 notifications_text	Bu bilgisayarı yaklaşık 15 dakikada bir yoklar ve bir şey bittiğinde veya durduğunda haber verir.
@@ -429,3 +428,30 @@ road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da 
 road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
 road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
 road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir.
+term_way	Bilgisayara giden yol: %1$s
+term_sealed	Şifreleme: %1$s
+term_unsealed	yok
+term_answer	Bilgisayar %1$s ms sonra yanıt verdi
+term_found	Bilgisayardaki satır: %1$s, yüklenen: %2$s
+term_done	Yüklenen satır: %1$s, süre: %2$s sn
+term_failed	Yüklenmedi: %1$s
+term_live	canlı
+term_reload	Yeniden yükle
+term_pause	Takibi bırak
+term_resume	En yeni satıra
+term_copy	Günlüğü kopyala
+term_title	Terminal olarak günlük
+term_replay	Yükle ve akıt
+term_once	Her bilgisayar ziyaretinde bir kez
+term_always	Günlük her açıldığında
+term_speed	Hız
+term_slow	Okunabilir
+term_normal	Hızlı
+term_fast	Matrix
+term_instant	Hemen, gösterisiz
+term_color	Renkler
+term_green	Hacker yeşili
+term_amber	1983 gibi kehribar
+term_white	Beyaz
+term_app	Uygulamanın rengi
+term_wrap	Uzun satırları kaydır

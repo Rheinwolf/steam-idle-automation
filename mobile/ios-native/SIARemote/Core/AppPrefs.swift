@@ -46,6 +46,12 @@ struct AppPrefs: Codable, Equatable {
     var refreshSeconds = 3
     var logLines = 200
     var logFontSize = 11.5
+    /// The log as a terminal (v4.8.6): it runs through `once` per visit to the PC or `always` when it opens,
+    /// `termSpeed` lines per second (60 · 150 · 400, 0 = at once), in `green` · `amber` · `white` · `app`
+    var termReplay = "once"
+    var termSpeed = 150
+    var termColor = "green"
+    var termWrap = true
     var confirmStop = false
 
     // ---- ping and change log (v4.6.8) ----
@@ -100,6 +106,10 @@ struct AppPrefs: Codable, Equatable {
         showCovers = v(.showCovers, d.showCovers); progressStyle = v(.progressStyle, d.progressStyle)
         refreshSeconds = min(60, max(1, v(.refreshSeconds, d.refreshSeconds)))
         logLines = min(1000, max(20, v(.logLines, d.logLines))); logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
+        termReplay = v(.termReplay, d.termReplay) == "always" ? "always" : "once"
+        termSpeed = v(.termSpeed, d.termSpeed); if ![0, 60, 400].contains(termSpeed) { termSpeed = 150 }
+        termColor = v(.termColor, d.termColor); if !["amber", "white", "app"].contains(termColor) { termColor = "green" }
+        termWrap = v(.termWrap, d.termWrap)
         confirmStop = v(.confirmStop, d.confirmStop)
         hapticStrength = min(1, max(0.3, v(.hapticStrength, d.hapticStrength)))
         pingCount = v(.pingCount, d.pingCount); if ![1, 3, 5, 10].contains(pingCount) { pingCount = 1 }
