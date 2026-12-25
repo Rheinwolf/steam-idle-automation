@@ -634,19 +634,6 @@ net_li_free	Free Packages 已等待并继续
 net_close	知道了
 net_checking	电脑断过网，正在与 Steam 核对…
 net_title	网络中断
-road_title	外出时的手机遥控（无需 VPN）
-road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
-road_auto	自动选择（推荐）
-road_home	仅直接连接（家庭网络或 VPN）
-road_only	仅通过信箱
-road_none	电脑上尚未设置：设置 →“外出时的手机遥控”。
-road_ready	这部手机已经认路，可以出门了。
-road_direct	已直接连接。
-road_relay	已通过您的信箱连接。
-road_offline	信箱有回应，但电脑没有。它已关机或没有网络。
-road_key	电脑有了新的配对码。请在家中打开一次应用，或重新配对电脑。
-road_limit	您信箱的每日免费额度已用完，UTC 午夜重新开始。
-road_gone	信箱已不存在或已重新设置。在家中打开一次应用，它就会认识新的信箱。
 boom_name	自毁模式
 boom_warning	警告！此模式会同时启动您的整个库！！（您共有 %1$s 个应用）
 boom_text	这不是模拟。游戏时间也许会被记录，但电脑可能卡死或蓝屏崩溃。开始之前请保存所有内容并关闭其他程序。
@@ -663,3 +650,16 @@ boom_crash_pc	上次电脑没能撑住。
 boom_crash_app	上次程序没能撑住。
 boom_crash_facts	开始 %1$s，坚持 %2$s，最多运行 %3$s / %4$s 款，最后可用内存：%5$s，最后启动的游戏：%6$s。
 boom_seen	知道了
+road_title	外出时的手机遥控（无需 VPN）
+road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
+road_auto	自动选择（推荐）
+road_home	仅直接连接（家庭网络或 VPN）
+road_only	仅通过信箱
+road_none	电脑上尚未设置：设置 →“外出时的手机遥控”。
+road_ready	这部手机已经认路，可以出门了。
+road_direct	已直接连接。
+road_relay	已通过您的信箱连接。
+road_offline	信箱有回应，但电脑没有。它已关机或没有网络。
+road_key	电脑有了新的配对码。请在家中打开一次应用，或重新配对电脑。
+road_limit	您信箱的每日免费额度已用完，UTC 午夜重新开始。
+road_gone	信箱已不存在或已重新设置。在家中打开一次应用，它就会认识新的信箱。

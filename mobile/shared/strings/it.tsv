@@ -634,19 +634,6 @@ net_li_free	Free Packages ha aspettato e continua
 net_close	Va bene
 net_checking	Il PC era offline. Confronto con Steam…
 net_title	Internet assente
-road_title	Telecomando fuori casa (senza VPN)
-road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
-road_auto	Scegli da sola (consigliato)
-road_home	Solo direttamente (rete di casa o VPN)
-road_only	Solo tramite la cassetta postale
-road_none	Non ancora configurato sul PC: Impostazioni → «Telecomando fuori casa».
-road_ready	Questo telefono conosce la strada e può uscire di casa.
-road_direct	Connesso direttamente.
-road_relay	Connesso tramite la tua cassetta postale.
-road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet.
-road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
-road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
-road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.
 boom_name	Modalità autodistruzione
 boom_warning	ATTENZIONE! Questa modalità avvia TUTTA LA TUA LIBRERIA CONTEMPORANEAMENTE!! (Per te: %1$s app)
 boom_text	Questa non è una simulazione. Forse il tempo di gioco verrà salvato, ma il PC può bloccarsi o andare in schermata blu. Salva tutto e chiudi gli altri programmi PRIMA di avviare.
@@ -663,3 +650,16 @@ boom_crash_pc	L'ultima volta il PC non è sopravvissuto.
 boom_crash_app	L'ultima volta il programma non è sopravvissuto.
 boom_crash_facts	Inizio %1$s, durata %2$s, fino a %3$s giochi su %4$s, memoria libera alla fine: %5$s, ultimo gioco avviato: %6$s.
 boom_seen	Capito
+road_title	Telecomando fuori casa (senza VPN)
+road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
+road_auto	Scegli da sola (consigliato)
+road_home	Solo direttamente (rete di casa o VPN)
+road_only	Solo tramite la cassetta postale
+road_none	Non ancora configurato sul PC: Impostazioni → «Telecomando fuori casa».
+road_ready	Questo telefono conosce la strada e può uscire di casa.
+road_direct	Connesso direttamente.
+road_relay	Connesso tramite la tua cassetta postale.
+road_offline	La cassetta postale risponde, il PC no. È spento o non ha internet.
+road_key	Il PC ha un nuovo codice di associazione. Apri l'app una volta a casa o associa di nuovo il PC.
+road_limit	Il limite giornaliero gratuito della tua cassetta postale è esaurito. Riparte a mezzanotte UTC.
+road_gone	La cassetta postale non c'è più o è stata riconfigurata. Apri l'app una volta a casa e conoscerà quella nuova.

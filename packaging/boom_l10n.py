@@ -1,6 +1,6 @@
 """Write the texts of the self-destruct mode into the phone apps (v5.0.4).
 
-    python packaging/boom_l10n.py && python packaging/gen_mobile_strings.py
+    python packaging/boom_l10n.py && python packaging/relay_l10n.py && python packaging/gen_mobile_strings.py
 
 Source is ``src/steam_idle/i18n_boom.py``; the lines that start with boom_ are replaced.
 ``tests/test_self_destruct.py`` fails when the files are out of date.

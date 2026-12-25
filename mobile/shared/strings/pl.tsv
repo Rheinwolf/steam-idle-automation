@@ -634,19 +634,6 @@ net_li_free	Free Packages czekał i działa dalej
 net_close	W porządku
 net_checking	Komputer był offline. Porównywanie ze Steam…
 net_title	Awaria internetu
-road_title	Pilot w telefonie poza domem (bez VPN)
-road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
-road_auto	Wybieraj samodzielnie (zalecane)
-road_home	Tylko bezpośrednio (sieć domowa lub VPN)
-road_only	Tylko przez skrzynkę
-road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „Pilot w telefonie poza domem”.
-road_ready	Ten telefon zna drogę i może wyjść z domu.
-road_direct	Połączono bezpośrednio.
-road_relay	Połączono przez Twoją skrzynkę.
-road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma internetu.
-road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
-road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
-road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.
 boom_name	Tryb samozniszczenia
 boom_warning	UWAGA! Ten tryb uruchamia CAŁĄ TWOJĄ BIBLIOTEKĘ JEDNOCZEŚNIE!! (U ciebie: %1$s aplikacji)
 boom_text	To nie jest symulacja. Czas gry być może zostanie zapisany, ale komputer może się zawiesić lub paść z niebieskim ekranem. Zapisz wszystko i zamknij inne programy, ZANIM zaczniesz.
@@ -663,3 +650,16 @@ boom_crash_pc	Ostatnim razem komputer nie przeżył.
 boom_crash_app	Ostatnim razem program nie przeżył.
 boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
 boom_seen	Rozumiem
+road_title	Pilot w telefonie poza domem (bez VPN)
+road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
+road_auto	Wybieraj samodzielnie (zalecane)
+road_home	Tylko bezpośrednio (sieć domowa lub VPN)
+road_only	Tylko przez skrzynkę
+road_none	Jeszcze nie skonfigurowano na komputerze: Ustawienia → „Pilot w telefonie poza domem”.
+road_ready	Ten telefon zna drogę i może wyjść z domu.
+road_direct	Połączono bezpośrednio.
+road_relay	Połączono przez Twoją skrzynkę.
+road_offline	Skrzynka odpowiada, ale komputer nie. Jest wyłączony albo nie ma internetu.
+road_key	Komputer ma nowy kod parowania. Otwórz raz aplikację w domu albo sparuj komputer ponownie.
+road_limit	Bezpłatny dzienny limit Twojej skrzynki został wyczerpany. Odnowi się o północy UTC.
+road_gone	Skrzynka zniknęła lub została skonfigurowana ponownie. Otwórz raz aplikację w domu, a pozna nową.

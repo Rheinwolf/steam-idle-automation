@@ -483,10 +483,12 @@ class SelfDestructRun(Scheduler):
             return
         self._ending = True
         self.reason = self.reason or reason
+        numbers = self._numbers()       # as it was at this moment, so that the peak is not lost between two notes
         self._stop.set()
         self._wake.set()
 
         def work() -> None:
+            self.box.note(STATE, numbers)
             self.box.note("STOPPING", reason)
             self.stop(30.0)
 

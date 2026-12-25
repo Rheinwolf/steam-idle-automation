@@ -634,19 +634,6 @@ net_li_free	Free Packages bekledi, devam ediyor
 net_close	Tamam
 net_checking	Bilgisayar çevrimdışıydı. Steam ile karşılaştırılıyor…
 net_title	İnternet kesintisi
-road_title	Dışarıdayken telefon kumandası (VPN olmadan)
-road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
-road_auto	Kendisi seçsin (önerilir)
-road_home	Yalnızca doğrudan (ev ağı veya VPN)
-road_only	Yalnızca posta kutusu üzerinden
-road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Dışarıdayken telefon kumandası".
-road_ready	Bu telefon yolu biliyor ve evden çıkabilir.
-road_direct	Doğrudan bağlı.
-road_relay	Posta kutunuz üzerinden bağlı.
-road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da interneti yok.
-road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
-road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
-road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir.
 boom_name	Kendini imha modu
 boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
 boom_text	Bu bir simülasyon değil. Oyun süreniz belki kaydedilir, ama bilgisayar donabilir veya mavi ekranla çökebilir. Başlamadan ÖNCE her şeyi kaydedin ve diğer programları kapatın.
@@ -663,3 +650,16 @@ boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
 boom_crash_app	Geçen sefer program hayatta kalamadı.
 boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
 boom_seen	Anladım
+road_title	Dışarıdayken telefon kumandası (VPN olmadan)
+road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
+road_auto	Kendisi seçsin (önerilir)
+road_home	Yalnızca doğrudan (ev ağı veya VPN)
+road_only	Yalnızca posta kutusu üzerinden
+road_none	Bilgisayarda henüz kurulmadı: Ayarlar → "Dışarıdayken telefon kumandası".
+road_ready	Bu telefon yolu biliyor ve evden çıkabilir.
+road_direct	Doğrudan bağlı.
+road_relay	Posta kutunuz üzerinden bağlı.
+road_offline	Posta kutusu yanıt veriyor ama bilgisayar vermiyor. Kapalı ya da interneti yok.
+road_key	Bilgisayarın yeni bir eşleştirme kodu var. Uygulamayı evde bir kez açın veya bilgisayarı yeniden eşleştirin.
+road_limit	Posta kutunuzun ücretsiz günlük sınırı doldu. Gece yarısı (UTC) yeniden başlar.
+road_gone	Posta kutusu yok ya da yeniden kurulmuş. Uygulamayı evde bir kez açın, yenisini öğrenir.

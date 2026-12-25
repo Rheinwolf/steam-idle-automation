@@ -634,19 +634,6 @@ net_li_free	Free Packages a attendu et continue
 net_close	D'accord
 net_checking	Le PC était hors ligne. Comparaison avec Steam…
 net_title	Panne d'internet
-road_title	Télécommande en déplacement (sans VPN)
-road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
-road_auto	Choisir tout seul (recommandé)
-road_home	Directement seulement (réseau local ou VPN)
-road_only	Par la boîte aux lettres seulement
-road_none	Pas encore configuré sur le PC : Paramètres → « Télécommande en déplacement ».
-road_ready	Ce téléphone connaît le chemin et peut quitter la maison.
-road_direct	Connecté directement.
-road_relay	Connecté par votre boîte aux lettres.
-road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'a pas Internet.
-road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
-road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
-road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle.
 boom_name	Mode autodestruction
 boom_warning	ATTENTION ! Ce mode lance TOUTE VOTRE BIBLIOTHÈQUE EN MÊME TEMPS !! (Chez vous : %1$s applications)
 boom_text	Ceci n'est pas une simulation. Votre temps de jeu sera peut-être enregistré, mais le PC peut se figer ou planter avec un écran bleu. Enregistrez tout et fermez tous les autres programmes AVANT de démarrer.
@@ -663,3 +650,16 @@ boom_crash_pc	La dernière fois, le PC n'a pas survécu.
 boom_crash_app	La dernière fois, le programme n'a pas survécu.
 boom_crash_facts	Début %1$s, durée %2$s, jusqu'à %3$s jeux sur %4$s, mémoire libre à la fin : %5$s, dernier jeu lancé : %6$s.
 boom_seen	Compris
+road_title	Télécommande en déplacement (sans VPN)
+road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
+road_auto	Choisir tout seul (recommandé)
+road_home	Directement seulement (réseau local ou VPN)
+road_only	Par la boîte aux lettres seulement
+road_none	Pas encore configuré sur le PC : Paramètres → « Télécommande en déplacement ».
+road_ready	Ce téléphone connaît le chemin et peut quitter la maison.
+road_direct	Connecté directement.
+road_relay	Connecté par votre boîte aux lettres.
+road_offline	La boîte aux lettres répond, mais pas le PC. Il est éteint ou n'a pas Internet.
+road_key	Le PC a un nouveau code d'association. Ouvrez l'application une fois à la maison ou associez de nouveau le PC.
+road_limit	La limite quotidienne gratuite de votre boîte aux lettres est atteinte. Elle repart à minuit UTC.
+road_gone	La boîte aux lettres a disparu ou a été reconfigurée. Ouvrez l'application une fois à la maison, elle connaîtra alors la nouvelle.

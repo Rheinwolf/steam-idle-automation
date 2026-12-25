@@ -634,19 +634,6 @@ net_li_free	O Free Packages esperou e continua
 net_close	Entendi
 net_checking	O PC ficou offline. Comparando com a Steam…
 net_title	Queda da internet
-road_title	Controle remoto fora de casa (sem VPN)
-road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
-road_auto	Escolher sozinho (recomendado)
-road_home	Só diretamente (rede de casa ou VPN)
-road_only	Só pela caixa postal
-road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
-road_ready	Este celular conhece o caminho e pode sair de casa.
-road_direct	Conectado diretamente.
-road_relay	Conectado pela sua caixa postal.
-road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
-road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
-road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
-road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.
 boom_name	Modo autodestruição
 boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
 boom_text	Isto não é uma simulação. Seu tempo de jogo talvez seja salvo, mas o PC pode travar ou cair com uma tela azul. Salve tudo e feche os outros programas ANTES de iniciar.
@@ -663,3 +650,16 @@ boom_crash_pc	Da última vez o PC não sobreviveu.
 boom_crash_app	Da última vez o programa não sobreviveu.
 boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
 boom_seen	Entendi
+road_title	Controle remoto fora de casa (sem VPN)
+road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
+road_auto	Escolher sozinho (recomendado)
+road_home	Só diretamente (rede de casa ou VPN)
+road_only	Só pela caixa postal
+road_none	Ainda não configurado no PC: Configurações → "Controle remoto fora de casa".
+road_ready	Este celular conhece o caminho e pode sair de casa.
+road_direct	Conectado diretamente.
+road_relay	Conectado pela sua caixa postal.
+road_offline	A caixa postal responde, mas o PC não. Ele está desligado ou sem internet.
+road_key	O PC tem um novo código de pareamento. Abra o app uma vez em casa ou pareie o PC de novo.
+road_limit	O limite diário gratuito da sua caixa postal acabou. Ele recomeça à meia-noite UTC.
+road_gone	A caixa postal sumiu ou foi configurada de novo. Abra o app uma vez em casa e ele conhecerá a nova.
