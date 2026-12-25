@@ -188,7 +188,8 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
         self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
-        cfg.set_data_dir(Path(tmp.name))
+        self.folder = Path(tmp.name)
+        cfg.set_data_dir(self.folder)
         self.s, self.web, self.now = cfg.Settings(gw_country="DE"), Sources(), NOW
         self.logs: list[str] = []
         self.pc: list[tuple] = []
@@ -327,10 +328,10 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(all("freeGames" in u and "country=DE" in u for u in self.web.asked))
 
     def test_damaged_file(self):
-        (cfg.DATA_DIR / gw.STATE_FILE).write_text(json.dumps(
+        (self.folder / gw.STATE_FILE).write_text(json.dumps(
             {"stores": {"epic": {"gifts": [{"key": "epic:1", "name": "X", "url": "https://evil.example"}, 5], "checked": "x"}, "gog": 7},
              "told": [1], "done": {"a": "b"}}), encoding="utf-8")
-        m = gw.Memory(cfg.DATA_DIR / gw.STATE_FILE)
+        m = gw.Memory(self.folder / gw.STATE_FILE)
         self.assertEqual(m.gifts["epic"][0].url, gw.EPIC_PAGE)
 
     def test_long_message(self):

@@ -18,14 +18,14 @@ HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.fin
 HAVE_SCREEN = os.name == "nt" or sys.platform == "darwin" or bool(os.environ.get("DISPLAY"))
 
 
-def fill(now: float) -> None:
+def fill(folder: Path, now: float) -> None:
     """A list as the program saves it."""
     day = 86400
     gifts = {"epic": [{"key": "epic:1:a", "name": "Sea of Stars", "start": now - day, "end": now + 3600, "live": True,
                        "url": "https://store.epicgames.com/p/sea-of-stars"},
                       {"key": "epic:2:b", "name": "Mystery Game", "start": now + day, "end": now + 2 * day, "url": gw.EPIC_PAGE}],
              "gog": [], "prime": [{"key": "prime:2026-12:x", "name": "Bloodshed", "start": now - day, "url": gw.PRIME_PAGE, "via": "GOG Code"}]}
-    (cfg.DATA_DIR / gw.STATE_FILE).write_text(json.dumps(
+    (folder / gw.STATE_FILE).write_text(json.dumps(
         {"stores": {s: {"checked": now, "error": "busy" if s == "gog" else "", "gifts": g} for s, g in gifts.items()}}), encoding="utf-8")
 
 
@@ -38,7 +38,7 @@ class Folder(unittest.TestCase):
         blocked = mock.patch.object(gw, "fetch", side_effect=AssertionError("asked a store"))
         blocked.start()
         self.addCleanup(blocked.stop)
-        fill(time.time())
+        fill(Path(tmp.name), time.time())
 
 
 class ServerTests(Folder):
