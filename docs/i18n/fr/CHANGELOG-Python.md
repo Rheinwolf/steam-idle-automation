@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.0.3] – 2026-12-25
+
+### Ajouté – Échanger des cartes en double avec des amis
+- **« Échange de cartes » dans l’inventaire :** l’application compare tes cartes en double avec les inventaires publics de tes amis et liste des échanges un contre un, toujours même jeu et même type. Tu peux ajouter d’autres personnes avec leur lien d’échange.
+- **Elle ne fait que regarder :** l’application n’envoie, n’accepte et ne confirme jamais d’offre. Elle montre la liste exacte et ouvre la page d’échange de Steam dans ton navigateur ; tu composes l’offre, l’envoies et la confirmes toi-même. Un message pour le chat est prêt à copier.
+- **« Échanger des cartes » dans les réglages :** ce que chacun peut recevoir, les exemplaires à garder, cartes brillantes, badges terminés, limite de prix, jeux ignorés et pause entre deux inventaires. Dans une fenêtre étroite, l’inventaire montre désormais une liste au lieu d’onglets coupés.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

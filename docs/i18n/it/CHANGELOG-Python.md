@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.0.3] – 2026-12-25
+
+### Aggiunto – Scambiare carte doppie con gli amici
+- **«Scambio carte» nell’inventario:** il programma confronta le tue carte doppie con gli inventari pubblici dei tuoi amici ed elenca scambi uno a uno, sempre stesso gioco e stesso tipo. Puoi aggiungere altre persone con il loro link di scambio.
+- **Guarda soltanto:** il programma non invia, accetta o conferma mai un’offerta. Mostra la lista esatta e apre la pagina di scambio di Steam nel browser; componi l’offerta, la invii e la confermi tu. Un messaggio per la chat è pronto da copiare.
+- **«Scambia carte» nelle impostazioni:** cosa può ricevere ognuno, quante copie restano, carte foil, medaglie finite, limite di prezzo, giochi saltati e la pausa tra due inventari. In una finestra stretta l’inventario mostra ora un elenco invece di schede tagliate.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.3] – 2026-12-25
+
+### Added – Swap spare trading cards with friends
+- **“Card swaps” in the inventory:** The app compares your spare cards with the public inventories of your friends and lists swaps one for one, always the same game and the same kind. You can add other people with their trade link.
+- **It only looks:** The app never sends, accepts or confirms an offer. It shows the exact list and opens Steam's trade page in your browser; you put the offer together, send it and confirm it yourself. A message for the chat is ready to copy.
+- **“Swap cards” in the settings:** What each of you may get, how many copies stay, foil cards, finished badges, price limit, skipped games and the pause between two inventories. In a narrow window the inventory now shows a list instead of cut-off tabs.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [4.9.6] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

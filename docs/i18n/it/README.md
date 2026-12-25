@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 4.9.4 | Avvio lampo: la finestra si apre appena la panoramica è pronta, le altre pagine seguono in un momento tranquillo | ✅ |
 | 4.9.5 | Gestire i telefoni: elenco di tutti i telefoni associati, permessi per ognuno (sola lettura, controllo, admin), scollegarne uno solo | ✅ |
 | 4.9.6 | Messenger tra il PC e i telefoni: chat singole e di gruppo, cifrate end-to-end | ✅ |
+| 5.0.3 | Scambiare carte doppie una a una con gli amici | ✅ |
 
 ## Comunità
 

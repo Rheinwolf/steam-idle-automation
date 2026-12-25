@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 4.9.4 | Bliksemstart: het venster opent zodra het overzicht klaar is, de andere pagina's volgen op een rustig moment | ✅ |
 | 4.9.5 | Telefoons beheren: lijst van alle gekoppelde telefoons, rechten per telefoon (alleen kijken, bedienen, beheerder), apart afmelden | ✅ |
 | 4.9.6 | Messenger tussen de pc en de telefoons: losse chats en groepen, end-to-end versleuteld | ✅ |
+| 5.0.3 | Dubbele ruilkaarten één tegen één ruilen met vrienden | ✅ |
 
 ## Community
 

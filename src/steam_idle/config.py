@@ -32,7 +32,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "protondb_cache.json", "store_bundles.json", "steam_packages.json", "market_catalog.json", "price_history.json", "inventory_log.json", "card_swaps.json", "steam_tags.json", "ach_extras_cache.json", "changelog_cache.json", "family.json", "steam_cache.db", "market_history.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -1005,6 +1005,25 @@ class Settings:
     inventory_log_step: str = "change"
     inventory_log_auto_hours: int = 24
     inventory_log_auto_prices: bool = False
+    # v5.0.3: swapping spare cards with friends (card_swap.DEFAULTS explains every key); only offered to look at
+    swap_keep: int = 1
+    swap_keep_theirs: int = 1
+    swap_need: str = "missing"
+    swap_fair: str = "missing"
+    swap_foil: bool = True
+    swap_max: int = 20
+    swap_max_loss: float = 0.0
+    swap_skip_games: str = ""
+    swap_skip_full: bool = True
+    swap_remember_days: int = 3
+    swap_pause: int = 8
+    swap_most: int = 50
+    swap_hours: int = 12
+    swap_login: bool = False
+    swap_fill: bool = True
+    swap_only: bool = False
+    swap_people: list[dict] = field(default_factory=list)
+    swap_hidden: list[str] = field(default_factory=list)
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v3.9.5 playing on another device (see other_device.py)
@@ -1627,8 +1646,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_warmup_parallel = max(1, min(market.to_number(settings.cards_warmup_parallel, 20), 32))
     for key, value in market.options_from(settings).items():
         setattr(settings, key, value)
-    from . import inventory
-    for key, value in inventory.options_from(settings).items():
+    from . import card_swap, inventory
+    for key, value in (inventory.options_from(settings) | card_swap.options_from(settings)).items():
         setattr(settings, key, value)
     settings.pause_when_playing = bool(settings.pause_when_playing)
     from . import other_device

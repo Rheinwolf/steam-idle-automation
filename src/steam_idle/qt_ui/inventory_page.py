@@ -30,9 +30,11 @@ from .market_view import MarketView
 from .price_chart import PriceDialog, WorthView
 from .side_panel import CheckLine, Fold, RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, StatCard, ZoomBar
+from .swap_view import SwapView
 from .tool_dialogs import AMBER, GREEN, GREY, RED, show
 
-VIEWS = ("items", "games", "sold", "log", "worth", "market")
+VIEWS = ("items", "games", "sold", "log", "worth", "market", "swap")
+WHOLE_VIEWS = ("market", "swap")                # with a filter of their own, not about the inventory
 BUTTON_VIEWS = ("items", "games", "sold")       # where the buttons below the list mean something
 FILTER_KEYS = tuple(inv.Filter.__dataclass_fields__)
 COLUMN_TEXTS = {"name": "mk_col_name", "game": "mk_col_game", "kind": "mk_col_kind", "count": "mk_col_count",
@@ -282,17 +284,26 @@ class InventoryPage(QWidget):
             row.addWidget(card, 1)
         root.addLayout(row)
 
-        row = flow_row()                    # six tabs and the zoom do not always fit side by side
+        row = flow_row()                    # so many tabs and the zoom do not always fit side by side
         self.tabs = SegmentedWidget(self)
         add_tabs(self.tabs, ((name, plain(t("inv_view_" + name))) for name in VIEWS), self.set_view)
+        self.view_box = ComboBox(self)      # instead of the tabs in a window that is too narrow for them
+        self.view_box.addItems([plain(t("inv_view_" + name)) for name in VIEWS])
+        self.view_box.setMaxVisibleItems(len(VIEWS))
+        self.view_box.setAccessibleName(plain(t("mk_tab_items")))
+        self.view_box.currentIndexChanged.connect(lambda i: self.set_view(VIEWS[i]) if VIEWS[i] != self.view else None)
+        guard_wheel(self.view_box)
+        self.view_box.hide()
         row.addWidget(self.tabs)
+        row.addWidget(self.view_box)
         row.addWidget(ZoomBar(win, self))
         root.addLayout(row)
 
         self.stack = QStackedWidget(self)
         self.items, self.games, self.sold = self._items_list(), self._games_list(), self._sold_list()
         self.log, self.worth, self.market = LogView(self), WorthView(self), MarketView(self)
-        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market):
+        self.swap = SwapView(self)
+        for made in (self.items, self.games, self.sold, self.log, self.worth, self.market, self.swap):
             self.stack.addWidget(made)
         self.table = self.items.table
         root.addWidget(self.stack, 1)
@@ -451,12 +462,14 @@ class InventoryPage(QWidget):
             made.apply_look(self.win.settings)
         self.log.apply_look(self.win.settings)
         self.market.apply_look(self.win.settings)
+        self.swap.apply_look(self.win.settings)
         self.panel.apply_look()
 
     def delegates(self) -> tuple:
         return (self.items.table.scrollDelagate, self.games.table.scrollDelagate, self.sold.table.scrollDelagate,
                 self.market.list.table.scrollDelagate, self.log.changes.table.scrollDelagate,
                 self.log.state.table.scrollDelagate,
+                self.swap.people.table.scrollDelagate, self.swap.pairs.table.scrollDelagate,
                 self.panel.scrollDelagate)
 
     def resizeEvent(self, e) -> None:  # noqa: N802
@@ -466,17 +479,23 @@ class InventoryPage(QWidget):
             for card in self.cards:
                 card.set_low(low)
             self.title.setHidden(low)       # the menu says it as well
-            self.hint.setHidden(low)
         QTimer.singleShot(0, self, self._fit_top)       # after the panel has made room
 
     def _fit_top(self) -> None:
         """Without room for all words the buttons at the top only show their icon, the text moves to the tooltip."""
-        whole = self.view == "market"           # it has its own filter, this one is about the inventory
+        whole = self.view in WHOLE_VIEWS
         self.filter_btn.setHidden(whole)
         self.panel.setVisible(self.filter_btn.isChecked() and not whole)
+        swap = self.view == "swap"              # two lists need the room, and it says itself what it does
+        self.hint.setHidden(swap or self.cards[0].low)
+        for card in self.cards:
+            card.setHidden(swap)
         row = [btn for btn, _small in self.top_pairs] + ([] if whole else [self.filter_btn]) + (
             [] if self.title.isHidden() else [self.title])
         room = self.width() - 56 - (self.panel.width() + 12 if self.filter_btn.isChecked() and not whole else 0)
+        narrow = self.tabs.sizeHint().width() > room
+        self.tabs.setHidden(narrow)
+        self.view_box.setHidden(not narrow)
         tight = sum(w.sizeHint().width() + 8 for w in row) > room
         for btn, small in self.top_pairs:
             btn.setHidden(tight)
@@ -563,6 +582,7 @@ class InventoryPage(QWidget):
     def set_view(self, name: str) -> None:
         self.view = name
         self.tabs.setCurrentItem(name)
+        self.view_box.setCurrentIndex(VIEWS.index(name))
         self.stack.setCurrentIndex(VIEWS.index(name))
         self._fit_top()
         self.refresh()
@@ -584,6 +604,7 @@ class InventoryPage(QWidget):
             self.desk.release()
         self.desk = None
         self.log.forget()
+        self.swap.forget()
         self.refresh()
         if self.isVisible():
             self.showEvent(None)
@@ -638,6 +659,8 @@ class InventoryPage(QWidget):
             self.worth.refresh()
         elif self.view == "market":
             self.market.refresh()
+        elif self.view == "swap":
+            self.swap.refresh()
         else:
             # two equal cards can be listed in the same second: the place keeps the lines apart
             rows = desk.history() if desk is not None else []

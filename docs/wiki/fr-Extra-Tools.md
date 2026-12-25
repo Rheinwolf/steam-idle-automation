@@ -32,6 +32,11 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 - **« Fréquence des mises à jour » :** tes objets (chaque jour) et tout le marché (tous les 7 jours, 30 auparavant) ont chacun leur intervalle, de chaque jour à chaque année ou seulement à la main. Avant de charger tout le marché chaque jour, le programme avertit avec des chiffres : environ 14 Go par mois.
 - **Chargé une fois, prolongé sans frais :** ensuite, chaque mise à jour de la liste du marché ajoute le nouveau prix. La vue du marché a une colonne sur 30 jours, et un graphique s’ouvre sans redemander à Steam.
 
+### Échanger des cartes en double avec des amis (5.0.3)
+- **« Échange de cartes » dans l’inventaire :** l’application compare tes cartes en double avec les inventaires publics de tes amis et liste des échanges un contre un, toujours même jeu et même type. Tu peux ajouter d’autres personnes avec leur lien d’échange.
+- **Elle ne fait que regarder :** l’application n’envoie, n’accepte et ne confirme jamais d’offre. Elle montre la liste exacte et ouvre la page d’échange de Steam dans ton navigateur ; tu composes l’offre, l’envoies et la confirmes toi-même. Un message pour le chat est prêt à copier.
+- **« Échanger des cartes » dans les réglages :** ce que chacun peut recevoir, les exemplaires à garder, cartes brillantes, badges terminés, limite de prix, jeux ignorés et pause entre deux inventaires. Dans une fenêtre étroite, l’inventaire montre désormais une liste au lieu d’onglets coupés.
+
 ### L’inventaire se souvient de tout (4.7.6)
 - **Contenu et prix restent :** la page Inventaire s’ouvre aussitôt avec le dernier état connu, même hors ligne ou sans connexion au compte. Les anciens prix deviennent gris au lieu de disparaître. Rien n’est jamais vendu d’après un ancien prix ; Steam est d’abord interrogé à nouveau.
 - **« Historique des prix » :** un clic droit sur un objet montre son graphique avec les quantités vendues ; s’y ajoutent une colonne de tendance sur 30 jours et l’export en CSV. « Valeur dans le temps » montre ce que ton inventaire valait jour après jour.

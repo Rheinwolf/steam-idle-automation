@@ -25,6 +25,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `inventory_log` / `steam_cache.db` (4.7.8) | Verloop van de inventaris: Hoeveel je van elk item had en wanneer, met prijzen. Het bestaat alleen hier: ‘Vernieuwen’ verandert niets en verwijderen is definitief. |
 | `market_catalog` / `steam_cache.db` (4.7.6) | Steam-markt: elk voorwerp van de Steam-markt met prijs en aanbiedingen. Vernieuwen loopt de markt opnieuw door en verwijdert niets. |
 | `market_history.db` (4.8.2) | Prijsverlopen van de markt: Wat elk voorwerp op de Steam-markt vroeger kostte, in een eigen bestand (market_history.db). Vernieuwen laadt verder wat nog ontbreekt. |
+| `card_swaps` / `steam_cache.db` (5.0.3) | Je vriendenlijst en de ruilkaarten van de mensen met wie je hebt vergeleken. |
 | `own_games.json` (4.1.5) | je eigen spellen van de laatste minuten, zodat het volgende programma ze niet voor een ander apparaat houdt |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |

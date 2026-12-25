@@ -32,6 +32,11 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 - **“Com que frequência atualizar”:** os seus itens (todos os dias) e todo o mercado (a cada 7 dias, antes 30) agora têm um intervalo cada, de diário a anual ou só manualmente. Antes de carregar todo o mercado todos os dias, o programa avisa com números: cerca de 14 GB de download por mês.
 - **Carregado uma vez, continuado de graça:** depois disso, cada atualização da lista do mercado acrescenta o novo preço. A visão do mercado tem uma coluna de 30 dias, e um gráfico abre sem perguntar de novo à Steam.
 
+### Trocar cartas repetidas com amigos (5.0.3)
+- **“Troca de cartas” no inventário:** o programa compara suas cartas repetidas com os inventários públicos dos seus amigos e lista trocas uma por uma, sempre do mesmo jogo e tipo. Você pode adicionar outras pessoas com o link de troca delas.
+- **Ele só olha:** o programa nunca envia, aceita ou confirma uma oferta. Ele mostra a lista exata e abre a página de troca da Steam no navegador; você monta a oferta, envia e confirma. Uma mensagem para o chat fica pronta para copiar.
+- **“Trocar cartas” nas configurações:** o que cada um pode receber, quantas cópias ficam, cartas brilhantes, insígnias prontas, limite de preço, jogos pulados e a pausa entre dois inventários. Em uma janela estreita o inventário agora mostra uma lista em vez de abas cortadas.
+
 ### O inventário lembra de tudo (4.7.6)
 - **Conteúdo e preços ficam:** a página Inventário abre na hora com o último estado conhecido, mesmo sem internet ou sem login. Preços antigos ficam cinza em vez de sumir. Nada é vendido com base em um preço antigo; antes a Steam é consultada de novo.
 - **“Histórico de preços”:** o clique direito em um item mostra o gráfico com as unidades vendidas; há também uma coluna com a tendência de 30 dias e a exportação em CSV. “Valor ao longo do tempo” mostra quanto seu inventário valia dia após dia.

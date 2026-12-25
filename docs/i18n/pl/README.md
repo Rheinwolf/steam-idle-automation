@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 4.9.4 | Błyskawiczny start: okno otwiera się, gdy tylko przegląd jest gotowy, pozostałe strony dochodzą w spokojnej chwili | ✅ |
 | 4.9.5 | Zarządzanie telefonami: lista wszystkich sparowanych telefonów, uprawnienia dla każdego (tylko podgląd, sterowanie, admin), wylogowanie pojedynczego | ✅ |
 | 4.9.6 | Komunikator między komputerem a telefonami: czaty prywatne i grupowe, szyfrowane end-to-end | ✅ |
+| 5.0.3 | Wymiana zdublowanych kart jeden za jeden ze znajomymi | ✅ |
 
 ## Społeczność
 

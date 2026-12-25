@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -288,6 +288,10 @@ def _measured(s: Settings) -> bool:
 
 def on(key: str) -> Callable[[Settings], bool]:
     return lambda s: bool(getattr(s, key))
+
+
+def _swap(key: str, step: float = 1, **kw) -> Field:
+    return number(key, *card_swap.RANGES[key], step, **kw)
 
 
 def _country(text: str) -> bool:
@@ -1053,6 +1057,28 @@ GROUPS: tuple[Group, ...] = (
             choice("move_originals", _pairs("move_originals_", folder_move.ORIGINALS)),
         ), advanced=True),
     )),
+    Group("swap", "sw_title", "SYNC", (
+        Section(items=(
+            Part("card_swap", ("sw_open", "inv_view_swap")),
+            choice("swap_need", _pairs("swap_need_", card_swap.NEEDS)),
+            choice("swap_fair", _pairs("swap_fair_", card_swap.FAIR)),
+            _swap("swap_keep"),
+            _swap("swap_max"),
+            switch("swap_foil"),
+            switch("swap_skip_full"),
+        )),
+        Section(advanced=True, items=(
+            _swap("swap_keep_theirs"),
+            _swap("swap_max_loss", 0.05, digits=2),
+            Field("swap_skip_games", TEXT, clean=str.strip),
+            _swap("swap_remember_days"),
+            _swap("swap_most", 10),
+            _swap("swap_pause", label="mkt_pause"),
+            switch("swap_login"),
+            switch("swap_fill", hint="swap_fill_hint"),
+            switch("swap_only"),
+        )),
+    ), hint="sw_hint"),
     Group("cache", "cache_group", "SAVE", (
         Section("cache_index", (Part("cache_index"),)),
         Section("cache_sec_where", (Part("cache_place", ("cache_dir", "cache_storage")),)),
@@ -1109,6 +1135,7 @@ GROUPS: tuple[Group, ...] = (
             *(_inventory(key, kind) for key, kind in inventory.KEEP_OPTIONS),
             *(number(key, *market._RANGES[key], label="mk_opt_" + key.removeprefix("market_"))
               for key, _kind in market_desk.CACHE_OPTIONS),
+            _swap("swap_hours"),
         ), "cache_inv_hint"),
         Section("inv_log", (
             Part("inventory_log", ("inv_view_log", "inv_log", "il_load_prices", "il_open", "il_read_now")),
@@ -1222,7 +1249,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
-    ("set_area_library", ("library", "folders", "review", "cache", "editor")),
+    ("set_area_library", ("library", "folders", "review", "cache", "swap", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "push", "phone_login", "ai", "cli")),
 )

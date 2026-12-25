@@ -433,6 +433,7 @@ steam-idle serve playtime
 | 4.9.4 | Início relâmpago: a janela abre assim que a visão geral está pronta, as outras páginas vêm num momento calmo | ✅ |
 | 4.9.5 | Gerenciar celulares: lista de todos os celulares pareados, permissões para cada um (só ver, controlar, admin), desconectar um só | ✅ |
 | 4.9.6 | Mensageiro entre o PC e os celulares: conversas individuais e em grupo, com criptografia de ponta a ponta | ✅ |
+| 5.0.3 | Trocar cartas repetidas uma por uma com amigos | ✅ |
 
 ## Comunidade
 

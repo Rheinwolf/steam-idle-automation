@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.0.3] – 2026-12-25
+
+### Añadido – Cambiar cromos repetidos con amigos
+- **«Cambio de cromos» en el inventario:** el programa compara tus cromos repetidos con los inventarios públicos de tus amigos y muestra cambios uno por uno, siempre del mismo juego y tipo. Puedes añadir a otras personas con su enlace de intercambio.
+- **Solo mira:** el programa nunca envía, acepta ni confirma una oferta. Muestra la lista exacta y abre la página de intercambio de Steam en el navegador; tú preparas la oferta, la envías y la confirmas. Hay un mensaje para el chat listo para copiar.
+- **«Cambiar cromos» en los ajustes:** qué puede recibir cada uno, cuántas copias se quedan, cromos brillantes, insignias terminadas, límite de precio, juegos omitidos y la pausa entre dos inventarios. En una ventana estrecha el inventario muestra ahora una lista en lugar de pestañas cortadas.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

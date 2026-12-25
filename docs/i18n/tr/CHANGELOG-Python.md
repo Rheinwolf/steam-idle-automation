@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.3] – 2026-12-25
+
+### Eklendi – Fazla kartları arkadaşlarla takas et
+- **Envanterde “Kart takası”:** program fazla kartlarını arkadaşlarının herkese açık envanterleriyle karşılaştırır ve bire bir takasları listeler, her zaman aynı oyun ve aynı tür. Başka kişileri takas bağlantılarıyla ekleyebilirsin.
+- **Yalnızca bakar:** program asla teklif göndermez, kabul etmez ya da onaylamaz. Tam listeyi gösterir ve Steam'in takas sayfasını tarayıcında açar; teklifi kendin hazırlar, gönderir ve onaylarsın. Sohbet için bir mesaj kopyalanmaya hazırdır.
+- **Ayarlarda “Kart takası”:** herkesin ne alabileceği, kaç kopyanın kalacağı, parlak kartlar, tamamlanmış rozetler, fiyat sınırı, atlanan oyunlar ve iki envanter arasındaki ara. Dar bir pencerede envanter artık kesik sekmeler yerine bir liste gösterir.
+- **Tests:** +35 (`tests/test_card_swap.py`, `tests/test_qt_card_swap.py`)
+
 ## [4.9.6] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

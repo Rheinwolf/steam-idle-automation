@@ -32,6 +32,11 @@ Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada 
 - **“Ne sıklıkla güncellensin”:** Kendi eşyaların (her gün) ve tüm pazar (7 günde bir, önceden 30) artık ayrı aralıklara sahip; her günden yılda bire ya da yalnızca elle. Tüm pazar her gün yüklenmeden önce program sayılarla uyarıyor: ayda yaklaşık 14 GB indirme.
 - **Bir kez yüklenir, bedava sürer:** Sonrasında pazar listesinin her güncellemesi yeni fiyatı ekliyor. Pazar görünümünde 30 günlük bir sütun var ve grafik Steam'e yeniden sormadan açılıyor.
 
+### Fazla kartları arkadaşlarla takas et (5.0.3)
+- **Envanterde “Kart takası”:** program fazla kartlarını arkadaşlarının herkese açık envanterleriyle karşılaştırır ve bire bir takasları listeler, her zaman aynı oyun ve aynı tür. Başka kişileri takas bağlantılarıyla ekleyebilirsin.
+- **Yalnızca bakar:** program asla teklif göndermez, kabul etmez ya da onaylamaz. Tam listeyi gösterir ve Steam'in takas sayfasını tarayıcında açar; teklifi kendin hazırlar, gönderir ve onaylarsın. Sohbet için bir mesaj kopyalanmaya hazırdır.
+- **Ayarlarda “Kart takası”:** herkesin ne alabileceği, kaç kopyanın kalacağı, parlak kartlar, tamamlanmış rozetler, fiyat sınırı, atlanan oyunlar ve iki envanter arasındaki ara. Dar bir pencerede envanter artık kesik sekmeler yerine bir liste gösterir.
+
 ### Envanter her şeyi hatırlıyor (4.7.6)
 - **İçerik ve fiyatlar kalıyor:** Envanter sayfası internet veya oturum olmadan bile son bilinen durumla hemen açılıyor. Eski fiyatlar kaybolmak yerine griye dönüyor. Eski bir fiyata göre asla satış yapılmıyor; önce Steam'e yeniden soruluyor.
 - **“Fiyat geçmişi”:** Bir eşyaya sağ tıklamak, satılan adetlerle birlikte grafiğini gösteriyor; ayrıca 30 günlük eğilim sütunu ve CSV olarak dışa aktarma var. “Değerin seyri” envanterinin günden güne ne kadar ettiğini gösteriyor.
