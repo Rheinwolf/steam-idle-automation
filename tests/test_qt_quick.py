@@ -42,7 +42,7 @@ class ClickAwayTest(WindowCase):
         page = self.win.settings_page
         for key in (g.key for g in settings_fields.GROUPS if g.key != page.LOOK):
             page.group_page(key).finish()
-        menus = {id(page.menu)}                       # there one entry always is the open one
+        menus = {id(page.menu), id(self.win.chat.list)}     # there one entry always is the open one
         missing, found = [], 0
         for view in self.lists():
             if id(view) not in menus:

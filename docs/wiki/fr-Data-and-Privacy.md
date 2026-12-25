@@ -36,6 +36,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par toutes l
 | `free_live.json` (1.8.4) | trouvailles en direct et paquets gratuits pas encore sortis (liste des changements de Steam) |
 | `phone_push.json` (1.8.8) | messages push en attente, compteur du jour et heure de l'alarme hors ligne |
 | `morning_report.json` (1.9.6) | Image de votre bibliothèque pour le rapport du matin, et le dernier rapport |
+| `messenger.json`, `messenger_post.json` (2.5.8) | Messagerie: clés et discussions de ce PC, chiffrées, et lettres scellées qui attendent encore leur destinataire |
 | `rgb_restore.json` (2.0.9) | L'ancien éclairage du PC, pour pouvoir le rétablir ; présent seulement tant que le programme le pilote |
 | `steam_login_profile/phone_login.json` (2.0.3) | Connexion à Steam avec le téléphone: Conserver cette connexion chiffrée et la renouveler automatiquement |
 | `keys_redeemed.json` | clés activées, **masquées** |
@@ -66,6 +67,7 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 - Télécommande mobile : téléphone ↔ PC directement, chiffré.
 - Télécommande en déplacement (2.1.6, seulement si vous la configurez) : des messages scellés passent par votre propre compte Cloudflare. Cloudflare voit les adresses internet, l'heure et la taille, mais pas le contenu.
 - Notifications – directement depuis l'application du téléphone (2.3.7): Les notifications sont facultatives. L'app demande elle-même les nouveautés à votre PC. Seulement si vous placez une clé push d'Apple dans votre propre boîte aux lettres Cloudflare, celle-ci garde l'adresse push de cet iPhone et Apple remet un court message général, sans noms de jeux. L'app séparée ntfy est un autre moyen, avec ses propres règles.
+- Messagerie (2.5.8): Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
 
 ## Secrets
 

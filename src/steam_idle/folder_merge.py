@@ -230,6 +230,8 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "rank_hunter.json": _ranks,
     "tripwire.json": _tripwire,
     "net_watch.json": lambda a, b, newer: b if newer else a,     # one outage, never half of two
+    "messenger.json": lambda a, b, newer: b if newer else a,     # sealed as a whole
+    "messenger_post.json": lambda a, b, newer: b if newer else a,
 }
 
 

@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 2.5.5 | Spielstände von Spielen, die nicht von Steam sind, und sicherere Sicherungen von Spielständen in der Windows-Registry | ✅ |
 | 2.5.6 | Blitzstart: Das Fenster geht auf, sobald die Übersicht steht, die anderen Seiten folgen in einem ruhigen Moment | ✅ |
 | 2.5.7 | Handys verwalten: Liste aller gekoppelten Handys, Rechte für jedes (nur lesen, steuern, Admin), einzeln abmelden | ✅ |
+| 2.5.8 | Messenger zwischen PC und Handys: Einzel- und Gruppenchats, Ende-zu-Ende verschlüsselt | ✅ |
 
 ## Community
 

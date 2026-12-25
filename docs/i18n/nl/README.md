@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 2.5.5 | Savegames van spellen die niet van Steam zijn, en veiligere back-ups van savegames in het Windows-register | ✅ |
 | 2.5.6 | Bliksemstart: het venster opent zodra het overzicht klaar is, de andere pagina's volgen op een rustig moment | ✅ |
 | 2.5.7 | Telefoons beheren: lijst van alle gekoppelde telefoons, rechten per telefoon (alleen kijken, bedienen, beheerder), apart afmelden | ✅ |
+| 2.5.8 | Messenger tussen de pc en de telefoons: losse chats en groepen, end-to-end versleuteld | ✅ |
 
 ## Community
 

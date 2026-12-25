@@ -97,6 +97,11 @@ struct HomeView: View {
             if let e = st.events, e.mode != "off" {
                 Strip(route: .events, icon: "calendar", color: d.accent, title: t("d_events"), text: eventText(e))
             }
+            if model.chatOn || model.chat?.state.chats.isEmpty == false {
+                let unread = model.chat?.state.unread ?? 0
+                Strip(route: .chats, icon: unread > 0 ? "message.badge.filled.fill" : "message.fill", color: unread > 0 ? Sia.bad : d.accent, title: t("ch_title"),
+                      text: unread > 1 ? t("ch_note_many", unread) : t(unread == 1 ? "ch_note_one" : "ch_hint"))
+            }
             PingCard()
         }
     }

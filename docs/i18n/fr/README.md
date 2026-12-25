@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 2.5.5 | Sauvegardes des jeux hors Steam, et copies plus sûres des sauvegardes dans le registre Windows | ✅ |
 | 2.5.6 | Démarrage éclair : la fenêtre s'ouvre dès que l'aperçu est prêt, les autres pages suivent dans un moment calme | ✅ |
 | 2.5.7 | Gérer les téléphones : liste de tous les téléphones associés, droits pour chacun (lecture seule, commande, admin), déconnexion individuelle | ✅ |
+| 2.5.8 | Messagerie entre le PC et les téléphones : discussions à deux et en groupe, chiffrées de bout en bout | ✅ |
 
 ## Communauté
 

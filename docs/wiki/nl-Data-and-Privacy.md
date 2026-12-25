@@ -36,6 +36,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `free_live.json` (1.8.4) | live vondsten en gratis pakketten die nog niet uit zijn (Steams lijst met wijzigingen) |
 | `phone_push.json` (1.8.8) | wachtende pushberichten, teller van vandaag en tijdstip van het offline-alarm |
 | `morning_report.json` (1.9.6) | Foto van je bibliotheek voor het goedemorgenrapport, en het laatste rapport |
+| `messenger.json`, `messenger_post.json` (2.5.8) | Messenger: sleutels en chats van deze pc, versleuteld, en verzegelde brieven die nog op hun lezer wachten |
 | `rgb_restore.json` (2.0.9) | De oude pc-verlichting, zodat die terug kan komen; alleen aanwezig zolang het programma haar bestuurt |
 | `steam_login_profile/phone_login.json` (2.0.3) | Bij Steam aanmelden met de telefoon: Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
@@ -66,6 +67,7 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 - Telefoonbediening: telefoon ↔ pc rechtstreeks, versleuteld.
 - Telefoonbediening onderweg (2.1.6, alleen als je het instelt): verzegelde berichten gaan via je eigen Cloudflare-account. Cloudflare ziet internetadressen, tijd en grootte, maar niet de inhoud.
 - Meldingen – rechtstreeks uit de telefoonapp (2.3.7): Meldingen zijn optioneel. De app vraagt je pc zelf om nieuws. Alleen als je een push-sleutel van Apple in je eigen Cloudflare-postbus zet, bewaart die postbus het push-adres van deze iPhone en bezorgt Apple een korte algemene melding, zonder namen van games. De aparte app ntfy is een andere weg, met eigen regels.
+- Messenger (2.5.8): Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen. De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
 
 ## Geheimen
 

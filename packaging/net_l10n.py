@@ -23,9 +23,12 @@ KEEP = "net_ask\t"        # the home network question of the Android app, not fr
 def phone() -> None:
     for lang, texts in i18n_net.TEXTS.items():
         path = PHONE / f"{lang}.tsv"
-        lines = [line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("net_") or line.startswith(KEEP)]
+        old = path.read_text(encoding="utf-8").splitlines()
+        mine = [line.startswith("net_") and not line.startswith(KEEP) for line in old]
+        lines = [line for line, own in zip(old, mine) if not own]
         new = [f"{key}\t" + re.sub(r"\{\w+\}", "%s", texts[key].replace("%", "%%")) for key in i18n_net.PHONE]
-        at = next((i for i, line in enumerate(lines) if line.startswith("road_")), len(lines))
+        # where they were; new ones before the road_ lines, which relay_l10n.py wants at the end
+        at = mine.index(True) if any(mine) else next((i for i, line in enumerate(lines) if line.startswith("road_")), len(lines))
         path.write_text("\n".join([*lines[:at], *new, *lines[at:]]) + "\n", encoding="utf-8", newline="\n")
 
 

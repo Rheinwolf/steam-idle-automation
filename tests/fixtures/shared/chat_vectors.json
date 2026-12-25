@@ -1,0 +1,76 @@
+{
+  "sender": {
+    "s": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+    "public": "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w"
+  },
+  "reader": {
+    "s": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI",
+    "k": "AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM",
+    "card": {
+      "s": "gTl3Dqh9F19Wo1Rmw0x-zMuNipG07jeiXfYPW4_Js5Q",
+      "k": "Xf7dO2vUf2-ijuFdlp1bsOpTd01Ii9r53xxuASSz7yI",
+      "t": 1800000000,
+      "g": "4Ato0Z0ATCaxkBvKlMadHNMvRlHJeUJXyF6zj37jP5dXVRAaU39HNz6_gkLg028VmO6lt_z8yrW_2AEyhfxvCg"
+    }
+  },
+  "number": "22566 40582 50308 20893 47288 97172 47122 45773 70060 69461 06859 06055",
+  "letters": [
+    {
+      "content": {
+        "t": 1800000001,
+        "k": "text",
+        "i": "0123456789abcdef",
+        "c": "",
+        "x": "Hello",
+        "sec": false,
+        "burn": 0
+      },
+      "letter": "AT10NZ44qIpCgmXGseuirF4AfeDgzwfCFFwHKeV1NlEF6ZMRl3psDz5cDiAZjznOd53gSYLE28NVZywRL_indb_qyxvJtyGIBRntfesTfmT7lckA1LPdO00ZlrwJkzA0SLucwhbEY84XQ2wKrr4HAlnvjCStt59UFUdV6tolzoY2BmGImp6i626XGSarHUiWn4UqZm57qvxYd8le6jFovgck00VV7Sy97G2RgOOm7mJ56Ve1OFHysHdwKn2lWJeQY1iTYWE4VpXAP43KzJrxRdXLpWlIO2-thzC_EUiqEgytF2LqiLCsWg9yaDOCLol49ylXaaBWLtzG6MQeTRbFsC7woX1MKRmXrgdMLWuAbWH5nPLvKq9UWDc6uiZRH_vcU82bL6K7uMDRSxD2OHPZ373NUEfVbGOWeA7Es1R4Am8o0umAg1rhUaI_bes5oevNvJ30c_Likq_8-8OZCr4wel3XRuwwI6OGn5XyWkpXRCJo7fDVKUBnIyI"
+    },
+    {
+      "content": {
+        "t": 1800000002,
+        "k": "text",
+        "i": "fedcba9876543210",
+        "c": "g:0011223344556677",
+        "x": "Grüße ☢ 原子弹\n\"zweite\" Zeile \\ / 🐺",
+        "sec": true,
+        "burn": 10
+      },
+      "letter": "AT10NZ44qIpCb4L-mt6f5nfSiJRVHm5KkJm-cjMRedDOkF1gf9hRrHFdsRpE27ViSK8EmE7UYtTvc10UN9chwgKQbMibyVbIAnSO9eEXGy3Qxc5QYvlMLVB7ojTE1du1dKnpi0v0mXD037fodsJv_9RPbRM9GJ8VhrBzFym7FXvLtstRv2P4Cy21B35eFfzDnPjfRrahg1RuIdinQDd6nK5EiAlowQMEhIgZmgACJCp8N1SPru1Ic_kOXDHI-xMv7y_3J3Ako86UOCRhrlFnWW1Rz2KMAQu99lzayq6GZfd8jtS9MPHUdWdJE7MPakv97sikk8J37WiFwvFPXd0kWRkH7b8lDoPDzjpMDGRkM-z7_ieHO317UxCd6kiTnlyyz4xLsPj-9sXHrTx1XSR3AI0KuDEAOSRNvE5LFA5nWQkUFnVCsMMsh64YmkMjN2_cUIXoqJne0AlzI_n7ZH0yVqYI1BaZ90alo_a9uL5hM2Oa0BuSnxr3Ilg"
+    },
+    {
+      "content": {
+        "t": 1800000003,
+        "k": "read",
+        "c": "",
+        "ids": [
+          "0123456789abcdef"
+        ]
+      },
+      "letter": "AT10NZ44qIpCo6wE28WAzWD8mAOgi-kdYfgA9BKWuL_Idbonj-2WTH-qTwJzC8lq3MpmN6Ym_PLb8Jk913zbv129pYGZTxfwhocKbTvnh54N-cb3y5gpuI2gZbnBVwUCajtIex0xPvWrOiocFA7rbq_DN6W1OJBHI5LBxg-PfvMNpUOBpXwmbUwGdZw1Xb4ReV0FANAMa3brzq5lijGYI909Llv54FJJpwupWGgwG3Ss3TOMZ_bytnnbUTl3pQjEaGL1cjVU-CgpJ2dqd1_qHHvsG2Ik8X2wHUCjcLwjhHpQaSzS2nt_-lDYM53dgspB4HR_sKYe4M_3skidHVB52EqnFvmHjoR6KqRv5w038Xfcl6MfuOS71ZOr9ymwIod6r8yTTihdS_vD9sPk8yyC9V2BJPY5TFkTObg-z9iTX3iQfJcF24m9UX1CuBnF_ZNkrn5y-mdmRwZtQjJaW9uT4kp9LmLlX2VSSfQujH3GtJAgzjwStngse9Y"
+    }
+  ],
+  "bad": [
+    {
+      "why": "one bit is different",
+      "letter": "AT10NZ44qIpCgmXGseuirF4AfeDgzwfCFFwHKeV1NlEF6ZMRl3psDz5cDiAZjznOd53gSYLE28NVZywRL_indb_qyxvJtyGIBRntfesTfmT7lckA1LPdO00ZlrwJkzA0SLucwhbEY84XQ2wKrr4HAlnvjCStt59UFUdV6tolzoY2BmGImp6i626XGSarHUiWn4UqZm57qvxYd8le6jFovgck00VV7Sy97G2RgOOm7mJ56Ve1OFHysHdwKn2lWJeQY1iTYWE4VpXAP43KzJrxRdXLpWlIO2-thzC_EUiqEgytF2LqiLCsWg9yaDOCLol49ylXaaBWLtzG6MQeTRbFsC7woX1MKRmXrgdMLWuAbWH5nPLvKq9UWDc6uiZRH_vcU82bL6K7uMDRSxD2OHPZ373NUEfVbGOWeA7Es1R4Am8o0umAg1rhUaI_bes5oevNvJ30c_Likq_8-8OZCr4wel3XRuwwI6OGn5XyWkpXRCJo7fDVKUBnIyM"
+    },
+    {
+      "why": "written by somebody else",
+      "letter": "AT10NZ44qIpCra5bhkC2Bpo_2K6YvfoTRCOyo9zLCjwx7sG7tED8xydbDTZeoXsfnawFX6H3pYzRMZ-IWYPpzs6fgG0b88RarWBYTWx9IIV04y93t9jv7pAbavp1DtKzPhgYteNBJtdXFhwQkqOGjlFQ5NnZLGxWLHPTlGWJF8hOqhQmjVgT1ZWbYgU9gE3nLgr5p3bIFkxD29C4CF0xmuQZtYY8XNkduJMXWGk2sPg6JYrQshawHa-tGbvVcFj2TnTExPApgkXErfcFD07__hHnbxSPVPii8aT2053PgNZmEvjUH5s9S9XpvhF759qip39xaIq-_mPi-CRAz-ngBFGcFJxexXyDTm0Zu2K4i48nUamI74Zv529xSTu4qGi25L1MSf0cGiuSxpK93dtUr8PZqs_WNTIdVK-TiM85dnCyDz42Abjo05sU3EQ7Ui8-G6V8Ld4lOUbLfiqhnujiHtjuIItQ9S0zSNnD_P2wieAVvpgK96FBEIY"
+    },
+    {
+      "why": "for another key",
+      "letter": "AZlCj4sgwl6V362ijJbx-nXp0CaPNdj_Q21q1zxYjoYIY4yb3eVrgmfriD90frxYrviAKMmU9dKi0A4xiaX6-mESGyemJOOlo1lNHpXmHvlcGi1EMBvmvOKWfYyCcjWeBkkT_gqzwJDYOSbuQaEdpRMoXWVAZepHssd0L6rGRWQXfRuTNDBR_ZDZN6EW6qYrC4LNy-JqcATL2UNh05n51l37wVQENhNCWIlod9wOd-GgqfvZFtdHJynI8s3aziNBCnE0H4YP2u-nwbc-uxYNDtO3Dyz1ckFqYoBR656BTr2rzY0yFcj-48MKnUAppz-8O5qK11qwzd8dUuB80SFvzmZR1yMKxdr51WjwVasNSfU6O2h6J-aZ5-CDN55RPhvN2EECOP-TbxH2Ox4aw_v7ttuivoeoNbZszyy_mafqu3lIDshyxE4br8Kl6KynEWUIZrJA8Xjyd0rQNihvt8vq-bYeLvsgtHWgwKr9T5Ds5oUxToFj4fB2r5c"
+    },
+    {
+      "why": "for another reader with the same letter key",
+      "letter": "AT10NZ44qIpCT-nvcmQKV2Pp21cI5ndoaYminGx6tIcKj8hJpw7mdwpzNBjf66Qyn2oCE9PfeHLoA4vCseWgF980Kanfl4g3ij9xPadtoispikM_4I18yGL5luGTqvACMw-QKEPK7yRqUxzZ6AoFbTjWMkMAelcWMgx8GpmD-CgAFZDd5EMsWgLdBPqfXqaka0VH4PqPIUSrN0spmQWKGZc6j4Yq42rRVAm7JkK2OfqPsUfotYPjPBglUKuP8NAsnx77d7AWMXte7GpgqeeNOmeXOc_6imk26iD-qjcMOhI5lNUjX9psTzBBeUOkzafnIVOfVQF-hiVezGPO_xiuBnZJ_eetLc20FCIKGeFQPddLR1lG1oKFlBLZUVWFBTBMoxksH_-5JJxT8hJLc9E15VpNsH3YyD13a5Iheq-20kqFemp2xfM2yk_J3q9bW1k4ZgCFvmH-8jY18uBxOAdMUrNvYzCj3vYkQtszhb2IeHej4jCB4rFexNM"
+    },
+    {
+      "why": "cut off",
+      "letter": "AT10NZ44qIpCgmXGseuirF4AfeDgzwfCFFwHKeV1NlEF6ZMRl3psDz5cDiAZjznOd53gSYLE28NVZywR"
+    }
+  ]
+}

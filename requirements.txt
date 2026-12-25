@@ -1,2 +1,2 @@
-cryptography>=44  # v3.7.9: Argon2id for the transfer package
+cryptography>=47  # v3.7.9: Argon2id for the transfer package; v4.9.6: HPKE for the messenger
 qrcodegen==1.8.0  # v4.1.1: QR code of the phone remote (Project Nayuki, MIT)
