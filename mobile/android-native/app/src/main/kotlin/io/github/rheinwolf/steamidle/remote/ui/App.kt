@@ -130,6 +130,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
     val back: () -> Unit = { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
     val away = if (m.openId == null) null else if (stack.size == 1 && page != Page.Home) ({ stack[0] = Page.Home }) else m.backTo
     BackHandler(stack.size > 1 || away != null) { if (stack.size > 1) back() else away?.invoke() }
+    LaunchedEffect(m.jump) { m.jump?.let { m.jump = null; if (page != it) open(it) } }
     LaunchedEffect(page) { if (page in fresh) while (true) { if (System.currentTimeMillis() - m.read > 20_000) m.loadDetails(); delay(60_000) } }
     val kept = rememberSaveableStateHolder() // a list stays where it was while another page lies on top
 
@@ -235,7 +236,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
         if (back != null) FilledTonalIconButton(back, modifier = Modifier.padding(horizontal = 8.dp), shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_arrow_back, label = t("back")) }
     }
     val actions: @Composable () -> Unit = {
-        if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_settings, label = t("settings_title")) }
+        if (home || page == Page.Pcs || page == Page.PcSettings) IconButton({ open(Page.Settings) }, shapes = IconButtonDefaults.shapes()) { UpdateDot(m) { Sym(R.drawable.ic_settings, label = t("settings_title")) } }
         if (page == Page.ChangeLog) ChangeLogMenu(m)
     }
     if (page == Page.Log || page == Page.Scan) TopAppBar(title, navigationIcon = arrow) // these pages need the height

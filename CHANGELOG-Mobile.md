@@ -8,6 +8,12 @@ The phone app shares the version number of the PC programs and is rebuilt for ev
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
+## [4.9.0] – 2026-12-25
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.8.9] – 2026-12-25
 
 No individual changes – see the [shared change log](CHANGELOG.md).

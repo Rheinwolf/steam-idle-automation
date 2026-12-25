@@ -16,6 +16,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Anteprima per gioco:** «Modello di ritmo» negli achievement di un gioco mostra ordine, pausa e ora prevista prima che succeda qualcosa. Ogni gioco può avere il proprio profilo.
 - **Si conserva poco:** Solo i nomi degli achievement e i secondi tra l'uno e l'altro, nessun nome, nessuno SteamID, nessuna data. Un gioco in pausa continua con lo stesso modello, anche offline (30 giorni, regolabile, eliminabile nella pagina della cache).
 
+## [4.9.0] – 2026-12-25
+
+### Aggiunto – L'app Android si aggiorna da sola
+- **Aggiornamenti automatici (Android):** L'app cerca una nuova versione su GitHub, la scarica e la installa. Permettile una volta di installare app; da Android 12 in poi non chiede più. Sui telefoni più vecchi Android chiede ogni volta. Il pulsante per farlo subito è in cima alle novità.
+- **Come preferisci:** Installa da sola, scarica e chiedi, solo avvisa oppure disattivato. In «Avanzate»: ogni quanto controlla, solo con il Wi-Fi, quando può installare, solo durante la ricarica.
+- **Controllato prima di installare:** L'app confronta la somma di controllo del file con quella di GitHub e la firma con la propria. Un file che non corrisponde viene eliminato.
+- **iPhone:** Apple non permette a un'app installata da un computer di sostituirsi da sola. L'app avvisa quando c'è una nuova versione e porta al file.
+
 ## [4.8.9] – 2026-12-25
 
 ### Aggiunto – Internet assente: continuare, poi confrontare
