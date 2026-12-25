@@ -187,6 +187,16 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dlc_retry_days` | 7 | Bu oyunları yeniden kontrol et (gün sonra) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam'de DLC açıldıktan sonra yeniden kontrol et (dakika) (4.8.3) |
 | `dlc_price_hours` | 24 | Eksik DLC fiyatlarını sakla (saat) (4.8.3) |
+| `achs_on` | açık | Başarımlar penceresinde "Setler" sayfası (4.9.7) |
+| `achs_run` | açık | Otomatik çalışma hedeflere uyar (4.9.7) |
+| `achs_goal` | 100 | Set başına hedef (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC seti başına hedef (%) (4.9.7) |
+| `achs_pick` | common | %100 altında hangileri önce: `common` = Önce en yaygın olanlar (önerilen), `rare` = Önce en nadir olanlar, `order` = Oyunun sırasıyla, `random` = Rastgele (4.9.7) |
+| `achs_sort` | steam | Setlerin sırası: `steam` = Steam'deki gibi, `name` = Ada göre, `least` = Önce en az ilerleyen, `most` = Önce en çok ilerleyen, `size` = Önce en büyük set (4.9.7) |
+| `achs_show` | all | İlk gösterilen setler: `all` = Tüm setler, `open` = Yapılacaklar, `done` = Hedefinde, `closed` = Ulaşılamaz (4.9.7) |
+| `achs_single` | açık | Tek setli oyunlarda da (4.9.7) |
+| `achs_column` | açık | Başarım listesinde "Set" sütunu (4.9.7) |
+| `achs_english` | kapalı | Set adları İngilizce (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
 | `limit_watch` | açık | Kendim bir oyun başlattığımda tüm Steam yerleri doluysa bildir (4.4.2) |
 | `limit_watch_action` | `room` | O zaman ne olur: `tell` = Yalnızca bildir / `room` = Bildir ve bekleyen bir oyun yer açsın |
@@ -473,6 +483,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
 | `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
 | `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
+| `chat_on` (4.9.6) | açık | Bu PC ile telefonlar arasında mesajlaşma |
+| `chat_between` | açık | Telefonlar birbirine yazabilir |
+| `chat_read_only` | açık | Yalnızca bakabilen telefonlar yazabilir |
+| `chat_road` | açık | Dışarıda da, Cloudflare posta kutunuz üzerinden |
+| `chat_receipts` | açık | Okuduklarımı diğerlerine göster |
+| `chat_sound` | açık | Yeni mesajda ses |
+| `chat_secret` | kapalı | Yeni mesajları ört (çok gizli) |
+| `chat_enter` | açık | Enter gönderir, Shift + Enter yeni satır açar |
+| `chat_note` | `name` | Yeni mesaj bildirimi (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Yeni mesajlar okunduktan sonra kendini imha eder (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Bu cihazdaki mesajları silme süresi (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Teslim edilmeyen mesajlar bekler (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Yeni mektup anahtarı (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
 | `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
@@ -574,5 +597,6 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
 | `stats_float_decimals` | 2 | gösterilen ondalık basamak |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
-| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |
+| `achv_allow_closed` | `false` | Eksik DLC'lerin ve arşivlenmiş başarımları da dene (4.9.7) |

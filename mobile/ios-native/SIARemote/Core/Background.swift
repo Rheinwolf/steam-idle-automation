@@ -52,11 +52,12 @@ enum Background {
             let api = API(pc: pc) { store.update(pc.id, $0) }
             do {
                 let ev = try await api.events(since: pc.lastSeq)
+                var place = pushed == pc.id ? "news-\(pc.id)" : nil
+                let rang = pc.lastSeq < 0 || ev.seq < pc.lastSeq || ev.events.contains { $0.kind == "chat" && $0.seq > pc.lastSeq }
                 // first contact, or the PC program was restarted (lower seq): remember, don't report old news
                 if pc.lastSeq < 0 || ev.seq < pc.lastSeq {
                     store.update(pc.id) { $0.lastSeq = ev.seq }
                 } else {
-                    var place = pushed == pc.id ? "news-\(pc.id)" : nil
                     for e in ev.events where e.seq > pc.lastSeq {
                         guard let body = text(e, prefs: prefs) else { continue }
                         await notify(title: pc.name, body: body, id: place ?? "\(pc.id)-\(e.seq)", route: route(e))
@@ -65,6 +66,7 @@ enum Background {
                     store.update(pc.id) { $0.lastSeq = max($0.lastSeq, ev.seq) }
                 }
                 await offline(pc.id, reachable: true)
+                await letters(pc, api, prefs, rang: rang, place: place)
                 await settle(pc, api)
             } catch ApiError.signedOut {
                 await notify(title: pc.name, body: t("fleet_out_text", pc.name), id: "\(pc.id)-out")
@@ -79,6 +81,34 @@ enum Background {
         }
     }
 
+    /// Fetches the letters of the messenger, and brings what still waits here. Not fetched now, it is tried again next time.
+    @MainActor
+    private static func letters(_ pc: PC, _ api: API, _ prefs: AppPrefs, rang: Bool, place: String?) async {
+        guard pc.own, let chat = try? ChatVault.shared.chat(pc.id) else { return }
+        chat.tidy()
+        if rang { quiet.remove(pc.id) }
+        guard rang || !chat.state.out.isEmpty || !quiet.contains(pc.id) else { return }
+        do {
+            let news = try await chat.sync(ChatLine(api: api))
+            quiet.insert(pc.id)
+            let looking = UIApplication.shared.applicationState == .active ? AppModel.looking : ""
+            let notes = ChatNote.of(chat.state, news.filter { looking != "\(pc.id)|\($0.chat)" }, prefs.chatNote)
+            var place = place
+            for n in notes {
+                await notify(title: n.title, body: n.text, id: place ?? "\(pc.id)-chat-\(n.chat)", route: (n.chat.isEmpty ? Route.chats : .talk(id: n.chat)).url.absoluteString + "?pc=\(pc.id)")
+                place = nil
+            }
+            if rang, notes.isEmpty, !looking.isEmpty, let place { UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [place]) } // already read
+        } catch ApiError.server { quiet.insert(pc.id) } catch {} // an older PC program, or the messenger is switched off there
+    }
+    /// PCs whose letters were fetched since the last ring.
+    @MainActor private static var quiet: Set<String> = []
+
+    /// The user reads this chat now.
+    static func readChat(_ pc: String, _ chat: String) {
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["\(pc)-chat-\(chat)", "\(pc)-chat-"])
+    }
+
     /// Also a phone whose app is never opened gets its own key and keeps the way on the road up to date.
     private static func settle(_ pc: PC, _ api: API) async {
         let key = "settled_\(pc.id)", now = Date().timeIntervalSince1970
@@ -86,6 +116,7 @@ enum Background {
         UserDefaults.standard.set(now, forKey: key)
         guard let p = try? await api.ping(), let s = try? await api.status() else { return }
         try? await api.settle(p, s)
+        if p.canChat { await MainActor.run { _ = quiet.remove(pc.id) } } // new letter keys, and the others learn that this phone can be written to
         if Store.shared.loadPCs().first(where: { $0.id == pc.id })?.relay != pc.relay { await ApplePush.sync() }
     }
 
@@ -182,6 +213,7 @@ enum ApplePush {
             guard let text = Background.text(RemoteEvent(["kind": kind, "text": "-", "name": "-", "count": 1]), prefs: prefs) else { continue }
             out[kind] = ["notice", "game_finished", "free_claimed"].contains(kind) ? t("n_channel") : text
         }
+        if prefs.chatNote != "off" { out["chat"] = t("ch_note_one") }
         return out
     }
 }

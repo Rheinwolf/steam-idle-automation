@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -356,6 +356,11 @@ _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mo
 _LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 _LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 
+def _chat_choice(key: str, prefix: str) -> Field:
+    """Spans of time of the messenger; 0 = never."""
+    return choice(key, tuple((n, prefix + str(n) if n else "ch_burn_0") for n in chat_options.CHOICES[key][1]), needs=on("chat_on"))
+
+
 GROUPS: tuple[Group, ...] = (
     Group("account", "group_account", "PEOPLE", (
         Section(items=(
@@ -571,6 +576,18 @@ GROUPS: tuple[Group, ...] = (
             number("dlc_retry_days", *dlc_sets.LIMITS["dlc_retry_days"], needs=on("dlc_check")),
             number("dlc_click_minutes", *dlc_sets.LIMITS["dlc_click_minutes"], needs=on("dlc_check")),
         )),
+        Section("achs_title", (
+            switch("achs_on"),
+            switch("achs_run", hint="achs_run_hint"),
+            number("achs_goal", 0, 100, 5, hint="achs_goal_hint"),
+            number("achs_goal_dlc", 0, 100, 5),
+            choice("achs_pick", _pairs("achs_pick_", ach_sets.PICKS)),
+            choice("achs_sort", _pairs("achs_sort_", ach_sets.SORTS), needs=on("achs_on")),
+            choice("achs_show", _pairs("achs_show_", ach_sets.SHOWS), needs=on("achs_on")),
+            switch("achs_single", needs=on("achs_on")),
+            switch("achs_column"),
+            switch("achs_english"),
+        ), "achs_hint"),
         Section("pace_group", (
             choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
             Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
@@ -918,6 +935,26 @@ GROUPS: tuple[Group, ...] = (
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
         ), advanced=True),
     )),
+    Group("chat", "ch_title", "CHAT", (
+        Section(items=(
+            switch("chat_on"),
+            choice("chat_note", _pairs("chat_note_", chat_options.NOTES), needs=on("chat_on")),
+            switch("chat_sound", needs=on("chat_on")),
+            switch("chat_secret", needs=on("chat_on")),
+            _chat_choice("chat_burn", "ch_burn_"),
+            Part("chat", ("ch_safe", "ch_wipe")),
+        )),
+        Section(advanced=True, items=(
+            switch("chat_enter", needs=on("chat_on")),
+            switch("chat_receipts", needs=on("chat_on")),
+            switch("chat_between", needs=on("chat_on")),
+            switch("chat_read_only", needs=on("chat_on")),
+            switch("chat_road", needs=on("chat_on")),
+            _chat_choice("chat_keep_days", "ch_day_"),
+            _chat_choice("chat_days", "ch_day_"),
+            _chat_choice("chat_key_days", "ch_day_"),
+        )),
+    ), hint="ch_hint"),
     Group("push", "pp_title", "MESSAGE", (
         Section("pp_own_title", items=(Part("push_own", ("pp_test",)),), hint="pp_own_hint"),
         Section("pp_other_title", items=(
@@ -997,6 +1034,7 @@ GROUPS: tuple[Group, ...] = (
             switch("achv_confirm"),
             switch("achv_fetch_percent"),
             switch("achv_allow_protected"),
+            switch("achv_allow_closed", hint="achv_allow_closed_hint"),
             choice("achv_default_filter", _pairs("achv_show_", stats_editor.ACHV_FILTERS)),
         )),
         Section("editor_section_safety", (
@@ -1199,7 +1237,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
+    ("set_area_access", ("remote", "chat", "push", "phone_login", "ai", "cli")),
 )
 
 

@@ -208,6 +208,9 @@ final class API: @unchecked Sendable {
         _ = try await call("POST", "phones", body: more.merging(["do": what, "id": id]) { $1 })
     }
 
+    /// The post office of the messenger (v4.9.6); what goes through is sealed already.
+    func chat(_ method: String, _ what: String, _ body: JSON? = nil) async throws -> JSON { try await call(method, "chat/\(what)", body: body) }
+
     /// Gets this phone a key of its own, and the way to the letter box that belongs to it. `p` and `s`: what the PC just said.
     func settle(_ p: Ping, _ s: Status) async throws {
         var me = s.me

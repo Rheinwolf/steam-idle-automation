@@ -11,6 +11,22 @@ Burada yer almayan bir sürüm bu programda değişiklik içermez.
 - **Güncellemeler için neden önemli:** Eski sürüm kapanırken işi yenisine devreder. O anda bir çökme bu devri engelleyebilirdi.
 - **Tests:** +1 (`tests/test_qt_sweep.py`)
 
+## [4.9.7] – 2026-12-25
+
+### Hedefli başarım setleri
+- **“Setler” sekmesi:** Oyuna sağ tık → başarımlar → “Setler”. Steam'in set olarak listelediği her güncelleme, DLC veya sınıf; çubuk, kalanlar ve ulaşılamayanlarla kendi satırını alır.
+- **Set başına hedef:** 50%, bir sayı ya da dokunmamak için 0. “Hedefe kadar aç” tam o kadarını açar, varsayılan olarak önce en yaygın olanları.
+- **Otomatik çalışma buna uyar:** Tüm setler hedefindeyse oyun işaretlenir, yeri sıradakine geçer. Yeni bir hedef oyunu yeniden açar.
+- **Elle de:** Eksik DLC'lerin başarımları ve arşivlenenler 🧩 ile işaretlenir ve elle açarken atlanır; otomatik çalışma bunu zaten yapıyordu.
+- **Dürüst sonuç:** Program kaydettikten sonra yeniden bakar ve Steam'in kaç tanesini atladığını, reddettiğini ya da geri aldığını söyler.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
+## [4.9.6] – 2026-12-25
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
 ## [4.9.5] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
@@ -32,11 +48,13 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yarım değer yok:** Unity oyunları bazı sayıları, yedeklerin eskiden ortadan kestiği alışılmadık bir biçimde saklar. Artık bayt bayt korunurlar. Yeni seçenekler: tüm kullanıcıların anahtarları, yeni değerleri koruma ya da tam geri yükleme, boyut sınırı. Linux'ta Proton ile çalışan oyunların kayıt defterindeki kayıtları henüz kapsanmıyor.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
+
 ## [4.9.2] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
 
 ## [4.9.1] – 2026-12-25
 

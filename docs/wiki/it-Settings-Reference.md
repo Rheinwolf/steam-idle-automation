@@ -187,6 +187,16 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `dlc_retry_days` | 7 | Ricontrollare questi giochi dopo (giorni) (4.8.3) |
 | `dlc_click_minutes` | 10 | Ricontrollare dopo aver aperto un DLC in Steam (minuti) (4.8.3) |
 | `dlc_price_hours` | 24 | Conservare i prezzi dei DLC mancanti (ore) (4.8.3) |
+| `achs_on` | sì | Pagina "Set" nella finestra degli obiettivi (4.9.7) |
+| `achs_run` | sì | La modalità automatica rispetta i traguardi (4.9.7) |
+| `achs_goal` | 100 | Traguardo per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Traguardo per set di DLC (%) (4.9.7) |
+| `achs_pick` | common | Quali per primi sotto il 100 %: `common` = Prima i più comuni (consigliato), `rare` = Prima i più rari, `order` = Nell'ordine del gioco, `random` = A caso (4.9.7) |
+| `achs_sort` | steam | Ordine dei set: `steam` = Come su Steam, `name` = Per nome, `least` = Prima i meno avanzati, `most` = Prima i più avanzati, `size` = Prima il set più grande (4.9.7) |
+| `achs_show` | all | Set mostrati all'apertura: `all` = Tutti i set, `open` = Da fare, `done` = Al traguardo, `closed` = Irraggiungibili (4.9.7) |
+| `achs_single` | sì | Anche per i giochi con un solo set (4.9.7) |
+| `achs_column` | sì | Colonna "Set" nell'elenco degli obiettivi (4.9.7) |
+| `achs_english` | no | Nomi dei set in inglese (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
 | `limit_watch` | sì | Avvisami quando avvio io un gioco e tutti i posti di Steam sono occupati (4.4.2) |
 | `limit_watch_action` | `room` | Cosa succede allora: `tell` = Solo avvisarmi / `room` = Avvisarmi, e un gioco in idle fa posto |
@@ -473,6 +483,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_read_log` | sì | I telefoni in «Solo lettura» possono vedere il registro |
 | `remote_phone_note` | sì | Messaggio su questo PC quando viene associato un telefono |
 | `remote_away_days` | 0 | Scollega i telefoni assenti da questi giorni (0 = mai) |
+| `chat_on` (4.9.6) | sì | Messenger tra questo PC e i telefoni |
+| `chat_between` | sì | I telefoni possono scriversi tra loro |
+| `chat_read_only` | sì | I telefoni in sola lettura possono scrivere |
+| `chat_road` | sì | Anche fuori casa, tramite la tua casella Cloudflare |
+| `chat_receipts` | sì | Mostra agli altri cosa ho letto |
+| `chat_sound` | sì | Suono per i nuovi messaggi |
+| `chat_secret` | no | Copri i nuovi messaggi (top secret) |
+| `chat_enter` | sì | Invio spedisce, Maiusc + Invio va a capo |
+| `chat_note` | `name` | Notifica per i nuovi messaggi (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | I nuovi messaggi si autodistruggono dopo la lettura (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Elimina i messaggi su questo dispositivo dopo (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | I messaggi non consegnati attendono (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nuova chiave delle lettere dopo (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Conserva una cronologia dei ping |
 | `ping_keep_days` | 365 | Conserva i ping (giorni). 0 = per sempre. Si conservano al massimo le 4.000 misurazioni più recenti. |
 | `push_enabled` (4.3.1) | no | Invia messaggi al telefono |
@@ -574,5 +597,6 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
 | `stats_float_decimals` | 2 | cifre decimali mostrate |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
-| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |
+| `achv_allow_closed` | `false` | Prova anche gli obiettivi di DLC mancanti e quelli archiviati (4.9.7) |

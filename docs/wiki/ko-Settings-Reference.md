@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 이런 게임을 다시 확인할 때까지(일) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam에서 DLC를 연 뒤 다시 확인할 때까지(분) (4.8.3) |
 | `dlc_price_hours` | 24 | 없는 DLC 가격 보관(시간) (4.8.3) |
+| `achs_on` | 켜짐 | 도전 과제 창의 "세트" 페이지 (4.9.7) |
+| `achs_run` | 켜짐 | 자동 실행도 목표를 지킴 (4.9.7) |
+| `achs_goal` | 100 | 세트별 목표 (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC 세트별 목표 (%) (4.9.7) |
+| `achs_pick` | common | 100 % 미만일 때 먼저 할 것: `common` = 흔한 것부터 (권장), `rare` = 희귀한 것부터, `order` = 게임 순서대로, `random` = 무작위 (4.9.7) |
+| `achs_sort` | steam | 세트 순서: `steam` = Steam과 같게, `name` = 이름순, `least` = 진행률 낮은 순, `most` = 진행률 높은 순, `size` = 큰 세트부터 (4.9.7) |
+| `achs_show` | all | 처음에 보여 줄 세트: `all` = 모든 세트, `open` = 남은 것, `done` = 목표 달성, `closed` = 달성 불가 (4.9.7) |
+| `achs_single` | 켜짐 | 세트가 하나뿐인 게임에도 (4.9.7) |
+| `achs_column` | 켜짐 | 도전 과제 목록의 "세트" 열 (4.9.7) |
+| `achs_english` | 꺼짐 | 세트 이름을 영어로 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
 | `limit_watch` | 켜짐 | 내가 직접 게임을 시작했는데 Steam 자리가 모두 찼으면 알림 (4.4.2) |
 | `limit_watch_action` | `room` | 그때의 동작: `tell` = 알리기만 함 / `room` = 알리고, 방치 중인 게임이 자리를 내줌 |
@@ -473,6 +483,19 @@
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
+| `chat_on` (4.9.6) | 켜짐 | 이 PC와 휴대폰 사이의 메신저 |
+| `chat_between` | 켜짐 | 휴대폰끼리 주고받기 허용 |
+| `chat_read_only` | 켜짐 | 보기 전용 휴대폰도 쓸 수 있음 |
+| `chat_road` | 켜짐 | 밖에서도 내 Cloudflare 우편함으로 |
+| `chat_receipts` | 켜짐 | 읽음 표시 보내기 |
+| `chat_sound` | 켜짐 | 새 메시지 소리 |
+| `chat_secret` | 꺼짐 | 새 메시지 가리기(일급비밀) |
+| `chat_enter` | 켜짐 | Enter로 보내기, Shift + Enter로 줄 바꿈 |
+| `chat_note` | `name` | 새 메시지 알림 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 새 메시지는 읽은 뒤 자동 삭제 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | 이 기기의 메시지 삭제 시점 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 전달 안 된 메시지 보관 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 편지 키 교체 간격 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | 핑 기록 저장 |
 | `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
@@ -574,5 +597,6 @@
 | `stats_save_wait_seconds` | 5 | Steam이 저장할 때까지 기다릴 초 |
 | `stats_float_decimals` | 2 | 표시할 소수점 자릿수 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 해제·잠금 전 확인 / 전체 달성률 불러오기 |
-| `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 보호된 도전 과제도 변경 |
+| `achv_allow_closed` | `false` | 없는 DLC와 보관된 도전 과제도 시도 (4.9.7) |

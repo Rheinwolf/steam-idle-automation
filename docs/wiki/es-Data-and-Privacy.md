@@ -36,6 +36,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `free_live.json` (4.2.7) | hallazgos en directo y paquetes gratuitos que aún no han salido (lista de cambios de Steam) |
 | `phone_push.json` (4.3.1) | mensajes push pendientes, contador de hoy y hora de la alarma de desconexión |
 | `morning_report.json` (4.3.9) | Imagen de tu biblioteca para el informe de buenos días y el último informe |
+| `messenger.json`, `messenger_post.json` (4.9.6) | Mensajería: claves y chats de este PC, cifrados, y cartas selladas que aún esperan a su destinatario |
 | `rgb_restore.json` (4.5.2) | La iluminación anterior del PC, para poder restaurarla; solo existe mientras el programa la controla |
 | `steam_login_profile/phone_login.json` (4.4.6) | Inicio de sesión en Steam con el móvil: Guardar este inicio de sesión cifrado y renovarlo solo |
 | `keys_redeemed.json` | claves activadas, **enmascaradas** |
@@ -66,6 +67,7 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 - Mando móvil: móvil ↔ PC directamente, cifrado.
 - Control remoto fuera de casa (4.5.9, solo si lo configuras): los mensajes sellados pasan por tu propia cuenta de Cloudflare. Cloudflare ve direcciones de internet, hora y tamaño, pero no el contenido.
 - Notificaciones – directamente desde la app del móvil (4.7.5): Los avisos son opcionales. La app pregunta ella misma a tu PC por novedades. Solo si pones una clave push de Apple en tu propio buzón de Cloudflare, ese buzón guarda la dirección push de este iPhone y Apple entrega un aviso breve y general, sin nombres de juegos. La app aparte ntfy es otra vía, con sus propias normas.
+- Mensajería (4.9.6): Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos móviles, el PC de en medio pueden leerlo. El PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
 
 ## Secretos
 

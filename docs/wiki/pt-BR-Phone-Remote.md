@@ -102,6 +102,21 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
 - **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
 
+## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (4.9.6)
+
+- **Escrevam um para o outro:** A nova página *Mensageiro* envia mensagens do PC para o celular e de volta. Com vários celulares há conversas individuais e grupos, também de celular para celular. Em casa pelo Wi-Fi, na rua pela sua própria caixa postal do Cloudflare.
+- **Criptografia de ponta a ponta:** O aparelho de quem envia lacra cada mensagem, e só os destinatários conseguem abri-la. Nem o Cloudflare nem, entre dois celulares, o PC no meio conseguem ler. Chaves antigas são jogadas fora regularmente, e um celular desconectado não recebe mensagens novas.
+- **Ultrassecreto:** Cubra as mensagens até alguém tocar nelas, faça com que se destruam depois de lidas, compare um número de segurança de 60 dígitos ou destrua tudo com um botão.
+- **Você decide:** O que uma notificação revela, se os outros veem que você leu, por quanto tempo as mensagens ficam e com que frequência as chaves mudam. “O que é protegido” diz no app o que é seguro e o que não é.
+
+**O que é protegido**
+
+- Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler.
+- O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
+- As chaves das cartas são trocadas regularmente e jogadas fora. O que alguém gravar hoje não abre mais daqui a algumas semanas, nem com um aparelho roubado.
+- Não protegido: um aparelho desbloqueado ou infectado, capturas de tela, alguém olhando por cima do ombro. Até você comparar o número de segurança, a primeira chave vale na confiança. Futuros computadores quânticos poderiam abrir cartas gravadas.
+- Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
+
 ## App de iPhone com Liquid Glass (3.8.5)
 
 - Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.

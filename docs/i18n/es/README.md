@@ -432,6 +432,8 @@ steam-idle serve playtime
 | 4.9.3 | Partidas de juegos que no son de Steam y copias más seguras de las partidas en el registro de Windows | ✅ |
 | 4.9.4 | Inicio relámpago: la ventana se abre en cuanto está listo el resumen, las demás páginas llegan en un momento tranquilo | ✅ |
 | 4.9.5 | Gestionar móviles: lista de todos los móviles vinculados, permisos para cada uno (solo ver, controlar, admin), desconectar uno solo | ✅ |
+| 4.9.6 | Mensajería entre el PC y los móviles: chats individuales y de grupo, cifrados de extremo a extremo | ✅ |
+| 4.9.7 | Conjuntos de logros con barras y objetivo propio; el desbloqueo manual omite lo inalcanzable | ✅ |
 | 5.0.0 | Se acabó el fallo raro al abrir o cerrar la ventana | ✅ |
 
 ## Comunidad

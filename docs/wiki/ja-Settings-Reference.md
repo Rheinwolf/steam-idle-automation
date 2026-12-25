@@ -187,6 +187,16 @@
 | `dlc_retry_days` | 7 | 再確認するまでの日数 (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam で DLC を開いてから再確認するまで（分） (4.8.3) |
 | `dlc_price_hours` | 24 | 足りない DLC の価格を保持（時間） (4.8.3) |
+| `achs_on` | オン | 実績ウィンドウに「セット」ページを表示 (4.9.7) |
+| `achs_run` | オン | 自動実行でも目標を守る (4.9.7) |
+| `achs_goal` | 100 | セットごとの目標（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC セットごとの目標（%） (4.9.7) |
+| `achs_pick` | common | 100 % 未満のときの優先順: `common` = 達成率の高い順（推奨）, `rare` = 達成率の低い順, `order` = ゲームの順番, `random` = ランダム (4.9.7) |
+| `achs_sort` | steam | セットの並び順: `steam` = Steam と同じ, `name` = 名前順, `least` = 進捗の少ない順, `most` = 進捗の多い順, `size` = 大きいセット順 (4.9.7) |
+| `achs_show` | all | 最初に表示するセット: `all` = すべてのセット, `open` = 未達成, `done` = 目標達成, `closed` = 達成不可 (4.9.7) |
+| `achs_single` | オン | 1 セットだけのゲームでも表示 (4.9.7) |
+| `achs_column` | オン | 実績一覧に「セット」列を表示 (4.9.7) |
+| `achs_english` | オフ | セット名を英語で表示 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
 | `limit_watch_action` | `room` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
@@ -473,6 +483,19 @@
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
+| `chat_on` (4.9.6) | オン | この PC とスマホのメッセンジャー |
+| `chat_between` | オン | スマホ同士のやり取りを許可 |
+| `chat_read_only` | オン | 閲覧専用のスマホも送信できる |
+| `chat_road` | オン | 外出先でも、自分の Cloudflare ポスト経由で |
+| `chat_receipts` | オン | 既読を相手に知らせる |
+| `chat_sound` | オン | 新着時に音を鳴らす |
+| `chat_secret` | オフ | 新しいメッセージを隠す（極秘） |
+| `chat_enter` | オン | Enter で送信、Shift + Enter で改行 |
+| `chat_note` | `name` | 新着メッセージの通知 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 新しいメッセージは読んだ後に消滅 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | この端末のメッセージを削除するまでの期間 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 未配達メッセージの保管期間 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 手紙の鍵を取り替える間隔 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
 | `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
@@ -574,5 +597,6 @@
 | `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
 | `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
-| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 保護された実績も変更する |
+| `achv_allow_closed` | `false` | 足りない DLC やアーカイブ済みの実績も試す (4.9.7) |

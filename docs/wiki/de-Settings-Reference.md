@@ -187,6 +187,16 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `dlc_retry_days` | 7 | Solche Spiele erneut prüfen nach (Tagen) (4.8.3) |
 | `dlc_click_minutes` | 10 | Erneut prüfen, nachdem ein DLC in Steam geöffnet wurde (Minuten) (4.8.3) |
 | `dlc_price_hours` | 24 | Preise fehlender DLCs behalten (Stunden) (4.8.3) |
+| `achs_on` | an | Seite „Sets“ im Achievements-Fenster (4.9.7) |
+| `achs_run` | an | Der Automatiklauf hält sich an die Ziele (4.9.7) |
+| `achs_goal` | 100 | Ziel je Set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Ziel je DLC-Set (%) (4.9.7) |
+| `achs_pick` | common | Welche unter 100 % zuerst drankommen: `common` = Häufigste zuerst (empfohlen), `rare` = Seltenste zuerst, `order` = In der Reihenfolge des Spiels, `random` = Zufällig (4.9.7) |
+| `achs_sort` | steam | Reihenfolge der Sets: `steam` = Wie bei Steam, `name` = Nach Name, `least` = Wenigster Fortschritt zuerst, `most` = Meister Fortschritt zuerst, `size` = Größtes Set zuerst (4.9.7) |
+| `achs_show` | all | Zuerst gezeigte Sets: `all` = Alle Sets, `open` = Noch offen, `done` = Am Ziel, `closed` = Unerreichbar (4.9.7) |
+| `achs_single` | an | Auch bei Spielen mit nur einem Set (4.9.7) |
+| `achs_column` | an | Spalte „Set“ in der Achievements-Liste (4.9.7) |
+| `achs_english` | aus | Namen der Sets auf Englisch (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
 | `limit_watch` | an | Melden, wenn ich selbst ein Spiel starte und alle Steam-Plätze belegt sind (4.4.2) |
 | `limit_watch_action` | `room` | Was dann passiert: `tell` = Nur melden / `room` = Melden, und ein Idle-Spiel macht Platz |
@@ -473,6 +483,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |
 | `remote_away_days` | 0 | Handys abmelden, die so viele Tage nicht da waren (0 = nie) |
+| `chat_on` (4.9.6) | an | Messenger zwischen diesem PC und den Handys |
+| `chat_between` | an | Handys dürfen untereinander schreiben |
+| `chat_read_only` | an | Handys mit „Nur lesen“ dürfen schreiben |
+| `chat_road` | an | Auch unterwegs, über dein Cloudflare-Postfach |
+| `chat_receipts` | an | Den anderen zeigen, was ich gelesen habe |
+| `chat_sound` | an | Ton bei neuen Nachrichten |
+| `chat_secret` | aus | Neue Nachrichten verdecken (streng geheim) |
+| `chat_enter` | an | Enter sendet, Umschalt + Enter macht eine neue Zeile |
+| `chat_note` | `name` | Meldung bei neuen Nachrichten (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Neue Nachrichten zerstören sich nach dem Lesen (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Nachrichten auf diesem Gerät löschen nach (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Nicht abgeholte Nachrichten warten (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Neuer Briefschlüssel nach (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping-Verlauf speichern |
 | `ping_keep_days` | 365 | Pings aufheben (Tage). 0 = für immer. Aufgehoben werden höchstens die neuesten 4.000 Messungen. |
 | `push_enabled` (4.3.1) | aus | Meldungen aufs Handy schicken |
@@ -574,5 +597,6 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `stats_save_wait_seconds` | 5 | Sekunden warten, bis Steam gespeichert hat |
 | `stats_float_decimals` | 2 | angezeigte Nachkommastellen |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vor Freischalten/Sperren nachfragen / globale Prozente laden |
-| `achv_default_filter` | `all` | Filter beim Öffnen: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | Filter beim Öffnen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | geschützte Achievements trotzdem ändern |
+| `achv_allow_closed` | `false` | Auch Achievements fehlender DLCs und archivierte versuchen (4.9.7) |

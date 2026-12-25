@@ -187,6 +187,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dlc_retry_days` | 7 | Check such games again after (days) (4.8.3) |
 | `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (4.8.3) |
 | `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (4.8.3) |
+| `achs_on` | on | Page "Sets" in the achievements window (4.9.7) |
+| `achs_run` | on | The automatic run keeps to the goals (4.9.7) |
+| `achs_goal` | 100 | Goal per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Goal per DLC set (%) (4.9.7) |
+| `achs_pick` | common | Which come first below 100 %: `common` = Most common first (recommended), `rare` = Rarest first, `order` = In the game's order, `random` = Random (4.9.7) |
+| `achs_sort` | steam | Order of the sets: `steam` = As on Steam, `name` = By name, `least` = Least progress first, `most` = Most progress first, `size` = Biggest set first (4.9.7) |
+| `achs_show` | all | Sets shown at first: `all` = All sets, `open` = Still to do, `done` = At their goal, `closed` = Out of reach (4.9.7) |
+| `achs_single` | on | Also for games with a single set (4.9.7) |
+| `achs_column` | on | Column "Set" in the list of achievements (4.9.7) |
+| `achs_english` | off | Names of the sets in English (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
 | `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
@@ -473,6 +483,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
+| `chat_on` (4.9.6) | on | Messenger between this PC and the phones |
+| `chat_between` | on | Phones may write to each other |
+| `chat_read_only` | on | Phones that may only look may write |
+| `chat_road` | on | Also on the road, over your Cloudflare mailbox |
+| `chat_receipts` | on | Tell the others what I have read |
+| `chat_sound` | on | Sound for new messages |
+| `chat_secret` | off | Cover new messages (top secret) |
+| `chat_enter` | on | Enter sends, Shift + Enter makes a new line |
+| `chat_note` | `name` | Notification for new messages (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | New messages destroy themselves after reading (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Delete messages on this device after (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Undelivered messages wait for (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | New letter key after (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |
@@ -574,5 +597,6 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
 | `stats_float_decimals` | 2 | decimal places shown |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
-| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |
+| `achv_allow_closed` | `false` | Also try achievements of missing DLCs and archived ones (4.9.7) |

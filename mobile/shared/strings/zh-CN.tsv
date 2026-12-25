@@ -538,6 +538,76 @@ fleet_out_text	%1$s 不再允许这部手机访问。并没有出故障：您可
 fleet_title	管理手机
 fleet_mine	这部手机的权限
 fleet_me	这部手机
+ch_title	消息
+ch_hint	在电脑和手机之间互发消息，可单聊也可群聊。没人需要它，但它就在这里。
+ch_empty	还没有可以聊天的对象。请配对一部手机，并在上面打开一次消息功能。
+ch_no_msgs	还没有消息。说句载入史册的话吧。
+ch_input	消息
+ch_send	发送
+ch_secret	绝密
+ch_covered	绝密。点按阅读。
+ch_burn	阅后即焚
+ch_burn_0	从不
+ch_burn_10	10 秒
+ch_burn_60	1 分钟
+ch_burn_3600	1 小时
+ch_burn_86400	1 天
+ch_day_7	7 天
+ch_day_14	14 天
+ch_day_30	30 天
+ch_day_90	90 天
+ch_day_365	1 年
+ch_waiting	等待中
+ch_sent	已发送
+ch_failed	未送达
+ch_read	已读
+ch_group_new	新建群组
+ch_group_name	群组名称
+ch_group_edit	编辑群组
+ch_group_left	你已不在此群组中。
+ch_group_owner	只有创建群组的设备才能更改它。
+ch_delete_chat	删除聊天
+ch_delete_chat_ask	要在此设备上删除这个聊天吗？其他人的会保留。如果是群组，你会退出。
+ch_delete_msg	删除消息
+ch_delete_msg_ask	要删除这条消息吗？如果是你发的，其他设备上也会消失。
+ch_copy	复制
+ch_you	你
+ch_gone	此设备已取消配对。你仍可阅读聊天内容。
+ch_no_rights	电脑不允许这部手机发送消息。
+ch_number	安全码
+ch_number_hint	请在两台设备上核对这些数字。如果相同，就没有人夹在中间。
+ch_number_same	号码一致
+ch_unchecked	已加密，尚未核对号码
+ch_checked	已加密并核对
+ch_key_new	%1$s 出示了新密钥。重装后属正常，否则可疑。在你同意之前不会发送任何内容。
+ch_key_accept	接受新密钥
+ch_safe	受保护的内容
+ch_safe_1	每条消息都在发送设备上加封，只能在接收设备上打开（采用 X25519 和 AES-256 的 HPKE，并以 Ed25519 签名）。Cloudflare 无法读取，两部手机之间的电脑也无法读取。
+ch_safe_2	电脑能看到谁在何时给谁发消息以及大致的长度。Cloudflare 只能看到有东西经过。
+ch_safe_3	信件密钥会定期更换并丢弃。今天被截获的内容，几周后即使有被盗的设备也无法打开。
+ch_safe_4	不受保护的情况：已解锁或中毒的设备、截屏、在你背后偷看的人。在核对安全码之前，首个密钥只是凭信任接受。未来的量子计算机也许能打开被截获的信件。
+ch_safe_5	没有外部专家审查过这个消息功能。真正的核密码请继续使用红色电话。
+ch_off_pc	电脑上的消息功能已关闭。
+ch_missing	电脑未提供消息功能。需要 4.9.6 或更新的版本、加密连接，并在设置中开启消息功能。
+ch_note_one	新消息
+ch_note_from	来自 %1$s 的新消息
+ch_note_many	新消息：%1$s 条
+ch_wipe	销毁所有消息
+ch_wipe_ask	要删除此设备上的所有消息吗？无法恢复，间谍也不行。
+ch_earlier	更早的消息
+chat_note	新消息通知
+chat_note_off	无
+chat_note_some	仅提示有消息
+chat_note_name	谁发的
+chat_note_full	也显示内容
+chat_receipts	向他人显示已读
+chat_secret	遮住新消息（绝密）
+chat_burn	新消息阅后即焚
+chat_key_days	信件密钥更换间隔
+chat_keep_days	此设备上的消息保留
+ch_day_1	1 天
+chat_shots	禁止对聊天截屏
+chat_shade	在应用切换器中遮住聊天
 net_ask	应用要访问家庭网络中的设备时，Android 会先征求你的同意。没有此权限，应用就找不到家里的电脑。
 net_state_offline	已断网 %s，游戏继续运行。
 net_good	电脑断过网，但一切正常

@@ -30,7 +30,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import safe_store
+from . import ach_sets, safe_store
 from .debug_log import dlog_info, dlog_warn
 
 FILE_NAME = "dlc_sets.json"
@@ -120,13 +120,19 @@ def parse_sets(payload: Any) -> dict[str, Set]:
     return out
 
 
-def fetch_sets(appid: int, *, opener: Optional[Callable[..., Any]] = None, timeout: float = 15.0) -> dict[str, Set]:
-    """Ask Steam; raises when there is no usable answer."""
-    query = urllib.parse.urlencode({"appid": int(appid), "language": "english"})
+def fetch_list(appid: int, language: str = "english", *, opener: Optional[Callable[..., Any]] = None,
+               timeout: float = 15.0) -> Mapping[str, Any]:
+    """Steam's public list of a game's achievements and sets; raises when there is no usable answer."""
+    query = urllib.parse.urlencode({"appid": int(appid), "language": language or "english"})
     payload = _get_json(f"{SETS_URL}?{query}", opener or urllib.request.urlopen, timeout)
     if not isinstance(payload, Mapping) or not isinstance(payload.get("response"), Mapping):
         raise ValueError("unexpected answer")
-    return parse_sets(payload)
+    return payload
+
+
+def fetch_sets(appid: int, *, opener: Optional[Callable[..., Any]] = None, timeout: float = 15.0) -> dict[str, Set]:
+    """The achievements in DLC sets and archived ones; raises like :func:`fetch_list`."""
+    return parse_sets(fetch_list(appid, opener=opener, timeout=timeout))
 
 
 def closed(sets: Mapping[str, Set], owns: Callable[[int], Optional[bool]], mode: str = MODE_ALL) -> dict[str, int]:
@@ -141,16 +147,22 @@ def closed(sets: Mapping[str, Set], owns: Callable[[int], Optional[bool]], mode:
     return out
 
 
-def report(left_out: Iterable[str], shut: Mapping[str, int], sets: Mapping[str, Set]) -> str:
-    """The JSON behind :data:`LINE`: how many *locked* achievements are out of reach, per DLC."""
+def report(left_out: Iterable[str], shut: Mapping[str, int], sets: Mapping[str, Set],
+           beyond: Iterable[str] = ()) -> str:
+    """The JSON behind :data:`LINE`: how many *locked* achievements are out of reach, per DLC.
+
+    ``beyond``: within reach, but past the goal of their set (v4.9.7, ach_sets.py)."""
     counts: dict[int, int] = {}
+    past, goal = set(beyond), 0
     for name in left_out:
         if name in shut:
             counts[shut[name]] = counts.get(shut[name], 0) + 1
+        elif name in past:
+            goal += 1
     names = {s.dlc: s.name for s in sets.values() if s.dlc}
     return json.dumps({"dlcs": [{"id": dlc, "name": names.get(dlc, ""), "count": n}
                                 for dlc, n in sorted(counts.items()) if dlc],
-                       "archived": counts.get(ARCHIVED, 0)}, ensure_ascii=False)
+                       "archived": counts.get(ARCHIVED, 0), **({"goal": goal} if goal else {})}, ensure_ascii=False)
 
 
 def sentence(text: str) -> str:
@@ -159,6 +171,8 @@ def sentence(text: str) -> str:
     parts = [f"{d['count']} need DLC {d['id']}" + (f" \"{d['name']}\"" if d["name"] else "") for d in data["dlcs"]]
     if data["archived"]:
         parts.append(f"{data['archived']} are archived")
+    if data.get("goal"):
+        parts.append(f"{data['goal']} are beyond the goal of their set")
     return ", ".join(parts)
 
 
@@ -178,10 +192,11 @@ class Verdict:
     archived: int = 0
     done: bool = False           # everything else is unlocked: the game waits for the DLC
     opened: float = 0.0          # when the DLC was opened in Steam from here
+    goal: int = 0                # locked ones past the goal of their set (v4.9.7)
 
     @property
     def count(self) -> int:
-        return self.archived + sum(n.count for n in self.needs)
+        return self.archived + self.goal + sum(n.count for n in self.needs)
 
 
 @dataclass(frozen=True)
@@ -220,6 +235,7 @@ class _State:
     verdicts: dict[int, Verdict] = field(default_factory=dict)
     offers: dict[int, Offer] = field(default_factory=dict)
     options: dict[str, Any] = field(default_factory=lambda: dict(DEFAULTS))
+    goals: str = ""                              # ach_sets.sign: with which options the goals were counted
 
 
 _lock = threading.RLock()
@@ -230,7 +246,7 @@ def _verdict(row: Mapping[str, Any]) -> Verdict:
     needs = tuple(Need(int(n["id"]), str(n.get("name") or ""), max(0, int(n["count"])), n.get("known") is True)
                   for n in row.get("dlcs") or ())
     return Verdict(float(row["at"]), needs, max(0, int(row.get("archived") or 0)), row.get("done") is True,
-                   float(row.get("opened") or 0.0))
+                   float(row.get("opened") or 0.0), max(0, int(row.get("goal") or 0)))
 
 
 def _read(path: Path) -> tuple[dict[str, dict[int, Verdict]], dict[int, Offer]]:
@@ -266,6 +282,7 @@ def _save() -> None:
     used = {n.dlc for rows in accounts.values() for v in rows.values() for n in v.needs}
     data = {"version": VERSION, "accounts": {
         account: {str(a): {"at": round(v.at, 3), "done": v.done, "opened": round(v.opened, 3), "archived": v.archived,
+                           **({"goal": v.goal} if v.goal else {}),
                            "dlcs": [{"id": n.dlc, "name": n.name, "count": n.count, "known": n.known} for n in v.needs]}
                   for a, v in sorted(rows.items())}
         for account, rows in sorted(accounts.items()) if rows},
@@ -305,6 +322,10 @@ def update(settings: Any) -> None:
     """An option may have changed."""
     with _lock:
         _now.options = options_from(settings)
+        goals = ach_sets.sign(settings)
+        if _now.goals and _now.goals != goals:
+            drop_goals(list(_now.verdicts))
+        _now.goals = goals
 
 
 def reset() -> None:
@@ -320,12 +341,12 @@ def note(appid: int, text: str, now: Optional[float] = None) -> None:
         data = json.loads(text)
         needs = tuple(Need(int(d["id"]), str(d.get("name") or ""), int(d["count"]), _known(int(d["id"])))
                       for d in data["dlcs"] if int(d["count"]) > 0)
-        archived = max(0, int(data.get("archived") or 0))
+        archived, goal = max(0, int(data.get("archived") or 0)), max(0, int(data.get("goal") or 0))
     except (KeyError, TypeError, ValueError):
         return
     with _lock:
-        if needs or archived:
-            _now.verdicts[appid] = Verdict(time.time() if now is None else now, needs, archived)
+        if needs or archived or goal:
+            _now.verdicts[appid] = Verdict(time.time() if now is None else now, needs, archived, goal=goal)
         elif _now.verdicts.pop(appid, None) is None:
             return
         _save()
@@ -334,12 +355,12 @@ def note(appid: int, text: str, now: Optional[float] = None) -> None:
 def finish(appid: int) -> bool:
     """The run got everything else; ``True`` = the game waits for a DLC from now on instead of being done."""
     with _lock:
-        found = _now.verdicts.get(appid)
-        if found is None or not found.count or not _now.options["dlc_check"]:
+        found = verdict(appid)
+        if found is None or not found.count:
             return False
-        _now.verdicts[appid] = replace(found, done=True)
+        _now.verdicts[appid] = replace(_now.verdicts[appid], done=True)
         _save()
-    dlog_info("lib", f"[{appid}] {found.count} achievement(s) out of reach (DLC or archived), checked off")
+    dlog_info("lib", f"[{appid}] {found.count} achievement(s) left out (DLC, archived or past the goal), checked off")
     return True
 
 
@@ -351,14 +372,23 @@ def _over(v: Verdict, now: float) -> bool:
 
 
 def verdict(appid: int) -> Optional[Verdict]:
-    """What is known about a game, while the option is on."""
-    return _now.verdicts.get(appid) if _now.options["dlc_check"] else None
+    """What is known about a game. Without the option only the goals count, they have one of their own."""
+    found = _now.verdicts.get(appid)
+    if found is None or _now.options["dlc_check"]:
+        return found
+    return replace(found, needs=(), archived=0) if found.goal else None
 
 
 def blocked(appid: int) -> int:
     """Locked achievements that nobody can reach on this account right now."""
     found = verdict(appid)
-    return found.count if found is not None else 0
+    return found.count - found.goal if found is not None else 0
+
+
+def past_goal(appid: int) -> int:
+    """Locked achievements that stay locked because their set is where it should be (v4.9.7)."""
+    found = verdict(appid)
+    return found.goal if found is not None else 0
 
 
 def held(appid: int) -> bool:
@@ -371,9 +401,7 @@ def take_due(now: Optional[float] = None) -> list[int]:
     """Games whose waiting time is over; they count as open again from here on."""
     stamp = time.time() if now is None else now
     with _lock:
-        if not _now.options["dlc_check"]:
-            return []
-        out = [a for a, v in _now.verdicts.items() if v.done and _over(v, stamp)]
+        out = [a for a in _now.verdicts if (v := verdict(a)) is not None and v.done and _over(v, stamp)]
         retry(out)
     return out
 
@@ -386,6 +414,21 @@ def retry(appids: Iterable[int]) -> None:
             _now.verdicts[a] = replace(_now.verdicts[a], done=False, opened=0.0)
         if wanted:
             _save()
+
+
+def drop_goals(appids: Iterable[int]) -> list[int]:
+    """The goals of these games changed: which of them were held back by the old ones. They count as open again."""
+    with _lock:
+        out = [a for a in dict.fromkeys(appids) if a in _now.verdicts and _now.verdicts[a].goal]
+        for a in out:
+            found = replace(_now.verdicts[a], goal=0, done=False)
+            if found.count:
+                _now.verdicts[a] = found
+            else:
+                del _now.verdicts[a]
+        if out:
+            _save()
+    return out
 
 
 def opened(dlc: int, now: Optional[float] = None) -> int:
@@ -489,6 +532,8 @@ def price_text(t: Callable[..., str], offer: Optional[Offer]) -> str:
 def state_text(t: Callable[..., str], appid: int) -> str:
     """The "Status" column of a game that waits."""
     found = verdict(appid)
+    if found is not None and found.goal:
+        return t("achs_checked")
     if found is None or not found.needs:
         return t("dlcs_checked_old")
     if len(found.needs) > 1:
@@ -511,6 +556,8 @@ def tip(t: Callable[..., str], appid: int, game: str = "", names: int = 6) -> st
         lines.append("…")
     if found.archived:
         lines.append(t("dlcs_tip_old", count=f"{found.archived:,}"))
+    if found.goal:
+        lines.append(t("achs_tip_goal", count=f"{found.goal:,}"))
     if found.done:
         day = time.strftime("%Y-%m-%d", time.localtime(found.at + _now.options["dlc_retry_days"] * 86400.0))
         lines.append(t("dlcs_tip_next", date=day))
@@ -519,9 +566,11 @@ def tip(t: Callable[..., str], appid: int, game: str = "", names: int = 6) -> st
 
 def log_line(t: Callable[..., str], appid: int, game: str) -> str:
     """For the log when such a game leaves the run."""
-    found = _now.verdicts.get(appid)
+    found = verdict(appid)
     if found is None:
         return ""
+    if found.goal == found.count:
+        return t("achs_log", name=game, count=f"{found.goal:,}")
     parts = []
     for n in sorted(found.needs, key=lambda n: -n.count)[:4]:
         offer = _now.offers.get(n.dlc)
@@ -529,4 +578,6 @@ def log_line(t: Callable[..., str], appid: int, game: str) -> str:
         parts.append(name + (f" ({price_text(t, offer)})" if offer else ""))
     if found.archived:
         parts.append(t("dlcs_checked_old").lstrip("✔ "))
+    if found.goal:
+        parts.append(t("achs_tip_goal", count=f"{found.goal:,}"))
     return t("dlcs_log", name=game, count=f"{found.count:,}", dlcs=", ".join(parts))

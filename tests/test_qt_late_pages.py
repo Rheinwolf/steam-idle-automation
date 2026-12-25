@@ -10,7 +10,7 @@ HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.fin
 if HAVE_QT:
     import test_qt_tools as tools
 
-PAGES = ("settings", "free", "store", "inventory", "saves", "media", "stats")
+PAGES = ("settings", "free", "store", "inventory", "saves", "media", "stats", "chat")
 
 
 class ChoiceTests(unittest.TestCase):

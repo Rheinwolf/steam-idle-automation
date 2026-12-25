@@ -71,6 +71,16 @@ final class AppModel {
     var pairConfirmFp = ""
     var pairConfirmTarget: PairTarget?
 
+    // messenger (v4.9.6)
+    private(set) var chat: ChatClient?
+    private(set) var chatError = ""
+    /// It is on the screen: look for letters often.
+    var chatting = false
+    /// PC and chat that lie open in front of the user: no notification for those.
+    static var looking = ""
+    /// What was typed and not sent, only in memory.
+    @ObservationIgnored var drafts: [String: String] = [:]
+
     private let store = Store.shared
     /// For Shortcuts and tapped notifications, which arrive from outside the views.
     static weak var running: AppModel?
@@ -111,6 +121,7 @@ final class AppModel {
         prefs = p
         Roads.shared.mode = p.road
         store.savePrefs(p)
+        ChatVault.shared.tune(p)
         pushSoon?.cancel()
         pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync() } }
     }
@@ -129,6 +140,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
+        chat = try? ChatVault.shared.chat(id); chatError = ""; drafts = [:]
         pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
@@ -146,6 +158,9 @@ final class AppModel {
     /// A link from a widget, the Live Activity or a Shortcut: `steamidle://playtime`, `steamidle://game/440`.
     func follow(_ url: URL) {
         guard let route = Route(url: url) else { return }
+        // a notification of the messenger says which PC it came from
+        let from = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "pc" }?.value
+        if let from, from != openId, pcs.contains(where: { $0.id == from }) { wanted = route; Task { await open(from) }; return }
         wanted = route
         if openId == nil, let id = pcs.first(where: { $0.id == prefs.lastOpen })?.id ?? pcs.first?.id { Task { await open(id) } }
     }
@@ -296,6 +311,53 @@ final class AppModel {
         guard let pc = current, ping?.canPings == true,
               let got = try? await api(pc).pings(since: PingHistory.since(period)), openId == pc.id, prefs.pingPeriod == period else { return }
         pingHistory = got
+    }
+
+    // MARK: - messenger (v4.9.6)
+
+    /// The PC offers it, and knows this phone by its own key.
+    var chatOn: Bool { ping?.canChat == true && current?.own == true }
+
+    /// Something the user does in the messenger; what came of it goes out at once.
+    func talk(_ work: (ChatClient) -> Void) {
+        guard let chat else { return }
+        work(chat)
+        Task { await syncChat() }
+    }
+
+    func syncChat() async {
+        guard let pc = current else { return }
+        if chat == nil { chat = try? ChatVault.shared.chat(pc.id) } // the phone was still locked
+        guard chatOn, let chat else { return }
+        do {
+            let news = try await chat.sync(ChatLine(api: api(pc)))
+            guard openId == pc.id else { return }
+            chatError = ""
+            let note = ChatNote.of(chat.state, news.filter { Self.looking != "\(pc.id)|\($0.chat)" }, prefs.chatNote == "off" ? "off" : "name").last
+            if let note { show(note.text); Haptics.success(prefs) }
+        } catch ApiError.server(_, let text) {
+            if openId == pc.id { chatError = text }
+        } catch ApiError.signedOut { if openId == pc.id { out() } } catch {} // the letters wait; the banner says why the PC does not answer
+    }
+
+    /// Asks more often while the messenger is on the screen.
+    func followChat() async {
+        var waited = 99
+        while !Task.isCancelled {
+            if chatOn, waited >= (chatting ? (reach == .cloudflare ? 8 : 3) : 30), UIApplication.shared.applicationState == .active {
+                await syncChat()
+                waited = 0
+            }
+            try? await Task.sleep(for: .seconds(1))
+            waited += 1
+        }
+    }
+
+    /// This chat lies open in front of the user, or nil when it is put away.
+    func look(_ id: String?) {
+        guard let pc = openId, let id else { Self.looking = ""; return }
+        Self.looking = "\(pc)|\(id)"
+        Background.readChat(pc, id)
     }
 
     // MARK: - details (v4.4.8)
@@ -556,6 +618,8 @@ final class AppModel {
             if pc.own && !pc.gone { try? await API(pc: pc).manage("leave") } // the PC need not keep a phone that is no longer there
         } }
         pcs = store.change { $0.removeAll { $0.id == id } }
+        ChatVault.shared.forget(id)
+        if openId == id { chat = nil }
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
