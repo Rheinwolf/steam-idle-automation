@@ -4,7 +4,7 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
-## [4.9.4] – 2026-12-25
+## [4.9.3] – 2026-12-25
 
 ### Aggiunto – Salvataggi di giochi non di Steam, registro più sicuro
 - **Giochi non di Steam:** La scheda dei salvataggi ora trova anche quelli dei giochi che hai aggiunto tu a Steam e dei giochi nelle cartelle che indichi. Li cerca nel database Ludusavi (circa 2.700 giochi che non sono su Steam, più quelli che esistono anche altrove).
@@ -13,11 +13,20 @@ Una versione assente qui non contiene modifiche a questo programma.
 - **Niente più valori a metà:** I giochi Unity salvano alcuni numeri in una forma insolita che i backup tagliavano a metà. Ora restano identici byte per byte. Nuove opzioni: chiavi per tutti gli utenti, mantenere i valori più recenti o ripristinare esattamente, limite di dimensione. I salvataggi nel registro dei giochi avviati con Proton su Linux non sono ancora inclusi.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
+## [4.9.1] – 2026-12-25
+
+### Corretto – La finestra restava ferma anche se lavorava solo lo sfondo
+- **Free Packages:** La pagina rileggeva di continuo il lungo elenco di pacchetti di Steam nella finestra stessa. Ora avviene in background e solo quando Steam ha modificato l'elenco.
+- **Inventario e statistiche:** I prezzi al netto delle commissioni vengono calcolati una volta per prezzo invece che una volta per riga. Le statistiche vengono contate accanto alla finestra.
+- **Nessun gioco perso durante un aggiornamento:** Se Windows o un programma di pulizia aveva svuotato la cartella temporanea, singoli giochi non potevano passare alla nuova versione. Ora la cartella viene semplicemente ricreata.
+- **Il registro indica il colpevole:** Se la finestra non risponde per più di 1,5 secondi, il registro annota anche quale altra parte del programma era occupata.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
 ## [4.8.9] – 2026-12-25
 

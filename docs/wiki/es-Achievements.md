@@ -27,7 +27,7 @@ Para el modo Logros: el orden y las pausas siguen una partida real en vez de un 
 - **O como el perfil público de un amigo:** el mismo orden y las mismas pausas que sus fechas de desbloqueo, más rápido si quieres. Los logros que el amigo no tiene y los juegos que el perfil no muestra siguen los porcentajes mundiales o quedan bloqueados: tú decides.
 - **Desactivado por defecto, cada valor ajustable:** nuevo grupo *Ritmo de desbloqueo (como una partida)* en los ajustes con variación aleatoria, pausa mínima y máxima y vista previa en vivo (`ach_pace_*` en `config.json`). La lista de exclusión sigue vigente, una ejecución detenida continúa más tarde y Steam muestra como siempre la fecha real de desbloqueo.
 
-## Ritmo de desbloqueo según perfiles reales (4.9.3)
+## Ritmo de desbloqueo según perfiles reales (4.9.2)
 
 - **Varios perfiles:** Hasta cinco perfiles públicos pueden servir de plantilla. La aplicación usa el primero que encaja o el que tiene más logros. Descarta perfiles privados, con muy pocos logros con hora o que recibieron la mayoría de los logros en el mismo momento.
 - **Se adapta a tu tiempo:** Toma el orden y las pausas o solo el orden, y estira o encoge toda la plantilla a las horas que quieras. Los logros que le faltan al perfil pueden ir en medio, donde encaje su porcentaje mundial. Si quieres, de noche no se desbloquea nada.

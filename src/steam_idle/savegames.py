@@ -20,7 +20,7 @@ manifest names (see :mod:`ludusavi`): ``files/<n>/…`` per found file/folder, e
 ``backup.json`` with its *portable* path (``<winAppData>/Game``), and on Windows the game's
 registry keys as ``registry/<n>.reg``.
 
-v4.9.4: the safety backup holds the registry keys as well, and only keys that the manifest gives to the
+v4.9.3: the safety backup holds the registry keys as well, and only keys that the manifest gives to the
 game are read or written (see :mod:`reg_saves`). Games that are not from Steam use the same backups.
 """
 from __future__ import annotations

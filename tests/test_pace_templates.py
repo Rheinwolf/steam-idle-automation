@@ -1,4 +1,4 @@
-"""v4.9.3: public profiles as template for the unlock pace (several profiles, quality, kept files, nights, per game)."""
+"""v4.9.2: public profiles as template for the unlock pace (several profiles, quality, kept files, nights, per game)."""
 from __future__ import annotations
 
 import json

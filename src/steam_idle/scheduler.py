@@ -725,6 +725,7 @@ class Job:
 
     def request_stop(self) -> None:
         try:
+            self.stop_file.parent.mkdir(exist_ok=True)      # somebody may have tidied the temp folder
             self.stop_file.write_text("stop")
         except OSError:
             pass

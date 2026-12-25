@@ -1,4 +1,4 @@
-"""Texts about savegames in the registry and of games that are not from Steam (v4.9.4) in all 17 languages.
+"""Texts about savegames in the registry and of games that are not from Steam (v4.9.3) in all 17 languages.
 
 One row per text, languages in the order of ``LANGS``; merged into :data:`i18n.TEXTS`.
 """

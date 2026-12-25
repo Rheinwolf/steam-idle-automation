@@ -8,7 +8,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 ### Neu – Freischalt-Tempo nach echten Profilen
 - **Mehrere Profile:** Bis zu fünf öffentliche Profile können als Vorlage dienen. Die App nimmt das erste, das passt, oder das mit den meisten Achievements. Sie übergeht Profile, die privat sind, zu wenige Uhrzeiten haben oder die meisten Achievements im selben Moment bekamen.

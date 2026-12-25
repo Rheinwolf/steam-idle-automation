@@ -27,7 +27,7 @@ Per la modalità Achievement: ordine e pause seguono una vera partita invece di 
 - **Oppure come il profilo pubblico di un amico:** lo stesso ordine e le stesse pause delle sue date di sblocco, più veloce se vuoi. Gli achievement che l'amico non ha e i giochi che il profilo non mostra seguono le percentuali mondiali o restano bloccati: decidi tu.
 - **Disattivato di default, ogni valore regolabile:** nuovo gruppo *Ritmo di sblocco (come una partita)* nelle impostazioni con variazione casuale, pausa minima e massima e anteprima dal vivo (`ach_pace_*` in `config.json`). L'elenco delle esclusioni resta valido, un'esecuzione fermata continua più tardi e Steam mostra come sempre la vera data di sblocco.
 
-## Ritmo di sblocco secondo profili reali (4.9.3)
+## Ritmo di sblocco secondo profili reali (4.9.2)
 
 - **Più profili:** Fino a cinque profili pubblici possono fare da modello. L'app usa il primo adatto o quello con più achievement. Scarta i profili privati, quelli con troppo pochi orari e quelli che hanno ricevuto la maggior parte degli achievement nello stesso momento.
 - **Adatto al tuo tempo:** Prendi ordine e pause o solo l'ordine, e allunga o accorcia tutto il modello alle ore che vuoi. Gli achievement che mancano al profilo possono andare in mezzo, dove si adatta la loro percentuale mondiale. A richiesta di notte non si sblocca nulla.

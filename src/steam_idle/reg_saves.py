@@ -1,4 +1,4 @@
-"""Savegames in the Windows registry (v4.9.4): find, back up and put back.
+"""Savegames in the Windows registry (v4.9.3): find, back up and put back.
 
 Some games keep progress or settings in the registry instead of in a file (Unity's PlayerPrefs, many old
 games). The Ludusavi database says which keys belong to a game; those entries become :class:`Rule`. A key

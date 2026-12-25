@@ -84,7 +84,7 @@ _CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
-_TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v4.9.3: unlock pace of public profiles
+_TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v4.9.2: unlock pace of public profiles
 _PICTURE_FILE = re.compile(r"store_pictures\.db(?:-wal)?", re.IGNORECASE)
 _SHOT_FILE = re.compile(r"screenshots-[\w.-]+\.zip", re.IGNORECASE)
 _LOG_FILE = re.compile(r"steam_idle\.log(?:\.\d+)?", re.IGNORECASE)

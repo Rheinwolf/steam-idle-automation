@@ -233,7 +233,7 @@ class SavesPageTest(unittest.TestCase):
         self.assertEqual(opened, [100, -447020, 447020])
         self.assertEqual(self.appids(), [447020])
 
-    # -- registry and games that are not from Steam (v4.9.4) -----------------------------------------------------
+    # -- registry and games that are not from Steam (v4.9.3) -----------------------------------------------------
     def own_dialog(self, name="", folder=""):
         from steam_idle import nonsteam
         from steam_idle.qt_ui import own_games_dialog as og

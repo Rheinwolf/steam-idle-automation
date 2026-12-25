@@ -27,7 +27,7 @@ Dla trybu Osiągnięcia: kolejność i przerwy odpowiadają prawdziwemu przejśc
 - **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
 - **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
 
-## Tempo odblokowywania według prawdziwych profili (4.9.3)
+## Tempo odblokowywania według prawdziwych profili (4.9.2)
 
 - **Kilka profili:** Do pięciu publicznych profili może służyć jako szablon. Aplikacja bierze pierwszy pasujący albo ten z największą liczbą osiągnięć. Pomija profile prywatne, ze zbyt małą liczbą godzin odblokowania oraz takie, w których większość osiągnięć przyszła w tej samej chwili.
 - **Pasuje do twojego czasu:** Przejmij kolejność i przerwy albo tylko kolejność, a cały szablon rozciągnij lub skróć do wybranych godzin. Osiągnięcia, których profil nie ma, mogą wejść pomiędzy, gdzie pasuje ich wskaźnik światowy. Na życzenie w nocy nic się nie odblokowuje.

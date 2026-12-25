@@ -592,7 +592,7 @@ class Settings:
     ach_pace_friend_speed: float = 1.0
     ach_pace_missing: str = "global"
     ach_pace_fallback: str = "global"
-    # v4.9.3: several profiles, what makes a good template, quiet nights
+    # v4.9.2: several profiles, what makes a good template, quiet nights
     ach_pace_more: str = ""
     ach_pace_pick: str = "first"              # first (that fits) | most (achievements)
     ach_pace_take: str = "both"               # both | order (only the order)
@@ -830,7 +830,7 @@ class Settings:
     savegame_ludusavi_max_mb: int = 4096   # safety brake per game (MB)
     savegame_ludusavi_extra_roots: list[str] = field(default_factory=list)  # more game folders (<root>)
     savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
-    # v4.9.4 savegames in the registry (see reg_saves.py) and of games that are not from Steam (nonsteam.py)
+    # v4.9.3 savegames in the registry (see reg_saves.py) and of games that are not from Steam (nonsteam.py)
     savegame_registry_machine: bool = True  # also keys for all users of the PC (HKEY_LOCAL_MACHINE)
     savegame_registry_mode: str = "merge"  # restore: merge (newer values stay) | exact (as in the backup)
     savegame_registry_max_kb: int = 10240  # safety brake per game (KB)

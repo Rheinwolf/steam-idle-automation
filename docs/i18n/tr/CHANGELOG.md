@@ -8,7 +8,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 ### Eklendi – Gerçek profillere göre açma temposu
 - **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.

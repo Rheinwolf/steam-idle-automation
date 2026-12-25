@@ -1037,7 +1037,7 @@ class WinRegBackend:
         return out
 
     def _float(self, handle: Any, name: str, data: int) -> Any:
-        """v4.9.4: Unity keeps floats as a DWORD of eight bytes; ``winreg`` only reads the first four."""
+        """v4.9.3: Unity keeps floats as a DWORD of eight bytes; ``winreg`` only reads the first four."""
         import ctypes
         raw, size = ctypes.create_string_buffer(8), ctypes.c_ulong(8)
         res = ctypes.windll.advapi32.RegQueryValueExW(ctypes.c_void_p(int(handle)), ctypes.c_wchar_p(name), None,

@@ -1,4 +1,4 @@
-"""Pace template of one game: how the app would unlock from now on, and an own profile for it (v4.9.3).
+"""Pace template of one game: how the app would unlock from now on, and an own profile for it (v4.9.2).
 
 The rules are in :mod:`steam_idle.unlock_pacing` and :mod:`steam_idle.pace_templates`. Nothing is unlocked here.
 """

@@ -19,7 +19,7 @@ Paths in the manifest use placeholders (``<base>``, ``<winAppData>``, ``<home>``
 filled in for this computer, then evaluated as globs. A backup stores every found path in a
 *portable* form (``<winAppData>/Game/save1.dat``) so it can be restored on another PC.
 
-v4.9.4: games that are not on Steam are kept too, under a number of their own (:func:`own_id`), and
+v4.9.3: games that are not on Steam are kept too, under a number of their own (:func:`own_id`), and
 :meth:`Manifest.by_title` finds a game by its name or folder. :mod:`nonsteam` uses both.
 
 """
@@ -460,7 +460,7 @@ class Manifest:
 
     @property
     def complete(self) -> bool:
-        """False for a database from before 4.9.4: it lacks the games that are not on Steam."""
+        """False for a database from before 4.9.3: it lacks the games that are not on Steam."""
         self._load()
         return self._meta.get("format") == FORMAT
 

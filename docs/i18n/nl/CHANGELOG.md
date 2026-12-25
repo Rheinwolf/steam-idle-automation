@@ -8,7 +8,7 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 ### Toegevoegd – Ontgrendeltempo volgens echte profielen
 - **Meerdere profielen:** Tot vijf openbare profielen kunnen als sjabloon dienen. De app neemt het eerste dat past of het profiel met de meeste achievements. Profielen die privé zijn, te weinig tijdstippen hebben of de meeste achievements op hetzelfde moment kregen, slaat hij over.

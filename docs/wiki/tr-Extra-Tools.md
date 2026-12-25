@@ -64,7 +64,7 @@ Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunlar�
 - **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
 - **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
 
-**Steam dışı oyunların kayıtları, daha güvenli kayıt defteri (4.9.4):**
+**Steam dışı oyunların kayıtları, daha güvenli kayıt defteri (4.9.3):**
 - **Steam dışı oyunlar:** Kayıtlar sekmesi artık Steam'e kendi eklediğin oyunların ve belirttiğin klasörlerdeki oyunların kayıtlarını da bulur. Onları Ludusavi veritabanında arar (Steam'de olmayan yaklaşık 2.700 oyun ve başka yerlerde de bulunanlar).
 - **Kendi oyunların:** Hiçbir listenin bilmediği her şey için bir ad gir ve klasörleri ya da dosyaları seç. Yedekleme ve geri yükleme diğer oyunlardaki gibi çalışır. Tüm sürücüler ve Belgeler gibi klasörler kabul edilmez.
 - **Kayıt defteri güvenle geri yüklenir:** Geri yüklemeden önce artık mevcut kayıt defteri anahtarları da yedeklenir ve soru bu anahtarları gösterir. Yalnızca veritabanının bu oyuna verdiği anahtarlar yazılır; yedekteki diğer her şey dışarıda kalır. Yedeğin bir parçası bozuksa hiçbir şey değiştirilmez.

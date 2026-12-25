@@ -4,7 +4,7 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
-## [4.9.4] – 2026-12-25
+## [4.9.3] – 2026-12-25
 
 ### Ajouté – Sauvegardes des jeux hors Steam, registre plus sûr
 - **Jeux hors Steam :** L'onglet *Sauvegardes* trouve maintenant aussi celles des jeux que vous avez ajoutés vous-même à Steam et des jeux situés dans les dossiers que vous indiquez. Il les cherche dans la base Ludusavi (environ 2 700 jeux absents de Steam, plus ceux qui existent aussi ailleurs).
@@ -13,11 +13,20 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **Plus de valeurs coupées :** Les jeux Unity stockent certains nombres sous une forme inhabituelle que les copies coupaient en deux. Ils sont maintenant conservés octet par octet. Nouvelles options : clés communes à tous les utilisateurs, garder les valeurs plus récentes ou restaurer à l'identique, limite de taille. Les sauvegardes dans le registre des jeux lancés avec Proton sous Linux ne sont pas encore prises en charge.
 - **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
 
-## [4.9.3] – 2026-12-25
+## [4.9.2] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
+
+## [4.9.1] – 2026-12-25
+
+### Corrigé – La fenêtre se figeait alors que seul l'arrière-plan travaillait
+- **Free Packages :** La page relisait sans cesse la longue liste de paquets de Steam dans la fenêtre même. Cela se fait maintenant en arrière-plan, et seulement quand Steam a modifié la liste.
+- **Inventaire et statistiques :** Les prix après frais sont calculés une fois par prix au lieu d'une fois par ligne. Les statistiques sont comptées à côté de la fenêtre.
+- **Aucun jeu perdu lors d'une mise à jour :** Si Windows ou un outil de nettoyage avait vidé le dossier temporaire, certains jeux ne pouvaient pas être transmis à la nouvelle version. Le dossier est maintenant simplement recréé.
+- **Le journal nomme le coupable :** Si la fenêtre ne répond pas pendant plus de 1,5 seconde, le journal note aussi quelle autre partie du programme était occupée.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
 
 ## [4.8.9] – 2026-12-25
 

@@ -178,7 +178,7 @@ class AchievementsPage(GamePage):
         webbrowser.open(ach_extras.guide_url(d.appid, d.name, picked.display, ach_extras.options_from(d.s)))
 
     def pace(self) -> None:
-        """How the app would unlock this game after a public profile (v4.9.3)."""
+        """How the app would unlock this game after a public profile (v4.9.2)."""
         if not self.rows:
             tell(self.win, self.t("achv_none", name=self.dialog.name), error=True)
             return

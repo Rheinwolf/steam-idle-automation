@@ -242,18 +242,18 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ach_pace_friend_speed` | 1 | Velocità (2 = il doppio dell'amico) |
 | `ach_pace_missing` | `global` | Achievement che l'amico non ha: `global` = sbloccare dopo in base alla percentuale mondiale / `blend` = sbloccare in mezzo, dove si adatta la percentuale mondiale / `skip` = lasciarli bloccati |
 | `ach_pace_fallback` | `global` | Se il profilo non mostra nulla per un gioco: `global` = usare le percentuali mondiali / `skip` = non toccare il gioco |
-| `ach_pace_more` | – | Altri profili (separati da virgole) (4.9.3) |
-| `ach_pace_pick` | `first` | Con più profili: `first` = usare il primo adatto / `most` = usare quello con più achievement (4.9.3) |
-| `ach_pace_take` | `both` | Prendere dal profilo: `both` = ordine e pause / `order` = solo l'ordine (4.9.3) |
-| `ach_pace_stretch` | `speed` | Durata di un gioco: `speed` = come nel profilo, modificata dalla velocità / `total` = allungare o accorciare al tempo impostato sotto (4.9.3) |
-| `ach_pace_min_cover` | 20 | Achievement con orario che il profilo deve avere (%, 0 = indifferente) (4.9.3) |
-| `ach_pace_max_bulk` | 50 | Scartare un profilo se ne sono arrivati di più in una volta (%, 100 = mai) (4.9.3) |
-| `ach_pace_keep_days` | 30 | Conservare i modelli (giorni, 0 = chiedere a Steam ogni volta) (4.9.3) |
-| `ach_pace_night` | no | Non sbloccare nulla di notte (4.9.3) |
-| `ach_pace_night_from` | 23 | Silenzio dalle (ora) (4.9.3) |
-| `ach_pace_night_to` | 7 | Silenzio fino alle (ora) (4.9.3) |
-| `ach_pace_night_spread` | 45 | Riprendere a caso fino a … minuti dopo la notte (4.9.3) |
-| `ach_pace_games` | – | Profilo proprio per questo gioco (4.9.3) |
+| `ach_pace_more` | – | Altri profili (separati da virgole) (4.9.2) |
+| `ach_pace_pick` | `first` | Con più profili: `first` = usare il primo adatto / `most` = usare quello con più achievement (4.9.2) |
+| `ach_pace_take` | `both` | Prendere dal profilo: `both` = ordine e pause / `order` = solo l'ordine (4.9.2) |
+| `ach_pace_stretch` | `speed` | Durata di un gioco: `speed` = come nel profilo, modificata dalla velocità / `total` = allungare o accorciare al tempo impostato sotto (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievement con orario che il profilo deve avere (%, 0 = indifferente) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Scartare un profilo se ne sono arrivati di più in una volta (%, 100 = mai) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Conservare i modelli (giorni, 0 = chiedere a Steam ogni volta) (4.9.2) |
+| `ach_pace_night` | no | Non sbloccare nulla di notte (4.9.2) |
+| `ach_pace_night_from` | 23 | Silenzio dalle (ora) (4.9.2) |
+| `ach_pace_night_to` | 7 | Silenzio fino alle (ora) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Riprendere a caso fino a … minuti dopo la notte (4.9.2) |
+| `ach_pace_games` | – | Profilo proprio per questo gioco (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 100 % più rapidi: ordine (`effort`, `rarest`, `open`, `progress`, `hours`), massimo di achievement mancanti, percentuale minima, progresso minimo, giochi da escludere, peso di quelli rari |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Quanto restano valide le percentuali mondiali, giochi letti insieme, pausa tra due richieste |
 | `ach_guide_*` | `steam` | Ricerca di guide: sito (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), indirizzo proprio, parole extra, frase esatta, ordine su Steam |
@@ -381,17 +381,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
-| `savegame_nonsteam` | true | Cerca anche i loro salvataggi (consigliato) (4.9.4) |
-| `savegame_nonsteam_shortcuts` | true | Giochi che hai aggiunto tu a Steam (4.9.4) |
-| `savegame_nonsteam_hidden` | true | Anche quelli nascosti in Steam (4.9.4) |
-| `savegame_nonsteam_unknown` | true | Mostrali anche se il percorso non è noto (4.9.4) |
-| `savegame_nonsteam_match` | folder | Trova nel database (4.9.4) |
-| `savegame_nonsteam_steam_places` | false | Controlla anche i percorsi validi solo per la versione Steam (4.9.4) |
-| `savegame_nonsteam_folders` | [] | Cartelle con altri giochi (separate da ;) (4.9.4) |
-| `savegame_own_games` | [] | Giochi personali (4.9.4) |
-| `savegame_registry_machine` | true | Anche chiavi per tutti gli utenti del PC (il ripristino richiede diritti di amministratore) (4.9.4) |
-| `savegame_registry_mode` | merge | Durante il ripristino (4.9.4) |
-| `savegame_registry_max_kb` | 10240 | Freno di sicurezza – massimo KB per gioco (4.9.4) |
+| `savegame_nonsteam` | true | Cerca anche i loro salvataggi (consigliato) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Giochi che hai aggiunto tu a Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Anche quelli nascosti in Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Mostrali anche se il percorso non è noto (4.9.3) |
+| `savegame_nonsteam_match` | folder | Trova nel database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Controlla anche i percorsi validi solo per la versione Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Cartelle con altri giochi (separate da ;) (4.9.3) |
+| `savegame_own_games` | [] | Giochi personali (4.9.3) |
+| `savegame_registry_machine` | true | Anche chiavi per tutti gli utenti del PC (il ripristino richiede diritti di amministratore) (4.9.3) |
+| `savegame_registry_mode` | merge | Durante il ripristino (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Freno di sicurezza – massimo KB per gioco (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor dei salvataggi (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Salvataggi (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Salvataggi in chiaro, menu trucchi e mod (4.0.0) |

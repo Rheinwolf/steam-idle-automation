@@ -3244,7 +3244,7 @@ from .i18n_unlock_pacing import TEXTS as _UNLOCK_PACING_TEXTS  # noqa: E402
 for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.3: pace templates from public profiles, also in their own file (all 17 languages)
+# v4.9.2: pace templates from public profiles, also in their own file (all 17 languages)
 from .i18n_pace_templates import TEXTS as _PACE_TEMPLATE_TEXTS  # noqa: E402
 
 for _lang, _texts in _PACE_TEMPLATE_TEXTS.items():
@@ -3608,7 +3608,7 @@ from .i18n_trade import TEXTS as _TRADE_TEXTS  # noqa: E402
 for _lang, _texts in _TRADE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-# v4.9.4: savegames in the registry and of games that are not from Steam, in their own file (all 17 languages)
+# v4.9.3: savegames in the registry and of games that are not from Steam, in their own file (all 17 languages)
 from .i18n_save_places import TEXTS as _SAVE_PLACES_TEXTS  # noqa: E402
 
 for _lang, _texts in _SAVE_PLACES_TEXTS.items():

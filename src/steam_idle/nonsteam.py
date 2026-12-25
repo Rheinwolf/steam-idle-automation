@@ -1,4 +1,4 @@
-"""Savegames of games that are not from Steam (v4.9.4).
+"""Savegames of games that are not from Steam (v4.9.3).
 
 Three ways lead to such a game:
 
