@@ -68,7 +68,7 @@ PART_KEYS = {
                    "price_source", "price_goal", "price_max_hours", "unlock_achievements",
                    "achievements_max_parallel", "achievements_max", "achievements_delay_seconds",
                    "achievements_delay_max_seconds", "achievements_natural", "achievements_order",
-                   *unlock_pacing.DEFAULTS, *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")),
+                   *unlock_pacing.DEFAULTS, "ach_pace_games", *(k for k in beat_times.DEFAULTS if k not in ("beat_column", "beat_cache_days")),
                    *slot_share.DEFAULTS, *playlists.KEYS),
     PART_LIBRARY: ("excluded", "extra_appids", "name_filter", "include_games", "include_free",
                    "include_apps", "include_extra", "collections_auto_rules", *family.DEFAULTS),
