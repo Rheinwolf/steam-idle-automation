@@ -426,6 +426,7 @@ steam-idle serve playtime
 | 4.8.7 | Chasseur de classement : comparer les jeux payants seuls, heures en direct sur l'iPhone | ✅ |
 | 4.8.8 | Application Android : entièrement refaite dans le style Pixel | ✅ |
 | 4.8.9 | Panne d'internet : les jeux continuent, l'application compare ensuite avec Steam, et un panneau sur le téléphone montre le résultat | ✅ |
+| 4.9.3 | Rythme de déblocage d'après de vrais profils : plusieurs profils, aperçu et profil propre par jeu, nuits calmes | ✅ |
 
 ## Communauté
 

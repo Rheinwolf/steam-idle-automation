@@ -3246,6 +3246,12 @@ from .i18n_unlock_pacing import TEXTS as _UNLOCK_PACING_TEXTS  # noqa: E402
 for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v4.9.3: pace templates from public profiles, also in their own file (all 17 languages)
+from .i18n_pace_templates import TEXTS as _PACE_TEMPLATE_TEXTS  # noqa: E402
+
+for _lang, _texts in _PACE_TEMPLATE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v4.0.9: places shared by both modes, also in their own file (all 17 languages)
 from .i18n_slot_share import TEXTS as _SLOT_SHARE_TEXTS  # noqa: E402
 

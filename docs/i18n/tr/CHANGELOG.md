@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [4.9.3] – 2026-12-25
+
+### Eklendi – Gerçek profillere göre açma temposu
+- **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.
+- **Zamanına uyar:** Sırayı ve araları ya da yalnızca sırayı al, bütün şablonu istediğin saate uzat veya kısalt. Profilde olmayan başarımlar, dünya oranlarının uyduğu yerde araya girebilir. İstersen gece hiçbir şey açılmaz.
+- **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
+- **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
+
 ## [4.8.9] – 2026-12-25
 
 ### Eklendi – İnternet kesintisi: çalışmaya devam et, sonra karşılaştır
