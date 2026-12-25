@@ -1,16 +1,20 @@
 """v4.9.7: achievement sets with goals, and nothing out of reach is unlocked by hand (ach_sets.py)."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
 import test_dlc_sets as base
-from steam_idle import ach_sets as sets, achievement_view as av, dlc_sets as ds, scheduler as sch
+from steam_idle import ach_sets as sets, achievement_view as av, dlc_sets as ds, scheduler as sch, worker
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
 from steam_idle.i18n_ach_sets import _ROWS
@@ -148,6 +152,20 @@ class ViewTests(unittest.TestCase):
         for cmd, _ in seen[1:]:
             self.assertFalse(os.path.exists(cmd[cmd.index("--names-file") + 1]))
             self.assertLess(sum(map(len, cmd)), 32_000)
+
+    def test_the_worker_reads_only_its_own_list(self) -> None:
+        path = av._names_file(["one, two"], ["b"])
+        self.addCleanup(os.unlink, path)
+        args = worker.parse_args(["--appid", "10", "--names-file", path])
+        self.assertEqual((args.unlock_names, args.lock_names), (["one, two"], ["b"]))
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder)
+        other = os.path.join(folder, "other.json")
+        with open(other, "w", encoding="utf-8") as f:
+            f.write('{"unlock": ["x"]}')
+        for bad in (other, os.path.abspath(__file__), os.path.join(folder, "..", "..", "sia-names-x.json")):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                worker.parse_args(["--appid", "10", "--names-file", bad])
 
     def test_the_last_word_counts(self) -> None:
         res = av.parse_worker_output(["ACH_SET unlocked A", "ACH_SET closed B", "ACH_SET unlocked C", "ACH_SET reverted A"])

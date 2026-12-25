@@ -28,6 +28,7 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -67,6 +68,17 @@ _stdout_broken = False
 def _request_stop(*_args) -> None:
     global _stop_requested
     _stop_requested = True
+
+
+def _names_path(given: str) -> str:
+    """The list written by achievement_view._names_file: only from the temp folder, never another file."""
+    base = os.path.realpath(tempfile.gettempdir())
+    full = os.path.realpath(os.path.join(base, given))
+    if not full.startswith(base.rstrip(os.sep) + os.sep):
+        raise OSError("outside of the temp folder")
+    if not os.path.basename(full).startswith("sia-names-"):
+        raise OSError("not a list of names")
+    return full
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
@@ -143,7 +155,7 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     args.lock_names = split_names(args.lock)
     if args.names_file:
         try:
-            with open(args.names_file, encoding="utf-8") as handle:
+            with open(_names_path(args.names_file), encoding="utf-8") as handle:
                 names = json.load(handle)
             args.unlock_names += [str(n) for n in names.get("unlock", ())]
             args.lock_names += [str(n) for n in names.get("lock", ())]
