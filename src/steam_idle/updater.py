@@ -1,7 +1,9 @@
 """Update check of the PC program.
 
 Until v4.7.0 a second program for the PC (Flutter/Dart) was in the same GitHub release. This one only
-looks at its own files (``Python-Tkinter`` in the name) and its own section of the release notes.
+looks at its own files and its own section of the release notes. The update files keep ``Python-Tkinter`` in their
+name, because every version up to v5.0.8 looks for it; the release page shows them without it. Since v5.0.9 the program
+finds them under either name.
 
 Release notes have one ``## `` heading per program, ``## 🖥️ Desktop app <!-- python -->`` is ours; :func:`edition_notes`
 returns that part. What concerns everybody stands once under ``## ✨ Desktop app + phone app <!-- in both programs -->``.
@@ -31,7 +33,7 @@ REPO = "Rheinwolf/steam-idle-automation"
 RELEASES_API_URL = f"https://api.github.com/repos/{REPO}/releases?per_page=20"
 RELEASES_URL = f"https://github.com/{REPO}/releases/latest"
 
-EDITION_TAG = "Python-Tkinter"  # part of every file name of this edition
+OTHER_EDITION = "flutter-dart"  # files of the second PC program, up to v4.7.0 (going back to an old version sees them)
 NOTES_MARKER = "python"         # word in the heading of our section of the notes
 SHARED_MARKER = "in both programs"  # in the heading of the changes everybody gets (since v3.6.4)
 
@@ -185,10 +187,8 @@ class ReleaseInfo:
                     return name, url
         for name, url in self.assets.items():
             low = name.lower()
-            if EDITION_TAG.lower() in low and f"-{kind}".lower() in low:
-                if kind == "Setup" and not low.endswith(".exe"):
-                    continue
-                if kind == "Update" and not low.endswith(".zip"):
+            if OTHER_EDITION not in low and f"-{kind}".lower() in low:
+                if not low.endswith(".zip" if kind == "Update" else ".exe"):
                     continue
                 if ("-windows-arm64-" in low) != want_arm:
                     continue

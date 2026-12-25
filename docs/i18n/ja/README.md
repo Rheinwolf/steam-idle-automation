@@ -71,17 +71,17 @@ Steam Idle Automation は Windows、macOS、Linux 用の **1 つのプログラ�
 
 | | 🐍 **Steam Idle Automation** |
 |---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Windows | `…-Setup.exe` / `…-Portable.exe` |
+| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
 | 変更履歴 | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-古いバージョンが更新を見つけられるように、ファイル名には今も「Python-Tkinter」が入っています。Tkinter 自体は 4.7.0 でなくなりました。
+5.0.8 までのバージョンが更新を見つけられるように、2 つの更新ファイル `…-Python-Tkinter-…-Update.zip` だけに古い名前が残っています。Tkinter 自体は 4.7.0 でなくなりました。
 
 **🧩 システムごとに 1 つの Setup：** Windows は `…-Windows-Setup.exe`（アニメーション付き、x64/ARM64 を自動選択）、Linux は `…-Linux-Setup.run`（アニメーション付き、x86_64/ARM64 を自動選択、`sh <ファイル>` で起動）、macOS は `…-macOS-Setup.dmg`。上の表の個別ファイル（Setup、Portable、パッケージ）はすべてリリースページの `…-All-Files.zip` に入っています。
 
-**🎒 Linux と Mac のポータブル版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(または `-arm64-`)はファイル 1 つだけ。実行可能にして(`chmod +x`、または *プロパティ → 実行を許可*)ダブルクリックするだけで、インストール不要です。Mac では `…-Python-Tkinter-macos-arm64-Portable.zip` を展開して `SteamIdleAutomation.app` を起動します(初回は Apple の署名がないため 右クリック → **開く**)。
+**🎒 Linux と Mac のポータブル版:** `…-linux-x86_64-Portable.AppImage`(または `-arm64-`)はファイル 1 つだけ。実行可能にして(`chmod +x`、または *プロパティ → 実行を許可*)ダブルクリックするだけで、インストール不要です。Mac では `…-macos-arm64-Portable.zip` を展開して `SteamIdleAutomation.app` を起動します(初回は Apple の署名がないため 右クリック → **開く**)。
 
 プログラムは自分で更新を探します。3.6.8 以降は Setup なしで数秒で更新します。`…-Update.zip` をバックグラウンドでダウンロードし、**⟳ Update now** でゲームを止めずに入れ替えます。
 
@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 5.0.6 | 年間まとめに Steam Replay のページ：アプリの数字の横に Steam 自身の数字 | ✅ |
 | 5.0.7 | 修正: Macでの自爆モード | ✅ |
 | 5.0.8 | 修正: Windowsのタスク バーとスタート メニューの項目を1つに | ✅ |
+| 5.0.9 | 修正: すでに終了したプログラムのせいで Setup が中止しなくなりました | ✅ |
 
 ## コミュニティ
 

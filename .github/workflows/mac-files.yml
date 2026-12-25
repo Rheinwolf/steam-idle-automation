@@ -172,10 +172,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v$VERSION"
+          tag="v$VERSION"   # the star: up to v5.0.8 the names had one more word in the middle
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v$VERSION-Python-Tkinter-macos-arm64.dmg" \
-            "dist/SteamIdleAutomation-v$VERSION-Python-Tkinter-macos-arm64-Portable.zip" \
+            "dist/SteamIdleAutomation-v$VERSION"*-macos-arm64.dmg \
+            "dist/SteamIdleAutomation-v$VERSION"*-macos-arm64-Portable.zip \
             --clobber
 
       - name: The macOS Setup (.dmg with the program and a link to Applications)

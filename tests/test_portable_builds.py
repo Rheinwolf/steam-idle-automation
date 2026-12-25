@@ -101,9 +101,9 @@ class PortableBuildTest(unittest.TestCase):
         self.assertIn('exec "$HERE/usr/lib/steam-idle-automation/SteamIdleAutomation"', build.APPRUN)
 
     def test_release_uploads_and_links_portable_files(self):
-        self.assertIn("-Python-Tkinter-linux-${{ matrix.tar_arch }}-Portable.AppImage", RELEASE)
+        self.assertIn("-linux-${{ matrix.tar_arch }}-Portable.AppImage", RELEASE)
         mac = (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v3.9.4: added after the release
-        self.assertIn("-Python-Tkinter-macos-arm64-Portable.zip", mac)
+        self.assertIn("-macos-arm64-Portable.zip", mac)
         # since v3.6.7 every single file is in the All-Files ZIP
         self.assertIn("pack_all_files.sh", RELEASE)
         self.assertIn("appimagetool", RELEASE)

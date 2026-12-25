@@ -9,9 +9,9 @@
 | Windows | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | x64 ve ARM64 için tek animasyonlu kurulum |
 | Linux | `…-Linux-Setup.run` | `sh <dosya>`; yeni kurulum ya da güncellemeyi gösterir; animasyonlu, x86_64 veya ARM64'ü kendisi seçer |
 | macOS | `…-macOS-Setup.dmg` | disk görüntüsü: uygulamayı *Uygulamalar*'a sürükleyin |
-| Windows (x64) | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | kurulum / tek dosya, kurulumsuz |
+| Windows (x64) | `…-Setup.exe` / `…-Portable.exe` | kurulum / tek dosya, kurulumsuz |
 | Windows ARM64 (ör. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | yerel ARM64 pencere; Steam kısmı Windows'un x64 öykünmesinde çalışır |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Uygulamalar*'a sürükleyin / açın ve başlatın |
+| macOS (Apple Silicon) | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Uygulamalar*'a sürükleyin / açın ve başlatın |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | paket / `install.sh` içeren arşiv / tek dosya |
 | Linux arm64 | aynısı `arm64` ile | |
 | Android | `…-Android.apk` | telefon uygulaması, bkz. [Telefon kumandası](tr-Phone-Remote) |

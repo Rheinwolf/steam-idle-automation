@@ -17,7 +17,7 @@ Three kinds of copies:
 * **folder** – an installed copy (Setup) or a copy that already is a plain
   program folder: the files are swapped in place.
 * **onefile** – a single Portable ``.exe``: the update is unpacked into a program folder next to it
-  (``Steam Idle Automation (Python)``); from then on that folder is the copy and later updates swap
+  (``Steam Idle Automation``); from then on that folder is the copy and later updates swap
   it in place. Fun fact: a folder copy starts faster, because a one-file ``.exe`` unpacks itself
   into a temp folder at every start. An all-users installation (Program Files) is locked for normal
   programs: since v3.9.3 the program starts itself once more with admin rights (one Windows
@@ -46,7 +46,7 @@ from . import start_menu
 
 OLD_SUFFIX = ".sia-old"
 STAGE_DIR_NAME = ".sia-update"
-FOLDER_NAME = "Steam Idle Automation (Python)"   # program folder made from a one-file Portable
+FOLDER_NAME = "Steam Idle Automation"   # program folder made from a one-file Portable (until v5.0.8 "… (Python)")
 APP_EXE_NAME = "SteamIdleAutomation.exe"         # name inside the program folder (Setup + Update.zip)
 UNINSTALL_KEY = "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"  # packaging/installer.iss
 LEFTOVER_FILE_NAME = "update_leftovers_python.json"
@@ -507,7 +507,7 @@ def is_old_onefile(path: Path) -> bool:
 def old_onefile_beside(path: str | os.PathLike, exe: str | os.PathLike) -> Optional[Path]:
     """The old Portable, but only when it sits right next to this program's folder.
 
-    After the first update the program runs from ``<dir>/Steam Idle Automation (Python)/``
+    After the first update the program runs from ``<dir>/Steam Idle Automation/``
     and the old Portable is ``<dir>/SteamIdleAutomation-…-Portable.exe``; any other
     path (from the command line or the leftover list) is never deleted.
     """

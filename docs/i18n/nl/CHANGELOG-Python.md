@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [5.0.9] – 2026-12-25
+
+### Opgelost – De Setup geeft niet meer op vanwege een programma dat al gestopt is
+- **Restanten houden de Setup niet meer tegen:** soms houdt Windows een gestopt programma tot de volgende herstart in de lijst. De Setup wilde het sluiten, kon dat niet en stopte zonder iets te wijzigen. Nu merkt hij dat het programma gestopt is en gaat verder.
+- **Een fout ziet er ook zo uit:** de laatste pagina toont een kruis, zegt “Mislukt” in plaats van “Klaar” en noemt de reden en wat u kunt doen.
+- **Kortere bestandsnamen:** de downloads hebben geen “Python-Tkinter” meer in hun naam. Alleen de twee updatebestanden houden het, omdat oudere versies ernaar zoeken. De releasepagina toont ze zonder.
+- **Nieuwe installaties** komen in de map “Steam Idle Automation”. Bestaande blijven waar ze zijn.
+- **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
+
 ## [5.0.8] – 2026-12-25
 
 ### Opgelost – Eén vermelding in de taakbalk en het Startmenu van Windows

@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [5.0.9] – 2026-12-25
+
+### Fixed – The Setup no longer gives up because of a program that has already ended
+- **Leftovers do not stop the Setup:** sometimes Windows keeps an ended program in its list until the next restart. The Setup tried to close it, could not, and stopped without changing anything. Now it notices that the program has ended and goes on.
+- **A failure looks like one:** the last page now shows a cross, says “Failed” instead of “Done”, gives the reason and what to do.
+- **Shorter file names:** the downloads no longer have “Python-Tkinter” in their names. Only the two update files keep it, because older versions look for it. The release page shows them without it.
+- **New installations** go into the folder “Steam Idle Automation”. Existing ones stay where they are.
+- **Tests:** +5 (`tests/test_updater.py`, `tests/test_release_workflow.py`, `installer_ui/test/setup_test.dart`), `packaging/ci_live_setup.ps1`
+
 ## [5.0.8] – 2026-12-25
 
 ### Fixed – One entry in the taskbar and Start menu of Windows

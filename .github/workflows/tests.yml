@@ -304,6 +304,7 @@ jobs:
           $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
           $loc = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
           if (-not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the program is not installed" }
+          if ((Split-Path $loc.TrimEnd("\") -Leaf) -ne "Steam Idle Automation") { throw "a new installation went to $loc" }   # v5.0.9
           if (Test-Path "$root\{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}_is1") { throw "the Windows Setup registered an uninstaller" }
           # v5.0.8: the names until v5.0.7 have to go, a file that is not ours stays.
           $menu = [Environment]::GetFolderPath("Programs")
@@ -317,7 +318,7 @@ jobs:
           Copy-Item $lnk (Join-Path $menu "$old\Uninstall $old.lnk")
           Copy-Item $lnk (Join-Path $desk "$old.lnk")
           # The program's own Setup is the updater too: run it over the existing install.
-          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Setup.exe" -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
           if ($p.ExitCode) { throw "Setup (update) exit code $($p.ExitCode)" }
           $again = (Get-ItemProperty "$root\{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1").InstallLocation
           if ($again -ne $loc -or -not (Test-Path (Join-Path $loc "SteamIdleAutomation.exe"))) { throw "the update did not stay in its folder" }
@@ -342,7 +343,7 @@ jobs:
           $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
           Start-Sleep 2
           if ($running.HasExited) { throw "stand-in program did not start" }
-          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Setup.exe" -Wait -PassThru `
             -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES',"/LOG=$env:RUNNER_TEMP\close.log"
           Select-String -Path "$env:RUNNER_TEMP\close.log" -Pattern "Running-program check|taskkill" | ForEach-Object { $_.Line }
           if ($p.ExitCode) { throw "Setup (update while running) exit code $($p.ExitCode)" }
@@ -353,7 +354,7 @@ jobs:
           Copy-Item "$env:WINDIR\System32\PING.EXE" $exe -Force
           $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
           Start-Sleep 2
-          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Setup.exe" -Wait -PassThru `
             -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/SIAUPDATE',"/LOG=$env:RUNNER_TEMP\siaupdate.log"
           if ($p.ExitCode) { throw "Setup (/SIAUPDATE) exit code $($p.ExitCode)" }
           if (-not (Select-String -Path "$env:RUNNER_TEMP\siaupdate.log" -Pattern "started by the program itself")) { throw "/SIAUPDATE was not recognised" }
@@ -363,7 +364,7 @@ jobs:
           # 2) A silent update without task options keeps the shortcut ...
           if (-not (Test-Path $pyLnk)) { throw "desktop shortcut lost during update" }
           # ... and unticking the desktop task removes it.
-          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Setup.exe" -Wait -PassThru `
             -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/MERGETASKS="!desktopicon"'
           if ($p.ExitCode) { throw "Python Setup (remove shortcut) exit code $($p.ExitCode)" }
           if (Test-Path $pyLnk) { throw "Python desktop shortcut was not removed" }
@@ -527,7 +528,7 @@ jobs:
           print(build.build_linux_tarball("0.0.1", Path("fake/SteamIdleAutomation")))
           PY
           python3 packaging/linux_setup.py setup --version 0.0.1 --part $a \
-            dist/SteamIdleAutomation-v0.0.1-Python-Tkinter-linux-$a.tar.gz \
+            dist/SteamIdleAutomation-v0.0.1-linux-$a.tar.gz \
             installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
           # In a clean Ubuntu, like the release job and a user's computer: without the build folder

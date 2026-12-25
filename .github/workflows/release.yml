@@ -262,11 +262,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # v5.0.9: programs up to v5.0.8 look for "Python-Tkinter" in the name of their update, so that
+          # file keeps it. What stands after "#" is the name people see on the release page.
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Portable.exe" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Setup.exe" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-windows-x64-Update.zip" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Portable.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-windows-x64-Update.zip#SteamIdleAutomation-v${{ needs.release.outputs.version }}-windows-x64-Update.zip" \
             --clobber
 
   build-windows-arm64:
@@ -340,9 +342,9 @@ jobs:
         run: |
           v="${{ needs.release.outputs.version }}"
           gh release upload "v$v" \
-            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Portable.exe" \
-            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Setup.exe" \
-            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Update.zip" \
+            "dist/SteamIdleAutomation-v$v-windows-arm64-Portable.exe" \
+            "dist/SteamIdleAutomation-v$v-windows-arm64-Setup.exe" \
+            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Update.zip#SteamIdleAutomation-v$v-windows-arm64-Update.zip" \
             --clobber
 
   build-windows-setup:
@@ -372,8 +374,8 @@ jobs:
           v="${{ needs.release.outputs.version }}"
           mkdir -p dist
           gh release download "v$v" --repo "$GITHUB_REPOSITORY" --dir dist \
-            --pattern "SteamIdleAutomation-v$v-Python-Tkinter-Setup.exe" \
-            --pattern "SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Setup.exe" \
+            --pattern "SteamIdleAutomation-v$v-Setup.exe" \
+            --pattern "SteamIdleAutomation-v$v-windows-arm64-Setup.exe" \
             --pattern "SteamIdleAutomation-v$v-*-windows-*-Update.zip"
           ls -l dist
 
@@ -549,9 +551,9 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}.tar.gz" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}-Portable.AppImage" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.tar_arch }}.tar.gz" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.tar_arch }}-Portable.AppImage" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.deb_arch }}.deb" \
             --clobber
 
       # v4.0.3: the animated Setup window (written with Flutter); the job build-linux-setup
@@ -579,7 +581,7 @@ jobs:
           (cd installer_ui && flutter pub get && flutter build linux --release --build-name "$v")
           mkdir -p setup-part
           tar -czf "setup-part/setup-window-$a.tar.gz" -C "installer_ui/build/linux/$b/release/bundle" .
-          cp "dist/SteamIdleAutomation-v$v-Python-Tkinter-linux-$a.tar.gz" setup-part/
+          cp "dist/SteamIdleAutomation-v$v-linux-$a.tar.gz" setup-part/
 
       - name: Hand the parts over to build-linux-setup
         uses: actions/upload-artifact@v4
@@ -623,7 +625,7 @@ jobs:
           sudo apt-get update
           # shellcheck disable=SC2046
           sudo apt-get install -y $(bash packaging/check_linux_setup.sh --packages)
-          part() { echo "$1 parts/SteamIdleAutomation-v$V-Python-Tkinter-linux-$1.tar.gz parts/setup-window-$1.tar.gz"; }
+          part() { echo "$1 parts/SteamIdleAutomation-v$V-linux-$1.tar.gz parts/setup-window-$1.tar.gz"; }
           # shellcheck disable=SC2046
           python3 packaging/linux_setup.py setup --version "$V" --part $(part x86_64) --part $(part arm64)
           bash packaging/check_linux_setup.sh "dist/SteamIdleAutomation-v$V-Linux-Setup.run" "$V"

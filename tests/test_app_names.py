@@ -11,7 +11,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "packaging"), str(ROOT / "tests")]
 
 import release_notes  # noqa: E402
 from test_remote_server import FakeBridge, call, free_port  # noqa: E402
-from steam_idle import changelog, engine_market, market_catalog, os_name, remote_server, updater  # noqa: E402
+from steam_idle import changelog, engine_market, market_catalog, os_name, remote_server, self_update, updater  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, Translator  # noqa: E402
 
 OUTDATED = "Python/Tkinter"
@@ -68,10 +68,13 @@ class NameTests(unittest.TestCase):
         self.assertEqual([str(p) for p in shown if OUTDATED in p.read_text(encoding="utf-8")], [])
 
     def test_windows_linux_and_mac_show_the_short_name(self):
-        """v5.0.8: Start menu, desktop and "Installed apps"; only the program folder keeps the old name."""
+        """v5.0.8: Start menu, desktop and "Installed apps"; v5.0.9: a new program folder too."""
         iss, build = ((ROOT / "packaging" / f).read_text(encoding="utf-8") for f in ("installer.iss", "build.py"))
         self.assertIn('#define AppName "Steam Idle Automation"\n', iss)
-        self.assertIn("DefaultDirName={autopf}\\{#OldName}\n", iss)
+        self.assertIn("DefaultDirName={code:NewProgramDir}\n", iss)
+        self.assertIn("UsePreviousAppDir=yes\n", iss)      # an update stays where it is
+        self.assertIn("Result := ExpandConstant('{autopf}\\{#ShortName}');", iss)
+        self.assertNotIn("Python", self_update.FOLDER_NAME)
         icons = iss.partition("[Icons]\n")[2].partition("\n\n")[0].splitlines()
         self.assertEqual([line.partition(";")[0] for line in icons],
                          ['Name: "{autoprograms}\\{#ShortName}"', 'Name: "{autodesktop}\\{#ShortName}"'])

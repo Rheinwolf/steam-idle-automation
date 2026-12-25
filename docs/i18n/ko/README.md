@@ -71,17 +71,17 @@ Steam Idle Automation은 Windows, macOS, Linux용 **하나의 프로그램**이�
 
 | | 🐍 **Steam Idle Automation** |
 |---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Windows | `…-Setup.exe` / `…-Portable.exe` |
+| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
 | 변경 내역 | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-이전 버전이 업데이트를 찾을 수 있도록 파일 이름에는 여전히 “Python-Tkinter”가 들어 있습니다. Tkinter 자체는 4.7.0부터 없습니다.
+5.0.8까지의 버전이 업데이트를 찾을 수 있도록 두 업데이트 파일 `…-Python-Tkinter-…-Update.zip`에만 옛 이름이 남아 있습니다. Tkinter 자체는 4.7.0부터 없습니다.
 
 **🧩 시스템마다 하나의 Setup:** Windows `…-Windows-Setup.exe`(애니메이션, x64/ARM64 자동 선택), Linux `…-Linux-Setup.run`(애니메이션, x86_64/ARM64 자동 선택, `sh <파일>`로 실행), macOS `…-macOS-Setup.dmg`. 위 표의 모든 개별 파일(Setup, Portable, 패키지)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 
-**🎒 Linux와 Mac용 포터블:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(또는 `-arm64-`)는 파일 하나입니다. 실행 가능하게 만들고(`chmod +x` 또는 *속성 → 실행 허용*) 더블클릭하면 끝, 설치가 필요 없습니다. Mac에서는 `…-Python-Tkinter-macos-arm64-Portable.zip`의 압축을 풀고 `SteamIdleAutomation.app`을 실행하세요(처음에는 Apple 서명이 없으므로 오른쪽 클릭 → **열기**).
+**🎒 Linux와 Mac용 포터블:** `…-linux-x86_64-Portable.AppImage`(또는 `-arm64-`)는 파일 하나입니다. 실행 가능하게 만들고(`chmod +x` 또는 *속성 → 실행 허용*) 더블클릭하면 끝, 설치가 필요 없습니다. Mac에서는 `…-macos-arm64-Portable.zip`의 압축을 풀고 `SteamIdleAutomation.app`을 실행하세요(처음에는 Apple 서명이 없으므로 오른쪽 클릭 → **열기**).
 
 프로그램이 스스로 업데이트를 찾습니다. 3.6.8부터 Setup 없이 몇 초 만에 업데이트됩니다. `…-Update.zip`을 백그라운드에서 내려받고, **⟳ Update now**를 누르면 게임이 계속 실행되는 동안 교체합니다.
 
@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 5.0.6 | 연간 결산에 Steam Replay 페이지: 앱의 숫자 옆에 Steam이 집계한 숫자 | ✅ |
 | 5.0.7 | 수정: Mac의 자폭 모드 | ✅ |
 | 5.0.8 | 수정: Windows 작업 표시줄과 시작 메뉴에 항목 하나만 | ✅ |
+| 5.0.9 | 수정: 이미 끝난 프로그램 때문에 Setup이 포기하지 않습니다 | ✅ |
 
 ## 커뮤니티
 

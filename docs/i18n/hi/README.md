@@ -71,17 +71,17 @@ Steam Idle Automation Windows, macOS और Linux के लिए **एक ह�
 
 | | 🐍 **Steam Idle Automation** |
 |---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Windows | `…-Setup.exe` / `…-Portable.exe` |
+| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
 | बदलाव सूची | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-फ़ाइलों के नाम में अब भी “Python-Tkinter” है, ताकि पुराने संस्करण अपना अपडेट ढूँढ सकें। Tkinter खुद 4.7.0 से हट चुका है।
+केवल दो अपडेट फ़ाइलों `…-Python-Tkinter-…-Update.zip` में पुराना नाम बचा है, ताकि 5.0.8 तक के संस्करण अपना अपडेट ढूँढ सकें। Tkinter खुद 4.7.0 से हट चुका है।
 
 **🧩 हर सिस्टम के लिए एक Setup:** Windows `…-Windows-Setup.exe` (एनिमेटेड, x64 या ARM64 खुद चुनता है), Linux `…-Linux-Setup.run` (एनिमेटेड, x86_64 या ARM64 खुद चुनता है, `sh <फ़ाइल>` से चलाएँ) और macOS `…-macOS-Setup.dmg`। ऊपर की तालिका की सभी अलग फ़ाइलें (Setups, Portables, पैकेज) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
 
-**🎒 Linux और Mac पर पोर्टेबल:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (या `-arm64-`) सिर्फ़ एक फ़ाइल है – इसे चलाने योग्य बनाएँ (`chmod +x`, या *Properties → Allow executing*) और डबल-क्लिक करें, कुछ भी इंस्टॉल नहीं करना। Mac पर `…-Python-Tkinter-macos-arm64-Portable.zip` खोलें और `SteamIdleAutomation.app` चलाएँ (पहली बार: राइट-क्लिक → **Open**, क्योंकि यह Apple से साइन नहीं है)।
+**🎒 Linux और Mac पर पोर्टेबल:** `…-linux-x86_64-Portable.AppImage` (या `-arm64-`) सिर्फ़ एक फ़ाइल है – इसे चलाने योग्य बनाएँ (`chmod +x`, या *Properties → Allow executing*) और डबल-क्लिक करें, कुछ भी इंस्टॉल नहीं करना। Mac पर `…-macos-arm64-Portable.zip` खोलें और `SteamIdleAutomation.app` चलाएँ (पहली बार: राइट-क्लिक → **Open**, क्योंकि यह Apple से साइन नहीं है)।
 
 प्रोग्राम खुद अपडेट ढूँढता है। 3.6.8 से यह बिना Setup के कुछ सेकंड में अपडेट होता है: `…-Update.zip` बैकग्राउंड में डाउनलोड करता है और **⟳ Update now** उसे बदल देता है, जबकि गेम चलते रहते हैं।
 
@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 5.0.6 | साल के लेखा-जोखा में Steam Replay पेज: ऐप की संख्याओं के साथ Steam की अपनी संख्याएँ | ✅ |
 | 5.0.7 | ठीक किया गया: Mac पर सेल्फ़-डिस्ट्रक्ट मोड | ✅ |
 | 5.0.8 | ठीक किया गया: Windows के टास्कबार और स्टार्ट मेनू में एक ही प्रविष्टि | ✅ |
+| 5.0.9 | ठीक किया गया: पहले ही बंद हो चुके प्रोग्राम की वजह से Setup अब हार नहीं मानता | ✅ |
 
 ## समुदाय
 

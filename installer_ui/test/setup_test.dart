@@ -1,9 +1,12 @@
+import 'dart:io' show pid;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sia_setup/app.dart';
 import 'package:sia_setup/backend.dart';
 import 'package:sia_setup/backend_io.dart';
 import 'package:sia_setup/strings.dart';
+import 'package:sia_setup/ui/widgets.dart';
 
 void main() {
   group('reading the PC', () {
@@ -159,6 +162,34 @@ void main() {
     // let the endless animations stop with the widget tree
     await tester.pumpWidget(const SizedBox());
   });
+
+  test('v5.0.9: why the program Setup stopped, from its log', () {
+    expect(stopReason('2026-12-25 20:00:12.870   PrepareToInstall failed: X konnte nicht beendet werden.\r'),
+        'X konnte nicht beendet werden.');
+    expect(stopReason('2026-12-25 20:00:12.870   Deinitializing Setup.'), isNull);
+    expect(hasEnded(pid), isFalse);
+  });
+
+  for (final reason in ['Steam Idle Automation konnte nicht beendet werden.', '']) {
+    testWidgets('v5.0.9: a failure looks like one (reason: "$reason")', (tester) async {
+      tester.view.physicalSize = const Size(1400, 680);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(SetupApp(backend: DemoBackend(speed: 50, fails: reason), startPage: 4));
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      expect(find.text('Nicht alles hat geklappt'), findsOneWidget);
+      expect(find.text('Fertig'), findsNothing);
+      expect(find.text('Schließen'), findsOneWidget);
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(3)); // the three steps before
+      expect(find.byIcon(Icons.close_rounded), findsWidgets);
+      expect(tester.widget<DrawnCheck>(find.byType(DrawnCheck)).cross, isTrue);
+      expect(find.textContaining('Es wurde nichts verändert.'), reason.isEmpty ? findsNothing : findsOneWidget);
+      expect(find.textContaining('einfach noch einmal starten'), reason.isEmpty ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   testWidgets('without handing over, the last page offers to start the program', (tester) async {
     tester.view.physicalSize = const Size(1040, 680);

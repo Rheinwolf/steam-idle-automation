@@ -26,8 +26,8 @@
   #define AppVersion "3.0.1"
 #endif
 #define Base "SteamIdleAutomation-v" + AppVersion
-#define PySetupX64 Base + "-Python-Tkinter-Setup.exe"
-#define PySetupArm64 Base + "-Python-Tkinter-windows-arm64-Setup.exe"
+#define PySetupX64 Base + "-Setup.exe"
+#define PySetupArm64 Base + "-windows-arm64-Setup.exe"
 #define UiDir "..\installer_ui\build\windows\x64\runner\Release"
 #define UiExe "sia_setup.exe"
 

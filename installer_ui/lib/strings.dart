@@ -103,10 +103,16 @@ class S {
   String get doneRunning =>
       _('Have fun idling. The program is running again.', 'Viel Spaß beim Idlen. Das Programm läuft schon wieder.');
   String get failedHeadline => _('Not everything worked', 'Nicht alles hat geklappt');
-  String failedText(String log) => _(
-    'The details are in the log file:\n$log\n\nYou can simply start the Setup again.',
-    'Die Details stehen in der Log-Datei:\n$log\n\nDu kannst das Setup einfach noch einmal starten.',
-  );
+  String failedText(String log, [String? reason]) {
+    final file = _('The details are in the log file:\n$log', 'Die Details stehen in der Log-Datei:\n$log');
+    if (reason == null) {
+      return '$file\n\n${_('You can simply start the Setup again.', 'Du kannst das Setup einfach noch einmal starten.')}';
+    }
+    return '$reason\n${_(
+      'Nothing was changed. Restart Windows and start the Setup again.',
+      'Es wurde nichts verändert. Starte Windows neu und führe das Setup noch einmal aus.',
+    )}\n\n$file';
+  }
   String get start => _('Start', 'Starten');
   String get started => _('Started', 'Gestartet');
   String get backAgain => _('Running again', 'Läuft wieder');

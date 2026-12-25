@@ -26,13 +26,13 @@ case "$system" in
     for a in x64 arm64; do
       d="$work/Windows-$a/$p-Windows-$a-Portable"; mkdir -p "$d"
       t=""; [ "$a" = arm64 ] && t="-windows-arm64"
-      get "$p-Python-Tkinter$t-Portable.exe" "$d"
+      get "$p$t-Portable.exe" "$d"
       pack "Windows-$a"
     done ;;
   linux)
     for a in x86_64 arm64; do
       d="$work/Linux-$a/$p-Linux-$a-Portable"; mkdir -p "$d"
-      get "$p-Python-Tkinter-linux-$a-Portable.AppImage" "$d"
+      get "$p-linux-$a-Portable.AppImage" "$d"
       chmod +x "$d"/*.AppImage
       pack "Linux-$a"
     done ;;
@@ -45,9 +45,9 @@ case "$system" in
       exit 0
     fi
     d="$work/macOS/$p-macOS-Portable"
-    get "$p-Python-Tkinter-macos-arm64-Portable.zip" "$work"
+    get "$p-macos-arm64-Portable.zip" "$work"
     mkdir -p "$d"
-    unzip -q "$work/$p-Python-Tkinter-macos-arm64-Portable.zip" -d "$d"
+    unzip -q "$work/$p-macos-arm64-Portable.zip" -d "$d"
     pack macOS ;;
   *) echo "::error::unknown system: $system"; exit 1 ;;
 esac

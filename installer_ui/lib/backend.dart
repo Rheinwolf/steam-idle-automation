@@ -91,7 +91,7 @@ int compareVersions(String a, String b) {
 
 /// A step of one program's installation, streamed to the Installing page.
 class InstallEvent {
-  const InstallEvent(this.phase, {this.progress, this.file, this.files = 0, this.logPath, this.exitCode});
+  const InstallEvent(this.phase, {this.progress, this.file, this.files = 0, this.logPath, this.exitCode, this.reason});
 
   final Phase phase;
 
@@ -101,6 +101,9 @@ class InstallEvent {
   final int files;
   final String? logPath;
   final int? exitCode;
+
+  /// v5.0.9: failed before anything was changed, in the words of the program's Setup.
+  final String? reason;
 }
 
 abstract class SetupBackend {
@@ -135,12 +138,15 @@ abstract class SetupBackend {
 
 /// Pretend PC for previews (web build) and widget tests.
 class DemoBackend extends SetupBackend {
-  DemoBackend({SetupInfo? info, this.speed = 1.0})
+  DemoBackend({SetupInfo? info, this.speed = 1.0, this.fails})
     : info = info ?? const SetupInfo(version: '3.6.6', arch: 'arm64', osName: 'Windows 11 Pro', german: true);
 
   @override
   final SetupInfo info;
   final double speed;
+
+  /// The installation stops with this reason ('' = without one).
+  final String? fails;
 
   static const _files = [
     'SteamIdleAutomation.exe',
@@ -161,7 +167,7 @@ class DemoBackend extends SetupBackend {
       AppState(
         kind: AppKind.python,
         installedVersion: '3.6.5',
-        location: r'C:\Users\Name\AppData\Local\Programs\Steam Idle Automation (Python-Tkinter)',
+        location: r'C:\Users\Name\AppData\Local\Programs\Steam Idle Automation',
         installedArch: 'x64',
         running: true,
         live: true,
@@ -180,6 +186,10 @@ class DemoBackend extends SetupBackend {
     if (app.running) {
       yield InstallEvent(app.live && keepGames ? Phase.handover : Phase.close);
       await Future<void>.delayed(d(900));
+    }
+    if (fails != null) {
+      yield InstallEvent(Phase.failed, logPath: r'C:\Temp\setup.log', exitCode: 8, reason: fails!.isEmpty ? null : fails);
+      return;
     }
     final names = _files;
     final total = app.expectedFiles;

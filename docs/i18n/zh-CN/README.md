@@ -71,17 +71,17 @@ Steam Idle Automation 是适用于 Windows、macOS 和 Linux 的 **一个程序*
 
 | | 🐍 **Steam Idle Automation** |
 |---|---|
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` |
-| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-Python-Tkinter-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
+| Windows | `…-Setup.exe` / `…-Portable.exe` |
+| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
+| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
+| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
 | 更新日志 | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
 
-文件名中仍保留“Python-Tkinter”，以便旧版本能找到更新。Tkinter 本身自 4.7.0 起已移除。
+只有两个更新文件 `…-Python-Tkinter-…-Update.zip` 仍保留旧名称，以便 5.0.8 及更早版本能找到更新。Tkinter 本身自 4.7.0 起已移除。
 
 **🧩 每个系统一个安装程序：** Windows `…-Windows-Setup.exe`（带动画，自动选择 x64 或 ARM64）、Linux `…-Linux-Setup.run`（带动画，自动选择 x86_64 或 ARM64，用 `sh <文件>` 启动）和 macOS `…-macOS-Setup.dmg`。上表中的所有单独文件（安装程序、便携版、软件包）都在发布页面的 `…-All-Files.zip` 中。
 
-**🎒 Linux 和 Mac 便携版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一个文件——设为可执行(`chmod +x`,或 *属性 → 允许执行*)后双击即可,无需安装。在 Mac 上解压 `…-Python-Tkinter-macos-arm64-Portable.zip` 并启动 `SteamIdleAutomation.app`(首次:右键 → **打开**,因为它没有 Apple 签名)。
+**🎒 Linux 和 Mac 便携版:** `…-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一个文件——设为可执行(`chmod +x`,或 *属性 → 允许执行*)后双击即可,无需安装。在 Mac 上解压 `…-macos-arm64-Portable.zip` 并启动 `SteamIdleAutomation.app`(首次:右键 → **打开**,因为它没有 Apple 签名)。
 
 程序会自行检查更新。从 3.6.8 起无需安装程序，几秒即可更新：在后台下载 `…-Update.zip`，点击 **⟳ Update now** 即可替换，正在运行的游戏不会中断。
 
@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 5.0.6 | 年度回顾新增 Steam Replay 页面：Steam 自己的数字与本应用的数字并排显示 | ✅ |
 | 5.0.7 | 修复: Mac 上的自毁模式 | ✅ |
 | 5.0.8 | 修复: Windows 任务栏和开始菜单中只有一个条目 | ✅ |
+| 5.0.9 | 修复: 安装程序不再因早已结束的程序而放弃 | ✅ |
 
 ## 社区
 

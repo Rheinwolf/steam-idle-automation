@@ -59,8 +59,8 @@ class ComboInstallerTest(unittest.TestCase):
         self.assertEqual(define(self.combo, "PyExe"), define(self.py, "AppExeName"))
 
     def test_sub_setup_names_match_release_assets(self):
-        self.assertIn("-Python-Tkinter-Setup.exe", self.combo)
-        self.assertIn("-Python-Tkinter-windows-arm64-Setup.exe", self.combo)
+        self.assertIn("-Setup.exe", self.combo)
+        self.assertIn("-windows-arm64-Setup.exe", self.combo)
         self.assertIn("OutputBaseFilename={#Base}-Windows-Setup", self.combo)
 
     def test_combo_installs_nothing_itself(self):
