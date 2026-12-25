@@ -16,6 +16,16 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.1] – 2026-12-25
+
+### Düzeltildi – Yalnızca arka plan çalışırken pencere donuyordu
+- **Free Packages:** Sayfa, Steam'in uzun paket listesini pencerenin içinde tekrar tekrar okuyordu. Bu artık arka planda ve yalnızca Steam listeyi değiştirdiğinde yapılıyor.
+- **Envanter ve istatistikler:** Kesintiler sonrası fiyatlar satır başına değil, fiyat başına bir kez hesaplanıyor. İstatistikler pencerenin yanında sayılıyor.
+- **Güncellemede oyun kaybolmaz:** Windows veya bir temizlik programı geçici klasörü boşaltmışsa bazı oyunlar yeni sürüme devredilemiyordu. Klasör artık yeniden oluşturuluyor.
+- **Günlük suçluyu söylüyor:** Pencere 1,5 saniyeden uzun süre yanıt vermezse günlük, programın başka hangi bölümünün meşgul olduğunu da yazar.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
+
 ## [4.8.9] – 2026-12-25
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

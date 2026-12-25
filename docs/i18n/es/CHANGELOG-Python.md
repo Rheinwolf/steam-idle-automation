@@ -16,6 +16,16 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.1] – 2026-12-25
+
+### Corregido – La ventana se quedaba parada aunque solo trabajaba el segundo plano
+- **Free Packages:** La página leía una y otra vez la larga lista de paquetes de Steam en la propia ventana. Ahora ocurre en segundo plano y solo cuando Steam ha cambiado la lista.
+- **Inventario y estadísticas:** Los precios tras las comisiones se calculan una vez por precio en lugar de una vez por línea. Las estadísticas se cuentan al margen de la ventana.
+- **Ningún juego perdido al actualizar:** Si Windows o un programa de limpieza había vaciado la carpeta temporal, algunos juegos no podían pasarse a la nueva versión. Ahora la carpeta simplemente se vuelve a crear.
+- **El registro nombra al culpable:** Si la ventana no responde durante más de 1,5 segundos, el registro anota también qué otra parte del programa estaba ocupada.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
+
 ## [4.8.9] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

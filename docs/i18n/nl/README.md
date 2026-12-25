@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | Android-app: van de grond af opnieuw gebouwd in Pixel-stijl | ✅ |
 | 4.8.9 | Internetstoring: de spellen draaien door, daarna vergelijkt de app met Steam, en een infobord op de telefoon toont het resultaat | ✅ |
 | 4.9.0 | De Android-app werkt zichzelf bij, direct naast het wijzigingslogboek; de iPhone-app meldt nieuwe versies | ✅ |
+| 4.9.1 | Minder haperingen: Free Packages, inventaris en statistieken houden het venster niet meer op | ✅ |
 | 4.9.5 | Telefoons beheren: lijst van alle gekoppelde telefoons, rechten per telefoon (alleen kijken, bedienen, beheerder), apart afmelden | ✅ |
 | 4.9.6 | Messenger tussen de pc en de telefoons: losse chats en groepen, end-to-end versleuteld | ✅ |
 

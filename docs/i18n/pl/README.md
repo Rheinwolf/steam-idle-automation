@@ -427,6 +427,7 @@ steam-idle serve playtime
 | 4.8.8 | Aplikacja na Androida: zbudowana od nowa w stylu Pixela | ✅ |
 | 4.8.9 | Awaria internetu: gry działają dalej, potem aplikacja porównuje dane ze Steam, a tablica na telefonie pokazuje wynik | ✅ |
 | 4.9.0 | Aplikacja na Androida aktualizuje się sama, tuż obok listy zmian; aplikacja na iPhone'a informuje o nowej wersji | ✅ |
+| 4.9.1 | Mniej zawieszeń: Free Packages, ekwipunek i statystyki nie wstrzymują już okna | ✅ |
 | 4.9.5 | Zarządzanie telefonami: lista wszystkich sparowanych telefonów, uprawnienia dla każdego (tylko podgląd, sterowanie, admin), wylogowanie pojedynczego | ✅ |
 | 4.9.6 | Komunikator między komputerem a telefonami: czaty prywatne i grupowe, szyfrowane end-to-end | ✅ |
 

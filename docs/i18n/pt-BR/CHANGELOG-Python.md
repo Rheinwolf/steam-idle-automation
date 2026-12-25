@@ -16,6 +16,16 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
+## [4.9.1] – 2026-12-25
+
+### Corrigido – A janela ficava parada embora só o segundo plano estivesse trabalhando
+- **Free Packages:** A página relia sem parar a longa lista de pacotes da Steam na própria janela. Agora isso acontece em segundo plano e só quando a Steam alterou a lista.
+- **Inventário e estatísticas:** Os preços após as taxas são calculados uma vez por preço em vez de uma vez por linha. As estatísticas são contadas ao lado da janela.
+- **Nenhum jogo perdido na atualização:** Se o Windows ou um programa de limpeza tivesse esvaziado a pasta temporária, alguns jogos não podiam ser passados para a nova versão. Agora a pasta é simplesmente criada de novo.
+- **O registro aponta o culpado:** Se a janela não responder por mais de 1,5 segundo, o registro também anota qual outra parte do programa estava ocupada.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
+
 ## [4.8.9] – 2026-12-25
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

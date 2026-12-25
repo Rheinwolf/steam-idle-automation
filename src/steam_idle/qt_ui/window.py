@@ -414,7 +414,7 @@ class MainWindow(FluentWindow):
         QApplication.instance().applicationStateChanged.connect(
             lambda state: setattr(rgb, "front", state == Qt.ApplicationState.ApplicationActive))
         self.live.line.connect(lambda line: self.log.ui_line(line[10:]))   # without its own time stamp
-        self.live.library.connect(lambda _games: self.stats.render_stats() if self.stats.isVisible() else None)
+        self.live.library.connect(lambda _games: self.stats.render_soon() if self.stats.isVisible() else None)
         self.live.post(lambda: self.live.engine.set_demo(settings.qt_demo_rows))
         for keys, step in ((("Ctrl++", "Ctrl+="), 1), (("Ctrl+-",), -1), (("Ctrl+0",), 0)):
             for key in keys:
