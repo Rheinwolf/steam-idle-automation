@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：總覽顯示後等待的秒數 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：兩個部分之間的秒數 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：超過此秒數後沒有總覽也繼續 (10–600) |
+| `start_pages` | `quiet` | 總覽以外的頁面: `quiet` = 啟動後在空閒時準備（建議） · `needed` = 僅在我開啟時（節省記憶體） · `together` = 在視窗出現之前全部準備 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 準備下一頁前滑鼠需靜止（秒） (0–30) (4.9.4) |
 | `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
 | `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
 | `tray_always` | 開 | 程式執行時一律在時鐘旁顯示圖示 (4.3.0) |
@@ -381,6 +383,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隱藏的 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 即使存檔位置未知也列出 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 在資料庫中尋找方式 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | 同時檢查僅適用於 Steam 版的位置 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 其他遊戲的資料夾（以 ; 分隔） (4.9.3) |
+| `savegame_own_games` | [] | 自訂遊戲 (4.9.3) |
+| `savegame_registry_machine` | true | 包括適用於所有使用者的機碼（還原需要系統管理員權限） (4.9.3) |
+| `savegame_registry_mode` | merge | 還原時 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每個遊戲最多 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存檔、作弊選單和模組 (4.0.0) |

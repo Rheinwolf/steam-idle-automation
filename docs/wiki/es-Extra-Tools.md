@@ -64,6 +64,12 @@ Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos ele
 - **Mods desde su propio repositorio de GitHub:** se instalan, actualizan y quitan con un clic, primero el Buckshot Mod Menu. Un instalador solo se inicia si su suma de verificación coincide con la de GitHub.
 - **Solo sin conexión:** los juegos en línea o con antitrampas quedan bloqueados. Cada partida se copia antes de un cambio y se vuelve a leer después. Los valores de los camiones se comprobaron con partidas reales, pero todavía no dentro del juego en marcha. Opciones: `cheats_*` en `config.json`, incluidas descripciones de juegos propias.
 
+**Partidas de juegos que no son de Steam, registro más seguro (4.9.3):**
+- **Juegos que no son de Steam:** La pestaña de partidas guardadas encuentra ahora también las de juegos que has añadido tú a Steam y las de juegos en las carpetas que indiques. Los busca en la base de datos Ludusavi (unos 2.700 juegos que no están en Steam, más los que también existen en otros sitios).
+- **Juegos propios:** Para todo lo que ninguna lista conoce, escribe un nombre y elige las carpetas o archivos. Copiar y restaurar funcionan como en cualquier otro juego. Se rechazan unidades enteras y carpetas como Documentos.
+- **Registro restaurado con seguridad:** Antes de restaurar se copian ahora también las claves actuales del registro, y la pregunta muestra las claves. Solo se escriben las que la base de datos asigna a este juego; todo lo demás de una copia queda fuera. Si una parte de la copia está dañada, no se cambia nada.
+- **Sin valores a medias:** Los juegos de Unity guardan algunos números de una forma poco común que las copias cortaban por la mitad. Ahora se conservan byte a byte. Opciones nuevas: claves de todos los usuarios, conservar valores más nuevos o restaurar con exactitud, límite de tamaño. Todavía no se incluyen las partidas en el registro de juegos que funcionan con Proton en Linux.
+
 ## 💽 Espacio en disco e instalaciones (3.2.0)
 Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
 

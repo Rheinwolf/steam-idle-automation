@@ -39,6 +39,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `start_wait_seconds` | `3` | `staged`: secondi di attesa dopo la panoramica (0–120) |
 | `start_pause_seconds` | `2` | `staged`: secondi tra due parti (0–60) |
 | `start_limit_seconds` | `90` | `staged`: continua senza la panoramica dopo questi secondi (10–600) |
+| `start_pages` | `quiet` | Pagine dietro la panoramica: `quiet` = Prepararle in un momento tranquillo dopo l'avvio (consigliato) · `needed` = Solo quando le apro (risparmia memoria) · `together` = Tutte prima che appaia la finestra (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Riposo del mouse prima della pagina successiva (secondi) (0–30) (4.9.4) |
 | `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `tray_always` | sì | Mostra sempre l'icona accanto all'orologio finché il programma è aperto (4.3.0) |
@@ -381,6 +383,17 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
 | `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Cerca anche i loro salvataggi (consigliato) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Giochi che hai aggiunto tu a Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Anche quelli nascosti in Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Mostrali anche se il percorso non è noto (4.9.3) |
+| `savegame_nonsteam_match` | folder | Trova nel database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Controlla anche i percorsi validi solo per la versione Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Cartelle con altri giochi (separate da ;) (4.9.3) |
+| `savegame_own_games` | [] | Giochi personali (4.9.3) |
+| `savegame_registry_machine` | true | Anche chiavi per tutti gli utenti del PC (il ripristino richiede diritti di amministratore) (4.9.3) |
+| `savegame_registry_mode` | merge | Durante il ripristino (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Freno di sicurezza – massimo KB per gioco (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor dei salvataggi (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Salvataggi (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Salvataggi in chiaro, menu trucchi e mod (4.0.0) |

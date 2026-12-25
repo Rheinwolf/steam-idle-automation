@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
 | `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
 | `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
+| `start_pages` | `quiet` | 개요 뒤의 페이지: `quiet` = 시작 후 한가할 때 준비(권장) · `needed` = 열 때만(메모리 절약) · `together` = 창이 나타나기 전에 모두 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 다음 페이지 전 마우스 정지 시간(초) (0–30) (4.9.4) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
@@ -381,6 +383,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam에서 숨긴 게임도 포함 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 저장 위치를 몰라도 표시 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 데이터베이스에서 찾기 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Steam 버전 전용 위치도 확인 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 다른 게임이 있는 폴더(;로 구분) (4.9.3) |
+| `savegame_own_games` | [] | 직접 등록한 게임 (4.9.3) |
+| `savegame_registry_machine` | true | 모든 사용자용 키도 포함(복원에는 관리자 권한 필요) (4.9.3) |
+| `savegame_registry_mode` | merge | 복원할 때 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 안전 제한 – 게임당 최대 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 세이브 편집기 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 세이브 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 알아보기 쉬운 세이브, 치트 메뉴와 모드 (4.0.0) |

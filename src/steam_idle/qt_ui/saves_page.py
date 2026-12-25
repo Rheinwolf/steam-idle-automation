@@ -15,12 +15,13 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (Action, CaptionLabel, FlowLayout, FluentIcon as FIF, PrimaryPushButton, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, TitleLabel, ToggleButton)
 
-from .. import config as cfg, game_cheats, ludusavi, save_browser, savegames
+from .. import config as cfg, game_cheats, ludusavi, nonsteam, reg_saves, save_browser, savegames
 from ..cleanup import steam_is_running
 from ..engine_catalog import num
 from ..save_tools import EDITOR_FOLDER, Saves, SaveTools, folder_of
 from ..storage import human_size
 from .common import ask, in_background, mnemonic_safe, open_path, plain, tell
+from .own_games_dialog import OwnGamesDialog, edit_game
 from .save_editor_dialog import SaveEditorDialog
 from .side_panel import RoomForList, SidePanel, name_of
 from .tables import Column, ListTable, ZoomBar
@@ -37,6 +38,10 @@ def when(stamp: float) -> str:
 class SavesPanel(SidePanel):
     """Options of the list, the backups and the places that are searched."""
     OPEN_KEY = "qt_saves_open"
+    LISTS = ("savegame_ludusavi_extra_roots", "savegame_nonsteam_folders")      # shown as one line of text
+    # options that change what a backup or a restore does, not what a search finds
+    NO_SEARCH = ("savegame_keep", "savegame_ludusavi_max_files", "savegame_ludusavi_max_mb", "savegame_registry_mode",
+                 "savegame_registry_max_kb")
     shown = Signal()            # only the list looks different
     searched = Signal()         # another search finds other things
 
@@ -62,8 +67,24 @@ class SavesPanel(SidePanel):
         self.database = self._label(fold, "")
         self._button(fold, "lud_update_btn", self.update_database, FIF.SYNC)
 
+        fold = self._fold("other", name_of(t, "nst_group"))
+        other = "savegame_nonsteam"
+        self._check(fold, other, "nst_opt_on")
+        for key in ("shortcuts", "hidden", "unknown", "steam_places"):
+            self._check(fold, f"{other}_{key}", f"nst_opt_{key}")
+        self._choice(fold, f"{other}_match", {k: f"nst_match_{k}" for k in nonsteam.MATCHES}, "nst_match")
+        self._line(fold, f"{other}_folders", "nst_folders")
+        self._button(fold, "nst_add_folder", self.add_games_folder, FIF.FOLDER_ADD)
+        self._button(fold, "nst_own_btn", self.own_games, FIF.GAME)
+
+        fold = self._fold("registry", name_of(t, "reg_group"))
+        self._check(fold, f"{lud}_registry", "lud_opt_registry")
+        self._check(fold, "savegame_registry_machine", "reg_opt_machine")
+        self._choice(fold, "savegame_registry_mode", {k: f"reg_mode_{k}" for k in reg_saves.MODES}, "reg_mode")
+        self._number(fold, "savegame_registry_max_kb", "reg_max_kb", 1_000_000, 1024, 1)
+
         fold = self._fold("more", name_of(t, "lud_advanced"))
-        for key in ("save", "config", "untagged", "other_os", "proton", "registry", "cloud"):
+        for key in ("save", "config", "untagged", "other_os", "proton", "cloud"):
             self._check(fold, f"{lud}_{key}", f"lud_opt_{key}")
         self._number(fold, f"{lud}_max_files", "lud_opt_max_files", 1_000_000, 1000, 1)
         self._number(fold, f"{lud}_max_mb", "lud_opt_max_mb", 1_000_000, 256, 1)
@@ -84,14 +105,14 @@ class SavesPanel(SidePanel):
             return value or str(cfg.DATA_DIR / "savegames")
         if key == "savegame_ludusavi_url":
             return value or ludusavi.MANIFEST_URL
-        return "; ".join(value) if key == "savegame_ludusavi_extra_roots" else value
+        return "; ".join(value) if key in self.LISTS else value
 
     def change(self, key: str, value: Any) -> None:
         if key == "savegame_dir":
             value = "" if not value or Path(value).expanduser() == cfg.DATA_DIR / "savegames" else value
         elif key == "savegame_ludusavi_url":
             value = value if value.startswith("https://") and value != ludusavi.MANIFEST_URL else ""
-        elif key == "savegame_ludusavi_extra_roots":
+        elif key in self.LISTS:
             value = ludusavi.normalize_roots(value)
         if getattr(self.s, key) == value:
             self.sync()                 # a refused text goes back to what counts
@@ -99,13 +120,21 @@ class SavesPanel(SidePanel):
         super().change(key, value)
         if key.startswith("savetab_"):
             self.shown.emit()
-        elif key not in ("savegame_keep", "savegame_ludusavi_max_files", "savegame_ludusavi_max_mb"):
+        elif key not in self.NO_SEARCH:
             self.searched.emit()
 
     def pick_folder(self) -> None:
         chosen = QFileDialog.getExistingDirectory(self.win, name_of(self.t, "save_dir"), self.value("savegame_dir"))
         if chosen:
             self.change("savegame_dir", str(Path(chosen)))
+
+    def add_games_folder(self) -> None:
+        chosen = QFileDialog.getExistingDirectory(self.win, name_of(self.t, "nst_folders"))
+        if chosen:
+            self.change("savegame_nonsteam_folders", [*self.s.savegame_nonsteam_folders, str(Path(chosen))])
+
+    def own_games(self) -> None:
+        OwnGamesDialog(self.win, self.searched.emit).exec()
 
     # -- the database --------------------------------------------------------------------------------------
     def show_database(self, manifest: ludusavi.Manifest) -> None:
@@ -146,7 +175,8 @@ class PlacesDialog(ToolDialog):
         t = self.t
         rows = [("cloud", str(save.path), "Steam Cloud", "", "")] if save.path is not None else []
         rows += [(p.kind, p.path, p.portable, str(p.files), human_size(p.size)) for p in save.locations]
-        rows += [("registry", k.key, ", ".join(k.tags), "", "") for k in save.registry]
+        rows += [("registry", k.key + (f"  ({', '.join(k.names)})" if k.names else ""), ", ".join(k.tags), str(k.count),
+                  human_size(k.size)) for k in save.registry]
         self.table = self.list((
             Column(t("lud_col_kind"), lambda r: t(f"lud_kind_{r[0]}"), 110),
             Column(t("lud_col_path"), lambda r: r[1]),
@@ -213,9 +243,10 @@ class SavesPage(QWidget):
         root.addLayout(row)
 
         self.games = ListTable((
-            Column(t("save_col_name"), lambda r: r.name if r.in_library else f"{r.name}  {t('svt_not_lib')}"),
-            Column(t("save_col_appid"), lambda r: str(r.appid), 90, key=lambda r: r.appid, right=True),
-            Column(t("save_col_source"), self._source, 130),
+            Column(t("save_col_name"), self._game_name),
+            Column(t("save_col_appid"), lambda r: "–" if r.nonsteam else str(r.appid), 90, key=lambda r: r.appid,
+                   right=True),
+            Column(t("save_col_source"), self._source, 150),
             Column(t("save_col_files"), lambda r: num(t, r.files) if r.has_save else "", 76, key=lambda r: r.files,
                    right=True),
             Column(t("save_col_size"), lambda r: human_size(r.size) if r.has_save else "", 90,
@@ -226,7 +257,7 @@ class SavesPage(QWidget):
         self.games.model.columns = tuple(self._grey(c) for c in self.games.model.columns)
         self.backups = ListTable((
             Column(t("save_col_name"), self._backup_name),
-            Column(t("save_col_appid"), lambda b: str(b.appid), 90, key=lambda b: b.appid, right=True),
+            Column(t("save_col_appid"), lambda b: "–" if ludusavi.is_own(b.appid) else str(b.appid), 90, key=lambda b: b.appid, right=True),
             Column(t("save_col_created"), lambda b: when(b.created), 140, key=lambda b: b.created),
             Column(t("save_col_tag"), self._tag, 150),
             Column(t("save_col_files"), lambda b: num(t, b.files), 76, key=lambda b: b.files, right=True),
@@ -291,9 +322,19 @@ class SavesPage(QWidget):
         return Column(column.title, column.text, column.width, column.key, column.right,
                       lambda r: GREY if self.found is not None and not r.has_save else "")
 
+    def _game_name(self, row: save_browser.Row) -> str:
+        note = "nst_tag" if row.nonsteam else "" if row.in_library else "svt_not_lib"
+        return f"{row.name}  {self.t(note)}" if note else row.name
+
     def _source(self, row: save_browser.Row) -> str:
         if row.has_save:
-            return self.t(f"lud_source_{row.source}")
+            registry, places = getattr(row.save, "registry", ()), getattr(row.save, "locations", ())
+            if registry and not places and row.source == "ludusavi":
+                return self.t("lud_kind_registry")
+            picked = {p for g in self.win.settings.savegame_own_games for p in g["paths"]} if row.nonsteam else set()
+            by_hand = bool(places) and all(p.path in picked for p in places)
+            text = self.t("lud_kind_dir" if by_hand else f"lud_source_{row.source}")
+            return f"{text} + {self.t('lud_kind_registry')}" if registry else text
         return self.t("svt_none") if self.found is not None else ""
 
     def _backup_name(self, backup: savegames.Backup) -> str:
@@ -389,13 +430,17 @@ class SavesPage(QWidget):
     def saves(self) -> list:
         return self.found.saves if self.found is not None else []
 
+    def all_games(self) -> list:
+        """The library and the games that are not from Steam."""
+        return [*(self.win.live.engine.games or []), *(self.found.others if self.found is not None else [])]
+
     def render_rows(self) -> None:
         if not self.isVisible():
             return
         s, found, query = self.win.settings, self.found or Saves(), self.search.text()
         if self.tab == GAMES:
             rows = save_browser.build_rows(
-                self.win.live.engine.games or [], found.saves, found.backups if s.savetab_backups else (), query=query,
+                self.all_games(), found.saves, found.backups if s.savetab_backups else (), query=query,
                 show=s.savetab_show if self.found is not None else save_browser.SHOW_ALL, extra=s.savetab_extra,
                 sort=s.savetab_sort, names=self.tools.namer())
             self.games.show_columns(lambda i: i < 6 or s.savetab_backups)
@@ -427,19 +472,22 @@ class SavesPage(QWidget):
         for icon, key, name in ((FIF.EDIT, "sed_open_btn", "edit"), (FIF.SAVE, "svt_btn_backup", "backup"),
                                 (FIF.FOLDER, "svt_btn_folder", "folder"), (FIF.VIEW, "lud_places_btn", "places")):
             add(icon, name_of(self.t, key), lambda n=name: self.act(n, row))
-        add(FIF.GAME, plain(game_cheats.menu_label(self.t.language)), lambda: self.cheats(row))
+        if row.nonsteam:
+            add(FIF.FOLDER_ADD, name_of(self.t, "nst_places_btn"), lambda: self.set_places(row))
+        else:
+            add(FIF.GAME, plain(game_cheats.menu_label(self.t.language)), lambda: self.cheats(row))
         return menu
 
     # -- one game ---------------------------------------------------------------------------------------------------
     def focus(self, appid: int, edit: bool = False) -> None:
         """Show one game, e.g. from the menu of the overview; ``edit`` opens its save at once."""
         self.set_tab(GAMES)
-        self.search.setText(str(appid))
+        self.search.setText(self._row(appid).name if ludusavi.is_own(appid) else str(appid))
         if edit:
             self.when_scanned(lambda: self.act("edit", self._row(appid)))
 
     def _row(self, appid: int) -> save_browser.Row:
-        rows = save_browser.build_rows(self.win.live.engine.games or [], self.saves(), names=self.tools.namer())
+        rows = save_browser.build_rows(self.all_games(), self.saves(), names=self.tools.namer())
         return next((r for r in rows if r.appid == appid), None) or save_browser.Row(appid, self.tools.namer()(appid))
 
     def _picked(self) -> list[save_browser.Row]:
@@ -480,6 +528,12 @@ class SavesPage(QWidget):
                 self.status.setText(t("svt_no_folder", name=name))
             else:
                 open_path(folder)
+
+    def set_places(self, row: save_browser.Row) -> None:
+        """Say where a game that is not from Steam saves."""
+        game = next((g for g in (self.found.others if self.found is not None else []) if g.appid == row.appid), None)
+        if edit_game(self.win, row.name, game.folders[0] if game is not None and game.folders else ""):
+            self._changed.start(0)
 
     def edit(self, save: savegames.SaveSet) -> None:
         """The plain view for games it knows, otherwise the editor for every file."""
@@ -540,26 +594,41 @@ class SavesPage(QWidget):
             self.status.setText(t("save_pick_first"))
             return
         title = plain(t("save_title"))
-        try:
-            account = self.tools.target_account(backup, self.saves())
-        except Exception as exc:  # noqa: BLE001 - no Steam folder
-            tell(self.win, str(exc), error=True)
-            return
-        if not account:
-            tell(self.win, t("save_no_target"), error=True, title=title)
-            return
-        if not ask(self.win, t("save_confirm_restore", name=self._backup_name(backup), date=when(backup.created)), title):
-            return
-        if steam_is_running() and not ask(self.win, t("save_steam_running"), title):
-            return
+        saves = self.saves()
+
+        def ask_first(answer: Any) -> None:
+            self.render_rows()              # the line below the list again
+            if isinstance(answer, Exception):       # e.g. no Steam folder
+                tell(self.win, str(answer), error=True)
+                return
+            account, keys = answer
+            if not account and backup.has_remote:
+                tell(self.win, t("save_no_target"), error=True, title=title)
+                return
+            text = t("save_confirm_restore", name=self._backup_name(backup), date=when(backup.created))
+            if keys:
+                more = [f"… (+{len(keys) - 6})"] if len(keys) > 6 else []
+                text += "\n\n" + "\n".join([t("reg_confirm"), *keys[:6], *more])
+                if self.win.settings.savegame_registry_mode == reg_saves.MODE_EXACT:
+                    text += "\n" + t("reg_confirm_exact")
+            if not ask(self.win, text, title):
+                return
+            if steam_is_running() and not ask(self.win, t("save_steam_running"), title):
+                return
+            self.win.flush()
+            self._work(lambda: self.tools.restore(backup, account), done)
 
         def done(answer: tuple[bool, str]) -> None:
             ok, text = answer
             tell(self.win, text, error=not ok, title=title)
             self._changed.start(0)
 
-        self.win.flush()
-        self._work(lambda: self.tools.restore(backup, account), done)
+        def look() -> tuple[int, list[str]]:
+            account = self.tools.target_account(backup, saves)
+            return account, self.tools.registry_keys(backup, account)
+
+        self.status.setText(t("save_loading"))
+        in_background(self, look, ask_first)
 
     def import_file(self) -> None:
         path, _kind = QFileDialog.getOpenFileName(self.win, name_of(self.t, "save_import_btn"), "", "ZIP (*.zip)")

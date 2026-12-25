@@ -26,6 +26,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
 - **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
 
+## [4.9.4] – 2026-12-25
+
+### Modifié – Démarrage éclair et grand ménage
+- **La fenêtre s'ouvre bien plus tôt :** Avant, elle construisait les neuf pages avant de montrer la première. Maintenant, elle s'ouvre avec l'aperçu. Dans notre environnement de test, cela a pris 0,9 seconde au lieu d'environ 3 ; sur votre PC, cela dépend du PC.
+- **Les autres pages suivent en silence :** Elles sont préparées l'une après l'autre pendant que la souris et le clavier se reposent. Une page cliquée est là aussitôt. Dans les réglages, vous pouvez choisir autrement : seulement à l'ouverture (économise la mémoire) ou toutes avant l'apparition de la fenêtre.
+- **Grand ménage :** Une cinquantaine de fonctions et de valeurs que plus rien n'utilisait ont disparu. Vos réglages, données et fonctions restent tels quels.
+
+
 ## [4.9.2] – 2026-12-25
 
 ### Ajouté – Rythme de déblocage d'après de vrais profils

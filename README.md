@@ -439,6 +439,8 @@ steam-idle serve playtime
 | 4.9.0 | The Android app updates itself, right next to the change log; the iPhone app says when there is a new version | ✅ |
 | 4.9.1 | Fewer freezes: Free Packages, inventory and statistics no longer hold up the window | ✅ |
 | 4.9.2 | Unlock pace after real profiles: several profiles, preview per game, own profile per game, quiet nights | ✅ |
+| 4.9.3 | Savegames of games that are not from Steam, and safer backups of saves in the Windows registry | ✅ |
+| 4.9.4 | Quick start: the window opens as soon as the overview is ready, the other pages follow in a quiet moment | ✅ |
 | 4.9.5 | Manage phones: a list of all paired phones, rights for each one (look only, control, admin), signing off single phones | ✅ |
 | 4.9.6 | Messenger between the PC and the phones: single and group chats, end-to-end encrypted | ✅ |
 

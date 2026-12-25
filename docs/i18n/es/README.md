@@ -429,6 +429,8 @@ steam-idle serve playtime
 | 4.9.0 | La app de Android se actualiza sola, justo al lado de las novedades; la app de iPhone avisa cuando hay una versión nueva | ✅ |
 | 4.9.1 | Menos bloqueos: Free Packages, el inventario y las estadísticas ya no frenan la ventana | ✅ |
 | 4.9.2 | Ritmo de desbloqueo según perfiles reales: varios perfiles, vista previa y perfil propio por juego, noches tranquilas | ✅ |
+| 4.9.3 | Partidas de juegos que no son de Steam y copias más seguras de las partidas en el registro de Windows | ✅ |
+| 4.9.4 | Inicio relámpago: la ventana se abre en cuanto está listo el resumen, las demás páginas llegan en un momento tranquilo | ✅ |
 | 4.9.5 | Gestionar móviles: lista de todos los móviles vinculados, permisos para cada uno (solo ver, controlar, admin), desconectar uno solo | ✅ |
 | 4.9.6 | Mensajería entre el PC y los móviles: chats individuales y de grupo, cifrados de extremo a extremo | ✅ |
 

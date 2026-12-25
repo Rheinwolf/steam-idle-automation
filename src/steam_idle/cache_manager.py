@@ -70,7 +70,6 @@ FLOOR_MINUTES = {"steam_catalog": 60, "profile_features_cache": 7 * 24 * 60, "fr
 # days). With "every 6 hours" every answer was old again before the run was through, so the check
 # started over at the own library again and again and never reached the rest of Steam. Its answers
 # now count as fresh for at least a week, whatever the rule says.
-PROFILE_MIN_AGE_SECONDS = FLOOR_MINUTES["profile_features_cache"] * 60
 # v3.8.9: caches that only fill when something needs them (no background scan of their own)
 ON_DEMAND: frozenset = frozenset({"appdetails_cache", "beat_times", "protondb_cache", "store_tags_cache", "license_kinds_cache", "workshop_details",
                                   "ach_extras_cache", "store_bundles", "family", "inventory_cache", "market_prices",
@@ -190,11 +189,6 @@ def describe_bytes(size: int) -> str:
         if value < 1024 or unit == units[-1]:
             return f"{value:.1f} {unit}" if value < 100 else f"{int(round(value))} {unit}"
     return f"{size} B"
-
-
-def entries_of(doc: str, info: Mapping[str, Mapping[str, Any]]) -> int:
-    """Rows the overview shows: the entries of the cache's big map(s)."""
-    return int((info.get(doc) or {}).get("rows", 0))
 
 
 def age_text(updated_at: float, now: Optional[float] = None) -> str:

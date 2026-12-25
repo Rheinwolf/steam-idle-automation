@@ -705,6 +705,8 @@ class Settings:
     start_wait_seconds: int = 3           # staged: pause after the overview is there (0-120)
     start_pause_seconds: int = 2          # staged: pause between two parts (0-60)
     start_limit_seconds: int = 90         # staged: go on without the overview after this long (10-600)
+    start_pages: str = "quiet"            # v4.9.4: pages behind the overview: "quiet" moment after the start · "needed" · "together"
+    start_pages_seconds: int = 1          # quiet: the mouse has to rest this long before the next page is made (0-30)
     close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
     minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
     tray_always: bool = True              # v4.3.0: the icon next to the clock is there as long as the program runs
@@ -852,6 +854,18 @@ class Settings:
     savegame_ludusavi_max_mb: int = 4096   # safety brake per game (MB)
     savegame_ludusavi_extra_roots: list[str] = field(default_factory=list)  # more game folders (<root>)
     savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
+    # v4.9.3 savegames in the registry (see reg_saves.py) and of games that are not from Steam (nonsteam.py)
+    savegame_registry_machine: bool = True  # also keys for all users of the PC (HKEY_LOCAL_MACHINE)
+    savegame_registry_mode: str = "merge"  # restore: merge (newer values stay) | exact (as in the backup)
+    savegame_registry_max_kb: int = 10240  # safety brake per game (KB)
+    savegame_nonsteam: bool = True         # also games that are not from Steam
+    savegame_nonsteam_shortcuts: bool = True  # games added to Steam by hand
+    savegame_nonsteam_hidden: bool = True  # also those hidden in Steam
+    savegame_nonsteam_unknown: bool = True  # list shortcuts without a known save place as well
+    savegame_nonsteam_match: str = "folder"  # find them in the database: folder (by name, else by folder) | name
+    savegame_nonsteam_steam_places: bool = False  # also places listed only for the Steam version
+    savegame_nonsteam_folders: list[str] = field(default_factory=list)  # folders with other games
+    savegame_own_games: list[dict] = field(default_factory=list)  # own entries: name, paths, folder, title, database
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
     collections_auto_rules: list = field(default_factory=list)   # v3.9.6: own rules (see collection_rules.py)
@@ -1520,6 +1534,15 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.savegame_ludusavi_max_mb = _lud.normalize_int(settings.savegame_ludusavi_max_mb, 4096, 1, 1_000_000)
         settings.savegame_ludusavi_extra_roots = _lud.normalize_roots(settings.savegame_ludusavi_extra_roots)
         url = str(settings.savegame_ludusavi_url or "").strip()
+        from . import nonsteam as _ns
+        for name in ("savegame_registry_machine", "savegame_nonsteam", "savegame_nonsteam_shortcuts",
+                     "savegame_nonsteam_hidden", "savegame_nonsteam_unknown", "savegame_nonsteam_steam_places"):
+            setattr(settings, name, bool(getattr(settings, name)))
+        settings.savegame_registry_mode = _lud.normalize_mode(settings.savegame_registry_mode)
+        settings.savegame_registry_max_kb = _lud.normalize_int(settings.savegame_registry_max_kb, 10240, 1, 1_000_000)
+        settings.savegame_nonsteam_match = _ns.normalize_match(settings.savegame_nonsteam_match)
+        settings.savegame_nonsteam_folders = _lud.normalize_roots(settings.savegame_nonsteam_folders)
+        settings.savegame_own_games = _ns.normalize_own(settings.savegame_own_games)
         settings.savegame_ludusavi_url = url if url.startswith("https://") and url != _lud.MANIFEST_URL else ""
     except Exception:  # noqa: BLE001
         pass
@@ -1681,6 +1704,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
     settings.start_order = start_order.normalize_mode(settings.start_order)
+    settings.start_pages = start_order.normalize_pages(settings.start_pages)
     for key in start_order.LIMITS:
         setattr(settings, key, start_order.clamp(key, getattr(settings, key)))
     settings.catalog_memory = catalog_part.normalize_mode(settings.catalog_memory)

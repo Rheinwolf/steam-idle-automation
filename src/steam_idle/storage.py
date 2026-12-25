@@ -35,7 +35,6 @@ KIND_SHADER = "shadercache"
 KIND_WORKSHOP = "workshop"
 KIND_DOWNLOAD = "downloading"
 KIND_TEMP = "temp"
-LEFTOVER_KINDS = (KIND_SHADER, KIND_WORKSHOP, KIND_DOWNLOAD, KIND_TEMP)
 
 
 @dataclass

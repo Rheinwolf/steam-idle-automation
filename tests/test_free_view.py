@@ -14,7 +14,7 @@ from steam_idle.config import Settings, load_settings, save_settings  # noqa: E4
 from steam_idle.freepackages import (  # noqa: E402
     CLAIM_CLAIMING, CLAIM_OK, CLAIM_OWNED, CLAIM_SKIPPED, SORT_MOST_ACHIEVEMENTS,
     STATUS_TAB_ALL, STATUS_TAB_CLAIMED, STATUS_TAB_OPEN, STATUS_TAB_SKIPPED, VIEW_SORTS,
-    FreeItem, count_status_tabs, filter_status_tab, normalize_view_sort, scan_sort_for,
+    FreeItem, count_status_tabs, normalize_view_sort, scan_sort_for,
     sort_view_entries,
 )
 
@@ -66,14 +66,10 @@ class ViewSortTests(unittest.TestCase):
 
 
 class StatusTabTests(unittest.TestCase):
-    def test_counts_and_filter(self) -> None:
+    def test_counts(self) -> None:
         rows = _rows()
         counts = count_status_tabs(rows)
         self.assertEqual(counts, {STATUS_TAB_ALL: 6, STATUS_TAB_OPEN: 3, STATUS_TAB_CLAIMED: 2, STATUS_TAB_SKIPPED: 1})
-        self.assertEqual(_names(filter_status_tab(rows, STATUS_TAB_OPEN)), ["Charlie", "alpha", "Bravo"])
-        self.assertEqual(_names(filter_status_tab(rows, STATUS_TAB_CLAIMED)), ["Delta", "Foxtrot"])
-        self.assertEqual(_names(filter_status_tab(rows, STATUS_TAB_SKIPPED)), ["Echo"])
-        self.assertEqual(len(filter_status_tab(rows, "nonsense")), 6)
 
 
 class ScanOrderTests(unittest.TestCase):

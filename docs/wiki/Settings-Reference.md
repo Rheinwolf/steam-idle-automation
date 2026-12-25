@@ -39,6 +39,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
 | `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
+| `start_pages` | `quiet` | Pages behind the overview: `quiet` = Build them in a quiet moment after the start (recommended) · `needed` = Only when I open them (saves memory) · `together` = All of them before the window appears (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Mouse must rest this long before the next page (seconds) (0–30) (4.9.4) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
@@ -381,6 +383,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Also look for their saves (recommended) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Also those hidden in Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | List them even if no save place is known (4.9.3) |
+| `savegame_nonsteam_match` | folder | Find in the database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Also check places meant only for the Steam version (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Folders with other games (separated by ;) (4.9.3) |
+| `savegame_own_games` | [] | Own games (4.9.3) |
+| `savegame_registry_machine` | true | Also keys for all users of the PC (restoring them needs administrator rights) (4.9.3) |
+| `savegame_registry_mode` | merge | When restoring (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Safety brake – at most KB per game (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in plain words, cheat menu and mods (4.0.0) |

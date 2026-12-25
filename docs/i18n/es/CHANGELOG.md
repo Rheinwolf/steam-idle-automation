@@ -26,6 +26,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Sin volver a vincular:** Los móviles ya vinculados siguen funcionando y obtienen su llave solos con la nueva app. Un móvil desconectado lo dice con amabilidad y ofrece vincularlo de nuevo.
 - **También sin ventana:** `steam-idle phones` hace lo mismo en la línea de comandos, y un móvil admin en la app.
 
+## [4.9.4] – 2026-12-25
+
+### Cambiado – Inicio relámpago y limpieza general
+- **La ventana se abre mucho antes:** Antes construía las nueve páginas antes de mostrar la primera. Ahora se abre con el resumen. En nuestro entorno de pruebas tardó 0,9 segundos en lugar de unos 3; en tu PC depende del PC.
+- **Las demás páginas llegan en silencio:** Se preparan una tras otra mientras el ratón y el teclado descansan. Una página en la que haces clic aparece al momento. En los ajustes puedes elegir otra cosa: solo al abrirlas (ahorra memoria) o todas antes de que aparezca la ventana.
+- **Limpieza general:** Han desaparecido unas 50 funciones y valores que ya nada usaba. Tus ajustes, datos y funciones siguen igual.
+
+
 ## [4.9.2] – 2026-12-25
 
 ### Añadido – Ritmo de desbloqueo según perfiles reales
