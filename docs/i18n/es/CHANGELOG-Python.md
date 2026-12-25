@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.8.7] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +3 (`tests/test_rank_hunter.py`, `tests/test_remote_details.py`), +1 (`tests/test_qt_rank.py`)
+
 ## [4.8.6] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -189,6 +189,8 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
 | `rank_card` | 开 | 在统计页面显示排名猎人 (4.3.8) |
+| `rank_view` | `all` | 倒计时和目标针对: `all` = 全部 / `paid` = 仅付费游戏 (4.8.7) |
+| `rank_table` | 开 | 显示“全部 / 仅付费游戏”表格 (4.8.7) |
 | `rank_goal_mode` | `list` | 目标: `list` = 来自列表 / `step` = 每隔若干小时 |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 目标列表. 用分号分隔,也可以写 50k。加上名字就成了对手:Friend = 40k。对手在两种方式中都有效。 |
 | `rank_step_hours` | 2000 | 每 … 小时一个目标 |
@@ -202,6 +204,7 @@
 | `rank_count_free` | 开 | 计入免费游戏 |
 | `rank_count_apps` | 开 | 计入软件 |
 | `rank_count_family` | 关 | 计入从家庭借来的游戏 |
+| `rank_paid_unsold` | 关 | 将已停售的游戏算作付费游戏 (4.8.7) |
 | `rank_ladder` | 关 | 向 Steam Ladder 询问我的名次. 只把你的 Steam ID 和密钥发送给 steamladder.com。以上所有功能不用它也能工作。 (4.5.5) |
 | `ladder_key` | `""` | Steam Ladder 密钥. 来自你在 steamladder.com 的账户。加密保存。 |
 | `rank_ladder_area` | `country` | 对手来自:`country` = 我的国家 / `world` = 全世界 |

@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Neu – Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone
+- **Zwei Summen untereinander:** Der Ranglisten-Jäger zeigt jetzt eine Tabelle mit der ganzen Bibliothek und mit nur den bezahlten Spielen: Stunden, Spiele, was gerade läuft, Tempo und die nächste Etappe. Beide zählen jede Sekunde mit.
+- **Ein Umschalter für alles:** Große Zahl, Countdown und die Tabelle der Etappen wechseln zwischen *Gesamt* und *Nur bezahlte Spiele*. Ob nicht mehr verkaufte Spiele als bezahlt zählen, entscheidest du.
+- **Ehrlicher Blick auf Steam Ladder:** Steam Ladder zählt auch kostenlose Spiele. Darum zeigt die Tabelle zusätzlich die Stunden, die es von dir kennt, und das ist die Zahl für den Vergleich mit den Spielern dort.
+- **iPhone-App:** Die Gesamtstunden haben zwei Nachkommastellen und zählen live, mit demselben Umschalter für bezahlte Spiele.
+
 ## [4.8.6] – 2026-12-25
 
 ### Neu – Handy-App: das Protokoll als Mini-Terminal

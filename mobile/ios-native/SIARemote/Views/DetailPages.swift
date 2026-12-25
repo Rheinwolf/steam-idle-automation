@@ -38,7 +38,7 @@ struct DetailScroll<Content: View>: View {
         .background { PageBackdrop() }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.large)
-        .task { await model.loadDetails() }
+        .task { await model.followDetails() }
     }
 }
 
@@ -242,7 +242,8 @@ private struct LibraryPage: View {
                 .frame(height: 170)
                 Text(t("d_buckets_unit")).font(.caption).foregroundStyle(.secondary)
             }
-            DetailCard(title: t("d_hours"), trailing: "\(Int(s.hours).formatted()) h") {
+            DetailCard(title: t("d_hours")) {
+                LiveHours(rank: model.details?.rank, otherwise: s.hours, read: model.details?.read ?? .now).font(.figure(24))
                 FactRow(label: t("d_nonstop"), value: t("d_days_n", Int(s.hours / 24).formatted()), icon: "calendar")
                 FactRow(label: t("d_two_weeks"), value: "\(fmtH(s.recentHours)) h", icon: "clock.arrow.circlepath")
                 FactRow(label: t("d_avg"), value: "\(fmtH(s.avgHours)) h", icon: "divide")
@@ -308,11 +309,42 @@ private struct RankedCard: View {
 
 // MARK: - total playtime
 
+/// Total hours with two decimals, counting every second while the PC idles (v4.8.7).
+struct LiveHours: View {
+    var rank: RankInfo?
+    var otherwise = 0.0
+    var read: Date
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { tick in
+            Text(fmtHours2(rank?.live(since: read, now: tick.date) ?? otherwise)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+        }
+    }
+}
+
+func fmtHours2(_ hours: Double) -> String { hours.formatted(.number.precision(.fractionLength(2))) + " h" }
+
 private struct RankPage: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("rank_paid") private var paidOnly = false
+
     var body: some View {
-        if let r = model.details?.rank {
-            Headline(share: r.share, value: "\(Int(r.total).formatted()) h", text: t("d_per_day", Int(r.perDay).formatted()))
+        if let details = model.details, let all = details.rank {
+            let r = paidOnly ? details.paidRank ?? all : all
+            if let paid = details.paidRank {
+                Picker("", selection: $paidOnly) {
+                    Text(t("d_rank_all")).tag(false); Text(t("d_rank_paid")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                DetailCard(title: "") {
+                    line(t("d_rank_all"), all, details.read)
+                    line(t("d_rank_paid"), paid, details.read)
+                }
+            }
+            TimelineView(.periodic(from: .now, by: 1)) { tick in
+                let total = r.live(since: details.read, now: tick.date)
+                Headline(share: r.share(at: total), value: fmtHours2(total), text: t("d_per_day", Int(r.perDay).formatted()))
+            }
+            if r.running > 0 { Text(t("d_rank_now", r.running)).font(.footnote).foregroundStyle(.secondary) }
             if !r.steps.isEmpty {
                 DetailCard(title: t("d_goals")) {
                     ForEach(r.steps) { s in
@@ -322,9 +354,25 @@ private struct RankPage: View {
                     }
                 }
             }
+            if details.ladderHours != nil || r.steps.contains(where: { $0.place > 0 }) {
+                VStack(spacing: 4) {
+                    if let known = details.ladderHours { Text(t("d_rank_ladder", fmtHours2(known))).foregroundStyle(.secondary) }
+                    Link("steamladder.com", destination: URL(string: "https://steamladder.com/")!)
+                }
+                .font(.footnote)
+            }
         } else if model.ping?.canDetails != false {
             ProgressView().padding(40)
         }
+    }
+
+    private func line(_ title: String, _ rank: RankInfo, _ read: Date) -> some View {
+        HStack {
+            Text(title)
+            Spacer(minLength: 8)
+            LiveHours(rank: rank, read: read).fontWeight(.semibold)
+        }
+        .font(.subheadline).padding(.vertical, 4)
     }
 }
 

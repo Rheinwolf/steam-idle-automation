@@ -189,6 +189,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconden tussen twee controles / Minuten wachten nadat de game stopt / Doorgaan na zoveel minuten zonder antwoord (0 = blijven wachten) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | aan / aan / uit / leeg | Mijn aangemelde Steam-apparaten raadplegen (Steam-login) / Steam-profiel raadplegen (Web API-sleutel) / Ook niet-Steam-games meetellen (alleen apparatenlijst) / Apparaten die niet meetellen |
 | `rank_card` | aan | De ranglijstjager op de statistiekpagina tonen (4.3.8) |
+| `rank_view` | `all` | Aftellen en doelen voor: `all` = Alles / `paid` = Alleen betaalde games (4.8.7) |
+| `rank_table` | aan | Tabel “alles / alleen betaalde games” tonen (4.8.7) |
 | `rank_goal_mode` | `list` | Doelen: `list` = uit een lijst / `step` = om de zoveel uur |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | Lijst met doelen. Gescheiden door puntkomma's, 50k mag ook. Met een naam wordt het een rivaal: Vriend = 40k. Rivalen tellen in beide standen. |
 | `rank_step_hours` | 2000 | Een doel om de … uur |
@@ -202,6 +204,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_count_free` | aan | Gratis spellen meetellen |
 | `rank_count_apps` | aan | Programma's meetellen |
 | `rank_count_family` | uit | Geleende gezinsspellen meetellen |
+| `rank_paid_unsold` | uit | Games die niet meer verkocht worden als betaald tellen (4.8.7) |
 | `rank_ladder` | uit | Steam Ladder naar mijn plaats vragen. Stuurt je Steam-ID en je sleutel naar steamladder.com, verder niets. Alles hierboven werkt ook zonder. (4.5.5) |
 | `ladder_key` | `""` | Steam Ladder-sleutel. Komt uit je account op steamladder.com. Hij wordt versleuteld opgeslagen. |
 | `rank_ladder_area` | `country` | Rivalen tonen uit: `country` = mijn land / `world` = de hele wereld |

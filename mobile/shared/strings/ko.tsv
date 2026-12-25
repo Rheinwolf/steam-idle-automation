@@ -259,6 +259,10 @@ d_more	더 보기
 d_less	접기
 d_per_day	하루 약 %1$s시간
 d_goals	다음 목표
+d_rank_all	전체
+d_rank_paid	유료 게임만
+d_rank_now	지금 게임 %1$d개가 더하는 중
+d_rank_ladder	Steam Ladder 기록: %1$s
 d_checked	마지막 점검
 d_goal	목표
 d_left	남음

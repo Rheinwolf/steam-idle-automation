@@ -249,6 +249,14 @@ final class AppModel {
         details = d
     }
 
+    /// Once a minute while a page is open; in between the hours count on by themselves.
+    func followDetails() async {
+        while !Task.isCancelled {
+            await loadDetails()
+            try? await Task.sleep(for: .seconds(60))
+        }
+    }
+
     func gameDetails(_ appid: Int) async -> GameDetails? {
         guard let pc = current, ping?.canDetails == true else { return nil }
         return try? await api(pc).game(appid)

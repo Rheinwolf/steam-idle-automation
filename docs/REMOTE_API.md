@@ -124,7 +124,7 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
 {
   "stats": {
     "games": 1284, "by_kind": {"paid": 1131, "free": 118, "family": 35}, "played": 902, "unplayed": 382,
-    "hours": 18420.4, "avg_hours": 14.35, "median_hours": 3.1, "recent_hours": 5210.5,   // recent: last two weeks
+    "hours": 18420.43, "avg_hours": 14.35, "median_hours": 3.1, "recent_hours": 5210.5,   // recent: last two weeks
     "buckets": [{"key": "h1_5", "from": 1, "to": 5, "count": 263}],                       // to: null = no upper end
     "top": [{"appid": 440, "name": "…", "hours": 812.4}],
     "achievements": {"games": 811, "unlocked": 21340, "total": 48912, "perfect": 146, "started": 498, "percent": 47.6},
@@ -132,13 +132,20 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
               "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
     "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
   },
-  "rank": {"total_hours": 18420.4, "title": 3, "per_day": 768.0, "source": "measured", "reached": 1, "limit": null,
-           "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}]},
+  "rank": {"total_hours": 18420.43, "running": 32, "games": 1249,          // 4.8.7: two decimals, running, games
+           "title": 3, "per_day": 768.0, "source": "measured", "reached": 18000, "limit": null,
+           "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}],
+           "paid": {/* 4.8.7: the same fields for the games that cost money; null = no prices on the PC yet */},
+           "ladder": {"at": 1798165012, "hours": 12185.92}},                 // 4.8.7: what Steam Ladder knows; null = off
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
   "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []}
 }
 ```
+
+Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank` and `rank.paid` alike. Ask again
+once a minute and stop counting after ten minutes without an answer. A page that shows `ladder` or a step with `place > 0` must link to
+<https://steamladder.com/> (a condition of their API).
 
 `tripwire.state`: `ok`, `bad` (Steam counts less than expected), `no_key`, `error`, `wait`, `idle`, `off`.
 

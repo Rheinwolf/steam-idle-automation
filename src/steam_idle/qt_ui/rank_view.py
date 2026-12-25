@@ -12,11 +12,13 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, HyperlinkLabel, PushButton, SimpleCardWidget,
+    from qfluentwidgets import (CaptionLabel, FluentIcon as FIF, HyperlinkLabel, PushButton, SegmentedWidget, SimpleCardWidget,
                                 StrongBodyLabel, SubtitleLabel, TitleLabel, ToolButton, getFont, isDarkTheme, themeColor)
 
 from .. import rank_hunter as rh
+from ..rank_engine import Views
 from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
+from .ach_table import AchTable
 from .common import in_background, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
@@ -164,7 +166,8 @@ class RankCard(SimpleCardWidget):
         self.words, self.on_total = Words(t), on_total
         self.hours = self.words.hours
         self.locale_ = QLocale(t.language.replace("-", "_"))
-        self.report: Optional[rh.Report] = None
+        self.views: Optional[Views] = None
+        self.report: Optional[rh.Report] = None     # of the chosen view
         self._read_at = 0.0
         self._running = 0
         self._loading = False
@@ -175,6 +178,12 @@ class RankCard(SimpleCardWidget):
 
         top = QHBoxLayout()
         top.addWidget(StrongBodyLabel(t("rk_title"), self))
+        top.addSpacing(12)
+        self.pick = SegmentedWidget(self)
+        for name in rh.VIEWS:
+            self.pick.addItem(name, plain(t("rank_view_" + name)), lambda _c=False, name=name: self.choose(name))
+        self.pick.setCurrentItem(win.settings.rank_view)
+        top.addWidget(self.pick)
         top.addStretch(1)
         self.ask_btn = PushButton(FIF.SYNC, mnemonic_safe(plain(t("rk_ladder_btn"))), self)
         self.ask_btn.clicked.connect(lambda _c=False: self.ask())
@@ -189,10 +198,10 @@ class RankCard(SimpleCardWidget):
         middle.setSpacing(24)
         numbers = QVBoxLayout()
         numbers.setSpacing(0)
-        total_head = CaptionLabel(t("rk_total"), self)
-        total_head.setTextColor(*GREY)
+        self.head = CaptionLabel(t("rk_total"), self)
+        self.head.setTextColor(*GREY)
         self.total = TitleLabel("–", self)
-        numbers.addWidget(total_head)
+        numbers.addWidget(self.head)
         numbers.addWidget(self.total)
         numbers.addStretch(1)
         middle.addLayout(numbers, 0)
@@ -208,6 +217,9 @@ class RankCard(SimpleCardWidget):
         self.way = Way(self)
         lay.addWidget(self.way)
 
+        self.table = AchTable(self)
+        lay.addWidget(self.table)
+        self.no_prices = self._note(lay)
         self.pace = self._note(lay)
         self.limit = self._note(lay)
         tiles = QHBoxLayout()
@@ -258,16 +270,23 @@ class RankCard(SimpleCardWidget):
             return
         self._loading = True
         engine = self.win.live.engine
-        in_background(self, lambda: (time.monotonic(), engine.rank_running(), engine.rank_report()), self._read)
+        in_background(self, lambda: (time.monotonic(), engine.rank_views()), self._read)
 
     def _read(self, res) -> None:
         self._loading = False
         if isinstance(res, Exception):
             self.win.log.logger.warn("rank", f"rank hunter: {res.__class__.__name__}: {res}")
             return
-        self._read_at, self._running, report = res
-        if report is not None:
-            self.show_report(report)
+        self._read_at, views = res
+        if views is not None:
+            self.show_views(views)
+
+    def choose(self, name: str) -> None:
+        """Headline, countdown and goals of the whole library or of the paid games."""
+        if name != self.win.settings.rank_view:
+            self.win.set_option("rank_view", name)
+        if self.views is not None:
+            self.show_views(self.views)
 
     def ask(self) -> None:
         s = self.win.settings
@@ -294,7 +313,10 @@ class RankCard(SimpleCardWidget):
     def _count(self, seconds: float) -> None:
         r, total = self.report, live_total(self.report, self._running, seconds)
         self.total.setText(self.hours(total, 2 if self._running else 0))
-        self.on_total(total)
+        if self.views is not None:
+            self.on_total(live_total(self.views.all.report, self.views.all.running, seconds))
+            if self.win.settings.rank_table:
+                self.table.show_table(self.words.table(self.views, seconds, self._when))
         step, shown = r.next, CLOCK_PARTS[self.win.settings.rank_clock]
         if step is None:
             return
@@ -302,6 +324,21 @@ class RankCard(SimpleCardWidget):
         self.way.set(*self.words.way(r, total))
         if total >= step.goal.hours:
             self.refresh()
+
+    def show_views(self, views: Views) -> None:
+        name = self.win.settings.rank_view
+        self.views, shown = views, views.pick(name)
+        self._running = shown.running
+        if self.pick.currentRouteKey() != name:
+            self.pick.setCurrentItem(name)
+        self.table.setVisible(self.win.settings.rank_table)
+        missing = name == "paid" and views.paid is None
+        self._say(self.no_prices, self.t("rk_no_prices") if missing else "")
+        self.head.setText(self.t("rank_view_paid" if name == "paid" and not missing else "rk_total"))
+        self.show_report(shown.report)
+
+    def _when(self, at: float) -> str:
+        return self.locale_.toString(_dt.datetime.fromtimestamp(at), QLocale.FormatType.ShortFormat)
 
     def show_report(self, r: rh.Report) -> None:
         self.report = r
@@ -329,8 +366,7 @@ class RankCard(SimpleCardWidget):
         keeper = self.win.live.engine.rank
         self.ask_btn.setEnabled(keeper.can_ask())
         self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))
-        self._say(self.ladder, self.words.ladder(s, keeper.error, ladder, lambda at: self.locale_.toString(
-            _dt.datetime.fromtimestamp(at), QLocale.FormatType.ShortFormat)))
+        self._say(self.ladder, self.words.ladder(s, keeper.error, ladder, self._when))
 
     def _date(self, days: int) -> str:
         return self.locale_.toString(QDate.currentDate().addDays(days), QLocale.FormatType.ShortFormat)

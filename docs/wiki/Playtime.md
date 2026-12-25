@@ -119,6 +119,13 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
 - **Your real pace:** the program measures how many hours a day really come together instead of assuming 32 games around the clock. If your playtime target is reached before the next goal, it says so. A rank title comes with it, from “Newcomer” to “Lord of the clocks”.
 - **Your place on Steam Ladder (4.5.5):** with your own Steam Ladder key you also see your rank in the world, the region and the country, and whom you overtake next and when. Without a key everything else works just the same. The key comes from your account on steamladder.com, is stored encrypted and goes nowhere else. By itself the program asks once a day (adjustable), more often only with the button, and links to steamladder.com next to the numbers.
 
+### Compare paid games only, live hours on the iPhone (4.8.7)
+
+- **Two totals below each other:** The rank hunter now shows a table with your whole library and with the paid games only: hours, games, what is running, pace and the next goal. Both count every second.
+- **One switch for everything:** Headline, countdown and the table of goals switch between *Everything* and *Paid games only*. Whether games that are no longer sold count as paid is up to you.
+- **A fair look at Steam Ladder:** Steam Ladder counts free games too. The table therefore also shows the hours it knows of you, and that is the number to compare with its players.
+- **iPhone app:** The total hours show two decimals and count live, with the same switch for paid games.
+
 ## Estimated time (ETA)
 
 The program learns how fast it really works and when your PC is usually on. The finish time is a real date. Hover the ETA card to see how it was calculated.

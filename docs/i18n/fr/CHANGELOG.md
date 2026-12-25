@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.8.7] – 2026-12-25
+
+### Ajouté – Chasseur de classement : comparer les jeux payants seuls, heures en direct sur l'iPhone
+- **Deux totaux l'un sous l'autre :** Le chasseur de classement affiche un tableau avec toute la bibliothèque et avec les jeux payants seuls : heures, jeux, ce qui tourne, rythme et prochain objectif. Les deux avancent chaque seconde.
+- **Un seul sélecteur :** Le grand nombre, le compte à rebours et le tableau des objectifs passent de *Tout* à *Jeux payants uniquement*. À vous de décider si les jeux qui ne sont plus vendus comptent comme payants.
+- **Un regard juste sur Steam Ladder :** Steam Ladder compte aussi les jeux gratuits. Le tableau montre donc aussi les heures qu'il vous connaît, et c'est ce nombre qu'il faut comparer à ses joueurs.
+- **App iPhone :** Le total d'heures affiche deux décimales et avance en direct, avec le même sélecteur pour les jeux payants.
+
 ## [4.8.6] – 2026-12-25
 
 ### Ajouté – Application mobile : le journal en mini-terminal

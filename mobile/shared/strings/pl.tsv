@@ -259,6 +259,10 @@ d_more	Pokaż więcej
 d_less	Pokaż mniej
 d_per_day	około %1$s godz. dziennie
 d_goals	Następne cele
+d_rank_all	Wszystko
+d_rank_paid	Tylko płatne gry
+d_rank_now	Gry, które teraz dodają godziny: %1$d
+d_rank_ladder	Steam Ladder zna twoje %1$s
 d_checked	Ostatnie sprawdzenie
 d_goal	Cel
 d_left	Zostało

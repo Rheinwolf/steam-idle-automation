@@ -66,17 +66,25 @@ struct RankInfo: Equatable {
         }
     }
     var total = 0.0, perDay = 0.0, reached = 0.0
+    /// So many games add an hour per hour to `total` (PC v4.8.7+).
+    var running = 0
     var steps: [Step] = []
 
     init() {}
     init(_ j: JSON) {
-        total = J.d(j["total_hours"]); perDay = J.d(j["per_day"]); reached = J.d(j["reached"])
+        total = J.d(j["total_hours"]); perDay = J.d(j["per_day"]); reached = J.d(j["reached"]); running = J.i(j["running"])
         steps = J.ml(j["steps"]).map(Step.init)
     }
 
+    /// The total of this very second. Without news from the PC the count stops after ten minutes: nobody knows then.
+    func live(since read: Date, now: Date = .now) -> Double {
+        total + Double(running) * min(600, max(0, now.timeIntervalSince(read))) / 3600
+    }
+
     /// How far it is from the last goal to the next one.
-    var share: Double {
-        guard let next = steps.first, next.hours > reached else { return 0 }
+    var share: Double { share(at: total) }
+    func share(at total: Double) -> Double {
+        guard let next = steps.first(where: { $0.place == 0 }) ?? steps.first, next.hours > reached else { return 0 }
         return min(1, max(0, (total - reached) / (next.hours - reached)))
     }
 }
@@ -119,11 +127,18 @@ struct ScheduleInfo: Equatable {
 struct Details: Equatable {
     var stats: LibraryStats?
     var rank: RankInfo?
+    /// The same for the games that cost money; nil = the PC has no prices or is older than v4.8.7.
+    var paidRank: RankInfo?
+    /// What Steam Ladder knows, in hours. Its conditions want a link to steamladder.com wherever this is shown.
+    var ladderHours: Double?
+    var read = Date.now
     var schedule = ScheduleInfo()
     init() {}
     init(_ j: JSON) {
         stats = (j["stats"] as? JSON).map(LibraryStats.init)
         rank = (j["rank"] as? JSON).map(RankInfo.init)
+        paidRank = (J.m(j["rank"])["paid"] as? JSON).map(RankInfo.init)
+        ladderHours = J.dn(J.m(J.m(j["rank"])["ladder"])["hours"])
         schedule = ScheduleInfo(J.m(j["schedule"]))
     }
 }
