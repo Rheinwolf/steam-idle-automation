@@ -126,7 +126,8 @@ class TourTest {
             press(By.desc("Messenger")); see(By.text("What is protected")); shoot("chats")
             tap("GAMING-PC"); see(By.desc("Send"))
             see(By.clazz("android.widget.EditText")).text = "00000000"
-            press(By.desc("Send").enabled(true))
+            // a moment after typing the button is still locked, and its symbol does not say so. Pressing again is harmless: once sent, the box is empty
+            for (i in 1..5) { press(By.desc("Send")); if (phone.wait(Until.hasObject(By.clazz("android.widget.TextView").text("00000000")), 3000)) break }
             assertTrue("no answer from the PC", phone.wait({ it.findObjects(By.text("00000000")).size == 2 }, 40_000)); shoot("talk")
             again()
         }
