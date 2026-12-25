@@ -35,6 +35,7 @@ import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -55,8 +56,11 @@ interface Phone {
 }
 
 /** Everything the pages show, in one place. */
-class AppModel(private val store: Store, private val phone: Phone = Phone.None) : ViewModel() {
-    private val disk = Dispatchers.IO.limitedParallelism(1) // one after the other, so that the last change wins
+class AppModel(
+    private val store: Store,
+    private val phone: Phone = Phone.None,
+    private val disk: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1), // one after the other, so that the last change wins
+) : ViewModel() {
 
     var loaded by mutableStateOf(false); private set
     var pcs by mutableStateOf<List<Pc>>(emptyList()); private set
@@ -86,16 +90,6 @@ class AppModel(private val store: Store, private val phone: Phone = Phone.None) 
     val online get() = conn == Conn.Online || conn == Conn.Connecting
     fun can(action: String) = ping?.can(action) ?: true
     fun has(what: String) = ping?.has(what) ?: false
-
-    init {
-        viewModelScope.launch {
-            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
-            Api.roadMode = prefs.road
-            loaded = true
-            startPc?.let { open(it) }
-            if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
-        }
-    }
 
     /** The app came to the front again. */
     suspend fun resume() {
@@ -441,5 +435,16 @@ class AppModel(private val store: Store, private val phone: Phone = Phone.None) 
             else -> t("offline_banner")
         }
         fun road(code: String) = t(when (code) { "offline", "silent" -> "road_offline"; "key", "limit", "gone" -> "road_$code"; else -> "offline_banner" })
+    }
+
+    // Stays at the very end: a quick phone runs this at once, and everything it touches must exist by then.
+    init {
+        viewModelScope.launch {
+            withContext(disk) { Triple(store.pcs(), store.prefs(), store.cameFromOldApp) }.let { (list, p, old) -> pcs = list; prefs = p; oldApp = old }
+            Api.roadMode = prefs.road
+            loaded = true
+            startPc?.let { open(it) }
+            if (pcs.isNotEmpty()) withContext(disk) { phone.sync() }
+        }
     }
 }
