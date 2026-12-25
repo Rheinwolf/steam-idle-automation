@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.0.5] – 2026-12-25
+
+### Corregido – Títulos equivocados en los ajustes
+- **Vuelven los nombres correctos:** «Móviles vinculados» se llamaba «Historial de precios» y «Inicio de sesión en Steam con el móvil» se llamaba «Listas de juegos», con la explicación equivocada. Dos partes de la app usaban el mismo nombre interno para textos distintos.
+- **No volverá a pasar:** una prueba nueva encuentra los nombres internos usados dos veces.
+- **Modo autodestrucción:** al cerrar la advertencia roja, su clave de inicio se descarta al instante. Hasta ahora seguía siendo válida hasta que la ventana se desvanecía.
+- **Tests:** +2 (`tests/test_i18n_consistency.py`)
+
 ## [5.0.4] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

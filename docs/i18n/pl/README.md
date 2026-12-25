@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 5.0.2 | Pokazuje i zgłasza darmowe gry w Epic, GOG i Prime Gaming, z datą końca i linkiem do sklepu | ✅ |
 | 5.0.3 | Wymiana zdublowanych kart jeden za jeden ze znajomymi | ✅ |
 | 5.0.4 | Tryb samozniszczenia: cała biblioteka naraz | ✅ |
+| 5.0.5 | Naprawiono: Błędne nagłówki w ustawieniach | ✅ |
 
 ## Społeczność
 

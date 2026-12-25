@@ -445,6 +445,7 @@ steam-idle serve playtime
 | 5.0.2 | Zeigt und meldet Gratis-Spiele bei Epic, GOG und Prime Gaming, mit Ablaufdatum und Link zur Laden-Seite | ✅ |
 | 5.0.3 | Doppelte Sammelkarten eins zu eins mit Freunden tauschen | ✅ |
 | 5.0.4 | Selbstzerstörungsmodus: die ganze Bibliothek gleichzeitig | ✅ |
+| 5.0.5 | Behoben: Falsche Überschriften in den Einstellungen | ✅ |
 
 ## Community
 

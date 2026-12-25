@@ -441,6 +441,7 @@ steam-idle serve playtime
 | 5.0.2 | Muestra y avisa de juegos gratis en Epic, GOG y Prime Gaming, con fecha de fin y enlace a la tienda | ✅ |
 | 5.0.3 | Cambiar cromos repetidos uno por uno con amigos | ✅ |
 | 5.0.4 | Modo autodestrucción: toda la biblioteca a la vez | ✅ |
+| 5.0.5 | Corregido: Títulos equivocados en los ajustes | ✅ |
 
 ## Comunidad
 
