@@ -154,8 +154,16 @@ fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.
 fun exactHours(h: Double): String = String.format(Texts.locale, "%,.2f h", h)
 /** "3 days", or hours and minutes when it is less than one. */
 fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
+/** How long something lasted, in seconds: "41 s", "13 min", "2 h 5 min". */
+fun lasted(seconds: Long): String = when {
+    seconds < 60 -> "$seconds s"
+    seconds < 3600 -> "${seconds / 60} min"
+    seconds < 86400 -> "${seconds / 3600} h ${seconds / 60 % 60} min"
+    else -> t("d_days_n", seconds / 86400) + " ${seconds / 3600 % 24} h"
+}
 /** A time the PC names in seconds, as the phone writes dates. */
 fun moment(unix: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
+fun clock(unix: Long): String = DateFormat.getTimeInstance(DateFormat.SHORT, Texts.locale).format(Date(unix * 1000))
 fun day(unix: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Texts.locale).format(Date(unix * 1000))
 fun percent(p: Float) = "${Math.round(p * 100)} %"
 fun money(v: Double, currency: String): String =

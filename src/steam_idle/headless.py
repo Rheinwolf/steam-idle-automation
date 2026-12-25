@@ -32,6 +32,7 @@ from .debug_log import LVL_INFO, LVL_WARN, dlog_info, dlog_warn, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator, steam_language
+from .net_desk import NetDesk
 from .log_feed import LogFeed, old_lines
 from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
                       fetch_achievement_progress, fetch_library, find_steam_folder, with_achievement_count)
@@ -39,7 +40,7 @@ from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
 from .rank_engine import RankMixin
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_NO_STATS, Scheduler, SteamSlotPool,
-                        is_endless_mode, note_hours, select_achievement_games, select_games)
+                        at_target, game_target, is_endless_mode, note_hours, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
 from .tripwire_desk import TripwireDesk
 
@@ -163,7 +164,19 @@ class Engine(RankMixin):
             shown=lambda: {r.appid: (r.name, r.played_hours) for r in self._views()[0].rows},
             restart=self._tripwire_restart, changed=lambda: self._emit("tripwire", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._phone_note,
+            blocked=lambda: getattr(self, "account_busy", False), paused=lambda: self.net.watching)
+        self.net = NetDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post, running=self._net_running,
+            unlocks=self._net_unlocks, waiting=self._net_waiting, gone=self._net_gone, back=self._net_back,
+            again=self._net_again, changed=lambda: self._emit("net", self.net.offline),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._net_phone,
             blocked=lambda: getattr(self, "account_busy", False))
+        self._net_failed: dict[str, set[str]] = {}      # could not start while Steam had no connection
+        self._net_due = False                           # the line is back, Steam not yet
+        self._net_done: set[int] = set()
+        self._net_refused: set[int] = set()
+        self._net_recheck: set[int] = set()
+        steam_state.running_game = lambda: next(iter(self._own_appids()), 0)
         self.morning = morning_desk.MorningDesk(
             lambda: self.settings, lambda: self.t, measure=self._morning_now, log=self.log, busy=lambda: self.loading,
             changed=lambda: self._emit("morning", None), desktop=lambda *note: self._emit("event_note", note),
@@ -190,6 +203,7 @@ class Engine(RankMixin):
             self._retarget()
         self._next_schedule = 0.0
         self.tripwire.options_changed()
+        self.net.options_changed()
         self._sync_servers()
         self.phone_push.options_changed()
 
@@ -287,6 +301,87 @@ class Engine(RankMixin):
             self._remote.feed.emit("notice", title=title, text=text)
         self.phone_push.notice(title, text)
 
+    # -- internet outage (v4.8.9) ----------------------------------------------------------------
+    def _net_running(self) -> dict[int, str]:
+        return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
+                for j in runner.snapshot().running if j.state == "running"}
+
+    def _net_unlocks(self) -> dict[int, tuple[str, int]]:
+        return {} if self.games is None else {r.appid: (r.name, r.unlocked) for r in self._views()[1].rows}
+
+    def _net_waiting(self) -> bool:
+        """Does Free Packages have to wait? Only behind a window."""
+        return False
+
+    def _net_phone(self, title: str, text: str) -> None:
+        if self._remote is not None:
+            self._remote.feed.emit("notice", title=title, text=text)
+        self.phone_push.send("net", title, text)
+
+    def _net_gone(self) -> None:
+        self._net_done, self._net_refused = set(self.ach_done), licence.refused()
+
+    def _net_back(self) -> None:
+        now = time.monotonic()
+        self._net_due, self._next_probe, self._other_next_check = True, 0.0, 0.0
+        self._next_refresh = min(self._next_refresh, now + 60.0)    # Steam's client signs in first
+        # Without a connection Steam cannot tell a missing licence from a missing answer, and a game whose
+        # achievements are not on the disk looks as if it had none. Both are asked again.
+        licence.retry(licence.refused() - self._net_refused)
+        doubtful = self.ach_done - self._net_done
+        if doubtful:
+            self._net_recheck |= doubtful
+            self.ach_done -= doubtful
+            self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+
+    def _net_settle(self) -> None:
+        """Steam is online again: what could not start without it gets another try."""
+        self._net_due = False
+        failed, self._net_failed = self._net_failed, {}
+        recheck, self._net_recheck = self._net_recheck, set()
+        count = 0
+        for mode, runner in self.runners.items():
+            back = [g for g in self.games or [] if g.name in failed.get(mode, ())
+                    or (mode == ACHIEVEMENTS and g.appid in recheck)]
+            count += len(runner.enqueue_games(back, force_requeue=True))
+        if count:
+            dlog_info("net", f"{count} game(s) are tried again after the outage")
+
+    def _net_again(self, minutes: dict[int, int], unlocks: list[int]) -> bool:
+        """Steam never got these minutes or achievements. ``True`` = the runs make up for them."""
+        games = self.games or []
+        less = {a: m for a, m in minutes.items() if m > 0}
+        if less:
+            self.games = games = [
+                dataclasses.replace(g, playtime_minutes=max(0, g.playtime_minutes - less[g.appid]))
+                if g.appid in less else g for g in games]
+            for a, m in less.items():
+                if a in self._session_hours:
+                    self._session_hours[a] = max(0.0, self._session_hours[a] - m / 60)
+            for runner in self.runners.values():
+                runner.take_back(less)
+            short = {g.appid for g in games if g.appid in less and g.appid in self.done
+                     and game_target(g.appid, self.run_settings) > 0 and not at_target(g, self.run_settings)}
+            if short:
+                self.done -= short
+                self._save_done(self.done, cfg.DONE_FILE)
+        pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
+        if pt is not None and less:
+            pt.enqueue_games(select_games([g for g in games if g.appid in less], self.done, self.run_settings,
+                                          random_seed=self._seed).todo, force_requeue=True)
+        if ach is not None and unlocks:
+            self.ach_done -= set(unlocks)
+            self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+            ach.enqueue_games([g for g in games if g.appid in unlocks], force_requeue=True)
+        self._emit("library", self.games)
+        return bool((less and pt is not None) or (unlocks and ach is not None))
+
+    def _save_done(self, done: set[int], path: Path) -> None:
+        try:
+            cfg.save_done(done, path)
+        except OSError as exc:
+            self.log(f"{path.name}: {exc.__class__.__name__}", LVL_WARN)
+
     def request_stop(self, *_args: Any) -> None:
         """Safe from a signal handler and from any thread."""
         self.stop_event.set()
@@ -325,6 +420,7 @@ class Engine(RankMixin):
         self._check_account(now)
         self._reap()
         self._check_errors(now)
+        self.net.tick(now)
         self.tripwire.tick(now)
         self._check_schedule(now)
         self._limit_desk.tick(now, self._own_appids(), bool(self.runners))
@@ -334,7 +430,8 @@ class Engine(RankMixin):
         self.phone_relay.tick(now)
         self._rank_tick(now)
         self.morning.tick(now)
-        if self._want and self._ready() and not self.loading:
+        reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
+        if self._want and self._ready() and not self.loading and reachable:
             self._start_wanted()
         if self._family_waits and not self.loading:
             self._family_catch_up()
@@ -343,7 +440,8 @@ class Engine(RankMixin):
             self._dlc_back()
             self.dlc_offers()
         minutes = self.settings.auto_refresh_minutes
-        if self.runners and minutes > 0 and now >= self._next_refresh and not self.loading and not self._steam_down:
+        if self.runners and minutes > 0 and now >= self._next_refresh and not self.loading and not self._steam_down \
+                and not self.net.offline:
             self._next_refresh = now + minutes * 60
             self._load_library(None, silent=True)
         if self._next_status and now >= self._next_status:
@@ -386,6 +484,7 @@ class Engine(RankMixin):
         self.games, self.kept = None, kept.Library()
         family.set_current(family.UNKNOWN, None)
         self._session_hours, self._session_unlocked, self._session_totals = {}, {}, {}
+        self.net.forget()
         self.log(self.t("acc_external", name=active))
         self._load_library(None, silent=True)
 
@@ -400,7 +499,7 @@ class Engine(RankMixin):
         if self._probing or now < self._next_probe:
             return
         waiting = not self._ready()
-        if not waiting and self.options.check_seconds <= 0:
+        if not waiting and self.options.check_seconds <= 0 and not self._net_due:
             return
         self._probing = True
         path = self.settings.steam_path
@@ -426,6 +525,12 @@ class Engine(RankMixin):
                 if self._steam_down:
                     self._steam_down = False
                     self._apply_pauses()
+            if state == steam_state.OFFLINE and before == steam_state.OK and not self.net.offline:
+                self.net.check()        # usually the first sign of an outage
+            elif state == steam_state.OFFLINE and self._net_due:
+                self._next_probe = now + 10.0
+            elif state == steam_state.OK and (self._net_due or self._net_failed) and not self.net.offline:
+                self._net_settle()
             return
         self._next_probe = now + 5.0
         if self.runners and not self._steam_down:
@@ -481,6 +586,9 @@ class Engine(RankMixin):
             if state in steam_state.READY:
                 if state == steam_state.OK:
                     self._sort_out_refused(runner)
+                else:       # v4.8.9: without a connection some games cannot start; they get their turn later
+                    self._net_failed.setdefault(mode, set()).update(failed)
+                    runner.turned_away.clear()
                 continue
             runner.turned_away.clear()          # Steam was gone: that says nothing about the game
             back = [g for g in self.games or [] if g.name in failed]
@@ -624,9 +732,12 @@ class Engine(RankMixin):
             go()
 
     def _load_failed(self, text: str) -> None:
+        def loud() -> None:
+            problems.note(problems.LIBRARY)
+            self.log(text, LVL_WARN)
+
         self.loading = False
-        problems.note(problems.LIBRARY)
-        self.log(text, LVL_WARN)
+        self.net.explain(loud, lambda: self.log(self.t("net_log_later")))
         self._after_load.clear()
         self._next_probe = max(self._next_probe, time.monotonic() + 30.0)
         if self._want:  # try again later instead of giving up
@@ -990,7 +1101,7 @@ class Engine(RankMixin):
                 self._other_watch.reset()
                 self._apply_pauses()
             return
-        if self._other_busy or now < self._other_next_check:
+        if self._other_busy or now < self._other_next_check or self.net.offline:
             return
         self._other_next_check = now + self.settings.other_device_check_seconds
         self._other_busy = True
@@ -1224,6 +1335,7 @@ class Engine(RankMixin):
                      "claimed_session": 0, "pause_reason": "", "pause_until": None, "login": "off"},
             "active": active,
             "tripwire": self.tripwire.status(),
+            "net": self.net.status(),
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
                        "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),

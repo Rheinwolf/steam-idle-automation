@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
-from . import config as cfg, dlc_sets, licence
+from . import config as cfg, dlc_sets, licence, net_watch
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .give_way import breathe
 
@@ -139,6 +139,7 @@ def fetch_owned_games(api_key: str, steam_id: str, timeout: float = 30.0, free_s
         dlog_warn("lib", f"GetOwnedGames(free_sub={free_sub}) invalid JSON response")
         raise LibraryError("The Steam Web API sent an invalid answer.") from exc
     games = parse_owned_games(payload)
+    net_watch.note_minutes(steam_id, {g.appid: g.playtime_minutes for g in games})
     dlog_debug("lib", f"GetOwnedGames(free_sub={free_sub}) returned {len(games)} games in {(time.monotonic() - t0) * 1000:.0f}ms")
     return games
 
@@ -163,14 +164,18 @@ def parse_achievement_progress(payload: dict) -> dict[int, tuple[int, int]]:
 def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int],
                                batch_size: int = 100, timeout: float = 30.0,
                                max_workers: int = 6, steam_path: str = "",
-                               log=lambda message: None) -> dict[int, tuple[int, int]]:
-    """Fetch ``(unlocked, total)`` achievement counts via Web API batches or local Steam cache."""
+                               log=lambda message: None, server_only: bool = False) -> dict[int, tuple[int, int]]:
+    """Fetch ``(unlocked, total)`` achievement counts via Web API batches or local Steam cache.
+
+    ``server_only`` (v4.8.9): only what Steam's server says, nothing from this PC's disk."""
     unique = list(dict.fromkeys(int(a) for a in appids if int(a) > 0))
     if not unique:
         return {}
     key = api_key.strip()
     steam = find_steam_folder(steam_path)
     effective_sid = steam_id.strip() or detect_local_steam_id(steam)
+    if server_only and not (key and effective_sid):
+        return {}
     if not key or not effective_sid:
         t0 = time.monotonic()
         local = read_local_achievement_progress(steam, effective_sid)
@@ -209,7 +214,7 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
             result.update(part)
     # Fill any gaps (e.g. unlisted/private titles) from local Steam cache if present
     missing = [aid for aid in unique if aid not in result]
-    if missing and steam is not None:
+    if missing and steam is not None and not server_only:
         local = read_local_achievement_progress(steam, effective_sid)
         for aid in missing:
             if aid in local:

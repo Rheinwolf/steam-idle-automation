@@ -101,6 +101,13 @@ Bir listeye en fazla 32 favori oyun sığar. Tek düğme hepsini başlatır ve s
 - **Neredeyse hiç yanlış alarm yok:** Steam çoğu zaman geç bildirir. Bu yüzden yalnızca gerçek çalışma süresi sayılır, uyarı için art arda birkaç şüpheli kontrol gerekir, duraklama, uyuyan bilgisayar veya Steam'den gelmeyen yanıtlar beklemeyi baştan başlatır ve uygulama Steam'in olağan gecikmesini öğrenir.
 - **Seçim sizin:** tüm sınırlar ayarlarda “Tuzak teli” altındadır. İsterseniz uygulama sessiz kalan bir oyunu bir kez yeniden başlatır. Steam Web API anahtarı gerekir; aileden ödünç alınan oyunlar kontrol edilemez.
 
+## İnternet kesintisi: çalışmaya devam et, sonra karşılaştır (4.8.9)
+
+- **Sakin kalır:** İnternet kesilince uygulama yakınmak yerine bunu fark eder. Oyunlar ve başarımlar devam eder, yalnızca Free Packages bekler. Dakikada bir (ayarlanabilir, 1–60) internetin geri gelip gelmediğine bakar.
+- **Sonrasında kontrol listesi:** Bilgisayar yeniden çevrimiçi olunca uygulama, oyun süresinin ve başarımların ulaşıp ulaşmadığını Steam ile karşılaştırır ve eksikleri telafi eder. Söz vermek yerine ölçer: Valve başarımların sonradan gönderildiğini belgeler, ancak oyun süresi hakkında bir şey söylemez.
+- **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
+- **Yanlış alarm yok:** Kesinti sırasında uygulama kendi deneme bağlantısını senin başlattığın bir oyun (“Spacewar”) sanıyor ve her dakika başka bir oyunu yeniden başlatıyordu.
+
 ## Koruma
 
 - **İade koruması** (3.0.6): 14 günden kısa süre önce satın alınan **ve** 2 saatten az oynanan oyunlara dokunulmaz, böylece idle size asla iade hakkınızı kaybettirmez.

@@ -483,6 +483,30 @@ live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
+net_state_offline	Brak internetu od %s. Gry działają dalej.
+net_good	Komputer był offline, ale wszystko gra
+net_good_sub	Gry nawet nie zauważyły.
+net_partly	Komputer był offline i Steam coś przegapił
+net_partly_sub	Steam mrugnął. Aplikacja nie.
+net_unsure	Komputer był offline, a Steam milczy
+net_unsure_sub	Nie wszystko dało się sprawdzić.
+net_off_for	Offline przez %s
+net_li_games	Gry, które działały dalej: %s
+net_li_time_ok	Czas gry dotarł do Steam
+net_li_time_wait	Czas gry jeszcze niepotwierdzony przez Steam, gry: %s
+net_li_time_missing	Czas gry, który nie dotarł, minuty: %s
+net_li_time_unsure	Czas gry nie do sprawdzenia, gry: %s
+net_li_time_short	Za krótko, by zmierzyć czas gry
+net_li_time_nokey	Czas gry niesprawdzony: brak klucza Steam Web API
+net_li_ach_ok	Osiągnięcia, które dotarły: %s
+net_li_ach_wait	Osiągnięcia w drodze: %s
+net_li_ach_missing	Osiągnięcia, które nie dotarły: %s
+net_li_ach_unsure	Osiągnięcia nie do sprawdzenia: %s
+net_li_catch_up	Aplikacja nadrabia braki
+net_li_free	Free Packages czekał i działa dalej
+net_close	W porządku
+net_checking	Komputer był offline. Porównywanie ze Steam…
+net_title	Awaria internetu
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

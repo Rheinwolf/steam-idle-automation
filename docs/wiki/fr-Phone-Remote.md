@@ -83,6 +83,10 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **À associer une nouvelle fois :** Installez-la par-dessus l'ancienne et scannez à nouveau le code QR de votre PC. L'application vous le rappelle. Rien ne change sur le PC. Android 17 demande aussi si l'application peut parler aux appareils de votre réseau domestique.
 - **Deux vraies applications :** Les deux applications sont maintenant écrites dans le langage de leur téléphone, le code Flutter commun a disparu. Le fichier iPhone supplémentaire pour iOS avant 17 s'arrête donc avec la v4.8.7.
 
+## Panneau d'information après une panne d'internet (4.8.9)
+
+- **Panneau sur le téléphone :** À la prochaine ouverture de l'application mobile, un panneau s'affiche une fois : combien de temps le PC était absent, ce qui a continué et ce qui est arrivé. Un message indique quand le PC est revenu et comment la comparaison s'est terminée.
+
 ## App iPhone avec Liquid Glass (3.8.5)
 
 - Depuis la 3.8.5, l'app iPhone est native (SwiftUI). Sur **iOS 26** elle s'affiche en *Liquid Glass* d'Apple, sur iOS 17–18 en verre dépoli. Installez `…-iOS-unsigned.ipa` avec Sideloadly comme avant – vos PC appairés restent.

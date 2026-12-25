@@ -425,6 +425,7 @@ steam-idle serve playtime
 | 4.8.6 | App móvil: el registro como mini terminal | ✅ |
 | 4.8.7 | Cazador de rankings: comparar solo juegos de pago, horas en directo en el iPhone | ✅ |
 | 4.8.8 | App de Android: rehecha desde cero con el aspecto Pixel | ✅ |
+| 4.8.9 | Corte de internet: los juegos siguen, después la aplicación compara con Steam y un panel en el móvil muestra el resultado | ✅ |
 
 ## Comunidad
 

@@ -23,6 +23,7 @@ struct RemoteView: View {
         }
         .siaTabBarMinimize(model.prefs.tabBarMinimize)
         .siaBottomAccessory(model.prefs.statusAccessory && model.status != nil) { StatusAccessory() }
+        .sheet(item: Binding(get: { model.board }, set: { if $0 == nil { model.closeBoard() } })) { NetBoard(report: $0) }
         .task(id: model.openId) { await poll() }
         .onChange(of: model.wanted, initial: true) { _, route in
             guard let route else { return }

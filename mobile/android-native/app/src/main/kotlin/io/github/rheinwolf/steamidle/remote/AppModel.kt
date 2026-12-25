@@ -13,6 +13,7 @@ import io.github.rheinwolf.steamidle.remote.core.Locked
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.PairTarget
+import io.github.rheinwolf.steamidle.remote.core.NetReport
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Ping
 import io.github.rheinwolf.steamidle.remote.core.PingHistory
@@ -83,6 +84,16 @@ class AppModel(
     var conn by mutableStateOf(Conn.Connecting); private set
     /** Why the mailbox did not help either, '' = not asked. */
     var roadError by mutableStateOf(""); private set
+    /** The board about an outage, opened again by hand. */
+    private var again by mutableStateOf<NetReport?>(null)
+    /** What lies over the app right now: the report about an outage, by itself only once. */
+    val board: NetReport? get() = again ?: status?.net?.takeIf { it.board }?.report?.takeIf { it.done && prefs.netSeen[openId] != it.id }
+    fun showBoard(r: NetReport) { again = r }
+    fun closeBoard() {
+        val id = openId; val r = board ?: return
+        again = null
+        if (id != null) set(prefs.copy(netSeen = prefs.netSeen + (id to r.id)), sync = false)
+    }
     val terminal = LogTerminal()
     private var fails = 0
 
@@ -129,7 +140,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
+        again = null; status = null; details = null; rank = null; paidRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear()
         termJob?.cancel(); terminal.reset()
         list = GameList.Playtime; filter = "all"; query = ""; total = 0; items = emptyList()
@@ -145,7 +156,7 @@ class AppModel(
         viewModelScope.launch {
             change { l -> l.filter { it.id != id } }
             withContext(disk) { store.save(id, null) }
-            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id))
+            set(prefs.copy(start = if (prefs.start == id) "auto" else prefs.start, hidden = prefs.hidden - id, netSeen = prefs.netSeen - id))
             withContext(disk) { phone.sync() }
             openId = null
             if (!prefs.overview) startPc?.let(::open)

@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Toegevoegd – Internetstoring: doordraaien, daarna vergelijken
+- **Blijft rustig:** Valt het internet uit, dan merkt de app dat in plaats van te klagen. Spellen en prestaties gaan door, alleen Free Packages wacht. Eén keer per minuut (instelbaar, 1–60) kijkt hij of het internet terug is.
+- **Controlelijst achteraf:** Zodra de pc weer online is, vergelijkt de app met Steam of speeltijd en prestaties zijn aangekomen en haalt in wat ontbreekt. Hij meet in plaats van te beloven: Valve documenteert dat prestaties later worden verstuurd, maar zegt niets over speeltijd.
+- **Infobord op de telefoon:** De volgende keer dat je de telefoon-app opent, ligt er één keer een bord overheen: hoe lang de pc weg was, wat doorliep en wat is aangekomen. Een melding vertelt wanneer de pc terug is en hoe de vergelijking afliep.
+- **Vals alarm weg:** Tijdens een storing zag de app zijn eigen testverbinding aan voor een spel dat jij had gestart (“Spacewar”) en herstartte hij elke minuut een ander spel.
+
 ## [4.8.8] – 2026-12-25
 
 ### Gewijzigd – Android-app: van de grond af opnieuw gebouwd in Pixel-stijl

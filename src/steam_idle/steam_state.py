@@ -10,7 +10,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 from .steamclient import find_steamclient
 
@@ -71,11 +71,16 @@ def answers(steam_path: str = "", timeout: float = 30.0, library: Optional[Path]
     return second_opinion(steam_path, timeout, library) == OK
 
 
+# A question with an AppID makes that game appear as running. The engine names one that runs anyway: with 480 the
+# program took its own question for a 33rd game and stopped one of the others, every minute of an outage (v4.8.9).
+running_game: Callable[[], int] = lambda: 0
+
+
 def probe(steam_path: str = "", timeout: float = 30.0) -> str:
     library = find_steamclient(steam_path)
     if library is None:
         return NO_LIBRARY
     state = _run(library, timeout)
-    if state == LOGGED_OUT and _run(library, timeout, "480") == OK:
+    if state == LOGGED_OUT and _run(library, timeout, str(running_game() or 480)) == OK:
         return OFFLINE  # a worker gets through although Steam reports no connection
     return state

@@ -534,4 +534,24 @@ final class CoreTests: XCTestCase {
         let p = try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"termSpeed":7,"termColor":"pink","termReplay":"always"}"#.utf8))
         XCTAssertEqual(p.termSpeed, 150); XCTAssertEqual(p.termColor, "green"); XCTAssertEqual(p.termReplay, "always"); XCTAssertTrue(p.termWrap)
     }
+
+    // v4.8.9: the report about an outage lies over the app exactly once
+    @MainActor func testReportAboutAnOutage() throws {
+        XCTAssertNil(Status([:]).net) // an older PC
+        let j: JSON = ["net": ["state": "online", "board": true, "report": ["id": 7, "start": 1000, "end": 1821, "seconds": 821, "state": "done",
+            "verdict": "good", "title": "net_good", "sub": "net_good_sub", "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0], ["bad"]] as [[Any]]] as JSON] as JSON]
+        let net = try XCTUnwrap(Status(j).net), r = try XCTUnwrap(net.report)
+        XCTAssertTrue(r.done); XCTAssertEqual(r.lines, [NetLine(mark: "ok", key: "net_li_games", count: 32), NetLine(mark: "ok", key: "net_li_time_ok", count: 0)])
+        XCTAssertEqual(net.card(now: 1900), t("net_good"))
+        XCTAssertNil(net.card(now: 1821 + 86_400)) // after a day the first page is quiet again
+        let model = AppModel()
+        model.openId = "a"; model.status = Status(j)
+        XCTAssertEqual(model.board?.id, 7)
+        model.prefs.netSeen = ["a": 7]
+        XCTAssertNil(model.board)
+        model.showBoard(r)
+        XCTAssertEqual(model.board?.id, 7) // by hand it opens again
+        let p = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(model.prefs))
+        XCTAssertEqual(p.netSeen, ["a": 7])
+    }
 }

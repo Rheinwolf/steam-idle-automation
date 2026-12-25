@@ -101,6 +101,13 @@ In een playlist passen tot 32 favoriete games. Eén knop start ze en ze draaien 
 - **Nauwelijks vals alarm:** Steam meldt vaak laat. Daarom telt alleen echte looptijd, zijn er meerdere opvallende controles op rij nodig, begint het wachten opnieuw na een pauze, een slapende pc of uitblijvende antwoorden van Steam, en leert de app hoe laat Steam meestal is.
 - **Jouw keuze:** alle grenzen staan in de instellingen onder ‘Struikeldraad’. Desgewenst start de app een stil spel één keer opnieuw. De Steam Web API-sleutel is nodig; geleende familiespellen kunnen niet worden gecontroleerd.
 
+## Internetstoring: doordraaien, daarna vergelijken (4.8.9)
+
+- **Blijft rustig:** Valt het internet uit, dan merkt de app dat in plaats van te klagen. Spellen en prestaties gaan door, alleen Free Packages wacht. Eén keer per minuut (instelbaar, 1–60) kijkt hij of het internet terug is.
+- **Controlelijst achteraf:** Zodra de pc weer online is, vergelijkt de app met Steam of speeltijd en prestaties zijn aangekomen en haalt in wat ontbreekt. Hij meet in plaats van te beloven: Valve documenteert dat prestaties later worden verstuurd, maar zegt niets over speeltijd.
+- **Infobord op de telefoon:** De volgende keer dat je de telefoon-app opent, ligt er één keer een bord overheen: hoe lang de pc weg was, wat doorliep en wat is aangekomen. Een melding vertelt wanneer de pc terug is en hoe de vergelijking afliep.
+- **Vals alarm weg:** Tijdens een storing zag de app zijn eigen testverbinding aan voor een spel dat jij had gestart (“Spacewar”) en herstartte hij elke minuut een ander spel.
+
 ## Bescherming
 
 - **Terugbetalingsbescherming** (3.0.6): games die minder dan 14 dagen geleden zijn gekocht **en** minder dan 2 uur gespeeld, blijven onaangeroerd – idlen kost je nooit je recht op terugbetaling.

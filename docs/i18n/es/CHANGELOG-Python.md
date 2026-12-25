@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.8.9] – 2026-12-25
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +22 (`tests/test_net_watch.py`)
+
 ## [4.8.7] – 2026-12-25
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

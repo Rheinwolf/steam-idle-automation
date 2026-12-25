@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Added – Internet outage: keep running, compare afterwards
+- **Keeps calm:** When the internet drops, the app notices it instead of complaining. Games and achievements keep running, only Free Packages waits. Once a minute (adjustable, 1–60) it looks whether the internet is back.
+- **Check list afterwards:** Once the PC is online again, the app compares with Steam whether playtime and achievements arrived, and catches up on what is missing. It measures instead of promising: Valve documents that achievements are sent later, but says nothing about playtime.
+- **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.
+- **False alarm gone:** During an outage the app took its own test connection for a game you had started (“Spacewar”) and restarted another game every minute.
+
 ## [4.8.8] – 2026-12-25
 
 ### Changed – Android app: rebuilt from the ground up in the Pixel look

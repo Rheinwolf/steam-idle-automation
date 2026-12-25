@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.8.9] – 2026-12-25
+
+### Dodano – Awaria internetu: działaj dalej, potem porównaj
+- **Zachowuje spokój:** Gdy internet zniknie, aplikacja to zauważa, zamiast narzekać. Gry i osiągnięcia działają dalej, czeka tylko Free Packages. Raz na minutę (do ustawienia, 1–60) sprawdza, czy internet wrócił.
+- **Lista kontrolna potem:** Gdy komputer jest znów online, aplikacja porównuje ze Steam, czy dotarły czas gry i osiągnięcia, i nadrabia to, czego brakuje. Mierzy, zamiast obiecywać: Valve dokumentuje, że osiągnięcia są wysyłane później, ale o czasie gry nie mówi nic.
+- **Tablica na telefonie:** Przy następnym otwarciu aplikacji na telefonie jeden raz pojawi się tablica: jak długo komputera nie było, co działało dalej i co dotarło. Wiadomość powie, kiedy komputer wrócił i jak skończyło się porównanie.
+- **Koniec fałszywego alarmu:** Podczas awarii aplikacja brała własne połączenie testowe za grę uruchomioną przez ciebie („Spacewar”) i co minutę uruchamiała ponownie inną grę.
+
 ## [4.8.8] – 2026-12-25
 
 ### Zmieniono – Aplikacja na Androida: zbudowana od nowa w stylu Pixela

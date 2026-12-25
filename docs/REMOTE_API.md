@@ -102,6 +102,28 @@ ping and `os` was missing). To recognise the program use the ping, it does not t
 `paused` (since 4.3.5; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
 `other_device`, `schedule`, `steam` (Steam is closed, server mode only) or `""` when it does not wait.
 
+`net` (since 4.8.9; missing in older versions) tells about the PC's internet:
+
+```jsonc
+"net": {
+  "state": "online",        // off (not watched), online, offline, checking (back, still comparing with Steam)
+  "seconds": 0,             // how long it has been offline, 0 while it is not
+  "checked": 1766000000, "check_minutes": 1,
+  "board": true,            // show a finished report over the app, once per "id"
+  "report": {               // null: no outage in the last 7 days, or it is not over yet
+    "id": 1766000000, "start": 1766000000, "end": 1766000821, "seconds": 821,
+    "state": "done",        // checking, done
+    "verdict": "good",      // good, partly (something did not arrive), unsure (Steam gave no answer), "" while checking
+    "title": "net_good", "sub": "net_good_sub",
+    "lines": [["ok", "net_li_games", 32], ["ok", "net_li_time_ok", 0]]
+  }
+}
+```
+
+A client only translates: `title`, `sub` and the second value of each line are names of texts (`mobile/shared/strings/<language>.tsv`), the
+third value fills the text's `%s`. The first value is the mark: `ok`, `waiting`, `missing`, `unsure` or `info`. The report has more numbers
+(`games`, `minutes`, `missing_minutes`, `ach`, …) for clients that word it themselves.
+
 ### `GET /api/v1/games`
 
 Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app ID), `offset` (default 0), `limit` (default 50, max 200).

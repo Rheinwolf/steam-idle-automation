@@ -103,6 +103,17 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 开 / 开 / 开 / 开 | 绊线 – 学习 Steam 平时的延迟，必要时等待更久（推荐） / 恢复正常时也提醒 / 在这台电脑上显示消息 / 在手机上显示消息 |
 | `tripwire_action` | `notify` (`restart`) | 绊线 – 当个别游戏没有增加时间时: `notify` = 仅提醒（推荐）, `restart` = 提醒并将这些游戏重启一次 |
 | `tripwire_ignore` | 空 | 绊线 – 从不检查这些游戏（AppID，用逗号分隔） |
+| `net_watch` | 开 | 网络中断 – 检测网络中断（推荐） (4.8.9) |
+| `net_check_minutes` | 1 | 网络中断 – 每隔几分钟检查网络（1–60，推荐 1） (4.8.9) |
+| `net_compare` | 开 | 网络中断 – 恢复后与 Steam 核对（推荐） (4.8.9) |
+| `net_compare_minutes` | 120 | 网络中断 – 等待 Steam 更新的分钟数（30–720，推荐 120） (4.8.9) |
+| `net_catch_up` | 开 | 网络中断 – 补上缺少的游戏时间和成就（推荐） (4.8.9) |
+| `net_min_minutes` | 2 | 网络中断 – 中断至少几分钟才提醒（0–120，推荐 2） (4.8.9) |
+| `net_note_back` | 开 | 网络中断 – 网络恢复时提醒（推荐） (4.8.9) |
+| `net_note_result` | 开 | 网络中断 – 通知核对结果（推荐） (4.8.9) |
+| `net_board` | 开 | 网络中断 – 在手机应用中显示一次结果（推荐） (4.8.9) |
+| `net_desktop` | 开 | 网络中断 – 在这台电脑上显示消息 (4.8.9) |
+| `net_phone` | 开 | 网络中断 – 在手机上显示消息 (4.8.9) |
 
 ## 库
 | 键 | 默认值 | 含义 |

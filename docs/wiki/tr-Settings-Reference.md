@@ -103,6 +103,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | açık / açık / açık / açık | Tuzak teli – Steam'in olağan gecikmesini öğren, gerekirse daha uzun bekle (önerilir) / Düzeldiğinde de haber ver / Bu bilgisayarda ileti / Telefonda ileti |
 | `tripwire_action` | `notify` (`restart`) | Tuzak teli – Tek tek oyunlara süre eklenmezse: `notify` = Yalnızca haber ver (önerilir), `restart` = Haber ver ve bu oyunları bir kez yeniden başlat |
 | `tripwire_ignore` | boş | Tuzak teli – Bu oyunları hiç kontrol etme (virgülle ayrılmış AppID) |
+| `net_watch` | açık | İnternet kesintisi – İnternetin kesildiğini fark et (önerilir) (4.8.9) |
+| `net_check_minutes` | 1 | İnternet kesintisi – İnterneti her … dakikada bir denetle (1–60, önerilen 1) (4.8.9) |
+| `net_compare` | açık | İnternet kesintisi – Sonra Steam ile karşılaştır (önerilir) (4.8.9) |
+| `net_compare_minutes` | 120 | İnternet kesintisi – Steam'in bildirmesi için dakika (30–720, önerilen 120) (4.8.9) |
+| `net_catch_up` | açık | İnternet kesintisi – Eksik oyun süresini ve başarımları telafi et (önerilir) (4.8.9) |
+| `net_min_minutes` | 2 | İnternet kesintisi – Yalnızca şu kadar dakikadan uzun kesintileri bildir (0–120, önerilen 2) (4.8.9) |
+| `net_note_back` | açık | İnternet kesintisi – İnternet gelince haber ver (önerilir) (4.8.9) |
+| `net_note_result` | açık | İnternet kesintisi – Karşılaştırma sonucunu bildir (önerilir) (4.8.9) |
+| `net_board` | açık | İnternet kesintisi – Sonucu telefon uygulamasında bir kez göster (önerilir) (4.8.9) |
+| `net_desktop` | açık | İnternet kesintisi – Bu bilgisayarda ileti (4.8.9) |
+| `net_phone` | açık | İnternet kesintisi – Telefonda ileti (4.8.9) |
 
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |

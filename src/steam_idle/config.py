@@ -1048,6 +1048,18 @@ class Settings:
     tripwire_ignore: list[int] = field(default_factory=list)
     tripwire_desktop: bool = True
     tripwire_phone: bool = True
+    # v4.8.9 internet outage: the games run on, afterwards the app compares with Steam (see net_watch.py)
+    net_watch: bool = True
+    net_check_minutes: int = 1             # look for the internet, 1-60
+    net_compare: bool = True               # compare with Steam afterwards
+    net_compare_minutes: int = 120         # so long Steam may take to report, 30-720
+    net_catch_up: bool = True              # run or unlock again what did not arrive
+    net_min_minutes: int = 2               # shorter outages stay in the log, 0-120
+    net_note_back: bool = True             # tell when the internet is back
+    net_note_result: bool = True           # tell what the comparison found
+    net_board: bool = True                 # the phone app shows the result once
+    net_desktop: bool = True
+    net_phone: bool = True
     # v4.3.9 good-morning report: what happened since yesterday (see morning_report.py)
     morning_enabled: bool = True
     morning_hour: int = 8                  # 0-23
@@ -1572,8 +1584,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import tripwire
-    for key, value in tripwire.options_from(settings).items():
+    from . import net_watch, tripwire
+    for key, value in {**tripwire.options_from(settings), **net_watch.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync
     for key, value in rgb_sync.options_from(settings).items():

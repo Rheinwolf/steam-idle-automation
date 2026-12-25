@@ -848,6 +848,7 @@ class Scheduler:
         self._wake = threading.Event()
         self._paused = threading.Event()  # #16: you play yourself -> no workers
         self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
+        self._owed: set[int] = set()      # v4.8.9: ran without counting, so its time is not over when the worker ends
         self._by_hand: set[int] = set()   # started by hand: the family rules do not apply (v4.1.2)
         self._lent: set[int] = set()      # ... stopped to make room for Achievements (v4.0.9)
         self._swapped: dict[int, int] = {}  # v4.6.9: stopped game -> the one closer to its target that starts instead
@@ -1216,6 +1217,24 @@ class Scheduler:
         self._wake.set()
         return len(jobs)
 
+    def take_back(self, minutes: Mapping[int, int]) -> None:
+        """Steam never got these minutes (v4.8.9): the games count from where Steam sees them and run on."""
+        def less(game: Game) -> Game:
+            gone = minutes.get(game.appid, 0)
+            return replace(game, playtime_minutes=max(0, game.playtime_minutes - gone)) if gone > 0 else game
+
+        with self._lock:
+            self.pending = [less(g) for g in self.pending]
+            for job in self.jobs:
+                if minutes.get(job.game.appid, 0) > 0:
+                    job.game = less(job.game)
+                    if self.mode == MODE_IDLE and self.fixed_seconds is None:
+                        self._owed.add(job.game.appid)
+            for appid, gone in minutes.items():
+                if appid in self.completed:
+                    self.completed[appid] = max(0.0, self.completed[appid] - gone / 60)
+        self._notify()
+
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 
@@ -1573,6 +1592,13 @@ class Scheduler:
                     if self.on_cleanup is not None:
                         self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
                     continue
+                if job.game.appid in self._owed:
+                    self._owed.discard(job.game.appid)
+                    rest = replace(job.game, playtime_minutes=job.game.playtime_minutes + int(job.elapsed() // 60))
+                    if job.final_status == "finished" and not self._stop.is_set() and not at_target(rest, self.settings) \
+                            and run_seconds(rest, self.settings) > 0:
+                        self.pending.insert(0, rest)
+                        continue
                 self._requeue.discard(job.game.appid)
                 self._lent.discard(job.game.appid)
                 self._swapped.pop(job.game.appid, None)

@@ -429,6 +429,7 @@ steam-idle serve playtime
 | 4.8.6 | Handy-App: das Protokoll als Mini-Terminal | ✅ |
 | 4.8.7 | Ranglisten-Jäger: nur bezahlte Spiele vergleichen, Stunden live auf dem iPhone | ✅ |
 | 4.8.8 | Android-App: von Grund auf neu im Pixel-Look | ✅ |
+| 4.8.9 | Internet-Ausfall: Die Spiele laufen weiter, danach vergleicht die App mit Steam, und eine Info-Tafel auf dem Handy zeigt das Ergebnis | ✅ |
 
 ## Community
 

@@ -41,6 +41,7 @@ class ServerTest(Base):
     def test_numbers_of_the_engine(self):
         engine = Engine(Options(modes=()), echo=lambda _line: None)
         engine.settings.language, engine.t = "en", Translator("en")
+        engine.settings.net_watch = False                    # else the error waits until the line itself was looked at
         engine.games = [Game(1, "Portal", 600, achievements_unlocked=3, achievements_total=10), Game(2, "Doom", 60)]
         self.assertIsNone(engine._morning_now().games[2].unlocked)
         engine._remote = mock.Mock()

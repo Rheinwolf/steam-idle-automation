@@ -27,6 +27,21 @@ final class AppModel {
     var wanted: Route?
     private var fails = 0
 
+    /// The report about an outage, opened again by hand (v4.8.9).
+    private var again: NetReport?
+    /// What lies over the app right now: a finished report comes up by itself exactly once.
+    var board: NetReport? {
+        if let again { return again }
+        guard let id = openId, let net = status?.net, net.board, let r = net.report, r.done, prefs.netSeen[id] != r.id else { return nil }
+        return r
+    }
+    func showBoard(_ r: NetReport) { again = r }
+    func closeBoard() {
+        guard let id = openId, let r = board else { return }
+        again = nil
+        var p = prefs; p.netSeen[id] = r.id; setPrefs(p)
+    }
+
     // lists
     var list: GameList = .playtime
     var filter = "all"
@@ -113,7 +128,7 @@ final class AppModel {
         guard pcs.contains(where: { $0.id == id }) else { return }
         openId = id
         if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
-        pings = PingLog(); pingHistory = nil; unsentPings = []; status = nil; ping = nil; push = nil; details = nil; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
+        pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; status = nil; ping = nil; push = nil; details = nil; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0
         await refresh()
         await loadPing()
@@ -495,6 +510,7 @@ final class AppModel {
         var p = prefs
         p.hidden.removeAll { $0 == id }
         if p.start == id { p.start = "auto" }
+        p.netSeen[id] = nil
         setPrefs(p)
         openId = nil
         if !p.overview { openStart() }

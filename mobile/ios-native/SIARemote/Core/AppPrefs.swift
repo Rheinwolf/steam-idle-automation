@@ -76,6 +76,9 @@ struct AppPrefs: Codable, Equatable {
     var liveButton = true
     var liveClock = true
 
+    /// The last outage of each PC whose report was seen on this phone (v4.8.9).
+    var netSeen: [String: Int] = [:]
+
     // ---- notifications: which events become a notification ----
     var notifyGameFinished = true
     var notifyModuleFinished = true
@@ -120,6 +123,7 @@ struct AppPrefs: Codable, Equatable {
         pingId = v(.pingId, d.pingId); if pingId.range(of: "^[a-z0-9]{4,16}$", options: .regularExpression) == nil { pingId = "" }
         liveActivity = v(.liveActivity, d.liveActivity); livePlaytime = v(.livePlaytime, d.livePlaytime)
         liveAchievements = v(.liveAchievements, d.liveAchievements); liveFree = v(.liveFree, d.liveFree)
+        netSeen = v(.netSeen, d.netSeen)
         liveButton = v(.liveButton, d.liveButton); liveClock = v(.liveClock, d.liveClock)
         notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
@@ -128,11 +132,12 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs and the way to them stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests), history = (pingBoth, pingDir, pingPeriod, pingId)
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
         (pingCount, pingJokes, logOthers, logTests) = log
         (pingBoth, pingDir, pingPeriod, pingId) = history
+        netSeen = seen
     }
 
     /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.
