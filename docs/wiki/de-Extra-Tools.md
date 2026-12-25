@@ -129,6 +129,12 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Beide Programme schreiben mit:** Welches Spiel wann lief und wann ein Gratis-Paket abgeholt wurde, bleibt jetzt dauerhaft erhalten: eine kleine Datei pro Jahr im Datenordner (`play_history_2026.json`). Sie bleibt auf deinem Computer.
 - **Sechs Optionen:** Zum Beispiel die Anzahl der Spiele auf der Liste, Spielnamen verbergen oder nüchterne Sätze statt Augenzwinkern.
 
+**Steam Replay (5.0.6)**
+
+- **Ein sechstes Blatt, „Steam Replay“:** Der Jahresrückblick zeigt jetzt auch, was Steam selbst gezählt hat: Stunden, Spiele, Achievements, Tage am Stück, Stunden pro Monat und die meistgespielten Spiele, direkt neben den Aufzeichnungen der App.
+- **Nichts geschätzt:** Steam zählt vom 1. Januar bis zum 14. Dezember auf allen deinen Geräten, die App nur, was sie auf diesem PC gestartet hat. Das steht auch auf dem Blatt. Liefert Steam keine Zahlen, steht dort der Grund, und ein Knopf öffnet den Replay auf der Seite von Steam.
+- **Ehrlicher Hinweis:** Das Auslesen ist mit echten öffentlichen Replays getestet. Ein privater Replay braucht deine Steam-Anmeldung oder deinen Web-API-Key; das ist bisher nur mit einem nachgebauten Steam getestet.
+
 ## 🔎 Store-Suche (3.9.2)
 Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 

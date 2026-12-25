@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [5.0.6] – 2026-12-25
+
+### Añadido – Steam Replay en el resumen del año
+- **Una sexta página, «Steam Replay»:** el resumen del año muestra también lo que contó Steam: horas, juegos, logros, días seguidos, horas por mes y los juegos más jugados, junto a lo que registró la app.
+- **Nada estimado:** Steam cuenta del 1 de enero al 14 de diciembre en todos tus dispositivos, la app solo lo que inició en este PC. La página lo indica. Si Steam no da números, explica por qué, y un botón abre el Replay en la página de Steam.
+- **Nota sincera:** la lectura se probó con Replays públicos reales. Un Replay privado necesita tu sesión de Steam o tu clave Web API; eso solo se ha probado con un Steam simulado.
+- **Tests:** +17 (`tests/test_steam_replay.py`, `tests/test_qt_review.py`)
+
 ## [5.0.5] – 2026-12-25
 
 ### Corregido – Títulos equivocados en los ajustes

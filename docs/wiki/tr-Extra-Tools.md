@@ -129,6 +129,12 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **İki program da not tutar:** hangi oyunun ne zaman çalıştığı ve ücretsiz bir paketin ne zaman alındığı artık kalıcı olarak saklanır: veri klasöründe yıl başına küçük bir dosya (`play_history_2026.json`). Bilgisayarında kalır.
 - **Altı seçenek:** örneğin listedeki oyun sayısı, oyun adlarını gizlemek ya da espri yerine sade cümleler.
 
+**Steam Replay (5.0.6)**
+
+- **Altıncı sayfa, “Steam Replay”:** yılın özeti artık Steam’in saydıklarını da gösteriyor: saatler, oyunlar, başarımlar, art arda günler, aylık saatler ve en çok oynanan oyunlar, uygulamanın kayıtlarının yanında.
+- **Tahmin yok:** Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar, uygulama yalnızca bu bilgisayarda başlattıklarını. Sayfada bu yazar. Steam sayı vermezse nedeni görünür ve bir düğme Replay’i Steam’in sayfasında açar.
+- **Dürüst not:** okuma, gerçek herkese açık Replay’lerle denendi. Gizli bir Replay için Steam oturumun veya Web API anahtarın gerekir; bu şimdilik yalnızca taklit bir Steam ile denendi.
+
 ## 🔎 Mağaza araması (3.9.2)
 **📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 

@@ -591,6 +591,11 @@ class Settings:
     review_humor: bool = True                # the reference letter with a wink
     review_animate: bool = True              # pages turn, the stamp comes down
     review_remind: bool = True               # a line on the statistics page around New Year
+    review_steam: bool = True                # page with the numbers of Steam Replay (v5.0.6)
+    review_steam_compare: bool = True        # what the app recorded next to it
+    review_steam_months: bool = True         # hours per month
+    review_steam_top: int = 5                # most played games, 0-10
+    review_steam_open: str = "browser"       # the button opens Steam Replay in: browser | steam
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement

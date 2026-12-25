@@ -129,6 +129,12 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Les deux programmes prennent note :** quel jeu a tourné et quand, et quand un paquet gratuit a été récupéré : tout est désormais conservé dans un petit fichier par an dans le dossier de données (`play_history_2026.json`). Il reste sur votre ordinateur.
 - **Six options :** par exemple le nombre de jeux dans la liste, masquer les noms des jeux ou des phrases sobres au lieu du clin d'œil.
 
+**Steam Replay (5.0.6)**
+
+- **Une sixième page, « Steam Replay » :** le bilan de l’année montre aussi ce que Steam a compté : heures, jeux, succès, jours d’affilée, heures par mois et jeux les plus joués, à côté de ce que l’app a enregistré.
+- **Rien d’estimé :** Steam compte du 1er janvier au 14 décembre sur tous vos appareils, l’app seulement ce qu’elle a lancé sur ce PC. La page le précise. Si Steam ne donne aucun chiffre, elle dit pourquoi, et un bouton ouvre le Replay sur le site de Steam.
+- **En toute honnêteté :** la lecture a été testée avec de vrais Replays publics. Un Replay privé demande votre connexion Steam ou votre clé Web API ; cela n’a été testé qu’avec un Steam simulé.
+
 ## 🔎 Recherche dans le Store (3.9.2)
 Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le catalogue Steam en cache (~200 000 apps). Filtres par type, prix, remise, succès, évaluations, date de sortie, plateformes, Steam Deck, tags, catégories, développeur et éditeur – ou une ligne de recherche comme `trophées>=5000 prix<=2`. **Masquer les jeux possédés** est activé par défaut. Préréglages : *5000+ succès*, *jeux les moins chers pour le nombre de jeux* (vrais jeux payants, pas de free-to-play, triés par prix), *bien notés et bon marché*, etc. ; vous pouvez enregistrer les vôtres. Colonnes, tri et limite dans *Options d'affichage* ; export CSV. La première fois, le catalogue récupère une seule fois les champs supplémentaires (environ 25 minutes en arrière-plan).
 

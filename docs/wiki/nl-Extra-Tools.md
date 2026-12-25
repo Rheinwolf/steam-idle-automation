@@ -129,6 +129,12 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Beide programma's schrijven mee:** welk spel wanneer draaide en wanneer een gratis pakket is opgehaald, blijft nu voorgoed bewaard in één klein bestand per jaar in de gegevensmap (`play_history_2026.json`). Het blijft op je computer.
 - **Zes opties:** bijvoorbeeld het aantal spellen op de lijst, spelnamen verbergen of nuchtere zinnen in plaats van de knipoog.
 
+**Steam Replay (5.0.6)**
+
+- **Een zesde pagina, ‘Steam Replay’:** het jaaroverzicht toont nu ook wat Steam zelf heeft geteld: uren, games, achievements, dagen op rij, uren per maand en de meest gespeelde games, naast wat de app heeft vastgelegd.
+- **Niets geschat:** Steam telt van 1 januari tot en met 14 december op al je apparaten, de app alleen wat hij op deze pc heeft gestart. Dat staat ook op de pagina. Geeft Steam geen cijfers, dan staat er waarom, en een knop opent de Replay op de pagina van Steam.
+- **Eerlijk gezegd:** het uitlezen is getest met echte openbare Replays. Een privé-Replay heeft je Steam-aanmelding of je Web API-sleutel nodig; dat is tot nu toe alleen met een nagebouwde Steam getest.
+
 ## 🔎 Store zoeken (3.9.2)
 Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte Steam-catalogus (~200.000 apps). Filters op soort, prijs, korting, achievements, recensies, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever – of een zoekregel als `trofeeën>=5000 prijs<=2`. **Games uit de bibliotheek verbergen** staat standaard aan. Voorinstellingen: *5000+ achievements*, *goedkoopste games voor de game-telling* (echte betaalde games, geen free-to-play, op prijs gesorteerd), *goed beoordeeld en goedkoop* en meer; eigen voorinstellingen opslaan. Kolommen, sortering en limiet onder *Weergaveopties*; export als CSV. De eerste keer haalt de catalogus de extra velden eenmalig op (ongeveer 25 minuten op de achtergrond).
 

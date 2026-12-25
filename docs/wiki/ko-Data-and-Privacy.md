@@ -74,6 +74,7 @@
 - 메신저 (4.9.6): 모든 메시지는 보내는 기기에서 봉인되고 받는 기기에서만 열립니다(X25519와 AES-256을 쓰는 HPKE, Ed25519 서명). Cloudflare도, 두 휴대폰 사이의 PC도 읽을 수 없습니다. PC는 누가 누구에게 언제, 대략 얼마나 썼는지 봅니다. Cloudflare는 무언가 지나간다는 것만 봅니다.
 - Discord, Telegram, Home Assistant 또는 내 주소로 보내는 알림(4.9.8, 직접 설정한 경우에만): 메시지는 PC에서 바로 전송됩니다. Discord와 Telegram은 내용을 읽을 수 있고 IP 주소를 봅니다. 게임 이름은 뺄 수 있습니다.
 - Epic, GOG, Prime Gaming의 무료 게임(5.0.2, 끌 수 있음): 앱은 Epic, GOG, Amazon의 공개 페이지를 로그인과 쿠키 없이 읽습니다. 스토어는 IP 주소를 볼 수 있고, Epic과 GOG는 국가를 나타내는 두 글자도 받습니다.
+- Steam Replay(5.0.6, 끌 수 있음): 연간 결산을 열면 앱이 Steam 로그인이나 Web API 키로 Steam에 Replay를 요청합니다. 요청은 Steam에만 전송되고 응답 내용은 저장하지 않습니다.
 
 ## 비밀 정보
 

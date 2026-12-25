@@ -75,6 +75,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `review_humor` | açık | Yılın özeti: Esprili referans mektubu (Python, 4.4.1) |
 | `review_animate` | açık | Yılın özeti: Sayfalar ve damga hareketli (Python, 4.4.1) |
 | `review_remind` | açık | Yılın özeti: Yılbaşı civarında hatırlat (Python, 4.4.1) |
+| `review_steam` | açık | Yılın özeti: Steam Replay sayılarını gösteren sayfa. Yılın özetini açtığında Replay’ini Steam’den ister. Hiçbir şey kaydedilmez. (5.0.6) |
+| `review_steam_compare` | açık | Yılın özeti: Uygulamanın sayılarını yanında göster (5.0.6) |
+| `review_steam_months` | açık | Yılın özeti: Aylık saatler, Steam’in sayımı (5.0.6) |
+| `review_steam_top` | 5 | Yılın özeti: En çok oynananlar, Steam’in sayımı (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | Yılın özeti: Steam’in sayfasını aç: `browser` = tarayıcıda, `steam` = Steam’de (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / açık | Python: Kayma hissi: `direct` = Hemen başlar, yumuşak biter (önerilir), `soft` = Yumuşak başlar ve biter / Çizilen satırları hazır tut (daha akıcı kaydırma, önerilir) (4.1.5) |
 | `row_numbers` | açık | Python: Oyun listelerinin satırlarını numaralandır (yalnızca kaydırırken yol gösterir, sıralama yapmaz) (4.1.9) |
 | `test_appid` | 480 | test düğmesi için oyun |

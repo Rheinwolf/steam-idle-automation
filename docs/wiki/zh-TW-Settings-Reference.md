@@ -75,6 +75,11 @@
 | `review_humor` | 開 | 年度回顧: 帶點幽默的推薦信 (Python, 4.4.1) |
 | `review_animate` | 開 | 年度回顧: 頁面和印章有動畫 (Python, 4.4.1) |
 | `review_remind` | 開 | 年度回顧: 新年前後提醒 (Python, 4.4.1) |
+| `review_steam` | 開 | 年度回顧: 顯示 Steam Replay 數字的頁面. 開啟年度回顧時向 Steam 取得您的 Replay，不會儲存任何內容。 (5.0.6) |
+| `review_steam_compare` | 開 | 年度回顧: 並排顯示本應用程式的數字 (5.0.6) |
+| `review_steam_months` | 開 | 年度回顧: 每月小時數（Steam 統計） (5.0.6) |
+| `review_steam_top` | 5 | 年度回顧: 玩得最多的遊戲（Steam 統計） (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | 年度回顧: 開啟 Steam 頁面的位置: `browser` = 在瀏覽器中, `steam` = 在 Steam 中 (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 開 | Python: 滑動手感: `direct` = 立即開始，柔和停下（建議）, `soft` = 柔和開始，柔和停下 / 保留已繪製的列（捲動更流暢，建議） (4.1.5) |
 | `row_numbers` | 開 | Python: 為遊戲清單的列編號（僅供捲動時參考，不影響排序） (4.1.9) |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |

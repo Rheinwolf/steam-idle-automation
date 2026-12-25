@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.0.6] – 2026-12-25
+
+### Eklendi – Yılın özetinde Steam Replay
+- **Altıncı sayfa, “Steam Replay”:** yılın özeti artık Steam’in saydıklarını da gösteriyor: saatler, oyunlar, başarımlar, art arda günler, aylık saatler ve en çok oynanan oyunlar, uygulamanın kayıtlarının yanında.
+- **Tahmin yok:** Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar, uygulama yalnızca bu bilgisayarda başlattıklarını. Sayfada bu yazar. Steam sayı vermezse nedeni görünür ve bir düğme Replay’i Steam’in sayfasında açar.
+- **Dürüst not:** okuma, gerçek herkese açık Replay’lerle denendi. Gizli bir Replay için Steam oturumun veya Web API anahtarın gerekir; bu şimdilik yalnızca taklit bir Steam ile denendi.
+- **Tests:** +17 (`tests/test_steam_replay.py`, `tests/test_qt_review.py`)
+
 ## [5.0.5] – 2026-12-25
 
 ### Düzeltildi – Ayarlarda yanlış başlıklar

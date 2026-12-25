@@ -75,6 +75,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `review_humor` | on | Year in review: Reference letter with a wink (Python, 4.4.1) |
 | `review_animate` | on | Year in review: Pages and stamp move (Python, 4.4.1) |
 | `review_remind` | on | Year in review: Point to it around New Year (Python, 4.4.1) |
+| `review_steam` | on | Year in review: Page with the numbers of Steam Replay. Asks Steam for your Replay when you open the year in review. Nothing of it is saved. (5.0.6) |
+| `review_steam_compare` | on | Year in review: Show the app's own numbers next to it (5.0.6) |
+| `review_steam_months` | on | Year in review: Hours per month, counted by Steam (5.0.6) |
+| `review_steam_top` | 5 | Year in review: Most played games, counted by Steam (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | Year in review: Open Steam's own page: `browser` = in the browser, `steam` = in Steam (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / on | Python: Feel of the glide: `direct` = Starts at once, ends gently (recommended), `soft` = Starts and ends gently / Keep drawn rows ready (smoother scrolling, recommended) (4.1.5) |
 | `row_numbers` | on | Python: Number the rows of the game lists (only a guide while scrolling, sorts nothing) (4.1.9) |
 | `test_appid` | 480 | game for the test button |

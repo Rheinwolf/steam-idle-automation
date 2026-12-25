@@ -75,6 +75,11 @@
 | `review_humor` | 켜짐 | 연간 결산: 유머가 담긴 추천서 (Python, 4.4.1) |
 | `review_animate` | 켜짐 | 연간 결산: 페이지와 도장 움직임 (Python, 4.4.1) |
 | `review_remind` | 켜짐 | 연간 결산: 새해 무렵에 알림 (Python, 4.4.1) |
+| `review_steam` | 켜짐 | 연간 결산: Steam Replay 숫자가 있는 페이지. 연간 결산을 열 때 Steam에 Replay를 요청합니다. 아무것도 저장하지 않습니다. (5.0.6) |
+| `review_steam_compare` | 켜짐 | 연간 결산: 앱의 숫자를 나란히 표시 (5.0.6) |
+| `review_steam_months` | 켜짐 | 연간 결산: 월별 시간 (Steam 집계) (5.0.6) |
+| `review_steam_top` | 5 | 연간 결산: 가장 많이 한 게임 (Steam 집계) (0–10) (5.0.6) |
+| `review_steam_open` | `browser` | 연간 결산: Steam 페이지 여는 곳: `browser` = 브라우저에서, `steam` = Steam에서 (5.0.6) |
 | `qt_scroll_style` / `qt_row_cache` | `direct` / 켜짐 | Python: 스크롤 느낌: `direct` = 바로 시작하고 부드럽게 멈춤(권장), `soft` = 부드럽게 시작하고 멈춤 / 그린 행을 준비해 두기(더 부드러운 스크롤, 권장) (4.1.5) |
 | `row_numbers` | 켜짐 | Python: 게임 목록의 행에 번호 매기기(스크롤할 때 위치 확인용, 정렬하지 않음) (4.1.9) |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
