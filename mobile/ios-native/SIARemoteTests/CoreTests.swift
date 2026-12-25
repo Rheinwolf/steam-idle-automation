@@ -386,9 +386,9 @@ final class CoreTests: XCTestCase {
     @MainActor func testChatsLieSealedOnThePhone() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString), key = SymmetricKey(size: .bits256)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let first = try ChatVault(folder: folder) { key }.chat("ab12")
+        let safe = ChatVault(folder: folder) { key }, first = try safe.chat("ab12")
         _ = try await first.sync(ChatLine(api: API(pc: Demo.pc())))
-        XCTAssertTrue(first.write("pc", "00000000"))
+        withExtendedLifetime(safe) { XCTAssertTrue(first.write("pc", "00000000")) } // without its vault a chat is not saved
         let raw = try Data(contentsOf: folder.appending(path: "ab12"))
         XCTAssertNil(raw.range(of: Data("00000000".utf8))); XCTAssertNil(raw.range(of: Data("seed".utf8)))
         XCTAssertEqual(try ChatVault(folder: folder) { key }.chat("ab12").state, first.state)
