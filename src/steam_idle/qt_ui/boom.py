@@ -70,7 +70,10 @@ class BoomDialog(ToolDialog):
             if w is not self.bar:
                 w.setWordWrap(True)
             self.viewLayout.addWidget(w)
-        self.viewLayout.addStretch(1)
+        self.big = QLabel("", self)
+        self.big.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.big.setStyleSheet("color:#ff1744;font-size:88px;font-weight:800")
+        self.viewLayout.addWidget(self.big, 1)
         self.viewLayout.addWidget(self.status)
         self.go = red_button(t("boom_go"), self.buttonGroup)
         self.go.clicked.connect(lambda _c=False: self.start())
@@ -128,6 +131,7 @@ class BoomDialog(ToolDialog):
             self.last.setText(self.engine.boom_report_text(last))
         if on:
             self.token = ""
+            self.big.setText(str(status.get("running", "")))
             self.warning.setText(t("boom_warning", count=status["count"]))
             self.state.setText(live_text(t, status) + (f"\n{clock(status['seconds'])} · {status['last']}" if status.get("last") else ""))
             self.bar.setValue(int(1000 * status.get("running", 0) / max(1, status["count"])))
@@ -137,12 +141,14 @@ class BoomDialog(ToolDialog):
             self.token = ""
             self.go.setEnabled(False)
             self.state.setText("")
+            self.big.setText("")
             self.bar.setValue(0)
             if not self._asking:
                 self.arm()
             return
         self.go.setEnabled(left <= 0)
         self.state.setText(t("boom_open") if left <= 0 else t("boom_wait", time=clock(left + 0.999)))
+        self.big.setText(clock(left + 0.999))
         self.bar.setValue(int(1000 * (1 - left / max(1, self.wait))))
 
     def start(self) -> None:

@@ -196,9 +196,9 @@ class BoomMixin:
         if plan is not None:
             self._check_steam(now)
             if plan.called_off:
-                self._boom_plan = None
                 self._boom_before = plan.modes
                 self._boom_return(plan.called_off)
+                self._boom_plan = None
                 self.log(self.t("boom_log_off"))
                 self._emit("boom", "")
             elif now >= plan.until:
@@ -284,12 +284,12 @@ class BoomMixin:
     def _boom_over(self, run: sd.SelfDestructRun) -> None:
         """Every worker is gone: write the last line, give the places back, carry on as before."""
         run.close()
-        self.boom = None
         self.slot_pool.max_slots = STEAM_PARALLEL_LIMIT
         self.boom_last = sd.read_report(run.box.path)
         self._failed_games.clear()
         self.log(self.t("boom_log_over", peak=run.peak, total=run.total, failed=run.failed, file=run.box.path.name))
         self._boom_return(run.reason or "empty")
+        self.boom = None                    # last: from here on others may start again
         self._boom_reload = time.monotonic() + RELOAD_SECONDS
         self._emit("boom", "")
 
