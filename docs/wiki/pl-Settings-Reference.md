@@ -39,6 +39,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `start_wait_seconds` | `3` | `staged`: sekundy czekania po wyświetleniu przeglądu (0–120) |
 | `start_pause_seconds` | `2` | `staged`: sekundy między dwiema częściami (0–60) |
 | `start_limit_seconds` | `90` | `staged`: po tylu sekundach kontynuuj bez przeglądu (10–600) |
+| `start_pages` | `quiet` | Strony poza przeglądem: `quiet` = Buduj w spokojnej chwili po starcie (zalecane) · `needed` = Dopiero gdy je otworzę (oszczędza pamięć) · `together` = Wszystkie, zanim pojawi się okno (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Spoczynek myszy przed następną stroną (sekundy) (0–30) (4.9.4) |
 | `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `tray_always` | wł. | Zawsze pokazuj ikonę obok zegara, gdy program działa (4.3.0) |
@@ -185,6 +187,16 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dlc_retry_days` | 7 | Sprawdzaj takie gry ponownie po (dniach) (4.8.3) |
 | `dlc_click_minutes` | 10 | Sprawdź ponownie po otwarciu DLC w Steam (minuty) (4.8.3) |
 | `dlc_price_hours` | 24 | Przechowuj ceny brakujących DLC (godziny) (4.8.3) |
+| `achs_on` | wł. | Strona „Zestawy” w oknie osiągnięć (4.9.7) |
+| `achs_run` | wł. | Tryb automatyczny trzyma się celów (4.9.7) |
+| `achs_goal` | 100 | Cel na zestaw (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Cel na zestaw DLC (%) (4.9.7) |
+| `achs_pick` | common | Które najpierw poniżej 100 %: `common` = Najpierw najczęstsze (zalecane), `rare` = Najpierw najrzadsze, `order` = W kolejności gry, `random` = Losowo (4.9.7) |
+| `achs_sort` | steam | Kolejność zestawów: `steam` = Jak na Steamie, `name` = Według nazwy, `least` = Najpierw najmniejszy postęp, `most` = Najpierw największy postęp, `size` = Najpierw największy zestaw (4.9.7) |
+| `achs_show` | all | Zestawy pokazywane na początku: `all` = Wszystkie zestawy, `open` = Do zrobienia, `done` = U celu, `closed` = Nieosiągalne (4.9.7) |
+| `achs_single` | wł. | Także dla gier z jednym zestawem (4.9.7) |
+| `achs_column` | wł. | Kolumna „Zestaw” na liście osiągnięć (4.9.7) |
+| `achs_english` | wył. | Nazwy zestawów po angielsku (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
 | `limit_watch` | wł. | Powiadom, gdy sam uruchamiam grę, a wszystkie miejsca Steam są zajęte (4.4.2) |
 | `limit_watch_action` | `room` | Co się wtedy dzieje: `tell` = Tylko powiadom / `room` = Powiadom, a gra w idle zwolni miejsce |
@@ -240,8 +252,20 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ach_pace_first_delay_minutes` | 5 | Czekanie przed pierwszym osiągnięciem (minuty) |
 | `ach_pace_friend` | – | Znajomy (SteamID64, link do profilu lub własna nazwa) |
 | `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
-| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
+| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `blend` = odblokuj pomiędzy, gdzie pasuje wskaźnik światowy / `skip` = zostaw zablokowane |
 | `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
+| `ach_pace_more` | – | Więcej profili (oddzielone przecinkami) (4.9.2) |
+| `ach_pace_pick` | `first` | Przy kilku profilach: `first` = weź pierwszy pasujący / `most` = weź ten z największą liczbą osiągnięć (4.9.2) |
+| `ach_pace_take` | `both` | Przejmij z profilu: `both` = kolejność i przerwy / `order` = tylko kolejność (4.9.2) |
+| `ach_pace_stretch` | `speed` | Długość gry: `speed` = jak w profilu, zmieniona przez tempo / `total` = rozciągnij lub skróć do czasu ustawionego niżej (4.9.2) |
+| `ach_pace_min_cover` | 20 | Osiągnięcia z godziną, które profil musi mieć (%, 0 = dowolnie) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Pomiń profil, jeśli więcej przyszło naraz (%, 100 = nigdy) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Przechowuj szablony (dni, 0 = za każdym razem pytaj Steam) (4.9.2) |
+| `ach_pace_night` | wył. | W nocy nic nie odblokowuj (4.9.2) |
+| `ach_pace_night_from` | 23 | Cisza od (godzina) (4.9.2) |
+| `ach_pace_night_to` | 7 | Cisza do (godzina) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Po nocy wznów losowo do … minut później (4.9.2) |
+| `ach_pace_games` | – | Własny profil dla tej gry (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Najszybsze 100 %: kolejność (`effort`, `rarest`, `open`, `progress`, `hours`), najwięcej brakujących osiągnięć, najniższy wskaźnik, najmniejszy postęp, pomijane gry, waga rzadkich |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Jak długo światowe wskaźniki są aktualne, liczba gier czytanych naraz, przerwa między zapytaniami |
 | `ach_guide_*` | `steam` | Szukanie poradników: strona (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), własny adres, dodatkowe słowa, dokładna fraza, kolejność na Steam |
@@ -369,6 +393,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Szukaj też ich zapisów (zalecane) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Gry dodane do Steam przez ciebie (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Także ukryte w Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Pokazuj też, gdy miejsce zapisu jest nieznane (4.9.3) |
+| `savegame_nonsteam_match` | folder | Znajdź w bazie (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Sprawdzaj też miejsca tylko dla wersji Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Foldery z innymi grami (rozdzielone ;) (4.9.3) |
+| `savegame_own_games` | [] | Własne gry (4.9.3) |
+| `savegame_registry_machine` | true | Także klucze dla wszystkich użytkowników (przywracanie wymaga uprawnień administratora) (4.9.3) |
+| `savegame_registry_mode` | merge | Przy przywracaniu (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Hamulec bezpieczeństwa – najwyżej KB na grę (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | edytor zapisów (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Zapisy gier (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Zapisy gry zwykłym językiem, menu kodów i mody (4.0.0) |
@@ -463,6 +498,26 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_relay_actions` | on | Steruj także poza domem (wyłączone: tylko podgląd) |
 | `remote_relay_login` | on | Logowanie do Steam także poza domem |
 | `remote_relay_log` | on | Pokazuj dziennik także poza domem |
+| `remote_phones` (4.9.5) | – | Sparowane telefony z kluczami i uprawnieniami, zapisane w postaci zaszyfrowanej |
+| `remote_new_role` | `control` | Uprawnienia nowo sparowanych telefonów (`read`, `control`) |
+| `remote_relay_admin` | wł. | Telefony admina mogą zarządzać telefonami także poza domem |
+| `remote_control_login` | wł. | Telefony z rolą „Sterowanie” mogą też logować się do Steam |
+| `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
+| `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |
+| `remote_away_days` | 0 | Wyloguj telefony niewidziane przez tyle dni (0 = nigdy) |
+| `chat_on` (4.9.6) | wł. | Komunikator między tym komputerem a telefonami |
+| `chat_between` | wł. | Telefony mogą pisać do siebie |
+| `chat_read_only` | wł. | Telefony tylko do podglądu mogą pisać |
+| `chat_road` | wł. | Także poza domem, przez Twoją skrzynkę Cloudflare |
+| `chat_receipts` | wł. | Pokazuj innym, co przeczytano |
+| `chat_sound` | wł. | Dźwięk przy nowych wiadomościach |
+| `chat_secret` | wył. | Zakrywaj nowe wiadomości (ściśle tajne) |
+| `chat_enter` | wł. | Enter wysyła, Shift + Enter daje nowy wiersz |
+| `chat_note` | `name` | Powiadomienie o nowych wiadomościach (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Nowe wiadomości niszczą się po przeczytaniu (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Usuwaj wiadomości na tym urządzeniu po (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Niedostarczone wiadomości czekają (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nowy klucz do listów po (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Zapisuj historię pingów |
 | `ping_keep_days` | 365 | Przechowuj pingi (dni). 0 = na zawsze. Przechowywanych jest najwyżej 4000 najnowszych pomiarów. |
 | `push_enabled` (4.3.1) | wył. | Wysyłaj wiadomości na telefon |
@@ -477,6 +532,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_alarm_loud` | wył. | Alarm offline może dzwonić także wtedy |
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | wył. | Wiadomości na Discord, Telegram i inne – Wysyłaj wiadomości tutaj (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `started` = Coś uruchomiono |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | wł. | Podawaj nazwy gier |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | wył. | Zawsze przychodzą bez dźwięku |
+| `out_discord_url` / `out_discord_card` | – / wł. | Discord: Adres URL webhooka (trzymaj w tajemnicy) / Jako kolorowa karta zamiast zwykłego tekstu |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token twojego bota / Numer czatu lub @kanał / Temat grupy (numer, 0 = brak) |
+| `out_home_way` | `panel` | Home Assistant: Przychodzi jako: `panel` = Powiadomienie w Home Assistant, `notify` = Wiadomość na urządzenie (notify), `event` = Zdarzenie dla automatyzacji, `webhook` = Webhook (bez tokenu) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Adres Home Assistant / Długoterminowy token dostępu / Usługa, na przykład mobile_app_moj_telefon / ID webhooka (trzymaj w tajemnicy) |
+| `out_web_url` / `out_web_token` | – | Własny adres (webhook): Adres (https://…) / Token dostępu (opcjonalny, wysyłany jako Bearer) |
+| `out_web_form` | `json` | Format: `json` = JSON ze wszystkimi szczegółami, `slack` = Slack (także Mattermost, Rocket.Chat), `text` = Zwykły tekst |
+| `out_home_alive` / `out_web_alive` | 0 | Znak życia co (minuty, 0 = brak) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | wył. / 22 / 8 | Cisza nocna: przychodzą bez dźwięku / Cisza od (godzina) / Cisza do (godzina) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / wył. / 200 | Zbieraj ukończone gry przez (minuty, 0 = od razu) / Podawaj nazwę tego komputera / Najwyżej tyle wiadomości dziennie |
 | `phone_login` (4.4.6) | wł. | Logowanie do Steam przez telefon: Zezwalaj na logowanie przez telefon |
 | `phone_login_keep` | wł. | Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
 | `phone_login_notify` | wł. | Powiadom telefon, gdy potrzebne jest logowanie |
@@ -564,5 +632,6 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `stats_save_wait_seconds` | 5 | sekundy oczekiwania, aż Steam zapisze |
 | `stats_float_decimals` | 2 | wyświetlane miejsca po przecinku |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | pytaj przed odblokowaniem/zablokowaniem / wczytuj globalne procenty |
-| `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filtr przy otwarciu: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | zmieniaj mimo to chronione osiągnięcia |
+| `achv_allow_closed` | `false` | Próbuj też osiągnięć z brakujących DLC i zarchiwizowanych (4.9.7) |

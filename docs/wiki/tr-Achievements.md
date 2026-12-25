@@ -27,6 +27,13 @@ Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçe
 - **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
 - **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
 
+## Gerçek profillere göre açma temposu (4.9.2)
+
+- **Birden çok profil:** En çok beş herkese açık profil şablon olabilir. Uygulama uyan ilk profili ya da en çok başarımı olanı alır. Gizli olan, çok az saat bilgisi bulunan veya başarımların çoğunu aynı anda almış profilleri atlar.
+- **Zamanına uyar:** Sırayı ve araları ya da yalnızca sırayı al, bütün şablonu istediğin saate uzat veya kısalt. Profilde olmayan başarımlar, dünya oranlarının uyduğu yerde araya girebilir. İstersen gece hiçbir şey açılmaz.
+- **Oyuna özel önizleme:** Bir oyunun başarımlarındaki “Tempo şablonu”, daha hiçbir şey olmadan sırayı, arayı ve beklenen zamanı gösterir. Her oyunun kendi profili olabilir.
+- **Az şey saklanır:** Yalnızca başarım adları ve aralarındaki saniyeler; isim yok, SteamID yok, tarih yok. Duraklatılan oyun, çevrimdışıyken bile aynı şablonla devam eder (30 gün, ayarlanabilir, önbellek sayfasından silinebilir).
+
 ## En hızlı %100, rehber arama ve zaman içinde başarımlar (4.0.8)
 
 - **Hangi oyun neredeyse bitti?** Genel bakıştaki ve istatistiklerdeki *En hızlı %100 …*, bitmemiş oyunlarını geriye ne kadar kaldığına göre sıralar; hesap, eksik başarımlarının dünya geneli açılma oranlarına dayanır. Çaba, oyunları karşılaştırmak için bir puandır, saat sayısı değildir.
@@ -70,3 +77,11 @@ API anahtarıyla her oyun için *açılan / toplam* hemen görünür ve %100'dek
 Bir oyuna sağ tık → *İstatistikleri düzenle (değerleri değiştir) …* oyunun tüm istatistiklerini açar: ad, mevcut değer, varsayılan ve oyunun koyduğu sınırlar. Bir satıra dokunun, yeni değeri yazın (`1 000`, `1,5` ve `1.5` çalışır) ve *Kaydet*'e basın. Steam'e bir şey gitmeden önce program oyunun kurallarını denetler: minimumun altı, maksimumun üstü ya da yalnızca artabilen bir istatistikte öncekinden düşük değer engellenir; oyunun kayıt başına izin verdiğinden büyük bir sıçrama veya çok büyük bir değişiklik uyarı gösterir. 🔒 korumalı istatistikleri (yalnızca oyunun sunucusu değiştirebilir), ⌀ ortalamaları (salt okunur) işaretler.
 
 Her kayıttan önce eski değerler veri klasöründeki `stats_backups/<AppID>/` içine gider; *Yedek …* onları geri getirir. *Her şeyi sıfırla …* (önce ayarlardan açın) her istatistiği, istenirse her başarımı da sıfırlar – Steam bunu geri alamaz. Tüm seçenekler *Ayarlar → İstatistik ve başarım düzenleyici* altındadır; [ayarlar başvurusuna](tr-Settings-Reference) bakın.
+
+## Hedefli başarım setleri (4.9.7)
+
+- **“Setler” sekmesi:** Oyuna sağ tık → başarımlar → “Setler”. Steam'in set olarak listelediği her güncelleme, DLC veya sınıf; çubuk, kalanlar ve ulaşılamayanlarla kendi satırını alır.
+- **Set başına hedef:** 50%, bir sayı ya da dokunmamak için 0. “Hedefe kadar aç” tam o kadarını açar, varsayılan olarak önce en yaygın olanları.
+- **Otomatik çalışma buna uyar:** Tüm setler hedefindeyse oyun işaretlenir, yeri sıradakine geçer. Yeni bir hedef oyunu yeniden açar.
+- **Elle de:** Eksik DLC'lerin başarımları ve arşivlenenler 🧩 ile işaretlenir ve elle açarken atlanır; otomatik çalışma bunu zaten yapıyordu.
+- **Dürüst sonuç:** Program kaydettikten sonra yeniden bakar ve Steam'in kaç tanesini atladığını, reddettiğini ya da geri aldığını söyler.

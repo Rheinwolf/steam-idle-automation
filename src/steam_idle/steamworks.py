@@ -26,7 +26,6 @@ from ctypes import POINTER, c_bool, c_char_p, c_float, c_int, c_int32, c_uint32,
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-DLL_NAMES = ("steam_api64.dll", "steam_api.dll", "libsteam_api.so", "libsteam_api.dylib")
 USER_STATS_VERSIONS = ("v013", "v012", "v011", "v010")
 STEAM_ERR_MSG_SIZE = 1024  # typedef char SteamErrMsg[1024]
 
@@ -489,7 +488,8 @@ class Steamworks:
                             rng: Optional[Callable[[float, float], float]] = None,
                             planner: Optional[Callable[[list[str], list[str]], list[tuple[str, float]]]] = None,
                             on_wait: Optional[Callable[[int, int, float], None]] = None,
-                            on_start: Optional[Callable[[int, int], None]] = None) -> tuple[int, int, int]:
+                            on_start: Optional[Callable[[int, int], None]] = None,
+                            settle: Optional[Callable[[float], float]] = None) -> tuple[int, int, int]:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
 
         ``skip`` holds API names that must not be touched (protected, server-only
@@ -511,6 +511,7 @@ class Steamworks:
         Playthrough pace (v3.9.7): ``planner(locked, all_unprotected)`` returns the order and
         the seconds to wait before each achievement (see :mod:`unlock_pacing`); the delay
         arguments are not used then. ``on_wait(number, planned, seconds)`` runs before each wait.
+        ``settle(seconds)`` has the last word on a wait, e.g. to keep the night free (v4.9.2).
 
         ``on_start(already_unlocked, total)`` runs once before the first unlock (v4.6.1): the
         window counts from there, because the library may be older or newer than this run.
@@ -556,7 +557,7 @@ class Steamworks:
 
         if planner is not None:
             return self._unlock_planned(stats, set_ach, store, locked, total, max_count, should_stop, on_unlock,
-                                        planner([n.decode("utf-8", "replace") for n in locked], possible), on_wait)
+                                        planner([n.decode("utf-8", "replace") for n in locked], possible), on_wait, settle)
         if order:
             locked = natural_order(locked, order)
         batch = locked[:max_count] if max_count > 0 else locked
@@ -601,7 +602,8 @@ class Steamworks:
         return unlocked, total, max(0, len(locked) - attempted)
 
     def _unlock_planned(self, stats, set_ach, store, locked: list[bytes], total: int, max_count: int,
-                        should_stop, on_unlock, plan: list[tuple[str, float]], on_wait) -> tuple[int, int, int]:
+                        should_stop, on_unlock, plan: list[tuple[str, float]], on_wait,
+                        settle=None) -> tuple[int, int, int]:
         """Unlock one by one, waiting before each as planned; every unlock is stored at once."""
         by_name = {n.decode("utf-8", "replace"): n for n in locked}
         batch = [(by_name[name], wait) for name, wait in plan if name in by_name]
@@ -612,6 +614,8 @@ class Steamworks:
         for number, (name, wait) in enumerate(batch, 1):
             if refused:         # its pause was spent on the one before
                 wait = 0.0
+            if settle is not None:
+                wait = settle(wait)
             if wait > 0 and on_wait is not None:
                 on_wait(number, len(batch), wait)
             wait_until = time.monotonic() + wait
@@ -681,12 +685,31 @@ class Steamworks:
             })
         return items
 
+    def achievement_states(self, load: bool = True) -> dict[str, bool]:
+        """API name -> unlocked (v4.9.7). ``load=False`` reads what Steam holds right now, after a change."""
+        if load and not self.load_stats():
+            return {}
+        stats = self._user_stats()
+        get_num = self._stats_fn("GetNumAchievements", c_uint32)
+        get_name = self._stats_fn("GetAchievementName", c_char_p, [c_uint32])
+        get_state = self._stats_fn("GetAchievement", c_bool, [c_char_p, POINTER(c_bool)])
+        if not (get_num and get_name and get_state):
+            raise SteamworksError("Achievement functions are missing in this DLL.")
+        out: dict[str, bool] = {}
+        for index in range(get_num(stats)):
+            name = get_name(stats, index)
+            achieved = c_bool(False)
+            if name and get_state(stats, name, ctypes.byref(achieved)):
+                out[name.decode("utf-8", "replace")] = bool(achieved.value)
+        return out
+
     def set_achievements(self, unlock: Iterable[str] = (), lock: Iterable[str] = (),
-                         skip: Optional[set[str]] = None) -> list[tuple[str, str]]:
+                         skip: Optional[set[str]] = None, closed: Iterable[str] = ()) -> list[tuple[str, str]]:
         """Unlock and lock (clear) exactly the named achievements, then save once.
 
         Returns ``(name, result)`` pairs, result = ``unlocked``, ``locked``,
-        ``unchanged``, ``protected``, ``unknown`` or ``failed``.
+        ``unchanged``, ``protected``, ``closed``, ``unknown`` or ``failed``. ``closed``: not unlocked,
+        because they need a DLC the account lacks or are archived (v4.9.7); locking them again is fine.
         """
         total = self.load_stats()
         stats = self._user_stats()
@@ -702,7 +725,7 @@ class Steamworks:
             raw = get_name(stats, index)
             if raw:
                 known.add(raw.decode("utf-8", "replace"))
-        skip = skip or set()
+        skip, shut = skip or set(), set(closed)
         results: list[tuple[str, str]] = []
         changed = 0
         for want, names in ((True, list(unlock)), (False, list(lock))):
@@ -712,6 +735,9 @@ class Steamworks:
                     continue
                 if api in skip:
                     results.append((api, "protected"))
+                    continue
+                if want and api in shut:
+                    results.append((api, "closed"))
                     continue
                 key = api.encode("utf-8")
                 if get_state is not None:

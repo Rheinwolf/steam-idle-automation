@@ -70,7 +70,7 @@ E_NOTHING, E_NEWER = "nothing", "newer"                  # connecting: no folder
 _DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live", "free_dlc",
               "eta_stats", "first_seen",
               "event_helper", "own_games", "own_prices", "tripwire", "net_watch", "market_watch", "own_times", "rank_hunter", "keys_redeemed",
-              "licence", "dlc_sets", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "phone_push", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
+              "licence", "dlc_sets", "ach_sets", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "phone_push", "messenger", "messenger_post", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",
               "update_handoff_python", "update_handoff_flutter", "update_leftovers_python",
               "update_leftovers_flutter", "version_back_python", "version_back_flutter", r"play_history_\d{4}")
@@ -84,6 +84,7 @@ _CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
+_TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v4.9.2: unlock pace of public profiles
 _PICTURE_FILE = re.compile(r"store_pictures\.db(?:-wal)?", re.IGNORECASE)
 _SHOT_FILE = re.compile(r"screenshots-[\w.-]+\.zip", re.IGNORECASE)
 _LOG_FILE = re.compile(r"steam_idle\.log(?:\.\d+)?", re.IGNORECASE)
@@ -138,6 +139,8 @@ def files_of(place: str, folder: Path) -> Iterator[str]:
         yield from _plain(folder, _CACHE_FILE)
         for name in _plain(folder / "cover_cache", _COVER):
             yield os.path.join("cover_cache", name)
+        for name in _plain(folder / "pace_templates", _TEMPLATE):
+            yield os.path.join("pace_templates", name)
     elif place == PICTURES:
         yield from _plain(folder, _PICTURE_FILE)
     elif place == SAVES:
@@ -338,7 +341,7 @@ def make_plan(targets: Mapping[str, str], settings: Any) -> Plan:
 
 def check_inside(steps: list[Step]) -> None:
     """Nobody can carry a box into itself."""
-    trees = [s.src / d for s in steps for d in (_DATA_DIRS if s.place == DATA else ("cover_cache",)
+    trees = [s.src / d for s in steps for d in (_DATA_DIRS if s.place == DATA else ("cover_cache", "pace_templates")
                                                 if s.place == CACHE else ())]
     trees += [Path(e.path) for s in steps if s.place == SAVES for e in _names(s.src) if _SAVE_DIR.fullmatch(e.name)]
     for step in steps:

@@ -28,7 +28,6 @@ from typing import Callable, Optional
 WM_NULL = 0x0000
 WM_DESTROY = 0x0002
 WM_CLOSE = 0x0010
-WM_COMMAND = 0x0111
 WM_USER = 0x0400
 WM_LBUTTONUP = 0x0202
 WM_LBUTTONDBLCLK = 0x0203
@@ -176,15 +175,6 @@ def open_taskbar_settings() -> None:
     os.startfile(TASKBAR_SETTINGS)  # type: ignore[attr-defined]
 
 
-def refresh_pause(cost: float, hidden: bool) -> float:
-    """Seconds until menu and tooltip are refreshed again. ``cost``: how long that held up the program.
-
-    A big library costs a tenth of a second, which would be felt in an open window. That window
-    shows the numbers itself, so there the icon has time.
-    """
-    return min(30.0, max(3.0, cost * 100)) if hidden else 30.0
-
-
 class TrayIcon:
     """The notification-area icon. Create, :meth:`start`, then :meth:`stop` on exit.
 
@@ -248,15 +238,6 @@ class TrayIcon:
     def set_menu(self, items: list[MenuItem]) -> None:
         with self._lock:
             self._menu = list(items)
-
-    def set_tooltip(self, text: str) -> None:
-        text = clip(text, TIP_MAX)
-        if text == self._tooltip:
-            return
-        self._tooltip = text
-        if self._added:
-            nid = self._nid(NIF_TIP | NIF_SHOWTIP)
-            self._shell32.Shell_NotifyIconW(NIM_MODIFY, ctypes.byref(nid))
 
     def check(self) -> None:
         """Puts the icon back if Windows lost it. The tray thread does it: a busy Explorer must not hold up the window."""

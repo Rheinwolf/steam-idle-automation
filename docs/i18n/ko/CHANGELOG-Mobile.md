@@ -4,6 +4,32 @@
 
 휴대폰 앱은 PC 프로그램과 같은 버전 번호를 쓰며 릴리스마다 새로 빌드됩니다. 여기에 없는 버전은 앱에 변경 사항이 없습니다.
 
+## [4.9.8] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.9.6] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
+
+## [4.9.5] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.9.2] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+## [4.9.0] – 2026-12-25
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+
+- **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.8.9] – 2026-12-25
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

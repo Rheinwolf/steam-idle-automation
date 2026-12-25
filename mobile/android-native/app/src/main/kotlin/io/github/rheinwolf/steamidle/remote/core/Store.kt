@@ -7,6 +7,8 @@ import android.util.AtomicFile
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
+import java.security.GeneralSecurityException
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -72,12 +74,32 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
         }
     }
 
-    @Synchronized fun pcs(): List<Pc> = read("pcs").list("pcs").map(Pc::of)
-    @Synchronized fun change(work: (List<Pc>) -> List<Pc>): List<Pc> = work(pcs()).also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
+    /** Every PC gets a secret of this phone's own right here, so that app and service can never make two. */
+    @Synchronized fun pcs(): List<Pc> = read("pcs").list("pcs").map(Pc::of).let { l -> if (l.any { it.key.isEmpty() }) write(l) else l }
+    @Synchronized fun change(work: (List<Pc>) -> List<Pc>): List<Pc> = write(work(pcs()))
+    private fun write(pcs: List<Pc>) = pcs.map { if (it.key.isEmpty()) it.copy(key = random(32).b64()) else it }.also { list -> write("pcs", JSONObject().put("pcs", JSONArray(list.map(Pc::json)))) }
     fun update(id: String, work: (Pc) -> Pc): List<Pc> = change { l -> l.map { if (it.id == id) work(it) else it } }
 
     @Synchronized fun prefs(): Prefs = Prefs.of(read("prefs"))
-    @Synchronized fun save(p: Prefs) = write("prefs", p.json())
+    @Synchronized fun save(p: Prefs) { write("prefs", p.json()); chats.values.forEach { it.tune(p) } }
+
+    private val chats = HashMap<String, ChatClient>()
+
+    /** The messenger of a PC. App and service share this one, otherwise they would overwrite each other's letters. */
+    @Synchronized fun chat(id: String): ChatClient = chats.getOrPut(id) {
+        val name = "chat-$id"
+        lateinit var one: ChatClient
+        ChatClient(read(name), keep = { state -> keep(id, one, state) }).also { one = it; it.tune(prefs()); known.remove(name) }
+    }
+
+    @Synchronized private fun keep(id: String, who: ChatClient, state: JSONObject) {
+        if (chats[id] !== who) return // forgotten meanwhile
+        try { write("chat-$id", state) } catch (e: GeneralSecurityException) { throw IOException(e) } finally { known.remove("chat-$id") }
+    }
+
+    @Synchronized fun forgetChat(id: String) { chats.remove(id); AtomicFile(File(folder, "chat-$id")).delete() }
+
+    private fun ChatClient.tune(p: Prefs) { receipts = p.chatReceipts; keyDays = p.chatKeyDays; keepDays = p.chatKeepDays }
 
     @Synchronized fun watch(id: String): Watch = read("watch").obj(id).let { Watch(it.optInt("seq", -1), it.optLong("ok"), it.optBoolean("alerted")) }
     @Synchronized fun save(id: String, w: Watch?) =

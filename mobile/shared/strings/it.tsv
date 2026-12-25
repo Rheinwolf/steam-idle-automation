@@ -477,12 +477,138 @@ term_wrap	Vai a capo
 back	Indietro
 allow	Consenti
 pair_again	Questa app è stata rifatta da zero. Associa di nuovo il PC: sul PC apri Impostazioni → Telecomando del telefono e scansiona il codice QR. Sul PC non cambia nulla.
-net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.
+upd_title	Aggiornamenti dell'app
+upd_auto	Installa da sola (consigliato)
+upd_load	Scarica, poi chiedi
+upd_tell	Solo avvisami
+upd_off	Disattivato
+upd_new	È arrivata la versione %1$s
+upd_current	L'app è aggiornata
+upd_checked	Ultimo controllo: %1$s
+upd_look	Controlla ora
+upd_looking	Cerco una nuova versione…
+upd_get	Scarica e installa
+upd_loading	Scaricamento… %1$s
+upd_ready	Scaricata e controllata
+upd_install	Installa ora
+upd_installing	Installazione… L'app si chiude per un momento.
+upd_skip	Salta questa versione
+upd_allow	Perché l'app possa aggiornarsi da sola, permettile una volta di installare app.
+upd_silent	Dopo, Android non chiede più.
+upd_asks	Questa versione di Android chiede comunque prima di ogni aggiornamento.
+upd_tap	La versione %1$s è scaricata. Tocca per installarla.
+upd_done	L'app si è aggiornata alla versione %1$s.
+upd_every	Controlla ogni
+upd_wifi	Scarica solo con il Wi-Fi
+upd_when	Installa da sola
+upd_unused	Appena non usi l'app
+upd_night	Di notte, dalle 2 alle 5
+upd_charging	Installa solo durante la ricarica
+upd_tell_after	Avvisami dopo un aggiornamento
+upd_err_net	GitHub non è raggiungibile in questo momento.
+upd_err_file	Il file scaricato non è autentico o è danneggiato. È stato eliminato.
+upd_err_space	Non c'è abbastanza spazio libero per l'aggiornamento.
+upd_err_install	Android non ha installato l'aggiornamento. %1$s
+upd_iphone	Un iPhone non permette a un'app installata dal computer di aggiornarsi da sola. Scarica il file sul computer e installalo come la prima volta, per esempio con Sideloadly. I tuoi PC associati restano.
+upd_file	Scarica il file
+upd_tell_new	Avvisami delle nuove versioni
 notify_blocked	Android blocca le notifiche di questa app. Consentile nelle impostazioni del telefono.
 live_update	Avanzamento in diretta
 live_update_hint	Mostra nella barra di stato e nella schermata di blocco a che punto è il PC mentre i giochi sono in esecuzione.
 wallpaper	Colori dallo sfondo
 scheme_system	Come il telefono
+fleet_role_read	Solo lettura
+fleet_role_control	Controllo
+fleet_role_admin	Admin
+fleet_roles	Solo lettura: vede tutto, non cambia nulla. Controllo: avvia e ferma cose su questo PC. Admin: può anche gestire gli altri telefoni.
+fleet_shared	Browser o app più vecchia (codice comune)
+fleet_seen	Visto l'ultima volta %1$s · %2$s
+fleet_never	Non ancora visto
+fleet_rename	Rinomina
+fleet_name	Nome di questo telefono
+fleet_remove	Scollega
+fleet_remove_ask	Scollegare %1$s? È fuori subito, anche fuori casa. Gli altri telefoni restano. Il codice di associazione cambia, quindi browser e app più vecchie hanno bisogno di quello nuovo.
+fleet_shared_ask	Rinnovare il codice comune? Browser e app più vecchie avranno bisogno di quello nuovo. I telefoni con una chiave propria restano.
+fleet_removed	%1$s è scollegato.
+fleet_admin_ask	Rendere %1$s admin? Potrà scollegare altri telefoni e cambiarne i diritti.
+fleet_way_home	Wi-Fi (a casa)
+fleet_way_other	un'altra rete
+fleet_out_title	Questo telefono è stato scollegato
+fleet_out_text	%1$s non fa più entrare questo telefono. Non si è rotto nulla: associalo di nuovo quando vuoi, oppure rimuovi il PC qui.
+fleet_title	Gestisci telefoni
+fleet_mine	Diritti di questo telefono
+fleet_me	questo telefono
+ch_title	Messenger
+ch_hint	Scrivere dal PC ai telefoni e viceversa, a tu per tu o in gruppo. Non serve a nessuno. C'è lo stesso.
+ch_empty	Ancora nessuno. Associa un telefono e apri lì il messenger una volta.
+ch_no_msgs	Ancora niente. Di' qualcosa di storico.
+ch_input	Messaggio
+ch_send	Invia
+ch_secret	Top secret
+ch_covered	Top secret. Tocca per leggere.
+ch_burn	Autodistruzione
+ch_burn_0	Mai
+ch_burn_10	10 secondi
+ch_burn_60	1 minuto
+ch_burn_3600	1 ora
+ch_burn_86400	1 giorno
+ch_day_7	7 giorni
+ch_day_14	14 giorni
+ch_day_30	30 giorni
+ch_day_90	90 giorni
+ch_day_365	1 anno
+ch_waiting	In attesa
+ch_sent	Inviato
+ch_failed	Non consegnato
+ch_read	Letto
+ch_group_new	Nuovo gruppo
+ch_group_name	Nome del gruppo
+ch_group_edit	Modifica gruppo
+ch_group_left	Non fai più parte di questo gruppo.
+ch_group_owner	Solo il dispositivo che ha creato il gruppo può modificarlo.
+ch_delete_chat	Elimina chat
+ch_delete_chat_ask	Eliminare questa chat su questo dispositivo? Gli altri tengono la loro. Così esci da un gruppo.
+ch_delete_msg	Elimina messaggio
+ch_delete_msg_ask	Eliminare questo messaggio? Se è tuo, sparisce anche dagli altri.
+ch_copy	Copia
+ch_you	Tu
+ch_gone	Questo dispositivo non è più associato. Puoi ancora leggere la chat.
+ch_no_rights	Il PC non permette a questo telefono di scrivere.
+ch_number	Numero di sicurezza
+ch_number_hint	Confronta queste cifre sui due dispositivi. Se sono uguali, nessuno sta in mezzo.
+ch_number_same	I numeri sono uguali
+ch_unchecked	Cifrato, numero non ancora confrontato
+ch_checked	Cifrato e confrontato
+ch_key_new	%1$s mostra una nuova chiave. Dopo una reinstallazione è normale, altrimenti è sospetto. Nulla parte finché non accetti.
+ch_key_accept	Accetta la nuova chiave
+ch_safe	Cosa è protetto
+ch_safe_1	Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo.
+ch_safe_2	Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
+ch_safe_3	Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ciò che qualcuno registra oggi fra qualche settimana non si apre più, nemmeno con un dispositivo rubato.
+ch_safe_4	Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
+ch_safe_5	Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+ch_off_pc	Il messenger è disattivato sul PC.
+ch_missing	Il PC non offre il messenger. Serve la versione 4.9.6 o successiva, una connessione cifrata e il messenger attivo nelle impostazioni.
+ch_note_one	Nuovo messaggio
+ch_note_from	Nuovo messaggio da %1$s
+ch_note_many	Nuovi messaggi: %1$s
+ch_wipe	Distruggi tutti i messaggi
+ch_wipe_ask	Eliminare tutti i messaggi su questo dispositivo? Non si torna indietro, nemmeno per le spie.
+ch_earlier	Messaggi precedenti
+chat_note	Notifica per i nuovi messaggi
+chat_note_off	Nessuna
+chat_note_some	Solo che ce n'è uno
+chat_note_name	Chi scrive
+chat_note_full	Anche il testo
+chat_receipts	Mostra agli altri cosa ho letto
+chat_secret	Copri i nuovi messaggi (top secret)
+chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
+chat_key_days	Nuova chiave delle lettere dopo
+chat_keep_days	Elimina i messaggi su questo dispositivo dopo
+ch_day_1	1 giorno
+chat_shots	Niente screenshot delle chat
+chat_shade	Copri le chat nel selettore delle app
+net_ask	Android chiede il permesso prima che un’app possa raggiungere i dispositivi della rete di casa. Senza questo permesso l’app non trova il PC a casa.
 net_state_offline	Senza internet da %s. I giochi continuano.
 net_good	Il PC era offline, ma va tutto bene
 net_good_sub	I giochi non se ne sono nemmeno accorti.

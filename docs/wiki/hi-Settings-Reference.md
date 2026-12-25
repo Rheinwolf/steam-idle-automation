@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: अवलोकन आने के बाद प्रतीक्षा, सेकंड में (0–120) |
 | `start_pause_seconds` | `2` | `staged`: दो हिस्सों के बीच सेकंड (0–60) |
 | `start_limit_seconds` | `90` | `staged`: इतने सेकंड बाद अवलोकन के बिना आगे बढ़ें (10–600) |
+| `start_pages` | `quiet` | अवलोकन के पीछे के पेज: `quiet` = शुरू होने के बाद शांत पल में बनाएँ (अनुशंसित) · `needed` = केवल जब मैं उन्हें खोलूँ (मेमोरी बचती है) · `together` = विंडो दिखने से पहले सभी (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: अगले पेज से पहले माउस का विराम (सेकंड) (0–30) (4.9.4) |
 | `close_action` | पूछें | विंडो का X क्या करे: `ask` (पूछें), `tray` (घड़ी के पास चलता रहे) या `quit` (बंद करें) |
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
 | `tray_always` | चालू | प्रोग्राम चलने तक घड़ी के पास आइकन हमेशा दिखाएँ (4.3.0) |
@@ -185,6 +187,16 @@
 | `dlc_retry_days` | 7 | ऐसे गेम फिर जाँचें (दिनों बाद) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam में DLC खोलने के बाद फिर जाँचें (मिनट) (4.8.3) |
 | `dlc_price_hours` | 24 | गायब DLC की कीमतें रखें (घंटे) (4.8.3) |
+| `achs_on` | चालू | उपलब्धि विंडो में "सेट" पेज (4.9.7) |
+| `achs_run` | चालू | अपने आप चलने पर भी लक्ष्य माने जाएँ (4.9.7) |
+| `achs_goal` | 100 | प्रति सेट लक्ष्य (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | प्रति DLC सेट लक्ष्य (%) (4.9.7) |
+| `achs_pick` | common | 100 % से कम पर कौन सी पहले: `common` = सबसे आम पहले (अनुशंसित), `rare` = सबसे दुर्लभ पहले, `order` = गेम के क्रम में, `random` = यादृच्छिक (4.9.7) |
+| `achs_sort` | steam | सेट का क्रम: `steam` = Steam जैसा, `name` = नाम से, `least` = सबसे कम प्रगति पहले, `most` = सबसे ज़्यादा प्रगति पहले, `size` = सबसे बड़ा सेट पहले (4.9.7) |
+| `achs_show` | all | शुरू में दिखने वाले सेट: `all` = सभी सेट, `open` = अभी बाकी, `done` = लक्ष्य पर, `closed` = पहुँच से बाहर (4.9.7) |
+| `achs_single` | चालू | एक ही सेट वाले गेम के लिए भी (4.9.7) |
+| `achs_column` | चालू | उपलब्धि सूची में "सेट" स्तंभ (4.9.7) |
+| `achs_english` | बंद | सेट के नाम अंग्रेज़ी में (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
 | `limit_watch` | चालू | जब मैं खुद गेम शुरू करूँ और Steam की सभी जगहें भरी हों तो बताएँ (4.4.2) |
 | `limit_watch_action` | `room` | तब क्या होता है: `tell` = केवल बताएँ / `room` = बताएँ, और एक आइडल गेम जगह दे |
@@ -240,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | पहली उपलब्धि से पहले प्रतीक्षा (मिनट) |
 | `ach_pace_friend` | – | मित्र (SteamID64, प्रोफ़ाइल लिंक या कस्टम नाम) |
 | `ach_pace_friend_speed` | 1 | गति (2 = मित्र से दोगुनी तेज़) |
-| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `skip` = लॉक ही रहने दें |
+| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `blend` = बीच में अनलॉक करें, जहाँ विश्वव्यापी दर ठीक बैठे / `skip` = लॉक ही रहने दें |
 | `ach_pace_fallback` | `global` | जब प्रोफ़ाइल किसी गेम का कुछ न दिखाए: `global` = विश्वव्यापी दरें इस्तेमाल करें / `skip` = गेम को न छेड़ें |
+| `ach_pace_more` | – | और प्रोफ़ाइल (अल्पविराम से अलग) (4.9.2) |
+| `ach_pace_pick` | `first` | कई प्रोफ़ाइल होने पर: `first` = पहली उपयुक्त प्रोफ़ाइल लें / `most` = सबसे ज़्यादा उपलब्धियों वाली लें (4.9.2) |
+| `ach_pace_take` | `both` | प्रोफ़ाइल से लें: `both` = क्रम और विराम / `order` = केवल क्रम (4.9.2) |
+| `ach_pace_stretch` | `speed` | एक गेम की अवधि: `speed` = प्रोफ़ाइल जैसी, गति के अनुसार बदली हुई / `total` = नीचे तय समय तक खींचें या घटाएँ (4.9.2) |
+| `ach_pace_min_cover` | 20 | प्रोफ़ाइल में अनलॉक समय वाली कितनी उपलब्धियाँ हों (%, 0 = कोई भी) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | इससे ज़्यादा एक साथ मिली हों तो प्रोफ़ाइल छोड़ें (%, 100 = कभी नहीं) (4.9.2) |
+| `ach_pace_keep_days` | 30 | टेम्पलेट रखें (दिन, 0 = हर बार Steam से पूछें) (4.9.2) |
+| `ach_pace_night` | बंद | रात में कुछ अनलॉक न करें (4.9.2) |
+| `ach_pace_night_from` | 23 | शांति शुरू (बजे) (4.9.2) |
+| `ach_pace_night_to` | 7 | शांति समाप्त (बजे) (4.9.2) |
+| `ach_pace_night_spread` | 45 | रात के बाद यादृच्छिक रूप से … मिनट तक बाद में जारी रखें (4.9.2) |
+| `ach_pace_games` | – | इस गेम के लिए अलग प्रोफ़ाइल (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | सबसे तेज़ 100 %: क्रम (`effort`, `rarest`, `open`, `progress`, `hours`), बची उपलब्धियों की अधिकतम संख्या, न्यूनतम दर, न्यूनतम प्रगति, कौन से गेम छोड़ने हैं, दुर्लभ का वज़न |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | दुनिया भर की दरें कितने दिन मान्य रहें, एक साथ पढ़े जाने वाले गेम, दो अनुरोधों के बीच विराम |
 | `ach_guide_*` | `steam` | गाइड की खोज: साइट (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), अपना पता, अतिरिक्त शब्द, सटीक वाक्यांश, Steam पर क्रम |
@@ -369,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | इनके सेव भी खोजें (अनुशंसित) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | वे गेम जिन्हें आपने खुद Steam में जोड़ा (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam में छिपाए गए भी (4.9.3) |
+| `savegame_nonsteam_unknown` | true | सेव की जगह पता न हो तब भी दिखाएँ (4.9.3) |
+| `savegame_nonsteam_match` | folder | डेटाबेस में खोजें (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | केवल Steam संस्करण वाली जगहें भी जाँचें (4.9.3) |
+| `savegame_nonsteam_folders` | [] | अन्य गेम वाले फ़ोल्डर (; से अलग) (4.9.3) |
+| `savegame_own_games` | [] | अपने गेम (4.9.3) |
+| `savegame_registry_machine` | true | PC के सभी उपयोगकर्ताओं की कुंजियाँ भी (वापस लाने के लिए एडमिन अधिकार चाहिए) (4.9.3) |
+| `savegame_registry_mode` | merge | वापस लाते समय (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | सुरक्षा सीमा – प्रति गेम अधिकतम KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | सरल शब्दों में सेव फ़ाइलें, चीट मेनू और मॉड (4.0.0) |
@@ -463,6 +498,26 @@
 | `remote_relay_actions` | on | घर से बाहर भी नियंत्रण करें (बंद: केवल देखें) |
 | `remote_relay_login` | on | घर से बाहर भी Steam साइन-इन |
 | `remote_relay_log` | on | घर से बाहर भी लॉग दिखाएँ |
+| `remote_phones` (4.9.5) | – | जुड़े फ़ोन, उनकी चाबियाँ और अधिकार, एन्क्रिप्ट करके सहेजे गए |
+| `remote_new_role` | `control` | नए जोड़े गए फ़ोन के अधिकार (`read`, `control`) |
+| `remote_relay_admin` | चालू | एडमिन फ़ोन घर से बाहर भी फ़ोन प्रबंधित कर सकते हैं |
+| `remote_control_login` | चालू | “नियंत्रण” वाले फ़ोन Steam में साइन इन भी कर सकते हैं |
+| `remote_read_log` | चालू | “केवल देखना” वाले फ़ोन लॉग देख सकते हैं |
+| `remote_phone_note` | चालू | फ़ोन जुड़ने पर इस PC पर संदेश |
+| `remote_away_days` | 0 | इतने दिन न दिखे फ़ोन साइन ऑफ़ करें (0 = कभी नहीं) |
+| `chat_on` (4.9.6) | चालू | इस पीसी और फ़ोन के बीच मैसेंजर |
+| `chat_between` | चालू | फ़ोन आपस में लिख सकते हैं |
+| `chat_read_only` | चालू | केवल देखने वाले फ़ोन लिख सकते हैं |
+| `chat_road` | चालू | बाहर भी, आपके Cloudflare मेलबॉक्स से |
+| `chat_receipts` | चालू | दूसरों को दिखाएँ कि मैंने क्या पढ़ा |
+| `chat_sound` | चालू | नए संदेश पर ध्वनि |
+| `chat_secret` | बंद | नए संदेश ढकें (अति गोपनीय) |
+| `chat_enter` | चालू | Enter भेजता है, Shift + Enter नई पंक्ति देता है |
+| `chat_note` | `name` | नए संदेश की सूचना (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | नए संदेश पढ़ने के बाद नष्ट हों (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | इस डिवाइस के संदेश इतने समय बाद हटाएँ (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | न पहुँचे संदेश रुकते हैं (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | नई पत्र-कुंजी इतने समय बाद (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | पिंग का इतिहास रखें |
 | `ping_keep_days` | 365 | पिंग कितने दिन रखें. 0 = हमेशा। अधिक से अधिक सबसे नए 4,000 माप रखे जाते हैं। |
 | `push_enabled` (4.3.1) | बंद | फ़ोन पर संदेश भेजें |
@@ -477,6 +532,19 @@
 | `push_alarm_loud` | बंद | ऑफ़लाइन अलार्म तब भी बज सकता है |
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `started` = कुछ शुरू हुआ |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
+| `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: आपके बॉट का टोकन / चैट का नंबर या @चैनल / समूह का विषय (नंबर, 0 = नहीं) |
+| `out_home_way` | `panel` | Home Assistant: किस रूप में पहुँचे: `panel` = Home Assistant में सूचना, `notify` = किसी डिवाइस पर संदेश (notify), `event` = ऑटोमेशन के लिए इवेंट, `webhook` = वेबहुक (बिना टोकन) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant का पता / लंबी अवधि का एक्सेस टोकन / सेवा, जैसे mobile_app_my_phone / वेबहुक की ID (गुप्त रखें) |
+| `out_web_url` / `out_web_token` | – | आपका अपना पता (वेबहुक): पता (https://…) / एक्सेस टोकन (वैकल्पिक, Bearer के रूप में) |
+| `out_web_form` | `json` | प्रारूप: `json` = सभी विवरण वाला JSON, `slack` = Slack (Mattermost, Rocket.Chat भी), `text` = सादा पाठ |
+| `out_home_alive` / `out_web_alive` | 0 | जीवित होने का संकेत हर (मिनट, 0 = नहीं) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | बंद / 22 / 8 | शांत समय: बिना आवाज़ आते हैं / शांति शुरू (बजे) / शांति समाप्त (बजे) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / बंद / 200 | पूरे हुए गेम इकट्ठा करें (मिनट, 0 = तुरंत) / इस PC का नाम बताएँ / प्रतिदिन अधिकतम संदेश |
 | `phone_login` (4.4.6) | चालू | फ़ोन से Steam साइन-इन: फ़ोन से साइन-इन की अनुमति दें |
 | `phone_login_keep` | चालू | यह साइन-इन एन्क्रिप्ट करके रखें और अपने-आप नवीनीकृत करें |
 | `phone_login_notify` | चालू | साइन-इन की ज़रूरत होने पर फ़ोन को बताएँ |
@@ -564,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | Steam के सहेजने तक प्रतीक्षा के सेकंड |
 | `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | अनलॉक/लॉक से पहले पूछें / वैश्विक प्रतिशत लोड करें |
-| `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | संरक्षित अचीवमेंट फिर भी बदलें |
+| `achv_allow_closed` | `false` | गायब DLC और संग्रहीत उपलब्धियाँ भी आज़माएँ (4.9.7) |

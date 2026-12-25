@@ -121,13 +121,12 @@ class MarketWatchMixin:
     def _watch_tell(self, alarms: list[mw.Alarm]) -> None:
         late = any(time.time() - a.time > LATE for a in alarms)
         title, text = message(self.t, alarms, late)
-        named = phone_push.options_from(self.settings)["push_names"]
-        self._watch_say(title, text, "" if named else self.t("mw_msg_unnamed", n=num(self.t, len(alarms))))
+        self._watch_say(title, text, self.t("mw_msg_unnamed", n=num(self.t, len(alarms))))
 
-    def _watch_say(self, title: str, text: str, through_server: str = "") -> None:
+    def _watch_say(self, title: str, text: str, unnamed: str = "") -> None:
         """Only words: into the log, onto the screen and to the phone. Nobody buys or sells anything here.
 
-        ``through_server``: said instead on the way through the ntfy server, for whoever wants no names there."""
+        ``unnamed``: said instead on the ways through foreign servers where the person wants no names."""
         opts = self.market_watch.options()
         self.log("🔔 " + title + ": " + text.replace("\n", " · "))
         if opts["mw_desktop"]:
@@ -135,7 +134,9 @@ class MarketWatchMixin:
         if opts["mw_phone"]:
             if self._remote is not None:
                 self._remote.feed.emit("notice", title=title, text=text)
-            self.phone_push.send("price", title, through_server or text)
+            named = phone_push.options_from(self.settings)["push_names"]
+            self.phone_push.send("price", title, text if named else unnamed or text)
+        self.outlets.send("price", title, text, unnamed or None)        # Discord and the like have switches of their own
 
     def watch_test(self) -> None:
         """What an alarm looks like, on every way that is switched on."""

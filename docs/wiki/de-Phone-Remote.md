@@ -87,6 +87,36 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.
 
+## Die Android-App aktualisiert sich selbst (4.9.0)
+
+- **Updates von selbst (Android):** Die App sucht auf GitHub nach einer neuen Version, lädt sie und installiert sie. Erlaube ihr einmal, Apps zu installieren; ab Android 12 fragt sie danach nicht mehr. Auf älteren Handys fragt Android jedes Mal. Der Knopf für sofort steht ganz oben unter „Was ist neu“.
+- **Wie du es magst:** Von selbst installieren, laden und fragen, nur Bescheid sagen oder aus. Unter „Erweitert“: wie oft sie nachsieht, nur im WLAN, wann sie installieren darf, nur beim Laden des Akkus.
+- **Geprüft, bevor sie installiert:** Die App vergleicht die Prüfsumme der Datei mit der von GitHub und die Signatur mit ihrer eigenen. Passt etwas nicht, wird die Datei gelöscht.
+- **iPhone:** Apple lässt nicht zu, dass sich eine vom Computer installierte App selbst ersetzt. Die App sagt, wenn es eine neue Version gibt, und führt zur Datei.
+
+## Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten (4.9.5)
+
+- **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.
+- **Rechte:** Nur lesen, Steuern oder Admin, für jedes Handy. Nur ein Admin-Handy darf die anderen verwalten. Der PC prüft die Rechte bei jeder einzelnen Anfrage; die App blendet nur aus, was nicht erlaubt ist.
+- **Abgemeldet heißt draußen, auch unterwegs:** Jedes Handy hat jetzt einen eigenen Schlüssel zum PC und zum Cloudflare-Postfach. Bisher hat ein neuer Code das Postfach für alte Handys nicht geschlossen. Ein älteres Postfach lässt der PC einmal neu einrichten, die Handys merken davon nichts.
+- **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
+- **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
+
+## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
+
+- **Schreibt euch:** Die neue Seite *Messenger* schickt Nachrichten vom PC zum Handy und zurück. Bei mehreren Handys gibt es Einzelchats und Gruppen, auch von Handy zu Handy. Zuhause übers WLAN, unterwegs über dein eigenes Cloudflare-Postfach.
+- **Ende-zu-Ende verschlüsselt:** Das Gerät des Absenders versiegelt jede Nachricht, und nur die Empfänger bekommen sie auf. Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte. Alte Schlüssel werden regelmäßig weggeworfen, und ein abgemeldetes Handy bekommt keine neuen Nachrichten.
+- **Streng geheim:** Nachrichten verdecken, bis jemand darauf tippt, sie nach dem Lesen zerstören lassen, eine 60-stellige Sicherheitsnummer vergleichen oder alles mit einem Knopf vernichten.
+- **Du entscheidest:** Was eine Meldung verrät, ob andere sehen, dass du etwas gelesen hast, wie lange Nachrichten bleiben und wie oft die Schlüssel wechseln. „Was geschützt ist“ sagt in der App, was sicher ist und was nicht.
+
+**Was geschützt ist**
+
+- Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte.
+- Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
+- Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
+- Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
+- Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+
 ## iPhone-App mit Liquid Glass (3.8.5)
 
 - Seit 3.8.5 ist die iPhone-App nativ (SwiftUI). Auf **iOS 26** erscheint sie in Apples *Liquid Glass*, auf iOS 17–18 in Milchglas. `…-iOS-unsigned.ipa` wie gewohnt mit Sideloadly installieren – die gekoppelten PCs bleiben.

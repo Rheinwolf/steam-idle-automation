@@ -314,12 +314,6 @@ def modern_version(msg: Any) -> Optional[str]:
     return None
 
 
-def clean_blocked(value: Any) -> list[str]:
-    """Known tool names of the ``ai_blocked_tools`` setting, in the order of ``TOOLS``."""
-    given = {str(x) for x in value} if isinstance(value, (list, tuple, set)) else set()
-    return [t["name"] for t in TOOLS if t["name"] in given]
-
-
 def _num(value: Any, default: float = 0.0) -> float:
     try:
         return float(value)

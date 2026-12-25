@@ -27,6 +27,13 @@ Dla trybu Osiągnięcia: kolejność i przerwy odpowiadają prawdziwemu przejśc
 - **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
 - **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
 
+## Tempo odblokowywania według prawdziwych profili (4.9.2)
+
+- **Kilka profili:** Do pięciu publicznych profili może służyć jako szablon. Aplikacja bierze pierwszy pasujący albo ten z największą liczbą osiągnięć. Pomija profile prywatne, ze zbyt małą liczbą godzin odblokowania oraz takie, w których większość osiągnięć przyszła w tej samej chwili.
+- **Pasuje do twojego czasu:** Przejmij kolejność i przerwy albo tylko kolejność, a cały szablon rozciągnij lub skróć do wybranych godzin. Osiągnięcia, których profil nie ma, mogą wejść pomiędzy, gdzie pasuje ich wskaźnik światowy. Na życzenie w nocy nic się nie odblokowuje.
+- **Podgląd dla gry:** „Szablon tempa” w osiągnięciach gry pokazuje kolejność, przerwę i przewidywany czas, zanim cokolwiek się stanie. Każda gra może mieć własny profil.
+- **Zapisuje się niewiele:** Tylko nazwy osiągnięć i sekundy między nimi, bez nazwy, bez SteamID, bez daty. Wstrzymana gra idzie dalej z tym samym szablonem, także offline (30 dni, do ustawienia, do usunięcia na stronie pamięci podręcznej).
+
 ## Najszybsze 100 %, szukanie poradników i osiągnięcia w czasie (4.0.8)
 
 - **Która gra jest prawie ukończona?** *Najszybsze 100 % …* w przeglądzie i w statystykach układa nieukończone gry według tego, ile jeszcze zostało, na podstawie światowych wskaźników odblokowań brakujących ci osiągnięć. Wysiłek to liczba punktów do porównywania gier, a nie liczba godzin.
@@ -70,3 +77,11 @@ Z kluczem API widzisz *odblokowane / wszystkie* dla każdej gry od razu, a gry z
 Prawy klik na grze → *Edytuj statystyki (zmień wartości) …* otwiera wszystkie statystyki gry: nazwę, bieżącą wartość, wartość domyślną i limity ustalone przez grę. Stuknij wiersz, wpisz nową wartość (`1 000`, `1,5` i `1.5` działają) i naciśnij *Zapisz*. Zanim cokolwiek trafi do Steam, program sprawdza zasady gry: poniżej minimum, powyżej maksimum lub mniej niż wcześniej przy statystyce, która może tylko rosnąć, jest blokowane; skok większy, niż gra pozwala na zapis, albo bardzo duża zmiana wyświetla ostrzeżenie. 🔒 oznacza chronione statystyki (zmienić je może tylko serwer gry), ⌀ średnie (tylko do odczytu).
 
 Przed każdym zapisem stare wartości trafiają do `stats_backups/<AppID>/` w folderze danych; *Kopia zapasowa …* je przywraca. *Zresetuj wszystko …* (najpierw włącz w ustawieniach) resetuje każdą statystykę, na życzenie także każde osiągnięcie – Steam nie może tego cofnąć. Wszystkie opcje są w *Ustawienia → Edytor statystyk i osiągnięć*; zobacz [opis ustawień](pl-Settings-Reference).
+
+## Zestawy osiągnięć z celami (4.9.7)
+
+- **Karta „Zestawy”:** Kliknij grę prawym przyciskiem → osiągnięcia → „Zestawy”. Każda aktualizacja, DLC lub klasa, którą Steam podaje jako zestaw, ma własny wiersz z paskiem, tym, czego brakuje, i tym, co nieosiągalne.
+- **Cel dla zestawu:** 50%, liczba albo 0, by go nie ruszać. „Odblokuj do celu” odblokowuje dokładnie tyle, domyślnie najpierw najczęstsze.
+- **Tryb automatyczny się tego trzyma:** Gdy wszystkie zestawy są u celu, gra zostaje odhaczona, a miejsce dostaje następna. Nowy cel otwiera ją ponownie.
+- **Ręcznie też:** Osiągnięcia z brakującego DLC i zarchiwizowane mają znak 🧩 i są pomijane przy ręcznym odblokowywaniu, tak jak dotąd w trybie automatycznym.
+- **Uczciwy wynik:** Po zapisie program sprawdza jeszcze raz i podaje, ile Steam pominął, odrzucił lub cofnął.

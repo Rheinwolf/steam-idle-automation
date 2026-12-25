@@ -1,5 +1,7 @@
 package io.github.rheinwolf.steamidle.remote.core
 
+import android.os.Build
+import io.github.rheinwolf.steamidle.remote.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -11,6 +13,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import java.net.DatagramPacket
@@ -30,13 +33,19 @@ class RoadError(val code: String) : Offline(code) {
 }
 
 /** [serverTime]: lets the app correct its clock. [otp] false: this PC takes no one-time codes. */
-class WrongCode(val serverTime: Long?, val otp: Boolean) : ApiError("auth")
+class WrongCode(val serverTime: Long?, val otp: Boolean, val signedOut: Boolean = false) : ApiError("auth")
+
+/** Somebody signed this phone off, on the PC or on an admin phone. */
+class SignedOut : ApiError("signed out")
 class Locked : ApiError("locked")
 class TooNew : ApiError("api")
 
 /** The PC showed another certificate than the paired one and could not prove it is its own. The user has to pair again. */
 class WrongCert(val seen: String) : ApiError("cert")
 class Refused(val code: Int, text: String) : ApiError(text)
+
+/** How this phone introduces itself. */
+object ThisPhone { @Volatile var name: String = Build.MODEL.orEmpty() }
 
 private class Way(val far: Boolean, val until: Long)
 
@@ -46,13 +55,18 @@ private class Way(val far: Boolean, val until: Long)
  * Only the paired certificate is accepted; for a renewed one the PC has to show a proof made with the pairing secret.
  * With a secret every call carries a one-time code instead of the pairing code. A PC that does not answer is looked for
  * in the home network, or asked through the mailbox. A command is never sent twice.
+ *
+ * Since v4.9.5 the shared pairing code only opens the door: the phone brings a secret of its own ([settle]) and signs
+ * with that from then on, so the PC can give it rights of its own and sign off this phone alone.
+ *
+ * [keep] stores what the PC taught about itself.
  */
 class Api(
     private var pc: Pc,
-    private val onPin: (String) -> Unit = {},
-    private val onHost: (String) -> Unit = {},
+    private val keep: ((Pc) -> Pc) -> Unit = {},
 ) {
-    private val secret get() = pc.secret
+    private val secret get() = pc.sign
+    private fun learn(work: (Pc) -> Pc) { pc = work(pc); keep(work) }
 
     companion object {
         /** `auto`, `home` (never through the mailbox) or `only` (never directly). */
@@ -63,15 +77,16 @@ class Api(
         private val looking = ConcurrentHashMap.newKeySet<String>()
         private val clocks = ConcurrentHashMap<String, Long>()
         private val oldPcs = ConcurrentHashMap.newKeySet<String>() // no one-time codes: they get the pairing code
+        private val doubted = ConcurrentHashMap.newKeySet<String>() // own keys a PC did not know, tried only once
         private val searched = ConcurrentHashMap<String, Long>()
         private val beside = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val http = OkHttpClient.Builder().retryOnConnectionFailure(false).connectTimeout(6, TimeUnit.SECONDS).build()
 
         /** true = through the mailbox, false = directly, null = not known yet */
         fun wayOf(pc: Pc): Boolean? = when {
-            pc.relay == null || pc.secret.isEmpty() || roadMode == "home" -> null
+            pc.relay == null || pc.sign.isEmpty() || roadMode == "home" -> null
             roadMode == "only" -> true
-            else -> ways[pc.secret]?.far
+            else -> ways[pc.sign]?.far
         }
 
         /** The phone may be in another network now: look again. */
@@ -91,7 +106,7 @@ class Api(
             runCatching {
                 DatagramSocket().use { s ->
                     s.broadcast = true
-                    val ask = "SIA-DISCOVER/1".padEnd(64).toByteArray() // at least as big as the answer
+                    val ask = "SIA-DISCOVER/1 $id".padEnd(64).toByteArray() // at least as big as the answer
                     s.send(DatagramPacket(ask, ask.size, InetAddress.getByName(target), port))
                     val end = System.currentTimeMillis() + patience
                     while (true) {
@@ -124,6 +139,25 @@ class Api(
     suspend fun road(): RelayWay? = RelayWay.of(call("GET", "relay"))
     suspend fun pairingSecret() = call("GET", "pairing").text("secret")
     suspend fun pings(since: Long, limit: Int = 200) = PingHistory(call("GET", "pings", mapOf("since" to "$since", "limit" to "$limit")))
+    /** All paired phones and the shared code (null while nobody uses it); only an admin phone gets them. */
+    suspend fun phones(): Pair<List<Paired>, Paired?> = call("GET", "phones").let { j -> j.list("phones").map(::Paired) to Paired(j.obj("shared")).takeIf { it.seen > 0 } }
+    /** `rename`, `role` or `remove` another phone, `leave` with this one. */
+    suspend fun manage(what: String, id: String = "", vararg more: Pair<String, String>) { call("POST", "phones", body = JSONObject(mapOf("do" to what, "id" to id, *more))) }
+
+    /** Gets this phone a key of its own, and the way to the mailbox that belongs to it. [p] and [s]: what the PC just said. */
+    suspend fun settle(p: Ping, s: Status) {
+        var me = s.me
+        if (!pc.own && pc.encrypted && pc.key.isNotEmpty() && p.has("phones")) try {
+            val facts = mapOf("do" to "join", "secret" to pc.key, "name" to ThisPhone.name, "model" to Build.MODEL.orEmpty(), "os" to "Android ${Build.VERSION.RELEASE}", "app" to BuildConfig.VERSION_NAME)
+            val id = call("POST", "phones", body = JSONObject(facts)).obj("phone").text("id")
+            if (id.isNotEmpty()) { learn { it.copy(phone = id) }; me = status().me }
+        } catch (_: Refused) { } // the list is full: the shared code still works
+        if (p.has("relay") && pc.encrypted && (!pc.own || me?.road != pc.road)) {
+            val way = road()
+            learn { it.copy(relay = way, road = me?.road.orEmpty()) }
+        }
+    }
+
     /** Brings measurements to the PC, gives a mark back or asks for one. */
     suspend fun sendPings(body: JSONObject) = call("POST", "pings", body = body)
     /** News since [since]. With [wait] (seconds) the PC answers as soon as there is some; only the direct way waits. */
@@ -131,6 +165,16 @@ class Api(
     /** Runs a command and returns the PC's own words. */
     suspend fun action(name: String, extra: Map<String, Any> = emptyMap()): String =
         call("POST", "action", body = JSONObject(extra).put("action", name)).text("message")
+
+    /** The messenger: the PC is the post office and only sees sealed letters. */
+    val post = object : ChatPost {
+        override suspend fun hello(card: JSONObject) = call("POST", "chat/hello", body = JSONObject().put("card", card))
+        override suspend fun people() = call("GET", "chat/people")
+        override suspend fun send(to: String, n: String, letter: String, quiet: Boolean) =
+            call("POST", "chat/send", body = JSONObject().put("to", to).put("n", n).put("l", letter).put("quiet", quiet)).text("refused")
+        override suspend fun box() = call("GET", "chat/box").list("letters").map { BoxLetter(it.optLong("q"), it.text("from"), it.text("l")) }
+        override suspend fun got(numbers: List<Long>) { call("POST", "chat/got", body = JSONObject().put("q", JSONArray(numbers))) }
+    }
 
     /** The next call goes through the mailbox. */
     val far get() = wayOf(pc) == true
@@ -220,8 +264,10 @@ class Api(
         val (code, json) = try {
             Relay.call(way, secret, method, full, body, clocks[way.url] ?: 0) { clocks[way.url] = it }
         } catch (e: RelayError) {
+            if (e.code == "out") signedOut()
             throw RoadError(e.code)
         }
+        if (code == 401 && json.optBoolean("signed_out")) signedOut()
         if (code == 401 || code == 408) throw RoadError("key")
         return checked(code, json)
     }
@@ -234,17 +280,39 @@ class Api(
         authed(method, path, query, body, auth, wait)
     }
 
-    private suspend fun authed(method: String, path: String, query: Map<String, String>, body: JSONObject?, auth: Boolean, wait: Int): JSONObject = try {
-        pinned(method, path, query, body, auth, wait)
-    } catch (e: WrongCode) {
-        if (!auth || !otp) throw e
-        if (e.serverTime == null || !e.otp) oldPcs.add(pc.base)
-        else {
-            val offset = e.serverTime - now()
-            if (Math.abs(offset - (clocks[pc.base] ?: 0)) < 20) throw e // the clock is fine: really refused
-            clocks[pc.base] = offset
+    private suspend fun authed(method: String, path: String, query: Map<String, String>, body: JSONObject?, auth: Boolean, wait: Int): JSONObject {
+        suspend fun go() = pinned(method, path, query, body, auth, wait)
+        try {
+            return go()
+        } catch (e: WrongCode) {
+            if (!auth) throw e
+            if (!corrected(e)) return shared(e, ::go)
         }
-        pinned(method, path, query, body, auth, wait)
+        return try { go() } catch (e: WrongCode) { shared(e, ::go) }
+    }
+
+    /** Was it only the clock, or a PC without one-time codes? false = the PC really does not take this code. */
+    private fun corrected(e: WrongCode): Boolean {
+        if (e.signedOut || !otp) return false
+        if (e.serverTime == null || !e.otp) return !pc.own && oldPcs.add(pc.base)
+        val offset = e.serverTime - now()
+        if (Math.abs(offset - (clocks[pc.base] ?: 0)) < 20) return false
+        clocks[pc.base] = offset
+        return true
+    }
+
+    /** The PC does not know this phone's own key: signed off, or an older program or older settings are back. Then the shared code may still open. */
+    private suspend fun shared(e: WrongCode, go: suspend () -> JSONObject): JSONObject {
+        if (e.signedOut) signedOut()
+        val own = pc
+        if (!own.own || !doubted.add(own.phone)) throw e
+        pc = own.copy(phone = "")
+        return try { go().also { learn { it.copy(phone = "") } } } catch (x: ApiError) { pc = own; throw x }
+    }
+
+    private fun signedOut(): Nothing {
+        learn { it.copy(gone = true, relay = null, road = "") }
+        throw SignedOut()
     }
 
     private suspend fun pinned(method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null, auth: Boolean = true, wait: Int = 0): JSONObject = try {
@@ -252,19 +320,21 @@ class Api(
     } catch (e: WrongCert) {
         if (secret.isEmpty()) throw e
         val fp = renewed(e.seen)
-        pc = pc.copy(fp = fp)
-        onPin(fp)
+        learn { it.copy(fp = fp) }
         once(method, path, query, body, auth, wait)
     }
 
     /** The PC has a new certificate: accept it only with a valid proof made with the pairing secret. */
     private suspend fun renewed(seen: String): String {
-        val pin = Pin(null)
-        val j = once("GET", "cert", auth = false, pin = pin)
-        val good = pin.seen.isNotEmpty() && j.text("fingerprint").equals(pin.seen, true) &&
-            java.security.MessageDigest.isEqual(j.text("proof").lowercase().toByteArray(), Secret.certProof(secret, pin.seen).toByteArray())
-        if (!good) throw WrongCert(pin.seen.ifEmpty { seen })
-        return pin.seen
+        var last = seen
+        for (own in if (pc.own) listOf(true, false) else listOf(false)) { // an older program only knows the shared secret
+            val pin = Pin(null)
+            val j = try { once("GET", "cert", if (own) mapOf("phone" to pc.phone) else emptyMap(), auth = false, pin = pin) } catch (_: Refused) { continue }
+            val proof = Secret.certProof(if (own) pc.key else pc.secret, pin.seen)
+            if (pin.seen.isNotEmpty() && j.text("fingerprint").equals(pin.seen, true) && java.security.MessageDigest.isEqual(j.text("proof").lowercase().toByteArray(), proof.toByteArray())) return pin.seen
+            last = pin.seen.ifEmpty { last }
+        }
+        throw WrongCert(last)
     }
 
     private suspend fun findMoved(): Boolean {
@@ -274,13 +344,15 @@ class Api(
         searched[secret] = t
         val host = discover(secret, pc.port) ?: return false
         if (host == pc.host) return false
-        pc = pc.copy(host = host)
-        onHost(host)
+        learn { it.copy(host = host) } // the router gave the PC another address
         return true
     }
 
     private val otp get() = secret.isNotEmpty() && pc.base !in oldPcs
-    internal fun ticket() = if (otp) "SIA-OTP ${Secret.otp(secret, now() + (clocks[pc.base] ?: 0))}" else "Bearer ${pc.token}"
+    internal fun ticket(): String {
+        val code by lazy { Secret.otp(secret, now() + (clocks[pc.base] ?: 0)) }
+        return if (pc.own) "SIA-PHONE ${pc.phone} $code" else if (otp) "SIA-OTP $code" else "Bearer ${pc.token}"
+    }
 
     private suspend fun once(
         method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null, auth: Boolean = true, wait: Int = 0, pin: Pin = Pin(pc.fp),
@@ -304,7 +376,7 @@ class Api(
             throw Offline(e.toString())
         }
         val json = withContext(Dispatchers.Default) { runCatching { JSONObject(String(got.body)) }.getOrElse { JSONObject() } }
-        if (got.code == 401) throw WrongCode(json.num("time")?.toLong(), json.optBoolean("otp", true))
+        if (got.code == 401) throw WrongCode(json.num("time")?.toLong(), json.optBoolean("otp", true), json.optBoolean("signed_out"))
         return checked(got.code, json)
     }
 

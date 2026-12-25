@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：概要の表示後に待つ秒数 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：次の処理までの間隔、秒 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：この秒数が過ぎたら概要なしで続行 (10–600) |
+| `start_pages` | `quiet` | 概要以外のページ: `quiet` = 起動後の手が空いたときに準備（推奨） · `needed` = 開いたときだけ（メモリを節約） · `together` = ウィンドウの表示前にすべて (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 次のページまでのマウス静止時間（秒） (0–30) (4.9.4) |
 | `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
 | `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
 | `tray_always` | オン | プログラムの動作中は時計の横に常にアイコンを表示する (4.3.0) |
@@ -185,6 +187,16 @@
 | `dlc_retry_days` | 7 | 再確認するまでの日数 (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam で DLC を開いてから再確認するまで（分） (4.8.3) |
 | `dlc_price_hours` | 24 | 足りない DLC の価格を保持（時間） (4.8.3) |
+| `achs_on` | オン | 実績ウィンドウに「セット」ページを表示 (4.9.7) |
+| `achs_run` | オン | 自動実行でも目標を守る (4.9.7) |
+| `achs_goal` | 100 | セットごとの目標（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC セットごとの目標（%） (4.9.7) |
+| `achs_pick` | common | 100 % 未満のときの優先順: `common` = 達成率の高い順（推奨）, `rare` = 達成率の低い順, `order` = ゲームの順番, `random` = ランダム (4.9.7) |
+| `achs_sort` | steam | セットの並び順: `steam` = Steam と同じ, `name` = 名前順, `least` = 進捗の少ない順, `most` = 進捗の多い順, `size` = 大きいセット順 (4.9.7) |
+| `achs_show` | all | 最初に表示するセット: `all` = すべてのセット, `open` = 未達成, `done` = 目標達成, `closed` = 達成不可 (4.9.7) |
+| `achs_single` | オン | 1 セットだけのゲームでも表示 (4.9.7) |
+| `achs_column` | オン | 実績一覧に「セット」列を表示 (4.9.7) |
+| `achs_english` | オフ | セット名を英語で表示 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
 | `limit_watch` | オン | 自分でゲームを起動したときに Steam の枠がすべて埋まっていたら知らせる (4.4.2) |
 | `limit_watch_action` | `room` | そのときの動作: `tell` = 知らせるだけ / `room` = 知らせて、放置中のゲームが枠を譲る |
@@ -240,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 最初の実績までの待ち時間（分） |
 | `ach_pace_friend` | – | フレンド（SteamID64、プロフィールのリンク、カスタム名） |
 | `ach_pace_friend_speed` | 1 | 速さ（2 = フレンドの2倍） |
-| `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `skip` = ロックしたままにする |
+| `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `blend` = 世界の解除率が合う位置に挟んで解除 / `skip` = ロックしたままにする |
 | `ach_pace_fallback` | `global` | プロフィールにそのゲームの情報がない場合: `global` = 世界の解除率を使う / `skip` = そのゲームには触れない |
+| `ach_pace_more` | – | ほかのプロフィール（カンマ区切り） (4.9.2) |
+| `ach_pace_pick` | `first` | プロフィールが複数ある場合：: `first` = 最初に合うものを使う / `most` = 実績が最も多いものを使う (4.9.2) |
+| `ach_pace_take` | `both` | プロフィールから取り入れる内容：: `both` = 順番と間隔 / `order` = 順番だけ (4.9.2) |
+| `ach_pace_stretch` | `speed` | 1ゲームの長さ：: `speed` = プロフィールどおり（速度で調整） / `total` = 下で設定した時間に合わせて伸縮する (4.9.2) |
+| `ach_pace_min_cover` | 20 | プロフィールに必要な解除時刻つき実績の割合（%、0 = 問わない） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | これより多くが一度に解除されたプロフィールは使わない（%、100 = 常に使う） (4.9.2) |
+| `ach_pace_keep_days` | 30 | テンプレートの保存期間（日、0 = 毎回 Steam に問い合わせる） (4.9.2) |
+| `ach_pace_night` | オフ | 夜間は解除しない (4.9.2) |
+| `ach_pace_night_from` | 23 | 静かな時間の開始（時） (4.9.2) |
+| `ach_pace_night_to` | 7 | 静かな時間の終了（時） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜が明けてから最大…分ランダムに遅らせて再開 (4.9.2) |
+| `ach_pace_games` | – | このゲーム専用のプロフィール (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最短で100 %: 並び順（`effort`、`rarest`、`open`、`progress`、`hours`）、未解除数の上限、最低解除率、最低進捗、除外するゲーム、珍しい実績の重み |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 世界の解除率を有効とする日数、同時に読み込むゲーム数、リクエスト間の休止 |
 | `ach_guide_*` | `steam` | ガイド検索: サイト（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、独自アドレス、追加の語、完全一致、Steam での並び順 |
@@ -369,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | セールアラーム |
 | `savegame_dir` / `savegame_keep` | データフォルダー / 10 | セーブデータ |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | これらのセーブも探す (推奨) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam で非表示のものも含む (4.9.3) |
+| `savegame_nonsteam_unknown` | true | セーブ場所が不明でも表示する (4.9.3) |
+| `savegame_nonsteam_match` | folder | データベースでの検索方法 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Steam 版専用の場所も確認する (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 他のゲームのフォルダー (; 区切り) (4.9.3) |
+| `savegame_own_games` | [] | 自分で登録したゲーム (4.9.3) |
+| `savegame_registry_machine` | true | 全ユーザー共通のキーも含む (復元には管理者権限が必要) (4.9.3) |
+| `savegame_registry_mode` | merge | 復元時 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全ブレーキ – 1 ゲームの最大 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | セーブデータエディター (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 セーブデータ (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | わかりやすいセーブデータ編集、チートメニュー、MOD (4.0.0) |
@@ -463,6 +498,26 @@
 | `remote_relay_actions` | on | 外出先でも操作する（オフ：閲覧のみ） |
 | `remote_relay_login` | on | 外出先でも Steam ログイン |
 | `remote_relay_log` | on | 外出先でもログを表示 |
+| `remote_phones` (4.9.5) | – | ペアリング済みのスマホとその鍵・権限（暗号化して保存） |
+| `remote_new_role` | `control` | 新しくペアリングしたスマホの権限 (`read`, `control`) |
+| `remote_relay_admin` | オン | 管理者のスマホは外出先でもスマホを管理できる |
+| `remote_control_login` | オン | 「操作」のスマホに Steam へのサインインも許可 |
+| `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
+| `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
+| `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
+| `chat_on` (4.9.6) | オン | この PC とスマホのメッセンジャー |
+| `chat_between` | オン | スマホ同士のやり取りを許可 |
+| `chat_read_only` | オン | 閲覧専用のスマホも送信できる |
+| `chat_road` | オン | 外出先でも、自分の Cloudflare ポスト経由で |
+| `chat_receipts` | オン | 既読を相手に知らせる |
+| `chat_sound` | オン | 新着時に音を鳴らす |
+| `chat_secret` | オフ | 新しいメッセージを隠す（極秘） |
+| `chat_enter` | オン | Enter で送信、Shift + Enter で改行 |
+| `chat_note` | `name` | 新着メッセージの通知 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 新しいメッセージは読んだ後に消滅 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | この端末のメッセージを削除するまでの期間 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 未配達メッセージの保管期間 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 手紙の鍵を取り替える間隔 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping の履歴を保存する |
 | `ping_keep_days` | 365 | Ping の保存期間（日）. 0 = 無期限。保存されるのは最新の 4,000 件までです。 |
 | `push_enabled` (4.3.1) | オフ | スマホにメッセージを送る |
@@ -477,6 +532,19 @@
 | `push_alarm_loud` | オフ | その時間もオフライン警報は鳴らす |
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `started` = 何かが開始された |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
+| `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: ボットのトークン / チャットの番号または @チャンネル / グループのトピック（番号、0 = なし） |
+| `out_home_way` | `panel` | Home Assistant: 届く形: `panel` = Home Assistant 内の通知, `notify` = 端末へのメッセージ（notify）, `event` = オートメーション用イベント, `webhook` = Webhook（トークン不要） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant のアドレス / 長期アクセストークン / サービス（例：mobile_app_my_phone） / Webhook の ID（秘密に） |
+| `out_web_url` / `out_web_token` | – | 自分のアドレス（Webhook）: アドレス（https://…） / アクセストークン（任意、Bearer として送信） |
+| `out_web_form` | `json` | 形式: `json` = すべての詳細を含む JSON, `slack` = Slack（Mattermost、Rocket.Chat も）, `text` = プレーンテキスト |
+| `out_home_alive` / `out_web_alive` | 0 | 生存信号の間隔（分、0 = なし） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | オフ / 22 / 8 | 静かな時間帯：音なしで届く / 静かな時間の開始（時） / 静かな時間の終了（時） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / オフ / 200 | 完了したゲームをまとめる時間（分、0 = すぐ通知） / この PC の名前を含める / 1 日の最大メッセージ数 |
 | `phone_login` (4.4.6) | オン | スマホで Steam にサインイン： スマホでのサインインを許可 |
 | `phone_login_keep` | オン | このサインインを暗号化して保存し、自動で更新する |
 | `phone_login_notify` | オン | サインインが必要なときにスマホへ知らせる |
@@ -564,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
 | `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
-| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 保護された実績も変更する |
+| `achv_allow_closed` | `false` | 足りない DLC やアーカイブ済みの実績も試す (4.9.7) |

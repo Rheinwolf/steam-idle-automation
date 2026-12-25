@@ -148,10 +148,3 @@ def save_watch_state(state: WatchState, path: Path) -> None:
     safe_store.atomic_write_json(path, {"last_check": state.last_check, "seen": state.seen,
                                    "history": state.history}, indent=2)
 
-
-def normalize_watch_hours(value: object) -> int:
-    try:
-        hours = int(float(str(value)))
-    except (TypeError, ValueError):
-        return 0
-    return max(0, min(hours, WATCH_HOURS_MAX))

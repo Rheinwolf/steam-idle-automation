@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "레지스트리",
     "lud_too_big": "백업 안 함: {name}({appid})이(가) 안전 브레이크 한도보다 큽니다({detail}). 맞다면 고급에서 한도를 올리세요.",
     "lud_restore_skipped": "파일 {n}개를 건너뛰었습니다(이 PC에 위치가 없음).",
-    "lud_restore_registry": "레지스트리 파일 {n}개를 가져왔습니다.",
     "save_dir": "백업 폴더",
     "save_dir_pick": "선택 …",
     "save_keep": "게임당 보관 수",

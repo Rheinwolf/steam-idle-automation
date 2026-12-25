@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import hmac
 import json
 import os
 import struct
@@ -27,17 +28,32 @@ class FakeRelay(ThreadingHTTPServer):
         self.pc_key, self.phone_key = access, rr.phone_access(access)
         self.line = None
         self.phones: list = []
+        self.known: dict = {}               # the list of the PC: ok, out (v4.9.5)
         self.rings: list[str] = []
         self.lock = threading.Lock()
         self.waiting: dict[bytes, tuple[threading.Event, list[bytes]]] = {}
         self.letters: list[bytes] = []      # what Cloudflare would see
         self.wait = 5.0
-        self.version = rr.RELAY_VERSION      # 1 = the box before v4.7.5
+        self.version = rr.RELAY_VERSION      # 1 = the box before v4.7.5, 2 = before v4.9.5
         self.url = f"http://127.0.0.1:{self.server_port}"
         threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
 
-    def tell(self, word: bytes) -> None:
+    def who(self, header: str) -> str:
+        """"pc", "legacy", the name of a phone or "" = a stranger; the same as in the worker."""
+        key = header.removeprefix("Bearer ")
+        if key in (self.pc_key, self.phone_key):
+            return "pc" if key == self.pc_key else "legacy"
+        try:
+            raw = base64.urlsafe_b64decode(key + "=")
+        except ValueError:
+            return ""
+        proof = hmac.new(self.pc_key.encode(), b"sia-relay-phone-v2|" + raw[:8], hashlib.sha256).digest()[:24]
+        return raw[:8].hex() if self.version > 2 and hmac.compare_digest(raw[8:], proof) else ""
+
+    def tell(self, word: bytes, to=None) -> None:
         for phone in list(self.phones):
+            if to is not None and phone.who not in to:
+                continue
             try:
                 self.send(phone, word, 0x1)
             except OSError:
@@ -76,25 +92,35 @@ class _Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _may(self, *keys: str) -> bool:
-        return self.headers.get("Authorization") in ["Bearer " + k for k in keys]
+    def _may(self, pc: bool = False) -> bool:
+        """False = the answer has been given."""
+        who, known = self.server.who(self.headers.get("Authorization") or ""), self.server.known
+        fine = who == "pc" or bool(who and not pc and (not known or who in known["ok"]))
+        if not fine:
+            self._say(410 if known and not pc and who in known["out"] else 404)
+        self.who = who
+        return fine
 
     def do_GET(self) -> None:
         box = self.server
-        if self.path == "/health" and self._may(box.pc_key, box.phone_key):
-            self._say(200, json.dumps({"relay": 1, "version": box.version, "pc": box.line is not None}).encode())
-        elif self.path == "/pc" and self._may(box.pc_key):
-            self._line()
-        elif self.path == "/phone" and box.version > 1 and self._may(box.pc_key, box.phone_key):
-            self._phone()
-        else:
+        if self.path not in ("/health", "/pc", "/phone") or (self.path == "/phone" and box.version < 2):
             self._say(404)
+        elif not self._may(self.path == "/pc"):
+            pass
+        elif self.path == "/health":
+            self._say(200, json.dumps({"relay": 1, "version": box.version, "pc": box.line is not None}).encode())
+        elif self.path == "/pc":
+            self._line()
+        else:
+            self._phone()
 
     def do_POST(self) -> None:
         box = self.server
         letter = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if self.path != "/call" or not self._may(box.pc_key, box.phone_key):
+        if self.path != "/call":
             return self._say(404)
+        if not self._may():
+            return None
         box.letters.append(letter)
         line, name, got = box.line, os.urandom(16), []
         if line is None:
@@ -147,7 +173,8 @@ class _Handler(BaseHTTPRequestHandler):
         except OSError:
             pass
         finally:
-            box.phones.remove(self)
+            if self in box.phones:
+                box.phones.remove(self)
 
     def _line(self) -> None:
         box = self.server
@@ -162,7 +189,14 @@ class _Handler(BaseHTTPRequestHandler):
             if data.split(b" ")[0] == b"ring":
                 box.rings.append(data.decode())
                 if box.version > 1:
-                    box.tell(b"ring")
+                    words = data.decode().split(" ")
+                    box.tell(b"ring", words[3].split(",") if len(words) > 3 else None)
+            elif data.startswith(b"phones "):
+                box.known = json.loads(data[7:])
+                for phone in list(box.phones):
+                    if phone.who not in (*box.known["ok"], "pc"):
+                        box.send(phone, (4003).to_bytes(2, "big") + b"signed out", 0x8)
+                        box.phones.remove(phone)
             elif data[:16] in box.waiting:
                 event, got = box.waiting[data[:16]]
                 got.append(data[16:])

@@ -26,6 +26,7 @@ final class Demo: @unchecked Sendable {
 
     static func pc() -> PC {
         var pc = PC(id: id, host: host, port: 1, token: "DEMO", name: t("ios_demo_pc"))
+        pc.phone = "me" // the messenger only talks to phones the PC knows by name
         pc.app = "python"; pc.os = "Windows 11"; pc.version = AppInfo.version; pc.notify = false; pc.offlineAlarm = false
         return pc
     }
@@ -58,9 +59,10 @@ final class Demo: @unchecked Sendable {
         switch url?.path ?? "" {
         case "ping":
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
-                    "capabilities": ["details", "pings", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
+                    "capabilities": ["details", "pings", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle"]]
         case "status": return status()
+        case "phones": return try method == "POST" ? managed(body ?? [:]) : ["ok": true, "phones": phones]
         case "games": return games(q("list"), q("filter"), q("q"), Int(q("offset")) ?? 0, Int(q("limit")) ?? 50)
         case "log": return log(Int(q("n")) ?? 150, after: Int(q("after")))
         case "details": return details()
@@ -68,9 +70,30 @@ final class Demo: @unchecked Sendable {
         case "achievements": return try achievements(J.i(q("appid")))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
         case "pings": return method == "POST" ? timed(body ?? [:]) : history(Int(q("since")) ?? 0)
+        case "chat/people", "chat/hello", "chat/box", "chat/send", "chat/got": return try office.answer(String(path.dropFirst(5)), body ?? [:], phones)
         case "action" where method == "POST": return try act(J.s(body?["action"]), body ?? [:])
         default: throw ApiError.server(code: 404, text: "not found")
         }
+    }
+
+    /// Invented phones, so that the page for managing them can be tried as well.
+    private lazy var phones: [JSON] = [
+        ["id": "me", "name": "iPhone", "os": "iOS", "app": AppInfo.version, "role": "admin", "seen": Int(Date().timeIntervalSince1970), "way": "home"],
+        ["id": "tablet", "name": "Kitchen tablet", "os": "Android 16", "app": AppInfo.version, "role": "read", "seen": Int(Date().timeIntervalSince1970) - 5400, "way": "home"],
+        ["id": "old", "name": "Phone in the sofa", "os": "Android 13", "app": AppInfo.version, "role": "control", "seen": Int(Date().timeIntervalSince1970) - 900_000, "way": "cloudflare"],
+    ]
+
+    private let office = DemoOffice()
+
+    private func managed(_ body: JSON) throws -> JSON {
+        guard let i = phones.firstIndex(where: { J.s($0["id"]) == J.s(body["id"]) }) else { throw ApiError.server(code: 404, text: "not found") }
+        switch J.s(body["do"]) {
+        case "rename": phones[i]["name"] = J.s(body["name"])
+        case "role" where i > 0: phones[i]["role"] = J.s(body["role"])
+        case "remove" where i > 0: phones.remove(at: i)
+        default: throw ApiError.server(code: 400, text: t("ios_demo_banner")) // the demo keeps this phone
+        }
+        return ["ok": true]
     }
 
     private func log(_ n: Int, after: Int?) -> JSON {
@@ -144,7 +167,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.map { json($0, set) }]
+                "active": run.map { json($0, set) }, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin")]]
     }
 
     private func games(_ list: String, _ filter: String, _ query: String, _ offset: Int, _ limit: Int) -> JSON {
@@ -249,5 +272,52 @@ final class Demo: @unchecked Sendable {
         lines.append("\(Demo.clock.string(from: Date()))  DEMO \(name)")
         if lines.count > 300 { lines.removeFirst(); dropped += 1 }
         return ["ok": true, "message": t("ios_demo_done")]
+    }
+}
+
+/// The messenger of the demo: the invented devices seal and open real letters, they only have little to say.
+private final class DemoOffice {
+    private struct Device { let sign = ChatLetters.newSeed(), letter = ChatLetters.newSeed(), since = Int(Date().timeIntervalSince1970); var said = 0 }
+    private static let lines = [
+        "pc": ["32 games are running. The electricity meter says hello.", "I am a computer. I have time.", "Beep."],
+        "tablet": ["There is flour on me again.", "Nobody calls. Good.", "Is the potato farmer finished yet?"],
+        "old": ["I am still between the cushions. Send snacks.", "It is dark in here.", "Battery at 1 %. Tell my story."],
+    ]
+    private var devices = DemoOffice.lines.mapValues { _ in Device() }
+    private var mine: ChatCard?, box: [JSON] = [], count = 0
+
+    func answer(_ what: String, _ body: JSON, _ phones: [JSON]) throws -> JSON {
+        switch what {
+        case "hello":
+            mine = try? ChatCard(checking: body["card"])
+        case "people": break
+        case "box": return ["ok": true, "letters": box]
+        case "got":
+            let done = Set(body["q"] as? [Int] ?? [])
+            box.removeAll { done.contains(J.i($0["q"])) }
+            return ["ok": true]
+        default:
+            let who = J.s(body["to"])
+            guard let mine, let me = devices[who], let lines = Self.lines[who] else { return ["ok": true, "refused": "unknown"] }
+            guard let c = try? ChatLetters.unseal(me.sign, [me.letter], from: mine.s, J.s(body["l"])) else { return ["ok": true, "refused": "letter"] }
+            guard c.k == "text", let id = c.i else { return ["ok": true, "refused": ""] }
+            devices[who]?.said += 1
+            put(who, ChatContent(k: "read", c: c.c, ids: [id]))
+            put(who, ChatContent(k: "text", c: c.c, i: SiaCrypto.sha256Hex(Data((id + who).utf8)).prefix(16).lowercased(), x: lines[me.said % lines.count], sec: c.sec, burn: c.burn,
+                                 t: Int(Date().timeIntervalSince1970)))
+            return ["ok": true, "refused": ""]
+        }
+        let rows = [["id": "pc", "name": t("ios_demo_pc"), "kind": "pc"]] + phones.dropFirst().map { ["id": J.s($0["id"]), "name": J.s($0["name"]), "kind": "phone"] }
+        return ["ok": true, "me": "me", "days": 14, "write": true, "card": mine.map { $0.json as Any } ?? NSNull(), "people": rows.map { row -> JSON in
+            var out: JSON = row
+            if let d = devices[row["id"] ?? ""] { out["card"] = (try? ChatLetters.makeCard(d.sign, d.letter, d.since))?.json }
+            return out
+        }]
+    }
+
+    private func put(_ who: String, _ content: ChatContent) {
+        guard let mine, let d = devices[who], let letter = try? ChatLetters.seal(d.sign, to: mine, content) else { return }
+        count += 1
+        box.append(["q": count, "from": who, "l": letter])
     }
 }

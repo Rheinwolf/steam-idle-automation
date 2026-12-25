@@ -8,6 +8,55 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Ajouté – Messages vers Discord, Telegram et plus
+- **Quatre nouveaux endroits pour les messages :** Discord, Telegram, Home Assistant et tout webhook à vous (n8n, Node-RED, Slack …). Jeux terminés, arrêts, paquets gratuits, événements Steam, pannes d'internet et rapport du matin y arrivent, même sans téléphone.
+- **Chacun utilise ses propres accès :** aucun service commun ne s'interpose, et tout est désactivé jusqu'à ce que vous l'activiez. Adresses et jetons sont enregistrés chiffrés et masqués dans le journal.
+- **Chaque endroit a ses règles :** quels messages, avec ou sans noms de jeux, silencieux ou non. Les heures de repos, le regroupement et la limite par jour valent pour tous. Home Assistant et votre propre adresse peuvent aussi recevoir un signe de vie régulier.
+- **Tester avant de faire confiance :** chaque endroit a un bouton de test et dit clairement ce qui ne va pas. Le chat Telegram se trouve d'une pression. Si un service bloque, les autres et les jeux continuent.
+
+## [4.9.6] – 2026-12-25
+
+### Ajouté – Messagerie entre le PC et les téléphones, chiffrée de bout en bout
+- **Écrivez-vous :** La nouvelle page *Messagerie* envoie des messages du PC au téléphone et inversement. Avec plusieurs téléphones, il y a des discussions à deux et des groupes, aussi de téléphone à téléphone. À la maison par le Wi-Fi, en déplacement par votre propre boîte aux lettres Cloudflare.
+- **Chiffrée de bout en bout :** L'appareil de l'expéditeur scelle chaque message et seuls les destinataires peuvent l'ouvrir. Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire. Les anciennes clés sont jetées régulièrement, et un téléphone déconnecté ne reçoit plus de nouveaux messages.
+- **Top secret :** Masquez les messages jusqu'à ce qu'on les touche, laissez-les se détruire après lecture, comparez un numéro de sécurité à 60 chiffres ou détruisez tout d'un seul bouton.
+- **Vous décidez :** Ce qu'une notification révèle, si les autres voient que vous avez lu, combien de temps les messages restent et à quelle fréquence les clés changent. « Ce qui est protégé » dit dans l'app ce qui est sûr et ce qui ne l'est pas.
+- **En toute honnêteté :** Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
+
+## [4.9.5] – 2026-12-25
+
+### Ajouté – Gérer les téléphones : chacun avec sa clé et ses droits
+- **Chaque téléphone à part :** *Réglages → Télécommande mobile* liste tous les téléphones associés avec leur nom, l'appareil, la dernière visite et le chemin utilisé. Chacun peut être renommé et déconnecté seul, les autres restent associés.
+- **Droits :** Lecture seule, Commande ou Admin pour chaque téléphone. Seul un téléphone admin peut gérer les autres. Le PC vérifie les droits à chaque requête ; l'application ne fait que masquer ce qui n'est pas permis.
+- **Déconnecté veut dire dehors, même en déplacement :** Chaque téléphone a désormais sa propre clé pour le PC et pour la boîte aux lettres Cloudflare. Jusqu'ici, un nouveau code ne fermait pas la boîte aux anciens téléphones. Le PC demande de réinstaller une fois une boîte plus ancienne ; les téléphones ne remarquent rien.
+- **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
+- **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
+
+## [4.9.4] – 2026-12-25
+
+### Modifié – Démarrage éclair et grand ménage
+- **La fenêtre s'ouvre bien plus tôt :** Avant, elle construisait les neuf pages avant de montrer la première. Maintenant, elle s'ouvre avec l'aperçu. Dans notre environnement de test, cela a pris 0,9 seconde au lieu d'environ 3 ; sur votre PC, cela dépend du PC.
+- **Les autres pages suivent en silence :** Elles sont préparées l'une après l'autre pendant que la souris et le clavier se reposent. Une page cliquée est là aussitôt. Dans les réglages, vous pouvez choisir autrement : seulement à l'ouverture (économise la mémoire) ou toutes avant l'apparition de la fenêtre.
+- **Grand ménage :** Une cinquantaine de fonctions et de valeurs que plus rien n'utilisait ont disparu. Vos réglages, données et fonctions restent tels quels.
+
+## [4.9.2] – 2026-12-25
+
+### Ajouté – Rythme de déblocage d'après de vrais profils
+- **Plusieurs profils :** Jusqu'à cinq profils publics peuvent servir de modèle. L'application prend le premier qui convient ou celui qui a le plus de succès. Elle ignore les profils privés, ceux qui ont trop peu de succès datés et ceux qui ont reçu la plupart des succès au même moment.
+- **Adapté à votre temps :** Reprenez l'ordre et les pauses ou seulement l'ordre, et étirez ou réduisez tout le modèle aux heures voulues. Les succès absents du profil peuvent se placer entre les autres, là où leur taux mondial convient. Sur demande, rien n'est débloqué la nuit.
+- **Aperçu par jeu :** « Modèle de rythme » dans les succès d'un jeu montre l'ordre, la pause et l'heure prévue avant que quoi que ce soit n'arrive. Chaque jeu peut avoir son propre profil.
+- **Peu de données gardées :** Seulement les noms des succès et les secondes entre eux, ni nom, ni SteamID, ni date. Un jeu en pause continue avec le même modèle, même hors ligne (30 jours, réglable, effaçable sur la page du cache).
+
+## [4.9.0] – 2026-12-25
+
+### Ajouté – L'app Android se met à jour elle-même
+- **Mises à jour automatiques (Android) :** L'app cherche une nouvelle version sur GitHub, la télécharge et l'installe. Autorise-la une fois à installer des apps ; à partir d'Android 12, elle ne demande plus rien ensuite. Sur les téléphones plus anciens, Android demande à chaque fois. Le bouton pour le faire tout de suite se trouve en haut des nouveautés.
+- **Comme tu veux :** Installer toute seule, télécharger et demander, seulement prévenir ou désactivé. Sous « Avancé » : la fréquence, seulement en Wi-Fi, quand installer, seulement pendant la charge.
+- **Vérifié avant l'installation :** L'app compare la somme de contrôle du fichier avec celle de GitHub et sa signature avec la sienne. Un fichier qui ne correspond pas est supprimé.
+- **iPhone :** Apple ne permet pas à une app installée depuis un ordinateur de se remplacer elle-même. L'app signale une nouvelle version et mène au fichier.
+
 ## [4.8.9] – 2026-12-25
 
 ### Ajouté – Panne d'internet : continuer, puis comparer

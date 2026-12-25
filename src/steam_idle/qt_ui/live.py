@@ -56,7 +56,9 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 
 SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
-QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds"}
+QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
+              "remote_phones", "remote_new_role", "remote_control_login", "remote_read_log", "remote_relay_admin",
+              "remote_phone_note", "remote_away_days"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
@@ -148,7 +150,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.steam_events = EventDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post,
             changed=lambda: self._emit("events", None), desktop=lambda *note: self._emit("event_note", note),
-            phone=self._phone_note, blocked=lambda: self.account_busy)
+            phone=self._phone_note, out=lambda title, text: self.outlets.send("event", title, text),
+            blocked=lambda: self.account_busy)
         self._stop_init()
 
     # The window has already opened the log file, so this is Engine.run() without that part.
@@ -411,6 +414,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.steam_events.options_changed()
         if any(k.startswith("push_") for k in keys):
             self.phone_push.options_changed()
+        if any(k.startswith("out_") for k in keys):
+            self.outlets.options_changed()
         if any(k.startswith("phone_login") for k in keys):
             self.phone_login.options_changed()
         if any(k.startswith("tripwire") for k in keys):
@@ -752,6 +757,7 @@ class Live(QObject):
     events = Signal(object)           # the Steam event helper has news
     net = Signal(object)              # internet gone, back, or compared with Steam
     tripwire = Signal(object)         # the tripwire has checked
+    chat = Signal(object)             # the messenger moved; number of new messages
     rgb = Signal(object)              # the PC lighting has another state
     login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
@@ -779,7 +785,7 @@ class Live(QObject):
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,
-                 "stop": self.stop_state,
+                 "stop": self.stop_state, "chat": self.chat,
                  "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass

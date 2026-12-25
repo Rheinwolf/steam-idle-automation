@@ -269,5 +269,7 @@ def show_path(win, target: Path) -> None:
 
 
 def tell(win, text: str, *, error: bool = False, title: str = "") -> None:
-    (InfoBar.warning if error else InfoBar.success)(title or win.t("title"), text, duration=8000 if error else 5000,
-                                                    parent=win)
+    bar = (InfoBar.warning if error else InfoBar.success)(title or win.t("title"), text, duration=8000 if error else 5000,
+                                                          parent=win)
+    for label in (bar.titleLabel, bar.contentLabel):    # names from phones, shops and Steam are never HTML
+        label.setTextFormat(Qt.TextFormat.PlainText)

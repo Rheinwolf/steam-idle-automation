@@ -27,6 +27,13 @@ Para o modo Conquistas: a ordem e as pausas seguem uma jogatina real em vez de u
 - **Ou como o perfil público de um amigo:** a mesma ordem e as mesmas pausas das datas de desbloqueio dele, mais rápido se quiser. Conquistas que o amigo não tem e jogos que o perfil não mostra seguem as taxas mundiais ou continuam bloqueados – você escolhe.
 - **Desligado por padrão, cada valor ajustável:** novo grupo *Ritmo de desbloqueio (como uma jogatina)* nas configurações com variação aleatória, menor e maior pausa e prévia ao vivo (`ach_pace_*` em `config.json`). A lista de exclusão continua valendo, uma execução parada continua depois e a Steam mostra como sempre a data real de desbloqueio.
 
+## Ritmo de desbloqueio conforme perfis reais (4.9.2)
+
+- **Vários perfis:** Até cinco perfis públicos podem servir de modelo. O aplicativo usa o primeiro que servir ou o que tiver mais conquistas. Ele ignora perfis privados, com poucos horários ou que receberam a maioria das conquistas no mesmo momento.
+- **Cabe no seu tempo:** Aproveite a ordem e as pausas ou só a ordem, e estique ou encolha o modelo inteiro para as horas que quiser. As conquistas que faltam no perfil podem entrar no meio, onde a taxa mundial delas se encaixa. Se quiser, nada é desbloqueado à noite.
+- **Prévia por jogo:** “Modelo de ritmo” nas conquistas de um jogo mostra ordem, pausa e horário previsto antes que algo aconteça. Cada jogo pode ter o próprio perfil.
+- **Pouco fica guardado:** Só os nomes das conquistas e os segundos entre elas, nenhum nome, nenhum SteamID, nenhuma data. Um jogo pausado continua com o mesmo modelo, até sem internet (30 dias, ajustável, pode ser excluído na página do cache).
+
 ## 100 % mais rápidos, busca de guias e conquistas ao longo do tempo (4.0.8)
 
 - **Qual jogo está quase pronto?** *100 % mais rápidos …* na visão geral e nas estatísticas ordena seus jogos inacabados pelo que ainda falta, com base nas taxas mundiais de desbloqueio das conquistas que você não tem. O esforço é uma pontuação para comparar jogos, não um número de horas.
@@ -70,3 +77,11 @@ Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos
 Clique direito em um jogo → *Editar estatísticas (alterar valores) …* abre todas as estatísticas do jogo: nome, valor atual, valor padrão e os limites definidos pelo jogo. Toque em uma linha, digite um novo valor (`1 000`, `1,5` e `1.5` funcionam) e pressione *Salvar*. Antes de enviar algo à Steam, o programa verifica as regras do jogo: abaixo do mínimo, acima do máximo ou menor que antes em uma estatística que só pode aumentar é bloqueado; um salto maior do que o jogo permite ou uma mudança muito grande mostra um aviso. 🔒 marca estatísticas protegidas (só o servidor do jogo pode alterá-las), ⌀ médias (somente leitura).
 
 Antes de cada salvamento os valores antigos vão para `stats_backups/<AppID>/` na pasta de dados; *Backup …* os traz de volta. *Redefinir tudo …* (ative antes nas configurações) redefine cada estatística e, se desejado, cada conquista – a Steam não pode desfazer isso. Todas as opções estão em *Configurações → Editor de estatísticas e conquistas*; veja a [referência de configurações](pt-BR-Settings-Reference).
+
+## Conjuntos de conquistas com metas (4.9.7)
+
+- **Aba “Conjuntos”:** Clique direito em um jogo → conquistas → “Conjuntos”. Cada atualização, DLC ou classe que a Steam lista como conjunto ganha uma linha com barra, o que falta e o que está fora de alcance.
+- **Uma meta por conjunto:** 50%, um número ou 0 para não mexer. “Desbloquear até a meta” desbloqueia exatamente isso, por padrão as mais comuns primeiro.
+- **O modo automático respeita:** Quando todos os conjuntos atingem a meta, o jogo é marcado e a vaga passa ao próximo. Uma meta nova o reabre.
+- **À mão também:** Conquistas de uma DLC em falta e as arquivadas recebem 🧩 e são ignoradas no desbloqueio manual, como o modo automático já fazia.
+- **Um resultado honesto:** Depois de salvar, o programa confere de novo e diz quantas a Steam ignorou, recusou ou desfez.

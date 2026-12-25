@@ -12,6 +12,66 @@ Une version absente ici ne contient aucune modification de ce programme.
 - **« Alerte de prix » dans les réglages :** fréquence, prix pris en compte, nombre de vérifications de suite, rappels, heures calmes et pause entre deux questions. Si c’est trop pour Steam, elle ralentit d’elle-même.
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
+## [4.9.8] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Ensembles de succès avec objectifs
+- **Onglet « Ensembles » :** Clic droit sur un jeu → succès → « Ensembles ». Chaque mise à jour, DLC ou classe que Steam présente comme un ensemble a sa ligne avec une barre, ce qui reste et ce qui est hors de portée.
+- **Un objectif par ensemble :** 50%, un nombre ou 0 pour ne pas y toucher. « Débloquer jusqu'à l'objectif » débloque exactement cela, par défaut les plus courants d'abord.
+- **Le mode automatique le respecte :** Quand tous les ensembles sont à l'objectif, le jeu est coché et sa place passe au suivant. Un nouvel objectif le rouvre.
+- **À la main aussi :** Les succès d'un DLC manquant et les succès archivés portent un 🧩 et sont ignorés lors du déblocage manuel, comme le faisait déjà le mode automatique.
+- **Un résultat honnête :** Après l'enregistrement, le programme vérifie et dit combien de succès ont été ignorés, refusés ou annulés par Steam.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
+## [4.9.6] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
+## [4.9.5] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
+## [4.9.4] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
+## [4.9.3] – 2026-12-25
+
+### Ajouté – Sauvegardes des jeux hors Steam, registre plus sûr
+- **Jeux hors Steam :** L'onglet *Sauvegardes* trouve maintenant aussi celles des jeux que vous avez ajoutés vous-même à Steam et des jeux situés dans les dossiers que vous indiquez. Il les cherche dans la base Ludusavi (environ 2 700 jeux absents de Steam, plus ceux qui existent aussi ailleurs).
+- **Mes propres jeux :** Pour tout ce qu'aucune liste ne connaît, saisissez un nom et choisissez les dossiers ou fichiers. La copie et la restauration fonctionnent comme pour tout autre jeu. Les disques entiers et les dossiers comme Documents sont refusés.
+- **Restauration sûre du registre :** Avant une restauration, les clés de registre actuelles sont désormais copiées aussi, et la question affiche les clés. Seules les clés que la base attribue à ce jeu sont écrites ; tout le reste d'une copie est ignoré. Si une partie de la copie est abîmée, rien n'est modifié.
+- **Plus de valeurs coupées :** Les jeux Unity stockent certains nombres sous une forme inhabituelle que les copies coupaient en deux. Ils sont maintenant conservés octet par octet. Nouvelles options : clés communes à tous les utilisateurs, garder les valeurs plus récentes ou restaurer à l'identique, limite de taille. Les sauvegardes dans le registre des jeux lancés avec Proton sous Linux ne sont pas encore prises en charge.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+
+## [4.9.2] – 2026-12-25
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
+
+## [4.9.1] – 2026-12-25
+
+### Corrigé – La fenêtre se figeait alors que seul l'arrière-plan travaillait
+- **Free Packages :** La page relisait sans cesse la longue liste de paquets de Steam dans la fenêtre même. Cela se fait maintenant en arrière-plan, et seulement quand Steam a modifié la liste.
+- **Inventaire et statistiques :** Les prix après frais sont calculés une fois par prix au lieu d'une fois par ligne. Les statistiques sont comptées à côté de la fenêtre.
+- **Aucun jeu perdu lors d'une mise à jour :** Si Windows ou un outil de nettoyage avait vidé le dossier temporaire, certains jeux ne pouvaient pas être transmis à la nouvelle version. Le dossier est maintenant simplement recréé.
+- **Le journal nomme le coupable :** Si la fenêtre ne répond pas pendant plus de 1,5 seconde, le journal note aussi quelle autre partie du programme était occupée.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

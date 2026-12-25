@@ -1010,7 +1010,6 @@ TEXTS = {
     "lud_kind_registry": "注册表",
     "lud_too_big": "未备份：{name}（{appid}）超过了安全刹车允许的大小（{detail}）。如无问题，请在“高级”中调高。",
     "lud_restore_skipped": "已跳过 {n} 个文件（其位置在本机上不存在）。",
-    "lud_restore_registry": "已导入 {n} 个注册表文件。",
     "save_dir": "备份文件夹",
     "save_dir_pick": "选择 …",
     "save_keep": "每个游戏保留",

@@ -47,6 +47,13 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 - **Un compte juste :** Les paquets du flux en direct et les DLC gratuits étaient dans la liste, mais pas dans le nombre *chargés*. La page réclamait donc des paquets qu'aucun clic ne pouvait charger. Désormais, tout ce qui est dans la liste compte, et il ne manque quelque chose que tant que la recherche n'est vraiment pas terminée.
 - ***Tout charger* répond :** Pendant l'ajout de paquets ou l'attente de Steam, un clic n'affichait rien du tout. Un court message donne maintenant le résultat.
 
+### La fenêtre se figeait alors que seul l'arrière-plan travaillait (4.9.1)
+
+- **Free Packages :** La page relisait sans cesse la longue liste de paquets de Steam dans la fenêtre même. Cela se fait maintenant en arrière-plan, et seulement quand Steam a modifié la liste.
+- **Inventaire et statistiques :** Les prix après frais sont calculés une fois par prix au lieu d'une fois par ligne. Les statistiques sont comptées à côté de la fenêtre.
+- **Aucun jeu perdu lors d'une mise à jour :** Si Windows ou un outil de nettoyage avait vidé le dossier temporaire, certains jeux ne pouvaient pas être transmis à la nouvelle version. Le dossier est maintenant simplement recréé.
+- **Le journal nomme le coupable :** Si la fenêtre ne répond pas pendant plus de 1,5 seconde, le journal note aussi quelle autre partie du programme était occupée.
+
 ## Vérifications avant récupération (3.0.5)
 
 Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votre liste de souhaits et d'ignorés, et saute les paquets que Steam refuserait de toute façon (DLC sans jeu de base, pas de page magasin). Économise du temps et des activations.

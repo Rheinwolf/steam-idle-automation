@@ -367,6 +367,7 @@ struct ConnBanner: View {
                 case "key", "limit", "gone": return "road_\(road)"
                 default: return "offline_banner"
                 }
+            case .out: return "fleet_out_title"
             case .auth: return "err_auth"; case .locked: return "err_locked"
             case .tooNew: return "err_api"; case .cert: return "conn_cert"; default: return nil
             }

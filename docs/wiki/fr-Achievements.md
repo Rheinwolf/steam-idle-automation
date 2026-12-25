@@ -27,6 +27,13 @@ Pour le mode Succès : l'ordre et les pauses suivent une vraie partie au lieu d'
 - **Ou comme le profil public d'un ami :** le même ordre et les mêmes pauses que ses dates de déblocage, plus vite si tu veux. Les succès que l'ami n'a pas et les jeux que le profil ne montre pas suivent les taux mondiaux ou restent verrouillés – à toi de choisir.
 - **Désactivé par défaut, chaque valeur réglable :** nouveau groupe *Rythme de déblocage (comme une vraie partie)* dans les réglages avec variation aléatoire, pause minimale et maximale et aperçu en direct (`ach_pace_*` dans `config.json`). La liste d'exclusion s'applique toujours, une exécution arrêtée reprend plus tard et Steam affiche comme toujours la vraie date de déblocage.
 
+## Rythme de déblocage d'après de vrais profils (4.9.2)
+
+- **Plusieurs profils :** Jusqu'à cinq profils publics peuvent servir de modèle. L'application prend le premier qui convient ou celui qui a le plus de succès. Elle ignore les profils privés, ceux qui ont trop peu de succès datés et ceux qui ont reçu la plupart des succès au même moment.
+- **Adapté à votre temps :** Reprenez l'ordre et les pauses ou seulement l'ordre, et étirez ou réduisez tout le modèle aux heures voulues. Les succès absents du profil peuvent se placer entre les autres, là où leur taux mondial convient. Sur demande, rien n'est débloqué la nuit.
+- **Aperçu par jeu :** « Modèle de rythme » dans les succès d'un jeu montre l'ordre, la pause et l'heure prévue avant que quoi que ce soit n'arrive. Chaque jeu peut avoir son propre profil.
+- **Peu de données gardées :** Seulement les noms des succès et les secondes entre eux, ni nom, ni SteamID, ni date. Un jeu en pause continue avec le même modèle, même hors ligne (30 jours, réglable, effaçable sur la page du cache).
+
 ## 100 % les plus rapides, recherche de guides et succès au fil du temps (4.0.8)
 
 - **Quel jeu est presque terminé ?** *100 % les plus rapides …* dans l'aperçu et dans les statistiques classe tes jeux inachevés selon ce qui reste à faire, d'après les taux de déblocage mondiaux des succès qui te manquent. L'effort est un nombre de points pour comparer les jeux, pas un nombre d'heures.
@@ -70,3 +77,11 @@ Avec une clé API vous voyez *débloqués / total* pour chaque jeu immédiatemen
 Clic droit sur un jeu → *Modifier les statistiques (changer les valeurs) …* ouvre toutes les statistiques du jeu : nom, valeur actuelle, valeur par défaut et limites fixées par le jeu. Touchez une ligne, saisissez une nouvelle valeur (`1 000`, `1,5` et `1.5` fonctionnent) puis *Enregistrer*. Avant tout envoi à Steam, le programme vérifie les règles du jeu : sous le minimum, au-dessus du maximum ou plus bas qu'avant pour une statistique qui ne peut qu'augmenter est bloqué ; un saut plus grand que ce que le jeu autorise ou un très grand changement affiche un avertissement. 🔒 marque les statistiques protégées (seul le serveur du jeu peut les modifier), ⌀ les moyennes (lecture seule).
 
 Avant chaque enregistrement, les anciennes valeurs vont dans `stats_backups/<AppID>/` du dossier de données ; *Sauvegarde …* les remet. *Tout réinitialiser …* (à activer d'abord dans les réglages) remet chaque statistique à zéro, et si on le souhaite chaque succès – Steam ne peut pas l'annuler. Toutes les options sont dans *Réglages → Éditeur de statistiques et de succès* ; voir la [référence des réglages](fr-Settings-Reference).
+
+## Ensembles de succès avec objectifs (4.9.7)
+
+- **Onglet « Ensembles » :** Clic droit sur un jeu → succès → « Ensembles ». Chaque mise à jour, DLC ou classe que Steam présente comme un ensemble a sa ligne avec une barre, ce qui reste et ce qui est hors de portée.
+- **Un objectif par ensemble :** 50%, un nombre ou 0 pour ne pas y toucher. « Débloquer jusqu'à l'objectif » débloque exactement cela, par défaut les plus courants d'abord.
+- **Le mode automatique le respecte :** Quand tous les ensembles sont à l'objectif, le jeu est coché et sa place passe au suivant. Un nouvel objectif le rouvre.
+- **À la main aussi :** Les succès d'un DLC manquant et les succès archivés portent un 🧩 et sont ignorés lors du déblocage manuel, comme le faisait déjà le mode automatique.
+- **Un résultat honnête :** Après l'enregistrement, le programme vérifie et dit combien de succès ont été ignorés, refusés ou annulés par Steam.

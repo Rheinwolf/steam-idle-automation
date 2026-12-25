@@ -97,6 +97,15 @@ class TourTest {
             repeat(2) { phone.swipe(phone.displayWidth / 2, phone.displayHeight / 3, phone.displayWidth / 2, phone.displayHeight * 2 / 3, 10) }
             see(By.desc("Stop Playtime")).click(); see(By.desc("Start Playtime")).click(); see(By.desc("Stop Playtime"))
         }
+        // the seal of the messenger works in the finished app too, on this Android: the pretend PC repeats every message
+        stop("messenger") {
+            see(By.desc("Messenger")).click(); see(By.text("What is protected")); shoot("chats")
+            tap("GAMING-PC"); see(By.desc("Send"))
+            see(By.clazz("android.widget.EditText")).text = "00000000"
+            see(By.desc("Send").enabled(true)).click()
+            assertTrue("no answer from the PC", phone.wait({ it.findObjects(By.text("00000000")).size == 2 }, 40_000)); shoot("talk")
+            again()
+        }
         stop("app settings") { see(By.desc("App settings")).click(); see(By.text("App settings")); shoot("app-settings"); phone.pressBack() }
 
         // the pairing survives a restart: it lies sealed in the phone's key store
@@ -105,5 +114,41 @@ class TourTest {
             assertTrue("the report about the outage came twice", !phone.hasObject(By.text("All right")))
         }
         assertTrue(missed.joinToString("\n", "missed stops:\n"), missed.isEmpty())
+    }
+
+    private fun version() = Regex("versionName=(\\S+)").find(phone.executeShellCommand("dumpsys package $app"))?.groupValues?.get(1)
+
+    /** v4.9.0: the app finds a newer version on a pretend GitHub (mobile/tool/fake_github.py) and replaces itself. Runs after [everyPage]. */
+    @Test
+    fun updatesItself() {
+        Configurator.getInstance().waitForIdleTimeout = 0
+        val new = InstrumentationRegistry.getArguments().getString("new").orEmpty()
+        val old = version()
+        assertTrue("$old is not older than $new", new.isNotEmpty() && old != new)
+        again()
+        see(By.desc("App settings")).click(); see(By.text("App settings"))
+        // the version is the last block of the settings
+        val across = phone.displayWidth / 2
+        for (i in 0..25) {
+            val there = phone.wait(Until.findObject(By.textStartsWith("App version $old")), 700)
+            if (there != null && there.visibleCenter.y < phone.displayHeight * 8 / 10) break
+            phone.swipe(across, phone.displayHeight * 7 / 10, across, phone.displayHeight * 3 / 10, 20)
+        }
+        shoot("update-settings")
+        see(By.textStartsWith("App version $old")).click()
+        see(By.text("Version $new is here"), 30_000); shoot("update-card")
+        see(By.text("Download and install")).click()
+        val question = Build.VERSION.SDK_INT < 31 // older Android asks before every update
+        if (question) { see(By.res(java.util.regex.Pattern.compile(".*:id/(ok_button|button1)")), 60_000); shoot("update-question") }
+        val end = System.currentTimeMillis() + 120_000
+        while (version() != new && System.currentTimeMillis() < end) {
+            // the button may first scroll the list of permissions, so it is pressed until the new version is there
+            if (question) phone.findObject(By.res(java.util.regex.Pattern.compile(".*:id/(ok_button|button1)")))?.runCatching { click() }
+            Thread.sleep(2000)
+        }
+        if (version() != new) shoot("update-missing")
+        assertTrue("still ${version()}", version() == new)
+        // the new version starts and still knows its PC
+        Thread.sleep(3000); again(); shoot("updated")
     }
 }

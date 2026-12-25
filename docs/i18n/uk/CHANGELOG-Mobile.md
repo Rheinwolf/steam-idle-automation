@@ -4,6 +4,32 @@
 
 Застосунок для телефона має той самий номер версії, що й програми для ПК, і збирається заново для кожного релізу. Якщо версії тут немає, у застосунку вона нічого не змінила.
 
+## [4.9.8] – 2026-12-25
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.9.6] – 2026-12-25
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
+
+## [4.9.5] – 2026-12-25
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [4.9.2] – 2026-12-25
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+## [4.9.0] – 2026-12-25
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [4.8.9] – 2026-12-25
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

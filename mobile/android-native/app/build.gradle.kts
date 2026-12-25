@@ -3,8 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val release = rootDir.resolve("../../VERSION").readText().trim()
+// -Psia.version=…: only for the test of the updater, which needs a newer version (packaging/android_tour.sh)
+val release = providers.gradleProperty("sia.version").getOrElse(rootDir.resolve("../../VERSION").readText().trim())
 val (major, minor, patch) = release.split(".").map(String::toInt)
+val store = providers.gradleProperty("sia.store").orNull == "true"
 
 android {
     namespace = "io.github.rheinwolf.steamidle.remote"
@@ -15,6 +17,13 @@ android {
         targetSdk = 37
         versionCode = major * 10_000 + minor * 100 + patch
         versionName = release
+
+        // The app updates itself from GitHub (v4.9.0). Google Play forbids that: with -Psia.store=true the updater and its permissions are left out.
+        buildConfigField("boolean", "UPDATER", "${!store}")
+        // -Psia.updates=http://…: a pretend GitHub, only for the test on the emulator
+        val test = providers.gradleProperty("sia.updates").orNull
+        buildConfigField("String", "UPDATE_LIST", "\"${test?.plus("/releases") ?: "https://api.github.com/repos/Rheinwolf/steam-idle-automation/releases?per_page=20"}\"")
+        buildConfigField("String", "UPDATE_FILES", "\"${test?.plus("/") ?: "https://github.com/Rheinwolf/steam-idle-automation/releases/download/"}\"")
     }
     // The release key only exists as a secret of the release workflow. Without it: the throw-away debug key.
     val key = System.getenv("SIA_ANDROID_KEYSTORE")?.takeIf { it.isNotEmpty() }
@@ -43,6 +52,7 @@ android {
     }
     // one set of texts for the iPhone and the Android app
     sourceSets["main"].assets.directories.add("../../shared")
+    if (!store) for (type in listOf("debug", "release")) sourceSets[type].manifest.srcFile("src/updater/AndroidManifest.xml")
     testOptions.unitTests {
         isIncludeAndroidResources = true
         all { test ->
@@ -68,6 +78,7 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.7.0")
     implementation("androidx.camera:camera-compose:1.7.0")
     implementation("com.google.zxing:core:3.6.0") // reads the QR code, on the phone and without Google's services
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87") // HPKE and Ed25519 for the messenger; Android has neither before version 13 and 15
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("io.coil-kt.coil3:coil-compose:3.6.3")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.3")

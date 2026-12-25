@@ -12,6 +12,66 @@ Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 - **„Alarm cenowy” w ustawieniach:** jak często sprawdza, która cena się liczy, ile sprawdzeń z rzędu potrzeba, przypomnienia, cisza i przerwa między pytaniami. Gdy dla Steam to za dużo, sam zwalnia.
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
+## [4.9.8] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Zestawy osiągnięć z celami
+- **Karta „Zestawy”:** Kliknij grę prawym przyciskiem → osiągnięcia → „Zestawy”. Każda aktualizacja, DLC lub klasa, którą Steam podaje jako zestaw, ma własny wiersz z paskiem, tym, czego brakuje, i tym, co nieosiągalne.
+- **Cel dla zestawu:** 50%, liczba albo 0, by go nie ruszać. „Odblokuj do celu” odblokowuje dokładnie tyle, domyślnie najpierw najczęstsze.
+- **Tryb automatyczny się tego trzyma:** Gdy wszystkie zestawy są u celu, gra zostaje odhaczona, a miejsce dostaje następna. Nowy cel otwiera ją ponownie.
+- **Ręcznie też:** Osiągnięcia z brakującego DLC i zarchiwizowane mają znak 🧩 i są pomijane przy ręcznym odblokowywaniu, tak jak dotąd w trybie automatycznym.
+- **Uczciwy wynik:** Po zapisie program sprawdza jeszcze raz i podaje, ile Steam pominął, odrzucił lub cofnął.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
+## [4.9.6] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
+## [4.9.5] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
+## [4.9.4] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
+## [4.9.3] – 2026-12-25
+
+### Dodano – Zapisy gier spoza Steam, bezpieczniejszy rejestr
+- **Gry spoza Steam:** Karta zapisów znajduje teraz także zapisy gier, które dodano do Steam ręcznie, oraz gier w podanych folderach. Szuka ich w bazie Ludusavi (około 2700 gier, których nie ma na Steam, oraz te, które istnieją też gdzie indziej).
+- **Własne gry:** Dla wszystkiego, czego nie zna żadna lista, wpisz nazwę i wskaż foldery lub pliki. Tworzenie kopii i przywracanie działa jak w każdej innej grze. Całe dyski i foldery takie jak Dokumenty są odrzucane.
+- **Bezpieczne przywracanie rejestru:** Przed przywróceniem powstaje teraz także kopia obecnych kluczy rejestru, a pytanie wymienia te klucze. Zapisywane są tylko klucze, które baza przypisuje tej grze; cała reszta kopii jest pomijana. Jeśli część kopii jest uszkodzona, nic nie zostanie zmienione.
+- **Koniec z uciętymi wartościami:** Gry na silniku Unity zapisują niektóre liczby w nietypowej postaci, którą kopie dotąd ucinały w połowie. Teraz zostają zachowane bajt po bajcie. Nowe opcje: także klucze dla wszystkich użytkowników, zachowanie nowszych wartości lub dokładne przywrócenie, limit rozmiaru. Zapisy w rejestrze gier działających przez Proton w Linuksie nie są jeszcze obsługiwane.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+
+## [4.9.2] – 2026-12-25
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
+
+## [4.9.1] – 2026-12-25
+
+### Naprawiono – Okno stało w miejscu, choć pracowało tylko tło
+- **Free Packages:** Strona wciąż od nowa czytała długą listę pakietów Steam w samym oknie. Teraz dzieje się to w tle i tylko wtedy, gdy Steam zmienił listę.
+- **Ekwipunek i statystyki:** Ceny po opłatach są liczone raz na cenę zamiast raz na wiersz. Statystyki są liczone obok okna.
+- **Żadna gra nie ginie przy aktualizacji:** Jeśli Windows lub program czyszczący opróżnił folder tymczasowy, pojedynczych gier nie dało się przekazać nowej wersji. Teraz folder jest po prostu tworzony ponownie.
+- **Dziennik wskazuje winnego:** Jeśli okno nie odpowiada dłużej niż 1,5 sekundy, dziennik zapisuje też, która inna część programu była zajęta.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

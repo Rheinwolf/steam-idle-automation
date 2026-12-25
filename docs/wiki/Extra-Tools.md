@@ -69,6 +69,12 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 - **Mods from their own GitHub repository:** installed, updated and removed with one click, first the Buckshot Mod Menu. A setup is only started when its checksum matches the one GitHub reports.
 - **Offline only:** online games and games with anti-cheat stay locked. Every save is backed up before a change and read again afterwards. The truck values were checked with real saves, but not yet inside the running game. Options: `cheats_*` in `config.json`, own game descriptions included.
 
+**Savegames of games that are not from Steam, safer registry saves (4.9.3):**
+- **Games not from Steam:** The *Savegames* tab now also finds saves of games you added to Steam yourself and of games in folders you name. It looks them up in the Ludusavi database (about 2,700 games that are not on Steam, plus those that also exist elsewhere).
+- **Own games:** For everything no list knows, enter a name and pick the folders or files. Backing up and restoring work as for every other game. Whole drives and folders such as Documents are refused.
+- **Registry saves restored safely:** Before a restore, the present registry keys are now backed up too, and the question lists the keys. Only keys the database assigns to this game are written; everything else in a backup stays out. If one part of a backup is broken, nothing is changed at all.
+- **No more half values:** Unity games store some numbers in an unusual form that backups used to cut in half. They are now kept byte for byte. New options: also keys for all users, keep newer values or restore exactly, size limit. Registry saves of games running through Proton on Linux are not covered yet.
+
 ## 💽 Disk space & installs (3.2.0)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 
@@ -135,3 +141,34 @@ Own main tab after **📊 Statistics**: searches the whole cached Steam catalog 
 
 ## 🔎 Search in every column (3.0.2)
 Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).
+
+## News to Discord, Telegram and more (4.9.8)
+
+Everything is off until you switch it on, and you use accounts of your own; there is no shared service in between. Discord and Telegram can read what is sent there. Addresses and tokens are stored encrypted and never appear in the log.
+
+- **Four more places for the news:** Discord, Telegram, Home Assistant and any webhook of your own (n8n, Node-RED, Slack …). Finished games, stops, free packages, Steam events, internet outages and the morning report go there, also without a phone.
+- **Everybody uses their own access:** there is no shared service in between, and everything is off until you switch it on. Addresses and tokens are stored encrypted and blackened in the log.
+- **Every place has its own rules:** which messages, with or without names of games, silent or not. Quiet hours, collecting and a daily limit apply to all. Home Assistant and your own address can also get a regular sign of life.
+- **Test before you trust:** each place has a test button and says in plain words what is wrong. The Telegram chat is found at the press of a button. If one service hangs, the others and the games carry on.
+
+### Discord
+
+1. In Discord: right-click your channel → Edit Channel → Integrations → Webhooks → New Webhook.
+2. Copy the webhook URL and paste it above.
+3. Send a test, then switch it on.
+
+### Telegram
+
+1. In Telegram, write /newbot to @BotFather, pick a name and paste the token above.
+2. Open your new bot, tap Start and write it anything.
+3. Press “Find my chat”, send a test, then switch it on.
+
+### Home Assistant
+
+1. In Home Assistant, open your profile → Security → create a long-lived access token and paste it above. The way “webhook” needs no token, only the ID of the webhook trigger.
+2. Send a test, then switch it on.
+As an event (steam_idle_message) or webhook, your automations can react to kind, title and text.
+
+### Your own address (webhook)
+
+For everything else that takes a webhook, such as n8n, Node-RED, Slack, Mattermost or a script of your own. Outside your home network the address has to start with https.

@@ -39,6 +39,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `start_wait_seconds` | `3` | `staged`: seconds to wait after the overview is there (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconds between two parts (0–60) |
 | `start_limit_seconds` | `90` | `staged`: go on without the overview after this many seconds (10–600) |
+| `start_pages` | `quiet` | Pages behind the overview: `quiet` = Build them in a quiet moment after the start (recommended) · `needed` = Only when I open them (saves memory) · `together` = All of them before the window appears (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Mouse must rest this long before the next page (seconds) (0–30) (4.9.4) |
 | `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `tray_always` | on | Always show the icon next to the clock while the program runs (4.3.0) |
@@ -185,6 +187,16 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dlc_retry_days` | 7 | Check such games again after (days) (4.8.3) |
 | `dlc_click_minutes` | 10 | Check again after a DLC was opened in Steam (minutes) (4.8.3) |
 | `dlc_price_hours` | 24 | Keep prices of missing DLCs for (hours) (4.8.3) |
+| `achs_on` | on | Page "Sets" in the achievements window (4.9.7) |
+| `achs_run` | on | The automatic run keeps to the goals (4.9.7) |
+| `achs_goal` | 100 | Goal per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Goal per DLC set (%) (4.9.7) |
+| `achs_pick` | common | Which come first below 100 %: `common` = Most common first (recommended), `rare` = Rarest first, `order` = In the game's order, `random` = Random (4.9.7) |
+| `achs_sort` | steam | Order of the sets: `steam` = As on Steam, `name` = By name, `least` = Least progress first, `most` = Most progress first, `size` = Biggest set first (4.9.7) |
+| `achs_show` | all | Sets shown at first: `all` = All sets, `open` = Still to do, `done` = At their goal, `closed` = Out of reach (4.9.7) |
+| `achs_single` | on | Also for games with a single set (4.9.7) |
+| `achs_column` | on | Column "Set" in the list of achievements (4.9.7) |
+| `achs_english` | off | Names of the sets in English (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
 | `limit_watch` | on | Tell me when I start a game myself and all Steam places are taken (4.4.2) |
 | `limit_watch_action` | `room` | What happens then: `tell` = Only tell me / `room` = Tell me, and an idle game makes room |
@@ -240,8 +252,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ach_pace_first_delay_minutes` | 5 | Wait before the first achievement (minutes) |
 | `ach_pace_friend` | – | Friend (SteamID64, profile link or custom name) |
 | `ach_pace_friend_speed` | 1 | Speed (2 = twice as fast as the friend) |
-| `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `skip` = leave them locked |
+| `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `blend` = unlock in between, where the worldwide rate fits / `skip` = leave them locked |
 | `ach_pace_fallback` | `global` | When the profile shows nothing for a game: `global` = use the worldwide unlock rates / `skip` = leave the game alone |
+| `ach_pace_more` | – | More profiles (separated by commas) (4.9.2) |
+| `ach_pace_pick` | `first` | With several profiles: `first` = take the first one that fits / `most` = take the one with the most achievements (4.9.2) |
+| `ach_pace_take` | `both` | Take from the profile: `both` = order and pauses / `order` = only the order (4.9.2) |
+| `ach_pace_stretch` | `speed` | Length of a game: `speed` = as in the profile, changed by the speed / `total` = stretch or shrink to the time set below (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievements with an unlock time the profile must have (%, 0 = any) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Pass over a profile if more came in one moment (%, 100 = never) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Keep templates (days, 0 = ask Steam every time) (4.9.2) |
+| `ach_pace_night` | off | Unlock nothing at night (4.9.2) |
+| `ach_pace_night_from` | 23 | Quiet from (hour) (4.9.2) |
+| `ach_pace_night_to` | 7 | Quiet until (hour) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Go on at random up to … minutes after the night (4.9.2) |
+| `ach_pace_games` | – | Own profile for this game (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Quickest 100 %: order (`effort`, `rarest`, `open`, `progress`, `hours`), most open achievements, lowest rate, lowest progress, which games are left out, weight of rare ones |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | How long worldwide rates stay fresh, games read at the same time, pause between two requests |
 | `ach_guide_*` | `steam` | Guide search: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), own address, extra words, exact phrase, order on Steam |
@@ -369,6 +393,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Also look for their saves (recommended) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Also those hidden in Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | List them even if no save place is known (4.9.3) |
+| `savegame_nonsteam_match` | folder | Find in the database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Also check places meant only for the Steam version (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Folders with other games (separated by ;) (4.9.3) |
+| `savegame_own_games` | [] | Own games (4.9.3) |
+| `savegame_registry_machine` | true | Also keys for all users of the PC (restoring them needs administrator rights) (4.9.3) |
+| `savegame_registry_mode` | merge | When restoring (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Safety brake – at most KB per game (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in plain words, cheat menu and mods (4.0.0) |
@@ -463,6 +498,26 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_relay_actions` | on | Control on the road too (off: only look) |
 | `remote_relay_login` | on | Steam sign-in on the road too |
 | `remote_relay_log` | on | Show the log on the road too |
+| `remote_phones` (4.9.5) | – | The paired phones with their keys and rights, stored encrypted |
+| `remote_new_role` | `control` | Rights of newly paired phones (`read`, `control`) |
+| `remote_relay_admin` | on | Admin phones may manage phones on the road too |
+| `remote_control_login` | on | Phones with “Control” may sign in to Steam too |
+| `remote_read_log` | on | Phones with “Look only” may see the log |
+| `remote_phone_note` | on | Message on this PC when a phone is paired |
+| `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
+| `chat_on` (4.9.6) | on | Messenger between this PC and the phones |
+| `chat_between` | on | Phones may write to each other |
+| `chat_read_only` | on | Phones that may only look may write |
+| `chat_road` | on | Also on the road, over your Cloudflare mailbox |
+| `chat_receipts` | on | Tell the others what I have read |
+| `chat_sound` | on | Sound for new messages |
+| `chat_secret` | off | Cover new messages (top secret) |
+| `chat_enter` | on | Enter sends, Shift + Enter makes a new line |
+| `chat_note` | `name` | Notification for new messages (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | New messages destroy themselves after reading (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Delete messages on this device after (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Undelivered messages wait for (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | New letter key after (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Keep a history of the pings |
 | `ping_keep_days` | 365 | Keep pings for (days). 0 = for good. The newest 4,000 measurements are kept at most. |
 | `push_enabled` (4.3.1) | off | Send messages to the phone |
@@ -477,6 +532,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_alarm_loud` | off | The offline alarm may ring even then |
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `started` = Something was started |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
+| `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token of your bot / Number of the chat or @channel / Topic of a group (number, 0 = none) |
+| `out_home_way` | `panel` | Home Assistant: Arrives as: `panel` = Note in Home Assistant, `notify` = Message to a device (notify), `event` = Event for automations, `webhook` = Webhook (without a token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Address of Home Assistant / Long-lived access token / Service, such as mobile_app_my_phone / ID of the webhook (keep it secret) |
+| `out_web_url` / `out_web_token` | – | Your own address (webhook): Address (https://…) / Access token (optional, sent as Bearer) |
+| `out_web_form` | `json` | Format: `json` = JSON with every detail, `slack` = Slack (also Mattermost, Rocket.Chat), `text` = Plain text |
+| `out_home_alive` / `out_web_alive` | 0 | Sign of life every (minutes, 0 = none) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | off / 22 / 8 | Quiet hours: arrive without a sound / Quiet from (hour) / Quiet until (hour) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / off / 200 | Collect finished games for (minutes, 0 = tell at once) / Mention the name of this PC / Messages per day at most |
 | `phone_login` (4.4.6) | on | Steam sign-in with the phone: Allow signing in with the phone |
 | `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
 | `phone_login_notify` | on | Tell the phone when a sign-in is needed |
@@ -564,5 +632,6 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
 | `stats_float_decimals` | 2 | decimal places shown |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
-| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | change protected achievements anyway |
+| `achv_allow_closed` | `false` | Also try achievements of missing DLCs and archived ones (4.9.7) |

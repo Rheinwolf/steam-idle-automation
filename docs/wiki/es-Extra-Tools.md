@@ -69,6 +69,12 @@ Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos ele
 - **Mods desde su propio repositorio de GitHub:** se instalan, actualizan y quitan con un clic, primero el Buckshot Mod Menu. Un instalador solo se inicia si su suma de verificación coincide con la de GitHub.
 - **Solo sin conexión:** los juegos en línea o con antitrampas quedan bloqueados. Cada partida se copia antes de un cambio y se vuelve a leer después. Los valores de los camiones se comprobaron con partidas reales, pero todavía no dentro del juego en marcha. Opciones: `cheats_*` en `config.json`, incluidas descripciones de juegos propias.
 
+**Partidas de juegos que no son de Steam, registro más seguro (4.9.3):**
+- **Juegos que no son de Steam:** La pestaña de partidas guardadas encuentra ahora también las de juegos que has añadido tú a Steam y las de juegos en las carpetas que indiques. Los busca en la base de datos Ludusavi (unos 2.700 juegos que no están en Steam, más los que también existen en otros sitios).
+- **Juegos propios:** Para todo lo que ninguna lista conoce, escribe un nombre y elige las carpetas o archivos. Copiar y restaurar funcionan como en cualquier otro juego. Se rechazan unidades enteras y carpetas como Documentos.
+- **Registro restaurado con seguridad:** Antes de restaurar se copian ahora también las claves actuales del registro, y la pregunta muestra las claves. Solo se escriben las que la base de datos asigna a este juego; todo lo demás de una copia queda fuera. Si una parte de la copia está dañada, no se cambia nada.
+- **Sin valores a medias:** Los juegos de Unity guardan algunos números de una forma poco común que las copias cortaban por la mitad. Ahora se conservan byte a byte. Opciones nuevas: claves de todos los usuarios, conservar valores más nuevos o restaurar con exactitud, límite de tamaño. Todavía no se incluyen las partidas en el registro de juegos que funcionan con Proton en Linux.
+
 ## 💽 Espacio en disco e instalaciones (3.2.0)
 Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
 
@@ -135,3 +141,34 @@ Pestaña principal tras **📊 Estadísticas**: busca sin conexión en todo el c
 
 ## 🔎 Búsqueda en cada columna (3.0.2)
 Cada tabla tiene un buscador por columna: texto, `!palabra` (sin), `>20`, `<5`, `5..10`, `a | b` (o).
+
+## Avisos a Discord, Telegram y más (4.9.8)
+
+Todo está desactivado hasta que lo actives, y usas tus propios accesos; no hay ningún servicio común de por medio. Discord y Telegram pueden leer lo que se envía allí. Las direcciones y los tokens se guardan cifrados y nunca aparecen en el registro.
+
+- **Cuatro lugares nuevos para los avisos:** Discord, Telegram, Home Assistant y cualquier webhook propio (n8n, Node-RED, Slack …). Allí llegan juegos terminados, paradas, paquetes gratis, eventos de Steam, cortes de internet y el informe de la mañana, también sin móvil.
+- **Cada uno usa sus propios accesos:** no hay ningún servicio común de por medio y todo está desactivado hasta que lo actives. Las direcciones y los tokens se guardan cifrados y se tachan en el registro.
+- **Cada lugar tiene sus reglas:** qué mensajes, con o sin nombres de juegos, en silencio o no. Las horas de silencio, la agrupación y el límite diario valen para todos. Home Assistant y tu propia dirección también pueden recibir una señal de vida periódica.
+- **Probar antes de confiar:** cada lugar tiene un botón de prueba y dice con claridad qué falla. El chat de Telegram se encuentra con un clic. Si un servicio se cuelga, los demás y los juegos siguen.
+
+### Discord
+
+1. En Discord: clic derecho en tu canal → Editar canal → Integraciones → Webhooks → Nuevo webhook.
+2. Copia la URL del webhook y pégala arriba.
+3. Envía una prueba y luego actívalo.
+
+### Telegram
+
+1. En Telegram, escribe /newbot a @BotFather, elige un nombre y pega el token arriba.
+2. Abre tu bot nuevo, toca Iniciar y escríbele cualquier cosa.
+3. Pulsa «Buscar mi chat», envía una prueba y luego actívalo.
+
+### Home Assistant
+
+1. En Home Assistant, abre tu perfil → Seguridad → crea un token de acceso de larga duración y pégalo arriba. La vía «webhook» no necesita token, solo el ID del disparador webhook.
+2. Envía una prueba y luego actívalo.
+Como evento (steam_idle_message) o webhook, tus automatizaciones pueden reaccionar a kind, title y text.
+
+### Tu propia dirección (webhook)
+
+Para todo lo demás que acepte un webhook, como n8n, Node-RED, Slack, Mattermost o un script propio. Fuera de tu red doméstica, la dirección debe empezar por https.

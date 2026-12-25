@@ -51,6 +51,9 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)([?&;]key=)([0-9a-f]{16,64})"), r"\1<REDACTED>"),
     (re.compile(r"(?i)(?<![a-z_])(steamLoginSecure\s*=\s*)(?!<)([^\s;\"',&]+)"), r"\1<REDACTED>"),
     (re.compile(r"(?i)(?<![a-z_])(sessionid\s*=\s*)(?!<)([^\s;\"',&]+)"), r"\1<REDACTED>"),
+    (re.compile(r"(?i)(/webhooks/\d+/)[\w-]+"), r"\1<REDACTED>"),                  # Discord
+    (re.compile(r"(?<!\d)\d{5,20}:[A-Za-z0-9_-]{20,100}"), "<REDACTED_BOT_TOKEN>"),     # Telegram
+    (re.compile(r"(?i)(/api/webhook/)[^\s\"'<>]+"), r"\1<REDACTED>"),              # Home Assistant
     (re.compile(r"\b7656\d{13}(?:%7C%7C|\|\|)[^\s\"'&;,<>]+"), "<REDACTED_STEAM_TOKEN>"),
 )
 
@@ -58,7 +61,9 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 _SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
                                  "itad_key", "igdb_client_secret", "ai_key", "remote_token",
                                  "remote_pair_secret", "sgdb_key", "push_topic", "push_token", "ladder_key",
-                                 "remote_relay_access", "remote_relay_key"})
+                                 "remote_relay_access", "remote_relay_key", "remote_phones",
+                                 "out_discord_url", "out_telegram_token", "out_telegram_chat", "out_home_token",
+                                 "out_home_hook", "out_web_url", "out_web_token"})
 
 
 def normalize_log_level(value: Any) -> str:
@@ -162,9 +167,6 @@ class DebugLogger:
     def is_off(self) -> bool:
         return self._level == LOG_OFF
 
-    def is_important(self) -> bool:
-        return self._level == LOG_IMPORTANT
-
     def is_all(self) -> bool:
         return self._level == LOG_ALL
 
@@ -191,19 +193,6 @@ class DebugLogger:
                 cleaned.add(quoted)
         with self._lock:
             self._secrets = cleaned
-
-    def register_secrets(self, *values: str) -> None:
-        with self._lock:
-            merged = set(self._secrets)
-            for raw in values:
-                val = str(raw or "").strip()
-                if len(val) < 6:
-                    continue
-                merged.add(val)
-                unquoted = urllib.parse.unquote(val)
-                if len(unquoted) >= 6:
-                    merged.add(unquoted)
-            self._secrets = merged
 
     def redact(self, text: str) -> str:
         if not text:
@@ -343,14 +332,6 @@ class DebugLogger:
             self._rotate_keep = kept
             self._rotate_checked = False
             self._writes_since_check = 0
-
-    @property
-    def rotate_bytes(self) -> int:
-        return self._rotate_bytes
-
-    @property
-    def rotate_keep(self) -> int:
-        return self._rotate_keep
 
     def part_paths(self) -> list[Path]:
         """Old parts ``steam_idle.log.1``, ``.2`` … that exist, newest first."""
@@ -577,6 +558,3 @@ def dlog_warn(component: str, message: str) -> None:
 def dlog_error(component: str, message: str, *, exc_info: Any = None) -> None:
     _GLOBAL_LOGGER.error(component, message, exc_info=exc_info)
 
-
-def dlog_exc(component: str, message: str) -> None:
-    _GLOBAL_LOGGER.exception(component, message)

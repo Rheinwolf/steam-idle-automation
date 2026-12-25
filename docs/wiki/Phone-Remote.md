@@ -87,6 +87,36 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.
 
+## The Android app updates itself (4.9.0)
+
+- **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.
+- **As you like it:** Install by itself, download and ask, only tell or off. Under “Advanced”: how often it looks, only on Wi-Fi, when it may install, only while charging.
+- **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
+- **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
+
+## Manage phones: every phone with a key and rights of its own (4.9.5)
+
+- **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.
+- **Rights:** Look only, Control or Admin for each phone. Only an admin phone may manage the others. The PC checks the rights at every single request; the app merely hides what is not allowed.
+- **Signed off means out, on the road too:** Every phone now has a key of its own to the PC and to the Cloudflare mailbox. Until now a new code did not close the mailbox to old phones. The PC asks you to set up an older mailbox once more; the phones notice nothing of it.
+- **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
+- **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
+
+## Messenger between PC and phones, end-to-end encrypted (4.9.6)
+
+- **Write to each other:** The new page *Messenger* sends messages from the PC to a phone and back. With several phones there are single chats and groups, from phone to phone too. At home over Wi-Fi, on the road over your own Cloudflare mailbox.
+- **End-to-end encrypted:** The sending device seals every message, and only the receiving ones can open it. Neither Cloudflare nor, between two phones, the PC in the middle can read it. Old keys are thrown away regularly, and a phone that was signed off gets no new messages.
+- **Top secret:** Cover messages until somebody taps them, let them destroy themselves after reading, compare a 60-digit safety number, or destroy everything with one button.
+- **You decide:** What a notification gives away, whether others see that you have read something, how long messages stay and how often the keys change. In the app “What is protected” says what is safe and what is not.
+
+**What is protected**
+
+- Every message is sealed on the sending device and only opens on the receiving ones (HPKE with X25519 and AES-256, signed with Ed25519). Neither Cloudflare can read it nor, between two phones, the PC in the middle.
+- The PC sees who writes to whom and when, and about how much. Cloudflare only sees that something passes by.
+- Letter keys are replaced regularly and thrown away. What somebody records today can no longer be opened a few weeks later, not even with a stolen device.
+- Not protected: an unlocked or infected device, screenshots, somebody looking over your shoulder. Until you compare the safety number, the first key is taken on trust. Future quantum computers could open recorded letters.
+- No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
+
 ## iPhone app with Liquid Glass (3.8.5)
 
 - Since 3.8.5 the iPhone app is native (SwiftUI). On **iOS 26** it is drawn in Apple's *Liquid Glass*; on iOS 17–18 in frosted glass. Install `…-iOS-unsigned.ipa` with Sideloadly as before – your paired PCs stay.

@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, beat_times as bt, catalog_part, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, phone_push, idle_review, play_detect, rgb_sync
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_watch, phones, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -191,9 +191,13 @@ def pace(t: Tr, s: Settings) -> str:
     if not up.is_active(opts):
         return t("pace_preview_manual")
     if opts["ach_pace_mode"] == up.MODE_FRIEND:
-        return t("pace_err_invalid" if up.parse_friend(opts["ach_pace_friend"]) is None else "pace_preview_friend")
+        if up.parse_friend(opts["ach_pace_friend"]) is None:
+            return t("pace_err_invalid")
+        if opts["ach_pace_take"] == "both" and opts["ach_pace_stretch"] == "speed":
+            return t("pace_preview_friend") + " " + t("pace_tip")
     seconds = up.estimate_seconds(40, 40, opts, s.achievements_max)
-    return t("pace_preview_active", time=format_eta_duration(t, seconds))
+    text = t("pace_preview_active", time=format_eta_duration(t, seconds))
+    return f"{text} {t('pace_tip')}" if opts["ach_pace_mode"] == up.MODE_FRIEND else text
 
 
 def target_signature(s: Settings) -> dict:
@@ -246,6 +250,14 @@ def _friend(s: Settings) -> bool:
     return s.ach_pace_mode == up.MODE_FRIEND
 
 
+def _whole_template(s: Settings) -> bool:
+    return _friend(s) and s.ach_pace_take == "both"
+
+
+def _night(s: Settings) -> bool:
+    return _pace_on(s) and s.ach_pace_night
+
+
 def _manual(s: Settings) -> bool:
     return not _pace_on(s)
 
@@ -276,6 +288,28 @@ def _measured(s: Settings) -> bool:
 
 def on(key: str) -> Callable[[Settings], bool]:
     return lambda s: bool(getattr(s, key))
+
+
+def _empty_or(clean: Callable[[str], str]) -> Callable[[str], bool]:
+    return lambda text: not text.strip() or bool(clean(text))
+
+
+def _outlet_on(s: Settings) -> bool:
+    return any(getattr(s, f"out_{target}_on") for target in outlets.TARGETS)
+
+
+def _outlet(target: str, access: tuple, more: tuple = ()) -> Section:
+    """One place that gets the news: its access, a test, what it is told and how (v4.9.8)."""
+    key, wanted = "out_" + target, on(f"out_{target}_on")
+    return Section(key, items=(
+        *access,
+        Part(key, (key + "_steps", "pp_test")),
+        switch(key + "_on", "out_on"),
+        Field(key + "_tell", MULTI, "pp_tell", choices=tuple(outlets.KINDS.items()), needs=wanted),
+        switch(key + "_names", "pp_names", needs=wanted),
+        switch(key + "_silent", "out_silent", needs=wanted),
+        *more,
+    ))
 
 
 def _watch(key: str, step: float = 1, label: str = "") -> Field:
@@ -347,6 +381,11 @@ _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mo
            *_pairs("cli_start_", ("both", "resume", "none")))
 _LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
 _LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
+
+def _chat_choice(key: str, prefix: str) -> Field:
+    """Spans of time of the messenger; 0 = never."""
+    return choice(key, tuple((n, prefix + str(n) if n else "ch_burn_0") for n in chat_options.CHOICES[key][1]), needs=on("chat_on"))
+
 
 GROUPS: tuple[Group, ...] = (
     Group("account", "group_account", "PEOPLE", (
@@ -590,11 +629,30 @@ GROUPS: tuple[Group, ...] = (
             number("dlc_retry_days", *dlc_sets.LIMITS["dlc_retry_days"], needs=on("dlc_check")),
             number("dlc_click_minutes", *dlc_sets.LIMITS["dlc_click_minutes"], needs=on("dlc_check")),
         )),
+        Section("achs_title", (
+            switch("achs_on"),
+            switch("achs_run", hint="achs_run_hint"),
+            number("achs_goal", 0, 100, 5, hint="achs_goal_hint"),
+            number("achs_goal_dlc", 0, 100, 5),
+            choice("achs_pick", _pairs("achs_pick_", ach_sets.PICKS)),
+            choice("achs_sort", _pairs("achs_sort_", ach_sets.SORTS), needs=on("achs_on")),
+            choice("achs_show", _pairs("achs_show_", ach_sets.SHOWS), needs=on("achs_on")),
+            switch("achs_single", needs=on("achs_on")),
+            switch("achs_column"),
+            switch("achs_english"),
+        ), "achs_hint"),
         Section("pace_group", (
             choice("ach_pace_mode", _pairs("pace_mode_", up.MODES), "pace_mode"),
             Field("ach_pace_friend", TEXT, "pace_friend", clean=str.strip, when=_friend),
+            Field("ach_pace_more", TEXT, "pace_more", clean=str.strip, when=_friend,
+                  check=lambda x: not up.bad_profiles(x)),
             Part("pace_friend", ("pace_check",)),
-            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5, when=_friend),
+            choice("ach_pace_pick", _pairs("pace_pick_", up.PICKS), "pace_pick",
+                   when=lambda s: _friend(s) and bool(s.ach_pace_more)),
+            choice("ach_pace_take", _pairs("pace_take_", up.TAKES), "pace_take", when=_friend),
+            choice("ach_pace_stretch", _pairs("pace_stretch_", up.STRETCHES), "pace_stretch", when=_whole_template),
+            _pace("ach_pace_friend_speed", "pace_speed", 0.1, 1000, 0.5,
+                  when=lambda s: _whole_template(s) and s.ach_pace_stretch == "speed"),
             choice("ach_pace_missing", _pairs("pace_missing_", up.MISSING), "pace_missing", when=_friend),
             choice("ach_pace_fallback", _pairs("pace_fallback_", up.FALLBACKS), "pace_fallback", when=_friend),
             choice("ach_pace_basis", _pairs("pace_basis_", up.BASES), "pace_basis", when=_pace_on),
@@ -602,6 +660,9 @@ GROUPS: tuple[Group, ...] = (
                   when=lambda s: _pace_on(s) and s.ach_pace_basis == "game"),
             _pace("ach_pace_minutes", "pace_minutes", 1, 10_000,
                   when=lambda s: _pace_on(s) and s.ach_pace_basis != "game"),
+            switch("ach_pace_night", "pace_night", when=_pace_on),
+            _pace("ach_pace_night_from", "pp_quiet_from", 0, 23, when=_night),
+            _pace("ach_pace_night_to", "pp_quiet_to", 0, 23, when=_night),
             Note(pace),
         ), "pace_intro"),
         Section("ach_count_label", (
@@ -622,6 +683,9 @@ GROUPS: tuple[Group, ...] = (
             _pace("ach_pace_jitter", "pace_jitter", 0, 90, 5, needs=_pace_on),
             _pace("ach_pace_min_gap_seconds", "pace_min_gap", 1, 86_400, 5, needs=_pace_on),
             _pace("ach_pace_max_gap_minutes", "pace_max_gap", 0, 43_200, 15, needs=_pace_on),
+            _pace("ach_pace_night_spread", "pace_night_spread", 0, 600, 5, needs=_night),
+            _pace("ach_pace_min_cover", "pace_min_cover", 0, 100, 5, needs=_friend),
+            _pace("ach_pace_max_bulk", "pace_max_bulk", 5, 100, 5, needs=_friend),
         ), advanced=True),
         Section("xt_section_fast", (
             choice("ach_fast_sort", _pairs("xt_sort_", ax.SORTS), "xt_sort"),
@@ -734,10 +798,14 @@ GROUPS: tuple[Group, ...] = (
         ), "autostart_hint"),
         Section("sto_title", (
             choice("start_order", _pairs("sto_", start_order.MODES), "sto_title", "sto_hint"),
+            choice("start_pages", _pairs("stp_", start_order.PAGES), "stp_title", "stp_hint"),
         )),
         Section(items=tuple(
             number(key, *start_order.LIMITS[key][:2], 1, "sto_" + key.split("_")[1],
-                   needs=lambda s: s.start_order == start_order.STAGED) for key in start_order.LIMITS), advanced=True),
+                   needs=lambda s: s.start_order == start_order.STAGED)
+            for key in ("start_wait_seconds", "start_pause_seconds", "start_limit_seconds")) + (
+            number("start_pages_seconds", *start_order.LIMITS["start_pages_seconds"][:2], 1, "stp_seconds",
+                   needs=lambda s: s.start_pages == start_order.PAGES_QUIET),), advanced=True),
         Section("stopall_btn", (
             choice("stop_all_buttons", _pairs("stopall_buttons_", stop_all.BUTTONS), "stopall_buttons"),
             choice("stop_all_hold", _pairs("stopall_hold_", stop_all.HOLDS), "stopall_hold"),
@@ -890,6 +958,10 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_enabled", "remote_enable"),
             Part("remote", ("remote_code", "remote_new_code", "remote_otp_password", "rl_part_home", "rl_addr_title")),
         ), hint="rl_intro"),
+        Section("ph_title", items=(
+            Part("phones", ("ph_rename", "ph_remove", "ph_shared", "ph_role_read", "ph_role_control", "ph_role_admin")),
+            choice("remote_new_role", _pairs("ph_role_", ("read", "control")), "ph_new_role"),
+        ), hint="ph_hint"),
         Section("rl_part_road", items=(
             switch("remote_relay", "rl_enable"),
             Part("relay", ("rl_steps", "rl_signup", "rl_token_page", "rl_token", "rl_set_up", "rl_test", "rl_remove")),
@@ -906,11 +978,36 @@ GROUPS: tuple[Group, ...] = (
             switch("remote_relay_actions", "rl_actions", needs=on("remote_relay")),
             switch("remote_relay_login", "rl_login", needs=on("remote_relay")),
             switch("remote_relay_log", "rl_log", needs=on("remote_relay")),
+            switch("remote_relay_admin", "ph_relay_admin", needs=on("remote_relay")),
+            switch("remote_control_login", "ph_control_login"),
+            switch("remote_read_log", "ph_read_log"),
+            switch("remote_phone_note", "ph_note"),
+            number("remote_away_days", 0, phones.AWAY_MAX, 10, "ph_away"),
             Field("remote_relay_url", TEXT, "rl_url", clean=remote_relay.clean_url, needs=lambda s: bool(s.remote_relay_key),
                   check=lambda x: bool(remote_relay.clean_url(x))),
             Part("tailscale", ("rl_ts_title", "rl_ts_hint", "rl_ts_test")),
         ), advanced=True),
     )),
+    Group("chat", "ch_title", "CHAT", (
+        Section(items=(
+            switch("chat_on"),
+            choice("chat_note", _pairs("chat_note_", chat_options.NOTES), needs=on("chat_on")),
+            switch("chat_sound", needs=on("chat_on")),
+            switch("chat_secret", needs=on("chat_on")),
+            _chat_choice("chat_burn", "ch_burn_"),
+            Part("chat", ("ch_safe", "ch_wipe")),
+        )),
+        Section(advanced=True, items=(
+            switch("chat_enter", needs=on("chat_on")),
+            switch("chat_receipts", needs=on("chat_on")),
+            switch("chat_between", needs=on("chat_on")),
+            switch("chat_read_only", needs=on("chat_on")),
+            switch("chat_road", needs=on("chat_on")),
+            _chat_choice("chat_keep_days", "ch_day_"),
+            _chat_choice("chat_days", "ch_day_"),
+            _chat_choice("chat_key_days", "ch_day_"),
+        )),
+    ), hint="ch_hint"),
     Group("push", "pp_title", "MESSAGE", (
         Section("pp_own_title", items=(Part("push_own", ("pp_test",)),), hint="pp_own_hint"),
         Section("pp_other_title", items=(
@@ -938,6 +1035,43 @@ GROUPS: tuple[Group, ...] = (
             Field("push_server", TEXT, "pp_server", clean=phone_push.clean_server,
                   check=lambda x: bool(phone_push.clean_server(x))),
             Field("push_token", SECRET, "pp_token", hint="pp_token_hint", clean=str.strip),
+        ), advanced=True),
+    )),
+    Group("outlets", "out_title", "SEND", (
+        Section(items=(
+            switch("out_quiet", "pp_quiet", needs=_outlet_on),
+            *(number(key, 0, 23, 1, key.replace("out_", "pp_"), when=on("out_quiet"), needs=_outlet_on)
+              for key in ("out_quiet_from", "out_quiet_to")),
+        ), hint="out_hint"),
+        _outlet("discord", (
+            Field("out_discord_url", SECRET, "out_discord_url", clean=outlets.clean_discord, check=_empty_or(outlets.clean_discord)),
+        ), (switch("out_discord_card", "out_discord_card", needs=on("out_discord_on")),)),
+        _outlet("telegram", (
+            Field("out_telegram_token", SECRET, "out_telegram_token", clean=outlets.clean_bot, check=_empty_or(outlets.clean_bot)),
+            Field("out_telegram_chat", SECRET, "out_telegram_chat", clean=outlets.clean_chat, check=_empty_or(outlets.clean_chat)),
+        ), (number("out_telegram_topic", *outlets.LIMITS["out_telegram_topic"][1:], 1, "out_telegram_topic",
+                   needs=on("out_telegram_on")),)),
+        _outlet("home", (
+            choice("out_home_way", _pairs("out_home_way_", outlets.HOME_WAYS), "out_home_way"),
+            Field("out_home_url", TEXT, "out_home_url", clean=outlets.clean_home, check=_empty_or(outlets.clean_home)),
+            Field("out_home_token", SECRET, "out_home_token", clean=outlets.clean_token, check=_empty_or(outlets.clean_token),
+                  when=lambda s: s.out_home_way != "webhook"),
+            Field("out_home_service", TEXT, "out_home_service", clean=outlets.clean_service, check=_empty_or(outlets.clean_service),
+                  when=lambda s: s.out_home_way == "notify"),
+            Field("out_home_hook", SECRET, "out_home_hook", clean=outlets.clean_hook, check=_empty_or(outlets.clean_hook),
+                  when=lambda s: s.out_home_way == "webhook"),
+        ), (number("out_home_alive", *outlets.LIMITS["out_home_alive"][1:], 1, "out_alive", needs=on("out_home_on"),
+                   when=lambda s: s.out_home_way in ("event", "webhook")),)),
+        _outlet("web", (
+            choice("out_web_form", _pairs("out_web_form_", outlets.WEB_FORMS), "out_web_form"),
+            Field("out_web_url", SECRET, "out_web_url", clean=outlets.clean_web, check=_empty_or(outlets.clean_web)),
+            Field("out_web_token", SECRET, "out_web_token", clean=outlets.clean_token, check=_empty_or(outlets.clean_token)),
+        ), (number("out_web_alive", *outlets.LIMITS["out_web_alive"][1:], 1, "out_alive", needs=on("out_web_on"),
+                   when=lambda s: s.out_web_form == "json"),)),
+        Section(items=(
+            number("out_collect_minutes", *outlets.LIMITS["out_collect_minutes"][1:], 1, "pp_collect", needs=_outlet_on),
+            switch("out_pc_name", "pp_pc_name", needs=_outlet_on),
+            number("out_day_max", *outlets.LIMITS["out_day_max"][1:], 10, "pp_day_max", needs=_outlet_on),
         ), advanced=True),
     )),
     Group("phone_login", "pl_title", "VPN", (
@@ -990,6 +1124,7 @@ GROUPS: tuple[Group, ...] = (
             switch("achv_confirm"),
             switch("achv_fetch_percent"),
             switch("achv_allow_protected"),
+            switch("achv_allow_closed", hint="achv_allow_closed_hint"),
             choice("achv_default_filter", _pairs("achv_show_", stats_editor.ACHV_FILTERS)),
         )),
         Section("editor_section_safety", (
@@ -1138,6 +1273,10 @@ GROUPS: tuple[Group, ...] = (
             switch("ping_keep", hint="ping_keep_hint"),
             number("ping_keep_days", 0, ping_history.DAYS_MAX, 30, hint="ping_keep_days_hint", needs=on("ping_keep")),
         )),
+        Section("pace_sec_cache", (
+            _pace("ach_pace_keep_days", "pace_keep_days", 0, 3650),
+            Part("pace_templates", ("pace_forget",)),
+        ), "pace_cache_hint"),
         Section("pic_title", (
             switch("pic_library", hint="qt_pic_first"),
             switch("pic_store_lists"),
@@ -1188,7 +1327,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("nav_idle", ("run", "achievements", "rank", "free", "schedule", "other_device", "events", "tripwire", "net", "morning")),
     ("set_area_library", ("library", "folders", "review", "cache", "watch", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
-    ("set_area_access", ("remote", "push", "phone_login", "ai", "cli")),
+    ("set_area_access", ("remote", "chat", "push", "outlets", "phone_login", "ai", "cli")),
 )
 
 

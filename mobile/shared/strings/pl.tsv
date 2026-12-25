@@ -477,12 +477,138 @@ term_wrap	Zawijaj długie wiersze
 back	Wstecz
 allow	Zezwól
 pair_again	Ta aplikacja powstała od nowa. Sparuj komputer jeszcze raz: na komputerze otwórz Ustawienia → Pilot w telefonie i zeskanuj kod QR. Na komputerze nic się nie zmienia.
-net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
+upd_title	Aktualizacje aplikacji
+upd_auto	Instaluj samodzielnie (zalecane)
+upd_load	Pobierz, potem zapytaj
+upd_tell	Tylko powiadom
+upd_off	Wyłączone
+upd_new	Jest wersja %1$s
+upd_current	Aplikacja jest aktualna
+upd_checked	Ostatnio sprawdzono: %1$s
+upd_look	Sprawdź teraz
+upd_looking	Szukanie nowej wersji…
+upd_get	Pobierz i zainstaluj
+upd_loading	Pobieranie… %1$s
+upd_ready	Pobrana i sprawdzona
+upd_install	Zainstaluj teraz
+upd_installing	Instalowanie… Aplikacja na chwilę się zamknie.
+upd_skip	Pomiń tę wersję
+upd_allow	Aby aplikacja mogła się sama aktualizować, zezwól jej raz na instalowanie aplikacji.
+upd_silent	Potem Android już nie pyta.
+upd_asks	Ta wersja Androida i tak pyta przed każdą aktualizacją.
+upd_tap	Wersja %1$s jest pobrana. Dotknij, aby ją zainstalować.
+upd_done	Aplikacja zaktualizowała się do wersji %1$s.
+upd_every	Sprawdzaj co
+upd_wifi	Pobieraj tylko przez Wi-Fi
+upd_when	Instaluj samodzielnie
+upd_unused	Gdy tylko nie używasz aplikacji
+upd_night	W nocy, od 2 do 5
+upd_charging	Instaluj tylko podczas ładowania
+upd_tell_after	Powiadom po aktualizacji
+upd_err_net	GitHub jest teraz nieosiągalny.
+upd_err_file	Pobrany plik nie jest autentyczny lub jest uszkodzony. Został usunięty.
+upd_err_space	Za mało wolnego miejsca na aktualizację.
+upd_err_install	Android nie zainstalował aktualizacji. %1$s
+upd_iphone	iPhone nie pozwala, aby aplikacja z komputera sama się aktualizowała. Pobierz plik na komputerze i zainstaluj go jak za pierwszym razem, na przykład przez Sideloadly. Sparowane komputery zostają.
+upd_file	Pobierz plik
+upd_tell_new	Powiadamiaj o nowych wersjach
 notify_blocked	Android blokuje powiadomienia tej aplikacji. Zezwól na nie w ustawieniach telefonu.
 live_update	Postęp na żywo
 live_update_hint	Pokazuje na pasku stanu i na ekranie blokady, jak daleko jest komputer, dopóki działają gry.
 wallpaper	Kolory z tapety
 scheme_system	Tak jak telefon
+fleet_role_read	Tylko podgląd
+fleet_role_control	Sterowanie
+fleet_role_admin	Admin
+fleet_roles	Tylko podgląd: widzi wszystko, niczego nie zmienia. Sterowanie: uruchamia i zatrzymuje rzeczy na tym komputerze. Admin: może też zarządzać innymi telefonami.
+fleet_shared	Przeglądarka lub starsza aplikacja (wspólny kod)
+fleet_seen	Ostatnio widziany %1$s · %2$s
+fleet_never	Jeszcze niewidziany
+fleet_rename	Zmień nazwę
+fleet_name	Nazwa tego telefonu
+fleet_remove	Wyloguj
+fleet_remove_ask	Wylogować %1$s? Od razu traci dostęp, także poza domem. Pozostałe telefony zostają. Kod parowania się zmieni, więc przeglądarki i starsze aplikacje będą potrzebować nowego.
+fleet_shared_ask	Odnowić wspólny kod? Przeglądarki i starsze aplikacje będą potrzebować nowego. Telefony z własnym kluczem zostają.
+fleet_removed	%1$s: wylogowano.
+fleet_admin_ask	Nadać %1$s rolę admina? Będzie mógł wylogowywać inne telefony i zmieniać ich uprawnienia.
+fleet_way_home	Wi-Fi (w domu)
+fleet_way_other	inna sieć
+fleet_out_title	Ten telefon został wylogowany
+fleet_out_text	%1$s nie wpuszcza już tego telefonu. Nic się nie zepsuło: sparuj go ponownie, kiedy chcesz, albo usuń tu komputer.
+fleet_title	Zarządzaj telefonami
+fleet_mine	Uprawnienia tego telefonu
+fleet_me	ten telefon
+ch_title	Komunikator
+ch_hint	Pisanie z komputera na telefony i z powrotem, w parze albo w grupie. Nikt tego nie potrzebuje. A jednak jest.
+ch_empty	Jeszcze nikogo nie ma. Sparuj telefon i otwórz na nim raz komunikator.
+ch_no_msgs	Jeszcze nic. Powiedz coś historycznego.
+ch_input	Wiadomość
+ch_send	Wyślij
+ch_secret	Ściśle tajne
+ch_covered	Ściśle tajne. Dotknij, aby przeczytać.
+ch_burn	Samozniszczenie
+ch_burn_0	Nigdy
+ch_burn_10	10 sekund
+ch_burn_60	1 minuta
+ch_burn_3600	1 godzina
+ch_burn_86400	1 dzień
+ch_day_7	7 dni
+ch_day_14	14 dni
+ch_day_30	30 dni
+ch_day_90	90 dni
+ch_day_365	1 rok
+ch_waiting	Czeka
+ch_sent	Wysłano
+ch_failed	Nie dostarczono
+ch_read	Przeczytano
+ch_group_new	Nowa grupa
+ch_group_name	Nazwa grupy
+ch_group_edit	Edytuj grupę
+ch_group_left	Nie należysz już do tej grupy.
+ch_group_owner	Grupę może zmienić tylko urządzenie, które ją utworzyło.
+ch_delete_chat	Usuń czat
+ch_delete_chat_ask	Usunąć ten czat na tym urządzeniu? Inni zachowają swój. Grupę w ten sposób opuszczasz.
+ch_delete_msg	Usuń wiadomość
+ch_delete_msg_ask	Usunąć tę wiadomość? Twoja własna zniknie też u innych.
+ch_copy	Kopiuj
+ch_you	Ty
+ch_gone	To urządzenie nie jest już sparowane. Czat nadal można czytać.
+ch_no_rights	Komputer nie pozwala temu telefonowi pisać.
+ch_number	Numer bezpieczeństwa
+ch_number_hint	Porównaj te cyfry na obu urządzeniach. Jeśli są takie same, nikogo nie ma pośrodku.
+ch_number_same	Numery są takie same
+ch_unchecked	Zaszyfrowane, numer jeszcze nieporównany
+ch_checked	Zaszyfrowane i porównane
+ch_key_new	%1$s pokazuje nowy klucz. Po ponownej instalacji to normalne, inaczej podejrzane. Nic nie wyjdzie bez Twojej zgody.
+ch_key_accept	Przyjmij nowy klucz
+ch_safe	Co jest chronione
+ch_safe_1	Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami.
+ch_safe_2	Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
+ch_safe_3	Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co ktoś dziś nagra, za kilka tygodni nie da się otworzyć nawet skradzionym urządzeniem.
+ch_safe_4	Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
+ch_safe_5	Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+ch_off_pc	Komunikator jest wyłączony na komputerze.
+ch_missing	Komputer nie oferuje komunikatora. Potrzebna jest wersja 4.9.6 lub nowsza, szyfrowane połączenie i włączony komunikator w ustawieniach.
+ch_note_one	Nowa wiadomość
+ch_note_from	Nowa wiadomość od: %1$s
+ch_note_many	Nowe wiadomości: %1$s
+ch_wipe	Zniszcz wszystkie wiadomości
+ch_wipe_ask	Usunąć wszystkie wiadomości na tym urządzeniu? Nie ma odwrotu, nawet dla szpiegów.
+ch_earlier	Wcześniejsze wiadomości
+chat_note	Powiadomienie o nowych wiadomościach
+chat_note_off	Brak
+chat_note_some	Tylko że jest
+chat_note_name	Kto pisze
+chat_note_full	Także treść
+chat_receipts	Pokazuj innym, co przeczytano
+chat_secret	Zakrywaj nowe wiadomości (ściśle tajne)
+chat_burn	Nowe wiadomości niszczą się po przeczytaniu
+chat_key_days	Nowy klucz do listów po
+chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
+ch_day_1	1 dzień
+chat_shots	Bez zrzutów ekranu czatów
+chat_shade	Zakrywaj czaty w przełączniku aplikacji
+net_ask	Android pyta, zanim aplikacja będzie mogła łączyć się z urządzeniami w sieci domowej. Bez tej zgody aplikacja nie znajdzie komputera w domu.
 net_state_offline	Brak internetu od %s. Gry działają dalej.
 net_good	Komputer był offline, ale wszystko gra
 net_good_sub	Gry nawet nie zauważyły.

@@ -5,6 +5,7 @@ import io
 import json
 import re
 import tempfile
+import threading
 import unittest
 import urllib.parse
 from pathlib import Path
@@ -295,6 +296,21 @@ class EngineTests(FreeEngineCase):
         self.engine._added(game(5))
         self.engine.follow_dlcs()
         self.assertEqual(self.engine.history().skipped["app:52"].category, SKIP_CAT_NO_FREE_SUB)
+
+    def test_the_page_never_reads_steams_files_itself(self) -> None:
+        """v4.8.4 log: the window stood still for up to 14 s because its text read the package file."""
+        self.engine._added(game(5))
+        self.engine.follow_dlcs()               # 52 has no package on the web
+        readers = []
+        real = self.engine._read_owned
+        self.patch(self.engine, "_read_owned", lambda: readers.append(threading.get_ident()) or real())
+        self.engine.forget_owned()
+        self.engine.dlc_text()
+        self.assertEqual(readers, [])
+        self.engine._count_client_only()        # what the list's thread does before every "status"
+        self.assertEqual(self.engine._client_count, 1)
+        self.assertIn(self.engine.t("fd_numbers", found="2", client="1", games=f"{len(self.engine.dlc.asked):,}"),
+                      self.engine.dlc_text())
 
     def test_text_of_the_page(self) -> None:
         self.engine._added(game(5))

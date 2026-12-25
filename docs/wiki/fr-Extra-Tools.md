@@ -69,6 +69,12 @@ Liste chaque jeu avec sauvegardes Steam Cloud sur ce PC. Sauvegardez certains ou
 - **Mods depuis leur propre dépôt GitHub :** installés, mis à jour et supprimés en un clic, d'abord le Buckshot Mod Menu. Un programme d'installation n'est lancé que si sa somme de contrôle correspond à celle de GitHub.
 - **Hors ligne uniquement :** les jeux en ligne ou avec anti-triche restent verrouillés. Chaque sauvegarde est copiée avant une modification et relue ensuite. Les valeurs des camions ont été vérifiées avec de vraies sauvegardes, mais pas encore dans le jeu lancé. Options : `cheats_*` dans `config.json`, y compris vos propres descriptions de jeux.
 
+**Sauvegardes des jeux hors Steam, registre plus sûr (4.9.3):**
+- **Jeux hors Steam :** L'onglet *Sauvegardes* trouve maintenant aussi celles des jeux que vous avez ajoutés vous-même à Steam et des jeux situés dans les dossiers que vous indiquez. Il les cherche dans la base Ludusavi (environ 2 700 jeux absents de Steam, plus ceux qui existent aussi ailleurs).
+- **Mes propres jeux :** Pour tout ce qu'aucune liste ne connaît, saisissez un nom et choisissez les dossiers ou fichiers. La copie et la restauration fonctionnent comme pour tout autre jeu. Les disques entiers et les dossiers comme Documents sont refusés.
+- **Restauration sûre du registre :** Avant une restauration, les clés de registre actuelles sont désormais copiées aussi, et la question affiche les clés. Seules les clés que la base attribue à ce jeu sont écrites ; tout le reste d'une copie est ignoré. Si une partie de la copie est abîmée, rien n'est modifié.
+- **Plus de valeurs coupées :** Les jeux Unity stockent certains nombres sous une forme inhabituelle que les copies coupaient en deux. Ils sont maintenant conservés octet par octet. Nouvelles options : clés communes à tous les utilisateurs, garder les valeurs plus récentes ou restaurer à l'identique, limite de taille. Les sauvegardes dans le registre des jeux lancés avec Proton sous Linux ne sont pas encore prises en charge.
+
 ## 💽 Espace disque et installations (3.2.0)
 Chaque dossier de bibliothèque Steam avec espace libre, chaque jeu installé par taille et date de dernier jeu, *Ouvrir le dossier*, *Désinstaller dans Steam*. Les **restes** (cache de shaders, fichiers workshop, téléchargements abandonnés de jeux disparus) vont uniquement à la **corbeille** – jamais supprimés définitivement, jamais un dossier de jeu.
 
@@ -135,3 +141,34 @@ Onglet principal après **📊 Statistiques** : parcourt hors ligne tout le cata
 
 ## 🔎 Recherche dans chaque colonne (3.0.2)
 Chaque tableau a un champ de recherche par colonne : texte, `!mot` (sans), `>20`, `<5`, `5..10`, `a | b` (ou).
+
+## Messages vers Discord, Telegram et plus (4.9.8)
+
+Tout est désactivé jusqu'à ce que vous l'activiez, et vous utilisez vos propres accès ; aucun service commun ne s'interpose. Discord et Telegram peuvent lire ce qui y est envoyé. Les adresses et les jetons sont enregistrés chiffrés et n'apparaissent jamais dans le journal.
+
+- **Quatre nouveaux endroits pour les messages :** Discord, Telegram, Home Assistant et tout webhook à vous (n8n, Node-RED, Slack …). Jeux terminés, arrêts, paquets gratuits, événements Steam, pannes d'internet et rapport du matin y arrivent, même sans téléphone.
+- **Chacun utilise ses propres accès :** aucun service commun ne s'interpose, et tout est désactivé jusqu'à ce que vous l'activiez. Adresses et jetons sont enregistrés chiffrés et masqués dans le journal.
+- **Chaque endroit a ses règles :** quels messages, avec ou sans noms de jeux, silencieux ou non. Les heures de repos, le regroupement et la limite par jour valent pour tous. Home Assistant et votre propre adresse peuvent aussi recevoir un signe de vie régulier.
+- **Tester avant de faire confiance :** chaque endroit a un bouton de test et dit clairement ce qui ne va pas. Le chat Telegram se trouve d'une pression. Si un service bloque, les autres et les jeux continuent.
+
+### Discord
+
+1. Dans Discord : clic droit sur votre salon → Modifier le salon → Intégrations → Webhooks → Nouveau webhook.
+2. Copiez l'URL du webhook et collez-la ci-dessus.
+3. Envoyez un test, puis activez.
+
+### Telegram
+
+1. Dans Telegram, écrivez /newbot à @BotFather, choisissez un nom et collez le jeton ci-dessus.
+2. Ouvrez votre nouveau bot, touchez Démarrer et écrivez-lui n'importe quoi.
+3. Appuyez sur « Trouver mon chat », envoyez un test, puis activez.
+
+### Home Assistant
+
+1. Dans Home Assistant, ouvrez votre profil → Sécurité → créez un jeton d'accès longue durée et collez-le ci-dessus. La voie « webhook » n'a pas besoin de jeton, seulement de l'ID du déclencheur webhook.
+2. Envoyez un test, puis activez.
+En tant qu'événement (steam_idle_message) ou webhook, vos automatisations peuvent réagir à kind, title et text.
+
+### Votre propre adresse (webhook)
+
+Pour tout ce qui accepte un webhook, par exemple n8n, Node-RED, Slack, Mattermost ou votre propre script. En dehors de votre réseau domestique, l'adresse doit commencer par https.

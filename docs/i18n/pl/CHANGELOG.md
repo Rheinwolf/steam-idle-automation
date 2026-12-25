@@ -8,6 +8,55 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Dodano – Wiadomości na Discord, Telegram i inne
+- **Cztery nowe miejsca na wiadomości:** Discord, Telegram, Home Assistant i dowolny własny webhook (n8n, Node-RED, Slack …). Trafiają tam ukończone gry, zatrzymania, darmowe pakiety, wydarzenia Steam, awarie internetu i raport poranny, także bez telefonu.
+- **Każdy używa własnych dostępów:** pośrodku nie ma żadnej wspólnej usługi, a wszystko jest wyłączone, dopóki tego nie włączysz. Adresy i tokeny są zapisywane w postaci zaszyfrowanej i zamazywane w dzienniku.
+- **Każde miejsce ma swoje zasady:** które wiadomości, z nazwami gier czy bez, po cichu czy nie. Cisza nocna, zbieranie i limit dzienny obowiązują wszędzie. Home Assistant i własny adres mogą też dostawać regularny znak życia.
+- **Najpierw test, potem zaufanie:** każde miejsce ma przycisk testu i jasno mówi, co jest nie tak. Czat Telegrama znajdziesz jednym przyciskiem. Gdy jedna usługa się zawiesi, inne i gry działają dalej.
+
+## [4.9.6] – 2026-12-25
+
+### Dodano – Komunikator między komputerem a telefonami, szyfrowany end-to-end
+- **Piszcie do siebie:** Nowa strona *Komunikator* wysyła wiadomości z komputera na telefon i z powrotem. Przy kilku telefonach są czaty prywatne i grupy, także z telefonu na telefon. W domu przez Wi-Fi, poza domem przez własną skrzynkę Cloudflare.
+- **Szyfrowany end-to-end:** Urządzenie nadawcy pieczętuje każdą wiadomość i otworzyć ją mogą tylko odbiorcy. Nie przeczyta jej ani Cloudflare, ani – między dwoma telefonami – komputer pośrodku. Stare klucze są regularnie wyrzucane, a wylogowany telefon nie dostaje nowych wiadomości.
+- **Ściśle tajne:** Zakrywaj wiadomości, dopóki ktoś ich nie dotknie, pozwól im zniszczyć się po przeczytaniu, porównaj 60-cyfrowy numer bezpieczeństwa albo zniszcz wszystko jednym przyciskiem.
+- **Ty decydujesz:** Co zdradza powiadomienie, czy inni widzą, że coś przeczytano, jak długo zostają wiadomości i jak często zmieniają się klucze. „Co jest chronione” mówi w aplikacji, co jest bezpieczne, a co nie.
+- **Uczciwie mówiąc:** Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+
+## [4.9.5] – 2026-12-25
+
+### Dodano – Zarządzanie telefonami: każdy z własnym kluczem i uprawnieniami
+- **Każdy telefon osobno:** *Ustawienia → Pilot w telefonie* pokazuje wszystkie sparowane telefony: nazwę, urządzenie, kiedy ostatnio je widziano i jaką drogą. Każdy można osobno nazwać i wylogować, pozostałe są nadal sparowane.
+- **Uprawnienia:** Tylko podgląd, Sterowanie lub Admin dla każdego telefonu. Tylko telefon z prawami admina może zarządzać innymi. Komputer sprawdza uprawnienia przy każdym żądaniu; aplikacja jedynie ukrywa to, co niedozwolone.
+- **Wylogowany znaczy na zewnątrz, także w drodze:** Każdy telefon ma teraz własny klucz do komputera i do skrzynki Cloudflare. Dotąd nowy kod nie zamykał skrzynki przed starymi telefonami. O ponowne ustawienie starszej skrzynki komputer poprosi raz; telefony tego nie zauważą.
+- **Bez ponownego parowania:** Sparowane już telefony działają dalej i z nową aplikacją same pobierają swój klucz. Wylogowany telefon mówi o tym uprzejmie i proponuje ponowne sparowanie.
+- **Także bez okna:** `steam-idle phones` robi to samo w wierszu poleceń, a telefon admina w aplikacji.
+
+## [4.9.4] – 2026-12-25
+
+### Zmienione – Błyskawiczny start i wielkie porządki
+- **Okno otwiera się dużo wcześniej:** Dotąd budowało wszystkie dziewięć stron, zanim pokazało pierwszą. Teraz otwiera się z przeglądem. W naszym środowisku testowym trwało to 0,9 zamiast około 3 sekund; na twoim komputerze zależy to od komputera.
+- **Pozostałe strony dochodzą po cichu:** Są przygotowywane jedna po drugiej, gdy mysz i klawiatura odpoczywają. Kliknięta strona jest od razu. W ustawieniach można wybrać inaczej: dopiero przy otwarciu (oszczędza pamięć) albo wszystkie, zanim pojawi się okno.
+- **Wielkie porządki:** Zniknęło około 50 funkcji i wartości, których nic już nie używało. Twoje ustawienia, dane i funkcje pozostają bez zmian.
+
+## [4.9.2] – 2026-12-25
+
+### Dodano – Tempo odblokowywania według prawdziwych profili
+- **Kilka profili:** Do pięciu publicznych profili może służyć jako szablon. Aplikacja bierze pierwszy pasujący albo ten z największą liczbą osiągnięć. Pomija profile prywatne, ze zbyt małą liczbą godzin odblokowania oraz takie, w których większość osiągnięć przyszła w tej samej chwili.
+- **Pasuje do twojego czasu:** Przejmij kolejność i przerwy albo tylko kolejność, a cały szablon rozciągnij lub skróć do wybranych godzin. Osiągnięcia, których profil nie ma, mogą wejść pomiędzy, gdzie pasuje ich wskaźnik światowy. Na życzenie w nocy nic się nie odblokowuje.
+- **Podgląd dla gry:** „Szablon tempa” w osiągnięciach gry pokazuje kolejność, przerwę i przewidywany czas, zanim cokolwiek się stanie. Każda gra może mieć własny profil.
+- **Zapisuje się niewiele:** Tylko nazwy osiągnięć i sekundy między nimi, bez nazwy, bez SteamID, bez daty. Wstrzymana gra idzie dalej z tym samym szablonem, także offline (30 dni, do ustawienia, do usunięcia na stronie pamięci podręcznej).
+
+## [4.9.0] – 2026-12-25
+
+### Dodano – Aplikacja na Androida aktualizuje się sama
+- **Samodzielne aktualizacje (Android):** Aplikacja szuka nowej wersji na GitHubie, pobiera ją i instaluje. Zezwól jej raz na instalowanie aplikacji; od Androida 12 potem już nie pyta. Na starszych telefonach Android pyta za każdym razem. Przycisk, by zrobić to od razu, jest na samej górze listy zmian.
+- **Tak, jak lubisz:** Instaluj samodzielnie, pobierz i zapytaj, tylko powiadom albo wyłączone. W „Zaawansowane”: jak często sprawdza, tylko przez Wi-Fi, kiedy może instalować, tylko podczas ładowania.
+- **Sprawdzone przed instalacją:** Aplikacja porównuje sumę kontrolną pliku z sumą z GitHuba, a podpis ze swoim własnym. Niepasujący plik zostaje usunięty.
+- **iPhone:** Apple nie pozwala, aby aplikacja zainstalowana z komputera sama się zastąpiła. Aplikacja informuje o nowej wersji i prowadzi do pliku.
+
 ## [4.8.9] – 2026-12-25
 
 ### Dodano – Awaria internetu: działaj dalej, potem porównaj

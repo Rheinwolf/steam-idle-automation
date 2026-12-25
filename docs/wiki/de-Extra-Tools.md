@@ -69,6 +69,12 @@ Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte ode
 - **Mods aus dem eigenen GitHub-Repository:** mit einem Klick installiert, aktualisiert und entfernt, zuerst das Buckshot Mod Menu. Ein Setup startet nur, wenn seine Prüfsumme zu der von GitHub passt.
 - **Nur offline:** Online-Spiele und Spiele mit Anti-Cheat bleiben gesperrt. Jeder Spielstand wird vor einer Änderung gesichert und danach noch einmal gelesen. Die Truck-Werte sind mit echten Spielständen geprüft, aber noch nicht im laufenden Spiel. Optionen: `cheats_*` in `config.json`, auch eigene Spielbeschreibungen.
 
+**Spielstände von Nicht-Steam-Spielen, sicherere Registry-Spielstände (4.9.3):**
+- **Spiele, die nicht von Steam sind:** Der Reiter *Spielstände* findet jetzt auch Spielstände von Spielen, die du selbst in Steam eingetragen hast, und von Spielen in Ordnern, die du nennst. Er schlägt sie in der Ludusavi-Datenbank nach (rund 2.700 Spiele, die es nicht auf Steam gibt, dazu alle, die es auch anderswo gibt).
+- **Eigene Spiele:** Für alles, was keine Liste kennt, gibst du einen Namen ein und wählst die Ordner oder Dateien. Sichern und Zurückholen gehen wie bei jedem anderen Spiel. Ganze Laufwerke und Ordner wie Dokumente werden abgelehnt.
+- **Registry-Spielstände sicher zurückholen:** Vor dem Zurückholen werden jetzt auch die vorhandenen Registry-Schlüssel gesichert, und die Rückfrage nennt die Schlüssel. Geschrieben werden nur Schlüssel, die die Datenbank diesem Spiel zuordnet, alles andere in einer Sicherung bleibt draußen. Ist ein Teil der Sicherung kaputt, wird gar nichts geändert.
+- **Keine halben Werte mehr:** Unity-Spiele speichern manche Zahlen in einer ungewöhnlichen Form, die Sicherungen bisher in der Mitte abschnitten. Jetzt bleiben sie Byte für Byte erhalten. Neue Optionen: auch Schlüssel für alle Nutzer, neuere Werte behalten oder genau zurückholen, Größengrenze. Registry-Spielstände von Spielen, die unter Linux über Proton laufen, sind noch nicht dabei.
+
 ## 💽 Speicherplatz & Installationen (3.2.0)
 Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
 
@@ -135,3 +141,34 @@ Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespe
 
 ## 🔎 Suche in jeder Spalte (3.0.2)
 Jede Tabelle hat ein Suchfeld pro Spalte: Text, `!wort` (ohne), `>20`, `<5`, `5..10`, `a | b` (oder).
+
+## Meldungen an Discord, Telegram und mehr (4.9.8)
+
+Alles ist aus, bis du es einschaltest, und du nutzt deine eigenen Zugänge; dazwischen sitzt kein gemeinsamer Dienst. Discord und Telegram können lesen, was dort ankommt. Adressen und Tokens werden verschlüsselt gespeichert und stehen nie im Protokoll.
+
+- **Vier neue Orte für Meldungen:** Discord, Telegram, Home Assistant und jeder eigene Webhook (n8n, Node-RED, Slack …). Fertige Spiele, Stopps, Gratis-Pakete, Steam-Events, Internet-Ausfälle und der Guten-Morgen-Bericht kommen dort an, auch ohne Handy.
+- **Jeder nutzt seine eigenen Zugänge:** Es sitzt kein gemeinsamer Dienst dazwischen, und alles ist aus, bis du es einschaltest. Adressen und Tokens werden verschlüsselt gespeichert und im Protokoll geschwärzt.
+- **Jeder Ort hat eigene Regeln:** welche Meldungen, mit oder ohne Spielnamen, lautlos oder nicht. Ruhezeit, Sammeln und Tageslimit gelten für alle. Home Assistant und die eigene Adresse können zusätzlich regelmäßig ein Lebenszeichen bekommen.
+- **Erst testen, dann vertrauen:** Jeder Ort hat einen Testknopf und sagt in klaren Worten, was nicht stimmt. Den Telegram-Chat findet die App auf Knopfdruck. Hängt ein Dienst, laufen die anderen und die Spiele weiter.
+
+### Discord
+
+1. In Discord: Rechtsklick auf deinen Kanal → Kanal bearbeiten → Integrationen → Webhooks → Neuer Webhook.
+2. Webhook-URL kopieren und oben einfügen.
+3. Test schicken, dann einschalten.
+
+### Telegram
+
+1. In Telegram an @BotFather „/newbot“ schreiben, einen Namen aussuchen und das Token oben einfügen.
+2. Deinen neuen Bot öffnen, auf Start tippen und ihm irgendetwas schreiben.
+3. „Meinen Chat finden“ drücken, Test schicken, dann einschalten.
+
+### Home Assistant
+
+1. In Home Assistant dein Profil öffnen → Sicherheit → langlebiges Zugriffstoken erstellen und oben einfügen. Der Weg „Webhook“ braucht kein Token, nur die ID des Webhook-Auslösers.
+2. Test schicken, dann einschalten.
+Als Ereignis (steam_idle_message) oder Webhook können deine Automationen auf kind, title und text reagieren.
+
+### Eigene Adresse (Webhook)
+
+Für alles andere, was einen Webhook annimmt, zum Beispiel n8n, Node-RED, Slack, Mattermost oder ein eigenes Skript. Außerhalb deines Heimnetzes muss die Adresse mit https beginnen.

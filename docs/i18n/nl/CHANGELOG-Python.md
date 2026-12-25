@@ -12,6 +12,66 @@ Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 - **“Prijsalarm” in de instellingen:** hoe vaak het controleert, welke prijs telt, hoeveel controles achter elkaar nodig zijn, herinneringen, stille uren en de pauze tussen twee vragen. Wordt het Steam te veel, dan gaat het vanzelf langzamer.
 - **Tests:** +27 (`tests/test_market_watch.py`)
 
+## [4.9.8] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
+
+## [4.9.7] – 2026-12-25
+
+### Sets met achievements en doelen
+- **Tabblad “Sets”:** Rechtsklik op een spel → achievements → “Sets”. Elke update, DLC of klasse die Steam als set toont, krijgt een eigen rij met een balk, wat nog ontbreekt en wat onbereikbaar is.
+- **Een doel per set:** 50%, een getal of 0 om een set dicht te laten. “Tot het doel ontgrendelen” ontgrendelt precies zoveel, standaard de meest voorkomende eerst.
+- **De automatische modus houdt zich eraan:** Zijn alle sets op hun doel, dan wordt het spel afgevinkt en gaat de plek naar het volgende. Een nieuw doel opent het weer.
+- **Ook met de hand:** Achievements van een ontbrekende DLC en gearchiveerde krijgen een 🧩 en worden overgeslagen als je zelf ontgrendelt, zoals de automatische modus al deed.
+- **Een eerlijk resultaat:** Na het opslaan kijkt het programma nog eens en zegt hoeveel Steam er oversloeg, weigerde of terugdraaide.
+- **Tests:** +27 (`tests/test_ach_sets.py`)
+
+## [4.9.6] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
+
+## [4.9.5] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +23 (`tests/test_phones.py`)
+
+## [4.9.4] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_qt_late_pages.py`)
+
+## [4.9.3] – 2026-12-25
+
+### Toegevoegd – Savegames van spellen die niet van Steam zijn, veiliger register
+- **Spellen die niet van Steam zijn:** Het tabblad met savegames vindt nu ook die van spellen die je zelf aan Steam hebt toegevoegd en van spellen in mappen die je opgeeft. Het zoekt ze op in de Ludusavi-database (ongeveer 2.700 spellen die niet op Steam staan, plus spellen die ook elders bestaan).
+- **Eigen spellen:** Voor alles wat geen enkele lijst kent, voer je een naam in en kies je de mappen of bestanden. Back-ups maken en terugzetten werkt zoals bij elk ander spel. Hele schijven en mappen zoals Documenten worden geweigerd.
+- **Register veilig terugzetten:** Vóór het terugzetten worden nu ook de huidige registersleutels geback-upt, en de vraag noemt de sleutels. Alleen sleutels die de database aan dit spel toewijst, worden geschreven; al het andere in een back-up blijft buiten. Is een deel van de back-up beschadigd, dan verandert er helemaal niets.
+- **Geen halve waarden meer:** Unity-spellen bewaren sommige getallen in een ongewone vorm die back-ups vroeger doormidden sneden. Ze blijven nu byte voor byte behouden. Nieuwe opties: ook sleutels voor alle gebruikers, nieuwere waarden houden of precies terugzetten, maximale grootte. Registersavegames van spellen die op Linux via Proton draaien, zijn nog niet inbegrepen.
+- **Tests:** +28 (`tests/test_other_saves.py`), +3 (`tests/test_qt_saves.py`)
+
+
+## [4.9.2] – 2026-12-25
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_pace_templates.py`)
+
+
+## [4.9.1] – 2026-12-25
+
+### Opgelost – Het venster stond stil terwijl alleen de achtergrond bezig was
+- **Free Packages:** De pagina las Steams lange pakketlijst steeds opnieuw in het venster zelf. Dat gebeurt nu op de achtergrond, en alleen als Steam de lijst heeft gewijzigd.
+- **Inventaris en statistieken:** Prijzen na kosten worden één keer per prijs berekend in plaats van één keer per regel. De statistieken worden naast het venster geteld.
+- **Geen spel verloren bij een update:** Had Windows of een opruimprogramma de tijdelijke map geleegd, dan konden losse spellen niet aan de nieuwe versie worden overgedragen. De map wordt nu gewoon opnieuw aangemaakt.
+- **Het logboek noemt de schuldige:** Reageert het venster langer dan 1,5 seconde niet, dan staat in het logboek ook welk ander deel van het programma bezig was.
+- **Tests:** +1 (`tests/test_free_dlc.py`), +2 (`tests/test_library.py`), +1 (`tests/test_self_update.py`), +2 (`tests/test_window_never_queues.py`)
+
 ## [4.8.9] – 2026-12-25
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

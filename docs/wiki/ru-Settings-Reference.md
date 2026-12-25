@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: секунд ожидания после появления обзора (0–120) |
 | `start_pause_seconds` | `2` | `staged`: секунд между двумя частями (0–60) |
 | `start_limit_seconds` | `90` | `staged`: через столько секунд продолжить без обзора (10–600) |
+| `start_pages` | `quiet` | Страницы помимо обзора: `quiet` = Готовить в спокойный момент после запуска (рекомендуется) · `needed` = Только когда я их открою (экономит память) · `together` = Все до появления окна (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Покой мыши перед следующей страницей (секунд) (0–30) (4.9.4) |
 | `close_action` | спрашивать | что делает X окна: `ask` (спрашивать), `tray` (работать дальше у часов) или `quit` (выйти) |
 | `minimize_to_tray` | выкл. | кнопка «Свернуть» тоже прячет окно у часов |
 | `tray_always` | вкл | Всегда показывать значок у часов, пока программа работает (4.3.0) |
@@ -185,6 +187,16 @@
 | `dlc_retry_days` | 7 | Проверять такие игры снова через (дней) (4.8.3) |
 | `dlc_click_minutes` | 10 | Проверить снова после открытия DLC в Steam (минут) (4.8.3) |
 | `dlc_price_hours` | 24 | Хранить цены недостающих DLC (часов) (4.8.3) |
+| `achs_on` | вкл | Страница «Наборы» в окне достижений (4.9.7) |
+| `achs_run` | вкл | Автоматический режим соблюдает цели (4.9.7) |
+| `achs_goal` | 100 | Цель на набор (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Цель на набор DLC (%) (4.9.7) |
+| `achs_pick` | common | Какие идут первыми при цели ниже 100 %: `common` = Сначала самые частые (рекомендуется), `rare` = Сначала самые редкие, `order` = В порядке игры, `random` = Случайно (4.9.7) |
+| `achs_sort` | steam | Порядок наборов: `steam` = Как в Steam, `name` = По названию, `least` = Сначала наименьший прогресс, `most` = Сначала наибольший прогресс, `size` = Сначала самый большой набор (4.9.7) |
+| `achs_show` | all | Какие наборы показывать сначала: `all` = Все наборы, `open` = Ещё не готовы, `done` = У цели, `closed` = Недоступные (4.9.7) |
+| `achs_single` | вкл | И для игр с одним набором (4.9.7) |
+| `achs_column` | вкл | Столбец «Набор» в списке достижений (4.9.7) |
+| `achs_english` | выкл | Названия наборов на английском (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | вкл / пусто | пауза, пока вы играете |
 | `limit_watch` | вкл | Сообщать, когда я сам запускаю игру, а все места Steam заняты (4.4.2) |
 | `limit_watch_action` | `room` | Что тогда происходит: `tell` = Только сообщить / `room` = Сообщить, и одна фоновая игра уступит место |
@@ -240,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | Ожидание перед первым достижением (минуты) |
 | `ach_pace_friend` | – | Друг (SteamID64, ссылка на профиль или имя в ссылке) |
 | `ach_pace_friend_speed` | 1 | Скорость (2 = вдвое быстрее друга) |
-| `ach_pace_missing` | `global` | Достижения, которых нет у друга: `global` = открыть потом по мировому проценту / `skip` = оставить закрытыми |
+| `ach_pace_missing` | `global` | Достижения, которых нет у друга: `global` = открыть потом по мировому проценту / `blend` = открывать между другими, где подходит мировой процент / `skip` = оставить закрытыми |
 | `ach_pace_fallback` | `global` | Если в профиле нет данных об игре: `global` = использовать мировой процент / `skip` = не трогать игру |
+| `ach_pace_more` | – | Другие профили (через запятую) (4.9.2) |
+| `ach_pace_pick` | `first` | Если профилей несколько: `first` = брать первый подходящий / `most` = брать тот, где больше всего достижений (4.9.2) |
+| `ach_pace_take` | `both` | Взять из профиля: `both` = порядок и паузы / `order` = только порядок (4.9.2) |
+| `ach_pace_stretch` | `speed` | Длительность игры: `speed` = как в профиле, с учётом скорости / `total` = растянуть или сжать до времени, заданного ниже (4.9.2) |
+| `ach_pace_min_cover` | 20 | Сколько достижений с временем должно быть в профиле (%, 0 = неважно) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Пропустить профиль, если больше пришло разом (%, 100 = никогда) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Хранить шаблоны (дней, 0 = каждый раз спрашивать Steam) (4.9.2) |
+| `ach_pace_night` | выкл | Ночью ничего не открывать (4.9.2) |
+| `ach_pace_night_from` | 23 | Тишина с (час) (4.9.2) |
+| `ach_pace_night_to` | 7 | Тишина до (час) (4.9.2) |
+| `ach_pace_night_spread` | 45 | После ночи продолжить случайно в течение … минут (4.9.2) |
+| `ach_pace_games` | – | Свой профиль для этой игры (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Самые быстрые 100 %: порядок (`effort`, `rarest`, `open`, `progress`, `hours`), максимум оставшихся достижений, наименьший процент, наименьший прогресс, какие игры пропускать, вес редких |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Как долго действуют мировые проценты, сколько игр читать одновременно, пауза между запросами |
 | `ach_guide_*` | `steam` | Поиск руководств: сайт (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), свой адрес, дополнительные слова, точная фраза, порядок в Steam |
@@ -369,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Искать и их сохранения (рекомендуется) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Игры, которые вы сами добавили в Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Также скрытые в Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Показывать, даже если место сохранений неизвестно (4.9.3) |
+| `savegame_nonsteam_match` | folder | Искать в базе (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Проверять и места только для версии Steam (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Папки с другими играми (через ;) (4.9.3) |
+| `savegame_own_games` | [] | Свои игры (4.9.3) |
+| `savegame_registry_machine` | true | Также ключи для всех пользователей ПК (восстановление требует прав администратора) (4.9.3) |
+| `savegame_registry_mode` | merge | При восстановлении (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Предохранитель – не более КБ на игру (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор сохранений (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Сохранения (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Сохранения понятным языком, меню читов и моды (4.0.0) |
@@ -463,6 +498,26 @@
 | `remote_relay_actions` | on | Управлять и вне дома (выкл.: только просмотр) |
 | `remote_relay_login` | on | Вход в Steam и вне дома |
 | `remote_relay_log` | on | Показывать журнал и вне дома |
+| `remote_phones` (4.9.5) | – | Сопряжённые телефоны с ключами и правами, хранятся зашифрованно |
+| `remote_new_role` | `control` | Права новых телефонов (`read`, `control`) |
+| `remote_relay_admin` | вкл | Телефоны-админы управляют телефонами и вне дома |
+| `remote_control_login` | вкл | Телефоны с правом «Управление» могут и входить в Steam |
+| `remote_read_log` | вкл | Телефоны с правом «Только просмотр» видят журнал |
+| `remote_phone_note` | вкл | Сообщение на этом ПК при сопряжении телефона |
+| `remote_away_days` | 0 | Отключать телефоны, которых не было столько дней (0 = никогда) |
+| `chat_on` (4.9.6) | вкл | Мессенджер между этим ПК и телефонами |
+| `chat_between` | вкл | Телефоны могут писать друг другу |
+| `chat_read_only` | вкл | Телефоны с правом только просмотра могут писать |
+| `chat_road` | вкл | И вне дома, через ваш ящик Cloudflare |
+| `chat_receipts` | вкл | Показывать другим, что прочитано |
+| `chat_sound` | вкл | Звук при новых сообщениях |
+| `chat_secret` | выкл | Скрывать новые сообщения (совершенно секретно) |
+| `chat_enter` | вкл | Enter отправляет, Shift + Enter — новая строка |
+| `chat_note` | `name` | Уведомление о новых сообщениях (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Новые сообщения самоуничтожаются после прочтения (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Удалять сообщения на этом устройстве через (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Недоставленные сообщения ждут (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Новый ключ писем через (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Сохранять историю пингов |
 | `ping_keep_days` | 365 | Хранить пинги (дней). 0 = навсегда. Хранится не более 4000 последних замеров. |
 | `push_enabled` (4.3.1) | выкл | Отправлять сообщения на телефон |
@@ -477,6 +532,19 @@
 | `push_alarm_loud` | выкл | Тревога о пропаже связи может звучать и тогда |
 | `push_day_max` | 100 | Не больше сообщений в день |
 | `push_click` | вкл | Нажатие на сообщение открывает наше приложение |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | выкл | Сообщения в Discord, Telegram и другие – Отправлять сообщения сюда (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | О чём сообщать: `game` = Игра достигла цели, `finished` = Всё готово, `stopped` = Остановлено, хотя ещё не всё готово, `standby` = Ожидание новых игр, `free` = Добавлены новые бесплатные пакеты, `event` = События Steam (распродажи, стикеры, даты), `check` = Растяжка: контроль времени игры, `limit` = Все места Steam заняты, `net` = Обрыв интернета, `morning` = Утренний отчёт, `price` = Ценовой сигнал, `started` = Что-то запущено |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | вкл | Называть игры |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | выкл | Всегда приходят без звука |
+| `out_discord_url` / `out_discord_card` | – / вкл | Discord: URL вебхука (храните в секрете) / Цветной карточкой вместо простого текста |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Токен вашего бота / Номер чата или @канал / Тема группы (номер, 0 = нет) |
+| `out_home_way` | `panel` | Home Assistant: Приходит как: `panel` = Уведомление в Home Assistant, `notify` = Сообщение на устройство (notify), `event` = Событие для автоматизаций, `webhook` = Вебхук (без токена) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Адрес Home Assistant / Долгосрочный токен доступа / Служба, например mobile_app_my_phone / ID вебхука (храните в секрете) |
+| `out_web_url` / `out_web_token` | – | Свой адрес (вебхук): Адрес (https://…) / Токен доступа (необязательно, передаётся как Bearer) |
+| `out_web_form` | `json` | Формат: `json` = JSON со всеми подробностями, `slack` = Slack (а также Mattermost, Rocket.Chat), `text` = Простой текст |
+| `out_home_alive` / `out_web_alive` | 0 | Сигнал жизни каждые (минут, 0 = нет) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | выкл / 22 / 8 | Тихие часы: приходят без звука / Тишина с (час) / Тишина до (час) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / выкл / 200 | Собирать готовые игры (минут, 0 = сообщать сразу) / Указывать имя этого ПК / Не больше сообщений в день |
 | `phone_login` (4.4.6) | вкл | Вход в Steam через телефон: Разрешить вход через телефон |
 | `phone_login_keep` | вкл | Хранить этот вход в зашифрованном виде и продлевать его автоматически |
 | `phone_login_notify` | вкл | Сообщать на телефон, когда нужен вход |
@@ -564,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | секунды ожидания, пока Steam сохранит |
 | `stats_float_decimals` | 2 | отображаемые знаки после запятой |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | спрашивать перед разблокировкой/блокировкой / загружать глобальные проценты |
-| `achv_default_filter` | `all` | фильтр при открытии: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | фильтр при открытии: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | всё равно менять защищённые достижения |
+| `achv_allow_closed` | `false` | Пробовать и достижения недостающих DLC и архивные (4.9.7) |

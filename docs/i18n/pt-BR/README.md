@@ -426,6 +426,15 @@ steam-idle serve playtime
 | 4.8.7 | Caçador de rankings: comparar só jogos pagos, horas ao vivo no iPhone | ✅ |
 | 4.8.8 | App Android: refeito do zero com o visual do Pixel | ✅ |
 | 4.8.9 | Queda da internet: os jogos continuam, depois o aplicativo compara com a Steam e um painel no celular mostra o resultado | ✅ |
+| 4.9.0 | O app Android se atualiza sozinho, bem ao lado das novidades; o app do iPhone avisa quando há uma nova versão | ✅ |
+| 4.9.1 | Menos travamentos: Free Packages, inventário e estatísticas não seguram mais a janela | ✅ |
+| 4.9.2 | Ritmo de desbloqueio conforme perfis reais: vários perfis, prévia e perfil próprio por jogo, noites tranquilas | ✅ |
+| 4.9.3 | Saves de jogos que não são da Steam e backups mais seguros dos saves no registro do Windows | ✅ |
+| 4.9.4 | Início relâmpago: a janela abre assim que a visão geral está pronta, as outras páginas vêm num momento calmo | ✅ |
+| 4.9.5 | Gerenciar celulares: lista de todos os celulares pareados, permissões para cada um (só ver, controlar, admin), desconectar um só | ✅ |
+| 4.9.6 | Mensageiro entre o PC e os celulares: conversas individuais e em grupo, com criptografia de ponta a ponta | ✅ |
+| 4.9.7 | Conjuntos de conquistas com barras e meta própria; o desbloqueio à mão ignora o que está fora de alcance | ✅ |
+| 4.9.8 | Avisos no Discord, Telegram, Home Assistant ou em um endereço seu, cada um com sua escolha de mensagens e um botão de teste | ✅ |
 | 4.9.9 | Uma lista de observação para itens do mercado da Steam com alarme de preço no PC e no celular | ✅ |
 
 ## Comunidade

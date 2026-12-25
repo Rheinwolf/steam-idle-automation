@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: ثواني الانتظار بعد ظهور النظرة العامة (0–120) |
 | `start_pause_seconds` | `2` | `staged`: الثواني بين جزأين (0–60) |
 | `start_limit_seconds` | `90` | `staged`: المتابعة بدون النظرة العامة بعد هذا العدد من الثواني (10–600) |
+| `start_pages` | `quiet` | الصفحات خلف النظرة العامة: `quiet` = تجهيزها في لحظة هادئة بعد البدء (موصى به) · `needed` = فقط عندما أفتحها (يوفر الذاكرة) · `together` = كلها قبل ظهور النافذة (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: سكون الفأرة قبل الصفحة التالية (ثوانٍ) (0–30) (4.9.4) |
 | `close_action` | اسأل | ما يفعله زر X في النافذة: `ask` (اسأل)، `tray` (يواصل العمل بجانب الساعة) أو `quit` (إنهاء) |
 | `minimize_to_tray` | إيقاف | زر التصغير يُخفي النافذة أيضًا بجانب الساعة |
 | `tray_always` | مفعّل | إظهار الأيقونة بجانب الساعة دائمًا ما دام البرنامج يعمل (4.3.0) |
@@ -185,6 +187,16 @@
 | `dlc_retry_days` | 7 | إعادة فحص هذه الألعاب بعد (أيام) (4.8.3) |
 | `dlc_click_minutes` | 10 | إعادة الفحص بعد فتح DLC في Steam (دقائق) (4.8.3) |
 | `dlc_price_hours` | 24 | الاحتفاظ بأسعار محتويات DLC الناقصة (ساعات) (4.8.3) |
+| `achs_on` | مفعّل | صفحة "المجموعات" في نافذة الإنجازات (4.9.7) |
+| `achs_run` | مفعّل | يلتزم التشغيل التلقائي بالأهداف (4.9.7) |
+| `achs_goal` | 100 | الهدف لكل مجموعة (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | الهدف لكل مجموعة DLC (%) (4.9.7) |
+| `achs_pick` | common | أيها أولًا تحت 100 %: `common` = الأكثر شيوعًا أولًا (موصى به), `rare` = الأندر أولًا, `order` = بترتيب اللعبة, `random` = عشوائي (4.9.7) |
+| `achs_sort` | steam | ترتيب المجموعات: `steam` = كما في Steam, `name` = حسب الاسم, `least` = الأقل تقدمًا أولًا, `most` = الأكثر تقدمًا أولًا, `size` = المجموعة الأكبر أولًا (4.9.7) |
+| `achs_show` | all | المجموعات المعروضة أولًا: `all` = كل المجموعات, `open` = المتبقية, `done` = بلغت الهدف, `closed` = بعيدة المنال (4.9.7) |
+| `achs_single` | مفعّل | أيضًا للألعاب ذات المجموعة الواحدة (4.9.7) |
+| `achs_column` | مفعّل | عمود "المجموعة" في قائمة الإنجازات (4.9.7) |
+| `achs_english` | معطّل | أسماء المجموعات بالإنجليزية (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
 | `limit_watch` | مفعّل | أخبرني عندما أشغّل لعبة بنفسي وتكون كل أماكن Steam مشغولة (4.4.2) |
 | `limit_watch_action` | `room` | ماذا يحدث عندئذ: `tell` = إخباري فقط / `room` = إخباري، وتفسح لعبة خاملة المكان |
@@ -240,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | الانتظار قبل أول إنجاز (دقائق) |
 | `ach_pace_friend` | – | الصديق (SteamID64 أو رابط الملف أو الاسم المخصص) |
 | `ach_pace_friend_speed` | 1 | السرعة (2 = ضعف سرعة الصديق) |
-| `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `skip` = اتركها مقفلة |
+| `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `blend` = افتحها بين الأخرى حيث تناسب النسبة العالمية / `skip` = اتركها مقفلة |
 | `ach_pace_fallback` | `global` | عندما لا يعرض الملف شيئًا عن لعبة: `global` = استخدم النسب العالمية / `skip` = اترك اللعبة كما هي |
+| `ach_pace_more` | – | ملفات أخرى (مفصولة بفواصل) (4.9.2) |
+| `ach_pace_pick` | `first` | عند وجود عدة ملفات: `first` = استخدم أول ملف مناسب / `most` = استخدم الملف الذي فيه أكثر الإنجازات (4.9.2) |
+| `ach_pace_take` | `both` | خذ من الملف: `both` = الترتيب والفواصل / `order` = الترتيب فقط (4.9.2) |
+| `ach_pace_stretch` | `speed` | مدة اللعبة: `speed` = كما في الملف، معدّلة بالسرعة / `total` = مدّها أو قلّصها إلى الوقت المحدد أدناه (4.9.2) |
+| `ach_pace_min_cover` | 20 | الإنجازات ذات وقت الفتح التي يجب أن تكون في الملف (%، 0 = لا يهم) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | تجاوز الملف إذا فُتح أكثر من ذلك دفعة واحدة (%، 100 = أبدًا) (4.9.2) |
+| `ach_pace_keep_days` | 30 | الاحتفاظ بالقوالب (أيام، 0 = اسأل Steam كل مرة) (4.9.2) |
+| `ach_pace_night` | معطّل | لا تفتح شيئًا ليلًا (4.9.2) |
+| `ach_pace_night_from` | 23 | الهدوء من (الساعة) (4.9.2) |
+| `ach_pace_night_to` | 7 | الهدوء حتى (الساعة) (4.9.2) |
+| `ach_pace_night_spread` | 45 | المتابعة عشوائيًا بعد الليل بما يصل إلى … دقيقة (4.9.2) |
+| `ach_pace_games` | – | ملف خاص بهذه اللعبة (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | أسرع 100 %: الترتيب (`effort`، `rarest`، `open`، `progress`، `hours`)، أقصى عدد للإنجازات المتبقية، أدنى نسبة، أدنى تقدّم، الألعاب المستبعدة، وزن الإنجازات النادرة |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | مدة صلاحية النسب العالمية، عدد الألعاب المقروءة معًا، التوقف بين طلبين |
 | `ach_guide_*` | `steam` | البحث عن الأدلة: الموقع (`steam`، `google`، `duckduckgo`، `bing`، `youtube`، `custom`)، عنوان خاص، كلمات إضافية، عبارة مطابقة، الترتيب في Steam |
@@ -369,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | ابحث عن ملفات حفظها أيضًا (موصى به) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | ألعاب أضفتها بنفسك إلى Steam (4.9.3) |
+| `savegame_nonsteam_hidden` | true | بما فيها المخفية في Steam (4.9.3) |
+| `savegame_nonsteam_unknown` | true | اعرضها حتى إن لم يُعرف مكان الحفظ (4.9.3) |
+| `savegame_nonsteam_match` | folder | البحث في قاعدة البيانات (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | افحص أيضًا الأماكن الخاصة بنسخة Steam فقط (4.9.3) |
+| `savegame_nonsteam_folders` | [] | مجلدات فيها ألعاب أخرى (مفصولة بـ ;) (4.9.3) |
+| `savegame_own_games` | [] | ألعابي الخاصة (4.9.3) |
+| `savegame_registry_machine` | true | أيضًا المفاتيح الخاصة بكل مستخدمي الحاسوب (استعادتها تتطلب صلاحيات المسؤول) (4.9.3) |
+| `savegame_registry_mode` | merge | عند الاستعادة (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | حد الأمان – أقصى KB لكل لعبة (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | ملفات حفظ بنص واضح وقائمة غش وتعديلات (4.0.0) |
@@ -463,6 +498,26 @@
 | `remote_relay_actions` | on | التحكم خارج المنزل أيضًا (متوقف: مشاهدة فقط) |
 | `remote_relay_login` | on | تسجيل الدخول إلى Steam خارج المنزل أيضًا |
 | `remote_relay_log` | on | عرض السجل خارج المنزل أيضًا |
+| `remote_phones` (4.9.5) | – | الهواتف المقترنة مع مفاتيحها وصلاحياتها، محفوظة مشفّرة |
+| `remote_new_role` | `control` | صلاحيات الهواتف المقترنة حديثًا (`read`, `control`) |
+| `remote_relay_admin` | مفعّل | يمكن للهواتف المشرفة إدارة الهواتف خارج المنزل أيضًا |
+| `remote_control_login` | مفعّل | يمكن لهواتف «تحكم» تسجيل الدخول إلى Steam أيضًا |
+| `remote_read_log` | مفعّل | يمكن لهواتف «عرض فقط» رؤية السجل |
+| `remote_phone_note` | مفعّل | إشعار على هذا الحاسوب عند اقتران هاتف |
+| `remote_away_days` | 0 | إلغاء اقتران الهواتف الغائبة لهذا العدد من الأيام (0 = أبدًا) |
+| `chat_on` (4.9.6) | مفعّل | الرسائل بين هذا الكمبيوتر والهواتف |
+| `chat_between` | مفعّل | يمكن للهواتف مراسلة بعضها |
+| `chat_read_only` | مفعّل | يمكن للهواتف المسموح لها بالاطلاع فقط أن تكتب |
+| `chat_road` | مفعّل | خارج المنزل أيضًا، عبر صندوق Cloudflare الخاص بك |
+| `chat_receipts` | مفعّل | إظهار ما قرأته للآخرين |
+| `chat_sound` | مفعّل | صوت عند وصول رسالة |
+| `chat_secret` | معطّل | إخفاء الرسائل الجديدة (سري للغاية) |
+| `chat_enter` | مفعّل | Enter للإرسال، وShift + Enter لسطر جديد |
+| `chat_note` | `name` | إشعار الرسائل الجديدة (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | تدمر الرسائل الجديدة نفسها بعد القراءة (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | حذف الرسائل من هذا الجهاز بعد (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | تنتظر الرسائل غير المسلَّمة (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | مفتاح رسائل جديد بعد (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | حفظ سجل البينغ |
 | `ping_keep_days` | 365 | مدة حفظ البينغ (أيام). 0 = دائمًا. يُحفظ أحدث 4000 قياس على الأكثر. |
 | `push_enabled` (4.3.1) | معطّل | إرسال الرسائل إلى الهاتف |
@@ -477,6 +532,19 @@
 | `push_alarm_loud` | معطّل | يمكن لإنذار الانقطاع أن يرن حتى حينها |
 | `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
 | `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | معطّل | رسائل إلى Discord وTelegram وغيرهما – إرسال الرسائل إلى هنا (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `event` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `check` = سلك الإنذار: مراقبة وقت اللعب, `limit` = كل أماكن Steam مشغولة, `net` = انقطاع الإنترنت, `morning` = تقرير الصباح, `price` = تنبيه السعر, `started` = بدأ تشغيل شيء ما |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | مفعّل | ذكر أسماء الألعاب |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | معطّل | تصل دائمًا بلا صوت |
+| `out_discord_url` / `out_discord_card` | – / مفعّل | Discord: عنوان Webhook (أبقه سريًا) / كبطاقة ملوّنة بدل النص العادي |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: رمز البوت الخاص بك / رقم المحادثة أو ‎@القناة / موضوع في مجموعة (رقم، 0 = بلا) |
+| `out_home_way` | `panel` | Home Assistant: تصل بصفة: `panel` = إشعار داخل Home Assistant, `notify` = رسالة إلى جهاز (notify), `event` = حدث للأتمتة, `webhook` = Webhook (بلا رمز) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | عنوان Home Assistant / رمز وصول طويل الأمد / الخدمة، مثل mobile_app_my_phone / معرّف Webhook (أبقه سريًا) |
+| `out_web_url` / `out_web_token` | – | عنوانك الخاص (Webhook): العنوان (https://…) / رمز الوصول (اختياري، يُرسل كـ Bearer) |
+| `out_web_form` | `json` | الصيغة: `json` = ‏JSON بكل التفاصيل, `slack` = Slack (وأيضًا Mattermost وRocket.Chat), `text` = نص عادي |
+| `out_home_alive` / `out_web_alive` | 0 | إشارة حياة كل (دقائق، 0 = بلا) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | معطّل / 22 / 8 | ساعات الهدوء: تصل بلا صوت / الهدوء من (الساعة) / الهدوء حتى (الساعة) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / معطّل / 200 | تجميع الألعاب المكتملة لمدة (دقائق، 0 = فورًا) / ذكر اسم هذا الحاسوب / أقصى عدد رسائل في اليوم |
 | `phone_login` (4.4.6) | مفعّل | تسجيل الدخول إلى Steam بالهاتف: السماح بتسجيل الدخول بالهاتف |
 | `phone_login_keep` | مفعّل | حفظ تسجيل الدخول هذا مشفّرًا وتجديده تلقائيًا |
 | `phone_login_notify` | مفعّل | إبلاغ الهاتف عند الحاجة إلى تسجيل الدخول |
@@ -564,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | ثوانٍ للانتظار حتى يحفظ Steam |
 | `stats_float_decimals` | 2 | عدد المنازل العشرية المعروضة |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | السؤال قبل الفتح/القفل / تحميل النسب العالمية |
-| `achv_default_filter` | `all` | عامل التصفية عند الفتح: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | عامل التصفية عند الفتح: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | تغيير الإنجازات المحمية رغم ذلك |
+| `achv_allow_closed` | `false` | جرّب أيضًا إنجازات DLC الناقصة والمؤرشفة (4.9.7) |

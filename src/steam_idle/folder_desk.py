@@ -189,7 +189,10 @@ def question_text(t: Any, plan: fm.Plan, sizes: dict[str, tuple[int, int]], chos
 _SECRETS = {"api_key": "api_key", "itad_key": "itad_key", "igdb_client_secret": "igdb_client_secret", "sgdb_key": "sgdb_key",
             "ladder_key": "ladder_key", "ai_key": "fold_secret_ai", "free_sessionid": "fold_secret_login",
             "free_steam_login_secure": "fold_secret_login", "remote_token": "fold_secret_phone",
-            "remote_pair_secret": "fold_secret_phone", "push_topic": "fold_secret_push", "push_token": "fold_secret_push",
+            "remote_pair_secret": "fold_secret_phone", "remote_phones": "fold_secret_phone",
+            "push_topic": "fold_secret_push", "push_token": "fold_secret_push",
+            "out_discord_url": "out_discord", "out_telegram_token": "out_telegram", "out_telegram_chat": "out_telegram",
+            "out_home_token": "out_home", "out_home_hook": "out_home", "out_web_url": "out_web", "out_web_token": "out_web",
             "remote_relay_access": "rl_title", "remote_relay_key": "rl_title"}
 
 

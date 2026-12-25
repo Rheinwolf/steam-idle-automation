@@ -8,6 +8,55 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [4.9.8] – 2026-12-25
+
+### Added – News to Discord, Telegram and more
+- **Four more places for the news:** Discord, Telegram, Home Assistant and any webhook of your own (n8n, Node-RED, Slack …). Finished games, stops, free packages, Steam events, internet outages and the morning report go there, also without a phone.
+- **Everybody uses their own access:** there is no shared service in between, and everything is off until you switch it on. Addresses and tokens are stored encrypted and blackened in the log.
+- **Every place has its own rules:** which messages, with or without names of games, silent or not. Quiet hours, collecting and a daily limit apply to all. Home Assistant and your own address can also get a regular sign of life.
+- **Test before you trust:** each place has a test button and says in plain words what is wrong. The Telegram chat is found at the press of a button. If one service hangs, the others and the games carry on.
+
+## [4.9.6] – 2026-12-25
+
+### Added – Messenger between PC and phones, end-to-end encrypted
+- **Write to each other:** The new page *Messenger* sends messages from the PC to a phone and back. With several phones there are single chats and groups, from phone to phone too. At home over Wi-Fi, on the road over your own Cloudflare mailbox.
+- **End-to-end encrypted:** The sending device seals every message, and only the receiving ones can open it. Neither Cloudflare nor, between two phones, the PC in the middle can read it. Old keys are thrown away regularly, and a phone that was signed off gets no new messages.
+- **Top secret:** Cover messages until somebody taps them, let them destroy themselves after reading, compare a 60-digit safety number, or destroy everything with one button.
+- **You decide:** What a notification gives away, whether others see that you have read something, how long messages stay and how often the keys change. In the app “What is protected” says what is safe and what is not.
+- **Honest note:** No outside expert has checked this messenger. For real launch codes please keep using the red telephone.
+
+## [4.9.5] – 2026-12-25
+
+### Added – Manage phones: every phone with a key and rights of its own
+- **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.
+- **Rights:** Look only, Control or Admin for each phone. Only an admin phone may manage the others. The PC checks the rights at every single request; the app merely hides what is not allowed.
+- **Signed off means out, on the road too:** Every phone now has a key of its own to the PC and to the Cloudflare mailbox. Until now a new code did not close the mailbox to old phones. The PC asks you to set up an older mailbox once more; the phones notice nothing of it.
+- **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
+- **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
+
+## [4.9.4] – 2026-12-25
+
+### Changed – Quick start and spring clean
+- **The window opens much sooner:** It used to build all nine pages before it showed the first one. Now it opens with the overview. In our test environment that took 0.9 instead of about 3 seconds; how much it is on your PC depends on the PC.
+- **The other pages follow quietly:** They are prepared one after the other while mouse and keyboard rest. A page you click is there at once. In the settings you can choose instead: only when opened (saves memory) or all before the window appears.
+- **Spring clean:** About 50 functions and values that nothing used any more are gone. Your settings, data and functions stay as they are.
+
+## [4.9.2] – 2026-12-25
+
+### Added – Unlock pace after real profiles
+- **Several profiles:** Up to five public profiles can serve as template. The app takes the first one that fits or the one with the most achievements. It passes over profiles that are private, have too few unlock times or got most achievements in the same moment.
+- **Fits your time:** Take order and pauses or only the order, and stretch or shrink the whole template to the hours you want. Achievements the profile lacks can go in between, where their worldwide rate fits. On request nothing is unlocked at night.
+- **Preview per game:** “Pace template” in the achievements of a game shows order, pause and expected time before anything happens. Every game can have its own profile.
+- **Little is kept:** Only the achievement names and the seconds between them, no name, no SteamID, no date. A paused game goes on with the same template, even offline (30 days, adjustable, deletable on the cache page).
+
+## [4.9.0] – 2026-12-25
+
+### Added – The Android app updates itself
+- **Updates by itself (Android):** The app looks for a new version on GitHub, downloads it and installs it. Allow it once to install apps; from Android 12 on it then no longer asks. Older phones show Android's question each time. The button for doing it at once is on top of “What's new”.
+- **As you like it:** Install by itself, download and ask, only tell or off. Under “Advanced”: how often it looks, only on Wi-Fi, when it may install, only while charging.
+- **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
+- **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
+
 ## [4.8.9] – 2026-12-25
 
 ### Added – Internet outage: keep running, compare afterwards

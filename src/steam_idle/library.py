@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
-from . import config as cfg, dlc_sets, licence, net_watch
+from . import ach_sets, config as cfg, dlc_sets, licence, net_watch
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .give_way import breathe
 
@@ -547,6 +547,7 @@ def read_packageinfo(steam: Optional[Path], weekends: Optional[dict[int, float]]
     while pos + 4 <= length:
         (pkgid,) = struct.unpack_from("<I", buf, pos)
         pos += 4
+        breathe()       # thousands of packages: without this the window stands still for seconds
         if pkgid == 0xFFFFFFFF:
             break
         if pos + pkg_header >= length:
@@ -608,6 +609,7 @@ def read_owned_package_ids(steam: Optional[Path]) -> set[int]:
     while pos + 4 <= length:
         (pkgid,) = struct.unpack_from("<I", buf, pos)
         pos += 4
+        breathe()       # thousands of packages: without this the window stands still for seconds
         if pkgid == 0xFFFFFFFF:
             break
         if pos + pkg_header >= length:
@@ -620,6 +622,25 @@ def read_owned_package_ids(steam: Optional[Path]) -> set[int]:
         if pkgid > 0:
             owned.add(pkgid)
     return owned
+
+
+_owned_packages: tuple[object, frozenset[int], frozenset[int]] = (None, frozenset(), frozenset())
+
+
+def owned_packages(steam: Path) -> tuple[frozenset[int], frozenset[int]]:
+    """AppIDs and SubIDs of ``packageinfo.vdf``. Read again only when Steam has written the file anew."""
+    global _owned_packages
+    path = steam / "appcache" / "packageinfo.vdf"
+    try:
+        info = path.stat()
+        stamp = (str(path), info.st_mtime_ns, info.st_size)
+    except OSError:
+        return frozenset(), frozenset()
+    kept = _owned_packages
+    if kept[0] != stamp:
+        kept = (stamp, frozenset(read_packageinfo(steam)), frozenset(read_owned_package_ids(steam)))
+        _owned_packages = kept
+    return kept[1], kept[2]
 
 
 _VDF_TOKEN = re.compile(r'"([^"\\]*(?:\\.[^"\\]*)*)"|\{|\}')
@@ -711,6 +732,7 @@ def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list
     packages = read_packageinfo(steam, weekends)
     licence.set_library(cfg.DATA_DIR, steam_id, set(packages) - set(weekends), weekends)
     dlc_sets.set_library(cfg.DATA_DIR, steam_id, set(packages) - set(weekends))
+    ach_sets.set_library(cfg.DATA_DIR, steam_id)
     playtimes = read_local_playtimes(steam, steam_id)
     names = {aid: info["name"] for aid, info in appinfo.items() if info.get("name")}
 

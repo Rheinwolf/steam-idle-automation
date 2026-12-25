@@ -69,6 +69,12 @@ Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen o
 - **Mods uit hun eigen GitHub-repository:** met één klik geïnstalleerd, bijgewerkt en verwijderd, als eerste het Buckshot Mod Menu. Een setup start alleen als de controlesom klopt met die van GitHub.
 - **Alleen offline:** onlinegames en games met anti-cheat blijven vergrendeld. Elke savegame wordt vóór een wijziging gekopieerd en daarna opnieuw gelezen. De truckwaarden zijn met echte savegames gecontroleerd, maar nog niet in de draaiende game. Opties: `cheats_*` in `config.json`, ook eigen gamebeschrijvingen.
 
+**Savegames van spellen die niet van Steam zijn, veiliger register (4.9.3):**
+- **Spellen die niet van Steam zijn:** Het tabblad met savegames vindt nu ook die van spellen die je zelf aan Steam hebt toegevoegd en van spellen in mappen die je opgeeft. Het zoekt ze op in de Ludusavi-database (ongeveer 2.700 spellen die niet op Steam staan, plus spellen die ook elders bestaan).
+- **Eigen spellen:** Voor alles wat geen enkele lijst kent, voer je een naam in en kies je de mappen of bestanden. Back-ups maken en terugzetten werkt zoals bij elk ander spel. Hele schijven en mappen zoals Documenten worden geweigerd.
+- **Register veilig terugzetten:** Vóór het terugzetten worden nu ook de huidige registersleutels geback-upt, en de vraag noemt de sleutels. Alleen sleutels die de database aan dit spel toewijst, worden geschreven; al het andere in een back-up blijft buiten. Is een deel van de back-up beschadigd, dan verandert er helemaal niets.
+- **Geen halve waarden meer:** Unity-spellen bewaren sommige getallen in een ongewone vorm die back-ups vroeger doormidden sneden. Ze blijven nu byte voor byte behouden. Nieuwe opties: ook sleutels voor alle gebruikers, nieuwere waarden houden of precies terugzetten, maximale grootte. Registersavegames van spellen die op Linux via Proton draaien, zijn nog niet inbegrepen.
+
 ## 💽 Schijfruimte en installaties (3.2.0)
 Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte en laatst gespeeld, *Map openen*, *Verwijderen in Steam*. **Restanten** (shader-cache, workshopbestanden, afgebroken downloads van verdwenen games) gaan alleen naar de **prullenbak** – nooit definitief verwijderd, nooit een gamemap.
 
@@ -135,3 +141,34 @@ Eigen hoofdtabblad na **📊 Statistieken**: doorzoekt offline de hele gecachte 
 
 ## 🔎 Zoeken in elke kolom (3.0.2)
 Elke tabel heeft een zoekveld per kolom: tekst, `!woord` (zonder), `>20`, `<5`, `5..10`, `a | b` (of).
+
+## Berichten naar Discord, Telegram en meer (4.9.8)
+
+Alles staat uit totdat je het aanzet, en je gebruikt je eigen toegang; er zit geen gedeelde dienst tussen. Discord en Telegram kunnen lezen wat daar aankomt. Adressen en tokens worden versleuteld opgeslagen en staan nooit in het logboek.
+
+- **Vier nieuwe plekken voor berichten:** Discord, Telegram, Home Assistant en elke eigen webhook (n8n, Node-RED, Slack …). Voltooide spellen, stops, gratis pakketten, Steam-evenementen, internetstoringen en het ochtendrapport komen daar aan, ook zonder telefoon.
+- **Iedereen gebruikt zijn eigen toegang:** er zit geen gedeelde dienst tussen en alles staat uit totdat je het aanzet. Adressen en tokens worden versleuteld opgeslagen en in het logboek onleesbaar gemaakt.
+- **Elke plek heeft eigen regels:** welke berichten, met of zonder spelnamen, stil of niet. Rusttijden, verzamelen en een daglimiet gelden voor alle. Home Assistant en je eigen adres kunnen ook regelmatig een levensteken krijgen.
+- **Eerst testen, dan vertrouwen:** elke plek heeft een testknop en zegt duidelijk wat er mis is. De Telegram-chat vind je met één druk op de knop. Hangt een dienst, dan gaan de andere en de spellen door.
+
+### Discord
+
+1. In Discord: klik met rechts op je kanaal → Kanaal bewerken → Integraties → Webhooks → Nieuwe webhook.
+2. Kopieer de webhook-URL en plak die hierboven.
+3. Stuur een test en zet het daarna aan.
+
+### Telegram
+
+1. Schrijf in Telegram /newbot aan @BotFather, kies een naam en plak het token hierboven.
+2. Open je nieuwe bot, tik op Start en schrijf er iets aan.
+3. Druk op ‘Mijn chat zoeken’, stuur een test en zet het daarna aan.
+
+### Home Assistant
+
+1. Open in Home Assistant je profiel → Beveiliging → maak een langdurig toegangstoken en plak het hierboven. De weg ‘webhook’ heeft geen token nodig, alleen de ID van de webhook-trigger.
+2. Stuur een test en zet het daarna aan.
+Als gebeurtenis (steam_idle_message) of webhook kunnen je automatiseringen reageren op kind, title en text.
+
+### Eigen adres (webhook)
+
+Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Mattermost of een eigen script. Buiten je thuisnetwerk moet het adres met https beginnen.

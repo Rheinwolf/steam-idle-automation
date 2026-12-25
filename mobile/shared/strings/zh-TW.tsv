@@ -477,12 +477,138 @@ term_wrap	長行自動換行
 back	返回
 allow	允許
 pair_again	此應用程式已全新重寫。請重新配對一次電腦：在電腦上開啟「設定 → 手機遙控」，然後掃描 QR 碼。電腦上的內容保持不變。
-net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
+upd_title	應用程式更新
+upd_auto	自動安裝（建議）
+upd_load	先下載，再詢問
+upd_tell	只通知我
+upd_off	關閉
+upd_new	新版本 %1$s 已推出
+upd_current	應用程式已是最新版本
+upd_checked	上次檢查：%1$s
+upd_look	立即檢查
+upd_looking	正在尋找新版本…
+upd_get	下載並安裝
+upd_loading	正在下載… %1$s
+upd_ready	已下載並檢查
+upd_install	立即安裝
+upd_installing	正在安裝… 應用程式會短暫關閉。
+upd_skip	略過此版本
+upd_allow	若要讓應用程式自行更新，請允許它安裝應用程式，只需一次。
+upd_silent	之後 Android 不會再詢問。
+upd_asks	這個 Android 版本仍會在每次更新前詢問。
+upd_tap	版本 %1$s 已下載。輕觸即可安裝。
+upd_done	應用程式已自行更新到版本 %1$s。
+upd_every	檢查間隔
+upd_wifi	只透過 Wi-Fi 下載
+upd_when	自動安裝時機
+upd_unused	不使用應用程式時
+upd_night	夜間 2 點到 5 點
+upd_charging	只在充電時安裝
+upd_tell_after	更新後通知我
+upd_err_net	目前無法連線到 GitHub。
+upd_err_file	下載的檔案不是正版或已損毀，已刪除。
+upd_err_space	可用儲存空間不足，無法更新。
+upd_err_install	Android 未安裝此更新。%1$s
+upd_iphone	iPhone 不允許從電腦安裝的應用程式自行更新。請在電腦上下載檔案，並像第一次那樣安裝，例如使用 Sideloadly。已配對的電腦會保留。
+upd_file	取得檔案
+upd_tell_new	有新版本時通知我
 notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
 live_update	即時進度
 live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
 wallpaper	使用桌布顏色
 scheme_system	跟隨手機
+fleet_role_read	僅檢視
+fleet_role_control	控制
+fleet_role_admin	管理員
+fleet_roles	僅檢視：什麼都能看，什麼都不能改。控制：可以在這台電腦上啟動和停止。管理員：還可以管理其他手機。
+fleet_shared	瀏覽器或舊版應用程式（共用配對碼）
+fleet_seen	上次上線 %1$s · %2$s
+fleet_never	尚未出現
+fleet_rename	重新命名
+fleet_name	這支手機的名稱
+fleet_remove	登出
+fleet_remove_ask	要登出 %1$s 嗎？它會立即失去存取權，外出時也一樣。其他手機不受影響。配對碼會更換，因此瀏覽器和舊版應用程式需要新的配對碼。
+fleet_shared_ask	要更換共用配對碼嗎？瀏覽器和舊版應用程式將需要新的配對碼。擁有自己鑰匙的手機不受影響。
+fleet_removed	%1$s 已登出。
+fleet_admin_ask	要將 %1$s 設為管理員嗎？它將可以登出其他手機並變更其權限。
+fleet_way_home	Wi-Fi（在家）
+fleet_way_other	其他網路
+fleet_out_title	這支手機已被登出
+fleet_out_text	%1$s 不再允許這支手機連線。並沒有故障：您可以隨時重新配對，或在此移除這台電腦。
+fleet_title	管理手機
+fleet_mine	這支手機的權限
+fleet_me	這支手機
+ch_title	訊息
+ch_hint	在電腦和手機之間互傳訊息，可單獨聊也可群聊。沒人需要它，但它就在這裡。
+ch_empty	還沒有可以聊天的對象。請配對一支手機，並在上面開啟一次訊息功能。
+ch_no_msgs	還沒有訊息。說句載入史冊的話吧。
+ch_input	訊息
+ch_send	傳送
+ch_secret	極機密
+ch_covered	極機密。點一下閱讀。
+ch_burn	閱後即焚
+ch_burn_0	永不
+ch_burn_10	10 秒
+ch_burn_60	1 分鐘
+ch_burn_3600	1 小時
+ch_burn_86400	1 天
+ch_day_7	7 天
+ch_day_14	14 天
+ch_day_30	30 天
+ch_day_90	90 天
+ch_day_365	1 年
+ch_waiting	等待中
+ch_sent	已傳送
+ch_failed	未送達
+ch_read	已讀
+ch_group_new	新增群組
+ch_group_name	群組名稱
+ch_group_edit	編輯群組
+ch_group_left	你已不在此群組中。
+ch_group_owner	只有建立群組的裝置才能更改它。
+ch_delete_chat	刪除聊天
+ch_delete_chat_ask	要在此裝置上刪除這個聊天嗎？其他人的會保留。如果是群組，你會退出。
+ch_delete_msg	刪除訊息
+ch_delete_msg_ask	要刪除這則訊息嗎？如果是你傳的，其他裝置上也會消失。
+ch_copy	複製
+ch_you	你
+ch_gone	此裝置已取消配對。你仍可閱讀聊天內容。
+ch_no_rights	電腦不允許這支手機傳送訊息。
+ch_number	安全碼
+ch_number_hint	請在兩台裝置上核對這些數字。如果相同，就沒有人夾在中間。
+ch_number_same	號碼一致
+ch_unchecked	已加密，尚未核對號碼
+ch_checked	已加密並核對
+ch_key_new	%1$s 出示了新金鑰。重新安裝後屬正常，否則可疑。在你同意之前不會傳送任何內容。
+ch_key_accept	接受新金鑰
+ch_safe	受保護的內容
+ch_safe_1	每則訊息都在傳送裝置上加封，只能在接收裝置上開啟（採用 X25519 和 AES-256 的 HPKE，並以 Ed25519 簽章）。Cloudflare 無法讀取，兩支手機之間的電腦也無法讀取。
+ch_safe_2	電腦能看到誰在何時傳訊息給誰以及大致的長度。Cloudflare 只能看到有東西經過。
+ch_safe_3	信件金鑰會定期更換並丟棄。今天被截獲的內容，幾週後即使有被偷的裝置也無法開啟。
+ch_safe_4	不受保護的情況：已解鎖或中毒的裝置、螢幕截圖、在你背後偷看的人。在核對安全碼之前，首個金鑰只是憑信任接受。未來的量子電腦也許能開啟被截獲的信件。
+ch_safe_5	沒有外部專家審查過這個訊息功能。真正的核密碼請繼續使用紅色電話。
+ch_off_pc	電腦上的訊息功能已關閉。
+ch_missing	電腦未提供訊息功能。需要 4.9.6 或更新的版本、加密連線，並在設定中開啟訊息功能。
+ch_note_one	新訊息
+ch_note_from	來自 %1$s 的新訊息
+ch_note_many	新訊息：%1$s 則
+ch_wipe	銷毀所有訊息
+ch_wipe_ask	要刪除此裝置上的所有訊息嗎？無法復原，間諜也不行。
+ch_earlier	更早的訊息
+chat_note	新訊息通知
+chat_note_off	無
+chat_note_some	僅提示有訊息
+chat_note_name	誰傳的
+chat_note_full	也顯示內容
+chat_receipts	向他人顯示已讀
+chat_secret	遮住新訊息（極機密）
+chat_burn	新訊息閱後即焚
+chat_key_days	信件金鑰更換間隔
+chat_keep_days	此裝置上的訊息保留
+ch_day_1	1 天
+chat_shots	禁止對聊天截圖
+chat_shade	在 App 切換器中遮住聊天
+net_ask	應用程式要存取家用網路中的裝置時，Android 會先徵求你的同意。沒有此權限，應用程式就找不到家裡的電腦。
 net_state_offline	已斷網 %s，遊戲繼續執行。
 net_good	電腦斷過網，但一切正常
 net_good_sub	遊戲甚至都沒察覺。

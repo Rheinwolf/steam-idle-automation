@@ -39,6 +39,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `start_wait_seconds` | `3` | `staged`: genel bakış geldikten sonra beklenecek saniye (0–120) |
 | `start_pause_seconds` | `2` | `staged`: iki bölüm arasındaki saniye (0–60) |
 | `start_limit_seconds` | `90` | `staged`: bu kadar saniye sonra genel bakış olmadan devam et (10–600) |
+| `start_pages` | `quiet` | Genel bakışın ardındaki sayfalar: `quiet` = Başlangıçtan sonra sakin bir anda hazırla (önerilir) · `needed` = Yalnızca ben açınca (bellek tasarrufu) · `together` = Hepsi pencere görünmeden önce (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Sonraki sayfadan önce farenin durma süresi (saniye) (0–30) (4.9.4) |
 | `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
 | `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
 | `tray_always` | açık | Program çalıştığı sürece saatin yanındaki simgeyi her zaman göster (4.3.0) |
@@ -185,6 +187,16 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dlc_retry_days` | 7 | Bu oyunları yeniden kontrol et (gün sonra) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam'de DLC açıldıktan sonra yeniden kontrol et (dakika) (4.8.3) |
 | `dlc_price_hours` | 24 | Eksik DLC fiyatlarını sakla (saat) (4.8.3) |
+| `achs_on` | açık | Başarımlar penceresinde "Setler" sayfası (4.9.7) |
+| `achs_run` | açık | Otomatik çalışma hedeflere uyar (4.9.7) |
+| `achs_goal` | 100 | Set başına hedef (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC seti başına hedef (%) (4.9.7) |
+| `achs_pick` | common | %100 altında hangileri önce: `common` = Önce en yaygın olanlar (önerilen), `rare` = Önce en nadir olanlar, `order` = Oyunun sırasıyla, `random` = Rastgele (4.9.7) |
+| `achs_sort` | steam | Setlerin sırası: `steam` = Steam'deki gibi, `name` = Ada göre, `least` = Önce en az ilerleyen, `most` = Önce en çok ilerleyen, `size` = Önce en büyük set (4.9.7) |
+| `achs_show` | all | İlk gösterilen setler: `all` = Tüm setler, `open` = Yapılacaklar, `done` = Hedefinde, `closed` = Ulaşılamaz (4.9.7) |
+| `achs_single` | açık | Tek setli oyunlarda da (4.9.7) |
+| `achs_column` | açık | Başarım listesinde "Set" sütunu (4.9.7) |
+| `achs_english` | kapalı | Set adları İngilizce (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
 | `limit_watch` | açık | Kendim bir oyun başlattığımda tüm Steam yerleri doluysa bildir (4.4.2) |
 | `limit_watch_action` | `room` | O zaman ne olur: `tell` = Yalnızca bildir / `room` = Bildir ve bekleyen bir oyun yer açsın |
@@ -240,8 +252,20 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ach_pace_first_delay_minutes` | 5 | İlk başarımdan önce bekleme (dakika) |
 | `ach_pace_friend` | – | Arkadaş (SteamID64, profil bağlantısı veya özel ad) |
 | `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
-| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
+| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `blend` = araya, dünya oranının uyduğu yere koy / `skip` = kilitli bırak |
 | `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
+| `ach_pace_more` | – | Başka profiller (virgülle ayrılmış) (4.9.2) |
+| `ach_pace_pick` | `first` | Birden çok profil varsa: `first` = uyan ilk profili al / `most` = en çok başarımı olan profili al (4.9.2) |
+| `ach_pace_take` | `both` | Profilden al: `both` = sıra ve aralar / `order` = yalnızca sıra (4.9.2) |
+| `ach_pace_stretch` | `speed` | Bir oyunun süresi: `speed` = profildeki gibi, hıza göre değişir / `total` = aşağıda ayarlanan süreye uzat veya kısalt (4.9.2) |
+| `ach_pace_min_cover` | 20 | Profilde saati belli olması gereken başarımlar (%, 0 = fark etmez) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Daha fazlası bir anda geldiyse profili atla (%, 100 = asla) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Şablonları sakla (gün, 0 = her seferinde Steam'e sor) (4.9.2) |
+| `ach_pace_night` | kapalı | Gece hiçbir şey açma (4.9.2) |
+| `ach_pace_night_from` | 23 | Sessizlik başlangıcı (saat) (4.9.2) |
+| `ach_pace_night_to` | 7 | Sessizlik bitişi (saat) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Geceden sonra rastgele en çok … dakika sonra devam et (4.9.2) |
+| `ach_pace_games` | – | Bu oyun için ayrı profil (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | En hızlı %100: sıralama (`effort`, `rarest`, `open`, `progress`, `hours`), en fazla açık kalan başarım, en düşük oran, en düşük ilerleme, dışarıda kalan oyunlar, nadir olanların ağırlığı |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Dünya geneli oranların ne kadar geçerli kaldığı, aynı anda okunan oyunlar, iki istek arasındaki ara |
 | `ach_guide_*` | `steam` | Rehber arama: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), kendi adresin, ek kelimeler, tam ifade, Steam'deki sıralama |
@@ -369,6 +393,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Onların kayıtlarını da ara (önerilir) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Steam'e kendi eklediğin oyunlar (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam'de gizlenenler de (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Kayıt yeri bilinmese de göster (4.9.3) |
+| `savegame_nonsteam_match` | folder | Veritabanında bul (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Yalnızca Steam sürümüne ait yerleri de denetle (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Diğer oyunların klasörleri (; ile ayrılmış) (4.9.3) |
+| `savegame_own_games` | [] | Kendi oyunların (4.9.3) |
+| `savegame_registry_machine` | true | PC'deki tüm kullanıcıların anahtarları da (geri yükleme yönetici hakkı ister) (4.9.3) |
+| `savegame_registry_mode` | merge | Geri yüklerken (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Güvenlik freni – oyun başına en çok KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | kayıt düzenleyici (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Kayıtlar (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Anlaşılır oyun kayıtları, hile menüsü ve modlar (4.0.0) |
@@ -463,6 +498,26 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_relay_actions` | on | Dışarıdayken de kumanda et (kapalı: yalnızca bak) |
 | `remote_relay_login` | on | Dışarıdayken de Steam girişi |
 | `remote_relay_log` | on | Günlüğü dışarıdayken de göster |
+| `remote_phones` (4.9.5) | – | Eşleştirilmiş telefonlar, anahtarları ve yetkileriyle; şifreli saklanır |
+| `remote_new_role` | `control` | Yeni eşleştirilen telefonların hakları (`read`, `control`) |
+| `remote_relay_admin` | açık | Yönetici telefonlar dışarıdayken de telefonları yönetebilir |
+| `remote_control_login` | açık | “Kumanda” hakkı olan telefonlar Steam'de oturum da açabilir |
+| `remote_read_log` | açık | “Yalnızca bakma” hakkı olan telefonlar günlüğü görebilir |
+| `remote_phone_note` | açık | Bir telefon eşleştirilince bu bilgisayarda bildirim göster |
+| `remote_away_days` | 0 | Bu kadar gün görülmeyen telefonları çıkar (0 = asla) |
+| `chat_on` (4.9.6) | açık | Bu PC ile telefonlar arasında mesajlaşma |
+| `chat_between` | açık | Telefonlar birbirine yazabilir |
+| `chat_read_only` | açık | Yalnızca bakabilen telefonlar yazabilir |
+| `chat_road` | açık | Dışarıda da, Cloudflare posta kutunuz üzerinden |
+| `chat_receipts` | açık | Okuduklarımı diğerlerine göster |
+| `chat_sound` | açık | Yeni mesajda ses |
+| `chat_secret` | kapalı | Yeni mesajları ört (çok gizli) |
+| `chat_enter` | açık | Enter gönderir, Shift + Enter yeni satır açar |
+| `chat_note` | `name` | Yeni mesaj bildirimi (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Yeni mesajlar okunduktan sonra kendini imha eder (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Bu cihazdaki mesajları silme süresi (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Teslim edilmeyen mesajlar bekler (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Yeni mektup anahtarı (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Ping geçmişini sakla |
 | `ping_keep_days` | 365 | Ping'leri sakla (gün). 0 = süresiz. En fazla en yeni 4.000 ölçüm saklanır. |
 | `push_enabled` (4.3.1) | kapalı | Telefona ileti gönder |
@@ -477,6 +532,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_alarm_loud` | kapalı | Çevrimdışı alarmı o zaman da çalabilir |
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `started` = Bir şey başlatıldı |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
+| `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Botunuzun belirteci / Sohbet numarası veya @kanal / Grup konusu (numara, 0 = yok) |
+| `out_home_way` | `panel` | Home Assistant: Geliş biçimi: `panel` = Home Assistant içinde not, `notify` = Bir cihaza ileti (notify), `event` = Otomasyonlar için olay, `webhook` = Webhook (belirteçsiz) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant adresi / Uzun ömürlü erişim belirteci / Hizmet, örneğin mobile_app_telefonum / Webhook kimliği (gizli tutun) |
+| `out_web_url` / `out_web_token` | – | Kendi adresiniz (webhook): Adres (https://…) / Erişim belirteci (isteğe bağlı, Bearer olarak gider) |
+| `out_web_form` | `json` | Biçim: `json` = Tüm ayrıntılarla JSON, `slack` = Slack (Mattermost, Rocket.Chat da), `text` = Düz metin |
+| `out_home_alive` / `out_web_alive` | 0 | Yaşam belirtisi aralığı (dakika, 0 = yok) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | kapalı / 22 / 8 | Sessiz saatler: sessizce gelir / Sessizlik başlangıcı (saat) / Sessizlik bitişi (saat) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / kapalı / 200 | Biten oyunları topla (dakika, 0 = hemen bildir) / Bu bilgisayarın adını yaz / Günde en fazla ileti |
 | `phone_login` (4.4.6) | açık | Telefonla Steam girişi: Telefonla girişe izin ver |
 | `phone_login_keep` | açık | Bu girişi şifreli sakla ve kendiliğinden yenile |
 | `phone_login_notify` | açık | Giriş gerektiğinde telefona haber ver |
@@ -564,5 +632,6 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
 | `stats_float_decimals` | 2 | gösterilen ondalık basamak |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
-| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |
+| `achv_allow_closed` | `false` | Eksik DLC'lerin ve arşivlenmiş başarımları da dene (4.9.7) |

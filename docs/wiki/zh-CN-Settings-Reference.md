@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`：概览显示后等待的秒数 (0–120) |
 | `start_pause_seconds` | `2` | `staged`：两部分之间的秒数 (0–60) |
 | `start_limit_seconds` | `90` | `staged`：超过此秒数后没有概览也继续 (10–600) |
+| `start_pages` | `quiet` | 概览之外的页面: `quiet` = 启动后在空闲时准备（推荐） · `needed` = 仅在我打开时（节省内存） · `together` = 在窗口出现之前全部准备 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 准备下一页前鼠标需静止（秒） (0–30) (4.9.4) |
 | `close_action` | 询问 | 窗口 X 的作用：`ask`（询问）、`tray`（在时钟旁继续运行）或 `quit`（退出） |
 | `minimize_to_tray` | 关 | 最小化按钮也会把窗口隐藏到时钟旁 |
 | `tray_always` | 开 | 程序运行时始终在时钟旁显示图标 (4.3.0) |
@@ -185,6 +187,16 @@
 | `dlc_retry_days` | 7 | 多少天后重新检查此类游戏 (4.8.3) |
 | `dlc_click_minutes` | 10 | 在 Steam 中打开 DLC 后多久重新检查（分钟） (4.8.3) |
 | `dlc_price_hours` | 24 | 缺少的 DLC 价格保留（小时） (4.8.3) |
+| `achs_on` | 开 | 成就窗口中的“组”页面 (4.9.7) |
+| `achs_run` | 开 | 自动运行遵守目标 (4.9.7) |
+| `achs_goal` | 100 | 每组目标（%） (4.9.7) |
+| `achs_goal_dlc` | 100 | 每个 DLC 组的目标（%） (4.9.7) |
+| `achs_pick` | common | 低于 100 % 时先解锁哪些: `common` = 先解锁最常见的（推荐）, `rare` = 先解锁最稀有的, `order` = 按游戏中的顺序, `random` = 随机 (4.9.7) |
+| `achs_sort` | steam | 组的顺序: `steam` = 与 Steam 相同, `name` = 按名称, `least` = 进度最少的在前, `most` = 进度最多的在前, `size` = 最大的组在前 (4.9.7) |
+| `achs_show` | all | 打开时显示的组: `all` = 所有组, `open` = 未完成, `done` = 已达目标, `closed` = 无法达成 (4.9.7) |
+| `achs_single` | 开 | 只有一组的游戏也显示 (4.9.7) |
+| `achs_column` | 开 | 成就列表中的“组”列 (4.9.7) |
+| `achs_english` | 关 | 组名使用英文 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
 | `limit_watch` | 开 | 当我自己启动游戏而 Steam 位置已满时通知我 (4.4.2) |
 | `limit_watch_action` | `room` | 此时的处理: `tell` = 仅通知 / `room` = 通知，并由一个挂机游戏让出位置 |
@@ -240,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 第一个成就之前的等待时间（分钟） |
 | `ach_pace_friend` | – | 好友（SteamID64、个人资料链接或自定义名称） |
 | `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
-| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `skip` = 保持锁定 |
+| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `blend` = 插在中间，放到全球解锁率合适的位置 / `skip` = 保持锁定 |
 | `ach_pace_fallback` | `global` | 个人资料中没有某个游戏的数据时: `global` = 使用全球解锁率 / `skip` = 不处理该游戏 |
+| `ach_pace_more` | – | 更多个人资料（用逗号分隔） (4.9.2) |
+| `ach_pace_pick` | `first` | 有多个个人资料时：: `first` = 使用第一个合适的 / `most` = 使用成就最多的 (4.9.2) |
+| `ach_pace_take` | `both` | 从个人资料中采用：: `both` = 顺序和间隔 / `order` = 仅顺序 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 每个游戏的时长：: `speed` = 与个人资料相同，按速度调整 / `total` = 拉长或缩短到下方设置的时间 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 个人资料中至少要有解锁时间的成就（%，0 = 不限） (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 同一时刻解锁的超过此比例则跳过该个人资料（%，100 = 从不） (4.9.2) |
+| `ach_pace_keep_days` | 30 | 保留模板（天，0 = 每次都询问 Steam） (4.9.2) |
+| `ach_pace_night` | 关 | 夜间不解锁 (4.9.2) |
+| `ach_pace_night_from` | 23 | 安静开始（点） (4.9.2) |
+| `ach_pace_night_to` | 7 | 安静结束（点） (4.9.2) |
+| `ach_pace_night_spread` | 45 | 夜间结束后随机推迟最多 … 分钟再继续 (4.9.2) |
+| `ach_pace_games` | – | 此游戏专用的个人资料 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 最快 100 %：排序（`effort`、`rarest`、`open`、`progress`、`hours`）、未解锁成就上限、最低解锁率、最低进度、排除哪些游戏、稀有成就的权重 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 全球解锁率的有效期、同时读取的游戏数、两次请求之间的间隔 |
 | `ach_guide_*` | `steam` | 指南搜索：网站（`steam`、`google`、`duckduckgo`、`bing`、`youtube`、`custom`）、自定义地址、附加词语、精确短语、Steam 上的排序 |
@@ -369,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自动 | 折扣提醒 |
 | `savegame_dir` / `savegame_keep` | 数据文件夹 / 10 | 存档 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | 包括在 Steam 中隐藏的 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 即使存档位置未知也列出 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 在数据库中查找方式 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | 同时检查仅适用于 Steam 版的位置 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 其他游戏的文件夹（以 ; 分隔） (4.9.3) |
+| `savegame_own_games` | [] | 自定义游戏 (4.9.3) |
+| `savegame_registry_machine` | true | 包括适用于所有用户的键（恢复需要管理员权限） (4.9.3) |
+| `savegame_registry_mode` | merge | 恢复时 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 安全限制 – 每个游戏最多 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存档编辑器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存档 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 明文存档、作弊菜单和模组 (4.0.0) |
@@ -463,6 +498,26 @@
 | `remote_relay_actions` | on | 外出时也可控制（关闭：仅查看） |
 | `remote_relay_login` | on | 外出时也可登录 Steam |
 | `remote_relay_log` | on | 外出时也显示日志 |
+| `remote_phones` (4.9.5) | – | 已配对的手机及其钥匙和权限，加密保存 |
+| `remote_new_role` | `control` | 新配对手机的权限 (`read`, `control`) |
+| `remote_relay_admin` | 开 | 管理员手机外出时也可以管理手机 |
+| `remote_control_login` | 开 | 拥有“控制”权限的手机也可以登录 Steam |
+| `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
+| `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
+| `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
+| `chat_on` (4.9.6) | 开 | 此电脑与手机之间的消息功能 |
+| `chat_between` | 开 | 手机之间可以互发消息 |
+| `chat_read_only` | 开 | 仅可查看的手机也能发消息 |
+| `chat_road` | 开 | 外出时也可用，通过你的 Cloudflare 信箱 |
+| `chat_receipts` | 开 | 向他人显示已读 |
+| `chat_sound` | 开 | 新消息提示音 |
+| `chat_secret` | 关 | 遮住新消息（绝密） |
+| `chat_enter` | 开 | Enter 发送，Shift + Enter 换行 |
+| `chat_note` | `name` | 新消息通知 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 新消息阅后即焚 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | 此设备上的消息保留 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 未送达消息保留 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 信件密钥更换间隔 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | 保存 Ping 历史 |
 | `ping_keep_days` | 365 | Ping 保存天数. 0 = 永久。最多保存最新的 4,000 次测量。 |
 | `push_enabled` (4.3.1) | 关 | 向手机发送消息 |
@@ -477,6 +532,19 @@
 | `push_alarm_loud` | 关 | 离线警报在此时段仍可响铃 |
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `started` = 有任务启动 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
+| `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 你的机器人的令牌 / 聊天编号或 @频道 / 群组话题（编号，0 = 无） |
+| `out_home_way` | `panel` | Home Assistant: 送达形式: `panel` = Home Assistant 内的通知, `notify` = 发给设备的消息（notify）, `event` = 供自动化使用的事件, `webhook` = Webhook（无需令牌） |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 的地址 / 长期访问令牌 / 服务，例如 mobile_app_my_phone / Webhook 的 ID（请保密） |
+| `out_web_url` / `out_web_token` | – | 自己的地址（Webhook）: 地址（https://…） / 访问令牌（可选，以 Bearer 发送） |
+| `out_web_form` | `json` | 格式: `json` = 包含全部细节的 JSON, `slack` = Slack（也适用于 Mattermost、Rocket.Chat）, `text` = 纯文本 |
+| `out_home_alive` / `out_web_alive` | 0 | 存活信号间隔（分钟，0 = 无） |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 关 / 22 / 8 | 安静时段：无声送达 / 安静开始（点） / 安静结束（点） |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 关 / 200 | 汇总已完成的游戏（分钟，0 = 立即通知） / 写出这台电脑的名称 / 每天最多消息数 |
 | `phone_login` (4.4.6) | 开 | 用手机登录 Steam： 允许用手机登录 |
 | `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
 | `phone_login_notify` | 开 | 需要登录时通知手机 |
@@ -564,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | 等待 Steam 保存完成的秒数 |
 | `stats_float_decimals` | 2 | 显示的小数位数 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解锁/锁定前询问 / 加载全球百分比 |
-| `achv_default_filter` | `all` | 打开时的筛选：`all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 打开时的筛选：`all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 仍然修改受保护的成就 |
+| `achv_allow_closed` | `false` | 也尝试缺少的 DLC 和已归档的成就 (4.9.7) |

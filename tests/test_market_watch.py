@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 from steam_idle import (config as cfg, engine_market_watch as emw, folder_merge, folder_move, market as mk, market_history as mh,
-                        market_watch as mw, phone_push)
+                        market_watch as mw, outlets, phone_push)
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 
@@ -320,6 +320,7 @@ class Words(unittest.TestCase):
         self.assertEqual([x["time"] for x in out["alarms"]], [2, 5])
         self.assertEqual(len(out["held"]), 1)
         self.assertIn("price", phone_push.TAGS)
+        self.assertIn("price", outlets.DEFAULT_KINDS)
 
 
 class QtTest(windows.QtWindow):
@@ -386,6 +387,7 @@ class QtTest(windows.QtWindow):
         mock.patch.object(self.engine.phone_push, "send", lambda kind, title, text, **_k: sent.append((kind, text))).start()
         mock.patch.object(self.engine, "_emit", lambda kind, data=None: shown.append(kind)).start()
         alarm = mw.Alarm(KEY, "Glove Case", mw.BELOW, 400, 450, 3, time.time())
+        out = mock.patch.object(self.engine.outlets, "send").start()
         s.push_names = True
         self.engine._watch_tell([alarm])
         self.assertIn("Glove Case", sent[0][1])
@@ -397,6 +399,9 @@ class QtTest(windows.QtWindow):
         shown.clear()
         self.engine._watch_tell([alarm])
         self.assertEqual((len(sent), "desktop_note" in shown), (2, False))
+        self.assertEqual(out.call_count, 3)                 # Discord and the like decide for themselves
+        kind, _title, text, plain = out.call_args[0]
+        self.assertEqual((kind, "Glove Case" in text, "Glove Case" in plain), ("price", True, False))
 
     def test_settings_page_and_order_with_the_big_run(self):
         page = self.win.settings_page

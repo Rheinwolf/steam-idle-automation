@@ -477,12 +477,138 @@ term_wrap	Lange Zeilen umbrechen
 back	Zurück
 allow	Erlauben
 pair_again	Diese App wurde von Grund auf neu gebaut. Bitte kopple deinen PC einmal neu: Öffne am PC Einstellungen → Handy-Fernbedienung und scanne den QR-Code. Am PC bleibt alles, wie es ist.
-net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
+upd_title	App-Updates
+upd_auto	Von selbst installieren (empfohlen)
+upd_load	Laden, dann fragen
+upd_tell	Nur Bescheid sagen
+upd_off	Aus
+upd_new	Version %1$s ist da
+upd_current	Die App ist aktuell
+upd_checked	Zuletzt nachgesehen: %1$s
+upd_look	Jetzt nachsehen
+upd_looking	Suche nach einer neuen Version …
+upd_get	Laden und installieren
+upd_loading	Lädt … %1$s
+upd_ready	Geladen und geprüft
+upd_install	Jetzt installieren
+upd_installing	Installiert … Die App schließt sich kurz.
+upd_skip	Diese Version überspringen
+upd_allow	Damit sich die App selbst aktualisieren kann, erlaube ihr einmal, Apps zu installieren.
+upd_silent	Danach fragt Android nicht mehr.
+upd_asks	Diese Android-Version fragt trotzdem vor jedem Update.
+upd_tap	Version %1$s ist geladen. Tippe, um sie zu installieren.
+upd_done	Die App hat sich auf Version %1$s aktualisiert.
+upd_every	Nachsehen alle
+upd_wifi	Nur im WLAN laden
+upd_when	Von selbst installieren
+upd_unused	Sobald du die App nicht benutzt
+upd_night	Nachts von 2 bis 5 Uhr
+upd_charging	Nur beim Laden des Akkus installieren
+upd_tell_after	Nach einem Update Bescheid sagen
+upd_err_net	GitHub ist gerade nicht erreichbar.
+upd_err_file	Die geladene Datei ist nicht echt oder beschädigt. Sie wurde gelöscht.
+upd_err_space	Für das Update ist nicht genug Speicher frei.
+upd_err_install	Android hat das Update nicht installiert. %1$s
+upd_iphone	Ein iPhone lässt nicht zu, dass sich eine App vom Computer selbst aktualisiert. Lade die Datei am Computer und installiere sie wie beim ersten Mal, zum Beispiel mit Sideloadly. Deine gekoppelten PCs bleiben.
+upd_file	Datei holen
+upd_tell_new	Neue App-Versionen melden
 notify_blocked	Android blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen des Handys.
 live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
 wallpaper	Farben vom Hintergrundbild
 scheme_system	Wie das Handy
+fleet_role_read	Nur lesen
+fleet_role_control	Steuern
+fleet_role_admin	Admin
+fleet_roles	Nur lesen: sieht alles, ändert nichts. Steuern: startet und stoppt Dinge auf diesem PC. Admin: darf zusätzlich die anderen Handys verwalten.
+fleet_shared	Browser oder ältere App (gemeinsamer Code)
+fleet_seen	Zuletzt gesehen %1$s · %2$s
+fleet_never	Noch nicht gesehen
+fleet_rename	Umbenennen
+fleet_name	Name dieses Handys
+fleet_remove	Abmelden
+fleet_remove_ask	%1$s abmelden? Es ist sofort draußen, auch unterwegs. Die anderen Handys bleiben. Der Kopplungscode wird neu, Browser und ältere Apps brauchen also den neuen.
+fleet_shared_ask	Den gemeinsamen Code erneuern? Browser und ältere Apps brauchen dann den neuen. Handys mit eigenem Schlüssel bleiben.
+fleet_removed	%1$s ist abgemeldet.
+fleet_admin_ask	%1$s zum Admin machen? Es darf dann andere Handys abmelden und ihre Rechte ändern.
+fleet_way_home	WLAN (zu Hause)
+fleet_way_other	ein anderes Netz
+fleet_out_title	Dieses Handy wurde abgemeldet
+fleet_out_text	%1$s lässt dieses Handy nicht mehr herein. Kaputt ist nichts: Kopple es neu, wann du magst, oder entferne den PC hier.
+fleet_title	Handys verwalten
+fleet_mine	Rechte dieses Handys
+fleet_me	dieses Handy
+ch_title	Messenger
+ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
+ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
+ch_no_msgs	Noch nichts hier. Sag etwas Historisches.
+ch_input	Nachricht
+ch_send	Senden
+ch_secret	Streng geheim
+ch_covered	Streng geheim. Antippen zum Lesen.
+ch_burn	Selbstzerstörung
+ch_burn_0	Nie
+ch_burn_10	10 Sekunden
+ch_burn_60	1 Minute
+ch_burn_3600	1 Stunde
+ch_burn_86400	1 Tag
+ch_day_7	7 Tage
+ch_day_14	14 Tage
+ch_day_30	30 Tage
+ch_day_90	90 Tage
+ch_day_365	1 Jahr
+ch_waiting	Wartet
+ch_sent	Gesendet
+ch_failed	Nicht zugestellt
+ch_read	Gelesen
+ch_group_new	Neue Gruppe
+ch_group_name	Name der Gruppe
+ch_group_edit	Gruppe bearbeiten
+ch_group_left	Du bist nicht mehr in dieser Gruppe.
+ch_group_owner	Ändern kann die Gruppe nur das Gerät, das sie angelegt hat.
+ch_delete_chat	Chat löschen
+ch_delete_chat_ask	Diesen Chat auf diesem Gerät löschen? Die anderen behalten ihren. Eine Gruppe verlässt du damit.
+ch_delete_msg	Nachricht löschen
+ch_delete_msg_ask	Diese Nachricht löschen? Eine eigene verschwindet auch bei den anderen.
+ch_copy	Kopieren
+ch_you	Du
+ch_gone	Dieses Gerät ist nicht mehr gekoppelt. Lesen geht noch.
+ch_no_rights	Der PC lässt dieses Handy nicht schreiben.
+ch_number	Sicherheitsnummer
+ch_number_hint	Vergleiche diese Ziffern auf beiden Geräten. Sind sie gleich, sitzt niemand dazwischen.
+ch_number_same	Die Nummern sind gleich
+ch_unchecked	Verschlüsselt, Nummer noch nicht verglichen
+ch_checked	Verschlüsselt und verglichen
+ch_key_new	%1$s zeigt einen neuen Schlüssel. Nach einer Neuinstallation ist das normal, sonst verdächtig. Bis du zustimmst, geht nichts raus.
+ch_key_accept	Neuen Schlüssel annehmen
+ch_safe	Was geschützt ist
+ch_safe_1	Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte.
+ch_safe_2	Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
+ch_safe_3	Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
+ch_safe_4	Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
+ch_safe_5	Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+ch_off_pc	Der Messenger ist am PC ausgeschaltet.
+ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 4.9.6 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
+ch_note_one	Neue Nachricht
+ch_note_from	Neue Nachricht von %1$s
+ch_note_many	Neue Nachrichten: %1$s
+ch_wipe	Alle Nachrichten vernichten
+ch_wipe_ask	Alle Nachrichten auf diesem Gerät löschen? Es gibt kein Zurück, auch nicht für Spione.
+ch_earlier	Frühere Nachrichten
+chat_note	Meldung bei neuen Nachrichten
+chat_note_off	Keine
+chat_note_some	Nur dass eine da ist
+chat_note_name	Wer schreibt
+chat_note_full	Auch den Text
+chat_receipts	Den anderen zeigen, was ich gelesen habe
+chat_secret	Neue Nachrichten verdecken (streng geheim)
+chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
+chat_key_days	Neuer Briefschlüssel nach
+chat_keep_days	Nachrichten auf diesem Gerät löschen nach
+ch_day_1	1 Tag
+chat_shots	Keine Screenshots von Chats
+chat_shade	Chats in der App-Übersicht verdecken
+net_ask	Android fragt nach, bevor eine App Geräte in deinem Heimnetz erreichen darf. Ohne diese Erlaubnis findet die App deinen PC zu Hause nicht.
 net_state_offline	Seit %s kein Internet. Die Spiele laufen weiter.
 net_good	Der PC war offline, aber alles gut
 net_good_sub	Die Spiele haben nicht mal was gemerkt.

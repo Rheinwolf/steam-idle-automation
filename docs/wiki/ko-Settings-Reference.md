@@ -39,6 +39,8 @@
 | `start_wait_seconds` | `3` | `staged`: 개요가 표시된 뒤 기다릴 초 (0–120) |
 | `start_pause_seconds` | `2` | `staged`: 두 단계 사이의 초 (0–60) |
 | `start_limit_seconds` | `90` | `staged`: 이 시간(초)이 지나면 개요 없이 계속 (10–600) |
+| `start_pages` | `quiet` | 개요 뒤의 페이지: `quiet` = 시작 후 한가할 때 준비(권장) · `needed` = 열 때만(메모리 절약) · `together` = 창이 나타나기 전에 모두 (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: 다음 페이지 전 마우스 정지 시간(초) (0–30) (4.9.4) |
 | `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
 | `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
 | `tray_always` | 켜짐 | 프로그램이 실행 중이면 시계 옆에 아이콘을 항상 표시 (4.3.0) |
@@ -185,6 +187,16 @@
 | `dlc_retry_days` | 7 | 이런 게임을 다시 확인할 때까지(일) (4.8.3) |
 | `dlc_click_minutes` | 10 | Steam에서 DLC를 연 뒤 다시 확인할 때까지(분) (4.8.3) |
 | `dlc_price_hours` | 24 | 없는 DLC 가격 보관(시간) (4.8.3) |
+| `achs_on` | 켜짐 | 도전 과제 창의 "세트" 페이지 (4.9.7) |
+| `achs_run` | 켜짐 | 자동 실행도 목표를 지킴 (4.9.7) |
+| `achs_goal` | 100 | 세트별 목표 (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | DLC 세트별 목표 (%) (4.9.7) |
+| `achs_pick` | common | 100 % 미만일 때 먼저 할 것: `common` = 흔한 것부터 (권장), `rare` = 희귀한 것부터, `order` = 게임 순서대로, `random` = 무작위 (4.9.7) |
+| `achs_sort` | steam | 세트 순서: `steam` = Steam과 같게, `name` = 이름순, `least` = 진행률 낮은 순, `most` = 진행률 높은 순, `size` = 큰 세트부터 (4.9.7) |
+| `achs_show` | all | 처음에 보여 줄 세트: `all` = 모든 세트, `open` = 남은 것, `done` = 목표 달성, `closed` = 달성 불가 (4.9.7) |
+| `achs_single` | 켜짐 | 세트가 하나뿐인 게임에도 (4.9.7) |
+| `achs_column` | 켜짐 | 도전 과제 목록의 "세트" 열 (4.9.7) |
+| `achs_english` | 꺼짐 | 세트 이름을 영어로 (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
 | `limit_watch` | 켜짐 | 내가 직접 게임을 시작했는데 Steam 자리가 모두 찼으면 알림 (4.4.2) |
 | `limit_watch_action` | `room` | 그때의 동작: `tell` = 알리기만 함 / `room` = 알리고, 방치 중인 게임이 자리를 내줌 |
@@ -240,8 +252,20 @@
 | `ach_pace_first_delay_minutes` | 5 | 첫 도전 과제 전 대기 시간 (분) |
 | `ach_pace_friend` | – | 친구 (SteamID64, 프로필 링크 또는 사용자 지정 이름) |
 | `ach_pace_friend_speed` | 1 | 속도 (2 = 친구보다 두 배 빠름) |
-| `ach_pace_missing` | `global` | 친구에게 없는 도전 과제: `global` = 이후 전 세계 해제율순으로 해제 / `skip` = 잠긴 상태로 두기 |
+| `ach_pace_missing` | `global` | 친구에게 없는 도전 과제: `global` = 이후 전 세계 해제율순으로 해제 / `blend` = 전 세계 해제율이 맞는 자리에 끼워 넣어 해제 / `skip` = 잠긴 상태로 두기 |
 | `ach_pace_fallback` | `global` | 프로필에 게임 정보가 없을 때: `global` = 전 세계 해제율 사용 / `skip` = 그 게임은 건드리지 않기 |
+| `ach_pace_more` | – | 다른 프로필 (쉼표로 구분) (4.9.2) |
+| `ach_pace_pick` | `first` | 프로필이 여러 개일 때: `first` = 맞는 첫 번째 프로필 사용 / `most` = 도전 과제가 가장 많은 프로필 사용 (4.9.2) |
+| `ach_pace_take` | `both` | 프로필에서 가져올 것: `both` = 순서와 간격 / `order` = 순서만 (4.9.2) |
+| `ach_pace_stretch` | `speed` | 게임 한 개의 길이: `speed` = 프로필과 같게, 속도로 조절 / `total` = 아래에 설정한 시간에 맞춰 늘리거나 줄이기 (4.9.2) |
+| `ach_pace_min_cover` | 20 | 프로필에 해제 시각이 있어야 하는 도전 과제 (%, 0 = 상관없음) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | 이보다 많이 한꺼번에 해제된 프로필은 건너뛰기 (%, 100 = 안 함) (4.9.2) |
+| `ach_pace_keep_days` | 30 | 템플릿 보관 (일, 0 = 매번 Steam에 묻기) (4.9.2) |
+| `ach_pace_night` | 꺼짐 | 밤에는 해제하지 않기 (4.9.2) |
+| `ach_pace_night_from` | 23 | 조용한 시간 시작(시) (4.9.2) |
+| `ach_pace_night_to` | 7 | 조용한 시간 끝(시) (4.9.2) |
+| `ach_pace_night_spread` | 45 | 밤이 끝난 뒤 무작위로 최대 …분 후에 계속 (4.9.2) |
+| `ach_pace_games` | – | 이 게임 전용 프로필 (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | 가장 빠른 100 %: 정렬(`effort`, `rarest`, `open`, `progress`, `hours`), 남은 도전 과제 최대 수, 최저 해제율, 최저 진행률, 제외할 게임, 희귀 과제의 비중 |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | 전 세계 해제율의 유효 기간, 동시에 읽는 게임 수, 요청 사이의 간격 |
 | `ach_guide_*` | `steam` | 공략 검색: 사이트(`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), 직접 정한 주소, 추가 단어, 정확한 구문, Steam 정렬 순서 |
@@ -369,6 +393,17 @@
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 자동 | 할인 알림 |
 | `savegame_dir` / `savegame_keep` | 데이터 폴더 / 10 | 세이브 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Steam에서 숨긴 게임도 포함 (4.9.3) |
+| `savegame_nonsteam_unknown` | true | 저장 위치를 몰라도 표시 (4.9.3) |
+| `savegame_nonsteam_match` | folder | 데이터베이스에서 찾기 (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Steam 버전 전용 위치도 확인 (4.9.3) |
+| `savegame_nonsteam_folders` | [] | 다른 게임이 있는 폴더(;로 구분) (4.9.3) |
+| `savegame_own_games` | [] | 직접 등록한 게임 (4.9.3) |
+| `savegame_registry_machine` | true | 모든 사용자용 키도 포함(복원에는 관리자 권한 필요) (4.9.3) |
+| `savegame_registry_mode` | merge | 복원할 때 (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | 안전 제한 – 게임당 최대 KB (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 세이브 편집기 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 세이브 (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | 알아보기 쉬운 세이브, 치트 메뉴와 모드 (4.0.0) |
@@ -463,6 +498,26 @@
 | `remote_relay_actions` | on | 밖에서도 조작(끔: 보기만) |
 | `remote_relay_login` | on | 밖에서도 Steam 로그인 |
 | `remote_relay_log` | on | 밖에서도 로그 표시 |
+| `remote_phones` (4.9.5) | – | 페어링된 휴대폰과 열쇠·권한, 암호화하여 저장 |
+| `remote_new_role` | `control` | 새로 페어링한 휴대폰의 권한 (`read`, `control`) |
+| `remote_relay_admin` | 켜짐 | 관리자 휴대폰은 밖에서도 휴대폰을 관리할 수 있음 |
+| `remote_control_login` | 켜짐 | "제어" 권한의 휴대폰은 Steam 로그인도 가능 |
+| `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
+| `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
+| `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
+| `chat_on` (4.9.6) | 켜짐 | 이 PC와 휴대폰 사이의 메신저 |
+| `chat_between` | 켜짐 | 휴대폰끼리 주고받기 허용 |
+| `chat_read_only` | 켜짐 | 보기 전용 휴대폰도 쓸 수 있음 |
+| `chat_road` | 켜짐 | 밖에서도 내 Cloudflare 우편함으로 |
+| `chat_receipts` | 켜짐 | 읽음 표시 보내기 |
+| `chat_sound` | 켜짐 | 새 메시지 소리 |
+| `chat_secret` | 꺼짐 | 새 메시지 가리기(일급비밀) |
+| `chat_enter` | 켜짐 | Enter로 보내기, Shift + Enter로 줄 바꿈 |
+| `chat_note` | `name` | 새 메시지 알림 (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | 새 메시지는 읽은 뒤 자동 삭제 (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | 이 기기의 메시지 삭제 시점 (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | 전달 안 된 메시지 보관 (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | 편지 키 교체 간격 (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | 핑 기록 저장 |
 | `ping_keep_days` | 365 | 핑 보관 기간(일). 0 = 계속 보관. 최신 측정 4,000개까지만 보관합니다. |
 | `push_enabled` (4.3.1) | 꺼짐 | 휴대폰으로 메시지 보내기 |
@@ -477,6 +532,19 @@
 | `push_alarm_loud` | 꺼짐 | 오프라인 경보는 그때도 울림 |
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `started` = 무언가 시작됨 |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
+| `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: 봇 토큰 / 채팅 번호 또는 @채널 / 그룹 주제(번호, 0 = 없음) |
+| `out_home_way` | `panel` | Home Assistant: 도착 형태: `panel` = Home Assistant 안의 알림, `notify` = 기기로 보내는 메시지(notify), `event` = 자동화용 이벤트, `webhook` = 웹훅(토큰 없음) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Home Assistant 주소 / 장기 액세스 토큰 / 서비스, 예: mobile_app_my_phone / 웹훅 ID(비밀로 유지) |
+| `out_web_url` / `out_web_token` | – | 내 주소(웹훅): 주소(https://…) / 액세스 토큰(선택, Bearer로 전송) |
+| `out_web_form` | `json` | 형식: `json` = 모든 세부 정보가 담긴 JSON, `slack` = Slack(Mattermost, Rocket.Chat 포함), `text` = 일반 텍스트 |
+| `out_home_alive` / `out_web_alive` | 0 | 생존 신호 간격(분, 0 = 없음) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | 꺼짐 / 22 / 8 | 조용한 시간: 소리 없이 도착 / 조용한 시간 시작(시) / 조용한 시간 끝(시) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / 꺼짐 / 200 | 완료된 게임 모으기(분, 0 = 바로 알림) / 이 PC의 이름 표시 / 하루 최대 메시지 수 |
 | `phone_login` (4.4.6) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
 | `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
 | `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |
@@ -564,5 +632,6 @@
 | `stats_save_wait_seconds` | 5 | Steam이 저장할 때까지 기다릴 초 |
 | `stats_float_decimals` | 2 | 표시할 소수점 자릿수 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 해제·잠금 전 확인 / 전체 달성률 불러오기 |
-| `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 보호된 도전 과제도 변경 |
+| `achv_allow_closed` | `false` | 없는 DLC와 보관된 도전 과제도 시도 (4.9.7) |

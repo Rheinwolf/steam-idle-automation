@@ -477,12 +477,138 @@ term_wrap	Lange regels afbreken
 back	Terug
 allow	Toestaan
 pair_again	Deze app is helemaal opnieuw gebouwd. Koppel je pc nog één keer: open op de pc Instellingen → Telefoonbediening en scan de QR-code. Op de pc blijft alles zoals het is.
-net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
+upd_title	App-updates
+upd_auto	Vanzelf installeren (aanbevolen)
+upd_load	Downloaden, dan vragen
+upd_tell	Alleen melden
+upd_off	Uit
+upd_new	Versie %1$s is er
+upd_current	De app is up-to-date
+upd_checked	Laatst gekeken: %1$s
+upd_look	Nu kijken
+upd_looking	Zoekt naar een nieuwe versie…
+upd_get	Downloaden en installeren
+upd_loading	Downloadt… %1$s
+upd_ready	Gedownload en gecontroleerd
+upd_install	Nu installeren
+upd_installing	Installeert… De app sluit even.
+upd_skip	Deze versie overslaan
+upd_allow	Sta de app één keer toe om apps te installeren, dan kan hij zichzelf bijwerken.
+upd_silent	Daarna vraagt Android niets meer.
+upd_asks	Deze Android-versie vraagt toch voor elke update.
+upd_tap	Versie %1$s is gedownload. Tik om te installeren.
+upd_done	De app heeft zichzelf bijgewerkt naar versie %1$s.
+upd_every	Kijken elke
+upd_wifi	Alleen via wifi downloaden
+upd_when	Vanzelf installeren
+upd_unused	Zodra je de app niet gebruikt
+upd_night	's Nachts van 2 tot 5 uur
+upd_charging	Alleen tijdens het opladen installeren
+upd_tell_after	Melden na een update
+upd_err_net	GitHub is nu niet bereikbaar.
+upd_err_file	Het gedownloade bestand is niet echt of beschadigd. Het is verwijderd.
+upd_err_space	Er is niet genoeg vrije opslag voor de update.
+upd_err_install	Android heeft de update niet geïnstalleerd. %1$s
+upd_iphone	Een iPhone staat niet toe dat een app van de computer zichzelf bijwerkt. Download het bestand op je computer en installeer het zoals de eerste keer, bijvoorbeeld met Sideloadly. Je gekoppelde pc's blijven.
+upd_file	Bestand ophalen
+upd_tell_new	Nieuwe app-versies melden
 notify_blocked	Android blokkeert de meldingen van deze app. Sta ze toe in de instellingen van de telefoon.
 live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
 wallpaper	Kleuren van de achtergrond
 scheme_system	Zoals de telefoon
+fleet_role_read	Alleen kijken
+fleet_role_control	Bedienen
+fleet_role_admin	Beheerder
+fleet_roles	Alleen kijken: ziet alles, verandert niets. Bedienen: start en stopt dingen op deze pc. Beheerder: mag ook de andere telefoons beheren.
+fleet_shared	Browser of oudere app (gedeelde code)
+fleet_seen	Laatst gezien %1$s · %2$s
+fleet_never	Nog niet gezien
+fleet_rename	Naam wijzigen
+fleet_name	Naam van deze telefoon
+fleet_remove	Afmelden
+fleet_remove_ask	%1$s afmelden? Die is meteen buiten, ook onderweg. De andere telefoons blijven. De koppelcode verandert, dus browsers en oudere apps hebben de nieuwe nodig.
+fleet_shared_ask	De gedeelde code vernieuwen? Browsers en oudere apps hebben dan de nieuwe nodig. Telefoons met een eigen sleutel blijven.
+fleet_removed	%1$s is afgemeld.
+fleet_admin_ask	%1$s beheerder maken? Die mag dan andere telefoons afmelden en hun rechten wijzigen.
+fleet_way_home	wifi (thuis)
+fleet_way_other	een ander netwerk
+fleet_out_title	Deze telefoon is afgemeld
+fleet_out_text	%1$s laat deze telefoon niet meer binnen. Er is niets kapot: koppel hem opnieuw wanneer je wilt, of verwijder de pc hier.
+fleet_title	Telefoons beheren
+fleet_mine	Rechten van deze telefoon
+fleet_me	deze telefoon
+ch_title	Messenger
+ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
+ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
+ch_no_msgs	Nog niets. Zeg iets historisch.
+ch_input	Bericht
+ch_send	Versturen
+ch_secret	Topgeheim
+ch_covered	Topgeheim. Tik om te lezen.
+ch_burn	Zelfvernietiging
+ch_burn_0	Nooit
+ch_burn_10	10 seconden
+ch_burn_60	1 minuut
+ch_burn_3600	1 uur
+ch_burn_86400	1 dag
+ch_day_7	7 dagen
+ch_day_14	14 dagen
+ch_day_30	30 dagen
+ch_day_90	90 dagen
+ch_day_365	1 jaar
+ch_waiting	Wacht
+ch_sent	Verstuurd
+ch_failed	Niet bezorgd
+ch_read	Gelezen
+ch_group_new	Nieuwe groep
+ch_group_name	Naam van de groep
+ch_group_edit	Groep bewerken
+ch_group_left	Je zit niet meer in deze groep.
+ch_group_owner	Alleen het apparaat dat de groep maakte, kan hem wijzigen.
+ch_delete_chat	Chat verwijderen
+ch_delete_chat_ask	Deze chat op dit apparaat verwijderen? De anderen houden die van hen. Een groep verlaat je hiermee.
+ch_delete_msg	Bericht verwijderen
+ch_delete_msg_ask	Dit bericht verwijderen? Een eigen bericht verdwijnt ook bij de anderen.
+ch_copy	Kopiëren
+ch_you	Jij
+ch_gone	Dit apparaat is niet meer gekoppeld. Lezen kan nog.
+ch_no_rights	De pc laat deze telefoon niet schrijven.
+ch_number	Veiligheidsnummer
+ch_number_hint	Vergelijk deze cijfers op beide apparaten. Zijn ze gelijk, dan zit er niemand tussen.
+ch_number_same	De nummers zijn gelijk
+ch_unchecked	Versleuteld, nummer nog niet vergeleken
+ch_checked	Versleuteld en vergeleken
+ch_key_new	%1$s toont een nieuwe sleutel. Na een herinstallatie is dat normaal, anders verdacht. Er gaat niets uit tot je akkoord bent.
+ch_key_accept	Nieuwe sleutel accepteren
+ch_safe	Wat beschermd is
+ch_safe_1	Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
+ch_safe_2	De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
+ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+ch_off_pc	De messenger staat uit op de pc.
+ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 4.9.6 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
+ch_note_one	Nieuw bericht
+ch_note_from	Nieuw bericht van %1$s
+ch_note_many	Nieuwe berichten: %1$s
+ch_wipe	Alle berichten vernietigen
+ch_wipe_ask	Alle berichten op dit apparaat verwijderen? Er is geen weg terug, ook niet voor spionnen.
+ch_earlier	Eerdere berichten
+chat_note	Melding bij nieuwe berichten
+chat_note_off	Geen
+chat_note_some	Alleen dat er een is
+chat_note_name	Wie schrijft
+chat_note_full	Ook de tekst
+chat_receipts	Anderen tonen wat ik heb gelezen
+chat_secret	Nieuwe berichten afdekken (topgeheim)
+chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
+chat_key_days	Nieuwe briefsleutel na
+chat_keep_days	Berichten op dit apparaat verwijderen na
+ch_day_1	1 dag
+chat_shots	Geen schermafbeeldingen van chats
+chat_shade	Chats verbergen in de appkiezer
+net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.
 net_state_offline	Al %s geen internet. De spellen draaien door.
 net_good	De pc was offline, maar alles is goed
 net_good_sub	De spellen hebben er niets van gemerkt.

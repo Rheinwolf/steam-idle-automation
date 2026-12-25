@@ -87,6 +87,36 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.
 
+## Android uygulaması kendini günceller (4.9.0)
+
+- **Kendiliğinden güncelleme (Android):** Uygulama GitHub'da yeni sürüm arar, indirir ve yükler. Ona bir kez uygulama yükleme izni ver; Android 12'den itibaren sonrasında sormaz. Eski telefonlarda Android her seferinde sorar. Hemen yapma düğmesi yenilikler sayfasının en üstündedir.
+- **İstediğin gibi:** Kendiliğinden yükle, indir ve sor, yalnızca haber ver ya da kapalı. “Gelişmiş” altında: ne sıklıkta baktığı, yalnızca Wi-Fi, ne zaman yükleyebileceği, yalnızca şarj olurken.
+- **Yüklemeden önce denetlenir:** Uygulama dosyanın sağlama toplamını GitHub'dakiyle, imzasını da kendi imzasıyla karşılaştırır. Uymayan dosya silinir.
+- **iPhone:** Apple, bilgisayardan yüklenen bir uygulamanın kendini değiştirmesine izin vermez. Uygulama yeni sürümü haber verir ve dosyaya götürür.
+
+## Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var (4.9.5)
+
+- **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.
+- **Yetkiler:** Her telefon için Yalnızca bakma, Kumanda veya Yönetici. Diğerlerini yalnızca yönetici telefon yönetebilir. Bilgisayar yetkileri her istekte denetler; uygulama yalnızca izin verilmeyeni gizler.
+- **Çıkarılan dışarıdadır, yolda da:** Her telefonun artık bilgisayar ve Cloudflare posta kutusu için kendi anahtarı var. Şimdiye kadar yeni bir kod, posta kutusunu eski telefonlara kapatmıyordu. Bilgisayar eski bir posta kutusunu bir kez daha kurmanı ister; telefonlar bunu fark etmez.
+- **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
+- **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
+
+## PC ile telefonlar arasında uçtan uca şifreli mesajlaşma (4.9.6)
+
+- **Birbirinize yazın:** Yeni *Mesajlaşma* sayfası PC'den telefona ve telefondan PC'ye mesaj gönderir. Birden fazla telefon varsa tekli sohbetler ve gruplar olur, telefondan telefona da. Evde Wi-Fi ile, dışarıda kendi Cloudflare posta kutunuz üzerinden.
+- **Uçtan uca şifreli:** Gönderen cihaz her mesajı mühürler ve yalnızca alıcılar açabilir. Ne Cloudflare ne de iki telefon arasında ortadaki PC okuyabilir. Eski anahtarlar düzenli olarak atılır ve oturumu kapatılan telefon yeni mesaj almaz.
+- **Çok gizli:** Mesajları biri dokunana kadar örtün, okunduktan sonra kendilerini yok etmelerini sağlayın, 60 haneli güvenlik numarasını karşılaştırın veya her şeyi tek düğmeyle yok edin.
+- **Siz karar verirsiniz:** Bir bildirimin ne kadarını ele verdiği, okuduğunuzu başkalarının görüp görmediği, mesajların ne kadar kaldığı ve anahtarların ne sıklıkla değiştiği. Uygulamadaki “Neler korunuyor” neyin güvenli olup neyin olmadığını söyler.
+
+**Neler korunuyor**
+
+- Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir.
+- PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
+- Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
+- Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
+- Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
+
 ## Liquid Glass'lı iPhone uygulaması (3.8.5)
 
 - 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.

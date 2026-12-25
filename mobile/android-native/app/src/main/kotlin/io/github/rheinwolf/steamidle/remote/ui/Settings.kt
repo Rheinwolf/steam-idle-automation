@@ -125,11 +125,13 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 m.pcs.forEach { pc -> switch(pc.name, pc.id !in p.hidden, "${pc.host}:${pc.port}") { on -> put(p.copy(hidden = if (on) p.hidden - pc.id else p.hidden + pc.id)) } }
             }
         }
-        item { Rows { version(open) } }
+        item { if (BuildConfig.UPDATER) UpdateSettings(m, open) else Rows { version(open) } }
     }
 }
 
-private fun RowsScope.version(open: (Page) -> Unit) = row(t("app_version", BuildConfig.VERSION_NAME), t("cl_title"), R.drawable.ic_history) { open(Page.ChangeLog) }
+/** The version of the app and, when there is a newer one, its number; both lead to "What's new". */
+fun RowsScope.version(open: (Page) -> Unit, new: String? = null) =
+    row(t("app_version", BuildConfig.VERSION_NAME), if (new == null) t("cl_title") else t("upd_new", new), if (new == null) R.drawable.ic_history else R.drawable.ic_download) { open(Page.ChangeLog) }
 
 /** What belongs to the open PC. */
 @Composable
@@ -137,6 +139,7 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val pc = m.current ?: return
     val st = m.status
     var forget by remember { mutableStateOf(false) }
+    val new = newVersion(m)
     if (forget) AlertDialog(
         onDismissRequest = { forget = false }, icon = { Sym(R.drawable.ic_delete) }, title = { Text(t("forget_pc")) }, text = { Text(t("forget_confirm", pc.name)) },
         confirmButton = { TextButton({ forget = false; m.forget(pc.id) }) { Text(t("remove"), color = MaterialTheme.colorScheme.error) } },
@@ -147,13 +150,28 @@ fun PcSettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows { slider(t("slots"), st.playtime.slots.coerceIn(1, 32).toFloat(), 1f..32f, 1f, { "${it.toInt()}" }) { m.act("set_playtime_slots", mapOf("value" to it.toInt())) } }
         }
         item { Notify(m, pc) }
-        if (m.has("push")) item { Push(m) }
+        st?.me?.let { me ->
+            item {
+                Rows(t("fleet_mine")) {
+                    fact(t("fleet_mine"), t("fleet_role_${me.role}"))
+                    note(t("fleet_roles"))
+                    if (me.admin) row(t("fleet_title"), icon = R.drawable.ic_devices) { open(Page.Fleet) }
+                }
+            }
+        }
+        if (m.chatOn) item {
+            Rows(t("ch_title")) {
+                row(t("ch_title"), icon = R.drawable.ic_chat) { open(Page.Chats) }
+                row(t("tab_settings"), icon = R.drawable.ic_tune) { open(Page.ChatSettings) }
+            }
+        }
+        if (m.has("push") && m.can("push_on")) item { Push(m) }
         item {
             Rows(t("about")) {
                 row(t("pc_program"), "${pc.program} v${st?.version ?: pc.version} · ${pc.host}:${pc.port}", R.drawable.ic_computer, end = 0) { }
                 m.reach?.let { note(t("via_now", it.label)) }
                 if (pc.encrypted) note("🔒 ${t("enc_on")} · ${Pairing.pretty(pc.fp, 4)}") else note(t("enc_off"), warn = true)
-                version(open)
+                version(open, new)
             }
         }
         if (!m.prefs.overview) item { // the overview is switched off: its list lives here

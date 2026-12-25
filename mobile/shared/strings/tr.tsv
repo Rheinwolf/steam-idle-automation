@@ -477,12 +477,138 @@ term_wrap	Uzun satırları kaydır
 back	Geri
 allow	İzin ver
 pair_again	Bu uygulama baştan yazıldı. Lütfen bilgisayarını bir kez daha eşleştir: bilgisayarda Ayarlar → Telefon kumandası'nı aç ve QR kodunu tara. Bilgisayarda her şey olduğu gibi kalır.
-net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
+upd_title	Uygulama güncellemeleri
+upd_auto	Kendiliğinden yükle (önerilen)
+upd_load	İndir, sonra sor
+upd_tell	Yalnızca haber ver
+upd_off	Kapalı
+upd_new	%1$s sürümü çıktı
+upd_current	Uygulama güncel
+upd_checked	Son bakış: %1$s
+upd_look	Şimdi bak
+upd_looking	Yeni sürüm aranıyor…
+upd_get	İndir ve yükle
+upd_loading	İndiriliyor… %1$s
+upd_ready	İndirildi ve denetlendi
+upd_install	Şimdi yükle
+upd_installing	Yükleniyor… Uygulama kısa süre kapanır.
+upd_skip	Bu sürümü atla
+upd_allow	Uygulamanın kendini güncelleyebilmesi için ona bir kez uygulama yükleme izni ver.
+upd_silent	Sonrasında Android artık sormaz.
+upd_asks	Bu Android sürümü yine de her güncellemeden önce sorar.
+upd_tap	%1$s sürümü indirildi. Yüklemek için dokun.
+upd_done	Uygulama kendini %1$s sürümüne güncelledi.
+upd_every	Bakma aralığı
+upd_wifi	Yalnızca Wi-Fi ile indir
+upd_when	Kendiliğinden yükleme
+upd_unused	Uygulamayı kullanmadığın anda
+upd_night	Gece, saat 2 ile 5 arasında
+upd_charging	Yalnızca şarj olurken yükle
+upd_tell_after	Güncellemeden sonra haber ver
+upd_err_net	GitHub'a şu anda ulaşılamıyor.
+upd_err_file	İndirilen dosya gerçek değil ya da bozuk. Silindi.
+upd_err_space	Güncelleme için yeterli boş alan yok.
+upd_err_install	Android güncellemeyi yüklemedi. %1$s
+upd_iphone	iPhone, bilgisayardan yüklenen bir uygulamanın kendini güncellemesine izin vermez. Dosyayı bilgisayarında indir ve ilk seferki gibi yükle, örneğin Sideloadly ile. Eşleştirilmiş PC'lerin kalır.
+upd_file	Dosyayı al
+upd_tell_new	Yeni uygulama sürümlerini bildir
 notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
 live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
 wallpaper	Duvar kâğıdının renkleri
 scheme_system	Telefondaki gibi
+fleet_role_read	Yalnızca bakma
+fleet_role_control	Kumanda
+fleet_role_admin	Yönetici
+fleet_roles	Yalnızca bakma: her şeyi görür, hiçbir şeyi değiştirmez. Kumanda: bu bilgisayarda işleri başlatır ve durdurur. Yönetici: diğer telefonları da yönetebilir.
+fleet_shared	Tarayıcı veya eski uygulama (ortak kod)
+fleet_seen	Son görülme %1$s · %2$s
+fleet_never	Henüz görülmedi
+fleet_rename	Yeniden adlandır
+fleet_name	Bu telefonun adı
+fleet_remove	Oturumunu kapat
+fleet_remove_ask	%1$s çıkarılsın mı? Dışarıdayken de hemen erişimi biter. Diğer telefonlar kalır. Eşleştirme kodu değişir; tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar.
+fleet_shared_ask	Ortak kod yenilensin mi? Tarayıcılar ve eski uygulamalar yenisine ihtiyaç duyar. Kendi anahtarı olan telefonlar kalır.
+fleet_removed	%1$s çıkarıldı.
+fleet_admin_ask	%1$s yönetici yapılsın mı? Diğer telefonları çıkarabilir ve haklarını değiştirebilir.
+fleet_way_home	Wi-Fi (evde)
+fleet_way_other	başka bir ağ
+fleet_out_title	Bu telefonun oturumu kapatıldı
+fleet_out_text	%1$s bu telefonu artık içeri almıyor. Bozulan bir şey yok: istediğiniz zaman yeniden eşleştirin ya da bilgisayarı buradan kaldırın.
+fleet_title	Telefonları yönet
+fleet_mine	Bu telefonun hakları
+fleet_me	bu telefon
+ch_title	Mesajlaşma
+ch_hint	PC'den telefonlara ve geri yazın, birebir ya da grup olarak. Kimsenin ihtiyacı yok. Yine de burada.
+ch_empty	Henüz kimse yok. Bir telefon eşleştirin ve orada mesajlaşmayı bir kez açın.
+ch_no_msgs	Henüz bir şey yok. Tarihî bir söz söyleyin.
+ch_input	Mesaj
+ch_send	Gönder
+ch_secret	Çok gizli
+ch_covered	Çok gizli. Okumak için dokunun.
+ch_burn	Kendini imha
+ch_burn_0	Asla
+ch_burn_10	10 saniye
+ch_burn_60	1 dakika
+ch_burn_3600	1 saat
+ch_burn_86400	1 gün
+ch_day_7	7 gün
+ch_day_14	14 gün
+ch_day_30	30 gün
+ch_day_90	90 gün
+ch_day_365	1 yıl
+ch_waiting	Bekliyor
+ch_sent	Gönderildi
+ch_failed	Teslim edilmedi
+ch_read	Okundu
+ch_group_new	Yeni grup
+ch_group_name	Grup adı
+ch_group_edit	Grubu düzenle
+ch_group_left	Artık bu grupta değilsiniz.
+ch_group_owner	Grubu yalnızca onu oluşturan cihaz değiştirebilir.
+ch_delete_chat	Sohbeti sil
+ch_delete_chat_ask	Bu sohbet bu cihazdan silinsin mi? Diğerlerinde kalır. Bir gruptan böylece çıkarsınız.
+ch_delete_msg	Mesajı sil
+ch_delete_msg_ask	Bu mesaj silinsin mi? Sizin mesajınızsa diğerlerinden de silinir.
+ch_copy	Kopyala
+ch_you	Siz
+ch_gone	Bu cihaz artık eşleştirilmiş değil. Sohbeti hâlâ okuyabilirsiniz.
+ch_no_rights	PC bu telefonun yazmasına izin vermiyor.
+ch_number	Güvenlik numarası
+ch_number_hint	Bu rakamları iki cihazda karşılaştırın. Aynıysa arada kimse yoktur.
+ch_number_same	Numaralar aynı
+ch_unchecked	Şifreli, numara henüz karşılaştırılmadı
+ch_checked	Şifreli ve karşılaştırıldı
+ch_key_new	%1$s yeni bir anahtar gösteriyor. Yeniden kurulumdan sonra normal, aksi hâlde şüpheli. Siz onaylayana kadar hiçbir şey gönderilmez.
+ch_key_accept	Yeni anahtarı kabul et
+ch_safe	Neler korunuyor
+ch_safe_1	Her mesaj gönderen cihazda mühürlenir ve yalnızca alıcıda açılır (X25519 ve AES-256 ile HPKE, Ed25519 imzalı). Ne Cloudflare ne de iki telefonun arasındaki PC okuyabilir.
+ch_safe_2	PC kimin kime ne zaman ve yaklaşık ne kadar yazdığını görür. Cloudflare yalnızca bir şeyin geçtiğini görür.
+ch_safe_3	Mektup anahtarları düzenli olarak değiştirilir ve atılır. Bugün kaydedilen şey birkaç hafta sonra çalınmış bir cihazla bile açılamaz.
+ch_safe_4	Korunmayan: kilidi açık ya da virüslü bir cihaz, ekran görüntüleri, omzunuzun üstünden bakanlar. Güvenlik numarasını karşılaştırana kadar ilk anahtara güvenilir. Geleceğin kuantum bilgisayarları kaydedilmiş mektupları açabilir.
+ch_safe_5	Bu mesajlaşmayı dışarıdan hiçbir uzman incelemedi. Gerçek fırlatma kodları için lütfen kırmızı telefonu kullanmaya devam edin.
+ch_off_pc	Mesajlaşma PC'de kapalı.
+ch_missing	PC mesajlaşmayı sunmuyor. 4.9.6 veya daha yeni sürüm, şifreli bağlantı ve ayarlarda açık mesajlaşma gerekir.
+ch_note_one	Yeni mesaj
+ch_note_from	Yeni mesaj: %1$s
+ch_note_many	Yeni mesajlar: %1$s
+ch_wipe	Tüm mesajları yok et
+ch_wipe_ask	Bu cihazdaki tüm mesajlar silinsin mi? Geri dönüş yok, casuslar için bile.
+ch_earlier	Önceki mesajlar
+chat_note	Yeni mesaj bildirimi
+chat_note_off	Yok
+chat_note_some	Yalnızca geldiği
+chat_note_name	Kimin yazdığı
+chat_note_full	Metin de
+chat_receipts	Okuduklarımı diğerlerine göster
+chat_secret	Yeni mesajları ört (çok gizli)
+chat_burn	Yeni mesajlar okunduktan sonra kendini imha eder
+chat_key_days	Yeni mektup anahtarı
+chat_keep_days	Bu cihazdaki mesajları silme süresi
+ch_day_1	1 gün
+chat_shots	Sohbetlerin ekran görüntüsü alınamaz
+chat_shade	Uygulama değiştiricide sohbetleri gizle
+net_ask	Android, bir uygulama ev ağındaki cihazlara erişmeden önce izin ister. Bu izin olmadan uygulama evdeki bilgisayarını bulamaz.
 net_state_offline	%s süredir internet yok. Oyunlar çalışıyor.
 net_good	Bilgisayar çevrimdışıydı ama her şey yolunda
 net_good_sub	Oyunlar fark etmedi bile.

@@ -39,6 +39,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `start_wait_seconds` | `3` | `staged`: seconden wachten zodra het overzicht er is (0–120) |
 | `start_pause_seconds` | `2` | `staged`: seconden tussen twee onderdelen (0–60) |
 | `start_limit_seconds` | `90` | `staged`: na zoveel seconden ook zonder overzicht doorgaan (10–600) |
+| `start_pages` | `quiet` | Pagina's achter het overzicht: `quiet` = Opbouwen op een rustig moment na de start (aanbevolen) · `needed` = Pas als ik ze open (bespaart geheugen) · `together` = Allemaal voordat het venster verschijnt (4.9.4) |
+| `start_pages_seconds` | `1` | `quiet`: Rust van de muis vóór de volgende pagina (seconden) (0–30) (4.9.4) |
 | `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
 | `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
 | `tray_always` | aan | Pictogram naast de klok altijd tonen zolang het programma draait (4.3.0) |
@@ -185,6 +187,16 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `dlc_retry_days` | 7 | Zulke spellen opnieuw controleren na (dagen) (4.8.3) |
 | `dlc_click_minutes` | 10 | Opnieuw controleren nadat een DLC in Steam is geopend (minuten) (4.8.3) |
 | `dlc_price_hours` | 24 | Prijzen van ontbrekende DLC's bewaren (uren) (4.8.3) |
+| `achs_on` | aan | Pagina "Sets" in het achievementsvenster (4.9.7) |
+| `achs_run` | aan | De automatische modus houdt zich aan de doelen (4.9.7) |
+| `achs_goal` | 100 | Doel per set (%) (4.9.7) |
+| `achs_goal_dlc` | 100 | Doel per DLC-set (%) (4.9.7) |
+| `achs_pick` | common | Welke eerst onder 100 %: `common` = Meest voorkomende eerst (aanbevolen), `rare` = Zeldzaamste eerst, `order` = In de volgorde van het spel, `random` = Willekeurig (4.9.7) |
+| `achs_sort` | steam | Volgorde van de sets: `steam` = Zoals op Steam, `name` = Op naam, `least` = Minste voortgang eerst, `most` = Meeste voortgang eerst, `size` = Grootste set eerst (4.9.7) |
+| `achs_show` | all | Sets die eerst worden getoond: `all` = Alle sets, `open` = Nog te doen, `done` = Op hun doel, `closed` = Onbereikbaar (4.9.7) |
+| `achs_single` | aan | Ook bij spellen met één set (4.9.7) |
+| `achs_column` | aan | Kolom "Set" in de lijst met achievements (4.9.7) |
+| `achs_english` | uit | Namen van de sets in het Engels (4.9.7) |
 | `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
 | `limit_watch` | aan | Melden als ik zelf een spel start en alle Steam-plekken bezet zijn (4.4.2) |
 | `limit_watch_action` | `room` | Wat er dan gebeurt: `tell` = Alleen melden / `room` = Melden, en een idle-spel maakt plaats |
@@ -240,8 +252,20 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ach_pace_first_delay_minutes` | 5 | Wachttijd voor de eerste achievement (minuten) |
 | `ach_pace_friend` | – | Vriend (SteamID64, profiellink of eigen naam) |
 | `ach_pace_friend_speed` | 1 | Snelheid (2 = twee keer zo snel als de vriend) |
-| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `skip` = vergrendeld laten |
+| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `blend` = ertussen ontgrendelen, waar het wereldwijde percentage past / `skip` = vergrendeld laten |
 | `ach_pace_fallback` | `global` | Als het profiel niets toont voor een spel: `global` = de wereldwijde percentages gebruiken / `skip` = het spel met rust laten |
+| `ach_pace_more` | – | Meer profielen (gescheiden door komma's) (4.9.2) |
+| `ach_pace_pick` | `first` | Bij meerdere profielen: `first` = het eerste nemen dat past / `most` = het profiel met de meeste achievements nemen (4.9.2) |
+| `ach_pace_take` | `both` | Uit het profiel overnemen: `both` = volgorde en pauzes / `order` = alleen de volgorde (4.9.2) |
+| `ach_pace_stretch` | `speed` | Lengte van een spel: `speed` = zoals in het profiel, aangepast door de snelheid / `total` = uitrekken of inkorten tot de tijd hieronder (4.9.2) |
+| `ach_pace_min_cover` | 20 | Achievements met tijdstip die het profiel moet hebben (%, 0 = maakt niet uit) (4.9.2) |
+| `ach_pace_max_bulk` | 50 | Profiel overslaan als er meer tegelijk kwamen (%, 100 = nooit) (4.9.2) |
+| `ach_pace_keep_days` | 30 | Sjablonen bewaren (dagen, 0 = Steam elke keer vragen) (4.9.2) |
+| `ach_pace_night` | uit | 's Nachts niets ontgrendelen (4.9.2) |
+| `ach_pace_night_from` | 23 | Stil vanaf (uur) (4.9.2) |
+| `ach_pace_night_to` | 7 | Stil tot (uur) (4.9.2) |
+| `ach_pace_night_spread` | 45 | Na de nacht willekeurig tot … minuten later doorgaan (4.9.2) |
+| `ach_pace_games` | – | Eigen profiel voor dit spel (4.9.2) |
 | `ach_fast_*` | `effort`, 0, 0, 0 … | Snelste 100 %: volgorde (`effort`, `rarest`, `open`, `progress`, `hours`), hoogste aantal open achievements, laagste percentage, laagste voortgang, welke games wegblijven, gewicht van zeldzame |
 | `ach_rates_days`, `ach_scan_parallel`, `ach_scan_delay_ms` | 30, 4, 200 | Hoe lang wereldwijde percentages geldig blijven, tegelijk gelezen games, pauze tussen twee verzoeken |
 | `ach_guide_*` | `steam` | Gidsen zoeken: site (`steam`, `google`, `duckduckgo`, `bing`, `youtube`, `custom`), eigen adres, extra woorden, exacte woordgroep, volgorde op Steam |
@@ -369,6 +393,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
+| `savegame_nonsteam` | true | Ook hun savegames zoeken (aanbevolen) (4.9.3) |
+| `savegame_nonsteam_shortcuts` | true | Spellen die je zelf aan Steam hebt toegevoegd (4.9.3) |
+| `savegame_nonsteam_hidden` | true | Ook de in Steam verborgen spellen (4.9.3) |
+| `savegame_nonsteam_unknown` | true | Ook tonen als er geen opslagplek bekend is (4.9.3) |
+| `savegame_nonsteam_match` | folder | Vinden in de database (4.9.3) |
+| `savegame_nonsteam_steam_places` | false | Ook plekken controleren die alleen voor de Steam-versie gelden (4.9.3) |
+| `savegame_nonsteam_folders` | [] | Mappen met andere spellen (gescheiden door ;) (4.9.3) |
+| `savegame_own_games` | [] | Eigen spellen (4.9.3) |
+| `savegame_registry_machine` | true | Ook sleutels voor alle gebruikers van de pc (terugzetten vereist beheerdersrechten) (4.9.3) |
+| `savegame_registry_mode` | merge | Bij het terugzetten (4.9.3) |
+| `savegame_registry_max_kb` | 10240 | Veiligheidsrem – hooguit KB per spel (4.9.3) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame-editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `cheats_prefer`, `_only_library`, `_confirm`, `_verify`, `_clamp`, `_check_running`, `_group_digits`, `_mod_updates`, `_own_file` | true, false, true, true, true, true, true, true, "" | Savegames in gewone taal, cheatmenu en mods (4.0.0) |
@@ -463,6 +498,26 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_relay_actions` | on | Ook onderweg bedienen (uit: alleen kijken) |
 | `remote_relay_login` | on | Aanmelden bij Steam ook onderweg |
 | `remote_relay_log` | on | Logboek ook onderweg tonen |
+| `remote_phones` (4.9.5) | – | De gekoppelde telefoons met sleutels en rechten, versleuteld opgeslagen |
+| `remote_new_role` | `control` | Rechten van nieuw gekoppelde telefoons (`read`, `control`) |
+| `remote_relay_admin` | aan | Beheerders mogen ook onderweg telefoons beheren |
+| `remote_control_login` | aan | Telefoons met "Bedienen" mogen ook bij Steam inloggen |
+| `remote_read_log` | aan | Telefoons met "Alleen kijken" mogen het logboek zien |
+| `remote_phone_note` | aan | Melding op deze pc als een telefoon wordt gekoppeld |
+| `remote_away_days` | 0 | Telefoons afmelden die zoveel dagen weg waren (0 = nooit) |
+| `chat_on` (4.9.6) | aan | Messenger tussen deze pc en de telefoons |
+| `chat_between` | aan | Telefoons mogen elkaar schrijven |
+| `chat_read_only` | aan | Telefoons die alleen mogen kijken, mogen schrijven |
+| `chat_road` | aan | Ook onderweg, via je Cloudflare-postvak |
+| `chat_receipts` | aan | Anderen tonen wat ik heb gelezen |
+| `chat_sound` | aan | Geluid bij nieuwe berichten |
+| `chat_secret` | uit | Nieuwe berichten afdekken (topgeheim) |
+| `chat_enter` | aan | Enter verstuurt, Shift + Enter geeft een nieuwe regel |
+| `chat_note` | `name` | Melding bij nieuwe berichten (`off`, `some`, `name`, `full`) |
+| `chat_burn` | 0 | Nieuwe berichten vernietigen zichzelf na het lezen (`0`, `10`, `60`, `3600`, `86400`) |
+| `chat_keep_days` | 0 | Berichten op dit apparaat verwijderen na (`0`, `1`, `7`, `30`, `90`, `365`) |
+| `chat_days` | 14 | Niet-bezorgde berichten wachten (`1`, `7`, `14`, `30`) |
+| `chat_key_days` | 7 | Nieuwe briefsleutel na (`1`, `7`, `30`) |
 | `ping_keep` (4.7.2) | on | Geschiedenis van de pings bewaren |
 | `ping_keep_days` | 365 | Pings bewaren (dagen). 0 = voor altijd. Hoogstens de nieuwste 4.000 metingen worden bewaard. |
 | `push_enabled` (4.3.1) | uit | Berichten naar de telefoon sturen |
@@ -477,6 +532,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_alarm_loud` | uit | Het offline-alarm mag dan toch klinken |
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
+| `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (4.9.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `started` = Er is iets gestart |
+| `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
+| `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
+| `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |
+| `out_telegram_token` / `out_telegram_chat` / `out_telegram_topic` | – / – / 0 | Telegram: Token van je bot / Nummer van de chat of @kanaal / Onderwerp van een groep (nummer, 0 = geen) |
+| `out_home_way` | `panel` | Home Assistant: Komt aan als: `panel` = Melding in Home Assistant, `notify` = Bericht naar een apparaat (notify), `event` = Gebeurtenis voor automatiseringen, `webhook` = Webhook (zonder token) |
+| `out_home_url` / `out_home_token` / `out_home_service` / `out_home_hook` | – | Adres van Home Assistant / Langdurig toegangstoken / Dienst, bijvoorbeeld mobile_app_mijn_telefoon / ID van de webhook (geheim houden) |
+| `out_web_url` / `out_web_token` | – | Eigen adres (webhook): Adres (https://…) / Toegangstoken (optioneel, gaat mee als Bearer) |
+| `out_web_form` | `json` | Formaat: `json` = JSON met alle details, `slack` = Slack (ook Mattermost, Rocket.Chat), `text` = Gewone tekst |
+| `out_home_alive` / `out_web_alive` | 0 | Levensteken elke (minuten, 0 = geen) |
+| `out_quiet` / `out_quiet_from` / `out_quiet_to` | uit / 22 / 8 | Stille uren: komen zonder geluid aan / Stil vanaf (uur) / Stil tot (uur) |
+| `out_collect_minutes` / `out_pc_name` / `out_day_max` | 5 / uit / 200 | Voltooide spellen verzamelen (minuten, 0 = meteen melden) / Naam van deze pc noemen / Hoogstens zoveel berichten per dag |
 | `phone_login` (4.4.6) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
 | `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |
@@ -564,5 +632,6 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `stats_save_wait_seconds` | 5 | seconden wachten tot Steam heeft opgeslagen |
 | `stats_float_decimals` | 2 | getoonde decimalen |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vragen voor ontgrendelen/vergrendelen / globale percentages laden |
-| `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` |
+| `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | beschermde prestaties toch wijzigen |
+| `achv_allow_closed` | `false` | Ook achievements van ontbrekende DLC's en gearchiveerde proberen (4.9.7) |

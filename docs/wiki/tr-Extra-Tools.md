@@ -69,6 +69,12 @@ Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunlar�
 - **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
 - **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
 
+**Steam dışı oyunların kayıtları, daha güvenli kayıt defteri (4.9.3):**
+- **Steam dışı oyunlar:** Kayıtlar sekmesi artık Steam'e kendi eklediğin oyunların ve belirttiğin klasörlerdeki oyunların kayıtlarını da bulur. Onları Ludusavi veritabanında arar (Steam'de olmayan yaklaşık 2.700 oyun ve başka yerlerde de bulunanlar).
+- **Kendi oyunların:** Hiçbir listenin bilmediği her şey için bir ad gir ve klasörleri ya da dosyaları seç. Yedekleme ve geri yükleme diğer oyunlardaki gibi çalışır. Tüm sürücüler ve Belgeler gibi klasörler kabul edilmez.
+- **Kayıt defteri güvenle geri yüklenir:** Geri yüklemeden önce artık mevcut kayıt defteri anahtarları da yedeklenir ve soru bu anahtarları gösterir. Yalnızca veritabanının bu oyuna verdiği anahtarlar yazılır; yedekteki diğer her şey dışarıda kalır. Yedeğin bir parçası bozuksa hiçbir şey değiştirilmez.
+- **Yarım değer yok:** Unity oyunları bazı sayıları, yedeklerin eskiden ortadan kestiği alışılmadık bir biçimde saklar. Artık bayt bayt korunurlar. Yeni seçenekler: tüm kullanıcıların anahtarları, yeni değerleri koruma ya da tam geri yükleme, boyut sınırı. Linux'ta Proton ile çalışan oyunların kayıt defterindeki kayıtları henüz kapsanmıyor.
+
 ## 💽 Disk alanı ve kurulumlar (3.2.0)
 Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
 
@@ -135,3 +141,34 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 
 ## 🔎 Her sütunda arama (3.0.2)
 Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).
+
+## Discord, Telegram ve daha fazlasına bildirim (4.9.8)
+
+Siz açana kadar her şey kapalıdır ve kendi erişimlerinizi kullanırsınız; arada ortak bir hizmet yoktur. Discord ve Telegram oraya gönderilenleri okuyabilir. Adresler ve belirteçler şifreli saklanır, günlükte asla görünmez.
+
+- **Bildirimler için dört yeni yer:** Discord, Telegram, Home Assistant ve kendi webhook'larınız (n8n, Node-RED, Slack …). Biten oyunlar, duruşlar, ücretsiz paketler, Steam etkinlikleri, internet kesintileri ve sabah raporu oraya ulaşır, telefon olmadan da.
+- **Herkes kendi erişimini kullanır:** arada ortak bir hizmet yoktur ve siz açana kadar her şey kapalıdır. Adresler ve belirteçler şifreli saklanır, günlükte karartılır.
+- **Her yerin kendi kuralları var:** hangi bildirimler, oyun adlarıyla veya adsız, sessiz veya sesli. Sessiz saatler, toplama ve günlük sınır hepsi için geçerlidir. Home Assistant ve kendi adresiniz ayrıca düzenli yaşam belirtisi alabilir.
+- **Önce dene, sonra güven:** her yerin bir deneme düğmesi vardır ve neyin yanlış olduğunu açıkça söyler. Telegram sohbeti tek düğmeyle bulunur. Bir hizmet takılırsa diğerleri ve oyunlar devam eder.
+
+### Discord
+
+1. Discord'da: kanalınıza sağ tıklayın → Kanalı Düzenle → Entegrasyonlar → Webhook'lar → Yeni Webhook.
+2. Webhook URL'sini kopyalayıp yukarıya yapıştırın.
+3. Bir deneme gönderin, sonra açın.
+
+### Telegram
+
+1. Telegram'da @BotFather'a /newbot yazın, bir ad seçin ve belirteci yukarıya yapıştırın.
+2. Yeni botunuzu açın, Başlat'a dokunun ve herhangi bir şey yazın.
+3. “Sohbetimi bul”a basın, bir deneme gönderin, sonra açın.
+
+### Home Assistant
+
+1. Home Assistant'ta profilinizi açın → Güvenlik → uzun ömürlü erişim belirteci oluşturup yukarıya yapıştırın. “Webhook” yolu belirteç istemez, yalnızca webhook tetikleyicisinin kimliğini ister.
+2. Bir deneme gönderin, sonra açın.
+Olay (steam_idle_message) veya webhook olarak otomasyonlarınız kind, title ve text alanlarına tepki verebilir.
+
+### Kendi adresiniz (webhook)
+
+Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya kendi betiğiniz. Ev ağınızın dışında adres https ile başlamalıdır.
