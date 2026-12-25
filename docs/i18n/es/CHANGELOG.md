@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.0.1] – 2026-12-25
+
+### Corregido – Mensajería en la demo de la app para iPhone
+- **La demo vuelve a chatear:** la demo integrada de la app para iPhone mostraba una mensajería vacía cuando la app no podía guardar su clave en el llavero. Las personas inventadas no necesitan clave, así que la demo ya funciona sin ella.
+- **Dice qué pasa:** si el llavero no entrega la clave de tus propios chats, la mensajería lo dice. Hasta ahora afirmaba que no había nadie. Tus chats no se tocan.
+
 ## [4.9.8] – 2026-12-25
 
 ### Añadido – Avisos a Discord, Telegram y más
@@ -15,6 +21,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Cada uno usa sus propios accesos:** no hay ningún servicio común de por medio y todo está desactivado hasta que lo actives. Las direcciones y los tokens se guardan cifrados y se tachan en el registro.
 - **Cada lugar tiene sus reglas:** qué mensajes, con o sin nombres de juegos, en silencio o no. Las horas de silencio, la agrupación y el límite diario valen para todos. Home Assistant y tu propia dirección también pueden recibir una señal de vida periódica.
 - **Probar antes de confiar:** cada lugar tiene un botón de prueba y dice con claridad qué falla. El chat de Telegram se encuentra con un clic. Si un servicio se cuelga, los demás y los juegos siguen.
+
 
 ## [4.9.6] – 2026-12-25
 

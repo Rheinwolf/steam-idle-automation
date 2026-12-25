@@ -606,6 +606,7 @@ chat_burn	新消息阅后即焚
 chat_key_days	信件密钥更换间隔
 chat_keep_days	此设备上的消息保留
 ch_day_1	1 天
+ch_shut	钥匙串暂时没有交出你聊天的密钥。请解锁 iPhone 并重新打开应用。没有丢失任何内容。
 chat_shots	禁止对聊天截屏
 chat_shade	在应用切换器中遮住聊天
 net_ask	应用要访问家庭网络中的设备时，Android 会先征求你的同意。没有此权限，应用就找不到家里的电脑。

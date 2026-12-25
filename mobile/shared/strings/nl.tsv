@@ -606,6 +606,7 @@ chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
 chat_key_days	Nieuwe briefsleutel na
 chat_keep_days	Berichten op dit apparaat verwijderen na
 ch_day_1	1 dag
+ch_shut	De sleutelhanger geeft de sleutel van je chats nu niet vrij. Ontgrendel de iPhone en open de app opnieuw. Er is niets verloren.
 chat_shots	Geen schermafbeeldingen van chats
 chat_shade	Chats verbergen in de appkiezer
 net_ask	Android vraagt toestemming voordat een app apparaten in je thuisnetwerk mag bereiken. Zonder deze toestemming vindt de app je pc thuis niet.

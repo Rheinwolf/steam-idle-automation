@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 4.9.8 | News to Discord, Telegram, Home Assistant or an address of your own, each with its own choice of messages and a test button | ✅ |
 | 4.9.9 | A watch list for items on the Steam market with a price alarm on PC and phone | ✅ |
 | 5.0.0 | No more rare crash while the window opens or closes | ✅ |
+| 5.0.1 | iPhone app: the messenger works in the demo, and says so when the Keychain is closed | ✅ |
 
 ## For developers
 

@@ -11,11 +11,11 @@ struct ChatsView: View {
         let s = model.chat?.state
         ScrollView {
             VStack(spacing: d.spacing) {
-                let problem = !model.chatError.isEmpty ? model.chatError : (model.ping?.canChat == false ? t("ch_missing") : "")
+                let problem = model.chat == nil ? t("ch_shut") : !model.chatError.isEmpty ? model.chatError : (model.ping?.canChat == false ? t("ch_missing") : "")
                 if !problem.isEmpty { ChatWarning(text: problem) }
                 if let s, !s.order.isEmpty {
                     LazyVStack(spacing: 10) { ForEach(s.order, id: \.self) { ChatRow(id: $0, state: s) } }
-                } else {
+                } else if s != nil {
                     VStack(spacing: 18) {
                         Image(systemName: "lock.bubble.fill").font(.system(size: 64)).foregroundStyle(d.accent)
                         Text(t(model.chatOn ? "ch_empty" : "ch_hint")).foregroundStyle(Color.soft).multilineTextAlignment(.center)
@@ -161,7 +161,7 @@ struct TalkView: View {
                 Button(t("cancel"), role: .cancel) {}
             }
         } else {
-            ProgressView()
+            ChatWarning(text: t("ch_shut")).padding().frame(maxWidth: .infinity, maxHeight: .infinity).background { PageBackdrop() }
         }
     }
 

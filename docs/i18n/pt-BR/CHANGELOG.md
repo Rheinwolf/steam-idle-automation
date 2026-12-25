@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.0.1] – 2026-12-25
+
+### Corrigido – Mensageiro na demonstração do app para iPhone
+- **A demonstração conversa de novo:** a demonstração embutida do app para iPhone mostrava um mensageiro vazio quando o app não conseguia guardar sua chave nas Chaves do iPhone. As pessoas inventadas não precisam de chave, então a demonstração agora funciona sem ela.
+- **Diz o que há de errado:** se as Chaves não entregam a chave das suas próprias conversas, o mensageiro avisa. Até agora ele dizia que não havia ninguém. Suas conversas não são tocadas.
+
 ## [4.9.8] – 2026-12-25
 
 ### Adicionado – Avisos no Discord, Telegram e mais
@@ -15,6 +21,7 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Cada um usa seus próprios acessos:** não há nenhum serviço comum no meio, e tudo fica desligado até você ligar. Endereços e tokens são guardados criptografados e ocultados no registro.
 - **Cada lugar tem suas regras:** quais mensagens, com ou sem nomes de jogos, em silêncio ou não. Horário de silêncio, agrupamento e limite diário valem para todos. O Home Assistant e o seu endereço também podem receber um sinal de vida regular.
 - **Teste antes de confiar:** cada lugar tem um botão de teste e diz com clareza o que está errado. O chat do Telegram é encontrado com um clique. Se um serviço travar, os outros e os jogos continuam.
+
 
 ## [4.9.6] – 2026-12-25
 

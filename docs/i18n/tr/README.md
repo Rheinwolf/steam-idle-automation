@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 4.9.8 | Discord, Telegram, Home Assistant veya kendi adresinize bildirim, her biri kendi bildirim seçimi ve deneme düğmesiyle | ✅ |
 | 4.9.9 | Steam pazarındaki eşyalar için PC ve telefonda fiyat alarmlı bir izleme listesi | ✅ |
 | 5.0.0 | Pencere açılırken veya kapanırken nadir çökme artık yok | ✅ |
+| 5.0.1 | iPhone uygulaması: mesajlaşma demoda çalışıyor ve Anahtar Zinciri kapalıysa bunu söylüyor | ✅ |
 
 ## Topluluk
 

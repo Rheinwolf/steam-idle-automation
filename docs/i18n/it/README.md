@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 4.9.8 | Notizie su Discord, Telegram, Home Assistant o un tuo indirizzo, ognuno con la propria scelta di messaggi e un pulsante di prova | ✅ |
 | 4.9.9 | Una lista osservati per gli oggetti del mercato di Steam con avviso di prezzo su PC e telefono | ✅ |
 | 5.0.0 | Niente più raro arresto all'apertura o alla chiusura della finestra | ✅ |
+| 5.0.1 | App per iPhone: il messenger funziona nella demo e avvisa quando il portachiavi è chiuso | ✅ |
 
 ## Comunità
 

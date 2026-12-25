@@ -437,6 +437,7 @@ steam-idle serve playtime
 | 4.9.8 | Wiadomości na Discord, Telegram, Home Assistant lub własny adres, każde miejsce z własnym wyborem wiadomości i przyciskiem testu | ✅ |
 | 4.9.9 | Lista obserwowanych przedmiotów z rynku Steam z alarmem cenowym na PC i telefonie | ✅ |
 | 5.0.0 | Koniec z rzadką awarią przy otwieraniu lub zamykaniu okna | ✅ |
+| 5.0.1 | Aplikacja na iPhone'a: komunikator działa w demo i informuje, gdy pęk kluczy jest zamknięty | ✅ |
 
 ## Społeczność
 
