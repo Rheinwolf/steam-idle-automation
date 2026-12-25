@@ -50,6 +50,8 @@ CAPABILITIES = (
 EVENT_POLL_SECONDS = 5.0
 EVENT_WAIT_MAX = 300                    # seconds a phone may wait for news in one request (v4.7.5)
 READ_POSTS = {"pings", "phones"}        # what a phone that may only look can post; "phones" checks for itself
+CHAT = "chat/"                          # so does the messenger (v4.9.6)
+CHAT_MAX = 16384                        # bytes of one of its requests
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
 EVENT_WAIT_STEP = 30.0
 DEFAULT_PORT = 8765
@@ -187,10 +189,11 @@ def app_label() -> str:
     return f"{APP_NAME} ({system})" if system else APP_NAME
 
 
-def ping_info(app_kind: str, version: str, tls: bool = False, phones: bool = False) -> dict:
+def ping_info(app_kind: str, version: str, tls: bool = False, phones: bool = False, chat: bool = False) -> dict:
     """Unauthenticated hello: lets a client recognise the PC before pairing.
     ``time`` lets a phone correct its clock for the one-time codes."""
-    caps = list(CAPABILITIES) + (["tls"] if tls else []) + (["phones"] if tls and phones else [])
+    caps = list(CAPABILITIES) + (["tls"] if tls else []) + (["phones"] if tls and phones else []) \
+        + (["chat"] if tls and phones and chat else [])
     return {"app": app_kind, "version": version, "api": API_VERSION, "name": socket.gethostname(),
             "tls": tls, "capabilities": caps, "time": int(time.time())}
 
@@ -518,6 +521,11 @@ class RemoteServer:
         """The answer in the language of the PC."""
         return self.tr(key) if self.tr is not None else plain
 
+    def chat_on(self) -> bool:
+        """v4.9.6: the messenger. Only over the encrypted line and for phones with a key of their own."""
+        on = getattr(self.bridge, "remote_chat_on", None)
+        return bool(self.encrypted and self.phones is not None and on is not None and on())
+
     # -- rights (v4.9.2) --------------------------------------------------------
     def _option(self, key: str) -> bool:
         return self.phones is None or bool(self.phones.options()[key])
@@ -660,7 +668,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     self._send(204, b"", "text/plain")
                 elif method == "GET" and path == "/api/v1/ping":
                     self._json(200, ping_info(server.app_kind, server.version, server.encrypted,
-                                              server.phones is not None))
+                                              server.phones is not None, server.chat_on()))
                 elif method == "GET" and path == "/api/v1/cert":
                     # No code needed: the phone checks the proof before it sends its code.
                     phone = (parse_qs(url.query).get("phone") or [""])[0]
@@ -743,6 +751,18 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             except ph.PhoneError as exc:
                 self._json(exc.status, {"ok": False, "error": server.say("ph_err_" + exc.code, exc.code), "code": exc.code})
 
+        def _chat(self, method: str, what: str, who: ph.Who) -> None:
+            """v4.9.6: sealed letters. Who may write is decided by the post office (``chat_post``)."""
+            length = _int(self.headers.get("Content-Length", "0"), 0) if method == "POST" else 0
+            if not 0 <= length <= CHAT_MAX:
+                self.ends = True
+                self._json(413, {"error": "too large"})
+            elif not server.encrypted:
+                self.ends = method == "POST"
+                self._json(403, {"ok": False, "error": "encrypted line only", "denied": "chat"})
+            else:
+                self._json(*server.bridge.remote_chat(who.id, method, what, self._body(length) if method == "POST" else {}))
+
         def _api(self, method: str, endpoint: str, query: dict) -> None:
             def q(name: str, default: str = "") -> str:
                 return (query.get(name) or [default])[0]
@@ -760,6 +780,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             bridge = server.bridge
             if endpoint == "phones" and server.phones is not None:
                 self._phones(method, who, server.phones)
+                return
+            if endpoint.startswith(CHAT) and hasattr(bridge, "remote_chat"):
+                self._chat(method, endpoint[len(CHAT):], who)
                 return
             if method == "POST" and endpoint not in READ_POSTS and not ph.may(who.role, ph.CONTROL):
                 self._denied(who, "ph_only_read", "this phone may only look")
@@ -914,6 +937,13 @@ class UiThreadBridge:
 
     def remote_road(self, phone: str) -> str:
         return self.inner.remote_road(phone)  # type: ignore[attr-defined]    # only reads
+
+    def remote_chat_on(self) -> bool:
+        on = getattr(self.inner, "remote_chat_on", None)
+        return bool(on is not None and on())
+
+    def remote_chat(self, phone: str, method: str, what: str, body: dict) -> tuple[int, dict]:
+        return self.inner.remote_chat(phone, method, what, body)  # type: ignore[attr-defined]    # it has its own lock
 
     def remote_pings(self) -> ping_history.PingHistory:
         return self.inner.remote_pings()  # type: ignore[attr-defined]    # it has its own lock

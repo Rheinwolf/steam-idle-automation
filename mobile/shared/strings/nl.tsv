@@ -528,6 +528,74 @@ fleet_out_text	%1$s laat deze telefoon niet meer binnen. Er is niets kapot: kopp
 fleet_title	Telefoons beheren
 fleet_mine	Rechten van deze telefoon
 fleet_me	deze telefoon
+ch_title	Messenger
+ch_hint	Van de pc naar de telefoons schrijven en terug, één op één of als groep. Niemand heeft het nodig. Het is er toch.
+ch_empty	Nog niemand. Koppel een telefoon en open daar één keer de messenger.
+ch_no_msgs	Nog niets. Zeg iets historisch.
+ch_input	Bericht
+ch_send	Versturen
+ch_secret	Topgeheim
+ch_covered	Topgeheim. Tik om te lezen.
+ch_burn	Zelfvernietiging
+ch_burn_0	Nooit
+ch_burn_10	10 seconden
+ch_burn_60	1 minuut
+ch_burn_3600	1 uur
+ch_burn_86400	1 dag
+ch_day_7	7 dagen
+ch_day_14	14 dagen
+ch_day_30	30 dagen
+ch_day_90	90 dagen
+ch_day_365	1 jaar
+ch_waiting	Wacht
+ch_sent	Verstuurd
+ch_failed	Niet bezorgd
+ch_read	Gelezen
+ch_group_new	Nieuwe groep
+ch_group_name	Naam van de groep
+ch_group_edit	Groep bewerken
+ch_group_left	Je zit niet meer in deze groep.
+ch_group_owner	Alleen het apparaat dat de groep maakte, kan hem wijzigen.
+ch_delete_chat	Chat verwijderen
+ch_delete_chat_ask	Deze chat op dit apparaat verwijderen? De anderen houden die van hen. Een groep verlaat je hiermee.
+ch_delete_msg	Bericht verwijderen
+ch_delete_msg_ask	Dit bericht verwijderen? Een eigen bericht verdwijnt ook bij de anderen.
+ch_copy	Kopiëren
+ch_you	Jij
+ch_gone	Dit apparaat is niet meer gekoppeld. Lezen kan nog.
+ch_no_rights	De pc laat deze telefoon niet schrijven.
+ch_number	Veiligheidsnummer
+ch_number_hint	Vergelijk deze cijfers op beide apparaten. Zijn ze gelijk, dan zit er niemand tussen.
+ch_number_same	De nummers zijn gelijk
+ch_unchecked	Versleuteld, nummer nog niet vergeleken
+ch_checked	Versleuteld en vergeleken
+ch_key_new	%1$s toont een nieuwe sleutel. Na een herinstallatie is dat normaal, anders verdacht. Er gaat niets uit tot je akkoord bent.
+ch_key_accept	Nieuwe sleutel accepteren
+ch_safe	Wat beschermd is
+ch_safe_1	Elk bericht wordt op het apparaat van de afzender verzegeld en gaat alleen bij de ontvanger open (HPKE met X25519 en AES-256, ondertekend met Ed25519). Noch Cloudflare, noch de pc tussen twee telefoons kan meelezen.
+ch_safe_2	De pc ziet wie wie schrijft, wanneer en ongeveer hoeveel. Cloudflare ziet alleen dat er iets langskomt.
+ch_safe_3	De briefsleutels worden regelmatig vervangen en weggegooid. Wat iemand vandaag onderschept, gaat over een paar weken niet meer open, ook niet met een gestolen apparaat.
+ch_safe_4	Niet beschermd: een ontgrendeld of besmet apparaat, schermafbeeldingen, iemand die over je schouder meekijkt. Tot je het veiligheidsnummer vergelijkt, geldt de eerste sleutel op vertrouwen. Toekomstige kwantumcomputers kunnen opgenomen brieven misschien openen.
+ch_safe_5	Geen externe expert heeft deze messenger gecontroleerd. Gebruik voor echte lanceercodes liever de rode telefoon.
+ch_off_pc	De messenger staat uit op de pc.
+ch_missing	De pc biedt de messenger niet aan. Daarvoor is versie 4.9.6 of nieuwer nodig, een versleutelde verbinding en de messenger ingeschakeld in de instellingen.
+ch_note_one	Nieuw bericht
+ch_note_from	Nieuw bericht van %1$s
+ch_note_many	Nieuwe berichten: %1$s
+ch_wipe	Alle berichten vernietigen
+ch_wipe_ask	Alle berichten op dit apparaat verwijderen? Er is geen weg terug, ook niet voor spionnen.
+ch_earlier	Eerdere berichten
+chat_note	Melding bij nieuwe berichten
+chat_note_off	Geen
+chat_note_some	Alleen dat er een is
+chat_note_name	Wie schrijft
+chat_note_full	Ook de tekst
+chat_receipts	Anderen tonen wat ik heb gelezen
+chat_secret	Nieuwe berichten afdekken (topgeheim)
+chat_burn	Nieuwe berichten vernietigen zichzelf na het lezen
+chat_key_days	Nieuwe briefsleutel na
+chat_keep_days	Berichten op dit apparaat verwijderen na
+ch_day_1	1 dag
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

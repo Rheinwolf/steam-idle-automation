@@ -528,6 +528,74 @@ fleet_out_text	%1$s não deixa mais este celular entrar. Nada quebrou: pareie de
 fleet_title	Gerenciar celulares
 fleet_mine	Permissões deste celular
 fleet_me	este celular
+ch_title	Mensageiro
+ch_hint	Escrever do PC para os celulares e de volta, a dois ou em grupo. Ninguém precisa. Está aqui mesmo assim.
+ch_empty	Ninguém por aqui ainda. Pareie um celular e abra o mensageiro nele uma vez.
+ch_no_msgs	Nada ainda. Diga algo histórico.
+ch_input	Mensagem
+ch_send	Enviar
+ch_secret	Ultrassecreto
+ch_covered	Ultrassecreto. Toque para ler.
+ch_burn	Autodestruição
+ch_burn_0	Nunca
+ch_burn_10	10 segundos
+ch_burn_60	1 minuto
+ch_burn_3600	1 hora
+ch_burn_86400	1 dia
+ch_day_7	7 dias
+ch_day_14	14 dias
+ch_day_30	30 dias
+ch_day_90	90 dias
+ch_day_365	1 ano
+ch_waiting	Aguardando
+ch_sent	Enviado
+ch_failed	Não entregue
+ch_read	Lido
+ch_group_new	Novo grupo
+ch_group_name	Nome do grupo
+ch_group_edit	Editar grupo
+ch_group_left	Você não está mais neste grupo.
+ch_group_owner	Só o aparelho que criou o grupo pode alterá-lo.
+ch_delete_chat	Apagar conversa
+ch_delete_chat_ask	Apagar esta conversa neste aparelho? Os outros mantêm a deles. Assim você sai de um grupo.
+ch_delete_msg	Apagar mensagem
+ch_delete_msg_ask	Apagar esta mensagem? Se for sua, some também dos outros aparelhos.
+ch_copy	Copiar
+ch_you	Você
+ch_gone	Este aparelho não está mais pareado. Você ainda pode ler a conversa.
+ch_no_rights	O PC não deixa este celular escrever.
+ch_number	Número de segurança
+ch_number_hint	Compare estes números nos dois aparelhos. Se forem iguais, não há ninguém no meio.
+ch_number_same	Os números são iguais
+ch_unchecked	Criptografado, número ainda não comparado
+ch_checked	Criptografado e comparado
+ch_key_new	%1$s mostra uma chave nova. Depois de reinstalar é normal; senão, é suspeito. Nada é enviado até você aceitar.
+ch_key_accept	Aceitar chave nova
+ch_safe	O que é protegido
+ch_safe_1	Cada mensagem é lacrada no aparelho de quem envia e só abre no de quem recebe (HPKE com X25519 e AES-256, assinada com Ed25519). Nem a Cloudflare nem, entre dois celulares, o PC no meio conseguem ler.
+ch_safe_2	O PC vê quem escreve para quem, quando e mais ou menos quanto. A Cloudflare só vê que algo passa.
+ch_safe_3	As chaves das cartas são trocadas regularmente e jogadas fora. O que alguém gravar hoje não abre mais daqui a algumas semanas, nem com um aparelho roubado.
+ch_safe_4	Não protegido: um aparelho desbloqueado ou infectado, capturas de tela, alguém olhando por cima do ombro. Até você comparar o número de segurança, a primeira chave vale na confiança. Futuros computadores quânticos poderiam abrir cartas gravadas.
+ch_safe_5	Nenhum especialista externo verificou este mensageiro. Para códigos nucleares de verdade, continue usando o telefone vermelho.
+ch_off_pc	O mensageiro está desligado no PC.
+ch_missing	O PC não oferece o mensageiro. Ele precisa da versão 4.9.6 ou mais nova, de uma conexão criptografada e do mensageiro ligado nas configurações.
+ch_note_one	Nova mensagem
+ch_note_from	Nova mensagem de %1$s
+ch_note_many	Novas mensagens: %1$s
+ch_wipe	Destruir todas as mensagens
+ch_wipe_ask	Apagar todas as mensagens deste aparelho? Não tem volta, nem para espiões.
+ch_earlier	Mensagens anteriores
+chat_note	Aviso de novas mensagens
+chat_note_off	Nenhum
+chat_note_some	Só que há uma
+chat_note_name	Quem escreveu
+chat_note_full	O texto também
+chat_receipts	Mostrar aos outros o que eu li
+chat_secret	Cobrir novas mensagens (ultrassecreto)
+chat_burn	Novas mensagens se autodestroem após a leitura
+chat_key_days	Nova chave de cartas após
+chat_keep_days	Apagar mensagens deste aparelho após
+ch_day_1	1 dia
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

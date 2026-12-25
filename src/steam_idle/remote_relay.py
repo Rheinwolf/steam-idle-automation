@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, NamedTuple, Optional
 from urllib.parse import urlsplit
 
-from . import __version__, remote_tls
+from . import __version__, chat_options, remote_tls
 from . import phones as ph
 from .steam_login import encode_ws_frame
 from .steam_stream import StreamError, WebSocketLine
@@ -226,6 +226,8 @@ def refused(o: dict[str, Any], method: str, path: str, body: Any) -> str:
     if endpoint == "phones":            # joining and leaving is about the phone itself
         own = method == "POST" and isinstance(body, dict) and body.get("do") in ("join", "leave")
         return "" if own or o.get("remote_relay_admin", True) else "admin"
+    if endpoint.startswith("chat/"):      # letters nobody on the way can read, a switch of their own
+        return "" if o.get("chat_road", True) else "chat"
     if method == "POST" and endpoint != "pings" and not o["remote_relay_actions"]:    # a ping changes nothing
         return "actions"
     return "log" if endpoint == "log" and not o["remote_relay_log"] else ""
@@ -492,7 +494,8 @@ class Relay:
 
     def _options(self) -> dict[str, Any]:
         s = self._settings()
-        return {**options_from(s), "remote_relay_admin": ph.rights_from(s)["remote_relay_admin"]}
+        return {**options_from(s), "remote_relay_admin": ph.rights_from(s)["remote_relay_admin"],
+                "chat_road": chat_options.options_from(s)["chat_road"]}
 
     @property
     def _phones(self) -> Optional[ph.Phones]:

@@ -731,6 +731,20 @@ class Settings:
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
     remote_away_days: int = 0             # sign off phones that did not ask for so many days, 0 = never
+    # v4.9.6 messenger between this PC and the phones, end-to-end encrypted (see chat_options.py)
+    chat_on: bool = True
+    chat_between: bool = True             # phones may write to each other
+    chat_read_only: bool = True           # phones that may only look may write
+    chat_road: bool = True                # also over the own Cloudflare mailbox
+    chat_receipts: bool = True            # tell the others what was read here
+    chat_sound: bool = True
+    chat_secret: bool = False             # new messages start covered
+    chat_enter: bool = True               # Enter sends
+    chat_note: str = "name"               # notification on this PC: off | some | name | full
+    chat_burn: int = 0                    # new messages destroy themselves so many seconds after reading: 0, 10, 60, 3600, 86400
+    chat_keep_days: int = 0               # delete older messages here: 0 = never, 1, 7, 30, 90, 365
+    chat_days: int = 14                   # so long letters wait for their reader: 1, 7, 14, 30
+    chat_key_days: int = 7                # a new letter key every 1, 7 or 30 days
     ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766
@@ -1584,8 +1598,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     from . import other_device
     for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
-    from . import event_helper, phone_push, phones, remote_relay
-    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings) | phones.options_from(settings)).items():
+    from . import chat_options, event_helper, phone_push, phones, remote_relay
+    for key, value in (phone_push.options_from(settings) | remote_relay.options_from(settings) | phones.options_from(settings)
+                       | chat_options.options_from(settings)).items():
         setattr(settings, key, value)
     from . import ping_history
     for key, value in ping_history.options_from(settings).items():

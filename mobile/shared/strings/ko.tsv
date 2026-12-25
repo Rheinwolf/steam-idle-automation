@@ -528,6 +528,74 @@ fleet_out_text	%1$s에서 이 휴대폰을 더 이상 받아 주지 않습니다
 fleet_title	휴대폰 관리
 fleet_mine	이 휴대폰의 권한
 fleet_me	이 휴대폰
+ch_title	메신저
+ch_hint	PC와 휴대폰 사이에서 일대일이나 그룹으로 주고받습니다. 아무도 필요 없지만 그래도 있습니다.
+ch_empty	아직 상대가 없습니다. 휴대폰을 페어링하고 거기서 메신저를 한 번 여세요.
+ch_no_msgs	아직 아무것도 없습니다. 역사에 남을 한마디를 해 보세요.
+ch_input	메시지
+ch_send	보내기
+ch_secret	일급비밀
+ch_covered	일급비밀. 눌러서 읽기.
+ch_burn	자동 삭제
+ch_burn_0	안 함
+ch_burn_10	10초
+ch_burn_60	1분
+ch_burn_3600	1시간
+ch_burn_86400	1일
+ch_day_7	7일
+ch_day_14	14일
+ch_day_30	30일
+ch_day_90	90일
+ch_day_365	1년
+ch_waiting	대기 중
+ch_sent	보냄
+ch_failed	전달 안 됨
+ch_read	읽음
+ch_group_new	새 그룹
+ch_group_name	그룹 이름
+ch_group_edit	그룹 편집
+ch_group_left	더 이상 이 그룹에 없습니다.
+ch_group_owner	그룹을 만든 기기만 바꿀 수 있습니다.
+ch_delete_chat	채팅 삭제
+ch_delete_chat_ask	이 기기에서 이 채팅을 삭제할까요? 상대방 것은 남습니다. 그룹이면 나가게 됩니다.
+ch_delete_msg	메시지 삭제
+ch_delete_msg_ask	이 메시지를 삭제할까요? 내가 쓴 것은 상대방에게서도 사라집니다.
+ch_copy	복사
+ch_you	나
+ch_gone	이 기기는 더 이상 페어링되어 있지 않습니다. 채팅은 읽을 수 있습니다.
+ch_no_rights	PC가 이 휴대폰의 쓰기를 허용하지 않습니다.
+ch_number	안전 번호
+ch_number_hint	두 기기에서 이 숫자를 비교하세요. 같으면 중간에 아무도 없습니다.
+ch_number_same	번호가 같습니다
+ch_unchecked	암호화됨, 번호는 아직 비교 안 함
+ch_checked	암호화 및 비교 완료
+ch_key_new	%1$s의 키가 새로 바뀌었습니다. 재설치 후라면 정상이고, 아니면 의심스럽습니다. 동의하기 전에는 아무것도 보내지 않습니다.
+ch_key_accept	새 키 수락
+ch_safe	보호되는 것
+ch_safe_1	모든 메시지는 보내는 기기에서 봉인되고 받는 기기에서만 열립니다(X25519와 AES-256을 쓰는 HPKE, Ed25519 서명). Cloudflare도, 두 휴대폰 사이의 PC도 읽을 수 없습니다.
+ch_safe_2	PC는 누가 누구에게 언제, 대략 얼마나 썼는지 봅니다. Cloudflare는 무언가 지나간다는 것만 봅니다.
+ch_safe_3	편지 키는 정기적으로 바뀌고 버려집니다. 오늘 누군가 가로챈 것은 몇 주 뒤에는 훔친 기기로도 열 수 없습니다.
+ch_safe_4	보호되지 않는 것: 잠금이 풀렸거나 감염된 기기, 스크린샷, 어깨너머로 보는 사람. 안전 번호를 비교하기 전까지 첫 키는 믿고 받아들인 것입니다. 미래의 양자 컴퓨터는 기록된 편지를 열 수도 있습니다.
+ch_safe_5	외부 전문가가 이 메신저를 검증한 적은 없습니다. 진짜 핵 코드는 계속 빨간 전화기를 쓰세요.
+ch_off_pc	PC에서 메신저가 꺼져 있습니다.
+ch_missing	PC가 메신저를 제공하지 않습니다. 4.9.6 이상 버전, 암호화된 연결, 설정에서 켜진 메신저가 필요합니다.
+ch_note_one	새 메시지
+ch_note_from	%1$s의 새 메시지
+ch_note_many	새 메시지: %1$s개
+ch_wipe	모든 메시지 파기
+ch_wipe_ask	이 기기의 모든 메시지를 삭제할까요? 스파이라도 되돌릴 수 없습니다.
+ch_earlier	이전 메시지
+chat_note	새 메시지 알림
+chat_note_off	없음
+chat_note_some	왔다는 사실만
+chat_note_name	보낸 사람
+chat_note_full	내용까지
+chat_receipts	읽음 표시 보내기
+chat_secret	새 메시지 가리기(일급비밀)
+chat_burn	새 메시지는 읽은 뒤 자동 삭제
+chat_key_days	편지 키 교체 간격
+chat_keep_days	이 기기의 메시지 삭제 시점
+ch_day_1	1일
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

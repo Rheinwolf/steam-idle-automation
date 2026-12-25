@@ -528,6 +528,74 @@ fleet_out_text	%1$s non fa più entrare questo telefono. Non si è rotto nulla: 
 fleet_title	Gestisci telefoni
 fleet_mine	Diritti di questo telefono
 fleet_me	questo telefono
+ch_title	Messenger
+ch_hint	Scrivere dal PC ai telefoni e viceversa, a tu per tu o in gruppo. Non serve a nessuno. C'è lo stesso.
+ch_empty	Ancora nessuno. Associa un telefono e apri lì il messenger una volta.
+ch_no_msgs	Ancora niente. Di' qualcosa di storico.
+ch_input	Messaggio
+ch_send	Invia
+ch_secret	Top secret
+ch_covered	Top secret. Tocca per leggere.
+ch_burn	Autodistruzione
+ch_burn_0	Mai
+ch_burn_10	10 secondi
+ch_burn_60	1 minuto
+ch_burn_3600	1 ora
+ch_burn_86400	1 giorno
+ch_day_7	7 giorni
+ch_day_14	14 giorni
+ch_day_30	30 giorni
+ch_day_90	90 giorni
+ch_day_365	1 anno
+ch_waiting	In attesa
+ch_sent	Inviato
+ch_failed	Non consegnato
+ch_read	Letto
+ch_group_new	Nuovo gruppo
+ch_group_name	Nome del gruppo
+ch_group_edit	Modifica gruppo
+ch_group_left	Non fai più parte di questo gruppo.
+ch_group_owner	Solo il dispositivo che ha creato il gruppo può modificarlo.
+ch_delete_chat	Elimina chat
+ch_delete_chat_ask	Eliminare questa chat su questo dispositivo? Gli altri tengono la loro. Così esci da un gruppo.
+ch_delete_msg	Elimina messaggio
+ch_delete_msg_ask	Eliminare questo messaggio? Se è tuo, sparisce anche dagli altri.
+ch_copy	Copia
+ch_you	Tu
+ch_gone	Questo dispositivo non è più associato. Puoi ancora leggere la chat.
+ch_no_rights	Il PC non permette a questo telefono di scrivere.
+ch_number	Numero di sicurezza
+ch_number_hint	Confronta queste cifre sui due dispositivi. Se sono uguali, nessuno sta in mezzo.
+ch_number_same	I numeri sono uguali
+ch_unchecked	Cifrato, numero non ancora confrontato
+ch_checked	Cifrato e confrontato
+ch_key_new	%1$s mostra una nuova chiave. Dopo una reinstallazione è normale, altrimenti è sospetto. Nulla parte finché non accetti.
+ch_key_accept	Accetta la nuova chiave
+ch_safe	Cosa è protetto
+ch_safe_1	Ogni messaggio viene sigillato sul dispositivo di chi lo invia e si apre solo da chi lo riceve (HPKE con X25519 e AES-256, firmato con Ed25519). Né Cloudflare né, fra due telefoni, il PC nel mezzo possono leggerlo.
+ch_safe_2	Il PC vede chi scrive a chi, quando e più o meno quanto. Cloudflare vede solo che passa qualcosa.
+ch_safe_3	Le chiavi delle lettere vengono sostituite regolarmente e buttate. Ciò che qualcuno registra oggi fra qualche settimana non si apre più, nemmeno con un dispositivo rubato.
+ch_safe_4	Non protetto: un dispositivo sbloccato o infetto, gli screenshot, chi ti guarda da sopra la spalla. Finché non confronti il numero di sicurezza, la prima chiave è accettata sulla fiducia. I futuri computer quantistici potrebbero aprire lettere registrate.
+ch_safe_5	Nessun esperto esterno ha verificato questo messenger. Per i veri codici nucleari continua a usare il telefono rosso.
+ch_off_pc	Il messenger è disattivato sul PC.
+ch_missing	Il PC non offre il messenger. Serve la versione 4.9.6 o successiva, una connessione cifrata e il messenger attivo nelle impostazioni.
+ch_note_one	Nuovo messaggio
+ch_note_from	Nuovo messaggio da %1$s
+ch_note_many	Nuovi messaggi: %1$s
+ch_wipe	Distruggi tutti i messaggi
+ch_wipe_ask	Eliminare tutti i messaggi su questo dispositivo? Non si torna indietro, nemmeno per le spie.
+ch_earlier	Messaggi precedenti
+chat_note	Notifica per i nuovi messaggi
+chat_note_off	Nessuna
+chat_note_some	Solo che ce n'è uno
+chat_note_name	Chi scrive
+chat_note_full	Anche il testo
+chat_receipts	Mostra agli altri cosa ho letto
+chat_secret	Copri i nuovi messaggi (top secret)
+chat_burn	I nuovi messaggi si autodistruggono dopo la lettura
+chat_key_days	Nuova chiave delle lettere dopo
+chat_keep_days	Elimina i messaggi su questo dispositivo dopo
+ch_day_1	1 giorno
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

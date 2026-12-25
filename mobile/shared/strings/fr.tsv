@@ -528,6 +528,74 @@ fleet_out_text	%1$s ne laisse plus entrer ce téléphone. Rien n'est cassé : as
 fleet_title	Gérer les téléphones
 fleet_mine	Droits de ce téléphone
 fleet_me	ce téléphone
+ch_title	Messagerie
+ch_hint	Écrire du PC aux téléphones et retour, en tête-à-tête ou en groupe. Personne n'en a besoin. C'est là quand même.
+ch_empty	Personne à qui écrire pour l'instant. Associez un téléphone et ouvrez-y une fois la messagerie.
+ch_no_msgs	Rien pour l'instant. Dites quelque chose d'historique.
+ch_input	Message
+ch_send	Envoyer
+ch_secret	Top secret
+ch_covered	Top secret. Touchez pour lire.
+ch_burn	Autodestruction
+ch_burn_0	Jamais
+ch_burn_10	10 secondes
+ch_burn_60	1 minute
+ch_burn_3600	1 heure
+ch_burn_86400	1 jour
+ch_day_7	7 jours
+ch_day_14	14 jours
+ch_day_30	30 jours
+ch_day_90	90 jours
+ch_day_365	1 an
+ch_waiting	En attente
+ch_sent	Envoyé
+ch_failed	Non distribué
+ch_read	Lu
+ch_group_new	Nouveau groupe
+ch_group_name	Nom du groupe
+ch_group_edit	Modifier le groupe
+ch_group_left	Vous n'êtes plus dans ce groupe.
+ch_group_owner	Seul l'appareil qui a créé le groupe peut le modifier.
+ch_delete_chat	Supprimer la discussion
+ch_delete_chat_ask	Supprimer cette discussion sur cet appareil ? Les autres gardent la leur. Vous quittez ainsi un groupe.
+ch_delete_msg	Supprimer le message
+ch_delete_msg_ask	Supprimer ce message ? S'il est de vous, il disparaît aussi chez les autres.
+ch_copy	Copier
+ch_you	Vous
+ch_gone	Cet appareil n'est plus associé. Vous pouvez encore lire la discussion.
+ch_no_rights	Le PC n'autorise pas ce téléphone à écrire.
+ch_number	Numéro de sécurité
+ch_number_hint	Comparez ces chiffres sur les deux appareils. S'ils sont identiques, personne n'est au milieu.
+ch_number_same	Les numéros sont identiques
+ch_unchecked	Chiffré, numéro pas encore comparé
+ch_checked	Chiffré et comparé
+ch_key_new	%1$s présente une nouvelle clé. Normal après une réinstallation, suspect sinon. Rien n'est envoyé avant votre accord.
+ch_key_accept	Accepter la nouvelle clé
+ch_safe	Ce qui est protégé
+ch_safe_1	Chaque message est scellé sur l'appareil de l'expéditeur et ne s'ouvre que chez le destinataire (HPKE avec X25519 et AES-256, signé avec Ed25519). Ni Cloudflare ni, entre deux téléphones, le PC au milieu ne peuvent le lire.
+ch_safe_2	Le PC voit qui écrit à qui, quand, et à peu près combien. Cloudflare voit seulement que quelque chose passe.
+ch_safe_3	Les clés des lettres sont remplacées régulièrement puis jetées. Ce que quelqu'un enregistre aujourd'hui ne s'ouvre plus quelques semaines plus tard, même avec un appareil volé.
+ch_safe_4	Non protégé : un appareil déverrouillé ou infecté, les captures d'écran, quelqu'un qui regarde par-dessus votre épaule. Tant que le numéro de sécurité n'est pas comparé, la première clé est crue sur parole. De futurs ordinateurs quantiques pourraient ouvrir des lettres enregistrées.
+ch_safe_5	Aucun expert externe n'a vérifié cette messagerie. Pour de vrais codes nucléaires, gardez le téléphone rouge.
+ch_off_pc	La messagerie est désactivée sur le PC.
+ch_missing	Le PC ne propose pas la messagerie. Il lui faut la version 4.9.6 ou plus récente, une connexion chiffrée et la messagerie activée dans ses réglages.
+ch_note_one	Nouveau message
+ch_note_from	Nouveau message de %1$s
+ch_note_many	Nouveaux messages : %1$s
+ch_wipe	Détruire tous les messages
+ch_wipe_ask	Supprimer tous les messages sur cet appareil ? Aucun retour possible, même pour les espions.
+ch_earlier	Messages précédents
+chat_note	Notification des nouveaux messages
+chat_note_off	Aucune
+chat_note_some	Seulement qu'il y en a un
+chat_note_name	Qui écrit
+chat_note_full	Le texte aussi
+chat_receipts	Montrer aux autres ce que j'ai lu
+chat_secret	Masquer les nouveaux messages (top secret)
+chat_burn	Les nouveaux messages s'autodétruisent après lecture
+chat_key_days	Nouvelle clé de lettre après
+chat_keep_days	Supprimer les messages de cet appareil après
+ch_day_1	1 jour
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

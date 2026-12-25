@@ -528,6 +528,74 @@ fleet_out_text	%1$s lässt dieses Handy nicht mehr herein. Kaputt ist nichts: Ko
 fleet_title	Handys verwalten
 fleet_mine	Rechte dieses Handys
 fleet_me	dieses Handy
+ch_title	Messenger
+ch_hint	Vom PC ans Handy schreiben und zurück, einzeln oder als Gruppe. Braucht kein Mensch. Ist trotzdem da.
+ch_empty	Noch niemand da. Kopple ein Handy und öffne dort einmal den Messenger.
+ch_no_msgs	Noch nichts hier. Sag etwas Historisches.
+ch_input	Nachricht
+ch_send	Senden
+ch_secret	Streng geheim
+ch_covered	Streng geheim. Antippen zum Lesen.
+ch_burn	Selbstzerstörung
+ch_burn_0	Nie
+ch_burn_10	10 Sekunden
+ch_burn_60	1 Minute
+ch_burn_3600	1 Stunde
+ch_burn_86400	1 Tag
+ch_day_7	7 Tage
+ch_day_14	14 Tage
+ch_day_30	30 Tage
+ch_day_90	90 Tage
+ch_day_365	1 Jahr
+ch_waiting	Wartet
+ch_sent	Gesendet
+ch_failed	Nicht zugestellt
+ch_read	Gelesen
+ch_group_new	Neue Gruppe
+ch_group_name	Name der Gruppe
+ch_group_edit	Gruppe bearbeiten
+ch_group_left	Du bist nicht mehr in dieser Gruppe.
+ch_group_owner	Ändern kann die Gruppe nur das Gerät, das sie angelegt hat.
+ch_delete_chat	Chat löschen
+ch_delete_chat_ask	Diesen Chat auf diesem Gerät löschen? Die anderen behalten ihren. Eine Gruppe verlässt du damit.
+ch_delete_msg	Nachricht löschen
+ch_delete_msg_ask	Diese Nachricht löschen? Eine eigene verschwindet auch bei den anderen.
+ch_copy	Kopieren
+ch_you	Du
+ch_gone	Dieses Gerät ist nicht mehr gekoppelt. Lesen geht noch.
+ch_no_rights	Der PC lässt dieses Handy nicht schreiben.
+ch_number	Sicherheitsnummer
+ch_number_hint	Vergleiche diese Ziffern auf beiden Geräten. Sind sie gleich, sitzt niemand dazwischen.
+ch_number_same	Die Nummern sind gleich
+ch_unchecked	Verschlüsselt, Nummer noch nicht verglichen
+ch_checked	Verschlüsselt und verglichen
+ch_key_new	%1$s zeigt einen neuen Schlüssel. Nach einer Neuinstallation ist das normal, sonst verdächtig. Bis du zustimmst, geht nichts raus.
+ch_key_accept	Neuen Schlüssel annehmen
+ch_safe	Was geschützt ist
+ch_safe_1	Jede Nachricht wird auf dem Gerät des Absenders versiegelt und geht nur beim Empfänger wieder auf (HPKE mit X25519 und AES-256, unterschrieben mit Ed25519). Mitlesen kann weder Cloudflare noch, zwischen zwei Handys, der PC in der Mitte.
+ch_safe_2	Der PC sieht, wer wem wann schreibt und ungefähr wie viel. Cloudflare sieht nur, dass etwas vorbeikommt.
+ch_safe_3	Die Briefschlüssel werden regelmäßig ersetzt und weggeworfen. Was heute jemand mitschneidet, geht nach ein paar Wochen nicht mehr auf, auch nicht mit einem gestohlenen Gerät.
+ch_safe_4	Nicht geschützt: ein entsperrtes oder verseuchtes Gerät, Screenshots, Leute, die dir über die Schulter schauen. Bis du die Sicherheitsnummer vergleichst, gilt der erste Schlüssel auf Vertrauen. Künftige Quantencomputer könnten mitgeschnittene Briefe öffnen.
+ch_safe_5	Kein externer Fachmann hat diesen Messenger geprüft. Für echte Atomcodes bitte weiter das rote Telefon benutzen.
+ch_off_pc	Der Messenger ist am PC ausgeschaltet.
+ch_missing	Der PC bietet den Messenger nicht an. Er braucht Version 4.9.6 oder neuer, eine verschlüsselte Verbindung und den eingeschalteten Messenger in den Einstellungen.
+ch_note_one	Neue Nachricht
+ch_note_from	Neue Nachricht von %1$s
+ch_note_many	Neue Nachrichten: %1$s
+ch_wipe	Alle Nachrichten vernichten
+ch_wipe_ask	Alle Nachrichten auf diesem Gerät löschen? Es gibt kein Zurück, auch nicht für Spione.
+ch_earlier	Frühere Nachrichten
+chat_note	Meldung bei neuen Nachrichten
+chat_note_off	Keine
+chat_note_some	Nur dass eine da ist
+chat_note_name	Wer schreibt
+chat_note_full	Auch den Text
+chat_receipts	Den anderen zeigen, was ich gelesen habe
+chat_secret	Neue Nachrichten verdecken (streng geheim)
+chat_burn	Neue Nachrichten zerstören sich nach dem Lesen
+chat_key_days	Neuer Briefschlüssel nach
+chat_keep_days	Nachrichten auf diesem Gerät löschen nach
+ch_day_1	1 Tag
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

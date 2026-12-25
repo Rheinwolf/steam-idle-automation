@@ -528,6 +528,74 @@ fleet_out_text	%1$s nie wpuszcza już tego telefonu. Nic się nie zepsuło: spar
 fleet_title	Zarządzaj telefonami
 fleet_mine	Uprawnienia tego telefonu
 fleet_me	ten telefon
+ch_title	Komunikator
+ch_hint	Pisanie z komputera na telefony i z powrotem, w parze albo w grupie. Nikt tego nie potrzebuje. A jednak jest.
+ch_empty	Jeszcze nikogo nie ma. Sparuj telefon i otwórz na nim raz komunikator.
+ch_no_msgs	Jeszcze nic. Powiedz coś historycznego.
+ch_input	Wiadomość
+ch_send	Wyślij
+ch_secret	Ściśle tajne
+ch_covered	Ściśle tajne. Dotknij, aby przeczytać.
+ch_burn	Samozniszczenie
+ch_burn_0	Nigdy
+ch_burn_10	10 sekund
+ch_burn_60	1 minuta
+ch_burn_3600	1 godzina
+ch_burn_86400	1 dzień
+ch_day_7	7 dni
+ch_day_14	14 dni
+ch_day_30	30 dni
+ch_day_90	90 dni
+ch_day_365	1 rok
+ch_waiting	Czeka
+ch_sent	Wysłano
+ch_failed	Nie dostarczono
+ch_read	Przeczytano
+ch_group_new	Nowa grupa
+ch_group_name	Nazwa grupy
+ch_group_edit	Edytuj grupę
+ch_group_left	Nie należysz już do tej grupy.
+ch_group_owner	Grupę może zmienić tylko urządzenie, które ją utworzyło.
+ch_delete_chat	Usuń czat
+ch_delete_chat_ask	Usunąć ten czat na tym urządzeniu? Inni zachowają swój. Grupę w ten sposób opuszczasz.
+ch_delete_msg	Usuń wiadomość
+ch_delete_msg_ask	Usunąć tę wiadomość? Twoja własna zniknie też u innych.
+ch_copy	Kopiuj
+ch_you	Ty
+ch_gone	To urządzenie nie jest już sparowane. Czat nadal można czytać.
+ch_no_rights	Komputer nie pozwala temu telefonowi pisać.
+ch_number	Numer bezpieczeństwa
+ch_number_hint	Porównaj te cyfry na obu urządzeniach. Jeśli są takie same, nikogo nie ma pośrodku.
+ch_number_same	Numery są takie same
+ch_unchecked	Zaszyfrowane, numer jeszcze nieporównany
+ch_checked	Zaszyfrowane i porównane
+ch_key_new	%1$s pokazuje nowy klucz. Po ponownej instalacji to normalne, inaczej podejrzane. Nic nie wyjdzie bez Twojej zgody.
+ch_key_accept	Przyjmij nowy klucz
+ch_safe	Co jest chronione
+ch_safe_1	Każda wiadomość jest pieczętowana na urządzeniu nadawcy i otwiera się tylko u odbiorcy (HPKE z X25519 i AES-256, podpis Ed25519). Nie przeczyta jej ani Cloudflare, ani komputer pośredniczący między dwoma telefonami.
+ch_safe_2	Komputer widzi, kto do kogo pisze, kiedy i mniej więcej ile. Cloudflare widzi tylko, że coś przechodzi.
+ch_safe_3	Klucze do listów są regularnie wymieniane i wyrzucane. Tego, co ktoś dziś nagra, za kilka tygodni nie da się otworzyć nawet skradzionym urządzeniem.
+ch_safe_4	Niechronione: odblokowane lub zainfekowane urządzenie, zrzuty ekranu, ktoś patrzący przez ramię. Dopóki nie porównasz numeru bezpieczeństwa, pierwszy klucz przyjmowany jest na słowo. Przyszłe komputery kwantowe mogłyby otworzyć nagrane listy.
+ch_safe_5	Żaden zewnętrzny ekspert nie sprawdził tego komunikatora. Do prawdziwych kodów atomowych używaj nadal czerwonego telefonu.
+ch_off_pc	Komunikator jest wyłączony na komputerze.
+ch_missing	Komputer nie oferuje komunikatora. Potrzebna jest wersja 4.9.6 lub nowsza, szyfrowane połączenie i włączony komunikator w ustawieniach.
+ch_note_one	Nowa wiadomość
+ch_note_from	Nowa wiadomość od: %1$s
+ch_note_many	Nowe wiadomości: %1$s
+ch_wipe	Zniszcz wszystkie wiadomości
+ch_wipe_ask	Usunąć wszystkie wiadomości na tym urządzeniu? Nie ma odwrotu, nawet dla szpiegów.
+ch_earlier	Wcześniejsze wiadomości
+chat_note	Powiadomienie o nowych wiadomościach
+chat_note_off	Brak
+chat_note_some	Tylko że jest
+chat_note_name	Kto pisze
+chat_note_full	Także treść
+chat_receipts	Pokazuj innym, co przeczytano
+chat_secret	Zakrywaj nowe wiadomości (ściśle tajne)
+chat_burn	Nowe wiadomości niszczą się po przeczytaniu
+chat_key_days	Nowy klucz do listów po
+chat_keep_days	Usuwaj wiadomości na tym urządzeniu po
+ch_day_1	1 dzień
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)
