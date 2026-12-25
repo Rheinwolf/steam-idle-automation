@@ -19,8 +19,9 @@ RUN dpkg --add-architecture i386 \
       steam-installer steam-libs steam-libs-i386:i386 libgl1-mesa-dri libgl1-mesa-dri:i386 \
       xvfb openbox x11vnc novnc websockify dbus-x11 zenity fonts-dejavu-core \
       python3 python3-pip python3-qrcodegen tini procps curl ca-certificates \
- # Debian's own cryptography is too old for the messenger (HPKE came with 47)
- && python3 -m pip install -q --no-cache-dir --break-system-packages 'cryptography>=47' \
+ # Debian's own cryptography (websockify brings it along) is too old for the messenger, HPKE came with 47;
+ # pip cannot remove it, so the new one goes to /usr/local, which Python looks at first
+ && python3 -m pip install -q --ignore-installed --no-cache-dir --break-system-packages 'cryptography>=47' \
  && DEBIAN_FRONTEND=noninteractive apt-get purge -y -q --auto-remove python3-pip \
  && rm -rf /var/lib/apt/lists/*
 

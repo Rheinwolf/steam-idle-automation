@@ -94,7 +94,7 @@ jobs:
           git checkout -q FETCH_HEAD
 
       - name: Build
-        run: docker build -q -f packaging/server/Dockerfile -t steam-idle-server .
+        run: docker build --progress=plain -f packaging/server/Dockerfile -t steam-idle-server .
 
       - name: Start, ask, stop
         run: packaging/server/smoke.sh steam-idle-server
