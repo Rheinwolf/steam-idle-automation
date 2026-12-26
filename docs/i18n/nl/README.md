@@ -472,6 +472,7 @@ steam-idle serve playtime
 | 2.9.0 | Android-app: demo zonder pc, klaar voor Google Play | ✅ |
 | 2.9.1 | Installatieassistent: stap voor stap door de belangrijkste instellingen | ✅ |
 | 2.9.2 | Ranglijstjager: elke volgende plaats, ook ver onder de top 100 | ✅ |
+| 2.9.3 | Telefoon-app: lange waarden drukken de tekst niet meer plat | ✅ |
 
 ## Community
 

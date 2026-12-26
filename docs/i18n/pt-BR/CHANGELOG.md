@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Corrigido – App de celular: valores longos não espremem mais o texto
+- **Configurações do Android legíveis de novo:** ao lado de um valor longo, o texto anterior aparecia com uma letra por linha. Agora esse valor vai para baixo; os curtos continuam à direita. Verificado em cada opção das configurações do app e do mensageiro nos 17 idiomas, em uma tela estreita com letra grande.
+- **iPhone: a opção do fabricante à vista:** “Mostrar o fabricante antes do modelo” agora fica direto em *Configurações do app*, e não só atrás de “Nome deste aparelho”. Se o seu celular usa um nome próprio, a opção avisa que no momento não muda nada. O Android também avisa.
+
 ## [2.9.2] – 2026-12-26
 
 ### Novo – Caçador de ranking: cada próxima posição, mesmo bem abaixo do top 100

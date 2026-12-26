@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Naprawiono – Aplikacja na telefon: długie wartości nie zgniatają już tekstu
+- **Ustawienia na Androidzie znów czytelne:** obok długiej wartości tekst przed nią stał po jednej literze w wierszu. Teraz taka wartość trafia pod spód, a krótkie zostają po prawej. Sprawdzono każdy wybór w ustawieniach aplikacji i komunikatora we wszystkich 17 językach, na wąskim ekranie z dużym tekstem.
+- **iPhone: przełącznik producenta na widoku:** „Pokazuj producenta przed modelem” jest teraz bezpośrednio w sekcji *Ustawienia aplikacji*, a nie tylko za „Nazwa tego urządzenia”. Jeśli telefon ma własną nazwę, przełącznik informuje, że teraz niczego nie zmienia. Android też to pokazuje.
+
 ## [2.9.2] – 2026-12-26
 
 ### Nowość – Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką

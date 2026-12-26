@@ -301,6 +301,7 @@ struct AppSettingsView: View {
 
                 Section {
                     NavigationLink { PhoneNameView() } label: { LabeledContent(t("name_title"), value: PhoneName.now(model.prefs)) }
+                    MakerToggle()
                 }
                 .listRowBackground(RowBackground())
 

@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Corrigé – App mobile : les valeurs longues n'écrasent plus le texte
+- **Réglages Android de nouveau lisibles :** à côté d'une valeur longue, le texte qui la précède s'affichait une lettre par ligne. Une telle valeur passe maintenant en dessous ; les courtes restent à droite. Vérifié pour chaque choix des réglages de l'app et de la messagerie dans les 17 langues, sur un écran étroit avec une grande police.
+- **iPhone : l'option du fabricant bien visible :** « Afficher le fabricant avant le modèle » se trouve maintenant directement dans *Réglages de l'app*, et plus seulement derrière « Nom de cet appareil ». Si votre téléphone porte son propre nom, l'option indique qu'elle ne change rien pour le moment. Android l'indique aussi.
+
 ## [2.9.2] – 2026-12-26
 
 ### Nouveau – Chasseur de classement : chaque place suivante, même loin du top 100

@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Opgelost – Telefoon-app: lange waarden drukken de tekst niet meer plat
+- **Android-instellingen weer leesbaar:** naast een lange waarde stond de tekst ervoor met één letter per regel. Zo'n waarde komt er nu onder; korte blijven rechts staan. Gecontroleerd voor elke keuze in de instellingen van de app en de messenger in alle 17 talen, op een smal scherm met grote tekst.
+- **iPhone: schakelaar voor de fabrikant in het zicht:** ‘Fabrikant vóór het model tonen’ staat nu direct in *App-instellingen*, niet alleen achter ‘Naam van dit apparaat’. Heeft je telefoon een eigen naam, dan zegt de schakelaar dat hij nu niets verandert. Android zegt dat ook.
+
 ## [2.9.2] – 2026-12-26
 
 ### Nieuw – Ranglijstjager: elke volgende plaats, ook ver onder de top 100

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,9 +40,11 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
@@ -123,9 +124,8 @@ fun FillCover(game: Game, modifier: Modifier = Modifier) {
 fun Block(title: String, modifier: Modifier = Modifier, trailing: String = "", content: @Composable ColumnScope.() -> Unit) =
     Surface(modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp)) {
-            if (title.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                if (trailing.isNotEmpty()) Text(trailing, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            if (title.isNotEmpty()) Beside({ Text(title, style = MaterialTheme.typography.titleLarge) }) {
+                Text(trailing, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             }
             content()
         }
@@ -133,11 +133,30 @@ fun Block(title: String, modifier: Modifier = Modifier, trailing: String = "", c
 
 /** One line: what it is on the left, the value on the right. */
 @Composable
-fun Fact(label: String, value: String, color: Color = Color.Unspecified) = Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-    Text(label, Modifier.weight(1f), color = LocalContentColor.current.copy(alpha = 0.78f), style = MaterialTheme.typography.bodyLarge)
-    Spacer(Modifier.width(12.dp))
-    Text(value, color = color, style = MaterialTheme.typography.titleMedium)
-}
+fun Fact(label: String, value: String, color: Color = Color.Unspecified) =
+    Beside({ Text(label, color = LocalContentColor.current.copy(alpha = 0.78f), style = MaterialTheme.typography.bodyLarge) }) {
+        Text(value, color = color, style = MaterialTheme.typography.titleMedium)
+    }
+
+/**
+ * A [label] at the start and its [value] at the end. A long value goes below the label: side by side it would take all the
+ * room and leave the label one letter per line (v2.9.3).
+ */
+@Composable
+fun Beside(label: @Composable () -> Unit, modifier: Modifier = Modifier, value: @Composable () -> Unit) =
+    Layout(listOf(label, value), modifier.fillMaxWidth()) { (labels, values), limits ->
+        val first = labels.single(); val second = values.single(); val room = limits.maxWidth; val loose = limits.copy(minWidth = 0, minHeight = 0)
+        val gap = 12.dp.roundToPx(); val wide = second.maxIntrinsicWidth(Constraints.Infinity)
+        val tight = wide > room * 0.45f || first.minIntrinsicWidth(Constraints.Infinity) + gap + wide > room // its longest word
+        if (tight && first.maxIntrinsicWidth(Constraints.Infinity) + gap + wide > room) {
+            val a = first.measure(loose); val b = second.measure(loose)
+            layout(room, a.height + b.height) { a.placeRelative(0, 0); b.placeRelative(0, a.height) }
+        } else {
+            val b = second.measure(loose); val a = first.measure(loose.copy(maxWidth = (room - gap - b.width).coerceAtLeast(0)))
+            val high = maxOf(a.height, b.height, limits.minHeight)
+            layout(room, high) { a.placeRelative(0, (high - a.height) / 2); b.placeRelative(room - b.width, (high - b.height) / 2) }
+        }
+    }
 
 /** How many games have how many hours, as bars. */
 @Composable

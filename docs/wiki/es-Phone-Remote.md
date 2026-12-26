@@ -180,6 +180,7 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
 - **Con el fabricante, si quieres:** un nuevo interruptor convierte «Pixel 8» en «Google Pixel 8» e «iPhone 17 Pro» en «Apple iPhone 17 Pro». Está en Android y en el iPhone, y al principio está desactivado.
 - **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
+- **iPhone: el interruptor del fabricante, a la vista:** «Mostrar el fabricante antes del modelo» está ahora directamente en *Ajustes de la app*, no solo detrás de «Nombre de este dispositivo». Si tu teléfono usa un nombre propio, el interruptor avisa de que ahora mismo no cambia nada. Android también lo indica. (2.9.3)
 
 ## Mensajería entre el PC y los móviles, cifrada de extremo a extremo (2.5.8)
 

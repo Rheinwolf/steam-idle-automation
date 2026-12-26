@@ -180,6 +180,7 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
 - **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
 - **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
+- **iPhone: schakelaar voor de fabrikant in het zicht:** ‘Fabrikant vóór het model tonen’ staat nu direct in *App-instellingen*, niet alleen achter ‘Naam van dit apparaat’. Heeft je telefoon een eigen naam, dan zegt de schakelaar dat hij nu niets verandert. Android zegt dat ook. (2.9.3)
 
 ## Messenger tussen pc en telefoons, end-to-end versleuteld (2.5.8)
 

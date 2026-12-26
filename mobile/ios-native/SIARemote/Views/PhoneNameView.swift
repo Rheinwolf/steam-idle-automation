@@ -1,5 +1,18 @@
 import SwiftUI
 
+/// The maker before the model, also in the app settings (v2.9.3). It says when it changes nothing because a name is shown.
+struct MakerToggle: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let p = model.prefs
+        Toggle(isOn: Binding(get: { p.nameMaker }, set: { v in var new = model.prefs; new.nameMaker = v; model.setPrefs(new) })) {
+            Text(t("name_maker"))
+            Text(verbatim: PhoneName.now(p) == PhoneName.shown(p, PhoneName.model) ? "Apple \(PhoneName.model)" : t("name_maker_off"))
+        }
+    }
+}
+
 /// What the PC calls this phone (v2.7.3): the name from Settings, the exact model or a name of one's own.
 struct PhoneNameView: View {
     @Environment(AppModel.self) private var model
@@ -21,10 +34,7 @@ struct PhoneNameView: View {
                     TextField(PhoneName.shown(p, PhoneName.model), text: $own)
                         .onChange(of: own) { if own.count > PhoneName.limit { own = String(own.prefix(PhoneName.limit)) }; change { $0.nameOwn = own } }
                 }
-                Toggle(isOn: Binding(get: { p.nameMaker }, set: { v in change { $0.nameMaker = v } })) {
-                    Text(t("name_maker"))
-                    Text(verbatim: "Apple \(PhoneName.model)")
-                }
+                MakerToggle()
             } footer: { Text(t("name_hint")) }
             .listRowBackground(RowBackground())
 

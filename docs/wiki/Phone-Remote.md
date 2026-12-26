@@ -180,6 +180,7 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **You decide:** *App settings → Name of this device* offers the model (recommended), the name from the Android settings or one of your own. A name given on the PC comes first.
 - **Maker in front, if you like:** a new switch turns “Pixel 8” into “Google Pixel 8” and “iPhone 17 Pro” into “Apple iPhone 17 Pro”. It is there on Android and on the iPhone, and off at first.
 - **No pairing again:** phones that are already paired report it the next time they reach the PC. From now on they also report a new name or a new Android version.
+- **iPhone: maker switch in plain sight:** “Show the maker before the model” is now right in *App settings*, not only behind “Name of this device”. When your phone goes by its own name, the switch says that it changes nothing at the moment. Android says so too. (2.9.3)
 
 ## Messenger between PC and phones, end-to-end encrypted (2.5.8)
 

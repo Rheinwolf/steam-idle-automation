@@ -146,7 +146,9 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 radio("${t("name_model")}: $phone ${t("ios_recommended")}", p.nameFrom == "model") { put(p.copy(nameFrom = "model")) }
                 radio("${t("name_sys")}: ${system.ifEmpty { t("name_none") }}", p.nameFrom == "system") { put(p.copy(nameFrom = "system")) }
                 radio(t("name_own") + if (p.nameOwn.isEmpty()) "" else ": ${p.nameOwn}", p.nameFrom == "own") { naming = true }
-                switch(t("name_maker"), p.nameMaker, ThisPhone.full) { put(p.copy(nameMaker = it)) }
+                // it only counts for the model, not for a name (v2.9.3)
+                val named = ThisPhone.of(p.nameFrom, p.nameOwn, system, "").isNotEmpty()
+                switch(t("name_maker"), p.nameMaker, if (named) t("name_maker_off") else ThisPhone.full) { put(p.copy(nameMaker = it)) }
             }
         }
         if (m.pcs.size > 1 && p.overview) item {

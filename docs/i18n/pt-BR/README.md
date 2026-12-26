@@ -472,6 +472,7 @@ steam-idle serve playtime
 | 2.9.0 | App Android: demonstração sem PC, pronto para o Google Play | ✅ |
 | 2.9.1 | Assistente de configuração: as configurações mais importantes, passo a passo | ✅ |
 | 2.9.2 | Caçador de ranking: cada próxima posição, mesmo bem abaixo do top 100 | ✅ |
+| 2.9.3 | App de celular: valores longos não espremem mais o texto | ✅ |
 
 ## Comunidade
 

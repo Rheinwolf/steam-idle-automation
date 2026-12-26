@@ -180,6 +180,7 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Karar sizin:** *Uygulama ayarları → Bu cihazın adı* modeli (önerilir), Android ayarlarındaki adı ya da kendi adınızı sunar. Bilgisayarda verilen ad önceliklidir.
 - **İsterseniz üreticiyle:** yeni bir anahtar “Pixel 8” adını “Google Pixel 8”, “iPhone 17 Pro” adını “Apple iPhone 17 Pro” yapar. Android'de ve iPhone'da vardır, başlangıçta kapalıdır.
 - **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
+- **iPhone: üretici anahtarı göz önünde:** “Modelden önce üreticiyi göster” artık yalnızca “Bu cihazın adı” arkasında değil, doğrudan *Uygulama ayarları* içinde. Telefonun kendi adı varsa anahtar şu anda bir şey değiştirmediğini söyler. Android de bunu söyler. (2.9.3)
 
 ## PC ile telefonlar arasında uçtan uca şifreli mesajlaşma (2.5.8)
 

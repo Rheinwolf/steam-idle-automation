@@ -180,6 +180,7 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Ty decydujesz:** *Ustawienia aplikacji → Nazwa tego urządzenia* oferują model (zalecane), nazwę z ustawień Androida albo własną. Nazwa nadana na komputerze ma pierwszeństwo.
 - **Z producentem, jeśli chcesz:** nowy przełącznik zmienia „Pixel 8” w „Google Pixel 8”, a „iPhone 17 Pro” w „Apple iPhone 17 Pro”. Jest na Androidzie i na iPhonie, na początku wyłączony.
 - **Bez ponownego parowania:** sparowane już telefony zgłoszą to, gdy następnym razem połączą się z komputerem. Od teraz zgłaszają też nową nazwę lub nową wersję Androida.
+- **iPhone: przełącznik producenta na widoku:** „Pokazuj producenta przed modelem” jest teraz bezpośrednio w sekcji *Ustawienia aplikacji*, a nie tylko za „Nazwa tego urządzenia”. Jeśli telefon ma własną nazwę, przełącznik informuje, że teraz niczego nie zmienia. Android też to pokazuje. (2.9.3)
 
 ## Komunikator między komputerem a telefonami, szyfrowany end-to-end (2.5.8)
 

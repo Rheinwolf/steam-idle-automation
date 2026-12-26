@@ -93,20 +93,21 @@ class RowsScope {
             var open by remember { mutableStateOf(false) }
             SegmentedListItem(
                 onClick = { open = true }, shapes = s, colors = colors,
-                trailingContent = {
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Beside({ Text(title) }, Modifier.weight(1f)) {
+                        Text(all.firstOrNull { it.first == value }?.second ?: "$value", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    }
                     Box {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(all.firstOrNull { it.first == value }?.second ?: "$value", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                            Sym(R.drawable.ic_expand_more)
-                        }
+                        Sym(R.drawable.ic_expand_more, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         DropdownMenu(open, { open = false }, shape = MaterialTheme.shapes.large) {
                             all.forEach { (v, label) ->
                                 DropdownMenuItem({ Text(label) }, { open = false; set(v) }, trailingIcon = if (v == value) ({ Sym(R.drawable.ic_check) }) else null)
                             }
                         }
                     }
-                },
-            ) { Text(title) }
+                }
+            }
         }
     }
 

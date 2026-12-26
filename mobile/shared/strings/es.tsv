@@ -625,6 +625,7 @@ name_auto	Automático: nombre de Ajustes o, si no, el modelo
 name_model	Siempre el modelo
 name_own	Un nombre propio
 name_maker	Mostrar el fabricante antes del modelo
+name_maker_off	Ahora mismo no cambia nada, porque no se muestra el modelo.
 name_hint	Así aparece este dispositivo en el PC. Un nombre puesto en el PC tiene prioridad.
 name_sys	Nombre de Ajustes
 name_none	aún desconocido

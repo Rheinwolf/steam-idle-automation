@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.9.3] – 2026-12-26
+
+### Düzeltildi – Telefon uygulaması: uzun değerler artık metni ezmiyor
+- **Android ayarları yeniden okunabilir:** uzun bir değerin yanında, önündeki metin her satırda tek harfle duruyordu. Böyle bir değer artık alta geçiyor; kısalar sağda kalıyor. Uygulama ve mesajlaşma ayarlarındaki her seçim, 17 dilin hepsinde, dar ekranda ve büyük yazıyla denetlendi.
+- **iPhone: üretici anahtarı göz önünde:** “Modelden önce üreticiyi göster” artık yalnızca “Bu cihazın adı” arkasında değil, doğrudan *Uygulama ayarları* içinde. Telefonun kendi adı varsa anahtar şu anda bir şey değiştirmediğini söyler. Android de bunu söyler.
+
 ## [2.9.2] – 2026-12-26
 
 ### Yeni – Sıralama avcısı: ilk 100’ün çok altında bile bir sonraki her sıra

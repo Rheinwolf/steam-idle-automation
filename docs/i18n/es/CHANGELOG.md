@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Corregido – App del móvil: los valores largos ya no aplastan el texto
+- **Los ajustes de Android vuelven a leerse:** junto a un valor largo, el texto anterior aparecía con una letra por línea. Ahora ese valor pasa debajo; los cortos siguen a la derecha. Comprobado con cada opción de los ajustes de la app y del mensajero en los 17 idiomas, en una pantalla estrecha con letra grande.
+- **iPhone: el interruptor del fabricante, a la vista:** «Mostrar el fabricante antes del modelo» está ahora directamente en *Ajustes de la app*, no solo detrás de «Nombre de este dispositivo». Si tu teléfono usa un nombre propio, el interruptor avisa de que ahora mismo no cambia nada. Android también lo indica.
+
 ## [2.9.2] – 2026-12-26
 
 ### Nuevo – Cazador de rangos: cada puesto siguiente, también muy por debajo del top 100

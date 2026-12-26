@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Fixed – Phone app: long values no longer squash the text
+- **Android settings readable again:** next to a long value such as “Off, but still tell me about new versions”, the words before it stood one letter per line. Such a value now goes below them; short ones stay on the right. Checked for every choice in the app and messenger settings in all 17 languages, on a narrow screen with large text.
+- **iPhone: maker switch in plain sight:** “Show the maker before the model” is now right in *App settings*, not only behind “Name of this device”. When your phone goes by its own name, the switch says that it changes nothing at the moment. Android says so too.
+
 ## [2.9.2] – 2026-12-26
 
 ### Added – Rank hunter: every next place, also far below the top 100

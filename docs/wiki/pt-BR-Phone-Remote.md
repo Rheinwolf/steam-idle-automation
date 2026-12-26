@@ -180,6 +180,7 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
 - **Com o fabricante, se quiser:** uma nova chave transforma “Pixel 8” em “Google Pixel 8” e “iPhone 17 Pro” em “Apple iPhone 17 Pro”. Ela existe no Android e no iPhone e começa desativada.
 - **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+- **iPhone: a opção do fabricante à vista:** “Mostrar o fabricante antes do modelo” agora fica direto em *Configurações do app*, e não só atrás de “Nome deste aparelho”. Se o seu celular usa um nome próprio, a opção avisa que no momento não muda nada. O Android também avisa. (2.9.3)
 
 ## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (2.5.8)
 

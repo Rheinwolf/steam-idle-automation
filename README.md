@@ -482,6 +482,7 @@ steam-idle serve playtime
 | 2.9.0 | Android app: demo without a PC, ready for Google Play | ✅ |
 | 2.9.1 | Setup assistant: step by step through the most important settings | ✅ |
 | 2.9.2 | Rank hunter: every next place, also far below the top 100 | ✅ |
+| 2.9.3 | Phone app: long values no longer squash the text | ✅ |
 
 ## For developers
 

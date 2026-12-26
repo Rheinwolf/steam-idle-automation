@@ -180,6 +180,7 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Du entscheidest:** *App-Einstellungen → Name dieses Geräts* bietet das Modell (empfohlen), den Namen aus den Android-Einstellungen oder einen eigenen. Ein Name, der am PC vergeben wurde, geht vor.
 - **Auf Wunsch mit Hersteller:** Ein neuer Schalter macht aus „Pixel 8“ ein „Google Pixel 8“ und aus „iPhone 17 Pro“ ein „Apple iPhone 17 Pro“. Es gibt ihn auf Android und auf dem iPhone, anfangs ist er aus.
 - **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
+- **iPhone: Hersteller-Schalter ohne Versteckspiel:** „Hersteller vor dem Modell anzeigen“ steht jetzt direkt in den *App-Einstellungen*, nicht nur hinter „Name dieses Geräts“. Hat dein Handy einen eigenen Namen, sagt der Schalter dazu, dass er gerade nichts ändert. Android sagt das jetzt auch. (2.9.3)
 
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (2.5.8)
 

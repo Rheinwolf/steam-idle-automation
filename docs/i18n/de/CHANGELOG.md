@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [2.9.3] – 2026-12-26
+
+### Behoben – Handy-App: Lange Werte zerquetschen den Text nicht mehr
+- **Android-Einstellungen wieder lesbar:** Neben einem langen Wert wie „Aus, aber über neue Versionen Bescheid sagen“ stand der Text davor Buchstabe für Buchstabe untereinander. So ein Wert rutscht jetzt darunter, kurze bleiben rechts. Geprüft für jede Auswahl in den App- und Messenger-Einstellungen in allen 17 Sprachen, auf schmalem Bildschirm mit großer Schrift.
+- **iPhone: Hersteller-Schalter ohne Versteckspiel:** „Hersteller vor dem Modell anzeigen“ steht jetzt direkt in den *App-Einstellungen*, nicht nur hinter „Name dieses Geräts“. Hat dein Handy einen eigenen Namen, sagt der Schalter dazu, dass er gerade nichts ändert. Android sagt das jetzt auch.
+
 ## [2.9.2] – 2026-12-26
 
 ### Neu – Ranglisten-Jäger: jeder nächste Platz, auch weit unter den Top 100
