@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.2] – 2026-12-26
+
+### Toegevoegd – Het logboek op de telefoon is live en zo lang als je wilt
+- **In realtime:** een nieuwe regel staat op je telefoon op het moment dat de pc hem schrijft, ook onderweg via je Cloudflare-postbus. Tot nu toe kwamen er om de paar seconden hele pakketten regels.
+- **Zoveel regels als je wilt:** kies 100, 200, 500, 1000, 2000, 5000 of alles uit het logbestand, bovenaan de logpagina. Alles raast voorbij, en zelfs een enorm bestand staat snel op het scherm.
+- **Het hele logbestand:** de telefoon toont nu wat de pc in zijn logbestand schrijft, niet alleen de regels in het programmavenster. Je kunt terugschakelen en kiezen tussen live, elke 3, 5 of 15 seconden, of alleen met de hand.
+- **Wat je nodig hebt:** pc en telefoon-app vanaf deze versie. Bij een oudere pc zoekt de pagina elke 3 seconden naar nieuwe regels.
+
 ## [5.1.1] – 2026-12-26
 
 ### Toegevoegd – De iPhone toont zijn eigen naam, en de gekozen decimalen gelden overal

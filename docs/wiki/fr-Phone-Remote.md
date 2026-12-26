@@ -76,6 +76,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Plus de « vide » à tort :** La page disait « Le journal est vide » même pendant le chargement ou quand le PC ne répondait pas. Elle dit maintenant ce qui se passe et pourquoi. Sur l'iPhone, l'arrière-plan remplit de nouveau toute la largeur.
 - **Tout est réglable :** Vitesse (ou aucun spectacle), une fois par visite ou à chaque fois, vert, ambre, blanc ou la couleur de l'app, nombre de lignes, taille du texte et retour à la ligne.
 
+### Le journal sur le téléphone est en direct et aussi long que vous voulez (5.1.2)
+
+- **En temps réel :** une nouvelle ligne apparaît sur le téléphone au moment où le PC l'écrit, aussi en déplacement via votre boîte aux lettres Cloudflare. Jusqu'ici, des paquets entiers de lignes arrivaient toutes les quelques secondes.
+- **Autant de lignes que vous voulez :** choisissez 100, 200, 500, 1000, 2000, 5000 ou tout le fichier journal, en haut de la page du journal. Tout défile, et même un fichier énorme est vite à l'écran.
+- **Le fichier journal entier :** le téléphone montre maintenant ce que le PC écrit dans son fichier journal, pas seulement les lignes de la fenêtre du programme. Vous pouvez revenir en arrière et choisir en direct, toutes les 3, 5 ou 15 secondes, ou seulement à la main.
+- **Ce qu'il faut :** le PC et l'application à partir de cette version. Avec un PC plus ancien, la page cherche de nouvelles lignes toutes les 3 secondes.
+
 ## Application Android : entièrement refaite dans le style Pixel (4.8.8)
 
 - **Les briques de Google :** L'application Android utilise maintenant le design le plus récent de Google, Material 3 Expressive : les couleurs de votre fond d'écran, de grands chiffres, des vagues de progression animées et de vraies images de jeux. Elle ressemble aux applications d'un Pixel et bouge comme elles.

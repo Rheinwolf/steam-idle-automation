@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.1.2] – 2026-12-26
+
+### Aggiunto – Il log sul telefono è dal vivo e lungo quanto vuoi
+- **In tempo reale:** una nuova riga appare sul telefono nel momento in cui il PC la scrive, anche fuori casa tramite la tua casella Cloudflare. Finora arrivavano interi pacchetti di righe ogni pochi secondi.
+- **Quante righe vuoi:** scegli 100, 200, 500, 1000, 2000, 5000 o tutto il file di log, in alto nella pagina del log. Tutto scorre veloce, e anche un file enorme è presto sullo schermo.
+- **L'intero file di log:** il telefono mostra ora ciò che il PC scrive nel suo file di log, non solo le righe nella finestra del programma. Puoi tornare indietro e scegliere dal vivo, ogni 3, 5 o 15 secondi, o solo a mano.
+- **Che cosa serve:** PC e app a partire da questa versione. Con un PC più vecchio la pagina cerca nuove righe ogni 3 secondi.
+
 ## [5.1.1] – 2026-12-26
 
 ### Aggiunto – L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque

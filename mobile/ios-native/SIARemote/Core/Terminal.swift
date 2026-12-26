@@ -7,65 +7,89 @@ struct LogPage: Equatable {
     var to = 0, start = 0, end = 0
     /// Changes when the PC program starts again; "" = a PC before v4.8.6, which sends the whole log at once.
     var run = ""
+    /// `file` or `app` = where the lines come from, "" = a PC before v5.1.2; `size` in bytes and `level` belong to the file.
+    var src = "", size = 0, level = ""
 
     init(_ j: JSON) {
         lines = (j["lines"] as? [Any] ?? []).reversed().map { "\($0)" }
         to = J.i(j["to"]); start = J.i(j["start"]); end = J.i(j["end"]); run = J.s(j["run"])
+        src = J.s(j["src"]); size = J.i(j["size"]); level = J.s(j["level"])
     }
 }
 
-/// The log as a terminal (v4.8.6). It loads the real log piece by piece and lets it rush through; every status
-/// line says something measured, and the percentage counts lines. Android: `Terminal.kt`.
+/// The log as a terminal (v4.8.6, live since v5.1.2). It loads the real log piece by piece and lets it rush through;
+/// every status line says something measured, and the percentage counts lines. Android: `Terminal.kt`.
 @MainActor @Observable
 final class Terminal {
     enum Phase { case idle, loading, live, failed }
     enum Kind { case command, ok, failed, log }
     struct Row: Identifiable, Equatable { let id: Int; let kind: Kind; let text: String }
-    /// `after` nil = the newest lines.
-    typealias Fetch = (_ n: Int, _ after: Int?) async throws -> LogPage
+    /// Fifty lines that are drawn as one text: a hundred thousand lines stay fluent, because only the last block changes.
+    struct Block: Identifiable, Equatable {
+        let id: Int
+        var rows: [Row]
+        static func == (a: Block, b: Block) -> Bool { a.id == b.id && a.rows.count == b.rows.count } // it only ever grows
+    }
+    /// `after` nil = the newest lines. The PC may take up to `wait` seconds until there is a new one.
+    typealias Fetch = (_ n: Int, _ after: Int?, _ wait: Int) async throws -> LogPage
 
     static let keep = 2000
-    private static let ticks = 30
+    /// Lines on the screen when everything is wanted; the log of the PC is split long before.
+    static let keepAll = 150_000
+    /// What a PC before v5.1.2 gives at once.
+    static let old = 1000
+    /// Seconds the PC may wait for the next line; the direct way gives up after 12.
+    static let wait = 8
+    private static let tick = 0.033, show = 12, slow = 3.0, block = 50
 
-    private(set) var rows: [Row] = []
+    private(set) var blocks: [Block] = []
     private(set) var phase = Phase.idle
     /// Lines on the screen and lines wanted; 0 wanted = not known yet.
     private(set) var printed = 0
     private(set) var goal = 0
 
+    var rows: [Row] { blocks.flatMap(\.rows) }
+    var lastId: Int? { blocks.last?.rows.last?.id }
     var percent: Int? { phase == .live ? 100 : (goal > 0 ? min(100, printed * 100 / goal) : nil) }
-    var text: String { rows.filter { $0.kind == .log }.map(\.text).joined(separator: "\n") }
+    var known: [String] { blocks.flatMap { $0.rows.filter { $0.kind == .log }.map(\.text) } }
 
     @ObservationIgnored private var waiting: [Row] = []
+    /// So many of `waiting` are already on the screen.
+    @ObservationIgnored private var shown = 0
+    @ObservationIgnored private var onScreen = 0
+    @ObservationIgnored private var limit = Terminal.keep
     @ObservationIgnored private var pump: Task<Void, Never>?
     @ObservationIgnored private var speed = 0
     @ObservationIgnored private var visit = 0
     @ObservationIgnored private var count = 0
     @ObservationIgnored private var run = ""
     @ObservationIgnored private var next = 0
-    @ObservationIgnored private var asking = false
+    /// For a PC without numbers: always the same amount, so the overlap is found.
+    @ObservationIgnored private var amount = 0
 
     /// Forgets everything, also a load that is still running.
     func reset() {
         visit += 1
         pump?.cancel(); pump = nil
-        rows = []; waiting = []; printed = 0; goal = 0; run = ""; next = 0; phase = .idle; asking = false
+        blocks = []; waiting = []; shown = 0; onScreen = 0; printed = 0; goal = 0; run = ""; next = 0; phase = .idle
     }
 
-    /// `speed`: lines per second, 0 = at once. `facts` is asked after the first answer, when the way is known.
-    func load(lines wanted: Int, speed: Int, facts: () -> [String], reason: (Error) -> String, fetch: Fetch) async {
+    /// `lines`: how many, 0 = everything. `speed`: lines per second, 0 = at once. `facts` is asked after the first answer, when the way is known.
+    func load(lines: Int, speed: Int, facts: (LogPage) -> [String], reason: (Error) -> String, fetch: Fetch) async {
         reset()
-        let mine = visit, clock = ContinuousClock(), begin = clock.now
+        let mine = visit, clock = ContinuousClock(), begin = clock.now, wanted = lines > 0 ? lines : Int.max
         self.speed = speed; phase = .loading
+        amount = min(wanted, Self.old)
+        limit = lines > 0 ? max(Self.keep, 2 * lines) : Self.keepAll
         put(.command, "load last protocol")
         do {
-            let head = try await fetch(1, nil)
+            let head = try await fetch(1, nil, 0)
             guard mine == visit else { return }
             let ms = Int(((clock.now - begin) / .milliseconds(1)).rounded())
-            for line in facts() { put(.ok, line) }
+            for line in facts(head) { put(.ok, line) }
             put(.ok, t("term_answer", "\(ms)"))
             if head.run.isEmpty {
-                let all = try await fetch(wanted, nil).lines
+                let all = try await fetch(amount, nil, 0).lines
                 guard mine == visit else { return }
                 goal = all.count
                 put(.ok, t("term_found", "\(all.count)", "\(all.count)"))
@@ -74,9 +98,9 @@ final class Terminal {
                 goal = min(wanted, head.end - head.start)
                 put(.ok, t("term_found", "\(head.end - head.start)", "\(goal)"))
                 run = head.run; next = head.end - goal
-                let step = max(25, (goal + 9) / 10)
+                let step = min(2000, max(25, (goal + 9) / 10))
                 while next < head.end {
-                    let piece = try await fetch(min(step, head.end - next), next)
+                    let piece = try await fetch(min(step, head.end - next), next, 0)
                     guard mine == visit else { return }
                     guard piece.run == run, piece.to > next else { break } // started again meanwhile: follow() notices
                     piece.lines.forEach { put(.log, $0) }
@@ -95,18 +119,45 @@ final class Terminal {
         }
     }
 
-    /// Adds what is new. false = the PC program was started again, load anew.
-    func follow(lines wanted: Int, fetch: Fetch) async -> Bool {
-        guard phase == .live, !asking else { return true }
-        asking = true
-        let mine = visit
-        defer { if mine == visit { asking = false } }
-        guard let got = try? await fetch(run.isEmpty ? wanted : 200, run.isEmpty ? nil : next), mine == visit else { return true }
-        if got.run != run { return false }
-        let known = run.isEmpty ? (rows + waiting).filter { $0.kind == .log }.map(\.text) : []
-        Self.news(known, got.lines).forEach { put(.log, $0) }
-        next = got.to
+    /// Stays with the log: the PC answers in the moment it writes the next line. `every`: seconds between two looks, 0 = live.
+    /// `pause`: the shortest time between two questions in seconds. Ends with false when the PC program was started again
+    /// (load anew), with true when somebody else loads or the page is left.
+    func live(every: Int, pause: () -> Double, calm: Bool, fetch: Fetch) async -> Bool {
+        guard phase == .live else { return true }
+        let mine = visit, clock = ContinuousClock()
+        speed = calm ? 0 : 1
+        while !Task.isCancelled {
+            let begin = clock.now, wait = every == 0 ? Self.wait : 0
+            let got = await follow(wait: wait, fetch: fetch)
+            if mine != visit || Task.isCancelled { return true }
+            guard let got else { return false }
+            let took = (clock.now - begin) / .seconds(1)
+            // nothing new, and yet the PC did not wait: an older one, or too many phones wait there already
+            let asks = wait > 0 && (got > 0 || got == 0 && took >= Double(wait) / 2)
+            let rest = (asks ? pause() : (every > 0 ? Double(every) : Self.slow)) - took
+            try? await Task.sleep(for: .seconds(max(asks ? 0 : 0.2, rest)))
+        }
         return true
+    }
+
+    /// Adds what is new and says how much, -1 = the PC did not answer, nil = the PC program was started again, load anew.
+    func follow(wait: Int, fetch: Fetch) async -> Int? {
+        guard phase == .live else { return 0 }
+        let mine = visit
+        guard let got = try? await fetch(run.isEmpty ? amount : Self.old, run.isEmpty ? nil : next, run.isEmpty ? 0 : wait) else { return -1 }
+        if mine != visit || Task.isCancelled { return 0 }
+        if got.run != run { return nil }
+        let new = Self.news(run.isEmpty ? known + waiting[shown...].filter { $0.kind == .log }.map(\.text) : [], got.lines)
+        new.forEach { put(.log, $0) }
+        next = got.to
+        return new.count
+    }
+
+    /// Text for the clipboard, and says in the terminal how many lines that were.
+    func copy() -> String {
+        let all = known
+        put(.ok, t("term_copied", "\(all.count)"))
+        return all.joined(separator: "\n")
     }
 
     /// For a PC without numbers: what `now` has after the end of `known`.
@@ -123,20 +174,35 @@ final class Terminal {
         if pump == nil { pump = Task { await self.printOut() } }
     }
 
+    /// Shows what waits. It goes by the clock and not by its own ticks, so a slow phone is not late.
     private func printOut() async {
-        let mine = visit
-        while mine == visit, !waiting.isEmpty {
-            show(max(1, speed / Self.ticks))
-            try? await Task.sleep(for: .seconds(1) / Self.ticks)
+        let mine = visit, clock = ContinuousClock()
+        var last = clock.now - .seconds(Self.tick), owed = 0.0
+        while mine == visit, shown < waiting.count {
+            let now = clock.now, seconds = (now - last) / .seconds(1)
+            last = now
+            // loading: a huge log rushes faster, the show never takes much longer than 12 seconds;
+            // live: what came at once trickles out within half a second
+            owed += phase == .live ? max(1, Double(waiting.count - shown) * seconds * 2) : Double(max(speed, goal / Self.show)) * seconds
+            if owed >= 1 { show(Int(owed)); owed -= owed.rounded(.down) }
+            try? await Task.sleep(for: .seconds(Self.tick))
         }
         if mine == visit { pump = nil }
     }
 
     private func show(_ n: Int) {
-        let out = waiting.prefix(n)
-        waiting.removeFirst(out.count)
-        rows += out
-        printed += out.filter { $0.kind == .log }.count
-        if rows.count > Self.keep { rows.removeFirst(rows.count - Self.keep) }
+        let out = waiting[shown..<min(waiting.count, shown + n)]
+        shown += out.count
+        for row in out {
+            if let i = blocks.indices.last, blocks[i].rows.count < Self.block { blocks[i].rows.append(row) } else { blocks.append(Block(id: row.id, rows: [row])) }
+            if row.kind == .log { printed += 1 }
+        }
+        onScreen += out.count
+        if shown == waiting.count { waiting = []; shown = 0 }
+        if onScreen > limit + limit / 10 {
+            var gone = 0
+            while onScreen - blocks[gone].rows.count >= limit { onScreen -= blocks[gone].rows.count; gone += 1 }
+            blocks.removeFirst(gone)
+        }
     }
 }

@@ -448,33 +448,19 @@ term_amber	Bursztyn jak w 1983
 term_white	Biały
 term_app	Kolor aplikacji
 term_wrap	Zawijaj długie wiersze
-term_way	Droga do komputera: %1$s
-term_sealed	Szyfrowanie: %1$s
-term_unsealed	brak
-term_answer	Komputer odpowiedział po %1$s ms
-term_found	Wiersze na komputerze: %1$s, wczytuję %2$s
-term_done	Wczytane wiersze: %1$s w %2$s s
-term_failed	Nie wczytano: %1$s
-term_live	na żywo
-term_reload	Wczytaj ponownie
-term_pause	Przestań śledzić
-term_resume	Do najnowszego wiersza
-term_copy	Kopiuj dziennik
-term_title	Dziennik jako terminal
-term_replay	Wczytaj i przewiń
-term_once	Raz na wizytę u komputera
-term_always	Przy każdym otwarciu
-term_speed	Prędkość
-term_slow	Do czytania
-term_normal	Szybko
-term_fast	Matrix
-term_instant	Od razu, bez pokazu
-term_color	Kolory
-term_green	Hakerska zieleń
-term_amber	Bursztyn jak w 1983
-term_white	Biały
-term_app	Kolor aplikacji
-term_wrap	Zawijaj długie wiersze
+term_all	Wszystko
+term_all_long	Cały plik dziennika
+term_source	Źródło
+term_src_file	Cały plik dziennika
+term_src_app	Tylko wiersze z okna programu
+term_new	Nowe wiersze
+term_now	Na żywo, w czasie rzeczywistym
+term_every_s	Co %1$s s
+term_by_hand	Tylko gdy wczytam ponownie
+term_file	Plik dziennika: %1$s MB
+term_important	Komputer zapisuje w nim tylko ważne wiersze
+term_no_file	Komputer nie zapisuje pliku dziennika, to są wiersze z jego okna
+term_copied	Skopiowane wiersze: %1$s
 # v4.8.8
 back	Wstecz
 allow	Zezwól

@@ -50,7 +50,12 @@ struct AppPrefs: Codable, Equatable {
 
     // ---- behaviour ----
     var refreshSeconds = 3
-    var logLines = 200
+    /// Lines of the log to load (v5.1.2: `logChoices`, 0 = everything), from the `file` or only what the `app` shows
+    var logLines = 500
+    var logSource = "file"
+    /// New lines: 0 = live, every so many seconds or -1 = by hand
+    var logEvery = 0
+    static let logChoices = [100, 200, 500, 1000, 2000, 5000, 0], logPaces = [0, 3, 5, 15, -1]
     var logFontSize = 11.5
     /// The log as a terminal (v4.8.6): it runs through `once` per visit to the PC or `always` when it opens,
     /// `termSpeed` lines per second (60 · 150 · 400, 0 = at once), in `green` · `amber` · `white` · `app`
@@ -132,7 +137,11 @@ struct AppPrefs: Codable, Equatable {
         backgroundSpeed = min(3, max(0.25, v(.backgroundSpeed, d.backgroundSpeed)))
         showCovers = v(.showCovers, d.showCovers); progressStyle = v(.progressStyle, d.progressStyle)
         refreshSeconds = min(60, max(1, v(.refreshSeconds, d.refreshSeconds)))
-        logLines = min(1000, max(20, v(.logLines, d.logLines))); logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
+        let wanted = v(.logLines, d.logLines) // until v5.1.1 any number from 20 to 1000
+        logLines = wanted <= 0 ? 0 : Self.logChoices.first { $0 >= wanted } ?? 5000
+        logSource = v(.logSource, d.logSource) == "app" ? "app" : "file"
+        logEvery = v(.logEvery, d.logEvery); if !Self.logPaces.contains(logEvery) { logEvery = 0 }
+        logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
         termReplay = v(.termReplay, d.termReplay) == "always" ? "always" : "once"
         termSpeed = v(.termSpeed, d.termSpeed); if ![0, 60, 400].contains(termSpeed) { termSpeed = 150 }
         termColor = v(.termColor, d.termColor); if !["amber", "white", "app"].contains(termColor) { termColor = "green" }
@@ -162,13 +171,14 @@ struct AppPrefs: Codable, Equatable {
 
     /// Puts every design setting back to the recommended value (start screen, PCs, the way to them, the name of the phone and the messenger stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen, name = (nameFrom, nameOwn, nameSettings)
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen, name = (nameFrom, nameOwn, nameSettings), lines = (logLines, logSource, logEvery)
         let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
         (pingCount, pingJokes, logOthers, logTests, updateTell) = log
         (pingBoth, pingDir, pingPeriod, pingId) = history
         netSeen = seen
+        (logLines, logSource, logEvery) = lines
         (nameFrom, nameOwn, nameSettings) = name
         (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade) = chat
     }

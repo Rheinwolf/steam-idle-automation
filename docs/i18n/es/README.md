@@ -448,6 +448,7 @@ steam-idle serve playtime
 | 5.0.9 | Corregido: El Setup ya no se rinde por un programa que ya ha terminado | ✅ |
 | 5.1.0 | Vincular un móvil desde cualquier lugar, con datos móviles y con una VPN activa | ✅ |
 | 5.1.1 | El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes | ✅ |
+| 5.1.2 | El registro en el móvil va en directo y es tan largo como quieras | ✅ |
 
 ## Comunidad
 

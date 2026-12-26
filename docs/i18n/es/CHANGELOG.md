@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.1.2] – 2026-12-26
+
+### Añadido – El registro en el móvil va en directo y es tan largo como quieras
+- **En tiempo real:** una línea nueva aparece en el móvil en el momento en que el PC la escribe, también fuera de casa a través de tu buzón de Cloudflare. Hasta ahora llegaban paquetes enteros de líneas cada pocos segundos.
+- **Tantas líneas como quieras:** elige 100, 200, 500, 1000, 2000, 5000 o todo el archivo de registro, arriba en la página del registro. Todo pasa volando, y hasta un archivo enorme aparece rápido en pantalla.
+- **El archivo de registro completo:** el móvil muestra ahora lo que el PC escribe en su archivo de registro, no solo las líneas de la ventana del programa. Puedes volver a lo anterior y elegir en directo, cada 3, 5 o 15 segundos, o solo a mano.
+- **Qué necesita:** el PC y la app desde esta versión. Con un PC más antiguo, la página busca líneas nuevas cada 3 segundos.
+
 ## [5.1.1] – 2026-12-26
 
 ### Añadido – El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes

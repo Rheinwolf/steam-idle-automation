@@ -6,6 +6,7 @@ import io.github.rheinwolf.steamidle.remote.core.Boom
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
 import io.github.rheinwolf.steamidle.remote.core.Letter
+import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
@@ -40,7 +41,11 @@ import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -220,25 +225,78 @@ class CoreTest {
         for (bad in listOf("https://s.team.evil/q/1/1", "http://s.team/q/1/1", "https://s.team/q/1/1?x")) assertEquals("", url(bad))
     }
 
-    @Test fun terminal() = runBlocking {
-        val lines = (1..90).map { "10:00:00  Zeile $it" }
-        var run = "r1"; var end = 90
-        val fetch: suspend (Int, Int?) -> LogPage = { n, after ->
-            val from = after ?: (end - n)
-            val to = minOf(end, from + n)
-            LogPage((from until to).map { lines.getOrElse(it) { i -> "neu $i" } }, to, 0, end, run)
+    /** A PC with a log that grows; it waits like the real one when [patient]. */
+    private class LogPc(var end: Int = 90, val patient: Boolean = true) : LogFetch {
+        var run = "r1"; val asked = mutableListOf<Int>()
+        fun line(i: Int) = "10:00:00  Zeile ${i + 1}"
+        override suspend fun get(n: Int, after: Int?, wait: Int): LogPage {
+            asked += wait
+            if (patient) withTimeoutOrNull(wait * 100L) { while (after == end) delay(5) }
+            val from = after ?: maxOf(0, end - n); val to = minOf(end, from + minOf(n, 700))
+            return LogPage((from until to).map(::line), to, 0, end, run, "file", 1_500_000, "all")
         }
-        val term = LogTerminal()
-        term.load(60, 0, { listOf("Weg") }, { "x" }, fetch)
+    }
+
+    @Test fun terminal() = runBlocking {
+        val pc = LogPc(); val term = LogTerminal()
+        term.load(60, 0, { listOf("Weg ${it.src}") }, { "x" }, pc)
         assertEquals(Term.Live, term.phase); assertEquals(60, term.printed); assertEquals(100, term.percent)
-        assertEquals(lines.takeLast(60), term.text.lines())
-        end = 92
-        assertTrue(term.follow(60, fetch)); assertEquals("neu 91", term.text.lines().last()); assertTrue(term.follow(60, fetch)); assertEquals(62, term.printed)
-        run = "r2"
-        assertFalse(term.follow(60, fetch))
-        term.load(60, 0, { emptyList() }, { "weg" }) { _, _ -> throw java.io.IOException() }
+        assertEquals((30 until 90).map(pc::line), term.known()); assertEquals("Weg file", term.rows[1].text)
+        pc.end = 92
+        assertEquals(2, term.follow(0, pc)); assertEquals(pc.line(91), term.known().last()); assertEquals(0, term.follow(0, pc)); assertEquals(62, term.printed)
+        assertEquals(listOf(pc.line(90), pc.line(91)), term.copy(50).lines()) // only what fits, and it says so
+        assertEquals(RowKind.Ok, term.rows.last().kind); assertTrue("2" in term.rows.last().text)
+        pc.run = "r2"
+        assertNull(term.follow(0, pc))
+        val old = LogPc().apply { run = "" } // before v4.8.6: no numbers, always the newest lines
+        term.load(60, 0, { emptyList() }, { "x" }, old); old.end += 2
+        assertEquals(2, term.follow(0, old)); assertEquals(0, term.follow(0, old)); assertEquals(62, term.printed)
+        term.load(60, 0, { emptyList() }, { "weg" }) { _, _, _ -> throw java.io.IOException() }
         assertEquals(Term.Failed, term.phase); assertEquals(RowKind.Failed, term.rows.last().kind)
         assertEquals(listOf("c", "d"), LogTerminal.news(listOf("a", "b"), listOf("b", "c", "d")))
+    }
+
+    @Test fun terminalLoadsEverything() = runBlocking {
+        val pc = LogPc(30_000); val term = LogTerminal()
+        term.load(0, 0, { emptyList() }, { "x" }, pc) // the PC gives 700 lines at most per answer
+        assertEquals(30_000, term.printed); assertEquals((0 until 30_000).map(pc::line), term.known())
+        pc.end = 300
+        val began = System.currentTimeMillis()
+        term.load(0, 400, { emptyList() }, { "x" }, pc)
+        assertTrue(System.currentTimeMillis() - began in 500..3000); assertEquals(300, term.printed)
+        term.load(100, 0, { emptyList() }, { "x" }, pc)
+        repeat(9) { pc.end += 300; term.follow(0, pc) }
+        assertTrue(term.rows.size in 2000..2200); assertEquals(pc.line(pc.end - 1), term.known().last()) // old lines go
+    }
+
+    @Test fun terminalIsLive() = runBlocking {
+        val pc = LogPc(); val term = LogTerminal()
+        term.load(20, 0, { emptyList() }, { "x" }, pc)
+        val job = launch { term.live(0, { 10 }, false, pc) }
+        delay(100); assertEquals(LogTerminal.WAIT, pc.asked.last()) // the question lies there and waits
+        repeat(3) {
+            pc.end++; delay(150)
+            assertEquals(pc.line(pc.end - 1), term.known().last())
+        }
+        val questions = pc.asked.size
+        assertTrue("$questions", questions < 12)
+        pc.end += 10; delay(60); assertTrue(term.known().size in 23..32); delay(700); assertEquals(33, term.known().size) // they come one after the other
+        pc.run = "r2"; pc.end++
+        withTimeout(2000) { job.join() }
+        val old = LogPc(patient = false) // a PC that does not know how to wait is not asked without a break
+        term.load(20, 0, { emptyList() }, { "x" }, old)
+        val before = old.asked.size
+        val second = launch { term.live(0, { 10 }, false, old) }
+        delay(500); assertEquals(before + 1, old.asked.size)
+        second.cancel()
+    }
+
+    @Test fun logSettings() {
+        fun of(j: String) = Prefs.of(JSONObject(j))
+        assertEquals(listOf(100, 500, 500, 1000, 0), listOf(20, 340, 500, 1000, 0).map { of("""{"logLines": $it}""").logLines }) // it was a slider
+        assertEquals(500, Prefs.of(JSONObject()).logLines)
+        val p = Prefs(logLines = 0, logSource = "app", logEvery = -1)
+        assertEquals(p, Prefs.of(p.json())); assertEquals(0, of("""{"logEvery": 7}""").logEvery)
     }
 
     private fun outage(id: Long, state: String = "done", board: Boolean = true) = JSONObject(

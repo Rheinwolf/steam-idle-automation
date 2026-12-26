@@ -448,33 +448,19 @@ term_amber	Янтарный, как в 1983
 term_white	Белый
 term_app	Цвет приложения
 term_wrap	Переносить длинные строки
-term_way	Путь к ПК: %1$s
-term_sealed	Шифрование: %1$s
-term_unsealed	нет
-term_answer	ПК ответил через %1$s мс
-term_found	Строк на ПК: %1$s, загружаю %2$s
-term_done	Загружено строк: %1$s за %2$s с
-term_failed	Не загружено: %1$s
-term_live	вживую
-term_reload	Загрузить снова
-term_pause	Не следовать за новыми строками
-term_resume	К последней строке
-term_copy	Скопировать журнал
-term_title	Журнал в виде терминала
-term_replay	Загружать с прокруткой
-term_once	Один раз за посещение ПК
-term_always	При каждом открытии
-term_speed	Скорость
-term_slow	Можно читать
-term_normal	Быстро
-term_fast	Matrix
-term_instant	Сразу, без шоу
-term_color	Цвета
-term_green	Хакерский зелёный
-term_amber	Янтарный, как в 1983
-term_white	Белый
-term_app	Цвет приложения
-term_wrap	Переносить длинные строки
+term_all	Все
+term_all_long	Весь файл журнала
+term_source	Источник
+term_src_file	Весь файл журнала
+term_src_app	Только строки из окна программы
+term_new	Новые строки
+term_now	Вживую, в реальном времени
+term_every_s	Каждые %1$s с
+term_by_hand	Только когда я загружаю заново
+term_file	Файл журнала: %1$s МБ
+term_important	ПК пишет в него только важные строки
+term_no_file	ПК не ведёт файл журнала, это строки из его окна
+term_copied	Скопировано строк: %1$s
 # v4.8.8
 back	Назад
 allow	Разрешить
