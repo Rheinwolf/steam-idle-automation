@@ -24,13 +24,11 @@ def main() -> None:
     args = a.parse_args()
     files = {f"/main/{p.relative_to(ROOT).as_posix()}": p.read_bytes() for where in ("", "docs/i18n/*/") for p in ROOT.glob(where + "CHANGELOG*.md")}
     releases = {}
+    apks = {str(p): p for p in (ROOT / "mobile/android-native").rglob("*.apk")}  # it serves no other files
     for version, path in (x.split("=", 1) for x in args.apks):
         name = f"SteamIdleAutomation-v{version}-Android.apk"
-        path = os.path.realpath(path)
-        if not path.startswith(str(ROOT) + os.sep):
-            a.error(f"{path} is not in {ROOT}")
-        with open(path, "rb") as f:
-            files[f"/{name}"] = apk = f.read()
+        apk = apks[os.path.abspath(path)].read_bytes()
+        files[f"/{name}"] = apk
         releases[version] = {"tag_name": f"v{version}", "prerelease": False, "draft": False, "assets": [{
             "name": name, "size": len(apk), "digest": "sha256:" + hashlib.sha256(apk).hexdigest(), "browser_download_url": f"/{name}"}]}
 
