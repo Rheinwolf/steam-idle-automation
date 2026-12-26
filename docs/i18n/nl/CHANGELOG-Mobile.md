@@ -8,6 +8,16 @@ De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
+## [5.1.6] – 2026-12-26
+
+Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.
+
+## [5.1.5] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.1.4] – 2026-12-26
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

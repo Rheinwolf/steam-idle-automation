@@ -10,6 +10,22 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
+## [5.1.6] – 2026-12-26
+
+### Dodano – Rozszerzenie przeglądarki pokazuje na stronach Steam, jak daleko jest tu gra
+- **Ramka na stronie gry:** w sklepie, w społeczności i przy kartach widzisz godziny, cel, osiągnięcia i to, czy gra działa. Jedno kliknięcie uruchamia ją lub zatrzymuje. Jeśli jest na Twojej darmowej liście, ramka też to mówi.
+- **Małe znaczniki na obrazkach:** w wyszukiwarce, na listach i na stronie głównej każda gra z Twojej biblioteki ma swoje godziny. ▶ = działa, ✓ = cel osiągnięty.
+- **Ikona w przeglądarce:** pokazuje, ile gier działa. Po kliknięciu widzisz je, zatrzymujesz pojedyncze oraz uruchamiasz lub zatrzymujesz czas gry.
+- **Jak ją zdobyć:** Ustawienia → Rozszerzenie przeglądarki → „Skonfiguruj rozszerzenie” pokazuje trzy kroki. Działa w Chrome, Edge, Brave, Opera, Vivaldi i Firefox. Nie ma jej jeszcze w sklepach przeglądarek, więc wczytujesz ją z folderu; po aktualizacji programu odnawia się sama. Firefox zapomina ją po zamknięciu.
+- **Prywatność:** rozmawia tylko z programem na tym samym komputerze, własnym kluczem. Nie widzi haseł ani logowania do Steam i nie może odblokować osiągnięć. Jeśli chcesz, może tylko patrzeć.
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
+
+## [5.1.5] – 2026-12-26
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_remote_review.py`)
+
 ## [5.1.4] – 2026-12-26
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (beat_times, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, kept, licence, mcp_setup, other_device, pc_power, play_history, playlists, price_target, remote_details, remote_server, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -54,9 +54,9 @@ from .sweep import Sweeper
 
 __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
 
-SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
+SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
-QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
+QUIET_KEYS = {"browser_control", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
               "remote_phones", "remote_new_role", "remote_control_login", "remote_read_log", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
@@ -477,10 +477,14 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if self._ai is not None and keys & {"ai_lock_tries", "ai_lock_seconds"}:
             self._ai.max_failures = int(self.settings.ai_lock_tries)
             self._ai.lockout_seconds = float(self.settings.ai_lock_seconds)
+        if self._browser is not None:
+            self._browser.max_failures = int(self.settings.browser_lock_tries)
+            self._browser.lockout_seconds = float(self.settings.browser_lock_seconds)
 
     def _sync_servers(self) -> None:
         super()._sync_servers()
         self._sync_plugin_link()
+        browser_link.refresh_folders(__version__)
 
     def _sync_plugin_link(self) -> None:
         """The file in which Claude's extension or plugin finds port and key."""

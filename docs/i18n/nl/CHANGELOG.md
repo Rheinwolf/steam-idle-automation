@@ -17,6 +17,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Attent:** hij wacht terwijl je speelt, terwijl een ander programma de pc wakker houdt (film, download) en desgewenst op bepaalde uren. Wat je zelf stopte, telt niet als klaar. “Alles stoppen” op de telefoon annuleert het ook.
 - **Goed om te weten:** het deksel dichtdoen of zelf de slaapstand kiezen werkt altijd. Op Linux werkt afsluiten alleen met GNOME en KDE, omdat andere bureaubladen open programma’s niet eerst vragen; macOS kent geen sluimerstand.
 
+## [5.1.5] – 2026-12-26
+
+### Toegevoegd – Het jaaroverzicht staat nu ook op je telefoon
+- **Het personeelsdossier van je pc om doorheen te vegen:** omslag, prikkaart, diensten, taken, eervolle vermeldingen en getuigschrift, met dezelfde cijfers als in de desktop-app. Ook hier komt de stempel neer, en je voelt hem.
+- **Met Steam Replay:** de cijfers van Steam staan naast die van je pc. De pc vraagt ze aan Steam, dus je aanmelding blijft op de pc.
+- **Waar je het vindt:** het hele jaar op de pagina ‘Bibliotheek’ en rond Nieuwjaar meteen op de eerste pagina van de telefoon-app. Ook eerdere jaren kun je bekijken.
+- **Wat je op de pc hebt gekozen, geldt ook hier:** verborgen namen, het nuchtere getuigschrift en de pagina met Steam Replay worden overgenomen. Pc en telefoon-app hebben deze of een nieuwere versie nodig.
+
 ## [5.1.4] – 2026-12-26
 
 ### Toegevoegd – Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde

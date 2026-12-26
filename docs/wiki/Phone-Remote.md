@@ -90,6 +90,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Pair once more:** Install it over the old app and scan the QR code of your PC again. The app reminds you. Nothing changes on the PC. Android 17 also asks whether the app may talk to devices in your home network.
 - **Two real apps:** Both phone apps are now written in the language of their phone, the shared Flutter code is gone. The extra iPhone file for iOS older than 17 therefore ends with v4.8.7.
 
+## The year in review is now on the phone too (5.1.5)
+
+- **Your PC's personnel file, to swipe through:** cover, time card, shifts, duties, awards and letter of reference, with the same numbers as in the desktop app. The stamp comes down here as well, and you can feel it.
+- **With Steam Replay:** Steam's own numbers stand next to those of your PC. The PC asks Steam, so your sign-in stays on the PC.
+- **Where to find it:** on the page “Library” all year round, and around New Year right on the first page of the phone app. You can look back at earlier years too.
+- **Your choices on the PC count here:** hidden names, the sober letter and the page with Steam Replay are taken over. PC and phone app need this version or a newer one.
+
 ## Info board after an internet outage (4.8.9)
 
 - **Info board on the phone:** The next time you open the phone app, a board lies over it once: how long the PC was away, what kept running and what arrived. A message tells you when the PC is back and how the comparison ended.

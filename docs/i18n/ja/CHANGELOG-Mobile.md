@@ -8,6 +8,16 @@
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 
+## [5.1.6] – 2026-12-26
+
+個別の変更はありません。このバージョンで変わるのはデスクトップアプリだけです。
+
+## [5.1.5] – 2026-12-26
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.1.4] – 2026-12-26
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

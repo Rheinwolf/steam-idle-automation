@@ -681,6 +681,71 @@ in_name	Bu cihazın adını ayarla
 in_name_text	Bu cihazın adını önceki eylemden alır; böylece bilgisayarda yalnızca "iPhone" yazmaz.
 in_name_is	Ad
 in_name_sum	Bu cihaza %1$s adını ver
+rv_button	Yılın özeti
+rv_title	Personel dosyası %s
+rv_year	Yıl:
+rv_file	PERSONEL DOSYASI
+rv_name	Ad
+rv_name_value	Bilgisayarın
+rv_dept	Bölüm
+rv_dept_value	Gece vardiyası
+rv_since	Kayıt başlangıcı
+rv_hours_big	%s saat
+rv_hours_sub	oynama süresi toplandı, tüm oyunlar birlikte
+rv_clock_sub	gerçekten geçen %s saat içinde
+rv_note_none	Bu yıl için kayıtlı çalışma yok.
+rv_note_since	Saatler %s tarihinden itibaren sayılır. Uygulama daha önce kayıt tutmadığı için hiçbir şey eklenmez.
+rv_note_log	En eski çalışmalar günlükten alındı.
+rv_tab_card	Puantaj
+rv_tab_shift	Vardiyalar
+rv_tab_duty	Görevler
+rv_tab_medal	Ödüller
+rv_tab_letter	Referans
+rv_card_less	az
+rv_card_more	çok
+rv_card_none	kayıt yok
+rv_best_day	En yoğun gün
+rv_day_hours	%2$s: %1$s saat
+rv_days_worked	Görev günleri
+rv_shift_hint	Günün saatine göre toplanan süre
+rv_most	Aynı anda en çok oyun
+rv_factor	Gerçek saat başına saat
+rv_longest	Molasız en uzun vardiya
+rv_games	Görevdeki oyunlar
+rv_game_n	Oyun %s
+rv_unlocked	başarım açıldı
+rv_unlock_games	Kaç oyunda
+rv_unlock_day	En iyi gün
+rv_unlock_value	%2$s: %1$s
+rv_unlock_read	Tarihler Steam’den, %2$s oyundan %1$s tanesi için okundu.
+rv_free	Alınan ücretsiz paketler
+rv_letter_title	Referans mektubu
+rv_l_start	Bilgisayarın %1$s ile %2$s arasında gece vardiyası bölümümüzde çalıştı.
+rv_l_hours	Bu sürede yalnızca %2$s saat geçmesine rağmen %1$s saat çalıştı. Bunu nasıl yaptığını sormamayı tercih ettik.
+rv_l_most	Aynı anda en fazla %s oyuna baktı ve hiçbirini oynamadı.
+rv_l_long	Molasız en uzun vardiyası %s saat sürdü. Sendikaya haber verildi.
+rv_l_unlocked	Dosyada %s başarım var. Bunları kimin hak ettiği bizim bölümümüzü ilgilendirmez.
+rv_l_free	Bu arada eve %s ücretsiz paket götürdü. Hiç ödeme yapmadı, kimse de şikâyet etmedi.
+rv_l_end	Her zaman bizi tamamen memnun edecek şekilde ve sessizce çalıştı, fan hariç.
+rv_sign	Yönetim (o sırada uyuyordu)
+rv_stamp	UZATILDI
+rv_tab_replay	Steam Replay
+rv_rp_from	Sayım başlangıcı
+rv_rp_hours	Tüm oyunların saatleri
+rv_rp_games	Oyunlar
+rv_rp_ach	Başarımlar
+rv_rp_streak	Art arda gün
+rv_rp_sessions	Başlatma sayısı
+rv_rp_new	Yeni oyunlar
+rv_rp_months	Aylık saatler, Steam’in sayımı
+rv_rp_top	En çok oynananlar, Steam’in sayımı
+rv_rp_note	Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar; çevrimdışı oyun ve gizli oyunlar hariçtir. Uygulama yalnızca bu bilgisayarda kendi başlattıklarını sayar. Sayılar bu yüzden farklıdır.
+rv_rp_loading	Steam’e soruluyor …
+rv_rp_signin	Steam, Replay’ini yalnızca sana gösterir. “Free Packages” sayfasında Steam’de oturum aç ve bu dosyayı yeniden aç. Aşağıdaki düğme Replay’i Steam’in kendi sayfasında açar.
+rv_rp_none	Steam bu yıl için Replay vermiyor. Ya yok ya da Steam onu uygulamaya göstermiyor. Aşağıdaki düğme Steam’in sayfasını açar.
+rv_rp_network	Steam’e şu anda ulaşılamıyor. Lütfen daha sonra yeniden dene.
+rv_rp_changed	Steam, uygulamanın anlamadığı bir yanıt verdi. Aşağıdaki düğme Steam’in sayfasını açar.
+rv_rp_open	Steam Replay’i aç
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

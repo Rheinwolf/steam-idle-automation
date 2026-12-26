@@ -1,0 +1,9 @@
+.sia-sign {
+  all: initial; position: absolute; inset: auto auto 3px 3px; z-index: 5; max-width: calc(100% - 6px); box-sizing: border-box;
+  overflow: hidden; padding: 1px 6px; border-radius: 9px; background: #10151bd9; color: #dfe7ee; white-space: nowrap;
+  text-overflow: ellipsis; font: 600 11px/16px "Segoe UI", system-ui, sans-serif; pointer-events: none;
+}
+.sia-sign[data-state="running"] { background: #1b5e20ee; color: #fff; }
+.sia-sign[data-state="done"] { color: #8bd48f; }
+.sia-sign[data-state="excluded"] { color: #9aa5ae; }
+.sia-holds-sign { position: relative; }

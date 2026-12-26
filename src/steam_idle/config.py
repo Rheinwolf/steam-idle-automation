@@ -484,6 +484,7 @@ _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "p
 
 
 # AI interface: key, lowest, highest, recommended value
+BROWSER_LIMITS = (("browser_port", 1024, 65535, 8767), ("browser_lock_tries", 3, 100, 10), ("browser_lock_seconds", 10, 3600, 60))
 AI_LIMITS = (("ai_max_page", 10, 1000, 200), ("ai_lock_tries", 3, 100, 10), ("ai_lock_seconds", 10, 3600, 60))
 
 
@@ -808,6 +809,13 @@ class Settings:
     ai_lock_tries: int = 10               # wrong keys until the endpoint locks (3–100) …
     ai_lock_seconds: int = 60             # … for this long (10–3600)
     ai_plugin_link: bool = False          # ai-connection.json for the Claude plugin/extension ("Connect Claude")
+    # v5.1.6 browser extension: shows on Steam's pages what this program knows about a game (see browser_link.py)
+    browser_enabled: bool = False         # the extension may ask on http://127.0.0.1:browser_port
+    browser_control: bool = True          # … and may start and stop games (off = it only looks)
+    browser_port: int = 8767
+    browser_key: str = ""                 # its own key, made when first turned on (stored encrypted)
+    browser_lock_tries: int = 10          # wrong keys until the door locks (3–100) …
+    browser_lock_seconds: int = 60        # … for this long (10–3600)
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
     log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
@@ -1951,7 +1959,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.ai_key = str(settings.ai_key or "").strip()
     raw_blocked = settings.ai_blocked_tools
     settings.ai_blocked_tools = sorted({str(x) for x in raw_blocked}) if isinstance(raw_blocked, list) else []
-    for key, low, high, default in AI_LIMITS:
+    settings.browser_enabled = settings.browser_enabled is True
+    settings.browser_control = settings.browser_control is not False
+    settings.browser_key = str(settings.browser_key or "").strip()
+    for key, low, high, default in AI_LIMITS + BROWSER_LIMITS:
         try:
             setattr(settings, key, max(low, min(int(getattr(settings, key)), high)))
         except (TypeError, ValueError):

@@ -17,6 +17,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Düşünceli:** siz oynarken, başka bir program bilgisayarı uyanık tutarken (film, indirme) ve isterseniz belirli saatlere kadar bekler. Kendiniz durdurduklarınız bitmiş sayılmaz. Telefondaki “Her şeyi durdur” da iptal eder.
 - **Bilmekte fayda var:** kapağı kapatmak veya elle uykuya almak her zaman çalışır. Linux'ta kapatma yalnızca GNOME ve KDE'de çalışır, çünkü diğer masaüstleri açık programlara önce sormaz; macOS'ta hazırda bekletme yoktur.
 
+## [5.1.5] – 2026-12-26
+
+### Eklendi – Yılın özeti artık telefonda da var
+- **PC’nizin personel dosyası, parmakla çevirmek için:** kapak, puantaj kartı, vardiyalar, görevler, ödüller ve referans mektubu, masaüstü uygulamasındaki sayılarla aynı. Damga burada da iner ve onu hissedersiniz.
+- **Steam Replay ile:** Steam’in kendi sayıları PC’nizinkilerin yanında durur. Steam’e PC sorar, yani oturumunuz PC’de kalır.
+- **Nerede bulunur:** yıl boyunca “Kütüphane” sayfasında, yılbaşı civarında ise telefon uygulamasının ilk sayfasında. Önceki yıllara da bakabilirsiniz.
+- **PC’deki seçimleriniz burada da geçerli:** gizli adlar, sade mektup ve Steam Replay sayfası aynen alınır. PC ve telefon uygulaması bu sürümü veya daha yenisini gerektirir.
+
 ## [5.1.4] – 2026-12-26
 
 ### Eklendi – 20 ondalık basamağa kadar toplam oyun süresi, attosaniyeye kadar bölünmüş

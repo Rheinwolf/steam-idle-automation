@@ -17,6 +17,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Rücksichtsvoll:** Es wartet, solange du spielst, solange ein anderes Programm den PC wach hält (Film, Download) und auf Wunsch auf bestimmte Uhrzeiten. Was du selbst gestoppt hast, zählt nicht als fertig. „Alles stoppen“ am Handy bricht es ebenfalls ab.
 - **Gut zu wissen:** Deckel zu oder selbst auf Energie sparen klicken geht immer. Unter Linux klappt das Herunterfahren nur mit GNOME und KDE, weil andere Oberflächen offene Programme vorher nicht fragen; macOS kennt keinen Ruhezustand.
 
+## [5.1.5] – 2026-12-26
+
+### Neu – Den Jahresrückblick gibt es jetzt auch am Handy
+- **Die Personalakte deines PCs zum Durchwischen:** Deckblatt, Stechkarte, Schichten, Einsätze, Ehrungen und Arbeitszeugnis, mit denselben Zahlen wie in der Desktop-App. Auch der Stempel saust herunter, und du spürst ihn.
+- **Mit Steam Replay:** Die Zahlen von Steam stehen neben denen deines PCs. Der PC fragt Steam, deine Anmeldung bleibt also auf dem PC.
+- **Wo du ihn findest:** das ganze Jahr auf der Seite „Bibliothek“ und rund um Silvester gleich auf der ersten Seite der Handy-App. Auch frühere Jahre kannst du dir ansehen.
+- **Was du am PC eingestellt hast, gilt auch hier:** versteckte Spielnamen, das nüchterne Zeugnis und die Seite mit Steam Replay werden übernommen. PC und Handy-App brauchen diese oder eine neuere Version.
+
 ## [5.1.4] – 2026-12-26
 
 ### Neu – Gesamtspielzeit mit bis zu 20 Nachkommastellen, aufgeteilt bis zur Attosekunde

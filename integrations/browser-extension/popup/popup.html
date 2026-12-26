@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Steam Idle Automation</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><h1><img src="../icons/icon-48.png" alt="">Steam Idle Automation</h1></header>
+<p id="note" class="bad" role="status" hidden></p>
+<form id="door" hidden>
+  <label for="code" data-t="code"></label>
+  <input id="code" type="password" autocomplete="off" spellcheck="false" dir="ltr" placeholder="8767:siab_…">
+  <p class="soft" data-t="code_help"></p>
+  <button class="main" data-t="connect"></button>
+</form>
+<main id="inside" hidden>
+  <section>
+    <h2 data-t="playtime"></h2>
+    <p id="line"></p>
+    <progress id="bar" max="1" value="0"></progress>
+    <p class="row"><button id="start" class="main" type="button" data-t="start_all"></button><button id="stop" type="button" data-t="stop_all"></button></p>
+  </section>
+  <section><h2 data-t="active"></h2><ul id="games"></ul></section>
+</main>
+<footer>
+  <button id="settings" type="button" data-t="settings"></button>
+  <button id="reload" type="button" data-t="reload" hidden></button>
+  <button id="disconnect" type="button" data-t="disconnect" hidden></button>
+  <p id="version" class="soft"></p>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

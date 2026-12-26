@@ -10,6 +10,22 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
+## [5.1.6] – 2026-12-26
+
+### Added – A browser extension that shows on Steam's pages how far a game is here
+- **A box on the game's page:** in the store, in the community and with the trading cards you see hours, target, achievements and whether the game is running. One click starts or stops it. If it is on your free list, the box says so.
+- **Small signs on pictures:** in the search, in lists and on the start page every game of your library carries its hours. ▶ = running, ✓ = target reached.
+- **The icon in the browser:** it shows how many games are running. Click it to see them, to stop single ones, and to start or stop playtime.
+- **How to get it:** Settings → Browser extension → “Set up the extension” shows the three steps. It works in Chrome, Edge, Brave, Opera, Vivaldi and Firefox. The extension is not in the browsers’ stores yet, so you load it from a folder; after an update of the program it renews itself. Firefox forgets it when it closes.
+- **Private:** it talks only to the program on the same PC, with its own key. It sees neither passwords nor your Steam sign-in and cannot unlock achievements. If you like, it may only look.
+- **Tests:** +27 (`tests/test_browser_link.py`, `tests/test_browser_extension.py`, `tests/test_qt_browser.py`, `tests/test_release_workflow.py`, `tests/test_changelog_shared.py`)
+
+## [5.1.5] – 2026-12-26
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_remote_review.py`)
+
 ## [5.1.4] – 2026-12-26
 
 No individual changes – see the [shared change log](CHANGELOG.md).

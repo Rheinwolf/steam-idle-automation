@@ -77,7 +77,7 @@ class ReleaseNotesTest(unittest.TestCase):
         text = release_notes.build("1.2.3", "o/r", self.root)
         text = release_notes.add_links(text, "1.2.3", "o/r", {f"SteamIdleAutomation-v1.2.3-{n}" for n in release_notes.LATER})
         files = re.findall(r'/v1\.2\.3/([^"]+)"', text)
-        self.assertEqual(len(files), 12)
+        self.assertEqual(len(files), 13)
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         keep = script[script.index("keep() {"):script.index("\n}\n") + 3]
         gone = ["Python-Tkinter-Portable.exe", "Flutter-Dart-Portable.zip", "Flutter-Dart-windows-arm64-Portable.zip",
@@ -194,7 +194,8 @@ esac
         script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
         self.assertLess(script.index("-All-Files.zip\" --clobber"), script.index("-X DELETE"))
         for kept in ("*-Windows-Setup.exe", "*-Linux-Setup.run", "*-Linux-*-Setup.run", "*-macOS-Setup.dmg",
-                     "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip", "*-Claude-Extension.mcpb", "*-Steam-Deck.zip"):
+                     "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip", "*-Claude-Extension.mcpb", "*-Steam-Deck.zip",
+                     "*-Browser-Extension.zip"):
             self.assertIn(kept, script)
         repack = (WORKFLOW.parent / "repack-release.yml").read_text(encoding="utf-8")
         self.assertIn("GH_REPO: ${{ github.repository }}", repack)
@@ -211,6 +212,12 @@ esac
         self.assertIn("run: python3 packaging/steam_deck.py\n", self.text)
         self.assertEqual(self.text.count("SteamIdleAutomation-*-Steam-Deck.zip"), 1)
         self.assertIn("-Steam-Deck.zip\">", release_notes.downloads("1.2.3", "o/r"))
+
+    def test_browser_extension_in_every_release(self):
+        """v5.1.6: both variants in one ZIP, attached with its own link."""
+        self.assertIn("run: python3 packaging/browser_extension.py\n", self.text)
+        self.assertEqual(self.text.count("SteamIdleAutomation-*-Browser-Extension.zip"), 1)
+        self.assertIn("-Browser-Extension.zip\">", release_notes.downloads("1.2.3", "o/r"))
 
     def test_update_zips_for_the_built_in_updater(self):
         for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip"):

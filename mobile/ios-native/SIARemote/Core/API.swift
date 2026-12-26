@@ -138,6 +138,8 @@ final class API: @unchecked Sendable {
 
     /// Statistics, rank and schedules (PC v4.4.8+).
     func details() async throws -> Details { Details(try await call("GET", "details")) }
+    /// The year in review; `year` 0 = the one the PC looks back on.
+    func review(_ year: Int) async throws -> YearReview { YearReview(try await call("GET", year > 0 ? "review?year=\(year)" : "review")) }
     func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
     func achievements(_ appid: Int) async throws -> AchievementList {
         let j = try await call("GET", "achievements?appid=\(appid)")

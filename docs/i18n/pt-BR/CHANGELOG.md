@@ -17,6 +17,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Atencioso:** ele espera enquanto você joga, enquanto outro programa mantém o PC acordado (filme, download) e, se quiser, por certos horários. O que você mesmo parou não conta como terminado. “Parar tudo” no celular também cancela.
 - **Bom saber:** fechar a tampa ou suspender por conta própria sempre funciona. No Linux, desligar só funciona com GNOME e KDE, porque outros ambientes não perguntam antes aos programas abertos; o macOS não tem hibernação.
 
+## [5.1.5] – 2026-12-26
+
+### Adicionado – A retrospectiva do ano agora também está no celular
+- **A ficha funcional do seu PC para folhear com o dedo:** capa, ponto, turnos, tarefas, méritos e carta de recomendação, com os mesmos números do app para desktop. O carimbo também desce aqui, e você sente.
+- **Com o Steam Replay:** os números da Steam ficam ao lado dos do seu PC. Quem pergunta à Steam é o PC, então seu login fica no PC.
+- **Onde encontrar:** o ano inteiro na página “Biblioteca” e, perto do Ano-Novo, logo na primeira página do app do celular. Também dá para ver anos anteriores.
+- **O que você escolheu no PC vale aqui:** nomes ocultos, a carta sóbria e a página do Steam Replay são seguidos. O PC e o app do celular precisam desta versão ou de uma mais nova.
+
 ## [5.1.4] – 2026-12-26
 
 ### Adicionado – Tempo de jogo total com até 20 casas decimais, dividido até o attossegundo

@@ -183,3 +183,11 @@ Als gebeurtenis (steam_idle_message) of webhook kunnen je automatiseringen reage
 ### Eigen adres (webhook)
 
 Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Mattermost of een eigen script. Buiten je thuisnetwerk moet het adres met https beginnen.
+
+## 🌐 Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is (5.1.6)
+
+- **Een vak op de gamepagina:** in de winkel, in de community en bij de ruilkaarten zie je uren, doel, prestaties en of de game actief is. Eén klik start of stopt hem. Staat hij op je gratis lijst, dan zegt het vak dat ook.
+- **Kleine tekens op de plaatjes:** bij het zoeken, in lijsten en op de startpagina draagt elke game uit je bibliotheek zijn uren. ▶ = actief, ✓ = doel bereikt.
+- **Het pictogram in de browser:** het toont hoeveel games actief zijn. Met een klik zie je ze, stop je er één en start of stop je de speeltijd.
+- **Zo krijg je hem:** Instellingen → Browserextensie → “Extensie instellen” toont de drie stappen. Hij werkt in Chrome, Edge, Brave, Opera, Vivaldi en Firefox. Hij staat nog niet in de winkels van de browsers, dus je laadt hem uit een map; na een update van het programma vernieuwt hij zichzelf. Firefox vergeet hem bij het sluiten.
+- **Privé:** hij praat alleen met het programma op dezelfde pc, met een eigen sleutel. Hij ziet geen wachtwoorden en niet je Steam-aanmelding, en kan geen prestaties ontgrendelen. Als je wilt, mag hij alleen kijken.

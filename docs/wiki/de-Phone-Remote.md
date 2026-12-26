@@ -90,6 +90,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Einmal neu koppeln:** Installiere sie über die alte App und scanne den QR-Code deines PCs noch einmal. Die App erinnert dich daran. Am PC ändert sich nichts. Android 17 fragt außerdem, ob die App mit Geräten in deinem Heimnetz sprechen darf.
 - **Zwei echte Apps:** Beide Handy-Apps sind jetzt in der Sprache ihres Handys geschrieben, der gemeinsame Flutter-Code ist weg. Die zusätzliche iPhone-Datei für iOS unter 17 endet deshalb mit v4.8.7.
 
+## Den Jahresrückblick gibt es jetzt auch am Handy (5.1.5)
+
+- **Die Personalakte deines PCs zum Durchwischen:** Deckblatt, Stechkarte, Schichten, Einsätze, Ehrungen und Arbeitszeugnis, mit denselben Zahlen wie in der Desktop-App. Auch der Stempel saust herunter, und du spürst ihn.
+- **Mit Steam Replay:** Die Zahlen von Steam stehen neben denen deines PCs. Der PC fragt Steam, deine Anmeldung bleibt also auf dem PC.
+- **Wo du ihn findest:** das ganze Jahr auf der Seite „Bibliothek“ und rund um Silvester gleich auf der ersten Seite der Handy-App. Auch frühere Jahre kannst du dir ansehen.
+- **Was du am PC eingestellt hast, gilt auch hier:** versteckte Spielnamen, das nüchterne Zeugnis und die Seite mit Steam Replay werden übernommen. PC und Handy-App brauchen diese oder eine neuere Version.
+
 ## Info-Tafel nach einem Internet-Ausfall (4.8.9)
 
 - **Info-Tafel auf dem Handy:** Beim nächsten Öffnen der Handy-App liegt einmal eine Tafel darüber: wie lange der PC weg war, was weiterlief und was angekommen ist. Eine Meldung sagt dir, wenn der PC zurück ist und wie der Vergleich ausging.

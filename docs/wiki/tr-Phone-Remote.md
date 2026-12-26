@@ -90,6 +90,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Bir kez daha eşleştir:** Eski uygulamanın üzerine kur ve bilgisayarının QR kodunu yeniden tara. Uygulama bunu hatırlatır. Bilgisayarda hiçbir şey değişmez. Android 17 ayrıca uygulamanın ev ağındaki cihazlarla konuşup konuşamayacağını sorar.
 - **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v4.8.7 ile sona eriyor.
 
+## Yılın özeti artık telefonda da var (5.1.5)
+
+- **PC’nizin personel dosyası, parmakla çevirmek için:** kapak, puantaj kartı, vardiyalar, görevler, ödüller ve referans mektubu, masaüstü uygulamasındaki sayılarla aynı. Damga burada da iner ve onu hissedersiniz.
+- **Steam Replay ile:** Steam’in kendi sayıları PC’nizinkilerin yanında durur. Steam’e PC sorar, yani oturumunuz PC’de kalır.
+- **Nerede bulunur:** yıl boyunca “Kütüphane” sayfasında, yılbaşı civarında ise telefon uygulamasının ilk sayfasında. Önceki yıllara da bakabilirsiniz.
+- **PC’deki seçimleriniz burada da geçerli:** gizli adlar, sade mektup ve Steam Replay sayfası aynen alınır. PC ve telefon uygulaması bu sürümü veya daha yenisini gerektirir.
+
 ## İnternet kesintisinden sonra bilgi panosu (4.8.9)
 
 - **Telefonda bilgi panosu:** Telefon uygulamasını bir sonraki açışında bir kez bir pano görünür: bilgisayar ne kadar yoktu, ne çalışmaya devam etti ve ne ulaştı. Bir bildirim, bilgisayarın ne zaman döndüğünü ve karşılaştırmanın nasıl bittiğini söyler.

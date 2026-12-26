@@ -8,6 +8,16 @@ Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jed
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
+## [5.1.6] – 2026-12-26
+
+Keine eigenen Änderungen. Diese Version ändert nur die Desktop-App.
+
+## [5.1.5] – 2026-12-26
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.1.4] – 2026-12-26
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

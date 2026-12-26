@@ -8,6 +8,16 @@ La app móvil comparte el número de versión de los programas del PC y se compi
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
+## [5.1.6] – 2026-12-26
+
+Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.
+
+## [5.1.5] – 2026-12-26
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [5.1.4] – 2026-12-26
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

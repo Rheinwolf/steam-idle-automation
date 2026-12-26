@@ -451,6 +451,8 @@ steam-idle serve playtime
 | 5.1.2 | Het logboek op de telefoon is live en zo lang als je wilt | ✅ |
 | 5.1.3 | Android-app: terug naar een oudere versie, en een nieuwe naam | ✅ |
 | 5.1.4 | Totale speeltijd met tot 20 decimalen, opgesplitst tot de attoseconde | ✅ |
+| 5.1.5 | Het jaaroverzicht staat nu ook op je telefoon | ✅ |
+| 5.1.6 | Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is | ✅ |
 | 5.1.7 | De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is | ✅ |
 
 ## Community

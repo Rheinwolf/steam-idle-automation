@@ -5,6 +5,7 @@ import io.github.rheinwolf.steamidle.remote.core.B64
 import io.github.rheinwolf.steamidle.remote.core.Boom
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
+import io.github.rheinwolf.steamidle.remote.core.Day
 import io.github.rheinwolf.steamidle.remote.core.Letter
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
@@ -24,10 +25,12 @@ import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
 import io.github.rheinwolf.steamidle.remote.core.RowKind
 import io.github.rheinwolf.steamidle.remote.core.Secret
+import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.YearReview
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.obj
@@ -346,5 +349,29 @@ class CoreTest {
         assertNull(netCard(n, 1821 + 86_400)) // after a day the first page is quiet again
         assertEquals("Seit 2 h 5 min kein Internet. Die Spiele laufen weiter.", netCard(n.copy(state = "offline", seconds = 7530)))
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netSeen = mapOf("a" to 7L)).json()).netSeen)
+    }
+
+    /** v5.1.5: the personnel file of the PC. */
+    @Test fun yearInReview() {
+        val r = YearReview(JSONObject("""{"year":2026,"years":[2026,2025],"options":{"steam":true,"animate":false,"compare":false},"since":"2026-12-14","until":"2026-12-20",
+            "seconds":18000,"clock":14400,"factor":1.25,"games":2,"most":2,"longest":14400,"days":{"2026-12-14":10800,"2026-12-15":7200,"2026-02-30":5},
+            "best_day":{"day":"2026-12-14","seconds":10800},"hours":[3600],"top":[{"appid":0,"name":"","seconds":5}],"unlocked":0,"free":3,"unlock_day":null,
+            "replay":{"state":"loading","page":"https://evil.example/replay/2026"}}"""))
+        assertEquals(Day(2026, 12, 14), r.since); assertEquals(2, r.days.size)
+        assertEquals(listOf(1f, 0f, null, null), listOf(14, 20, 21, 13).map { r.share(Day(2026, 12, it)) })
+        assertTrue(r.unknown(Day(2026, 12, 13)) && !r.unknown(Day(2026, 12, 21)))
+        assertEquals(24, r.hours.size); assertEquals(List(12) { 0L }, r.unlockMonths); assertNull(r.unlockDay)
+        assertTrue(r.asking && r.humor && !r.moves); assertNull(r.replay!!.page); assertEquals(Sheet.Replay, r.sheets.last())
+        fun YearReview.said() = letter({ key, args -> "$key ${args.joinToString()}".trim() }, { "${it / 3600}" }, { "$it" }, { "${it.day}." })
+        assertEquals(listOf("rv_l_start 14., 20.", "rv_l_hours 5, 4", "rv_l_most 2", "rv_l_long 4", "rv_l_free 3", "rv_l_end"), r.said())
+        val none = YearReview(JSONObject("{}"))
+        assertEquals(listOf("rv_note_none"), none.said()); assertTrue(none.empty && !none.asking && none.sheets.last() == Sheet.Letter)
+        assertNull(YearReview(JSONObject("""{"since":null,"longest":null,"best_day":null,"replay":null}""")).since)
+        for (bad in listOf("", "2026-1-1", "2026-13-01", "2025-02-29", "x")) assertNull(bad, Day.of(bad))
+        assertEquals(29, Day.length(2028, 2)); assertEquals("Jan", Day.months(java.util.Locale.ENGLISH).first())
+        // the phone's own time zone must not move a day
+        val zone = java.util.TimeZone.getDefault()
+        try { for (id in listOf("Pacific/Kiritimati", "Pacific/Pago_Pago")) { java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(id)); assertEquals("12/14/26", Day(2026, 12, 14).text(java.util.Locale.US)) } }
+        finally { java.util.TimeZone.setDefault(zone) }
     }
 }

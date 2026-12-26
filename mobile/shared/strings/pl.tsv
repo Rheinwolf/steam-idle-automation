@@ -681,6 +681,71 @@ in_name	Ustaw nazwę tego urządzenia
 in_name_text	Przejmuje nazwę tego urządzenia z poprzedniej czynności, aby komputer nie pokazywał tylko „iPhone”.
 in_name_is	Nazwa
 in_name_sum	Nazwij to urządzenie %1$s
+rv_button	Podsumowanie roku
+rv_title	Akta osobowe %s
+rv_year	Rok:
+rv_file	AKTA OSOBOWE
+rv_name	Imię
+rv_name_value	Twój komputer
+rv_dept	Dział
+rv_dept_value	Nocna zmiana
+rv_since	W aktach od
+rv_hours_big	%s godz.
+rv_hours_sub	nabitego czasu gry, wszystkie gry razem
+rv_clock_sub	w ciągu %s godz., które naprawdę minęły
+rv_note_none	Brak zapisanych sesji z tego roku.
+rv_note_since	Godziny liczą się od %s. Wcześniej aplikacja niczego nie zapisywała, więc nic nie jest doliczane.
+rv_note_log	Najstarsze sesje pochodzą z dziennika.
+rv_tab_card	Karta pracy
+rv_tab_shift	Zmiany
+rv_tab_duty	Zadania
+rv_tab_medal	Pochwały
+rv_tab_letter	Opinia
+rv_card_less	mało
+rv_card_more	dużo
+rv_card_none	brak zapisów
+rv_best_day	Najbardziej pracowity dzień
+rv_day_hours	%1$s godz. w dniu %2$s
+rv_days_worked	Dni w pracy
+rv_shift_hint	Nabite godziny według pory dnia
+rv_most	Najwięcej gier naraz
+rv_factor	Godziny na prawdziwą godzinę
+rv_longest	Najdłuższa zmiana bez przerwy
+rv_games	Gry w pracy
+rv_game_n	Gra %s
+rv_unlocked	odblokowane osiągnięcia
+rv_unlock_games	W ilu grach
+rv_unlock_day	Najlepszy dzień
+rv_unlock_value	%1$s w dniu %2$s
+rv_unlock_read	Daty ze Steam, odczytane dla %1$s z %2$s gier.
+rv_free	Odebrane darmowe pakiety
+rv_letter_title	Świadectwo pracy
+rv_l_start	Twój komputer pracował w naszym dziale nocnej zmiany od %1$s do %2$s.
+rv_l_hours	W tym czasie przepracował %1$s godz., choć minęło tylko %2$s godz. Woleliśmy nie pytać, jak to zrobił.
+rv_l_most	Opiekował się naraz nawet %s grami i w żadną nie zagrał.
+rv_l_long	Jego najdłuższa zmiana bez przerwy trwała %s godz. Związek zawodowy już o tym wie.
+rv_l_unlocked	Liczba osiągnięć w aktach: %s. To, kto na nie zasłużył, nie dotyczy naszego działu.
+rv_l_free	Przy okazji wyniósł do domu darmowe pakiety, łącznie %s. Nigdy nie zapłacił i nikt się nie skarżył.
+rv_l_end	Zawsze pracował ku naszemu pełnemu zadowoleniu i bardzo cicho, nie licząc wentylatora.
+rv_sign	Dyrekcja (w tym czasie spała)
+rv_stamp	PRZEDŁUŻONO
+rv_tab_replay	Steam Replay
+rv_rp_from	Liczone od
+rv_rp_hours	Godziny wszystkich gier
+rv_rp_games	Gry
+rv_rp_ach	Osiągnięcia
+rv_rp_streak	Dni z rzędu
+rv_rp_sessions	Uruchomienia
+rv_rp_new	Nowe gry
+rv_rp_months	Godziny na miesiąc według Steam
+rv_rp_top	Najczęściej grane według Steam
+rv_rp_note	Steam liczy od 1 stycznia do 14 grudnia na wszystkich twoich urządzeniach, bez gry offline i gier prywatnych. Aplikacja liczy tylko to, co sama uruchomiła na tym komputerze. Dlatego liczby się różnią.
+rv_rp_loading	Pytanie do Steam …
+rv_rp_signin	Steam pokazuje twój Replay tylko tobie. Zaloguj się do Steam na stronie „Free Packages” i otwórz te akta ponownie. Przycisk poniżej otwiera Replay na stronie Steam.
+rv_rp_none	Steam nie podaje Replay za ten rok. Albo go nie ma, albo Steam nie pokazuje go aplikacji. Przycisk poniżej otwiera stronę Steam.
+rv_rp_network	Steam jest teraz nieosiągalny. Spróbuj ponownie później.
+rv_rp_changed	Steam odpowiedział w sposób, którego aplikacja nie rozumie. Przycisk poniżej otwiera stronę Steam.
+rv_rp_open	Otwórz Steam Replay
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

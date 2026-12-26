@@ -155,6 +155,8 @@ struct Details: Equatable {
     var ladderHours: Double?
     var read = Date.now
     var schedule = ScheduleInfo()
+    /// The year the PC looks back on, only around New Year (v5.1.5); else 0.
+    var review = 0
     init() {}
     init(_ j: JSON) {
         stats = (j["stats"] as? JSON).map(LibraryStats.init)
@@ -163,7 +165,7 @@ struct Details: Equatable {
         let known = J.m(j["rank"])["known"] as? JSON
         knownRank = known.map(RankInfo.init); learning = J.i(known?["left_out"])
         ladderHours = J.dn(J.m(J.m(j["rank"])["ladder"])["hours"])
-        schedule = ScheduleInfo(J.m(j["schedule"]))
+        schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
     }
 }
 
@@ -234,6 +236,8 @@ enum Route: Hashable {
     case game(appid: Int, name: String)
     /// The messenger (v4.9.6): all chats, and one of them.
     case chats, talk(id: String)
+    /// The year in review (v5.1.5), open at one of its sheets.
+    case review(ReviewSheet)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -249,6 +253,7 @@ enum Route: Hashable {
         case "ping": self = .ping
         case "changelog": self = .changelog
         case "chats": self = .chats
+        case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
             let id = url.lastPathComponent
             guard !id.isEmpty, id != "/" else { return nil }
@@ -263,6 +268,7 @@ enum Route: Hashable {
     var url: URL {
         switch self {
         case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
+        case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         default: return URL(string: "steamidle://\(self)")!
         }

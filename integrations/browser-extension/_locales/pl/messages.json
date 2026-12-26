@@ -1,0 +1,185 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Pokazuje na stronach Steam, co Steam Idle Automation na Twoim komputerze wie o grze, i uruchamia ją lub zatrzymuje."
+ },
+ "running": {
+  "message": "Działa"
+ },
+ "waiting": {
+  "message": "Czeka"
+ },
+ "done": {
+  "message": "Cel osiągnięty"
+ },
+ "excluded": {
+  "message": "Wykluczona"
+ },
+ "hours": {
+  "message": "Godziny"
+ },
+ "ach": {
+  "message": "Osiągnięcia"
+ },
+ "start": {
+  "message": "Uruchom"
+ },
+ "stop": {
+  "message": "Zatrzymaj"
+ },
+ "free_wait": {
+  "message": "Na Twojej darmowej liście, jeszcze nie dodana"
+ },
+ "free_done": {
+  "message": "Dodana przez Twoją darmową listę"
+ },
+ "not_linked": {
+  "message": "Jeszcze nie połączono. Kliknij ikonę rozszerzenia na górze przeglądarki."
+ },
+ "offline": {
+  "message": "Program nie odpowiada. Czy jest otwarty i czy w jego ustawieniach włączono rozszerzenie przeglądarki?"
+ },
+ "e_key": {
+  "message": "Klucz jest błędny. Skopiuj kod połączenia z programu jeszcze raz."
+ },
+ "e_locked": {
+  "message": "Za dużo błędnych kluczy. Poczekaj minutę."
+ },
+ "e_control": {
+  "message": "Program pozwala rozszerzeniu tylko patrzeć. Możesz to zmienić w jego ustawieniach."
+ },
+ "e_excluded": {
+  "message": "Ta gra jest wykluczona w programie."
+ },
+ "e_unknown": {
+  "message": "Program nie ma tej gry w bibliotece."
+ },
+ "e_failed": {
+  "message": "Nie udało się. Więcej jest w dzienniku programu."
+ },
+ "e_code": {
+  "message": "To nie jest kod połączenia. Wygląda on tak: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Przeglądarka nie zezwoliła na połączenie. Naciśnij „Połącz” jeszcze raz i wyraź zgodę."
+ },
+ "code": {
+  "message": "Kod połączenia"
+ },
+ "code_help": {
+  "message": "W programie: Ustawienia, „Rozszerzenie przeglądarki”, „Kopiuj”."
+ },
+ "connect": {
+  "message": "Połącz"
+ },
+ "disconnect": {
+  "message": "Rozłącz"
+ },
+ "connected": {
+  "message": "Połączono z wersją $1"
+ },
+ "playtime": {
+  "message": "Czas gry"
+ },
+ "start_all": {
+  "message": "Uruchom wszystkie"
+ },
+ "stop_all": {
+  "message": "Zatrzymaj wszystkie"
+ },
+ "active": {
+  "message": "Teraz działa"
+ },
+ "none": {
+  "message": "Nic nie działa."
+ },
+ "eta": {
+  "message": "Gotowe za"
+ },
+ "reload": {
+  "message": "Wczytaj bibliotekę ponownie"
+ },
+ "settings": {
+  "message": "Ustawienia"
+ },
+ "o_where": {
+  "message": "Gdzie"
+ },
+ "o_store": {
+  "message": "Na stronach gier w sklepie"
+ },
+ "o_community": {
+  "message": "Na stronach społeczności i kart kolekcjonerskich"
+ },
+ "o_lists": {
+  "message": "Małe znaczniki na obrazkach w listach i wyszukiwarce"
+ },
+ "o_what": {
+  "message": "Co jest pokazywane"
+ },
+ "o_progress": {
+  "message": "Pasek postępu"
+ },
+ "o_button": {
+  "message": "Przycisk uruchamiania i zatrzymywania"
+ },
+ "o_free": {
+  "message": "Czy gra jest na darmowej liście"
+ },
+ "o_adv": {
+  "message": "Zaawansowane"
+ },
+ "o_place": {
+  "message": "Miejsce ramki"
+ },
+ "p_page": {
+  "message": "Na stronie"
+ },
+ "p_right": {
+  "message": "Prawy dolny róg"
+ },
+ "p_left": {
+  "message": "Lewy dolny róg"
+ },
+ "o_hide_done": {
+  "message": "Ukryj ramkę po osiągnięciu celu"
+ },
+ "o_confirm": {
+  "message": "Pytaj przed zatrzymaniem"
+ },
+ "o_refresh": {
+  "message": "Pytaj program co … sekund"
+ },
+ "o_badge": {
+  "message": "Liczba na ikonie"
+ },
+ "b_running": {
+  "message": "Działające gry"
+ },
+ "b_open": {
+  "message": "Gry jeszcze otwarte"
+ },
+ "b_off": {
+  "message": "Brak"
+ },
+ "o_signs": {
+  "message": "Znaczniki w listach dla"
+ },
+ "s_all": {
+  "message": "Wszystkich gier"
+ },
+ "s_open": {
+  "message": "Nieukończonych gier"
+ },
+ "sure": {
+  "message": "Na pewno zatrzymać?"
+ },
+ "paused": {
+  "message": "Wstrzymano"
+ },
+ "saved": {
+  "message": "Zapisano"
+ }
+}

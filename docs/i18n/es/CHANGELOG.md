@@ -17,6 +17,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Considerado:** espera mientras juegas, mientras otro programa mantiene activo el PC (película, descarga) y, si quieres, a ciertas horas. Lo que detienes tú no cuenta como terminado. «Detener todo» en el móvil también lo cancela.
 - **Conviene saberlo:** cerrar la tapa o suspender a mano funciona siempre. En Linux el apagado solo va con GNOME y KDE, porque otros escritorios no preguntan antes a los programas abiertos; macOS no tiene hibernación.
 
+## [5.1.5] – 2026-12-26
+
+### Añadido – El resumen del año ya está también en el móvil
+- **El expediente laboral de tu PC para pasar con el dedo:** portada, fichajes, turnos, tareas, méritos y carta de recomendación, con las mismas cifras que en la app de escritorio. El sello también cae aquí, y lo notas.
+- **Con Steam Replay:** las cifras de Steam aparecen junto a las de tu PC. Es el PC quien pregunta a Steam, así que tu sesión se queda en el PC.
+- **Dónde está:** todo el año en la página «Biblioteca» y, en torno a Año Nuevo, directamente en la primera página de la app del móvil. También puedes ver años anteriores.
+- **Lo que eliges en el PC vale aquí:** se respetan los nombres ocultos, la carta sobria y la página de Steam Replay. El PC y la app del móvil necesitan esta versión o una más nueva.
+
 ## [5.1.4] – 2026-12-26
 
 ### Añadido – Tiempo de juego total con hasta 20 decimales, dividido hasta el attosegundo

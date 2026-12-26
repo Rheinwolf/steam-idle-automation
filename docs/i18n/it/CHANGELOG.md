@@ -17,6 +17,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Rispettoso:** aspetta mentre giochi, mentre un altro programma tiene attivo il PC (film, download) e, se vuoi, certe ore. Ciò che fermi tu non conta come finito. Anche «Ferma tutto» sul telefono lo annulla.
 - **Buono a sapersi:** chiudere il coperchio o sospendere a mano funziona sempre. Su Linux lo spegnimento va solo con GNOME e KDE, perché gli altri desktop non chiedono prima ai programmi aperti; macOS non ha l'ibernazione.
 
+## [5.1.5] – 2026-12-26
+
+### Aggiunto – Il riepilogo dell'anno ora c'è anche sul telefono
+- **Il fascicolo personale del tuo PC da sfogliare con il dito:** copertina, cartellino, turni, incarichi, encomi e lettera di referenze, con gli stessi numeri dell'app desktop. Anche qui il timbro cala con forza, e lo senti.
+- **Con Steam Replay:** i numeri di Steam stanno accanto a quelli del tuo PC. È il PC a chiedere a Steam, quindi il tuo accesso resta sul PC.
+- **Dove si trova:** tutto l'anno nella pagina «Libreria» e, intorno a Capodanno, subito nella prima pagina dell'app per telefono. Puoi rivedere anche gli anni precedenti.
+- **Le scelte fatte sul PC valgono anche qui:** nomi nascosti, lettera sobria e pagina di Steam Replay vengono ripresi. PC e app per telefono richiedono questa versione o una più recente.
+
 ## [5.1.4] – 2026-12-26
 
 ### Aggiunto – Tempo di gioco totale con fino a 20 decimali, diviso fino all'attosecondo

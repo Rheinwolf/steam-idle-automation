@@ -59,7 +59,7 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 
 # v3.7.0: every secret of config.json (ai_key and itad_key were missing and showed up in the log).
 _SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
-                                 "itad_key", "igdb_client_secret", "ai_key", "remote_token",
+                                 "itad_key", "igdb_client_secret", "ai_key", "browser_key", "remote_token",
                                  "remote_pair_secret", "sgdb_key", "push_topic", "push_token", "ladder_key",
                                  "remote_relay_access", "remote_relay_key", "remote_phones",
                                  "out_discord_url", "out_telegram_token", "out_telegram_chat", "out_home_token",
