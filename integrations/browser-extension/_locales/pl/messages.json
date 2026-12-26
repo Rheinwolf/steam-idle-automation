@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "ltr"
+ },
  "desc": {
   "message": "Pokazuje na stronach Steam, co Steam Idle Automation na Twoim komputerze wie o grze, i uruchamia ją lub zatrzymuje."
  },

@@ -461,6 +461,7 @@ steam-idle serve playtime
 | 5.1.2 | The log on the phone is live and as long as you like | ✅ |
 | 5.1.3 | Android app: back to an older version, and a new name | ✅ |
 | 5.1.5 | The year in review is now on the phone too | ✅ |
+| 5.1.6 | A browser extension that shows on Steam's pages how far a game is here | ✅ |
 
 ## For developers
 

@@ -60,7 +60,7 @@
     const host = make("sia-box");
     const root = host.attachShadow({ mode: "closed" });     // the page cannot reach the button
     root.append(make("style", CSS), make("section"));
-    host.dir = t("@@bidi_dir");
+    host.dir = t("dir");
     return { host, section: root.lastChild, note: "", sure: 0, busy: false, drawn: "" };
   }
 
@@ -108,7 +108,7 @@
       parts.push(make("b", t(STATES[game.state] ?? "waiting")));
       const line = (label, value) => {
         const row = make("span", `${label}: `);
-        row.append(make("b", value));
+        row.append(make("b", `\u2066${value}\u2069`));       // "12 / 100" also in Arabic
         parts.push(row);
       };
       line(t("hours"), number(game.hours) + (game.target_hours > 0 ? ` / ${number(game.target_hours)}` : ""));

@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
 | 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
 | 5.1.5 | Yılın özeti artık telefonda da var | ✅ |
+| 5.1.6 | Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir | ✅ |
 
 ## Topluluk
 

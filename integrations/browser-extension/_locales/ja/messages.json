@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "ltr"
+ },
  "desc": {
   "message": "PC の Steam Idle Automation が知っているゲームの状況を Steam のページに表示し、開始・停止もできます。"
  },

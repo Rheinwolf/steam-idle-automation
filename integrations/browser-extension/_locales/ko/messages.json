@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "ltr"
+ },
  "desc": {
   "message": "PC의 Steam Idle Automation이 게임에 대해 아는 내용을 Steam 페이지에 보여 주고, 게임을 시작하거나 중지합니다."
  },

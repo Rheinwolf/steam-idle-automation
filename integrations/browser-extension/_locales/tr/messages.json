@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "ltr"
+ },
  "desc": {
   "message": "Steam sayfalarında, PC'nizdeki Steam Idle Automation'ın bir oyun hakkında bildiklerini gösterir; oyunu başlatır veya durdurur."
  },

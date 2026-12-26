@@ -1046,7 +1046,8 @@ def messages(lang: str) -> bytes:
     lines = TEXTS[lang].split("\n")
     if len(lines) != len(KEYS):
         raise ValueError(f"{lang}: {len(lines)} texts, {len(KEYS)} keys")
-    return (json.dumps({k: {"message": v} for k, v in zip(KEYS, lines)}, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+    words = {"dir": "rtl" if lang == "ar" else "ltr", **dict(zip(KEYS, lines))}
+    return (json.dumps({k: {"message": v} for k, v in words.items()}, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
 
 
 def main() -> None:

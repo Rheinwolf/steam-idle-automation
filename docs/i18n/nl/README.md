@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | Het logboek op de telefoon is live en zo lang als je wilt | ✅ |
 | 5.1.3 | Android-app: terug naar een oudere versie, en een nieuwe naam | ✅ |
 | 5.1.5 | Het jaaroverzicht staat nu ook op je telefoon | ✅ |
+| 5.1.6 | Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is | ✅ |
 
 ## Community
 

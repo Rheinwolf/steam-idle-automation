@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | O log no celular é ao vivo e tão longo quanto você quiser | ✅ |
 | 5.1.3 | App Android: voltar para uma versão anterior, e um novo nome | ✅ |
 | 5.1.5 | A retrospectiva do ano agora também está no celular | ✅ |
+| 5.1.6 | Uma extensão do navegador mostra nas páginas da Steam como está um jogo aqui | ✅ |
 
 ## Comunidade
 

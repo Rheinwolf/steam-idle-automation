@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "ltr"
+ },
  "desc": {
   "message": "在 Steam 页面上显示你电脑中的 Steam Idle Automation 所掌握的游戏情况，并可启动或停止它。"
  },

@@ -1,5 +1,5 @@
 import { errorText } from "../lib/core.js";
-import { api, byId, send, t, translate } from "../lib/page.js";
+import { api, byId, send, t, translate, upright } from "../lib/page.js";
 
 const number = (value) => new Intl.NumberFormat(api.i18n.getUILanguage(), { maximumFractionDigits: 1 }).format(value);
 let busy = false;
@@ -17,8 +17,8 @@ function show(linked, status) {
   byId("version").textContent = status?.ok ? t("connected", status.version) : "";
   if (!status?.ok) return;
   const playtime = status.playtime;
-  const eta = playtime.running && playtime.eta && playtime.eta !== "–" ? ` · ${t("eta")} ${playtime.eta}` : "";
-  byId("line").textContent = (playtime.paused ? `${t("paused")} · ` : "") + `${number(playtime.done ?? 0)} / ${number(playtime.total ?? 0)}${eta}`;
+  const eta = playtime.running && playtime.eta && playtime.eta !== "–" ? ` · ${t("eta")} ${upright(playtime.eta)}` : "";
+  byId("line").textContent = (playtime.paused ? `${t("paused")} · ` : "") + `${upright(`${number(playtime.done ?? 0)} / ${number(playtime.total ?? 0)}`)}${eta}`;
   byId("bar").value = playtime.progress ?? 0;
   byId("start").hidden = byId("stop").hidden = !status.control;
   byId("start").disabled = busy || playtime.running;
@@ -27,7 +27,7 @@ function show(linked, status) {
     const row = document.createElement("li");
     const [name, hours, stop] = ["span", "small", "button"].map((tag) => document.createElement(tag));
     name.textContent = name.title = game.name;
-    hours.textContent = `${number(game.hours)}${game.target_hours > 0 ? ` / ${number(game.target_hours)}` : ""} h`;
+    hours.textContent = upright(`${number(game.hours)}${game.target_hours > 0 ? ` / ${number(game.target_hours)}` : ""} h`);
     stop.type = "button";
     stop.textContent = t("stop");
     stop.setAttribute("aria-label", `${t("stop")}: ${game.name}`);

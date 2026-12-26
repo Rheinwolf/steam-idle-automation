@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | El registro en el móvil va en directo y es tan largo como quieras | ✅ |
 | 5.1.3 | App de Android: volver a una versión anterior, y un nombre nuevo | ✅ |
 | 5.1.5 | El resumen del año ya está también en el móvil | ✅ |
+| 5.1.6 | Una extensión del navegador muestra en las páginas de Steam cómo va un juego aquí | ✅ |
 
 ## Comunidad
 

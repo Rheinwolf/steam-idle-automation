@@ -101,7 +101,7 @@ class TextsTest(unittest.TestCase):
     def test_every_used_text_exists_and_none_is_left_over(self):
         code = "\n".join(p.read_text(encoding="utf-8") for p in [*SCRIPTS, *SOURCE.rglob("*.html"), SOURCE / "manifest.json"])
         for key in re.findall(r'\bt\("([a-z_]+)"', code) + re.findall(r'data-t="(\w+)"', code):
-            self.assertIn(key, browser_l10n.KEYS)
+            self.assertIn(key, ["dir", *browser_l10n.KEYS])
         self.assertEqual([k for k in browser_l10n.KEYS if not re.search(rf'["_]{k}["_]', code)], [])
 
 

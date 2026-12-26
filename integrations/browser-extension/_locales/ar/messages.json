@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "rtl"
+ },
  "desc": {
   "message": "تعرض على صفحات Steam ما يعرفه Steam Idle Automation على حاسوبك عن اللعبة، وتشغّلها أو توقفها."
  },

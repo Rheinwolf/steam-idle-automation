@@ -451,6 +451,7 @@ steam-idle serve playtime
 | 5.1.2 | Le journal sur le téléphone est en direct et aussi long que vous voulez | ✅ |
 | 5.1.3 | App Android : retour à une ancienne version, et un nouveau nom | ✅ |
 | 5.1.5 | Le bilan de l’année est maintenant aussi sur le téléphone | ✅ |
+| 5.1.6 | Une extension de navigateur montre sur les pages Steam où en est un jeu ici | ✅ |
 
 ## Communauté
 

@@ -1,4 +1,7 @@
 {
+ "dir": {
+  "message": "ltr"
+ },
  "desc": {
   "message": "Toont op de Steam-pagina's wat Steam Idle Automation op je pc over een game weet, en start of stopt hem."
  },
