@@ -17,6 +17,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
 - **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
 
+## [5.1.2] – 2026-12-26
+
+### Dodano – Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz
+- **W czasie rzeczywistym:** nowy wiersz pojawia się na telefonie w chwili, gdy komputer go zapisuje, także w drodze przez twoją skrzynkę Cloudflare. Dotąd co kilka sekund przychodziły całe paczki wierszy.
+- **Tyle wierszy, ile chcesz:** wybierz 100, 200, 500, 1000, 2000, 5000 albo cały plik dziennika, u góry strony dziennika. Wszystko przelatuje przez ekran, a nawet ogromny plik pojawia się szybko.
+- **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
+- **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
+
 ## [5.1.0] – 2026-12-26
 
 ### Dodano – Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN

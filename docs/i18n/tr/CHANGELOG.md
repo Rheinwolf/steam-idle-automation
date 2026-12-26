@@ -17,6 +17,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
 
+## [5.1.2] – 2026-12-26
+
+### Eklendi – Telefondaki günlük canlı ve istediğiniz kadar uzun
+- **Gerçek zamanlı:** yeni bir satır, PC onu yazdığı anda telefonda görünür, yoldayken Cloudflare posta kutunuz üzerinden de. Şimdiye kadar birkaç saniyede bir toplu hâlde satırlar geliyordu.
+- **İstediğiniz kadar satır:** günlük sayfasının üstünden 100, 200, 500, 1000, 2000, 5000 ya da günlük dosyasının tamamını seçin. Hepsi ekrandan akıp geçer, dev bir dosya bile hızla görünür.
+- **Günlük dosyasının tamamı:** telefon artık yalnızca program penceresindeki satırları değil, PC’nin günlük dosyasına yazdıklarını gösterir. Eskisine dönebilir ve canlı, 3, 5 ya da 15 saniyede bir veya yalnızca elle seçebilirsiniz.
+- **Gerekenler:** bu sürümden itibaren PC ve telefon uygulaması. Daha eski bir PC’de sayfa yeni satırlara 3 saniyede bir bakar.
+
 ## [5.1.0] – 2026-12-26
 
 ### Eklendi – Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken

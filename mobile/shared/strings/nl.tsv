@@ -448,33 +448,19 @@ term_amber	Amber zoals in 1983
 term_white	Wit
 term_app	Kleur van de app
 term_wrap	Lange regels afbreken
-term_way	Weg naar de pc: %1$s
-term_sealed	Versleuteling: %1$s
-term_unsealed	geen
-term_answer	De pc antwoordde na %1$s ms
-term_found	Regels op de pc: %1$s, %2$s worden geladen
-term_done	Regels geladen: %1$s in %2$s s
-term_failed	Niet geladen: %1$s
-term_live	live
-term_reload	Opnieuw laden
-term_pause	Niet meer volgen
-term_resume	Naar de nieuwste regel
-term_copy	Log kopiëren
-term_title	Log als terminal
-term_replay	Laden en doorrazen
-term_once	Eén keer per bezoek aan de pc
-term_always	Elke keer bij het openen
-term_speed	Snelheid
-term_slow	Meeleesbaar
-term_normal	Vlot
-term_fast	Matrix
-term_instant	Meteen, zonder show
-term_color	Kleuren
-term_green	Hackergroen
-term_amber	Amber zoals in 1983
-term_white	Wit
-term_app	Kleur van de app
-term_wrap	Lange regels afbreken
+term_all	Alles
+term_all_long	Alles uit het logbestand
+term_source	Gelezen uit
+term_src_file	Het hele logbestand
+term_src_app	Alleen de regels in het programmavenster
+term_new	Nieuwe regels
+term_now	Live, in realtime
+term_every_s	Elke %1$s seconden
+term_by_hand	Alleen als ik opnieuw laad
+term_file	Logbestand: %1$s MB
+term_important	De pc schrijft er alleen belangrijke regels in
+term_no_file	De pc schrijft geen logbestand, dit zijn de regels uit zijn venster
+term_copied	Regels gekopieerd: %1$s
 # v4.8.8
 back	Terug
 allow	Toestaan

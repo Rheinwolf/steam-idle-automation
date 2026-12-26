@@ -448,33 +448,19 @@ term_amber	Amber like in 1983
 term_white	White
 term_app	Colour of the app
 term_wrap	Wrap long lines
-term_way	Way to the PC: %1$s
-term_sealed	Encryption: %1$s
-term_unsealed	none
-term_answer	The PC answered after %1$s ms
-term_found	Lines on the PC: %1$s, loading %2$s
-term_done	Lines loaded: %1$s in %2$s s
-term_failed	Not loaded: %1$s
-term_live	live
-term_reload	Load again
-term_pause	Stop following
-term_resume	To the newest line
-term_copy	Copy the log
-term_title	Log as a terminal
-term_replay	Load and rush through
-term_once	Once per visit to the PC
-term_always	Every time the log opens
-term_speed	Speed
-term_slow	Readable
-term_normal	Rushing
-term_fast	Matrix
-term_instant	At once, no show
-term_color	Colours
-term_green	Hacker green
-term_amber	Amber like in 1983
-term_white	White
-term_app	Colour of the app
-term_wrap	Wrap long lines
+term_all	All
+term_all_long	Everything in the log file
+term_source	Read from
+term_src_file	The whole log file
+term_src_app	Only the lines in the program window
+term_new	New lines
+term_now	Live, in real time
+term_every_s	Every %1$s seconds
+term_by_hand	Only when I load again
+term_file	Log file: %1$s MB
+term_important	The PC writes only important lines into it
+term_no_file	The PC writes no log file, these are the lines in its window
+term_copied	Lines copied: %1$s
 # v4.8.8
 back	Back
 allow	Allow

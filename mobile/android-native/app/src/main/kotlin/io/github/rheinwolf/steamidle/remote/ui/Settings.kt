@@ -114,7 +114,9 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 choice(t("term_replay"), p.termReplay, listOf("once" to t("term_once"), "always" to t("term_always"))) { put(p.copy(termReplay = it)) }
                 choice(t("term_speed"), p.termSpeed, listOf(60 to t("term_slow"), 150 to t("term_normal"), 400 to t("term_fast"), 0 to t("term_instant"))) { put(p.copy(termSpeed = it)) }
                 choice(t("term_color"), p.termColor, listOf("green", "amber", "white", "app").map { it to t("term_$it") }) { put(p.copy(termColor = it)) }
-                slider(t("ios_log_lines"), p.logLines.toFloat(), 20f..1000f, 20f, { "${it.toInt()}" }) { put(p.copy(logLines = it.toInt())) }
+                choice(t("ios_log_lines"), p.logLines, logLineChoices()) { put(p.copy(logLines = it)) }
+                choice(t("term_source"), p.logSource, logSourceChoices()) { put(p.copy(logSource = it)) }
+                choice(t("term_new"), p.logEvery, logPaceChoices()) { put(p.copy(logEvery = it)) }
                 slider(t("ios_log_size"), p.logFontSize, 8f..18f, 0.5f, { hours(it.toDouble()) }) { put(p.copy(logFontSize = it)) }
                 switch(t("term_wrap"), p.termWrap) { put(p.copy(termWrap = it)) }
             }

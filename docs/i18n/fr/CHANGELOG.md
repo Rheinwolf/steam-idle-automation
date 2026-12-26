@@ -17,6 +17,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **Mises à jour automatiques ensuite :** par défaut, l'app signale seulement les nouvelles versions et ne remonte pas d'elle-même. Vous le choisissez dans les réglages avancés des mises à jour de l'app.
 - **Nouveau nom :** l'app mobile s'appelle désormais *SIA: Remote Control* sur Android et iPhone, en bref *SIA Remote* sous l'icône. SIA signifie Steam Idle Automation. Vos PC associés restent. Le retour n'existe pas sur l'iPhone, car Apple ne le permet pas.
 
+## [5.1.2] – 2026-12-26
+
+### Ajouté – Le journal sur le téléphone est en direct et aussi long que vous voulez
+- **En temps réel :** une nouvelle ligne apparaît sur le téléphone au moment où le PC l'écrit, aussi en déplacement via votre boîte aux lettres Cloudflare. Jusqu'ici, des paquets entiers de lignes arrivaient toutes les quelques secondes.
+- **Autant de lignes que vous voulez :** choisissez 100, 200, 500, 1000, 2000, 5000 ou tout le fichier journal, en haut de la page du journal. Tout défile, et même un fichier énorme est vite à l'écran.
+- **Le fichier journal entier :** le téléphone montre maintenant ce que le PC écrit dans son fichier journal, pas seulement les lignes de la fenêtre du programme. Vous pouvez revenir en arrière et choisir en direct, toutes les 3, 5 ou 15 secondes, ou seulement à la main.
+- **Ce qu'il faut :** le PC et l'application à partir de cette version. Avec un PC plus ancien, la page cherche de nouvelles lignes toutes les 3 secondes.
+
 ## [5.1.0] – 2026-12-26
 
 ### Ajouté – Associer un téléphone de n'importe où, avec les données mobiles et un VPN actif

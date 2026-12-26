@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "src")]
 
 from steam_idle import remote_relay as rr, remote_server as rs, remote_tls  # noqa: E402
+from steam_idle.log_feed import LogFeed  # noqa: E402
 from fake_relay import FakeRelay  # noqa: E402
 from test_remote_server import FakeBridge, free_port  # noqa: E402
 
@@ -170,6 +171,25 @@ class LineTest(unittest.TestCase):
             seen = b"".join(self.box.letters)
             for word in (b"idle_start", b"status", b"action", SECRET.encode()):
                 self.assertNotIn(word, seen)
+
+    def test_the_log_is_live_on_the_road(self):
+        feed = LogFeed()
+        self.bridge.remote_log_page = lambda n, after=None, src="": {**feed.page(n, after), "src": "app"}
+        self.bridge.remote_log_wait = lambda after, src, seconds, alive: feed.wait(after, seconds, alive)
+        feed.append("one")
+        self.on()
+        threading.Timer(0.5, feed.append, ["two"]).start()
+        begin = time.monotonic()
+        got = self.call("GET", "/api/v1/log?page=1&n=5&after=1&wait=4&src=file")[1]
+        self.assertEqual(got["lines"], ["two"])
+        self.assertTrue(0.3 < time.monotonic() - begin < 3)
+        # while one phone waits for a line, the box serves the next question
+        slow = threading.Thread(target=self.call, args=("GET", "/api/v1/log?page=1&n=5&after=2&wait=3"))
+        slow.start()
+        begin = time.monotonic()
+        self.assertEqual(self.call("GET", "/api/v1/status")[0], 200)
+        self.assertLess(time.monotonic() - begin, 2)
+        slow.join()
 
     def listen(self):
         """What a phone hears at the box, from the first word on."""

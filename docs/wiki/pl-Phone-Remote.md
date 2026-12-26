@@ -76,6 +76,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Koniec z błędnym „pusty”:** Strona pisała „Dziennik jest pusty” także wtedy, gdy jeszcze wczytywała lub komputer nie odpowiadał. Teraz mówi, co się dzieje i dlaczego. Na iPhonie tło znów wypełnia całą szerokość.
 - **Wszystko do ustawienia:** Prędkość (lub bez pokazu), raz na wizytę lub za każdym razem, zieleń, bursztyn, biel lub kolor aplikacji, liczba wierszy, rozmiar tekstu i zawijanie.
 
+### Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz (5.1.2)
+
+- **W czasie rzeczywistym:** nowy wiersz pojawia się na telefonie w chwili, gdy komputer go zapisuje, także w drodze przez twoją skrzynkę Cloudflare. Dotąd co kilka sekund przychodziły całe paczki wierszy.
+- **Tyle wierszy, ile chcesz:** wybierz 100, 200, 500, 1000, 2000, 5000 albo cały plik dziennika, u góry strony dziennika. Wszystko przelatuje przez ekran, a nawet ogromny plik pojawia się szybko.
+- **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
+- **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
+
 ## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (4.8.8)
 
 - **Klocki samego Google:** Aplikacja na Androida korzysta teraz z najnowszego wyglądu Google, Material 3 Expressive: kolory z Twojej tapety, duże liczby, ruchome fale postępu i prawdziwe obrazki gier. Wygląda i porusza się jak aplikacje na Pixelu.

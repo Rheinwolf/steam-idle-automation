@@ -76,6 +76,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yanlışlıkla “boş” demek yok:** Sayfa, hâlâ yüklenirken veya bilgisayar yanıt vermezken bile “Günlük boş” diyordu. Artık ne olduğunu ve nedenini söylüyor. iPhone'da arka plan da yeniden tüm genişliği dolduruyor.
 - **Her şey ayarlanabilir:** Hız (ya da hiç gösteri yok), ziyaret başına bir kez veya her seferinde, yeşil, kehribar, beyaz ya da uygulamanın rengi, satır sayısı, yazı boyutu ve satır kaydırma.
 
+### Telefondaki günlük canlı ve istediğiniz kadar uzun (5.1.2)
+
+- **Gerçek zamanlı:** yeni bir satır, PC onu yazdığı anda telefonda görünür, yoldayken Cloudflare posta kutunuz üzerinden de. Şimdiye kadar birkaç saniyede bir toplu hâlde satırlar geliyordu.
+- **İstediğiniz kadar satır:** günlük sayfasının üstünden 100, 200, 500, 1000, 2000, 5000 ya da günlük dosyasının tamamını seçin. Hepsi ekrandan akıp geçer, dev bir dosya bile hızla görünür.
+- **Günlük dosyasının tamamı:** telefon artık yalnızca program penceresindeki satırları değil, PC’nin günlük dosyasına yazdıklarını gösterir. Eskisine dönebilir ve canlı, 3, 5 ya da 15 saniyede bir veya yalnızca elle seçebilirsiniz.
+- **Gerekenler:** bu sürümden itibaren PC ve telefon uygulaması. Daha eski bir PC’de sayfa yeni satırlara 3 saniyede bir bakar.
+
 ## Android uygulaması: Pixel görünümüyle sıfırdan yapıldı (4.8.8)
 
 - **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.

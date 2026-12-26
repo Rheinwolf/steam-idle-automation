@@ -76,6 +76,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **No more “empty” by mistake:** The page said “The log is empty” even while it was still loading or the PC did not answer. Now it says what is going on and why. On the iPhone the background also fills the whole width again.
 - **Everything adjustable:** Speed (or no show at all), once per visit or every time, green, amber, white or the colour of the app, number of lines, font size and line wrapping.
 
+### The log on the phone is live and as long as you like (5.1.2)
+
+- **In real time:** a new line stands on the phone in the moment the PC writes it, also on the road through your Cloudflare mailbox. Until now whole packs of lines arrived every few seconds.
+- **As many lines as you like:** choose 100, 200, 500, 1000, 2000, 5000 or everything in the log file, right at the top of the log page. Everything rushes through, and even a huge file is on the screen quickly.
+- **The whole log file:** the phone now shows what the PC writes into its log file, not only the lines in the program window. You can switch back, and you can choose live, every 3, 5 or 15 seconds, or only by hand.
+- **What it needs:** PC and phone app from this version on. With an older PC the page looks for new lines every 3 seconds.
+
 ## Android app: rebuilt from the ground up in the Pixel look (4.8.8)
 
 - **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.

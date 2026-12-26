@@ -76,6 +76,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Kein falsches „leer“ mehr:** Die Seite sagte „Das Protokoll ist leer“, auch wenn sie noch lud oder der PC nicht antwortete. Jetzt steht da, was gerade passiert und woran es liegt. Auf dem iPhone füllt der Hintergrund außerdem wieder die ganze Breite.
 - **Alles einstellbar:** Tempo (oder ganz ohne Show), einmal je Besuch oder jedes Mal, Grün, Bernstein, Weiß oder die Farbe der App, Zeilenzahl, Schriftgröße und Zeilenumbruch.
 
+### Das Protokoll am Handy ist live und so lang, wie du willst (5.1.2)
+
+- **In Echtzeit:** Eine neue Zeile steht in dem Moment auf dem Handy, in dem der PC sie schreibt, auch unterwegs über dein Cloudflare-Postfach. Bisher kamen alle paar Sekunden ganze Pakete von Zeilen auf einmal.
+- **So viele Zeilen, wie du willst:** Wähle oben auf der Protokoll-Seite 100, 200, 500, 1000, 2000, 5000 oder alles aus der Logdatei. Alles rauscht durch, und auch eine riesige Datei steht schnell auf dem Bildschirm.
+- **Die ganze Logdatei:** Das Handy zeigt jetzt, was der PC in seine Logdatei schreibt, nicht nur die Zeilen im Programmfenster. Du kannst zurückschalten und zwischen live, alle 3, 5 oder 15 Sekunden und nur von Hand wählen.
+- **Was es braucht:** PC und Handy-App ab dieser Version. Bei einem älteren PC sieht die Seite alle 3 Sekunden nach neuen Zeilen.
+
 ## Android-App: von Grund auf neu im Pixel-Look (4.8.8)
 
 - **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.

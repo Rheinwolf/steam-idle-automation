@@ -448,33 +448,19 @@ term_amber	Ámbar como en 1983
 term_white	Blanco
 term_app	Color de la app
 term_wrap	Ajustar líneas largas
-term_way	Camino al PC: %1$s
-term_sealed	Cifrado: %1$s
-term_unsealed	ninguno
-term_answer	El PC respondió tras %1$s ms
-term_found	Líneas en el PC: %1$s, cargando %2$s
-term_done	Líneas cargadas: %1$s en %2$s s
-term_failed	No cargado: %1$s
-term_live	en directo
-term_reload	Volver a cargar
-term_pause	Dejar de seguir
-term_resume	A la línea más reciente
-term_copy	Copiar el registro
-term_title	Registro como terminal
-term_replay	Cargar y desfilar
-term_once	Una vez por visita al PC
-term_always	Cada vez que se abre
-term_speed	Velocidad
-term_slow	Legible
-term_normal	Rápido
-term_fast	Matrix
-term_instant	Al instante, sin espectáculo
-term_color	Colores
-term_green	Verde hacker
-term_amber	Ámbar como en 1983
-term_white	Blanco
-term_app	Color de la app
-term_wrap	Ajustar líneas largas
+term_all	Todo
+term_all_long	Todo el archivo de registro
+term_source	Se lee de
+term_src_file	El archivo de registro completo
+term_src_app	Solo las líneas de la ventana del programa
+term_new	Líneas nuevas
+term_now	En directo, en tiempo real
+term_every_s	Cada %1$s segundos
+term_by_hand	Solo cuando vuelvo a cargar
+term_file	Archivo de registro: %1$s MB
+term_important	El PC solo escribe en él las líneas importantes
+term_no_file	El PC no escribe ningún archivo de registro, estas son las líneas de su ventana
+term_copied	Líneas copiadas: %1$s
 # v4.8.8
 back	Atrás
 allow	Permitir

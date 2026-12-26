@@ -447,6 +447,7 @@ steam-idle serve playtime
 | 5.0.8 | Düzeltildi: Windows görev çubuğunda ve Başlat menüsünde tek kayıt | ✅ |
 | 5.0.9 | Düzeltildi: Setup, çoktan sona ermiş bir program yüzünden artık pes etmiyor | ✅ |
 | 5.1.0 | Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken | ✅ |
+| 5.1.2 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
 | 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
 
 ## Topluluk

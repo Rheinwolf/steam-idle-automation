@@ -448,33 +448,19 @@ term_amber	Âmbar como em 1983
 term_white	Branco
 term_app	Cor do app
 term_wrap	Quebrar linhas longas
-term_way	Caminho até o PC: %1$s
-term_sealed	Criptografia: %1$s
-term_unsealed	nenhuma
-term_answer	O PC respondeu após %1$s ms
-term_found	Linhas no PC: %1$s, carregando %2$s
-term_done	Linhas carregadas: %1$s em %2$s s
-term_failed	Não carregado: %1$s
-term_live	ao vivo
-term_reload	Carregar de novo
-term_pause	Parar de acompanhar
-term_resume	Para a linha mais recente
-term_copy	Copiar o registro
-term_title	Registro como terminal
-term_replay	Carregar e rolar
-term_once	Uma vez por visita ao PC
-term_always	Sempre que abrir
-term_speed	Velocidade
-term_slow	Legível
-term_normal	Rápida
-term_fast	Matrix
-term_instant	Na hora, sem show
-term_color	Cores
-term_green	Verde hacker
-term_amber	Âmbar como em 1983
-term_white	Branco
-term_app	Cor do app
-term_wrap	Quebrar linhas longas
+term_all	Tudo
+term_all_long	Todo o arquivo de log
+term_source	Lido de
+term_src_file	O arquivo de log inteiro
+term_src_app	Só as linhas da janela do programa
+term_new	Linhas novas
+term_now	Ao vivo, em tempo real
+term_every_s	A cada %1$s segundos
+term_by_hand	Só quando eu recarregar
+term_file	Arquivo de log: %1$s MB
+term_important	O PC grava nele só as linhas importantes
+term_no_file	O PC não grava um arquivo de log, estas são as linhas da janela dele
+term_copied	Linhas copiadas: %1$s
 # v4.8.8
 back	Voltar
 allow	Permitir

@@ -448,33 +448,19 @@ term_amber	Ambre comme en 1983
 term_white	Blanc
 term_app	Couleur de l'app
 term_wrap	Renvoi à la ligne
-term_way	Chemin vers le PC : %1$s
-term_sealed	Chiffrement : %1$s
-term_unsealed	aucun
-term_answer	Le PC a répondu après %1$s ms
-term_found	Lignes sur le PC : %1$s, chargement de %2$s
-term_done	Lignes chargées : %1$s en %2$s s
-term_failed	Non chargé : %1$s
-term_live	en direct
-term_reload	Recharger
-term_pause	Ne plus suivre
-term_resume	À la dernière ligne
-term_copy	Copier le journal
-term_title	Journal en terminal
-term_replay	Charger et faire défiler
-term_once	Une fois par visite du PC
-term_always	À chaque ouverture du journal
-term_speed	Vitesse
-term_slow	Lisible
-term_normal	Rapide
-term_fast	Matrix
-term_instant	D'un coup, sans spectacle
-term_color	Couleurs
-term_green	Vert hacker
-term_amber	Ambre comme en 1983
-term_white	Blanc
-term_app	Couleur de l'app
-term_wrap	Renvoi à la ligne
+term_all	Tout
+term_all_long	Tout le fichier journal
+term_source	Source
+term_src_file	Le fichier journal entier
+term_src_app	Seulement les lignes de la fenêtre du programme
+term_new	Nouvelles lignes
+term_now	En direct, en temps réel
+term_every_s	Toutes les %1$s secondes
+term_by_hand	Seulement quand je recharge
+term_file	Fichier journal : %1$s Mo
+term_important	Le PC n'y écrit que les lignes importantes
+term_no_file	Le PC n'écrit pas de fichier journal, voici les lignes de sa fenêtre
+term_copied	Lignes copiées : %1$s
 # v4.8.8
 back	Retour
 allow	Autoriser

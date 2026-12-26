@@ -76,6 +76,13 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Se acabó el «vacío» por error:** La página decía «El registro está vacío» incluso mientras cargaba o cuando el PC no respondía. Ahora dice qué ocurre y por qué. En el iPhone el fondo vuelve a llenar todo el ancho.
 - **Todo ajustable:** Velocidad (o sin espectáculo), una vez por visita o siempre, verde, ámbar, blanco o el color de la app, número de líneas, tamaño de letra y ajuste de línea.
 
+### El registro en el móvil va en directo y es tan largo como quieras (5.1.2)
+
+- **En tiempo real:** una línea nueva aparece en el móvil en el momento en que el PC la escribe, también fuera de casa a través de tu buzón de Cloudflare. Hasta ahora llegaban paquetes enteros de líneas cada pocos segundos.
+- **Tantas líneas como quieras:** elige 100, 200, 500, 1000, 2000, 5000 o todo el archivo de registro, arriba en la página del registro. Todo pasa volando, y hasta un archivo enorme aparece rápido en pantalla.
+- **El archivo de registro completo:** el móvil muestra ahora lo que el PC escribe en su archivo de registro, no solo las líneas de la ventana del programa. Puedes volver a lo anterior y elegir en directo, cada 3, 5 o 15 segundos, o solo a mano.
+- **Qué necesita:** el PC y la app desde esta versión. Con un PC más antiguo, la página busca líneas nuevas cada 3 segundos.
+
 ## App de Android: rehecha desde cero con el aspecto Pixel (4.8.8)
 
 - **Las piezas de Google:** La app de Android usa ahora el diseño más nuevo de Google, Material 3 Expressive: los colores de tu fondo de pantalla, números grandes, ondas de progreso en movimiento e imágenes reales de los juegos. Se ve y se mueve como las apps de un Pixel.

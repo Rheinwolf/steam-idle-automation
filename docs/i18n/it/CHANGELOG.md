@@ -17,6 +17,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - **Aggiornamenti automatici dopo:** di norma l'app segnala soltanto le nuove versioni e non risale da sola. Si sceglie nelle impostazioni avanzate degli aggiornamenti dell'app.
 - **Nuovo nome:** l'app per telefono ora si chiama *SIA: Remote Control* su Android e iPhone, in breve *SIA Remote* sotto l'icona. SIA sta per Steam Idle Automation. I PC abbinati restano. Su iPhone il ritorno non esiste, perché Apple non lo consente.
 
+## [5.1.2] – 2026-12-26
+
+### Aggiunto – Il log sul telefono è dal vivo e lungo quanto vuoi
+- **In tempo reale:** una nuova riga appare sul telefono nel momento in cui il PC la scrive, anche fuori casa tramite la tua casella Cloudflare. Finora arrivavano interi pacchetti di righe ogni pochi secondi.
+- **Quante righe vuoi:** scegli 100, 200, 500, 1000, 2000, 5000 o tutto il file di log, in alto nella pagina del log. Tutto scorre veloce, e anche un file enorme è presto sullo schermo.
+- **L'intero file di log:** il telefono mostra ora ciò che il PC scrive nel suo file di log, non solo le righe nella finestra del programma. Puoi tornare indietro e scegliere dal vivo, ogni 3, 5 o 15 secondi, o solo a mano.
+- **Che cosa serve:** PC e app a partire da questa versione. Con un PC più vecchio la pagina cerca nuove righe ogni 3 secondi.
+
 ## [5.1.0] – 2026-12-26
 
 ### Aggiunto – Associare un telefono da ovunque, con i dati mobili e con una VPN attiva
