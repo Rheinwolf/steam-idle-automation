@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Paper looks the same by day and by night, so this page brings its own colours.
+/// Paper looks the same by day and by night, so this page brings its own colours. Every view on it names its colour:
+/// a forced light mode would also turn the title of the navigation bar black.
 private enum Desk {
     static let ink = Color(hex: 0x1F2A44), faded = Color(hex: 0x5B657D), line = Color(hex: 0xC9CCD2)
     static let paper = Color(hex: 0xF3F2EC), card = Color(hex: 0xDFE7E1)
@@ -46,7 +47,6 @@ struct ReviewView: View {
                 .background(Desk.folder, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .foregroundStyle(Desk.ink)
-                .environment(\.colorScheme, .light)
                 .frame(maxWidth: 760)
                 .padding(.horizontal, 8).padding(.bottom, 8)
             } else {
@@ -230,7 +230,7 @@ private struct Cover: View {
                     Menu {
                         Picker(t("rv_year"), selection: Binding(get: { review.year }, set: choose)) { ForEach(review.years, id: \.self) { Text(String($0)).tag($0) } }
                     } label: {
-                        HStack(spacing: 6) { number; if waiting { ProgressView() } else { Image(systemName: "chevron.down").font(.headline).foregroundStyle(Desk.red) } }
+                        HStack(spacing: 6) { number; if waiting { ProgressView().tint(Desk.faded) } else { Image(systemName: "chevron.down").font(.headline).foregroundStyle(Desk.red) } }
                     }
                 } else { number }
             }
@@ -500,7 +500,7 @@ private struct ReplaySheet: View {
     var body: some View {
         let s = review.replay
         if let s, s.state == "ready" { numbers(s) } else {
-            if review.asking { ProgressView().controlSize(.large) }
+            if review.asking { ProgressView().controlSize(.large).tint(Desk.faded) }
             Text(t("rv_rp_\(s?.state ?? "loading")")).fixedSize(horizontal: false, vertical: true)
         }
         if let page = s?.page {
