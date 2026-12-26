@@ -102,6 +102,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
 - **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
 
+## Bu cihazın adı (5.1.1)
+
+- **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
+- **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
+- **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
+
 ## PC ile telefonlar arasında uçtan uca şifreli mesajlaşma (4.9.6)
 
 - **Birbirinize yazın:** Yeni *Mesajlaşma* sayfası PC'den telefona ve telefondan PC'ye mesaj gönderir. Birden fazla telefon varsa tekli sohbetler ve gruplar olur, telefondan telefona da. Evde Wi-Fi ile, dışarıda kendi Cloudflare posta kutunuz üzerinden.

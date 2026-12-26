@@ -14,6 +14,12 @@ struct AppPrefs: Codable, Equatable {
     /// How the PCs are reached (v4.5.9): `auto` · `home` (only directly) · `only` (only through the mailbox)
     var road = "auto"
 
+    // ---- the name of this phone on the PC (v5.1.1, PhoneName.swift) ----
+    /// `auto` · `model` · `own`; `nameSettings` is the name from Settings, brought by a Shortcut
+    var nameFrom = "auto"
+    var nameOwn = ""
+    var nameSettings = ""
+
     // ---- design: basic ----
     /// `auto` (Liquid Glass on iOS 26, frosted glass before) · `glass` · `material` · `solid`
     var look = "auto"
@@ -115,6 +121,8 @@ struct AppPrefs: Codable, Equatable {
         overview = v(.overview, d.overview)
         hidden = v(.hidden, d.hidden); lastOpen = v(.lastOpen, d.lastOpen)
         road = v(.road, d.road); if !["home", "only"].contains(road) { road = "auto" }
+        nameFrom = v(.nameFrom, d.nameFrom); if !PhoneName.ways.contains(nameFrom) { nameFrom = "auto" }
+        nameOwn = PhoneName.clean(v(.nameOwn, d.nameOwn)); nameSettings = PhoneName.clean(v(.nameSettings, d.nameSettings))
         look = v(.look, d.look); glassVariant = v(.glassVariant, d.glassVariant); tintByStatus = v(.tintByStatus, d.tintByStatus)
         accent = v(.accent, d.accent); background = v(.background, d.background); scheme = v(.scheme, d.scheme)
         haptics = v(.haptics, d.haptics); interactiveGlass = v(.interactiveGlass, d.interactiveGlass)
@@ -152,15 +160,16 @@ struct AppPrefs: Codable, Equatable {
         chatKeepDays = v(.chatKeepDays, d.chatKeepDays); if !Self.chatKeeps.contains(chatKeepDays) { chatKeepDays = 0 }
     }
 
-    /// Puts every design setting back to the recommended value (start screen, PCs, the way to them and the messenger stay).
+    /// Puts every design setting back to the recommended value (start screen, PCs, the way to them, the name of the phone and the messenger stay).
     mutating func resetDesign() {
-        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen
+        let keep = (start, overview, hidden, lastOpen, road), log = (pingCount, pingJokes, logOthers, logTests, updateTell), history = (pingBoth, pingDir, pingPeriod, pingId), seen = netSeen, name = (nameFrom, nameOwn, nameSettings)
         let chat = (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade)
         self = AppPrefs()
         (start, overview, hidden, lastOpen, road) = keep
         (pingCount, pingJokes, logOthers, logTests, updateTell) = log
         (pingBoth, pingDir, pingPeriod, pingId) = history
         netSeen = seen
+        (nameFrom, nameOwn, nameSettings) = name
         (chatNote, chatReceipts, chatSecret, chatBurn, chatKeyDays, chatKeepDays, chatShade) = chat
     }
 

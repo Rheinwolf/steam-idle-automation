@@ -102,6 +102,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
 - **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
 
+## Name of this device (5.1.1)
+
+- **No more nameless “iPhone”:** the PC now shows the exact model by itself, for example “iPhone 17 Pro”. Phones that are already paired report it the next time they reach the PC, nobody has to pair again.
+- **The name from the iPhone settings:** Apple hides it from apps. The Shortcuts app may read it and hand it over: *Settings → Name of this device* in the phone app shows the four steps. With an automation it stays up to date by itself.
+- **Or a name of your own:** in the same place you can type one, or always show the model. A name given on the PC comes first.
+
 ## Messenger between PC and phones, end-to-end encrypted (4.9.6)
 
 - **Write to each other:** The new page *Messenger* sends messages from the PC to a phone and back. With several phones there are single chats and groups, from phone to phone too. At home over Wi-Fi, on the road over your own Cloudflare mailbox.

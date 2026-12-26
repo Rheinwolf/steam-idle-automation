@@ -137,7 +137,7 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
 
 - **Two totals below each other:** The rank hunter now shows a table with your whole library and with the paid games only: hours, games, what is running, pace and the next goal. Both count every second.
 - **One switch for everything:** Headline, countdown and the table of goals switch between *Everything* and *Paid games only*. Whether games that are no longer sold count as paid is up to you.
-- **A fair look at Steam Ladder:** Steam Ladder counts free games too. The table therefore also shows the hours it knows of you, and that is the number to compare with its players.
+- **(5.1.1) New view of the total: “Steam counts”.** It leaves out the games Steam is still learning about, on the PC and in the phone apps, with its own countdown and goals. Tap a line on the phone to switch.
 - **iPhone app:** The total hours show two decimals and count live, with the same switch for paid games.
 
 ## Estimated time (ETA)

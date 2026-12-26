@@ -85,6 +85,7 @@ class AchTable(SimpleCardWidget):
     def _build(self, lines: tuple[tuple[str, ...], ...]) -> None:
         for label in (label for line in self.cells for label in line):
             self.grid.removeWidget(label)
+            label.hide()
             label.deleteLater()
         self.cells = []
         for r, line in enumerate(lines):

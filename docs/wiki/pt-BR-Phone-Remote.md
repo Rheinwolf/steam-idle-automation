@@ -102,6 +102,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
 - **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
 
+## Nome deste aparelho (5.1.1)
+
+- **Chega de “iPhone” sem nome:** o PC agora mostra sozinho o modelo exato, por exemplo “iPhone 17 Pro”. Celulares já pareados informam isso no próximo contato com o PC, sem parear de novo.
+- **O nome dos Ajustes do iPhone:** a Apple o esconde dos apps. O app Atalhos pode lê-lo e repassá-lo: *Configurações → Nome deste aparelho* no app do celular mostra os quatro passos. Com uma automação, ele se mantém atualizado sozinho.
+- **Ou um nome seu:** no mesmo lugar você pode digitar um ou mostrar sempre o modelo. Um nome dado no PC tem prioridade.
+
 ## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (4.9.6)
 
 - **Escrevam um para o outro:** A nova página *Mensageiro* envia mensagens do PC para o celular e de volta. Com vários celulares há conversas individuais e grupos, também de celular para celular. Em casa pelo Wi-Fi, na rua pela sua própria caixa postal do Cloudflare.

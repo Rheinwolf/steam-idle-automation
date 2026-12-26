@@ -225,7 +225,7 @@
 | `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
 | `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
 | `rank_card` | 켜짐 | 통계 페이지에 순위 사냥꾼 표시 (4.3.8) |
-| `rank_view` | `all` | 카운트다운과 목표 기준: `all` = 전체 / `paid` = 유료 게임만 (4.8.7) |
+| `rank_view` | `all` | 카운트다운과 목표 기준: `all` = 전체 / `paid` = 유료 게임만 / `known` = Steam이 세는 수 (4.8.7) |
 | `rank_table` | 켜짐 | “전체 / 유료 게임만” 표 표시 (4.8.7) |
 | `rank_goal_mode` | `list` | 목표: `list` = 목록에서 / `step` = 일정 시간마다 |
 | `rank_goals` | `10000; 20000; 50000; 100000; 250000; 500000; 1000000` | 목표 목록. 세미콜론으로 구분하며 50k도 됩니다. 이름을 붙이면 라이벌이 됩니다: Friend = 40k. 라이벌은 두 방식 모두에서 적용됩니다. |
@@ -676,7 +676,7 @@
 | `stats_backup` / `stats_backup_keep` | `true` / 20 | 저장 전 백업 / 게임당 보관할 백업 수, 0 = 모두 |
 | `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *모두 초기화* 표시 / 도전 과제도 초기화 |
 | `stats_save_wait_seconds` | 5 | Steam이 저장할 때까지 기다릴 초 |
-| `stats_float_decimals` | 2 | 표시할 소수점 자릿수 |
+| `stats_float_decimals` | 2 | 표시할 소수점 자릿수: 통계 편집기, 총 플레이 시간, 휴대폰 앱 |
 | `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 해제·잠금 전 확인 / 전체 달성률 불러오기 |
 | `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` / `reachable` / `closed` |
 | `achv_allow_protected` | `false` | 보호된 도전 과제도 변경 |

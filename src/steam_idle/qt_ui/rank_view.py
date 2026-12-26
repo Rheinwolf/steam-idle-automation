@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import rank_hunter as rh
 from ..rank_engine import Views
 from ..rank_words import CLOCK_KEYS, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
+from ..stats_dashboard import decimals
 from .ach_table import AchTable
 from .common import add_tabs, in_background, mnemonic_safe, plain
 
@@ -281,7 +282,7 @@ class RankCard(SimpleCardWidget):
             self.show_views(views)
 
     def choose(self, name: str) -> None:
-        """Headline, countdown and goals of the whole library or of the paid games."""
+        """Headline, countdown and goals of the whole library or of a part of it."""
         if name != self.win.settings.rank_view:
             self.win.set_option("rank_view", name)
         if self.views is not None:
@@ -311,11 +312,12 @@ class RankCard(SimpleCardWidget):
 
     def _count(self, seconds: float) -> None:
         r, total = self.report, live_total(self.report, self._running, seconds)
-        self.total.setText(self.hours(total, 2 if self._running else 0))
+        self.words.decimals = decimals(self.win.settings)
+        self.total.setText(self.hours(total, self.words.decimals))
         if self.views is not None:
             self.on_total(live_total(self.views.all.report, self.views.all.running, seconds))
             if self.win.settings.rank_table:
-                self.table.show_table(self.words.table(self.views, seconds, self._when))
+                self.table.show_table(self.words.table(self.views, seconds))
         step, shown = r.next, CLOCK_PARTS[self.win.settings.rank_clock]
         if step is None:
             return
@@ -331,9 +333,10 @@ class RankCard(SimpleCardWidget):
         if self.pick.currentRouteKey() != name:
             self.pick.setCurrentItem(name)
         self.table.setVisible(self.win.settings.rank_table)
-        missing = name == "paid" and views.paid is None
-        self._say(self.no_prices, self.t("rk_no_prices") if missing else "")
-        self.head.setText(self.t("rank_view_paid" if name == "paid" and not missing else "rk_total"))
+        missing = name != "all" and getattr(views, name) is None
+        noted = missing and name == "known" and self.win.settings.rank_table     # the table says it already
+        self._say(self.no_prices, self.t({"paid": "rk_no_prices", "known": "rk_not_checked"}[name]) if missing and not noted else "")
+        self.head.setText(self.t("rk_total" if missing or name == "all" else "rank_view_" + name))
         self.show_report(shown.report)
 
     def _when(self, at: float) -> str:
@@ -362,6 +365,7 @@ class RankCard(SimpleCardWidget):
             self.tiles[key].set("#" + self.locale_.toString(place))
         if ladder and ladder.code:
             self.tiles["country"].heading.setText(f"{t('rk_country')} ({ladder.code})")
+        self.link.setVisible(s.rank_ladder or ladder is not None)
         keeper = self.win.live.engine.rank
         self.ask_btn.setEnabled(keeper.can_ask())
         self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))

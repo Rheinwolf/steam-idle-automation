@@ -33,3 +33,7 @@
 "in_open_game_text" = "Öffnet die Seite eines Spiels in der App.";
 "in_start_playtime" = "Spielzeit starten";
 "in_stop_playtime" = "Spielzeit stoppen";
+"in_name" = "Namen dieses Geräts übernehmen";
+"in_name_text" = "Übernimmt den Namen dieses Geräts aus der Aktion davor, damit am PC nicht nur „iPhone“ steht.";
+"in_name_is" = "Name";
+"in_name_sum ${name}" = "Dieses Gerät ${name} nennen";

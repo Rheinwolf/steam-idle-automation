@@ -652,6 +652,26 @@ boom_crash_pc	Ostatnim razem komputer nie przeżył.
 boom_crash_app	Ostatnim razem program nie przeżył.
 boom_crash_facts	Start %1$s, wytrzymał %2$s, do %3$s z %4$s gier, wolna pamięć na końcu: %5$s, ostatnia uruchomiona gra: %6$s.
 boom_seen	Rozumiem
+d_rank_known	Liczy się dla Steam
+d_rank_learning	Gry pominięte tutaj, bo Steam dopiero je poznaje: %1$d.
+name_title	Nazwa tego urządzenia
+name_auto	Automatycznie: nazwa z Ustawień, a bez niej model
+name_model	Zawsze model
+name_own	Własna nazwa
+name_hint	Tak komputer pokazuje to urządzenie. Nazwa nadana na komputerze ma pierwszeństwo.
+name_sys	Nazwa z Ustawień
+name_none	jeszcze nieznana
+name_why	Apple podaje aplikacjom tylko „iPhone” zamiast prawdziwej nazwy. Aplikacja Skróty może ją jednak odczytać i przekazać. Aby sama była aktualna, utwórz w Skrótach automatyzację: Aplikacja, ta aplikacja, Otwarcie, Uruchamiaj natychmiast, a potem ten skrót.
+name_step1	Utwórz nowy skrót (przycisk poniżej).
+name_step2	Dodaj czynność ze szczegółami urządzenia („Get Device Details”) i wybierz nazwę urządzenia.
+name_step3	Pod nią dodaj „Ustaw nazwę tego urządzenia” z tej aplikacji i wstaw nazwę do pola.
+name_step4	Stuknij raz odtwarzanie. Gotowe.
+name_open	Otwórz Skróty
+name_forget	Zapomnij tę nazwę
+in_name	Ustaw nazwę tego urządzenia
+in_name_text	Przejmuje nazwę tego urządzenia z poprzedniej czynności, aby komputer nie pokazywał tylko „iPhone”.
+in_name_is	Nazwa
+in_name_sum	Nazwij to urządzenie %1$s
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

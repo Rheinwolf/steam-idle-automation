@@ -652,6 +652,26 @@ boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
 boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
 boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
 boom_seen	Verstanden
+d_rank_known	Zählt für Steam
+d_rank_learning	%1$d Spiele, die Steam noch kennenlernt, zählen hier nicht mit.
+name_title	Name dieses Geräts
+name_auto	Automatisch: Name aus den Einstellungen, sonst das Modell
+name_model	Immer das Modell
+name_own	Eigener Name
+name_hint	So steht dieses Gerät in der Liste am PC. Ein Name, der am PC vergeben wurde, geht vor.
+name_sys	Name aus den Einstellungen
+name_none	noch unbekannt
+name_why	Apple verrät Apps statt des echten Namens nur „iPhone“. Die App Kurzbefehle darf ihn aber lesen und weitergeben. Damit er von selbst aktuell bleibt, lege in Kurzbefehle eine Automation an: App, diese App, Wird geöffnet, Sofort ausführen, dann diesen Kurzbefehl.
+name_step1	Neuen Kurzbefehl anlegen (Knopf unten).
+name_step2	Aktion „Gerätedetails abrufen“ hinzufügen und „Gerätename“ wählen.
+name_step3	Darunter „Namen dieses Geräts übernehmen“ aus dieser App hinzufügen und den Gerätenamen in das Feld setzen.
+name_step4	Einmal auf Abspielen tippen. Fertig.
+name_open	Kurzbefehle öffnen
+name_forget	Diesen Namen vergessen
+in_name	Namen dieses Geräts übernehmen
+in_name_text	Übernimmt den Namen dieses Geräts aus der Aktion davor, damit am PC nicht nur „iPhone“ steht.
+in_name_is	Name
+in_name_sum	Dieses Gerät %1$s nennen
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)
