@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Toegevoegd – Het jaaroverzicht staat nu ook op je telefoon
+- **Het personeelsdossier van je pc om doorheen te vegen:** omslag, prikkaart, diensten, taken, eervolle vermeldingen en getuigschrift, met dezelfde cijfers als in de desktop-app. Ook hier komt de stempel neer, en je voelt hem.
+- **Met Steam Replay:** de cijfers van Steam staan naast die van je pc. De pc vraagt ze aan Steam, dus je aanmelding blijft op de pc.
+- **Waar je het vindt:** het hele jaar op de pagina ‘Bibliotheek’ en rond Nieuwjaar meteen op de eerste pagina van de telefoon-app. Ook eerdere jaren kun je bekijken.
+- **Wat je op de pc hebt gekozen, geldt ook hier:** verborgen namen, het nuchtere getuigschrift en de pagina met Steam Replay worden overgenomen. Pc en telefoon-app hebben deze of een nieuwere versie nodig.
+
 ## [5.1.3] – 2026-12-26
 
 ### Toegevoegd – Android-app: terug naar een oudere versie, en een nieuwe naam

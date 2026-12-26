@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Ajouté – Le bilan de l’année est maintenant aussi sur le téléphone
+- **Le dossier personnel de votre PC, à feuilleter du doigt :** couverture, pointage, horaires, missions, mérites et certificat de travail, avec les mêmes chiffres que dans l'application de bureau. Le tampon tombe ici aussi, et vous le sentez.
+- **Avec Steam Replay :** les chiffres de Steam figurent à côté de ceux de votre PC. C'est le PC qui interroge Steam, votre connexion reste donc sur le PC.
+- **Où le trouver :** toute l'année sur la page « Bibliothèque », et autour du Nouvel An dès la première page de l'application mobile. Vous pouvez aussi revoir les années précédentes.
+- **Vos choix sur le PC s'appliquent ici :** noms masqués, certificat sobre et page Steam Replay sont repris. Le PC et l'application mobile ont besoin de cette version ou d'une plus récente.
+
 ## [5.1.3] – 2026-12-26
 
 ### Ajouté – App Android : retour à une ancienne version, et un nouveau nom

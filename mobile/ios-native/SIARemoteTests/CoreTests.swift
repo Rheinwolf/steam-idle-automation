@@ -793,6 +793,34 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(p.termSpeed, 150); XCTAssertEqual(p.termColor, "green"); XCTAssertEqual(p.termReplay, "always"); XCTAssertTrue(p.termWrap)
     }
 
+    // v5.1.5: the personnel file of the PC
+    func testYearInReview() async throws {
+        L10n.setUp(preferred: ["en"])
+        let j: JSON = ["year": 2026, "years": [2026, 2025], "options": ["steam": true, "humor": true, "animate": false, "compare": false] as JSON,
+                       "since": "2026-12-14", "until": "2026-12-20", "seconds": 18000, "clock": 14400, "factor": 1.25, "games": 2, "most": 2, "longest": 14400,
+                       "days": ["2026-12-14": 10800, "2026-12-15": 7200, "2026-02-30": 5] as JSON, "best_day": ["day": "2026-12-14", "seconds": 10800] as JSON,
+                       "hours": [3600], "top": [["appid": 0, "name": "", "seconds": 5] as JSON], "unlocked": 0, "free": 3, "unlock_day": NSNull(),
+                       "replay": ["state": "loading", "page": "https://evil.example/replay/2026"] as JSON]
+        let r = YearReview(j)
+        XCTAssertEqual(r.since, CalendarDay(2026, 12, 14)); XCTAssertEqual(r.days.count, 2)
+        XCTAssertEqual(r.share(CalendarDay(2026, 12, 14)), 1); XCTAssertEqual(r.share(CalendarDay(2026, 12, 20)), 0)
+        XCTAssertNil(r.share(CalendarDay(2026, 12, 21))); XCTAssertNil(r.share(CalendarDay(2026, 12, 13)))
+        XCTAssertTrue(r.unknown(CalendarDay(2026, 12, 13))); XCTAssertFalse(r.unknown(CalendarDay(2026, 12, 21)))
+        XCTAssertEqual(r.hours.count, 24); XCTAssertEqual(r.unlockMonths, Array(repeating: 0, count: 12)); XCTAssertNil(r.unlockDay)
+        XCTAssertTrue(r.asking); XCTAssertNil(r.replay?.page); XCTAssertFalse(r.moves); XCTAssertEqual(r.sheets.last, .replay)
+        let lines = r.letter { "\($0 / 3600)" }
+        XCTAssertEqual(lines.count, 6); XCTAssertEqual(lines[1], t("rv_l_hours", "5", "4"))
+        let empty = YearReview([:])
+        XCTAssertEqual(empty.letter { "\($0)" }, [t("rv_note_none")]); XCTAssertTrue(empty.empty); XCTAssertFalse(empty.asking); XCTAssertEqual(empty.sheets.last, .letter)
+        for bad in ["", "2026-1-1", "2026-13-01", "2025-02-29", "x"] { XCTAssertNil(CalendarDay(bad), bad) }
+        XCTAssertEqual(CalendarDay.length(2028, 2), 29)
+        for sheet in ReviewSheet.allCases { XCTAssertEqual(Route(url: Route.review(sheet).url), .review(sheet)) }
+        XCTAssertEqual(Route(url: URL(string: "steamidle://review")!), .review(.cover))
+        XCTAssertEqual(Details(["review": 2026]).review, 2026); XCTAssertEqual(Details(["review": NSNull()]).review, 0)
+        let demo = try await API(pc: Demo.pc()).review(0)
+        XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
+    }
+
     // v4.8.9: the report about an outage lies over the app exactly once
     @MainActor func testReportAboutAnOutage() throws {
         XCTAssertNil(Status([:]).net) // an older PC

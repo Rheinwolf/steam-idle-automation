@@ -205,6 +205,10 @@ private fun Strips(m: AppModel, st: Status, open: (Page) -> Unit) {
     val rows = listOfNotNull(
         if (!m.chatOn && talks?.chats.isNullOrEmpty()) null else Strip(Page.Chats, R.drawable.ic_chat, MaterialShapes.Cookie4Sided, t("ch_title"),
             (talks?.unread ?: 0).let { if (it > 1) t("ch_note_many", it) else if (it == 1) t("ch_note_one") else t("ch_hint") }, c.secondaryContainer, c.onSecondaryContainer),
+        // only around New Year, the PC says when and for which year
+        m.details?.optInt("review")?.takeIf { it > 0 && m.has("review") }?.let { year ->
+            Strip(Page.Review(), R.drawable.ic_history, MaterialShapes.Cookie12Sided, t("rv_title", year), t("rv_button"), c.tertiaryContainer, c.onTertiaryContainer)
+        },
         st.tripwire?.takeIf { it.text("state") != "off" }?.let { w ->
             val bad = w.text("state") == "bad"
             Strip(Page.Tripwire, R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)

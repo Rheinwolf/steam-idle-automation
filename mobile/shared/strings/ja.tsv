@@ -681,6 +681,71 @@ in_name	このデバイスの名前を設定
 in_name_text	前のアクションからこのデバイスの名前を受け取り、PCに「iPhone」とだけ表示されないようにします。
 in_name_is	名前
 in_name_sum	このデバイスを%1$sと呼ぶ
+rv_button	年間まとめ
+rv_title	人事ファイル %s
+rv_year	年:
+rv_file	人事ファイル
+rv_name	氏名
+rv_name_value	あなたのPC
+rv_dept	所属
+rv_dept_value	夜勤部
+rv_since	記録開始日
+rv_hours_big	%s 時間
+rv_hours_sub	全ゲーム合計で貯めたプレイ時間
+rv_clock_sub	実際に過ぎたのは %s 時間
+rv_note_none	この年の記録はありません。
+rv_note_since	時間は %s から数えています。それ以前はアプリが記録していなかったため、何も加えていません。
+rv_note_log	最も古い記録はログから取り込みました。
+rv_tab_card	タイムカード
+rv_tab_shift	シフト
+rv_tab_duty	担当
+rv_tab_medal	表彰
+rv_tab_letter	推薦状
+rv_card_less	少ない
+rv_card_more	多い
+rv_card_none	記録なし
+rv_best_day	いちばん働いた日
+rv_day_hours	%2$sに %1$s 時間
+rv_days_worked	勤務日数
+rv_shift_hint	時刻別に貯めた時間
+rv_most	同時に動かした最多ゲーム数
+rv_factor	実際の1時間あたりの時間
+rv_longest	休みなしの最長シフト
+rv_games	稼働したゲーム
+rv_game_n	ゲーム %s
+rv_unlocked	解除した実績
+rv_unlock_games	対象ゲーム数
+rv_unlock_day	最も多かった日
+rv_unlock_value	%2$sに %1$s
+rv_unlock_read	日付はSteamのもので、%2$s 本中 %1$s 本を読み込み済みです。
+rv_free	受け取った無料パッケージ
+rv_letter_title	推薦状
+rv_l_start	あなたのPCは %1$s から %2$s まで、当社の夜勤部に勤務しました。
+rv_l_hours	その間に %1$s 時間分働きましたが、実際に過ぎたのは %2$s 時間だけです。方法はあえて聞いていません。
+rv_l_most	同時に最大 %s 本のゲームを担当し、そのうち1本も遊びませんでした。
+rv_l_long	休みなしの最長シフトは %s 時間でした。労働組合には報告済みです。
+rv_l_unlocked	ファイルには %s 個の実績があります。誰の手柄かは当部署の管轄外です。
+rv_l_free	ついでに無料パッケージを %s 個持ち帰りました。一度も支払っていませんが、苦情もありません。
+rv_l_end	その働きぶりには常に大変満足しており、ファンの音を除けばとても静かでした。
+rv_sign	経営陣（当時は就寝中）
+rv_stamp	契約更新
+rv_tab_replay	Steam Replay
+rv_rp_from	集計開始
+rv_rp_hours	全ゲームの時間
+rv_rp_games	ゲーム
+rv_rp_ach	実績
+rv_rp_streak	連続日数
+rv_rp_sessions	起動回数
+rv_rp_new	新しいゲーム
+rv_rp_months	月ごとの時間（Steam の集計）
+rv_rp_top	最も遊んだゲーム（Steam の集計）
+rv_rp_note	Steam は 1 月 1 日から 12 月 14 日まで、すべてのデバイスを集計します。オフラインのプレイと非公開のゲームは含みません。アプリが数えるのは、この PC でアプリが起動した分だけです。そのため数字は異なります。
+rv_rp_loading	Steam に問い合わせ中 …
+rv_rp_signin	Steam は Replay を本人にだけ表示します。「Free Packages」のページで Steam にログインしてから、このファイルを開き直してください。下のボタンで Steam のページの Replay を開けます。
+rv_rp_none	この年の Replay は Steam から取得できません。Replay がないか、Steam がアプリに表示していません。下のボタンで Steam のページを開けます。
+rv_rp_network	現在 Steam に接続できません。後でもう一度お試しください。
+rv_rp_changed	Steam の応答をアプリが理解できませんでした。下のボタンで Steam のページを開けます。
+rv_rp_open	Steam Replay を開く
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

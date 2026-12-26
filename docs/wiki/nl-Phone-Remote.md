@@ -90,6 +90,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Nog één keer koppelen:** Installeer hem over de oude app heen en scan de QR-code van je pc opnieuw. De app herinnert je eraan. Op de pc verandert niets. Android 17 vraagt ook of de app met apparaten in je thuisnetwerk mag praten.
 - **Twee echte apps:** Beide telefoon-apps zijn nu geschreven in de taal van hun telefoon, de gedeelde Flutter-code is weg. Het extra iPhone-bestand voor iOS ouder dan 17 stopt daarom met v4.8.7.
 
+## Het jaaroverzicht staat nu ook op je telefoon (5.1.5)
+
+- **Het personeelsdossier van je pc om doorheen te vegen:** omslag, prikkaart, diensten, taken, eervolle vermeldingen en getuigschrift, met dezelfde cijfers als in de desktop-app. Ook hier komt de stempel neer, en je voelt hem.
+- **Met Steam Replay:** de cijfers van Steam staan naast die van je pc. De pc vraagt ze aan Steam, dus je aanmelding blijft op de pc.
+- **Waar je het vindt:** het hele jaar op de pagina ‘Bibliotheek’ en rond Nieuwjaar meteen op de eerste pagina van de telefoon-app. Ook eerdere jaren kun je bekijken.
+- **Wat je op de pc hebt gekozen, geldt ook hier:** verborgen namen, het nuchtere getuigschrift en de pagina met Steam Replay worden overgenomen. Pc en telefoon-app hebben deze of een nieuwere versie nodig.
+
 ## Infobord na een internetstoring (4.8.9)
 
 - **Infobord op de telefoon:** De volgende keer dat je de telefoon-app opent, ligt er één keer een bord overheen: hoe lang de pc weg was, wat doorliep en wat is aangekomen. Een melding vertelt wanneer de pc terug is en hoe de vergelijking afliep.

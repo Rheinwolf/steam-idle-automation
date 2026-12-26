@@ -450,6 +450,7 @@ steam-idle serve playtime
 | 5.1.1 | iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli | ✅ |
 | 5.1.2 | Telefondaki günlük canlı ve istediğiniz kadar uzun | ✅ |
 | 5.1.3 | Android uygulaması: eski bir sürüme dönüş ve yeni ad | ✅ |
+| 5.1.5 | Yılın özeti artık telefonda da var | ✅ |
 
 ## Topluluk
 

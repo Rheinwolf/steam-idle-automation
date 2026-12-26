@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Añadido – El resumen del año ya está también en el móvil
+- **El expediente laboral de tu PC para pasar con el dedo:** portada, fichajes, turnos, tareas, méritos y carta de recomendación, con las mismas cifras que en la app de escritorio. El sello también cae aquí, y lo notas.
+- **Con Steam Replay:** las cifras de Steam aparecen junto a las de tu PC. Es el PC quien pregunta a Steam, así que tu sesión se queda en el PC.
+- **Dónde está:** todo el año en la página «Biblioteca» y, en torno a Año Nuevo, directamente en la primera página de la app del móvil. También puedes ver años anteriores.
+- **Lo que eliges en el PC vale aquí:** se respetan los nombres ocultos, la carta sobria y la página de Steam Replay. El PC y la app del móvil necesitan esta versión o una más nueva.
+
 ## [5.1.3] – 2026-12-26
 
 ### Añadido – App de Android: volver a una versión anterior, y un nombre nuevo

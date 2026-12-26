@@ -91,6 +91,9 @@ struct HomeView: View {
                     }
                 }
             }
+            if let year = model.details?.review, year > 0, model.ping?.canReview == true { // only around New Year
+                Strip(route: .review(.cover), icon: "folder.fill", color: d.accent, title: t("rv_title", String(year)), text: t("rv_button"))
+            }
             if let w = st.tripwire, w.state != "off" {
                 Strip(route: .tripwire, icon: w.alarm ? "exclamationmark.triangle.fill" : "checkmark.shield.fill",
                       color: w.alarm ? Sia.bad : Sia.ok, title: t("d_tripwire"), text: tripwireText(w))

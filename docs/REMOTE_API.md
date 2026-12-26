@@ -53,6 +53,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
 | GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
+| GET | `/api/v1/review?year=N` (5.1.5) | ✔ | the year in review, with Steam Replay (see below) |
 | GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
@@ -154,6 +155,32 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
 
+### `GET /api/v1/review?year=N` (5.1.5)
+
+Announced as `review` in `capabilities`. The numbers of the PC's "personnel file", without any words: what the PC recorded, nothing estimated. Without `year`, or with a year nothing is known about, the PC picks the one to look back on; `year` in the answer says which.
+
+```jsonc
+{
+  "year": 2026, "years": [2026, 2025],                              // years to choose from
+  "options": {"names": true, "humor": true, "animate": true, "steam": true, "compare": true},   // set on the PC
+  "since": "2026-07-19", "until": "2026-12-26", "from_log": false,  // null = no records; from_log: the oldest runs come from the log
+  "seconds": 75384000, "clock": 10548000, "factor": 7.15,           // playtime of all games · time that really went by · their ratio
+  "runs": 1861, "games": 15, "most": 15, "longest": 126000,         // most games at once · longest shift in seconds or null
+  "days": {"2026-07-19": 210394}, "best_day": {"day": "2026-12-12", "seconds": 746411},
+  "hours": [/* 24 × seconds, by time of day */],
+  "top": [{"appid": 570, "name": "…", "seconds": 5043600}],
+  "unlocked": 127, "unlocked_games": 9, "unlock_months": [/* 12 numbers */], "unlock_day": {"day": "2026-08-04", "count": 6},
+  "unlock_read": 9, "unlock_total": 9, "free": 47,                  // unlock times known for so many of so many games · free packages
+  "replay": {"state": "ready", "page": "https://store.steampowered.com/replay/2026", "seconds": 61200000, "sessions": 9120, "games": 912,
+             "new_games": 143, "achievements": 2210, "streak": 214, "months": [/* 12 × seconds */], "top": [/* as above */]}
+}
+```
+
+- Days are days of the PC's clock and go out as text. Do not turn them into a moment, or a phone in another time zone shows the wrong day.
+- When the PC hides the names (`names: false`), `appid` is 0 and `name` is empty.
+- `replay` is `null` when it is switched off on the PC. Its `state` is `ready`, `loading`, `signin` (the PC is not signed in to Steam), `none` (no Replay for this year), `network` or `changed` (Steam answered in an unknown way); only `ready` has numbers. The PC asks Steam beside the answer, because that can take longer than a phone waits: while it says `loading`, ask again every 3 seconds.
+- `months` is empty when it is switched off on the PC. The page only ever leads to `store.steampowered.com/replay/…`.
+
 ### Detail pages (4.4.8)
 
 Announced as `details`, `game` and `achievements` in `capabilities`. The PC answers from its own files; only `achievements` may ask Steam, and it remembers the answer for 30 minutes. Hours are decimal hours, times are Unix seconds, money is in `currency`. **Any part can be `null`** when the PC does not know it (no price loaded, no library yet).
@@ -181,7 +208,8 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
            "ladder": {"at": 1798165012, "hours": 12185.92}},                 // 4.8.7: what Steam Ladder knows; null = off
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
-  "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []}
+  "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
+  "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
 }
 ```
 

@@ -148,6 +148,8 @@ class Api(
     suspend fun ping(): Ping = Ping(call("GET", "ping", auth = false)).also { if (it.api > API_VERSION) throw TooNew() }
     suspend fun status() = Status(call("GET", "status"))
     suspend fun details() = call("GET", "details")
+    /** The year in review; [year] 0 = the one the PC looks back on. */
+    suspend fun review(year: Int) = YearReview(call("GET", "review", if (year > 0) mapOf("year" to "$year") else emptyMap()))
     suspend fun game(appid: Int) = call("GET", "game", mapOf("appid" to "$appid"))
     suspend fun achievements(appid: Int) = call("GET", "achievements", mapOf("appid" to "$appid")).list("items")
     suspend fun games(list: GameList, filter: String, query: String, offset: Int = 0, limit: Int = 50): Pair<Int, List<Game>> {

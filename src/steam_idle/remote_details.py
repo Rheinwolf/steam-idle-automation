@@ -17,7 +17,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from . import ach_extras, beat_times, config as cfg, price_target, protondb, rank_hunter, schedule, stats_dashboard
+from . import ach_extras, beat_times, config as cfg, idle_review, price_target, protondb, rank_hunter, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
 from .rank_engine import View, account_id, make_views
@@ -41,6 +41,7 @@ class Snapshot:
     rows: dict[str, dict] = field(default_factory=dict)     # mode -> the row of the asked game
     runs: dict[str, dict] = field(default_factory=dict)     # mode -> its running job
     blocks: dict[str, dict] = field(default_factory=dict)   # tripwire, steam_events
+    extras: Any = None                              # ach_extras.Runner: when achievements were unlocked
 
 
 def snapshot(settings: cfg.Settings, language: str, games: Optional[list], done: set, keeper: Any = None,
@@ -65,7 +66,8 @@ def game_row(row: Any, base: dict) -> dict:
 
 def overview(snap: Snapshot) -> dict:
     """Answer of ``GET /api/v1/details``."""
-    return {"stats": _stats(snap), "rank": _rank(snap), "schedule": _schedule(snap.settings), **snap.blocks}
+    return {"stats": _stats(snap), "rank": _rank(snap), "schedule": _schedule(snap.settings),
+            "review": idle_review.reminder_year(snap.settings), **snap.blocks}
 
 
 def _prices(snap: Snapshot, appids: list[int]) -> tuple[dict, dict]:

@@ -681,6 +681,71 @@ in_name	Naam van dit apparaat instellen
 in_name_text	Neemt de naam van dit apparaat over uit de actie ervoor, zodat de pc niet alleen "iPhone" toont.
 in_name_is	Naam
 in_name_sum	Noem dit apparaat %1$s
+rv_button	Jaaroverzicht
+rv_title	Personeelsdossier %s
+rv_year	Jaar:
+rv_file	PERSONEELSDOSSIER
+rv_name	Naam
+rv_name_value	Je pc
+rv_dept	Afdeling
+rv_dept_value	Nachtdienst
+rv_since	In dossier sinds
+rv_hours_big	%s uur
+rv_hours_sub	speeltijd verzameld, alle spellen samen
+rv_clock_sub	in %s uur die echt voorbijgingen
+rv_note_none	Voor dit jaar zijn geen sessies vastgelegd.
+rv_note_since	De uren tellen vanaf %s. Daarvoor legde de app niets vast, dus er komt ook niets bij.
+rv_note_log	De oudste sessies komen uit het logboek.
+rv_tab_card	Prikkaart
+rv_tab_shift	Diensten
+rv_tab_duty	Taken
+rv_tab_medal	Eervol
+rv_tab_letter	Getuigschrift
+rv_card_less	weinig
+rv_card_more	veel
+rv_card_none	geen gegevens
+rv_best_day	Drukste dag
+rv_day_hours	%1$s uur op %2$s
+rv_days_worked	Dagen in dienst
+rv_shift_hint	Verzamelde uren per tijdstip
+rv_most	Meeste spellen tegelijk
+rv_factor	Uren per echt uur
+rv_longest	Langste dienst zonder pauze
+rv_games	Spellen in dienst
+rv_game_n	Spel %s
+rv_unlocked	achievements ontgrendeld
+rv_unlock_games	In hoeveel spellen
+rv_unlock_day	Beste dag
+rv_unlock_value	%1$s op %2$s
+rv_unlock_read	Datums van Steam, gelezen voor %1$s van %2$s spellen.
+rv_free	Gratis pakketten opgehaald
+rv_letter_title	Getuigschrift
+rv_l_start	Je pc werkte van %1$s tot %2$s op onze afdeling Nachtdienst.
+rv_l_hours	In die tijd maakte hij %1$s uur, terwijl er maar %2$s uur voorbijgingen. We hebben maar niet gevraagd hoe.
+rv_l_most	Hij zorgde voor maximaal %s spellen tegelijk en heeft er geen één van gespeeld.
+rv_l_long	Zijn langste dienst zonder pauze duurde %s uur. De ondernemingsraad is op de hoogte.
+rv_l_unlocked	In het dossier staan %s achievements. Wie ze verdiend heeft, is niet onze afdeling.
+rv_l_free	Tussendoor nam hij %s gratis pakketten mee naar huis. Betaald heeft hij nooit, geklaagd heeft niemand.
+rv_l_end	Hij werkte altijd tot onze volle tevredenheid en was erg stil, op de ventilator na.
+rv_sign	De directie (sliep op dat moment)
+rv_stamp	VERLENGD
+rv_tab_replay	Steam Replay
+rv_rp_from	Geteld vanaf
+rv_rp_hours	Uren van alle games
+rv_rp_games	Games
+rv_rp_ach	Achievements
+rv_rp_streak	Dagen op rij
+rv_rp_sessions	Keer gestart
+rv_rp_new	Nieuwe games
+rv_rp_months	Uren per maand, geteld door Steam
+rv_rp_top	Meest gespeeld, geteld door Steam
+rv_rp_note	Steam telt van 1 januari tot en met 14 december op al je apparaten, zonder offline spelen en privégames. De app telt alleen wat hij op deze pc heeft gestart. Daarom verschillen de getallen.
+rv_rp_loading	Steam wordt gevraagd …
+rv_rp_signin	Steam laat je Replay alleen aan jou zien. Meld je op de pagina ‘Free Packages’ aan bij Steam en open dit dossier opnieuw. De knop hieronder opent de Replay op de pagina van Steam.
+rv_rp_none	Steam geeft geen Replay voor dit jaar. Er is er geen, of Steam laat hem niet aan de app zien. De knop hieronder opent de pagina van Steam.
+rv_rp_network	Steam is nu niet bereikbaar. Probeer het later opnieuw.
+rv_rp_changed	Steam antwoordde op een manier die de app niet begrijpt. De knop hieronder opent de pagina van Steam.
+rv_rp_open	Steam Replay openen
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

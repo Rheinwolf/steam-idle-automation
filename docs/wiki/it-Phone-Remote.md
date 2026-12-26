@@ -90,6 +90,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Da associare ancora una volta:** Installala sopra la vecchia app e scansiona di nuovo il codice QR del PC. L'app te lo ricorda. Sul PC non cambia nulla. Android 17 chiede inoltre se l'app può parlare con i dispositivi della rete di casa.
 - **Due app vere:** Entrambe le app sono ora scritte nel linguaggio del loro telefono, il codice Flutter comune non c'è più. Il file iPhone aggiuntivo per iOS precedenti a 17 finisce quindi con la v4.8.7.
 
+## Il riepilogo dell'anno ora c'è anche sul telefono (5.1.5)
+
+- **Il fascicolo personale del tuo PC da sfogliare con il dito:** copertina, cartellino, turni, incarichi, encomi e lettera di referenze, con gli stessi numeri dell'app desktop. Anche qui il timbro cala con forza, e lo senti.
+- **Con Steam Replay:** i numeri di Steam stanno accanto a quelli del tuo PC. È il PC a chiedere a Steam, quindi il tuo accesso resta sul PC.
+- **Dove si trova:** tutto l'anno nella pagina «Libreria» e, intorno a Capodanno, subito nella prima pagina dell'app per telefono. Puoi rivedere anche gli anni precedenti.
+- **Le scelte fatte sul PC valgono anche qui:** nomi nascosti, lettera sobria e pagina di Steam Replay vengono ripresi. PC e app per telefono richiedono questa versione o una più recente.
+
 ## Pannello informativo dopo un'interruzione di internet (4.8.9)
 
 - **Pannello sul telefono:** Alla prossima apertura dell'app per telefono compare una sola volta un pannello: per quanto tempo il PC è mancato, che cosa ha continuato e che cosa è arrivato. Un messaggio avvisa quando il PC è tornato e com'è finito il confronto.

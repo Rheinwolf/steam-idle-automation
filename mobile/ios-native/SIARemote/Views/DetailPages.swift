@@ -18,6 +18,7 @@ struct RoutePage: View {
         case .events: DetailScroll(title: t("d_events")) { EventsPage() }
         case .ping: DetailScroll(title: t("ping_title")) { PingPage() }
         case .changelog: ChangeLogView()
+        case .review(let sheet): ReviewView(sheet: sheet)
         case .chats: ChatsView()
         case .talk(let id): TalkView(id: id)
         }
@@ -230,6 +231,18 @@ private struct LibraryPage: View {
 
     var body: some View {
         let lib = model.status?.library ?? Library()
+        if model.ping?.canReview == true {
+            NavigationLink(value: Route.review(.cover)) {
+                HStack {
+                    Label(t("rv_button"), systemImage: "folder.fill").font(.headline)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .padding(16).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .siaCard(d)
+        }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
                      text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))
