@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.7.3] – 2026-12-26
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +1 (`tests/test_remote_server.py`)
+
 ## [2.7.2] – 2026-12-26
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -44,13 +44,13 @@ PACES = ("auto", "measured", "two_weeks", "plan")
 AREAS = ("country", "world")
 GOAL_MODES = ("list", "step")
 CLOCKS = ("seconds", "minutes", "days")
-VIEWS = ("all", "paid")
+VIEWS = ("all", "paid", "known")       # known: without the games Steam "is learning about"
 # From how many hours each title counts.
 TITLES = (0, 1_000, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000)
 DEFAULTS: dict = {
     "rank_card": True,
     "rank_view": "all",             # what headline, countdown and goals are about
-    "rank_table": True,             # both views below each other
+    "rank_table": True,             # all views below each other
     "rank_paid_unsold": False,      # games Steam sells no more have no price: count them as paid?
     "rank_goal_mode": "list",
     "rank_goals": "10000; 20000; 50000; 100000; 250000; 500000; 1000000",
@@ -79,7 +79,7 @@ LIMITS = {"rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_w
 MOST_PER_HOUR = 33.0        # Steam counts 32 games at once; more is not playtime but a changed library
 SLACK_HOURS = 2.0           # Steam reports in lumps
 SAMPLE_SECONDS = 3600.0
-SAMPLES = {"all": "samples", "paid": "samples_paid"}      # the yearly review reads the first one
+SAMPLES = {"all": "samples", "paid": "samples_paid", "known": "samples_known"}      # the yearly review reads the first one
 FINE_DAYS = 8               # older samples are thinned out to one a day
 SPEED_DAYS = 20 / 24        # two answers of the ladder have to be this far apart to tell a speed
 RETRY_SECONDS = 3600.0

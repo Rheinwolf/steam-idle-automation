@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 2.7.0 | Naprawiono: Jeden wpis na pasku zadań i w menu Start systemu Windows | ✅ |
 | 2.7.1 | Naprawiono: Setup nie poddaje się już przez program, który dawno się zakończył | ✅ |
 | 2.7.2 | Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN | ✅ |
+| 2.7.3 | iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie | ✅ |
 
 ## Społeczność
 

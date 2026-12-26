@@ -631,7 +631,7 @@ class Relay:
             return exc.status, {"ok": False, "error": self._tr()("ph_err_" + exc.code), "code": exc.code}
         phones.touch(row["id"], "cloudflare")
         self._list()                        # before the answer, on the same line: its next letter gets through
-        places = remote_server.local_addresses()
+        places = remote_server.local_addresses(patience=1.5)     # the phone is waiting
         i = remote_server.used_address(places, str(getattr(self._settings(), "remote_address", "") or ""))
         return 200, {"ok": True, "phone": row, "pc": {
             "name": socket.gethostname(), "host": places[i][0] if i >= 0 else "", "port": server.port,

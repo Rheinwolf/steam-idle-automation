@@ -150,8 +150,8 @@ fun waitText(reason: String): String = when (reason) {
 
 fun number(v: Number): String = NumberFormat.getIntegerInstance(Texts.locale).format(v)
 fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.locale, "%.1f", h)
-/** Two decimals: the hours that count live. */
-fun exactHours(h: Double): String = String.format(Texts.locale, "%,.2f h", h)
+/** The hours that count live, with the decimals chosen on the PC. */
+fun exactHours(h: Double, decimals: Int = 2): String = String.format(Texts.locale, "%,.${decimals}f h", h)
 /** "3 days", or hours and minutes when it is less than one. */
 fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
 /** How long something lasted, in seconds: "41 s", "13 min", "2 h 5 min". */

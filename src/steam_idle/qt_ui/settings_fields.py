@@ -1172,7 +1172,7 @@ GROUPS: tuple[Group, ...] = (
             switch("stats_editor_enabled"),
             switch("stats_show_protected"),
             switch("stats_show_avgrate"),
-            number("stats_float_decimals", 0, 6),
+            number("stats_float_decimals", 0, 6, hint="stats_float_decimals_hint"),
         ), "editor_intro"),
         Section("editor_section_ach", (
             switch("achv_confirm"),

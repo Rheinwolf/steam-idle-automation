@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 2.7.0 | Corregido: Una sola entrada en la barra de tareas y el menú Inicio de Windows | ✅ |
 | 2.7.1 | Corregido: El Setup ya no se rinde por un programa que ya ha terminado | ✅ |
 | 2.7.2 | Vincular un móvil desde cualquier lugar, con datos móviles y con una VPN activa | ✅ |
+| 2.7.3 | El iPhone muestra su propio nombre y los decimales elegidos valen en todas partes | ✅ |
 
 ## Comunidad
 

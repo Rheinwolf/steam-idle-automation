@@ -114,16 +114,27 @@ def address_kind(ip: str) -> str:
     return "other"
 
 
-def local_addresses() -> list[tuple[str, str]]:
-    """The PC's IPv4 addresses a phone can use as (ip, kind), home network first."""
-    found: list[str] = []
+_named: list[str] = []          # what the host name last stood for
+
+
+def _look_up_name() -> None:
     try:
-        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
-            ip = info[4][0]
-            if ip not in found:
-                found.append(ip)
+        ips = [str(info[4][0]) for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)]
     except OSError:
-        pass
+        ips = []
+    _named[:] = dict.fromkeys(ips)
+
+
+def local_addresses(patience: Optional[float] = None) -> list[tuple[str, str]]:
+    """The PC's IPv4 addresses a phone can use as (ip, kind), home network first. ``patience``: a Mac can take five
+    seconds to look up its own name; after so many seconds the answer from last time has to do."""
+    if patience is None:
+        _look_up_name()
+    else:
+        asking = threading.Thread(target=_look_up_name, name="own-addresses", daemon=True)
+        asking.start()
+        asking.join(patience)
+    found = list(_named)
     # The address of the default route (works even when the host name resolves to 127.0.0.1).
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:

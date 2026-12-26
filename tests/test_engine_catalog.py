@@ -117,8 +117,8 @@ class CatalogTest(unittest.TestCase):
         e._catalog_library()
         self.assertTrue(e.until(lambda: e.catalog is not None and e.catalog.complete and len(self.scanned) >= 2))
         self.assertTrue(self.idle())
-        self.assertEqual(self.scanned[0], {10})              # own games first …
-        self.assertEqual(self.scanned[-1], {10, 20, 30})     # … then the rest of Steam
+        self.assertEqual(self.scanned[0], {10, 11})              # own games first …
+        self.assertEqual(self.scanned[-1], {10, 11, 20, 30})     # … then the rest of Steam
         self.assertEqual(e.profile_statuses[20], pf.LIMITED)
         status = e.catalog_status()
         self.assertTrue(status.ready)
@@ -138,12 +138,12 @@ class CatalogTest(unittest.TestCase):
         self.s.profile_scan_scope = "library"
         self.assertEqual(e.update_catalog(), "")
         self.assertTrue(e.until(lambda: self.scanned != []) and self.idle())
-        self.assertEqual(self.scanned[-1], {10})
+        self.assertEqual(self.scanned[-1], {10, 11})        # 11 has no achievements, its hours need the answer too
         self.assertEqual(e.catalog_status().rest_line, e.t("profile_catalog_off_scope"))
         self.s.profile_scan_scope = "catalog"
         e._catalog_options({"profile_scan_scope"})
         self.assertTrue(self.idle())
-        self.assertEqual(self.scanned[-1], {10, 20, 30})
+        self.assertEqual(self.scanned[-1], {10, 11, 20, 30})
         self.s.ach_count_steam = self.s.catalog_cache = False
         e._catalog_options({"ach_count_steam", "catalog_cache"})
         status = e.catalog_status()

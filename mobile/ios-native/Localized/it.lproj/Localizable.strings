@@ -33,3 +33,7 @@
 "in_open_game_text" = "Apre la pagina di un gioco nell’app.";
 "in_start_playtime" = "Avvia tempo di gioco";
 "in_stop_playtime" = "Ferma tempo di gioco";
+"in_name" = "Imposta il nome di questo dispositivo";
+"in_name_text" = "Prende il nome di questo dispositivo dall'azione precedente, così il PC non mostra solo \"iPhone\".";
+"in_name_is" = "Nome";
+"in_name_sum ${name}" = "Chiama questo dispositivo ${name}";

@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 2.7.0 | Düzeltildi: Windows görev çubuğunda ve Başlat menüsünde tek kayıt | ✅ |
 | 2.7.1 | Düzeltildi: Setup, çoktan sona ermiş bir program yüzünden artık pes etmiyor | ✅ |
 | 2.7.2 | Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken | ✅ |
+| 2.7.3 | iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli | ✅ |
 
 ## Topluluk
 

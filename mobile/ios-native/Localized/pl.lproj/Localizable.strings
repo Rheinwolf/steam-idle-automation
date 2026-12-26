@@ -33,3 +33,7 @@
 "in_open_game_text" = "Otwiera stronę gry w aplikacji.";
 "in_start_playtime" = "Uruchom czas gry";
 "in_stop_playtime" = "Zatrzymaj czas gry";
+"in_name" = "Ustaw nazwę tego urządzenia";
+"in_name_text" = "Przejmuje nazwę tego urządzenia z poprzedniej czynności, aby komputer nie pokazywał tylko „iPhone”.";
+"in_name_is" = "Nazwa";
+"in_name_sum ${name}" = "Nazwij to urządzenie ${name}";

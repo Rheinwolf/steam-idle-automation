@@ -180,8 +180,19 @@ def money(value: float, currency: str = "EUR", german: bool = True) -> str:
     return f"{text} €" if currency.upper() == "EUR" else f"{text} {currency}"
 
 
-def hours_text(hours: float, german: bool = True) -> str:
-    text = f"{hours:,.0f}" if hours >= 100 else f"{hours:,.1f}"
+def decimals(settings: object) -> int:
+    """Decimal places of the total playtime: the same setting as in the stats editor. Also for a config.json edited by hand."""
+    try:
+        return max(0, min(int(getattr(settings, "stats_float_decimals", 2)), 6))
+    except (TypeError, ValueError):
+        return 2
+
+
+def hours_text(hours: float, german: bool = True, digits: Optional[int] = None) -> str:
+    """``digits``: None = short, whole hours from 100 on."""
+    if digits is None:
+        digits = 0 if hours >= 100 else 1
+    text = f"{hours:,.{digits}f}"
     return _number(text, german) + " h"
 
 
@@ -190,12 +201,12 @@ CARD_ROWS = (("st_games", "st_played", "st_hours", "st_avg"),
              ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
 
 
-def hours_card(total: float, t: Callable[..., str], german: bool) -> tuple[str, str]:
+def hours_card(total: float, t: Callable[..., str], german: bool, digits: Optional[int] = None) -> tuple[str, str]:
     """The total playtime; the rank hunter keeps this card up to date while it is on the page."""
-    return hours_text(total, german), t("st_hours_sub", days=f"{total / 24:.0f}")
+    return hours_text(total, german, digits), t("st_hours_sub", days=f"{total / 24:.0f}")
 
 
-def card_texts(st: Stats, t: Callable[..., str], german: bool) -> dict[str, tuple[str, str]]:
+def card_texts(st: Stats, t: Callable[..., str], german: bool, digits: Optional[int] = None) -> dict[str, tuple[str, str]]:
     """Value and small print of every card."""
     def cash(v: float) -> str:
         return money(v, st.currency, german)
@@ -213,7 +224,7 @@ def card_texts(st: Stats, t: Callable[..., str], german: bool) -> dict[str, tupl
     return {
         "st_games": (str(st.total), kinds),
         "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
-        "st_hours": hours_card(st.total_hours, t, german),
+        "st_hours": hours_card(st.total_hours, t, german, digits),
         "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
         "st_value": ((cash(st.value_chosen) if st.priced else "–"),
                      t("st_value_sub", regular=cash(st.value_regular), current=cash(st.value_current),

@@ -289,6 +289,11 @@ struct AppSettingsView: View {
                 } header: { Text(t("road_title")) } footer: { Text(t("road_hint")) }
                 .listRowBackground(RowBackground())
 
+                Section {
+                    NavigationLink { PhoneNameView() } label: { LabeledContent(t("name_title"), value: PhoneName.now(model.prefs)) }
+                }
+                .listRowBackground(RowBackground())
+
                 if model.pcs.count > 1 && model.prefs.overview {
                     Section {
                         ForEach(model.pcs) { pc in

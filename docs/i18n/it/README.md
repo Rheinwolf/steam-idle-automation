@@ -452,6 +452,7 @@ steam-idle serve playtime
 | 2.7.0 | Corretto: Una sola voce nella barra delle applicazioni e nel menu Start di Windows | ✅ |
 | 2.7.1 | Corretto: Il Setup non si arrende più per un programma già terminato | ✅ |
 | 2.7.2 | Associare un telefono da ovunque, con i dati mobili e con una VPN attiva | ✅ |
+| 2.7.3 | L'iPhone mostra il proprio nome e i decimali scelti valgono ovunque | ✅ |
 
 ## Comunità
 

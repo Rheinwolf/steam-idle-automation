@@ -456,6 +456,7 @@ steam-idle serve playtime
 | 2.7.0 | Behoben: Ein Eintrag in Taskleiste und Startmenü von Windows | ✅ |
 | 2.7.1 | Behoben: Das Setup gibt nicht mehr wegen eines Programms auf, das längst beendet ist | ✅ |
 | 2.7.2 | Handy von überall koppeln, über mobile Daten und mit VPN | ✅ |
+| 2.7.3 | Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall | ✅ |
 
 ## Community
 

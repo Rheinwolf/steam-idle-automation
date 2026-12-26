@@ -353,6 +353,9 @@ class CatalogMixin:
         if not s.ach_count_steam or not self.games or self._prof_running or self._holds("scans"):
             return
         cache, totals = self._open_profile(), dict(self._own_totals())
+        for g in self.games:            # the hours view needs an answer for games without achievements too
+            if g.kind != KIND_FAMILY:
+                totals.setdefault(g.appid, 1)
         if not totals:
             return
         if s.catalog_cache and s.profile_scan_scope == "catalog" and self.catalog is not None:
