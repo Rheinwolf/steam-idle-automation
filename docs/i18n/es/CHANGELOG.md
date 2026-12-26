@@ -22,6 +22,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Tiempo de juego total con hasta 20 decimales:** a partir del cuarto se divide en horas, minutos, segundos, milisegundos, etc. hasta el attosegundo. Cuenta en directo, en el PC y en las apps móviles.
 - **Una broma honesta:** Steam solo cuenta minutos y el programa sigue contando desde ahí. Su reloj termina en los nanosegundos. Los tres niveles inferiores son puro espectáculo, y el ajuste lo dice.
 - **Un ajuste propio:** *Ajustes → Cazador de puestos → Decimales del tiempo de juego total* empieza en 3. Si habías elegido un número distinto de dos, se conserva. La división se puede desactivar y eliges cuántas veces por segundo cuenta. El editor de estadísticas mantiene sus propios decimales.
+- **iPhone, el número uno:** cuando el PC enviaba exactamente 1, la app podía tomarlo por «nada». Con un solo juego en marcha, por ejemplo, el tiempo de juego se quedaba parado. Ahora 0 y 1 se leen como cualquier otro número.
 
 ## [5.1.3] – 2026-12-26
 

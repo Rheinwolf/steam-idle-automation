@@ -14,7 +14,7 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
-- **Tests:** +2 (`CoreTest.kt`, `CoreTests.swift`)
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
 ## [5.1.3] – 2026-12-26
 

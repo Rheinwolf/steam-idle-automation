@@ -22,6 +22,7 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - **Total playtime with up to 20 decimals:** from the fourth on it is split into hours, minutes, seconds, milliseconds and so on down to attoseconds. It counts live, on the PC and in the phone apps.
 - **Honest about the joke:** Steam only counts minutes, the program counts on from there. Its clock ends at nanoseconds. The three steps below that are pure show, and the setting says so.
 - **A setting of its own:** *Settings → Rank hunter → Decimals of the total playtime* starts at 3. If you had chosen another number than two, it stays. The split can be turned off, and you choose how many times a second it counts. The stats editor keeps its own decimals.
+- **iPhone, the number one:** when the PC sent exactly 1, the app could take it for “nothing there”. With a single game running the playtime stood still, for example. Now 0 and 1 are read like every other number.
 
 ## [5.1.3] – 2026-12-26
 

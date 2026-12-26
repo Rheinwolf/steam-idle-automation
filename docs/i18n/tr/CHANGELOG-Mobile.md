@@ -14,7 +14,7 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 
-- **Tests:** +2 (`CoreTest.kt`, `CoreTests.swift`)
+- **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
 ## [5.1.3] – 2026-12-26
 

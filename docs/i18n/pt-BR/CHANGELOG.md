@@ -22,6 +22,7 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Tempo de jogo total com até 20 casas decimais:** a partir da quarta, ele é dividido em horas, minutos, segundos, milissegundos etc. até o attossegundo. Conta ao vivo, no PC e nos apps do celular.
 - **Uma piada honesta:** o Steam só conta minutos, e o programa continua a partir daí. O relógio dele termina nos nanossegundos. Os três níveis abaixo são puro espetáculo, e a configuração diz isso.
 - **Uma configuração própria:** *Configurações → Caçador de ranking → Casas decimais do tempo de jogo total* começa em 3. Se você tinha escolhido outro número que não dois, ele fica. A divisão pode ser desligada, e você escolhe quantas vezes por segundo ela conta. O editor de estatísticas mantém suas próprias casas decimais.
+- **iPhone, o número um:** quando o PC enviava exatamente 1, o app podia entender como “nada”. Com um único jogo rodando, por exemplo, o tempo de jogo ficava parado. Agora 0 e 1 são lidos como qualquer outro número.
 
 ## [5.1.3] – 2026-12-26
 

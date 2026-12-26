@@ -410,6 +410,14 @@ final class CoreTests: XCTestCase {
     }
 
     /// v5.1.4: up to 20 decimals, split into units, the same as on the PC.
+    func testZeroAndOneAreNumbers() throws {
+        let j = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(#"{"zero":0,"one":1,"yes":true,"no":false}"#.utf8)) as? JSON)
+        XCTAssertEqual([J.i(j["zero"], 9), J.i(j["one"], 9), J.i(j["yes"], 9), J.i(j["no"], 9)], [0, 1, 9, 9])
+        XCTAssertEqual([J.d(j["zero"], 9), J.d(j["one"], 9), J.d(j["yes"], 9)], [0, 1, 9])
+        XCTAssertEqual([J.dn(j["zero"]), J.dn(j["one"]), J.dn(j["yes"])], [0, 1, nil])
+        XCTAssertEqual([J.b(j["yes"]), J.b(j["no"], true)], [true, false])
+    }
+
     func testDigitsOfTheTotal() throws {
         let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "rank_digits", withExtension: "json"))
         let v = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
