@@ -109,6 +109,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `gw_prime_days` | 34 | Gratis games bij andere winkels – Prime-games in de lijst houden (dagen) [7–120]. Amazon noemt alleen de dag waarop een game begint, nooit het einde. Na zoveel dagen verdwijnt de game uit de lijst; misschien is hij dan nog te krijgen. |
 | `gw_extras` / `gw_hide_done` | uit / uit | Gratis games bij andere winkels – Ook gratis uitbreidingen (DLC) tonen / Games verbergen die ik al heb |
 | `gw_country` | – | Gratis games bij andere winkels – Winkelland. Twee letters, bepaalt de munteenheid (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | aan / aan / aan / aan | Releasekalender – Releasedata van de verlanglijst volgen / Kort na het geplande tijdstip opnieuw kijken / Melding op deze pc / Melding op de telefoon |
+| `cal_tell` | `soon, out, moved, dated` | Releasekalender – Melden bij: `soon` = Komt binnenkort uit, `out` = Is uit, `moved` = Datum verschoven, `dated` = Datum bekendgemaakt |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Releasekalender – Zoveel dagen vooraf herinneren [1–60] / Extra herinnering, dagen vooraf (0 = geen) [0–180] / Herinneringen niet voor (uur) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | aan / aan / aan / aan | Releasekalender – Ook DLC's, soundtracks en software / Ook early access-releases / Ook games met alleen een maand, kwartaal of jaar / Ook games zonder datum |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Releasekalender – Kijken elke (uren) [1–168] / Uitgekomen games nog tonen (dagen) [0–365] |
+| `cal_view` | `month` | Releasekalender – De kalender opent als: `month` = Maand, `list` = Lijst |
+| `cal_week` | `auto` | Releasekalender – De week begint op: `auto` = Zoals in het systeem, `monday` = Maandag, `sunday` = Zondag |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | aan / aan / aan | Struikeldraad – Speeltijd bewaken (aanbevolen) / Melden als Steam geen speeltijd bijtelt / Melden als app en Steam verschillende uren tonen |
 | `tripwire_minutes` | 120 | Struikeldraad – Minuten zonder nieuwe speeltijd tot de melding (30–1440, aanbevolen 120) |
 | `tripwire_diff_hours` | 3 | Struikeldraad – Toegestaan verschil in uren (0,5–100, aanbevolen 3) |
@@ -118,6 +125,17 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | aan / aan / aan / aan | Struikeldraad – Leren hoe laat Steam meestal meldt en zo nodig langer wachten (aanbevolen) / Ook melden als alles weer klopt / Melding op deze pc / Melding op de telefoon |
 | `tripwire_action` | `notify` (`restart`) | Struikeldraad – Als losse spellen geen speeltijd krijgen: `notify` = Alleen melden (aanbevolen), `restart` = Melden en deze spellen één keer herstarten |
 | `tripwire_ignore` | leeg | Struikeldraad – Deze spellen nooit controleren (AppID's, met komma's) |
+| `dice_state` | `any` | Wat speel ik vandaag? – Welke games (5.1.8): `any` = alle, `new` = nooit echt gespeeld, `started` = begonnen, `forgotten` = vergeten |
+| `dice_players` | `any` | Wat speel ik vandaag? – Wie speelt: `any` = maakt niet uit, `solo` = alleen, `coop` = samen (co-op), `couch` = op één bank, `multi` = multiplayer |
+| `dice_installed` / `dice_genres` | `any` / `[]` | Wat speel ik vandaag? – Geïnstalleerd: `any`, `yes`, `no` / Genre |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | Wat speel ik vandaag? – Uitgespeeld in hoogstens … uur [0–500] / Uitgespeeld in minstens … uur [0–500] / Minstens … % positieve recensies [0–100]; 0 = maakt niet uit |
+| `dice_count` | 1 | Wat speel ik vandaag? – Games per worp [1–6] |
+| `dice_weight` | `equal` | Wat speel ik vandaag? – Valt vaker: `equal` = alles gelijk, `new` = weinig gespeeld, `reviews` = goed beoordeeld, `short` = snel uit, `forgotten` = lang niet gespeeld |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Wat speel ik vandaag? – “Nooit echt gespeeld” tot … uur [0–100] / “Vergeten” na … dagen niet spelen [1–3650] / De laatste … voorstellen niet herhalen [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | aan / aan / aan | Wat speel ik vandaag? – Alleen echt spelen tellen: de idle-tijd van deze app aftrekken / Ook gratis games / Ook games van de Steam-familie |
+| `dice_other` / `dice_unknown` / `dice_animate` | uit / uit / aan | Wat speel ik vandaag? – Ook demo's, tools en soundtracks / Ook games waarvan gegevens ontbreken / Dobbelsteen laten rollen |
+| `dice_conds` / `dice_match` | `[]` / `all` | Wat speel ik vandaag? – Eigen voorwaarden / Een game past als die voldoet aan: `all` = alle voorwaarden, `any` = minstens één voorwaarde |
+| `dice_never` / `dice_last` | `[]` / `[]` | Wat speel ik vandaag? – Nooit voorstellen (AppIDs) / De laatste … voorstellen niet herhalen (AppIDs) |
 | `awake_on` | aan | Slaapstand pc – Pc wakker houden zolang er iets draait (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Slaapstand pc – Wakker houden voor: `playtime` = Speeltijd, `achievements` = Prestaties, `free` = Gratis pakketten, `cards` = Kaarten farmen |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | uit / aan / uit / uit | Slaapstand pc – Ook het scherm aan laten / Ook als iets alleen wacht (eigen spel, schema, internet, Steam) / Ook als er alleen op nieuwe spellen wordt gewacht / Ook op de accu |
@@ -592,7 +610,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `push_day_max` | 100 | Hoogstens zoveel berichten per dag |
 | `push_click` | aan | Tikken op een bericht opent onze telefoonapp |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | uit | Berichten naar Discord, Telegram en meer – Berichten hierheen sturen (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `power` = Slaapstand pc, `started` = Er is iets gestart |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `event` = Steam-evenementen (uitverkoop, stickers, data), `check` = Struikeldraad: speeltijd bewaken, `limit` = Alle Steam-plekken zijn bezet, `net` = Internetstoring, `morning` = Goedemorgenrapport, `price` = Prijsalarm, `giveaway` = Gratis games bij andere winkels, `release` = Releasekalender, `power` = Slaapstand pc, `started` = Er is iets gestart |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | aan | Namen van spellen noemen |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | uit | Altijd zonder geluid aankomen |
 | `out_discord_url` / `out_discord_card` | – / aan | Discord: Webhook-URL (geheim houden) / Als gekleurde kaart in plaats van gewone tekst |

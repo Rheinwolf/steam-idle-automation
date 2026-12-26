@@ -454,6 +454,8 @@ steam-idle serve playtime
 | 5.1.5 | Yılın özeti artık telefonda da var | ✅ |
 | 5.1.6 | Tarayıcı uzantısı, Steam sayfalarında bir oyunun burada ne durumda olduğunu gösterir | ✅ |
 | 5.1.7 | Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir | ✅ |
+| 5.1.8 | Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer | ✅ |
+| 5.1.9 | Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir | ✅ |
 
 ## Topluluk
 

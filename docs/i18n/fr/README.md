@@ -454,6 +454,8 @@ steam-idle serve playtime
 | 5.1.5 | Le bilan de l’année est maintenant aussi sur le téléphone | ✅ |
 | 5.1.6 | Une extension de navigateur montre sur les pages Steam où en est un jeu ici | ✅ |
 | 5.1.7 | Le PC reste éveillé pendant l'idle et peut s'endormir quand tout est fini | ✅ |
+| 5.1.8 | Un dé choisit dans votre bibliothèque à quoi vous jouez aujourd'hui | ✅ |
+| 5.1.9 | Un calendrier des sorties montre quand paraissent les jeux de votre liste de souhaits | ✅ |
 
 ## Communauté
 

@@ -56,6 +56,14 @@ Idluje gry, z których wciąż wypadają karty, i co 20 minut sprawdza stronę o
 ## 💖 Lista życzeń i alarm promocji (3.1.9)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 
+## 📅 Kalendarz premier (5.1.9)
+Pokazuje, kiedy wychodzą gry z twojej listy życzeń Steam, i uprzedza cię o tym. Dla niektórych gier Steam podaje dokładny dzień, dla innych tylko miesiąc, kwartał lub rok; te stoją pod miesiącem, bo kalendarz nigdy nie wymyśla dnia. Logowanie nie jest potrzebne, ale lista musi być publiczna albo trzeba podać klucz Web API.
+
+- **Lista życzeń jako kalendarz:** *Darmowe pakiety → Kalendarz premier* pokazuje każdą grę z obrazkiem w dniu premiery, miesiąc po miesiącu albo jako listę z odliczaniem. Jedno kliknięcie otwiera stronę sklepu.
+- **Powiadamia na czas:** dostajesz wiadomość dzień wcześniej, po premierze gry, po ogłoszeniu daty i po jej przesunięciu. Na komputerze, w telefonie i, jeśli chcesz, na Discordzie i podobnych. Pojedyncze gry można wyciszyć.
+- **Nigdy nie wymyśla dnia:** jeśli Steam podaje tylko miesiąc, kwartał lub rok, gra stoi pod miesiącem, a nie pod zmyśloną datą.
+- **Na wynos:** wszystkie dokładne terminy można zapisać jako plik kalendarza dla Google Kalendarza, Outlooka lub telefonu. Logowanie nie jest potrzebne, ale lista musi być publiczna albo trzeba podać klucz Web API.
+
 ## 🔑 Aktywacja kluczy (3.1.8)
 Wklej wiele kluczy Steam naraz; program aktywuje je po kolei, z poszanowaniem limitu Steam. Lista wyników (`keys_redeemed.json`) przechowuje klucze tylko **zamaskowane**.
 

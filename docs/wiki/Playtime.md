@@ -64,6 +64,15 @@ A playlist holds up to 32 favourites. One button starts them, and they run until
   - target from the settings
 - **Also run games from the exclusion list:** Careful: that list holds online games with cheat protection, such as Counter-Strike 2. They stay out unless you want it otherwise.
 
+## What do I play today? (5.1.8)
+
+The die picks something from your own library, so that you can play for once instead of only idling. You decide what may come up.
+
+- **The die decides:** the new button on the Playtime page draws one to six games by chance and shows picture, own hours, playthrough time and reviews. From there you play or install, open the store page, idle the game or put it on a playlist. “Never again” keeps a game out for good.
+- **Only real playing counts:** the time this program idled is taken off. So a game with 100 idled hours that you never saw still counts as “never really played”.
+- **You load the die:** new, started or forgotten games, alone or together, genre, playthrough time, reviews, installed or not. Under “Advanced” there is what comes up more often, how long a suggestion is not repeated, and own conditions like those of the collection rules.
+- **Good to know:** playthrough times need your own free IGDB key. Games whose details are missing only take part on request. Only idle runs recorded by this program can be taken off, not those of other tools.
+
 ## Self-destruct mode (5.0.4)
 
 - **The whole library at once, for real:** *Playtime → What runs → Self-destruct mode*, or the red button on the first page of the phone app. A fire-red warning shows how many games it is for you, and “Start” stays locked for at least 120 seconds, on the PC and on the phone. The PC measures the time itself.

@@ -109,6 +109,13 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `gw_prime_days` | 34 | Jogos grátis de outras lojas – Manter jogos do Prime na lista por (dias) [7–120]. A Amazon só informa o dia em que um jogo começa, nunca o fim. Depois desses dias o jogo sai da lista; talvez ainda esteja disponível. |
 | `gw_extras` / `gw_hide_done` | não / não | Jogos grátis de outras lojas – Mostrar também extras grátis (DLC) / Ocultar jogos que já tenho |
 | `gw_country` | – | Jogos grátis de outras lojas – País da loja. Duas letras, define a moeda (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | sim / sim / sim / sim | Calendário de lançamentos – Acompanhar as datas de lançamento da lista de desejos / Verificar de novo pouco depois da hora prevista / Mensagem neste PC / Mensagem no celular |
+| `cal_tell` | `soon, out, moved, dated` | Calendário de lançamentos – Avisar sobre: `soon` = Lançamento próximo, `out` = Já saiu, `moved` = Data alterada, `dated` = Data anunciada |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Calendário de lançamentos – Lembrar tantos dias antes [1–60] / Lembrete extra, dias antes (0 = nenhum) [0–180] / Lembretes não antes das (hora) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | sim / sim / sim / sim | Calendário de lançamentos – Também DLCs, trilhas sonoras e software / Também lançamentos em acesso antecipado / Também jogos só com mês, trimestre ou ano / Também jogos sem data nenhuma |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Calendário de lançamentos – Verificar a cada (horas) [1–168] / Continuar mostrando jogos lançados por (dias) [0–365] |
+| `cal_view` | `month` | Calendário de lançamentos – O calendário abre como: `month` = Mês, `list` = Lista |
+| `cal_week` | `auto` | Calendário de lançamentos – A semana começa na: `auto` = Como no sistema, `monday` = Segunda-feira, `sunday` = Domingo |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | sim / sim / sim | Alarme – Vigiar o tempo de jogo (recomendado) / Avisar quando a Steam não somar tempo de jogo / Avisar quando o aplicativo e a Steam mostrarem horas diferentes |
 | `tripwire_minutes` | 120 | Alarme – Minutos sem tempo novo até o aviso (30–1440, recomendado 120) |
 | `tripwire_diff_hours` | 3 | Alarme – Diferença permitida em horas (0,5–100, recomendado 3) |
@@ -118,6 +125,17 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | sim / sim / sim / sim | Alarme – Aprender o atraso habitual da Steam e esperar mais se preciso (recomendado) / Avisar também quando voltar ao normal / Mensagem neste PC / Mensagem no celular |
 | `tripwire_action` | `notify` (`restart`) | Alarme – Quando alguns jogos não recebem tempo: `notify` = Apenas avisar (recomendado), `restart` = Avisar e reiniciar esses jogos uma vez |
 | `tripwire_ignore` | vazio | Alarme – Nunca verificar estes jogos (AppIDs separados por vírgulas) |
+| `dice_state` | `any` | O que eu jogo hoje? – Quais jogos (5.1.8): `any` = todos, `new` = nunca jogados de verdade, `started` = começados, `forgotten` = esquecidos |
+| `dice_players` | `any` | O que eu jogo hoje? – Quem joga: `any` = tanto faz, `solo` = sozinho, `coop` = juntos (co-op), `couch` = no mesmo sofá, `multi` = multijogador |
+| `dice_installed` / `dice_genres` | `any` / `[]` | O que eu jogo hoje? – Instalados: `any`, `yes`, `no` / Gênero |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | O que eu jogo hoje? – Concluído em no máximo … horas [0–500] / Concluído em no mínimo … horas [0–500] / Pelo menos … % de análises positivas [0–100]; 0 = tanto faz |
+| `dice_count` | 1 | O que eu jogo hoje? – Jogos por lançamento [1–6] |
+| `dice_weight` | `equal` | O que eu jogo hoje? – Sai com mais frequência: `equal` = todos por igual, `new` = pouco jogados, `reviews` = bem avaliados, `short` = rápidos de concluir, `forgotten` = parados há muito tempo |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | O que eu jogo hoje? – “Nunca jogado de verdade” até … horas [0–100] / “Esquecido” após … dias sem jogar [1–3650] / Não repetir as últimas … sugestões [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | sim / sim / sim | O que eu jogo hoje? – Contar só o jogo de verdade: descontar o tempo acumulado por este app / Também jogos gratuitos / Também jogos da família Steam |
+| `dice_other` / `dice_unknown` / `dice_animate` | não / não / sim | O que eu jogo hoje? – Também demos, ferramentas e trilhas sonoras / Também jogos sem dados / Fazer o dado girar |
+| `dice_conds` / `dice_match` | `[]` / `all` | O que eu jogo hoje? – Condições próprias / Um jogo se encaixa se cumprir: `all` = todas as condições, `any` = pelo menos uma condição |
+| `dice_never` / `dice_last` | `[]` / `[]` | O que eu jogo hoje? – Nunca sugeridos (AppIDs) / Não repetir as últimas … sugestões (AppIDs) |
 | `awake_on` | sim | Suspensão do PC – Manter o PC acordado enquanto algo estiver rodando (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Suspensão do PC – Manter acordado para: `playtime` = Tempo de jogo, `achievements` = Conquistas, `free` = Pacotes grátis, `cards` = Farm de cartas |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | não / sim / não / não | Suspensão do PC – Manter a tela ligada também / Também enquanto algo só espera (seu jogo, horário, internet, Steam) / Também enquanto só espera novos jogos / Também na bateria |
@@ -592,7 +610,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `push_day_max` | 100 | Máximo de mensagens por dia |
 | `push_click` | sim | Tocar numa mensagem abre o nosso app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | não | Avisos no Discord, Telegram e mais – Enviar avisos para cá (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `giveaway` = Jogos grátis de outras lojas, `power` = Suspensão do PC, `started` = Algo foi iniciado |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = Aguardando novos jogos, `free` = Novos pacotes grátis adicionados, `event` = Eventos da Steam (promoções, figurinhas, datas), `check` = Alarme: vigiar o tempo de jogo, `limit` = Todas as vagas do Steam estão ocupadas, `net` = Queda da internet, `morning` = Relatório de bom dia, `price` = Alarme de preço, `giveaway` = Jogos grátis de outras lojas, `release` = Calendário de lançamentos, `power` = Suspensão do PC, `started` = Algo foi iniciado |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | sim | Mencionar os nomes dos jogos |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | não | Chegar sempre sem som |
 | `out_discord_url` / `out_discord_card` | – / sim | Discord: URL do webhook (mantenha em segredo) / Como cartão colorido em vez de texto simples |

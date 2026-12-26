@@ -454,6 +454,8 @@ steam-idle serve playtime
 | 5.1.5 | Podsumowanie roku jest teraz także na telefonie | ✅ |
 | 5.1.6 | Rozszerzenie przeglądarki pokazuje na stronach Steam, jak daleko jest tu gra | ✅ |
 | 5.1.7 | Komputer nie zasypia podczas idlowania i może pójść spać, gdy wszystko się skończy | ✅ |
+| 5.1.8 | Kostka wybiera z twojej biblioteki, w co dziś zagrasz | ✅ |
+| 5.1.9 | Kalendarz premier pokazuje, kiedy wychodzą gry z twojej listy życzeń | ✅ |
 
 ## Społeczność
 

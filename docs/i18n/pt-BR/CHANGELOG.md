@@ -8,6 +8,22 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Adicionado – Um calendário de lançamentos mostra quando saem os jogos da sua lista de desejos
+- **Sua lista de desejos como calendário:** *Pacotes grátis → Calendário de lançamentos* mostra cada jogo com a imagem no dia em que ele sai, mês a mês ou como lista com contagem regressiva. Um clique abre a página da loja.
+- **Avisa a tempo:** você recebe uma mensagem na véspera, quando um jogo saiu, quando uma data é anunciada e quando ela muda. No PC, no celular e, se quiser, no Discord e afins. Jogos específicos podem ser silenciados.
+- **Nunca inventa um dia:** se o Steam só informa mês, trimestre ou ano, o jogo fica abaixo do mês e não em uma data inventada.
+- **Para levar:** todos os dias exatos podem ser salvos como arquivo de calendário para Google Agenda, Outlook ou celular. Não é preciso entrar na conta, mas a lista precisa ser pública ou ter uma chave Web API informada.
+
+## [5.1.8] – 2026-12-26
+
+### Adicionado – Um dado escolhe da sua própria biblioteca o que você joga hoje
+- **O dado decide:** o novo botão da página Tempo de jogo sorteia de um a seis jogos e mostra imagem, horas, duração e análises. Dali você joga ou instala, abre a loja, faz idle ou coloca em uma playlist. “Nunca mais” deixa um jogo de fora para sempre.
+- **Só conta jogar de verdade:** o tempo acumulado por este programa é descontado. Um jogo com 100 horas de idle que você nunca viu continua como “nunca jogado de verdade”.
+- **Você vicia o dado:** jogos novos, começados ou esquecidos, sozinho ou juntos, gênero, duração, análises, instalado ou não. Em “Avançado” ficam o que sai mais, por quanto tempo uma sugestão não se repete e condições próprias como nas regras de coleções.
+- **Bom saber:** as durações precisam da sua própria chave gratuita do IGDB. Jogos sem dados só participam se você quiser. Só dá para descontar sessões registradas por este programa, não as de outras ferramentas.
+
 ## [5.1.7] – 2026-12-26
 
 ### Adicionado – O PC fica acordado durante o idle e pode ir dormir quando tudo terminar

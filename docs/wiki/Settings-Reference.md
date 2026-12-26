@@ -109,6 +109,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `gw_prime_days` | 34 | Free games at other stores – Keep Prime games in the list for (days) [7–120]. Amazon only names the day a game begins, never the end. After this many days the game leaves the list; it may still be available. |
 | `gw_extras` / `gw_hide_done` | off / off | Free games at other stores – Also show free add-ons (DLC) / Hide games I already have |
 | `gw_country` | – | Free games at other stores – Store country. Two letters, decides the currency (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | on / on / on / on | Release calendar – Watch the release dates of the wishlist / Look again shortly after the planned hour of a release / Message on this PC / Message on the phone |
+| `cal_tell` | `soon, out, moved, dated` | Release calendar – Tell me about: `soon` = Release is close, `out` = Is out now, `moved` = Date was moved, `dated` = Date was announced |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Release calendar – Remind me this many days before [1–60] / Extra reminder, days before (0 = none) [0–180] / Reminders not before (hour) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | on / on / on / on | Release calendar – Also DLCs, soundtracks and software / Also Early Access releases / Also games with only a month, quarter or year / Also games without any date |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Release calendar – Look every (hours) [1–168] / Keep released games listed for (days) [0–365] |
+| `cal_view` | `month` | Release calendar – The calendar opens as: `month` = Month, `list` = List |
+| `cal_week` | `auto` | Release calendar – The week begins on: `auto` = As in your system, `monday` = Monday, `sunday` = Sunday |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | on / on / on | Tripwire – Watch the playtime (recommended) / Tell me when Steam adds no playtime / Tell me when the app and Steam show different hours |
 | `tripwire_minutes` | 120 | Tripwire – Minutes without new playtime before an alarm (30–1440, recommended 120) |
 | `tripwire_diff_hours` | 3 | Tripwire – Allowed difference in hours (0.5–100, recommended 3) |
@@ -118,6 +125,17 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | on / on / on / on | Tripwire – Learn how late Steam usually reports, and wait longer if needed (recommended) / Also tell me when it is fine again / Message on this PC / Message on the phone |
 | `tripwire_action` | `notify` (`restart`) | Tripwire – When single games get no playtime: `notify` = Only tell me (recommended), `restart` = Tell me and start these games again once |
 | `tripwire_ignore` | empty | Tripwire – Never check these games (AppIDs, separated by commas) |
+| `dice_state` | `any` | What do I play today? – Which games (5.1.8): `any` = all, `new` = never really played, `started` = started, `forgotten` = forgotten |
+| `dice_players` | `any` | What do I play today? – Who plays: `any` = doesn't matter, `solo` = alone, `coop` = together (co-op), `couch` = on one couch, `multi` = multiplayer |
+| `dice_installed` / `dice_genres` | `any` / `[]` | What do I play today? – Installed: `any`, `yes`, `no` / Genre |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | What do I play today? – Finished in at most … hours [0–500] / Finished in at least … hours [0–500] / At least … % positive reviews [0–100]; 0 = doesn't matter |
+| `dice_count` | 1 | What do I play today? – Games per throw [1–6] |
+| `dice_weight` | `equal` | What do I play today? – Comes up more often: `equal` = all alike, `new` = hardly played, `reviews` = well reviewed, `short` = quickly finished, `forgotten` = long untouched |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
+| `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
+| `dice_conds` / `dice_match` | `[]` / `all` | What do I play today? – Own conditions / A game fits if it meets: `all` = all conditions, `any` = at least one condition |
+| `dice_never` / `dice_last` | `[]` / `[]` | What do I play today? – Never suggested (AppIDs) / Do not repeat the last … suggestions (AppIDs) |
 | `awake_on` | on | PC sleep – Keep the PC awake while something runs (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PC sleep – Keep awake for: `playtime` = Playtime, `achievements` = Achievements, `free` = Free Packages, `cards` = Card farming |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | off / on / off / off | PC sleep – Keep the screen on as well / Also while something only waits (own game, schedule, internet, Steam) / Also while it only waits for new games / Also on battery |
@@ -592,7 +610,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `power` = PC sleep, `started` = Something was started |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `power` = PC sleep, `started` = Something was started |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

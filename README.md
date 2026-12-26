@@ -464,6 +464,8 @@ steam-idle serve playtime
 | 5.1.5 | The year in review is now on the phone too | ✅ |
 | 5.1.6 | A browser extension that shows on Steam's pages how far a game is here | ✅ |
 | 5.1.7 | The PC stays awake while it idles and can go to sleep when everything is finished | ✅ |
+| 5.1.8 | A die picks from your own library what you play today | ✅ |
+| 5.1.9 | A release calendar shows when the games on your wishlist come out | ✅ |
 
 ## For developers
 

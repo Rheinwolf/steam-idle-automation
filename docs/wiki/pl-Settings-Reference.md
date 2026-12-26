@@ -109,6 +109,13 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `gw_prime_days` | 34 | Darmowe gry w innych sklepach – Trzymaj gry Prime na liście przez (dni) [7–120]. Amazon podaje tylko dzień rozpoczęcia, nigdy końca. Po tylu dniach gra znika z listy; być może nadal jest dostępna. |
 | `gw_extras` / `gw_hide_done` | wył. / wył. | Darmowe gry w innych sklepach – Pokazuj też darmowe dodatki (DLC) / Ukryj gry, które już mam |
 | `gw_country` | – | Darmowe gry w innych sklepach – Kraj sklepu. Dwie litery, decydują o walucie (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | wł. / wł. / wł. / wł. | Kalendarz premier – Śledź daty premier z listy życzeń / Sprawdź ponownie krótko po planowanej godzinie premiery / Wiadomość na tym komputerze / Wiadomość na telefonie |
+| `cal_tell` | `soon, out, moved, dated` | Kalendarz premier – Powiadamiaj o: `soon` = Zbliża się premiera, `out` = Już wyszła, `moved` = Zmieniono datę, `dated` = Podano datę |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Kalendarz premier – Przypomnij tyle dni wcześniej [1–60] / Dodatkowe przypomnienie, dni wcześniej (0 = brak) [0–180] / Przypomnienia nie wcześniej niż (godzina) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | wł. / wł. / wł. / wł. | Kalendarz premier – Także DLC, ścieżki dźwiękowe i programy / Także premiery we wczesnym dostępie / Także gry, dla których znany jest tylko miesiąc, kwartał lub rok / Także gry bez żadnej daty |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Kalendarz premier – Sprawdzaj co (godziny) [1–168] / Pokazuj wydane gry jeszcze przez (dni) [0–365] |
+| `cal_view` | `month` | Kalendarz premier – Kalendarz otwiera się jako: `month` = Miesiąc, `list` = Lista |
+| `cal_week` | `auto` | Kalendarz premier – Tydzień zaczyna się w: `auto` = Jak w systemie, `monday` = Poniedziałek, `sunday` = Niedziela |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | wł. / wł. / wł. | Czujka – Pilnuj czasu gry (zalecane) / Powiadom, gdy Steam nie dolicza czasu gry / Powiadom, gdy aplikacja i Steam pokazują różne godziny |
 | `tripwire_minutes` | 120 | Czujka – Minuty bez nowego czasu gry do alarmu (30–1440, zalecane 120) |
 | `tripwire_diff_hours` | 3 | Czujka – Dozwolona różnica w godzinach (0,5–100, zalecane 3) |
@@ -118,6 +125,17 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | wł. / wł. / wł. / wł. | Czujka – Ucz się, jak późno zwykle zgłasza Steam, i w razie potrzeby czekaj dłużej (zalecane) / Powiadom też, gdy znów jest dobrze / Wiadomość na tym komputerze / Wiadomość na telefonie |
 | `tripwire_action` | `notify` (`restart`) | Czujka – Gdy pojedyncze gry nie dostają czasu: `notify` = Tylko powiadom (zalecane), `restart` = Powiadom i raz uruchom te gry ponownie |
 | `tripwire_ignore` | puste | Czujka – Nigdy nie sprawdzaj tych gier (AppID po przecinku) |
+| `dice_state` | `any` | W co dziś zagram? – Które gry (5.1.8): `any` = wszystkie, `new` = nigdy naprawdę niegrane, `started` = zaczęte, `forgotten` = zapomniane |
+| `dice_players` | `any` | W co dziś zagram? – Kto gra: `any` = obojętnie, `solo` = samemu, `coop` = razem (kooperacja), `couch` = na jednej kanapie, `multi` = wieloosobowe |
+| `dice_installed` / `dice_genres` | `any` / `[]` | W co dziś zagram? – Zainstalowane: `any`, `yes`, `no` / Gatunek |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | W co dziś zagram? – Ukończenie w najwyżej … godzin [0–500] / Ukończenie w co najmniej … godzin [0–500] / Co najmniej … % pozytywnych recenzji [0–100]; 0 = obojętnie |
+| `dice_count` | 1 | W co dziś zagram? – Gry na rzut [1–6] |
+| `dice_weight` | `equal` | W co dziś zagram? – Wypada częściej: `equal` = wszystkie równo, `new` = mało grane, `reviews` = dobrze oceniane, `short` = szybkie do ukończenia, `forgotten` = dawno niegrane |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | W co dziś zagram? – „Nigdy naprawdę niegrane” do … godzin [0–100] / „Zapomniane” po … dniach bez grania [1–3650] / Nie powtarzaj ostatnich … propozycji [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | wł. / wł. / wł. | W co dziś zagram? – Licz tylko prawdziwe granie: odejmij czas nabity przez tę aplikację / Także darmowe gry / Także gry z rodziny Steam |
+| `dice_other` / `dice_unknown` / `dice_animate` | wył. / wył. / wł. | W co dziś zagram? – Także dema, narzędzia i ścieżki dźwiękowe / Także gry bez pełnych danych / Animuj toczenie kostki |
+| `dice_conds` / `dice_match` | `[]` / `all` | W co dziś zagram? – Własne warunki / Gra pasuje, jeśli spełnia: `all` = wszystkie warunki, `any` = co najmniej jeden warunek |
+| `dice_never` / `dice_last` | `[]` / `[]` | W co dziś zagram? – Nigdy nie proponuj (AppIDs) / Nie powtarzaj ostatnich … propozycji (AppIDs) |
 | `awake_on` | wł. | Uśpienie komputera – Nie usypiaj komputera, dopóki coś działa (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Uśpienie komputera – Nie usypiaj dla: `playtime` = Czas gry, `achievements` = Osiągnięcia, `free` = Darmowe pakiety, `cards` = Farmienie kart |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | wył. / wł. / wył. / wył. | Uśpienie komputera – Zostaw też włączony ekran / Także gdy coś tylko czeka (własna gra, harmonogram, internet, Steam) / Także gdy czeka już tylko na nowe gry / Także na baterii |
@@ -592,7 +610,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `push_day_max` | 100 | Najwyżej tyle wiadomości dziennie |
 | `push_click` | wł. | Dotknięcie wiadomości otwiera naszą aplikację |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | wył. | Wiadomości na Discord, Telegram i inne – Wysyłaj wiadomości tutaj (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `power` = Uśpienie komputera, `started` = Coś uruchomiono |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Co zgłaszać: `game` = Gra osiągnęła cel, `finished` = Wszystko gotowe, `stopped` = Zatrzymano, choć coś zostało, `standby` = Czeka na nowe gry, `free` = Dodano nowe darmowe pakiety, `event` = Wydarzenia Steam (wyprzedaże, naklejki, terminy), `check` = Czujka: pilnowanie czasu gry, `limit` = Wszystkie miejsca Steam są zajęte, `net` = Awaria internetu, `morning` = Poranny raport, `price` = Alarm cenowy, `giveaway` = Darmowe gry w innych sklepach, `release` = Kalendarz premier, `power` = Uśpienie komputera, `started` = Coś uruchomiono |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | wł. | Podawaj nazwy gier |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | wył. | Zawsze przychodzą bez dźwięku |
 | `out_discord_url` / `out_discord_card` | – / wł. | Discord: Adres URL webhooka (trzymaj w tajemnicy) / Jako kolorowa karta zamiast zwykłego tekstu |

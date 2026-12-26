@@ -8,6 +8,22 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.9] – 2026-12-26
+
+### Eklendi – Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir
+- **Takvim olarak istek listen:** *Ücretsiz paketler → Çıkış takvimi* her oyunu resmiyle birlikte çıktığı günde gösterir; ay ay ya da geri sayımlı liste olarak. Tek tık mağaza sayfasını açar.
+- **Zamanında haber verir:** bir gün önce, oyun çıktığında, tarih açıklandığında ve ertelendiğinde mesaj alırsın. Bilgisayarda, telefonda ve istersen Discord ve benzerlerinde. Tek tek oyunlar sessize alınabilir.
+- **Asla gün uydurmaz:** Steam yalnızca ay, çeyrek ya da yıl söylüyorsa oyun uydurma bir günde değil, ayın altında durur.
+- **Yanında götür:** bütün kesin günler Google Takvim, Outlook ya da telefon için takvim dosyası olarak kaydedilebilir. Giriş gerekmez, ama liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
+
+## [5.1.8] – 2026-12-26
+
+### Eklendi – Bir zar, bugün ne oynayacağınızı kendi kütüphanenizden seçer
+- **Zar karar verir:** Oyun süresi sayfasındaki yeni düğme rastgele bir ila altı oyun çeker; resmi, saatlerinizi, bitirme süresini ve incelemeleri gösterir. Oradan oynar veya yükler, mağaza sayfasını açar, oyunu idle eder ya da listeye eklersiniz. “Bir daha asla” oyunu kalıcı olarak dışarıda tutar.
+- **Yalnızca gerçek oynama sayılır:** bu programın biriktirdiği süre düşülür. Hiç görmediğiniz, 100 saat idle edilmiş bir oyun “hiç doğru dürüst oynanmamış” sayılmaya devam eder.
+- **Zarı siz hileli yaparsınız:** yeni, başlanmış veya unutulmuş oyunlar, tek başına veya birlikte, tür, bitirme süresi, incelemeler, yüklü olup olmadığı. Gelişmiş bölümünde neyin daha sık çıkacağı, bir önerinin ne kadar tekrarlanmayacağı ve koleksiyon kurallarındaki gibi kendi koşullarınız vardır.
+- **Bilmekte fayda var:** bitirme süreleri için kendi ücretsiz IGDB anahtarınız gerekir. Bilgisi eksik oyunlar yalnızca isterseniz katılır. Yalnızca bu programın kaydettiği çalışmalar düşülebilir, başka araçlarınki değil.
+
 ## [5.1.7] – 2026-12-26
 
 ### Eklendi – Bilgisayar idle sırasında uyanık kalır ve her şey bitince uykuya geçebilir

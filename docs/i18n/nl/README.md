@@ -454,6 +454,8 @@ steam-idle serve playtime
 | 5.1.5 | Het jaaroverzicht staat nu ook op je telefoon | ✅ |
 | 5.1.6 | Een browserextensie toont op de Steam-pagina’s hoe ver een game hier is | ✅ |
 | 5.1.7 | De pc blijft wakker tijdens het idlen en kan gaan slapen als alles klaar is | ✅ |
+| 5.1.8 | Een dobbelsteen kiest uit je eigen bibliotheek wat je vandaag speelt | ✅ |
+| 5.1.9 | Een releasekalender laat zien wanneer de games op je verlanglijst uitkomen | ✅ |
 
 ## Community
 

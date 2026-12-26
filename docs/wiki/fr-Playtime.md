@@ -64,6 +64,15 @@ Une playlist contient jusqu'à 32 jeux préférés. Un bouton les lance et ils t
   - objectif des paramètres
 - **Lancer aussi les jeux de la liste d'exclusion :** Attention : cette liste contient des jeux en ligne avec anti-triche, comme Counter-Strike 2. Ils restent dehors sauf si vous en décidez autrement.
 
+## À quoi je joue aujourd'hui ? (5.1.8)
+
+Le dé choisit un jeu dans votre bibliothèque, pour jouer enfin au lieu de seulement laisser tourner. Vous décidez de ce qui peut sortir.
+
+- **Le dé décide :** le nouveau bouton de la page Temps de jeu tire au hasard un à six jeux et montre image, heures, durée pour finir et avis. De là, vous jouez ou installez, ouvrez la page du magasin, lancez l'idle ou l'ajoutez à une playlist. « Plus jamais » écarte un jeu pour de bon.
+- **Seul le vrai jeu compte :** le temps généré par ce programme est retiré. Un jeu avec 100 heures d'idle que vous n'avez jamais vu reste donc « jamais vraiment joué ».
+- **Vous pipez le dé :** jeux nouveaux, commencés ou oubliés, seul ou à plusieurs, genre, durée, avis, installé ou non. Sous « Avancé » : ce qui sort plus souvent, combien de temps une proposition ne revient pas, et des conditions personnelles comme pour les règles de collections.
+- **Bon à savoir :** les durées demandent votre propre clé IGDB gratuite. Les jeux aux données manquantes ne participent que sur demande. Seules les sessions d'idle enregistrées par ce programme peuvent être retirées, pas celles d'autres outils.
+
 ## Mode autodestruction (5.0.4)
 
 - **Toute la bibliothèque d’un coup, pour de vrai :** *Temps de jeu → Ce qui tourne → Mode autodestruction*, ou le bouton rouge sur la première page de l’appli mobile. Un avertissement rouge feu indique combien de jeux cela fait chez toi, et « Démarrer » reste bloqué au moins 120 secondes, sur le PC comme sur le téléphone. C’est le PC qui mesure le temps.

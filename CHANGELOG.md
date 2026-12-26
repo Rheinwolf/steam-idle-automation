@@ -8,6 +8,22 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.9] – 2026-12-26
+
+### Added – A release calendar shows when the games on your wishlist come out
+- **Your wishlist as a calendar:** *Free Packages → Release calendar* shows every game on the day it comes out, with its picture, month by month or as a list with a countdown. One click opens the store page.
+- **Tells you in time:** you get a message the day before, when a game is out, when a date is announced and when it is moved. On the PC, on the phone and, if you like, on Discord and the like. Single games can be muted.
+- **Never invents a day:** if Steam only names a month, a quarter or a year, the game stands below the month instead of on a made-up day.
+- **Take it along:** all exact days can be saved as a calendar file for Google Calendar, Outlook or the phone. No sign-in is needed, but the wishlist must be public or a Web API key entered.
+
+## [5.1.8] – 2026-12-26
+
+### Added – A die picks from your own library what you play today
+- **The die decides:** the new button on the Playtime page draws one to six games by chance and shows picture, own hours, playthrough time and reviews. From there you play or install, open the store page, idle the game or put it on a playlist. “Never again” keeps a game out for good.
+- **Only real playing counts:** the time this program idled is taken off. So a game with 100 idled hours that you never saw still counts as “never really played”.
+- **You load the die:** new, started or forgotten games, alone or together, genre, playthrough time, reviews, installed or not. Under “Advanced” there is what comes up more often, how long a suggestion is not repeated, and own conditions like those of the collection rules.
+- **Good to know:** playthrough times need your own free IGDB key. Games whose details are missing only take part on request. Only idle runs recorded by this program can be taken off, not those of other tools.
+
 ## [5.1.7] – 2026-12-26
 
 ### Added – The PC stays awake while it idles and can go to sleep when everything is finished

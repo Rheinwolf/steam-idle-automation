@@ -4,6 +4,18 @@
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [5.1.9] – 2026-12-26
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
+
+## [5.1.8] – 2026-12-26
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
+
 ## [5.1.7] – 2026-12-26
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

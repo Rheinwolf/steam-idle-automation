@@ -35,6 +35,7 @@
 | `own_times.json` (4.0.7) | 你自己填寫的破關時間 |
 | `rank_hunter.json` (4.3.8) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆 |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
+| `release_calendar.json` (5.1.9) | 發售日曆的日期、已通知的內容、已靜音的遊戲 |
 | `free_live.json` (4.2.7) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |
 | `phone_push.json` (4.3.1) | 待傳送的推播訊息、今日計數和離線警報的時間 |
 | `morning_report.json` (4.3.9) | 用於早安報告的遊戲庫快照，以及上一份報告 |

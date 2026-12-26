@@ -109,6 +109,13 @@
 | `gw_prime_days` | 34 | 他ストアの無料ゲーム – Prime のゲームをリストに残す日数 [7–120]. Amazon が公表するのは開始日だけで、終了日はありません。この日数を過ぎるとリストから消えますが、まだ受け取れる場合もあります。 |
 | `gw_extras` / `gw_hide_done` | オフ / オフ | 他ストアの無料ゲーム – 無料の追加コンテンツ（DLC）も表示 / 入手済みのゲームを隠す |
 | `gw_country` | – | 他ストアの無料ゲーム – ストアの国. 2 文字、通貨を決めます（DE = ユーロ）。 |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | オン / オン / オン / オン | 発売カレンダー – ウィッシュリストの発売日を見守る / 発売予定時刻の直後にもう一度確認する / この PC に通知 / スマホに通知 |
+| `cal_tell` | `soon, out, moved, dated` | 発売カレンダー – 通知する内容: `soon` = まもなく発売, `out` = 発売された, `moved` = 日程が変わった, `dated` = 日程が発表された |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | 発売カレンダー – 何日前に知らせるか [1–60] / 追加のお知らせ、何日前（0 = なし） [0–180] / お知らせはこの時刻以降（時） [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | オン / オン / オン / オン | 発売カレンダー – DLC、サウンドトラック、ソフトウェアも含める / 早期アクセスの開始も含める / 月・四半期・年だけわかっているゲームも含める / 日程がまったくないゲームも含める |
+| `cal_hours` / `cal_past_days` | 12 / 30 | 発売カレンダー – 確認の間隔（時間） [1–168] / 発売済みのゲームを表示し続ける日数 [0–365] |
+| `cal_view` | `month` | 発売カレンダー – カレンダーの最初の表示: `month` = 月, `list` = リスト |
+| `cal_week` | `auto` | 発売カレンダー – 週の始まり: `auto` = システムと同じ, `monday` = 月曜日, `sunday` = 日曜日 |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | オン / オン / オン | 見張り番 – プレイ時間を監視する（推奨） / Steam がプレイ時間を加算しないときに知らせる / アプリと Steam の時間が違うときに知らせる |
 | `tripwire_minutes` | 120 | 見張り番 – 知らせるまでの、時間が増えない分数（30〜1440、推奨 120） |
 | `tripwire_diff_hours` | 3 | 見張り番 – 許容する時間差（0.5〜100 時間、推奨 3） |
@@ -118,6 +125,17 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | オン / オン / オン / オン | 見張り番 – Steam の普段の遅れを学習し、必要なら長く待つ（推奨） / 元に戻ったときも知らせる / この PC に通知 / スマホに通知 |
 | `tripwire_action` | `notify` (`restart`) | 見張り番 – 一部のゲームだけ時間が増えないとき: `notify` = 知らせるだけ（推奨）, `restart` = 知らせて、そのゲームを一度だけ再起動する |
 | `tripwire_ignore` | 空 | 見張り番 – 確認しないゲーム（AppID をカンマ区切り） |
+| `dice_state` | `any` | 今日は何を遊ぶ？ – 対象のゲーム (5.1.8): `any` = すべて, `new` = まともに遊んでいない, `started` = 遊び始めたもの, `forgotten` = 忘れていたもの |
+| `dice_players` | `any` | 今日は何を遊ぶ？ – 誰と遊ぶ: `any` = どちらでも, `solo` = 一人で, `coop` = 協力プレイ, `couch` = 同じ画面で, `multi` = マルチプレイ |
+| `dice_installed` / `dice_genres` | `any` / `[]` | 今日は何を遊ぶ？ – インストール済み: `any`, `yes`, `no` / ジャンル |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | 今日は何を遊ぶ？ – クリアまで最長 … 時間 [0–500] / クリアまで最短 … 時間 [0–500] / 好評率 … % 以上 [0–100]; 0 = どちらでも |
+| `dice_count` | 1 | 今日は何を遊ぶ？ – 1回に出る本数 [1–6] |
+| `dice_weight` | `equal` | 今日は何を遊ぶ？ – 出やすくするもの: `equal` = すべて同じ, `new` = あまり遊んでいないもの, `reviews` = 評価の高いもの, `short` = すぐ終わるもの, `forgotten` = 長く遊んでいないもの |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今日は何を遊ぶ？ – 「まともに遊んでいない」は … 時間まで [0–100] / 「忘れていたもの」は … 日遊ばなかったら [1–3650] / 直近 … 件は繰り返さない [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | オン / オン / オン | 今日は何を遊ぶ？ – 本当に遊んだ分だけ数える（このアプリの放置時間を差し引く） / 無料ゲームも含める / Steamファミリーのゲームも含める |
+| `dice_other` / `dice_unknown` / `dice_animate` | オフ / オフ / オン | 今日は何を遊ぶ？ – 体験版・ツール・サントラも含める / 情報が足りないゲームも含める / サイコロを転がす演出 |
+| `dice_conds` / `dice_match` | `[]` / `all` | 今日は何を遊ぶ？ – 自分の条件 / ゲームが合う条件：: `all` = すべての条件を満たす, `any` = 少なくとも 1 つの条件を満たす |
+| `dice_never` / `dice_last` | `[]` / `[]` | 今日は何を遊ぶ？ – 提案しないゲーム (AppIDs) / 直近 … 件は繰り返さない (AppIDs) |
 | `awake_on` | オン | PCのスリープ – 何かが動いている間はスリープさせない (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PCのスリープ – スリープを防ぐ対象: `playtime` = プレイ時間, `achievements` = 実績, `free` = 無料パッケージ, `cards` = カード集め |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | オフ / オン / オフ / オフ | PCのスリープ – 画面もつけたままにする / 待機中も防ぐ（自分のゲーム、スケジュール、ネット、Steam） / 新しいゲームを待つだけのときも防ぐ / バッテリー使用中も |
@@ -592,7 +610,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `power` = PCのスリープ, `started` = 何かが開始された |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `power` = PCのスリープ, `started` = 何かが開始された |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

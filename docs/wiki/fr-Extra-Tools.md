@@ -56,6 +56,14 @@ Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre pag
 ## 💖 Liste de souhaits et alerte promo (3.1.9)
 *Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
 
+## 📅 Calendrier des sorties (5.1.9)
+Montre quand sortent les jeux de votre liste de souhaits Steam et vous prévient avant. Pour certains jeux, Steam donne le jour exact, pour d'autres seulement le mois, le trimestre ou l'année ; ceux-là figurent sous le mois, car le calendrier n'invente jamais de jour. Aucune connexion n'est nécessaire, mais la liste doit être publique ou une clé Web API saisie.
+
+- **Votre liste de souhaits en calendrier :** *Paquets gratuits → Calendrier des sorties* montre chaque jeu avec son image le jour de sa sortie, mois par mois ou en liste avec compte à rebours. Un clic ouvre la page du magasin.
+- **Prévient à temps :** vous recevez un message la veille, quand un jeu est sorti, quand une date est annoncée et quand elle est reportée. Sur le PC, sur le téléphone et, si vous voulez, sur Discord et autres. Certains jeux peuvent être mis en sourdine.
+- **N'invente jamais un jour :** si Steam ne donne qu'un mois, un trimestre ou une année, le jeu figure sous le mois et non à une date imaginaire.
+- **À emporter :** tous les jours exacts s'enregistrent dans un fichier de calendrier pour Google Agenda, Outlook ou le téléphone. Aucune connexion n'est nécessaire, mais la liste doit être publique ou une clé Web API saisie.
+
 ## 🔑 Activer des clés (3.1.8)
 Collez de nombreuses clés Steam d'un coup ; le programme les active une par une en respectant la limite de Steam. La liste des résultats (`keys_redeemed.json`) ne stocke les clés que **masquées**.
 

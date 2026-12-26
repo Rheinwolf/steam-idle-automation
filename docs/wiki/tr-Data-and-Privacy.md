@@ -35,6 +35,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `own_times.json` (4.0.7) | kendi bitirme sürelerin |
 | `rank_hunter.json` (4.3.8) | ölçülen toplam oynama süresi ve Steam Ladder'ın son yanıtı |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |
+| `release_calendar.json` (5.1.9) | çıkış takviminin tarihleri, daha önce bildirilenler, sessize alınan oyunlar |
 | `free_live.json` (4.2.7) | canlı bulgular ve henüz çıkmamış ücretsiz paketler (Steam'in değişiklik listesi) |
 | `phone_push.json` (4.3.1) | bekleyen bildirimler, bugünkü sayı ve çevrimdışı alarmının saati |
 | `morning_report.json` (4.3.9) | Günaydın raporu için kütüphanenin görüntüsü ve son rapor |

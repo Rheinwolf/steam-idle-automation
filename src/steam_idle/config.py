@@ -750,6 +750,29 @@ class Settings:
     playlists: list = field(default_factory=list)
     playlist_active: str = ""             # what a Playtime run takes: "" = library, "@paid" or the id of a list
     playlist_paid: dict = field(default_factory=lambda: dict(_PAID_DEFAULTS))
+    # v5.1.8: the dice "What do I play today?" (game_dice.py explains the values)
+    dice_state: str = "any"               # any | new (never really played) | started | forgotten
+    dice_time: int = 0                    # playthrough at most … hours, 0-500 (0 = never mind)
+    dice_time_from: int = 0               # ... and at least
+    dice_genres: list = field(default_factory=list)     # Steam's numbers of the genres, empty = all
+    dice_players: str = "any"             # any | solo | coop | couch | multi
+    dice_installed: str = "any"           # any | yes | no
+    dice_reviews: int = 0                 # percent positive at least, 0-100 (0 = never mind)
+    dice_count: int = 1                   # games per throw, 1-6
+    dice_weight: str = "equal"            # comes up more often: equal | new | reviews | short | forgotten
+    dice_real: bool = True                # take off the time this program idled
+    dice_new_hours: int = 1               # up to this playtime a game counts as never really played, 0-100
+    dice_rest_days: int = 180             # "forgotten": not played for so many days, 1-3650
+    dice_repeat: int = 20                 # the last … suggestions do not come up again, 0-500
+    dice_free: bool = True                # free games too
+    dice_family: bool = True              # games of the Steam family too
+    dice_other: bool = False              # demos, tools, soundtracks too
+    dice_unknown: bool = False            # also games Steam or IGDB tells nothing about
+    dice_match: str = "all"               # own conditions: all | any
+    dice_conds: list = field(default_factory=list)      # own conditions, like in collections_auto_rules
+    dice_never: list = field(default_factory=list)      # AppIDs that never come up
+    dice_last: list = field(default_factory=list)       # what came up, latest first
+    dice_animate: bool = True
     # v5.0.4: self-destruct mode, the whole library at once (self_destruct.py). That it runs is never saved.
     boom_timer_seconds: int = 120         # wait before "Start" can be clicked, never less than 120
     boom_kinds: list = field(default_factory=lambda: list(_BOOM_KINDS))
@@ -1870,8 +1893,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.spic_place = str(settings.spic_place or "").strip()
     settings.sgdb_key = str(settings.sgdb_key or "").strip()
     settings.ladder_key = str(settings.ladder_key or "").strip()
-    from . import ach_sets, dlc_sets, family, free_dlc, licence, playlists, rank_hunter, self_destruct, stop_all
-    for key, value in (*self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
+    from . import ach_sets, dlc_sets, family, free_dlc, game_dice, licence, playlists, rank_hunter, self_destruct, stop_all
+    for key, value in (*game_dice.options_from(settings).items(), *self_destruct.options_from(settings).items(), *stop_all.options_from(settings).items(), *playlists.options_from(settings).items(), *rank_hunter.options_from(settings).items(), *slot_share.options_from(settings).items(),
                        *family.options_from(settings).items(),
                        *licence.options_from(settings).items(), *dlc_sets.options_from(settings).items(), *ach_sets.options_from(settings).items(), *free_dlc.options_from(settings).items(), *limit_watch.options_from(settings).items()):
         setattr(settings, key, value)

@@ -56,6 +56,14 @@ Mette in idle i giochi che hanno ancora carte da ottenere e controlla la pagina 
 ## 💖 Lista desideri e allarme offerte (3.1.9)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 
+## 📅 Calendario delle uscite (5.1.9)
+Mostra quando escono i giochi della tua lista dei desideri di Steam e ti avvisa prima. Per alcuni giochi Steam indica il giorno esatto, per altri solo il mese, il trimestre o l'anno; questi stanno sotto il mese, perché il calendario non inventa mai un giorno. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
+
+- **La lista dei desideri come calendario:** *Pacchetti gratuiti → Calendario delle uscite* mostra ogni gioco con la sua immagine nel giorno in cui esce, mese per mese o come lista con conto alla rovescia. Un clic apre la pagina del negozio.
+- **Avvisa in tempo:** ricevi un messaggio il giorno prima, quando un gioco è uscito, quando viene annunciata una data e quando viene spostata. Sul PC, sul telefono e, se vuoi, su Discord e simili. I singoli giochi si possono silenziare.
+- **Non inventa mai un giorno:** se Steam indica solo un mese, un trimestre o un anno, il gioco sta sotto il mese e non in una data immaginaria.
+- **Da portare via:** tutti i giorni esatti si possono salvare come file di calendario per Google Calendar, Outlook o il telefono. Non serve accedere, ma la lista deve essere pubblica o va inserita una chiave Web API.
+
 ## 🔑 Riscattare chiavi (3.1.8)
 Incolla molte chiavi Steam in una volta; il programma le riscatta una alla volta rispettando il limite di Steam. L'elenco dei risultati (`keys_redeemed.json`) salva le chiavi solo **mascherate**.
 

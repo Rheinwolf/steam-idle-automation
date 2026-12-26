@@ -109,6 +109,13 @@
 | `gw_prime_days` | 34 | 다른 스토어의 무료 게임 – Prime 게임을 목록에 유지(일) [7–120]. Amazon은 게임이 시작되는 날만 알리고 종료일은 알리지 않습니다. 이 기간이 지나면 목록에서 사라지지만 아직 받을 수 있을지도 모릅니다. |
 | `gw_extras` / `gw_hide_done` | 꺼짐 / 꺼짐 | 다른 스토어의 무료 게임 – 무료 추가 콘텐츠(DLC)도 표시 / 이미 받은 게임 숨기기 |
 | `gw_country` | – | 다른 스토어의 무료 게임 – 상점 국가. 두 글자, 통화를 결정합니다 (DE = 유로). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 출시 달력 – 찜 목록의 출시일 지켜보기 / 예정 시각 직후 다시 확인 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
+| `cal_tell` | `soon, out, moved, dated` | 출시 달력 – 알릴 내용: `soon` = 곧 출시, `out` = 출시됨, `moved` = 날짜가 바뀜, `dated` = 날짜가 발표됨 |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | 출시 달력 – 며칠 전에 알림 [1–60] / 추가 알림, 며칠 전 (0 = 없음) [0–180] / 알림은 이 시각 이후 (시) [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 출시 달력 – DLC, 사운드트랙, 소프트웨어도 포함 / 앞서 해보기 출시도 포함 / 월, 분기, 연도만 정해진 게임도 포함 / 날짜가 전혀 없는 게임도 포함 |
+| `cal_hours` / `cal_past_days` | 12 / 30 | 출시 달력 – 확인 간격(시간) [1–168] / 출시된 게임을 계속 표시할 기간 (일) [0–365] |
+| `cal_view` | `month` | 출시 달력 – 달력을 열 때 보기: `month` = 월, `list` = 목록 |
+| `cal_week` | `auto` | 출시 달력 – 한 주의 시작: `auto` = 시스템과 같게, `monday` = 월요일, `sunday` = 일요일 |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | 켜짐 / 켜짐 / 켜짐 | 감시선 – 플레이 시간 감시 (권장) / Steam이 플레이 시간을 더하지 않으면 알림 / 앱과 Steam의 시간이 다르면 알림 |
 | `tripwire_minutes` | 120 | 감시선 – 알리기 전까지 시간이 늘지 않은 분 (30–1440, 권장 120) |
 | `tripwire_diff_hours` | 3 | 감시선 – 허용되는 시간 차이 (0.5–100, 권장 3) |
@@ -118,6 +125,17 @@
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | 켜짐 / 켜짐 / 켜짐 / 켜짐 | 감시선 – Steam의 평소 지연을 학습해 필요하면 더 기다림 (권장) / 다시 정상이 되면 그것도 알림 / 이 PC에 메시지 표시 / 휴대폰에 메시지 표시 |
 | `tripwire_action` | `notify` (`restart`) | 감시선 – 일부 게임만 시간이 늘지 않을 때: `notify` = 알리기만 함 (권장), `restart` = 알리고 해당 게임을 한 번 다시 시작 |
 | `tripwire_ignore` | 비어 있음 | 감시선 – 확인하지 않을 게임 (쉼표로 구분한 AppID) |
+| `dice_state` | `any` | 오늘 뭐 하지? – 어떤 게임 (5.1.8): `any` = 모두, `new` = 제대로 안 해 본 게임, `started` = 시작한 게임, `forgotten` = 잊힌 게임 |
+| `dice_players` | `any` | 오늘 뭐 하지? – 누가 플레이하나: `any` = 상관없음, `solo` = 혼자, `coop` = 함께 (협동), `couch` = 한 화면에서, `multi` = 멀티플레이 |
+| `dice_installed` / `dice_genres` | `any` / `[]` | 오늘 뭐 하지? – 설치됨: `any`, `yes`, `no` / 장르 |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | 오늘 뭐 하지? – 최대 … 시간 안에 완료 [0–500] / 완료까지 최소 … 시간 [0–500] / 긍정적 평가 최소 … % [0–100]; 0 = 상관없음 |
+| `dice_count` | 1 | 오늘 뭐 하지? – 한 번에 나오는 게임 수 [1–6] |
+| `dice_weight` | `equal` | 오늘 뭐 하지? – 더 자주 나오는 게임: `equal` = 모두 똑같이, `new` = 적게 플레이한 게임, `reviews` = 평가가 좋은 게임, `short` = 금방 끝나는 게임, `forgotten` = 오래 안 한 게임 |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 오늘 뭐 하지? – ‘제대로 안 해 본 게임’ 기준: … 시간까지 [0–100] / ‘잊힌 게임’ 기준: … 일 동안 안 함 [1–3650] / 최근 제안 … 개는 반복하지 않기 [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | 켜짐 / 켜짐 / 켜짐 | 오늘 뭐 하지? – 실제 플레이만 계산: 이 앱이 쌓은 시간 빼기 / 무료 게임도 포함 / Steam 가족의 게임도 포함 |
+| `dice_other` / `dice_unknown` / `dice_animate` | 꺼짐 / 꺼짐 / 켜짐 | 오늘 뭐 하지? – 데모, 도구, 사운드트랙도 포함 / 정보가 없는 게임도 포함 / 주사위 굴러가는 효과 |
+| `dice_conds` / `dice_match` | `[]` / `all` | 오늘 뭐 하지? – 직접 정한 조건 / 게임이 맞는 기준:: `all` = 모든 조건 충족, `any` = 조건 하나 이상 충족 |
+| `dice_never` / `dice_last` | `[]` / `[]` | 오늘 뭐 하지? – 제안하지 않을 게임 (AppIDs) / 최근 제안 … 개는 반복하지 않기 (AppIDs) |
 | `awake_on` | 켜짐 | PC 절전 – 실행 중에는 PC를 깨어 있게 하기 (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | PC 절전 – 깨어 있게 할 기능: `playtime` = 플레이 시간, `achievements` = 도전 과제, `free` = 무료 패키지, `cards` = 카드 파밍 |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | 꺼짐 / 켜짐 / 꺼짐 / 꺼짐 | PC 절전 – 화면도 켜 두기 / 대기 중일 때도 (직접 하는 게임, 일정, 인터넷, Steam) / 새 게임만 기다릴 때도 / 배터리 사용 중에도 |
@@ -592,7 +610,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `power` = PC 절전, `started` = 무언가 시작됨 |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `power` = PC 절전, `started` = 무언가 시작됨 |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

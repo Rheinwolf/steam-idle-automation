@@ -109,6 +109,13 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `gw_prime_days` | 34 | Diğer mağazalardaki ücretsiz oyunlar – Prime oyunlarını listede tut (gün) [7–120]. Amazon yalnızca oyunun başladığı günü belirtir, bitişi asla. Bu kadar gün sonra oyun listeden çıkar; yine de hâlâ alınabilir olabilir. |
 | `gw_extras` / `gw_hide_done` | kapalı / kapalı | Diğer mağazalardaki ücretsiz oyunlar – Ücretsiz ek içerikleri de göster (DLC) / Zaten sahip olduklarımı gizle |
 | `gw_country` | – | Diğer mağazalardaki ücretsiz oyunlar – Mağaza ülkesi. İki harf, para birimini belirler (DE = euro). |
+| `cal_on` / `cal_on_time` / `cal_desktop` / `cal_phone` | açık / açık / açık / açık | Çıkış takvimi – İstek listesindeki çıkış tarihlerini takip et / Planlanan çıkış saatinden kısa süre sonra yeniden bak / Bu bilgisayarda ileti / Telefonda ileti |
+| `cal_tell` | `soon, out, moved, dated` | Çıkış takvimi – Bildirilecekler: `soon` = Çıkışı yakın, `out` = Çıktı, `moved` = Tarih değişti, `dated` = Tarih açıklandı |
+| `cal_days_before` / `cal_days_first` / `cal_from_hour` | 1 / 0 / 9 | Çıkış takvimi – Bu kadar gün önce hatırlat [1–60] / Ek hatırlatma, gün önce (0 = yok) [0–180] / Hatırlatmalar şu saatten önce olmasın [0–23] |
+| `cal_extras` / `cal_early` / `cal_rough` / `cal_undated` | açık / açık / açık / açık | Çıkış takvimi – DLC, film müziği ve yazılımlar da / Erken erişim çıkışları da / Yalnızca ayı, çeyreği ya da yılı belli olan oyunlar da / Hiç tarihi olmayan oyunlar da |
+| `cal_hours` / `cal_past_days` | 12 / 30 | Çıkış takvimi – Bakma aralığı (saat) [1–168] / Çıkan oyunları şu kadar gün daha göster [0–365] |
+| `cal_view` | `month` | Çıkış takvimi – Takvim şöyle açılır: `month` = Ay, `list` = Liste |
+| `cal_week` | `auto` | Çıkış takvimi – Hafta şu günle başlar: `auto` = Sistemdeki gibi, `monday` = Pazartesi, `sunday` = Pazar |
 | `tripwire` / `tripwire_stall` / `tripwire_diff` | açık / açık / açık | Tuzak teli – Oyun süresini izle (önerilir) / Steam oyun süresi eklemezse haber ver / Uygulama ve Steam farklı saat gösterirse haber ver |
 | `tripwire_minutes` | 120 | Tuzak teli – Uyarıdan önce yeni süre olmadan geçen dakika (30–1440, önerilen 120) |
 | `tripwire_diff_hours` | 3 | Tuzak teli – İzin verilen saat farkı (0,5–100, önerilen 3) |
@@ -118,6 +125,17 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `tripwire_learn` / `tripwire_recovered` / `tripwire_desktop` / `tripwire_phone` | açık / açık / açık / açık | Tuzak teli – Steam'in olağan gecikmesini öğren, gerekirse daha uzun bekle (önerilir) / Düzeldiğinde de haber ver / Bu bilgisayarda ileti / Telefonda ileti |
 | `tripwire_action` | `notify` (`restart`) | Tuzak teli – Tek tek oyunlara süre eklenmezse: `notify` = Yalnızca haber ver (önerilir), `restart` = Haber ver ve bu oyunları bir kez yeniden başlat |
 | `tripwire_ignore` | boş | Tuzak teli – Bu oyunları hiç kontrol etme (virgülle ayrılmış AppID) |
+| `dice_state` | `any` | Bugün ne oynasam? – Hangi oyunlar (5.1.8): `any` = hepsi, `new` = hiç doğru dürüst oynanmamış, `started` = başlanmış, `forgotten` = unutulmuş |
+| `dice_players` | `any` | Bugün ne oynasam? – Kim oynuyor: `any` = fark etmez, `solo` = tek başına, `coop` = birlikte (eşli), `couch` = aynı koltukta, `multi` = çok oyunculu |
+| `dice_installed` / `dice_genres` | `any` / `[]` | Bugün ne oynasam? – Kurulu: `any`, `yes`, `no` / Oyun türü |
+| `dice_time` / `dice_time_from` / `dice_reviews` | 0 / 0 / 0 | Bugün ne oynasam? – En fazla … saatte biter [0–500] / En az … saatte biter [0–500] / En az % … olumlu inceleme [0–100]; 0 = fark etmez |
+| `dice_count` | 1 | Bugün ne oynasam? – Atış başına oyun [1–6] |
+| `dice_weight` | `equal` | Bugün ne oynasam? – Daha sık çıkar: `equal` = hepsi eşit, `new` = az oynanmış, `reviews` = iyi puanlı, `short` = çabuk biten, `forgotten` = uzun süredir oynanmamış |
+| `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Bugün ne oynasam? – “Hiç oynanmamış” sınırı: … saat [0–100] / “Unutulmuş”: … gün oynanmayınca [1–3650] / Son … öneriyi tekrarlama [0–500] |
+| `dice_real` / `dice_free` / `dice_family` | açık / açık / açık | Bugün ne oynasam? – Yalnızca gerçek oynamayı say: bu uygulamanın biriktirdiği süreyi düş / Ücretsiz oyunlar da / Steam ailesindeki oyunlar da |
+| `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / açık | Bugün ne oynasam? – Demolar, araçlar ve müzikler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
+| `dice_conds` / `dice_match` | `[]` / `all` | Bugün ne oynasam? – Kendi koşullarım / Bir oyun şunları karşılarsa uyar:: `all` = tüm koşullar, `any` = en az bir koşul |
+| `dice_never` / `dice_last` | `[]` / `[]` | Bugün ne oynasam? – Asla önerilmeyenler (AppIDs) / Son … öneriyi tekrarlama (AppIDs) |
 | `awake_on` | açık | Bilgisayar uykusu – Bir şey çalışırken bilgisayarı uyanık tut (5.1.7) |
 | `awake_parts` | `playtime, achievements, free, cards` | Bilgisayar uykusu – Şunlar için uyanık tut: `playtime` = Oynama süresi, `achievements` = Başarımlar, `free` = Ücretsiz paketler, `cards` = Kart toplama |
 | `awake_display` / `awake_paused` / `awake_standby` / `awake_battery` | kapalı / açık / kapalı / kapalı | Bilgisayar uykusu – Ekranı da açık tut / Bir şey yalnızca beklerken de (kendi oyununuz, zamanlama, internet, Steam) / Yalnızca yeni oyun beklerken de / Pilde de |
@@ -592,7 +610,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `push_day_max` | 100 | Günde en fazla ileti |
 | `push_click` | açık | İletiye dokunmak telefon uygulamamızı açar |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | kapalı | Discord, Telegram ve daha fazlasına bildirim – Bildirimleri buraya gönder (4.9.8) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, power` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, power` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `event` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `check` = Tuzak teli: oyun süresini izle, `limit` = Tüm Steam yerleri dolu, `net` = İnternet kesintisi, `morning` = Günaydın raporu, `price` = Fiyat alarmı, `giveaway` = Diğer mağazalardaki ücretsiz oyunlar, `release` = Çıkış takvimi, `power` = Bilgisayar uykusu, `started` = Bir şey başlatıldı |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | açık | Oyun adlarını yaz |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | kapalı | Her zaman sessiz gelsin |
 | `out_discord_url` / `out_discord_card` | – / açık | Discord: Webhook URL'si (gizli tutun) / Düz metin yerine renkli kart olarak |

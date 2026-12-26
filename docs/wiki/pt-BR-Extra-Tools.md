@@ -56,6 +56,14 @@ Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias
 ## 💖 Lista de desejos e alarme de ofertas (3.1.9)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 
+## 📅 Calendário de lançamentos (5.1.9)
+Mostra quando saem os jogos da sua lista de desejos do Steam e avisa antes. De alguns jogos o Steam informa o dia exato, de outros só o mês, o trimestre ou o ano; esses ficam abaixo do mês, porque o calendário nunca inventa um dia. Não é preciso fazer login, mas a lista deve ser pública ou deve haver uma chave Web API.
+
+- **Sua lista de desejos como calendário:** *Pacotes grátis → Calendário de lançamentos* mostra cada jogo com a imagem no dia em que ele sai, mês a mês ou como lista com contagem regressiva. Um clique abre a página da loja.
+- **Avisa a tempo:** você recebe uma mensagem na véspera, quando um jogo saiu, quando uma data é anunciada e quando ela muda. No PC, no celular e, se quiser, no Discord e afins. Jogos específicos podem ser silenciados.
+- **Nunca inventa um dia:** se o Steam só informa mês, trimestre ou ano, o jogo fica abaixo do mês e não em uma data inventada.
+- **Para levar:** todos os dias exatos podem ser salvos como arquivo de calendário para Google Agenda, Outlook ou celular. Não é preciso entrar na conta, mas a lista precisa ser pública ou ter uma chave Web API informada.
+
 ## 🔑 Ativar chaves (3.1.8)
 Cole várias chaves Steam de uma vez; o programa ativa uma por uma respeitando o limite da Steam. A lista de resultados (`keys_redeemed.json`) guarda as chaves só **mascaradas**.
 
