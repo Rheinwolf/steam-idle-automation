@@ -10,6 +10,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `api_key` | empty | Steam Web API key (optional, 32 characters) |
 | `steam_id` | auto | your 17-digit SteamID64 |
 | `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; applies after a restart (3.8.3) |
+| `setup_show` | `first` | Show the setup assistant: `first` (Only the first time), `always` (At every start), `never` (Never). It goes through the most important settings step by step. After a start with the computer or an update it never opens by itself. (5.2.9) |
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | `update_mode` = `off`: Still look for new versions and only tell me |

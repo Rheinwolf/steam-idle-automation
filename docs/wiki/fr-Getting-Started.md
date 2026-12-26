@@ -9,6 +9,11 @@
 
 Vous pouvez fermer la fenêtre à tout moment. Les jeux en cours s'arrêtent proprement, et le prochain lancement reprend là où vous vous étiez arrêté.
 
+## Assistant de configuration : les réglages les plus importants, étape par étape (5.2.9)
+
+- **Au premier démarrage**, il pose une question à la fois, en neuf petites étapes : langue, compte Steam, temps de jeu, apparence, téléphone, IA, images et ce qui se passe à la fermeture de la fenêtre. De bonnes suggestions sont déjà choisies ou marquées « recommandé ».
+- **Rien n'est obligatoire :** « Passer » le ferme à tout moment, et tout peut être modifié plus tard dans les paramètres. Ceux qui utilisent déjà le programme ne sont pas dérangés. Vous le retrouvez à tout moment dans les paramètres, sous « Général ».
+
 ## Les onglets
 
 | Onglet | Contenu |

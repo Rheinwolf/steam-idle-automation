@@ -9,6 +9,11 @@
 
 Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto, a następny start zacznie tam, gdzie skończyłeś.
 
+## Asystent konfiguracji: krok po kroku przez najważniejsze ustawienia (5.2.9)
+
+- **Przy pierwszym uruchomieniu** zadaje po jednym pytaniu w dziewięciu krótkich krokach: język, konto Steam, czas gry, wygląd, telefon, AI, obrazy i co ma się stać po zamknięciu okna. Dobre propozycje są już wybrane lub oznaczone jako „zalecane”.
+- **Nic nie jest obowiązkowe:** „Pomiń” zamyka go w każdej chwili, a wszystko można później zmienić w ustawieniach. Osobom, które już używają programu, nie przeszkadza. Znajdziesz go w każdej chwili w ustawieniach, w sekcji „Ogólne”.
+
 ## Zakładki
 
 | Zakładka | Co tam jest |

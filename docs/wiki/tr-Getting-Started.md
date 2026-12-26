@@ -9,6 +9,11 @@
 
 Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce durur ve bir sonraki başlatma kaldığı yerden devam eder.
 
+## Kurulum asistanı: en önemli ayarlar adım adım (5.2.9)
+
+- **İlk başlatmada** dokuz kısa adımda birer soru sorar: dil, Steam hesabı, oynama süresi, görünüm, telefon, yapay zekâ, resimler ve pencere kapanınca ne olacağı. İyi öneriler zaten seçilidir ya da “önerilen” diye işaretlidir.
+- **Hiçbiri zorunlu değil:** “Atla” onu istediğin an kapatır ve her şey daha sonra ayarlardan değiştirilebilir. Programı zaten kullananlar rahatsız edilmez. Onu istediğin zaman ayarlarda “Genel” altında yeniden bulursun.
+
 ## Sekmeler
 
 | Sekme | Neler var |

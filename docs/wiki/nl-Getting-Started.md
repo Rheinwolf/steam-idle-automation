@@ -9,6 +9,11 @@
 
 Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende start gaat verder waar je gebleven was.
 
+## Installatieassistent: stap voor stap door de belangrijkste instellingen (5.2.9)
+
+- **Bij de eerste start** stelt hij in negen korte stappen één vraag tegelijk: taal, Steam-account, speeltijd, uiterlijk, telefoon, AI, afbeeldingen en wat er gebeurt als je het venster sluit. Goede voorstellen zijn al gekozen of gemarkeerd met “aanbevolen”.
+- **Niets is verplicht:** “Overslaan” sluit hem op elk moment, en alles is later in de instellingen te veranderen. Wie het programma al gebruikt, wordt niet gestoord. Je vindt hem altijd terug in de instellingen onder “Algemeen”.
+
 ## De tabbladen
 
 | Tabblad | Wat er staat |

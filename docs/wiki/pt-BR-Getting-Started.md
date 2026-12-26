@@ -9,6 +9,11 @@
 
 Você pode fechar a janela a qualquer momento. Os jogos em andamento param de forma limpa, e a próxima vez continua de onde parou.
 
+## Assistente de configuração: as configurações mais importantes, passo a passo (5.2.9)
+
+- **Na primeira vez** ele faz uma pergunta por vez, em nove passos curtos: idioma, conta Steam, tempo de jogo, aparência, celular, IA, imagens e o que acontece ao fechar a janela. Boas sugestões já vêm escolhidas ou marcadas como “recomendado”.
+- **Nada é obrigatório:** “Pular” o fecha a qualquer momento, e tudo pode ser mudado depois nas configurações. Quem já usa o programa não é incomodado. Você o encontra de novo quando quiser nas configurações, em “Geral”.
+
 ## As abas
 
 | Aba | O que tem |

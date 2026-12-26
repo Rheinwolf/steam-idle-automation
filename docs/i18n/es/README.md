@@ -465,6 +465,7 @@ steam-idle serve playtime
 | 5.2.6 | Un móvil puede vincular otro móvil | ✅ |
 | 5.2.7 | Control desde el móvil: todo en una página clara, con un solo código QR | ✅ |
 | 5.2.8 | App para Android: demo sin PC, lista para Google Play | ✅ |
+| 5.2.9 | Asistente de configuración: los ajustes más importantes, paso a paso | ✅ |
 
 ## Comunidad
 

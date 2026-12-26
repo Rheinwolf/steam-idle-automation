@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [5.2.9] – 2026-12-26
+
+### Aggiunto – Assistente di configurazione: le impostazioni più importanti, passo dopo passo
+- **Al primo avvio** fa una domanda alla volta, in nove brevi passi: lingua, account Steam, tempo di gioco, aspetto, telefono, IA, immagini e cosa succede chiudendo la finestra. I buoni suggerimenti sono già scelti o segnati come “consigliato”.
+- **Niente è obbligatorio:** “Salta” lo chiude in qualsiasi momento e tutto si può cambiare più tardi nelle impostazioni. Chi usa già il programma non viene disturbato. Lo ritrovi quando vuoi nelle impostazioni, alla voce “Generale”.
+- **Arabo:** i cerchi delle scelte ora sono a destra e il loro testo non viene più tagliato.
+- **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
+
 ## [5.2.8] – 2026-12-26
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

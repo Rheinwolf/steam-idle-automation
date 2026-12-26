@@ -302,11 +302,7 @@ class LookSettingsPage(ScrollArea):
         return btn
 
     def _design_chosen(self, key: str) -> None:
-        design = designs.BY_KEY[key]
-        self.win.set_option("qt_design", key)
-        if key != "custom":   # the design brings its accent colour; it can be changed afterwards
-            self.win.set_option("qt_accent", design.accent)
-            self.accent.setColor(QColor(design.accent))
+        self.win.set_design(key)
         self._sync_design()
 
     def _sync_design(self) -> None:
@@ -760,6 +756,13 @@ class MainWindow(FluentWindow):
         else:
             moving = [page.scrollDelagate]
         return any(scrolling.is_moving(d) for d in moving)
+
+    def set_design(self, key: str) -> None:
+        self.set_option("qt_design", key)
+        if key != "custom":   # the design brings its accent colour; it can be changed afterwards
+            self.set_option("qt_accent", designs.BY_KEY[key].accent)
+        if self.pages.made("settings") is not None:
+            self.look.accent.setColor(QColor(self.settings.qt_accent))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)

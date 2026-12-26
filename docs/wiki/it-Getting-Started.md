@@ -9,6 +9,11 @@
 
 Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo pulito e il prossimo avvio riprende da dove eri rimasto.
 
+## Assistente di configurazione: le impostazioni più importanti, passo dopo passo (5.2.9)
+
+- **Al primo avvio** fa una domanda alla volta, in nove brevi passi: lingua, account Steam, tempo di gioco, aspetto, telefono, IA, immagini e cosa succede chiudendo la finestra. I buoni suggerimenti sono già scelti o segnati come “consigliato”.
+- **Niente è obbligatorio:** “Salta” lo chiude in qualsiasi momento e tutto si può cambiare più tardi nelle impostazioni. Chi usa già il programma non viene disturbato. Lo ritrovi quando vuoi nelle impostazioni, alla voce “Generale”.
+
 ## Le schede
 
 | Scheda | Cosa contiene |

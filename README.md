@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 5.2.6 | A phone can bring in another phone | ✅ |
 | 5.2.7 | Phone remote: everything on one clear page, with one QR code | ✅ |
 | 5.2.8 | Android app: demo without a PC, ready for Google Play | ✅ |
+| 5.2.9 | Setup assistant: step by step through the most important settings | ✅ |
 
 ## For developers
 

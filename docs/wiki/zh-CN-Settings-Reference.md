@@ -10,6 +10,7 @@
 | `api_key` | 空 | Steam Web API 密钥（可选，32 个字符） |
 | `steam_id` | 自动 | 你的 17 位 SteamID64 |
 | `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；重新启动后生效 (3.8.3) |
+| `setup_show` | `first` | 显示设置助手: `first` (仅第一次), `always` (每次启动), `never` (从不). 它会一步一步带你设置最重要的选项。开机自启和更新后绝不会自动打开。 (5.2.9) |
 | `steam_path` | 自动 | Steam 文件夹 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | `update_mode` = `off`: 仍然检查新版本，但只通知我 |

@@ -10,6 +10,7 @@
 | `api_key` | فارغ | مفتاح Steam Web API (اختياري، 32 حرفًا) |
 | `steam_id` | تلقائي | ‏SteamID64 الخاص بك المكوّن من 17 رقمًا |
 | `language` | تلقائي | لغة البرنامج: فارغ = لغة النظام (وإلا الإنجليزية)، أو إحدى `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`؛ يسري بعد إعادة التشغيل (3.8.3) |
+| `setup_show` | `first` | إظهار مساعد الإعداد: `first` (في المرة الأولى فقط), `always` (عند كل تشغيل), `never` (أبدًا). يمرّ بأهم الإعدادات خطوة بخطوة. ولا يفتح من تلقاء نفسه أبدًا عند بدء التشغيل مع الحاسوب أو بعد تحديث. (5.2.9) |
 | `steam_path` | تلقائي | مجلد Steam |
 | `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | `update_mode` = `off`: البحث عن إصدارات جديدة مع ذلك وإخباري فقط |

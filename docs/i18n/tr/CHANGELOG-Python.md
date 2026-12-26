@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.2.9] – 2026-12-26
+
+### Eklendi – Kurulum asistanı: en önemli ayarlar adım adım
+- **İlk başlatmada** dokuz kısa adımda birer soru sorar: dil, Steam hesabı, oynama süresi, görünüm, telefon, yapay zekâ, resimler ve pencere kapanınca ne olacağı. İyi öneriler zaten seçilidir ya da “önerilen” diye işaretlidir.
+- **Hiçbiri zorunlu değil:** “Atla” onu istediğin an kapatır ve her şey daha sonra ayarlardan değiştirilebilir. Programı zaten kullananlar rahatsız edilmez. Onu istediğin zaman ayarlarda “Genel” altında yeniden bulursun.
+- **Arapça:** seçeneklerin daireleri artık sağda duruyor ve metinleri kesilmiyor.
+- **Tests:** +27 (`tests/test_setup_guide.py`, `tests/test_qt_setup_guide.py`)
+
 ## [5.2.8] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

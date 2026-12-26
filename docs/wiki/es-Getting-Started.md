@@ -9,6 +9,11 @@
 
 Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpiamente y el siguiente inicio continúa donde lo dejaste.
 
+## Asistente de configuración: los ajustes más importantes, paso a paso (5.2.9)
+
+- **En el primer inicio** hace una pregunta tras otra, en nueve pasos cortos: idioma, cuenta de Steam, tiempo de juego, aspecto, móvil, IA, imágenes y qué ocurre al cerrar la ventana. Las buenas sugerencias ya están elegidas o marcadas como «recomendado».
+- **Nada es obligatorio:** «Omitir» lo cierra en cualquier momento y todo se puede cambiar después en los ajustes. A quien ya usa el programa no se le molesta. Lo encuentras de nuevo cuando quieras en los ajustes, en «General».
+
 ## Las pestañas
 
 | Pestaña | Qué hay |

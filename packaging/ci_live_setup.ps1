@@ -10,6 +10,7 @@ param(
   [Parameter(Mandatory)] [string] $AppId
 )
 $ErrorActionPreference = "Stop"
+$env:SIA_NO_GUIDE = "1"   # v5.2.9: a fresh installation would begin with the setup assistant
 $key = "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1"
 $dir = (Get-ItemProperty $key).InstallLocation
 $prog = Join-Path $dir $Exe

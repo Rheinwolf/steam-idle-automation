@@ -9,13 +9,13 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QEvent, QObject, QRect, Qt, QUrl, Signal
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit,
-                                SpinBox, SubtitleLabel, setCustomStyleSheet)
+                                RadioButton, SpinBox, SubtitleLabel, setCustomStyleSheet)
 
 from .. import qr
 from ..config import Settings
@@ -255,6 +255,33 @@ class NameDialog(MessageBoxBase):
 
     def name(self) -> str:
         return self.box.text().strip()
+
+
+def keep_ltr(w: QWidget) -> QWidget:
+    """QFluentWidgets paints lists and number boxes from the left in every language: with Arabic the arrows lay on the text."""
+    w.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+    return w
+
+
+class Radio(RadioButton):
+    """With Arabic the circle belongs to the right. QFluentWidgets left it on the left and cut the text off (v5.2.9)."""
+
+    def __init__(self, text: str, parent=None) -> None:
+        super().__init__(parent)
+        self.setText(text)
+
+    def paintEvent(self, e) -> None:  # noqa: N802
+        self.indicatorPos = QPoint(self.width() - 12 if self.isRightToLeft() else 11, 12)
+        super().paintEvent(e)
+
+    def _drawText(self, painter: QPainter) -> None:  # noqa: N802
+        if not self.isEnabled():
+            painter.setOpacity(0.36)
+        painter.setFont(self.font())
+        painter.setPen(self.textColor())
+        rtl, line = self.isRightToLeft(), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignAbsolute
+        painter.drawText(QRect(0 if rtl else 29, 0, self.width() - 29, self.height()),
+                         line | (Qt.AlignmentFlag.AlignRight if rtl else Qt.AlignmentFlag.AlignLeft), self.text())
 
 
 def ask(win, text: str, title: str = "") -> bool:
