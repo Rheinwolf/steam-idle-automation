@@ -47,7 +47,7 @@ class News(
     /** Every PC once, like a night porter on the round. */
     suspend fun checkAll() {
         val prefs = store.prefs()
-        Api.roadMode = prefs.road
+        Api.use(prefs)
         for (pc in store.pcs().filter { it.watched }) try { val api = api(pc); check(pc, prefs, api); settle(pc, api) } catch (_: IOException) { } // [check] has seen to the offline alarm
     }
 
@@ -91,7 +91,7 @@ class News(
     /** Also a phone whose app is never opened gets its own key and keeps the way on the road up to date. */
     suspend fun settle(pc: Pc, api: Api) {
         val now = System.currentTimeMillis()
-        if (now - (settled[pc.id] ?: 0) < SETTLE) return
+        if (now - (settled[pc.id] ?: 0) < SETTLE && (!pc.own || pc.told == Api.line())) return
         settled[pc.id] = now
         try {
             val ping = api.ping()
