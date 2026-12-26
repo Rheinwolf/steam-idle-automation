@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Your PCs
 pcs_empty	No PC paired yet. On your PC open Settings → Phone remote, turn it on and scan the QR code.
 add_pc	Add PC
@@ -266,7 +266,7 @@ d_ach_open	Open
 d_ach_hidden	Hidden achievement
 d_ach_none	No achievements here
 d_tap_reveal	Tap to reveal
-ios_app_name	Idle Remote – for Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Not an official product of Valve. Steam is a trademark of Valve Corporation.
 ios_what_title	What this app does
 ios_what_text	This is the remote control for the free program Steam Idle Automation on your own PC. The program makes Steam count playtime for your games without anyone playing them, can unlock achievements and can claim free games. This app shows what it is doing and starts or stops it.
@@ -448,33 +448,19 @@ term_amber	Amber like in 1983
 term_white	White
 term_app	Colour of the app
 term_wrap	Wrap long lines
-term_way	Way to the PC: %1$s
-term_sealed	Encryption: %1$s
-term_unsealed	none
-term_answer	The PC answered after %1$s ms
-term_found	Lines on the PC: %1$s, loading %2$s
-term_done	Lines loaded: %1$s in %2$s s
-term_failed	Not loaded: %1$s
-term_live	live
-term_reload	Load again
-term_pause	Stop following
-term_resume	To the newest line
-term_copy	Copy the log
-term_title	Log as a terminal
-term_replay	Load and rush through
-term_once	Once per visit to the PC
-term_always	Every time the log opens
-term_speed	Speed
-term_slow	Readable
-term_normal	Rushing
-term_fast	Matrix
-term_instant	At once, no show
-term_color	Colours
-term_green	Hacker green
-term_amber	Amber like in 1983
-term_white	White
-term_app	Colour of the app
-term_wrap	Wrap long lines
+term_all	All
+term_all_long	Everything in the log file
+term_source	Read from
+term_src_file	The whole log file
+term_src_app	Only the lines in the program window
+term_new	New lines
+term_now	Live, in real time
+term_every_s	Every %1$s seconds
+term_by_hand	Only when I load again
+term_file	Log file: %1$s MB
+term_important	The PC writes only important lines into it
+term_no_file	The PC writes no log file, these are the lines in its window
+term_copied	Lines copied: %1$s
 # v4.8.8
 back	Back
 allow	Allow
@@ -514,6 +500,29 @@ upd_err_install	Android did not install the update. %1$s
 upd_iphone	An iPhone does not allow an app from the computer to update itself. Load the file on your computer and install it the way you did the first time, for example with Sideloadly. Your paired PCs stay.
 upd_file	Get the file
 upd_tell_new	Tell me about new app versions
+back_btn	Downgrade to v%1$s …
+back_head	Really go back from v%1$s to v%2$s?
+back_looking	Looking for v%1$s on GitHub …
+back_next	Continue
+back_updates	Automatic updates after a downgrade
+back_updates_stay	Off, but still tell me about new versions
+back_updates_quiet	Off, and do not look for new versions
+back_updates_keep	Leave as they are (may pull the app up again at once)
+back_data	This old version may not know newer settings. It may ignore some, show wrong values or not start properly.
+back_swap	The app fetches v%1$s and replaces itself with it. Your paired PCs, settings and messages stay. The app closes while it does that.
+back_note	Before that, the app writes down your settings. When you return to v%1$s or newer, it fills in whatever the old version dropped.
+back_gone	Android does not let v%1$s replace this app: that only works from v%2$s on. The app has to be uninstalled first. This deletes ALL its data on this phone: paired PCs, settings and messages.
+back_again	Afterwards you pair every PC again with its QR code. Nothing changes on the PC itself: its games, playtimes and settings stay.
+back_climb	v%1$s updates itself again if you let it install apps. To stay on it, set “App updates” to “Off” there.
+back_missing	GitHub has no finished Android file of v%1$s.
+back_ready	v%1$s: three steps left
+back_step_file	The checked file %1$s is in the “Downloads” folder of this phone. It stays there when the app goes.
+back_step_web	Your browser is fetching the file %1$s. Wait until it is completely there.
+back_step_remove	Uninstall the app with the button below. Read step 3 first: this page disappears together with the app.
+back_step_open	Open the files app of your phone, go to “Downloads”, tap the file and allow the installation. Then pair your PCs again.
+back_remove	Uninstall the app
+back_retry	Try again
+back_done	The app is back on version %1$s.
 notify_blocked	Android is blocking the notifications of this app. Please allow them in the settings of the phone.
 live_update	Live progress
 live_update_hint	Shows in the status bar and on the lock screen how far the PC is while games are running.
@@ -652,6 +661,91 @@ boom_crash_pc	Last time the PC did not survive.
 boom_crash_app	Last time the program did not survive.
 boom_crash_facts	Start %1$s, survived %2$s, up to %3$s of %4$s games running, memory free at the end: %5$s, last game started: %6$s.
 boom_seen	Got it
+d_rank_known	Steam counts
+d_rank_learning	%1$d games Steam is still learning about are left out.
+name_title	Name of this device
+name_auto	Automatic: name from Settings, else the model
+name_model	Always the model
+name_own	My own name
+name_hint	This is how the PC lists this device. A name given on the PC comes first.
+name_sys	Name from Settings
+name_none	not known yet
+name_why	Apple only tells apps "iPhone" instead of the real name. The Shortcuts app may read it, though, and hand it over. To keep it up to date by itself, create an automation in Shortcuts: App, this app, Is Opened, Run Immediately, then this shortcut.
+name_step1	Create a new shortcut (button below).
+name_step2	Add the action "Get Device Details" and choose "Device Name".
+name_step3	Below it, add "Set the name of this device" from this app and put the device name into its field.
+name_step4	Tap Play once. Done.
+name_open	Open Shortcuts
+name_forget	Forget this name
+in_name	Set the name of this device
+in_name_text	Takes the name of this device from the action before it, so that the PC does not only show "iPhone".
+in_name_is	Name
+in_name_sum	Name this device %1$s
+rv_button	Year in review
+rv_title	Personnel file %s
+rv_year	Year:
+rv_file	PERSONNEL FILE
+rv_name	Name
+rv_name_value	Your PC
+rv_dept	Department
+rv_dept_value	Night shift
+rv_since	On file since
+rv_hours_big	%s hours
+rv_hours_sub	of playtime idled, all games together
+rv_clock_sub	in %s hours that really went by
+rv_note_none	No runs recorded for this year.
+rv_note_since	Hours count from %s. The app kept no records before that, so nothing is added.
+rv_note_log	The oldest runs come from the log.
+rv_tab_card	Time card
+rv_tab_shift	Shifts
+rv_tab_duty	Duties
+rv_tab_medal	Awards
+rv_tab_letter	Reference
+rv_card_less	few hours
+rv_card_more	many
+rv_card_none	no records
+rv_best_day	Busiest day
+rv_day_hours	%1$s hours on %2$s
+rv_days_worked	Days on duty
+rv_shift_hint	Hours collected by time of day
+rv_most	Most games at once
+rv_factor	Hours per real hour
+rv_longest	Longest shift without a break
+rv_games	Games on duty
+rv_game_n	Game %s
+rv_unlocked	achievements unlocked
+rv_unlock_games	In games
+rv_unlock_day	Best day
+rv_unlock_value	%1$s on %2$s
+rv_unlock_read	Dates from Steam, read for %1$s of %2$s games.
+rv_free	Free packages added
+rv_letter_title	Letter of reference
+rv_l_start	Your PC worked in our night shift department from %1$s to %2$s.
+rv_l_hours	In that time it put in %1$s hours, although only %2$s hours went by. We chose not to ask how.
+rv_l_most	It looked after up to %s games at once and played none of them.
+rv_l_long	Its longest shift without a break lasted %s hours. The works council has been informed.
+rv_l_unlocked	The file lists %s achievements. Who earned them is not our department.
+rv_l_free	Along the way it took home %s free packages. It never paid, and nobody complained.
+rv_l_end	It always worked to our complete satisfaction and was very quiet, apart from the fan.
+rv_sign	The management (asleep at the time)
+rv_stamp	EXTENDED
+rv_tab_replay	Steam Replay
+rv_rp_from	Counted from
+rv_rp_hours	Hours of all games
+rv_rp_games	Games
+rv_rp_ach	Achievements
+rv_rp_streak	Days in a row
+rv_rp_sessions	Times started
+rv_rp_new	New games
+rv_rp_months	Hours per month, counted by Steam
+rv_rp_top	Most played games, counted by Steam
+rv_rp_note	Steam counts from 1 January to 14 December on all your devices, without offline play and private games. The app counts only what it started on this PC. That is why the numbers differ.
+rv_rp_loading	Asking Steam …
+rv_rp_signin	Steam only shows your Replay to you. Sign in to Steam on the “Free Packages” page, then open this file again. The button below opens the Replay on Steam's own page.
+rv_rp_none	Steam gives no Replay for this year. Either there is none, or Steam does not show it to the app. The button below opens Steam's own page.
+rv_rp_network	Steam cannot be reached right now. Please try again later.
+rv_rp_changed	Steam answered in a way the app does not understand. The button below opens Steam's own page.
+rv_rp_open	Open Steam Replay
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

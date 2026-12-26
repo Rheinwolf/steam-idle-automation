@@ -122,9 +122,15 @@ final class API: @unchecked Sendable {
         return GamePage(total: J.i(j["total"]), offset: J.i(j["offset"]), items: J.ml(j["items"]).map(Game.init))
     }
 
-    /// From line number [after] on, or the newest. A PC before v4.8.6 always sends the newest.
-    func logPage(_ n: Int = 150, after: Int? = nil) async throws -> LogPage {
-        LogPage(try await call("GET", "log?page=1&n=\(n)" + (after.map { "&after=\($0)" } ?? "")))
+    /// From line number [after] on, or the newest. A PC before v4.8.6 always sends the newest. `src`: `file` or `app`.
+    /// The PC may `wait` so many seconds for a new line, on every way.
+    func logPage(_ n: Int = 150, after: Int? = nil, wait: Int = 0, src: String = "") async throws -> LogPage {
+        let path = "log?page=1&n=\(n)" + (after.map { "&after=\($0)" } ?? "") + (src.isEmpty ? "" : "&src=\(src)") + (wait > 0 ? "&wait=\(wait)" : "")
+        var page = LogPage(try await call("GET", path))
+        if wait > 0, Demo.handles(baseURL) { // the demo cannot wait by itself
+            for _ in 0..<wait * 4 where page.lines.isEmpty { try await Task.sleep(for: .milliseconds(250)); page = LogPage(try await call("GET", path)) }
+        }
+        return page
     }
 
     /// State and channel of the push messages (PC v4.3.1+).
@@ -132,6 +138,8 @@ final class API: @unchecked Sendable {
 
     /// Statistics, rank and schedules (PC v4.4.8+).
     func details() async throws -> Details { Details(try await call("GET", "details")) }
+    /// The year in review; `year` 0 = the one the PC looks back on.
+    func review(_ year: Int) async throws -> YearReview { YearReview(try await call("GET", year > 0 ? "review?year=\(year)" : "review")) }
     func game(_ appid: Int) async throws -> GameDetails { GameDetails(try await call("GET", "game?appid=\(appid)")) }
     func achievements(_ appid: Int) async throws -> AchievementList {
         let j = try await call("GET", "achievements?appid=\(appid)")
@@ -215,11 +223,16 @@ final class API: @unchecked Sendable {
     func chat(_ method: String, _ what: String, _ body: JSON? = nil) async throws -> JSON { try await call(method, "chat/\(what)", body: body) }
 
     /// What a new phone brings to the PC: the `key` it signs with from now on, and how it is shown there.
-    private static func joining(_ key: String) async -> JSON {
+    private static func joining(_ key: String) async -> JSON { await facts().merging(["do": "join", "secret": key]) { $1 } }
+
+    private static func facts() async -> JSON {
         let v = ProcessInfo.processInfo.operatingSystemVersion
-        let (name, kind, system) = await MainActor.run { (UIDevice.current.name, UIDevice.current.model, UIDevice.current.systemName) }
-        return ["do": "join", "secret": key, "name": name, "model": kind, "os": "\(system) \(v.majorVersion).\(v.minorVersion)", "app": AppInfo.version]
+        let (name, kind, system) = await MainActor.run { (PhoneName.now(), PhoneName.model, UIDevice.current.systemName) }
+        return ["name": name, "model": kind, "os": "\(system) \(v.majorVersion).\(v.minorVersion)", "app": AppInfo.version]
     }
+
+    /// The same as one line, to notice that something of it changed.
+    private static func line(_ facts: JSON) -> String { ["name", "model", "os", "app"].map { J.s(facts[$0]) }.joined(separator: "\n") }
 
     /// Pairs through the letter box (v5.1.0): the PC lets this phone in with its own `key` and tells what it would have learned at home.
     static func join(_ invite: RelayWay, key: String) async throws -> JSON {
@@ -231,14 +244,15 @@ final class API: @unchecked Sendable {
         return json
     }
 
-    /// Gets this phone a key of its own, and the way to the letter box that belongs to it. `p` and `s`: what the PC just said.
+    /// Gets this phone a key of its own, tells the PC when its name or iOS changed (v5.1.1), and gets the way to the letter box that belongs to it. `p` and `s`: what the PC just said.
     func settle(_ p: Ping, _ s: Status) async throws {
         var me = s.me
-        if !pc.own, pc.encrypted, !pc.key.isEmpty, p.canPhones {
+        let told = API.line(await API.facts()), first = !pc.own
+        if pc.encrypted, !pc.key.isEmpty, p.canPhones, first || pc.told != told {
             do {
-                let row = J.m(try await call("POST", "phones", body: API.joining(pc.key))["phone"])
+                let row = J.m(try await call("POST", "phones", body: API.joining(pc.key))["phone"]) // the same key again = the same phone
                 let id = J.s(row["id"])
-                if !id.isEmpty { learn { $0.phone = id }; me = try await status().me }
+                if !id.isEmpty { learn { $0.phone = id; $0.told = told }; if first { me = try await status().me } }
             } catch ApiError.server {} // the list is full: the shared code still works
         }
         if p.canRelay, pc.encrypted, !pc.own || me?.road != pc.road {

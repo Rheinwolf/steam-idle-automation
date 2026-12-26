@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from steam_idle import idle_review, play_history, remote_review, steam_replay  # noqa: E402
 from steam_idle.log_feed import LogFeed  # noqa: E402
 from steam_idle.ping_history import PingHistory  # noqa: E402
 from steam_idle.remote_server import RemoteServer  # noqa: E402
@@ -46,6 +47,7 @@ class FakeBridge:
         self.road = None
         self.gate, self.boom, self.crashed = Gate(), 0.0, True    # v5.0.4: the real timer in front of a pretend bang
         self.outage = "none"
+        self.replay_asked = False
         self.folder = tempfile.TemporaryDirectory()
         self.history = PingHistory(dict, lambda: Path(self.folder.name))
         self.feed = LogFeed()
@@ -122,8 +124,38 @@ class FakeBridge:
             "rank": {**self._rank(18420.37, steps), "paid": self._rank(16903.82, [(h, h - 16903.82, d + 2) for h, _m, d in steps]),
                      "ladder": {"at": now - 86400, "hours": 18301.5}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
-            "tripwire": self._tripwire(), "steam_events": self._events(),
+            "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
         }
+
+    def remote_review(self, year: int) -> dict:
+        """v5.1.5: 32 games since the summer, with a break; the real program turns them into the numbers."""
+        now, this = time.time(), time.localtime().tm_year
+        years = [this, this - 1]
+        year = year if year in years else this
+        past, opts = play_history.History(names=dict(GAMES)), dict(idle_review.DEFAULTS)
+        times: dict = {}
+        if year == this:
+            for day in range(1, 160):
+                if day % 17 in (3, 4) or 60 < day < 75:
+                    continue
+                for i, (appid, _name) in enumerate(GAMES):
+                    if day % 7 < i % 8 - 1:
+                        continue
+                    start = now - day * 86400 - (i * 7 + day * 5) % 11 * 3600
+                    past.runs[play_history.IDLE].setdefault(appid, []).append((start, start + (3 + (i * 5 + day) % 11) * 3600))
+                times.setdefault(GAMES[day % 9][0], {})[f"A{day}"] = int(now - day * 86400)
+            past.runs[play_history.IDLE] = {a: play_history.merge_spans(x) for a, x in past.runs[play_history.IDLE].items()}
+            past.since, past.free = now - 159 * 86400, [now - d * 43200 for d in range(1, 48)]
+        review = idle_review.build(past, times, year, now, opts, dict(GAMES), 9)
+        if self.replay_asked:
+            top = [(appid, 7_400_000 - i * 610_000) for i, (appid, _name) in enumerate(GAMES[:10])]
+            review.replay = steam_replay.Replay(year, steam_replay.READY, 61_200_000, 9120, 912, 143, 2210, 214,
+                                                [0, 120_000, 480_000, 0, 960_000, 2_100_000, 5_400_000, 8_200_000, 9_100_000,
+                                                 11_300_000, 13_900_000, 9_640_000], top)
+        else:
+            review.replay = steam_replay.Replay(year)       # the first answer: Steam is being asked
+        self.replay_asked = True
+        return remote_review.document(review, years, opts)
 
     def _rank(self, total: float, steps) -> dict:
         return {"total_hours": total, "running": self.slots, "games": 1284, "title": 3, "per_day": 768.0, "source": "measured",
@@ -200,8 +232,11 @@ class FakeBridge:
     def remote_log(self, n: int) -> list[str]:
         return self.feed.newest(n)
 
-    def remote_log_page(self, n: int, after: int | None = None) -> dict:
-        return self.feed.page(n, after)
+    def remote_log_page(self, n: int, after: int | None = None, src: str = "") -> dict:
+        return {**self.feed.page(n, after), "src": "app"}
+
+    def remote_log_wait(self, after: int, src: str, seconds: float, alive) -> None:
+        self.feed.wait(after, seconds, alive)
 
     def remote_push(self, encrypted: bool) -> dict:
         return {"enabled": self.push, "server": "https://ntfy.sh", "topic": "sia-fake-pc" if encrypted else "",

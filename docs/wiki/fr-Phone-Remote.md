@@ -76,12 +76,26 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Plus de « vide » à tort :** La page disait « Le journal est vide » même pendant le chargement ou quand le PC ne répondait pas. Elle dit maintenant ce qui se passe et pourquoi. Sur l'iPhone, l'arrière-plan remplit de nouveau toute la largeur.
 - **Tout est réglable :** Vitesse (ou aucun spectacle), une fois par visite ou à chaque fois, vert, ambre, blanc ou la couleur de l'app, nombre de lignes, taille du texte et retour à la ligne.
 
+### Le journal sur le téléphone est en direct et aussi long que vous voulez (5.1.2)
+
+- **En temps réel :** une nouvelle ligne apparaît sur le téléphone au moment où le PC l'écrit, aussi en déplacement via votre boîte aux lettres Cloudflare. Jusqu'ici, des paquets entiers de lignes arrivaient toutes les quelques secondes.
+- **Autant de lignes que vous voulez :** choisissez 100, 200, 500, 1000, 2000, 5000 ou tout le fichier journal, en haut de la page du journal. Tout défile, et même un fichier énorme est vite à l'écran.
+- **Le fichier journal entier :** le téléphone montre maintenant ce que le PC écrit dans son fichier journal, pas seulement les lignes de la fenêtre du programme. Vous pouvez revenir en arrière et choisir en direct, toutes les 3, 5 ou 15 secondes, ou seulement à la main.
+- **Ce qu'il faut :** le PC et l'application à partir de cette version. Avec un PC plus ancien, la page cherche de nouvelles lignes toutes les 3 secondes.
+
 ## Application Android : entièrement refaite dans le style Pixel (4.8.8)
 
 - **Les briques de Google :** L'application Android utilise maintenant le design le plus récent de Google, Material 3 Expressive : les couleurs de votre fond d'écran, de grands chiffres, des vagues de progression animées et de vraies images de jeux. Elle ressemble aux applications d'un Pixel et bouge comme elles.
 - **Tout est de nouveau là :** Chaque page, message et réglage a suivi, avec en plus le total des heures en direct à deux décimales et une tuile pour les réglages rapides. Le téléchargement passe de 58 Mo à moins de 4 Mo.
 - **À associer une nouvelle fois :** Installez-la par-dessus l'ancienne et scannez à nouveau le code QR de votre PC. L'application vous le rappelle. Rien ne change sur le PC. Android 17 demande aussi si l'application peut parler aux appareils de votre réseau domestique.
 - **Deux vraies applications :** Les deux applications sont maintenant écrites dans le langage de leur téléphone, le code Flutter commun a disparu. Le fichier iPhone supplémentaire pour iOS avant 17 s'arrête donc avec la v4.8.7.
+
+## Le bilan de l’année est maintenant aussi sur le téléphone (5.1.5)
+
+- **Le dossier personnel de votre PC, à feuilleter du doigt :** couverture, pointage, horaires, missions, mérites et certificat de travail, avec les mêmes chiffres que dans l'application de bureau. Le tampon tombe ici aussi, et vous le sentez.
+- **Avec Steam Replay :** les chiffres de Steam figurent à côté de ceux de votre PC. C'est le PC qui interroge Steam, votre connexion reste donc sur le PC.
+- **Où le trouver :** toute l'année sur la page « Bibliothèque », et autour du Nouvel An dès la première page de l'application mobile. Vous pouvez aussi revoir les années précédentes.
+- **Vos choix sur le PC s'appliquent ici :** noms masqués, certificat sobre et page Steam Replay sont repris. Le PC et l'application mobile ont besoin de cette version ou d'une plus récente.
 
 ## Panneau d'information après une panne d'internet (4.8.9)
 
@@ -94,6 +108,14 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Vérifié avant l'installation :** L'app compare la somme de contrôle du fichier avec celle de GitHub et sa signature avec la sienne. Un fichier qui ne correspond pas est supprimé.
 - **iPhone :** Apple ne permet pas à une app installée depuis un ordinateur de se remplacer elle-même. L'app signale une nouvelle version et mène au fichier.
 
+## App Android : retour à une ancienne version, et un nouveau nom (5.1.3)
+
+- **Retour à une ancienne version :** ouvrez une ancienne version dans le journal des modifications de l'app Android et touchez le bouton de retour. Un avertissement dit ce qui peut mal tourner et ce que vous perdez. « Continuer » reste bloqué 10 secondes. L'app vérifie le fichier de GitHub avant de l'utiliser.
+- **À partir de la v5.1.3, tout reste :** ces versions se remplacent dans les deux sens, avec vos PC associés, réglages et messages. L'app note d'abord vos réglages et rétablit au retour ce que l'ancienne version a perdu.
+- **Avant la v5.1.3 :** Android ne le permet qu'après désinstallation, ce qui efface les PC associés, réglages et messages du téléphone. L'app place le fichier vérifié dans « Téléchargements » et montre les trois étapes restantes. Rien ne change sur le PC.
+- **Mises à jour automatiques ensuite :** par défaut, l'app signale seulement les nouvelles versions et ne remonte pas d'elle-même. Vous le choisissez dans les réglages avancés des mises à jour de l'app.
+- **Nouveau nom :** l'app mobile s'appelle désormais *SIA: Remote Control* sur Android et iPhone, en bref *SIA Remote* sous l'icône. SIA signifie Steam Idle Automation. Vos PC associés restent. Le retour n'existe pas sur l'iPhone, car Apple ne le permet pas.
+
 ## Gérer les téléphones : chacun avec sa clé et ses droits (4.9.5)
 
 - **Chaque téléphone à part :** *Réglages → Télécommande mobile* liste tous les téléphones associés avec leur nom, l'appareil, la dernière visite et le chemin utilisé. Chacun peut être renommé et déconnecté seul, les autres restent associés.
@@ -101,6 +123,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Déconnecté veut dire dehors, même en déplacement :** Chaque téléphone a désormais sa propre clé pour le PC et pour la boîte aux lettres Cloudflare. Jusqu'ici, un nouveau code ne fermait pas la boîte aux anciens téléphones. Le PC demande de réinstaller une fois une boîte plus ancienne ; les téléphones ne remarquent rien.
 - **Pas de nouvel appairage :** Les téléphones déjà associés continuent et vont chercher leur clé d'eux-mêmes avec la nouvelle application. Un téléphone déconnecté le dit gentiment et propose un nouvel appairage.
 - **Sans fenêtre aussi :** `steam-idle phones` fait la même chose en ligne de commande, et un téléphone admin dans l'application mobile.
+
+## Nom de cet appareil (5.1.1)
+
+- **Fini l'« iPhone » anonyme :** le PC affiche maintenant de lui-même le modèle exact, par exemple « iPhone 17 Pro ». Les téléphones déjà associés l'annoncent dès leur prochain contact avec le PC, sans nouvelle association.
+- **Le nom des Réglages de l'iPhone :** Apple le cache aux apps. L'app Raccourcis peut le lire et le transmettre : *Réglages → Nom de cet appareil* dans l'app mobile montre les quatre étapes. Avec une automatisation, il reste à jour tout seul.
+- **Ou un nom à vous :** au même endroit, vous pouvez en saisir un ou toujours afficher le modèle. Un nom donné sur le PC est prioritaire.
 
 ## Messagerie entre le PC et les téléphones, chiffrée de bout en bout (4.9.6)
 

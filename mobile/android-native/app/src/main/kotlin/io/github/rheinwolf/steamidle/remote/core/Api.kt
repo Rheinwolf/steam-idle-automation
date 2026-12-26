@@ -148,14 +148,23 @@ class Api(
     suspend fun ping(): Ping = Ping(call("GET", "ping", auth = false)).also { if (it.api > API_VERSION) throw TooNew() }
     suspend fun status() = Status(call("GET", "status"))
     suspend fun details() = call("GET", "details")
+    /** The year in review; [year] 0 = the one the PC looks back on. */
+    suspend fun review(year: Int) = YearReview(call("GET", "review", if (year > 0) mapOf("year" to "$year") else emptyMap()))
     suspend fun game(appid: Int) = call("GET", "game", mapOf("appid" to "$appid"))
     suspend fun achievements(appid: Int) = call("GET", "achievements", mapOf("appid" to "$appid")).list("items")
     suspend fun games(list: GameList, filter: String, query: String, offset: Int = 0, limit: Int = 50): Pair<Int, List<Game>> {
         val j = call("GET", "games", mapOf("list" to list.api, "filter" to filter, "q" to query, "offset" to "$offset", "limit" to "$limit"))
         return j.optInt("total") to j.list("items").map(::Game)
     }
-    /** [n] lines after number [after], without it the newest ones. */
-    suspend fun log(n: Int, after: Int? = null) = LogPage(call("GET", "log", mapOf("page" to "1", "n" to "$n") + if (after == null) emptyMap() else mapOf("after" to "$after")))
+    /** [n] lines after number [after], without it the newest ones. [src]: `file` or `app`. The PC may [wait] so many seconds for a new line, on every way. */
+    suspend fun log(n: Int, after: Int? = null, wait: Int = 0, src: String = "") = LogPage(
+        call("GET", "log", buildMap {
+            put("page", "1"); put("n", "$n")
+            if (after != null) put("after", "$after")
+            if (src.isNotEmpty()) put("src", src)
+            if (wait > 0) put("wait", "$wait")
+        }, wait = wait),
+    )
     suspend fun push() = PushInfo(call("GET", "push"))
     suspend fun steamLogin() = LoginInfo(call("GET", "steam_login"))
     suspend fun road(): RelayWay? = RelayWay.of(call("GET", "relay"))
@@ -391,7 +400,7 @@ class Api(
             throw Offline("address")
         }
         query.forEach { (k, v) -> url.addQueryParameter(k, v) }
-        if (wait > 0) url.addQueryParameter("wait", "$wait")
+        if (wait > 0 && "wait" !in query) url.addQueryParameter("wait", "$wait")
         val request = Request.Builder().url(url.build()).header("Accept", "application/json").header("Connection", "close")
         if (auth) request.header("Authorization", ticket())
         if (method == "POST") request.post((body ?: JSONObject()).toString().toByteArray().toRequestBody("application/json".toMediaType()))

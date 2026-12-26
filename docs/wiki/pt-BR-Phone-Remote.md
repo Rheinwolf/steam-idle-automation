@@ -76,12 +76,26 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Chega de “vazio” por engano:** A página dizia “O registro está vazio” mesmo enquanto carregava ou quando o PC não respondia. Agora ela diz o que está acontecendo e por quê. No iPhone, o fundo volta a ocupar toda a largura.
 - **Tudo ajustável:** Velocidade (ou sem show), uma vez por visita ou sempre, verde, âmbar, branco ou a cor do app, número de linhas, tamanho da letra e quebra de linha.
 
+### O log no celular é ao vivo e tão longo quanto você quiser (5.1.2)
+
+- **Em tempo real:** uma linha nova aparece no celular no momento em que o PC a grava, também fora de casa pela sua caixa de correio Cloudflare. Até agora chegavam pacotes inteiros de linhas a cada poucos segundos.
+- **Quantas linhas você quiser:** escolha 100, 200, 500, 1000, 2000, 5000 ou todo o arquivo de log, no topo da página do log. Tudo passa voando, e até um arquivo enorme aparece rápido na tela.
+- **O arquivo de log inteiro:** o celular agora mostra o que o PC grava no arquivo de log, não só as linhas da janela do programa. Você pode voltar atrás e escolher ao vivo, a cada 3, 5 ou 15 segundos, ou só manualmente.
+- **O que é preciso:** PC e app a partir desta versão. Com um PC mais antigo, a página procura linhas novas a cada 3 segundos.
+
 ## App Android: refeito do zero com o visual do Pixel (4.8.8)
 
 - **As peças do próprio Google:** O app Android usa agora o design mais novo do Google, o Material 3 Expressive: as cores do seu papel de parede, números grandes, ondas de progresso em movimento e imagens reais dos jogos. Ele parece e se move como os apps de um Pixel.
 - **Está tudo de volta:** Todas as páginas, avisos e ajustes vieram junto, além do total de horas ao vivo com duas casas decimais e um bloco para as configurações rápidas. O download cai de 58 MB para menos de 4 MB.
 - **Parear mais uma vez:** Instale por cima do app antigo e escaneie de novo o código QR do seu PC. O app lembra você disso. No PC nada muda. O Android 17 também pergunta se o app pode falar com aparelhos da sua rede doméstica.
 - **Dois apps de verdade:** Os dois apps agora são escritos na linguagem do próprio celular, o código Flutter em comum acabou. Por isso o arquivo extra para iPhone com iOS anterior ao 17 termina na v4.8.7.
+
+## A retrospectiva do ano agora também está no celular (5.1.5)
+
+- **A ficha funcional do seu PC para folhear com o dedo:** capa, ponto, turnos, tarefas, méritos e carta de recomendação, com os mesmos números do app para desktop. O carimbo também desce aqui, e você sente.
+- **Com o Steam Replay:** os números da Steam ficam ao lado dos do seu PC. Quem pergunta à Steam é o PC, então seu login fica no PC.
+- **Onde encontrar:** o ano inteiro na página “Biblioteca” e, perto do Ano-Novo, logo na primeira página do app do celular. Também dá para ver anos anteriores.
+- **O que você escolheu no PC vale aqui:** nomes ocultos, a carta sóbria e a página do Steam Replay são seguidos. O PC e o app do celular precisam desta versão ou de uma mais nova.
 
 ## Painel informativo após uma queda da internet (4.8.9)
 
@@ -94,6 +108,14 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Verificado antes de instalar:** O app compara a soma de verificação do arquivo com a do GitHub e a assinatura com a própria. Um arquivo que não confere é excluído.
 - **iPhone:** A Apple não permite que um app instalado pelo computador substitua a si mesmo. O app avisa quando há uma nova versão e leva ao arquivo.
 
+## App Android: voltar para uma versão anterior, e um novo nome (5.1.3)
+
+- **Voltar para uma versão anterior:** abra uma versão anterior no registro de mudanças do app Android e toque no botão para voltar. Um aviso diz o que pode dar errado e o que você perde. “Continuar” fica bloqueado por 10 segundos. O app verifica o arquivo do GitHub antes de usá-lo.
+- **A partir da v5.1.3 fica tudo:** essas versões se substituem nos dois sentidos, com PCs pareados, configurações e mensagens. O app anota suas configurações antes e, na volta, repõe o que a versão antiga perdeu.
+- **Antes da v5.1.3:** o Android só permite depois de desinstalar, e isso apaga os PCs pareados, configurações e mensagens no celular. O app coloca o arquivo verificado em “Downloads” e mostra os três passos que faltam. No PC nada muda.
+- **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
+- **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
+
 ## Gerenciar celulares: cada um com chave e permissões próprias (4.9.5)
 
 - **Cada celular por si:** *Configurações → Controle pelo celular* lista todos os celulares pareados com nome, aparelho, quando foram vistos por último e por qual caminho. Cada um pode ser renomeado e desconectado sozinho; os outros continuam pareados.
@@ -101,6 +123,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Desconectado é fora, também na rua:** Cada celular tem agora sua própria chave para o PC e para a caixa postal da Cloudflare. Até agora, um código novo não fechava a caixa para os celulares antigos. O PC pede para configurar uma caixa mais antiga mais uma vez; os celulares nem percebem.
 - **Sem parear de novo:** Celulares já pareados continuam funcionando e buscam a chave sozinhos com o novo app. Um celular desconectado avisa com gentileza e oferece parear de novo.
 - **Também sem janela:** `steam-idle phones` faz o mesmo na linha de comando, e um celular admin faz no app.
+
+## Nome deste aparelho (5.1.1)
+
+- **Chega de “iPhone” sem nome:** o PC agora mostra sozinho o modelo exato, por exemplo “iPhone 17 Pro”. Celulares já pareados informam isso no próximo contato com o PC, sem parear de novo.
+- **O nome dos Ajustes do iPhone:** a Apple o esconde dos apps. O app Atalhos pode lê-lo e repassá-lo: *Configurações → Nome deste aparelho* no app do celular mostra os quatro passos. Com uma automação, ele se mantém atualizado sozinho.
+- **Ou um nome seu:** no mesmo lugar você pode digitar um ou mostrar sempre o modelo. Um nome dado no PC tem prioridade.
 
 ## Mensageiro entre o PC e os celulares, com criptografia de ponta a ponta (4.9.6)
 

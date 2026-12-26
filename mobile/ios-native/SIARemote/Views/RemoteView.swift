@@ -28,6 +28,9 @@ struct RemoteView: View {
         .fullScreenCover(item: Binding(get: { model.armed }, set: { if $0 == nil { model.disarm() } })) { BoomAlarm(armed: $0) }
         .task(id: model.openId) { await poll() }
         .task(id: model.openId) { await model.followChat() }
+        .task(id: LogWatch(pc: model.openId, on: tab == 2 && phase == .active, every: model.prefs.logEvery)) {
+            if tab == 2 && phase == .active { await model.followLog() }
+        }
         .onChange(of: Front(tab: tab, page: home.last), initial: true) { _, now in
             var talk: String?
             if now.tab == 0, case .talk(let id) = now.page { talk = id }
@@ -50,6 +53,9 @@ struct RemoteView: View {
     /// What the user has in front of the eyes.
     private struct Front: Equatable { var tab: Int, page: Route? }
 
+    /// The log is only asked for while somebody looks at it.
+    private struct LogWatch: Equatable { var pc: String?, on: Bool, every: Int }
+
     /// A number on a card leads to the list with that filter.
     private func openList(_ list: GameList, _ filter: String) {
         model.showList(list, filter)
@@ -65,7 +71,6 @@ struct RemoteView: View {
         while !Task.isCancelled {
             if phase == .active {
                 await model.refresh()
-                if tab == 2 { await model.loadLog() }
             }
             try? await Task.sleep(for: .seconds(max(1, model.prefs.refreshSeconds)))
         }

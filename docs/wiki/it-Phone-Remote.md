@@ -76,12 +76,26 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Niente più «vuoto» per errore:** La pagina diceva «Il registro è vuoto» anche mentre caricava o quando il PC non rispondeva. Ora dice che cosa succede e perché. Su iPhone lo sfondo riempie di nuovo tutta la larghezza.
 - **Tutto regolabile:** Velocità (o nessuno spettacolo), una volta per visita o sempre, verde, ambra, bianco o il colore dell'app, numero di righe, dimensione del testo e a capo automatico.
 
+### Il log sul telefono è dal vivo e lungo quanto vuoi (5.1.2)
+
+- **In tempo reale:** una nuova riga appare sul telefono nel momento in cui il PC la scrive, anche fuori casa tramite la tua casella Cloudflare. Finora arrivavano interi pacchetti di righe ogni pochi secondi.
+- **Quante righe vuoi:** scegli 100, 200, 500, 1000, 2000, 5000 o tutto il file di log, in alto nella pagina del log. Tutto scorre veloce, e anche un file enorme è presto sullo schermo.
+- **L'intero file di log:** il telefono mostra ora ciò che il PC scrive nel suo file di log, non solo le righe nella finestra del programma. Puoi tornare indietro e scegliere dal vivo, ogni 3, 5 o 15 secondi, o solo a mano.
+- **Che cosa serve:** PC e app a partire da questa versione. Con un PC più vecchio la pagina cerca nuove righe ogni 3 secondi.
+
 ## App Android: rifatta da zero nello stile Pixel (4.8.8)
 
 - **I mattoncini di Google:** L'app Android usa ora il design più recente di Google, Material 3 Expressive: i colori del tuo sfondo, numeri grandi, onde di avanzamento animate e vere immagini dei giochi. Appare e si muove come le app di un Pixel.
 - **C'è di nuovo tutto:** Ogni pagina, avviso e impostazione è arrivata, in più le ore totali in diretta con due decimali e un riquadro per le impostazioni rapide. Il download scende da 58 MB a meno di 4 MB.
 - **Da associare ancora una volta:** Installala sopra la vecchia app e scansiona di nuovo il codice QR del PC. L'app te lo ricorda. Sul PC non cambia nulla. Android 17 chiede inoltre se l'app può parlare con i dispositivi della rete di casa.
 - **Due app vere:** Entrambe le app sono ora scritte nel linguaggio del loro telefono, il codice Flutter comune non c'è più. Il file iPhone aggiuntivo per iOS precedenti a 17 finisce quindi con la v4.8.7.
+
+## Il riepilogo dell'anno ora c'è anche sul telefono (5.1.5)
+
+- **Il fascicolo personale del tuo PC da sfogliare con il dito:** copertina, cartellino, turni, incarichi, encomi e lettera di referenze, con gli stessi numeri dell'app desktop. Anche qui il timbro cala con forza, e lo senti.
+- **Con Steam Replay:** i numeri di Steam stanno accanto a quelli del tuo PC. È il PC a chiedere a Steam, quindi il tuo accesso resta sul PC.
+- **Dove si trova:** tutto l'anno nella pagina «Libreria» e, intorno a Capodanno, subito nella prima pagina dell'app per telefono. Puoi rivedere anche gli anni precedenti.
+- **Le scelte fatte sul PC valgono anche qui:** nomi nascosti, lettera sobria e pagina di Steam Replay vengono ripresi. PC e app per telefono richiedono questa versione o una più recente.
 
 ## Pannello informativo dopo un'interruzione di internet (4.8.9)
 
@@ -94,6 +108,14 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Controllato prima di installare:** L'app confronta la somma di controllo del file con quella di GitHub e la firma con la propria. Un file che non corrisponde viene eliminato.
 - **iPhone:** Apple non permette a un'app installata da un computer di sostituirsi da sola. L'app avvisa quando c'è una nuova versione e porta al file.
 
+## App Android: ritorno a una versione precedente, e un nuovo nome (5.1.3)
+
+- **Ritorno a una versione precedente:** apri una versione precedente nel registro delle modifiche dell'app Android e tocca il pulsante per tornare indietro. Un avviso dice cosa può andare storto e cosa perdi. «Continua» resta bloccato per 10 secondi. L'app verifica il file di GitHub prima di usarlo.
+- **Dalla v5.1.3 resta tutto:** queste versioni si sostituiscono in entrambe le direzioni, con PC abbinati, impostazioni e messaggi. L'app annota prima le impostazioni e al ritorno ripristina ciò che la vecchia versione ha perso.
+- **Prima della v5.1.3:** Android lo consente solo dopo la disinstallazione, che cancella PC abbinati, impostazioni e messaggi sul telefono. L'app mette il file verificato in «Download» e mostra i tre passaggi mancanti. Sul PC non cambia nulla.
+- **Aggiornamenti automatici dopo:** di norma l'app segnala soltanto le nuove versioni e non risale da sola. Si sceglie nelle impostazioni avanzate degli aggiornamenti dell'app.
+- **Nuovo nome:** l'app per telefono ora si chiama *SIA: Remote Control* su Android e iPhone, in breve *SIA Remote* sotto l'icona. SIA sta per Steam Idle Automation. I PC abbinati restano. Su iPhone il ritorno non esiste, perché Apple non lo consente.
+
 ## Gestire i telefoni: ognuno con chiave e permessi propri (4.9.5)
 
 - **Ogni telefono per sé:** *Impostazioni → Telecomando dal telefono* elenca tutti i telefoni associati con nome, dispositivo, ultima visita e percorso. Ognuno si può rinominare e scollegare da solo, gli altri restano associati.
@@ -101,6 +123,12 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Scollegato vuol dire fuori, anche in viaggio:** Ogni telefono ha ora una chiave propria per il PC e per la casella Cloudflare. Finora un nuovo codice non chiudeva la casella ai vecchi telefoni. Il PC chiede di configurare ancora una volta una casella più vecchia; i telefoni non se ne accorgono.
 - **Nessuna nuova associazione:** I telefoni già associati continuano come prima e con la nuova app prendono la chiave da soli. Un telefono scollegato lo dice con gentilezza e propone di associarlo di nuovo.
 - **Anche senza finestra:** `steam-idle phones` fa lo stesso dalla riga di comando, un telefono admin nell'app.
+
+## Nome di questo dispositivo (5.1.1)
+
+- **Basta con l'«iPhone» senza nome:** il PC ora mostra da solo il modello esatto, per esempio «iPhone 17 Pro». I telefoni già associati lo comunicano al prossimo contatto con il PC, senza associarli di nuovo.
+- **Il nome dalle Impostazioni dell'iPhone:** Apple lo nasconde alle app. L'app Comandi Rapidi può leggerlo e passarlo: *Impostazioni → Nome di questo dispositivo* nell'app per telefono mostra i quattro passaggi. Con un'automazione resta aggiornato da solo.
+- **Oppure un nome tuo:** nello stesso punto puoi scriverne uno o mostrare sempre il modello. Un nome dato sul PC ha la precedenza.
 
 ## Messenger tra PC e telefoni, cifrato end-to-end (4.9.6)
 

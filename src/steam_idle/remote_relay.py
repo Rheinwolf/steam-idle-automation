@@ -56,7 +56,7 @@ PING_SECONDS = 30.0
 SILENT_SECONDS = 75.0
 RETRY_FIRST, RETRY_LAST = 2.0, 60.0
 REPLACED_PAUSE = 120.0                  # another program holds the line: do not fight over it
-AT_ONCE = 8
+AT_ONCE = 16                            # letters answered at the same time; a phone that shows the log holds one
 API = "/api/v1/"
 OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v4.5.9 to v4.7.4
 IN_USE = 90                             # seconds: a phone that asked this lately is connected
@@ -631,7 +631,7 @@ class Relay:
             return exc.status, {"ok": False, "error": self._tr()("ph_err_" + exc.code), "code": exc.code}
         phones.touch(row["id"], "cloudflare")
         self._list()                        # before the answer, on the same line: its next letter gets through
-        places = remote_server.local_addresses()
+        places = remote_server.local_addresses(patience=1.5)     # the phone is waiting
         i = remote_server.used_address(places, str(getattr(self._settings(), "remote_address", "") or ""))
         return 200, {"ok": True, "phone": row, "pc": {
             "name": socket.gethostname(), "host": places[i][0] if i >= 0 else "", "port": server.port,

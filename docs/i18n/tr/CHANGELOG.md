@@ -8,6 +8,42 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.1.5] – 2026-12-26
+
+### Eklendi – Yılın özeti artık telefonda da var
+- **PC’nizin personel dosyası, parmakla çevirmek için:** kapak, puantaj kartı, vardiyalar, görevler, ödüller ve referans mektubu, masaüstü uygulamasındaki sayılarla aynı. Damga burada da iner ve onu hissedersiniz.
+- **Steam Replay ile:** Steam’in kendi sayıları PC’nizinkilerin yanında durur. Steam’e PC sorar, yani oturumunuz PC’de kalır.
+- **Nerede bulunur:** yıl boyunca “Kütüphane” sayfasında, yılbaşı civarında ise telefon uygulamasının ilk sayfasında. Önceki yıllara da bakabilirsiniz.
+- **PC’deki seçimleriniz burada da geçerli:** gizli adlar, sade mektup ve Steam Replay sayfası aynen alınır. PC ve telefon uygulaması bu sürümü veya daha yenisini gerektirir.
+
+## [5.1.3] – 2026-12-26
+
+### Eklendi – Android uygulaması: eski bir sürüme dönüş ve yeni ad
+- **Eski bir sürüme dönüş:** Android uygulamasının değişiklik listesinde eski bir sürümü aç ve geri dönüş düğmesine dokun. Bir uyarı neyin ters gidebileceğini ve neyi kaybedeceğini söyler. “Devam” 10 saniye kilitli kalır. Uygulama GitHub'daki dosyayı kullanmadan önce denetler.
+- **v5.1.3 sürümünden itibaren her şey kalır:** bu sürümler eşlenen bilgisayarlar, ayarlar ve mesajlarla birlikte iki yönde de birbirinin yerine geçer. Uygulama önce ayarlarını not eder, döndüğünde eski sürümün unuttuklarını tamamlar.
+- **v5.1.3 öncesi:** Android buna yalnızca kaldırdıktan sonra izin verir; bu da telefondaki eşlenen bilgisayarları, ayarları ve mesajları siler. Uygulama denetlenen dosyayı “İndirilenler”e koyar ve kalan üç adımı gösterir. Bilgisayarda hiçbir şey değişmez.
+- **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
+- **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
+
+## [5.1.2] – 2026-12-26
+
+### Eklendi – Telefondaki günlük canlı ve istediğiniz kadar uzun
+- **Gerçek zamanlı:** yeni bir satır, PC onu yazdığı anda telefonda görünür, yoldayken Cloudflare posta kutunuz üzerinden de. Şimdiye kadar birkaç saniyede bir toplu hâlde satırlar geliyordu.
+- **İstediğiniz kadar satır:** günlük sayfasının üstünden 100, 200, 500, 1000, 2000, 5000 ya da günlük dosyasının tamamını seçin. Hepsi ekrandan akıp geçer, dev bir dosya bile hızla görünür.
+- **Günlük dosyasının tamamı:** telefon artık yalnızca program penceresindeki satırları değil, PC’nin günlük dosyasına yazdıklarını gösterir. Eskisine dönebilir ve canlı, 3, 5 ya da 15 saniyede bir veya yalnızca elle seçebilirsiniz.
+- **Gerekenler:** bu sürümden itibaren PC ve telefon uygulaması. Daha eski bir PC’de sayfa yeni satırlara 3 saniyede bir bakar.
+
+## [5.1.1] – 2026-12-26
+
+### Eklendi – iPhone kendi adını gösteriyor ve seçilen ondalık basamaklar her yerde geçerli
+- **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
+- **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
+- **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
+- **Ondalık basamaklar her yerde geçerli:** *Ondalık basamak* ayarı (0 ila 6) artık bilgisayarda ve telefon uygulamalarında toplam oyun süresi için de geçerlidir. Şimdiye kadar yalnızca istatistik düzenleyicide işliyordu ve toplamda hep iki basamak vardı. Küçük kartlar en fazla iki basamakla kısa kalır.
+- **Toplam oyun süresi için yeni görünüm: “Steam'in saydığı”.** Steam'in henüz tanımakta olduğu oyunları bilgisayarda ve telefon uygulamalarında dışarıda bırakır, kendi geri sayımı ve hedefleri vardır. Telefonda bir satıra dokunarak geçiş yapılır.
+- **Genel bakışta artık hiçbir şey kesilmiyor:** telefon uygulamasında *Mesajlaşma* kartındaki metin her dilde sonuna kadar okunabilir. Uzun sayılar son basamaklarını kaybetmek yerine küçülür.
+- **Mac'te daha hızlı eşleştirme:** bir Mac kendi adını bulmak için saniyeler harcayabilir. Dışarıda eşleşen bir telefon artık bunu beklemez.
+
 ## [5.1.0] – 2026-12-26
 
 ### Eklendi – Telefonu her yerden eşleştirme, mobil veriyle ve VPN açıkken

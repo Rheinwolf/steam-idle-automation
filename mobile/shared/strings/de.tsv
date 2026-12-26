@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Deine PCs
 pcs_empty	Noch kein PC gekoppelt. Öffne am PC Einstellungen → Handy-Fernbedienung, schalte sie ein und scanne den QR-Code.
 add_pc	PC hinzufügen
@@ -266,7 +266,7 @@ d_ach_open	Offen
 d_ach_hidden	Versteckter Erfolg
 d_ach_none	Hier gibt es keine Erfolge
 d_tap_reveal	Antippen zum Aufdecken
-ios_app_name	Idle Remote – für Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Kein offizielles Produkt von Valve. Steam ist eine Marke der Valve Corporation.
 ios_what_title	Was diese App macht
 ios_what_text	Das ist die Fernbedienung für das kostenlose Programm Steam Idle Automation auf deinem eigenen PC. Das Programm lässt Steam Spielzeit für deine Spiele zählen, ohne dass jemand sie spielt, kann Erfolge freischalten und Gratis-Spiele abholen. Diese App zeigt, was es gerade tut, und startet oder stoppt es.
@@ -448,33 +448,19 @@ term_amber	Bernstein wie 1983
 term_white	Weiß
 term_app	Farbe der App
 term_wrap	Lange Zeilen umbrechen
-term_way	Weg zum PC: %1$s
-term_sealed	Verschlüsselung: %1$s
-term_unsealed	keine
-term_answer	Der PC hat nach %1$s ms geantwortet
-term_found	Zeilen auf dem PC: %1$s, lade %2$s
-term_done	Zeilen geladen: %1$s in %2$s s
-term_failed	Nicht geladen: %1$s
-term_live	live
-term_reload	Neu laden
-term_pause	Nicht mehr mitlaufen
-term_resume	Zur neuesten Zeile
-term_copy	Protokoll kopieren
-term_title	Protokoll als Terminal
-term_replay	Laden und durchrauschen
-term_once	Einmal je Besuch beim PC
-term_always	Jedes Mal beim Öffnen
-term_speed	Tempo
-term_slow	Zum Mitlesen
-term_normal	Rauschend
-term_fast	Matrix
-term_instant	Sofort, ohne Show
-term_color	Farben
-term_green	Hacker-Grün
-term_amber	Bernstein wie 1983
-term_white	Weiß
-term_app	Farbe der App
-term_wrap	Lange Zeilen umbrechen
+term_all	Alle
+term_all_long	Alles aus der Logdatei
+term_source	Gelesen wird
+term_src_file	Die ganze Logdatei
+term_src_app	Nur die Zeilen im Programmfenster
+term_new	Neue Zeilen
+term_now	Live, in Echtzeit
+term_every_s	Alle %1$s Sekunden
+term_by_hand	Nur wenn ich neu lade
+term_file	Logdatei: %1$s MB
+term_important	Der PC schreibt nur wichtige Zeilen hinein
+term_no_file	Der PC schreibt keine Logdatei, das sind die Zeilen aus seinem Fenster
+term_copied	Zeilen kopiert: %1$s
 # v4.8.8
 back	Zurück
 allow	Erlauben
@@ -514,6 +500,29 @@ upd_err_install	Android hat das Update nicht installiert. %1$s
 upd_iphone	Ein iPhone lässt nicht zu, dass sich eine App vom Computer selbst aktualisiert. Lade die Datei am Computer und installiere sie wie beim ersten Mal, zum Beispiel mit Sideloadly. Deine gekoppelten PCs bleiben.
 upd_file	Datei holen
 upd_tell_new	Neue App-Versionen melden
+back_btn	Downgrade auf v%1$s …
+back_head	Wirklich von v%1$s auf v%2$s zurück?
+back_looking	Suche v%1$s auf GitHub …
+back_next	Weiter
+back_updates	Automatische Updates nach einem Downgrade
+back_updates_stay	Aus, aber über neue Versionen Bescheid sagen
+back_updates_quiet	Aus, und auch nicht nach neuen Versionen suchen
+back_updates_keep	So lassen, wie sie sind (holt eventuell sofort wieder die neueste Version)
+back_data	Diese alte Version kennt neuere Einstellungen vielleicht nicht. Sie kann manche übergehen, Falsches anzeigen oder nicht richtig starten.
+back_swap	Die App lädt v%1$s und ersetzt sich damit selbst. Deine gekoppelten PCs, Einstellungen und Nachrichten bleiben. Dabei schließt sich die App.
+back_note	Vorher schreibt sich die App deine Einstellungen auf. Kehrst du zu v%1$s oder neuer zurück, ergänzt sie alles, was die alte Version vergessen hat.
+back_gone	Android lässt v%1$s nicht über diese App installieren, das geht erst ab v%2$s. Die App muss vorher deinstalliert werden. Das löscht ALLE ihre Daten auf diesem Handy: gekoppelte PCs, Einstellungen und Nachrichten.
+back_again	Danach koppelst du jeden PC neu mit seinem QR-Code. Am PC selbst ändert sich nichts: Spiele, Spielzeiten und Einstellungen dort bleiben.
+back_climb	v%1$s aktualisiert sich wieder selbst, sobald du ihr erlaubst, Apps zu installieren. Willst du dort bleiben, stelle in ihr „App-Updates“ auf „Aus“.
+back_missing	Auf GitHub gibt es keine fertige Android-Datei von v%1$s.
+back_ready	v%1$s: noch drei Schritte
+back_step_file	Die geprüfte Datei %1$s liegt im Ordner „Downloads“ dieses Handys. Sie bleibt dort, wenn die App weg ist.
+back_step_web	Dein Browser lädt die Datei %1$s. Warte, bis sie vollständig da ist.
+back_step_remove	Deinstalliere die App mit dem Knopf unten. Lies vorher Schritt 3, denn diese Seite verschwindet zusammen mit der App.
+back_step_open	Öffne die Dateien-App deines Handys, gehe zu „Downloads“, tippe auf die Datei und erlaube die Installation. Koppele danach deine PCs neu.
+back_remove	App deinstallieren
+back_retry	Noch einmal versuchen
+back_done	Die App ist zurück auf Version %1$s.
 notify_blocked	Android blockiert die Mitteilungen dieser App. Bitte erlaube sie in den Einstellungen des Handys.
 live_update	Fortschritt live
 live_update_hint	Zeigt in der Statusleiste und auf dem Sperrbildschirm, wie weit der PC ist, solange Spiele laufen.
@@ -652,6 +661,91 @@ boom_crash_pc	Beim letzten Mal hat der PC nicht überlebt.
 boom_crash_app	Beim letzten Mal hat das Programm nicht überlebt.
 boom_crash_facts	Start %1$s, durchgehalten %2$s, bis zu %3$s von %4$s Spielen liefen, zuletzt freier Arbeitsspeicher: %5$s, zuletzt gestartet: %6$s.
 boom_seen	Verstanden
+d_rank_known	Zählt für Steam
+d_rank_learning	%1$d Spiele, die Steam noch kennenlernt, zählen hier nicht mit.
+name_title	Name dieses Geräts
+name_auto	Automatisch: Name aus den Einstellungen, sonst das Modell
+name_model	Immer das Modell
+name_own	Eigener Name
+name_hint	So steht dieses Gerät in der Liste am PC. Ein Name, der am PC vergeben wurde, geht vor.
+name_sys	Name aus den Einstellungen
+name_none	noch unbekannt
+name_why	Apple verrät Apps statt des echten Namens nur „iPhone“. Die App Kurzbefehle darf ihn aber lesen und weitergeben. Damit er von selbst aktuell bleibt, lege in Kurzbefehle eine Automation an: App, diese App, Wird geöffnet, Sofort ausführen, dann diesen Kurzbefehl.
+name_step1	Neuen Kurzbefehl anlegen (Knopf unten).
+name_step2	Aktion „Gerätedetails abrufen“ hinzufügen und „Gerätename“ wählen.
+name_step3	Darunter „Namen dieses Geräts übernehmen“ aus dieser App hinzufügen und den Gerätenamen in das Feld setzen.
+name_step4	Einmal auf Abspielen tippen. Fertig.
+name_open	Kurzbefehle öffnen
+name_forget	Diesen Namen vergessen
+in_name	Namen dieses Geräts übernehmen
+in_name_text	Übernimmt den Namen dieses Geräts aus der Aktion davor, damit am PC nicht nur „iPhone“ steht.
+in_name_is	Name
+in_name_sum	Dieses Gerät %1$s nennen
+rv_button	Jahresrückblick
+rv_title	Personalakte %s
+rv_year	Jahr:
+rv_file	PERSONALAKTE
+rv_name	Name
+rv_name_value	Dein PC
+rv_dept	Abteilung
+rv_dept_value	Nachtschicht
+rv_since	Aktenkundig seit
+rv_hours_big	%s Stunden
+rv_hours_sub	Spielzeit gesammelt, alle Spiele zusammen
+rv_clock_sub	in %s wirklich vergangenen Stunden
+rv_note_none	Für dieses Jahr sind keine Läufe aufgezeichnet.
+rv_note_since	Die Stunden zählen ab dem %s. Davor hat die App nichts aufgezeichnet, deshalb kommt auch nichts dazu.
+rv_note_log	Die ältesten Läufe stammen aus dem Protokoll.
+rv_tab_card	Stechkarte
+rv_tab_shift	Schichten
+rv_tab_duty	Einsätze
+rv_tab_medal	Ehrungen
+rv_tab_letter	Zeugnis
+rv_card_less	wenig
+rv_card_more	viel
+rv_card_none	keine Aufzeichnung
+rv_best_day	Fleißigster Tag
+rv_day_hours	%1$s Stunden am %2$s
+rv_days_worked	Tage im Dienst
+rv_shift_hint	Gesammelte Stunden nach Uhrzeit
+rv_most	Meiste Spiele gleichzeitig
+rv_factor	Stunden pro echter Stunde
+rv_longest	Längste Schicht ohne Pause
+rv_games	Spiele im Einsatz
+rv_game_n	Spiel %s
+rv_unlocked	Achievements freigeschaltet
+rv_unlock_games	In Spielen
+rv_unlock_day	Bester Tag
+rv_unlock_value	%1$s am %2$s
+rv_unlock_read	Daten von Steam, gelesen für %1$s von %2$s Spielen.
+rv_free	Gratis-Pakete abgeholt
+rv_letter_title	Arbeitszeugnis
+rv_l_start	Dein PC war vom %1$s bis zum %2$s in unserer Abteilung Nachtschicht tätig.
+rv_l_hours	In dieser Zeit leistete er %1$s Stunden, obwohl nur %2$s Stunden vergangen sind. Wie er das macht, haben wir lieber nicht gefragt.
+rv_l_most	Er betreute bis zu %s Spiele gleichzeitig und hat kein einziges davon gespielt.
+rv_l_long	Seine längste Schicht ohne Pause dauerte %s Stunden. Der Betriebsrat ist informiert.
+rv_l_unlocked	In der Akte stehen %s Achievements. Wer sie verdient hat, ist nicht unsere Abteilung.
+rv_l_free	Nebenbei nahm er %s Gratis-Pakete mit nach Hause. Bezahlt hat er nie, beschwert hat sich niemand.
+rv_l_end	Er arbeitete stets zu unserer vollsten Zufriedenheit und war dabei sehr leise, vom Lüfter abgesehen.
+rv_sign	Die Geschäftsleitung (hat währenddessen geschlafen)
+rv_stamp	VERLÄNGERT
+rv_tab_replay	Steam Replay
+rv_rp_from	Gezählt ab
+rv_rp_hours	Stunden aller Spiele
+rv_rp_games	Spiele
+rv_rp_ach	Achievements
+rv_rp_streak	Tage am Stück
+rv_rp_sessions	Mal gestartet
+rv_rp_new	Neue Spiele
+rv_rp_months	Stunden pro Monat, von Steam gezählt
+rv_rp_top	Meistgespielt, von Steam gezählt
+rv_rp_note	Steam zählt vom 1. Januar bis zum 14. Dezember auf allen deinen Geräten, ohne Offline-Zeit und private Spiele. Die App zählt nur, was sie auf diesem PC gestartet hat. Deshalb weichen die Zahlen voneinander ab.
+rv_rp_loading	Steam wird gefragt …
+rv_rp_signin	Steam zeigt deinen Replay nur dir selbst. Melde dich auf der Seite „Free Packages“ bei Steam an und öffne die Akte danach neu. Der Knopf unten öffnet den Replay auf der Seite von Steam.
+rv_rp_none	Steam liefert für dieses Jahr keinen Replay. Entweder gibt es keinen, oder Steam zeigt ihn der App nicht. Der Knopf unten öffnet die Seite von Steam.
+rv_rp_network	Steam ist gerade nicht erreichbar. Bitte versuche es später noch einmal.
+rv_rp_changed	Steam hat anders geantwortet, als die App es kennt. Der Knopf unten öffnet die Seite von Steam.
+rv_rp_open	Steam Replay öffnen
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

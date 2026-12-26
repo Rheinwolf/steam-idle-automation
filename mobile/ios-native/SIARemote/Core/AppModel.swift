@@ -22,6 +22,7 @@ final class AppModel {
     /// Why the letter box did not help either (v4.5.9), "" = not asked.
     var roadError = ""
     let terminal = Terminal()
+    @ObservationIgnored private var termFor: TermWish?
     /// Statistics and rank; loaded when a card needs them and kept while the PC is open.
     var details: Details?
     /// Where a widget, a Shortcut or a tap on the Live Activity wants to go.
@@ -124,7 +125,7 @@ final class AppModel {
         store.savePrefs(p)
         ChatVault.shared.tune(p)
         pushSoon?.cancel()
-        pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync() } }
+        pushSoon = Task { try? await Task.sleep(for: .seconds(2)); if !Task.isCancelled { await ApplePush.sync(); await settle() } }
     }
     @ObservationIgnored private var pushSoon: Task<Void, Never>?
 
@@ -289,7 +290,7 @@ final class AppModel {
             var p = prefs; p.pingId = String((0..<8).map { _ in "abcdefghijklmnopqrstuvwxyz".randomElement()! }); setPrefs(p)
         }
         unsentPings = unsentPings.suffix(20)
-        let me: JSON = ["phone": prefs.pingId, "name": UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone",
+        let me: JSON = ["phone": prefs.pingId, "name": PhoneName.now(prefs),
                         "way": pings.shots.last?.reach?.rawValue ?? ""]
         let rounds = prefs.pingBoth ? prefs.pingCount : 0
         var times: [Double] = []
@@ -374,6 +375,11 @@ final class AppModel {
             await loadDetails()
             try? await Task.sleep(for: .seconds(60))
         }
+    }
+
+    func review(_ year: Int) async -> YearReview? {
+        guard let pc = current, ping?.canReview == true, let r = try? await api(pc).review(year), openId == pc.id else { return nil }
+        return r
     }
 
     func gameDetails(_ appid: Int) async -> GameDetails? {
@@ -514,35 +520,52 @@ final class AppModel {
 
     /// The log tab comes up: runs through once per visit to the PC, or every time.
     func openLog() async {
-        if terminal.phase == .failed || prefs.termReplay == "always" { await reloadLog() } else { await loadLog() }
-    }
-
-    /// Every few seconds while the log is open.
-    func loadLog() async {
-        guard let pc = current else { return }
-        switch terminal.phase {
-        case .idle: await reloadLog()
-        case .live:
-            let api = api(pc)
-            if await !terminal.follow(lines: prefs.logLines, fetch: { try await api.logPage($0, after: $1) }) { await reloadLog() }
-        default: break
-        }
+        let other = termFor != TermWish(prefs) // changed in the settings meanwhile
+        if terminal.phase == .failed || terminal.phase == .idle || prefs.termReplay == "always" || other { await reloadLog() }
     }
 
     func reloadLog() async {
         guard let pc = current else { return }
-        let api = api(pc)
+        termFor = TermWish(prefs)
         await terminal.load(lines: prefs.logLines, speed: UIAccessibility.isReduceMotionEnabled ? 0 : prefs.termSpeed,
-                            facts: { self.lineFacts(pc) }, reason: Self.reason, fetch: { try await api.logPage($0, after: $1) })
+                            facts: { self.lineFacts(pc, $0) }, reason: Self.reason, fetch: logFetch(pc))
     }
 
-    /// How the log comes here: the way and what seals it.
-    private func lineFacts(_ pc: PC) -> [String] {
-        if pc.id == Demo.id { return [t("ios_demo_banner")] }
+    /// As long as the log is in front of the eyes: every new line in the moment the PC writes it.
+    func followLog() async {
+        while !Task.isCancelled {
+            if let pc = current, terminal.phase == .live, prefs.logEvery >= 0 {
+                // the mailbox has a daily limit, so there two questions per second at most: enough for 14 hours of looking
+                let same = await terminal.live(every: prefs.logEvery, pause: { Self.isFar(pc) ? 0.5 : 0.25 },
+                                               calm: UIAccessibility.isReduceMotionEnabled, fetch: logFetch(pc))
+                if !same, !Task.isCancelled { Task { await reloadLog() } }
+            }
+            try? await Task.sleep(for: .milliseconds(300))
+        }
+    }
+
+    private func logFetch(_ pc: PC) -> Terminal.Fetch {
+        let api = api(pc), src = prefs.logSource
+        return { try await api.logPage($0, after: $1, wait: $2, src: src) }
+    }
+
+    /// Lines and source of the log on the screen.
+    private struct TermWish: Equatable { let lines: Int, source: String; init(_ p: AppPrefs) { lines = p.logLines; source = p.logSource } }
+
+    private static func isFar(_ pc: PC) -> Bool {
         let roads = Roads.shared, mode = roads.mode
-        let far = pc.relay != nil && !pc.sign.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.sign)?.far == true)
-        return [t("term_way", Reach.of(pc.host, far: far).label),
-                t("term_sealed", far ? "AES-256-GCM" : (pc.encrypted ? "TLS" : t("term_unsealed")))]
+        return pc.relay != nil && !pc.sign.isEmpty && mode != "home" && (mode == "only" || roads.way(pc.sign)?.far == true)
+    }
+
+    /// How the log comes here: the way, what seals it, and where the lines come from.
+    private func lineFacts(_ pc: PC, _ head: LogPage) -> [String] {
+        let far = Self.isFar(pc)
+        var facts = pc.id == Demo.id ? [t("ios_demo_banner")]
+            : [t("term_way", Reach.of(pc.host, far: far).label), t("term_sealed", far ? "AES-256-GCM" : (pc.encrypted ? "TLS" : t("term_unsealed")))]
+        if head.src == "file" { facts.append(t("term_file", String(format: "%.1f", Double(head.size) / 1e6))) }
+        if head.src == "file", head.level == "important" { facts.append(t("term_important")) }
+        if head.src == "app", prefs.logSource == "file" { facts.append(t("term_no_file")) }
+        return facts
     }
 
     private static func reason(_ error: Error) -> String {

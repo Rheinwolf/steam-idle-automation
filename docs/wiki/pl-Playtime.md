@@ -137,7 +137,7 @@ Playlista mieści do 32 ulubionych gier. Jeden przycisk je uruchamia i działaj�
 
 - **Dwie sumy jedna pod drugą:** Łowca rankingów pokazuje tabelę z całą biblioteką i z samymi płatnymi grami: godziny, gry, co teraz działa, tempo i następny cel. Obie rosną co sekundę.
 - **Jeden przełącznik do wszystkiego:** Duża liczba, odliczanie i tabela celów przełączają się między *Wszystko* a *Tylko płatne gry*. Ty decydujesz, czy gry wycofane ze sprzedaży liczą się jako płatne.
-- **Uczciwe spojrzenie na Steam Ladder:** Steam Ladder liczy też darmowe gry. Dlatego tabela pokazuje również godziny, które zna on o tobie, i to tę liczbę warto porównywać z tamtejszymi graczami.
+- **(5.1.1) Nowy widok łącznego czasu gry: „Liczy się dla Steam”.** Pomija gry, które Steam dopiero poznaje, na komputerze i w aplikacjach na telefon, z własnym odliczaniem i celami. Na telefonie widok zmienia dotknięcie wiersza.
 - **Aplikacja na iPhone'a:** Suma godzin ma dwa miejsca po przecinku i rośnie na żywo, z tym samym przełącznikiem dla płatnych gier.
 
 ## Szacowany czas (ETA)

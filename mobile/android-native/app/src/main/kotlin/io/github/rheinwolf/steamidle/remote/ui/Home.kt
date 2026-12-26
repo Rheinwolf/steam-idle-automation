@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,6 +56,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.RoundedPolygon
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
@@ -124,7 +126,7 @@ fun HomePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                     if (stats != null) Bars(stats.list("buckets").map { it.optInt("count") }, Modifier.fillMaxWidth().height(40.dp), c.primary, c.outlineVariant)
                 }
                 val rank = m.rank; val total = rank?.let { live(it, m.read) }
-                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), total?.let(::exactHours) ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
+                Tile(R.drawable.ic_flag, MaterialShapes.Pentagon, t("d_hours"), total?.let { exactHours(it, rank.decimals.coerceAtMost(2)) } ?: "–", c.surfaceContainerHigh, c.onSurface, c.primaryContainer, c.onPrimaryContainer, { open(Page.Rank) }) {
                     rank?.next?.let { goal ->
                         LinearWavyProgressIndicator({ rank.share(total!!) }, Modifier.fillMaxWidth())
                         Text("→ ${number(goal.hours.toLong())} h", style = MaterialTheme.typography.bodyMedium)
@@ -190,7 +192,7 @@ private fun PairScope.Tile(
         }
         Column {
             Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(value, style = figure(28), maxLines = 1)
+            Text(value, style = figure(28), maxLines = 1, autoSize = TextAutoSize.StepBased(12.sp, 28.sp))
         }
         more()
     }
@@ -203,6 +205,10 @@ private fun Strips(m: AppModel, st: Status, open: (Page) -> Unit) {
     val rows = listOfNotNull(
         if (!m.chatOn && talks?.chats.isNullOrEmpty()) null else Strip(Page.Chats, R.drawable.ic_chat, MaterialShapes.Cookie4Sided, t("ch_title"),
             (talks?.unread ?: 0).let { if (it > 1) t("ch_note_many", it) else if (it == 1) t("ch_note_one") else t("ch_hint") }, c.secondaryContainer, c.onSecondaryContainer),
+        // only around New Year, the PC says when and for which year
+        m.details?.optInt("review")?.takeIf { it > 0 && m.has("review") }?.let { year ->
+            Strip(Page.Review(), R.drawable.ic_history, MaterialShapes.Cookie12Sided, t("rv_title", year), t("rv_button"), c.tertiaryContainer, c.onTertiaryContainer)
+        },
         st.tripwire?.takeIf { it.text("state") != "off" }?.let { w ->
             val bad = w.text("state") == "bad"
             Strip(Page.Tripwire, R.drawable.ic_verified_user, MaterialShapes.Cookie6Sided, t("d_tripwire"), tripwire(w), if (bad) c.errorContainer else c.primaryContainer, if (bad) c.onErrorContainer else c.onPrimaryContainer)

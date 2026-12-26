@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Bilgisayarların
 pcs_empty	Henüz eşleşmiş bilgisayar yok. Bilgisayarda Ayarlar → Telefon kumandası'nı aç, etkinleştir ve QR kodunu tara.
 add_pc	Bilgisayar ekle
@@ -181,7 +181,7 @@ ios_reset_design	Tasarımı önerilene sıfırla
 ios_notify_kinds	Neler için bildirim
 ios_preview	Önizleme
 ios_done	Bitti
-ios_app_name	Idle Remote – Steam için
+ios_app_name	SIA: Remote Control
 ios_not_valve	Valve'ın resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır.
 ios_what_title	Bu uygulama ne yapar
 ios_what_text	Bu, kendi bilgisayarınızdaki ücretsiz Steam Idle Automation programının uzaktan kumandasıdır. Program, kimse oynamadan Steam'in oyun süresi saymasını sağlar, başarımları açabilir ve ücretsiz oyunları alabilir. Bu uygulama programın ne yaptığını gösterir, başlatır ve durdurur.
@@ -448,33 +448,19 @@ term_amber	1983 gibi kehribar
 term_white	Beyaz
 term_app	Uygulamanın rengi
 term_wrap	Uzun satırları kaydır
-term_way	Bilgisayara giden yol: %1$s
-term_sealed	Şifreleme: %1$s
-term_unsealed	yok
-term_answer	Bilgisayar %1$s ms sonra yanıt verdi
-term_found	Bilgisayardaki satır: %1$s, yüklenen: %2$s
-term_done	Yüklenen satır: %1$s, süre: %2$s sn
-term_failed	Yüklenmedi: %1$s
-term_live	canlı
-term_reload	Yeniden yükle
-term_pause	Takibi bırak
-term_resume	En yeni satıra
-term_copy	Günlüğü kopyala
-term_title	Terminal olarak günlük
-term_replay	Yükle ve akıt
-term_once	Her bilgisayar ziyaretinde bir kez
-term_always	Günlük her açıldığında
-term_speed	Hız
-term_slow	Okunabilir
-term_normal	Hızlı
-term_fast	Matrix
-term_instant	Hemen, gösterisiz
-term_color	Renkler
-term_green	Hacker yeşili
-term_amber	1983 gibi kehribar
-term_white	Beyaz
-term_app	Uygulamanın rengi
-term_wrap	Uzun satırları kaydır
+term_all	Tümü
+term_all_long	Günlük dosyasındaki her şey
+term_source	Kaynak
+term_src_file	Günlük dosyasının tamamı
+term_src_app	Yalnızca program penceresindeki satırlar
+term_new	Yeni satırlar
+term_now	Canlı, gerçek zamanlı
+term_every_s	Her %1$s saniyede bir
+term_by_hand	Yalnızca yeniden yüklediğimde
+term_file	Günlük dosyası: %1$s MB
+term_important	PC dosyaya yalnızca önemli satırları yazıyor
+term_no_file	PC günlük dosyası yazmıyor, bunlar penceresindeki satırlar
+term_copied	Kopyalanan satır: %1$s
 # v4.8.8
 back	Geri
 allow	İzin ver
@@ -514,6 +500,29 @@ upd_err_install	Android güncellemeyi yüklemedi. %1$s
 upd_iphone	iPhone, bilgisayardan yüklenen bir uygulamanın kendini güncellemesine izin vermez. Dosyayı bilgisayarında indir ve ilk seferki gibi yükle, örneğin Sideloadly ile. Eşleştirilmiş PC'lerin kalır.
 upd_file	Dosyayı al
 upd_tell_new	Yeni uygulama sürümlerini bildir
+back_btn	v%1$s sürümüne dön …
+back_head	v%1$s sürümünden v%2$s sürümüne gerçekten dönülsün mü?
+back_looking	v%1$s GitHub'da aranıyor …
+back_next	Devam
+back_updates	Eski sürüme dönüşten sonra otomatik güncellemeler
+back_updates_stay	Kapalı, ama yeni sürümleri haber ver
+back_updates_quiet	Kapalı, yeni sürüm de aranmasın
+back_updates_keep	Olduğu gibi bırak (hemen yeni sürüme geri çekebilir)
+back_data	Bu eski sürüm yeni ayarları tanımayabilir. Bazılarını yok sayabilir, yanlış değerler gösterebilir veya düzgün açılmayabilir.
+back_swap	Uygulama v%1$s sürümünü indirir ve kendini onunla değiştirir. Eşlenen bilgisayarların, ayarların ve mesajların kalır. Bu sırada uygulama kapanır.
+back_note	Bundan önce uygulama ayarlarını not eder. v%1$s veya daha yeni bir sürüme döndüğünde eski sürümün unuttuklarını tamamlar.
+back_gone	Android, v%1$s sürümünün bu uygulamanın yerine geçmesine izin vermez; bu ancak v%2$s sürümünden itibaren mümkündür. Önce uygulamanın kaldırılması gerekir. Bu, telefondaki TÜM verilerini siler: eşlenen bilgisayarlar, ayarlar ve mesajlar.
+back_again	Ardından her bilgisayarı QR koduyla yeniden eşlersin. Bilgisayarda hiçbir şey değişmez: oyunlar, süreler ve ayarlar kalır.
+back_climb	v%1$s, uygulama yüklemesine izin verirsen kendini yine günceller. Onda kalmak için orada “Uygulama güncellemeleri” ayarını “Kapalı” yap.
+back_missing	GitHub'da v%1$s için tamamlanmış bir Android dosyası yok.
+back_ready	v%1$s: üç adım kaldı
+back_step_file	Doğrulanan %1$s dosyası bu telefonun “İndirilenler” klasöründe. Uygulama gidince de orada kalır.
+back_step_web	Tarayıcın %1$s dosyasını indiriyor. Tamamlanmasını bekle.
+back_step_remove	Aşağıdaki düğmeyle uygulamayı kaldır. Önce 3. adımı oku: bu sayfa uygulamayla birlikte kaybolur.
+back_step_open	Telefonunun dosya uygulamasını aç, “İndirilenler”e git, dosyaya dokun ve yüklemeye izin ver. Ardından bilgisayarlarını yeniden eşle.
+back_remove	Uygulamayı kaldır
+back_retry	Yeniden dene
+back_done	Uygulama %1$s sürümüne döndü.
 notify_blocked	Android bu uygulamanın bildirimlerini engelliyor. Lütfen telefonun ayarlarından izin ver.
 live_update	Canlı ilerleme
 live_update_hint	Oyunlar çalışırken bilgisayarın ne kadar ilerlediğini durum çubuğunda ve kilit ekranında gösterir.
@@ -652,6 +661,91 @@ boom_crash_pc	Geçen sefer bilgisayar hayatta kalamadı.
 boom_crash_app	Geçen sefer program hayatta kalamadı.
 boom_crash_facts	Başlangıç %1$s, dayanma süresi %2$s, en fazla %3$s / %4$s oyun, sondaki boş bellek: %5$s, son başlatılan oyun: %6$s.
 boom_seen	Anladım
+d_rank_known	Steam'in saydığı
+d_rank_learning	Steam'in henüz tanımakta olduğu %1$d oyun burada sayılmaz.
+name_title	Bu cihazın adı
+name_auto	Otomatik: Ayarlar'daki ad, yoksa model
+name_model	Her zaman model
+name_own	Kendi adım
+name_hint	Bilgisayar bu cihazı böyle listeler. Bilgisayarda verilen ad önceliklidir.
+name_sys	Ayarlar'daki ad
+name_none	henüz bilinmiyor
+name_why	Apple, uygulamalara gerçek ad yerine yalnızca "iPhone" der. Ancak Kestirmeler uygulaması adı okuyup aktarabilir. Kendiliğinden güncel kalması için Kestirmeler'de bir otomasyon oluştur: Uygulama, bu uygulama, Açıldığında, Hemen Çalıştır, sonra bu kestirme.
+name_step1	Yeni bir kestirme oluştur (aşağıdaki düğme).
+name_step2	Aygıt ayrıntıları eylemini ("Get Device Details") ekle ve aygıt adını seç.
+name_step3	Altına bu uygulamadan "Bu cihazın adını ayarla" eylemini ekle ve adı alana koy.
+name_step4	Bir kez Oynat'a dokun. Bitti.
+name_open	Kestirmeler'i aç
+name_forget	Bu adı unut
+in_name	Bu cihazın adını ayarla
+in_name_text	Bu cihazın adını önceki eylemden alır; böylece bilgisayarda yalnızca "iPhone" yazmaz.
+in_name_is	Ad
+in_name_sum	Bu cihaza %1$s adını ver
+rv_button	Yılın özeti
+rv_title	Personel dosyası %s
+rv_year	Yıl:
+rv_file	PERSONEL DOSYASI
+rv_name	Ad
+rv_name_value	Bilgisayarın
+rv_dept	Bölüm
+rv_dept_value	Gece vardiyası
+rv_since	Kayıt başlangıcı
+rv_hours_big	%s saat
+rv_hours_sub	oynama süresi toplandı, tüm oyunlar birlikte
+rv_clock_sub	gerçekten geçen %s saat içinde
+rv_note_none	Bu yıl için kayıtlı çalışma yok.
+rv_note_since	Saatler %s tarihinden itibaren sayılır. Uygulama daha önce kayıt tutmadığı için hiçbir şey eklenmez.
+rv_note_log	En eski çalışmalar günlükten alındı.
+rv_tab_card	Puantaj
+rv_tab_shift	Vardiyalar
+rv_tab_duty	Görevler
+rv_tab_medal	Ödüller
+rv_tab_letter	Referans
+rv_card_less	az
+rv_card_more	çok
+rv_card_none	kayıt yok
+rv_best_day	En yoğun gün
+rv_day_hours	%2$s: %1$s saat
+rv_days_worked	Görev günleri
+rv_shift_hint	Günün saatine göre toplanan süre
+rv_most	Aynı anda en çok oyun
+rv_factor	Gerçek saat başına saat
+rv_longest	Molasız en uzun vardiya
+rv_games	Görevdeki oyunlar
+rv_game_n	Oyun %s
+rv_unlocked	başarım açıldı
+rv_unlock_games	Kaç oyunda
+rv_unlock_day	En iyi gün
+rv_unlock_value	%2$s: %1$s
+rv_unlock_read	Tarihler Steam’den, %2$s oyundan %1$s tanesi için okundu.
+rv_free	Alınan ücretsiz paketler
+rv_letter_title	Referans mektubu
+rv_l_start	Bilgisayarın %1$s ile %2$s arasında gece vardiyası bölümümüzde çalıştı.
+rv_l_hours	Bu sürede yalnızca %2$s saat geçmesine rağmen %1$s saat çalıştı. Bunu nasıl yaptığını sormamayı tercih ettik.
+rv_l_most	Aynı anda en fazla %s oyuna baktı ve hiçbirini oynamadı.
+rv_l_long	Molasız en uzun vardiyası %s saat sürdü. Sendikaya haber verildi.
+rv_l_unlocked	Dosyada %s başarım var. Bunları kimin hak ettiği bizim bölümümüzü ilgilendirmez.
+rv_l_free	Bu arada eve %s ücretsiz paket götürdü. Hiç ödeme yapmadı, kimse de şikâyet etmedi.
+rv_l_end	Her zaman bizi tamamen memnun edecek şekilde ve sessizce çalıştı, fan hariç.
+rv_sign	Yönetim (o sırada uyuyordu)
+rv_stamp	UZATILDI
+rv_tab_replay	Steam Replay
+rv_rp_from	Sayım başlangıcı
+rv_rp_hours	Tüm oyunların saatleri
+rv_rp_games	Oyunlar
+rv_rp_ach	Başarımlar
+rv_rp_streak	Art arda gün
+rv_rp_sessions	Başlatma sayısı
+rv_rp_new	Yeni oyunlar
+rv_rp_months	Aylık saatler, Steam’in sayımı
+rv_rp_top	En çok oynananlar, Steam’in sayımı
+rv_rp_note	Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar; çevrimdışı oyun ve gizli oyunlar hariçtir. Uygulama yalnızca bu bilgisayarda kendi başlattıklarını sayar. Sayılar bu yüzden farklıdır.
+rv_rp_loading	Steam’e soruluyor …
+rv_rp_signin	Steam, Replay’ini yalnızca sana gösterir. “Free Packages” sayfasında Steam’de oturum aç ve bu dosyayı yeniden aç. Aşağıdaki düğme Replay’i Steam’in kendi sayfasında açar.
+rv_rp_none	Steam bu yıl için Replay vermiyor. Ya yok ya da Steam onu uygulamaya göstermiyor. Aşağıdaki düğme Steam’in sayfasını açar.
+rv_rp_network	Steam’e şu anda ulaşılamıyor. Lütfen daha sonra yeniden dene.
+rv_rp_changed	Steam, uygulamanın anlamadığı bir yanıt verdi. Aşağıdaki düğme Steam’in sayfasını açar.
+rv_rp_open	Steam Replay’i aç
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

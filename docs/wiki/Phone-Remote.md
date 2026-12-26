@@ -76,12 +76,26 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **No more “empty” by mistake:** The page said “The log is empty” even while it was still loading or the PC did not answer. Now it says what is going on and why. On the iPhone the background also fills the whole width again.
 - **Everything adjustable:** Speed (or no show at all), once per visit or every time, green, amber, white or the colour of the app, number of lines, font size and line wrapping.
 
+### The log on the phone is live and as long as you like (5.1.2)
+
+- **In real time:** a new line stands on the phone in the moment the PC writes it, also on the road through your Cloudflare mailbox. Until now whole packs of lines arrived every few seconds.
+- **As many lines as you like:** choose 100, 200, 500, 1000, 2000, 5000 or everything in the log file, right at the top of the log page. Everything rushes through, and even a huge file is on the screen quickly.
+- **The whole log file:** the phone now shows what the PC writes into its log file, not only the lines in the program window. You can switch back, and you can choose live, every 3, 5 or 15 seconds, or only by hand.
+- **What it needs:** PC and phone app from this version on. With an older PC the page looks for new lines every 3 seconds.
+
 ## Android app: rebuilt from the ground up in the Pixel look (4.8.8)
 
 - **Google's own building blocks:** The Android app now uses Google's newest design, Material 3 Expressive: the colours of your wallpaper, large numbers, moving progress waves and real game covers. It looks and moves like the apps of a Pixel phone.
 - **Everything is there again:** Every page, message and setting came along, plus the total hours live with two decimals and a tile for the quick settings. The download shrinks from 58 MB to under 4 MB.
 - **Pair once more:** Install it over the old app and scan the QR code of your PC again. The app reminds you. Nothing changes on the PC. Android 17 also asks whether the app may talk to devices in your home network.
 - **Two real apps:** Both phone apps are now written in the language of their phone, the shared Flutter code is gone. The extra iPhone file for iOS older than 17 therefore ends with v4.8.7.
+
+## The year in review is now on the phone too (5.1.5)
+
+- **Your PC's personnel file, to swipe through:** cover, time card, shifts, duties, awards and letter of reference, with the same numbers as in the desktop app. The stamp comes down here as well, and you can feel it.
+- **With Steam Replay:** Steam's own numbers stand next to those of your PC. The PC asks Steam, so your sign-in stays on the PC.
+- **Where to find it:** on the page “Library” all year round, and around New Year right on the first page of the phone app. You can look back at earlier years too.
+- **Your choices on the PC count here:** hidden names, the sober letter and the page with Steam Replay are taken over. PC and phone app need this version or a newer one.
 
 ## Info board after an internet outage (4.8.9)
 
@@ -94,6 +108,14 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Checked before it installs:** The app compares the file's checksum with GitHub's and its signature with its own. A file that does not match is deleted.
 - **iPhone:** Apple does not let an app installed from a computer replace itself. The app says when there is a new version and leads to the file.
 
+## Android app: back to an older version, and a new name (5.1.3)
+
+- **Back to an older version:** open an older version in the change log of the Android app and tap “Downgrade to …”. A warning says what can go wrong and what you lose. “Continue” stays locked for 10 seconds. The app checks the file from GitHub before it uses it.
+- **From v5.1.3 on, everything stays:** these versions replace each other in both directions, with your paired PCs, settings and messages. The app writes your settings down first and fills in what the old version dropped when you return.
+- **Older than v5.1.3:** Android only allows this after uninstalling, and that deletes the paired PCs, settings and messages on the phone. The app puts the checked file into “Downloads” and shows the three remaining steps. Nothing changes on the PC.
+- **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
+- **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
+
 ## Manage phones: every phone with a key and rights of its own (4.9.5)
 
 - **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.
@@ -101,6 +123,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Signed off means out, on the road too:** Every phone now has a key of its own to the PC and to the Cloudflare mailbox. Until now a new code did not close the mailbox to old phones. The PC asks you to set up an older mailbox once more; the phones notice nothing of it.
 - **No pairing again:** Phones that are already paired go on as before and fetch their key by themselves with the new app. A phone that was signed off says so kindly and offers to pair again.
 - **Without the window too:** `steam-idle phones` does the same on the command line, and an admin phone does it in the phone app.
+
+## Name of this device (5.1.1)
+
+- **No more nameless “iPhone”:** the PC now shows the exact model by itself, for example “iPhone 17 Pro”. Phones that are already paired report it the next time they reach the PC, nobody has to pair again.
+- **The name from the iPhone settings:** Apple hides it from apps. The Shortcuts app may read it and hand it over: *Settings → Name of this device* in the phone app shows the four steps. With an automation it stays up to date by itself.
+- **Or a name of your own:** in the same place you can type one, or always show the model. A name given on the PC comes first.
 
 ## Messenger between PC and phones, end-to-end encrypted (4.9.6)
 

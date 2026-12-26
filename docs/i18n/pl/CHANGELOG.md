@@ -8,6 +8,42 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Dodano – Podsumowanie roku jest teraz także na telefonie
+- **Akta osobowe twojego komputera do przewijania palcem:** okładka, karta pracy, zmiany, zadania, pochwały i świadectwo pracy, z tymi samymi liczbami co w aplikacji na komputer. Pieczątka spada także tutaj i można ją poczuć.
+- **Ze Steam Replay:** liczby ze Steam stoją obok liczb twojego komputera. Steam pyta komputer, więc twoje logowanie zostaje na komputerze.
+- **Gdzie to znaleźć:** przez cały rok na stronie „Biblioteka”, a w okolicach Nowego Roku od razu na pierwszej stronie aplikacji na telefon. Możesz też obejrzeć wcześniejsze lata.
+- **Ustawienia z komputera działają i tutaj:** ukryte nazwy, rzeczowe świadectwo i strona Steam Replay są przejmowane. Komputer i aplikacja na telefon potrzebują tej wersji lub nowszej.
+
+## [5.1.3] – 2026-12-26
+
+### Dodano – Aplikacja na Androida: powrót do starszej wersji i nowa nazwa
+- **Powrót do starszej wersji:** otwórz starszą wersję na liście zmian aplikacji na Androida i dotknij przycisku powrotu. Ostrzeżenie mówi, co może pójść źle i co stracisz. „Dalej” pozostaje zablokowane przez 10 sekund. Aplikacja sprawdza plik z GitHuba przed użyciem.
+- **Od v5.1.3 wszystko zostaje:** te wersje zastępują się w obie strony, razem ze sparowanymi komputerami, ustawieniami i wiadomościami. Aplikacja najpierw zapisuje ustawienia, a po powrocie uzupełnia to, co stara wersja zgubiła.
+- **Starsze niż v5.1.3:** Android pozwala na to dopiero po odinstalowaniu, a to usuwa sparowane komputery, ustawienia i wiadomości z telefonu. Aplikacja umieszcza sprawdzony plik w „Pobrane” i pokazuje trzy pozostałe kroki. Na komputerze nic się nie zmienia.
+- **Automatyczne aktualizacje potem:** domyślnie aplikacja tylko powiadamia o nowych wersjach i nie wraca sama w górę. Wybierzesz to w zaawansowanych ustawieniach aktualizacji aplikacji.
+- **Nowa nazwa:** aplikacja na telefon nazywa się teraz *SIA: Remote Control* na Androidzie i iPhonie, krótko *SIA Remote* pod ikoną. SIA to Steam Idle Automation. Sparowane komputery zostają. Na iPhonie nie ma powrotu, bo Apple na to nie pozwala.
+
+## [5.1.2] – 2026-12-26
+
+### Dodano – Dziennik na telefonie działa na żywo i jest tak długi, jak chcesz
+- **W czasie rzeczywistym:** nowy wiersz pojawia się na telefonie w chwili, gdy komputer go zapisuje, także w drodze przez twoją skrzynkę Cloudflare. Dotąd co kilka sekund przychodziły całe paczki wierszy.
+- **Tyle wierszy, ile chcesz:** wybierz 100, 200, 500, 1000, 2000, 5000 albo cały plik dziennika, u góry strony dziennika. Wszystko przelatuje przez ekran, a nawet ogromny plik pojawia się szybko.
+- **Cały plik dziennika:** telefon pokazuje teraz to, co komputer zapisuje w pliku dziennika, a nie tylko wiersze z okna programu. Możesz wrócić do poprzedniego widoku i wybrać: na żywo, co 3, 5 lub 15 sekund albo tylko ręcznie.
+- **Czego potrzeba:** programu na komputerze i aplikacji od tej wersji. Przy starszym programie strona szuka nowych wierszy co 3 sekundy.
+
+## [5.1.1] – 2026-12-26
+
+### Dodano – iPhone pokazuje własną nazwę, a wybrane miejsca po przecinku działają wszędzie
+- **Koniec z bezimiennym „iPhone”:** komputer sam pokazuje teraz dokładny model, na przykład „iPhone 17 Pro”. Już sparowane telefony zgłoszą go przy następnym kontakcie z komputerem, bez ponownego parowania.
+- **Nazwa z ustawień iPhone’a:** Apple ukrywa ją przed aplikacjami. Aplikacja Skróty może ją odczytać i przekazać: *Ustawienia → Nazwa tego urządzenia* w aplikacji na telefon pokazuje cztery kroki. Z automatyzacją nazwa sama pozostaje aktualna.
+- **Albo własna nazwa:** w tym samym miejscu możesz ją wpisać lub zawsze pokazywać model. Nazwa nadana na komputerze ma pierwszeństwo.
+- **Miejsca po przecinku działają wszędzie:** ustawienie *Miejsca po przecinku* (0 do 6) dotyczy teraz także łącznego czasu gry, na komputerze i w aplikacjach na telefon. Dotąd działało tylko w edytorze statystyk, a suma zawsze miała dwa. Małe karty pozostają krótkie, najwyżej z dwoma.
+- **Nowy widok łącznego czasu gry: „Liczy się dla Steam”.** Pomija gry, które Steam dopiero poznaje, na komputerze i w aplikacjach na telefon, z własnym odliczaniem i celami. Na telefonie widok zmienia dotknięcie wiersza.
+- **Na przeglądzie nic już nie jest ucinane:** w aplikacji na telefon tekst na karcie *Komunikator* można przeczytać do końca, w każdym języku. Długie liczby zmniejszają się, zamiast tracić ostatnie cyfry.
+- **Szybsze parowanie na Macu:** Mac potrafi kilka sekund szukać własnej nazwy. Telefon parowany poza domem już na to nie czeka.
+
 ## [5.1.0] – 2026-12-26
 
 ### Dodano – Parowanie telefonu z dowolnego miejsca, przez dane komórkowe i z włączonym VPN

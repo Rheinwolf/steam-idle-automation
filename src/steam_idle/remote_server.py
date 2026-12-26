@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import os_name, ping_history, remote_details, remote_tls
+from . import log_feed, os_name, ping_history, remote_details, remote_review, remote_tls
 from . import phones as ph
 
 API_VERSION = 1
@@ -40,12 +40,12 @@ CAPABILITIES = (
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
     "action:game_toggle", "otp", "discover",
     "push", "action:push_on", "action:push_off", "action:push_test",
-    "game", "achievements", "details",
+    "game", "achievements", "details", "review",
     "steam_login", "action:steam_login_start", "action:steam_login_cancel",
     "relay",
     "events_wait", "action:notify_test",
     "pings",
-    "log_page",
+    "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
 )
 EVENT_POLL_SECONDS = 5.0
@@ -55,6 +55,7 @@ CHAT = "chat/"                          # so does the messenger (v4.9.6)
 CHAT_MAX = 16384                        # bytes of one of its requests
 EVENT_WAITERS = 48                      # requests that wait at the same time; one more is answered at once
 EVENT_WAIT_STEP = 30.0
+LOG_WAITERS = 16                        # phones that wait for the next line of the log (v5.1.2)
 DEFAULT_PORT = 8765
 DISCOVER_MAGIC = b"SIA-DISCOVER/1"
 DISCOVER_MIN_BYTES = 64     # a request must be at least as big as the answer (no amplification)
@@ -114,16 +115,27 @@ def address_kind(ip: str) -> str:
     return "other"
 
 
-def local_addresses() -> list[tuple[str, str]]:
-    """The PC's IPv4 addresses a phone can use as (ip, kind), home network first."""
-    found: list[str] = []
+_named: list[str] = []          # what the host name last stood for
+
+
+def _look_up_name() -> None:
     try:
-        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
-            ip = info[4][0]
-            if ip not in found:
-                found.append(ip)
+        ips = [str(info[4][0]) for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET)]
     except OSError:
-        pass
+        ips = []
+    _named[:] = dict.fromkeys(ips)
+
+
+def local_addresses(patience: Optional[float] = None) -> list[tuple[str, str]]:
+    """The PC's IPv4 addresses a phone can use as (ip, kind), home network first. ``patience``: a Mac can take five
+    seconds to look up its own name; after so many seconds the answer from last time has to do."""
+    if patience is None:
+        _look_up_name()
+    else:
+        asking = threading.Thread(target=_look_up_name, name="own-addresses", daemon=True)
+        asking.start()
+        asking.join(patience)
+    found = list(_named)
     # The address of the default route (works even when the host name resolves to 127.0.0.1).
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
@@ -425,6 +437,7 @@ class RemoteServer:
         self._failures: dict[str, int] = {}
         self._locked_until: dict[str, float] = {}
         self.feed = EventFeed()
+        self.log_waiters = threading.BoundedSemaphore(LOG_WAITERS)
         self._watch_stop = threading.Event()
         self._watch_thread: Optional[threading.Thread] = None
         self.tls: Optional[remote_tls.CertInfo] = None
@@ -813,6 +826,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(200, bridge.remote_relay(server.encrypted, who.id))
             elif method == "GET" and endpoint == "details" and hasattr(bridge, "remote_details"):
                 self._json(200, bridge.remote_details())
+            elif method == "GET" and endpoint == "review" and hasattr(bridge, "remote_review"):
+                self._json(200, bridge.remote_review(_int(q("year"), 0)))       # v5.1.5
             elif method == "GET" and endpoint in ("game", "achievements") and hasattr(bridge, "remote_details"):
                 # v4.4.8: what the phone shows when a game is tapped
                 appid = _int(q("appid"), 0)
@@ -834,12 +849,27 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             elif endpoint == "log" and not server.may_log(who):
                 self._denied(who, "ph_no_log", "this phone may not see the log")
             elif method == "GET" and endpoint == "log":
-                n = min(1000, max(1, _int(q("n"), 100)))
+                n = max(1, _int(q("n"), 100))
                 if q("page") == "1" and hasattr(bridge, "remote_log_page"):
                     # v4.8.6: numbered, so a phone can load it in pieces and then only ask for what is new
-                    self._json(200, bridge.remote_log_page(n, max(0, _int(q("after"), 0)) if q("after") else None))
+                    after, src = max(0, _int(q("after"), 0)) if q("after") else None, q("src")
+                    wait = min(log_feed.WAIT_MAX, max(0, _int(q("wait"), 0)))
+                    if wait and after is not None and hasattr(bridge, "remote_log_wait") \
+                            and server.log_waiters.acquire(blocking=False):
+                        # v5.1.2: the answer comes with the next line, so the phone shows it at once
+                        try:
+                            bridge.remote_log_wait(after, src, wait, lambda: server.running)
+                        finally:
+                            server.log_waiters.release()
+                        if who.id and server.phones is not None and not server.phones.known(who.id):
+                            self._wrong(True)           # signed off while it waited
+                            return
+                        if not server.may_log(who):
+                            self._denied(who, "ph_no_log", "this phone may not see the log")
+                            return
+                    self._json(200, bridge.remote_log_page(min(log_feed.MAX_PAGE, n), after, **({"src": src} if src else {})))
                     return
-                self._json(200, {"lines": bridge.remote_log(n)})
+                self._json(200, {"lines": bridge.remote_log(min(1000, n))})
             elif endpoint == "pings" and method in ("GET", "POST") and hasattr(bridge, "remote_pings"):
                 # v4.7.2: straight to the history, the window's thread would only add its own waiting time
                 if method == "GET":
@@ -920,8 +950,11 @@ class UiThreadBridge:
     def remote_log(self, n: int) -> list[str]:
         return self._call(lambda: self.inner.remote_log(n))
 
-    def remote_log_page(self, n: int, after: Optional[int] = None) -> dict:
-        return self.inner.remote_log_page(n, after)  # type: ignore[attr-defined]    # it has its own lock
+    def remote_log_page(self, n: int, after: Optional[int] = None, src: str = "") -> dict:
+        return self.inner.remote_log_page(n, after, src)  # type: ignore[attr-defined]    # it has its own lock
+
+    def remote_log_wait(self, after: int, src: str, seconds: float, alive: Callable[[], bool]) -> None:
+        self.inner.remote_log_wait(after, src, seconds, alive)  # type: ignore[attr-defined]
 
     def remote_action(self, action: str, body: dict) -> dict:
         if action == "boom_stop" and hasattr(self.inner, "boom_action"):
@@ -953,6 +986,9 @@ class UiThreadBridge:
 
     def remote_details(self) -> dict:
         return remote_details.overview(self._snapshot())
+
+    def remote_review(self, year: int) -> dict:
+        return remote_review.answer(self._snapshot(), year)
 
     def remote_game(self, appid: int) -> Optional[dict]:
         return remote_details.game(self._snapshot(appid), appid)

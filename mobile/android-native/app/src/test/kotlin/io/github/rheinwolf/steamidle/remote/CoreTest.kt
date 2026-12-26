@@ -5,7 +5,9 @@ import io.github.rheinwolf.steamidle.remote.core.B64
 import io.github.rheinwolf.steamidle.remote.core.Boom
 import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ColumnFilter
+import io.github.rheinwolf.steamidle.remote.core.Day
 import io.github.rheinwolf.steamidle.remote.core.Letter
+import io.github.rheinwolf.steamidle.remote.core.LogFetch
 import io.github.rheinwolf.steamidle.remote.core.LogPage
 import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
@@ -22,10 +24,12 @@ import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RemoteEvent
 import io.github.rheinwolf.steamidle.remote.core.RowKind
 import io.github.rheinwolf.steamidle.remote.core.Secret
+import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.YearReview
 import io.github.rheinwolf.steamidle.remote.core.hex
 import io.github.rheinwolf.steamidle.remote.core.list
 import io.github.rheinwolf.steamidle.remote.core.obj
@@ -40,7 +44,11 @@ import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -208,6 +216,9 @@ class CoreTest {
         assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops
         assertEquals(0.5f, r.share(150.0), 1e-6f)
         assertEquals("1.234,50 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5))
+        assertEquals("1.234,50000 h", io.github.rheinwolf.steamidle.remote.ui.exactHours(1234.5, 5))
+        assertEquals(listOf(2, 5, 0, 6), listOf("{}", """{"decimals":5}""", """{"decimals":0}""", """{"decimals":99}""").map { Rank(JSONObject(it)).decimals })
+        assertEquals(listOf("all", "paid", "known", "all"), listOf("{}", """{"rankPaid":true}""", """{"rankView":"known","rankPaid":true}""", """{"rankView":"x"}""").map { Prefs.of(JSONObject(it)).rankView })
         assertEquals("1 h 30 min", io.github.rheinwolf.steamidle.remote.ui.span(0.0625))
     }
 
@@ -217,25 +228,78 @@ class CoreTest {
         for (bad in listOf("https://s.team.evil/q/1/1", "http://s.team/q/1/1", "https://s.team/q/1/1?x")) assertEquals("", url(bad))
     }
 
-    @Test fun terminal() = runBlocking {
-        val lines = (1..90).map { "10:00:00  Zeile $it" }
-        var run = "r1"; var end = 90
-        val fetch: suspend (Int, Int?) -> LogPage = { n, after ->
-            val from = after ?: (end - n)
-            val to = minOf(end, from + n)
-            LogPage((from until to).map { lines.getOrElse(it) { i -> "neu $i" } }, to, 0, end, run)
+    /** A PC with a log that grows; it waits like the real one when [patient]. */
+    private class LogPc(var end: Int = 90, val patient: Boolean = true) : LogFetch {
+        var run = "r1"; val asked = mutableListOf<Int>()
+        fun line(i: Int) = "10:00:00  Zeile ${i + 1}"
+        override suspend fun get(n: Int, after: Int?, wait: Int): LogPage {
+            asked += wait
+            if (patient) withTimeoutOrNull(wait * 100L) { while (after == end) delay(5) }
+            val from = after ?: maxOf(0, end - n); val to = minOf(end, from + minOf(n, 700))
+            return LogPage((from until to).map(::line), to, 0, end, run, "file", 1_500_000, "all")
         }
-        val term = LogTerminal()
-        term.load(60, 0, { listOf("Weg") }, { "x" }, fetch)
+    }
+
+    @Test fun terminal() = runBlocking {
+        val pc = LogPc(); val term = LogTerminal()
+        term.load(60, 0, { listOf("Weg ${it.src}") }, { "x" }, pc)
         assertEquals(Term.Live, term.phase); assertEquals(60, term.printed); assertEquals(100, term.percent)
-        assertEquals(lines.takeLast(60), term.text.lines())
-        end = 92
-        assertTrue(term.follow(60, fetch)); assertEquals("neu 91", term.text.lines().last()); assertTrue(term.follow(60, fetch)); assertEquals(62, term.printed)
-        run = "r2"
-        assertFalse(term.follow(60, fetch))
-        term.load(60, 0, { emptyList() }, { "weg" }) { _, _ -> throw java.io.IOException() }
+        assertEquals((30 until 90).map(pc::line), term.known()); assertEquals("Weg file", term.rows[1].text)
+        pc.end = 92
+        assertEquals(2, term.follow(0, pc)); assertEquals(pc.line(91), term.known().last()); assertEquals(0, term.follow(0, pc)); assertEquals(62, term.printed)
+        assertEquals(listOf(pc.line(90), pc.line(91)), term.copy(50).lines()) // only what fits, and it says so
+        assertEquals(RowKind.Ok, term.rows.last().kind); assertTrue("2" in term.rows.last().text)
+        pc.run = "r2"
+        assertNull(term.follow(0, pc))
+        val old = LogPc().apply { run = "" } // before v4.8.6: no numbers, always the newest lines
+        term.load(60, 0, { emptyList() }, { "x" }, old); old.end += 2
+        assertEquals(2, term.follow(0, old)); assertEquals(0, term.follow(0, old)); assertEquals(62, term.printed)
+        term.load(60, 0, { emptyList() }, { "weg" }) { _, _, _ -> throw java.io.IOException() }
         assertEquals(Term.Failed, term.phase); assertEquals(RowKind.Failed, term.rows.last().kind)
         assertEquals(listOf("c", "d"), LogTerminal.news(listOf("a", "b"), listOf("b", "c", "d")))
+    }
+
+    @Test fun terminalLoadsEverything() = runBlocking {
+        val pc = LogPc(30_000); val term = LogTerminal()
+        term.load(0, 0, { emptyList() }, { "x" }, pc) // the PC gives 700 lines at most per answer
+        assertEquals(30_000, term.printed); assertEquals((0 until 30_000).map(pc::line), term.known())
+        pc.end = 300
+        val began = System.currentTimeMillis()
+        term.load(0, 400, { emptyList() }, { "x" }, pc)
+        assertTrue(System.currentTimeMillis() - began in 500..3000); assertEquals(300, term.printed)
+        term.load(100, 0, { emptyList() }, { "x" }, pc)
+        repeat(9) { pc.end += 300; term.follow(0, pc) }
+        assertTrue(term.rows.size in 2000..2200); assertEquals(pc.line(pc.end - 1), term.known().last()) // old lines go
+    }
+
+    @Test fun terminalIsLive() = runBlocking {
+        val pc = LogPc(); val term = LogTerminal()
+        term.load(20, 0, { emptyList() }, { "x" }, pc)
+        val job = launch { term.live(0, { 10 }, false, pc) }
+        delay(100); assertEquals(LogTerminal.WAIT, pc.asked.last()) // the question lies there and waits
+        repeat(3) {
+            pc.end++; delay(150)
+            assertEquals(pc.line(pc.end - 1), term.known().last())
+        }
+        val questions = pc.asked.size
+        assertTrue("$questions", questions < 12)
+        pc.end += 10; delay(60); assertTrue(term.known().size in 23..32); delay(700); assertEquals(33, term.known().size) // they come one after the other
+        pc.run = "r2"; pc.end++
+        withTimeout(2000) { job.join() }
+        val old = LogPc(patient = false) // a PC that does not know how to wait is not asked without a break
+        term.load(20, 0, { emptyList() }, { "x" }, old)
+        val before = old.asked.size
+        val second = launch { term.live(0, { 10 }, false, old) }
+        delay(500); assertEquals(before + 1, old.asked.size)
+        second.cancel()
+    }
+
+    @Test fun logSettings() {
+        fun of(j: String) = Prefs.of(JSONObject(j))
+        assertEquals(listOf(100, 500, 500, 1000, 0), listOf(20, 340, 500, 1000, 0).map { of("""{"logLines": $it}""").logLines }) // it was a slider
+        assertEquals(500, Prefs.of(JSONObject()).logLines)
+        val p = Prefs(logLines = 0, logSource = "app", logEvery = -1)
+        assertEquals(p, Prefs.of(p.json())); assertEquals(0, of("""{"logEvery": 7}""").logEvery)
     }
 
     private fun outage(id: Long, state: String = "done", board: Boolean = true) = JSONObject(
@@ -267,5 +331,29 @@ class CoreTest {
         assertNull(netCard(n, 1821 + 86_400)) // after a day the first page is quiet again
         assertEquals("Seit 2 h 5 min kein Internet. Die Spiele laufen weiter.", netCard(n.copy(state = "offline", seconds = 7530)))
         assertEquals(mapOf("a" to 7L), Prefs.of(Prefs(netSeen = mapOf("a" to 7L)).json()).netSeen)
+    }
+
+    /** v5.1.5: the personnel file of the PC. */
+    @Test fun yearInReview() {
+        val r = YearReview(JSONObject("""{"year":2026,"years":[2026,2025],"options":{"steam":true,"animate":false,"compare":false},"since":"2026-12-14","until":"2026-12-20",
+            "seconds":18000,"clock":14400,"factor":1.25,"games":2,"most":2,"longest":14400,"days":{"2026-12-14":10800,"2026-12-15":7200,"2026-02-30":5},
+            "best_day":{"day":"2026-12-14","seconds":10800},"hours":[3600],"top":[{"appid":0,"name":"","seconds":5}],"unlocked":0,"free":3,"unlock_day":null,
+            "replay":{"state":"loading","page":"https://evil.example/replay/2026"}}"""))
+        assertEquals(Day(2026, 12, 14), r.since); assertEquals(2, r.days.size)
+        assertEquals(listOf(1f, 0f, null, null), listOf(14, 20, 21, 13).map { r.share(Day(2026, 12, it)) })
+        assertTrue(r.unknown(Day(2026, 12, 13)) && !r.unknown(Day(2026, 12, 21)))
+        assertEquals(24, r.hours.size); assertEquals(List(12) { 0L }, r.unlockMonths); assertNull(r.unlockDay)
+        assertTrue(r.asking && r.humor && !r.moves); assertNull(r.replay!!.page); assertEquals(Sheet.Replay, r.sheets.last())
+        fun YearReview.said() = letter({ key, args -> "$key ${args.joinToString()}".trim() }, { "${it / 3600}" }, { "$it" }, { "${it.day}." })
+        assertEquals(listOf("rv_l_start 14., 20.", "rv_l_hours 5, 4", "rv_l_most 2", "rv_l_long 4", "rv_l_free 3", "rv_l_end"), r.said())
+        val none = YearReview(JSONObject("{}"))
+        assertEquals(listOf("rv_note_none"), none.said()); assertTrue(none.empty && !none.asking && none.sheets.last() == Sheet.Letter)
+        assertNull(YearReview(JSONObject("""{"since":null,"longest":null,"best_day":null,"replay":null}""")).since)
+        for (bad in listOf("", "2026-1-1", "2026-13-01", "2025-02-29", "x")) assertNull(bad, Day.of(bad))
+        assertEquals(29, Day.length(2028, 2)); assertEquals("Jan", Day.months(java.util.Locale.ENGLISH).first())
+        // the phone's own time zone must not move a day
+        val zone = java.util.TimeZone.getDefault()
+        try { for (id in listOf("Pacific/Kiritimati", "Pacific/Pago_Pago")) { java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(id)); assertEquals("12/14/26", Day(2026, 12, 14).text(java.util.Locale.US)) } }
+        finally { java.util.TimeZone.setDefault(zone) }
     }
 }

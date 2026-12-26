@@ -4,6 +4,24 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [5.1.5] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +9 (`tests/test_remote_review.py`)
+
+## [5.1.2] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
+
+## [5.1.1] – 2026-12-26
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +1 (`tests/test_remote_server.py`)
+
 ## [5.1.0] – 2026-12-26
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

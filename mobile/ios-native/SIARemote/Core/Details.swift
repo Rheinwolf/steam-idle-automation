@@ -68,11 +68,14 @@ struct RankInfo: Equatable {
     var total = 0.0, perDay = 0.0, reached = 0.0
     /// So many games add an hour per hour to `total` (PC v4.8.7+).
     var running = 0
+    /// How many decimals the PC program shows (v5.1.1).
+    var decimals = 2
     var steps: [Step] = []
 
     init() {}
     init(_ j: JSON) {
         total = J.d(j["total_hours"]); perDay = J.d(j["per_day"]); reached = J.d(j["reached"]); running = J.i(j["running"])
+        decimals = min(6, max(0, J.i(j["decimals"], 2)))
         steps = J.ml(j["steps"]).map(Step.init)
     }
 
@@ -129,17 +132,25 @@ struct Details: Equatable {
     var rank: RankInfo?
     /// The same for the games that cost money; nil = the PC has no prices or is older than v4.8.7.
     var paidRank: RankInfo?
+    /// The same without the games Steam "is learning about"; nil = nothing checked yet or a PC older than v5.1.1.
+    var knownRank: RankInfo?
+    /// How many games `knownRank` leaves out.
+    var learning = 0
     /// What Steam Ladder knows, in hours. Its conditions want a link to steamladder.com wherever this is shown.
     var ladderHours: Double?
     var read = Date.now
     var schedule = ScheduleInfo()
+    /// The year the PC looks back on, only around New Year (v5.1.5); else 0.
+    var review = 0
     init() {}
     init(_ j: JSON) {
         stats = (j["stats"] as? JSON).map(LibraryStats.init)
         rank = (j["rank"] as? JSON).map(RankInfo.init)
         paidRank = (J.m(j["rank"])["paid"] as? JSON).map(RankInfo.init)
+        let known = J.m(j["rank"])["known"] as? JSON
+        knownRank = known.map(RankInfo.init); learning = J.i(known?["left_out"])
         ladderHours = J.dn(J.m(J.m(j["rank"])["ladder"])["hours"])
-        schedule = ScheduleInfo(J.m(j["schedule"]))
+        schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
     }
 }
 
@@ -210,6 +221,8 @@ enum Route: Hashable {
     case game(appid: Int, name: String)
     /// The messenger (v4.9.6): all chats, and one of them.
     case chats, talk(id: String)
+    /// The year in review (v5.1.5), open at one of its sheets.
+    case review(ReviewSheet)
 
     /// `steamidle://game/440`, `steamidle://playtime`: used by widgets, the Live Activity and Shortcuts.
     init?(url: URL) {
@@ -225,6 +238,7 @@ enum Route: Hashable {
         case "ping": self = .ping
         case "changelog": self = .changelog
         case "chats": self = .chats
+        case "review": self = .review(ReviewSheet(rawValue: url.lastPathComponent) ?? .cover)
         case "talk":
             let id = url.lastPathComponent
             guard !id.isEmpty, id != "/" else { return nil }
@@ -239,6 +253,7 @@ enum Route: Hashable {
     var url: URL {
         switch self {
         case .game(let id, _): return URL(string: "steamidle://game/\(id)")!
+        case .review(let sheet): return URL(string: "steamidle://review/\(sheet.rawValue)")!
         case .talk(let id): return URL(string: "steamidle://talk/\(id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")")!
         default: return URL(string: "steamidle://\(self)")!
         }

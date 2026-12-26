@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Je pc's
 pcs_empty	Nog geen pc gekoppeld. Open op je pc Instellingen → Telefoonbediening, zet hem aan en scan de QR-code.
 add_pc	Pc toevoegen
@@ -181,7 +181,7 @@ ios_reset_design	Uiterlijk terugzetten naar aanbevolen
 ios_notify_kinds	Waarover melden
 ios_preview	Voorbeeld
 ios_done	Gereed
-ios_app_name	Idle Remote – voor Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Geen officieel product van Valve. Steam is een merk van Valve Corporation.
 ios_what_title	Wat deze app doet
 ios_what_text	Dit is de afstandsbediening voor het gratis programma Steam Idle Automation op je eigen pc. Het programma laat Steam speeltijd tellen zonder dat iemand speelt, kan prestaties ontgrendelen en gratis games ophalen. Deze app toont wat het doet en start of stopt het.
@@ -448,33 +448,19 @@ term_amber	Amber zoals in 1983
 term_white	Wit
 term_app	Kleur van de app
 term_wrap	Lange regels afbreken
-term_way	Weg naar de pc: %1$s
-term_sealed	Versleuteling: %1$s
-term_unsealed	geen
-term_answer	De pc antwoordde na %1$s ms
-term_found	Regels op de pc: %1$s, %2$s worden geladen
-term_done	Regels geladen: %1$s in %2$s s
-term_failed	Niet geladen: %1$s
-term_live	live
-term_reload	Opnieuw laden
-term_pause	Niet meer volgen
-term_resume	Naar de nieuwste regel
-term_copy	Log kopiëren
-term_title	Log als terminal
-term_replay	Laden en doorrazen
-term_once	Eén keer per bezoek aan de pc
-term_always	Elke keer bij het openen
-term_speed	Snelheid
-term_slow	Meeleesbaar
-term_normal	Vlot
-term_fast	Matrix
-term_instant	Meteen, zonder show
-term_color	Kleuren
-term_green	Hackergroen
-term_amber	Amber zoals in 1983
-term_white	Wit
-term_app	Kleur van de app
-term_wrap	Lange regels afbreken
+term_all	Alles
+term_all_long	Alles uit het logbestand
+term_source	Gelezen uit
+term_src_file	Het hele logbestand
+term_src_app	Alleen de regels in het programmavenster
+term_new	Nieuwe regels
+term_now	Live, in realtime
+term_every_s	Elke %1$s seconden
+term_by_hand	Alleen als ik opnieuw laad
+term_file	Logbestand: %1$s MB
+term_important	De pc schrijft er alleen belangrijke regels in
+term_no_file	De pc schrijft geen logbestand, dit zijn de regels uit zijn venster
+term_copied	Regels gekopieerd: %1$s
 # v4.8.8
 back	Terug
 allow	Toestaan
@@ -514,6 +500,29 @@ upd_err_install	Android heeft de update niet geïnstalleerd. %1$s
 upd_iphone	Een iPhone staat niet toe dat een app van de computer zichzelf bijwerkt. Download het bestand op je computer en installeer het zoals de eerste keer, bijvoorbeeld met Sideloadly. Je gekoppelde pc's blijven.
 upd_file	Bestand ophalen
 upd_tell_new	Nieuwe app-versies melden
+back_btn	Terug naar v%1$s …
+back_head	Echt terug van v%1$s naar v%2$s?
+back_looking	v%1$s zoeken op GitHub …
+back_next	Doorgaan
+back_updates	Automatische updates na een downgrade
+back_updates_stay	Uit, maar wel nieuwe versies melden
+back_updates_quiet	Uit, en ook niet naar nieuwe versies zoeken
+back_updates_keep	Laten zoals ze zijn (kan meteen weer de nieuwste halen)
+back_data	Deze oude versie kent nieuwere instellingen misschien niet. Ze kan er een paar negeren, verkeerde waarden tonen of niet goed starten.
+back_swap	De app haalt v%1$s op en vervangt zichzelf ermee. Je gekoppelde pc's, instellingen en berichten blijven. De app sluit daarbij.
+back_note	Daarvoor noteert de app je instellingen. Ga je terug naar v%1$s of nieuwer, dan vult ze aan wat de oude versie kwijtraakte.
+back_gone	Android laat v%1$s deze app niet vervangen: dat kan pas vanaf v%2$s. De app moet eerst verwijderd worden. Dat wist AL haar gegevens op deze telefoon: gekoppelde pc's, instellingen en berichten.
+back_again	Daarna koppel je elke pc opnieuw met zijn QR-code. Op de pc zelf verandert niets: games, speeltijden en instellingen blijven.
+back_climb	v%1$s werkt zichzelf weer bij als je haar apps laat installeren. Wil je erop blijven, zet daar ‘App-updates’ op ‘Uit’.
+back_missing	Op GitHub staat geen afgewerkt Android-bestand van v%1$s.
+back_ready	v%1$s: nog drie stappen
+back_step_file	Het gecontroleerde bestand %1$s staat in de map ‘Downloads’ van deze telefoon. Het blijft daar als de app weg is.
+back_step_web	Je browser haalt het bestand %1$s op. Wacht tot het helemaal binnen is.
+back_step_remove	Verwijder de app met de knop hieronder. Lees eerst stap 3: deze pagina verdwijnt samen met de app.
+back_step_open	Open de bestanden-app van je telefoon, ga naar ‘Downloads’, tik op het bestand en sta de installatie toe. Koppel daarna je pc's opnieuw.
+back_remove	App verwijderen
+back_retry	Opnieuw proberen
+back_done	De app is terug op versie %1$s.
 notify_blocked	Android blokkeert de meldingen van deze app. Sta ze toe in de instellingen van de telefoon.
 live_update	Voortgang live
 live_update_hint	Toont in de statusbalk en op het vergrendelscherm hoe ver de pc is zolang er games draaien.
@@ -652,6 +661,91 @@ boom_crash_pc	De vorige keer overleefde de pc het niet.
 boom_crash_app	De vorige keer overleefde het programma het niet.
 boom_crash_facts	Start %1$s, volgehouden %2$s, tot %3$s van %4$s games, vrij geheugen aan het eind: %5$s, laatst gestarte game: %6$s.
 boom_seen	Begrepen
+d_rank_known	Telt voor Steam
+d_rank_learning	%1$d spellen die Steam nog leert kennen, tellen hier niet mee.
+name_title	Naam van dit apparaat
+name_auto	Automatisch: naam uit Instellingen, anders het model
+name_model	Altijd het model
+name_own	Eigen naam
+name_hint	Zo staat dit apparaat in de lijst op de pc. Een naam die op de pc is gegeven, gaat voor.
+name_sys	Naam uit Instellingen
+name_none	nog onbekend
+name_why	Apple vertelt apps alleen "iPhone" in plaats van de echte naam. De app Opdrachten mag hem wel lezen en doorgeven. Maak in Opdrachten een automatisering om hem vanzelf actueel te houden: App, deze app, Wordt geopend, Voer direct uit, en dan deze opdracht.
+name_step1	Maak een nieuwe opdracht (knop hieronder).
+name_step2	Voeg de actie voor apparaatdetails toe ("Get Device Details") en kies de apparaatnaam.
+name_step3	Voeg daaronder "Naam van dit apparaat instellen" uit deze app toe en zet de naam in het veld.
+name_step4	Tik één keer op Speel af. Klaar.
+name_open	Open Opdrachten
+name_forget	Deze naam vergeten
+in_name	Naam van dit apparaat instellen
+in_name_text	Neemt de naam van dit apparaat over uit de actie ervoor, zodat de pc niet alleen "iPhone" toont.
+in_name_is	Naam
+in_name_sum	Noem dit apparaat %1$s
+rv_button	Jaaroverzicht
+rv_title	Personeelsdossier %s
+rv_year	Jaar:
+rv_file	PERSONEELSDOSSIER
+rv_name	Naam
+rv_name_value	Je pc
+rv_dept	Afdeling
+rv_dept_value	Nachtdienst
+rv_since	In dossier sinds
+rv_hours_big	%s uur
+rv_hours_sub	speeltijd verzameld, alle spellen samen
+rv_clock_sub	in %s uur die echt voorbijgingen
+rv_note_none	Voor dit jaar zijn geen sessies vastgelegd.
+rv_note_since	De uren tellen vanaf %s. Daarvoor legde de app niets vast, dus er komt ook niets bij.
+rv_note_log	De oudste sessies komen uit het logboek.
+rv_tab_card	Prikkaart
+rv_tab_shift	Diensten
+rv_tab_duty	Taken
+rv_tab_medal	Eervol
+rv_tab_letter	Getuigschrift
+rv_card_less	weinig
+rv_card_more	veel
+rv_card_none	geen gegevens
+rv_best_day	Drukste dag
+rv_day_hours	%1$s uur op %2$s
+rv_days_worked	Dagen in dienst
+rv_shift_hint	Verzamelde uren per tijdstip
+rv_most	Meeste spellen tegelijk
+rv_factor	Uren per echt uur
+rv_longest	Langste dienst zonder pauze
+rv_games	Spellen in dienst
+rv_game_n	Spel %s
+rv_unlocked	achievements ontgrendeld
+rv_unlock_games	In hoeveel spellen
+rv_unlock_day	Beste dag
+rv_unlock_value	%1$s op %2$s
+rv_unlock_read	Datums van Steam, gelezen voor %1$s van %2$s spellen.
+rv_free	Gratis pakketten opgehaald
+rv_letter_title	Getuigschrift
+rv_l_start	Je pc werkte van %1$s tot %2$s op onze afdeling Nachtdienst.
+rv_l_hours	In die tijd maakte hij %1$s uur, terwijl er maar %2$s uur voorbijgingen. We hebben maar niet gevraagd hoe.
+rv_l_most	Hij zorgde voor maximaal %s spellen tegelijk en heeft er geen één van gespeeld.
+rv_l_long	Zijn langste dienst zonder pauze duurde %s uur. De ondernemingsraad is op de hoogte.
+rv_l_unlocked	In het dossier staan %s achievements. Wie ze verdiend heeft, is niet onze afdeling.
+rv_l_free	Tussendoor nam hij %s gratis pakketten mee naar huis. Betaald heeft hij nooit, geklaagd heeft niemand.
+rv_l_end	Hij werkte altijd tot onze volle tevredenheid en was erg stil, op de ventilator na.
+rv_sign	De directie (sliep op dat moment)
+rv_stamp	VERLENGD
+rv_tab_replay	Steam Replay
+rv_rp_from	Geteld vanaf
+rv_rp_hours	Uren van alle games
+rv_rp_games	Games
+rv_rp_ach	Achievements
+rv_rp_streak	Dagen op rij
+rv_rp_sessions	Keer gestart
+rv_rp_new	Nieuwe games
+rv_rp_months	Uren per maand, geteld door Steam
+rv_rp_top	Meest gespeeld, geteld door Steam
+rv_rp_note	Steam telt van 1 januari tot en met 14 december op al je apparaten, zonder offline spelen en privégames. De app telt alleen wat hij op deze pc heeft gestart. Daarom verschillen de getallen.
+rv_rp_loading	Steam wordt gevraagd …
+rv_rp_signin	Steam laat je Replay alleen aan jou zien. Meld je op de pagina ‘Free Packages’ aan bij Steam en open dit dossier opnieuw. De knop hieronder opent de Replay op de pagina van Steam.
+rv_rp_none	Steam geeft geen Replay voor dit jaar. Er is er geen, of Steam laat hem niet aan de app zien. De knop hieronder opent de pagina van Steam.
+rv_rp_network	Steam is nu niet bereikbaar. Probeer het later opnieuw.
+rv_rp_changed	Steam antwoordde op een manier die de app niet begrijpt. De knop hieronder opent de pagina van Steam.
+rv_rp_open	Steam Replay openen
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

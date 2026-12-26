@@ -76,12 +76,26 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Kein falsches „leer“ mehr:** Die Seite sagte „Das Protokoll ist leer“, auch wenn sie noch lud oder der PC nicht antwortete. Jetzt steht da, was gerade passiert und woran es liegt. Auf dem iPhone füllt der Hintergrund außerdem wieder die ganze Breite.
 - **Alles einstellbar:** Tempo (oder ganz ohne Show), einmal je Besuch oder jedes Mal, Grün, Bernstein, Weiß oder die Farbe der App, Zeilenzahl, Schriftgröße und Zeilenumbruch.
 
+### Das Protokoll am Handy ist live und so lang, wie du willst (5.1.2)
+
+- **In Echtzeit:** Eine neue Zeile steht in dem Moment auf dem Handy, in dem der PC sie schreibt, auch unterwegs über dein Cloudflare-Postfach. Bisher kamen alle paar Sekunden ganze Pakete von Zeilen auf einmal.
+- **So viele Zeilen, wie du willst:** Wähle oben auf der Protokoll-Seite 100, 200, 500, 1000, 2000, 5000 oder alles aus der Logdatei. Alles rauscht durch, und auch eine riesige Datei steht schnell auf dem Bildschirm.
+- **Die ganze Logdatei:** Das Handy zeigt jetzt, was der PC in seine Logdatei schreibt, nicht nur die Zeilen im Programmfenster. Du kannst zurückschalten und zwischen live, alle 3, 5 oder 15 Sekunden und nur von Hand wählen.
+- **Was es braucht:** PC und Handy-App ab dieser Version. Bei einem älteren PC sieht die Seite alle 3 Sekunden nach neuen Zeilen.
+
 ## Android-App: von Grund auf neu im Pixel-Look (4.8.8)
 
 - **Googles eigene Bausteine:** Die Android-App nutzt jetzt Googles neuestes Design, Material 3 Expressive: die Farben deines Hintergrundbilds, große Zahlen, bewegte Fortschrittswellen und echte Spielbilder. Sie sieht aus und bewegt sich wie die Apps auf einem Pixel.
 - **Alles ist wieder da:** Jede Seite, Meldung und Einstellung ist mitgekommen, dazu die Gesamtstunden live mit zwei Nachkommastellen und eine Kachel für die Schnelleinstellungen. Der Download schrumpft von 58 MB auf unter 4 MB.
 - **Einmal neu koppeln:** Installiere sie über die alte App und scanne den QR-Code deines PCs noch einmal. Die App erinnert dich daran. Am PC ändert sich nichts. Android 17 fragt außerdem, ob die App mit Geräten in deinem Heimnetz sprechen darf.
 - **Zwei echte Apps:** Beide Handy-Apps sind jetzt in der Sprache ihres Handys geschrieben, der gemeinsame Flutter-Code ist weg. Die zusätzliche iPhone-Datei für iOS unter 17 endet deshalb mit v4.8.7.
+
+## Den Jahresrückblick gibt es jetzt auch am Handy (5.1.5)
+
+- **Die Personalakte deines PCs zum Durchwischen:** Deckblatt, Stechkarte, Schichten, Einsätze, Ehrungen und Arbeitszeugnis, mit denselben Zahlen wie in der Desktop-App. Auch der Stempel saust herunter, und du spürst ihn.
+- **Mit Steam Replay:** Die Zahlen von Steam stehen neben denen deines PCs. Der PC fragt Steam, deine Anmeldung bleibt also auf dem PC.
+- **Wo du ihn findest:** das ganze Jahr auf der Seite „Bibliothek“ und rund um Silvester gleich auf der ersten Seite der Handy-App. Auch frühere Jahre kannst du dir ansehen.
+- **Was du am PC eingestellt hast, gilt auch hier:** versteckte Spielnamen, das nüchterne Zeugnis und die Seite mit Steam Replay werden übernommen. PC und Handy-App brauchen diese oder eine neuere Version.
 
 ## Info-Tafel nach einem Internet-Ausfall (4.8.9)
 
@@ -94,6 +108,14 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Geprüft, bevor sie installiert:** Die App vergleicht die Prüfsumme der Datei mit der von GitHub und die Signatur mit ihrer eigenen. Passt etwas nicht, wird die Datei gelöscht.
 - **iPhone:** Apple lässt nicht zu, dass sich eine vom Computer installierte App selbst ersetzt. Die App sagt, wenn es eine neue Version gibt, und führt zur Datei.
 
+## Android-App: zurück zu einer älteren Version, und ein neuer Name (5.1.3)
+
+- **Zurück zu einer älteren Version:** Öffne in der Änderungsliste der Android-App eine ältere Version und tippe auf „Downgrade auf …“. Eine Warnung sagt dir, was schiefgehen kann und was du verlierst. „Weiter“ bleibt 10 Sekunden gesperrt. Die App prüft die Datei von GitHub, bevor sie sie benutzt.
+- **Ab v5.1.3 bleibt alles da:** Diese Versionen ersetzen sich in beide Richtungen, mit gekoppelten PCs, Einstellungen und Nachrichten. Die App schreibt sich deine Einstellungen vorher auf und ergänzt bei der Rückkehr, was die alte Version vergessen hat.
+- **Älter als v5.1.3:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
+- **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
+- **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
+
 ## Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten (4.9.5)
 
 - **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.
@@ -101,6 +123,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Abgemeldet heißt draußen, auch unterwegs:** Jedes Handy hat jetzt einen eigenen Schlüssel zum PC und zum Cloudflare-Postfach. Bisher hat ein neuer Code das Postfach für alte Handys nicht geschlossen. Ein älteres Postfach lässt der PC einmal neu einrichten, die Handys merken davon nichts.
 - **Kein neues Koppeln:** Bereits gekoppelte Handys laufen weiter und holen sich ihren Schlüssel mit der neuen App von selbst. Ein abgemeldetes Handy sagt es freundlich und bietet neues Koppeln an.
 - **Auch ohne Fenster:** `steam-idle phones` kann dasselbe auf der Kommandozeile, ein Admin-Handy in der Handy-App.
+
+## Name dieses Geräts (5.1.1)
+
+- **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
+- **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
+- **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
 
 ## Messenger zwischen PC und Handys, Ende-zu-Ende verschlüsselt (4.9.6)
 

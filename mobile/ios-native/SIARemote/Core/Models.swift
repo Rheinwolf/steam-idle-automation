@@ -61,13 +61,15 @@ struct PC: Codable, Equatable, Identifiable {
     var gone: Bool = false
     /// Which way on the road [relay] stands for, as the PC names it.
     var road: String = ""
+    /// Name, model, iOS and app version as the PC heard them last (v5.1.1).
+    var told: String = ""
 
     init(id: String, host: String, port: Int, token: String, name: String? = nil) {
         self.id = id; self.host = host; self.port = port; self.token = token; self.name = name ?? host
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, host, port, token, name, app, os, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay, key, phone, gone, road
+        case id, host, port, token, name, app, os, version, notify, lastSeq, fp, secret, offlineAlarm, offlineMinutes, lastOkMs, offlineAlerted, relay, key, phone, gone, road, told
     }
 
     init(from decoder: Decoder) throws {
@@ -93,6 +95,7 @@ struct PC: Codable, Equatable, Identifiable {
         phone = (try? c.decode(String.self, forKey: .phone)) ?? ""
         gone = (try? c.decode(Bool.self, forKey: .gone)) ?? false
         road = (try? c.decode(String.self, forKey: .road)) ?? ""
+        told = (try? c.decode(String.self, forKey: .told)) ?? ""
     }
 
     var encrypted: Bool { !fp.isEmpty }
@@ -125,6 +128,8 @@ struct Ping {
     var canRelay: Bool { capabilities.contains("relay") }
     /// The PC answers `details`, `game` and `achievements` (v4.4.8+).
     var canDetails: Bool { capabilities.contains("details") }
+    /// The PC hands out its year in review (v5.1.5+).
+    var canReview: Bool { capabilities.contains("review") }
     /// The PC keeps a history of the pings and measures the way to the phone (v4.7.2+).
     var canPings: Bool { capabilities.contains("pings") }
 

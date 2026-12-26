@@ -46,13 +46,14 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
-| GET | `/api/v1/log?page=1&n=25&after=N` (4.8.6) | ✔ | the log in numbered pieces (see below) |
+| GET | `/api/v1/log?page=1&n=25&after=N` (4.8.6) | ✔ | the log in numbered pieces, `src` and `wait` since 5.1.2 (see below) |
 | GET | `/api/v1/events?since=N&wait=S` | ✔ | events after sequence number `N`; `wait` (4.7.5) holds the answer until there is news |
 | GET | `/api/v1/push` (4.3.1) | ✔ | push messages through ntfy (see below) |
 | GET | `/api/v1/steam_login` (4.4.6) | ✔ | the Steam sign-in handed to the phone (see below) |
 | GET | `/api/v1/details` (4.4.8) | ✔ | statistics, playtime goals, schedule, playtime check, Steam events (see below) |
 | GET | `/api/v1/game?appid=N` (4.4.8) | ✔ | everything about one game (`404`: not in the library) |
 | GET | `/api/v1/achievements?appid=N` (4.4.8) | ✔ | names, unlock times and worldwide rates of one game's achievements |
+| GET | `/api/v1/review?year=N` (5.1.5) | ✔ | the year in review, with Steam Replay (see below) |
 | GET · POST | `/api/v1/pings` (4.7.2) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/phones` (4.9.5) | ✔ | the paired phones, bringing a key of one's own, managing (see below) |
 | GET · POST | `/api/v1/chat/…` (4.9.6) | ✔ | the messenger: sealed letters between the PC and the phones (see below) |
@@ -69,6 +70,12 @@ Announced as `log_page` in `capabilities` (4.8.6). Every line has a number that 
 ```
 
 `lines` (newest first) are the numbers `from` up to but not including `to`; `start` … `end` is what the PC still has. With `after=N` the piece begins at number `N`, without it the newest `n` lines come. Begin with `n=1` to learn `end`, then go up from `end - wanted` with `after=<to of the last piece>`. When `run` changes, the PC program was started again and the numbers began anew: load again. After a start the last lines of the run before are there too, read from the log file. An older PC ignores `page` and answers without `run`.
+
+**Live, and the whole file (5.1.2, capability `log_live`):**
+
+- `src=file` reads the log file of the PC (`steam_idle.log`, split parts included) instead of the lines in the program window, cleaned of secrets like everything that leaves the PC. The answer then also holds `"src": "file"`, `size` (bytes) and `level` (`important` or `all`). When the PC writes no log file, it answers with `"src": "app"` and the lines of its window. Each source has a `run` and numbers of its own.
+- `n` may be up to 5000. A piece can hold fewer lines than asked for, because an answer has to fit into a letter: always go on from `to`.
+- `wait=S` (at most 12 seconds) together with `after=<end>`: the PC answers as soon as the next line is written, or after `S` seconds with an empty list. This also works through the mailbox. If an empty answer comes back at once, the PC did not wait (an older one, or 16 requests are waiting already): then ask every few seconds instead. Through the mailbox leave some time between two questions, because a free Cloudflare account has a daily limit.
 
 ### `GET /api/v1/ping`
 
@@ -148,6 +155,32 @@ Query: `list` = `playtime` | `achievements` | `free`, `filter`, `q` (name or app
 
 Answer: `{"total": 410, "offset": 0, "items": [ … ]}`. Playtime and achievements items look like the `active` entries above; `state` is `running`, `queued`, `done` or `excluded`. Free items: `{"appid", "subid", "name", "state", "detail", "achievements"}` with `state` `waiting`, `claiming`, `cooldown`, `claimed` or `skipped`.
 
+### `GET /api/v1/review?year=N` (5.1.5)
+
+Announced as `review` in `capabilities`. The numbers of the PC's "personnel file", without any words: what the PC recorded, nothing estimated. Without `year`, or with a year nothing is known about, the PC picks the one to look back on; `year` in the answer says which.
+
+```jsonc
+{
+  "year": 2026, "years": [2026, 2025],                              // years to choose from
+  "options": {"names": true, "humor": true, "animate": true, "steam": true, "compare": true},   // set on the PC
+  "since": "2026-07-19", "until": "2026-12-26", "from_log": false,  // null = no records; from_log: the oldest runs come from the log
+  "seconds": 75384000, "clock": 10548000, "factor": 7.15,           // playtime of all games · time that really went by · their ratio
+  "runs": 1861, "games": 15, "most": 15, "longest": 126000,         // most games at once · longest shift in seconds or null
+  "days": {"2026-07-19": 210394}, "best_day": {"day": "2026-12-12", "seconds": 746411},
+  "hours": [/* 24 × seconds, by time of day */],
+  "top": [{"appid": 570, "name": "…", "seconds": 5043600}],
+  "unlocked": 127, "unlocked_games": 9, "unlock_months": [/* 12 numbers */], "unlock_day": {"day": "2026-08-04", "count": 6},
+  "unlock_read": 9, "unlock_total": 9, "free": 47,                  // unlock times known for so many of so many games · free packages
+  "replay": {"state": "ready", "page": "https://store.steampowered.com/replay/2026", "seconds": 61200000, "sessions": 9120, "games": 912,
+             "new_games": 143, "achievements": 2210, "streak": 214, "months": [/* 12 × seconds */], "top": [/* as above */]}
+}
+```
+
+- Days are days of the PC's clock and go out as text. Do not turn them into a moment, or a phone in another time zone shows the wrong day.
+- When the PC hides the names (`names: false`), `appid` is 0 and `name` is empty.
+- `replay` is `null` when it is switched off on the PC. Its `state` is `ready`, `loading`, `signin` (the PC is not signed in to Steam), `none` (no Replay for this year), `network` or `changed` (Steam answered in an unknown way); only `ready` has numbers. The PC asks Steam beside the answer, because that can take longer than a phone waits: while it says `loading`, ask again every 3 seconds.
+- `months` is empty when it is switched off on the PC. The page only ever leads to `store.steampowered.com/replay/…`.
+
 ### Detail pages (4.4.8)
 
 Announced as `details`, `game` and `achievements` in `capabilities`. The PC answers from its own files; only `achievements` may ask Steam, and it remembers the answer for 30 minutes. Hours are decimal hours, times are Unix seconds, money is in `currency`. **Any part can be `null`** when the PC does not know it (no price loaded, no library yet).
@@ -166,18 +199,22 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
               "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
     "closest": [{"appid": 440, "name": "…", "hours": 9.5, "price": 9.99, "per_hour": 1.05}], "worst": []
   },
-  "rank": {"total_hours": 18420.43, "running": 32, "games": 1249,          // 4.8.7: two decimals, running, games
+  "rank": {"total_hours": 18420.433333, "decimals": 2,                      // 5.1.1: more digits, and how many of them the PC shows (0 to 6)
+           "running": 32, "games": 1249,                                    // 4.8.7
            "title": 3, "per_day": 768.0, "source": "measured", "reached": 18000, "limit": null,
            "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}],
            "paid": {/* 4.8.7: the same fields for the games that cost money; null = no prices on the PC yet */},
+           "known": {"left_out": 412 /* 5.1.1: the same fields without the games Steam "is learning about" (so many); null = nothing checked yet */},
            "ladder": {"at": 1798165012, "hours": 12185.92}},                 // 4.8.7: what Steam Ladder knows; null = off
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4},
-  "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []}
+  "steam_events": {"mode": "sale", "running": true, "items_total": 14, "items_earned": 6, "ends": 1798700000, "events": []},
+  "review": 2026                                                            // 5.1.5: the year to look back on, only around New Year; else null
 }
 ```
 
-Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank` and `rank.paid` alike. Ask again
+Live hours on the phone (4.8.7): `total_hours + running × seconds since the answer / 3600`, for `rank`, `rank.paid` and `rank.known` alike. Show it with
+`decimals` places, the setting of the PC program (missing before 5.1.1: 2). Ask again
 once a minute and stop counting after ten minutes without an answer. A page that shows `ladder` or a step with `place > 0` must link to
 <https://steamladder.com/> (a condition of their API).
 
@@ -342,6 +379,8 @@ POST /api/v1/phones
 
 The same secret sent again is the same phone, so a lost answer does no harm. From then on the phone signs in with
 `Authorization: SIA-PHONE <id> <8 digits>`; the digits are the [one-time code](#one-time-codes-totp) made from its own secret.
+A phone whose name, system or app version changed sends `join` again with the same secret; the PC then shows the new facts (the iPhone
+app does so since 5.1.1). A name given on the PC (`alias`) stays in front.
 Phones paired before 4.9.5 do the same on their first contact, nobody has to scan again. A client that never joins keeps
 working with the shared code and has the rights of `remote_new_role`.
 

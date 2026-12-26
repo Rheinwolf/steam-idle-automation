@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	あなたのPC
 pcs_empty	まだPCがペアリングされていません。PCで「設定 → スマホリモコン」を開いてオンにし、QRコードをスキャンしてください。
 add_pc	PCを追加
@@ -181,7 +181,7 @@ ios_reset_design	デザインを推奨値に戻す
 ios_notify_kinds	通知する内容
 ios_preview	プレビュー
 ios_done	完了
-ios_app_name	Idle Remote – Steam用
+ios_app_name	SIA: Remote Control
 ios_not_valve	Valveの公式製品ではありません。SteamはValve Corporationの商標です。
 ios_what_title	このアプリの機能
 ios_what_text	自分のPCで動く無料プログラム「Steam Idle Automation」のリモコンです。このプログラムは、誰も遊んでいなくてもSteamにプレイ時間を記録させ、実績の解除や無料ゲームの受け取りもできます。このアプリは動作状況を表示し、開始や停止を行います。
@@ -448,33 +448,19 @@ term_amber	1983 年風アンバー
 term_white	白
 term_app	アプリの色
 term_wrap	長い行を折り返す
-term_way	PC への経路：%1$s
-term_sealed	暗号化：%1$s
-term_unsealed	なし
-term_answer	PC の応答：%1$s ミリ秒
-term_found	PC 上の行数：%1$s、読み込み：%2$s
-term_done	読み込んだ行数：%1$s（%2$s 秒）
-term_failed	読み込めませんでした：%1$s
-term_live	ライブ
-term_reload	再読み込み
-term_pause	追従を止める
-term_resume	最新の行へ
-term_copy	ログをコピー
-term_title	ターミナル風ログ
-term_replay	読み込んで流す
-term_once	PC を開くたびに 1 回
-term_always	ログを開くたび
-term_speed	速さ
-term_slow	読める速さ
-term_normal	速い
-term_fast	Matrix
-term_instant	すぐに（演出なし）
-term_color	色
-term_green	ハッカーグリーン
-term_amber	1983 年風アンバー
-term_white	白
-term_app	アプリの色
-term_wrap	長い行を折り返す
+term_all	すべて
+term_all_long	ログファイルのすべて
+term_source	読み込み元
+term_src_file	ログファイル全体
+term_src_app	プログラムのウィンドウの行のみ
+term_new	新しい行
+term_now	ライブ（リアルタイム）
+term_every_s	%1$s 秒ごと
+term_by_hand	再読み込みしたときのみ
+term_file	ログファイル: %1$s MB
+term_important	PC は重要な行だけを書き込んでいます
+term_no_file	PC はログファイルを書いていません。これはウィンドウの行です
+term_copied	コピーした行: %1$s
 # v4.8.8
 back	戻る
 allow	許可
@@ -514,6 +500,29 @@ upd_err_install	Android が更新をインストールしませんでした。%1
 upd_iphone	iPhone では、パソコンから入れたアプリが自分を更新することはできません。パソコンでファイルをダウンロードし、最初と同じ方法（Sideloadly など）でインストールしてください。ペアリングした PC はそのまま残ります。
 upd_file	ファイルを入手
 upd_tell_new	新しいバージョンを知らせる
+back_btn	v%1$s に戻す …
+back_head	本当に v%1$s から v%2$s に戻しますか？
+back_looking	GitHub で v%1$s を検索中 …
+back_next	続行
+back_updates	以前のバージョンに戻した後の自動アップデート
+back_updates_stay	オフ、ただし新しいバージョンは知らせる
+back_updates_quiet	オフ、新しいバージョンも探さない
+back_updates_keep	そのままにする（すぐ最新に戻ることがあります）
+back_data	この古いバージョンは新しい設定を知らない可能性があります。一部の設定が無視されたり、誤った値が表示されたり、正しく起動しないことがあります。
+back_swap	アプリが v%1$s をダウンロードし、自分自身を置き換えます。ペアリングした PC、設定、メッセージは残ります。その間アプリは閉じます。
+back_note	その前に、アプリが設定を控えておきます。v%1$s 以降に戻ると、古いバージョンが失った設定を補います。
+back_gone	Android では v%1$s でこのアプリを置き換えられません。可能なのは v%2$s 以降だけです。先にアプリをアンインストールする必要があり、このスマホにあるアプリのデータは【すべて】消えます：ペアリングした PC、設定、メッセージ。
+back_again	その後、各 PC を QR コードでもう一度ペアリングします。PC 側は何も変わりません。ゲーム、プレイ時間、設定は残ります。
+back_climb	v%1$s は、アプリのインストールを許可すると再び自動で更新されます。そのまま使うには、そこで「アプリの更新」を「オフ」にしてください。
+back_missing	GitHub に v%1$s の完成した Android ファイルがありません。
+back_ready	v%1$s：あと 3 ステップ
+back_step_file	確認済みのファイル %1$s は、このスマホの「ダウンロード」フォルダーにあります。アプリを消しても残ります。
+back_step_web	ブラウザーがファイル %1$s をダウンロードしています。完了するまで待ってください。
+back_step_remove	下のボタンでアプリをアンインストールします。先にステップ 3 を読んでください。このページはアプリと一緒に消えます。
+back_step_open	スマホのファイルアプリで「ダウンロード」を開き、ファイルをタップしてインストールを許可します。その後 PC をもう一度ペアリングしてください。
+back_remove	アプリをアンインストール
+back_retry	もう一度試す
+back_done	アプリはバージョン %1$s に戻りました。
 notify_blocked	Androidがこのアプリの通知をブロックしています。スマホの設定で許可してください。
 live_update	進み具合をライブ表示
 live_update_hint	ゲームの実行中、PCの進み具合をステータスバーとロック画面に表示します。
@@ -652,6 +661,91 @@ boom_crash_pc	前回、PCは生き残れませんでした。
 boom_crash_app	前回、プログラムは生き残れませんでした。
 boom_crash_facts	開始 %1$s、持ちこたえた時間 %2$s、最大 %3$s / %4$s 本、最後の空きメモリ：%5$s、最後に開始したゲーム：%6$s。
 boom_seen	了解
+d_rank_known	Steam が数える分
+d_rank_learning	Steam がまだ学習中の %1$d 本はここでは数えません。
+name_title	このデバイスの名前
+name_auto	自動：「設定」の名前、なければ機種名
+name_model	常に機種名
+name_own	自分で付けた名前
+name_hint	PCの一覧にはこの名前で表示されます。PC側で付けた名前が優先されます。
+name_sys	「設定」の名前
+name_none	まだ不明
+name_why	Appleはアプリに本当の名前ではなく「iPhone」とだけ伝えます。ただし「ショートカット」アプリは名前を読み取って渡せます。自動で最新に保つには、「ショートカット」でオートメーションを作成します：アプリ、このアプリ、開いている、すぐに実行、そしてこのショートカット。
+name_step1	新しいショートカットを作成します（下のボタン）。
+name_step2	デバイスの詳細を取得するアクション（Get Device Details）を追加し、デバイス名を選びます。
+name_step3	その下にこのアプリの「このデバイスの名前を設定」を追加し、欄にデバイス名を入れます。
+name_step4	再生を1回タップすれば完了です。
+name_open	「ショートカット」を開く
+name_forget	この名前を忘れる
+in_name	このデバイスの名前を設定
+in_name_text	前のアクションからこのデバイスの名前を受け取り、PCに「iPhone」とだけ表示されないようにします。
+in_name_is	名前
+in_name_sum	このデバイスを%1$sと呼ぶ
+rv_button	年間まとめ
+rv_title	人事ファイル %s
+rv_year	年:
+rv_file	人事ファイル
+rv_name	氏名
+rv_name_value	あなたのPC
+rv_dept	所属
+rv_dept_value	夜勤部
+rv_since	記録開始日
+rv_hours_big	%s 時間
+rv_hours_sub	全ゲーム合計で貯めたプレイ時間
+rv_clock_sub	実際に過ぎたのは %s 時間
+rv_note_none	この年の記録はありません。
+rv_note_since	時間は %s から数えています。それ以前はアプリが記録していなかったため、何も加えていません。
+rv_note_log	最も古い記録はログから取り込みました。
+rv_tab_card	タイムカード
+rv_tab_shift	シフト
+rv_tab_duty	担当
+rv_tab_medal	表彰
+rv_tab_letter	推薦状
+rv_card_less	少ない
+rv_card_more	多い
+rv_card_none	記録なし
+rv_best_day	いちばん働いた日
+rv_day_hours	%2$sに %1$s 時間
+rv_days_worked	勤務日数
+rv_shift_hint	時刻別に貯めた時間
+rv_most	同時に動かした最多ゲーム数
+rv_factor	実際の1時間あたりの時間
+rv_longest	休みなしの最長シフト
+rv_games	稼働したゲーム
+rv_game_n	ゲーム %s
+rv_unlocked	解除した実績
+rv_unlock_games	対象ゲーム数
+rv_unlock_day	最も多かった日
+rv_unlock_value	%2$sに %1$s
+rv_unlock_read	日付はSteamのもので、%2$s 本中 %1$s 本を読み込み済みです。
+rv_free	受け取った無料パッケージ
+rv_letter_title	推薦状
+rv_l_start	あなたのPCは %1$s から %2$s まで、当社の夜勤部に勤務しました。
+rv_l_hours	その間に %1$s 時間分働きましたが、実際に過ぎたのは %2$s 時間だけです。方法はあえて聞いていません。
+rv_l_most	同時に最大 %s 本のゲームを担当し、そのうち1本も遊びませんでした。
+rv_l_long	休みなしの最長シフトは %s 時間でした。労働組合には報告済みです。
+rv_l_unlocked	ファイルには %s 個の実績があります。誰の手柄かは当部署の管轄外です。
+rv_l_free	ついでに無料パッケージを %s 個持ち帰りました。一度も支払っていませんが、苦情もありません。
+rv_l_end	その働きぶりには常に大変満足しており、ファンの音を除けばとても静かでした。
+rv_sign	経営陣（当時は就寝中）
+rv_stamp	契約更新
+rv_tab_replay	Steam Replay
+rv_rp_from	集計開始
+rv_rp_hours	全ゲームの時間
+rv_rp_games	ゲーム
+rv_rp_ach	実績
+rv_rp_streak	連続日数
+rv_rp_sessions	起動回数
+rv_rp_new	新しいゲーム
+rv_rp_months	月ごとの時間（Steam の集計）
+rv_rp_top	最も遊んだゲーム（Steam の集計）
+rv_rp_note	Steam は 1 月 1 日から 12 月 14 日まで、すべてのデバイスを集計します。オフラインのプレイと非公開のゲームは含みません。アプリが数えるのは、この PC でアプリが起動した分だけです。そのため数字は異なります。
+rv_rp_loading	Steam に問い合わせ中 …
+rv_rp_signin	Steam は Replay を本人にだけ表示します。「Free Packages」のページで Steam にログインしてから、このファイルを開き直してください。下のボタンで Steam のページの Replay を開けます。
+rv_rp_none	この年の Replay は Steam から取得できません。Replay がないか、Steam がアプリに表示していません。下のボタンで Steam のページを開けます。
+rv_rp_network	現在 Steam に接続できません。後でもう一度お試しください。
+rv_rp_changed	Steam の応答をアプリが理解できませんでした。下のボタンで Steam のページを開けます。
+rv_rp_open	Steam Replay を開く
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

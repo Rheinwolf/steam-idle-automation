@@ -33,3 +33,7 @@
 "in_open_game_text" = "Opent de pagina van een game in de app.";
 "in_start_playtime" = "Speeltijd starten";
 "in_stop_playtime" = "Speeltijd stoppen";
+"in_name" = "Naam van dit apparaat instellen";
+"in_name_text" = "Neemt de naam van dit apparaat over uit de actie ervoor, zodat de pc niet alleen \"iPhone\" toont.";
+"in_name_is" = "Naam";
+"in_name_sum ${name}" = "Noem dit apparaat ${name}";

@@ -76,12 +76,26 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yanlışlıkla “boş” demek yok:** Sayfa, hâlâ yüklenirken veya bilgisayar yanıt vermezken bile “Günlük boş” diyordu. Artık ne olduğunu ve nedenini söylüyor. iPhone'da arka plan da yeniden tüm genişliği dolduruyor.
 - **Her şey ayarlanabilir:** Hız (ya da hiç gösteri yok), ziyaret başına bir kez veya her seferinde, yeşil, kehribar, beyaz ya da uygulamanın rengi, satır sayısı, yazı boyutu ve satır kaydırma.
 
+### Telefondaki günlük canlı ve istediğiniz kadar uzun (5.1.2)
+
+- **Gerçek zamanlı:** yeni bir satır, PC onu yazdığı anda telefonda görünür, yoldayken Cloudflare posta kutunuz üzerinden de. Şimdiye kadar birkaç saniyede bir toplu hâlde satırlar geliyordu.
+- **İstediğiniz kadar satır:** günlük sayfasının üstünden 100, 200, 500, 1000, 2000, 5000 ya da günlük dosyasının tamamını seçin. Hepsi ekrandan akıp geçer, dev bir dosya bile hızla görünür.
+- **Günlük dosyasının tamamı:** telefon artık yalnızca program penceresindeki satırları değil, PC’nin günlük dosyasına yazdıklarını gösterir. Eskisine dönebilir ve canlı, 3, 5 ya da 15 saniyede bir veya yalnızca elle seçebilirsiniz.
+- **Gerekenler:** bu sürümden itibaren PC ve telefon uygulaması. Daha eski bir PC’de sayfa yeni satırlara 3 saniyede bir bakar.
+
 ## Android uygulaması: Pixel görünümüyle sıfırdan yapıldı (4.8.8)
 
 - **Google'ın kendi yapı taşları:** Android uygulaması artık Google'ın en yeni tasarımı Material 3 Expressive'i kullanıyor: duvar kâğıdının renkleri, büyük rakamlar, hareketli ilerleme dalgaları ve gerçek oyun görselleri. Bir Pixel'deki uygulamalar gibi görünüyor ve hareket ediyor.
 - **Her şey yine yerinde:** Her sayfa, bildirim ve ayar taşındı; ayrıca iki ondalıkla canlı toplam saat ve hızlı ayarlar için bir kutucuk geldi. İndirme 58 MB'tan 4 MB'ın altına iniyor.
 - **Bir kez daha eşleştir:** Eski uygulamanın üzerine kur ve bilgisayarının QR kodunu yeniden tara. Uygulama bunu hatırlatır. Bilgisayarda hiçbir şey değişmez. Android 17 ayrıca uygulamanın ev ağındaki cihazlarla konuşup konuşamayacağını sorar.
 - **İki gerçek uygulama:** Her iki telefon uygulaması da artık kendi telefonunun dilinde yazıldı, ortak Flutter kodu kalktı. Bu yüzden iOS 17'den eski iPhone'lar için ek dosya v4.8.7 ile sona eriyor.
+
+## Yılın özeti artık telefonda da var (5.1.5)
+
+- **PC’nizin personel dosyası, parmakla çevirmek için:** kapak, puantaj kartı, vardiyalar, görevler, ödüller ve referans mektubu, masaüstü uygulamasındaki sayılarla aynı. Damga burada da iner ve onu hissedersiniz.
+- **Steam Replay ile:** Steam’in kendi sayıları PC’nizinkilerin yanında durur. Steam’e PC sorar, yani oturumunuz PC’de kalır.
+- **Nerede bulunur:** yıl boyunca “Kütüphane” sayfasında, yılbaşı civarında ise telefon uygulamasının ilk sayfasında. Önceki yıllara da bakabilirsiniz.
+- **PC’deki seçimleriniz burada da geçerli:** gizli adlar, sade mektup ve Steam Replay sayfası aynen alınır. PC ve telefon uygulaması bu sürümü veya daha yenisini gerektirir.
 
 ## İnternet kesintisinden sonra bilgi panosu (4.8.9)
 
@@ -94,6 +108,14 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yüklemeden önce denetlenir:** Uygulama dosyanın sağlama toplamını GitHub'dakiyle, imzasını da kendi imzasıyla karşılaştırır. Uymayan dosya silinir.
 - **iPhone:** Apple, bilgisayardan yüklenen bir uygulamanın kendini değiştirmesine izin vermez. Uygulama yeni sürümü haber verir ve dosyaya götürür.
 
+## Android uygulaması: eski bir sürüme dönüş ve yeni ad (5.1.3)
+
+- **Eski bir sürüme dönüş:** Android uygulamasının değişiklik listesinde eski bir sürümü aç ve geri dönüş düğmesine dokun. Bir uyarı neyin ters gidebileceğini ve neyi kaybedeceğini söyler. “Devam” 10 saniye kilitli kalır. Uygulama GitHub'daki dosyayı kullanmadan önce denetler.
+- **v5.1.3 sürümünden itibaren her şey kalır:** bu sürümler eşlenen bilgisayarlar, ayarlar ve mesajlarla birlikte iki yönde de birbirinin yerine geçer. Uygulama önce ayarlarını not eder, döndüğünde eski sürümün unuttuklarını tamamlar.
+- **v5.1.3 öncesi:** Android buna yalnızca kaldırdıktan sonra izin verir; bu da telefondaki eşlenen bilgisayarları, ayarları ve mesajları siler. Uygulama denetlenen dosyayı “İndirilenler”e koyar ve kalan üç adımı gösterir. Bilgisayarda hiçbir şey değişmez.
+- **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
+- **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
+
 ## Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var (4.9.5)
 
 - **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.
@@ -101,6 +123,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Çıkarılan dışarıdadır, yolda da:** Her telefonun artık bilgisayar ve Cloudflare posta kutusu için kendi anahtarı var. Şimdiye kadar yeni bir kod, posta kutusunu eski telefonlara kapatmıyordu. Bilgisayar eski bir posta kutusunu bir kez daha kurmanı ister; telefonlar bunu fark etmez.
 - **Yeniden eşleştirme yok:** Zaten eşleştirilmiş telefonlar çalışmaya devam eder ve yeni uygulamayla anahtarlarını kendileri alır. Çıkarılan bir telefon bunu nazikçe söyler ve yeniden eşleştirmeyi önerir.
 - **Pencere olmadan da:** `steam-idle phones` aynısını komut satırında, yönetici telefon ise uygulamada yapar.
+
+## Bu cihazın adı (5.1.1)
+
+- **Adsız “iPhone” dönemi bitti:** bilgisayar artık tam modeli kendiliğinden gösterir, örneğin “iPhone 17 Pro”. Zaten eşleştirilmiş telefonlar bunu bilgisayara bir sonraki ulaşmalarında bildirir, yeniden eşleştirme gerekmez.
+- **iPhone ayarlarındaki ad:** Apple bunu uygulamalardan gizler. Kestirmeler uygulaması adı okuyup aktarabilir: telefon uygulamasındaki *Ayarlar → Bu cihazın adı* dört adımı gösterir. Bir otomasyonla ad kendiliğinden güncel kalır.
+- **Ya da kendi seçtiğiniz bir ad:** aynı yerde bir ad yazabilir veya her zaman modeli gösterebilirsiniz. Bilgisayarda verilen ad önceliklidir.
 
 ## PC ile telefonlar arasında uçtan uca şifreli mesajlaşma (4.9.6)
 

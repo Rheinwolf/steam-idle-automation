@@ -8,6 +8,42 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Ajouté – Le bilan de l’année est maintenant aussi sur le téléphone
+- **Le dossier personnel de votre PC, à feuilleter du doigt :** couverture, pointage, horaires, missions, mérites et certificat de travail, avec les mêmes chiffres que dans l'application de bureau. Le tampon tombe ici aussi, et vous le sentez.
+- **Avec Steam Replay :** les chiffres de Steam figurent à côté de ceux de votre PC. C'est le PC qui interroge Steam, votre connexion reste donc sur le PC.
+- **Où le trouver :** toute l'année sur la page « Bibliothèque », et autour du Nouvel An dès la première page de l'application mobile. Vous pouvez aussi revoir les années précédentes.
+- **Vos choix sur le PC s'appliquent ici :** noms masqués, certificat sobre et page Steam Replay sont repris. Le PC et l'application mobile ont besoin de cette version ou d'une plus récente.
+
+## [5.1.3] – 2026-12-26
+
+### Ajouté – App Android : retour à une ancienne version, et un nouveau nom
+- **Retour à une ancienne version :** ouvrez une ancienne version dans le journal des modifications de l'app Android et touchez le bouton de retour. Un avertissement dit ce qui peut mal tourner et ce que vous perdez. « Continuer » reste bloqué 10 secondes. L'app vérifie le fichier de GitHub avant de l'utiliser.
+- **À partir de la v5.1.3, tout reste :** ces versions se remplacent dans les deux sens, avec vos PC associés, réglages et messages. L'app note d'abord vos réglages et rétablit au retour ce que l'ancienne version a perdu.
+- **Avant la v5.1.3 :** Android ne le permet qu'après désinstallation, ce qui efface les PC associés, réglages et messages du téléphone. L'app place le fichier vérifié dans « Téléchargements » et montre les trois étapes restantes. Rien ne change sur le PC.
+- **Mises à jour automatiques ensuite :** par défaut, l'app signale seulement les nouvelles versions et ne remonte pas d'elle-même. Vous le choisissez dans les réglages avancés des mises à jour de l'app.
+- **Nouveau nom :** l'app mobile s'appelle désormais *SIA: Remote Control* sur Android et iPhone, en bref *SIA Remote* sous l'icône. SIA signifie Steam Idle Automation. Vos PC associés restent. Le retour n'existe pas sur l'iPhone, car Apple ne le permet pas.
+
+## [5.1.2] – 2026-12-26
+
+### Ajouté – Le journal sur le téléphone est en direct et aussi long que vous voulez
+- **En temps réel :** une nouvelle ligne apparaît sur le téléphone au moment où le PC l'écrit, aussi en déplacement via votre boîte aux lettres Cloudflare. Jusqu'ici, des paquets entiers de lignes arrivaient toutes les quelques secondes.
+- **Autant de lignes que vous voulez :** choisissez 100, 200, 500, 1000, 2000, 5000 ou tout le fichier journal, en haut de la page du journal. Tout défile, et même un fichier énorme est vite à l'écran.
+- **Le fichier journal entier :** le téléphone montre maintenant ce que le PC écrit dans son fichier journal, pas seulement les lignes de la fenêtre du programme. Vous pouvez revenir en arrière et choisir en direct, toutes les 3, 5 ou 15 secondes, ou seulement à la main.
+- **Ce qu'il faut :** le PC et l'application à partir de cette version. Avec un PC plus ancien, la page cherche de nouvelles lignes toutes les 3 secondes.
+
+## [5.1.1] – 2026-12-26
+
+### Ajouté – L'iPhone affiche son propre nom, et les décimales choisies valent partout
+- **Fini l'« iPhone » anonyme :** le PC affiche maintenant de lui-même le modèle exact, par exemple « iPhone 17 Pro ». Les téléphones déjà associés l'annoncent dès leur prochain contact avec le PC, sans nouvelle association.
+- **Le nom des Réglages de l'iPhone :** Apple le cache aux apps. L'app Raccourcis peut le lire et le transmettre : *Réglages → Nom de cet appareil* dans l'app mobile montre les quatre étapes. Avec une automatisation, il reste à jour tout seul.
+- **Ou un nom à vous :** au même endroit, vous pouvez en saisir un ou toujours afficher le modèle. Un nom donné sur le PC est prioritaire.
+- **Les décimales valent partout :** le réglage *Décimales* (0 à 6) s'applique maintenant aussi au temps de jeu total, sur le PC et dans les apps mobiles. Jusqu'ici, il n'agissait que dans l'éditeur de statistiques, et le total en avait toujours deux. Les petites cartes restent courtes, avec deux au plus.
+- **Nouvelle vue du temps de jeu total : « Compte pour Steam ».** Elle laisse de côté les jeux que Steam apprend encore à connaître, sur le PC et dans les apps mobiles, avec son propre compte à rebours et ses objectifs. Sur le téléphone, touchez une ligne pour changer.
+- **Plus rien n'est coupé dans l'aperçu :** dans l'app mobile, le texte de la carte *Messagerie* se lit jusqu'au bout, dans toutes les langues. Les longs nombres rapetissent au lieu de perdre leurs derniers chiffres.
+- **Association plus rapide sur Mac :** un Mac met parfois des secondes à chercher son propre nom. Un téléphone qui s'associe en déplacement n'attend plus.
+
 ## [5.1.0] – 2026-12-26
 
 ### Ajouté – Associer un téléphone de n'importe où, avec les données mobiles et un VPN actif

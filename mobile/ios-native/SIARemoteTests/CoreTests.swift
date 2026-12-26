@@ -390,15 +390,23 @@ final class CoreTests: XCTestCase {
 
     func testHoursCountOnBetweenTwoAnswers() {
         let d = Details(["rank": ["total_hours": 16756.86, "running": 32, "reached": 10000, "steps": [["hours": 20000]],
-                                  "paid": ["total_hours": 8398.5, "running": 0], "ladder": ["at": 1, "hours": 12185.92]] as JSON])
+                                  "paid": ["total_hours": 8398.5, "running": 0],
+                                  "known": ["total_hours": 12000.5, "running": 3, "left_out": 40], "ladder": ["at": 1, "hours": 12185.92]] as JSON])
         let rank = d.rank!
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(90)), 16757.66, accuracy: 0.001)
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(-5)), 16756.86)
         XCTAssertEqual(rank.live(since: d.read, now: d.read.addingTimeInterval(86400)), 16756.86 + 32.0 / 6, accuracy: 0.001)
         XCTAssertEqual(rank.share(at: 15000), 0.5)
         XCTAssertEqual(d.paidRank?.live(since: d.read, now: d.read.addingTimeInterval(90)), 8398.5)
+        XCTAssertEqual(d.knownRank?.total, 12000.5)
+        XCTAssertEqual(d.learning, 40)
         XCTAssertEqual(d.ladderHours, 12185.92)
+        XCTAssertEqual(rank.decimals, 2) // an older PC says nothing about them
+        XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 6, 0])
+        L10n.setUp(preferred: ["en"])
+        XCTAssertTrue(fmtHours2(0.123456, 5).contains("12346"))
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).paidRank)     // an older PC
+        XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).knownRank)
     }
 
     // MARK: - messenger (v4.9.6)
@@ -552,6 +560,35 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(["day", "week", "all"].map { PingHistory.since($0, now: now) }, [1_799_913_600_000, 1_799_395_200_000, 0])
     }
 
+    // MARK: - v5.1.1: what this phone is called
+
+    func testNameOfThisPhone() throws {
+        var p = AppPrefs()
+        func name(_ system: String = "iPhone") -> String { PhoneName.of(p, system: system, model: "iPhone 17 Pro") }
+        XCTAssertEqual(name(), "iPhone 17 Pro")
+        XCTAssertEqual(name(" Tobi's\nphone "), "Tobi's phone") // with the right from Apple the system says it
+        p.nameSettings = "Pocket"
+        XCTAssertEqual(name(), "Pocket")
+        p.nameSettings = "iPhone"
+        XCTAssertEqual(name(), "iPhone 17 Pro")
+        p.nameSettings = "Pocket"; p.nameFrom = "model"
+        XCTAssertEqual(name(), "iPhone 17 Pro")
+        p.nameFrom = "own"
+        XCTAssertEqual(name(), "Pocket") // nothing typed yet
+        p.nameOwn = String(repeating: "x", count: 99)
+        XCTAssertEqual(name().count, PhoneName.limit)
+        p.nameOwn = "Mine"
+        var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
+        back.resetDesign()
+        XCTAssertEqual([back.nameFrom, back.nameOwn, back.nameSettings], ["own", "Mine", "Pocket"])
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"nameFrom":"x"}"#.utf8)).nameFrom, "auto")
+        XCTAssertEqual(PhoneName.models["iPhone18,1"], "iPhone 17 Pro")
+        XCTAssertEqual(PhoneName.models.count, PhoneName.list.split(whereSeparator: { " \n".contains($0) }).filter { $0.contains(",") }.count)
+        XCTAssertFalse(PhoneName.hardware.isEmpty)
+        var pc = PC(id: "a", host: "h", port: 1, token: "t"); pc.told = "Pocket"
+        XCTAssertEqual(try JSONDecoder().decode(PC.self, from: JSONEncoder().encode(pc)).told, "Pocket")
+    }
+
     func testOptionsOfTheHistory() throws {
         var p = AppPrefs(); p.pingBoth = false; p.pingDir = "down"; p.pingPeriod = "all"; p.pingId = "abcd1234"
         var back = try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p))
@@ -655,11 +692,13 @@ final class CoreTests: XCTestCase {
         var lines = (0..<250).map { "l\($0)" }
         var run = "a"
         var asked = 0
-        func fetch(_ n: Int, _ after: Int?) async throws -> LogPage {
+        var patient = true
+        func fetch(_ n: Int, _ after: Int?, _ wait: Int) async throws -> LogPage {
             asked += 1
-            let end = lines.count, low = run.isEmpty ? max(0, end - n) : after.map { min(end, $0) } ?? max(0, end - n), high = min(end, low + n)
+            if patient { for _ in 0..<wait * 10 where after == lines.count { try await Task.sleep(for: .milliseconds(10)) } } // answers with the next line
+            let end = lines.count, low = run.isEmpty ? max(0, end - n) : after.map { min(end, $0) } ?? max(0, end - n), high = min(end, low + min(n, 700))
             let sent: JSON = ["lines": Array(lines[low..<high].reversed())]
-            return LogPage(run.isEmpty ? sent : sent.merging(["from": low, "to": high, "start": 0, "end": end, "run": run]) { $1 })
+            return LogPage(run.isEmpty ? sent : sent.merging(["from": low, "to": high, "start": 0, "end": end, "run": run, "src": "file"]) { $1 })
         }
     }
 
@@ -667,34 +706,119 @@ final class CoreTests: XCTestCase {
         for run in ["a", ""] {
             let pc = LogPC(), term = Terminal()
             pc.run = run
-            await term.load(lines: 100, speed: 0, facts: { ["way"] }, reason: { _ in "" }, fetch: pc.fetch)
+            await term.load(lines: 100, speed: 0, facts: { ["way \($0.src)"] }, reason: { _ in "" }, fetch: pc.fetch)
             XCTAssertEqual(term.phase, .live); XCTAssertEqual(term.percent, 100)
-            XCTAssertEqual(term.text.split(separator: "\n").map(String.init), (150..<250).map { "l\($0)" })
+            XCTAssertEqual(term.known, (150..<250).map { "l\($0)" })
             XCTAssertEqual(term.rows.first?.kind, .command); XCTAssertEqual(term.rows.last?.kind, .ok)
+            XCTAssertEqual(term.rows[1].text, run.isEmpty ? "way " : "way file")
             pc.lines += ["new", "new"]
-            var same = await term.follow(lines: 100, fetch: pc.fetch)
-            XCTAssertTrue(same); XCTAssertTrue(term.text.hasSuffix("l249\nnew\nnew")); XCTAssertEqual(term.printed, 102)
-            same = await term.follow(lines: 100, fetch: pc.fetch)
-            XCTAssertTrue(same); XCTAssertEqual(term.printed, 102)
+            var got = await term.follow(wait: 0, fetch: pc.fetch)
+            XCTAssertEqual(got, 2); XCTAssertEqual(term.known.suffix(3), ["l249", "new", "new"]); XCTAssertEqual(term.printed, 102)
+            got = await term.follow(wait: 0, fetch: pc.fetch)
+            XCTAssertEqual(got, 0); XCTAssertEqual(term.printed, 102)
             XCTAssertEqual(Set(term.rows.map(\.id)).count, term.rows.count)
+            XCTAssertTrue(term.copy().hasSuffix("l249\nnew\nnew")); XCTAssertTrue(term.rows.last?.text.contains("102") == true)
         }
         let pc = LogPC(), term = Terminal()
-        await term.load(lines: 100, speed: 3000, facts: { [] }, reason: { _ in "" }, fetch: pc.fetch)
+        await term.load(lines: 100, speed: 3000, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
         XCTAssertEqual(term.printed, 100); XCTAssertEqual(pc.asked, 5) // four pieces after the first question
         pc.run = "b" // the PC program was started again
-        let same = await term.follow(lines: 100, fetch: pc.fetch)
+        let got = await term.follow(wait: 0, fetch: pc.fetch)
+        XCTAssertNil(got)
+    }
+
+    // v5.1.2: the whole file, and every line in the moment it is written
+    @MainActor func testTheWholeLogIsLoaded() async {
+        let pc = LogPC(), term = Terminal(), clock = ContinuousClock()
+        pc.lines = (0..<30_000).map { "l\($0)" } // the PC gives 700 lines at most per answer
+        await term.load(lines: 0, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        XCTAssertEqual(term.printed, 30_000); XCTAssertEqual(term.known, pc.lines)
+        XCTAssertTrue(term.blocks.allSatisfy { $0.rows.count <= 50 })
+        pc.lines = (0..<300).map { "l\($0)" }
+        let begin = clock.now
+        await term.load(lines: 0, speed: 400, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        XCTAssertEqual(term.printed, 300); XCTAssertGreaterThan(clock.now - begin, .milliseconds(500))
+        await term.load(lines: 100, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        for _ in 0..<9 {
+            pc.lines += (0..<300).map { "m\($0)" }
+            _ = await term.follow(wait: 0, fetch: pc.fetch)
+        }
+        XCTAssertTrue((2000...2200).contains(term.rows.count), "\(term.rows.count)"); XCTAssertEqual(term.known.last, "m299") // old lines go
+    }
+
+    @MainActor func testTheLogIsLive() async {
+        let pc = LogPC(), term = Terminal()
+        await term.load(lines: 20, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: pc.fetch)
+        func pause(_ ms: Int) async { try? await Task.sleep(for: .milliseconds(ms)) }
+        let task = Task { await term.live(every: 0, pause: { 0.01 }, calm: false, fetch: pc.fetch) }
+        await pause(100)
+        for i in 0..<3 {
+            pc.lines.append("new \(i)")
+            await pause(200)
+            XCTAssertEqual(term.known.last, "new \(i)")
+        }
+        XCTAssertLessThan(pc.asked, 14) // the question lies at the PC and waits
+        pc.run = "b"; pc.lines.append("x")
+        let same = await task.value
         XCTAssertFalse(same)
+        let old = LogPC() // a PC that does not know how to wait is not asked without a break
+        old.patient = false
+        await term.load(lines: 20, speed: 0, facts: { _ in [] }, reason: { _ in "" }, fetch: old.fetch)
+        let before = old.asked, second = Task { await term.live(every: 0, pause: { 0.01 }, calm: false, fetch: old.fetch) }
+        await pause(500)
+        XCTAssertEqual(old.asked, before + 1)
+        second.cancel()
+        let ended = await second.value
+        XCTAssertTrue(ended)
+    }
+
+    func testTheSettingsOfTheLog() throws {
+        func of(_ json: String) throws -> AppPrefs { try JSONDecoder().decode(AppPrefs.self, from: Data(json.utf8)) }
+        XCTAssertEqual(try [20, 340, 500, 1000, 0].map { try of("{\"logLines\":\($0)}").logLines }, [100, 500, 500, 1000, 0]) // it was a slider
+        XCTAssertEqual(try of("{}").logLines, 500); XCTAssertEqual(try of(#"{"logEvery":7,"logSource":"x"}"#).logEvery, 0)
+        var p = AppPrefs(); p.logLines = 0; p.logSource = "app"; p.logEvery = -1
+        XCTAssertEqual(try JSONDecoder().decode(AppPrefs.self, from: JSONEncoder().encode(p)), p)
+        p.resetDesign()
+        XCTAssertEqual(p.logEvery, -1); XCTAssertEqual(p.logSource, "app") // not a matter of looks
     }
 
     @MainActor func testTheLogSaysWhyItIsMissing() async throws {
         let term = Terminal()
-        await term.load(lines: 100, speed: 0, facts: { [] }, reason: { _ in "why" }, fetch: { _, _ in throw ApiError.offline("") })
+        await term.load(lines: 100, speed: 0, facts: { _ in [] }, reason: { _ in "why" }, fetch: { _, _, _ in throw ApiError.offline("") })
         XCTAssertEqual(term.phase, .failed); XCTAssertEqual(term.rows.last?.kind, .failed); XCTAssertNil(term.percent)
         XCTAssertTrue(try XCTUnwrap(term.rows.last?.text).contains("why"))
         XCTAssertEqual(Terminal.news(["a", "b", "b"], ["b", "b", "c"]), ["c"])
         XCTAssertEqual(Terminal.news(["a"], ["x", "y"]), ["x", "y"])
         let p = try JSONDecoder().decode(AppPrefs.self, from: Data(#"{"termSpeed":7,"termColor":"pink","termReplay":"always"}"#.utf8))
         XCTAssertEqual(p.termSpeed, 150); XCTAssertEqual(p.termColor, "green"); XCTAssertEqual(p.termReplay, "always"); XCTAssertTrue(p.termWrap)
+    }
+
+    // v5.1.5: the personnel file of the PC
+    func testYearInReview() async throws {
+        L10n.setUp(preferred: ["en"])
+        let j: JSON = ["year": 2026, "years": [2026, 2025], "options": ["steam": true, "humor": true, "animate": false, "compare": false] as JSON,
+                       "since": "2026-12-14", "until": "2026-12-20", "seconds": 18000, "clock": 14400, "factor": 1.25, "games": 2, "most": 2, "longest": 14400,
+                       "days": ["2026-12-14": 10800, "2026-12-15": 7200, "2026-02-30": 5] as JSON, "best_day": ["day": "2026-12-14", "seconds": 10800] as JSON,
+                       "hours": [3600], "top": [["appid": 0, "name": "", "seconds": 5] as JSON], "unlocked": 0, "free": 3, "unlock_day": NSNull(),
+                       "replay": ["state": "loading", "page": "https://evil.example/replay/2026"] as JSON]
+        let r = YearReview(j)
+        XCTAssertEqual(r.since, CalendarDay(2026, 12, 14)); XCTAssertEqual(r.days.count, 2)
+        XCTAssertEqual(r.share(CalendarDay(2026, 12, 14)), 1); XCTAssertEqual(r.share(CalendarDay(2026, 12, 20)), 0)
+        XCTAssertNil(r.share(CalendarDay(2026, 12, 21))); XCTAssertNil(r.share(CalendarDay(2026, 12, 13)))
+        XCTAssertTrue(r.unknown(CalendarDay(2026, 12, 13))); XCTAssertFalse(r.unknown(CalendarDay(2026, 12, 21)))
+        XCTAssertEqual(r.hours.count, 24); XCTAssertEqual(r.unlockMonths, Array(repeating: 0, count: 12)); XCTAssertNil(r.unlockDay)
+        XCTAssertTrue(r.asking); XCTAssertNil(r.replay?.page); XCTAssertFalse(r.moves); XCTAssertEqual(r.sheets.last, .replay)
+        let lines = r.letter { "\($0 / 3600)" }
+        XCTAssertEqual(lines.count, 6); XCTAssertEqual(lines[1], t("rv_l_hours", "5", "4"))
+        let empty = YearReview([:])
+        XCTAssertEqual(empty.letter { "\($0)" }, [t("rv_note_none")]); XCTAssertTrue(empty.empty); XCTAssertFalse(empty.asking); XCTAssertEqual(empty.sheets.last, .letter)
+        for bad in ["", "2026-1-1", "2026-13-01", "2025-02-29", "x"] { XCTAssertNil(CalendarDay(bad), bad) }
+        XCTAssertEqual(CalendarDay.length(2028, 2), 29)
+        for sheet in ReviewSheet.allCases { XCTAssertEqual(Route(url: Route.review(sheet).url), .review(sheet)) }
+        XCTAssertEqual(Route(url: URL(string: "steamidle://review")!), .review(.cover))
+        XCTAssertEqual(Details(["review": 2026]).review, 2026); XCTAssertEqual(Details(["review": NSNull()]).review, 0)
+        let demo = try await API(pc: Demo.pc()).review(0)
+        XCTAssertFalse(demo.days.isEmpty); XCTAssertEqual(demo.top.count, 10); XCTAssertEqual(demo.replay?.state, "ready")
     }
 
     // v4.8.9: the report about an outage lies over the app exactly once

@@ -8,6 +8,42 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Neu – Den Jahresrückblick gibt es jetzt auch am Handy
+- **Die Personalakte deines PCs zum Durchwischen:** Deckblatt, Stechkarte, Schichten, Einsätze, Ehrungen und Arbeitszeugnis, mit denselben Zahlen wie in der Desktop-App. Auch der Stempel saust herunter, und du spürst ihn.
+- **Mit Steam Replay:** Die Zahlen von Steam stehen neben denen deines PCs. Der PC fragt Steam, deine Anmeldung bleibt also auf dem PC.
+- **Wo du ihn findest:** das ganze Jahr auf der Seite „Bibliothek“ und rund um Silvester gleich auf der ersten Seite der Handy-App. Auch frühere Jahre kannst du dir ansehen.
+- **Was du am PC eingestellt hast, gilt auch hier:** versteckte Spielnamen, das nüchterne Zeugnis und die Seite mit Steam Replay werden übernommen. PC und Handy-App brauchen diese oder eine neuere Version.
+
+## [5.1.3] – 2026-12-26
+
+### Neu – Android-App: zurück zu einer älteren Version, und ein neuer Name
+- **Zurück zu einer älteren Version:** Öffne in der Änderungsliste der Android-App eine ältere Version und tippe auf „Downgrade auf …“. Eine Warnung sagt dir, was schiefgehen kann und was du verlierst. „Weiter“ bleibt 10 Sekunden gesperrt. Die App prüft die Datei von GitHub, bevor sie sie benutzt.
+- **Ab v5.1.3 bleibt alles da:** Diese Versionen ersetzen sich in beide Richtungen, mit gekoppelten PCs, Einstellungen und Nachrichten. Die App schreibt sich deine Einstellungen vorher auf und ergänzt bei der Rückkehr, was die alte Version vergessen hat.
+- **Älter als v5.1.3:** Das erlaubt Android nur nach dem Deinstallieren, und das löscht die gekoppelten PCs, Einstellungen und Nachrichten auf dem Handy. Die App legt die geprüfte Datei in „Downloads“ und zeigt die drei Schritte, die noch fehlen. Am PC ändert sich nichts.
+- **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
+- **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
+
+## [5.1.2] – 2026-12-26
+
+### Neu – Das Protokoll am Handy ist live und so lang, wie du willst
+- **In Echtzeit:** Eine neue Zeile steht in dem Moment auf dem Handy, in dem der PC sie schreibt, auch unterwegs über dein Cloudflare-Postfach. Bisher kamen alle paar Sekunden ganze Pakete von Zeilen auf einmal.
+- **So viele Zeilen, wie du willst:** Wähle oben auf der Protokoll-Seite 100, 200, 500, 1000, 2000, 5000 oder alles aus der Logdatei. Alles rauscht durch, und auch eine riesige Datei steht schnell auf dem Bildschirm.
+- **Die ganze Logdatei:** Das Handy zeigt jetzt, was der PC in seine Logdatei schreibt, nicht nur die Zeilen im Programmfenster. Du kannst zurückschalten und zwischen live, alle 3, 5 oder 15 Sekunden und nur von Hand wählen.
+- **Was es braucht:** PC und Handy-App ab dieser Version. Bei einem älteren PC sieht die Seite alle 3 Sekunden nach neuen Zeilen.
+
+## [5.1.1] – 2026-12-26
+
+### Neu – Das iPhone zeigt seinen eigenen Namen, und die gewählten Nachkommastellen gelten überall
+- **Schluss mit dem namenlosen „iPhone“:** Der PC zeigt jetzt von selbst das genaue Modell, zum Beispiel „iPhone 17 Pro“. Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen, niemand muss neu koppeln.
+- **Der Name aus den iPhone-Einstellungen:** Apple verrät ihn Apps nicht. Die App Kurzbefehle darf ihn lesen und weitergeben: *Einstellungen → Name dieses Geräts* in der Handy-App zeigt die vier Schritte. Mit einer Automation bleibt er von selbst aktuell.
+- **Oder ein eigener Name:** An derselben Stelle lässt sich einer eintippen oder immer das Modell anzeigen. Ein Name, der am PC vergeben wurde, geht vor.
+- **Nachkommastellen gelten überall:** Die Einstellung *Nachkommastellen* (0 bis 6) gilt jetzt auch für die Gesamtspielzeit, am PC und in den Handy-Apps. Bisher wirkte sie nur im Statistik-Editor, und die Gesamtzeit hatte immer zwei. Kleine Kacheln bleiben mit höchstens zwei kurz.
+- **Neue Ansicht der Gesamtspielzeit: „Zählt für Steam“.** Sie lässt die Spiele weg, die Steam noch kennenlernt, am PC und in den Handy-Apps, mit eigenem Countdown und eigenen Etappen. Am Handy wechselt ein Tipp auf die Zeile.
+- **Auf der Übersicht wird nichts mehr abgeschnitten:** In der Handy-App ist der Text auf der Karte *Messenger* bis zum Ende zu lesen, in jeder Sprache. Lange Zahlen werden kleiner, statt ihre letzten Stellen zu verlieren.
+- **Schnelleres Koppeln am Mac:** Ein Mac braucht manchmal Sekunden, um seinen eigenen Namen nachzuschlagen. Ein Handy, das unterwegs koppelt, wartet darauf nicht mehr.
+
 ## [5.1.0] – 2026-12-26
 
 ### Neu – Handy von überall koppeln, über mobile Daten und mit VPN

@@ -137,7 +137,7 @@ Una playlist contiene fino a 32 giochi preferiti. Un pulsante li avvia e girano 
 
 - **Due totali uno sotto l'altro:** Il cacciatore di classifiche mostra una tabella con tutta la libreria e con i soli giochi a pagamento: ore, giochi, cosa è in corso, ritmo e prossimo traguardo. Entrambi avanzano ogni secondo.
 - **Un solo interruttore:** Il numero grande, il conto alla rovescia e la tabella dei traguardi passano da *Tutto* a *Solo giochi a pagamento*. Decidi tu se i giochi non più in vendita contano come a pagamento.
-- **Uno sguardo onesto a Steam Ladder:** Steam Ladder conta anche i giochi gratuiti. Per questo la tabella mostra anche le ore che conosce di te, ed è il numero da confrontare con i suoi giocatori.
+- **(5.1.1) Nuova vista del tempo di gioco totale: «Conta per Steam».** Esclude i giochi che Steam sta ancora imparando a conoscere, sul PC e nelle app per telefono, con il proprio conto alla rovescia e i propri obiettivi. Sul telefono si cambia toccando una riga.
 - **App per iPhone:** Le ore totali hanno due decimali e avanzano in diretta, con lo stesso interruttore per i giochi a pagamento.
 
 ## Tempo stimato (ETA)

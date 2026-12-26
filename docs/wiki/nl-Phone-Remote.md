@@ -76,12 +76,26 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Niet meer ten onrechte “leeg”:** De pagina zei “Het log is leeg”, ook terwijl ze nog laadde of de pc niet antwoordde. Nu staat er wat er gebeurt en waarom. Op de iPhone vult de achtergrond bovendien weer de hele breedte.
 - **Alles instelbaar:** Snelheid (of helemaal geen show), één keer per bezoek of elke keer, groen, amber, wit of de kleur van de app, aantal regels, lettergrootte en regelafbreking.
 
+### Het logboek op de telefoon is live en zo lang als je wilt (5.1.2)
+
+- **In realtime:** een nieuwe regel staat op je telefoon op het moment dat de pc hem schrijft, ook onderweg via je Cloudflare-postbus. Tot nu toe kwamen er om de paar seconden hele pakketten regels.
+- **Zoveel regels als je wilt:** kies 100, 200, 500, 1000, 2000, 5000 of alles uit het logbestand, bovenaan de logpagina. Alles raast voorbij, en zelfs een enorm bestand staat snel op het scherm.
+- **Het hele logbestand:** de telefoon toont nu wat de pc in zijn logbestand schrijft, niet alleen de regels in het programmavenster. Je kunt terugschakelen en kiezen tussen live, elke 3, 5 of 15 seconden, of alleen met de hand.
+- **Wat je nodig hebt:** pc en telefoon-app vanaf deze versie. Bij een oudere pc zoekt de pagina elke 3 seconden naar nieuwe regels.
+
 ## Android-app: van de grond af opnieuw gebouwd in Pixel-stijl (4.8.8)
 
 - **Googles eigen bouwstenen:** De Android-app gebruikt nu Googles nieuwste ontwerp, Material 3 Expressive: de kleuren van je achtergrond, grote getallen, bewegende voortgangsgolven en echte spelafbeeldingen. Hij ziet eruit en beweegt als de apps op een Pixel.
 - **Alles is er weer:** Elke pagina, melding en instelling is meegekomen, plus de totale uren live met twee decimalen en een tegel voor de snelle instellingen. De download krimpt van 58 MB naar minder dan 4 MB.
 - **Nog één keer koppelen:** Installeer hem over de oude app heen en scan de QR-code van je pc opnieuw. De app herinnert je eraan. Op de pc verandert niets. Android 17 vraagt ook of de app met apparaten in je thuisnetwerk mag praten.
 - **Twee echte apps:** Beide telefoon-apps zijn nu geschreven in de taal van hun telefoon, de gedeelde Flutter-code is weg. Het extra iPhone-bestand voor iOS ouder dan 17 stopt daarom met v4.8.7.
+
+## Het jaaroverzicht staat nu ook op je telefoon (5.1.5)
+
+- **Het personeelsdossier van je pc om doorheen te vegen:** omslag, prikkaart, diensten, taken, eervolle vermeldingen en getuigschrift, met dezelfde cijfers als in de desktop-app. Ook hier komt de stempel neer, en je voelt hem.
+- **Met Steam Replay:** de cijfers van Steam staan naast die van je pc. De pc vraagt ze aan Steam, dus je aanmelding blijft op de pc.
+- **Waar je het vindt:** het hele jaar op de pagina ‘Bibliotheek’ en rond Nieuwjaar meteen op de eerste pagina van de telefoon-app. Ook eerdere jaren kun je bekijken.
+- **Wat je op de pc hebt gekozen, geldt ook hier:** verborgen namen, het nuchtere getuigschrift en de pagina met Steam Replay worden overgenomen. Pc en telefoon-app hebben deze of een nieuwere versie nodig.
 
 ## Infobord na een internetstoring (4.8.9)
 
@@ -94,6 +108,14 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Gecontroleerd vóór de installatie:** De app vergelijkt de controlesom van het bestand met die van GitHub en de handtekening met zijn eigen. Een bestand dat niet klopt wordt verwijderd.
 - **iPhone:** Apple staat niet toe dat een app die vanaf een computer is geïnstalleerd zichzelf vervangt. De app meldt een nieuwe versie en leidt naar het bestand.
 
+## Android-app: terug naar een oudere versie, en een nieuwe naam (5.1.3)
+
+- **Terug naar een oudere versie:** open een oudere versie in de wijzigingenlijst van de Android-app en tik op de knop om terug te gaan. Een waarschuwing zegt wat er mis kan gaan en wat je kwijtraakt. ‘Doorgaan’ blijft 10 seconden vergrendeld. De app controleert het bestand van GitHub voordat ze het gebruikt.
+- **Vanaf v5.1.3 blijft alles:** deze versies vervangen elkaar in beide richtingen, met gekoppelde pc's, instellingen en berichten. De app noteert eerst je instellingen en vult bij terugkeer aan wat de oude versie kwijtraakte.
+- **Ouder dan v5.1.3:** Android staat dit alleen toe na verwijderen, en dat wist de gekoppelde pc's, instellingen en berichten op de telefoon. De app zet het gecontroleerde bestand in ‘Downloads’ en toont de drie stappen die nog nodig zijn. Op de pc verandert niets.
+- **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
+- **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
+
 ## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (4.9.5)
 
 - **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.
@@ -101,6 +123,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Afgemeld is buiten, ook onderweg:** Elke telefoon heeft nu een eigen sleutel voor de pc en voor de Cloudflare-postbus. Tot nu toe sloot een nieuwe code de postbus niet voor oude telefoons. Een oudere postbus laat de pc één keer opnieuw instellen; de telefoons merken er niets van.
 - **Niet opnieuw koppelen:** Al gekoppelde telefoons werken gewoon door en halen hun sleutel met de nieuwe app vanzelf op. Een afgemelde telefoon zegt het vriendelijk en biedt aan opnieuw te koppelen.
 - **Ook zonder venster:** `steam-idle phones` doet hetzelfde op de opdrachtregel, een beheerderstelefoon in de app.
+
+## Naam van dit apparaat (5.1.1)
+
+- **Geen naamloze “iPhone” meer:** de pc toont nu vanzelf het exacte model, bijvoorbeeld “iPhone 17 Pro”. Al gekoppelde telefoons melden het zodra ze de pc weer bereiken, opnieuw koppelen is niet nodig.
+- **De naam uit de iPhone-instellingen:** Apple verbergt die voor apps. De app Opdrachten mag hem lezen en doorgeven: *Instellingen → Naam van dit apparaat* in de telefoon-app toont de vier stappen. Met een automatisering blijft hij vanzelf actueel.
+- **Of een eigen naam:** op dezelfde plek kunt u er een typen of altijd het model tonen. Een naam die op de pc is gegeven, gaat voor.
 
 ## Messenger tussen pc en telefoons, end-to-end versleuteld (4.9.6)
 

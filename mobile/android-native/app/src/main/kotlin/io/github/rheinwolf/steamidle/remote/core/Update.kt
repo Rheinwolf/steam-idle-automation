@@ -25,12 +25,19 @@ data class Update(val version: String, val url: String, val size: Long, val sha2
          * or has no Android file yet does not count, and neither does a file that lies elsewhere or has no checksum.
          */
         fun newest(releases: JSONArray, own: String, files: String = BuildConfig.UPDATE_FILES): Update? = releases.objects().mapNotNull { r ->
-            val version = number.find(r.text("tag_name"))?.groupValues?.get(1) ?: return@mapNotNull null
-            if (r.optBoolean("prerelease") || r.optBoolean("draft") || !Versions.isNewer(version, own)) return@mapNotNull null
-            val file = r.optJSONArray("assets")?.objects()?.firstOrNull { it.text("name") == "SteamIdleAutomation-v$version-Android.apk" } ?: return@mapNotNull null
-            val sum = hash.find(file.text("digest"))?.groupValues?.get(1) ?: return@mapNotNull null
-            Update(version, file.text("browser_download_url"), file.optLong("size"), sum).takeIf { it.url.startsWith(files) && it.size in 1..MOST }
+            finished(r, files)?.takeIf { Versions.isNewer(it.version, own) }
         }.maxWithOrNull { a, b -> Versions.compare(a.version, b.version) }
+
+        /** The Android file of one release, by the same rules. */
+        fun finished(r: JSONObject, files: String = BuildConfig.UPDATE_FILES): Update? {
+            val version = number.find(r.text("tag_name"))?.groupValues?.get(1) ?: return null
+            if (r.optBoolean("prerelease") || r.optBoolean("draft")) return null
+            val file = r.optJSONArray("assets")?.objects()?.firstOrNull { it.text("name") == Update.file(version) } ?: return null
+            val sum = hash.find(file.text("digest"))?.groupValues?.get(1) ?: return null
+            return Update(version, file.text("browser_download_url"), file.optLong("size"), sum).takeIf { it.url.startsWith(files) && it.size in 1..MOST }
+        }
+
+        fun file(version: String) = "SteamIdleAutomation-v$version-Android.apk"
 
         /** Minutes until the quiet hours from 2 to 5 at night, 0 = they are now. */
         fun untilNight(hour: Int, minute: Int): Long = if (hour in 2..4) 0 else (((2 - hour + 24) % 24) * 60 - minute).toLong()
@@ -55,6 +62,8 @@ class Updates(
     private val folder = File(folder, "update")
     private val notesFile = AtomicFile(File(this.folder, "notes.json"))
     val apk = File(this.folder, "app.apk")
+    /** An older version the user wants back. */
+    val old = File(this.folder, "old.apk")
 
     /** An update that arrived in the meantime, by whatever way, is none any more. */
     var notes: UpdateNotes = runCatching { UpdateNotes.of(JSONObject(String(notesFile.readFully()))) }.getOrElse { UpdateNotes() }
@@ -70,7 +79,7 @@ class Updates(
     /** The file of the known update lies here, whole. */
     val ready: Boolean get() = notes.update.let { it != null && apk.length() == it.size && sum(apk) == it.sha256 }
 
-    fun clean() { apk.delete(); part.delete() }
+    fun clean() { apk.delete(); old.delete(); part.delete() }
     private val part get() = File(folder, "app.part")
     private fun sum(file: File) = file.inputStream().use { sha256(it) }
 
@@ -83,13 +92,21 @@ class Updates(
         return found
     }
 
-    /** Fetches the file; only a whole and genuine one gets its final name. false = it is not what GitHub announced. */
-    suspend fun load(progress: (Float) -> Unit): Boolean = withContext(Dispatchers.IO) {
-        val u = notes.update ?: return@withContext false
+    /** The release of exactly this version, null = there is none, or none that is finished and has an Android file. */
+    suspend fun find(version: String): Update? {
+        val got = fetch(BuildConfig.UPDATE_LIST.substringBefore('?') + "/tags/v$version", "")
+        if (got.code == 404) return null
+        if (got.code != 200) throw IOException("HTTP ${got.code}")
+        return try { Update.finished(JSONObject(String(got.body)))?.takeIf { it.version == version } } catch (e: org.json.JSONException) { throw IOException(e) }
+    }
+
+    /** Fetches a file; only a whole and genuine one gets its final name. false = it is not what GitHub announced. */
+    suspend fun load(u: Update? = notes.update, to: File = apk, progress: (Float) -> Unit): Boolean = withContext(Dispatchers.IO) {
+        if (u == null) return@withContext false
         folder.mkdirs(); clean()
         try {
             save(u.url, part, u.size) { progress((it.toFloat() / u.size).coerceIn(0f, 1f)) }
-            part.length() == u.size && sum(part) == u.sha256 && part.renameTo(apk)
+            part.length() == u.size && sum(part) == u.sha256 && part.renameTo(to)
         } finally { part.delete() }
     }
 }

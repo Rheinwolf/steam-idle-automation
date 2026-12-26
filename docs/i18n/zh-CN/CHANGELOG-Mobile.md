@@ -1,8 +1,32 @@
-# 更新日志 – Steam Idle Remote（手机应用，Android + iPhone）
+# 更新日志 – SIA: Remote Control（手机应用，Android + iPhone）
 
 > 🌍 [English](../../../CHANGELOG-Mobile.md) · 简体中文
 
 手机应用与电脑程序使用相同的版本号，并在每个版本中重新构建。此处缺少的版本表示应用没有变化。
+
+## [5.1.5] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.1.3] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
+
+## [5.1.2] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
+## [5.1.1] – 2026-12-26
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [5.1.0] – 2026-12-26
 

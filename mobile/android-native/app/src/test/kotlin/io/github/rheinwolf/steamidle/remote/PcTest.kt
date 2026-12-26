@@ -16,6 +16,7 @@ import io.github.rheinwolf.steamidle.remote.core.RelayError
 import io.github.rheinwolf.steamidle.remote.core.RelayWay
 import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.RoadLine
+import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Term
 import io.github.rheinwolf.steamidle.remote.core.Texts
@@ -91,6 +92,12 @@ class PcTest {
         assertEquals("Portal 2", a.games(GameList.Playtime, "all", "portal").second.single().name)
         assertTrue(a.games(GameList.Free, "waiting", "").second.isNotEmpty())
         assertTrue(a.details().has("stats") && a.events(0).seq >= 0)
+        assertTrue(a.ping().can("playtime_stop") && "review" in a.ping().capabilities)
+        var r = a.review(0)
+        repeat(20) { if (r.asking) { delay(200); r = a.review(r.year) } }
+        assertEquals("ready", r.replay?.state)
+        assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
+        assertEquals(r.year - 1, a.review(r.year - 1).year)
         a.action("set_playtime_slots", mapOf("value" to 6))
         assertEquals(6, a.status().playtime.slots)
         refuses<Refused> { a.action("achievements_start") }
@@ -127,9 +134,18 @@ class PcTest {
 
     @Test fun logArrivesInPieces() = runBlocking {
         val a = Api(pc("SIA_FAKE_PC")); val term = LogTerminal()
-        term.load(40, 0, { emptyList() }, { "$it" }) { n, after -> a.log(n, after) }
+        term.load(40, 0, { emptyList() }, { "$it" }) { n, after, wait -> a.log(n, after, wait, "file") }
         assertEquals(Term.Live, term.phase)
         assertTrue(term.printed > 0)
+        assertEquals("app", a.log(1, src = "file").src) // the pretend PC writes no file
+        // live: the question waits at the PC, the answer comes with the next line
+        val before = term.printed
+        val job = launch { term.live(0, { 50 }, true) { n, after, wait -> a.log(n, after, wait, "file") } }
+        delay(700); assertEquals(before, term.printed)
+        a.action("set_playtime_slots", mapOf("value" to 9))
+        withTimeout(2000) { while (term.printed == before) delay(10) }
+        assertTrue("set_playtime_slots" in term.known().last())
+        job.cancel()
     }
 
     @Test fun encryptedLine() = runBlocking {

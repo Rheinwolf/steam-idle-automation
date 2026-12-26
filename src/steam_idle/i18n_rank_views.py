@@ -1,12 +1,13 @@
-"""Texts of "everything / paid games only" in the rank hunter (v4.8.7) in all 17 languages, merged into
+"""Texts of the views of the total in the rank hunter (v4.8.7, "counts for Steam" since v5.1.1) in all 17 languages, merged into
 :data:`i18n.TEXTS`. One text per line, in the order of :data:`KEYS`.
 """
 from __future__ import annotations
 
 KEYS = """
 rank_view rank_view_all rank_view_paid rank_table rank_paid_unsold
-rk_col_hours rk_col_games rk_col_running rk_col_pace rk_row_ladder
-rk_no_prices rk_note_unasked rk_note_unsold rk_note_ladder
+rk_col_hours rk_col_games rk_col_running rk_col_pace
+rk_no_prices rk_note_unasked rk_note_unsold
+rank_view_known rk_not_checked rk_note_learning rk_note_unchecked
 """.split()
 
 _LINES = {
@@ -20,11 +21,13 @@ Hours
 Games
 Running now
 Per day
-Steam Ladder ({when})
 No prices yet. Click "Load prices" at the top of this page.
 {n} games have no price yet and do not count as paid. "Load prices" fetches them.
 {n} games with {hours} are no longer sold, so they have no price and do not count as paid. You can change that in the settings.
-Steam Ladder counts free games too, but probably no games Steam is still learning about. Compare its players with this row.
+Steam counts
+Not checked yet which games count for Steam. The profile check does that bit by bit (Settings, "Achievements").
+{n} games with {hours} are missing from "Steam counts": Steam is still learning about them.
+{n} games have not been checked yet and count for now.
 """,
     "de": """
 Countdown und Etappen für
@@ -36,11 +39,13 @@ Stunden
 Spiele
 Läuft gerade
 Pro Tag
-Steam Ladder ({when})
 Noch keine Preise da. Klick oben auf der Seite auf „Preise laden“.
 {n} Spiele haben noch keinen Preis und zählen nicht als bezahlt. „Preise laden“ holt sie nach.
 {n} Spiele mit {hours} werden nicht mehr verkauft, haben darum keinen Preis und zählen nicht als bezahlt. In den Einstellungen kannst du das ändern.
-Steam Ladder zählt auch kostenlose Spiele, aber vermutlich keine, über die Steam noch „etwas lernt“. Vergleiche dich mit den Spielern dort über diese Zeile.
+Zählt für Steam
+Noch nicht geprüft, welche Spiele für Steam zählen. Das erledigt die Profil-Prüfung nach und nach (Einstellungen, „Achievements“).
+{n} Spiele mit {hours} fehlen bei „Zählt für Steam“: Steam lernt sie noch kennen.
+{n} Spiele sind noch nicht geprüft und zählen vorerst mit.
 """,
     "fr": """
 Compte à rebours et objectifs pour
@@ -52,11 +57,13 @@ Heures
 Jeux
 En cours
 Par jour
-Steam Ladder ({when})
 Pas encore de prix. Cliquez sur « Charger les prix » en haut de cette page.
 {n} jeux n'ont pas encore de prix et ne comptent pas comme payants. « Charger les prix » les récupère.
 {n} jeux avec {hours} ne sont plus vendus : ils n'ont pas de prix et ne comptent pas comme payants. Vous pouvez changer cela dans les paramètres.
-Steam Ladder compte aussi les jeux gratuits, mais sans doute pas ceux que Steam apprend encore à connaître. Comparez-vous à ses joueurs avec cette ligne.
+Compte pour Steam
+Pas encore vérifié quels jeux comptent pour Steam. La vérification du profil s'en charge petit à petit (Paramètres, « Succès »).
+{n} jeux avec {hours} manquent dans « Compte pour Steam » : Steam apprend encore à les connaître.
+{n} jeux n'ont pas encore été vérifiés et comptent pour l'instant.
 """,
     "es": """
 Cuenta atrás y metas para
@@ -68,11 +75,13 @@ Horas
 Juegos
 En marcha
 Por día
-Steam Ladder ({when})
 Aún no hay precios. Haz clic en «Cargar precios» arriba en esta página.
 {n} juegos aún no tienen precio y no cuentan como de pago. «Cargar precios» los obtiene.
 {n} juegos con {hours} ya no se venden, así que no tienen precio y no cuentan como de pago. Puedes cambiarlo en los ajustes.
-Steam Ladder también cuenta los juegos gratuitos, pero probablemente no los que Steam aún está conociendo. Compárate con sus jugadores usando esta fila.
+Cuenta para Steam
+Aún no se ha comprobado qué juegos cuentan para Steam. La comprobación del perfil lo hace poco a poco (Ajustes, «Logros»).
+{n} juegos con {hours} faltan en «Cuenta para Steam»: Steam aún los está conociendo.
+{n} juegos aún no se han comprobado y de momento cuentan.
 """,
     "it": """
 Conto alla rovescia e traguardi per
@@ -84,11 +93,13 @@ Ore
 Giochi
 In corso
 Al giorno
-Steam Ladder ({when})
 Ancora nessun prezzo. Fai clic su «Carica prezzi» in alto in questa pagina.
 {n} giochi non hanno ancora un prezzo e non contano come a pagamento. «Carica prezzi» li recupera.
 {n} giochi con {hours} non sono più in vendita, quindi non hanno prezzo e non contano come a pagamento. Puoi cambiarlo nelle impostazioni.
-Steam Ladder conta anche i giochi gratuiti, ma probabilmente non quelli che Steam sta ancora imparando a conoscere. Confrontati con i suoi giocatori usando questa riga.
+Conta per Steam
+Non è ancora stato verificato quali giochi contano per Steam. Ci pensa poco a poco la verifica del profilo (Impostazioni, «Obiettivi»).
+{n} giochi con {hours} mancano in «Conta per Steam»: Steam sta ancora imparando a conoscerli.
+{n} giochi non sono ancora stati verificati e per ora contano.
 """,
     "pt-BR": """
 Contagem regressiva e metas para
@@ -100,11 +111,13 @@ Horas
 Jogos
 Rodando agora
 Por dia
-Steam Ladder ({when})
 Ainda não há preços. Clique em “Carregar preços” no topo desta página.
 {n} jogos ainda não têm preço e não contam como pagos. “Carregar preços” busca esses preços.
 {n} jogos com {hours} não são mais vendidos, então não têm preço e não contam como pagos. Você pode mudar isso nas configurações.
-O Steam Ladder também conta jogos gratuitos, mas provavelmente não os que a Steam ainda está conhecendo. Compare-se com os jogadores de lá usando esta linha.
+Conta para a Steam
+Ainda não foi verificado quais jogos contam para a Steam. A verificação do perfil faz isso aos poucos (Configurações, “Conquistas”).
+{n} jogos com {hours} ficam fora de “Conta para a Steam”: a Steam ainda os está conhecendo.
+{n} jogos ainda não foram verificados e contam por enquanto.
 """,
     "nl": """
 Aftellen en doelen voor
@@ -116,11 +129,13 @@ Uren
 Games
 Nu bezig
 Per dag
-Steam Ladder ({when})
 Nog geen prijzen. Klik boven aan deze pagina op “Prijzen laden”.
 {n} games hebben nog geen prijs en tellen niet als betaald. “Prijzen laden” haalt ze op.
 {n} games met {hours} worden niet meer verkocht, hebben dus geen prijs en tellen niet als betaald. Dat kun je in de instellingen wijzigen.
-Steam Ladder telt ook gratis games, maar waarschijnlijk geen games die Steam nog leert kennen. Vergelijk je met de spelers daar via deze rij.
+Telt voor Steam
+Nog niet nagegaan welke spellen voor Steam tellen. De profielcontrole doet dat stap voor stap (Instellingen, “Prestaties”).
+{n} spellen met {hours} ontbreken bij “Telt voor Steam”: Steam leert ze nog kennen.
+{n} spellen zijn nog niet nagegaan en tellen voorlopig mee.
 """,
     "pl": """
 Odliczanie i cele dla
@@ -132,11 +147,13 @@ Godziny
 Gry
 Teraz działa
 Dziennie
-Steam Ladder ({when})
 Nie ma jeszcze cen. Kliknij „Wczytaj ceny” na górze tej strony.
 Gry bez ceny: {n}. Nie liczą się jako płatne. „Wczytaj ceny” je pobierze.
 Gry wycofane ze sprzedaży: {n}, razem {hours}. Nie mają ceny i nie liczą się jako płatne. Możesz to zmienić w ustawieniach.
-Steam Ladder liczy też darmowe gry, ale prawdopodobnie nie te, które Steam dopiero poznaje. Porównuj się z tamtejszymi graczami za pomocą tego wiersza.
+Liczy się dla Steam
+Jeszcze nie sprawdzono, które gry liczą się dla Steam. Robi to stopniowo sprawdzanie profilu (Ustawienia, „Osiągnięcia”).
+Gry pominięte w „Liczy się dla Steam”: {n}, razem {hours}. Steam dopiero je poznaje.
+Gry jeszcze niesprawdzone, na razie wliczone: {n}.
 """,
     "ru": """
 Отсчёт и цели для
@@ -148,11 +165,13 @@ Steam Ladder liczy też darmowe gry, ale prawdopodobnie nie te, które Steam dop
 Игры
 Сейчас идёт
 В день
-Steam Ladder ({when})
 Цен пока нет. Нажмите «Загрузить цены» вверху этой страницы.
 Игр без цены: {n}. Они не считаются платными. «Загрузить цены» получит их.
 Игр, снятых с продажи: {n}, всего {hours}. У них нет цены, и они не считаются платными. Это можно изменить в настройках.
-Steam Ladder учитывает и бесплатные игры, но, вероятно, не те, которые Steam ещё изучает. Сравнивайте себя с его игроками по этой строке.
+Засчитывает Steam
+Ещё не проверено, какие игры засчитывает Steam. Это постепенно делает проверка профиля (Настройки, «Достижения»).
+В «Засчитывает Steam» не входят игры, которые Steam ещё изучает: {n}, всего {hours}.
+Ещё не проверено и пока засчитано игр: {n}.
 """,
     "uk": """
 Відлік і цілі для
@@ -164,11 +183,13 @@ Steam Ladder учитывает и бесплатные игры, но, веро
 Ігри
 Зараз працює
 На день
-Steam Ladder ({when})
 Цін ще немає. Натисніть «Завантажити ціни» вгорі цієї сторінки.
 Ігор без ціни: {n}. Вони не вважаються платними. «Завантажити ціни» отримає їх.
 Ігор, знятих із продажу: {n}, разом {hours}. Вони не мають ціни й не вважаються платними. Це можна змінити в налаштуваннях.
-Steam Ladder враховує й безкоштовні ігри, але, ймовірно, не ті, які Steam ще вивчає. Порівнюйте себе з його гравцями за цим рядком.
+Зараховує Steam
+Ще не перевірено, які ігри зараховує Steam. Це поступово робить перевірка профілю (Налаштування, «Досягнення»).
+До «Зараховує Steam» не входять ігри, які Steam ще вивчає: {n}, разом {hours}.
+Ще не перевірено й поки зараховано ігор: {n}.
 """,
     "tr": """
 Geri sayım ve hedefler
@@ -180,11 +201,13 @@ Saat
 Oyunlar
 Şu an çalışan
 Günlük
-Steam Ladder ({when})
 Henüz fiyat yok. Bu sayfanın üstündeki “Fiyatları yükle” düğmesine tıkla.
 {n} oyunun henüz fiyatı yok ve ücretli sayılmıyor. “Fiyatları yükle” onları getirir.
 {hours} süreli {n} oyun artık satılmıyor; fiyatı olmadığı için ücretli sayılmıyor. Bunu ayarlardan değiştirebilirsin.
-Steam Ladder ücretsiz oyunları da sayar, ama büyük olasılıkla Steam'in henüz tanımaya çalıştığı oyunları saymaz. Oradaki oyuncularla bu satır üzerinden karşılaştır.
+Steam'in saydığı
+Steam'in hangi oyunları saydığı henüz denetlenmedi. Profil denetimi bunu yavaş yavaş yapar (Ayarlar, “Başarımlar”).
+{hours} süreli {n} oyun “Steam'in saydığı” satırında yok: Steam onları henüz tanıyor.
+{n} oyun henüz denetlenmedi ve şimdilik sayılıyor.
 """,
     "ja": """
 カウントダウンと目標の対象
@@ -196,11 +219,13 @@ Steam Ladder ücretsiz oyunları da sayar, ama büyük olasılıkla Steam'in hen
 ゲーム
 実行中
 1 日あたり
-Steam Ladder（{when}）
 価格がまだありません。このページ上部の「価格を読み込む」をクリックしてください。
 {n} 本のゲームはまだ価格がなく、有料として数えていません。「価格を読み込む」で取得できます。
 {n} 本（{hours}）は販売が終了していて価格がないため、有料として数えていません。設定で変更できます。
-Steam Ladder は無料ゲームも数えますが、Steam がまだ学習中のゲームはおそらく数えません。他のプレイヤーとはこの行で比べてください。
+Steam が数える分
+Steam がどのゲームを数えるかはまだ確認していません。プロフィール確認が少しずつ調べます（設定の「実績」）。
+「Steam が数える分」には {n} 本（{hours}）が含まれません。Steam がまだ学習中です。
+{n} 本は未確認のため、今のところ数えています。
 """,
     "zh-CN": """
 倒计时和目标针对
@@ -212,11 +237,13 @@ Steam Ladder は無料ゲームも数えますが、Steam がまだ学習中の�
 游戏
 正在运行
 每天
-Steam Ladder（{when}）
 还没有价格。请点击本页顶部的“加载价格”。
 {n} 款游戏还没有价格，不算作付费游戏。“加载价格”会获取它们。
 {n} 款游戏（{hours}）已停售，没有价格，因此不算作付费游戏。可以在设置中更改。
-Steam Ladder 也计入免费游戏，但很可能不计入 Steam 仍在了解的游戏。请用这一行与那里的玩家比较。
+Steam 计入
+尚未检查哪些游戏被 Steam 计入。个人资料检查会逐步完成（设置中的“成就”）。
+“Steam 计入”不含 {n} 款游戏（{hours}）：Steam 仍在了解它们。
+{n} 款游戏尚未检查，暂时计入。
 """,
     "zh-TW": """
 倒數與目標對象
@@ -228,11 +255,13 @@ Steam Ladder 也计入免费游戏，但很可能不计入 Steam 仍在了解的
 遊戲
 正在執行
 每天
-Steam Ladder（{when}）
 還沒有價格。請點選本頁上方的「載入價格」。
 {n} 款遊戲還沒有價格，不算作付費遊戲。「載入價格」會取得它們。
 {n} 款遊戲（{hours}）已停售，沒有價格，因此不算作付費遊戲。可以在設定中變更。
-Steam Ladder 也計入免費遊戲，但很可能不計入 Steam 仍在了解的遊戲。請用這一列與那裡的玩家比較。
+Steam 計入
+尚未檢查哪些遊戲會被 Steam 計入。個人檔案檢查會逐步完成（設定中的「成就」）。
+「Steam 計入」不含 {n} 款遊戲（{hours}）：Steam 仍在了解它們。
+{n} 款遊戲尚未檢查，暫時計入。
 """,
     "ko": """
 카운트다운과 목표 기준
@@ -244,11 +273,13 @@ Steam Ladder 也計入免費遊戲，但很可能不計入 Steam 仍在了解的
 게임
 실행 중
 하루
-Steam Ladder ({when})
 아직 가격이 없습니다. 이 페이지 위쪽의 “가격 불러오기”를 누르세요.
 게임 {n}개는 아직 가격이 없어 유료로 계산하지 않습니다. “가격 불러오기”로 가져올 수 있습니다.
 게임 {n}개({hours})는 더 이상 판매하지 않아 가격이 없으므로 유료로 계산하지 않습니다. 설정에서 바꿀 수 있습니다.
-Steam Ladder는 무료 게임도 계산하지만, Steam이 아직 알아가는 중인 게임은 계산하지 않는 것으로 보입니다. 그곳 플레이어와는 이 줄로 비교하세요.
+Steam이 세는 수
+Steam이 어떤 게임을 세는지 아직 확인하지 않았습니다. 프로필 확인이 조금씩 처리합니다(설정의 “도전 과제”).
+“Steam이 세는 수”에는 게임 {n}개({hours})가 빠져 있습니다. Steam이 아직 알아가는 중입니다.
+게임 {n}개는 아직 확인되지 않아 일단 포함됩니다.
 """,
     "ar": """
 العد التنازلي والأهداف لـ
@@ -260,11 +291,13 @@ Steam Ladder는 무료 게임도 계산하지만, Steam이 아직 알아가는 �
 الألعاب
 تعمل الآن
 في اليوم
-Steam Ladder ({when})
 لا توجد أسعار بعد. انقر على «تحميل الأسعار» أعلى هذه الصفحة.
 {n} من الألعاب بلا سعر بعد ولا تُحتسب مدفوعة. «تحميل الأسعار» يجلبها.
 {n} من الألعاب بمجموع {hours} لم تعد تُباع، فلا سعر لها ولا تُحتسب مدفوعة. يمكنك تغيير ذلك في الإعدادات.
-يحتسب Steam Ladder الألعاب المجانية أيضًا، لكنه على الأرجح لا يحتسب الألعاب التي ما زال Steam يتعرّف عليها. قارن نفسك بلاعبيه من خلال هذا الصف.
+ما يحتسبه Steam
+لم يُفحص بعد أي الألعاب يحتسبها Steam. يقوم فحص الملف الشخصي بذلك تدريجيًا (الإعدادات، «الإنجازات»).
+{n} من الألعاب بمجموع {hours} غير مشمولة في «ما يحتسبه Steam»: ما زال Steam يتعرف عليها.
+{n} من الألعاب لم تُفحص بعد وتُحتسب مؤقتًا.
 """,
     "hi": """
 काउंटडाउन और लक्ष्य किसके लिए
@@ -276,11 +309,13 @@ Steam Ladder ({when})
 गेम
 अभी चल रहे
 प्रतिदिन
-Steam Ladder ({when})
 अभी कोई कीमत नहीं है। इस पेज के ऊपर "कीमतें लोड करें" पर क्लिक करें।
 {n} गेम की कीमत अभी नहीं है, इसलिए वे पेड नहीं गिने जाते। "कीमतें लोड करें" उन्हें लाता है।
 {hours} वाले {n} गेम अब नहीं बिकते, इसलिए उनकी कीमत नहीं है और वे पेड नहीं गिने जाते। इसे सेटिंग्स में बदल सकते हैं।
-Steam Ladder मुफ़्त गेम भी गिनता है, पर शायद वे गेम नहीं जिनके बारे में Steam अभी सीख रहा है। वहाँ के खिलाड़ियों से तुलना इसी पंक्ति से करें।
+Steam जो गिनता है
+अभी जाँचा नहीं गया कि Steam कौन से गेम गिनता है। प्रोफ़ाइल जाँच यह धीरे-धीरे करती है (सेटिंग्स, "उपलब्धियाँ")।
+"Steam जो गिनता है" में {hours} वाले {n} गेम शामिल नहीं हैं: Steam उन्हें अभी समझ रहा है।
+{n} गेम अभी जाँचे नहीं गए और फ़िलहाल गिने जाते हैं।
 """,
 }
 

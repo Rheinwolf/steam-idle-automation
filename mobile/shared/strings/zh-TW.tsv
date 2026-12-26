@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	你的電腦
 pcs_empty	還沒有配對的電腦。在電腦上開啟「設定 → 手機遙控」,啟用後掃描 QR 碼。
 add_pc	新增電腦
@@ -181,7 +181,7 @@ ios_reset_design	將外觀重設為建議值
 ios_notify_kinds	通知內容
 ios_preview	預覽
 ios_done	完成
-ios_app_name	Idle Remote – 適用於 Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	非 Valve 官方產品。Steam 是 Valve Corporation 的商標。
 ios_what_title	此 App 的功能
 ios_what_text	這是您自己電腦上的免費程式 Steam Idle Automation 的遙控器。該程式會在無人遊玩的情況下讓 Steam 計算遊戲時數，也可以解鎖成就、領取免費遊戲。此 App 會顯示它正在做什麼，並可啟動或停止它。
@@ -448,33 +448,19 @@ term_amber	1983 年的琥珀色
 term_white	白色
 term_app	應用程式的顏色
 term_wrap	長行自動換行
-term_way	到電腦的路徑：%1$s
-term_sealed	加密：%1$s
-term_unsealed	無
-term_answer	電腦在 %1$s 毫秒後回應
-term_found	電腦上的行數：%1$s，正在載入 %2$s
-term_done	已載入行數：%1$s，用時 %2$s 秒
-term_failed	未載入：%1$s
-term_live	即時
-term_reload	重新載入
-term_pause	停止跟隨
-term_resume	跳到最新一行
-term_copy	複製記錄
-term_title	終端機式記錄
-term_replay	載入並捲動
-term_once	每次開啟電腦時一次
-term_always	每次開啟記錄時
-term_speed	速度
-term_slow	可閱讀
-term_normal	快速
-term_fast	Matrix
-term_instant	立即，無動畫
-term_color	顏色
-term_green	駭客綠
-term_amber	1983 年的琥珀色
-term_white	白色
-term_app	應用程式的顏色
-term_wrap	長行自動換行
+term_all	全部
+term_all_long	記錄檔的全部內容
+term_source	讀取來源
+term_src_file	整個記錄檔
+term_src_app	僅程式視窗中的行
+term_new	新行
+term_now	即時直播
+term_every_s	每 %1$s 秒
+term_by_hand	僅在我重新載入時
+term_file	記錄檔：%1$s MB
+term_important	電腦只寫入重要的行
+term_no_file	電腦沒有寫記錄檔，這些是其視窗中的行
+term_copied	已複製行數：%1$s
 # v4.8.8
 back	返回
 allow	允許
@@ -514,6 +500,29 @@ upd_err_install	Android 未安裝此更新。%1$s
 upd_iphone	iPhone 不允許從電腦安裝的應用程式自行更新。請在電腦上下載檔案，並像第一次那樣安裝，例如使用 Sideloadly。已配對的電腦會保留。
 upd_file	取得檔案
 upd_tell_new	有新版本時通知我
+back_btn	降級到 v%1$s …
+back_head	確定要從 v%1$s 降級到 v%2$s 嗎？
+back_looking	正在 GitHub 上尋找 v%1$s …
+back_next	繼續
+back_updates	降級後的自動更新
+back_updates_stay	關閉，但仍通知新版本
+back_updates_quiet	關閉，也不尋找新版本
+back_updates_keep	保持不變（可能馬上又升級回去）
+back_data	這個舊版本可能不認識較新的設定。它可能忽略部分設定、顯示錯誤的數值或無法正常啟動。
+back_swap	App 會下載 v%1$s 並用它取代自己。已配對的電腦、設定和訊息都會保留。過程中 App 會關閉。
+back_note	在此之前，App 會記下你的設定。回到 v%1$s 或更新版本時，會補上舊版本丟掉的內容。
+back_gone	Android 不允許 v%1$s 取代此 App，只有 v%2$s 及以後的版本才可以。必須先解除安裝 App，這會刪除它在這支手機上的【全部】資料：已配對的電腦、設定和訊息。
+back_again	之後需要用 QR 碼重新配對每台電腦。電腦上不會有任何變化：遊戲、時數和設定都會保留。
+back_climb	如果允許 v%1$s 安裝 App，它會再次自動更新。想留在該版本，請在其中把「應用程式更新」設為「關閉」。
+back_missing	GitHub 上沒有 v%1$s 的完整 Android 檔案。
+back_ready	v%1$s：還剩三步
+back_step_file	已驗證的檔案 %1$s 在這支手機的「下載」資料夾中。App 解除安裝後它仍然在那裡。
+back_step_web	瀏覽器正在下載檔案 %1$s。請等待下載完成。
+back_step_remove	用下面的按鈕解除安裝 App。請先閱讀第 3 步：此頁面會隨 App 一起消失。
+back_step_open	開啟手機的檔案 App，進入「下載」，點按該檔案並允許安裝。然後重新配對你的電腦。
+back_remove	解除安裝 App
+back_retry	重試
+back_done	App 已回到版本 %1$s。
 notify_blocked	Android 正在封鎖此應用程式的通知。請在手機設定中允許。
 live_update	即時進度
 live_update_hint	遊戲執行時，在狀態列和鎖定畫面上顯示電腦的進度。
@@ -652,6 +661,91 @@ boom_crash_pc	上次電腦沒能撐住。
 boom_crash_app	上次程式沒能撐住。
 boom_crash_facts	開始 %1$s，撐了 %2$s，最多執行 %3$s / %4$s 款，最後可用記憶體：%5$s，最後啟動的遊戲：%6$s。
 boom_seen	知道了
+d_rank_known	Steam 計入
+d_rank_learning	Steam 仍在了解的 %1$d 款遊戲不計入此處。
+name_title	此裝置的名稱
+name_auto	自動：設定中的名稱，否則用型號
+name_model	一律用型號
+name_own	自訂名稱
+name_hint	電腦會這樣顯示此裝置。在電腦上設定的名稱優先。
+name_sys	設定中的名稱
+name_none	尚未得知
+name_why	Apple 只告訴 App「iPhone」，而不是真正的名稱。不過「捷徑」可以讀取並轉交。若要自動保持最新，請在「捷徑」中新增自動化：App、本 App、已開啟、立即執行，然後選擇此捷徑。
+name_step1	新增一個捷徑（下方按鈕）。
+name_step2	加入取得裝置詳細資訊的動作（Get Device Details），並選擇裝置名稱。
+name_step3	在其下方加入本 App 的「設定此裝置的名稱」，並把裝置名稱放入欄位。
+name_step4	點一次播放即可完成。
+name_open	打開捷徑
+name_forget	忘記此名稱
+in_name	設定此裝置的名稱
+in_name_text	從前一個動作取得此裝置的名稱，讓電腦不再只顯示「iPhone」。
+in_name_is	名稱
+in_name_sum	將此裝置命名為%1$s
+rv_button	年度回顧
+rv_title	人事檔案 %s
+rv_year	年份：
+rv_file	人事檔案
+rv_name	姓名
+rv_name_value	你的電腦
+rv_dept	部門
+rv_dept_value	夜班組
+rv_since	建檔日期
+rv_hours_big	%s 小時
+rv_hours_sub	所有遊戲累積的遊戲時間
+rv_clock_sub	實際只過了 %s 小時
+rv_note_none	這一年沒有執行紀錄。
+rv_note_since	時間從 %s 開始計算。在此之前應用程式沒有紀錄，因此不會補加任何內容。
+rv_note_log	最早的執行紀錄來自記錄檔。
+rv_tab_card	打卡單
+rv_tab_shift	班次
+rv_tab_duty	任務
+rv_tab_medal	表揚
+rv_tab_letter	推薦信
+rv_card_less	少
+rv_card_more	多
+rv_card_none	無紀錄
+rv_best_day	最忙的一天
+rv_day_hours	%2$s，%1$s 小時
+rv_days_worked	出勤天數
+rv_shift_hint	依一天中的時刻累積的時間
+rv_most	同時執行最多的遊戲
+rv_factor	每個實際小時的累積小時
+rv_longest	最長不間斷班次
+rv_games	出勤的遊戲
+rv_game_n	遊戲 %s
+rv_unlocked	已解鎖成就
+rv_unlock_games	涉及遊戲
+rv_unlock_day	最佳單日
+rv_unlock_value	%2$s，%1$s 個
+rv_unlock_read	日期來自 Steam，已讀取 %2$s 款遊戲中的 %1$s 款。
+rv_free	領取的免費套件
+rv_letter_title	推薦信
+rv_l_start	你的電腦於 %1$s 至 %2$s 在我們夜班組任職。
+rv_l_hours	在此期間它工作了 %1$s 小時，而實際只過了 %2$s 小時。怎麼做到的，我們決定不問。
+rv_l_most	它最多同時照顧 %s 款遊戲，卻一款都沒玩過。
+rv_l_long	它最長的不間斷班次持續了 %s 小時。工會已獲通知。
+rv_l_unlocked	檔案中有 %s 個成就。至於是誰掙來的，不歸本部門管。
+rv_l_free	它還順手帶回家 %s 個免費套件。從沒付過錢，也沒人投訴。
+rv_l_end	它的工作始終令我們十分滿意，而且非常安靜，風扇除外。
+rv_sign	管理層（當時正在睡覺）
+rv_stamp	續聘
+rv_tab_replay	Steam Replay
+rv_rp_from	統計起始
+rv_rp_hours	所有遊戲的小時數
+rv_rp_games	遊戲
+rv_rp_ach	成就
+rv_rp_streak	連續天數
+rv_rp_sessions	啟動次數
+rv_rp_new	新遊戲
+rv_rp_months	每月小時數（Steam 統計）
+rv_rp_top	玩得最多的遊戲（Steam 統計）
+rv_rp_note	Steam 統計 1 月 1 日至 12 月 14 日您所有裝置上的資料，不含離線遊玩和私人遊戲。本應用程式只統計它在這台電腦上啟動的內容，因此兩邊的數字不同。
+rv_rp_loading	正在詢問 Steam …
+rv_rp_signin	Steam 只向您本人顯示 Replay。請在「Free Packages」頁面登入 Steam，然後重新開啟此檔案。下方按鈕可在 Steam 的頁面上開啟 Replay。
+rv_rp_none	Steam 沒有提供這一年的 Replay。可能並不存在，也可能 Steam 不向本應用程式顯示。下方按鈕可開啟 Steam 的頁面。
+rv_rp_network	目前無法連線到 Steam，請稍後再試。
+rv_rp_changed	本應用程式無法理解 Steam 的回應。下方按鈕可開啟 Steam 的頁面。
+rv_rp_open	開啟 Steam Replay
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

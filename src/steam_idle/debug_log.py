@@ -164,6 +164,11 @@ class DebugLogger:
     def path(self) -> Optional[Path]:
         return self._path
 
+    @property
+    def lock(self) -> Any:
+        """Held while a line is written or the log is split. Never keep it for long."""
+        return self._lock
+
     def is_off(self) -> bool:
         return self._level == LOG_OFF
 

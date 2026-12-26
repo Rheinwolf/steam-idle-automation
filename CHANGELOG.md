@@ -8,6 +8,42 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Added – The year in review is now on the phone too
+- **Your PC's personnel file, to swipe through:** cover, time card, shifts, duties, awards and letter of reference, with the same numbers as in the desktop app. The stamp comes down here as well, and you can feel it.
+- **With Steam Replay:** Steam's own numbers stand next to those of your PC. The PC asks Steam, so your sign-in stays on the PC.
+- **Where to find it:** on the page “Library” all year round, and around New Year right on the first page of the phone app. You can look back at earlier years too.
+- **Your choices on the PC count here:** hidden names, the sober letter and the page with Steam Replay are taken over. PC and phone app need this version or a newer one.
+
+## [5.1.3] – 2026-12-26
+
+### Added – Android app: back to an older version, and a new name
+- **Back to an older version:** open an older version in the change log of the Android app and tap “Downgrade to …”. A warning says what can go wrong and what you lose. “Continue” stays locked for 10 seconds. The app checks the file from GitHub before it uses it.
+- **From v5.1.3 on, everything stays:** these versions replace each other in both directions, with your paired PCs, settings and messages. The app writes your settings down first and fills in what the old version dropped when you return.
+- **Older than v5.1.3:** Android only allows this after uninstalling, and that deletes the paired PCs, settings and messages on the phone. The app puts the checked file into “Downloads” and shows the three remaining steps. Nothing changes on the PC.
+- **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
+- **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
+
+## [5.1.2] – 2026-12-26
+
+### Added – The log on the phone is live and as long as you like
+- **In real time:** a new line stands on the phone in the moment the PC writes it, also on the road through your Cloudflare mailbox. Until now whole packs of lines arrived every few seconds.
+- **As many lines as you like:** choose 100, 200, 500, 1000, 2000, 5000 or everything in the log file, right at the top of the log page. Everything rushes through, and even a huge file is on the screen quickly.
+- **The whole log file:** the phone now shows what the PC writes into its log file, not only the lines in the program window. You can switch back, and you can choose live, every 3, 5 or 15 seconds, or only by hand.
+- **What it needs:** PC and phone app from this version on. With an older PC the page looks for new lines every 3 seconds.
+
+## [5.1.1] – 2026-12-26
+
+### Added – The iPhone shows its own name, and the decimals you chose count everywhere
+- **No more nameless “iPhone”:** the PC now shows the exact model by itself, for example “iPhone 17 Pro”. Phones that are already paired report it the next time they reach the PC, nobody has to pair again.
+- **The name from the iPhone settings:** Apple hides it from apps. The Shortcuts app may read it and hand it over: *Settings → Name of this device* in the phone app shows the four steps. With an automation it stays up to date by itself.
+- **Or a name of your own:** in the same place you can type one, or always show the model. A name given on the PC comes first.
+- **Decimal places count everywhere:** the setting *Decimal places* (0 to 6) now also applies to the total playtime, on the PC and in the phone apps. Until now it only worked in the stats editor, and the total always had two. Small cards stay short with two at most.
+- **New view of the total: “Steam counts”.** It leaves out the games Steam is still learning about, on the PC and in the phone apps, with its own countdown and goals. Tap a line on the phone to switch.
+- **Nothing is cut off on the overview:** in the phone app the text on the *Messenger* card can be read to its end, in every language. Long numbers get smaller instead of losing their last digits.
+- **Faster pairing on a Mac:** a Mac can take seconds to look up its own name. A phone that pairs on the road no longer waits for that.
+
 ## [5.1.0] – 2026-12-26
 
 ### Added – Pair a phone from anywhere, over mobile data and with a VPN on

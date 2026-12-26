@@ -1,4 +1,4 @@
-app_name	Steam Idle Remote
+app_name	SIA: Remote Control
 pcs_title	Seus PCs
 pcs_empty	Nenhum PC pareado ainda. No PC, abra Configurações → Controle pelo celular, ative e escaneie o código QR.
 add_pc	Adicionar PC
@@ -181,7 +181,7 @@ ios_reset_design	Restaurar o visual recomendado
 ios_notify_kinds	Sobre o que avisar
 ios_preview	Pré-visualização
 ios_done	OK
-ios_app_name	Idle Remote – para Steam
+ios_app_name	SIA: Remote Control
 ios_not_valve	Não é um produto oficial da Valve. Steam é uma marca da Valve Corporation.
 ios_what_title	O que este app faz
 ios_what_text	É o controle remoto do programa gratuito Steam Idle Automation no seu próprio PC. O programa faz a Steam contar tempo de jogo sem ninguém jogar, pode desbloquear conquistas e resgatar jogos grátis. Este app mostra o que ele está fazendo e o inicia ou para.
@@ -448,33 +448,19 @@ term_amber	Âmbar como em 1983
 term_white	Branco
 term_app	Cor do app
 term_wrap	Quebrar linhas longas
-term_way	Caminho até o PC: %1$s
-term_sealed	Criptografia: %1$s
-term_unsealed	nenhuma
-term_answer	O PC respondeu após %1$s ms
-term_found	Linhas no PC: %1$s, carregando %2$s
-term_done	Linhas carregadas: %1$s em %2$s s
-term_failed	Não carregado: %1$s
-term_live	ao vivo
-term_reload	Carregar de novo
-term_pause	Parar de acompanhar
-term_resume	Para a linha mais recente
-term_copy	Copiar o registro
-term_title	Registro como terminal
-term_replay	Carregar e rolar
-term_once	Uma vez por visita ao PC
-term_always	Sempre que abrir
-term_speed	Velocidade
-term_slow	Legível
-term_normal	Rápida
-term_fast	Matrix
-term_instant	Na hora, sem show
-term_color	Cores
-term_green	Verde hacker
-term_amber	Âmbar como em 1983
-term_white	Branco
-term_app	Cor do app
-term_wrap	Quebrar linhas longas
+term_all	Tudo
+term_all_long	Todo o arquivo de log
+term_source	Lido de
+term_src_file	O arquivo de log inteiro
+term_src_app	Só as linhas da janela do programa
+term_new	Linhas novas
+term_now	Ao vivo, em tempo real
+term_every_s	A cada %1$s segundos
+term_by_hand	Só quando eu recarregar
+term_file	Arquivo de log: %1$s MB
+term_important	O PC grava nele só as linhas importantes
+term_no_file	O PC não grava um arquivo de log, estas são as linhas da janela dele
+term_copied	Linhas copiadas: %1$s
 # v4.8.8
 back	Voltar
 allow	Permitir
@@ -514,6 +500,29 @@ upd_err_install	O Android não instalou a atualização. %1$s
 upd_iphone	Um iPhone não permite que um app vindo do computador se atualize sozinho. Baixe o arquivo no computador e instale como da primeira vez, por exemplo com o Sideloadly. Seus PCs pareados continuam.
 upd_file	Baixar o arquivo
 upd_tell_new	Avisar sobre novas versões do app
+back_btn	Voltar para a v%1$s …
+back_head	Voltar mesmo da v%1$s para a v%2$s?
+back_looking	Procurando a v%1$s no GitHub …
+back_next	Continuar
+back_updates	Atualizações automáticas após voltar de versão
+back_updates_stay	Desativadas, mas avisar sobre novas versões
+back_updates_quiet	Desativadas, sem procurar novas versões
+back_updates_keep	Deixar como estão (pode voltar logo à versão nova)
+back_data	Esta versão antiga pode não conhecer configurações novas. Ela pode ignorar algumas, mostrar valores errados ou não iniciar direito.
+back_swap	O app baixa a v%1$s e se substitui por ela. Seus PCs pareados, configurações e mensagens ficam. O app se fecha enquanto isso.
+back_note	Antes disso, o app anota suas configurações. Quando você voltar à v%1$s ou mais nova, ele repõe o que a versão antiga perdeu.
+back_gone	O Android não deixa a v%1$s substituir este app: isso só funciona a partir da v%2$s. Antes é preciso desinstalar o app. Isso apaga TODOS os dados dele neste celular: PCs pareados, configurações e mensagens.
+back_again	Depois você pareia cada PC de novo com o código QR. No PC nada muda: jogos, tempos de jogo e configurações ficam.
+back_climb	A v%1$s volta a se atualizar sozinha se você permitir que ela instale apps. Para ficar nela, defina lá “Atualizações do app” como “Desligado”.
+back_missing	O GitHub não tem um arquivo Android pronto da v%1$s.
+back_ready	v%1$s: faltam três passos
+back_step_file	O arquivo verificado %1$s está na pasta “Downloads” deste celular. Ele continua lá quando o app sair.
+back_step_web	Seu navegador está baixando o arquivo %1$s. Espere até ele estar completo.
+back_step_remove	Desinstale o app com o botão abaixo. Leia antes o passo 3: esta página some junto com o app.
+back_step_open	Abra o app de arquivos do celular, vá em “Downloads”, toque no arquivo e permita a instalação. Depois pareie seus PCs de novo.
+back_remove	Desinstalar o app
+back_retry	Tentar de novo
+back_done	O app voltou à versão %1$s.
 notify_blocked	O Android está bloqueando as notificações deste app. Permita-as nas configurações do celular.
 live_update	Progresso ao vivo
 live_update_hint	Mostra na barra de status e na tela de bloqueio até onde o PC chegou enquanto há jogos em execução.
@@ -652,6 +661,91 @@ boom_crash_pc	Da última vez o PC não sobreviveu.
 boom_crash_app	Da última vez o programa não sobreviveu.
 boom_crash_facts	Início %1$s, durou %2$s, até %3$s de %4$s jogos, memória livre no fim: %5$s, último jogo iniciado: %6$s.
 boom_seen	Entendi
+d_rank_known	Conta para a Steam
+d_rank_learning	%1$d jogos que a Steam ainda está conhecendo não contam aqui.
+name_title	Nome deste aparelho
+name_auto	Automático: nome dos Ajustes, senão o modelo
+name_model	Sempre o modelo
+name_own	Um nome meu
+name_hint	É assim que o PC lista este aparelho. Um nome dado no PC tem prioridade.
+name_sys	Nome dos Ajustes
+name_none	ainda desconhecido
+name_why	A Apple só informa "iPhone" aos apps em vez do nome real. Mas o app Atalhos pode lê-lo e repassá-lo. Para mantê-lo atualizado sozinho, crie uma automação em Atalhos: App, este app, É aberto, Executar imediatamente e depois este atalho.
+name_step1	Crie um atalho novo (botão abaixo).
+name_step2	Adicione a ação de detalhes do dispositivo ("Get Device Details") e escolha o nome do dispositivo.
+name_step3	Abaixo, adicione "Definir o nome deste aparelho" deste app e coloque o nome no campo.
+name_step4	Toque em Reproduzir uma vez. Pronto.
+name_open	Abrir Atalhos
+name_forget	Esquecer este nome
+in_name	Definir o nome deste aparelho
+in_name_text	Pega o nome deste aparelho da ação anterior, para o PC não mostrar só "iPhone".
+in_name_is	Nome
+in_name_sum	Chamar este aparelho de %1$s
+rv_button	Retrospectiva do ano
+rv_title	Ficha funcional %s
+rv_year	Ano:
+rv_file	FICHA FUNCIONAL
+rv_name	Nome
+rv_name_value	Seu PC
+rv_dept	Setor
+rv_dept_value	Turno da noite
+rv_since	Registrado desde
+rv_hours_big	%s horas
+rv_hours_sub	de tempo de jogo acumuladas, somando todos os jogos
+rv_clock_sub	em %s horas que realmente passaram
+rv_note_none	Nenhuma sessão registrada neste ano.
+rv_note_since	As horas contam a partir de %s. Antes disso o app não registrava nada, por isso nada é somado.
+rv_note_log	As sessões mais antigas vêm do registro.
+rv_tab_card	Ponto
+rv_tab_shift	Turnos
+rv_tab_duty	Tarefas
+rv_tab_medal	Méritos
+rv_tab_letter	Referência
+rv_card_less	poucas
+rv_card_more	muitas
+rv_card_none	sem registro
+rv_best_day	Dia mais puxado
+rv_day_hours	%1$s horas em %2$s
+rv_days_worked	Dias em serviço
+rv_shift_hint	Horas acumuladas por horário do dia
+rv_most	Mais jogos ao mesmo tempo
+rv_factor	Horas por hora real
+rv_longest	Turno mais longo sem pausa
+rv_games	Jogos em serviço
+rv_game_n	Jogo %s
+rv_unlocked	conquistas desbloqueadas
+rv_unlock_games	Em quantos jogos
+rv_unlock_day	Melhor dia
+rv_unlock_value	%1$s em %2$s
+rv_unlock_read	Datas da Steam, lidas em %1$s de %2$s jogos.
+rv_free	Pacotes grátis obtidos
+rv_letter_title	Carta de recomendação
+rv_l_start	Seu PC trabalhou no nosso turno da noite de %1$s a %2$s.
+rv_l_hours	Nesse período ele fez %1$s horas, embora só tenham passado %2$s. Preferimos não perguntar como.
+rv_l_most	Ele cuidou de até %s jogos ao mesmo tempo e não jogou nenhum.
+rv_l_long	O turno mais longo sem pausa durou %s horas. O sindicato já foi avisado.
+rv_l_unlocked	Na ficha constam %s conquistas. Quem as mereceu não é assunto do nosso setor.
+rv_l_free	De quebra, levou %s pacotes grátis para casa. Nunca pagou e ninguém reclamou.
+rv_l_end	Sempre trabalhou para nossa plena satisfação e em silêncio, tirando a ventoinha.
+rv_sign	A diretoria (dormindo na ocasião)
+rv_stamp	RENOVADO
+rv_tab_replay	Steam Replay
+rv_rp_from	Contado desde
+rv_rp_hours	Horas de todos os jogos
+rv_rp_games	Jogos
+rv_rp_ach	Conquistas
+rv_rp_streak	Dias seguidos
+rv_rp_sessions	Vezes iniciado
+rv_rp_new	Jogos novos
+rv_rp_months	Horas por mês, contadas pela Steam
+rv_rp_top	Jogos mais jogados, contados pela Steam
+rv_rp_note	A Steam conta de 1º de janeiro a 14 de dezembro em todos os seus dispositivos, sem o jogo offline e os jogos privados. O app só conta o que ele iniciou neste PC. Por isso os números são diferentes.
+rv_rp_loading	Perguntando à Steam …
+rv_rp_signin	A Steam só mostra o seu Replay a você. Entre na Steam na página “Free Packages” e abra esta ficha de novo. O botão abaixo abre o Replay na página da Steam.
+rv_rp_none	A Steam não fornece um Replay deste ano. Ou ele não existe, ou a Steam não o mostra ao app. O botão abaixo abre a página da Steam.
+rv_rp_network	Não dá para acessar a Steam agora. Tente de novo mais tarde.
+rv_rp_changed	A Steam respondeu de um jeito que o app não entende. O botão abaixo abre a página da Steam.
+rv_rp_open	Abrir o Steam Replay
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

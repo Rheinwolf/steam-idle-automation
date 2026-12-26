@@ -8,6 +8,42 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v4.7.0
 
+## [5.1.5] – 2026-12-26
+
+### Adicionado – A retrospectiva do ano agora também está no celular
+- **A ficha funcional do seu PC para folhear com o dedo:** capa, ponto, turnos, tarefas, méritos e carta de recomendação, com os mesmos números do app para desktop. O carimbo também desce aqui, e você sente.
+- **Com o Steam Replay:** os números da Steam ficam ao lado dos do seu PC. Quem pergunta à Steam é o PC, então seu login fica no PC.
+- **Onde encontrar:** o ano inteiro na página “Biblioteca” e, perto do Ano-Novo, logo na primeira página do app do celular. Também dá para ver anos anteriores.
+- **O que você escolheu no PC vale aqui:** nomes ocultos, a carta sóbria e a página do Steam Replay são seguidos. O PC e o app do celular precisam desta versão ou de uma mais nova.
+
+## [5.1.3] – 2026-12-26
+
+### Adicionado – App Android: voltar para uma versão anterior, e um novo nome
+- **Voltar para uma versão anterior:** abra uma versão anterior no registro de mudanças do app Android e toque no botão para voltar. Um aviso diz o que pode dar errado e o que você perde. “Continuar” fica bloqueado por 10 segundos. O app verifica o arquivo do GitHub antes de usá-lo.
+- **A partir da v5.1.3 fica tudo:** essas versões se substituem nos dois sentidos, com PCs pareados, configurações e mensagens. O app anota suas configurações antes e, na volta, repõe o que a versão antiga perdeu.
+- **Antes da v5.1.3:** o Android só permite depois de desinstalar, e isso apaga os PCs pareados, configurações e mensagens no celular. O app coloca o arquivo verificado em “Downloads” e mostra os três passos que faltam. No PC nada muda.
+- **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
+- **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
+
+## [5.1.2] – 2026-12-26
+
+### Adicionado – O log no celular é ao vivo e tão longo quanto você quiser
+- **Em tempo real:** uma linha nova aparece no celular no momento em que o PC a grava, também fora de casa pela sua caixa de correio Cloudflare. Até agora chegavam pacotes inteiros de linhas a cada poucos segundos.
+- **Quantas linhas você quiser:** escolha 100, 200, 500, 1000, 2000, 5000 ou todo o arquivo de log, no topo da página do log. Tudo passa voando, e até um arquivo enorme aparece rápido na tela.
+- **O arquivo de log inteiro:** o celular agora mostra o que o PC grava no arquivo de log, não só as linhas da janela do programa. Você pode voltar atrás e escolher ao vivo, a cada 3, 5 ou 15 segundos, ou só manualmente.
+- **O que é preciso:** PC e app a partir desta versão. Com um PC mais antigo, a página procura linhas novas a cada 3 segundos.
+
+## [5.1.1] – 2026-12-26
+
+### Adicionado – O iPhone mostra o próprio nome, e as casas decimais escolhidas valem em todo lugar
+- **Chega de “iPhone” sem nome:** o PC agora mostra sozinho o modelo exato, por exemplo “iPhone 17 Pro”. Celulares já pareados informam isso no próximo contato com o PC, sem parear de novo.
+- **O nome dos Ajustes do iPhone:** a Apple o esconde dos apps. O app Atalhos pode lê-lo e repassá-lo: *Configurações → Nome deste aparelho* no app do celular mostra os quatro passos. Com uma automação, ele se mantém atualizado sozinho.
+- **Ou um nome seu:** no mesmo lugar você pode digitar um ou mostrar sempre o modelo. Um nome dado no PC tem prioridade.
+- **As casas decimais valem em todo lugar:** a opção *Casas decimais* (0 a 6) agora vale também para o tempo de jogo total, no PC e nos apps de celular. Até agora só funcionava no editor de estatísticas, e o total tinha sempre duas. Cartões pequenos continuam curtos, com duas no máximo.
+- **Nova visão do tempo de jogo total: “Conta para a Steam”.** Ela deixa de fora os jogos que a Steam ainda está conhecendo, no PC e nos apps de celular, com contagem regressiva e metas próprias. No celular, toque em uma linha para trocar.
+- **Nada mais é cortado na visão geral:** no app do celular, o texto do cartão *Mensageiro* pode ser lido até o fim, em todos os idiomas. Números longos ficam menores em vez de perder os últimos dígitos.
+- **Pareamento mais rápido no Mac:** um Mac pode levar segundos para consultar o próprio nome. Um celular que pareia fora de casa não espera mais por isso.
+
 ## [5.1.0] – 2026-12-26
 
 ### Adicionado – Parear um celular de qualquer lugar, com dados móveis e com uma VPN ligada
