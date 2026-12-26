@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,6 +27,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
@@ -62,6 +64,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -267,7 +270,8 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe")
                 is Page.Review -> t("rv_button"); is Page.GameInfo -> page.name; is Page.Talk -> ""
             },
-            maxLines = 1, overflow = TextOverflow.Ellipsis,
+            // a long title gets smaller before it is cut off
+            autoSize = LocalTextStyle.current.fontSize.let { TextAutoSize.StepBased(it * 0.6f, it, 1.sp) }, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
     val arrow: @Composable () -> Unit = {
