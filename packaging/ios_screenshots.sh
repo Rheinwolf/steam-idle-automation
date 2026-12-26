@@ -23,7 +23,7 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc demo/phones demo/invite; do
+  for page in demo/phones demo/invite; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -68,7 +68,7 @@ if pad="$(python3 "$root/packaging/ios_simulator.py" ipad)"; then
   xcrun simctl bootstatus "$pad" -b
   xcrun simctl status_bar "$pad" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
   for lang in $langs; do
-    for page in home library game/900000001; do
+    for page in home; do
       xcrun simctl uninstall "$pad" "$id" || true
       xcrun simctl install "$pad" "$app"
       SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://$page" xcrun simctl launch "$pad" "$id" -AppleLanguages "($lang)" -AppleLocale "$lang"
