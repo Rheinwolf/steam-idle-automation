@@ -15,6 +15,7 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - **Você decide:** *Configurações do app → Nome deste aparelho* oferece o modelo (recomendado), o nome das configurações do Android ou um nome seu. Um nome dado no PC tem prioridade.
 - **Com o fabricante, se quiser:** uma nova chave transforma “Pixel 8” em “Google Pixel 8” e “iPhone 17 Pro” em “Apple iPhone 17 Pro”. Ela existe no Android e no iPhone e começa desativada.
 - **Sem parear de novo:** celulares já pareados informam isso na próxima vez que alcançarem o PC. A partir de agora também informam um novo nome ou uma nova versão do Android.
+- **Dois textos voltaram a ter espaço:** no iPhone, o título “Internet e endereços IP” não é mais cortado, e nas configurações do Android o nome do PC não aparece mais letra por letra.
 
 ## [5.2.3] – 2026-12-26
 

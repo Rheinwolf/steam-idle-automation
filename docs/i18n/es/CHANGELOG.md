@@ -15,6 +15,7 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - **Tú decides:** *Ajustes de la app → Nombre de este dispositivo* ofrece el modelo (recomendado), el nombre de los ajustes de Android o uno propio. Un nombre puesto en el PC tiene prioridad.
 - **Con el fabricante, si quieres:** un nuevo interruptor convierte «Pixel 8» en «Google Pixel 8» e «iPhone 17 Pro» en «Apple iPhone 17 Pro». Está en Android y en el iPhone, y al principio está desactivado.
 - **Sin volver a vincular:** los teléfonos ya vinculados lo comunican la próxima vez que lleguen al PC. A partir de ahora también comunican un nombre nuevo o una versión nueva de Android.
+- **Dos textos vuelven a tener sitio:** en el iPhone ya no se corta el título «Internet y direcciones IP», y en los ajustes de Android el nombre del PC ya no aparece letra por letra.
 
 ## [5.2.3] – 2026-12-26
 

@@ -15,6 +15,7 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - **À vous de choisir :** *Réglages de l'app → Nom de cet appareil* propose le modèle (recommandé), le nom des paramètres d'Android ou un nom à vous. Un nom donné sur le PC est prioritaire.
 - **Avec le fabricant, si vous voulez :** un nouvel interrupteur transforme « Pixel 8 » en « Google Pixel 8 » et « iPhone 17 Pro » en « Apple iPhone 17 Pro ». Il existe sur Android et sur l'iPhone, et il est désactivé au départ.
 - **Pas de nouvel appairage :** les téléphones déjà appairés le signalent la prochaine fois qu'ils joignent le PC. Désormais, ils signalent aussi un nouveau nom ou une nouvelle version d'Android.
+- **Deux textes ont de nouveau de la place :** sur l'iPhone, le titre « Internet et adresses IP » n'est plus coupé, et dans les réglages Android, le nom du PC ne s'affiche plus lettre par lettre.
 
 ## [5.2.3] – 2026-12-26
 

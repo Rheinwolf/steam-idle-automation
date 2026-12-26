@@ -15,6 +15,7 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - **Du entscheidest:** *App-Einstellungen → Name dieses Geräts* bietet das Modell (empfohlen), den Namen aus den Android-Einstellungen oder einen eigenen. Ein Name, der am PC vergeben wurde, geht vor.
 - **Auf Wunsch mit Hersteller:** Ein neuer Schalter macht aus „Pixel 8“ ein „Google Pixel 8“ und aus „iPhone 17 Pro“ ein „Apple iPhone 17 Pro“. Es gibt ihn auf Android und auf dem iPhone, anfangs ist er aus.
 - **Kein neues Koppeln:** Schon gekoppelte Handys melden es, sobald sie den PC das nächste Mal erreichen. Ab jetzt melden sie auch einen neuen Namen oder eine neue Android-Version.
+- **Zwei Texte haben wieder Platz:** Auf dem iPhone wird der Titel „Internet und IP-Adressen“ nicht mehr abgeschnitten, und in den Android-Einstellungen steht der Name des PCs nicht mehr Buchstabe für Buchstabe untereinander.
 
 ## [5.2.3] – 2026-12-26
 

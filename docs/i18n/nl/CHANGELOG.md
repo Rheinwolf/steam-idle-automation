@@ -15,6 +15,7 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - **Jij beslist:** *App-instellingen → Naam van dit apparaat* biedt het model (aanbevolen), de naam uit de Android-instellingen of een eigen naam. Een naam die op de pc is gegeven, gaat voor.
 - **Met fabrikant, als je wilt:** een nieuwe schakelaar maakt van “Pixel 8” een “Google Pixel 8” en van “iPhone 17 Pro” een “Apple iPhone 17 Pro”. Hij is er op Android en op de iPhone en staat eerst uit.
 - **Niet opnieuw koppelen:** al gekoppelde telefoons melden het zodra ze de pc weer bereiken. Vanaf nu melden ze ook een nieuwe naam of een nieuwe Android-versie.
+- **Twee teksten hebben weer ruimte:** op de iPhone wordt de titel “Internet en IP-adressen” niet meer afgekapt, en in de Android-instellingen staat de naam van de pc niet meer letter voor letter onder elkaar.
 
 ## [5.2.3] – 2026-12-26
 

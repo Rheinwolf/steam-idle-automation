@@ -15,6 +15,7 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - **Karar sizin:** *Uygulama ayarları → Bu cihazın adı* modeli (önerilir), Android ayarlarındaki adı ya da kendi adınızı sunar. Bilgisayarda verilen ad önceliklidir.
 - **İsterseniz üreticiyle:** yeni bir anahtar “Pixel 8” adını “Google Pixel 8”, “iPhone 17 Pro” adını “Apple iPhone 17 Pro” yapar. Android'de ve iPhone'da vardır, başlangıçta kapalıdır.
 - **Yeniden eşleştirme yok:** eşleştirilmiş telefonlar bilgisayara bir sonraki ulaştıklarında bunu bildirir. Artık yeni bir adı ya da yeni bir Android sürümünü de bildirirler.
+- **İki metin yeniden sığıyor:** iPhone'da “İnternet ve IP adresleri” başlığı artık kesilmiyor, Android ayarlarında da bilgisayarın adı artık harf harf alt alta yazılmıyor.
 
 ## [5.2.3] – 2026-12-26
 

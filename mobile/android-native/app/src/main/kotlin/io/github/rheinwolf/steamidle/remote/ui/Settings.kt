@@ -121,7 +121,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows(t("road_title")) {
                 note(t("road_hint"))
                 for (way in listOf("auto", "home", "only")) radio(t("road_$way"), p.road == way) { put(p.copy(road = way)) }
-                m.pcs.forEach { fact(it.name, t(if (it.relay == null) "road_none" else "road_ready")) }
+                m.pcs.forEach { about(it.name, t(if (it.relay == null) "road_none" else "road_ready")) }
             }
         }
         item {
