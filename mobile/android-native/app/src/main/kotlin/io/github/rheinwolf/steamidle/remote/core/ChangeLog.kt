@@ -12,8 +12,6 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-const val REPO = "Rheinwolf/steam-idle-automation"
-
 object Versions : Comparator<String> {
     private val form = Regex("(\\d+)\\.(\\d+)(?:\\.(\\d+))?")
     private fun parse(s: String) = form.find(s)?.groupValues?.drop(1)?.map { it.toIntOrNull() ?: 0 } ?: listOf(0, 0, 0)
@@ -147,7 +145,7 @@ class LogLoader(folder: File, private val fetch: suspend (url: String, tag: Stri
             }
         }
         if (!offline) runCatching { // a "pre-release" on GitHub is still being built; without an answer the marks stay as they were
-            val got = fetch("https://api.github.com/repos/$REPO/releases?per_page=20", "")
+            val got = fetch(BuildConfig.UPDATE_LIST, "") // the same list the updates come from, on the emulator the pretend one
             if (got.code == 200) cache.unfinished = JSONArray(String(got.body)).objects().filter { it.optBoolean("prerelease") }.mapTo(HashSet()) { it.text("tag_name").removePrefix("v") }
         }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
         withContext(Dispatchers.IO) {

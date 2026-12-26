@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Fixed – Phone app: Android 7.0 reaches GitHub again
+- **Updates, change log and downgrade work again on Android 7.0:** the app said “GitHub cannot be reached right now” there, because Android 7.0 does not know the certificates GitHub uses today. The app now brings them along. Newer Android versions and the iPhone were not affected.
+- **Once by hand:** if the app is already on a phone with Android 7.0, download this version once from the release page in the browser and install it over the old one. Your paired PCs and settings stay. After that the app updates itself again.
+
 ## [5.1.9] – 2026-12-26
 
 ### Added – A release calendar shows when the games on your wishlist come out

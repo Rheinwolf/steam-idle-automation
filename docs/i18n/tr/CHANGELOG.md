@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.2.0] – 2026-12-26
+
+### Düzeltildi – Telefon uygulaması: Android 7.0 GitHub'a yeniden ulaşıyor
+- **Güncellemeler, değişiklik listesi ve eski sürüme dönüş Android 7.0'da yeniden çalışıyor:** uygulama orada GitHub'a ulaşılamadığını söylüyordu, çünkü Android 7.0 GitHub'ın bugün kullandığı sertifikaları tanımıyor. Uygulama artık bunları yanında getiriyor. Daha yeni Android sürümleri ve iPhone etkilenmemişti.
+- **Bir kez elle:** uygulama Android 7.0'lı bir telefonda zaten kuruluysa bu sürümü bir kez tarayıcıda sürüm sayfasından indirip eskisinin üzerine kur. Eşleştirilmiş PC'lerin ve ayarların kalır. Sonrasında uygulama yine kendini günceller.
+
 ## [5.1.9] – 2026-12-26
 
 ### Eklendi – Çıkış takvimi, istek listendeki oyunların ne zaman çıkacağını gösterir

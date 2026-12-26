@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Corrigé – App mobile : Android 7.0 accède de nouveau à GitHub
+- **Mises à jour, journal des modifications et retour en arrière fonctionnent de nouveau sur Android 7.0 :** l'app y disait que GitHub était injoignable, car Android 7.0 ne connaît pas les certificats que GitHub utilise aujourd'hui. L'app les apporte désormais elle-même. Les versions plus récentes d'Android et l'iPhone n'étaient pas concernés.
+- **Une fois à la main :** si l'app est déjà sur un téléphone sous Android 7.0, téléchargez cette version une fois dans le navigateur depuis la page des versions et installez-la par-dessus l'ancienne. Vos PC associés et réglages restent. Ensuite, l'app se met de nouveau à jour toute seule.
+
 ## [5.1.9] – 2026-12-26
 
 ### Ajouté – Un calendrier des sorties montre quand paraissent les jeux de votre liste de souhaits

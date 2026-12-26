@@ -1,4 +1,11 @@
 <!-- The PC program may speak plain HTTP in the home network (docs/REMOTE_API.md). Pairing by QR code uses TLS with the PC's own certificate, checked in Http.kt. -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- Let's Encrypt's public roots. Android 7.0 does not know them, and GitHub's list of versions, change log and files hang on them. -->
+            <certificates src="@raw/isrg_root_x1" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </base-config>
 </network-security-config>

@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v4.7.0
 
+## [5.2.0] – 2026-12-26
+
+### Corretto – App per telefono: Android 7.0 raggiunge di nuovo GitHub
+- **Aggiornamenti, registro delle modifiche e ritorno a versioni precedenti funzionano di nuovo su Android 7.0:** lì l'app diceva che GitHub non era raggiungibile, perché Android 7.0 non conosce i certificati che GitHub usa oggi. Ora l'app li porta con sé. Le versioni più recenti di Android e l'iPhone non erano interessati.
+- **Una volta a mano:** se l'app è già su un telefono con Android 7.0, scarica questa versione una volta nel browser dalla pagina della release e installala sopra la vecchia. PC abbinati e impostazioni restano. Poi l'app si aggiorna di nuovo da sola.
+
 ## [5.1.9] – 2026-12-26
 
 ### Aggiunto – Un calendario delle uscite mostra quando escono i giochi della tua lista dei desideri
