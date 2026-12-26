@@ -1,0 +1,22 @@
+"""Copies the texts of the next places on Steam Ladder from the desktop app into the tables of the phone apps (v2.9.2).
+
+Run:  PYTHONPATH=src python packaging/rank_places_l10n.py   (then packaging/gen_mobile_strings.py)
+"""
+import re
+from pathlib import Path
+
+from steam_idle.i18n import TEXTS
+
+KEYS = {"d_places": "rk_col_place", "d_place_up": "rk_place_up", "d_place_down": "rk_place_down", "d_place_same": "rk_place_same",
+        "d_place_estimated": "rk_place_estimated", "d_place_measured": "rk_place_measured",
+        "d_area_country": "rk_country", "d_area_region": "rk_region", "d_area_world": "rk_world"}
+
+for path in sorted((Path(__file__).resolve().parent.parent / "mobile/shared/strings").glob("*.tsv")):
+    lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x.partition("\t")[0] not in KEYS]
+    for key, source in KEYS.items():
+        names: list[str] = []
+        text = re.sub(r"\{(\w+)\}", lambda m: names.append(m[1]) or f"%{('n', 'when').index(m[1]) + 1}$s", TEXTS[path.stem][source].replace("%", "%%"))
+        if "n" not in names:
+            text = text.replace("%2$s", "%1$s")
+        lines.append(f"{key}\t{text}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

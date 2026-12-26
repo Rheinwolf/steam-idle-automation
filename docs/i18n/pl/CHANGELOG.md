@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [2.9.2] – 2026-12-26
+
+### Nowość – Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką
+- **Postęp każdego dnia:** aplikacja zapamiętuje twoje miejsce w Steam Ladder przy każdym sprawdzeniu. Obok kraju, regionu i świata widzisz, ile miejsc zyskano od poprzedniego dnia (albo od tygodnia, miesiąca, pierwszego sprawdzenia).
+- **Następne miejsca:** tabela pokazuje miejsca tuż nad twoim, ile godzin kosztują i kiedy mniej więcej tam dotrzesz. Odstępy, liczbę wierszy i porównanie można ustawić, aż do każdego pojedynczego miejsca.
+- **Numery zamiast nazw:** Steam Ladder podaje aplikacji nazwy tylko 100 najlepszych. Godziny dla niższych miejsc są najpierw szacowane, a po mniej więcej jednym dniu wynikają z twojego prawdziwego awansu. Aby miejsce naprawdę się zmieniało, aplikacja prosi Steam Ladder o ponowne wczytanie profilu przed sprawdzeniem, najwyżej co 4 godziny; można to wyłączyć.
+
 ## [2.9.0] – 2026-12-26
 
 ### Nowość – Aplikacja na Androida: wypróbuj bez komputera

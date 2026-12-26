@@ -820,6 +820,15 @@ net_ip_copied	Adresse copiée
 net_ip_ask	Chercher l'adresse sur internet (via Cloudflare)
 net_ip_share	Afficher les adresses de ce téléphone sur le PC
 net_old_pc	Le programme PC doit être en v2.8.5 ou plus récent.
+d_places	Prochaines places
+d_place_up	▲ %1$s depuis le %2$s
+d_place_down	▼ %1$s depuis le %2$s
+d_place_same	inchangé depuis le %1$s
+d_place_estimated	Estimé d'après votre place, vos heures et les joueurs en tête. Dès que vous aurez progressé pendant une journée, c'est votre vraie progression qui comptera.
+d_place_measured	Calculé d'après votre vraie progression depuis le %1$s.
+d_area_country	Pays
+d_area_region	Région
+d_area_world	Monde
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

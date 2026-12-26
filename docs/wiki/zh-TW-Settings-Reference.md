@@ -287,6 +287,11 @@
 | `rank_ladder_area` | `country` | 對手來自:`country` = 我的國家 / `world` = 全世界 |
 | `rank_ladder_hours` | 24 | … 小時後再次詢問. 0 = 僅用按鈕。Steam Ladder 自身大約每 8 小時更新一次。 |
 | `rank_ladder_rows` | 5 | 顯示幾個對手 |
+| `rank_ladder_refresh` | 開 | 查詢前讓 Steam Ladder 重新讀取我的個人檔案. 否則你的名次可能依據舊的時數。最多每 4 小時一次。 (2.9.2) |
+| `rank_places` | 開 | 顯示接下來的名次，即使遠在前 100 名之外 (2.9.2) |
+| `rank_place_rows` | 5 | 顯示多少個接下來的名次 (2.9.2) |
+| `rank_place_step` | 0 | 名次之間的間隔. 1 = 每一個名次。0 = 自動：適合你名次的整數。 (2.9.2) |
+| `rank_place_since` | `day` | 將我的名次與以下時間比較: `day` = 前一天, `week` = 一週前, `month` = 一個月前, `start` = 第一次查詢時 (2.9.2) |
 
 ## 成就
 | 鍵 | 預設值 | 含義 |

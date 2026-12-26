@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, catalog_part, chat_options, dlc_sets, event_helper, family, folder_merge, folder_move, giveaways, limit_watch, morning_report, other_device, outlets, phone_push, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, pc_power, phones, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, release_calendar, card_swap, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -349,6 +349,10 @@ def _boom(key: str, step: float = 1, **kw) -> Field:
 
 def _rank(key: str, step: float = 1, **kw) -> Field:
     return number(key, *rh.LIMITS[key], step, **kw)
+
+
+def _places(s: Settings) -> bool:
+    return s.rank_ladder and s.rank_places
 
 
 def _many_decimals(s: Settings) -> bool:
@@ -853,6 +857,10 @@ GROUPS: tuple[Group, ...] = (
             Field("ladder_key", SECRET, hint="rk_key_hint", clean=str.strip, needs=on("rank_ladder")),
             Part("rank_key", ("rk_key_btn",)),
             choice("rank_ladder_area", _pairs("rank_ladder_area_", rh.AREAS), needs=on("rank_ladder")),
+            switch("rank_places", needs=on("rank_ladder")),
+            _rank("rank_place_rows", needs=_places),
+            _rank("rank_place_step", hint="rk_place_step_hint", needs=_places),
+            choice("rank_place_since", _pairs("rank_place_since_", rank_places.SINCE), needs=on("rank_ladder")),
         ), "rk_ladder_hint"),
         Section(advanced=True, items=(
             _rank("rank_window_days", needs=_measured),
@@ -862,6 +870,7 @@ GROUPS: tuple[Group, ...] = (
             switch("rank_count_family"),
             switch("rank_paid_unsold"),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),
+            switch("rank_ladder_refresh", hint="rk_refresh_hint", needs=on("rank_ladder")),
         )),
     )),
     Group("library", "group_library", "LIBRARY", (

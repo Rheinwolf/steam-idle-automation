@@ -34,7 +34,7 @@
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
 | `own_prices.json` | 你自己的價格（每小時價格目標） |
 | `own_times.json` (1.6.4) | 你自己填寫的破關時間 |
-| `rank_hunter.json` (1.9.5) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆 |
+| `rank_hunter.json` (1.9.5) | 測得的總遊戲時間與 Steam Ladder 的最後一次回覆; 每次查看時的名次 (2.9.2) |
 | `free_watch.json`、`wishlist_alerts.json` | 監視器和折扣提醒的記錄 |
 | `release_calendar.json` (2.8.1) | 發售日曆的日期、已通知的內容、已靜音的遊戲 |
 | `free_live.json` (1.8.4) | 即時發現和尚未發行的免費套件（Steam 的變更清單） |

@@ -820,6 +820,15 @@ net_ip_copied	地址已复制
 net_ip_ask	查询互联网上的地址（询问 Cloudflare）
 net_ip_share	在电脑上显示这部手机的地址
 net_old_pc	此功能需要电脑程序 v2.8.5 或更新版本。
+d_places	接下来的名次
+d_place_up	▲ %1$s（自 %2$s 起）
+d_place_down	▼ %1$s（自 %2$s 起）
+d_place_same	自 %1$s 起没有变化
+d_place_estimated	根据你的名次、你的时长和榜首玩家估算。等你攀升满一天后，就会按你的真实速度计算。
+d_place_measured	根据你自 %1$s 以来的真实攀升计算。
+d_area_country	国家
+d_area_region	地区
+d_area_world	世界
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

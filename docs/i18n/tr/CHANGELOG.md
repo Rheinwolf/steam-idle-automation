@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [2.9.2] – 2026-12-26
+
+### Yeni – Sıralama avcısı: ilk 100’ün çok altında bile bir sonraki her sıra
+- **Her gün ilerleme:** uygulama her bakışta Steam Ladder’daki sıranı aklında tutar. Ülke, bölge ve dünyanın yanında bir önceki günden (ya da bir haftadan, bir aydan, ilk bakıştan) beri kaç sıra kazandığını görürsün.
+- **Sonraki sıralar:** bir tablo hemen üstündeki sıraları, kaç saat gerektirdiklerini ve oraya yaklaşık ne zaman varacağını gösterir. Adımlar, satır sayısı ve karşılaştırma ayarlanabilir, tek tek her sıraya kadar.
+- **İsim yerine numara:** Steam Ladder uygulamaya yalnızca en iyi 100 kişinin adını verir. Alttaki sıraların saatleri önce tahmindir, yaklaşık bir gün sonra gerçek yükselişine göre hesaplanır. Sıranın gerçekten değişmesi için uygulama bakmadan önce Steam Ladder’dan profilini yeniden okumasını ister, en fazla 4 saatte bir; bu kapatılabilir.
+
 ## [2.9.0] – 2026-12-26
 
 ### Yeni – Android uygulaması: PC olmadan deneyin

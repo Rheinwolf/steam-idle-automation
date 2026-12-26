@@ -820,6 +820,15 @@ net_ip_copied	位址已複製
 net_ip_ask	查詢網際網路上的位址（詢問 Cloudflare）
 net_ip_share	在電腦上顯示這支手機的位址
 net_old_pc	此功能需要電腦程式 v2.8.5 或更新版本。
+d_places	接下來的名次
+d_place_up	▲ %1$s（自 %2$s 起）
+d_place_down	▼ %1$s（自 %2$s 起）
+d_place_same	自 %1$s 起沒有變化
+d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
+d_place_measured	根據你自 %1$s 以來的真實攀升計算。
+d_area_country	國家
+d_area_region	地區
+d_area_world	世界
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

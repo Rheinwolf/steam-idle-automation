@@ -471,6 +471,7 @@ steam-idle serve playtime
 | 2.8.9 | Control desde el móvil: todo en una página clara, con un solo código QR | ✅ |
 | 2.9.0 | App para Android: demo sin PC, lista para Google Play | ✅ |
 | 2.9.1 | Asistente de configuración: los ajustes más importantes, paso a paso | ✅ |
+| 2.9.2 | Cazador de rangos: cada puesto siguiente, también muy por debajo del top 100 | ✅ |
 
 ## Comunidad
 

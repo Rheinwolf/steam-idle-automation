@@ -820,6 +820,15 @@ net_ip_copied	アドレスをコピーしました
 net_ip_ask	インターネット上のアドレスを調べる（Cloudflare に照会）
 net_ip_share	このスマホのアドレスを PC に表示する
 net_old_pc	これには PC プログラム v2.8.5 以降が必要です。
+d_places	次の順位
+d_place_up	▲ %1$s（%2$s から）
+d_place_down	▼ %1$s（%2$s から）
+d_place_same	%1$s から変化なし
+d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
+d_place_measured	%1$s からの実際の上昇をもとに計算しています。
+d_area_country	国
+d_area_region	地域
+d_area_world	世界
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

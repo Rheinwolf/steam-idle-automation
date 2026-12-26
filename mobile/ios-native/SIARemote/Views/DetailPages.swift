@@ -378,9 +378,29 @@ private struct RankPage: View {
                 DetailCard(title: t("d_goals")) {
                     ForEach(r.steps) { s in
                         FactRow(label: s.name.isEmpty ? "\(Int(s.hours).formatted()) h" : "\(s.name) · \(Int(s.hours).formatted()) h",
-                                value: s.days.map { $0 < 1 ? fmtSpan(Int($0 * 86400)) : t("d_days_n", Int($0.rounded(.up)).formatted()) } ?? "–",
+                                value: s.days.map(left) ?? "–",
                                 icon: s.place > 0 ? "person.fill" : "flag", color: s.beyond ? Sia.warn : nil)
                     }
+                }
+            }
+            let places = details.places
+            if !places.own.isEmpty {
+                DetailCard(title: "") {
+                    ForEach(places.own) { x in
+                        FactRow(label: t("d_area_\(x.id)"), value: "#" + x.place.formatted(), icon: "trophy")
+                        if let gain = x.gain {
+                            Text(climb(gain, since: x.since)).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            if !places.next.isEmpty {
+                DetailCard(title: t("d_places") + " · " + t("d_area_\(places.area)")) {
+                    ForEach(places.next) { x in
+                        FactRow(label: "#" + x.id.formatted(), value: x.days.map { "≈ " + left($0) } ?? "–", icon: "flag")
+                    }
+                    Text(places.measured > 0 ? t("d_place_measured", date(places.measured)) : t("d_place_estimated"))
+                        .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
             if details.ladderHours != nil || r.steps.contains(where: { $0.place > 0 }) {
@@ -393,6 +413,18 @@ private struct RankPage: View {
         } else if model.ping?.canDetails != false {
             ProgressView().padding(40)
         }
+    }
+
+    private func left(_ days: Double) -> String {
+        days < 1 ? fmtSpan(Int(days * 86400)) : t("d_days_n", Int(days.rounded(.up)).formatted())
+    }
+
+    private func date(_ unix: Int) -> String {
+        Date(timeIntervalSince1970: Double(unix)).formatted(date: .abbreviated, time: .omitted)
+    }
+
+    private func climb(_ gain: Int, since: Int) -> String {
+        gain == 0 ? t("d_place_same", date(since)) : t(gain > 0 ? "d_place_up" : "d_place_down", abs(gain).formatted(), date(since))
     }
 
     /// One view with its hours; a tap makes the countdown and the goals below about it.

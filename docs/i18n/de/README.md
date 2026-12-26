@@ -475,6 +475,7 @@ steam-idle serve playtime
 | 2.8.9 | Handy-Fernbedienung: alles auf einer übersichtlichen Seite, mit einem QR-Code | ✅ |
 | 2.9.0 | Android-App: Demo ohne PC, bereit für Google Play | ✅ |
 | 2.9.1 | Einrichtungsassistent: Schritt für Schritt durch die wichtigsten Einstellungen | ✅ |
+| 2.9.2 | Ranglisten-Jäger: jeder nächste Platz, auch weit unter den Top 100 | ✅ |
 
 ## Community
 

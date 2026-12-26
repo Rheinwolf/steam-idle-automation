@@ -3365,6 +3365,10 @@ for _lang, _texts in _RANK_TEXTS.items():
 
 # v2.4.9: everything / paid games only in the rank hunter
 from .i18n_rank_views import TEXTS as _RANK_VIEW_TEXTS  # noqa: E402
+from .i18n_rank_places import TEXTS as _RANK_PLACE_TEXTS  # noqa: E402
+
+for _lang, _texts in _RANK_PLACE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
 
 for _lang, _texts in _RANK_VIEW_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)

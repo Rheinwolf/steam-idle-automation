@@ -34,7 +34,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |
 | `own_times.json` (1.6.4) | os seus próprios tempos para zerar |
-| `rank_hunter.json` (1.9.5) | tempo de jogo total medido e a última resposta do Steam Ladder |
+| `rank_hunter.json` (1.9.5) | tempo de jogo total medido e a última resposta do Steam Ladder; sua posição a cada consulta (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
 | `release_calendar.json` (2.8.1) | datas do calendário de lançamentos, avisos já dados, jogos silenciados |
 | `free_live.json` (1.8.4) | achados ao vivo e pacotes grátis ainda não lançados (lista de mudanças da Steam) |

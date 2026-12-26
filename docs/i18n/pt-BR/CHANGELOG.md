@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [2.9.2] – 2026-12-26
+
+### Novo – Caçador de ranking: cada próxima posição, mesmo bem abaixo do top 100
+- **Progresso todo dia:** o app guarda sua posição no Steam Ladder a cada consulta. Ao lado de país, região e mundo você vê quantas posições ganhou desde o dia anterior (ou uma semana, um mês, a primeira consulta).
+- **As próximas posições:** uma tabela mostra as posições logo acima da sua, quantas horas elas custam e quando você chega lá mais ou menos. Passos, número de linhas e comparação podem ser ajustados, até cada posição uma a uma.
+- **Números em vez de nomes:** o Steam Ladder só informa ao app os nomes dos 100 melhores. As horas das posições abaixo são estimadas no início e seguem sua subida real depois de cerca de um dia. Para que sua posição realmente se mova, o app pede ao Steam Ladder que leia seu perfil de novo antes de consultar, no máximo a cada 4 horas; isso pode ser desligado.
+
 ## [2.9.0] – 2026-12-26
 
 ### Novo – App Android: experimente sem PC

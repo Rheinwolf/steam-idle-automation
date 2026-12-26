@@ -78,6 +78,13 @@ class DetailsTest(unittest.TestCase):
         self.assertEqual((rank["total_hours"], rank["running"], rank["paid"]), (round(11 + 1 / 60, 12), 2, None))
         self.assertEqual((rank["decimals"], rank["split"], rank["rate"]), (3, True, 10))
         self.assertEqual(rank["ladder"], {"at": 7, "hours": 8.13})
+        for at, place in ((7 * 86400, 8800), (8 * 86400, 8685)):
+            self.keeper.save_ladder(self.settings.steam_id, rank_hunter.Ladder(at=at, hours=at / 3600, country=place, world=0))
+        ladder = rd.overview(self.snap())["rank"]["ladder"]
+        self.assertEqual((ladder["area"], ladder["measured"]), ("country", 7 * 86400))
+        self.assertEqual(ladder["ranks"], [{"area": "country", "place": 8685, "gain": 115, "since": 7 * 86400}])
+        self.assertEqual([(x["place"], x["ahead"]) for x in ladder["next"]], [(8650, 35), (8600, 85), (8550, 135), (8500, 185), (8450, 235)])
+        self.assertGreater(ladder["next"][0]["days"], 0)
         self.settings.rank_decimals = 5
         price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 20.0})
         rank = rd.overview(self.snap())["rank"]

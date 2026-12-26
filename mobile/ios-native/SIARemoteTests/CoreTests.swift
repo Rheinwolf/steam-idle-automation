@@ -417,12 +417,25 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(d.knownRank?.total, 12000.5)
         XCTAssertEqual(d.learning, 40)
         XCTAssertEqual(d.ladderHours, 12185.92)
+        XCTAssertEqual(d.places, LadderPlaces()) // a PC before v2.9.2
         XCTAssertEqual(rank.decimals, 2) // an older PC says nothing about them
         XCTAssertEqual([5, 0, 99, -1].map { RankInfo(["decimals": $0]).decimals }, [5, 0, 20, 0])
         L10n.setUp(preferred: ["en"])
         XCTAssertTrue(fmtHours2(0.123456, 5).contains("12346"))
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).paidRank)     // an older PC
         XCTAssertNil(Details(["rank": ["total_hours": 5] as JSON]).knownRank)
+    }
+
+    /// v2.9.2: the own places and the next ones, also below the named players.
+    func testPlacesOnTheLadder() {
+        let own: [JSON] = [["area": "country", "place": 8685, "gain": 132, "since": 1798000000], ["area": "world", "place": 202410, "gain": NSNull(), "since": 0]]
+        let next: [JSON] = [["place": 8650, "ahead": 35, "hours": 28.5, "days": 0.04], ["place": 8600, "ahead": 85, "days": NSNull()]]
+        let p = Details(["rank": ["ladder": ["area": "country", "measured": 5, "ranks": own, "next": next] as JSON] as JSON]).places
+        XCTAssertEqual(p.own.map(\.place), [8685, 202410])
+        XCTAssertEqual(p.own.map(\.gain), [132, nil])
+        XCTAssertEqual(p.next.map(\.id), [8650, 8600])
+        XCTAssertEqual(p.next.map(\.days), [0.04, nil])
+        XCTAssertEqual([p.area, String(p.measured)], ["country", "5"])
     }
 
     /// v2.7.6: up to 20 decimals, split into units, the same as on the PC.

@@ -287,6 +287,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_ladder_area` | `country` | Rivalen zeigen aus: `country` = meinem Land / `world` = der ganzen Welt |
 | `rank_ladder_hours` | 24 | Neu fragen nach … Stunden. 0 = nur mit dem Knopf. Steam Ladder selbst aktualisiert etwa alle 8 Stunden. |
 | `rank_ladder_rows` | 5 | So viele Rivalen zeigen |
+| `rank_ladder_refresh` | an | Steam Ladder mein Profil vor dem Fragen neu einlesen lassen. Sonst kann dein Platz auf alten Stunden beruhen. Höchstens alle 4 Stunden. (2.9.2) |
+| `rank_places` | an | Die nächsten Plätze zeigen, auch weit unter den Top 100 (2.9.2) |
+| `rank_place_rows` | 5 | So viele nächste Plätze zeigen (2.9.2) |
+| `rank_place_step` | 0 | Schritte zwischen den Plätzen. 1 = jeder einzelne Platz. 0 = automatisch: runde Zahlen, die zu deinem Platz passen. (2.9.2) |
+| `rank_place_since` | `day` | Meinen Platz vergleichen mit: `day` = dem Vortag, `week` = der Vorwoche, `month` = dem Vormonat, `start` = dem allerersten Blick (2.9.2) |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |

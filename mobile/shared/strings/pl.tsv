@@ -820,6 +820,15 @@ net_ip_copied	Skopiowano adres
 net_ip_ask	Sprawdzaj adres w internecie (pyta Cloudflare)
 net_ip_share	Pokazuj adresy tego telefonu na komputerze
 net_old_pc	Do tego program na PC musi mieć wersję v2.8.5 lub nowszą.
+d_places	Następne miejsca
+d_place_up	▲ %1$s od %2$s
+d_place_down	▼ %1$s od %2$s
+d_place_same	bez zmian od %1$s
+d_place_estimated	Oszacowane na podstawie twojego miejsca, twoich godzin i graczy na szczycie. Gdy będziesz się wspinać przez jeden dzień, liczyć się będzie twoje prawdziwe tempo.
+d_place_measured	Obliczone na podstawie twojego prawdziwego awansu od %1$s.
+d_area_country	Kraj
+d_area_region	Region
+d_area_world	Świat
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

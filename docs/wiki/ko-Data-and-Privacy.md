@@ -34,7 +34,7 @@
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `own_times.json` (1.6.4) | 직접 입력한 클리어 시간 |
-| `rank_hunter.json` (1.9.5) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답 |
+| `rank_hunter.json` (1.9.5) | 측정한 총 플레이 시간과 Steam Ladder의 마지막 응답; 확인할 때마다의 순위 (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |
 | `release_calendar.json` (2.8.1) | 출시 달력의 날짜, 이미 알린 내용, 알림을 끈 게임 |
 | `free_live.json` (1.8.4) | 실시간으로 찾은 것과 아직 출시되지 않은 무료 패키지(Steam 변경 목록) |

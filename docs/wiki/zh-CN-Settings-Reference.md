@@ -287,6 +287,11 @@
 | `rank_ladder_area` | `country` | 对手来自:`country` = 我的国家 / `world` = 全世界 |
 | `rank_ladder_hours` | 24 | … 小时后再次询问. 0 = 仅用按钮。Steam Ladder 自身大约每 8 小时更新一次。 |
 | `rank_ladder_rows` | 5 | 显示几个对手 |
+| `rank_ladder_refresh` | 开 | 查询前让 Steam Ladder 重新读取我的个人资料. 否则你的名次可能基于旧的时长。最多每 4 小时一次。 (2.9.2) |
+| `rank_places` | 开 | 显示接下来的名次，即使远在前 100 名之外 (2.9.2) |
+| `rank_place_rows` | 5 | 显示多少个接下来的名次 (2.9.2) |
+| `rank_place_step` | 0 | 名次之间的间隔. 1 = 每一个名次。0 = 自动：适合你名次的整数。 (2.9.2) |
+| `rank_place_since` | `day` | 将我的名次与以下时间比较: `day` = 前一天, `week` = 一周前, `month` = 一个月前, `start` = 第一次查询时 (2.9.2) |
 
 ## 成就
 | 键 | 默认值 | 含义 |

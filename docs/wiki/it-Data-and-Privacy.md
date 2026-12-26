@@ -34,7 +34,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `first_seen.json` | quando un gioco è comparso la prima volta (protezione rimborso) |
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |
 | `own_times.json` (1.6.4) | i tuoi tempi per finire un gioco |
-| `rank_hunter.json` (1.9.5) | tempo di gioco totale misurato e ultima risposta di Steam Ladder |
+| `rank_hunter.json` (1.9.5) | tempo di gioco totale misurato e ultima risposta di Steam Ladder; il tuo posto a ogni controllo (2.9.2) |
 | `free_watch.json`, `wishlist_alerts.json` | memoria della sentinella e dell'allarme offerte |
 | `release_calendar.json` (2.8.1) | date del calendario delle uscite, avvisi già dati, giochi silenziati |
 | `free_live.json` (1.8.4) | scoperte in diretta e pacchetti gratuiti non ancora usciti (elenco delle modifiche di Steam) |

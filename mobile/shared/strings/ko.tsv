@@ -820,6 +820,15 @@ net_ip_copied	주소를 복사했습니다
 net_ip_ask	인터넷 주소 알아보기 (Cloudflare에 문의)
 net_ip_share	이 휴대폰의 주소를 PC에 표시
 net_old_pc	이 기능에는 PC 프로그램 v2.8.5 이상이 필요합니다.
+d_places	다음 순위
+d_place_up	▲ %1$s (%2$s부터)
+d_place_down	▼ %1$s (%2$s부터)
+d_place_same	%1$s부터 변화 없음
+d_place_estimated	내 순위, 내 시간, 최상위 플레이어를 바탕으로 추정했습니다. 하루 동안 오르고 나면 실제 속도로 계산합니다.
+d_place_measured	%1$s부터의 실제 상승으로 계산했습니다.
+d_area_country	국가
+d_area_region	지역
+d_area_world	세계
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

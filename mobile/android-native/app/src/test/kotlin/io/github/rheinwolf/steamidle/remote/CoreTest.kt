@@ -27,6 +27,9 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.PingLog
 import io.github.rheinwolf.steamidle.remote.core.PingShot
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.NextPlace
+import io.github.rheinwolf.steamidle.remote.core.OwnPlace
+import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Reach
@@ -273,6 +276,10 @@ class CoreTest {
     }
 
     @Test fun hoursCountLive() {
+        val p = Places(JSONObject("""{"area":"country","measured":5,"ranks":[{"area":"country","place":8685,"gain":132,"since":9},{"area":"world","place":202410,"gain":null}],"next":[{"place":8650,"days":0.04},{"place":8600,"days":null}]}"""))
+        assertEquals(listOf(OwnPlace("country", 8685, 132, 9), OwnPlace("world", 202410, null, 0)), p.own)
+        assertEquals(listOf(NextPlace(8650, 0.04), NextPlace(8600, null)), p.next)
+        assertTrue(Places(JSONObject("""{"at":1,"hours":12185.92}""")).own.isEmpty()) // a PC before v2.9.2
         val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
         assertEquals(100.75, r.live(0, 30_000), 1e-9)
         assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops

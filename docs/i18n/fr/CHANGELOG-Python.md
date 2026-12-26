@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.9.2] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
+
 ## [2.9.1] – 2026-12-26
 
 ### Ajouté – Assistant de configuration : les réglages les plus importants, étape par étape

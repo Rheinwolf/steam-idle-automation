@@ -820,6 +820,15 @@ net_ip_copied	Endereço copiado
 net_ip_ask	Descobrir o endereço na internet (pergunta à Cloudflare)
 net_ip_share	Mostrar os endereços deste celular no PC
 net_old_pc	Para isso, o programa do PC precisa da v2.8.5 ou mais nova.
+d_places	Próximas posições
+d_place_up	▲ %1$s desde %2$s
+d_place_down	▼ %1$s desde %2$s
+d_place_same	sem mudança desde %1$s
+d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que você tiver subido por um dia, vale a sua subida real.
+d_place_measured	Calculado a partir da sua subida real desde %1$s.
+d_area_country	País
+d_area_region	Região
+d_area_world	Mundo
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

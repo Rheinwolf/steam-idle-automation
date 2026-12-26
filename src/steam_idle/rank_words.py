@@ -8,6 +8,7 @@ from .ach_reach import Table
 from .eta import format_eta_duration
 from .i18n import decimal_comma
 from .rank_engine import View, Views
+from .rank_places import Gain, Places
 
 REFRESH_SECONDS = 60.0      # read again this often, count every second in between
 CLOCK_PARTS = {"seconds": 4, "minutes": 3, "days": 1}
@@ -111,6 +112,32 @@ class Words:
         if error:
             return self.t("rk_err_" + error)
         return self.t("rk_ladder_state", when=when(ladder.at), hours=self.hours(ladder.hours)) if ladder else ""
+
+    def gain(self, g: Optional[Gain], day: Callable[[float], str]) -> str:
+        """"▲ 132 since yesterday's date". ``day``: a time stamp as a date."""
+        if g is None:
+            return ""
+        key = "rk_place_up" if g.places > 0 else "rk_place_down" if g.places < 0 else "rk_place_same"
+        return self.t(key, n=self.number(abs(g.places)), when=day(g.since))
+
+    def places(self, p: Optional[Places], date: Callable[[int], str]) -> list[tuple[str, ...]]:
+        """The table of the next places with its heading. ``date``: the day in so many days as text."""
+        if p is None or not p.spots:
+            return []
+        rows = [tuple(self.t(key) for key in ("rk_col_place", "rk_col_ahead", "rk_col_missing", "rk_col_time", "rk_col_date"))]
+        for x in p.spots:
+            far = x.days is None or x.days > FAR_DAYS
+            rows.append((self.place(x.place), self.number(x.ahead), "–" if x.hours is None else "≈ " + self.hours(x.hours),
+                         "–" if x.days is None else "≈ " + format_eta_duration(self.t, x.days * 86400), "–" if far else date(round(x.days))))
+        return rows
+
+    def places_note(self, p: Optional[Places], ladder: Optional[rh.Ladder], day: Callable[[float], str]) -> str:
+        """Where the numbers of the table come from, and why nobody has a name there."""
+        if p is None or not p.spots:
+            return ""
+        note = self.t("rk_place_measured", when=day(p.measured)) if p.measured else self.t("rk_place_estimated")
+        named = len(ladder.players) if ladder else 0
+        return note + " " + self.t("rk_place_names", n=self.number(named)) if 0 < named < p.place else note
 
     def rank(self, total: float) -> tuple[str, str]:
         """The own title and where the next one starts."""

@@ -820,6 +820,15 @@ net_ip_copied	Adres kopyalandı
 net_ip_ask	İnternetteki adresi öğren (Cloudflare'e sorar)
 net_ip_share	Bu telefonun adreslerini PC'de göster
 net_old_pc	Bunun için PC programı v2.8.5 veya daha yeni olmalı.
+d_places	Sıradaki yerler
+d_place_up	▲ %1$s (%2$s tarihinden beri)
+d_place_down	▼ %1$s (%2$s tarihinden beri)
+d_place_same	%1$s tarihinden beri aynı
+d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
+d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
+d_area_country	Ülke
+d_area_region	Bölge
+d_area_world	Dünya
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.9.2] – 2026-12-26
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
+
 ## [2.9.1] – 2026-12-26
 
 ### Toegevoegd – Installatieassistent: stap voor stap door de belangrijkste instellingen

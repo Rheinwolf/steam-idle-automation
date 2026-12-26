@@ -471,6 +471,7 @@ steam-idle serve playtime
 | 2.8.9 | Pilot w telefonie: wszystko na jednej przejrzystej stronie, z jednym kodem QR | ✅ |
 | 2.9.0 | Aplikacja na Androida: demo bez komputera, gotowa na Google Play | ✅ |
 | 2.9.1 | Asystent konfiguracji: krok po kroku przez najważniejsze ustawienia | ✅ |
+| 2.9.2 | Łowca rankingów: każde następne miejsce, także daleko poza pierwszą setką | ✅ |
 
 ## Społeczność
 

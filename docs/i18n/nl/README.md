@@ -471,6 +471,7 @@ steam-idle serve playtime
 | 2.8.9 | Telefoonbediening: alles op één overzichtelijke pagina, met één QR-code | ✅ |
 | 2.9.0 | Android-app: demo zonder pc, klaar voor Google Play | ✅ |
 | 2.9.1 | Installatieassistent: stap voor stap door de belangrijkste instellingen | ✅ |
+| 2.9.2 | Ranglijstjager: elke volgende plaats, ook ver onder de top 100 | ✅ |
 
 ## Community
 

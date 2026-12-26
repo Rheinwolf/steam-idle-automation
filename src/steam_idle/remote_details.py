@@ -17,7 +17,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from . import ach_extras, beat_times, config as cfg, idle_review, price_target, protondb, rank_hunter, schedule, stats_dashboard
+from . import ach_extras, beat_times, config as cfg, idle_review, price_target, protondb, rank_hunter, rank_places, schedule, stats_dashboard
 from .i18n import steam_language
 from .library import _as_int, _read_bvdf, find_steam_folder
 from .rank_engine import View, account_id, make_views
@@ -116,7 +116,21 @@ def _rank(snap: Snapshot) -> Optional[dict]:
     opts = rank_hunter.options_from(snap.settings)
     return {**_view(views.all, opts), "paid": _view(views.paid, opts) if views.paid else None,
             "known": {**_view(views.known, opts), "left_out": views.steam.learning} if views.known else None,
-            "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2)} if ladder else None}
+            "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2), **_places(ladder, views.all.report.places)} if ladder else None}
+
+
+def _places(ladder: rank_hunter.Ladder, p: Optional[rank_places.Places]) -> dict:
+    """The own places with what was gained, and the next ones (v2.9.2)."""
+    if p is None:
+        return {}
+    ranks = []
+    for area in ("country", "region", "world"):
+        if getattr(ladder, area) > 0:
+            g = p.gains.get(area)
+            ranks.append({"area": area, "place": getattr(ladder, area), "gain": g.places if g else None, "since": int(g.since) if g else 0})
+    return {"area": p.area, "measured": int(p.measured), "ranks": ranks,
+            "next": [{"place": x.place, "ahead": x.ahead, "hours": None if x.hours is None else round(x.hours, 1),
+                      "days": None if x.days is None else round(x.days, 2)} for x in p.spots]}
 
 
 def _view(v: View, opts: dict) -> dict:

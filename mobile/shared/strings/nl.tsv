@@ -820,6 +820,15 @@ net_ip_copied	Adres gekopieerd
 net_ip_ask	Adres op het internet opzoeken (vraagt Cloudflare)
 net_ip_share	Adressen van deze telefoon op de pc tonen
 net_old_pc	Hiervoor heeft het pc-programma v2.8.5 of nieuwer nodig.
+d_places	Volgende plaatsen
+d_place_up	▲ %1$s sinds %2$s
+d_place_down	▼ %1$s sinds %2$s
+d_place_same	onveranderd sinds %1$s
+d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
+d_place_measured	Berekend uit je echte klim sinds %1$s.
+d_area_country	Land
+d_area_region	Regio
+d_area_world	Wereld
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

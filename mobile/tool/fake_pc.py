@@ -141,7 +141,12 @@ class FakeBridge:
                                 "lowest": 4102.9, "chosen": 11384.2, "unplayed": 3920.8, "per_hour": 0.618, "at_goal": 377},
                       "closest": worth[:5], "worst": worth[-5:]},
             "rank": {**self._rank(18420.37, steps), "paid": self._rank(16903.82, [(h, h - 16903.82, d + 2) for h, _m, d in steps]),
-                     "ladder": {"at": now - 86400, "hours": 18301.5}},
+                     "ladder": {"at": now - 86400, "hours": 18301.5, "area": "country", "measured": now - 4 * 86400,
+                                "ranks": [{"area": "country", "place": 8685, "gain": 132, "since": now - 2 * 86400},
+                                          {"area": "region", "place": 72765, "gain": 940, "since": now - 2 * 86400},
+                                          {"area": "world", "place": 202410, "gain": None, "since": 0}],
+                                "next": [{"place": p, "ahead": 8685 - p, "hours": (8685 - p) * 1.8, "days": (8685 - p) / 420}
+                                         for p in (8650, 8600, 8550, 8500, 8450)]}},
             "schedule": {"enabled": True, "rules": 2, "modes": {"playtime": {"allowed": True, "next": now + 5 * 3600}}},
             "tripwire": self._tripwire(), "steam_events": self._events(), "review": time.localtime().tm_year,
         }

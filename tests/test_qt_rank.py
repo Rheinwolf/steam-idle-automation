@@ -168,6 +168,30 @@ class QtRankTest(unittest.TestCase):
         self.assertTrue(self.card.link.isVisible())         # a condition of their API
         self.assertEqual(self.card.link.getUrl().toString(), rh.LADDER_SITE)
 
+    def test_places_below_the_named_players(self):
+        s = self.settings
+        s.rank_ladder, s.ladder_key = True, KEY
+        now = int(time.time())
+        best = tuple(rh.Player(str(i), "x", 100000.0 - 700 * i) for i in range(100))
+        for day, hours, place in ((2, 9200, 8950), (1, 9956, 8817), (0, 10656, 8685)):
+            self.engine.rank.save_ladder(SID, rh.Ladder(at=now - day * 86400, hours=hours, world=place * 23, region=place * 8,
+                                                        country=place, code="DE", area="country", players=best))
+        self.card.refresh()
+        self.spin()
+        self.assertEqual([row[0].text() for row in self.card._places], ["Nächste Plätze", "#8.650", "#8.600", "#8.550", "#8.500", "#8.450"])
+        self.assertEqual(self.card._places[1][1].text(), "35")
+        self.assertIn("132", self.card.tiles["country"].sub.text())
+        self.assertTrue(self.card.places_note.isVisible())
+        if os.environ.get("RANK_SHOT"):
+            self.card.grab().save(os.environ["RANK_SHOT"])
+        s.rank_place_rows, s.rank_place_step = 2, 1
+        self.card.refresh()
+        self.assertEqual([row[0].text() for row in self.card._places if row[0].isVisible()], ["Nächste Plätze", "#8.684", "#8.683"])
+        s.rank_places = False
+        self.card.refresh()
+        self.assertFalse(any(row[0].isVisible() for row in self.card._places))
+        self.assertFalse(self.card.places_note.isVisible())
+
     def test_key_does_not_wait_ten_minutes(self):
         self.engine._rank_next = 1e9
         self.win.set_option("ladder_key", KEY)

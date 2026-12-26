@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [2.9.2] – 2026-12-26
+
+### Added – Rank hunter: every next place, also far below the top 100
+- **Progress every day:** the app remembers your place on Steam Ladder at every look. Next to country, region and world you see how many places you have gained since the day before (or a week, a month, the very first look).
+- **The next places:** a table shows the places right above yours, how many hours they take and about when you get there. Steps, number of rows and comparison can be set, down to every single place.
+- **Numbers instead of names:** Steam Ladder tells the app only the names of the best 100. The hours for the places below are estimated at first and follow your real climb after about a day. So that your place really moves, the app asks Steam Ladder to read your profile again before a look, at most every 4 hours; this can be switched off.
+
 ## [2.9.0] – 2026-12-26
 
 ### Added – Android app: try it without a PC

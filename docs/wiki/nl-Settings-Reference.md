@@ -287,6 +287,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_ladder_area` | `country` | Rivalen tonen uit: `country` = mijn land / `world` = de hele wereld |
 | `rank_ladder_hours` | 24 | Opnieuw vragen na … uur. 0 = alleen met de knop. Steam Ladder zelf werkt ongeveer elke 8 uur bij. |
 | `rank_ladder_rows` | 5 | Hoeveel rivalen tonen |
+| `rank_ladder_refresh` | aan | Steam Ladder mijn profiel opnieuw laten lezen vóór het vragen. Anders kan je plaats op oude uren berusten. Hoogstens elke 4 uur. (2.9.2) |
+| `rank_places` | aan | De volgende plaatsen tonen, ook ver onder de top 100 (2.9.2) |
+| `rank_place_rows` | 5 | Zoveel volgende plaatsen tonen (2.9.2) |
+| `rank_place_step` | 0 | Stappen tussen de plaatsen. 1 = elke plaats. 0 = automatisch: ronde getallen die bij je plaats passen. (2.9.2) |
+| `rank_place_since` | `day` | Mijn plaats vergelijken met: `day` = de dag ervoor, `week` = een week geleden, `month` = een maand geleden, `start` = de allereerste keer (2.9.2) |
 
 ## Prestaties
 | Sleutel | Standaard | Betekenis |

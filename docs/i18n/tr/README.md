@@ -471,6 +471,7 @@ steam-idle serve playtime
 | 2.8.9 | Telefon kumandası: her şey tek ve anlaşılır bir sayfada, tek QR koduyla | ✅ |
 | 2.9.0 | Android uygulaması: PC olmadan demo, Google Play'e hazır | ✅ |
 | 2.9.1 | Kurulum asistanı: en önemli ayarlar adım adım | ✅ |
+| 2.9.2 | Sıralama avcısı: ilk 100’ün çok altında bile bir sonraki her sıra | ✅ |
 
 ## Topluluk
 

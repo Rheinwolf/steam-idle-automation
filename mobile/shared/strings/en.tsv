@@ -820,6 +820,15 @@ net_ip_copied	Address copied
 net_ip_ask	Look up the address on the internet (asks Cloudflare)
 net_ip_share	Show the addresses of this phone on the PC
 net_old_pc	The PC program needs v2.8.5 or newer for this.
+d_places	Next places
+d_place_up	▲ %1$s since %2$s
+d_place_down	▼ %1$s since %2$s
+d_place_same	unchanged since %1$s
+d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
+d_place_measured	Calculated from your real climb since %1$s.
+d_area_country	Country
+d_area_region	Region
+d_area_world	World
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

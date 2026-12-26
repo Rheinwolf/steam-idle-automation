@@ -13,15 +13,16 @@
 * **Title** – an own rank by total hours, which needs nobody's ladder.
 * **Limit** – with a target playtime every game stops one day. The sum of what is left says how
   far the present library can get, and which target would be needed for more.
-* **Steam Ladder** – optional and off: own rank and the players right above, with the person's own
+* **Steam Ladder** – optional and off: own rank, the next places (:mod:`rank_places`) and the players above, with the person's own
   key. Its conditions (read on :data:`LADDER_KEY_PAGE`, 2026-12-23): a link to steamladder.com on every page
   that shows the data (:data:`LADDER_SITE`), the key belongs to one account and is never passed on, at most
-  1,000 requests an hour (a look takes two, see :data:`PAUSE_SECONDS`).
+  1,000 requests an hour (a look takes two or three, see :data:`PAUSE_SECONDS`).
 
 No window code in here. It is checked against ``tests/fixtures/shared/rank_hunter.json``.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import re
@@ -33,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Container, Iterable, Mapping, Optional, Sequence
 
-from . import rank_digits, safe_store
+from . import rank_digits, rank_places, safe_store
 
 FILE = "rank_hunter.json"
 LADDER_URL = "https://steamladder.com/api/v1"
@@ -75,12 +76,18 @@ DEFAULTS: dict = {
     "rank_ladder_area": "country",
     "rank_ladder_hours": 24,        # 0 = only with the button
     "rank_ladder_rows": 5,
+    "rank_ladder_refresh": True,    # let Steam Ladder read the profile again before a look
+    "rank_places": True,            # the next places, also below the named players
+    "rank_place_step": 0,           # 1 = every single place, 0 = automatic
+    "rank_place_rows": 5,
+    "rank_place_since": "day",      # what the own place is compared with
 }
 CHOICES = {"rank_pace": PACES, "rank_ladder_area": AREAS, "rank_goal_mode": GOAL_MODES, "rank_clock": CLOCKS,
-           "rank_view": VIEWS, "rank_days": DAYS}
+           "rank_view": VIEWS, "rank_days": DAYS, "rank_place_since": tuple(rank_places.SINCE)}
 LIMITS = {"rank_far_goal": (0, 100_000_000), "rank_decimals": (0, rank_digits.MOST), "rank_live_rate": (1, 30), "rank_step_hours": (10, 1_000_000), "rank_step_rows": (1, 50), "rank_window_days": (1, 90),
           "rank_min_hours": (1, 168), "rank_history_days": (0, 3650),
-          "rank_ladder_hours": (0, 720), "rank_ladder_rows": (1, 100)}
+          "rank_ladder_hours": (0, 720), "rank_ladder_rows": (1, 100),
+          "rank_place_step": (0, 1_000_000), "rank_place_rows": (1, 200)}
 
 MOST_PER_HOUR = 33.0        # Steam counts 32 games at once; more is not playtime but a changed library
 SLACK_HOURS = 2.0           # Steam reports in lumps
@@ -89,7 +96,8 @@ SAMPLES = {"all": "samples", "paid": "samples_paid", "known": "samples_known"}  
 FINE_DAYS = 8               # older samples are thinned out to one a day
 SPEED_DAYS = 20 / 24        # two answers of the ladder have to be this far apart to tell a speed
 RETRY_SECONDS = 3600.0
-PAUSE_SECONDS = 15.0        # between two looks with the button: at most 480 requests an hour
+PAUSE_SECONDS = 15.0        # between two looks with the button: at most 480 requests an hour (and one of REFRESH_HOURS)
+REFRESH_HOURS = 4.0         # Steam Ladder reads a profile again at most this often
 
 
 def normalize_options(values: Mapping) -> dict:
@@ -288,6 +296,10 @@ class Ladder:
     before_at: float = 0.0                  # an older answer: tells how fast the others are
     before: Mapping[str, float] = field(default_factory=dict)
 
+    @property
+    def look(self) -> rank_places.Look:
+        return rank_places.Look(int(self.at), round(self.hours, 2), self.world, self.region, self.country)
+
     def goals(self, own_id: str, total: float, rows: int) -> list[Goal]:
         """The ``rows`` players right above, nearest first."""
         days = (self.at - self.before_at) / 86400 if self.before_at else 0.0
@@ -348,8 +360,8 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def _get(path: str, key: str) -> Any:
-    request = urllib.request.Request(LADDER_URL + path, headers={
+def _get(path: str, key: str, method: str = "GET") -> Any:
+    request = urllib.request.Request(LADDER_URL + path, method=method, data=b"" if method == "POST" else None, headers={
         "Authorization": f"Token {key}", "User-Agent": "steam-idle-automation", "Accept": "application/json"})
     try:
         with urllib.request.build_opener(_NoRedirect).open(request, timeout=20) as answer:
@@ -360,13 +372,23 @@ def _get(path: str, key: str) -> Any:
         raise LadderError("network") from None
 
 
+def refresh_profile(path: str, key: str) -> None:
+    """Ask Steam Ladder to read this profile again."""
+    _get(path, key, "POST")
+
+
 def fetch_ladder(key: str, steam_id: str, area: str, last: Optional[Ladder] = None,
-                 get: Callable[[str, str], Any] = _get, now: Optional[float] = None) -> Ladder:
-    """Two questions: the own profile, and the best 100 of the country or the world."""
+                 get: Callable[[str, str], Any] = _get, now: Optional[float] = None,
+                 refresh: Optional[Callable[[str, str], Any]] = None) -> Ladder:
+    """Two questions: the own profile, and the best 100 of the country or the world. ``refresh``: see :func:`refresh_profile`."""
     if not re.fullmatch(r"[!-~]{8,200}", key):
         raise LadderError("key")
     if not re.fullmatch(r"[0-9]{17}", steam_id):
         raise LadderError("unknown")
+    asked = time.time() if now is None else now
+    if refresh is not None and (last is None or asked - last.at >= REFRESH_HOURS * 3600):
+        with contextlib.suppress(LadderError):      # too early or not possible: the old hours are still worth a look
+            refresh(f"/profile/{steam_id}/", key)
     profile = get(f"/profile/{steam_id}/", key)
     code = str(_dict(_dict(profile).get("steam_user")).get("steam_country_code") or "").lower()
     where = f"{code}/" if area == "country" and re.fullmatch(r"[a-z]{2}", code) else ""
@@ -434,9 +456,34 @@ class Keeper:
         except (KeyError, TypeError, ValueError, AttributeError):
             return None
 
+    @staticmethod
+    def _looks(account: Mapping) -> list[rank_places.Look]:
+        out = []
+        for key, row in _dict(account.get("places")).items():
+            try:
+                hours, world, region, country = row
+                out.append(rank_places.Look(float(key), float(hours), int(world), int(region), int(country)))
+            except (TypeError, ValueError):
+                continue
+        return sorted(out, key=lambda x: x.at)
+
+    def looks(self, steam_id: str) -> list[rank_places.Look]:
+        """The own place of every look so far."""
+        with self._lock:
+            return self._looks(self._account(steam_id)[1])
+
     def save_ladder(self, steam_id: str, ladder: Ladder) -> None:
         with self._lock:
             data, account = self._account(steam_id)
+            looks = self._looks(account)
+            old = _dict(account.get("ladder"))      # from before v2.9.2: the first look to compare with
+            if not looks and old:
+                with contextlib.suppress(KeyError, TypeError, ValueError):
+                    looks = [rank_places.Look(float(old["at"]), float(old["hours"]), int(old["world"]), int(old["region"]), int(old["country"]))]
+            if ladder.world or ladder.region or ladder.country:
+                looks = rank_places.add_look(looks, ladder.look)
+            if looks:
+                account["places"] = {str(int(x.at)): [round(x.hours, 2), x.world, x.region, x.country] for x in looks}
             account["ladder"] = {
                 "at": int(ladder.at), "hours": ladder.hours, "world": ladder.world, "region": ladder.region,
                 "country": ladder.country, "code": ladder.code, "area": ladder.area,
@@ -455,7 +502,7 @@ class Keeper:
         return not self.busy and time.time() >= self._ask_at
 
     def fetch(self, steam_id: str, area: str, key: str,
-              get: Callable[[str, str], Any] = _get) -> bool:
+              get: Callable[[str, str], Any] = _get, refresh: Optional[Callable[[str, str], Any]] = None) -> bool:
         """Ask on a thread. ``busy`` falls back when it is over, ``error`` says how it went."""
         with self._lock:
             if not self.can_ask():
@@ -464,7 +511,7 @@ class Keeper:
 
         def work() -> None:
             try:
-                self.save_ladder(steam_id, fetch_ladder(key, steam_id, area, self.ladder(steam_id), get))
+                self.save_ladder(steam_id, fetch_ladder(key, steam_id, area, self.ladder(steam_id), get, refresh=refresh))
                 self.error = ""
             except LadderError as exc:
                 self.error, self._retry_at = exc.code, time.time() + RETRY_SECONDS
@@ -490,6 +537,7 @@ class Report:
     limit: Optional[float] = None           # as far as the present games get
     target: float = 0.0                     # target playtime needed for the next goal beyond that
     ladder: Optional[Ladder] = None
+    places: Optional[rank_places.Places] = None     # the own place, what was gained and the next ones
 
     def seconds_to(self, goal: Goal, total: float) -> Optional[float]:
         """The countdown with the total of this very second; ``None`` = never at this pace."""
@@ -505,8 +553,18 @@ class Report:
         return next((s for s in self.steps if s.goal.place), None)
 
 
+def places_for(ladder: Optional[Ladder], looks: Sequence[rank_places.Look], per_day: float, opts: Mapping) -> Optional[rank_places.Places]:
+    if ladder is None or not opts["rank_ladder"]:
+        return None
+    area = opts["rank_ladder_area"] if ladder.country else "world"
+    best = [p.hours for p in ladder.players] if ladder.area == area else []
+    return rank_places.places(looks, ladder.look, area, best, per_day, opts["rank_place_since"], opts["rank_place_step"],
+                              opts["rank_place_rows"] if opts["rank_places"] else 0, opts["rank_window_days"])
+
+
 def report(total: float, the_pace: Pace, opts: Mapping, limit: Optional[float] = None,
-           open_hours: Sequence[float] = (), ladder: Optional[Ladder] = None, own_id: str = "") -> Report:
+           open_hours: Sequence[float] = (), ladder: Optional[Ladder] = None, own_id: str = "",
+           looks: Sequence[rank_places.Look] = ()) -> Report:
     """``open_hours``: playtime of every game that a higher target would bring back into the queue."""
     goals = goals_for(total, opts)
     above = ladder.goals(own_id, total, opts["rank_ladder_rows"]) if ladder is not None and opts["rank_ladder"] else []
@@ -514,7 +572,7 @@ def report(total: float, the_pace: Pace, opts: Mapping, limit: Optional[float] =
     first = next((s for s in ahead if s.beyond), None)
     return Report(total, the_pace, tuple(ahead), last_reached(total, goals), limit,
                   needed_target(open_hours, first.missing) if first else 0.0,
-                  ladder if opts["rank_ladder"] else None)
+                  ladder if opts["rank_ladder"] else None, places_for(ladder, looks, the_pace.per_day, opts))
 
 
 def outlook(games: Iterable[Any], done: set[int], settings: Any, total: float,

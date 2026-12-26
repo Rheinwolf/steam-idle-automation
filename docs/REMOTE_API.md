@@ -209,7 +209,12 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
            "steps": [{"hours": 20000, "name": "", "place": 0, "missing": 1580.0, "days": 2.1, "beyond": false}],
            "paid": {/* 2.4.9: the same fields for the games that cost money; null = no prices on the PC yet */},
            "known": {"left_out": 412 /* 2.7.3: the same fields without the games Steam "is learning about" (so many); null = nothing checked yet */},
-           "ladder": {"at": 1798165012, "hours": 12185.92}},                 // 2.4.9: what Steam Ladder knows; null = off
+           "ladder": {"at": 1798165012, "hours": 12185.92,                   // 2.4.9: what Steam Ladder knows; null = off
+                      /* 2.9.2: the own places, `gain` places climbed since then (null = nothing to compare with), and the next ones in `area`.
+                         `measured`: since when the real climb is known, 0 = `hours` and `days` are estimated */
+                      "area": "country", "measured": 1798000000,
+                      "ranks": [{"area": "country", "place": 8685, "gain": 132, "since": 1798078612}],
+                      "next": [{"place": 8650, "ahead": 35, "hours": 63.2, "days": 0.08}]}},
   "schedule": {"enabled": true, "rules": 2, "modes": {"playtime": {"allowed": true, "next": 1798040000}}},
   "tripwire": {"state": "ok", "checked": 1798014000, "games": 32, "problems": [], "learned_minutes": 4,
                /* 2.8.6: see below */ "wait_minutes": 120, "missing": 211, "cases": [], "unknown": [], "fixed": [],

@@ -287,6 +287,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `world` = the whole world |
 | `rank_ladder_hours` | 24 | Ask again after … hours. 0 = only with the button. Steam Ladder itself updates about every 8 hours. |
 | `rank_ladder_rows` | 5 | How many rivals to show |
+| `rank_ladder_refresh` | on | Have Steam Ladder read my profile again before asking. Without this, your place can be based on old hours. At most every 4 hours. (2.9.2) |
+| `rank_places` | on | Show the next places, also far below the top 100 (2.9.2) |
+| `rank_place_rows` | 5 | How many next places to show (2.9.2) |
+| `rank_place_step` | 0 | Steps between the places. 1 = every single place. 0 = automatic: round numbers that suit your place. (2.9.2) |
+| `rank_place_since` | `day` | Compare my place with: `day` = the day before, `week` = a week ago, `month` = a month ago, `start` = the very first look (2.9.2) |
 
 ## Achievements
 | Key | Default | Meaning |

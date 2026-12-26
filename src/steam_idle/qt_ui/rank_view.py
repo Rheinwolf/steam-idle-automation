@@ -207,17 +207,25 @@ class RankCard(SimpleCardWidget):
         self.link = HyperlinkLabel(QUrl(rh.LADDER_SITE), "steamladder.com", self)    # a condition of their API
         lay.addWidget(self.link, 0, Qt.AlignmentFlag.AlignLeft)
 
-        self.goals = QGridLayout()
-        self.goals.setHorizontalSpacing(18)
-        self.goals.setVerticalSpacing(5)
-        self.goals.setColumnStretch(0, 1)
-        lay.addLayout(self.goals)
+        self._places: list[list[Any]] = []
         self._rows: list[list[Any]] = []
+        self.places = self._grid(lay)
+        self.places_note = self._note(lay)
+        self.goals = self._grid(lay)
 
         self.timer = QTimer(self, interval=1000)
         self.timer.timeout.connect(self.tick)
         self.fast = QTimer(self)                    # only for the split total, only while something runs
         self.fast.timeout.connect(self._count_total)
+
+    @staticmethod
+    def _grid(lay) -> QGridLayout:
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(18)
+        grid.setVerticalSpacing(5)
+        grid.setColumnStretch(0, 1)
+        lay.addLayout(grid)
+        return grid
 
     def _note(self, lay) -> CaptionLabel:
         label = CaptionLabel("", self)
@@ -374,7 +382,7 @@ class RankCard(SimpleCardWidget):
         for key in ("country", "region", "world"):
             place = getattr(ladder, key) if ladder else 0
             self.tiles[key].setVisible(place > 0)
-            self.tiles[key].set("#" + self.locale_.toString(place))
+            self.tiles[key].set("#" + self.locale_.toString(place), self.words.gain(r.places.gains.get(key) if r.places else None, self._day))
         if ladder and ladder.code:
             self.tiles["country"].heading.setText(f"{t('rk_country')} ({ladder.code})")
         self.link.setVisible(s.rank_ladder or ladder is not None)
@@ -382,21 +390,29 @@ class RankCard(SimpleCardWidget):
         self.ask_btn.setEnabled(keeper.can_ask())
         self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))
         self._say(self.ladder, self.words.ladder(s, keeper.error, ladder, self._when))
+        self._fill(self.places, self._places, self.words.places(r.places, self._date))
+        self._say(self.places_note, self.words.places_note(r.places, ladder, self._day))
+
+    def _day(self, at: float) -> str:
+        day = _dt.datetime.fromtimestamp(at)
+        return self.locale_.toString(QDate(day.year, day.month, day.day), QLocale.FormatType.ShortFormat)
 
     def _date(self, days: int) -> str:
         return self.locale_.toString(QDate.currentDate().addDays(days), QLocale.FormatType.ShortFormat)
 
     def _show_goals(self, r: rh.Report) -> None:
-        rows = self.words.rows(r, self._date)
-        while len(self._rows) < len(rows):
-            line = [CaptionLabel("", self) for _ in range(4)]
+        self._fill(self.goals, self._rows, self.words.rows(r, self._date))
+
+    def _fill(self, grid: QGridLayout, lines: list[list[Any]], rows: list[tuple[str, ...]]) -> None:
+        """``rows`` with their heading first; ``lines``: the labels made so far."""
+        while len(lines) < len(rows):
+            line = [CaptionLabel("", self) for _ in rows[0]]
             for col, label in enumerate(line):
-                if not self._rows:
+                if not lines:
                     label.setTextColor(*GREY)
-                self.goals.addWidget(label, len(self._rows), col, Qt.AlignmentFlag.AlignRight if col
-                                     else Qt.AlignmentFlag.AlignLeft)
-            self._rows.append(line)
-        for i, line in enumerate(self._rows):
+                grid.addWidget(label, len(lines), col, Qt.AlignmentFlag.AlignRight if col else Qt.AlignmentFlag.AlignLeft)
+            lines.append(line)
+        for i, line in enumerate(lines):
             for col, label in enumerate(line):
                 label.setVisible(i < len(rows))
                 if i < len(rows):

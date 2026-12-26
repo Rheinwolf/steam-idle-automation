@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [2.9.2] – 2026-12-26
+
+### Novità – Cacciatore di classifiche: ogni prossimo posto, anche molto sotto la top 100
+- **Progressi ogni giorno:** l'app ricorda il tuo posto su Steam Ladder a ogni controllo. Accanto a paese, regione e mondo vedi quanti posti hai guadagnato dal giorno prima (o da una settimana, un mese, il primissimo controllo).
+- **I prossimi posti:** una tabella mostra i posti subito sopra il tuo, quante ore richiedono e quando ci arriverai all'incirca. Passi, numero di righe e confronto si possono regolare, fino a ogni singolo posto.
+- **Numeri al posto dei nomi:** Steam Ladder comunica all'app solo i nomi dei migliori 100. Le ore per i posti sotto sono stimate all'inizio e seguono la tua vera salita dopo circa un giorno. Perché il tuo posto si muova davvero, l'app chiede a Steam Ladder di rileggere il tuo profilo prima di un controllo, al massimo ogni 4 ore; si può disattivare.
+
 ## [2.9.0] – 2026-12-26
 
 ### Novità – App Android: provarla senza PC

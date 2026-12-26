@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [2.9.2] – 2026-12-26
+
+### Nouveau – Chasseur de classement : chaque place suivante, même loin du top 100
+- **Des progrès chaque jour :** l'application retient votre place sur Steam Ladder à chaque consultation. À côté du pays, de la région et du monde, vous voyez combien de places vous avez gagnées depuis la veille (ou une semaine, un mois, la toute première consultation).
+- **Les prochaines places :** un tableau montre les places juste au-dessus de la vôtre, combien d'heures elles demandent et quand vous y serez à peu près. L'écart, le nombre de lignes et la comparaison sont réglables, jusqu'à chaque place une par une.
+- **Des numéros plutôt que des noms :** Steam Ladder ne donne à l'application que les noms des 100 meilleurs. Les heures pour les places en dessous sont d'abord estimées, puis suivent votre vraie progression après environ un jour. Pour que votre place bouge vraiment, l'application demande à Steam Ladder de relire votre profil avant une consultation, au plus toutes les 4 heures ; cela peut être désactivé.
+
 ## [2.9.0] – 2026-12-26
 
 ### Nouveau – App Android : l'essayer sans PC

@@ -149,7 +149,7 @@ def make_report(games: list[Game], done: set, s: cfg.Settings, keeper: rh.Keeper
     samples = [*keeper.samples(steam_id, name), (now, total)]
     the_pace = rh.pace(samples, recent, slot_share.playtime_slots(s), opts, now)
     limit, open_hours = rh.outlook(games, set(done), playlists.view(s), total, only)
-    return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id)
+    return rh.report(total, the_pace, opts, limit, open_hours, keeper.ladder(steam_id), steam_id, keeper.looks(steam_id))
 
 
 def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
@@ -168,7 +168,8 @@ def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
 def ask_ladder(keeper: rh.Keeper, s: cfg.Settings) -> bool:
     """Look at Steam Ladder now, on a thread of its own."""
     steam_id, key = account_id(s), s.ladder_key.strip()
-    return bool(steam_id and key and s.rank_ladder) and keeper.fetch(steam_id, s.rank_ladder_area, key)
+    return bool(steam_id and key and s.rank_ladder) and keeper.fetch(
+        steam_id, s.rank_ladder_area, key, refresh=rh.refresh_profile if s.rank_ladder_refresh else None)
 
 
 def look_at_ladder(keeper: rh.Keeper, s: cfg.Settings) -> None:

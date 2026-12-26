@@ -820,6 +820,15 @@ net_ip_copied	Indirizzo copiato
 net_ip_ask	Trova l'indirizzo su internet (chiede a Cloudflare)
 net_ip_share	Mostra sul PC gli indirizzi di questo telefono
 net_old_pc	Per questo il programma per PC deve essere v2.8.5 o successivo.
+d_places	Prossime posizioni
+d_place_up	▲ %1$s dal %2$s
+d_place_down	▼ %1$s dal %2$s
+d_place_same	invariato dal %1$s
+d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
+d_place_measured	Calcolato dalla tua salita reale dal %1$s.
+d_area_country	Paese
+d_area_region	Regione
+d_area_world	Mondo
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [2.9.2] – 2026-12-26
+
+### Nieuw – Ranglijstjager: elke volgende plaats, ook ver onder de top 100
+- **Elke dag vooruitgang:** de app onthoudt bij elke blik je plaats op Steam Ladder. Naast land, regio en wereld zie je hoeveel plaatsen je hebt gewonnen sinds de vorige dag (of een week, een maand, de allereerste blik).
+- **De volgende plaatsen:** een tabel toont de plaatsen direct boven je, hoeveel uren ze kosten en wanneer je er ongeveer bent. Stappen, aantal rijen en vergelijking zijn instelbaar, tot elke afzonderlijke plaats.
+- **Nummers in plaats van namen:** Steam Ladder geeft de app alleen de namen van de beste 100. De uren voor de plaatsen daaronder zijn eerst geschat en volgen na ongeveer een dag je echte klim. Zodat je plaats echt beweegt, vraagt de app Steam Ladder vóór een blik je profiel opnieuw te lezen, hooguit elke 4 uur; dat kun je uitzetten.
+
 ## [2.9.0] – 2026-12-26
 
 ### Nieuw – Android-app: uitproberen zonder pc

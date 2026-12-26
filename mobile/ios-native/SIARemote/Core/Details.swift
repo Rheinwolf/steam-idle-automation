@@ -174,6 +174,28 @@ struct ScheduleInfo: Equatable {
     }
 }
 
+/// The own places on Steam Ladder and the next ones, also far below the named players (PC v2.9.2+).
+struct LadderPlaces: Equatable {
+    struct Own: Identifiable, Equatable {
+        var id = "", place = 0, since = 0
+        /// nil = nothing to compare with yet.
+        var gain: Int?
+        init(_ j: JSON) { id = J.s(j["area"]); place = J.i(j["place"]); since = J.i(j["since"]); gain = J.dn(j["gain"]).map { Int($0) } }
+    }
+    struct Next: Identifiable, Equatable {
+        var id = 0
+        var days: Double?
+        init(_ j: JSON) { id = J.i(j["place"]); days = J.dn(j["days"]) }
+    }
+    var area = "", measured = 0
+    var own: [Own] = [], next: [Next] = []
+    init() {}
+    init(_ j: JSON) {
+        area = J.s(j["area"]); measured = J.i(j["measured"])
+        own = J.ml(j["ranks"]).map(Own.init); next = J.ml(j["next"]).map(Next.init)
+    }
+}
+
 struct Details: Equatable {
     var stats: LibraryStats?
     var rank: RankInfo?
@@ -185,6 +207,7 @@ struct Details: Equatable {
     var learning = 0
     /// What Steam Ladder knows, in hours. Its conditions want a link to steamladder.com wherever this is shown.
     var ladderHours: Double?
+    var places = LadderPlaces()
     var read = Date.now
     var schedule = ScheduleInfo()
     /// The year the PC looks back on, only around New Year (v2.7.7); else 0.
@@ -197,6 +220,7 @@ struct Details: Equatable {
         let known = J.m(j["rank"])["known"] as? JSON
         knownRank = known.map(RankInfo.init); learning = J.i(known?["left_out"])
         ladderHours = J.dn(J.m(J.m(j["rank"])["ladder"])["hours"])
+        places = LadderPlaces(J.m(J.m(j["rank"])["ladder"]))
         schedule = ScheduleInfo(J.m(j["schedule"])); review = J.i(j["review"])
     }
 }

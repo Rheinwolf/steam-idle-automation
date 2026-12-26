@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.list
@@ -208,6 +209,21 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
                 r.steps.forEach { x -> Fact(listOf(x.name, "${number(x.hours.toLong())} h").filter { it.isNotEmpty() }.joinToString(" · "), x.days?.let(::span) ?: "–", if (x.beyond) c.error else Color.Unspecified) }
             }
         }
+        val places = m.details?.obj("rank")?.optJSONObject("ladder")?.let(::Places)
+        if (places != null && places.own.isNotEmpty()) item {
+            Block("", side) {
+                places.own.forEach { x ->
+                    Fact(t("d_area_${x.area}"), "#${number(x.place)}")
+                    if (x.gain != null) Note(climb(x.gain, day(x.since)))
+                }
+            }
+        }
+        if (places != null && places.next.isNotEmpty()) item {
+            Block("${t("d_places")} · ${t("d_area_${places.area}")}", side) {
+                places.next.forEach { x -> Fact("#${number(x.place)}", x.days?.let { "≈ ${span(it)}" } ?: "–") }
+                Note(if (places.measured > 0) t("d_place_measured", day(places.measured)) else t("d_place_estimated"))
+            }
+        }
         val known = m.details?.obj("rank")?.optJSONObject("ladder")?.num("hours")
         if (known != null || r.steps.any { it.place > 0 }) item { // Steam Ladder asks for this link wherever its numbers show
             Column(side.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -216,6 +232,12 @@ fun RankPage(m: AppModel, padding: PaddingValues) {
             }
         }
     }
+}
+
+private fun climb(gain: Long, since: String) = when {
+    gain > 0 -> t("d_place_up", number(gain), since)
+    gain < 0 -> t("d_place_down", number(-gain), since)
+    else -> t("d_place_same", since)
 }
 
 @Composable

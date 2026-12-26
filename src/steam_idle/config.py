@@ -542,6 +542,11 @@ class Settings:
     rank_ladder_area: str = "country"
     rank_ladder_hours: int = 24
     rank_ladder_rows: int = 5
+    rank_ladder_refresh: bool = True
+    rank_places: bool = True
+    rank_place_step: int = 0
+    rank_place_rows: int = 5
+    rank_place_since: str = "day"
     ladder_key: str = ""                   # own Steam Ladder key
     # v1.6.9 Steam Families (family.DEFAULTS explains every key)
     family_enabled: bool = True
