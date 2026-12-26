@@ -17,13 +17,14 @@ app="build/shots/Build/Products/Debug-iphonesimulator/SIARemote.app"
 id=io.github.rheinwolf.steamidle.remote
 
 python3 "$root/mobile/tool/fake_pc.py" --port 18765 --signed-in > "$out/fake_pc.log" 2>&1 & pc=$!
-python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good --tripwire bad > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v4.8.9
-trap 'kill $pc $pc2 2>/dev/null || true' EXIT
+python3 "$root/mobile/tool/fake_pc.py" --port 18766 --signed-in --outage good > "$out/fake_pc_outage.log" 2>&1 & pc2=$!   # v4.8.9
+python3 "$root/mobile/tool/fake_pc.py" --port 18764 --signed-in --tripwire bad > "$out/fake_pc_tripwire.log" 2>&1 & pc3=$!   # v5.2.4
+trap 'kill $pc $pc2 $pc3 2>/dev/null || true' EXIT
 xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 for lang in $langs; do
-  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc; do
+  for page in log outage home main home+ playtime achievements free library review review/card review/shift review/duty review/medal review/letter review/replay review/replay+ rank tripwire tripwire+ events ping internet changelog game/1245620 game/1245620+ start demo demo/library demo/review demo/review/card demo/game/900000001 demo/chats demo/talk/pc; do
     xcrun simctl uninstall "$udid" "$id" || true
     xcrun simctl install "$udid" "$app"
     # v4.4.9: "start" = nothing paired yet, "demo…" = the built-in demo (pictures for AltStore, invented games only)
@@ -32,7 +33,8 @@ for lang in $langs; do
     case "$page" in
       start) ;;
       log) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_TAB=log ;; # v4.8.6: also as a video
-      outage|tripwire) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
+      tripwire*) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18764/?t=TESTTEST" SIMCTL_CHILD_SIA_ROUTE="steamidle://${page%+}" ;; # its own PC, which has something to say
+      outage) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18766/?t=TESTTEST" ;;
       main) export SIMCTL_CHILD_SIA_PAIR="http://127.0.0.1:18765/?t=TESTTEST" SIMCTL_CHILD_SIA_MAIN=1 ;; # v4.6.7: no arrow to the overview
       demo) export SIMCTL_CHILD_SIA_DEMO=1 ;;
       demo/*) export SIMCTL_CHILD_SIA_DEMO=1 SIMCTL_CHILD_SIA_ROUTE="steamidle://${page#demo/}" ;;
