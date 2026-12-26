@@ -11,6 +11,7 @@ import io.github.rheinwolf.steamidle.remote.core.Api
 import io.github.rheinwolf.steamidle.remote.core.ApiError
 import io.github.rheinwolf.steamidle.remote.core.Armed
 import io.github.rheinwolf.steamidle.remote.core.ChatClient
+import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
@@ -173,14 +174,14 @@ class AppModel(
     }
 
     /** How the open PC is reached right now, null while it does not answer. */
-    val reach: Reach? get() = current?.takeIf { conn == Conn.Online }?.let { pc -> Api.wayOf(pc)?.let { Reach.of(pc.host, it) } }
+    val reach: Reach? get() = current?.takeIf { conn == Conn.Online && !it.demo }?.let { pc -> Api.wayOf(pc)?.let { Reach.of(pc.host, it) } }
 
     fun open(id: String) {
         if (pcs.none { it.id == id }) return
         openId = id
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
         again = null; fleet = null; fleetError = ""; status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
-        pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null
+        pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         termJob?.cancel(); terminal.reset()
         chat = null; chatError = ""; drafts.clear()
         viewModelScope.launch { val c = withContext(disk) { store.chat(id) }; if (openId == id) chat = c }
@@ -189,6 +190,15 @@ class AppModel(
     }
 
     fun close() { openId = null }
+
+    /** A PC that only exists in the app. */
+    val demo get() = current?.demo == true
+    fun openDemo() {
+        viewModelScope.launch {
+            if (pcs.none { it.demo }) change { it + Demo.pc() }
+            open(Demo.ID)
+        }
+    }
 
     /** The back key on the first page: to the overview, or without it from another PC to the main PC. */
     val backTo: (() -> Unit)? get() = if (prefs.overview) ::close else startPc?.takeIf { it != openId }?.let { id -> { open(id) } }
@@ -428,6 +438,7 @@ class AppModel(
 
     /** How the log comes here: the way, what seals it, and where the lines come from. */
     private fun facts(pc: Pc, head: LogPage): List<String> {
+        if (pc.demo) return listOf(t("ios_demo_banner"))
         val way = Api.wayOf(pc)
         return listOfNotNull(
             way?.let { t("term_way", Reach.of(pc.host, it).label) },
@@ -458,7 +469,7 @@ class AppModel(
                 val at = System.currentTimeMillis()
                 val shot = try {
                     val (ms, far) = api(pc).timedPing()
-                    way = Reach.of(pc.host, far)
+                    way = if (pc.demo) null else Reach.of(pc.host, far)
                     unsent.addLast(JSONObject().put("t", at).put("ms", ms))
                     PingShot(ms, way)
                 } catch (e: RoadError) {
@@ -517,6 +528,7 @@ class AppModel(
 
     /** Looks at this phone's own addresses, and at the public one when that is allowed. */
     suspend fun lookAtAddresses() {
+        if (demo) { addresses = Demo.addresses; publicAddress = if (prefs.netIpAsk) Demo.public else null; return } // leaves the internet alone
         val mine = Addresses.mine()
         if (mine != addresses) publicAddress = null // another network, so the old one is wrong
         addresses = mine
@@ -527,7 +539,7 @@ class AppModel(
     suspend fun tellAddresses(now: Boolean = false) {
         while (telling) { if (!now) return; delay(200) } // a wish of the user waits for the one on its way, the clock comes back by itself
         val pc = current ?: return
-        if (!has("net") || !pc.own || !prefs.netIpShare && !now) return
+        if (!has("net") || !pc.own || pc.demo || !prefs.netIpShare && !now) return
         telling = true
         try {
             val mine = if (prefs.netIpShare) Addresses.mine() else emptyList(); val before = told

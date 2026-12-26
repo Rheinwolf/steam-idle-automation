@@ -19,7 +19,7 @@ keep() {
     *-Windows-Setup.exe|*-Linux-Setup.run|*-Linux-*-Setup.run|*-macOS-Setup.dmg) return 0 ;;
     "SteamIdleAutomation-v$v-Windows-"*-Portable.zip|"SteamIdleAutomation-v$v-Linux-"*-Portable.zip) return 0 ;;
     "SteamIdleAutomation-v$v-macOS-Portable.zip") return 0 ;;
-    *-Android.apk|*-iOS-unsigned.ipa|*-Update.zip|*-All-Files.zip|*-Claude-Extension.mcpb|*-Steam-Deck.zip|*-Browser-Extension.zip) return 0 ;;
+    *-Android.apk|*-Google-Play.aab|*-iOS-unsigned.ipa|*-Update.zip|*-All-Files.zip|*-Claude-Extension.mcpb|*-Steam-Deck.zip|*-Browser-Extension.zip) return 0 ;;
   esac
   return 1
 }

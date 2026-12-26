@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [5.2.8] – 2026-12-26
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [5.2.7] – 2026-12-26
 
 ### Alterado – Controle pelo celular: tudo em uma página clara, com um só QR code

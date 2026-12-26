@@ -464,6 +464,7 @@ steam-idle serve playtime
 | 5.2.5 | Telefon uygulaması: Android telefonlar modelini gösteriyor | ✅ |
 | 5.2.6 | Bir telefon başka bir telefonu eşleyebilir | ✅ |
 | 5.2.7 | Telefon kumandası: her şey tek ve anlaşılır bir sayfada, tek QR koduyla | ✅ |
+| 5.2.8 | Android uygulaması: PC olmadan demo, Google Play'e hazır | ✅ |
 
 ## Topluluk
 

@@ -154,6 +154,12 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Sonrasında otomatik güncellemeler:** varsayılan olarak uygulama yeni sürümleri yalnızca bildirir ve kendiliğinden yeniden yükselmez. Bunu uygulama güncellemelerinin gelişmiş ayarlarında seçersin.
 - **Yeni ad:** telefon uygulamasının adı artık Android ve iPhone'da *SIA: Remote Control*, simgenin altında kısaca *SIA Remote*. SIA, Steam Idle Automation demektir. Eşlenen bilgisayarların kalır. iPhone'da geri dönüş yoktur, çünkü Apple izin vermiyor.
 
+## Android uygulaması: PC olmadan deneyin (5.2.8)
+
+- **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.
+- **Uygulamanın ne yaptığı tek yerde:** Uygulama ayarlarının en altında artık uygulamanın ne işe yaradığı, Steam kurallarının ne dediği, gizlilik politikası ve kaynak kodu var.
+- **Google Play'e hazır:** Her sürüm artık mağaza dosyasını da içeriyor (`Google-Play.aab`). İçindeki uygulamanın kendi güncelleyicisi yoktur, çünkü orada bunu Google Play yapar. GitHub'daki uygulama kendini güncellemeye devam eder.
+
 ## Telefonları yönet: her telefonun kendi anahtarı ve yetkileri var (4.9.5)
 
 - **Her telefon ayrı ayrı:** *Ayarlar → Telefon kumandası* eşleştirilmiş tüm telefonları adı, cihazı, en son ne zaman ve hangi yoldan görüldüğüyle listeler. Her biri tek başına yeniden adlandırılabilir ve çıkarılabilir; diğerleri eşleştirilmiş kalır.

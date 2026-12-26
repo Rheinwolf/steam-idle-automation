@@ -1,0 +1,275 @@
+<!-- v5.2.8: Google Play and the app link here. Keep it true: change it together with the app. -->
+
+# Privacy policy of the Android app “SIA: Remote Control”
+
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी
+
+- We collect nothing. There is no server of ours, no account, no advertising and no tracking.
+- The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
+- Camera: only to scan the QR code of your PC. Pictures are not stored. Local network: only to reach your PC.
+- Game pictures come from Steam's picture server, which sees your IP address and which picture was asked for. You can switch pictures off in the design settings.
+- Notifications are optional. The app keeps its own line to your PC for them, without Google's push service. The separate app ntfy is another way, with its own rules.
+- Your own PC receives the name, model and Android version of this phone and the version of the app, so that you can tell your phones apart.
+- Messages between your devices are end-to-end encrypted. If you set up your own Cloudflare mailbox, only sealed data passes through it; Cloudflare sees internet addresses, time and size, not the content.
+- The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along. The version from GitHub also asks there for the newest version, which can be switched off; the version from Google Play does not.
+- The overview of the IP addresses asks Cloudflare at which address the internet sees this phone; nothing else is sent along. Your own PC receives the addresses of this phone so that it can show them. Both can be switched off there.
+- The demo uses invented data and sends nothing.
+- Deleting: remove the PC in the app and its data on this phone is gone. Uninstalling the app deletes everything it stored here.
+
+Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Datenschutzerklärung der Android-App „SIA: Remote Control“
+
+- Wir sammeln nichts. Es gibt keinen Server von uns, kein Konto, keine Werbung und kein Tracking.
+- Die App spricht direkt mit deinem eigenen PC, verschlüsselt, solange du das am PC nicht abschaltest. Kopplungsdaten, Einstellungen und Nachrichten bleiben auf diesem Handy, verschlüsselt mit einem Schlüssel aus dem Android-Schlüsselspeicher, und kommen in keine Sicherung.
+- Kamera: nur zum Scannen des QR-Codes deines PCs. Bilder werden nicht gespeichert. Lokales Netzwerk: nur, um deinen PC zu erreichen.
+- Spielbilder kommen vom Bilder-Server von Steam. Er sieht deine IP-Adresse und welches Bild angefragt wurde. Du kannst Bilder in den Design-Einstellungen abschalten.
+- Benachrichtigungen sind freiwillig. Die App hält dafür eine eigene Leitung zu deinem PC, ohne Googles Push-Dienst. Die eigene App ntfy ist ein anderer Weg mit deren Regeln.
+- Dein eigener PC bekommt Name, Modell und Android-Version dieses Handys und die Version der App, damit du deine Handys unterscheiden kannst.
+- Nachrichten zwischen deinen Geräten sind Ende-zu-Ende-verschlüsselt. Richtest du dein eigenes Cloudflare-Postfach ein, laufen nur versiegelte Daten hindurch; Cloudflare sieht Internet-Adressen, Zeit und Größe, nicht den Inhalt.
+- Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt. Die Fassung von GitHub fragt dort auch nach der neuesten Version, das lässt sich abschalten; die Fassung aus Google Play tut das nicht.
+- Die Übersicht der IP-Adressen fragt Cloudflare, unter welcher Adresse das Internet dieses Handy sieht; sonst wird nichts mitgeschickt. Dein eigener PC bekommt die Adressen dieses Handys, damit er sie anzeigen kann. Beides lässt sich dort abschalten.
+- Die Demo benutzt erfundene Daten und sendet nichts.
+- Löschen: Entferne den PC in der App, dann sind seine Daten auf diesem Handy weg. Beim Deinstallieren der App verschwindet alles, was sie hier gespeichert hat.
+
+Fragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Politique de confidentialité de l'app Android « SIA: Remote Control »
+
+- Nous ne collectons rien. Pas de serveur à nous, pas de compte, pas de publicité, pas de suivi.
+- L'app parle directement à votre propre PC, de façon chiffrée tant que vous ne désactivez pas le chiffrement sur le PC. Les données d'association, les réglages et les messages restent sur ce téléphone, chiffrés avec une clé de l'Android Keystore, et ne sont pas sauvegardés ailleurs.
+- Appareil photo : seulement pour scanner le code QR de votre PC, sans enregistrer d'image. Réseau local : seulement pour joindre votre PC.
+- Les images des jeux viennent du serveur d'images de Steam, qui voit votre adresse IP et l'image demandée. Vous pouvez les désactiver dans les réglages d'apparence.
+- Les notifications sont facultatives. L'app garde pour cela sa propre liaison avec votre PC, sans le service push de Google. L'app séparée ntfy est un autre moyen, avec ses propres règles.
+- Votre propre PC reçoit le nom, le modèle et la version d'Android de ce téléphone ainsi que la version de l'app, pour que vous puissiez distinguer vos téléphones.
+- Les messages entre vos appareils sont chiffrés de bout en bout. Si vous installez votre propre boîte aux lettres Cloudflare, seules des données scellées y passent ; Cloudflare voit les adresses internet, l'heure et la taille, pas le contenu.
+- La liste des nouveautés est chargée depuis GitHub quand vous l'ouvrez. GitHub voit alors votre adresse IP ; rien sur vous ou votre PC n'est envoyé. La version de GitHub y demande aussi la dernière version, ce qui peut être désactivé ; la version de Google Play ne le fait pas.
+- L'aperçu des adresses IP demande à Cloudflare sous quelle adresse internet voit ce téléphone ; rien d'autre n'est envoyé. Votre propre PC reçoit les adresses de ce téléphone pour pouvoir les afficher. Les deux peuvent y être désactivés.
+- La démo utilise des données inventées et n'envoie rien.
+- Suppression : retirez le PC dans l'app et ses données disparaissent de ce téléphone. Désinstaller l'app supprime tout ce qu'elle y a enregistré.
+
+Questions: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Política de privacidad de la app para Android «SIA: Remote Control»
+
+- No recopilamos nada. No hay servidor nuestro, ni cuenta, ni publicidad, ni rastreo.
+- La app habla directamente con tu propio PC, de forma cifrada mientras no lo desactives en el PC. Los datos de emparejamiento, los ajustes y los mensajes quedan en este teléfono, cifrados con una clave del almacén de claves de Android, y no entran en copias de seguridad.
+- Cámara: solo para escanear el código QR de tu PC, sin guardar imágenes. Red local: solo para llegar a tu PC.
+- Las imágenes de los juegos vienen del servidor de imágenes de Steam, que ve tu dirección IP y la imagen pedida. Puedes desactivarlas en los ajustes de diseño.
+- Los avisos son opcionales. La app mantiene para ello su propia conexión con tu PC, sin el servicio push de Google. La app aparte ntfy es otra vía, con sus propias normas.
+- Tu propio PC recibe el nombre, el modelo y la versión de Android de este teléfono y la versión de la app, para que puedas distinguir tus teléfonos.
+- Los mensajes entre tus dispositivos están cifrados de extremo a extremo. Si montas tu propio buzón de Cloudflare, por él solo pasan datos sellados; Cloudflare ve direcciones de internet, hora y tamaño, no el contenido.
+- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace.
+- El resumen de las direcciones IP pregunta a Cloudflare con qué dirección ve internet este teléfono; no se envía nada más. Tu propio PC recibe las direcciones de este teléfono para poder mostrarlas. Ambas cosas se pueden desactivar allí.
+- La demo usa datos inventados y no envía nada.
+- Borrar: quita el PC en la app y sus datos desaparecen de este teléfono. Al desinstalar la app se borra todo lo que guardó aquí.
+
+Preguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Informativa sulla privacy dell'app per Android «SIA: Remote Control»
+
+- Non raccogliamo nulla. Nessun nostro server, nessun account, nessuna pubblicità, nessun tracciamento.
+- L'app parla direttamente con il tuo PC, in modo cifrato finché non lo disattivi sul PC. I dati di abbinamento, le impostazioni e i messaggi restano su questo telefono, cifrati con una chiave dell'Android Keystore, e sono esclusi dai backup.
+- Fotocamera: solo per leggere il codice QR del PC, senza salvare immagini. Rete locale: solo per raggiungere il PC.
+- Le immagini dei giochi arrivano dal server di immagini di Steam, che vede il tuo indirizzo IP e l'immagine richiesta. Puoi disattivarle nelle impostazioni dell'aspetto.
+- Le notifiche sono facoltative. L'app mantiene per questo un proprio collegamento con il tuo PC, senza il servizio push di Google. L'app separata ntfy è un'altra via, con le sue regole.
+- Il tuo PC riceve nome, modello e versione di Android di questo telefono e la versione dell'app, così puoi distinguere i tuoi telefoni.
+- I messaggi tra i tuoi dispositivi sono cifrati end-to-end. Se configuri la tua casella Cloudflare, vi passano solo dati sigillati; Cloudflare vede indirizzi internet, ora e dimensione, non il contenuto.
+- L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC. La versione da GitHub chiede lì anche la versione più recente, e si può disattivare; la versione da Google Play non lo fa.
+- La panoramica degli indirizzi IP chiede a Cloudflare con quale indirizzo internet vede questo telefono; non viene inviato altro. Il tuo PC riceve gli indirizzi di questo telefono per poterli mostrare. Entrambe le cose si possono disattivare lì.
+- La demo usa dati inventati e non invia nulla.
+- Eliminazione: rimuovi il PC nell'app e i suoi dati spariscono da questo telefono. Disinstallando l'app si cancella tutto ciò che ha salvato qui.
+
+Domande: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Política de privacidade do app para Android “SIA: Remote Control”
+
+- Não coletamos nada. Não há servidor nosso, conta, publicidade nem rastreamento.
+- O app fala diretamente com o seu próprio PC, de forma criptografada enquanto você não desativar isso no PC. Os dados de pareamento, os ajustes e as mensagens ficam neste celular, criptografados com uma chave do Android Keystore, e não entram em backups.
+- Câmera: só para ler o código QR do seu PC, sem guardar imagens. Rede local: só para alcançar o seu PC.
+- As imagens dos jogos vêm do servidor de imagens da Steam, que vê seu endereço IP e a imagem pedida. Você pode desativá-las nos ajustes de aparência.
+- As notificações são opcionais. O app mantém para isso a sua própria conexão com o seu PC, sem o serviço push do Google. O app separado ntfy é outro caminho, com regras próprias.
+- O seu próprio PC recebe o nome, o modelo e a versão do Android deste celular e a versão do app, para você distinguir os seus celulares.
+- As mensagens entre os seus dispositivos são criptografadas de ponta a ponta. Se você configurar a sua própria caixa postal do Cloudflare, só dados lacrados passam por ela; o Cloudflare vê endereços de internet, hora e tamanho, não o conteúdo.
+- A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado. A versão do GitHub também pergunta ali pela versão mais recente, o que pode ser desligado; a versão do Google Play não faz isso.
+- A visão geral dos endereços IP pergunta à Cloudflare com qual endereço a internet vê este celular; nada mais é enviado. O seu próprio PC recebe os endereços deste celular para poder mostrá-los. As duas coisas podem ser desligadas ali.
+- A demonstração usa dados inventados e não envia nada.
+- Excluir: remova o PC no app e os dados dele somem deste celular. Desinstalar o app apaga tudo o que ele guardou aqui.
+
+Perguntas: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Privacybeleid van de Android-app “SIA: Remote Control”
+
+- We verzamelen niets. Er is geen server van ons, geen account, geen reclame en geen tracking.
+- De app praat rechtstreeks met je eigen pc, versleuteld zolang je dat op de pc niet uitzet. Koppelgegevens, instellingen en berichten blijven op deze telefoon, versleuteld met een sleutel uit de Android Keystore, en komen niet in back-ups.
+- Camera: alleen om de QR-code van je pc te scannen, zonder beelden te bewaren. Lokaal netwerk: alleen om je pc te bereiken.
+- Spelafbeeldingen komen van de afbeeldingsserver van Steam, die je IP-adres en de gevraagde afbeelding ziet. Je kunt ze uitzetten in de uiterlijkinstellingen.
+- Meldingen zijn optioneel. De app houdt daarvoor een eigen verbinding met je pc open, zonder de pushdienst van Google. De aparte app ntfy is een andere weg, met eigen regels.
+- Je eigen pc krijgt de naam, het model en de Android-versie van deze telefoon en de versie van de app, zodat je je telefoons uit elkaar kunt houden.
+- Berichten tussen je apparaten zijn end-to-end versleuteld. Stel je je eigen Cloudflare-postbus in, dan gaan daar alleen verzegelde gegevens doorheen; Cloudflare ziet internetadressen, tijd en grootte, niet de inhoud.
+- De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd. De versie van GitHub vraagt daar ook naar de nieuwste versie, dat kan uit; de versie uit Google Play doet dat niet.
+- Het overzicht van de IP-adressen vraagt Cloudflare onder welk adres het internet deze telefoon ziet; verder wordt niets meegestuurd. Je eigen pc krijgt de adressen van deze telefoon om ze te kunnen tonen. Beide kun je daar uitzetten.
+- De demo gebruikt verzonnen gegevens en verstuurt niets.
+- Verwijderen: verwijder de pc in de app en zijn gegevens zijn van deze telefoon weg. Als je de app verwijdert, verdwijnt alles wat hij hier heeft opgeslagen.
+
+Vragen: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Polityka prywatności aplikacji na Androida „SIA: Remote Control”
+
+- Niczego nie zbieramy. Nie ma naszego serwera, konta, reklam ani śledzenia.
+- Aplikacja łączy się bezpośrednio z twoim komputerem, w sposób szyfrowany, dopóki nie wyłączysz tego na komputerze. Dane parowania, ustawienia i wiadomości pozostają na tym telefonie, zaszyfrowane kluczem z magazynu kluczy Androida, i nie trafiają do kopii zapasowych.
+- Aparat: tylko do zeskanowania kodu QR komputera, bez zapisywania zdjęć. Sieć lokalna: tylko do połączenia z komputerem.
+- Obrazy gier pochodzą z serwera obrazów Steam, który widzi twój adres IP i żądany obraz. Możesz je wyłączyć w ustawieniach wyglądu.
+- Powiadomienia są dobrowolne. Aplikacja utrzymuje w tym celu własne połączenie z twoim komputerem, bez usługi push Google. Osobna aplikacja ntfy to inny sposób, z jej zasadami.
+- Twój własny komputer dostaje nazwę, model i wersję Androida tego telefonu oraz wersję aplikacji, aby dało się rozróżnić twoje telefony.
+- Wiadomości między twoimi urządzeniami są szyfrowane od końca do końca. Jeśli skonfigurujesz własną skrzynkę Cloudflare, przechodzą przez nią tylko zapieczętowane dane; Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
+- Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane. Wersja z GitHuba pyta tam także o najnowszą wersję, co można wyłączyć; wersja z Google Play tego nie robi.
+- Przegląd adresów IP pyta Cloudflare, pod jakim adresem internet widzi ten telefon; nic więcej nie jest wysyłane. Twój własny komputer dostaje adresy tego telefonu, aby móc je pokazać. Jedno i drugie można tam wyłączyć.
+- Demo używa zmyślonych danych i niczego nie wysyła.
+- Usuwanie: usuń komputer w aplikacji, a jego dane znikną z tego telefonu. Odinstalowanie aplikacji usuwa wszystko, co tu zapisała.
+
+Pytania: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Политика конфиденциальности приложения для Android «SIA: Remote Control»
+
+- Мы ничего не собираем. Нет нашего сервера, аккаунта, рекламы и слежки.
+- Приложение связывается напрямую с вашим ПК, в зашифрованном виде, пока вы не отключите это на ПК. Данные сопряжения, настройки и сообщения остаются на этом телефоне, зашифрованы ключом из хранилища ключей Android и не попадают в резервные копии.
+- Камера: только для сканирования QR-кода ПК, снимки не сохраняются. Локальная сеть: только для связи с ПК.
+- Картинки игр приходят с сервера изображений Steam, который видит ваш IP-адрес и запрошенную картинку. Их можно отключить в настройках оформления.
+- Уведомления необязательны. Для них приложение держит собственную связь с вашим ПК, без push-службы Google. Отдельное приложение ntfy: другой способ, по его правилам.
+- Ваш собственный ПК получает имя, модель и версию Android этого телефона и версию приложения, чтобы вы могли различать свои телефоны.
+- Сообщения между вашими устройствами защищены сквозным шифрованием. Если вы настроите собственный ящик Cloudflare, через него проходят только запечатанные данные; Cloudflare видит интернет-адреса, время и размер, но не содержимое.
+- Список изменений загружается с GitHub, когда вы его открываете. GitHub при этом видит ваш IP-адрес; о вас или вашем ПК ничего не передаётся. Версия с GitHub также спрашивает там новейшую версию, это можно отключить; версия из Google Play этого не делает.
+- Обзор IP-адресов спрашивает у Cloudflare, под каким адресом интернет видит этот телефон; больше ничего не отправляется. Ваш собственный ПК получает адреса этого телефона, чтобы их показать. И то и другое можно там выключить.
+- Демо использует вымышленные данные и ничего не отправляет.
+- Удаление: удалите ПК в приложении, и его данные исчезнут с этого телефона. При удалении приложения стирается всё, что оно здесь сохранило.
+
+Вопросы: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Політика конфіденційності застосунку для Android «SIA: Remote Control»
+
+- Ми нічого не збираємо. Немає нашого сервера, акаунта, реклами та стеження.
+- Застосунок зв'язується напряму з вашим ПК, у зашифрованому вигляді, доки ви не вимкнете це на ПК. Дані сполучення, налаштування та повідомлення залишаються на цьому телефоні, зашифровані ключем зі сховища ключів Android, і не потрапляють до резервних копій.
+- Камера: лише для сканування QR-коду ПК, знімки не зберігаються. Локальна мережа: лише для зв'язку з ПК.
+- Зображення ігор надходять із сервера зображень Steam, який бачить вашу IP-адресу та запитане зображення. Їх можна вимкнути в налаштуваннях оформлення.
+- Сповіщення необов'язкові. Для них застосунок тримає власний зв'язок із вашим ПК, без push-служби Google. Окремий застосунок ntfy: інший спосіб, за його правилами.
+- Ваш власний ПК отримує назву, модель і версію Android цього телефона та версію застосунку, щоб ви могли розрізняти свої телефони.
+- Повідомлення між вашими пристроями захищені наскрізним шифруванням. Якщо ви налаштуєте власну скриньку Cloudflare, через неї проходять лише запечатані дані; Cloudflare бачить інтернет-адреси, час і розмір, але не вміст.
+- Список змін завантажується з GitHub, коли ви його відкриваєте. GitHub при цьому бачить вашу IP-адресу; про вас чи ваш ПК нічого не надсилається. Версія з GitHub також питає там найновішу версію, це можна вимкнути; версія з Google Play цього не робить.
+- Огляд IP-адрес запитує в Cloudflare, під якою адресою інтернет бачить цей телефон; більше нічого не надсилається. Ваш власний ПК отримує адреси цього телефона, щоб їх показати. І те, і те можна там вимкнути.
+- Демо використовує вигадані дані й нічого не надсилає.
+- Видалення: видаліть ПК у застосунку, і його дані зникнуть із цього телефона. Якщо видалити застосунок, зникне все, що він тут зберіг.
+
+Запитання: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Android uygulaması “SIA: Remote Control” gizlilik politikası
+
+- Hiçbir şey toplamıyoruz. Bize ait sunucu, hesap, reklam veya izleme yoktur.
+- Uygulama doğrudan kendi bilgisayarınızla konuşur; bilgisayarda kapatmadığınız sürece şifrelidir. Eşleştirme verileri, ayarlar ve mesajlar Android anahtar deposundaki bir anahtarla şifrelenmiş olarak bu telefonda kalır ve yedeklere girmez.
+- Kamera: yalnızca bilgisayarınızın QR kodunu taramak için; görüntü saklanmaz. Yerel ağ: yalnızca bilgisayarınıza ulaşmak için.
+- Oyun görselleri Steam'in görsel sunucusundan gelir; sunucu IP adresinizi ve istenen görseli görür. Görselleri tasarım ayarlarından kapatabilirsiniz.
+- Bildirimler isteğe bağlıdır. Uygulama bunun için bilgisayarınızla kendi bağlantısını açık tutar, Google'ın push hizmetini kullanmaz. Ayrı ntfy uygulaması, kendi kuralları olan başka bir yoldur.
+- Telefonlarınızı ayırt edebilmeniz için kendi bilgisayarınız bu telefonun adını, modelini, Android sürümünü ve uygulamanın sürümünü alır.
+- Cihazlarınız arasındaki mesajlar uçtan uca şifrelidir. Kendi Cloudflare posta kutunuzu kurarsanız içinden yalnızca mühürlü veriler geçer; Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
+- Değişiklik listesi açtığınızda GitHub'dan yüklenir. GitHub bu sırada IP adresinizi görür; siz ya da bilgisayarınız hakkında hiçbir şey gönderilmez. GitHub'daki sürüm orada en yeni sürümü de sorar, bu kapatılabilir; Google Play'deki sürüm bunu yapmaz.
+- IP adresleri özeti, internetin bu telefonu hangi adresle gördüğünü Cloudflare’e sorar; başka bir şey gönderilmez. Kendi bilgisayarınız, gösterebilmek için bu telefonun adreslerini alır. İkisi de orada kapatılabilir.
+- Demo uydurma veriler kullanır ve hiçbir şey göndermez.
+- Silme: Bilgisayarı uygulamadan kaldırın, verileri bu telefondan silinir. Uygulamayı kaldırmak burada sakladığı her şeyi siler.
+
+Sorular: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Androidアプリ「SIA: Remote Control」プライバシーポリシー
+
+- 何も収集しません。当方のサーバー、アカウント、広告、追跡はありません。
+- アプリはご自分のPCと直接通信します。PC側でオフにしない限り、通信は暗号化されます。ペアリング情報、設定、メッセージはAndroidキーストアの鍵で暗号化してこのスマートフォンに保存され、バックアップには含まれません。
+- カメラ：PCのQRコードを読み取るためだけに使い、画像は保存しません。ローカルネットワーク：PCに接続するためだけに使います。
+- ゲーム画像はSteamの画像サーバーから取得され、サーバーにはIPアドレスと要求された画像が伝わります。画像はデザイン設定でオフにできます。
+- 通知は任意です。そのためにアプリはPCとの独自の接続を保ち、Googleのプッシュサービスは使いません。別アプリntfyは別の方法で、その規約に従います。
+- スマートフォンを見分けられるように、このスマートフォンの名前、機種、Androidのバージョンと、アプリのバージョンがご自分のPCに送られます。
+- 端末間のメッセージはエンドツーエンドで暗号化されます。ご自分のCloudflare郵便受けを設定した場合も、そこを通るのは封をしたデータだけです。Cloudflareに見えるのはインターネットアドレス、時刻、サイズで、内容は見えません。
+- 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。GitHub版は最新バージョンもGitHubに問い合わせます（オフにできます）。Google Play版は問い合わせません。
+- IP アドレスの概要では、インターネットからこのスマートフォンがどのアドレスに見えるかを Cloudflare に照会します。ほかには何も送りません。表示のため、このスマートフォンのアドレスはあなた自身の PC に送られます。どちらもその画面でオフにできます。
+- デモは架空のデータを使い、何も送信しません。
+- 削除：アプリでPCを削除すると、そのデータはこのスマートフォンから消えます。アプリをアンインストールすると、ここに保存したものはすべて消えます。
+
+お問い合わせ: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Android 应用“SIA: Remote Control”隐私政策
+
+- 我们不收集任何数据。没有我们的服务器，没有账户、广告或跟踪。
+- 应用直接与您自己的电脑通信，除非您在电脑上关闭加密，否则通信都是加密的。配对数据、设置和消息保存在这部手机上，用 Android 密钥库中的密钥加密，且不会进入备份。
+- 相机：仅用于扫描电脑的二维码，不保存图像。本地网络：仅用于连接您的电脑。
+- 游戏图片来自 Steam 的图片服务器，它会看到您的 IP 地址和所请求的图片。可在外观设置中关闭图片。
+- 通知为可选项。应用为此与您的电脑保持自己的连接，不使用 Google 的推送服务。独立应用 ntfy 是另一种方式，适用其规则。
+- 您自己的电脑会收到这部手机的名称、型号、Android 版本以及应用版本，以便您区分自己的手机。
+- 您的设备之间的消息采用端到端加密。如果您设置自己的 Cloudflare 信箱，经过它的只有密封的数据；Cloudflare 能看到互联网地址、时间和大小，但看不到内容。
+- 打开更新内容时会从 GitHub 加载。GitHub 此时会看到您的 IP 地址；不会发送任何关于您或您电脑的信息。GitHub 版本还会在那里查询最新版本，可以关闭；Google Play 版本不会。
+- IP 地址概览会向 Cloudflare 查询互联网看到的这部手机的地址；不会发送其他内容。您自己的电脑会收到这部手机的地址以便显示。两者都可以在那里关闭。
+- 演示使用虚构数据，不发送任何内容。
+- 删除：在应用中移除电脑，其数据就会从这部手机上消失。卸载应用会删除它在这里保存的一切。
+
+问题: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Android App「SIA: Remote Control」隱私權政策
+
+- 我們不蒐集任何資料。沒有我們的伺服器，沒有帳號、廣告或追蹤。
+- App 直接與您自己的電腦通訊，除非您在電腦上關閉加密，否則通訊都是加密的。配對資料、設定和訊息保存在這支手機上，以 Android 金鑰儲存區中的金鑰加密，且不會進入備份。
+- 相機：僅用於掃描電腦的 QR 碼，不儲存影像。區域網路：僅用於連接您的電腦。
+- 遊戲圖片來自 Steam 的圖片伺服器，它會看到您的 IP 位址和所要求的圖片。可在外觀設定中關閉圖片。
+- 通知為選用功能。App 為此與您的電腦保持自己的連線，不使用 Google 的推播服務。獨立的 ntfy App 是另一種方式，適用其規則。
+- 您自己的電腦會收到這支手機的名稱、型號、Android 版本以及 App 版本，以便您分辨自己的手機。
+- 您的裝置之間的訊息採用端對端加密。如果您設定自己的 Cloudflare 信箱，經過它的只有密封的資料；Cloudflare 能看到網際網路位址、時間和大小，但看不到內容。
+- 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到您的 IP 位址；不會傳送任何關於您或您電腦的資訊。GitHub 版本還會在那裡查詢最新版本，可以關閉；Google Play 版本不會。
+- IP 位址總覽會向 Cloudflare 查詢網際網路看到的這支手機的位址；不會傳送其他內容。您自己的電腦會收到這支手機的位址以便顯示。兩者都可以在那裡關閉。
+- 示範使用虛構資料，不傳送任何內容。
+- 刪除：在 App 中移除電腦，其資料就會從這支手機上消失。解除安裝 App 會刪除它在這裡保存的一切。
+
+問題: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Android 앱 “SIA: Remote Control” 개인정보 처리방침
+
+- 아무것도 수집하지 않습니다. 자체 서버, 계정, 광고, 추적이 없습니다.
+- 앱은 사용자의 PC와 직접 통신하며, PC에서 끄지 않는 한 암호화됩니다. 페어링 정보, 설정, 메시지는 Android 키 저장소의 키로 암호화되어 이 휴대전화에만 저장되고 백업에 포함되지 않습니다.
+- 카메라: PC의 QR 코드를 스캔할 때만 사용하며 이미지를 저장하지 않습니다. 로컬 네트워크: PC에 연결할 때만 사용합니다.
+- 게임 이미지는 Steam 이미지 서버에서 가져오며, 서버는 IP 주소와 요청한 이미지를 볼 수 있습니다. 디자인 설정에서 끌 수 있습니다.
+- 알림은 선택 사항입니다. 앱은 이를 위해 PC와 자체 연결을 유지하며 Google 푸시 서비스를 사용하지 않습니다. 별도 앱 ntfy는 자체 규칙이 있는 다른 방법입니다.
+- 휴대전화를 구분할 수 있도록 본인의 PC가 이 휴대전화의 이름, 모델, Android 버전과 앱 버전을 받습니다.
+- 기기 간 메시지는 종단 간 암호화됩니다. 본인의 Cloudflare 우편함을 설정하면 봉인된 데이터만 그곳을 지나갑니다. Cloudflare는 인터넷 주소, 시간, 크기를 볼 수 있지만 내용은 볼 수 없습니다.
+- 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다. GitHub 버전은 그곳에 최신 버전도 묻으며 끌 수 있습니다. Google Play 버전은 묻지 않습니다.
+- IP 주소 개요는 인터넷이 이 휴대전화를 어떤 주소로 보는지 Cloudflare에 묻습니다. 그 밖에는 아무것도 보내지 않습니다. 표시할 수 있도록 본인의 PC가 이 휴대전화의 주소를 받습니다. 둘 다 그곳에서 끌 수 있습니다.
+- 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
+- 삭제: 앱에서 PC를 제거하면 그 데이터가 이 휴대전화에서 사라집니다. 앱을 제거하면 여기에 저장된 모든 것이 삭제됩니다.
+
+문의: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## سياسة خصوصية تطبيق Android ‏«SIA: Remote Control»
+
+- لا نجمع أي شيء. لا يوجد خادم لنا ولا حساب ولا إعلانات ولا تتبّع.
+- يتواصل التطبيق مباشرة مع حاسوبك، وبشكل مشفّر ما لم توقف ذلك على الحاسوب. تبقى بيانات الاقتران والإعدادات والرسائل على هذا الهاتف، مشفّرة بمفتاح من مخزن مفاتيح Android، ولا تدخل في النسخ الاحتياطية.
+- الكاميرا: لمسح رمز QR الخاص بحاسوبك فقط، دون حفظ صور. الشبكة المحلية: للوصول إلى حاسوبك فقط.
+- تأتي صور الألعاب من خادم صور Steam الذي يرى عنوان IP الخاص بك والصورة المطلوبة. يمكنك إيقافها من إعدادات التصميم.
+- الإشعارات اختيارية. يُبقي التطبيق من أجلها اتصالًا خاصًا به مع حاسوبك، دون خدمة الإشعارات من Google. تطبيق ntfy المنفصل طريقة أخرى وفق قواعده.
+- يتلقى حاسوبك اسم هذا الهاتف وطرازه وإصدار Android وإصدار التطبيق، لتتمكن من التمييز بين هواتفك.
+- الرسائل بين أجهزتك مشفّرة من طرف إلى طرف. إذا أعددت صندوق بريد Cloudflare الخاص بك فلا تمر عبره إلا بيانات مختومة؛ ترى Cloudflare عناوين الإنترنت والوقت والحجم، لا المحتوى.
+- تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن حاسوبك. النسخة المأخوذة من GitHub تسأل هناك أيضًا عن أحدث إصدار، ويمكن إيقاف ذلك؛ أما نسخة Google Play فلا تفعل.
+- تسأل نظرة عناوين IP خدمة Cloudflare عن العنوان الذي يرى به الإنترنت هذا الهاتف، ولا يُرسل شيء آخر. ويتلقى الكمبيوتر الخاص بك عناوين هذا الهاتف ليعرضها. ويمكن إيقاف الأمرين هناك.
+- يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
+- الحذف: أزل الحاسوب من التطبيق فتختفي بياناته من هذا الهاتف. وإلغاء تثبيت التطبيق يحذف كل ما حفظه هنا.
+
+أسئلة: <https://github.com/rheinwolf/steam-idle-automation/issues>
+
+## Android ऐप “SIA: Remote Control” की गोपनीयता नीति
+
+- हम कुछ भी इकट्ठा नहीं करते। हमारा कोई सर्वर, खाता, विज्ञापन या ट्रैकिंग नहीं है।
+- ऐप सीधे आपके अपने PC से बात करता है, और जब तक आप PC पर इसे बंद न करें, एन्क्रिप्टेड तरीके से। पेयरिंग डेटा, सेटिंग्स और संदेश इसी फ़ोन पर रहते हैं, Android Keystore की कुंजी से एन्क्रिप्टेड, और बैकअप में नहीं जाते।
+- कैमरा: केवल आपके PC का QR कोड स्कैन करने के लिए, तस्वीरें सहेजी नहीं जातीं। स्थानीय नेटवर्क: केवल आपके PC तक पहुँचने के लिए।
+- गेम की तस्वीरें Steam के इमेज सर्वर से आती हैं, जो आपका IP पता और माँगी गई तस्वीर देखता है। इन्हें डिज़ाइन सेटिंग्स में बंद किया जा सकता है।
+- सूचनाएँ वैकल्पिक हैं। ऐप इनके लिए आपके PC से अपना कनेक्शन बनाए रखता है, Google की पुश सेवा के बिना। अलग ऐप ntfy दूसरा तरीका है, उसके अपने नियमों के साथ।
+- आपका अपना PC इस फ़ोन का नाम, मॉडल, Android संस्करण और ऐप का संस्करण पाता है, ताकि आप अपने फ़ोन पहचान सकें।
+- आपके डिवाइसों के बीच के संदेश एंड-टू-एंड एन्क्रिप्टेड हैं। यदि आप अपना Cloudflare मेलबॉक्स लगाते हैं, तो उससे केवल सीलबंद डेटा गुज़रता है; Cloudflare इंटरनेट पते, समय और आकार देखता है, सामग्री नहीं।
+- बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता। GitHub वाला संस्करण वहाँ सबसे नया संस्करण भी पूछता है, जिसे बंद किया जा सकता है; Google Play वाला संस्करण ऐसा नहीं करता।
+- IP पतों का अवलोकन Cloudflare से पूछता है कि इंटरनेट इस फ़ोन को किस पते से देखता है; और कुछ नहीं भेजा जाता। आपका अपना PC इस फ़ोन के पते पाता है ताकि उन्हें दिखा सके। दोनों वहीं बंद किए जा सकते हैं।
+- डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
+- हटाना: ऐप में PC हटाएँ, तो उसका डेटा इस फ़ोन से मिट जाता है। ऐप अनइंस्टॉल करने पर यहाँ सहेजा गया सब कुछ मिट जाता है।
+
+प्रश्न: <https://github.com/rheinwolf/steam-idle-automation/issues>

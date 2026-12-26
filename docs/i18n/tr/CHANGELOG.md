@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v4.7.0 ile sona erdi
 
+## [5.2.8] – 2026-12-26
+
+### Yeni – Android uygulaması: PC olmadan deneyin
+- **Demo:** Boş başlangıç sayfasındaki (ya da uygulama ayarlarının en altındaki) *Demoyu dene*, uydurma oyunlarla uydurma bir PC açar. Her sayfa açılıp kullanılabilir, hiçbir şey gönderilmez. iPhone uygulamasında bu bir süredir var.
+- **Uygulamanın ne yaptığı tek yerde:** Uygulama ayarlarının en altında artık uygulamanın ne işe yaradığı, Steam kurallarının ne dediği, gizlilik politikası ve kaynak kodu var.
+- **Google Play'e hazır:** Her sürüm artık mağaza dosyasını da içeriyor (`Google-Play.aab`). İçindeki uygulamanın kendi güncelleyicisi yoktur, çünkü orada bunu Google Play yapar. GitHub'daki uygulama kendini güncellemeye devam eder.
+
 ## [5.2.6] – 2026-12-26
 
 ### Eklendi – Bir telefon başka bir telefonu eşleyebilir

@@ -464,6 +464,7 @@ steam-idle serve playtime
 | 5.2.5 | Aplikacja na telefon: Telefony z Androidem pokazują swój model | ✅ |
 | 5.2.6 | Telefon może sparować kolejny telefon | ✅ |
 | 5.2.7 | Pilot w telefonie: wszystko na jednej przejrzystej stronie, z jednym kodem QR | ✅ |
+| 5.2.8 | Aplikacja na Androida: demo bez komputera, gotowa na Google Play | ✅ |
 
 ## Społeczność
 

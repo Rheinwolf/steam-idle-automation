@@ -154,6 +154,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Automatic updates afterwards:** by default the app only tells you about new versions, so it does not climb up again by itself. You choose this under *App settings → App updates → Advanced*.
 - **New name:** the phone app is now called *SIA: Remote Control* on Android and iPhone, short *SIA Remote* under the icon. SIA stands for Steam Idle Automation. Your paired PCs stay. The way back does not exist on the iPhone, because Apple does not allow it.
 
+## Android app: try it without a PC (5.2.8)
+
+- **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.
+- **What the app does, in one place:** At the bottom of the app settings you now find what the app is for, what Steam's rules say about it, the privacy policy and the source code.
+- **Ready for Google Play:** Every release now also contains the file for the store (`Google-Play.aab`). The app inside has no updater of its own, because Google Play does that there. The app from GitHub keeps updating itself as before.
+
 ## Manage phones: every phone with a key and rights of its own (4.9.5)
 
 - **Every phone by itself:** *Settings → Phone remote* lists all paired phones with name, device, when they were last seen and over which way. Each one can be renamed and signed off alone, the others stay paired.

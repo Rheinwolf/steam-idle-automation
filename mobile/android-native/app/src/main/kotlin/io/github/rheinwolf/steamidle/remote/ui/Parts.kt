@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import coil3.compose.AsyncImage
+import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
@@ -69,14 +71,15 @@ fun Sym(@DrawableRes id: Int, modifier: Modifier = Modifier, label: String? = nu
 fun Badge(@DrawableRes icon: Int, shape: RoundedPolygon, color: Color, on: Color, size: Dp = 44.dp) =
     Box(Modifier.size(size).clip(shape.toShape()).background(color), Alignment.Center) { Sym(icon, Modifier.size(size * 0.55f), tint = on) }
 
-private fun pictures(appid: Int, vararg files: String) = files.map { "https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/$it" }
+private fun pictures(appid: Int, vararg files: String) = if (Demo.isDemo(appid)) emptyList() else files.map { "https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/$it" }
 fun portrait(appid: Int) = pictures(appid, "library_600x900.jpg", "header.jpg")
 fun wide(appid: Int) = pictures(appid, "library_hero.jpg", "header.jpg")
 fun small(appid: Int) = pictures(appid, "header.jpg", "capsule_184x69.jpg")
 
-/** A picture from Steam; when it is missing the next one, at last the name. */
+/** A picture from Steam; when it is missing the next one, at last the name. The invented games of the demo have none: their initials on a colour of their own. */
 @Composable
-fun Art(urls: List<String>, name: String, modifier: Modifier = Modifier, filter: ColorFilter? = null) {
+fun Art(urls: List<String>, name: String, modifier: Modifier = Modifier, filter: ColorFilter? = null, seed: String = name) {
+    if (urls.isEmpty()) return Tile(seed, name, modifier, filter != null)
     var at by remember(urls) { mutableIntStateOf(0) }
     Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest), Alignment.Center) {
         if (at < urls.size) {
@@ -84,6 +87,15 @@ fun Art(urls: List<String>, name: String, modifier: Modifier = Modifier, filter:
         } else {
             Text(name, Modifier.padding(6.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
+    }
+}
+
+@Composable
+private fun Tile(seed: String, name: String, modifier: Modifier, grey: Boolean) {
+    val hue = remember(seed) { seed.fold(0) { sum, c -> (sum * 31 + c.code) and 0xFFFF } % 360f }
+    val rich = if (grey) 0f else 1f
+    Box(modifier.background(Brush.verticalGradient(listOf(Color.hsv(hue, 0.55f * rich, 0.62f), Color.hsv(hue, 0.65f * rich, 0.3f)))), Alignment.Center) {
+        Text(name.split(' ').filter { it.isNotEmpty() }.take(2).joinToString("") { it.take(1) }.uppercase(), color = Color.White, style = MaterialTheme.typography.titleLarge)
     }
 }
 

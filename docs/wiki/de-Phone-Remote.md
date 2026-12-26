@@ -154,6 +154,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Automatische Updates danach:** Von Haus aus sagt die App nur noch Bescheid, wenn es eine neue Version gibt, und klettert nicht von selbst wieder hoch. Einstellbar unter *App-Einstellungen → App-Updates → Erweitert*.
 - **Neuer Name:** Die Handy-App heißt jetzt auf Android und iPhone *SIA: Remote Control*, unter dem Symbol kurz *SIA Remote*. SIA steht für Steam Idle Automation. Deine gekoppelten PCs bleiben. Auf dem iPhone gibt es den Weg zurück nicht, weil Apple ihn nicht erlaubt.
 
+## Android-App: ohne PC ausprobieren (5.2.8)
+
+- **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.
+- **Was die App tut, an einem Ort:** Ganz unten in den App-Einstellungen steht jetzt, wofür die App da ist, was Steams Regeln dazu sagen, dazu die Datenschutzerklärung und der Quellcode.
+- **Bereit für Google Play:** Jedes Release enthält jetzt auch die Datei für den Store (`Google-Play.aab`). Die App darin hat keine eigene Update-Funktion, weil das dort Google Play übernimmt. Die App von GitHub aktualisiert sich weiter selbst.
+
 ## Handys verwalten: jedes Handy mit eigenem Schlüssel und eigenen Rechten (4.9.5)
 
 - **Jedes Handy für sich:** *Einstellungen → Handy-Fernbedienung* listet alle gekoppelten Handys mit Name, Gerät, wann sie zuletzt da waren und auf welchem Weg. Jedes lässt sich einzeln umbenennen und abmelden, die anderen bleiben gekoppelt.

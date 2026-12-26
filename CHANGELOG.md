@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Added – Android app: try it without a PC
+- **Demo:** *Try the demo* on the empty start page (or at the bottom of the app settings) opens an invented PC with invented games. Every page can be opened and used, nothing is sent. The iPhone app has had this for a while.
+- **What the app does, in one place:** At the bottom of the app settings you now find what the app is for, what Steam's rules say about it, the privacy policy and the source code.
+- **Ready for Google Play:** Every release now also contains the file for the store (`Google-Play.aab`). The app inside has no updater of its own, because Google Play does that there. The app from GitHub keeps updating itself as before.
+
 ## [5.2.6] – 2026-12-26
 
 ### Added – A phone can bring in another phone

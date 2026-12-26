@@ -464,6 +464,7 @@ steam-idle serve playtime
 | 5.2.5 | Telefoon-app: Android-telefoons tonen hun model | ✅ |
 | 5.2.6 | Een telefoon kan een andere telefoon koppelen | ✅ |
 | 5.2.7 | Telefoonbediening: alles op één overzichtelijke pagina, met één QR-code | ✅ |
+| 5.2.8 | Android-app: demo zonder pc, klaar voor Google Play | ✅ |
 
 ## Community
 

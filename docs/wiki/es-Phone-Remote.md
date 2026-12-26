@@ -154,6 +154,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Actualizaciones automáticas después:** de forma predeterminada la app solo avisa de versiones nuevas y no vuelve a subir sola. Se elige en los ajustes avanzados de actualizaciones de la app.
 - **Nombre nuevo:** la app del móvil se llama ahora *SIA: Remote Control* en Android y iPhone, abreviado *SIA Remote* bajo el icono. SIA significa Steam Idle Automation. Tus PC vinculados se conservan. En el iPhone no se puede volver atrás porque Apple no lo permite.
 
+## App para Android: probarla sin PC (5.2.8)
+
+- **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.
+- **Qué hace la app, en un solo lugar:** Al final de los ajustes de la app encuentras ahora para qué sirve, qué dicen las normas de Steam, la política de privacidad y el código fuente.
+- **Lista para Google Play:** Cada versión incluye ahora también el archivo para la tienda (`Google-Play.aab`). La app que contiene no se actualiza por su cuenta, porque allí lo hace Google Play. La app de GitHub se sigue actualizando sola.
+
 ## Gestionar móviles: cada uno con su llave y sus permisos (4.9.5)
 
 - **Cada móvil por separado:** *Ajustes → Mando desde el móvil* muestra todos los móviles vinculados con nombre, dispositivo, cuándo se vieron por última vez y por qué vía. Cada uno se puede renombrar y desconectar solo; los demás siguen vinculados.

@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Nuevo – App para Android: probarla sin PC
+- **Demo:** *Probar la demo* en la página de inicio vacía (o al final de los ajustes de la app) abre un PC inventado con juegos inventados. Todas las páginas se pueden abrir y usar, no se envía nada. La app para iPhone ya lo tenía.
+- **Qué hace la app, en un solo lugar:** Al final de los ajustes de la app encuentras ahora para qué sirve, qué dicen las normas de Steam, la política de privacidad y el código fuente.
+- **Lista para Google Play:** Cada versión incluye ahora también el archivo para la tienda (`Google-Play.aab`). La app que contiene no se actualiza por su cuenta, porque allí lo hace Google Play. La app de GitHub se sigue actualizando sola.
+
 ## [5.2.6] – 2026-12-26
 
 ### Añadido – Un móvil puede vincular otro móvil

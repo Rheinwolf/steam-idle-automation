@@ -237,6 +237,7 @@ class Api(
     private fun remember(far: Boolean) { ways[secret] = Way(far, System.currentTimeMillis() + WAY_FOR) }
 
     private suspend fun call(method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null, auth: Boolean = true, wait: Int = 0): JSONObject {
+        if (pc.demo) return withContext(Dispatchers.Default) { Demo.one.answer(method, path, query, body, wait) }
         val way = pc.relay
         suspend fun near() = near(method, path, query, body, auth, wait)
         if (way == null || secret.isEmpty() || roadMode == "home") return near()
@@ -270,6 +271,7 @@ class Api(
     /** One round trip with a stopwatch, over the way every call takes right now; true = through the mailbox. */
     suspend fun timedPing(): Pair<Double, Boolean> {
         suspend fun stop(work: suspend () -> Unit): Double { val t = System.nanoTime(); work(); return (System.nanoTime() - t) / 1e6 }
+        if (pc.demo) return stop { ping() } to false
         val way = pc.relay.takeIf { secret.isNotEmpty() && roadMode != "home" }
         val known = ways[secret]
         var direct = way == null || roadMode != "only" && known?.far != true

@@ -154,6 +154,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Atualizações automáticas depois:** por padrão o app só avisa sobre novas versões e não sobe de novo sozinho. Você escolhe isso nas configurações avançadas de atualização do app.
 - **Novo nome:** o app de celular agora se chama *SIA: Remote Control* no Android e no iPhone, abreviado *SIA Remote* sob o ícone. SIA significa Steam Idle Automation. Seus PCs pareados ficam. No iPhone não há volta, porque a Apple não permite.
 
+## App Android: experimente sem PC (5.2.8)
+
+- **Demonstração:** *Experimentar a demonstração* na página inicial vazia (ou no fim das configurações do app) abre um PC inventado com jogos inventados. Todas as páginas podem ser abertas e usadas, nada é enviado. O app para iPhone já tinha isso.
+- **O que o app faz, em um só lugar:** No fim das configurações do app você encontra agora para que ele serve, o que dizem as regras da Steam, a política de privacidade e o código-fonte.
+- **Pronto para o Google Play:** Cada versão agora também traz o arquivo para a loja (`Google-Play.aab`). O app dentro dele não tem atualização própria, porque lá o Google Play cuida disso. O app do GitHub continua se atualizando sozinho.
+
 ## Gerenciar celulares: cada um com chave e permissões próprias (4.9.5)
 
 - **Cada celular por si:** *Configurações → Controle pelo celular* lista todos os celulares pareados com nome, aparelho, quando foram vistos por último e por qual caminho. Cada um pode ser renomeado e desconectado sozinho; os outros continuam pareados.

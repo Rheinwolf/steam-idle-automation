@@ -154,6 +154,12 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Automatische updates daarna:** standaard meldt de app nieuwe versies alleen en klimt ze niet vanzelf weer omhoog. Je kiest dit bij de geavanceerde update-instellingen van de app.
 - **Nieuwe naam:** de telefoon-app heet nu *SIA: Remote Control* op Android en iPhone, kort *SIA Remote* onder het pictogram. SIA staat voor Steam Idle Automation. Je gekoppelde pc's blijven. Op de iPhone bestaat de weg terug niet, omdat Apple dat niet toestaat.
 
+## Android-app: uitproberen zonder pc (5.2.8)
+
+- **Demo:** *Demo proberen* op de lege startpagina (of helemaal onderaan de app-instellingen) opent een verzonnen pc met verzonnen games. Elke pagina kun je openen en gebruiken, er wordt niets verstuurd. De iPhone-app had dit al langer.
+- **Wat de app doet, op één plek:** Helemaal onderaan de app-instellingen staat nu waar de app voor is, wat de regels van Steam erover zeggen, het privacybeleid en de broncode.
+- **Klaar voor Google Play:** Elke release bevat nu ook het bestand voor de winkel (`Google-Play.aab`). De app daarin werkt zichzelf niet bij, omdat Google Play dat daar doet. De app van GitHub blijft zichzelf bijwerken.
+
 ## Telefoons beheren: elke telefoon met eigen sleutel en eigen rechten (4.9.5)
 
 - **Elke telefoon apart:** *Instellingen → Telefoonbediening* toont alle gekoppelde telefoons met naam, apparaat, wanneer ze het laatst gezien zijn en via welke weg. Elke telefoon is apart te hernoemen en af te melden, de andere blijven gekoppeld.

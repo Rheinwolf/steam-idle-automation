@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v4.7.0
 
+## [5.2.8] – 2026-12-26
+
+### Neu – Android-App: ohne PC ausprobieren
+- **Demo:** *Demo ausprobieren* auf der leeren Startseite (oder ganz unten in den App-Einstellungen) öffnet einen erfundenen PC mit erfundenen Spielen. Jede Seite lässt sich öffnen und bedienen, gesendet wird nichts. Die iPhone-App kann das schon länger.
+- **Was die App tut, an einem Ort:** Ganz unten in den App-Einstellungen steht jetzt, wofür die App da ist, was Steams Regeln dazu sagen, dazu die Datenschutzerklärung und der Quellcode.
+- **Bereit für Google Play:** Jedes Release enthält jetzt auch die Datei für den Store (`Google-Play.aab`). Die App darin hat keine eigene Update-Funktion, weil das dort Google Play übernimmt. Die App von GitHub aktualisiert sich weiter selbst.
+
 ## [5.2.6] – 2026-12-26
 
 ### Neu – Ein Handy kann ein weiteres Handy koppeln

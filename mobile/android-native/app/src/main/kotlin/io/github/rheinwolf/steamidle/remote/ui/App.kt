@@ -239,9 +239,16 @@ private fun Refreshing(m: AppModel, on: Boolean, modifier: Modifier, content: @C
     ) { content() }
 }
 
+/** Stays as long as the demo is open. */
+@Composable
+fun DemoBanner(modifier: Modifier = Modifier) = Surface(modifier.padding(vertical = 4.dp), CircleShape, MaterialTheme.colorScheme.tertiaryContainer) {
+    Text(t("ios_demo_banner"), Modifier.padding(horizontal = 14.dp, vertical = 6.dp), style = MaterialTheme.typography.labelLarge)
+}
+
 /** Says why the PC does not answer, and what helps. */
 @Composable
 private fun Banner(m: AppModel) {
+    if (m.demo) return DemoBanner()
     val text = when (m.conn) {
         Conn.Offline -> AppModel.road(m.roadError)
         Conn.Auth -> t("err_auth"); Conn.Locked -> t("err_locked"); Conn.TooNew -> t("err_api"); Conn.Cert -> t("conn_cert")

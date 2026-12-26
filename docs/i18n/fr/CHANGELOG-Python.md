@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [5.2.8] – 2026-12-26
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [5.2.7] – 2026-12-26
 
 ### Modifié – Télécommande mobile : tout sur une page claire, avec un seul QR code
